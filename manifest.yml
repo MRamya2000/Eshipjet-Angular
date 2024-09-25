@@ -7,3 +7,4 @@ applications:
   buildpack: staticfile_buildpack
   instances: 1
   random-route: false
+  
