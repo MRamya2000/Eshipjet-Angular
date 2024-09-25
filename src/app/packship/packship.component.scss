@@ -1,0 +1,125 @@
+.footer {
+  position: fixed;
+  bottom: 0px;
+  height: 03em;
+  padding-left: 10px;
+
+
+
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.7);
+  //background-color: darkslategray;
+}
+.output-text {
+  color: blue;
+  font-weight: bold;
+}
+
+.output-text-green {
+  color: green;
+  font-weight: bold;
+}
+
+.output-text-red {
+  color: red;
+  font-weight: bold;
+}
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+.scrollable-div {
+
+  overflow-y: scroll;
+  /* Other styles like padding, margin, background color, etc. */
+}
+
+.loading-dialog {
+  background-color: rgba(255, 255, 255, 0.7); /* Change the alpha value to control opacity */
+  opacity: 0.7; /* Set the opacity to control the transparency */
+}
+
+
+tr.after-2000 {
+  background-color: green;
+  color: white;
+  
+}
+
+tr.before-2000 {
+  background-color: red;
+  color: white;
+}
+
+tr.partial {
+  //color: yellow;
+   background-color: yellow;
+   color: blue;
+}
+
+tr.closed {
+
+   background-color: green;
+   color: white;
+}
+
+tr.open {
+ // color: red;
+
+   background-color: red;
+   color: white;
+}
+
+.ralignfooter {
+  margin-left: auto;
+  margin-right: 0px;
+}
+
+.right-wrapper {
+
+  float: right;
+}
+
+.borderclass {
+  border: 1px solid cornflowerblue;
+}
+
+td.sty {
+  color: green;
+  font-weight: 900;
+  font-size: 25px;
+}
+
+.tool {
+  background-color: #3f51b5;
+}
+
+.titlefont {
+  color: white;
+  font-weight: 900;
+  font-size: 25px;
+
+}
+
+.editor-container {
+  //height: 300px;
+  height: 90%;
+  overflow: hidden;
+  margin: 20px;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-thead>tr>th {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0px;
+}
+
+@media screen and (max-width: 64em) {
+  :host ::ng-deep .p-datatable .p-datatable-thead>tr>th {
+    top: 0px;
+  }
+}

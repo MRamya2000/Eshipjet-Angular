@@ -1,0 +1,232 @@
+.validate-button {
+    background-color: rgba(3, 14, 76, 1);
+    border: 1px solid rgba(3, 14, 76, 1);
+    margin-left: auto; 
+    font-size: 16px;
+    color: white !important;
+    height: 40px;
+  }
+
+  label{
+line-height: 40px;
+color: #8d8d8d !important;
+font-size: 15px !important;
+font-family: AvenirNextCyrMedium !important;
+font-weight: normal !important;
+  }
+  .col-auto{
+    line-height: 40px;
+color: #8d8d8d !important;
+font-size: 15px !important;
+font-family: AvenirNextCyrMedium !important;
+font-weight: normal !important;
+  }
+
+  .p-button-primary[_ngcontent-ng-c870053536] {
+    background-color: #001F54;
+    border: none;
+    color: white !important;
+  }
+
+ ::ng-deep .p-datatable .p-datatable-header {
+    background: #fff;
+    color: #495057;
+    border: 0 !important;
+    border-width: 1px 0 1px 0;
+    padding: 1rem 1rem;
+    font-weight: 600;
+    width: 500px !important;
+    padding-left: 0px !important;
+}
+
+.icon-img {
+  margin-right: 5px; /* Add some space between the image and the text */
+  height: 16px;      /* Adjust the height to fit well with the text */
+  width: 16px;       /* Adjust the width if needed */
+}
+
+
+
+.total-bal{
+  float: inline-end;
+  font-size: 16px;
+  font-weight: 450;
+  margin-top: 15px;
+
+}
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr:hover {
+  background-color: #f1f1f1 !important; /* Light gray background for hover */
+  cursor: pointer; /* Change cursor to pointer */
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr {
+  transition: background-color 0.3s; /* Smooth transition for hover effect */
+}
+
+@media screen and (min-width: 1500px) and (max-height: 700px) {
+  .transform {
+    transform: scale(0.8);
+    transform-origin: top left;
+    width: 125%;
+    height: 100vh;
+  }
+  .dynamicHeight{
+    height: 95vh !important;
+  }
+
+  :host ::ng-deep .p-component-overlay{
+    height: 125% !important;
+  }
+}
+
+.error-message {
+  color: red;
+  font-size: 0.8em;
+  margin-top: 4px;
+}
+
+.ship-now-sec{
+  background-color: #fff;
+  height: 100vh;
+}
+
+// :host ::ng-deep .p-dialog {
+//   height: 580px !important;
+// }
+
+:host ::ng-deep th{
+  max-width: 250px;
+}
+.btnAutoPack{
+  border: 1px solid #393b3d !important;
+  background-color: #fff !important;
+  color: #393A3D !important;
+  line-height: 0px;
+}
+.btnAutoPack:hover{
+  background-color: #4ea732 !important;
+  border: 1px solid #4ea732 !important;
+  color: #fff !important;
+}
+.btnPack{
+  border: 1px solid #393b3d !important;
+  background-color: #fff !important;
+  color: #393A3D !important;
+}
+.btnPack:hover{
+  background-color: #4ea732 !important;
+  border: 1px solid #4ea732 !important;
+  color: #fff !important;
+}
+.btnPackall{
+  border: 1px solid #393b3d !important;
+  background-color: #fff !important;
+  color: #393A3D !important;
+}
+.btnPackall:hover{
+  background-color: #4ea732 !important;
+  border: 1px solid #4ea732 !important;
+  color: #fff !important;
+}
+::ng-deep .p-datatable .p-datatable-thead>tr>th {
+  border-width: 0px 0px 1px 0 !important;
+}
+
+::ng-deep .p-dropdown-panel {
+  z-index: 9000 !important;
+}
+::ng-deep .p-dropdown {
+  width: 100%;
+}
+
+.align-right{
+  text-align: right !important;
+}
+
+.align-center{
+  text-align: center !important;
+}
+.packeditemsgrid{
+  border:1px solid #cccccc;
+  padding: 0px 0px;
+  border-radius: 0px;
+}
+.productGrid{
+  border:1px solid #cccccc;
+  padding: 0px 0px;
+  border-radius: 0px;
+}
+.btn-addressbook{
+  border: 1px solid #8d8d8d;
+  border-radius: 4px;
+font-size: 15px;
+font-weight: 400;
+line-height: 20px;
+text-align: left;
+background-color: #fff !important;
+height: 40px;
+border-radius: 4px;
+margin-left: 0px;
+margin-top: 0px;
+font-family: AvenirNextCyrMedium !important;
+padding: 8px 12px 8px 12px !important;
+}
+.btn-addressbook:hover{
+  background-color: #4ea732 !important;
+  border:1px solid #4ea732 !important;
+  color: #fff !important;
+ }
+
+//  :host ::ng-deep .p-confirm-dialog .p-confirm-dialog-message {
+//   margin-left: 1rem;
+//   padding-top: 30px;
+// }
+
+// :host ::ng-deep  .p-confirm-dialog .p-confirm-dialog-icon {
+//   font-size: 25px !important;
+//   top: -5px;
+//   position: relative;
+// }
+
+// :host ::ng-deep .p-confirm-dialog{
+//   height: 180px !important;
+//   top: 30%;
+// }
+
+// ::ng-deep .p-dialog .p-dialog-footer button {
+//   border: 1px solid #393A3D !important;
+//   background-color: #fff !important;
+//   color: #393b3d !important;
+//   padding: 3px !important;
+//   border-radius: 4px;
+//   font-family: AvenirNextCyrMedium !important;
+//   transition: 0.2s !important;
+//   font-size: 15px !important;
+//   height: 30px !important;
+//   width: 56px !important;
+// }
+
+// ::ng-deep .p-dialog .p-dialog-footer {
+//   text-align: center !important;
+//   padding-right: 0.5rem !important;
+//   padding-bottom: 1rem !important;
+//   display: flex;
+//   justify-content: space-around;
+//   padding: 0.5rem 1.5rem 1rem 2rem !important;
+//   margin: 0px !important;
+// }
+
+::ng-deep .p-button .p-button-label{
+  font-size: 16px !important;
+}
+
+::ng-deep .p-button:focus{
+  box-shadow: none !important;
+}
+
+::ng-deep.p-button.p-button-text:enabled:hover {
+  background-color: #4ea732 !important;
+  border: 1px solid #4ea732 !important;
+  color: #fff !important;
+}
+

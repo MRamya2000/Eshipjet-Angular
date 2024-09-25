@@ -1,0 +1,418 @@
+::ng-deep .layout-topbar {
+  padding-left: 15px !important;
+  padding-right: 20px !important;
+}
+
+::ng-deep .p-button {
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  font-family: AvenirNextCyr !important;
+}
+
+:host ::ng-deep .p-button-label {
+  font-size: 18px !important;
+  border: 0px !important;
+  outline: none;
+}
+
+::ng-deep .p-button.p-button-text {
+  vertical-align: baseline;
+  margin-left: 0px;
+}
+.label-div {
+  font-size: 18px !important;
+}
+
+::ng-deep .p-menu ul {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+::ng-deep .p-menu .p-menuitem-link {
+  text-decoration: none !important;
+}
+
+::ng-deep .p-menu ul {
+  padding-left: 3px !important;
+}
+
+::ng-deep .p-menu.p-menu-overlay {
+  top: 50.6094px !important;
+  left: 218px !important;
+}
+
+::ng-deep .p-menu {
+  width: 15rem !important;
+}
+
+::ng-deep .p-menu .p-menuitem-link .p-menuitem-text {
+  color: #495057;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+::ng-deep .p-menu .p-menuitem-link .p-menuitem-icon {
+  color: #000;
+  margin-right: 0.5rem;
+  font-weight: 700;
+}
+
+::ng-deep .p-button.p-button-text:enabled:hover {
+  background: transparent !important;
+  border: 0px !important;
+}
+::ng-deep .pi-cog:hover{
+  color: #fff !important;
+}
+::ng-deep .p-button.p-button-text:enabled:active {
+  border: 0px;
+}
+
+::ng-deep .p-button {
+  border: 0px !important;
+}
+
+::ng-deep .p-button.p-button-text:enabled:active {
+  background: unset;
+  color: #030e4c;
+  border-color: transparent;
+}
+
+::ng-deep .p-button:focus {
+  outline: 0 none;
+  outline-offset: 0;
+  box-shadow: unset;
+}
+
+.p-menu .p-menuitem-link:not(.p-disabled):hover .p-menuitem-icon {
+  color: #000;
+}
+
+::ng-deep .layout-wrapper .layout-topbar {
+  position: relative;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &::after {
+    content: none;
+  }
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 29.05px;
+  color: #727272;
+}
+
+.layout-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+.topbar-content {
+  display: flex;
+  align-items: center;
+}
+
+.title {
+  margin-right: 10px; /* Space between title and icon */
+  font-size: 18px;
+}
+
+.nav-icon {
+  cursor: pointer;
+}
+
+.nav-icon.close {
+  // transform: rotate(90deg); /* Optional styling when sidebar is closed */
+}
+
+.open {
+  display: block;
+}
+
+.nav-icon {
+  cursor: pointer;
+  width: 45px;
+  height: 60px;
+  position: relative;
+  background: #f0f1f8;
+  padding: 17px 0px 0px 5px;
+
+  img {
+    width: 23px;
+    height: 20px;
+    object-fit: contain;
+  }
+}
+
+/* Sidebar styling */
+.sidebar {
+  // width: 250px;           /* Set the width of the sidebar */
+  // height: 100%;           /* Full height (to cover the screen) */
+  // position: fixed;        /* Fixed sidebar */
+  // left: -250px;           /* Hide sidebar by moving it off-screen */
+  // top: 0;
+  // background-color: #333; /* Background color */
+  // overflow-x: hidden;     /* Disable horizontal scroll */
+  // transition: 0.3s;       /* Smooth transition for the slide effect */
+  // padding-top: 60px;      /* Padding at the top for sidebar content */
+  width: 250px;
+  height: 100%;
+  position: fixed;
+  margin-top: -10px;
+  left: -250px;
+  top: 15px;
+  background-color: #f9f9f9;
+  overflow-x: hidden;
+  transition: 0.3s;
+  color: #727272;
+  overflow-y: hidden;
+}
+
+.sidebar.open {
+  left: 0; /* When open, move the sidebar into view */
+}
+
+.sidebar ul {
+  list-style-type: none; /* Remove default bullet points */
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 8px;
+  text-align: center; /* Center-align the items */
+}
+
+.sidebar ul li a {
+  color: white; /* White text color */
+  text-decoration: none; /* Remove underline */
+  display: block;
+}
+
+.sidebar ul li a:hover {
+  background-color: #575757; /* Highlight effect on hover */
+}
+
+/* Initial state */
+// .layout-topbar, .content-wrapper {
+//   transform: translateX(0);
+//   transition: transform 0.3s ease-out; /* Faster transition */
+// }
+
+// /* When sidebar is open */
+// .layout-topbar.shifted, .content-wrapper.shifted {
+//   transform: translateX(250px); /* Move the elements to the right */
+//   transition: transform 0.3s ease-out; /* Consistent and smooth transition */
+// }
+
+/* Initial state */
+/* Initial state */
+.layout-topbar, .content-wrapper {
+  transform: translateX(0);
+  transition: transform 0.1s ease;
+}
+
+/* When sidebar is open */
+.layout-topbar.shifted, .content-wrapper.shifted {
+  transform: translateX(250px);
+  transition: transform 0s ease;
+  width: calc(100% - 250px);
+}
+
+
+.topbar-content {
+  display: flex; /* Flexbox for horizontal alignment */
+  align-items: center; /* Vertically center content */
+}
+
+.nav-icon {
+  cursor: pointer;
+  margin-right: 10px; /* Space between the icon and the title */
+}
+
+.nav-icon.close {
+  // transform: rotate(90deg); /* Optional: rotate icon when sidebar is closed */
+}
+
+.title {
+  font-size: 18px; /* Title font size */
+  color: #333; /* Title text color */
+}
+
+.sidenav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 15px;
+
+  .header-icon {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+}
+
+.sidenav-content {
+  padding: 10px;
+  height: 100vh;
+  overflow: hidden;
+
+  .copilot-icon {
+    border-radius: 50%;
+    padding: 5px;
+    width: 40px;
+    height: 40px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .sidenav-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  .sidenav-title {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 19.6px;
+    color: #727272;
+    margin-left: 10px;
+    font-family: AvenirNextCyrMedium !important;
+  }
+
+  .copilot-cls {
+    // padding-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    cursor: pointer;
+    // padding-top: 5px;
+  }
+  // .fields-container {
+  //   border-bottom: 1px solid #b2b2b2;
+  // }
+  .field-icon {
+    width: 24px;
+    height: 24px;
+
+    img {
+      object-fit: contain;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .d-flex {
+    display: flex;
+    align-items: center;
+  }
+}
+
+
+.sidenav-field:hover {
+  background: #EDEDED !important;
+  border-radius: 4px 4px 4px 4px;
+  padding: 3px;
+}
+
+.horizontalruler {
+  border-bottom: 1px solid #b2b2b2;
+}
+
+.divborderCss {
+  height: 12px;
+  background-color: #fff !important;
+  border-top: 1px solid #b7b7b7;
+  border-bottom: 1px solid #b7b7b7;
+}
+
+.wrap {
+  text-align: center;
+  position: relative;
+  background-color: #fff;
+}
+
+.links {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+
+.wrap:before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  border-top: 1px solid #b7b7b7;
+  width: 100%;
+  transform: translateY(-50%);
+}
+
+.dot {
+  width: 20px;
+  height: 10px;
+}
+
+.menu-items-css > li > a > span {
+  color: #636883;
+  font-family: AvenirNextCyrMedium !important;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 17.15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-items-css > li {
+  cursor: pointer;
+}
+
+.menu-items-css > li:active {
+  background-color: #E5E7F0;
+}
+
+.mastersScreensCss {
+  min-width: 830px !important;
+  border-radius: 12px !important;
+  height: 560px;
+  overflow: auto;
+}
+
+::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a:hover {
+  background-color: #E5E7F0 !important;
+}
+
+::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a:active {
+  background-color: #E5E7F0 !important;
+}
+
+::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul {
+  top: 42px !important;
+  right: -21px !important;
+}
+
+.active-link {
+  background-color: #f0f0f0; /* Highlight active link background */
+  border-left: 5px solid #4ea732; /* Add a left border to highlight */
+}

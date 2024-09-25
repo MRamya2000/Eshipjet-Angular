@@ -1,0 +1,96 @@
+.titleCard {
+    background-color: white; /* Set background color to white */
+    border-top: 0px solid #E3E5E8; /* Set top border color and width */
+    border-bottom: 0px solid #E3E5E8; /* Set bottom border color and width */
+    padding: 10px; /* Optional: Add padding inside the card */
+  }
+  
+  th{
+    color: #636883;
+  }
+  .name {
+    font-size: 17.5px;
+    text-align: left;
+    color: #8d8d8d;
+    font-family: AvenirNextCyrMedium !important;
+  }
+
+  ::ng-deep .p-datatable-table {
+    table-layout: fixed !important; /* Ensures columns maintain equal width */
+    width: 100% !important; /* Full width */
+  }
+  .p-datatable-sm th:nth-child(1), .p-datatable-sm td:nth-child(1) { width: 5%; }
+
+  .p-table .p-datatable-tbody > tr:first-child {
+    background-color: #f9f9f9 !important; /* Light gray background for the first row */
+}
+/* Flexbox style for table cells with icons */
+.table-cell-icon {
+    display: flex;
+    align-items: center; /* Align items vertically in the center */
+}
+
+.table-cell-icon i {
+    margin-left: 0.5rem; /* Adjust space between text and icon */
+}
+
+// .iconPosition{
+//     position: relative;
+//     top :3px;
+//     left:3rem;
+// }
+
+:host ::ng-deep th{
+  max-width: 250px;
+}
+
+.title-border {
+  border-left: 5px solid #0a429b;
+  padding-left: 15px;
+  opacity: 1;
+  font-size: 16px;
+  color: #222;
+  font-weight: bold;
+  text-align: left;
+}
+
+.table-container {    /* Height of the table */
+  overflow: auto; 
+  padding-left: 0px !important;
+}
+
+.table-container .p-datatable {
+  height: 100%;       /* Make sure the table takes the full height of the container */
+}
+
+::ng-deep .overflow-container {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%; /* Ensures it fits within its container */
+}
+.p-datatable-tbody>tr>td{
+  font-family: AvenirNextCyrMedium !important;
+}
+::ng-deep .p-datatable .p-datatable-thead>tr>th {
+  border-width: 0px 1px 1px 0 !important;
+}
+::ng-deep .p-datatable .p-datatable-thead>tr>th:hover {
+  border-width: 0px 1px 1px 0 !important;
+}
+::ng-deep .bussinessGrid > .p-component .p-datatable-wrapper{
+    height: 240px !important;
+    overflow: hidden !important;
+    background-color: #fff !important;
+}
+
+:host ::ng-deep .p-datatable-wrapper{
+  height: 25vh !important;
+}
+
+@media screen and (min-width: 1200px) and (max-height: 800px) {
+  :host ::ng-deep .p-datatable-wrapper{
+    height: 21vh !important;
+  }
+}

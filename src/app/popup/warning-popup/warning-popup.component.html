@@ -1,0 +1,49 @@
+
+<!-- 
+<p-toast 
+  position="bottom-center" 
+  key="confirm" 
+  [baseZIndex]="5000">
+  <ng-template let-message pTemplate="message">
+    <div class="flex flex-column align-items-start" style="flex: 1">
+      <div class="flex align-items-center gap-2">
+        
+        <i class="fas fa-exclamation-triangle text-warning" style="font-size: 1.5rem;"></i>
+        <span class="font-bold text-900">
+          Warning
+        </span>
+      </div>
+      <div class="font-medium text-lg my-3 text-900">
+        {{ message.summary }}
+      </div>
+      <div class="font-medium text-lg my-3 text-900">
+        {{ message.detail }}
+      </div>
+      <p-button size="small" label="ok" (click)="clearWarnings()" />
+    </div>
+  </ng-template>
+</p-toast> -->
+
+
+  <p-dialog
+    header="Warning"
+    [(visible)]="isPopupVisible"
+    modal="modal"
+    [baseZIndex]="5000"
+    (onHide)="clearWarnings()">
+    <div class="warningbtn flex flex-column align-items-start">
+      <div class="flex align-items-center gap-2">
+        <!-- Content goes here -->
+      </div>
+      <div class="flex justify-content-center font-medium text-lg  mt-4 mb-3">
+        <i class="pi pi-info-circle text-lg mt-1 mr-2 p-confirm-dialog-icon warnicon" ng-reflect-ng-class="p-confirm-dialog-icon"></i>
+        <div class="mt-0">{{ message }}</div>
+      </div>
+      <hr />
+      <p-button label="ok"  class="custom-button btnbg" (click)="clearWarnings()" />
+    </div>
+  </p-dialog>
+
+
+
+

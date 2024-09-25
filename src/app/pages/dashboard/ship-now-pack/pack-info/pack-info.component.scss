@@ -1,0 +1,210 @@
+.pack-info-container {
+    outline: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    inset: 0;
+    margin-top: 70px;
+    .content {
+      min-height: calc(100% - 83px);
+      height: calc(100% - 85px);
+      overflow-y: auto;
+      padding: 20px;
+      margin-top: 15px;
+      margin-bottom: 15px;
+    }
+    .footer-container {
+      height: 82px;
+    }
+  }
+
+  ::ng-deep .packbtncancel{
+    height: 40px !important;
+    padding: 5px 10px !important;
+    border-radius: 4px !important;
+    border: 1px solid #393b3d !important;
+    background-color: #fff !important;
+    color: #393a3d !important;
+    font-size: 16px !important;
+    font-weight: 450 !important;
+    line-height: 19.6px !important;
+   font-family: AvenirNextCyrMedium !important;
+  }
+  ::ng-deep .packbtncancel:hover{
+    background-color: #4ea732 !important;
+    border: 1px solid #4ea732 !important;
+    color: #fff !important;
+    cursor: pointer;
+  }
+  ::ng-deep .packBtnContinue{
+    height: 40px !important;
+    padding: 5px 10px !important;
+    border-radius: 4px !important;
+    border: 1px solid #4ea732 !important;
+    background-color: #4ea732 !important;
+    color: #fff !important;
+    font-size: 16px !important;
+    font-weight: 450 !important;
+    line-height: 19.6px !important;
+   font-family: AvenirNextCyrMedium !important;
+  }
+  ::ng-deep .packBtnContinue:hover{
+    background-color: #4ea732 !important;
+    border: 1px solid #4ea732 !important;
+    color: #fff !important;
+    cursor: pointer;
+  }
+  :host ::ng-deep .p-dialog > .p-dialog-header {
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+    background-color: rgb(244 244 244) !important;
+ }
+  :host ::ng-deep .p-dialog > .p-dialog-header > .p-dialog-header-icon{
+    width: 1.3rem !important;
+    height: 1.3rem !important;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300&display=swap');
+
+  ::ng-deep body {
+    font-family: 'Nunito Sans', Arial, Helvetica, sans-serif;
+  }
+  
+  ::ng-deep polygon {
+    transform: translateY(0);
+    position: relative;
+    transition: transform 0.3s, fill 0.3s, fill-opacity 0.3s, stroke-opacity 0.3s;
+  }
+  
+  ::ng-deep th {
+    text-transform: uppercase;
+    text-align: left;
+    color: #666;
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+    font-weight: normal;
+  }
+  
+  ::ng-deep .x-ray polygon {
+    fill-opacity: 0.1;
+    stroke-opacity: 0.2;
+  }
+  
+  ::ng-deep .x-ray polygon.active {
+    fill-opacity: 1 !important;
+    stroke-opacity: 1 !important;
+  }
+  
+  ::ng-deep line.volume-line {
+    stroke: #666;
+    stroke-dasharray: 2, 1;
+    stroke-width: 1;
+  }
+  
+  ::ng-deep polygon.volume-line {
+    stroke: #666;
+  }
+  
+  ::ng-deep ul.legend li {
+    cursor: pointer;
+  }
+  
+  ::ng-deep table {
+    max-width: 100%;
+  }
+  
+  ::ng-deep figure {
+    width: 400px;
+  }
+  
+  // polygon {
+  //   transition: transform 0.2s, fill-opacity 0.2s, stroke-opacity 0.2s;
+  //   fill-opacity: 1;
+  //   stroke-opacity: 1;
+  // }
+  
+  ::ng-deep polygon.shape-hidden {
+    opacity: 0;
+    fill-opacity: 0;
+    stroke-opacity: 0;
+    transform: translateY(-50%);
+  }
+  
+  ::ng-deep polygon{
+    transform: translateY(0);
+    position: relative;
+    transition:transform .3s, fill .3s, fill-opacity .3s, stroke-opacity .3s;
+    }
+    
+    
+  
+    ::ng-deep h3 {
+    color: #b9b9b9;
+    font-weight: normal;
+  }
+  
+  ::ng-deep #btn-wrap {
+    display: inline-block;
+    text-align: center;
+    width: 550px;
+  }
+  
+  ::ng-deep table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    height: 10%;
+  }
+  
+  ::ng-deep th, 
+  ::ng-deep td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+  
+  ::ng-deep thead th {
+    background-color: #cfcfcf;  // Dark blue background for headers
+    color: rgb(247, 247, 247);               // White text for headers
+    font-weight: bold;          // Make the text bold
+  }
+  
+  ::ng-deep td {
+    vertical-align: top; // Ensure cells align to the top
+  }
+  
+  ::ng-deep hr {
+    width: 100%;
+    border: 1px solid #cfcfcf;
+    margin: 10px 0;
+  }
+  ::ng-deep .dialogFooter{
+    padding-top: 5px;
+    padding-bottom: 5px;
+    background-color: rgb(250, 250, 250);
+    padding-right: 10px;
+    padding-left: 10px;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+  }
+  ::ng-deep .p-dialog .p-dialog-header .p-dialog-title{
+    font-size: 16px !important;
+  }
+
+
+  ::ng-deep .pack-num {
+    position: absolute;
+    left: 35%;
+    top: 0px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50px;
+    background-color: #cfcfcf;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+  }
+

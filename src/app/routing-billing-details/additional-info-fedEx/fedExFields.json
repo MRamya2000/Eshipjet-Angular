@@ -1,0 +1,184 @@
+[
+    {
+        "name": "signatureOption",
+        "label": "Signature Option",
+        "type": "dropdown",
+        "cls": ""
+    },
+    {
+        "name": "miscOptions",
+        "label": "Misc Options",
+        "type": "dropdown",
+        "cls": ""
+    },
+    {
+        "name": "indicia",
+        "label": "Indicia",
+        "type": "dropdown",
+        "cls": ""
+    },
+    {
+        "name": "ancillaryEndorsement",
+        "label": "Ancillary Endorsement",
+        "type": "dropdown",
+        "cls": ""
+    },
+    {
+        "name": "lithiumBatteries",
+        "label": "Lithium Batteries",
+        "type": "dropdown",
+        "cls": ""
+    },
+    {
+        "name": "dryIce",
+        "label": "Dry Ice",
+        "type": "text",
+        "cls": ""
+    },
+    {
+        "name": "insuranceCharge",
+        "label": "Insurance Charge",
+        "type": "text",
+        "cls": ""
+    },
+    {
+        "name": "handlingCost",
+        "label": "Handling Cost",
+        "type": "text",
+        "cls": ""
+    },
+    {
+        "name": "freightCharge",
+        "label": "Freight Charge",
+        "type": "text",
+        "cls": ""
+    },
+    {
+        "name": "taxes",
+        "label": "Taxes or Misc Charges",
+        "type": "text",
+        "cls": ""
+    },
+    {
+        "name": "packingCost",
+        "label": "Packing Cost",
+        "type": "text",
+        "cls": ""
+    },{
+        "name": "homeDelivery",
+        "label": "Home Delivery",
+        "type": "checkbox",
+        "cls": "check-container"
+    },{
+        "name": "homeDeliveryDate",
+        "label": "Home Delivery Date",
+        "type": "date",
+        "cls": ""
+    },
+    {
+        "name": "cod",
+        "label": "COD",
+        "type": "checkbox",
+        "cls": "check-container",
+        "action": true
+    },
+    {
+        "name": "brokerSelect",
+        "label": "Broker Select",
+        "type": "checkbox",
+        "cls": "check-container",
+        "action": true
+    },
+    {
+        "name": "holdAtLocation",
+        "label": "Hold at location",
+        "type": "checkbox",
+        "cls": "check-container",
+        "action": true
+    },
+    {
+        "name": "returnlabel",
+        "label": "Return label",
+        "type": "checkbox",
+        "cls": "check-container",
+        "action": true
+    },
+    {
+        "name": "residentialDelivery",
+        "label": "Residential Delivery",
+        "type": "checkbox",
+        "cls": "check-container"
+    },
+    {
+        "name": "emailNotifications",
+        "label": "Email Notifications",
+        "type": "checkbox",
+        "cls": "check-container"
+    },
+    {
+        "name": "alcohol",
+        "label": "Alcohol",
+        "type": "checkbox",
+        "cls": "check-container"
+    },
+    {
+        "name": "dryIceOnly",
+        "label": "Dry Ice Only",
+        "type": "checkbox",
+        "cls": "check-container"
+    },
+    {
+        "name": "InsideDelivery",
+        "label": "Inside Delivery",
+        "type": "checkbox",
+        "cls": "check-container"
+    },
+    {
+        "name": "insidePickup",
+        "label": "Inside Pickup",
+        "type": "checkbox",
+        "cls": "check-container"
+    },
+    {
+        "name": "shipAlertEmail",
+        "label": "Ship Alert Email",
+        "type": "checkbox",
+        "cls": "check-container"
+    },
+    {
+        "name": "thirdPartyConsignee",
+        "label": "Third Party Consignee",
+        "type": "checkbox",
+        "cls": "check-container"
+    },
+    {
+        "name": "saturdayPickup",
+        "label": "Saturday Pickup",
+        "type": "checkbox",
+        "cls": "check-container"
+    },
+    {
+        "name": "saturdayDelivery",
+        "label": "Saturday Delivery",
+        "type": "checkbox",
+        "cls": "check-container"
+    },
+    {
+        "name": "fedexOneRate",
+        "label": "Fedex One Rate",
+        "type": "checkbox",
+        "cls": "check-container"
+    },
+    {
+        "name": "exceptionNotifications",
+        "label": "Exception Notifications",
+        "type": "checkbox",
+        "cls": "check-container"
+    },
+    {
+        "name": "deliveryNotifications",
+        "label": "Delivery Notifications",
+        "type": "checkbox",
+        "cls": "check-container"
+    }
+]

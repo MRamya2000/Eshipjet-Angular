@@ -1,0 +1,8 @@
+<p-toast position="top-center"></p-toast>
+<div class="loader-overlay" *ngIf="isLoading$ | async">
+  <div class="loader-container">
+    <img class="loader-logo" src="../assets//images/copilotlogo1.png" alt="loader">
+    <p class="loading-text">Please wait...</p>
+  </div>
+</div>
+<router-outlet></router-outlet>

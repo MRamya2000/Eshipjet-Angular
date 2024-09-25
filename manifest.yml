@@ -1,0 +1,9 @@
+---
+applications:
+- name: eShipJetDemo
+  path: ./dist/ship-v1
+  stack: cflinuxfs4
+  memory: 2048MB
+  buildpack: staticfile_buildpack
+  instances: 1
+  random-route: false

@@ -1,0 +1,359 @@
+// @import "../../../node_modules/primeng/resources/primeng.min.css";
+.container {
+    padding: 1rem;
+  }
+  
+  .form-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    gap: 1rem; /* Space between columns */
+  }
+  
+  .form-section {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .p-card {
+    padding: 1rem;
+  }
+  
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Two columns within each card */
+    gap: 1rem; /* Space between fields */
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .p-inputgroup {
+    display: flex;
+    align-items: center;
+  }
+  
+  .validate-button {
+    //margin-top: 1rem;
+  }
+  
+  .p-card{
+    background: #F2F3F7 !important;
+  }
+  
+  .p-card-body{
+    background: #F2F3F7 !important;
+  }
+  .header-and-button {
+    display: flex;
+    flex-direction: column; /* Stack header and button vertically */
+  }
+  
+  .header-container {
+    display: flex;
+    justify-content: space-between; /* Aligns the title and button on opposite sides */
+    align-items: center; /* Centers items vertically */
+    margin-bottom: 1rem;
+    // margin-top: -12px; /* Space below the header section */
+  }
+  
+  .p-card-title {
+    
+    font-size: 16px;
+    font-weight: 450;
+    line-height: 19.6px;
+    text-align: left;  
+    margin-top: -25px;
+    color: #393A3D;
+  }
+  
+  .validate-button {
+    background-color: rgba(3, 14, 76, 1);
+    border: 1px solid rgba(3, 14, 76, 1);
+  
+    margin-left: auto; 
+    margin-top: -25px;/* Pushes the button to the right side */
+  }
+  
+  .form-card {
+    /* Add styles for the card if necessary */
+  }
+  
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Two columns for form fields */
+    gap: 1rem; /* Space between fields */
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  label{
+    color: #8d8d8d !important;
+    font-size: 14px !important;
+    font-weight: 400;
+    line-height: 17.15px;
+    text-align: left;
+    font-family: AvenirNextCyrMedium !important;
+    margin-bottom: 5px !important;
+  }
+  
+  .p-inputgroup {
+    position: relative; /* Allow positioning of the icon */
+    display: flex;
+    align-items: center;
+  }
+  
+  .p-inputgroup .p-inputtext {
+    padding-right: 2rem; /* Space for the icon */
+  }
+  
+  .p-inputgroup .pi {
+    position: absolute;
+    right: 0.5rem; /* Adjust the position */
+    font-size: 1.2rem; /* Adjust icon size */
+    color: #6c757d; /* Adjust icon color if needed */
+  }
+  
+  .align-btm{
+    margin-top: -18px !important;
+  }
+  
+  .btn-shp
+  {
+  padding: 8px 12px 8px 12px;
+  gap: 8px;
+  border-radius: 4px 0px 0px 0px;
+  opacity: 0px;
+  background-color: #EC9B1B;
+  float: inline-end;
+  color: white;
+  border: 1px solid #EC9B1B;
+  }
+
+
+  .titleCard {
+    background-color: white; /* Set background color to white */
+    border-top: 0px solid #E3E5E8; /* Set top border color and width */
+    border-bottom: 0px solid #E3E5E8; /* Set bottom border color and width */
+    padding: 10px; /* Optional: Add padding inside the card */
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+  
+  .name {
+    color: #8d8d8d !important;
+    font-size: 14px !important;
+    font-weight: 400;
+    line-height: 17.15px;
+    text-align: left;
+    font-family: AvenirNextCyrMedium !important;
+    
+  }
+.routing-billing-cls{
+    display:flex;
+    flex-direction: column;
+
+}
+.routeBill{
+    display:flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    padding:10px;
+    gap:1%;
+    padding-left: 0px;
+    padding-right: 0px;
+    padding-top: 0px;
+    height: 330px;
+    overflow: auto;
+}
+.item,.details-item{
+    display: flex;
+    flex-direction: column;
+    width:23%;
+    margin-top:12px;
+}
+.carrier-cls{
+    display:flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap:5%;
+    width:23%;
+}
+.carrier-cls-item{
+    width:65%;
+}
+.carrier-cls-btn{
+    width:35%;
+}
+.btn{
+    background-color: rgba(3, 14, 76, 1);
+    color:#fff !important;
+    border-radius:4px;
+}
+.notes-cls{
+    width:100%;
+}
+.details-container{
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 5%;
+
+}
+.details-container .p-datepicker-trigger{
+    border: 1px solid lightgrey;
+    border-left: none;
+}
+.details-container .p-calendar{
+    width:100%;
+
+}
+.details-item{
+    width:19%;
+}
+.check-container {
+    border-bottom: 1px solid lightgrey;
+    padding-bottom: inherit;
+}
+.p-calendar{
+    width:100% !important ;
+}
+
+.p-button-primary[_ngcontent-ng-c870053536] {
+  background-color: #c1c1c1 !important;
+  border: none;
+  color: #000 !important;
+}
+  .checkbox-action{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+  }
+  .icon-cls{
+    color:#030E4C;
+    cursor: pointer;
+  }
+.textarea-cls{
+  width:39.2%;
+}
+.holdloc-cls{
+  width:40%;
+  height:70%;
+}
+.popupitem{
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+  width:49%;
+}
+.equalTwo{
+  width:24%;
+}
+.popup-footer{
+  display: flex;
+  margin-top: 20px;
+  justify-content: space-between;
+  width:100%;
+}
+.brokerInfo-item-cls{
+  width:32%;
+}
+.brokerInfo-doubleitem-cls{
+  width:16%;
+}
+.nestedContainer-cls{
+  margin-top: 10px 5px;
+  border: 1px solid #bbbaba;
+  border-radius: 10px; 
+}
+.subTitle{
+  width: fit-content;
+  position: relative;
+  top: 12px;
+  left: 20px;
+  font-size: 16px;
+  font-weight: 700;
+  background: #fff;
+  text-align: center;
+  padding: 0 10px;
+}
+.p-dialog .p-dialog-footer{
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 0px 15px !important;
+  height: 10% !important;
+}
+.footerBtn{
+  border-radius: 6px;
+    padding: 5px 20px;
+}
+.cancelBtn{
+  background-color: lightgray;
+}
+.saveBtn{
+  background-color: #001F54;
+  color:#fff;
+}
+.p-calendar.p-calendar-w-btn{
+  width:100%;
+}
+.p-calendar.p-calendar-w-btn .p-datepicker-trigger{
+  border:1px solid #8e9096 !important
+}
+.codPopUp { width: 70vw;height: 95vh; }
+  .brokerPopUp{ width: "65vw"; height: "85vh" }
+  .holdlocPopUp { width: "40vw"; height: "65vh" }
+  .returnLablePopUp{ width: "40vw"; height: "75vh" }
+
+.p-sidebar-header{
+  padding: 1.5rem !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  border-bottom: 1px solid lightgrey !important;
+}
+.tab-content-sec{
+  background-color: #fff !important;
+  padding-left: 15px;
+    padding-right: 15px;
+    padding-top: 15px !important;
+    border-radius: 4px;
+}
+.additional-tab-sec{
+  background-color: #fff !important;
+  padding-left: 15px;
+    padding-right: 15px;
+    margin-top: 8px;
+    border-radius: 4px;
+}
+.btngetcarrier{
+   color: #fff;
+   height: 40px;
+   font-family: AvenirNextCyrMedium !important;
+   margin-top: 22px;
+   border-radius: 4px;
+   padding: 5px 10px;
+   font-size: 16px;
+   width: 100%;
+   border: 1px solid #393b3d !important;
+   background-color: #fff !important;
+   color: #393A3D !important;
+   transition: 0.4s;
+}
+.btngetcarrier:hover{
+  background-color: #4ea732  !important;
+  border: 1px solid #4ea732  !important;
+  color: #fff !important;
+}
+.fa-search{
+  color:#030E4C !important
+}
+
+::ng-deep .p-datatable .p-datatable-thead>tr>th {
+  border-width: 0px 1px 1px 0 !important;
+}

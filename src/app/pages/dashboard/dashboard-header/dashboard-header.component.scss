@@ -1,0 +1,843 @@
+.header-container {
+  padding: 1rem;
+  background-color: #F2F3F7;
+  // background-color:white;
+  border-bottom: 1px solid #e9ecef;
+  box-sizing: border-box;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.right-content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-grow: 1;
+  gap: 20px; /* Add space between the elements if needed */
+}
+
+.right-content .delivery-title {
+  margin-right: 10px;
+}
+
+
+.header-title, .delivery-title, .locationTitle {
+  font-size: 16px; /* Responsive font size */
+  font-weight: 600;
+  color: #030927;
+}
+
+.p-dropdown, .p-calendar {
+  flex: 1 1 auto; /* Allow elements to grow and shrink */
+  max-width: 200px; /* Control maximum width to ensure they fit */
+  margin: 0.5rem; /* Margin to space items correctly */
+}
+.p-button-primary {
+  background-color: #001F54;
+  border: none;
+  color: white !important;
+}
+
+.p-button-secondary {
+  background-color: #3a3f58;
+  border: none;
+}
+
+.p-button-danger {
+  background-color: #dc3545;
+  border: none;
+}
+
+.p-calendar .p-inputtext {
+  padding-left: 0.5rem;
+}
+
+.p-button .p-button-icon {
+  margin-right: 0.5rem;
+}
+
+.icon {
+  margin: 0.5rem; /* Adjust margin for icons */
+  max-width: 24px;
+  height: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem; /* Adjust space between items when stacked */
+    margin: 0; /* Remove negative margin */
+  }
+
+  .header-title, .locationTitle, .delivery-title {
+    font-size: 0.875rem; /* Smaller font size for mobile */
+    margin: 0 0 0.5rem 0; /* Margin adjustment */
+  }
+
+  .p-dropdown, .p-calendar {
+    max-width: 100%; /* Full width on small screens */
+    margin: 0 0 0.5rem 0; /* Margin for spacing between stacked elements */
+  }
+
+  .icon {
+    margin: 0 0 0.5rem 0; /* Space between icons */
+  }
+}
+
+::ng-deep .custom-dropdown .p-dropdown-label {
+  // display: flex;
+  width: 150px !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-dropdown .p-dropdown-trigger {
+  // display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.custom-dropdown-container {
+  position: relative;
+  display: inline-block;
+  min-width: 180px; /* Adjust as needed */
+}
+
+.custom-dropdown-label {
+  display: inline-block;
+  padding: 0.5rem;
+  // border: 1px solid #ced4da;
+  border-radius: 4px;
+  // background-color: #ffffff;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  line-height: 26px !important;
+  font-weight: bold;
+  text-align: center;
+}
+
+.custom-dropdown-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  font-size: 15px;
+  background-color: #ffffff;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'AvenirNextCyrMedium' !important;
+  height: 224px;
+  overflow-y: auto;
+}
+
+.custom-dropdown-list li {
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.custom-dropdown-list li:hover {
+  background-color: transparent !important;
+}
+
+
+.header-container {
+  // display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-content {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.hamburger-menu {
+  display: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+}
+
+.mobile-menu-item {
+ // display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0;
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+  .header-content {
+    display: none;
+  }
+
+  .hamburger-menu {
+    display: block;
+  }
+
+  .mobile-menu {
+    display: table-caption;
+    justify-content: stretch;
+  }
+}
+.rowMain {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #030E4C;
+}
+.titleHeader {
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+}
+
+.closeButton {
+  background-color: #007bff; /* Initial button color */
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.closeButton:hover {
+  background-color: red; /* Change color on hover */
+}
+
+
+
+[class^="item"] {
+  text-decoration: none;
+  margin-right: 5px;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.item-1 {
+  height: 30px; /* Decreased the height from 50px to 30px */
+  padding: 0px 1rem !important; /* Adjust padding for better touch support */
+
+  .inner {
+    display: block;
+    position: relative;
+    height: 100%;
+    display: grid;
+    align-items: center;
+
+    &:before, &:after {
+      content: "";
+      position: absolute;
+      height: 2px;
+      width: 35px; /* Adjusted the width to match the decreased height */
+      background-color: #FFF;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg);
+      transition: ease-out .2s all;
+    }
+    
+    &:after {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+  }
+
+  .label {
+    color: #FFF;
+    opacity: 0;
+    transition: all .2s ease-out;
+  }
+
+  &:hover,
+  &:focus {
+    .inner {
+      &:before {
+        transform: translate(-50%, 0%) rotate(0);
+        top: 25%;
+      }
+      &:after {
+        transform: translate(-50%, 0%) rotate(0);
+        top: 76%;
+      }
+    }
+
+    .label {
+      opacity: 1;
+    }
+  }
+}
+
+
+.search-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+
+  .search-icon {
+    position: absolute;
+    right: 0.5rem;  // Adjust this value as needed
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  input {
+    padding-right: 2rem;  // Adjust this value to make space for the icon
+  }
+}
+
+::ng-deep .p-component-overlay {
+  /* background-color: rgba(0, 0, 0, 0.4); */
+  transition-duration: 0.2s;
+  // height: 125vh !important;
+}
+
+.draggable-tab {
+  border: 1px solid #ccc;
+  padding: 8px;
+  margin: 4px;
+  background-color: #fff;
+  cursor: move;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: row;
+}
+  
+.p-button-primary[_ngcontent-ng-c870053536] {
+  background-color: #001F54;
+  border: none;
+  color: white !important;
+}
+
+::ng-deep .p-button .p-button-label {
+  font-size: 15.8px !important;
+}
+
+.timeline-icon {
+  font-size: 30px;
+  color: #030E4C;
+
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.timeline-icon:hover {
+  color: #005bb5;
+  animation: spin 2s linear infinite;
+  transition: transform 0.1s ease;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+
+.shipment-type-dropdown {
+  margin-bottom: 20px;
+}
+
+.shipment-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+}
+
+.shipment-card h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #2F5597;
+}
+
+.shipment-card p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 10px;
+  margin-top: -15px;
+}
+
+.sidebar-header-history{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 5px;
+}
+
+.sidebar-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #514f4f;
+}
+
+.close-button {
+  background-color: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+  left: 25%;
+}
+
+.shipment-type-dropdown {
+  margin-top: 0px;
+  margin-bottom: 10px;
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+
+.shipment-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+}
+
+.shipment-card h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #2F5597;
+}
+
+.shipment-card p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+// ::ng-deep .p-overlay{
+//   left: 0% !important;
+// }
+
+/* Style for the icon */
+.animated-icon {
+  transition: transform 0.3s, color 0.3s;
+}
+
+/* Animation on hover */
+.animated-icon:hover {
+  transform: scale(1.2); /* Zoom in effect */
+  color: #dc3545 !important; /* Change color on hover */
+}
+
+.p-button.p-button-primary {
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  margin-top: 0px !important;
+  margin-bottom: 0px !important;
+}
+
+.p-button.p-button-primary:hover {
+  background-color: #030E4C; /* Original theme color */
+  color: #ffffff; /* White text color */
+}
+
+:host ::ng-deep .p-datatable .p-datatable-table {
+  table-layout: auto !important; /* Ensure the style is applied */
+}
+
+  
+:host ::ng-deep .p-datatable.p-datatable-sm .p-datatable-tbody>tr>td {
+  height: 50px;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr:hover {
+  background-color: #f1f1f1 !important; /* Light gray background for hover */
+  cursor: pointer; /* Change cursor to pointer */
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr {
+  transition: background-color 0.3s; /* Smooth transition for hover effect */
+}
+.custom-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 125%;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+  z-index: 1000; /* Ensure it’s on top of other content */
+}
+
+.custom-paginator {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px;
+  // border: 1px solid gray;
+}
+
+.custom-paginator{
+  margin: 0 5px;
+}
+
+.custom-paginator .p-element
+{
+  padding-left: 25px;
+  padding-right: 25px;
+}
+
+
+:host ::ng-deep .p-sidebar-content{
+  overflow-x: hidden !important;
+}
+
+.active-btn {
+  background: linear-gradient(176.88deg, #FCFCFC 25.41%, #BDC0CC 97.59%);
+  border-bottom: 3px solid rgba(3, 14, 76, 1) !important; /* Customize the color */
+}
+.p-sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+
+.p-sidebar-close {
+  margin-right: 1rem;
+}
+
+.p-datatable-sm {
+  text-align: center;
+}
+
+
+:host ::ng-deep .p-datatable-header 
+{
+  border: none !important;
+  background-color: white !important;
+}
+
+.apply-filter{
+  width: 125px;
+  border: 2px solid green;
+  padding: 1px 20px;
+}
+
+.remove-filter{
+  width: 125px;
+  border: 2px solid red;
+  padding: 1px 20px;
+}
+
+:host ::ng-deep .p-datatable-wrapper{
+  height: 260px !important;
+  overflow: auto !important;
+}
+
+
+.close-icon-img{
+  float: right;
+  cursor: pointer;
+  padding-top: 5px;
+  padding-right: 10px;
+}
+.tittle-icon-css{
+  padding-left: 10px;
+}
+.main-tittle-css{
+  padding-left: 10px;
+  font-size: 18px;
+  text-align: left;
+  color: #444444;
+  font-weight: bold;
+}
+.timeline-img{
+  max-width: 100%;
+  height: auto;
+}
+.add-ship-request-title {
+  padding: 10px;
+  background: #fff !important;
+  color: #030927 !important;
+  font-size: 18px;
+  font-weight: 600;
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+.add-ship-request-header {
+  padding-bottom: 10px;
+  margin-bottom: 0px;
+  border-top: 1px solid #D9D9D9 !important;
+  border-radius: 0px !important;
+  background: #EDEDED !important;
+  padding-top: 10px;
+  margin-left: 0px;
+    margin-right: 0px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+::ng-deep .p-inputtext {
+  color: #514f4f !important;
+  font-size: 15px !important;
+  height: 40px !important;
+  border: 1px solid #8e9096 !important;
+  border-radius: 4px !important;
+  font-weight: 400 !important;
+  line-height: 25px !important;
+  text-align: left !important;
+  font-family: AvenirNextCyrMedium !important;
+}
+::ng-deep .p-dropdown{
+  height: 40px !important;
+  border: 1px solid #8e9096 !important;
+  padding-left: 5px;
+  font-family: AvenirNextCyrMedium !important;
+  color: #514f4f !important;
+}
+.menu-dropdown-sec{
+  position: relative;
+}
+.attachmentimagecss{
+  position: absolute;
+  top: 11px;
+  left: 7px;
+  z-index: 1;
+}
+::ng-deep .attachment-dropdown >.p-dropdown{
+  padding-left: 25px !important;
+}
+
+.lbl-css{
+  line-height: 40px;
+  color: #514f4f  !important;
+  font-size: 15px !important;
+  font-family: AvenirNextCyrMedium !important;
+  font-weight: normal !important;
+}
+.btn-get{
+  height: 40px !important;
+  border:1px solid #030E4C;
+  font-family: AvenirNextCyrMedium !important;
+}
+::ng-deep .shipheadergetbutton{  
+  border: 1px solid #393b3d !important;
+  background-color: #fff !important;
+  color: #393A3D !important;
+  width: 100%;
+  transition: 0.4s;
+}
+::ng-deep .shipheadergetbutton:hover{
+  background-color: #4ea732  !important;
+  border: 1px solid #4ea732  !important;
+  color: #fff !important;
+  opacity: 1;
+}
+::ng-deep .shipheaderconsolidationbutton{
+  border: 1px solid #393b3d !important;
+  background-color: #fff !important;
+  color: #393A3D !important;
+  width: 100%;
+  transition: 0.4s;
+}
+::ng-deep .shipheaderconsolidationbutton:hover{
+  background-color: #4ea732  !important;
+  border: 1px solid #4ea732  !important;
+  color: #fff !important;
+}
+::ng-deep .btn-new{
+  border: 1px solid #393b3d !important;
+  background-color: #fff !important;
+  color: #393A3D !important;
+  width: 100%;
+  transition: 0.4s;
+}
+::ng-deep .btn-new:hover{
+  background-color: #4ea732  !important;
+  border: 1px solid #4ea732  !important;
+  color: #fff !important;
+}
+::ng-deep .p-datepicker-icon > .p-icon{
+  height: 20px !important;
+  width: 20px !important;
+  color: #8E9096;
+  margin-top: -3px;
+}
+
+:host ::ng-deep .p-dialog {
+  height: 650px !important;
+}
+::ng-deep .flex-column > label{
+  color: #514f4f  !important;
+  font-weight: 400 !important;
+  font-family: AvenirNextCyrMedium !important;
+  font-size: 14px !important;
+}
+.p-dialog .p-dialog-content {
+  background: #ffffff;
+  color: #495057;
+  padding: 0 1.5rem 2rem 1.5rem;
+  padding-left: 15px !important;
+  padding-right: 15px !important;
+  padding-bottom: 15px !important;
+}
+::ng-deep .shipHistoryPopup{
+  background-color: green !important;
+}
+::ng-deep .p-datatable .p-datatable-footer{
+  background-color: #fff !important;
+  border:none !important;
+  font-family: AvenirNextCyrMedium !important;
+  font-weight: normal !important;
+}
+::ng-deep .p-datatable-footer{
+  padding-bottom: 0px !important;
+}
+:host ::ng-deep .p-datatable.p-datatable-gridlines .p-datatable-header{
+  justify-content: unset !important;
+  padding-left: 0px !important;
+}
+
+.popTittle{
+  font-size: 16px;
+  color:#020101;
+  font-weight: 400 !important;
+  font-family: AvenirNextCyrMedium !important;
+}
+::ng-deep .deliveryOrderCss > .p-dropdown{
+  border: none !important;
+  background-color: transparent !important;;
+}
+::ng-deep .deliveryOrderCss > .p-dropdown .p-dropdown-trigger{
+  display: none !important;
+}
+::ng-deep .deliveryOrderCss > .p-dropdown .p-dropdown-label {
+  text-align: right !important;
+}
+:host ::ng-deep .deliveryOrderCss > .p-dropdown:not(.p-disabled):hover{
+  border: none !important;
+}
+.applyButton{
+  border: 1px solid #393b3d;
+  border-radius: 4px;
+  padding: 0px !important;
+  outline: none;
+  height: 40px;
+  line-height: 0px;
+  margin-top: 21px;
+  font-family: AvenirNextCyrMedium !important;
+  transition: 0.4s;
+}
+.applyButton:hover{
+  background-color: #4ea732 !important;
+  border: 1px solid #4ea732 !important;
+  color: #fff !important;
+}
+.clearButton{
+  border: 1px solid #393b3d;
+  border-radius: 4px;
+  padding: 0px !important;
+  outline: none;
+  height: 40px;
+  line-height: 0px;
+  margin-top: 21px;
+  margin-left: 25px;
+  font-family: AvenirNextCyrMedium !important;
+  transition: 0.4s;
+}
+.clearButton:hover{
+  background-color: #4ea732 !important;
+  border: 1px solid #4ea732 !important;
+  color: #fff !important;
+}
+@media (resolution: 120dpi) {
+  .shipnowdev {
+      zoom:95%;
+  }
+}
+
+.shipment-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: space-around;
+  font-size: 16px;
+}
+
+.shipment-card h4 {
+  margin: 0;
+  color: #2F5597;
+}
+
+.shipment-card p {
+  margin: 4px 0;
+  padding: 0px 25px 0px 25px;
+}
+
+.shipment-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+}
+
+.shipment-card span {
+  margin: 4px 0;
+  padding: 0px 25px 0px 25px;
+}
+
+.shipment-card h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #2F5597;
+}
+
+.shipment-card p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.shipment-card-container{
+  overflow: auto;
+  height: 440px;
+}

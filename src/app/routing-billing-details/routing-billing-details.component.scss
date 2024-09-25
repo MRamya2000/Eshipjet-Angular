@@ -1,0 +1,65 @@
+@import "../../../node_modules/primeng/resources/primeng.min.css";
+.routing-billing-cls{
+    display:flex;
+    flex-direction: column;
+
+}
+.routeBill{
+    display:flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    padding:10px;
+}
+.item,.details-item{
+    display: flex;
+    flex-direction: column;
+    width:23%;
+    margin-top:12px;
+}
+.carrier-cls{
+    display:flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap:5%;
+    width:23%;
+}
+.carrier-cls-item{
+    width:65%;
+}
+.carrier-cls-btn{
+    width:35%;
+}
+.btn{
+    background-color: rgba(3, 14, 76, 1);
+    color:#fff;
+    border-radius:4px;
+}
+.notes-cls{
+    width:100%;
+}
+.details-container{
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 5%;
+
+}
+.details-container .p-datepicker-trigger{
+    border: 1px solid lightgrey;
+    border-left: none;
+}
+.details-container .p-calendar{
+    width:100%;
+
+}
+.details-item{
+    width:19%;
+}
+.check-container {
+    border-bottom: 1px solid lightgrey;
+    padding-bottom: inherit;
+}
+.p-calendar{
+    width:100% !important   ;
+}

@@ -1,0 +1,467 @@
+<div class="ship-now-sec">
+  <div class="p-3">
+    <form [formGroup]="form">
+      <div class="row align-items-center g-2 mb-4">
+        <!-- Scan Product -->
+        <div class="col-auto d-flex align-items-center">
+          <label style="min-width:100px !important;">Scan Product</label>
+          <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control" />
+        </div>
+        <!-- Quantity -->
+        <div class="col-auto d-flex align-items-center">
+          <label style="min-width: 70px !important;">Quantity</label>
+          <input pInputText formControlName="quantity" id="quantity" type="number" min="0"  (keypress)="validateInput($event)"  class="form-control" />
+        </div>
+        <!-- Packing Options Dropdown -->
+        <div class="col-auto">
+          <p-dropdown formControlName="packingOptions" [options]="packingOptions"></p-dropdown>
+        </div>
+        <!-- Dimensions Dropdown -->
+        <div class="col-auto">
+          <p-dropdown formControlName="dimensions" optionLabel="Name" optionValue="dimensionvalue" placeholder="Select"  [options]="Dimensions"></p-dropdown>
+        </div>
+        <!-- Length Input -->
+        <div class="col-auto">
+          <input pInputText formControlName="length" id="length" style="width: 50px !important;" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
+        </div>
+        <!-- Width Input -->
+        <div class="col-auto">
+          <input pInputText formControlName="width" id="width" style="width: 50px !important;" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
+        </div>
+        <!-- Height Input -->
+        <div class="col-auto">
+          <input pInputText formControlName="height" id="height" style="width: 50px !important;" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
+        </div>
+        <!-- Packages/Weight Labels -->
+        <div class="col-auto">
+          <span>Pkgs/Weight</span>
+        </div>
+        <!-- Package and Weight Inputs -->
+        <div class="col-auto">
+          <input formControlName="package" pInputText style="width: 150px !important;" type="number" min="0"  (keypress)="validateInput($event)" />
+        </div>
+        <div class="col-auto">
+          <input formControlName="weight" pInputText style="width: 150px !important;" type="number" min="0"  (keypress)="validateInput($event)" />
+        </div>
+        <!-- Auto Pack Button -->
+        <div class="col-auto">
+          <button  class="btn-default-css btnAutoPack" (click)="autoPack()">Auto Pack</button>
+        </div>
+      </div>
+    </form>
+    
+  
+    <div>
+      <div class="productGrid">
+        <p-table [value]="products" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'400px'"  [style]="{'height':'25vh','overflow':'auto'}">
+          <ng-template pTemplate="header">
+            <tr>
+              <th style="width: 5% !important">#</th>
+            <th style="width: 250px !important">Product Code</th>
+            <th style="width: 310px !important">Description</th>
+            <th style="width: 200px !important">EPC-RFID No</th>
+
+            <th  class="align-center" style="width: 150px !important">Dimensions</th>
+            <th class="align-center" style="width: 120px !important">Total Qty</th>
+            <th class="align-center" style="width: 120px !important">Balance Qty</th>
+            <th class="align-center" style="width: 120px !important">Partial Qty</th>
+            <th style="width: 120px !important;text-align: center;" >Is Serial</th>
+            <th  style="width: 120px !important;text-align: center;">Is DG</th>
+            <th style="width: 120px !important;text-align: center;"> 
+             <img (click)="deleteAll()" class="btn-img" style="margin-left:13px !important;" src="../../assets/icon/material-symbols_delete-outline.png">
+            </th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-product let-i="rowIndex">
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td (click)="onRowClick(i)" pEditableColumn>
+                <p-cellEditor>
+                    <ng-template pTemplate="input">
+                        <div class="overflow-container">
+                          <input 
+                          pInputText 
+                          (focus)="setFocus(i)" 
+                          [(ngModel)]="product.product" 
+                          name="product{{ i }}" 
+                          (input)="manageRows(i)" 
+                          maxlength="30" 
+                          ngClass=""
+                          #productInput="ngModel"
+                          required
+                          placeholder="Product Name" />
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                        {{ product.product }}
+                    </ng-template>
+                </p-cellEditor>
+              </td>
+              <td  (click)="onRowClick(i)" pEditableColumn>
+                <p-cellEditor>
+                    <ng-template pTemplate="input">
+                        <div class="overflow-container">
+                          <input 
+                          pInputText 
+                          [(ngModel)]="product.description" 
+                          name="description{{ i }}" 
+                          (input)="manageRows(i)" 
+                          maxlength="200" 
+                          #descriptionInput="ngModel"
+                          required
+                          placeholder="Description" />
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                        {{ product.description }}
+                    </ng-template>
+                </p-cellEditor>
+              </td>
+              <td  (click)="onRowClick(i)" pEditableColumn>
+                <p-cellEditor>
+                    <ng-template pTemplate="input">
+                        <div class="overflow-container">
+                          <input 
+                          pInputText 
+                          [(ngModel)]="product.epc" 
+                          name="description{{ i }}" 
+                          (input)="manageRows(i)" 
+                          maxlength="200" 
+                          #descriptionInput="ngModel"
+                          required
+                          placeholder="Description" />
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                        {{ product.epc }}
+                    </ng-template>
+                </p-cellEditor>
+              </td>
+              <td  (click)="onRowClick(i)" pEditableColumn>
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <div class="overflow-container">
+                      <p-dropdown  optionLabel="Name" placeholder="select" [options]="Dimensions" optionValue="Name" [(ngModel)]="product.dimension" (onChange)="onInputChange()" appendTo="body"></p-dropdown>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="output">
+                    {{ product.dimension }}
+                </ng-template>
+                </p-cellEditor>
+              </td>
+
+
+            <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+              <p-cellEditor>
+                  <ng-template pTemplate="input">
+                      <div class="overflow-container">
+                        <input  type="number" min="0"  (keypress)="validateInput($event)" maxlength='10000'pInputText [(ngModel)]="product.totalQuantity" (input)="updateBalanceQuantity(product)" />
+                      </div>
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                      {{ product.totalQuantity }}
+                  </ng-template>
+              </p-cellEditor>
+            </td>
+            <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+              <p-cellEditor>
+                  <ng-template pTemplate="input">
+                      <div class="overflow-container">
+                        <input  type="number" min="0"  (keypress)="validateInput($event)" pInputText [(ngModel)]="product.balanceQuantity" readonly/>
+                      </div>
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                      {{ product.balanceQuantity }}
+                  </ng-template>
+              </p-cellEditor>
+            </td>
+            <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+              <p-cellEditor>
+                  <ng-template pTemplate="input">
+                      <div class="overflow-container">
+                        <input type="number" min="0"  (keypress)="validateInput($event)" pInputText [(ngModel)]="product.partialQuantity"  />
+                      </div>
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                      {{ product.partialQuantity }}
+                  </ng-template>
+              </p-cellEditor>
+            </td>
+              <td (click)="onRowClick(i)" style="text-align: center;"><input type="checkbox" [(ngModel)]="product.s" /></td>
+              <td  (click)="onRowClick(i)" style="text-align: center;"><input type="checkbox" [(ngModel)]="product.isDG" /></td>
+              <td style="text-align: center;">
+                  <img (click)="deleteProduct(i)" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+        
+      <button type="button" (click)="searchProducts()" class="m-2 btn-addressbook">Add Product</button>
+      
+      </div>
+      <div class="row p-3 mr-5" style="background-color:#fff;">   
+        <div class="text-center mt-1">
+          <button (click)="openPackInfoDialog('Pack')" class="btn-default-css btnPack mr-3">
+            <span class="d-flex align-items-center">
+                <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
+                Pack
+            </span>
+        </button>
+        <!-- (click)="packAllItems()" -->
+        <button (click)="openPackInfoDialog('PackAll')" class="btn-default-css btnPackall mr-3">
+          <span  class="d-flex align-items-center">
+              <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
+              Pack All
+          </span>
+      </button>   
+       <!-- <span class="total-bal mr-5">
+        TOTAL BAL QTY: {{ getTotalBalanceQuantity() }}
+       </span>      -->
+        </div>
+        </div>
+
+
+      <div class="mt-1 packeditemsgrid">
+        <p-table [value]="packedItems" 
+        [responsiveLayout]="'scroll'"
+        [style]="{'height':'15vh','overflow':'auto'}"
+        class="p-datatable-sm mt-3 mb-5"
+        [scrollable]="true"
+        scrollHeight="flex" scrollable="true" [scrollHeight]="'400px'" class="p-datatable-sm mt-3 mb-5">
+       <!-- Table Header -->
+     <!-- Table Header -->
+     <ng-template pTemplate="header">
+       <tr>
+         <th style="width: 5% !important">#</th>
+       <th style="width: 150px !important">H.U.</th>
+       <th style="width: 120px !important">Weight</th>
+       <th *ngIf="packedItems.length > 0" style="width: 40px !important"></th>
+       <th style="width: 120px !important" >Weight Units</th>
+       <th style="width: 250px !important" >Dimensions</th>
+       <th style="width: 250px !important">Dimension Units</th>
+       <th style="width: 150px !important">Class</th>
+       <th>Tracking#</th>
+       <th style="width: 120px !important;text-align: center;" >
+        <img (click)="deleteAllHU()" class="btn-img" style="margin-left: 13px !important;" src="../../assets/icon/material-symbols_delete-outline.png">
+         </th>
+       <!-- <th style="width: 150px !important" >
+           Action
+         </th> -->
+       </tr>
+     </ng-template>
+     
+     <!-- Table Body with Data -->
+     <ng-template pTemplate="body" let-item let-i="rowIndex">
+       <tr *ngIf="packedItems.length > 0">
+         <td>{{ i + 1 }}</td>
+         
+         <td pEditableColumn>
+           <p-cellEditor>
+             <ng-template pTemplate="input">
+               <div class="overflow-container">
+                 <input
+                   [disabled]="true"
+                   pInputText
+                   type="number"
+                   [(ngModel)]="item.HU"
+                   (ngModelChange)="onInputChange()"
+                 />
+               </div>
+             </ng-template>
+             <ng-template pTemplate="output">
+               <a href="javascript:void(0)" (click)="getProducts(item)">{{ item.HU }}</a>
+             </ng-template>
+           </p-cellEditor>
+         </td>      
+       <td pEditableColumn class="align-right">
+         <p-cellEditor>
+             <ng-template pTemplate="input">
+                 <div class="overflow-container">
+                   <input pInputText type="number" min="0"  (keypress)="validateInput($event)" [(ngModel)]="item.Weight" (ngModelChange)="onInputChange()">
+                 </div>
+             </ng-template>
+             <ng-template pTemplate="output">
+                 {{ item.Weight }}
+             </ng-template>
+         </p-cellEditor>
+       </td>
+       <td *ngIf="packedItems.length > 0" style="cursor: pointer;position: relative;right: 5px;" (click)="getScaleweight(i)" pEditableColumn class="align-right">
+         <i class="pi pi-box" style="color: #888;"></i>
+       </td>    
+       <td pEditableColumn>
+         <p-cellEditor>
+             <ng-template pTemplate="input">
+                 <div class="overflow-container">
+                   <input pInputText maxlength="3"  type="text" [(ngModel)]="item.WeightUnits" (ngModelChange)="onInputChange()">
+                 </div>
+             </ng-template>
+             <ng-template pTemplate="output">
+                 {{ item.WeightUnits }}
+             </ng-template>
+         </p-cellEditor>
+       </td>
+       <td pEditableColumn>
+         <p-cellEditor>
+             <ng-template pTemplate="input">
+                 <div class="">
+                   <p-dropdown  optionLabel="Name" editable="true" [options]="Dimensions" optionValue="dimensionvalue" [(ngModel)]="item.dimension" (onChange)="onInputChange()" appendTo="body"></p-dropdown>
+   
+                 </div>
+             </ng-template>
+             <ng-template pTemplate="output">
+                 {{ item.dimension }}
+             </ng-template>
+         </p-cellEditor>
+       </td>
+       <td pEditableColumn>
+         <p-cellEditor>
+             <ng-template pTemplate="input">
+                 <div class="overflow-container">
+                   <input pInputText type="text" maxlength="2" [(ngModel)]="item.dimensionUnits" (ngModelChange)="onInputChange()">
+   
+                 </div>
+             </ng-template>
+             <ng-template pTemplate="output">
+                 {{ item.dimensionUnits }}
+             </ng-template>
+         </p-cellEditor>
+       </td>
+       <td pEditableColumn>
+         <p-cellEditor>
+             <ng-template pTemplate="input">
+                 <div class="overflow-container">
+                   <input pInputText type="text" maxlength="20" [(ngModel)]="item.class" (ngModelChange)="onInputChange()">
+   
+                 </div>
+             </ng-template>
+             <ng-template pTemplate="output">
+                 {{ item.class }}
+             </ng-template>
+         </p-cellEditor>
+       </td>
+       <td pEditableColumn>
+         <p-cellEditor>
+             <ng-template pTemplate="input">
+                 <div class="overflow-container">
+                   <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="item.tracking" (ngModelChange)="onInputChange()">
+   
+                 </div>
+             </ng-template>
+             <ng-template pTemplate="output">
+                 {{ item.tracking }}
+             </ng-template>
+         </p-cellEditor>
+       </td>
+         <td style="text-align: center;">
+           <img (click)="deleteItem(item)" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
+         </td>
+         <!-- <td>
+           <img  (click)="getProducts(item)" class="btn-img ml-5" src="../../assets/icon/tabler_search.png">
+         </td> -->
+       </tr>
+     </ng-template>
+     
+       
+     </p-table>
+  <div *ngIf="packedItems.length === 0" class="row text-center mt-5 mr-5" >
+      <span class="text-center mr-5" style="color: #999;
+      font-size: 18px;
+      font-weight: 450;
+      ">
+        No data available.
+      </span>
+  </div>
+  <!-- No Data Template -->
+    
+      </div>
+       
+      <p-dialog header="Product Details" [(visible)]="displayDialog" [modal]="true"  (onHide)="closeDialog()"
+          [style]="{'width': '75%'}">
+        <ng-container *ngIf="productDetails">
+          <!-- Table with pagination and template reference variable #dt -->
+          <p-table #dt [value]="displayedArray" [scrollable]="true" class="p-datatable-sm mt-3" 
+          [paginator]="false" 
+          [rows]="rows" [first]="page * rows"
+              [showCurrentPageReport]="true" [rowsPerPageOptions]="[10,25,50]" [rowHover]="true"
+              currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" dataKey="id" scrollable="true" [scrollHeight]="'400px'"> 
+   <ng-template pTemplate="caption">
+     <div style="text-align: right">
+       <input type="text" pInputText size="50" placeholder="Global Filter"
+              (input)="applyFilterGlobal($event)" style="width:auto">
+     </div>
+   </ng-template>
+   <ng-template pTemplate="header">
+     <tr>
+       <th style="white-space: nowrap; width: 50px;">#</th>
+       <th pSortableColumn="ProductNo" style="white-space: nowrap; width: 120px;">Product Code <p-sortIcon field="ProductNo"></p-sortIcon></th>
+       <th pSortableColumn="Description" style="white-space: nowrap; width: 200px;">Description <p-sortIcon field="Description"></p-sortIcon></th>
+       <th pSortableColumn="epc" style="white-space: nowrap; width: 200px;">EPC-RFID No <p-sortIcon field="epc"></p-sortIcon></th>
+       <th pSortableColumn="Quantity" style="white-space: nowrap; width: 100px;">Quantity <p-sortIcon field="Quantity"></p-sortIcon></th>
+       <!-- <th pSortableColumn="UnitWeight" style="white-space: nowrap; width: 100px;">Unit Weight <p-sortIcon field="UnitWeight"></p-sortIcon></th> -->
+       <!-- <th pSortableColumn="Dimension" style="white-space: nowrap; width: 150px;">Dimension <p-sortIcon field="Dimension"></p-sortIcon></th> -->
+     </tr>
+   </ng-template>
+   <ng-template pTemplate="body" let-item let-i="rowIndex">
+     <tr style="cursor: pointer;" (click)="selectProduct(item,i)">
+       <td>{{ i + 1 }}</td>
+       <td>{{ item.ProductNo }}</td>
+       <td>{{ item.Description }}</td>
+       <td>{{ item.epc }}</td>
+       <td>{{ item.Quantity }}</td> <!-- Adjust based on your data -->
+       <!-- <td>{{ item.UnitWeight }}</td> -->
+       <!-- <td>{{ item.Dimension }}</td> -->
+     </tr>
+   </ng-template>
+  </p-table>
+  
+        </ng-container>
+               
+        <app-paginator *ngIf="displayDialog" [page]="page" [rows]="rows" [totalRecords]="totalRecords" (pageChange)="onPageChange($event)">
+        </app-paginator>
+      </p-dialog>
+      
+      <p-dialog header="Product Details" [(visible)]="displayProductDetails" [modal]="true"
+          [style]="{'width': '75%'}">
+        <p-table [value]="selectedProduct.ItemsInfo" scrollable="true" [scrollHeight]="'400px'" class="p-datatable-sm">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Product</th>
+              <th>Description</th>
+              <!-- <th>Total Quantity</th>
+              <th>Balance Quantity</th> -->
+              <th>Quantity</th>
+              <!-- <th>Is Serial</th>
+              <th>Is DG</th> -->
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-item>
+            <tr>
+              <td>{{ item.product  }}</td>
+              <td>{{ item.description }}</td>
+              <!-- <td>{{ item.totalQuantity }}</td>
+              <td>{{ item.balanceQuantity }}</td> -->
+              <td>{{ item.partialQuantity }}</td>
+              <!-- <td>{{ item.isSerial }}</td>
+              <td>{{ item.isDG }}</td> -->
+            </tr>
+          </ng-template>
+        </p-table>
+      </p-dialog>
+      
+      
+      
+      <!-- Delete All Button -->
+    
+      <!-- Table ends  -->
+      
+    </div>
+  </div>
+  <p-confirmDialog
+    key="positionDialog"
+    [position]="position"
+  ></p-confirmDialog>
+  <app-warning-popup></app-warning-popup>
+  <app-confirm-popup></app-confirm-popup>
+</div>
+
+

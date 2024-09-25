@@ -1,0 +1,1123 @@
+.page-wrapper {
+  display: flex;
+  height: 100%;
+  /* Makes sure the layout takes the full height of the viewport */
+}
+
+.toggle-icon-sidebar {
+  position: absolute;
+  width: 250px;
+  display: flex;
+}
+
+.toggleicon {
+  width: 220px;
+}
+
+.toggle-icon-sidebar.collapsed .toggleicon {
+  width: 0px;
+  transition: width 0.3ms;
+}
+
+.sidebar.collapsed ~ .toggle-icon-sidebar {
+  transform: translateX(60px);
+  /* Adjust this value to position the buttons correctly when collapsed */
+}
+
+.sidebar {
+  width: 250px;
+  background-color: #f8f9fa;
+  transition: width 0.3s;
+}
+
+// .chatbot-wrapper {
+//   display: flex;
+//   flex-direction: column;
+//   height: 100%;
+//   overflow: auto;
+//   padding: 20px;
+// }
+
+.header-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  // margin-top: 70px;
+  color: #727272;
+}
+
+.header-content .title {
+  font-size: 1.9444444444vw;
+}
+
+.title {
+  font-size: 1.9444444444vw;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.user-actions {
+  display: flex;
+  align-items: center;
+}
+
+.user-actions i {
+  margin-left: 20px;
+  cursor: pointer;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: #f0f0f0;
+  border-radius: 50%;
+  margin-left: 20px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+// .chatbot-content {
+//   flex: 1;
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   justify-content: center;
+// }
+
+.logo-center img {
+  width: 100px;
+  height: 100px;
+}
+
+.quick-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.action-card {
+  padding: 15px;
+  margin-right: 10px;
+  border: 1px solid #d5d5d5;
+  transition: box-shadow 0.3s;
+  cursor: pointer;
+  background-color: #f4f5f8;
+  width: 198px;
+  height: 113px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.action-card img {
+  width: 30px;
+  height: 30px;
+}
+
+.action-card span {
+  margin-top: 10px;
+  font-family: AvenirNextCyrMedium;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22.4px;
+  color: #898989;
+}
+
+.action-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.chat-input-wrapper {
+  display: flex;
+  padding: 10px;
+  background-color: #f9f9f9;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.chat-input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.send-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  margin-left: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.send-button i {
+  font-size: 18px;
+}
+
+.chat-input-wrapper {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  padding: 10px;
+  background-color: #f4f4f4;
+  border-radius: 25px;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+  margin: 30px 20px;
+  width: 63.47222222vw;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 10px;
+
+  background-color: #f4f4f4;
+  font-size: 16px;
+  outline: none;
+  /* Removes default blue outline on focus */
+  // transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chat-input:focus {
+  border: none;
+  box-shadow: none !important;
+  background-color: #f4f4f4;
+  /* Change background color to white on focus, if desired */
+}
+
+.input-icon {
+  width: 3.472222222vw;
+  height: 3.472222222vw;
+  margin-right: 10px;
+}
+
+.chat-input::placeholder {
+  font-size: 1.9444444444vw;
+}
+
+.send-button {
+  background-color: #d1d1d1;
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.send-button i {
+  font-size: 18px;
+}
+
+.copyright-text {
+  font-size: 12px;
+  color: #777;
+  text-align: center;
+  padding: 10px 0;
+  background: #f1f1f1;
+}
+
+// sidenavbar
+.page-wrapper {
+  display: flex;
+}
+
+.sidebar {
+  width: 250px;
+  transition: width 0.3s;
+  background-color: #f9f9f9;
+}
+
+.sidebar.collapsed {
+  width: 0px;
+  overflow: hidden;
+}
+
+.sidebar-li a {
+  text-decoration: none !important;
+}
+
+// /* Adjustments to ensure layout integrity */
+// .chatbot-wrapper .header-content {
+//   display: flex;
+//   align-items: center;
+//   justify-content: space-between;
+// }
+
+/* chatbot styles start */
+
+html,
+body {
+  height: 100%;
+  font: 100%/1.5em "Varela Round", sans-serif;
+}
+
+body {
+  flex-direction: column;
+}
+
+.colored-div {
+  background-color: lightblue;
+  color: white;
+}
+
+/* chat-message.component.css */
+.response-message {
+  background-color: #d1e7dd;
+  /* Example: light green background */
+  color: #0f5132;
+  /* Example: dark green text */
+  padding: 10px;
+  border-radius: 5px;
+  margin: 5px 0;
+  max-width: 80%;
+}
+
+.message.to {
+  background: #e7e7e7;
+  // text-align: right;
+  width: fit-content;
+  padding: 5px 18px;
+  color: #ffffff;
+  border-radius: 22px;
+  margin-bottom: 40px;
+  float: right;
+  clear: both;
+  display: flex;
+  // position: relative;
+  justify-content: flex-start;
+  font-family: AvenirNextCyrMedium;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+  color: #515151;
+  position: relative;
+  right: 9.5%;
+}
+
+.message.from {
+  background: #e7e7e7;
+  margin-bottom: 40px;
+  width: fit-content;
+  padding: 5px 18px;
+  color: #515151;
+  border-radius: 22px;
+  font-size: 20px;
+  float: left;
+  clear: both;
+  font-family: AvenirNextCyrMedium;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+  position: relative;
+  left: 8%;
+  // position: relative;
+}
+
+.copilotinput {
+  padding: 15px 65px 15px 50px !important;
+  background: #f1f1f1 !important;
+  width: 100%;
+  border-radius: 35px !important;
+  outline: none;
+  border: none;
+  // font-family: "AvenirNextCyrMedium";
+  font-size: 18px;
+}
+
+.copilotinput:active {
+  border: 0px;
+  outline: none;
+}
+
+.input-group mb-3 {
+  margin-top: 100px;
+}
+
+.image-container {
+  width: 300px;
+  /* Set the desired width */
+  height: 300px;
+  /* Set the desired height */
+  border: 1px solid #ccc;
+  /* Optional border */
+  padding: 10px;
+  /* Optional padding */
+  margin-top: 10px;
+  /* Space between button and image */
+}
+
+.image-portation {
+  object-fit: contain;
+}
+
+.image-showcontainer {
+  gap: 20px;
+  padding: 20px;
+}
+
+.image-message img {
+  max-width: 20%;
+  border-radius: 5px;
+  margin-top: -5px;
+  /* Move the image closer to the text */
+  margin-bottom: 5px;
+  /* Optional: Adjust if needed for bottom gap */
+  display: block;
+  clear: both;
+  cursor: pointer;
+  /* Ensure the image is treated as a block element */
+}
+// .lowest-Freight {
+//   background-color: yellow; 
+//   font-weight: bold; 
+// }
+.json-array-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  /* Adjust the number of columns */
+  clear: both;
+  width: 100%;
+  border: 1px solid #ddd;
+  margin-bottom: 40px;
+}
+
+
+.json-Weight-array-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  /* Adjust the number of columns */
+  clear: both;
+  width: 100%;
+  // border: 1px solid #ddd;
+  margin-bottom: 40px;
+}
+
+/* Carrier Image Resizing */
+.carrier-image {
+  width: 50px;  /* Adjust the width of the image */
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.grid-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 0px !important;
+  img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+  }
+}
+
+.grid-row {
+  display: contents;
+}
+
+.grid-row-array-grid {
+  display: contents;
+}
+
+.grid-header {
+  font-weight: bold;
+  padding: 8px;
+  border: 1px solid #ddd;
+  background-color: #f2f2f2;
+}
+
+.grid-item {
+  padding: 8px;
+  border: 1px solid #ddd;
+}
+
+.grid-item-array-grid {
+  // padding: 8px;
+  border: 1px solid #ddd;
+  display: flex;
+  justify-content: center; /* Centers the image inside the grid cell */
+  align-items: center;
+  padding: 10px; /* Adjust padding as needed */
+}
+
+.json-array-track-grid-open {
+  margin-bottom: 40px;
+  border: 1px solid #ddd;
+  clear: both;
+  display: flex;
+  flex-direction: column;
+  width: 82%;
+  position: relative;
+  left: 10%;
+}
+
+.json-array-track-grid-closed {
+  margin-bottom: 40px;
+  border: 1px solid #ddd;
+  clear: both;
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  position: relative;
+  left: 9%;
+}
+
+.grid-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.download-button {
+  padding: 5px 10px;
+  font-size: 14px;
+  border: none;
+  background-color: #007bff;
+  color: #fff;
+  cursor: pointer;
+}
+
+.track-grid-grid-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  box-sizing: border-box;
+
+  flex: 1 1 auto;
+  /* Allow columns to grow and shrink */
+  padding: 0 8px;
+}
+
+.track-grid-grid-header {
+  font-weight: bold;
+  background-color: #f2f2f2;
+  padding: 8px;
+}
+
+.track-grid-grid-item {
+  padding: 8px;
+}
+
+.color-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  // margin-right: 5px;
+
+  background-color: currentColor;
+  /* Dynamically set color from color class */
+}
+
+.color-dot-column {
+  // width: 4%;
+
+  flex: 0 0 auto;
+  /* Fixed size for the color dot column */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+}
+
+.expand-button {
+  text-align: center;
+  width: 5%;
+}
+
+.expanded-content {
+  background-color: #f9f9f9;
+  padding: 10px;
+  border-top: 1px solid #ddd;
+  border-radius: 0 0 4px 4px;
+  margin-top: -1px;
+}
+
+// .data-grid {
+//   width: 50%;
+//   border-collapse: collapse;
+// }
+
+.left-align {
+  text-align: left;
+}
+
+.center-align {
+  text-align: center;
+}
+
+.right-align {
+  text-align: right;
+}
+
+::ng-deep .p-input-icon-right > i:last-of-type {
+  right: 0.7rem;
+  color: #c3c4c6;
+  font-size: 46px;
+  display: flex;
+  justify-content: flex-end;
+  top: 15px;
+}
+
+::ng-deep .copilotinput::placeholder {
+  font-size: 18px;
+  opacity: 1;
+  font-family: Arial, sans-serif;
+  color: #858585;
+}
+
+// .chat-container {
+//   width: 400px;
+//   height: auto;
+//   border: 1px solid #ddd;
+//   padding: 10px;
+//   overflow-y: auto;
+// }
+
+::ng-deep .layout-wrapper .content-wrapper {
+  /* height: 100%; */
+  overflow: hidden !important;
+  background: #ffffff;
+}
+
+.track-grid-grid-header,
+.track-grid-grid-item {
+  border-right: 1px solid #ccc;
+  /* Add vertical line */
+}
+
+.color-dot-column {
+  height: 37px;
+  width: 50px;
+}
+
+.color-dot {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.green-dot .color-dot {
+  background-color: green;
+}
+
+.yellow-dot .color-dot {
+  background-color: yellow;
+}
+
+.blue-dot .color-dot {
+  background-color: blue;
+}
+
+.default-dot .color-dot {
+  background-color: rgb(227, 230, 13);
+}
+
+/* Optional: Remove the last border for the last column */
+.track-grid-grid-row .track-grid-grid-item:last-child,
+.track-grid-grid-row .track-grid-grid-header:last-child {
+  border-bottom: none;
+}
+
+.grid-header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 15px;
+  border-bottom: 2px solid #ccc;
+  /* Horizontal line */
+}
+
+.grid-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Remove horizontal lines */
+::ng-deep #track-grid tbody tr,
+::ng-deep #track-grid thead tr {
+  border-bottom: none;
+  /* This removes the horizontal lines */
+}
+
+/* Ensure no horizontal break lines */
+::ng-deep #track-grid td,
+::ng-deep #track-grid th {
+  border-bottom: none;
+  /* Remove bottom borders that can appear as breaks */
+}
+
+.track-grid-grid-row {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.track-grid-grid-item {
+  margin: 0;
+}
+
+/* Optional: Remove the last border for the last column */
+.track-grid-grid-row .track-grid-grid-item:last-child,
+.track-grid-grid-row .track-grid-grid-header:last-child {
+  border-right: none;
+}
+
+.grid-header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 10px;
+  border-bottom: 2px solid #ccc;
+  /* Horizontal line */
+}
+
+.grid-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Remove horizontal lines */
+::ng-deep #track-grid tbody tr,
+::ng-deep #track-grid thead tr {
+  border-bottom: none;
+  /* This removes the horizontal lines */
+}
+
+/* Ensure no horizontal break lines */
+::ng-deep #track-grid td,
+::ng-deep #track-grid th {
+  border-bottom: none;
+  /* Remove bottom borders that can appear as breaks */
+}
+
+.track-grid-grid-item {
+  margin: 0;
+}
+
+
+.svg-container {
+  max-width: 30%;
+  max-height: 100%;
+  overflow: auto;
+}
+
+::ng-deep .layout-wrapper {
+  background: #ffffff !important;
+}
+
+// .track-grid-grid-header, .track-grid-grid-item {
+//   padding: 10px;
+// }
+
+/* End chatbot styles */
+
+.chain-link-icon {
+  position: absolute;
+  top: 7px;
+  left: 10px;
+  cursor: pointer;
+  width: 43px;
+  height: 43px;
+}
+
+.connect-container {
+  border: 1px solid #cfcfcf;
+  background-color: #ffffff;
+  box-shadow: 1px 4px 11.9px 0px #00000026;
+  border-radius: 12px;
+  width: 348px;
+  height: 350px;
+  padding: 20px;
+  position: absolute;
+  bottom: 65px;
+  .connect-card {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+  }
+  img {
+    width: 32px;
+    height: 32px;
+  }
+  span {
+    font-family: AvenirNextCyrMedium;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 16.94px;
+    margin-left: 10px;
+    color: #757575;
+    cursor: pointer;
+  }
+  .upload-container {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid #d9d9d9;
+    padding-top: 12px;
+  }
+}
+
+.pos-relative {
+  position: relative;
+}
+
+.detail-message-open {
+  float: left;
+  clear: both;
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 20px;
+  width: 95%;
+  position: relative;
+  left: 8.5%;
+  .logo-icon {
+    margin-right: 15px;
+    img {
+      width: 25px;
+      height: 25px;
+    }
+  }
+  .detail-text {
+    font-size: 16px;
+    font-weight: 500;
+    font-family: AvenirNextCyrMedium;
+    width: 75%;
+    white-space: pre-line;
+  }
+}
+
+.detail-message-closed {
+  float: left;
+  clear: both;
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 20px;
+  width: 100%;
+  position: relative;
+  left: 8%;
+  .logo-icon {
+    margin-right: 15px;
+    img {
+      width: 25px;
+      height: 25px;
+    }
+  }
+  .detail-text {
+    font-size: 16px;
+    font-weight: 500;
+    font-family: AvenirNextCyrMedium;
+    width: 75%;
+    white-space: pre-line;
+  }
+}
+
+.ship-image {
+  width: 400px;
+  // height: 400px;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.content {
+  padding: 20px;
+  display: flex;
+}
+
+// .lowest-Frieght {
+//   // background-color: #f4f5f8;
+//    background-color:yellow;
+// }
+
+
+::ng-deep .pack-num {
+  position: absolute;
+  left: 35%;
+  top: 0px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50px;
+  background-color: #cfcfcf;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+
+.lowest-Freight {
+  background-color: #f4f5f8; /* Highlight specific cell */
+  font-weight: bold;        /* Optionally bold the text */
+  position: relative;
+}
+
+
+.lowest-Freight span {
+  color: rgb(0, 255, 13);   /* Star color */
+  font-size: 16px; /* Adjust size if necessary */
+  padding-left: 5px;
+}
+
+
+::ng-deep table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  height: 10%;
+}
+
+::ng-deep th, 
+::ng-deep td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+::ng-deep thead th {
+  background-color: #cfcfcf;  // Dark blue background for headers
+  color: rgb(247, 247, 247);               // White text for headers
+  font-weight: bold;          // Make the text bold
+}
+
+::ng-deep td {
+  vertical-align: top; // Ensure cells align to the top
+}
+
+::ng-deep hr {
+  width: 100%;
+  border: 1px solid #cfcfcf;
+  margin: 10px 0;
+}
+
+// ::ng-deep th {
+//   background-color: #7194b7;
+//   color: white;
+//   font-weight: bold;
+// }
+
+// ::ng-deep tbody tr:hover {
+//   background-color: #f1f1f1;  // Example for hover effect
+// }
+
+// ::ng-deep hr {
+//   width: 20%;
+//   border: 1px solid #003366;
+//   margin: 20px 0;
+// }
+.chatbot-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.chatbot-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* Allow it to take up all available space */
+  overflow: hidden; /* Prevent content from spilling outside */
+}
+
+.chat-container {
+  flex-grow: 1; /* Takes up remaining space between header and input */
+  overflow-y: auto; /* Makes the content scrollable */
+  padding: 10px;
+  /* Make sure the chat container has room for the input field */
+  margin-bottom:15rem;
+}
+
+.input-group-wrapper {
+  position: absolute;
+  bottom: 7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  background-color: white;
+  padding: 10px;
+  z-index: 1000;
+  transition: left 0.3s ease; /* Smooth transition when sidebar is opened/closed */
+}
+
+.input-group-wrapper.shifted {
+  left: calc(50% + 30%); /* Shift to the right by 30% when sidebar is open */
+  transform: translateX(-50%);
+}
+
+
+/* Ensure the input field size matches the space we reserve for it */
+.input-group {
+  height: 60px; /* Adjust based on your input field size */
+}
+
+/* Adjust the height of your dialog or modal for images if necessary */
+.p-dialog {
+  max-height: 80vh; /* Adjust the height if needed */
+}
+
+// .message-container-open {
+//   margin-bottom: 10px; /* Adds some space between messages */
+//   width: 93%;
+//   margin-right: 40px;
+//   float: right;
+// }
+
+.message-container-open {
+  margin-bottom: 10px; /* Adds some space between messages */
+  width: 83%;
+  margin-right: 100px;
+  float: right;
+
+  .svg-viewer { margin-bottom: 40px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; clear: both; position: relative; left: 9%; width: 83%; }
+}
+
+// .message-container-closed {
+//   margin-bottom: 10px; /* Adds some space between messages */
+//   width: 77%;
+//   margin-right: 12rem;
+//   float: right;
+// }
+.message-container-closed {
+  margin-bottom: 10px; /* Adds some space between messages */
+  width: 75%;
+  margin-right: 14rem;
+  float: right;
+  .svg-viewer { margin-bottom: 40px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; clear: both; position: relative; left: 8%; width: 81%; }
+}
+
+
+@media screen and (min-width: 1200px) and (max-height: 800px) {
+  .svg-viewer {
+    margin-bottom: 40px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    clear: both;
+    position: relative;
+    left:12% !important;
+    width: 79%;
+  }
+  .detail-message-open {
+    float: left;
+    clear: both;
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 20px;
+    width: 75%;
+    position: relative;
+    left:11%;
+  }
+  .detail-message-closed {
+    float: left;
+    clear: both;
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 20px;
+    width: 100%;
+    position: relative;
+    left:11%;
+  }
+
+  .message-container-closed {
+    margin-bottom: 10px; /* Adds some space between messages */
+    width: 77%;
+    margin-right: 12rem;
+    float: right;
+  } 
+.message-container-open {
+  margin-bottom: 10px; /* Adds some space between messages */
+  width: 92%;
+  margin-right: 55px;
+  float: right;
+}
+  .message.from {
+    background: #e7e7e7;
+    margin-bottom: 40px;
+    width: fit-content;
+    padding: 5px 18px;
+    color: #515151;
+    border-radius: 22px;
+    font-size: 20px;
+    float: left;
+    clear: both;
+    font-family: AvenirNextCyrMedium;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 28px;
+    position: relative;
+    left:11% !important;
+    // position: relative;
+  }
+  
+  .message.to {
+    background: #e7e7e7;
+    // text-align: right;
+    width: fit-content;
+    padding: 5px 18px;
+    color: #ffffff;
+    border-radius: 22px;
+    margin-bottom: 40px;
+    float: right;
+    clear: both;
+    display: flex;
+    // position: relative;
+    justify-content: flex-start;
+    font-family: AvenirNextCyrMedium;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 28px;
+    color: #515151;
+    position: relative;
+    right: 9%;
+  }
+
+  // .json-array-track-grid {
+  //   margin-bottom: 40px;
+  //   border: 1px solid #ddd;
+  //   clear: both;
+  //   display: flex;
+  //   flex-direction: column;
+  //   width: 77%;
+  //   position: relative;
+  //   left: 13%;
+  // }
+  .json-array-track-grid-open {
+    margin-bottom: 40px;
+    border: 1px solid #ddd;
+    clear: both;
+    display: flex;
+    flex-direction: column;
+    width: 77%;
+    position: relative;
+    left: 13%;
+  }
+  
+  .json-array-track-grid-closed {
+    margin-bottom: 40px;
+    border: 1px solid #ddd;
+    clear: both;
+    display: flex;
+    flex-direction: column;
+    width: 79%;
+    position: relative;
+    left: 12%;
+  }
+}
+
+/* Global or component stylesheet */
+
+.margin-left-closed {
+  margin-left: 0%;
+}
+
+.margin-left-open {
+  margin-left: 0%;
+}

@@ -1,0 +1,100 @@
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .popup-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  
+  .button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem; 
+  }
+  
+  .custom-button {
+    border: 1px solid #393A3D !important;
+    background-color: #fff !important;
+    color: #393b3d !important;
+    border-radius: 4px;
+    padding: 0px !important;
+    font-family: AvenirNextCyrMedium !important;
+    transition: 0.2s !important;
+    margin: 0px 6rem;
+  }
+  
+  ::ng-deep hr {
+    margin-top: 0.5rem !important;
+    position: relative;
+  }
+  
+::ng-deep .btnbg {
+  color: #393b3d !important;
+}
+
+  ::ng-deep .custom-button .p-button { 
+    height: 30px !important;
+    width: 56px !important;
+  }
+
+  ::ng-deep .custom-button .p-button .p-button-label {
+    color: #393b3d !important;
+    text-align: center;
+    font-size: 16px !important;
+    padding-bottom: 7px;
+    padding-right: 13px;
+  }
+
+  ::ng-deep .custom-button:hover {
+    background-color: #4ea732 !important;
+    color: #fff !important;
+    
+  }
+  
+  ::ng-deep .custom-button .p-button .p-button-label:hover {
+    color: #fff !important;
+  }
+
+  :host ::ng-deep .p-dialog {
+    height: fit-content !important;
+    background: #fff !important;  
+    // border: solid #d9a300 !important;
+    border-width: 0 0 0 6px !important;
+    color: #6d5100 !important;
+    padding-bottom: 10px !important;
+  }
+
+  hr {
+    border: 0;
+    clear: both;
+    display: block;
+    width: 100%;
+    background-color: #000000;
+    height: 1px;
+    left: 0rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .custom-button {
+    height: 28px !important;
+    width: 50px !important;
+  }
+
+  .custom-button:hover {
+    color: #393b3d !important;
+    text-align: center;
+    font-size: 16px !important;
+    padding-bottom: 10px;
+    padding-right: 13px;
+  }

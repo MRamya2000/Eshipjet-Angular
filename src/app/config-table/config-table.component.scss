@@ -1,0 +1,9 @@
+:host ::ng-deep .p-datatable-wrapper{
+    padding-right: 0px;
+}
+
+:host ::ng-deep .p-sortable-column:not(.p-highlight):hover {
+    background: white !important;
+    color: gray !important;
+}
+

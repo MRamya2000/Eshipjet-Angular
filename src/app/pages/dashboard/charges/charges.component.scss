@@ -1,0 +1,203 @@
+.container {
+    padding: 1rem;
+  }
+
+  ::ng-deep .p-datatable-table {
+    table-layout: fixed !important; /* Ensures columns maintain equal width */
+    width: 100% !important; /* Full width */
+  }
+  
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem; /* Adjust gap as needed */
+  }
+  
+  .form-group {
+    // /* Optional: Add styling for the form groups */
+    // margin-bottom: 1rem; /* Adjust spacing as needed */
+  }
+  
+  
+  .form-section {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .p-card {
+    padding: 1rem;
+  }
+  
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Two columns within each card */
+    gap: 1rem; /* Space between fields */
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .p-inputgroup {
+    display: flex;
+    align-items: center;
+  }
+  
+  .validate-button {
+    //margin-top: 1rem;
+  }
+  
+  .p-card{
+    background: #F2F3F7 !important;
+  }
+  
+  .p-card-body{
+    background: #F2F3F7 !important;
+  }
+  .header-and-button {
+    display: flex;
+    flex-direction: column; /* Stack header and button vertically */
+  }
+  
+  .header-container {
+    display: flex;
+    justify-content: space-between; /* Aligns the title and button on opposite sides */
+    align-items: center; /* Centers items vertically */
+    // margin-bottom: 1rem;
+    margin-top: -25px; /* Space below the header section */
+  }
+  
+  .p-card-title {
+    
+    font-size: 22px;
+    font-weight: 600;
+    text-align: left;  
+    // margin-top: -25px;
+    // color: #393A3D;
+    color : #030E4C;
+  }
+  
+  
+  .validate-button {
+    background-color: rgba(3, 14, 76, 1);
+    border: 1px solid rgba(3, 14, 76, 1);
+    color: white !important;
+    margin-left: auto; 
+    padding:0.4rem 1.4rem;
+  }
+  
+  .form-card {
+    /* Add styles for the card if necessary */
+  }
+  
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Two columns for form fields */
+    gap: 1rem; /* Space between fields */
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+
+  .p-inputgroup {
+    position: relative; /* Allow positioning of the icon */
+    display: flex;
+    align-items: center;
+  }
+  
+  .p-inputgroup .p-inputtext {
+    padding-right: 2rem; /* Space for the icon */
+  }
+  
+  .p-inputgroup .pi {
+    position: absolute;
+    right: 0.5rem; /* Adjust the position */
+    font-size: 1.2rem; /* Adjust icon size */
+    color: #6c757d; /* Adjust icon color if needed */
+  }
+  
+  .align-btm{
+    margin-top: 0px !important;
+  }
+  
+  .btn-shp
+  {
+  padding: 8px 12px 8px 12px;
+  gap: 8px;
+  border-radius: 4px 0px 0px 0px;
+  opacity: 0px;
+  background-color: #EC9B1B;
+  float: inline-end;
+  color: white;
+  border: 1px solid #EC9B1B;
+  }
+  
+  custom-input:focus {
+    border-color: #030E4C !important; /* Change border color on focus */
+    outline: none !important; /* Remove default outline */
+    box-shadow: #030E4C /* Optional glowing effect */
+  }
+  
+  @media (max-width: 768px) {
+    .form-grid {
+      grid-template-columns: 1fr; /* Stack items in a single column on small screens */
+    }
+  }
+  
+    
+  ::ng-deep .p-card .p-card-body {
+    // padding: 1rem;
+    background: #F2F3F7 !important;
+    // border-radius: 15px !important;
+  }
+  
+  .mat-mdc-tab-body-content {
+    height: 100%;
+    overflow: hidden !important;
+}
+
+label{
+  
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+  color:#4e4a4a !important;
+  // color: #030E4C;
+  margin-bottom: 5px !important;
+  }
+
+    
+.p-button-primary[_ngcontent-ng-c870053536] {
+  background-color: #001F54;
+  border: none;
+  color: white !important;
+}
+
+/* Make icons bigger, bold, and add animation effects */
+.action-icon {
+    font-size: 18px; /* Adjust size as needed */
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 1em;
+    transition: transform 0.3s ease, color 0.3s ease; /* Smooth transition for animations */
+  }
+  
+  .action-icon:hover {
+    color: #007bff; /* Change color on hover */
+    transform: scale(1.2); /* Scale up the icon slightly on hover */
+  }
+  
+  .action-icon.pi-eye {
+    color: #030E4C; /* Customize color for preview icon */
+  }
+  
+  .action-icon.pi-download {
+    color: #030E4C; /* Customize color for download icon */
+  }
+  ::ng-deep .p-datatable .p-datatable-thead>tr>th {
+    border-width: 0px 1px 1px 0 !important;
+  }

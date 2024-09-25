@@ -1,0 +1,260 @@
+:host :ng-deep .p-datatable-sm {
+  position: relative;
+  height: 64vh !important;
+  overflow: auto !important;
+}
+::ng-deep .p-sortable-column:not(.p-highlight):hover {
+  background: none !important;
+  color: #fff !important;
+}
+
+::ng-deep .p-datatable-thead>tr>th {
+  padding: 7px 7px !important;
+  background-color: #030e4c !important;
+}
+
+::ng-deep .p-datatable-tbody>tr>td {
+  padding: 6px 6px !important;
+  border-width: 1px 0px 1px 0px !important;
+}
+::ng-deep .p-focus {
+  outline: 0 none !important;
+  outline-offset: 0 !important;
+  // border-color: #030e4c !important;
+}
+:host::ng-deep .action-body {
+  text-align: center !important;
+}
+:host::ng-deep .action-head {
+  text-align: center !important;
+}
+:host::ng-deep .p-button .p-button-label {
+  font-size: 14px !important;
+}
+.search-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  .search-icon {
+    position: absolute;
+    right: 0.5rem; // Adjust this value as needed
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  input {
+    padding-right: 2rem; // Adjust this value to make space for the icon
+  }
+}
+
+
+
+
+:host ::ng-deep .p-button .p-button-label {
+  font-size: 12px !important;
+}
+
+:host ::ng-deep .p-ripple .footer-apply {
+  color: #ffffff !important;
+  display: block;
+}
+
+::ng-deep .footer-apply .p-button .p-button-label {
+  float: right;
+  background: #4ea732;
+  border-radius: 20px;
+  color: #ffffff !important;
+  width: 75px;
+  height: 30px;
+  padding: 6px;
+  outline-color: transparent;
+  box-shadow: none !important;
+  font-size: 12px !important;
+}
+::ng-deep .footer-reset .p-button .p-button-label {
+  float: right;
+  background: #ffffff;
+  border-radius: 20px;
+  color: #000000 !important;
+  width: 75px;
+  height: 30px;
+  padding: 5px;
+  outline-color: transparent;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  border: 2px solid #ccc;
+}
+
+::ng-deep .footer-apply .p-button .p-button-label:active {
+  float: right;
+  background: #4ea732;
+  border-radius: 4px;
+  color: #ffffff !important;
+  width: 70px;
+  height: 30px;
+  padding: 6px;
+  outline-color: transparent;
+  box-shadow: none !important;
+}
+
+::ng-deep .p-button {
+  padding: 0px;
+  outline: 0;
+  border: none;
+}
+
+::ng-deep .serch-div {
+  color: #030E4C !important;
+}
+
+.apply-div {
+  display: flex;
+  justify-content: flex-end;
+}
+
+::ng-deep .p-button-label:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+::ng-deep .footer-apply .p-button .p-button-label:active {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+::ng-deep .p-ink {
+  box-shadow: none !important;
+
+}
+
+::ng-deep .p-datatable>.p-datatable-wrapper {
+  margin-top: 6px;
+}
+
+::ng-deep .action-head {
+  background-color: green !important;
+}
+
+::ng-deep .ui-paginator-bottom {
+  position: fixed;
+  bottom: 0;
+}
+.button-container {
+  display: flex;
+  justify-content: space-between;
+  width: 100%; /* Adjust as needed */
+  padding-top: 15px;
+  height:10%;
+  flex-direction: row;
+}
+
+.overlay-cancel,
+.overlay-apply {
+  flex: 0 0 auto; 
+}
+.column-config-cls {
+  display: none;
+  width: 300px;
+  border: 1px solid lightgrey;
+  position: fixed;
+  background-color: #fff;
+  padding: 1%;
+  height: 50%;
+  top: 20%;
+  right: 10%;
+}
+ .col-con-header{
+  height: 20%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.col-con-content{
+  height:70%;
+  overflow-y: scroll;
+}
+.actions-column{
+  padding-right: 10px;
+}
+
+.icon-container {
+  display: flex;
+  justify-content: flex-end; 
+  align-items: center;
+ }
+
+ .main-container {
+  margin-left: 15px;
+  border-radius: 4px 4px 4px 4px;
+  margin-right: 17px !important;
+  background: #ffffff !important;
+}
+
+
+/* Ensure the table header is sticky */
+.sticky-action {
+  position: sticky;
+  right: 0;
+  background-color: white; /* Prevent overlapping text */
+  z-index: 100; /* Ensure it stays on top */
+  text-align: right;
+}
+
+/* Ensure the parent table allows scrolling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* For the table body cells (if needed) */
+td.sticky-action {
+  position: sticky;
+  right: 0;
+  background-color: white;
+  z-index: 1;
+  text-align: right;
+}
+
+/* Ensure the table container allows overflow scrolling */
+.table-container {
+  overflow-x: auto;
+  width: 100%;
+  display: block;
+}
+
+:host ::ng-deep .p-datatable-wrapper{
+  height: 54vh;
+}
+
+:host ::ng-deep .p-overlaypanel .p-overlaypanel-content {
+  padding-top: 0.75rem !important;
+}
+
+::ng-deep .gridCommonCss {
+  border-radius: 4px !important;
+  margin-top: 6px !important;
+  padding-top: 0px !important;
+  height: 67vh !important;
+}
+
+::ng-deep .card {
+  border-radius: 4px !important;
+}
+
+@media screen and (min-width: 1200px) and (max-height: 800px) {
+  // .transform {
+  //   transform: scale(0.8);
+  //   transform-origin: top left;
+  //   width: 125%;
+  //   height: 100vh;
+  // }
+  :host ::ng-deep .p-datatable-wrapper{
+    height: 48vh;
+  }
+  ::ng-deep .gridCommonCss {
+    border-radius: 4px !important;
+    margin-top: 6px !important;
+    padding-top: 0px !important;
+    height: 63vh !important;
+  }
+}

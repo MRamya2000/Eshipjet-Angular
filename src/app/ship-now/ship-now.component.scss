@@ -1,0 +1,407 @@
+
+.tab-container {
+  display: flex;
+  flex-direction: row;
+  /* Ensure the draggable area maintains the tab container styling */
+  border-bottom: 1px solid #ccc; /* Match the border style of tabs */
+  background: #f1f1f1; /* Match the tab background color */
+}
+
+.tab-header {
+  padding: 10px 20px; /* Match the padding used in .ui-tabview-nav li */
+  margin: 0;
+  background-color: #f1f1f1;
+  border-bottom: 1px solid #ddd;
+  cursor: move;
+  user-select: none;
+  /* Ensure consistent styling with PrimeNG tabs */
+  text-align: center;
+  color: inherit; /* Inherit color to match .ui-state-active */
+}
+
+
+.p-tabview .p-tabview-nav {
+  display: flex;
+  flex-direction: row; /* Ensure tabs are displayed in a row */
+  flex-wrap: nowrap; /* Prevent wrapping */
+}
+
+:host ::ng-deep .ui-tabview .ui-tabview-nav .ui-tabview-nav li {
+  text-decoration: none;
+  color: inherit;
+  cursor: default;
+}
+
+:host ::ng-deep .ui-tabview .ui-tabview-nav .ui-state-active {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
+  border-bottom: 2px solid #4ea732 !important;
+}
+
+:host ::ng-deep .ui-tabview .ui-tabview-nav li {
+  padding: 10px 20px;
+  border-bottom: 1px solid #ccc; /* Border for non-active tabs */
+}
+
+:host ::ng-deep a {
+  text-decoration: none !important;
+}
+
+/* Adjustments to button styles to ensure consistency */
+.validate-button, .btn-shp {
+  padding: 8px 12px;
+  border-radius: 4px;
+  color: white;
+  border: 1px solid;
+  background-color: transparent;
+  margin-right: 8px; /* Space between buttons */
+}
+
+/* Specific styles for validate-button */
+.validate-button {
+  background-color: rgba(3, 14, 76, 1);
+  border-color: rgba(3, 14, 76, 1);
+}
+
+/* Specific styles for btn-shp */
+.btnshpnow {    
+  background-color: #4ea732 ;
+  border: 1px solid #4ea732 ;
+  float: right;
+  color: #fff;
+  font-size: 16px !important;
+  margin-right: 7px !important;
+}
+.btnshpnow:hover{
+  background-color: #4ea732;
+  border: 1px solid #4ea732;
+  color: #fff;
+}
+
+
+
+/* Flexbox wrapper to align buttons side by side */
+.button-wrapper {
+  display: flex;
+  flex-wrap: nowrap; /* Prevent wrapping */
+  gap: 8px; /* Space between buttons */
+  align-items: center; /* Center items vertically */
+  justify-content: flex-end; /* Align items to the start */
+}
+
+/* Adjusting button sizes or margins if needed */
+.button-wrapper button {
+  margin: 0; /* Remove default margins if necessary */
+}
+
+::ng-deep .p-tabview .p-tabview-panels {
+  background: #ffffff;
+  padding: 0 !important; /* Set padding to 0 */
+  border: 0 none;
+  color: #495057;
+  border-bottom-right-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+.tab-header-container {
+  display: flex;
+  flex-direction: row;
+  border-bottom: 1px solid #ccc; /* Match the border style of tabs */
+  background: #f1f1f1; /* Match the tab background color */
+}
+
+.tab-header {
+  padding: 10px 20px; /* Match the padding used in .ui-tabview-nav li */
+  margin: 0;
+  background-color: #f1f1f1;
+  border: 1px solid #ddd;
+  cursor: move;
+  user-select: none; /* Prevent text selection while dragging */
+  text-align: center;
+  color: inherit; /* Inherit color to match .ui-state-active */
+}
+
+.p-tabview .p-tabview-nav {
+  display: flex;
+  flex-direction: row; /* Ensure tabs are displayed in a row */
+  flex-wrap: nowrap; /* Prevent wrapping */
+}
+
+:host ::ng-deep .ui-tabview .ui-tabview-nav .ui-tabview-nav li {
+  text-decoration: none;
+  color: inherit;
+  cursor: default;
+}
+
+:host ::ng-deep .ui-tabview .ui-tabview-nav .ui-state-active {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
+  border-bottom: 2px solid #4ea732 !important;
+
+}
+
+:host ::ng-deep .ui-tabview .ui-tabview-nav li {
+  padding: 10px 20px;
+  border-bottom: 1px solid #ccc; /* Border for non-active tabs */
+}
+
+:host ::ng-deep a {
+  text-decoration: none !important;
+}
+
+/* Ensure consistent button styles if any */
+
+.tab-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+
+.close-tab {
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.mat-tab-group {
+  position: relative;
+}
+
+.mat-tab-label {
+  cursor: move;
+}
+.fade-in {
+  animation: fadeInAnimation 0.5s ease-in;
+}
+
+@keyframes fadeInAnimation {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media screen and (min-width: 1200px) and (max-height: 800px) {
+  // .transform {
+  //   transform: scale(0.8);
+  //   transform-origin: top left;
+  //   width: 125%;
+  //   height: 100vh;
+  // }
+  .dynamicHeight{
+    height: 81.5vh !important;
+    overflow-y: hidden !important;
+  }
+}
+
+.dynamicHeight {
+  height: 72vh;
+  overflow-y: hidden !important;
+  overflow-x: hidden;
+}
+
+
+.example-drag-tabs {
+  display: flex;
+  overflow: hidden; /* Hide overflow */
+  border-radius: 4px; /* Rounded corners */
+}
+
+.mat-tab-group {
+  background-color: #fff; /* Background color of tab group */
+}
+
+.mat-tab {
+  border-bottom: 1px solid #ddd; /* Border between tabs */
+}
+
+.mat-tab-label {
+  cursor: grab; /* Pointer cursor for draggable */
+}
+
+.mat-tab-label.cdk-drag {
+  cursor: grabbing; /* Grab cursor during dragging */
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in; /* Animation for content */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+.mat-tab-header{
+  background-color: #424242;
+}
+
+.mat-tab-label{
+  font-family: "AvenirNextCyr" !important;
+  font-size: 15px !important;
+  color: #393A3D !important;
+  letter-spacing: normal;
+  font-weight: 600;
+}
+.mat-mdc-tab-labels{
+  border-bottom:1px solid #d9d9d9 !important;
+}
+.mat-mdc-tab-labels {
+  .mdc-tab-indicator--active{
+    background: #fff !important;
+    border-bottom: 2px solid #4ea732 !important;
+  }
+}
+
+.mat-mdc-tab-group, .mat-mdc-tab-nav-bar{
+  --mdc-tab-indicator-active-indicator-color: #4ea732 !important;
+  --mat-tab-header-disabled-ripple-color: rgba(0, 0, 0, 0.38);
+  --mat-tab-header-pagination-icon-color: black;
+  --mat-tab-header-inactive-label-text-color: rgba(0, 0, 0, 0.6);
+  --mat-tab-header-active-label-text-color: #030E4C !important;
+  --mat-tab-header-active-ripple-color: #030E4C !important;
+  --mat-tab-header-inactive-ripple-color: #030E4C !important;
+  --mat-tab-header-inactive-focus-label-text-color: rgba(0, 0, 0, 0.6);
+  --mat-tab-header-inactive-hover-label-text-color: rgba(0, 0, 0, 0.6);
+  --mat-tab-header-active-focus-label-text-color: #4ea732 !important;
+  --mat-tab-header-active-hover-label-text-color:  #4ea732 !important;
+  --mat-tab-header-active-focus-indicator-color:  #4ea732 !important;
+  --mat-tab-header-active-hover-indicator-color:  #4ea732 !important;
+}
+
+.cdk-drag-preview {
+  border: 1px solid #aaa; /* Border around the drag preview */
+  background-color: #f0f0f0; /* Background color */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Shadow for lifted effect */
+  border-radius: 4px; /* Rounded corners */
+  padding: 8px 16px; /* Padding inside the preview */
+  font-size: 16px; /* Font size */
+  display: flex; /* Flexbox for alignment */
+  align-items: center; /* Center content vertically */
+  justify-content: center; /* Center content horizontally */
+  max-width: 300px; /* Adjusted width */
+  min-width: 150px; /* Ensure minimum width */
+  min-height: 30px;
+  white-space: nowrap; /* Prevent text wrapping */
+  overflow: hidden; /* Hide overflow */
+  background: linear-gradient(176.88deg, #FCFCFC 25.41%, #BDC0CC 97.59%);
+  border-bottom: 2px solid #4ea732 !important;
+  border-radius: 5px;
+}
+.mat-tab-label {
+  // overflow: hidden; /* Hide any overflow */
+  text-overflow: ellipsis; /* Show ellipsis for overflow text */
+}
+.mat-mdc-tab.mdc-tab{
+  height: 40px !important;
+}
+.footer {
+  position: relative !important;
+  bottom: -22px !important;
+  width: 100% !important;
+  background: #292929;
+  height: 60px;
+  z-index: 1;
+}
+
+@media screen and (min-width: 1200px) and (max-height: 800px) {
+  .footer {
+    position: relative !important;
+    bottom: -22px !important;
+    width: 100% !important;
+    background: #292929;
+    height: 60px;
+    z-index: 1;
+  }
+}
+
+.tab-label-container {
+  position: relative; /* Make the container relative to position the overlay */
+  display: flex; /* Use flex to align content nicely */
+  align-items: center; /* Center-align the tab label vertically */
+}
+
+.tab-settings-css{
+  color:  #8d8d8d !important; 
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 17.15px;
+  text-align: left;
+  font-family: AvenirNextCyrMedium !important;
+}
+
+// .tab-settings-icon-overlay {
+//   position: absolute;
+//   right: 25px;
+//   top: 18.3%;
+//   margin: 0.5rem;
+//   z-index: 9999;
+// }
+
+.p-component-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+  z-index: 1000; /* Ensure it’s on top of other content */
+}
+
+.mat-mdc-tab-group.mat-mdc-tab-group-stretch-tabs>.mat-mdc-tab-header .mat-mdc-tab{
+  background-color: #fff !important;
+}
+.bg-color{
+  background-color: #EFF4FA !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+.btngetshipments{
+  background-color: transparent !important;
+  border:1px solid #fff;
+  color: #fff;
+}
+
+
+
+.button-container {
+  display: flex;
+  justify-content: space-between;
+  width: 100%; /* Adjust as needed */
+  padding-top: 10px;
+  padding-bottom: 0px;
+  flex-direction: row;
+}
+.tab-columns-sec{
+    position: relative;
+    float: right;
+}
+.settings-icon{
+   position: absolute;
+   top: 4px;
+   left: -33px;
+   z-index: 2;
+}
+:host .p-dialog {
+  height: 440px !important;
+  overflow: auto !important;
+  margin-bottom: 40px !important;
+  border-radius: 10px;
+}
+@media (resolution: 120dpi) {
+  .shipnowdev{
+      zoom: 85%;
+  }
+}
+
+:host ::ng-deep .p-dialog {
+  height: 510px !important;
+}
+// .p-confirm-dialog{
+//   width:35% !important;
+//   height:auto !important;
+// }

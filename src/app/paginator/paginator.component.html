@@ -1,0 +1,9 @@
+<div class="custom-paginator">
+  <p-button class="pagination-labels" (click)="onFirst()" [disabled]="page === 0">First</p-button>
+  <p-button class="pagination-labels" (click)="onPrevious()" [disabled]="page === 0">Previous</p-button>
+  
+  <span class="pagination-labels">{{currentPageRange}}</span>
+  
+  <p-button class="pagination-labels" (click)="onNext()" [disabled]="page === totalPages - 1">Next</p-button>
+  <p-button class="pagination-labels" (click)="onLast()" [disabled]="page === totalPages - 1">Last</p-button>
+</div>

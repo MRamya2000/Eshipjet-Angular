@@ -1,0 +1,57 @@
+:host ::ng-deep .p-datatable .p-datatable-table {
+    table-layout: auto !important; /* Ensure the style is applied */
+  }
+  :host ::ng-deep .p-datatable .p-datatable-tbody > tr:hover {
+    background-color: #f1f1f1 !important; /* Light gray background for hover */
+    cursor: pointer; /* Change cursor to pointer */
+  }
+  
+  :host ::ng-deep .p-datatable .p-datatable-tbody > tr {
+    transition: background-color 0.3s; /* Smooth transition for hover effect */
+  }
+ 
+  .custom-paginator {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 10px;
+    // border: 1px solid gray;
+  }
+  
+  .custom-paginator button {
+    margin: 0 5px;
+  }
+  
+  .custom-paginator .p-element
+  {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+  :host ::ng-deep .addressBookPopupgridCss > .p-datatable-wrapper {
+    overflow: auto !important;
+    height: 220px !important;
+}
+:host ::ng-deep .p-datatable .p-datatable-thead>tr>th {
+  border-width: 0px 0px 3px 0 !important;
+}
+:host ::ng-deep .p-datatable .p-datatable-thead>tr>th:hover {
+  border-width: 0px 0px 3px 0 !important;
+}
+:host ::ng-deep .p-datatable-tbody>tr>td {
+  border-width: 0px 0px 1px 0px !important;
+}
+:host ::ng-deep .p-datatable-tbody>tr>td:hover {
+  border-width: 0px 0px 1px 0 !important;
+}
+::ng-deep .p-datatable .p-datatable-header {
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+:host ::ng-deep .p-datatable.p-datatable-gridlines .p-datatable-header{
+  justify-content: flex-start !important;
+  padding-left: 0px !important;
+}
+
+:host ::ng-deep .p-dialog {
+  height: 450px !important;
+}

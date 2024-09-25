@@ -1,0 +1,24 @@
+.custom-paginator {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px;
+  padding-right: 0px !important;
+}
+
+::ng-deep .custom-paginator button {
+  margin: 0 5px;
+  font-weight: normal !important;
+  font-family: AvenirNextCyrMedium !important;
+}
+
+::ng-deep .custom-paginator .p-element
+{
+  padding-left: 10px;
+  padding-right: 5px;
+  font-weight: normal !important;
+  font-family: AvenirNextCyrMedium !important;
+}
+::ng-deep .pagination-labels{
+  font-family: AvenirNextCyrMedium !important;
+}

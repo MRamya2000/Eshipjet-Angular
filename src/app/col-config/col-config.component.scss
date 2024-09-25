@@ -1,0 +1,32 @@
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%; /* Adjust as needed */
+    padding-top: 15px;
+    height:10%;
+    flex-direction: row;
+  }
+  
+  .overlay-cancel,
+  .overlay-apply {
+    flex: 0 0 auto; 
+  }
+
+  ::ng-deep .actionbtn > .p-splitbutton > .p-button {
+    border-right: 1px solid #3276cb !important;
+    border-left: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    border-radius: 0 !important;
+    padding-right: 8px !important;
+    height: 40px;
+}
+
+::ng-deep .actionbtn > .p-button-text > .p-button {
+  margin-left: 0px !important;
+  border-radius: 0 !important;
+  color: #3276cb !important;
+  font-weight: bold !important;
+  // padding-right: 0px !important;
+  padding-left: 0px !important;
+}
