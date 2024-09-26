@@ -1,7 +1,7 @@
 <div class="shipToForm">
     <p-dialog header="Shop to" [(visible)]="showPopUp" modal="modal" [baseZIndex]="5000"
         [style]="{ 'width': '50%' ,position: 'absolute', right: 0, top:0 }">
-        <div class="row form-grid pt-3">
+        <div class="row form-grid ship-to-form pt-3">
             <div class="form-group">
                 <label for="locationFrom">Company Name</label>
                 <div class="p-inputgroup p-input-icon-right">
@@ -89,13 +89,13 @@
       
         </div>
         <ng-template pTemplate="footer">
-            <div class="d-flex p-fluid justify-content-end pt-3">
-                <div class="flex flex-end">
-                    <div class="p-d-flex footer-apply">
-                        <p-button  label="Save" (click)="saveShipTo()" ></p-button>
-                    </div>
+            <div class="row d-flex p-fluid pt-3">
+                <div class="d-flex justify-content-between">
                     <div class="p-d-flex footer-reset">
-                        <p-button label="Cancel"></p-button>
+                        <p-button label="Cancel" (click)="cancelShipTo()" ></p-button>
+                    </div>
+                    <div class="p-d-flex footer-save">
+                        <p-button  label="Save" (click)="saveShipTo()" ></p-button>
                     </div>
                 </div>
             </div>
