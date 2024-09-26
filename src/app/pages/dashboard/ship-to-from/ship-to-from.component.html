@@ -7,7 +7,7 @@
             <div class="grid col-12 p-0 m-0">
               <div class="col-8 p-0">  
                 <div class="p-card-title align-btm title-border">
-                      Ship From <span><i (click)="showPopup('ShipFrom')" class="fa-regular fa-address-book"></i></span>
+                      Ship From <span><i (click)="showPopup('ShipFrom')" style="cursor: pointer;" class="fa-regular fa-address-book"></i></span>
                 <span class="pt-1" style="color: #514f4f;font-weight: normal;padding-left: 5px;font-size: 14px;"> - {{shipment.ShipFrom.LOCATIONNAME ? shipment.ShipFrom.LOCATIONNAME : shipment.ShipFrom.COMPANY}}</span>
                 </div>
               </div>
@@ -118,7 +118,7 @@
                   </div>
             
                   <div class="col p-0 d-flex justify-content-end">
-                    <span><i (click)="showPopupShipTo()" class="fa-regular fa-plus mt-3 pr-6"></i></span>
+                    <span><i (click)="showPopupShipTo()" style="cursor: pointer;" class="fa-regular fa-plus mt-3 pr-6"></i></span>
                     <button class="btn-default-css btn-validate-address">Validate Address</button>
                   </div>
              </diV>

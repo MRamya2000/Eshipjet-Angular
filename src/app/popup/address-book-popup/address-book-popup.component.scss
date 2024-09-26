@@ -55,3 +55,22 @@
 // :host ::ng-deep .p-dialog {
 //   height: 450px !important;
 // }
+
+
+.p-inputgroup {
+    position: relative; /* Allow positioning of the icon */
+    display: flex;
+    align-items: center;
+  }
+  
+  .p-inputgroup .p-inputtext {
+    padding-right: 2rem; /* Space for the icon */
+  }
+  
+  .p-inputgroup .pi {
+    position: absolute;
+    right: 0.5rem; /* Adjust the position */
+    font-size: 1.2rem; /* Adjust icon size */
+    color: #6c757d; /* Adjust icon color if needed */
+  }
+  
