@@ -18,9 +18,9 @@
         <td>{{ product.contentType | titlecase }}</td>
         <td>
           <span style="display: flex;align-items: center;justify-content: center;">
-            <i class="pi pi-eye action-icon" (click)="previewDocument(product.encodedLabel, product.docType,product.contentType)"></i>
-            <i class="pi pi-download action-icon" (click)="downloadDocument(product.encodedLabel, product.description, product.docType)"></i>
-            <i class="pi pi-print action-icon" (click)="printDocument(product.encodedLabel, product.docType)"></i>
+            <img src="/assets/images/mdi_eye.png" class="fa-icon fa-icon-white mr-2" (click)="previewDocument(product.encodedLabel, product.docType,product.contentType)">
+            <img src="/assets/images/download-png.png" class="fa-icon fa-icon-white mr-2" (click)="downloadDocument(product.encodedLabel, product.description, product.docType)">
+            <img src="/assets/images/print.png" class="fa-icon fa-icon-white mr-2" (click)="printDocument(product.encodedLabel, product.docType)">
         </span>
         </td>
       </tr>
