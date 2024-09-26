@@ -188,6 +188,7 @@ label{
   color: #393A3D !important;
   float: right;
   transition: 0.4s;
+  margin-top:5px;
 }
 ::ng-deep .btn-validate-address:hover{
   background-color: #4ea732  !important;
@@ -209,4 +210,12 @@ label{
 
 i.fa-regular.fa-address-book {
   font-size: 16px !important;
+}
+.ship-to{
+  .fa-plus{
+  font-size:24px;
+  }
+  .fa-plus:hover{
+    background-color: #e9ecef;
+  }
 }
