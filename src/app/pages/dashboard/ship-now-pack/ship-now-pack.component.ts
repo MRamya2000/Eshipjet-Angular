@@ -47,6 +47,26 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   @Input() shipment!: any;
   @Input() refreshFlag: boolean = false;
+
+  dialogColumns = [
+    {
+      header: 'Product Code',
+      fieldName: 'ProductNo',
+    },
+    {
+      header: 'Description',
+      fieldName: 'Description',
+    },
+    {
+      header: 'EPC-RFID No',
+      fieldName: 'epc',
+    },
+    {
+      header: 'Quantity',
+      fieldName: 'Quantity',
+    }
+  ]
+
   package1: any; // or a default value
   weight1: any; // or a default value
   position: string = 'center';

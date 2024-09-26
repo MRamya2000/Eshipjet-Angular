@@ -174,9 +174,8 @@ import { RouterModule } from '@angular/router';
 import { ConfigTableComponent } from './config-table/config-table.component';
 import { ColConfigComponent } from './col-config/col-config.component';
 import { ConfirmPopupComponent } from './popup/confirm-popup/confirm-popup.component';
+import { DialogTableComponent } from './dialog-table/dialog-table.component';
 import { ShipToComponent } from './popup/ship-to/ship-to.component';
-
-
 
 @NgModule({ declarations: [
         AppComponent,
@@ -239,6 +238,7 @@ import { ShipToComponent } from './popup/ship-to/ship-to.component';
         ConfigTableComponent,
         ColConfigComponent,
         ConfirmPopupComponent,
+        DialogTableComponent,
         ShipToComponent   
     ],
     bootstrap: [AppComponent], imports: [

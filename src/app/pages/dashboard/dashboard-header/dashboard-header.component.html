@@ -277,110 +277,11 @@
                                 <!-- Apply and Remove Filter Buttons -->
                                  
                                 </div>
-                               <p-table #manifestdt [value]="displayedArray"
-                               [tableStyle]="{ 'min-width': '50rem', 'height': '30vh', 'overflow': 'scrollable' }"
-                               [(selection)]="selectedHistoryOrder" selectionMode="single" [paginator]="false" responsiveLayout="stack"
-                               styleClass="p-datatable-sm p-datatable-gridlines p-datatable-striped custom-table"
-                               [rows]="rows" [first]="page * rows"
-                               [showCurrentPageReport]="true" [rowsPerPageOptions]="[10, 25, 50]" [rowHover]="true"
-                               scrollable="true" [scrollHeight]="'400px'">
-                       
-                               <ng-template pTemplate="caption" style="background-color: white !important;border: none !important;"> 
-                                    
-                               
-                             </ng-template>
-                   
-                       
-                               <ng-template pTemplate="header">
-                                   <tr style="text-align:center !important">
-                                       <th pSortableColumn="details.HeaderInfo.DocumentNumber">Requests ID
-                                        <p-sortIcon field="details.HeaderInfo.DocumentNumber"></p-sortIcon>
-                                       </th>
-                                       <th pSortableColumn="details.HeaderInfo.ShipDate">Ship Date
-                                        <p-sortIcon field="details.HeaderInfo.ShipDate"></p-sortIcon>
-                                       </th>
-                                       <th pSortableColumn="details.CarrierDetails.Carrier">Carrier Name
-                                        <p-sortIcon field="details.CarrierDetails.Carrier"></p-sortIcon>
-                                       </th>
-                                       <th pSortableColumn="details.Packages[0].ItemsInfo[0].Class">Service Level
-                                        <p-sortIcon field="details.Packages[0].ItemsInfo[0].Class"></p-sortIcon>
-                                       </th>
-                                       <th pSortableColumn="details.ShipTo.COMPANY">Ship To Company
-                                        <p-sortIcon field="details.ShipTo.COMPANY"></p-sortIcon>
-                                       </th>
-                                       <th pSortableColumn="details.ShipTo.CONTACT">Ship To Contact Name
-                                        <p-sortIcon field="details.ShipTo.CONTACT"></p-sortIcon>
-                                       </th>
-                                       <th pSortableColumn="details.ShipTo.COUNTRY">Country
-                                        <p-sortIcon field="details.ShipTo.COUNTRY"></p-sortIcon>
-                                       </th>
-                                       <th pSortableColumn="details.ShipTo.ZIPCODE">Ship To Zipcode
-                                        <p-sortIcon field="details.ShipTo.ZIPCODE"></p-sortIcon>
-                                       </th>
-                                       <th pSortableColumn="details.packageDetail[0].trackingNumber">Tracking Number
-                                        <p-sortIcon field="details.packageDetail[0].trackingNumber"></p-sortIcon>
-                                       </th>
-                                       <th pSortableColumn="details.TrackingStatus">Status
-                                        <p-sortIcon field="details.TrackingStatus"></p-sortIcon>
-                                       </th>
-                                   </tr>
-                               </ng-template>                  
-                               <ng-template pTemplate="body" style="height: 100vh !important; overflow:auto !important" let-shipment>
-                                <tr (click)="selectOrderorShipment(shipment)">
-                                  <!-- Document Number -->
-                                  <td>{{ shipment?.details?.HeaderInfo?.DocumentNumber }}</td>
-                                  
-                                  <!-- Ship Date -->
-                                  <td>{{ shipment?.details?.HeaderInfo?.ShipDate ? (shipment.details.HeaderInfo.ShipDate | date: 'MM/dd/yyyy') : '' }}</td>
-                                  
-                                  <!-- Carrier -->
-                                  <td>
-                                    <ng-container *ngIf="isCarrierObject(shipment?.details?.CarrierDetails?.Carrier)">
-                                      {{ shipment?.details?.CarrierDetails?.Carrier?.CarrierName }}
-                                    </ng-container>
-                                    <ng-container *ngIf="!isCarrierObject(shipment?.details?.CarrierDetails?.Carrier)">
-                                      {{ shipment?.details?.CarrierDetails?.Carrier }}
-                                    </ng-container>
-                                  </td>
-                                                                    
-                                  <!-- Service Name -->
-                                  <td>{{ getServiceName(shipment?.details?.CarrierDetails?.ServiceName) }}</td>
-                                  
-                                  <!-- Ship To Company -->
-                                  <td>{{ shipment?.details?.ShipTo?.COMPANY }}</td>
-                                  
-                                  <!-- Ship To Contact -->
-                                  <td>{{ shipment?.details?.ShipTo?.CONTACT }}</td>
-                                  
-                                  <!-- Ship To Country -->
-                                  <td>{{ shipment?.details?.ShipTo?.COUNTRY }}</td>
-                                  
-                                  <!-- Ship To Zip Code -->
-                                  <td>{{ shipment?.details?.ShipTo?.ZIPCODE }}</td>
-                                  
-                                  <!-- Tracking Number -->
-                                  <td>{{ shipment?.details?.Packages?.[0]?.TrackingNumber }}</td>
-                                  
-                                  <!-- Tracking Status -->
-                                  <td>{{ shipment?.details?.HeaderInfo?.Status }}</td>
-                                </tr>
-                              </ng-template>
+
+                                <app-dialog-table [displayedData]="historyOrders"
+                                 [sharedViewFunction]="selectOrderorShipment.bind(this)" [snoFlag]="false"
+                                 [columns]="columns"></app-dialog-table>
                               
-                               <ng-template pTemplate="emptymessage">
-                                   <tr>
-                                       <td colspan="10">There are no items to display.</td>
-                                   </tr>
-                               </ng-template>
-                       
-                               <ng-template pTemplate="summary">
-                                   <div class="p-d-flex p-ai-center p-jc-between pb-0">
-                                       In total there are {{ displayedArray.length }} Shipments(s)
-                                   </div>
-                               </ng-template>
-                           </p-table>
-                       
-                           <app-paginator *ngIf="history_Dialog" [page]="page" [rows]="rows" [totalRecords]="totalRecords" (pageChange)="onPageChange($event)">
-                           </app-paginator>
                            </div>  
                        </p-dialog>                                       
                        <!-- HISTORY OPEN & MANIFEST LIST DIALOG END HERE-->
