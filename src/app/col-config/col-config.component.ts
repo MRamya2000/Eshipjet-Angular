@@ -65,7 +65,7 @@ export class ColConfigComponent {
 
 
 getColumnConfiguration() {
-  this.columnConfigService.getProfileDetails().subscribe((item) => {
+  this.xfservice.getUserProfile(this.userId).subscribe((item) => {
     if (item && item?.[0]?.details) {
       let columnConfig: ModuleConfig[] = item?.[0]?.details?.columnconfig;
       //this.userId = item[0].details.user_id;
