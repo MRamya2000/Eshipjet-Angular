@@ -130,7 +130,7 @@
                                         <div class="form-group">
                                             <label for="locationFrom" class="pt-2 pb-2">Company Name</label>
                                             <div class="p-inputgroup p-input-icon-right">
-                                                <i class="pi pi-search" (click)="showPopup('ShipFrom')"></i>
+                                                <i class="pi pi-search" style="cursor: pointer;" (click)="showPopup('ShipFrom')"></i>
                                                 <input maxlength="35" pInputText id="locationFrom"
                                                     [(ngModel)]="shipment.ShipFrom.COMPANY" />
                                             </div>
@@ -234,7 +234,7 @@
                                             <label class="shipto_labels pt-2 pb-2" for="companyNameTo">Company
                                                 Name</label>
                                             <div class="p-inputgroup p-input-icon-right">
-                                                <i class="pi pi-search" (click)="showPopup('ShipTo')"></i>
+                                                <i class="pi pi-search" style="cursor: pointer;" (click)="showPopup('ShipTo')"></i>
                                                 <input pInputText maxlength="35" id="companyNameTo"
                                                     [(ngModel)]="shipment.ShipTo.COMPANY" />
                                             </div>
@@ -568,8 +568,9 @@
   <p-overlayPanel #adddimension  (onHide)="restDimensionForm()"  [showCloseIcon]="true" [dismissable]="true" [style]="{ width: '300px' }" [baseZIndex]="1000">
     <span style="font-weight: 600; font-size: 1.25rem;">Add Dimension</span>
     <div style="margin-top: 10px;">
-        <label for="name">Name</label>
-        <input id="name" type="text" maxlength="30" pInputText [(ngModel)]="dimensionForm.Name" placeholder="Enter Name" />
+        <label for="name">Name<p style="color: red; display: contents;">*</p></label>
+        <input id="name" type="text" maxlength="30" pInputText [(ngModel)]="dimensionForm.Name" placeholder="Enter Name" (input)="isdimensionFormValid()" />
+        <p *ngIf="dimensionNameFlag" style="color: red;">Dimension name already exist</p>
         <div class="dimensionform py-4">
             <input id="length" type="number" min="0" max="999" pInputText [(ngModel)]="dimensionForm.Length" placeholder="L"  (input)="onInputChange('Length')"  (keypress)="validateInput($event)"  />
 
@@ -581,7 +582,7 @@
     </div>
     <div class="button-container">
       <div class="overlay-apply">
-        <button type="button" class="btnShipColumnApply" (click)="saveDimension()" >Save</button>
+        <button type="button" class="btnShipColumnApply" (click)="saveDimension()"  [disabled]="!isdimensionFormValid()" >Save</button>
       </div>
     </div>
   </p-overlayPanel>

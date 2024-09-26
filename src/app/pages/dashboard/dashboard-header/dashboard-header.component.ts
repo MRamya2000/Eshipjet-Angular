@@ -628,7 +628,6 @@ export class DashboardHeaderComponent implements OnInit {
         this.Org_historyOrders = data;
   
         // Update the displayed data
-        this.updateDisplayedData();
       },
       (error) => {
         // Handle errors if needed
@@ -713,7 +712,6 @@ export class DashboardHeaderComponent implements OnInit {
         element.hide(event);
 
         this.isDataLoaded = true;
-        this.updateDisplayedData()
 
       });
   }
@@ -748,7 +746,6 @@ export class DashboardHeaderComponent implements OnInit {
     } else {
       this.historyOrders = Array.from(this.Org_historyOrders);
     }
-    this.updateDisplayedData()
 
   }
 
@@ -922,7 +919,7 @@ onShipmentTypeChange(event: any): void {
   applyCustomFilter(event: Event, field: string) {
     const inputValue = (event.target as HTMLInputElement).value.toLowerCase();
 
-    this.displayedArray = this.Org_historyOrders.filter(order => {
+    this.historyOrders = this.Org_historyOrders.filter(order => {
         // Access the nested property using a helper function
         const fieldValue = this.resolveField(order, field);
         return fieldValue?.toString().toLowerCase().includes(inputValue);
@@ -994,19 +991,6 @@ private resolveField(obj: any, path: string) {
     this.minShipToDate = selectedFromDate ? new Date(selectedFromDate) : null;
   }
 
-   // Update the displayed data based on the current page
-   updateDisplayedData() {
-    const start = this.page * this.rows;
-    const end = Math.min(this.historyOrders.length, start + this.rows);
-    this.displayedArray = this.historyOrders.slice(start, end);
-    this.totalRecords=this.historyOrders.length
-  }
-
-  // Handle page change event from paginator
-  onPageChange(page: number) {
-    this.page = page;
-    this.updateDisplayedData();
-  }
 
   sortByField<T>(array: T[], fieldName: keyof T, ascending: boolean = true): T[] {
     return array.sort((a, b) => {
