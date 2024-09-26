@@ -23,6 +23,7 @@ import { GetAllDataService } from 'src/app/services/ship-now/get-all-data.servic
 import { SharedService } from 'src/app/services/ship-now/shared.service';
 import { ShipRequestToShipNowService } from 'src/app/services/ship-now/shiprequesttoshipnow.service';
 import {CookieService} from 'ngx-cookie-service';
+import { ShipToComponent } from 'src/app/popup/ship-to/ship-to.component';
 
 
 @Component({
@@ -34,7 +35,8 @@ export class ShipToFromComponent {
   @ViewChild('dt2') addrdt: any;
   @Input() shipment!: any;
   @ViewChild(AddressBookPopupComponent) popup: AddressBookPopupComponent;
-  
+  @ViewChild(ShipToComponent) shipToPopup:  ShipToComponent;
+
   @Input() refreshFlag: boolean = false;
 
   states: Array<any> = [
@@ -379,6 +381,10 @@ export class ShipToFromComponent {
     this.showOverlay = true;
     this.formType=type
   };
+  showPopupShipTo(): void {
+    this.shipToPopup.showPopUp = true;
+    this.showOverlay = true;
+  }
   handlePopupClose(){
     this.showOverlay = false;
   }
