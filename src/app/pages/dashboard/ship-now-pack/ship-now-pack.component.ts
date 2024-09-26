@@ -11,6 +11,8 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { PackInfoComponent } from './pack-info/pack-info.component';
 import { ConfirmPopupComponent } from 'src/app/popup/confirm-popup/confirm-popup.component';
 import { WarningPopupComponent } from 'src/app/popup/warning-popup/warning-popup.component';
+import { OverlayPanel } from 'primeng/overlaypanel';
+import { CookieService } from 'ngx-cookie-service';
 
 interface Product {
   product: string;
@@ -47,6 +49,11 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   @Input() shipment!: any;
   @Input() refreshFlag: boolean = false;
+  @ViewChild('adddimension') dimensionOver: OverlayPanel;
+
+
+  dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
+  dimensionNameFlag: boolean;
 
   dialogColumns = [
     {
@@ -94,7 +101,17 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   rows = 50;
   totalRecords = 0;
   locationData :any;
-    constructor(private ShipNowService: ShipNowService,private storageService:StorageService,private dataService:GetAllDataService,private fb: FormBuilder,private sharedService : SharedService,private erpService : ERPSHIPService, private dialogService: DialogService) { }
+  locationId: any;
+  selectedProductRow=0;
+  selectedTableArray:any;
+  constructor(private ShipNowService: ShipNowService,
+                private cookieService: CookieService,
+                private storageService:StorageService,
+                private dataService:GetAllDataService,
+                private fb: FormBuilder,
+                private sharedService : SharedService,
+                private erpService : ERPSHIPService, 
+                private dialogService: DialogService) { }
   ngOnChanges(changes: SimpleChanges): void {
     console.log(this.shipment);
     if(this.autopackFlag)
@@ -169,6 +186,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   form: FormGroup;
   ngOnInit(): void {
     this.retrieveStoredItem();
+    this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+
     this.sharedService.getShipmentData().subscribe(data => {
       if (data) {
         this.shipment = data;
@@ -221,7 +240,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     
   }
   
-  retrieveStoredItem(): void {
+  retrieveStoredItem(value:any=null): void {
     // const storedItem = this.storageService.getItem<any>('data');
     // if (storedItem) {
     //   this.Dimensions = storedItem.dimensions;
@@ -229,6 +248,11 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     this.erpService.getLocationMasterData().subscribe((data) => {
       this.locationData = data;
       this.Dimensions = data.dimensions;
+      if(this.selectedTableArray&&this.selectedTableArray=='products'){
+      this.products[this.selectedProductRow]['dimension']=value
+      }else if(this.selectedTableArray&&this.selectedTableArray=='packedItems'){
+      this.packedItems[this.selectedProductRow]['dimension']=value
+      }
     });
   }
 
@@ -555,6 +579,7 @@ deleteAllHU()
   
   onInputChange() {
     this.dataService.setPackingInfoData(this.packedItems);
+    console.log(this.products)
   }
     
   
@@ -1375,5 +1400,55 @@ mapDataToProducts(data: any): void {
       event.preventDefault();
     }
   }
-      
+  saveDimension(){
+    this.dimensionNameFlag=false
+    this.Dimensions.forEach((item)=>{
+      if(item.Name===this.dimensionForm.Name){
+        this.dimensionForm.Name=null
+        this.dimensionNameFlag=true
+      }
+    })
+    if(!this.dimensionNameFlag){
+      this.dimensionForm.LocationId=this.locationId
+    const dimesionValue=this.dimensionForm.Length+'x'+this.dimensionForm.Width+'x'+this.dimensionForm.Height
+    this.dimensionForm.dimensionvalue=dimesionValue
+    this.erpService.saveRecordData('dimensions',this.dimensionForm).subscribe(
+      (response) => {
+     this.retrieveStoredItem(this.dimensionForm.Name);
+      this.dimensionOver.hide();
+            })
+
+    }
+      }
+  
+  cancelDimension(){
+    this.dimensionOver.hide()
+  }
+  
+
+  dimensionOnInputChange(field) {
+    const value = this.dimensionForm[field];
+    if (value < 0 || value > 999 ) {
+      this.dimensionForm[field]=null
+    }
+    this.isdimensionFormValid();
+   
+  }
+  restDimensionForm(){
+    this.dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
+
+  }
+isdimensionFormValid(): boolean {
+  return this.dimensionForm.Name && 
+         this.dimensionForm.Length !== null && 
+         this.dimensionForm.Width !== null && 
+         this.dimensionForm.Height !== null;
+}
+addDimensionOpen(event: Event,i,tableArray){
+    if (this.dimensionOver) {
+      this.dimensionOver.show(event);
+      this.selectedProductRow=i
+      this.selectedTableArray=tableArray
+}
+}
 }

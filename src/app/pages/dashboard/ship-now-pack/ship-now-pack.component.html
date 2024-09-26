@@ -22,15 +22,15 @@
         </div>
         <!-- Length Input -->
         <div class="col-auto">
-          <input pInputText formControlName="length" id="length" style="width: 50px !important;" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
+          <input pInputText formControlName="length"  placeholder="L" id="length" style="width: 55px !important;" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
         </div>
         <!-- Width Input -->
         <div class="col-auto">
-          <input pInputText formControlName="width" id="width" style="width: 50px !important;" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
+          <input pInputText formControlName="width"  placeholder="W" id="width" style="width: 55px !important;" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
         </div>
         <!-- Height Input -->
         <div class="col-auto">
-          <input pInputText formControlName="height" id="height" style="width: 50px !important;" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
+          <input pInputText formControlName="height"   placeholder="H" id="height" style="width: 55px !important;" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
         </div>
         <!-- Packages/Weight Labels -->
         <div class="col-auto">
@@ -141,7 +141,13 @@
                 <p-cellEditor>
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
-                      <p-dropdown  optionLabel="Name" placeholder="select" [options]="Dimensions" optionValue="Name" [(ngModel)]="product.dimension" (onChange)="onInputChange()" appendTo="body"></p-dropdown>
+                      <div class="dimensionDropdown">
+                        <p-dropdown
+                        optionLabel="Name" placeholder="select" [options]="Dimensions" optionValue="Name" [(ngModel)]="product.dimension" (onChange)="onInputChange()" appendTo="body">
+                    </p-dropdown>
+                    <i class="pi pi-plus" (click)="addDimensionOpen($event,i,'products')"
+                        style="cursor: pointer; color:gray; padding-top: 12px;"></i>
+                  </div>
                     </div>
                 </ng-template>
                 <ng-template pTemplate="output">
@@ -303,10 +309,14 @@
        <td pEditableColumn>
          <p-cellEditor>
              <ng-template pTemplate="input">
-                 <div class="">
-                   <p-dropdown  optionLabel="Name" editable="true" [options]="Dimensions" optionValue="dimensionvalue" [(ngModel)]="item.dimension" (onChange)="onInputChange()" appendTo="body"></p-dropdown>
-   
-                 </div>
+              <div class="dimensionDropdown">
+                <p-dropdown
+                optionLabel="Name" editable="true" [options]="Dimensions" optionValue="Name" [(ngModel)]="item.dimension" (onChange)="onInputChange()" appendTo="body">
+            </p-dropdown>
+            <i class="pi pi-plus" (click)="addDimensionOpen($event,i,'packedItems')"
+                style="cursor: pointer; color:gray; padding-top: 12px;"></i>
+          </div>
+                 
              </ng-template>
              <ng-template pTemplate="output">
                  {{ item.dimension }}
@@ -402,6 +412,27 @@
       
     </div>
   </div>
+  <p-overlayPanel #adddimension  (onHide)="restDimensionForm()"  [showCloseIcon]="true" [dismissable]="true" [style]="{ width: '300px' }" [baseZIndex]="1000">
+    <span style="font-weight: 600; font-size: 1.25rem;">Add Dimension</span>
+    <div style="margin-top: 10px;">
+        <label for="name">Name<p style="color: red; display: contents;">*</p></label>
+        <input id="name" type="text" maxlength="30" pInputText [(ngModel)]="dimensionForm.Name" placeholder="Enter Name" (input)="isdimensionFormValid()" />
+        <p *ngIf="dimensionNameFlag" style="color: red;">Dimension name already exist</p>
+        <div class="dimensionform py-4">
+            <input id="length" type="number" min="0" max="999" pInputText [(ngModel)]="dimensionForm.Length" placeholder="L"  (input)="dimensionOnInputChange('Length')"  (keypress)="validateInput($event)"  />
+
+            <input id="width" type="number" min="0" max="999" pInputText [(ngModel)]="dimensionForm.Width" placeholder="W" (input)="dimensionOnInputChange('Width')"   (keypress)="validateInput($event)"  />
+    
+            <input id="height" type="number" min="0" max="999" pInputText [(ngModel)]="dimensionForm.Height" placeholder="H"  (input)="dimensionOnInputChange('Height')"  (keypress)="validateInput($event)"   />
+        </div>
+       
+    </div>
+    <div class="button-container">
+      <div class="overlay-apply">
+        <button type="button" class="btnShipColumnApply" (click)="saveDimension()"  [disabled]="!isdimensionFormValid()" >Save</button>
+      </div>
+    </div>
+  </p-overlayPanel>
   <p-confirmDialog
     key="positionDialog"
     [position]="position"

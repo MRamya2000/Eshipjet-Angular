@@ -194,6 +194,8 @@ export class ShipRequestModalComponent {
   userContext: any;
   locationId: any;
   dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
+  dimensionNameFlag: boolean;
+  selectedProductRow: any;
   closeShipScreen(): void {
     // this.location.back();
     this.router.navigate(['home/shiprequest']);
@@ -1764,19 +1766,27 @@ if (descriptionIndex !== -1) {
 
   }
   saveDimension(){
-    this.dimensionForm.LocationId=this.locationId
+    this.dimensionNameFlag=false
+    this.dimensionOptions.forEach((item)=>{
+      if(item.label===this.dimensionForm.Name){
+        this.dimensionForm.Name=null
+        this.dimensionNameFlag=true
+      }
+    })
+    if(!this.dimensionNameFlag){
+      this.dimensionForm.LocationId=this.locationId
     const dimesionValue=this.dimensionForm.Length+'x'+this.dimensionForm.Width+'x'+this.dimensionForm.Height
     this.dimensionForm.dimensionvalue=dimesionValue
-
-
     this.xfservice.saveRecordData('dimensions',this.dimensionForm).subscribe(
       (response) => {
       this.refreshDimensionOptions();
       this.dimensionOver.hide();
-      this.products[0]['Dimension']=this.dimensionForm.Name;
+      this.products[this.selectedProductRow]['Dimension']=this.dimensionForm.Name;
 
       })
-  }
+
+    }
+      }
   
   cancelDimension(){
     this.dimensionOver.hide()
@@ -1787,12 +1797,13 @@ if (descriptionIndex !== -1) {
       event.preventDefault();
     }
   }
-  
+
   onInputChange(field) {
     const value = this.dimensionForm[field];
     if (value < 0 || value > 999 ) {
       this.dimensionForm[field]=null
     }
+    this.isdimensionFormValid();
    
   }
   restDimensionForm(){
@@ -1811,4 +1822,17 @@ if (descriptionIndex !== -1) {
       }));
   })
 }
+isdimensionFormValid(): boolean {
+  return this.dimensionForm.Name && 
+         this.dimensionForm.Length !== null && 
+         this.dimensionForm.Width !== null && 
+         this.dimensionForm.Height !== null;
+}
+addDimensionOpen(event: Event,i){
+  if (this.dimensionOver) {
+    this.dimensionOver.show(event);
+    this.selectedProductRow=i
+}
+}
+
 }
