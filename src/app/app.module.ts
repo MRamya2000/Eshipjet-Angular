@@ -174,6 +174,7 @@ import { RouterModule } from '@angular/router';
 import { ConfigTableComponent } from './config-table/config-table.component';
 import { ColConfigComponent } from './col-config/col-config.component';
 import { ConfirmPopupComponent } from './popup/confirm-popup/confirm-popup.component';
+import { DialogTableComponent } from './dialog-table/dialog-table.component';
 
 
 
@@ -238,6 +239,7 @@ import { ConfirmPopupComponent } from './popup/confirm-popup/confirm-popup.compo
         ConfigTableComponent,
         ColConfigComponent,
         ConfirmPopupComponent,
+        DialogTableComponent
     ],
     bootstrap: [AppComponent], imports: [
         RouterModule.forRoot([]),

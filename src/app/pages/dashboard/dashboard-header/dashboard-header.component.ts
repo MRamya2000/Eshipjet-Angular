@@ -54,6 +54,50 @@ export class DashboardHeaderComponent implements OnInit {
   showWarning: boolean = false;
   @ViewChild('ot') overlayPanel: OverlayPanel;
 
+  columns = [
+    {
+      header: 'Requests ID',
+      fieldName: 'details.HeaderInfo.DocumentNumber',
+    },
+    {
+      header: 'Ship Date',
+      fieldName: 'details.HeaderInfo.ShipDate',
+    },
+    {
+      header: 'Carrier Name',
+      fieldName: 'details.CarrierDetails.Carrier',
+    },
+    {
+      header: 'Service Level',
+      fieldName: 'details.Packages[0].ItemsInfo[0].Class',
+    },
+    {
+      header: 'Ship To Company',
+      fieldName: 'details.ShipTo.COMPANY',
+    },
+    {
+      header: 'Ship To Contact Name',
+      fieldName: 'details.ShipTo.CONTACT',
+    },
+    {
+      header: 'Country',
+      fieldName: 'details.ShipTo.COUNTRY',
+    },
+    {
+      header: 'Ship To Zipcode',
+      fieldName: 'details.ShipTo.ZIPCODE',
+    },
+    
+    {
+      header: 'Tracking Number',
+      fieldName: 'details.packageDetail[0].trackingNumber',
+    },
+    {
+      header: 'Status',
+      fieldName: 'details.TrackingStatus',
+    }
+  ]
+
   showSidebar: boolean = false;
   //filters
   history_filters: any = {};

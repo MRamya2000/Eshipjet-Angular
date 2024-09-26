@@ -378,46 +378,14 @@
       <p-dialog header="Product Details" [(visible)]="displayDialog" [modal]="true"  (onHide)="closeDialog()"
           [style]="{'width': '75%'}">
         <ng-container *ngIf="productDetails">
+          <div class="col-4" style="text-align: right">
+            <input type="text" pInputText size="50" placeholder="Global Filter"
+                   (input)="applyFilterGlobal($event)" style="width:auto">
+          </div>
+          <app-dialog-table [snoFlag]="true" [displayedData]="productDetails" [sharedViewFunction]="selectProduct.bind(this)"  [columns]="dialogColumns"></app-dialog-table>
           <!-- Table with pagination and template reference variable #dt -->
-          <p-table #dt [value]="displayedArray" [scrollable]="true" class="p-datatable-sm mt-3" 
-          [paginator]="false" 
-          [rows]="rows" [first]="page * rows"
-              [showCurrentPageReport]="true" [rowsPerPageOptions]="[10,25,50]" [rowHover]="true"
-              currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" dataKey="id" scrollable="true" [scrollHeight]="'400px'"> 
-   <ng-template pTemplate="caption">
-     <div style="text-align: right">
-       <input type="text" pInputText size="50" placeholder="Global Filter"
-              (input)="applyFilterGlobal($event)" style="width:auto">
-     </div>
-   </ng-template>
-   <ng-template pTemplate="header">
-     <tr>
-       <th style="white-space: nowrap; width: 50px;">#</th>
-       <th pSortableColumn="ProductNo" style="white-space: nowrap; width: 120px;">Product Code <p-sortIcon field="ProductNo"></p-sortIcon></th>
-       <th pSortableColumn="Description" style="white-space: nowrap; width: 200px;">Description <p-sortIcon field="Description"></p-sortIcon></th>
-       <th pSortableColumn="epc" style="white-space: nowrap; width: 200px;">EPC-RFID No <p-sortIcon field="epc"></p-sortIcon></th>
-       <th pSortableColumn="Quantity" style="white-space: nowrap; width: 100px;">Quantity <p-sortIcon field="Quantity"></p-sortIcon></th>
-       <!-- <th pSortableColumn="UnitWeight" style="white-space: nowrap; width: 100px;">Unit Weight <p-sortIcon field="UnitWeight"></p-sortIcon></th> -->
-       <!-- <th pSortableColumn="Dimension" style="white-space: nowrap; width: 150px;">Dimension <p-sortIcon field="Dimension"></p-sortIcon></th> -->
-     </tr>
-   </ng-template>
-   <ng-template pTemplate="body" let-item let-i="rowIndex">
-     <tr style="cursor: pointer;" (click)="selectProduct(item,i)">
-       <td>{{ i + 1 }}</td>
-       <td>{{ item.ProductNo }}</td>
-       <td>{{ item.Description }}</td>
-       <td>{{ item.epc }}</td>
-       <td>{{ item.Quantity }}</td> <!-- Adjust based on your data -->
-       <!-- <td>{{ item.UnitWeight }}</td> -->
-       <!-- <td>{{ item.Dimension }}</td> -->
-     </tr>
-   </ng-template>
-  </p-table>
-  
+         
         </ng-container>
-               
-        <app-paginator *ngIf="displayDialog" [page]="page" [rows]="rows" [totalRecords]="totalRecords" (pageChange)="onPageChange($event)">
-        </app-paginator>
       </p-dialog>
       
       <p-dialog header="Product Details" [(visible)]="displayProductDetails" [modal]="true"
