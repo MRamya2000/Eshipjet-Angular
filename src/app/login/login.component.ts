@@ -1,11 +1,12 @@
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Validators, FormControl, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ERPSHIPService } from '../erpship.service';
 import { RegisterCompanyService } from '../register-company.service';
 import { UserDataService } from '../services/user-data.service';
 import { MessageService } from 'primeng/api';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -13,6 +14,7 @@ import { MessageService } from 'primeng/api';
 })
 export class LoginComponent implements OnInit {
   constructor(private router: Router, private xfservice: ERPSHIPService,private regcomservise:RegisterCompanyService,private userContext : UserDataService,private messageService:MessageService) { }
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   loginForm: any;
   submitted = false;
   openRegisterFormDialog=false;
@@ -72,12 +74,7 @@ payload={login: "", password: ""}
         this.isValid = false;
         if(error.error.status === false)
         {
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Error',
-            detail: 'Failed to login.Please check username and password',
-            life: 3000
-          });
+          this.warningPopup.showWarning('Failed to login.Please check username and password');
         }
 
       });

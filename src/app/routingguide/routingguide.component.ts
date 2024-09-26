@@ -75,12 +75,12 @@ export class RoutingguideComponent {
     this.ruledata.tabledata = this.tabledata as never;
    // console.log(JSON.stringify(this.ruledata))
     this.xfservice.saveRGRules(this.ruledata).subscribe((data: any) => {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'success',
-        summary: 'Template',
-        detail: 'Routing Guide Rules are successfully saved.',
-      });
+      // this.messageService.add({
+      //   key: 'tc',
+      //   severity: 'success',
+      //   summary: 'Template',
+      //   detail: 'Routing Guide Rules are successfully saved.',
+      // });
       this.xfservice.getRGRules().subscribe((data:any)=>{  
         this.rules=data
 

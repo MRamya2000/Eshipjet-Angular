@@ -25,6 +25,7 @@ import {
   MonacoStandaloneCodeEditor
 } from '@materia-ui/ngx-monaco-editor';
 import { UserDataService } from '../services/user-data.service';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 
 @Component({
   selector: 'app-pack-ship-v2',
@@ -32,7 +33,7 @@ import { UserDataService } from '../services/user-data.service';
   styleUrls: ['./pack-ship-v2.component.scss'], providers: [MessageService]
 })
 export class PackShipV2Component implements OnInit, AfterViewInit{
-
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   @ViewChild('dt1') dt: any;
   @ViewChild('dt2') addrdt: any;
   @ViewChild('fsdt') freightdt: any;
@@ -727,12 +728,12 @@ export class PackShipV2Component implements OnInit, AfterViewInit{
     this.xfservice.savePackShipDefaults(this.packShipDef).subscribe((data) => {
 
       element.hide(event);
-      this.messageService.add({
-        key: 'tc',
-        severity: 'success',
-        summary: 'Template',
-        detail: 'Pack&Ship Defaultsare successfully saved.',
-      });
+      // this.messageService.add({
+      //   key: 'tc',
+      //   severity: 'success',
+      //   summary: 'Template',
+      //   detail: 'Pack&Ship Defaultsare successfully saved.',
+      // });
     });
 
   }
@@ -1028,12 +1029,12 @@ export class PackShipV2Component implements OnInit, AfterViewInit{
     this.packShipDef['HU'] = hudetails['HU'];
 
     this.xfservice.deleteHUSAP(this.packShipDef).subscribe((data: any) => {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'success',
-        summary: 'Success',
-        detail: "HU deleted successfully",
-      });
+      // this.messageService.add({
+      //   key: 'tc',
+      //   severity: 'success',
+      //   summary: 'Success',
+      //   detail: "HU deleted successfully",
+      // });
       this.getExternalDelivery();
       this.currentHU = ''
     })
@@ -1220,12 +1221,7 @@ export class PackShipV2Component implements OnInit, AfterViewInit{
   processBoxEnter() {
     const selectedbox = this.shipment.Packages.filter((box: any) => box.HU == this.currentHU.trimStart().trimEnd());
     if (selectedbox.length < 1) {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'error',
-        summary: 'Error',
-        detail: "Box Doesn't exist! Enter valid Box Number.",
-      });
+      this.warningPopup.showWarning("Box Doesn't exist! Enter valid Box Number.");
     } else {
       this.selectedHU = selectedbox[0];
       this.productelm.nativeElement.focus();
@@ -1266,12 +1262,7 @@ export class PackShipV2Component implements OnInit, AfterViewInit{
 
 
     } else {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'error',
-        summary: 'Error',
-        detail: "Batch Number " + this.currentProductBach + "is not available or Not valid.",
-      });
+      this.warningPopup.showWarning("Batch Number " + this.currentProductBach + "is not available or Not valid.");
     }
 
   }
@@ -1406,12 +1397,7 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
       //alert('Repeate Pack:')
       const selectdProduct = this.shipment.Items.filter((item: any) => (item.ItemNo == this.currentProduct.trimStart().trimEnd()) && (item.Balance > 0));
       if (selectdProduct.length < 1) {
-        this.messageService.add({
-          key: 'tc',
-          severity: 'error',
-          summary: 'Error',
-          detail: "Poduct Doesn't exist! Enter valid Product Number.",
-        });
+        this.warningPopup.showWarning("Poduct Doesn't exist! Enter valid Product Number.");
       } else {
 
         const total_available_quantity = selectdProduct.reduce((sum: any, item: any) => sum + item.Balance, 0);
@@ -1427,39 +1413,19 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
     else {
       const selectdProduct = this.shipment.Items.filter((item: any) => (item.ItemNo == this.currentProduct.trimStart().trimEnd()) && (item.Balance > 0));
       if (selectdProduct.length < 1) {
-        this.messageService.add({
-          key: 'tc',
-          severity: 'error',
-          summary: 'Error',
-          detail: "Poduct Doesn't exist! Enter valid Product Number.",
-        });
+        this.warningPopup.showWarning("Poduct Doesn't exist! Enter valid Product Number.");
       } else if ((selectdProduct[0].Balance < this.currentProductQuantity)) {
 
-        this.messageService.add({
-          key: 'tc',
-          severity: 'error',
-          summary: 'Error',
-          detail: "Poduct Quantity is not available! Enter valid Product Quantity.",
-        });
+        this.warningPopup.showWarning("Poduct Quantity is not available! Enter valid Product Quantity.");
 
       } else if (this.currentProductQuantity < 1) {
 
-        this.messageService.add({
-          key: 'tc',
-          severity: 'error',
-          summary: 'Error',
-          detail: "Poduct Quantity is not available! Enter valid Product Quantity.",
-        });
+        this.warningPopup.showWarning("Poduct Quantity is not available! Enter valid Product Quantity.");
 
       } else if (selectdProduct[0].BatchNo.length > 0) {
 
         this.batchelm.nativeElement.focus();
-        this.messageService.add({
-          key: 'tc',
-          severity: 'error',
-          summary: 'Error',
-          detail: "Scan Batch Number",
-        });
+        this.warningPopup.showWarning("Please Scan Batch Number");
 
       } else {
 
@@ -1530,21 +1496,11 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
   createHUList(): void {
 
     if (this.shipment.HeaderInfo.DocumentNumber == "") {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'error',
-        summary: 'Error',
-        detail: "Please enter valid Document Number",
-      });
+      this.warningPopup.showWarning("Please enter valid Document Number");
 
     }
     else if (this.packagingMaterial == "") {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'error',
-        summary: 'Error',
-        detail: "Please Select Packaging Material",
-      });
+      this.warningPopup.showWarning("Please Select Packaging Material");
 
     }
     else {
@@ -1735,12 +1691,7 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
           this.rateloading = false;
           if (data.status == "Error") {
             data.Errors.forEach((err: any) => {
-              this.messageService.add({
-                key: 'tc',
-                severity: 'error',
-                summary: 'Error',
-                detail: err,
-              });
+              this.warningPopup.showWarning(err);
             })
 
           } else {
@@ -1863,12 +1814,12 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
       .subscribe((data) => {
         console.log("ClearShip is :" + JSON.stringify(this.clearShip))
         this.shipment = Object.assign({}, this.clearShip);
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Ship Request',
-          detail: 'ShipRequest Successfully saved',
-        });
+        // this.messageService.add({
+        //   key: 'tc',
+        //   severity: 'success',
+        //   summary: 'Ship Request',
+        //   detail: 'ShipRequest Successfully saved',
+        // });
 
 
       });
@@ -1926,12 +1877,7 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
         this.shipment.CarrierDetails.ServiceName = data[0].details.shippingProcess.carrierDetails[0].ServiceCode;
       }
       else {
-        this.messageService.add({
-          key: 'tc',
-          severity: 'error',
-          summary: 'Error',
-          detail: 'No Rules found for given Parameters',
-        });
+        this.warningPopup.showWarning('No Rules found for given Parameters');
 
       }
 
@@ -1962,12 +1908,7 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
         this.shiploading = false;
         if (data.status == "Error") {
           data.Errors.forEach((err: any) => {
-            this.messageService.add({
-              key: 'tc',
-              severity: 'error',
-              summary: 'Error',
-              detail: err,
-            });
+            this.warningPopup.showWarning(err);
           })
         }
         else if (data.status == "Success") {
@@ -1977,12 +1918,12 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
           this.xfservice
             .SaveShipment(manifestship)
             .subscribe((sdata) => {
-              this.messageService.add({
-                key: 'tc',
-                severity: 'success',
-                summary: 'Shipment',
-                detail: 'Shipment Processed Successfully',
-              });
+              // this.messageService.add({
+              //   key: 'tc',
+              //   severity: 'success',
+              //   summary: 'Shipment',
+              //   detail: 'Shipment Processed Successfully',
+              // });
 
             });
         }
@@ -1990,12 +1931,7 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
 
         (error) => {
           this.shiploading = false;
-          this.messageService.add({
-            key: 'tc',
-            severity: 'error',
-            summary: 'Error',
-            detail: error.message,
-          });
+          this.warningPopup.showWarning(error.message);
 
         }
 
@@ -2296,12 +2232,12 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
       .subscribe((data) => {
 
         this.tableProperties_dialog = false
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Template',
-          detail: templatename + ' Properties are successfully saved.',
-        });
+        // this.messageService.add({
+        //   key: 'tc',
+        //   severity: 'success',
+        //   summary: 'Template',
+        //   detail: templatename + ' Properties are successfully saved.',
+        // });
         this.property_dialog = false;
 
       });
@@ -2316,12 +2252,12 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
       .subscribe((data) => {
 
         this.tableProperties_dialog = false
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Template',
-          detail: 'HistoryTable' + ' Properties are successfully saved.',
-        });
+        // this.messageService.add({
+        //   key: 'tc',
+        //   severity: 'success',
+        //   summary: 'Template',
+        //   detail: 'HistoryTable' + ' Properties are successfully saved.',
+        // });
         this.property_dialog = false;
 
       });
@@ -2337,12 +2273,12 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
       .subscribe((data) => {
 
         this.tableProperties_dialog = false
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Template',
-          detail: templatename + ' Properties are successfully saved.',
-        });
+        // this.messageService.add({
+        //   key: 'tc',
+        //   severity: 'success',
+        //   summary: 'Template',
+        //   detail: templatename + ' Properties are successfully saved.',
+        // });
 
         element.hide(event);
       });
@@ -2460,12 +2396,7 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
     var isfieldexist = []
     isfieldexist = this.ShipScreen[this.currentSelected_Block_Name].fields.filter((item: any) => item.fieldName == this.newField)
     if (isfieldexist.length > 0) {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'error',
-        summary: 'Template',
-        detail: 'Field Name with: ' + this.newField + ' Is Already Existed ',
-      });
+      this.warningPopup.showWarning('Field Name with: ' + this.newField + ' Is Already Existed ');
 
     } else {
       var newfieldmodel = Object.assign({}, this.LocationMasterData['FieldModel'][0].details)
@@ -2486,12 +2417,7 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
     var isfieldexist = []
     isfieldexist = this.ShipScreen[this.currentSelected_Block_Name].fields.filter((item: any) => item.fieldName == this.newField)
     if (isfieldexist.length > 0) {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'error',
-        summary: 'Template',
-        detail: 'Field Name with: ' + this.newField + ' Is Already Existed ',
-      });
+      this.warningPopup.showWarning('Field Name with: ' + this.newField + ' Is Already Existed');
 
     } else {
       var newfieldmodel = Object.assign({}, this.LocationMasterData['FieldModel'][0].details)
@@ -2511,12 +2437,12 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
     this.xfservice
       .saveScreenTemplateByNameAndDescription(templatename, this.ShipScreen, description)
       .subscribe((data) => {
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Template',
-          detail: description,
-        });
+        // this.messageService.add({
+        //   key: 'tc',
+        //   severity: 'success',
+        //   summary: 'Template',
+        //   detail: description,
+        // });
       });
   }
 
@@ -2526,12 +2452,12 @@ console.log('RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR')
       .deleteFieldFromBlock(this.currentSelctedField.fieldName, this.currentSelected_Block_Name, 'Deleted ' + this.currentSelctedField.fieldName + ' from ' + this.currentSelected_Block_Name, 'ShipScreen')
       .subscribe((data) => {
         this.ShipScreen = data[0].details;
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Template',
-          detail: 'Deleted ' + this.currentSelctedField.fieldName + ' from ' + this.currentSelected_Block_Name
-        });
+        // this.messageService.add({
+        //   key: 'tc',
+        //   severity: 'success',
+        //   summary: 'Template',
+        //   detail: 'Deleted ' + this.currentSelctedField.fieldName + ' from ' + this.currentSelected_Block_Name
+        // });
 
         this.property_dialog = false;
       });
