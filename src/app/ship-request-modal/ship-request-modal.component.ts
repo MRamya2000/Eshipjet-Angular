@@ -195,6 +195,7 @@ export class ShipRequestModalComponent {
   locationId: any;
   dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
   dimensionNameFlag: boolean;
+  selectedProductRow: any;
   closeShipScreen(): void {
     // this.location.back();
     this.router.navigate(['home/shiprequest']);
@@ -1780,7 +1781,7 @@ if (descriptionIndex !== -1) {
       (response) => {
       this.refreshDimensionOptions();
       this.dimensionOver.hide();
-      this.products[0]['Dimension']=this.dimensionForm.Name;
+      this.products[this.selectedProductRow]['Dimension']=this.dimensionForm.Name;
 
       })
 
@@ -1826,6 +1827,12 @@ isdimensionFormValid(): boolean {
          this.dimensionForm.Length !== null && 
          this.dimensionForm.Width !== null && 
          this.dimensionForm.Height !== null;
+}
+addDimensionOpen(event: Event,i){
+  if (this.dimensionOver) {
+    this.dimensionOver.show(event);
+    this.selectedProductRow=i
+}
 }
 
 }
