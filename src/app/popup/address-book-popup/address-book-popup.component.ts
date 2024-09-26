@@ -63,20 +63,20 @@ export class AddressBookPopupComponent implements OnInit {
       this.addressbookgrid.forEach((colfield) => {
         // console.log(colfield);
         let col = {
-          field: '',
+          fieldName: '',
           header: '',
           visible: true,
           editable: false,
           fieldType: '',
           datatype: '',
         };
-        col.field = colfield.fieldName;
+        col.fieldName = colfield.fieldName;
         col.header = colfield.fieldName;
         col.editable = colfield.editable;
         col.fieldType = colfield.fieldType;
         col.datatype = colfield.datatype;
         this.addressbookfilters.push(colfield.fieldName)
-        if (col.field == 'id' || col.field == 'IsActive') {
+        if (col.fieldName == 'id' || col.fieldName == 'IsActive') {
           col.visible = false;
         }
         if (col.visible) {
@@ -92,7 +92,7 @@ export class AddressBookPopupComponent implements OnInit {
             col.header='ADDRESS LINE3'
           }
 
-          if (col.field === "AddressLine3"){
+          if (col.fieldName === "AddressLine3"){
             this.addressbookcols.splice(4, 0, col);
           }else 
           {this.addressbookcols.push(col);}

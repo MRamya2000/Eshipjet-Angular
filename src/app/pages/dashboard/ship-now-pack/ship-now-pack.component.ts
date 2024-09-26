@@ -67,6 +67,12 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     }
   ]
 
+  selectedProductColumns=[
+    {header:'Product',fieldName: 'product'},
+    {header:'Description',fieldName: 'description'},
+    {header:'Quantity',fieldName: 'partialQuantity'}
+  ]
+
   package1: any; // or a default value
   weight1: any; // or a default value
   position: string = 'center';

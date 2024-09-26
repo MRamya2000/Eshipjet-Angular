@@ -11,7 +11,7 @@
         <tr>
           <th *ngIf="snoFlag" style="white-space: nowrap; width: 50px;">#</th>
           <th *ngFor="let col of columns" pSortableColumn="{{col.fieldName}}">
-            {{ col.header }}  <p-sortIcon field="{{col.fieldName}}"></p-sortIcon>
+            {{ col.header | titlecase }}  <p-sortIcon field="{{col.fieldName}}"></p-sortIcon>
           </th>
         </tr>
       </ng-template>

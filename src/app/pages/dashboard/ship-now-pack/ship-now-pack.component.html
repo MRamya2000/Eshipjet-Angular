@@ -389,31 +389,9 @@
       </p-dialog>
       
       <p-dialog header="Product Details" [(visible)]="displayProductDetails" [modal]="true"
-          [style]="{'width': '75%'}">
-        <p-table [value]="selectedProduct.ItemsInfo" scrollable="true" [scrollHeight]="'400px'" class="p-datatable-sm">
-          <ng-template pTemplate="header">
-            <tr>
-              <th>Product</th>
-              <th>Description</th>
-              <!-- <th>Total Quantity</th>
-              <th>Balance Quantity</th> -->
-              <th>Quantity</th>
-              <!-- <th>Is Serial</th>
-              <th>Is DG</th> -->
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="body" let-item>
-            <tr>
-              <td>{{ item.product  }}</td>
-              <td>{{ item.description }}</td>
-              <!-- <td>{{ item.totalQuantity }}</td>
-              <td>{{ item.balanceQuantity }}</td> -->
-              <td>{{ item.partialQuantity }}</td>
-              <!-- <td>{{ item.isSerial }}</td>
-              <td>{{ item.isDG }}</td> -->
-            </tr>
-          </ng-template>
-        </p-table>
+          [style]="{'width': '75%'}">      
+        <app-dialog-table [displayedData]="selectedProduct.ItemsInfo" [snoFlag]="false"
+        [columns]="selectedProductColumns"></app-dialog-table>
       </p-dialog>
       
       
