@@ -25,7 +25,7 @@
   }
   
   .custom-button {
-    border: 1px solid #393A3D !important;
+    // border: 1px solid #393A3D !important;
     background-color: #fff !important;
     color: #393b3d !important;
     border-radius: 4px;
@@ -52,15 +52,16 @@
 }
 
   ::ng-deep .custom-button .p-button { 
+    border: 1px solid #393A3D !important;
     height: 30px !important;
-    width: 56px !important;
+    width: 50px !important;
   }
 
   ::ng-deep .custom-button .p-button .p-button-label {
     color: #393b3d !important;
     text-align: center;
     font-size: 16px !important;
-    padding-bottom: 7px;
+    padding-bottom: 2px;
     padding-right: 13px;
   }
 
@@ -121,10 +122,10 @@
     color: #ffa500;
   }
 
-  .custom-button {
-    height: 28px !important;
-    width: 50px !important;
-  }
+  // .custom-button {
+  //   height: 28px !important;
+  //   width: 50px !important;
+  // }
 
   .custom-button:hover {
     color: #393b3d !important;

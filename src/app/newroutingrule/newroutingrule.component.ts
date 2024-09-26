@@ -5,6 +5,7 @@ import { ERPSHIPService } from '../erpship.service';
 import { MessageService } from 'primeng/api';
 
 import { JsonPipe, Location } from '@angular/common'
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 
 @Component({
   selector: 'app-newroutingrule',
@@ -12,6 +13,7 @@ import { JsonPipe, Location } from '@angular/common'
   styleUrls: ['./newroutingrule.component.scss'], providers: [MessageService],
 })
 export class NewroutingruleComponent {
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   newRule_flag = false;
   locations = [];
   //rules:any=[];
@@ -222,12 +224,7 @@ this.ruledata['defaults']= this.defaultObjects
         })
 
       })
-      this.messageService.add({
-        key: 'tc',
-        severity: 'success',
-        summary: 'Template',
-        detail: 'Routing Guide Rules are successfully saved.',
-      });
+      // this.warningPopup.showWarning('Routing Guide Rules are successfully saved.');
       this.location.back()
 
     }
@@ -244,12 +241,7 @@ this.ruledata['defaults']= this.defaultObjects
     this.tabNames.push(Object.assign(this.newtab));
     this.xfservice.saveScreenTemplateByName('newrgruletabs', this.tabNames).subscribe((data: any) => {
 
-      this.messageService.add({
-        key: 'tc',
-        severity: 'success',
-        summary: 'Template',
-        detail: 'New Tab name added successfully.',
-      });
+      // this.warningPopup.showWarning('New Tab name added successfully.');
     })
     this.newtab = {};
     this.newTabDialog_flag = false;
@@ -260,12 +252,7 @@ this.ruledata['defaults']= this.defaultObjects
   updateTabNames() {
     this.xfservice.saveScreenTemplateByName('newrgruletabs', this.tabNames).subscribe((data: any) => {
 
-      this.messageService.add({
-        key: 'tc',
-        severity: 'success',
-        summary: 'Template',
-        detail: 'Tab Names are successfully saved.',
-      });
+      // this.warningPopup.showWarning('Tab Names are successfully saved.');
     })
   }
   //To create new row for table in shipping Process tab

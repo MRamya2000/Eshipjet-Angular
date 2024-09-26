@@ -703,12 +703,7 @@ export class ShipNowComponent {
             const errorMessage = response.Errors
               ? response.Errors.join(', ')
               : 'Unknown error occurred.';
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Error',
-              detail: errorMessage,
-              life: 3000,
-            });
+            this.warningPopup.showWarning(errorMessage);
             return; // Exit the function without making the second API call
           }
 
@@ -717,12 +712,7 @@ export class ShipNowComponent {
         },
         error: (err) => {
           console.error('Error in FedEx API call:', err);
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Error',
-            detail: `Error processing ${carrierName} request. Please try again.`,
-            life: 3000,
-          });
+          this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
         },
       });
     }
@@ -743,22 +733,12 @@ export class ShipNowComponent {
 
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
       next: (shipRequestResponse) => {
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Success',
-          detail: 'Shipment processed successfully!',
-          life: 3000,
-        });
+        this.warningPopup.showWarning('Shipment processed successfully!');
         window.location.reload(); // Refresh the component or reload the page
       },
       error: (err) => {
         console.error('Error in Ship Request API call:', err);
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: 'Error processing ship request. Please try again.',
-          life: 3000,
-        });
+        this.warningPopup.showWarning('Error processing ship request. Please try again.');
       },
     });
   }
@@ -917,12 +897,7 @@ export class ShipNowComponent {
               const errorMessage = response.Errors
                 ? response.Errors.join(', ')
                 : 'Unknown error occurred.';
-              this.messageService.add({
-                severity: 'error',
-                summary: 'Error',
-                detail: errorMessage,
-                life: 3000,
-              });
+              this.warningPopup.showWarning(errorMessage);
               return; // Exit the function without making the second API call
             }
 
@@ -931,12 +906,7 @@ export class ShipNowComponent {
           },
           error: (err) => {
             console.error('Error in FedEx API call:', err);
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Error',
-              detail: `Error processing ${carrierName} request. Please try again.`,
-              life: 3000,
-            });
+            this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
           },
         });
     }
@@ -995,13 +965,7 @@ export class ShipNowComponent {
     const showNextMessage = () => {
       if (index >= messages.length) return;
 
-      this.messageService.add({
-        severity: 'error',
-        summary: 'Error',
-        detail: messages[index],
-        life: 3000,
-      });
-
+      this.warningPopup.showWarning(messages[index]);
       index++;
       setTimeout(showNextMessage, 3000); // Adjust timeout as needed
     };
@@ -1093,12 +1057,7 @@ export class ShipNowComponent {
         this.checkForShipNowConfiguration(data.columnconfig);
       },
       (error) => {
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: 'Failed to pack items. Please try again.',
-          life: 3000,
-        });
+        this.warningPopup.showWarning('Failed to pack items. Please try again.');
       }
     );
   }
@@ -1129,13 +1088,7 @@ export class ShipNowComponent {
 
             return;
           } else {
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Error',
-              detail:
-                'Auto Pack cannot be done as Handling Units are already created',
-              life: 3000,
-            });
+            this.warningPopup.showWarning('Auto Pack cannot be done as Handling Units are already created');
             return;
           }
         }

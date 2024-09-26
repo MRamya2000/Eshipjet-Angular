@@ -25,6 +25,7 @@ import {
   MonacoStandaloneCodeEditor
 } from '@materia-ui/ngx-monaco-editor';
 import { UserDataService } from '../services/user-data.service';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 
 
 @Component({
@@ -34,7 +35,7 @@ import { UserDataService } from '../services/user-data.service';
   providers: [MessageService],
 })
 export class shipComponent implements OnInit {
-
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   @ViewChild('dt1') dt: any;
   @ViewChild('dt2') addrdt: any;
   @ViewChild('fsdt') freightdt: any;
@@ -996,12 +997,7 @@ export class shipComponent implements OnInit {
           this.rateloading = false;
           if (data.status == "Error") {
             data.Errors.forEach((err: any) => {
-              this.messageService.add({
-                key: 'tc',
-                severity: 'error',
-                summary: 'Error',
-                detail: err,
-              });
+              this.warningPopup.showWarning(err);
             })
 
           } else {
@@ -1124,14 +1120,12 @@ export class shipComponent implements OnInit {
       .subscribe((data) => {
         console.log("ClearShip is :" + JSON.stringify(this.clearShip))
         this.shipment = Object.assign({}, this.clearShip);
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Ship Request',
-          detail: 'ShipRequest Successfully saved',
-        });
-
-
+        // this.messageService.add({
+        //   key: 'tc',
+        //   severity: 'success',
+        //   summary: 'Ship Request',
+        //   detail: 'ShipRequest Successfully saved',
+        // });
       });
 
   }
@@ -1187,12 +1181,7 @@ export class shipComponent implements OnInit {
         this.shipment.CarrierDetails.ServiceName = data[0].details.shippingProcess.carrierDetails[0].ServiceCode;
       }
       else {
-        this.messageService.add({
-          key: 'tc',
-          severity: 'error',
-          summary: 'Error',
-          detail: 'No Rules found for given Parameters',
-        });
+        this.warningPopup.showWarning('No Rules found for given Parameters');
 
       }
 
@@ -1223,12 +1212,7 @@ export class shipComponent implements OnInit {
         this.shiploading = false;
         if (data.status == "Error") {
           data.Errors.forEach((err: any) => {
-            this.messageService.add({
-              key: 'tc',
-              severity: 'error',
-              summary: 'Error',
-              detail: err,
-            });
+            this.warningPopup.showWarning(err);
           })
         }
         else if (data.status == "Success") {
@@ -1238,25 +1222,19 @@ export class shipComponent implements OnInit {
           this.xfservice
             .SaveShipment(manifestship)
             .subscribe((sdata) => {
-              this.messageService.add({
-                key: 'tc',
-                severity: 'success',
-                summary: 'Shipment',
-                detail: 'Shipment Processed Successfully',
-              });
-
+              // this.messageService.add({
+              //   key: 'tc',
+              //   severity: 'success',
+              //   summary: 'Shipment',
+              //   detail: 'Shipment Processed Successfully',
+              // });
             });
         }
       },
 
         (error) => {
           this.shiploading = false;
-          this.messageService.add({
-            key: 'tc',
-            severity: 'error',
-            summary: 'Error',
-            detail: error.message,
-          });
+          this.warningPopup.showWarning(error.message);
 
         }
 
@@ -1557,14 +1535,13 @@ export class shipComponent implements OnInit {
       .subscribe((data) => {
 
         this.tableProperties_dialog = false
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Template',
-          detail: templatename + ' Properties are successfully saved.',
-        });
+        // this.messageService.add({
+        //   key: 'tc',
+        //   severity: 'success',
+        //   summary: 'Template',
+        //   detail: templatename + ' Properties are successfully saved.',
+        // });
         this.property_dialog = false;
-
       });
 
   }
@@ -1577,14 +1554,13 @@ export class shipComponent implements OnInit {
       .subscribe((data) => {
 
         this.tableProperties_dialog = false
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Template',
-          detail: 'HistoryTable' + ' Properties are successfully saved.',
-        });
+        // this.messageService.add({
+        //   key: 'tc',
+        //   severity: 'success',
+        //   summary: 'Template',
+        //   detail: 'HistoryTable' + ' Properties are successfully saved.',
+        // });
         this.property_dialog = false;
-
       });
 
   }
@@ -1596,15 +1572,13 @@ export class shipComponent implements OnInit {
     this.xfservice
       .saveScreenTemplateByName(templatename, this.ShipScreen)
       .subscribe((data) => {
-
         this.tableProperties_dialog = false
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Template',
-          detail: templatename + ' Properties are successfully saved.',
-        });
-
+        // this.messageService.add({
+        //   key: 'tc',
+        //   severity: 'success',
+        //   summary: 'Template',
+        //   detail: templatename + ' Properties are successfully saved.',
+        // });
         element.hide(event);
       });
 
@@ -1721,12 +1695,7 @@ export class shipComponent implements OnInit {
     var isfieldexist = []
     isfieldexist = this.ShipScreen[this.currentSelected_Block_Name].fields.filter((item: any) => item.fieldName == this.newField)
     if (isfieldexist.length > 0) {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'error',
-        summary: 'Template',
-        detail: 'Field Name with: ' + this.newField + ' Is Already Existed ',
-      });
+      this.warningPopup.showWarning('Field Name with: ' + this.newField + ' Is Already Existed');
 
     } else {
       var newfieldmodel = Object.assign({}, this.LocationMasterData['FieldModel'][0].details)
@@ -1747,12 +1716,7 @@ export class shipComponent implements OnInit {
     var isfieldexist = []
     isfieldexist = this.ShipScreen[this.currentSelected_Block_Name].fields.filter((item: any) => item.fieldName == this.newField)
     if (isfieldexist.length > 0) {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'error',
-        summary: 'Template',
-        detail: 'Field Name with: ' + this.newField + ' Is Already Existed ',
-      });
+      this.warningPopup.showWarning('Field Name with: ' + this.newField + ' Is Already Existed');
 
     } else {
       var newfieldmodel = Object.assign({}, this.LocationMasterData['FieldModel'][0].details)
@@ -1772,12 +1736,12 @@ export class shipComponent implements OnInit {
     this.xfservice
       .saveScreenTemplateByNameAndDescription(templatename, this.ShipScreen, description)
       .subscribe((data) => {
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Template',
-          detail: description,
-        });
+        // this.messageService.add({
+        //   key: 'tc',
+        //   severity: 'success',
+        //   summary: 'Template',
+        //   detail: description,
+        // });
       });
   }
 
@@ -1787,13 +1751,12 @@ export class shipComponent implements OnInit {
       .deleteFieldFromBlock(this.currentSelctedField.fieldName, this.currentSelected_Block_Name, 'Deleted ' + this.currentSelctedField.fieldName + ' from ' + this.currentSelected_Block_Name, 'ShipScreen')
       .subscribe((data) => {
         this.ShipScreen = data[0].details;
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Template',
-          detail: 'Deleted ' + this.currentSelctedField.fieldName + ' from ' + this.currentSelected_Block_Name
-        });
-
+        // this.messageService.add({
+        //   key: 'tc',
+        //   severity: 'success',
+        //   summary: 'Template',
+        //   detail: 'Deleted ' + this.currentSelctedField.fieldName + ' from ' + this.currentSelected_Block_Name
+        // });
         this.property_dialog = false;
       });
   }

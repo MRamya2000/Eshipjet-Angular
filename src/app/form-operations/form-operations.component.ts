@@ -13,6 +13,7 @@ import {
 } from '@angular/forms';
 import { ERPSHIPService } from '../erpship.service';
 import { UserDataService } from '../services/user-data.service';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 
 @Component({
   selector: 'app-form-operations',
@@ -21,6 +22,7 @@ import { UserDataService } from '../services/user-data.service';
 })
 export class FormOperationsComponent implements OnInit {
   @ViewChild('dt') dt: any;
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
 
   selectedRecords: any[] = [];
   xformtitle:any;
@@ -309,12 +311,7 @@ export class FormOperationsComponent implements OnInit {
     this.xfservice
       .saveRecordData(this.xformName, this.masterForm.value)
       .subscribe((data) => {
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Success',
-          detail: ' Data Successfully Saved.',
-        });
+        this.warningPopup.showWarning('Data Successfully Saved.');
         this.formDialogNew = false;
         this.getFormRecords();
 
@@ -476,12 +473,7 @@ export class FormOperationsComponent implements OnInit {
 
         this.tableProperties_dialog = false;
         this.property_dialog = false;
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Success',
-          detail: ' Template Successfully Saved.',
-        });
+        this.warningPopup.showWarning('Template Successfully Saved.');
 
       }, err => { alert('Error: ' + err) });
   }

@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ConsolidationService } from '../consolidation.service';
 import { ERPSHIPService } from '../erpship.service';
 import { MessageService } from 'primeng/api';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 @Component({
   selector: 'app-consolidation',
   templateUrl: './consolidation.component.html',
@@ -10,7 +11,7 @@ import { MessageService } from 'primeng/api';
 })
 export class ConsolidationComponent {
   @ViewChild('dtshiprequest') dtshiprequest: any;
-
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   currentConsolidatedTable_Flag = true;
   currentOrdersTable_flag = true;
   isDataLoaded = false;
@@ -154,23 +155,11 @@ export class ConsolidationComponent {
   autoConsolidate() {
 if(this.selectedShipRequest.length == 0)
 {
-  this.messageService.add({
-    key: 'tc',
-    severity: 'error',
-    summary: 'Error',
-    detail: 'Please Select atleast 1 record',
-
-  });
+  this.warningPopup.showWarning('Please Select atleast 1 record');
 
 }else if ( this.selectedfields.length ==0)
 {
-  this.messageService.add({
-    key: 'tc',
-    severity: 'error',
-    summary: 'Error',
-    detail: 'Please Select Consolidate Fileds',
-
-  });
+  this.warningPopup.showWarning('Please Select Consolidate Fileds');
 }
 
 
@@ -232,12 +221,7 @@ else{
       this.selectedfields=[];
       this.selectedtemplate=''
 
-      this.messageService.add({
-        key: 'tc',
-        severity: 'success',
-        summary: 'Success',
-        detail: 'Consolidation Data Successfully Saved.',
-      });
+      this.warningPopup.showWarning('Consolidation Data Successfully Saved.');
 
     })
   }
@@ -257,12 +241,7 @@ else{
     alert(JSON.stringify(this.consolidationtemplateRecord))
     this.xfservice.saveScreenTemplateByName('consolidationscreen',this.consolidationtemplateRecord).subscribe((data:any)=>
     {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'success',
-        summary: 'Success',
-        detail: 'New Field Successfully added to consolidationfilter.',
-      });
+      this.warningPopup.showWarning('New Field Successfully added to consolidationfilter.');
     })
     this.newField={};
     this.openNewFielddialogflag=false;
@@ -288,12 +267,7 @@ else{
     //   })
     // }
  this.xfservice.saveScreenTemplateByName('consolidationscreen',this.consolidationtemplateRecord).subscribe((data:any)=>{
-  this.messageService.add({
-    key: 'tc',
-    severity: 'success',
-    summary: 'Success',
-    detail: 'Consolidation filter template Successfullyupdated',
-  });
+  this.warningPopup.showWarning('Consolidation filter template Successfullyupdated');
   this.xfservice.getScreenTemplateByName('consolidationscreen').subscribe((data:any)=>{
     this.consolidationtemplateRecord=data[0].details
     //lert(JSON.stringify(this.consolidationtemplateRecord))

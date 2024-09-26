@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ERPSHIPService } from '../erpship.service';
 import { trigger, state, style, transition, animate } from '@angular/animations';
 import { MessageService } from 'primeng/api';
 import { ActivatedRoute, Router } from '@angular/router';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 @Component({
   selector: 'app-carrier-special-service-config',
   templateUrl: './carrier-special-service-config.component.html',
@@ -23,7 +24,7 @@ import { ActivatedRoute, Router } from '@angular/router';
   ]
 })
 export class CarrierSpecialServiceConfigComponent implements OnInit {
-
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   saveButtonTitle: any = 'save'
 
   newFieldName: any = '';
@@ -132,24 +133,14 @@ export class CarrierSpecialServiceConfigComponent implements OnInit {
     }
 
     this.xfservice.saveSpecialServiceTemplate(this.currentSelectedCarrier, this.specialServiceData).subscribe((data: any) => {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'success',
-        summary: 'Special Services',
-        detail: 'Special Services are Successfully saved',
-      });
+      this.warningPopup.showWarning('Special Services are Successfully saved');
       this.specialServiceDialog_flag = false;
     })
   }
 
   SaveTotalSpecialService(){
     this.xfservice.saveSpecialServiceTemplate(this.currentSelectedCarrier, this.specialServiceData).subscribe((data: any) => {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'success',
-        summary: 'Special Services',
-        detail: 'Special Services are Successfully saved',
-      });
+      this.warningPopup.showWarning('Special Services are Successfully saved');
       this.specialServiceDialog_flag = false;
     })
   }
@@ -184,12 +175,7 @@ export class CarrierSpecialServiceConfigComponent implements OnInit {
       })
     }
     this.xfservice.saveSpecialServiceTemplate(this.currentSelectedCarrier, this.specialServiceData).subscribe((data: any) => {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'Success',
-        summary: 'Special Services',
-        detail: 'Special Services are Successfully saved',
-      });
+      this.warningPopup.showWarning('Special Services are Successfully saved');
       this.displayFieldPropertiesFlag = false
     })
   }

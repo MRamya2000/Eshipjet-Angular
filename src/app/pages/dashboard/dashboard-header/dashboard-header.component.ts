@@ -772,12 +772,7 @@ export class DashboardHeaderComponent implements OnInit {
       this.updateHeaderFormData(this.shipment);
     } else {
       // this.dataEmitter.emit(this.shipment);
-      this.messageService.add({
-        severity: 'warn',
-        summary: 'Warning',
-        detail: 'Order record not found',
-        life: 3000,
-      });
+      this.warningPopup.showWarning('Order record not found');
     }
   }
 
