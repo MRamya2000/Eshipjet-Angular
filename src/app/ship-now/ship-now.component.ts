@@ -942,13 +942,13 @@ export class ShipNowComponent {
     }
   }
 
-  validateData(data: any): boolean {
+  validateData(data: any,checkServiceName = false): boolean {
     const errorMessages: string[] = [];
 
     // Validate ServiceName
     if (
       (Array.isArray(data.CarrierDetails) && data.CarrierDetails.length == 0) ||
-      (!Array.isArray(data.CarrierDetails) && !data.CarrierDetails.ServiceName)
+      (!Array.isArray(data.CarrierDetails) && !(data.CarrierDetails.ServiceName || checkServiceName))
     ) {
       errorMessages.push(
         'Please select a service type from routing and billing details.'
@@ -1399,7 +1399,7 @@ export class ShipNowComponent {
         CarrierDetails: CarrierDetails[i],
         ShipFrom,
       };
-      // if (this.validateRateShopCarrier(freightShopPayload.CarrierDetails)) {
+      if (this.validateData(freightShopPayload,true) && this.validateRateShopCarrier(freightShopPayload.CarrierDetails)) {
       this.shipNowService
         .sendRateRequest(freightShopPayload, carrierName)
         .subscribe({
@@ -1410,7 +1410,7 @@ export class ShipNowComponent {
               const errorMessage = response.Errors
                 ? response.Errors.join(', ')
                 : 'Unknown error occurred.';
-              this.warningPopup.showWarning(errorMessage);
+                this.warningPopup.showWarning(errorMessage);
               return; // Exit the function without making the second API call
             } else {
               response.forEach((rec) => this.FreightShopResult.push(rec));
@@ -1426,6 +1426,7 @@ export class ShipNowComponent {
           },
         });
     }
+  }
   }
 
   postDefaultColumnConfiguration() {
@@ -1464,7 +1465,7 @@ export class ShipNowComponent {
   }
   validateRateShopCarrier(xitem: any, locationId?) {
     if (
-      (xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS') &&
+      ((xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS') || (xitem.Carrier == 'FedEx' || xitem.Carrier == 'UPS')) &&
       xitem.Password &&
       xitem.UserId &&
       xitem.Account &&
@@ -1473,7 +1474,7 @@ export class ShipNowComponent {
       return true;
     }
     if (
-      xitem.CarrierName == 'ABF' &&
+      (xitem.CarrierName == 'ABF' || xitem.Carrier == 'ABF') &&
       xitem.Password &&
       xitem.UserId &&
       xitem.LocationId == locationId
@@ -1481,13 +1482,13 @@ export class ShipNowComponent {
       return true;
     }
     if (
-      xitem.CarrierName == 'RL' &&
+      (xitem.CarrierName == 'RL' || xitem.Carrier == 'RL') &&
       xitem.AccessKey &&
       xitem.LocationId == locationId
     ) {
       return true;
     }
-    if (xitem.CarrierName == 'FedEx Freight') {
+    if (xitem.CarrierName == 'FedEx Freight' || xitem.Carrier == 'FedEx Freight') {
       return true;
     }
     return false;
@@ -1536,7 +1537,7 @@ export class ShipNowComponent {
             const errorMessage = response.Errors
               ? response.Errors.join(', ')
               : 'Unknown error occurred.';
-            this.warningPopup.showWarning(errorMessage);
+this.warningPopup.showWarning(errorMessage);
             return; // Exit the function without making the second API call
           } else {
             this.prepareAndSendShipRequest(
@@ -1544,12 +1545,14 @@ export class ShipNowComponent {
               'Cancelled'
             );
           }
+          this.voidPopUpVisible = false;
 
           // If no error, proceed to update the status and make the second API call
         },
         error: (err) => {
           console.error('Error in API call:', err);
           this.warningPopup.showWarning('Error processing request. Please try again.');
+          this.voidPopUpVisible = false;
         },
       });
   }
