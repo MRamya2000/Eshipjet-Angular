@@ -1,4 +1,6 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Subject, takeUntil } from 'rxjs';
+import { ERPSHIPService } from 'src/app/erpship.service';
 import { GetAllDataService } from 'src/app/services/ship-now/get-all-data.service';
 
 @Component({
@@ -6,9 +8,10 @@ import { GetAllDataService } from 'src/app/services/ship-now/get-all-data.servic
   templateUrl: './ship-to.component.html',
   styleUrl: './ship-to.component.scss'
 })
-export class ShipToComponent {
+export class ShipToComponent implements OnInit, OnDestroy {
 
   showPopUp: boolean = false;
+  private ngUnsubscribe = new Subject<void>();
   @Input() shipment : any = {
     ShipTo: {
       COMPANY: '',
@@ -29,14 +32,25 @@ export class ShipToComponent {
   @Input() countries: any;
 
   constructor(
-    private dataService: GetAllDataService
+    private dataService: GetAllDataService,
+    private service: ERPSHIPService
   ){}
 
-  changeCountryShipTo(val): void {
-
+  ngOnInit(): void {
+   this.dataService.shipToFromData$.pipe(takeUntil(this.ngUnsubscribe)).subscribe(data=>{
+    this.shipment = data;
+   })
   }
 
-  onInputChange() {
-    //this.dataService.setShipToFromData(this.shipment);
+  saveShipTo(): void{
+    this.service.updateShipToDetails(this.shipment.ShipTo).pipe(takeUntil(this.ngUnsubscribe)).subscribe(res=>{
+      this.showPopUp = false;
+    })
   }
+
+  ngOnDestroy() {
+    this.ngUnsubscribe.next();
+    this.ngUnsubscribe.complete();
+}
+
 }
