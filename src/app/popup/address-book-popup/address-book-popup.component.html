@@ -3,8 +3,8 @@
   <p-dialog [(visible)]="display"  header="Address Book"  [modal]="true"
   [style]="{'width': '75%', 'height': '120vh'}">
 
-  <div style="text-align: right;position: relative;">
-    <i class="pi pi-search" style="margin:4px 4px 0 0;position:absolute;top:9px;right:5px"></i>
+  <div class="col-5 p-inputgroup p-input-icon-right">
+    <i class="pi pi-search" style="padding-right: 10px;"></i>
     <input type="text" pInputText size="50" placeholder="Global Filter" (input)="applyFilterGlobal_Address($event, 'contains')" 
        style="width:auto">
   </div>
