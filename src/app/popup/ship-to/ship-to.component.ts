@@ -48,6 +48,10 @@ export class ShipToComponent implements OnInit, OnDestroy {
     })
   }
 
+  cancelShipTo(): void {
+    this.showPopUp = false;
+  }
+
   ngOnDestroy() {
     this.ngUnsubscribe.next();
     this.ngUnsubscribe.complete();
