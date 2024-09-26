@@ -1,0 +1,104 @@
+<div class="shipToForm">
+    <p-dialog header="Shop to" [(visible)]="showPopUp" modal="modal" [baseZIndex]="5000"
+        [style]="{ 'width': '50%' ,position: 'absolute', right: 0, top:0 }">
+        <div class="row form-grid pt-3">
+            <div class="form-group">
+                <label for="locationFrom">Company Name</label>
+                <div class="p-inputgroup p-input-icon-right">
+                    <input (ngModelChange)="onInputChange()" pInputText id="companyNameTo" maxlength="35"
+                        [(ngModel)]="shipment.ShipTo.COMPANY" [disabled]="isDisabled" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="locationName">Contact Name</label>
+                <input pInputText id="displayName" maxlength="35" [(ngModel)]="shipment.ShipTo.CONTACT"
+                    (ngModelChange)="onInputChange()" [disabled]="isDisabled" />
+            </div>
+            <div class="form-group">
+                <label for="company">Address Line 1</label>
+                <input pInputText id="addressLine1" maxlength="35" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE1"
+                    (ngModelChange)="onInputChange()" [disabled]="isDisabled" />
+            </div>
+            <div class="form-group">
+                <label for="contact">Address Line 2</label>
+                <input pInputText id="addressLine2" maxlength="35" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE2"
+                    (ngModelChange)="onInputChange()" [disabled]="isDisabled" />
+            </div>
+            <div class="form-group" style="display: none;">
+                <label for="AddressLine 3">Address Line 3</label>
+                <input pInputText id="addressLine3" maxlength="35" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE3"
+                    (ngModelChange)="onInputChange()" [disabled]="isDisabled" />
+            </div>
+            <div class="grid m-0">
+                <div class="col-6 pt-0 pl-0">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input pInputText id="city" maxlength="35" [(ngModel)]="shipment.ShipTo.CITY"
+                            (ngModelChange)="onInputChange()" [disabled]="isDisabled" />
+                    </div>
+                </div>
+                <div class="col-6 p-0">
+                    <div class="form-group">
+                        <label for="stateFrom">State</label>
+                        <!-- <p-dropdown [(ngModel)]="shipment.ShipTo.STATE" [options]="Master_states" [disabled]="isDisabled"></p-dropdown> -->
+                        <input pInputText id="State" maxlength="3" [(ngModel)]="shipment.ShipTo.STATE"
+                            (ngModelChange)="onInputChange()" [disabled]="isDisabled" />
+
+                    </div>
+                </div>
+            </div>
+            <div class="grid m-0">
+                <div class="col-6 pt-0 pl-0">
+                    <div class="form-group">
+                        <label for="Zipcode">Zip Code</label>
+                        <input pInputText id="Zipcode" maxlength="10" [(ngModel)]="shipment.ShipTo.ZIPCODE"
+                            (ngModelChange)="onInputChange()" [disabled]="isDisabled" />
+                    </div>
+                </div>
+                <div class="col-6 p-0">
+                    <div class="form-group">
+                        <label for="countryFrom">Country</label>
+                        <p-dropdown optionLabel="name" optionValue="code" id="countryTo" [style]="{'minWidth':'100px'}"
+                            [(ngModel)]="shipment.ShipTo.COUNTRY" (ngModelChange)="onInputChange()"
+                            [options]="countries" (onChange)="changeCountryShipTo($event)" [filter]="true"
+                            [disabled]="isDisabled"></p-dropdown>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="city">Email</label>
+                <input pInputText id="email" maxlength="50" [(ngModel)]="shipment.ShipTo.EMAIL"
+                    (ngModelChange)="onInputChange()" [disabled]="isDisabled" />
+            </div>
+            <div class="grid m-0">
+                <div class="col-6 pt-0 pl-0 pb-0">
+                    <div class="form-group">
+                        <label for="phone">Phone No</label>
+                        <input pInputText id="phone" maxlength="20" [(ngModel)]="shipment.ShipTo.PHONE"
+                            (ngModelChange)="onInputChange()" [disabled]="isDisabled" />
+                    </div>
+                </div>
+                <div class="col-6 p-0">
+                    <div class="form-group">
+                        <label for="addressTypeFrom">Address Type</label>
+                        <p-dropdown [options]="addressTypes" [(ngModel)]="shipment.ShipTo.ADDRESS_TYPE"
+                            (ngModelChange)="onInputChange()" [disabled]="isDisabled"></p-dropdown>
+                    </div>
+                </div>
+            </div>
+      
+        </div>
+        <ng-template pTemplate="footer">
+            <div class="d-flex p-fluid justify-content-end pt-3">
+                <div class="flex flex-end">
+                    <div class="p-d-flex footer-apply">
+                        <p-button  label="Save" ></p-button>
+                    </div>
+                    <div class="p-d-flex footer-reset">
+                        <p-button label="Cancel"></p-button>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </p-dialog>
+</div>
