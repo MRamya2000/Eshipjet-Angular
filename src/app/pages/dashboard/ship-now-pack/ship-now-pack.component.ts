@@ -85,6 +85,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   position: string = 'center';
   products: any[] = [];
   displayDialog: boolean = false;
+  displayDialogbox: boolean = false;
   productDetails: any = null;
   packDetails: any[] = [];
   secondTableData: any[] = [];
@@ -605,6 +606,10 @@ deleteAllHU()
     this.displayDialog = false;
     this.productDetails = null;
     // this.showOverlay=false;
+  }
+  
+  close(){
+    this.displayDialogbox = false;
   }
 
   applyFilterGlobal(event: any) {

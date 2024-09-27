@@ -50,7 +50,9 @@ export class AddressBookPopupComponent implements OnInit {
   close() {
     this.display = false;
   }
-
+  closeDialog(){
+    this.display = false;
+  }
   
 
   // handleSidebarHide(){
