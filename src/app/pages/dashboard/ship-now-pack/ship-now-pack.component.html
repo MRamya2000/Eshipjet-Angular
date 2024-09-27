@@ -1,53 +1,72 @@
 <div class="ship-now-sec">
   <div class="p-3">
     <form [formGroup]="form">
-      <div class="row align-items-center g-2 mb-4">
-        <!-- Scan Product -->
-        <div class="col-auto d-flex align-items-center">
-          <label style="min-width:100px !important;">Scan Product</label>
-          <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control" />
+      <div class="grid">
+        <div class="col-3">
+            <div class="grid">
+                <div class="col-3">
+                  <label>Scan Product</label>
+                </div>
+                <div class="col-4">
+                  <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control" />
+                </div>                
+                <div class="col-2">
+                  <label>Quantity</label>
+                </div>
+                <div class="col-3">
+                <input pInputText formControlName="quantity" id="quantity" type="number" min="0"  (keypress)="validateInput($event)"  class="form-control" />
+                </div>
+            </div>
         </div>
-        <!-- Quantity -->
-        <div class="col-auto d-flex align-items-center">
-          <label style="min-width: 70px !important;">Quantity</label>
-          <input pInputText formControlName="quantity" id="quantity" type="number" min="0"  (keypress)="validateInput($event)"  class="form-control" />
+        <div class="col-1">
+             &nbsp;
         </div>
-        <!-- Packing Options Dropdown -->
-        <div class="col-auto">
-          <p-dropdown formControlName="packingOptions" [options]="packingOptions"></p-dropdown>
+        <div class="col-8">
+            <div class="grid">
+              <div class="col-4">
+                <div class="grid">
+                  <div class="col-6">
+                    <p-dropdown formControlName="packingOptions" [options]="packingOptions"></p-dropdown>
+                  </div>
+                  <div class="col-6">
+                    <p-dropdown formControlName="dimensions" optionLabel="Name" optionValue="dimensionvalue" placeholder="Select"  [options]="Dimensions"></p-dropdown>
+                  </div>
+              </div>
+              </div>
+              <div class="col-4">
+                <div class="grid">            
+                  <div class="col-4">
+                    <input pInputText formControlName="length"  placeholder="L" id="length" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
+                  </div>
+                  <div class="col-4">
+                    <input pInputText formControlName="width"  placeholder="W" id="width"  type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
+                  </div>
+                  <div class="col-4">
+                    <input pInputText formControlName="height"   placeholder="H" id="height" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
+                  </div> 
+                </div>
+              </div>
+              <div class="col-4">
+                  <div class="grid">    
+                    <div class="col-8">    
+                      <div class="grid">            
+                        <div class="col-6">
+                          <input formControlName="package" pInputText  type="number" min="0"  (keypress)="validateInput($event)" />
+                       </div>
+                       <div class="col-6">
+                         <input formControlName="weight" pInputText  type="number" min="0"  (keypress)="validateInput($event)" />
+                       </div>
+                      </div>  
+                    </div>  
+                    <div class="col-4">
+                      <button  class="btn-default-css btnAutoPack" (click)="autoPack()">Auto Pack</button>
+                    </div> 
+                  </div>
+              </div>
+            </div>
         </div>
-        <!-- Dimensions Dropdown -->
-        <div class="col-auto">
-          <p-dropdown formControlName="dimensions" optionLabel="Name" optionValue="dimensionvalue" placeholder="Select"  [options]="Dimensions"></p-dropdown>
-        </div>
-        <!-- Length Input -->
-        <div class="col-auto">
-          <input pInputText formControlName="length"  placeholder="L" id="length" style="width: 55px !important;" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
-        </div>
-        <!-- Width Input -->
-        <div class="col-auto">
-          <input pInputText formControlName="width"  placeholder="W" id="width" style="width: 55px !important;" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
-        </div>
-        <!-- Height Input -->
-        <div class="col-auto">
-          <input pInputText formControlName="height"   placeholder="H" id="height" style="width: 55px !important;" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
-        </div>
-        <!-- Packages/Weight Labels -->
-        <div class="col-auto">
-          <span>Pkgs/Weight</span>
-        </div>
-        <!-- Package and Weight Inputs -->
-        <div class="col-auto">
-          <input formControlName="package" pInputText style="width: 150px !important;" type="number" min="0"  (keypress)="validateInput($event)" />
-        </div>
-        <div class="col-auto">
-          <input formControlName="weight" pInputText style="width: 150px !important;" type="number" min="0"  (keypress)="validateInput($event)" />
-        </div>
-        <!-- Auto Pack Button -->
-        <div class="col-auto">
-          <button  class="btn-default-css btnAutoPack" (click)="autoPack()">Auto Pack</button>
-        </div>
-      </div>
+
+    </div>
     </form>
     
   
