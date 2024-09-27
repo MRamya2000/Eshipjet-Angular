@@ -491,8 +491,8 @@ export class ShipNowComponent {
         if(xitem.CarrierName == routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName){
           this.Userid = xitem.UserId;
           this.Password = xitem.Password;
-          accessKey = (xitem.CarrierName  == 'RL') ? xitem.AccessKey :'';
-          billingAcc = (xitem.CarrierName == 'FedEx Freight' ) ? xitem.Account : "";
+          accessKey = (xitem.CarrierName == 'RL') ? xitem.AccessKey :'';
+          billingAcc = (xitem.CarrierName == 'FedEx Freight') ? xitem.Account : "";
         }
       });
     if (routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'ABF' || routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'RL') {
