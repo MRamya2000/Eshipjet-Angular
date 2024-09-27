@@ -29,10 +29,12 @@ import { CopilotComponent } from './copilot/copilot.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 import { OrdersComponent } from './orders/orders.component';
 import { LocationComponent } from './location/location.component';
+import { PaymentComponent } from './pages/payment/payment.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
   { path: 'slogin', component: SloginComponent },
+  { path: 'payment', component: PaymentComponent },
   {
     path: 'home',
     component: AppMainComponent,
@@ -40,6 +42,11 @@ const routes: Routes = [
       {
         path: 'DashBoard',
         component: DashBoardComponent,
+        pathMatch: 'full',
+      },
+      {
+        path: 'payment',
+        component: PaymentComponent,
         pathMatch: 'full',
       },
       {

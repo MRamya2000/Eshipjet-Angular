@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, NgZone, ViewChild } from '@angular/core';
 import { Table } from 'primeng/table';
 import { HttpClient } from '@angular/common/http';
 import { ERPSHIPService } from '../erpship.service';
@@ -13,6 +13,9 @@ import { UserDataService } from '../services/user-data.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { AddressBookPopupComponent } from '../popup/address-book-popup/address-book-popup.component';
 import { CookieService } from 'ngx-cookie-service';
+import { v4 as uuidv4 } from 'uuid'; // If you want to use UUID
+
+declare var Razorpay: any; // Declare Razorpay globally
 
 export interface DropdownOption {
   label: string;
@@ -40,6 +43,8 @@ export class ShipRequestModalComponent {
 
   showOverlayPopup: boolean = false;
   formType: any;
+  FreightShop_dialog: boolean = false;
+  selectedFreightProduct: any = {};
 
   shipDate: Date;
   expDate: Date;
@@ -190,7 +195,7 @@ export class ShipRequestModalComponent {
   AccountList: any[] = [];
   carrierservices: any[] = [];
   orderTypeFilters: any;
-
+  carrierServices : any = [];
   userContext: any;
   locationId: any;
   dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
@@ -240,7 +245,8 @@ export class ShipRequestModalComponent {
     private shipNowService: ShipNowService,
     private cookieService: CookieService,
     private datePipe: DatePipe,
-    private userdata: UserDataService
+    private userdata: UserDataService,
+    private ngZone: NgZone
     
   ) {
     // Initialize with current date
@@ -354,7 +360,11 @@ export class ShipRequestModalComponent {
       { label: 'Personal', value: 'Personal' },
       { label: 'Inter Company', value: 'Inter Company' },
     ];
-    
+    this.xfservice.getLocationMasterData().subscribe((data) => {
+      this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
+      this.carrierAccounts = this.Original_LocationMasterData?.carrieraccounts;
+      this.carrierServices = this.Original_LocationMasterData?.carrierservices;
+    });
     this.xfservice
       .getScreenTemplateByName('ShipMasterProductDialog')
       .subscribe((data) => {
@@ -939,6 +949,108 @@ if (descriptionIndex !== -1) {
   //  this.isdis = false;
   //}
   //Save Ship Request Start
+  validateFormshippingLabel() {
+    if (!this.shipment.HeaderInfo.DocumentType) {
+      this.showError('Order Type is required.');
+      return false;
+    }
+    if (!this.shipment.ShipFrom.COMPANY) {
+      this.showError('Ship From Company Name is required.');
+      return false;
+    }
+    if (!this.shipment.ShipFrom.CONTACT) {
+      this.showError('Ship From Contact Name is required.');
+      return false;
+    }
+    if (!this.shipment.ShipFrom.ADDRESS_LINE1) {
+      this.showError('Ship From Address Line 1 is required.');
+      return false;
+    }
+    if (!this.shipment.ShipFrom.ADDRESS_LINE2) {
+      this.showError('Ship From Address Line 2 is required.');
+      return false;
+    }
+    if (!this.shipment.ShipFrom.CITY) {
+      this.showError('Ship From City is required.');
+      return false;
+    }
+    if (!this.shipment.ShipFrom.STATE) {
+      this.showError('Ship From State is required.');
+      return false;
+    }
+    if (!this.shipment.ShipFrom.ZIPCODE) {
+      this.showError('Ship From Zip Code is required.');
+      return false;
+    }
+    if (!this.shipment.ShipFrom.COUNTRY) {
+      this.showError('Ship From Country is required.');
+      return false;
+    }
+    if (!this.shipment.ShipFrom.PHONE) {
+      this.showError('Ship From Phone is required.');
+      return false;
+    }
+    if (!this.shipment.ShipFrom.EMAIL) {
+      this.showError('Ship From Email is required.');
+      return false;
+    }
+    if (!this.shipment.ShipTo.COMPANY) {
+      this.showError('Ship To Company Name is required.');
+      return false;
+    }
+    if (!this.shipment.ShipTo.CONTACT) {
+      this.showError('Ship To Contact Name is required.');
+      return false;
+    }
+    if (!this.shipment.ShipTo.ADDRESS_LINE1) {
+      this.showError('Ship To Address Line 1 is required.');
+      return false;
+    }
+    if (!this.shipment.ShipTo.ADDRESS_LINE2) {
+      this.showError('Ship To Address Line 2 is required.');
+      return false;
+    }
+    if (!this.shipment.ShipTo.CITY) {
+      this.showError('Ship To City is required.');
+      return false;
+    }
+    if (!this.shipment.ShipTo.STATE) {
+      this.showError('Ship To State is required.');
+      return false;
+    }
+    if (!this.shipment.ShipTo.ZIPCODE) {
+      this.showError('Ship To Zip Code is required.');
+      return false;
+    }
+    if (!this.shipment.ShipTo.COUNTRY) {
+      this.showError('Ship To Country is required.');
+      return false;
+    }
+    if (!this.shipment.ShipTo.PHONE) {
+      this.showError('Ship To Phone is required.');
+      return false;
+    }
+    if (!this.shipment.ShipTo.EMAIL) {
+      this.showError('Ship To Email is required.');
+      return false;
+    }
+    // if (!this.shipment.CarrierDetails.Carrier) {
+    //   this.showError('Ship Method is required.');
+    //   return false;
+    // }
+    // if (!this.shipment.CarrierDetails.ServiceName) {
+    //   this.showError('Service Type is required.');
+    //   return false;
+    // }
+    // If all fields are valid
+    let isValid = this.validateProducts();
+    if (!isValid) {
+      return false;
+    }
+    // this.showSuccess('All fields are valid.');
+    return true;
+  }
+
   validateForm() {
     if (!this.shipment.HeaderInfo.DocumentType) {
       this.showError('Order Type is required.');
@@ -1265,7 +1377,7 @@ if (descriptionIndex !== -1) {
   // }
   shippingRates()
   {
-    if (this.validateForm()) {
+    if (this.validateFormshippingLabel()) {
       this.shipment.Items = this.products.filter(
         (product) => product.ProductNo
       );
@@ -1367,7 +1479,7 @@ if (descriptionIndex !== -1) {
         this.shipment = shipmentData;
     
         console.log('Updated Shipment Data:', this.shipment);
-        alert("Pack All Done");
+        this.makeFreightShopAPICall();
            // Call BookShipment as before
        //  this.makeAPIcallFeight(this.shipment)
   
@@ -1833,6 +1945,492 @@ addDimensionOpen(event: Event,i){
     this.dimensionOver.show(event);
     this.selectedProductRow=i
 }
+}
+carrierAccounts: any[] = [];
+
+makeFreightShopAPICall() {
+
+  //const allData = this.dataService.getAllData();
+  // Extract data from the service
+  console.log("in Freight API", this.shipment);
+
+  const todayDate = new Date().toISOString();
+  let location = this.Original_LocationMasterData,
+    locationId = location?.xLocationId,
+    fedExAcc = '',
+    CarrierDetails = [],
+    fedExCarrierData: any = {},
+    shipFromAddr = {
+      CITY: 'Harrison',
+      STATE: 'AR',
+      ZIPCODE: '72601',
+    };
+  this.carrierAccounts.forEach((xitem) => {
+    if (xitem.CarrierName == 'FedEx Freight') {
+      fedExAcc = xitem.Account;
+    }
+    if (xitem.CarrierName == 'FedEx') {
+      fedExCarrierData = { ...xitem };
+    }
+  });
+  this.carrierAccounts.forEach((xitem) => {
+    if (
+      xitem.CarrierName == 'FedEx Freight' &&
+      fedExCarrierData.CarrierName == 'FedEx'
+    ) {
+      CarrierDetails.push(
+        this.createCarrierDetailsObject(xitem, fedExCarrierData)
+      );
+    } else {
+      if (this.validateRateShopCarrier(xitem, locationId)) {
+        CarrierDetails.push(this.createCarrierDetailsObject(xitem, {}));
+      }
+    }
+  });
+  let freightShopPayload: any = {};
+
+  freightShopPayload = {
+    HeaderInfo: {
+      FeederSystem: this.shipment.CarrierDetails?.FeederSystem ?? '',
+      DocumentNumber: this.shipment.CarrierDetails?.DocumentNumber ?? '',
+      DocumentType: this.shipment.CarrierDetails?.DocumentType ?? '',
+      ShipDate: todayDate,
+      CreatedDate: todayDate,
+      ShipmentType: this.shipment.CarrierDetails?.ShipmentType ?? '',
+      Location: this.shipment.CarrierDetails?.Location ?? '',
+      ERP: this.shipment.CarrierDetails?.ERP ?? '',
+      TotalWeight: this.shipment.CarrierDetails?.TotalWeight ?? '',
+    },
+    Shipper: {
+      COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
+      CONTACT: this.shipment?.ShipFrom?.CONTACT ?? null,
+      ADDRESS_LINE1: this.shipment?.ShipFrom?.ADDRESS_LINE1 ?? null,
+      ADDRESS_LINE2: this.shipment?.ShipFrom?.ADDRESS_LINE2 ?? null,
+      ADDRESS_LINE3: this.shipment?.ShipFrom?.ADDRESS_LINE3 ?? null,
+      CITY: this.shipment?.ShipFrom?.CITY ?? null,
+      STATE: this.shipment?.ShipFrom?.STATE ?? null,
+      ZIPCODE: this.shipment?.ShipFrom?.ZIPCODE ?? null,
+      COUNTRY: this.shipment?.ShipFrom?.COUNTRY ?? null,
+      PHONE: this.shipment?.ShipFrom?.PHONE ?? null,
+      EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
+    },
+    ShipTo: {
+      COMPANY: this.shipment?.ShipTo?.COMPANY ?? null,
+      CONTACT: this.shipment?.ShipTo?.CONTACT ?? null,
+      ADDRESS_LINE1: this.shipment?.ShipTo?.ADDRESS_LINE1 ?? null,
+      ADDRESS_LINE2: this.shipment?.ShipTo?.ADDRESS_LINE2 ?? 'test',
+      ADDRESS_LINE3: this.shipment?.ShipTo?.ADDRESS_LINE3 ?? null,
+      CITY: this.shipment?.ShipTo?.CITY ?? null,
+      STATE: this.shipment?.ShipTo?.STATE ?? null,
+      ZIPCODE: this.shipment?.ShipTo?.ZIPCODE ?? null,
+      COUNTRY: this.shipment?.ShipTo?.COUNTRY ?? null,
+      PHONE: this.shipment?.ShipTo?.PHONE ?? null,
+      EMAIL: this.shipment?.ShipTo?.EMAIL ?? null,
+      TAXID: this.shipment?.ShipTo?.TAXID ?? null,
+    },
+    SoldTo: {
+      COMPANY: '',
+      CONTACT: '',
+      ADDRESS_LINE1: '',
+      ADDRESS_LINE2: '',
+      ADDRESS_LINE3: '',
+      CITY: '',
+      STATE: '',
+      ZIPCODE: '',
+      COUNTRY: '',
+      PHONE: '',
+      EMAIL: '',
+    },
+    Packages:
+    this.shipment.Packages?.map((pkg) => ({
+        ItemsInfo:
+          pkg?.ItemsInfo?.map((item) => ({
+            ItemNo: item?.ItemNo || item?.product || '',
+            ProductNo: item?.product ?? '',
+            Description: item?.description ?? '',
+            IsDG: item?.isDG ?? null,
+            UnitCost: item?.unitCost ?? '',
+            UnitWeight: item?.unitWeight || pkg?.Weight || '',
+            Dimension: pkg?.dimension ?? '',
+            HTSCode: item?.HTSCode ?? '',
+            ECCN: item?.ECCN ?? '',
+            UN: item?.UN ?? '',
+            Class: item?.class || 50,
+            NMFC: item?.NMFC ?? '',
+            Category: item?.Category ?? '',
+            IsSerial: item?.IsSerial ?? null,
+            IsBatch: item?.IsBatch ?? null,
+            IsStackable: item?.IsStackable ?? null,
+            IsActive: item?.IsActive ?? true,
+            LocationId: item?.LocationId ?? '',
+            id: item?.id ?? 1,
+            Sno: item?.Sno ?? 1,
+            Quantity: item?.totalQuantity ?? '',
+            Partial: item?.partialQuantity ?? '',
+            Balance: item?.balanceQuantity ?? '',
+          })) ?? [],
+        SpecialServices: pkg?.SpecialServices ?? {},
+        Weightunits: pkg?.Weightunits || 'LBS' || '',
+        DimensionUnits: pkg?.DimensionUnits || 'IN' || '',
+        Sno: pkg?.Sno ?? 1,
+        HU: pkg?.HU ?? null,
+        Weight: pkg?.Weight ?? '',
+        Dimension: pkg?.dimension ?? '',
+        PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
+      })) ?? [],
+    ShipmentLevelServices:  this.shipment.Packages?.ShipmentLevelServices ?? {},
+    id:  this.shipment.Packages?.id ?? 86,
+    items: [],
+    ShipmentSpecialServiceTyeps:
+    this.shipment.Packages?.ShipmentSpecialServiceTyeps ?? [],
+    InternationalDetails: {
+      ItemInfo: [
+        {
+          ItemNo: '',
+          ProductNo: '',
+          Description: '',
+          IsDG: null,
+          UnitCost: '',
+          UnitWeight: '',
+          Dimension: '',
+          HTSCode: '',
+          ECCN: '',
+          UN: '',
+          Class: '',
+          NMFC: '',
+          Category: '',
+          IsSerial: null,
+          IsBatch: null,
+          IsStackable: null,
+          IsActive: true,
+          LocationId: this.locationId,
+          id: 1,
+          Sno: 1,
+          Quantity: null,
+          Partial: 1,
+          Balance: null,
+          UOM: null,
+        },
+      ],
+      termsofShipment: '',
+      reasonforExport: '',
+      customDecVal: '',
+      documentsContentType: '',
+      iNTDutiesTaxes: '',
+      dutiesAccountnumber: '',
+      bookingConfirmnumber: '',
+      B13AFilingOption: '',
+      Permitnumber: '',
+      ITN: '',
+      compliStatement: '',
+      payorCountryCode: '',
+    },
+  };
+  console.log(freightShopPayload);
+  for (let i = 0; i < CarrierDetails.length; i++) {
+    let ShipFrom = {
+        COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
+        CONTACT: this.shipment?.ShipFrom?.CONTACT ?? null,
+        ADDRESS_LINE1: this.shipment?.ShipFrom?.ADDRESS_LINE1 ?? null,
+        ADDRESS_LINE2: this.shipment?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
+        ADDRESS_LINE3: this.shipment?.ShipFrom?.ADDRESS_LINE3 ?? null,
+        CITY: this.shipment?.ShipFrom?.CITY ?? null,
+        STATE: this.shipment?.ShipFrom?.STATE ?? null,
+        ZIPCODE: this.shipment?.ShipFrom?.ZIPCODE ?? null,
+        COUNTRY: this.shipment?.ShipFrom?.COUNTRY ?? null,
+        PHONE: this.shipment?.ShipFrom?.PHONE ?? null,
+        EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
+      },
+      carrierName = CarrierDetails[i].Carrier;
+    if (CarrierDetails[i].Carrier == 'FedEx Freight') {
+      ShipFrom = { ...ShipFrom, ...shipFromAddr };
+      carrierName = 'FedExFreight';
+      CarrierDetails[i].BillingAccount = fedExAcc;
+    }
+    freightShopPayload = {
+      ...freightShopPayload,
+      CarrierDetails: CarrierDetails[i],
+      ShipFrom,
+    };
+    if (this.shipment) {
+    this.shipNowService
+      .sendRateRequest(freightShopPayload, carrierName)
+      .subscribe({
+        next: (response) => {
+          // Check if the status is 'Error'
+          if (response.status === 'Error') {
+            // If there is an error, display the error messages
+            // const errorMessage = response.Errors
+            //   ? response.Errors.join(', ')
+            //   : 'Unknown error occurred.';
+            //   this.warningPopup.showWarning(errorMessage);
+            return; // Exit the function without making the second API call
+          } else {
+            response.forEach((rec) => this.FreightShopResult.push(rec));
+            console.log(response);
+            if (this.FreightShopResult.length && !this.FreightShop_dialog) {
+              this.FreightShop_dialog = true;
+            }
+          }
+        },
+        error: (err) => {
+          console.error('Error in UPS API call:', err);
+          // this.warningPopup.showWarning('Error processing the request. Please try again.');
+        },
+      });
+  }
+}
+}
+
+validateData(data: any,checkServiceName = false): boolean {
+  const errorMessages: string[] = [];
+
+  // Validate ServiceName
+  if (
+    (Array.isArray(data.CarrierDetails) && data.CarrierDetails.length == 0) ||
+    (!Array.isArray(data.CarrierDetails) && !(data.CarrierDetails.ServiceName || checkServiceName))
+  ) {
+    errorMessages.push(
+      'Please select a service type from routing and billing details.'
+    );
+    // this.displayErrorsSequentially(errorMessages);
+    return false;
+  }
+
+  // Check if Packages is empty
+  if (!data.Packages || data.Packages.length === 0) {
+    errorMessages.push('Please create a package in the packs tab.');
+    // this.displayErrorsSequentially(errorMessages);
+    return false;
+  }
+
+  // Validate each package
+  for (let i = 0; i < data.Packages.length; i++) {
+    const pkg = data.Packages[i];
+
+    // Validate Weight
+    if (
+      !pkg?.Weight ||
+      isNaN(Number(pkg.Weight)) ||
+      Number(pkg.Weight) <= 0
+    ) {
+      errorMessages.push(`Please enter a valid weight for package ${i + 1}.`);
+      // this.displayErrorsSequentially(errorMessages);
+      return false;
+    }
+  }
+
+  // If all validations pass
+  return true;
+}
+
+validateRateShopCarrier(xitem: any, locationId?) {
+  if (
+    ((xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS') || (xitem.Carrier == 'FedEx' || xitem.Carrier == 'UPS')) &&
+    xitem.Password &&
+    xitem.UserId &&
+    xitem.Account &&
+    xitem.LocationId == locationId
+  ) {
+    return true;
+  }
+  if (
+    (xitem.CarrierName == 'ABF' || xitem.Carrier == 'ABF') &&
+    xitem.Password &&
+    xitem.UserId &&
+    xitem.LocationId == locationId
+  ) {
+    return true;
+  }
+  if (
+    (xitem.CarrierName == 'RL' || xitem.Carrier == 'RL') &&
+    xitem.AccessKey &&
+    xitem.LocationId == locationId
+  ) {
+    return true;
+  }
+  if (xitem.CarrierName == 'FedEx Freight' || xitem.Carrier == 'FedEx Freight') {
+    return true;
+  }
+  return false;
+}
+
+createCarrierDetailsObject(xitem, data) {
+  return {
+    Carrier: xitem.CarrierName,
+    ServiceName: '',
+    PaymentType: 'Sender',
+    ShippingAccount: xitem.Account,
+    BillingAccount: xitem.BillingAccount || data?.Account || '',
+    BillingCountry: xitem.BillingCountry,
+    BillingZipCode: '',
+    Reference1: '',
+    Reference2: '',
+    Reference3: '',
+    Reference4: '',
+    Note: '',
+    UserId: xitem.UserId || data.UserId,
+    Password: xitem.Password || data.Password,
+    AccessKey: xitem.AccessKey || data.AccessKey,
+  };
+}
+selectedFreightDataShop : any;
+assigneServiceFromFreightshop(data: any) {
+  console.log(data);
+  this.selectedFreightDataShop = data;
+}
+generateDocumentNumber(): string {
+  return `DO-${uuidv4().split('-')[0]}`; // Generate a document number like DO-xxxxxxxx
+}
+pay() {
+  let data = this.selectedFreightDataShop;
+  console.log(data);
+  console.log(Number(data.publishedFreight));
+
+  const options: any = {
+    key: 'rzp_test_8GRvPxkND9ILHI', // Enter the Key ID generated from the Dashboard
+    amount: 30000, // Amount is in paise, so 50000 means ₹500
+    currency: 'INR',
+    name: 'EshipJet AI',
+    description: data.serviceName,
+    image: 'assets/images/company-logo.png',
+    order_id: '', // You can create an order in your backend and get the order_id
+    handler: (response: any) => {
+      console.log(response);
+      // Handle payment success
+      this.FreightShop_dialog = false;
+      this.shipment.CarrierDetails.Carrier = data.Carrier;
+      this.shipment.CarrierDetails.ServiceName = data.serviceName; // Set according to your logic
+  
+      this.makeAPICall();
+      
+      //alert(`Payment successful: ${response.razorpay_payment_id}`);
+      this.mailService = data.Carrier;
+      this.estimatedArrival = data.expectedDeliveryDate;
+      this.shippingRate = data.publishedFreight;
+
+    },
+    prefill: {
+      name: 'Customer Name',
+      email: 'customer@example.com',
+      contact: '9999999999'
+    },
+    notes: {
+      address: 'note value'
+    },
+    theme: {
+      color: '#F37254'
+    }
+  };
+
+  const razorpay = new Razorpay(options);
+  razorpay.open();
+  razorpay.on('payment.failed', (response: any) => {
+    // Handle payment failure
+    alert(`Payment failed: ${response.error.description}`);
+  });
+}
+
+Userid:any;
+Password : any;
+shipFromAddr :any;
+shipAcc = '';
+makeAPICall() {
+  let payload:any = this.shipment;
+  let shipAcc = '';
+  let accessKey = '';
+  let billingAcc = '';
+  let packageClass = '';
+  // If both aut    console.log(this.autoPackEnabled);
+  if (this.validateData(payload)) {
+    // If autoScan is enabled, call autoScan()
+    // Make the first API call based on Carrier
+    let carrierName = payload.CarrierDetails.Carrier;
+     this.shipFromAddr = {
+      CITY: 'Harrison',
+      STATE: 'AR',
+      ZIPCODE: '72601',
+    };
+   
+    if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
+      payload.ShipFrom = { ...payload.ShipFrom, ...this.shipFromAddr };
+      carrierName = 'FedExFreight';
+    }
+    (this.Userid = 'l70c717f3eaf284dc9af42169e93874b6e'),
+    (this.Password = '7f271bf486084e8f8073945bb7e6a020');
+ 
+    this.carrierAccounts.forEach((xitem) => {
+      if(xitem.CarrierName == 'FedEx'){
+        shipAcc = xitem.Account;
+        this.Userid = xitem.UserId;
+        this.Password = xitem.Password;
+      }
+      if(xitem.CarrierName == this.shipment?.CarrierDetails?.Carrier?.CarrierName){
+        this.Userid = xitem.UserId || this.Userid;
+        this.Password = xitem.Password || this.Password;
+        accessKey = (xitem.CarrierName == 'RL') ? xitem.AccessKey :'';
+        billingAcc = (xitem.CarrierName == 'FedEx Freight') ? xitem.Account : "";
+      }
+    });
+  if (this.shipment?.CarrierDetails?.Carrier?.CarrierName == 'ABF' || this.shipment?.CarrierDetails?.Carrier?.CarrierName == 'RL') {
+    packageClass = '50';
+  }
+  this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
+  next: (response) => {
+    console.log(response);
+    // Check if the status is 'Error'
+    if (response.status === 'Error') {
+      const errorMessage = response.Errors
+        ? response.Errors.join(', ')
+        : 'Unknown error occurred.';
+ 
+      // Wrap changes in ngZone.run
+      this.ngZone.run(() => {
+       
+        this.warningPopup.showWarning(errorMessage);
+      });
+
+      return; // Exit the function without making the second API call
+    }
+
+    // If no error, proceed to update the status and make the second API call
+    this.prepareAndSendShipRequest(response);
+  },
+  error: (err) => {
+    console.error('Error in FedEx API call:', err);
+    this.ngZone.run(() => {
+      this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
+    });
+  },
+});
+
+  }
+}
+
+// Helper function to prepare response and send the second API request
+prepareAndSendShipRequest(response: any, givenStatus = '') {
+  console.log(response);
+  if (response.HeaderInfo) {
+    response.HeaderInfo.Status = givenStatus || 'Shipped';
+    response.HeaderInfo.CreatedUser = this.userContext.body.user_id;
+  } else {
+    response.HeaderInfo = {
+      Status: givenStatus || 'Shipped',
+      CreatedUser: this.userContext.body.user_id,
+    };
+  }
+
+  this.shipNowService.sendShipRequestCarrier(response).subscribe({
+    next: (shipRequestResponse) => {
+      this.warningPopup.showWarning('Shipment processed successfully!');
+      this.FreightShop_dialog = false;
+      this.displaybuyPopup = true;
+    },
+    error: (err) => {
+      console.error('Error in Ship Request API call:', err);
+      this.warningPopup.showWarning('Error processing ship request. Please try again.');
+    },
+  });
 }
 
 }
