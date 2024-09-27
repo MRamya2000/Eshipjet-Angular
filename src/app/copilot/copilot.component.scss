@@ -932,7 +932,7 @@ body {
   overflow-y: auto; /* Makes the content scrollable */
   padding: 10px;
   /* Make sure the chat container has room for the input field */
-  margin-bottom:15rem;
+ // margin-bottom:15rem;
 }
 
 .input-group-wrapper {
@@ -1120,4 +1120,14 @@ body {
 
 .margin-left-open {
   margin-left: 0%;
+}
+
+.container{
+  margin-top: 12rem;
+}
+
+@media screen and (min-width: 1200px) and (max-height: 800px) {
+  .container{
+    margin-top:5rem;
+  }
 }

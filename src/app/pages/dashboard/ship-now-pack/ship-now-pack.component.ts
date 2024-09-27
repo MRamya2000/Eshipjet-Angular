@@ -508,9 +508,45 @@ deleteAllHU()
       'Are you sure you want to delete this item?',
       () => {
         // Proceed with the deletion if confirmed
+        // this.packedItems = [];
+        let item:any = this.packedItems
+     ;
+        console.log(item);
+        const checkProducts = this.products.filter(x => x.product !== '' && x.description !== '');
+        const checkProductExistFlag = checkProducts.length === 0;
+        if(!item.autopack)
+        {
+          if (checkProductExistFlag) {
+            // If no valid products exist, map the new item to products
+            this.mapDataToProducts(this.packedItems);
+          } else {
+            // Process each item in ItemsInfo
+            item?.[0]?.ItemsInfo.forEach(info => {
+              const product = this.products.find(p => p.product === info.product);
+        
+              if (product) {
+                // Update quantities for an existing product
+                product.balanceQuantity += info.partialQuantity;
+                product.partialQuantity -= info.partialQuantity;
+                // Ensure balanceQuantity does not exceed totalQuantity
+                product.balanceQuantity = Math.min(product.balanceQuantity, product.totalQuantity);
+                // Ensure partialQuantity does not go below zero
+                product.partialQuantity = Math.max(product.partialQuantity, 0);
+                // Map the updated product data
+                this.mapDataToProducts(product);
+              } else {
+                // If the product is not found, map the new item to products
+                this.mapDataToProducts(item);
+              }
+            });
+          }
+        }
+        // Remove the processed item from packedItems and update data service
+        this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
+        this.dataService.setPackingInfoData(this.packedItems);
         this.packedItems = [];
-        // this.alertService.showInfo('Deleted', 'All items deleted successfully.');
       },
+        // this.alertService.showInfo('Deleted', 'All items deleted successfully.');
       () => {
         // this.alertService.showInfo('Cancelled', 'Delete action cancelled.');
       }
@@ -1015,7 +1051,7 @@ deleteAllHU()
 
   // Function to map and add products to the first index of this.products array
 mapDataToProducts(data: any): void {
-  const itemsInfo = data.ItemsInfo || [];
+  const itemsInfo = data?.[0]?.ItemsInfo || [];
 
   // Iterate over the items and add or update products
   itemsInfo.forEach(item => {
@@ -1074,7 +1110,7 @@ mapDataToProducts(data: any): void {
       product.product &&
       product.totalQuantity > 0 &&
       product.balanceQuantity >= 0 &&
-      product.partialQuantity >= 0
+      product.partialQuantity > 0
     )
     .map(product => {
       const dimensionvalue = dimensionMap[product.dimension] || 'Unknown';
@@ -1318,7 +1354,7 @@ mapDataToProducts(data: any): void {
         product.product &&
         product.totalQuantity > 0 &&
         product.balanceQuantity >= 0 &&
-        product.partialQuantity >= 0
+        product.partialQuantity > 0
       )
       .map(product => {
         const dimensionvalue = dimensionMap[product.dimension] || 'Unknown';

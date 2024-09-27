@@ -691,3 +691,7 @@ td[rowspan] {
     height: 68vh !important;
   }
 }
+
+:host ::ng-deep  .table>:not(caption)>*>* {
+  padding: 0 !important; 
+}
