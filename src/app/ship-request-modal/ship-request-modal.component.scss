@@ -276,11 +276,14 @@
 
 .footer-dialog-css {
   position: relative;
-  bottom: -3px !important;
+  bottom: 0px !important;
   width: 100% !important;
   background: #292929;
   height: 60px;
   z-index: 1;
+}
+::ng-deep .pt-8{
+  padding-top: 8px !important;
 }
 @media screen and (min-width: 1200px) and (max-height: 800px) {
   .footer-dialog-css {
@@ -290,6 +293,9 @@
     background: #292929;
     height: 60px;
     z-index: 1;
+  }
+  .dynamicHeight{
+    
   }
 }
 .pt-10{
@@ -306,14 +312,15 @@
   margin-right: 20px;
   border-radius: 4px !important;
   padding-left: 5px !important;
+  height: 40px !important;
 }
-// ::ng-deep .p-button {
-//   font-family: "AvenirNextCyrMedium" !important;
-//   height: 40px !important;
-//   padding: 8px 12px;
-//   color:#fff !important;
-//   font-weight: 400 !important;
-// }
+::ng-deep .p-button {
+  font-family: "AvenirNextCyrMedium" !important;
+  height: 40px !important;
+  padding: 8px 12px;
+  color:#fff !important;
+  font-weight: 400 !important;
+}
 .ng-deep .btnSave:hover{
   background-color: #086d37;
   border: 1px solid #086d37;
@@ -1030,3 +1037,41 @@ hr {
   color: #666; 
 }
 
+/* Remove borders from the table */
+.freight-main-table {
+  border: none !important;
+}
+
+.freight-main-table th,
+.freight-main-table td {
+  border: none !important;
+}
+
+/* Add alternative row colors */
+::ng-deep .alt-row {
+  background-color: #f9f9f9; /* Light gray for even rows */
+}
+
+::ng-deep .freight-main-table tr:nth-child(odd) {
+  background-color: #EEEDF3 !important; /* White for odd rows */
+}
+
+/* Optional: Add padding for better readability */
+::ng-deep .freight-main-table th, 
+.freight-main-table td {
+  padding: 10px;
+}
+
+::ng-deep .freight-main-table .alt-row {
+  background-color: grey !important;
+}
+
+.pickTitle{
+font-family: Avenir Next Cyr;
+font-size: 24px;
+font-weight: 400;
+line-height: 29.4px;
+text-align: center;
+right: 39%;
+position: relative;
+}

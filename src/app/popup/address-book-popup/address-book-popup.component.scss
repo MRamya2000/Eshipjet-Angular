@@ -75,5 +75,13 @@
   }
   
   :host ::ng-deep .p-dialog{
-    height: 420px !important;
+    height: 445px !important;
+  }
+
+  :host ::ng-deep .p-button {
+    font-family: "AvenirNextCyrMedium" !important;
+    height: 40px !important;
+    padding: 8px 12px;
+    color:gray !important;
+    font-weight: 400 !important;
   }
