@@ -377,14 +377,17 @@
   flex-direction: row;
 }
 .tab-columns-sec{
-    position: relative;
-    float: right;
+    //position: relative;
+    //float: right;
+}
+.mat-mdc-tab-label-container{
+  z-index:0 !important
 }
 .settings-icon{
-   position: absolute;
-   top: 4px;
-   left: -33px;
-   z-index: 2;
+  position: relative;
+  top: 35px;
+  left: 98%;
+  z-index: 1;
 }
 :host .p-dialog {
   height: 440px !important;

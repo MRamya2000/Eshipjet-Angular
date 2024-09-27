@@ -6,7 +6,8 @@
 
 ::ng-deep .footer-save .p-button .p-button-label {
     float: right;
-    background: #4ea732;
+    background-color: #4ea732;
+    border: 1px solid #4ea732;
     color: #ffffff !important;
     width: 75px;
     height: 30px;
@@ -15,12 +16,11 @@
     box-shadow: none !important;
     font-size: 12px !important;
     border-radius: 2px;
-    font-style: italic;
   }
   ::ng-deep .footer-reset .p-button .p-button-label {
     float: right;
     background: #ffffff;
-    color: #ccc !important;
+    color: #000 !important;
     width: 75px;
     height: 30px;
     padding: 5px;
@@ -29,8 +29,7 @@
     font-size: 12px !important;
     border: 2px solid #ccc !important;
     border-radius: 2px;
-    font-style: italic;
-    
+  
   }
   ::ng-deep .shipToForm{
     .p-dialog{
