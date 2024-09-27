@@ -7,13 +7,13 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root'
 })
 export class ShipNowService {
-  private fedExUrl = 'https://shipapiv2.cfapps.eu10-004.hana.ondemand.com/FedEx';
-  private UPSUrl = 'https://shipapiv2.cfapps.eu10-004.hana.ondemand.com/UPS';
-  private rateAll = 'https://shipapiv2.cfapps.eu10-004.hana.ondemand.com/rateall';
-  private AbfUrl = 'https://shipapiv2.cfapps.eu10-004.hana.ondemand.com/ABF';
-  private rlUrl = 'https://shipapiv2.cfapps.eu10-004.hana.ondemand.com/RL';
-  private mainUrl = 'https://shipapiv2.cfapps.eu10-004.hana.ondemand.com/';
-  private fedExFreightUrl = 'https://shipapiv2.cfapps.eu10-004.hana.ondemand.com/FedExFreight';
+  private mainUrl = environment.shipapiurl +'/';
+  private fedExUrl = environment.shipapiurl +'/FedEx';
+  private UPSUrl = environment.shipapiurl +'/UPS';
+  private rateAll = environment.shipapiurl +'/rateall';
+  private AbfUrl = environment.shipapiurl +'/ABF';
+  private rlUrl = environment.shipapiurl +'/RL';
+  private fedExFreightUrl = environment.shipapiurl +'/FedExFreight';
 
   private baseUrl: string = environment.apiUrl;
   private deleteurl : string = environment.deleteAPI;

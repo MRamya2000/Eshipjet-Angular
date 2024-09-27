@@ -735,7 +735,7 @@ export class ShipNowComponent {
 
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
       next: (shipRequestResponse) => {
-        this.warningPopup.showWarning('Shipment processed successfully!');
+       // this.warningPopup.showWarning('Shipment processed successfully!');
         window.location.reload(); // Refresh the component or reload the page
       },
       error: (err) => {
@@ -919,8 +919,8 @@ export class ShipNowComponent {
 
     // Validate ServiceName
     if (
-      (Array.isArray(data.CarrierDetails) && data.CarrierDetails.length == 0) ||
-      (!Array.isArray(data.CarrierDetails) && !(data.CarrierDetails.ServiceName || checkServiceName))
+      (Array.isArray(data?.CarrierDetails) && data?.CarrierDetails?.length == 0) ||
+      (!Array.isArray(data?.CarrierDetails) && !(data?.CarrierDetails?.ServiceName || checkServiceName))
     ) {
       errorMessages.push(
         'Please select a service type from routing and billing details.'

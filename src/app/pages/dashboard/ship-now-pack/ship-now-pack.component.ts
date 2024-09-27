@@ -1359,7 +1359,7 @@ mapDataToProducts(data: any): void {
         product.product &&
         product.totalQuantity > 0 &&
         product.balanceQuantity >= 0 &&
-        product.partialQuantity > 0
+        product.partialQuantity >= 0
       )
       .map(product => {
         const dimensionvalue = dimensionMap[product.dimension] || 'Unknown';
