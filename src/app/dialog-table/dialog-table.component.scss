@@ -2,3 +2,11 @@
   :host ::ng-deep .dynamicHeight{
     height: auto !important;
   }
+  
+  :host ::ng-deep .p-button {
+    font-family: "AvenirNextCyrMedium" !important;
+    height: 40px !important;
+    padding: 8px 12px;
+    color:gray !important;
+    font-weight: 400 !important;
+  }
