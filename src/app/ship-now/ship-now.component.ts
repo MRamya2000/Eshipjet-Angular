@@ -487,10 +487,12 @@ export class ShipNowComponent {
       this.carrierAccounts.forEach((xitem) => {
         if(xitem.CarrierName == 'FedEx' && routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'FedEx Freight'){
           shipAcc = xitem.Account;
-        }
-        if(xitem.CarrierName == routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName){
           this.Userid = xitem.UserId;
           this.Password = xitem.Password;
+        }
+        if(xitem.CarrierName == routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName){
+          this.Userid = xitem.UserId || this.Userid;
+          this.Password = xitem.Password || this.Password;
           accessKey = (xitem.CarrierName == 'RL') ? xitem.AccessKey :'';
           billingAcc = (xitem.CarrierName == 'FedEx Freight') ? xitem.Account : "";
         }
