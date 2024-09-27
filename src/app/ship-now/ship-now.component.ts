@@ -316,7 +316,7 @@ export class ShipNowComponent {
   selectedTabIndex = 0;
   ConfigKey='shipnow'
 
-  mandatoryTabs=['Ship From/To','Routing & Billing Details','Pack']
+  mandatoryTabs=['Ship From/To','Routing & Billing Details','Pack','Additional Info','International Details','Charges','Documents','Track']
   tabs = [
     {
       header: 'Ship From/To',

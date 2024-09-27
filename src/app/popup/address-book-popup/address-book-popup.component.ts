@@ -1,10 +1,10 @@
-import { Component,ViewChild,EventEmitter, Output,Input, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component,ViewChild,EventEmitter, Output,Input, OnInit } from '@angular/core';
 import { ERPSHIPService } from 'src/app/erpship.service';
 
 @Component({
   selector: 'app-address-book-popup',
   templateUrl: './address-book-popup.component.html',
-  styleUrl: './address-book-popup.component.scss',
+  styleUrl: './address-book-popup.component.scss'
 })
 export class AddressBookPopupComponent implements OnInit {
   
