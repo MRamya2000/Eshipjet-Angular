@@ -276,11 +276,14 @@
 
 .footer-dialog-css {
   position: relative;
-  bottom: -3px !important;
+  bottom: 0px !important;
   width: 100% !important;
   background: #292929;
   height: 60px;
   z-index: 1;
+}
+::ng-deep .pt-8{
+  padding-top: 8px !important;
 }
 @media screen and (min-width: 1200px) and (max-height: 800px) {
   .footer-dialog-css {
@@ -306,6 +309,7 @@
   margin-right: 20px;
   border-radius: 4px !important;
   padding-left: 5px !important;
+  height: 40px !important;
 }
 ::ng-deep .p-button {
   font-family: "AvenirNextCyrMedium" !important;
