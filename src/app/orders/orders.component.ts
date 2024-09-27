@@ -490,13 +490,7 @@ export class OrdersComponent {
       const details = item.details;
       item.details.isOpenStatus=true;
       item.details.buttonItem = this.generateOpenItems(item.details);
-      if (item.details.HeaderInfo.Status=="Open" && item.details?.Packages.length == 0){
-        if (details?.Packages && details?.Packages.length > 0) {
-          // Loop through all packages to find the tracking number
-          const trackingNumber = details.Packages.find(pkg => pkg.TrackingNumber)?.TrackingNumber;
-          details.TrackingNumber = trackingNumber || '';  // Default if no tracking number is found
-        }
-  
+      if (item.details.HeaderInfo.Status=="Open" ){
         if (details?.CarrierDetails) {
           // Assuming details contains a ServiceCode you want to match dynamically
           const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
