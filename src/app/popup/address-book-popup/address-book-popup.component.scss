@@ -74,3 +74,6 @@
     color: #6c757d; /* Adjust icon color if needed */
   }
   
+  :host ::ng-deep .p-dialog{
+    height: 420px !important;
+  }

@@ -104,7 +104,7 @@ export class ShipNowComponent {
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     if (this.userContext !== undefined && this.userContext.body.user_id) {
-      this.saveProfile();
+      // this.saveProfile();
     }
     this.sharedService.trackingStatus$.subscribe((trackingStatus) => {
       if (trackingStatus === 'Shipped') {
@@ -314,39 +314,45 @@ export class ShipNowComponent {
     }
   }
   selectedTabIndex = 0;
+  ConfigKey='shipnow'
 
+  mandatoryTabs=['Ship From/To','Routing & Billing Details','Pack']
   tabs = [
     {
+      header: 'Ship From/To',
       label: 'Ship From/To',
       content: 'ship-to-from',
       visible: true,
       default: true,
     },
     {
+      header: 'Routing & Billing Details',
       label: 'Routing & Billing Details',
       content: 'routing-billing-detail',
       visible: true,
       default: true,
     },
     {
+      header: 'Additional Info',
       label: 'Additional Info',
       content: 'additional-info',
       visible: true,
       default: true,
     },
-    { label: 'Pack', content: 'ship-now-pack', visible: true, default: true },
+    { header: 'Pack', label: 'Pack', content: 'ship-now-pack',  visible: true, default: true },
     {
+      header: 'International Details',
       label: 'International Details',
       content: 'international-details',
       visible: true,
       default: true,
     },
-    { label: 'DG', content: 'dg', visible: true, default: false },
-    { label: 'Charges', content: 'charges', visible: true, default: true },
-    { label: 'Documents', content: 'documents', visible: true, default: true },
-    { label: 'Track', content: 'track', visible: true, default: false },
-    { label: 'AutoPack', content: 'AutoPack', visible: false, default: false },
-    { label: 'AutoScan', content: 'AutoScan', visible: false, default: false },
+    { header: 'DG', label: 'DG', content: 'dg',  visible: true, default: false },
+    { header: 'Charges', label: 'Charges', content: 'charges',  visible: true, default: true },
+    { header: 'Documents', label: 'Documents', content: 'documents',  visible: true, default: true },
+    { header: 'Track', label: 'Track', content: 'track',  visible: true, default: false },
+    { header: 'AutoPack', label: 'AutoPack', content: 'AutoPack', visible: false, default: false },
+    { header: 'AutoScan', label: 'AutoScan', content: 'AutoScan', visible: false, default: false },
   ];
 
   drop(event: CdkDragDrop<string[]>) {
@@ -1522,5 +1528,9 @@ this.warningPopup.showWarning(errorMessage);
         },
       ],
     };
+  }
+  colConfigReceiveData(data){
+    debugger
+    this.tabs=data
   }
 }
