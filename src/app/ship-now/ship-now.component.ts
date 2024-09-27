@@ -316,7 +316,7 @@ export class ShipNowComponent {
   selectedTabIndex = 0;
   ConfigKey='shipnow'
 
-  mandatoryTabs=['Ship From/To','Routing & Billing Details','Pack']
+  mandatoryTabs=['Ship From/To','Routing & Billing Details','Pack','Additional Info','International Details','Charges','Documents','Track']
   tabs = [
     {
       header: 'Ship From/To',
@@ -1068,16 +1068,16 @@ export class ShipNowComponent {
   autoScanEnabled: boolean = false;
   checkForShipNowConfiguration(data) {
     // Check if 'shipnow' key exists in the data
-    const shipNowExists = data.some((item) => item.hasOwnProperty('shipnow'));
+    // const shipNowExists = data.some((item) => item.hasOwnProperty('shipnow'));
 
-    if (!shipNowExists) {
-      // If 'shipnow' does not exist, call the API to post default column configuration
-      this.postDefaultColumnConfiguration();
-    } else {
-      // Find the object containing 'shipnow' and map it directly to 'this.tabs'
-      const shipNowConfig = data.find((item) => item.hasOwnProperty('shipnow'));
-      if (shipNowConfig && shipNowConfig.shipnow) {
-        this.tabs = shipNowConfig.shipnow;
+    // if (!shipNowExists) {
+    //   // If 'shipnow' does not exist, call the API to post default column configuration
+    //   this.postDefaultColumnConfiguration();
+    // } else {
+    //   // Find the object containing 'shipnow' and map it directly to 'this.tabs'
+    //   const shipNowConfig = data.find((item) => item.hasOwnProperty('shipnow'));
+      if (data) {
+        this.tabs = data;
         this.tempTabs = JSON.parse(JSON.stringify(this.tabs)); // Temporary array for managing settings dialog changes
         this.autoPackEnabled = this.isAutoPackEnabled(this.tabs);
         this.autoScanEnabled = this.isAutoScanEnabled(this.tabs);
@@ -1094,9 +1094,7 @@ export class ShipNowComponent {
             return;
           }
         }
-      } else {
       }
-    }
   }
 
   isAutoPackEnabled(tabs: any[]): boolean {
@@ -1530,7 +1528,6 @@ this.warningPopup.showWarning(errorMessage);
     };
   }
   colConfigReceiveData(data){
-    debugger
-    this.tabs=data
+    this.checkForShipNowConfiguration(data)
   }
 }

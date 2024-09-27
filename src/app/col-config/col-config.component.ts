@@ -264,22 +264,6 @@ showOverlay(event: Event) {
     }, 0);
   }
 }
-toggleColumnVisibility(
-  col: any,
-  columnName: string,
-  isVisible: boolean
-): void {
-  const isMandatoryCol=this.mandatoryColumns.includes(columnName)
-  if (isMandatoryCol){
-    this.filteredColumns.forEach((item)=>{
-      if(item.header==columnName){
-        item.visible=true
-      }
-    })
-
-  }
-
- }
 
 SelectAll(event){
 if(event){
