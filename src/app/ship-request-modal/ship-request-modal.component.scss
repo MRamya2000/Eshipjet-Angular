@@ -291,6 +291,9 @@
     height: 60px;
     z-index: 1;
   }
+  .dynamicHeight{
+    
+  }
 }
 .pt-10{
   padding-top: 10px !important;
@@ -1030,3 +1033,41 @@ hr {
   color: #666; 
 }
 
+/* Remove borders from the table */
+.freight-main-table {
+  border: none !important;
+}
+
+.freight-main-table th,
+.freight-main-table td {
+  border: none !important;
+}
+
+/* Add alternative row colors */
+::ng-deep .alt-row {
+  background-color: #f9f9f9; /* Light gray for even rows */
+}
+
+::ng-deep .freight-main-table tr:nth-child(odd) {
+  background-color: #EEEDF3 !important; /* White for odd rows */
+}
+
+/* Optional: Add padding for better readability */
+::ng-deep .freight-main-table th, 
+.freight-main-table td {
+  padding: 10px;
+}
+
+::ng-deep .freight-main-table .alt-row {
+  background-color: grey !important;
+}
+
+.pickTitle{
+font-family: Avenir Next Cyr;
+font-size: 24px;
+font-weight: 400;
+line-height: 29.4px;
+text-align: center;
+right: 39%;
+position: relative;
+}
