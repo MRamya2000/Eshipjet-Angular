@@ -200,7 +200,7 @@ setScrollHeight() {
   // Sync filteredColumns with main columns array
   this.columns.forEach((originalCol) => {
     const matchingFilteredCol = this.filteredColumns.find(
-      (col) => col.fieldName === originalCol.fieldName
+      (col) => col.header === originalCol.header
     );
     if (matchingFilteredCol) {
       originalCol.visible = matchingFilteredCol.visible; // Sync visibility status
@@ -269,21 +269,17 @@ toggleColumnVisibility(
   columnName: string,
   isVisible: boolean
 ): void {
-  const matchingCol = this.filteredColumns.find(
-    (filteredCol) => filteredCol.fieldName === columnName
-  );
+  const isMandatoryCol=this.mandatoryColumns.includes(columnName)
+  if (isMandatoryCol){
+    this.filteredColumns.forEach((item)=>{
+      if(item.header==columnName){
+        item.visible=true
+      }
+    })
 
-  if (matchingCol) {
-    matchingCol.visible = isVisible; // Temporary update in filteredColumns
   }
 
-  // Adjust visible count based on the current visibility state
-  if (isVisible) {
-    this.countVisibleTrue++;
-  } else {
-    this.countVisibleTrue--;
-  }
-}
+ }
 
 SelectAll(event){
 if(event){

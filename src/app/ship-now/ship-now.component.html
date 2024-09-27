@@ -7,14 +7,8 @@
   <app-confirm-popup></app-confirm-popup>
   <div class="p-2 bg-color" [@.disabled]="true">
     <div class="tab-columns-sec">
-      <button
-        pButton
-        type="button"
-        icon="pi pi-cog"
-        class="p-button-rounded p-button-text tab-settings-icon-overlay settings-icon"
-        (click)="openSettingsDialog($event)"
-        aria-label="Tab Settings"
-      ></button>
+     <app-col-config  class="p-button-rounded p-button-text tab-settings-icon-overlay settings-icon" [columns]="tabs" [mandatoryColumns]="mandatoryTabs"
+      (finalColumns)="colConfigReceiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
       <!-- Settings Dialog -->
        
       <div class="grid-dev-sec" *ngIf="showSettingsDialog">
