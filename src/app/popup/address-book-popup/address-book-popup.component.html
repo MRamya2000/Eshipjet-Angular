@@ -5,15 +5,15 @@
   <div class="dialog-header">
     <div class="grid m-0">
         <div class="col-10 py-0">
-            <h4 class="mb-0"><b>Address Book</b></h4>
+            <h4 class="mb-0">Address Book</h4>
         </div>
         <div class="col-2 py-0 text-right">
-            <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="close()" />
+            <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="closeDialog()" />
         </div>
     </div>
 </div>
 
-  <div class="py-3 px-3">
+  <div class="py-1 px-3">
     <div class="col-5 p-inputgroup p-input-icon-right">
       <i class="pi pi-search" style="padding-right: 10px;"></i>
       <input type="text" pInputText size="50" placeholder="Global Filter" (input)="applyFilterGlobal_Address($event, 'contains')" 

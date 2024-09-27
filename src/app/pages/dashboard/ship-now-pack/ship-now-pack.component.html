@@ -404,21 +404,33 @@
     
       </div>
        
-      <p-dialog header="Product Details" [(visible)]="displayDialog" [modal]="true"  (onHide)="closeDialog()"
+      <p-dialog showHeader="false" [(visible)]="displayDialog" [modal]="true"  
           [style]="{'width': '75%'}">
+          <div class="dialog-header">
+            <div class="grid m-0">
+                <div class="col-10 py-0">
+                    <h4 class="mb-0">Product Details</h4>
+                </div>
+                <div class="col-2 py-0 text-right">
+                    <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="close()" />
+                </div>
+            </div>
+        </div>
         <ng-container *ngIf="productDetails">
-          <div class="col-4" style="text-align: right">
-            <input type="text" pInputText size="50" placeholder="Global Filter"
-                   (input)="applyFilterGlobal($event)" style="width:auto">
+          <div class="py-1 px-3">
+            <div class="col-4" style="text-align: right">
+              <input type="text" pInputText size="50" placeholder="Global Filter"
+                     (input)="applyFilterGlobal($event)" style="width:auto">
+            </div>
+            <app-dialog-table [snoFlag]="true" [displayedData]="productDetails" [sharedViewFunction]="selectProduct.bind(this)"  [columns]="dialogColumns"></app-dialog-table>
+            <!-- Table with pagination and template reference variable #dt -->
           </div>
-          <app-dialog-table [snoFlag]="true" [displayedData]="productDetails" [sharedViewFunction]="selectProduct.bind(this)"  [columns]="dialogColumns"></app-dialog-table>
-          <!-- Table with pagination and template reference variable #dt -->
          
         </ng-container>
       </p-dialog>
       
-      <p-dialog header="Product Details" [(visible)]="displayProductDetails" [modal]="true"
-          [style]="{'width': '75%'}">      
+      <p-dialog showHeader="false" [(visible)]="displayProductDetails" [modal]="true"
+          [style]="{'width': '75%'}"> 
         <app-dialog-table [displayedData]="selectedProduct.ItemsInfo" [snoFlag]="false"
         [columns]="selectedProductColumns"></app-dialog-table>
       </p-dialog>

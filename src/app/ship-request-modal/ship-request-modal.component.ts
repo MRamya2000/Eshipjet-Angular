@@ -735,6 +735,7 @@ if (descriptionIndex !== -1) {
 
     this.isdis = false;
   }
+  
   updateShipFrom() {
     let rowdata = this.Original_LocationMasterData.location.filter(
       (item: any) => item.LocationId == this.shipment.HeaderInfo.Location

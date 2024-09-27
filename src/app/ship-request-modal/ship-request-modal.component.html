@@ -510,17 +510,30 @@
                     <button class="btn-addressbook" (click)="openProductDialog()"> Add Product </button>
                 </div>
                 <!-- Product Information Dialog -->
-                <p-dialog header="Products Information" [(visible)]="displayProductDialog" [modal]="true"
+                <p-dialog showHeader="false" [(visible)]="displayProductDialog" [modal]="true"
                     [style]="{width: '60vw'}" scrollHeight="600px">
-                    <!-- Product Search Table inside the Dialog -->
-                    <div class="col-5 pl-0">
-                        <div style="text-align: right;position: relative;">
-                            <i class="pi pi-search"
-                                style="margin:4px 4px 0 0;position:absolute;top:9px;right:5px"></i>
-                            <input type="text" pInputText size="50" placeholder="Global Filter"
-                                style="width:auto">
+                    <div class="dialog-header">
+                        <div class="grid m-0">
+                            <div class="col-10 py-0">
+                                <h4 class="mb-0">Products Information</h4>
+                            </div>
+                            <div class="col-2 py-0 text-right">
+                                <img src="../../../../assets/images/close-icon.png" class="dialog-close"  />
+                            </div>
                         </div>
                     </div>
+                    <!-- Product Search Table inside the Dialog -->
+                     <div class="py-1 px-3">
+                        <div class="col-5">
+                            <div style="text-align: right;position: relative;">
+                                <i class="pi pi-search"
+                                    style="margin:4px 4px 0 0;position:absolute;top:9px;right:5px"></i>
+                                <input type="text" pInputText size="50" placeholder="Global Filter"
+                                    style="width:auto">
+                            </div>
+                        </div>
+                     </div>
+                   
                     
                     <app-dialog-table [displayedData]="allProducts"
                     [sharedViewFunction]="selectProduct.bind(this)" [snoFlag]="false"
