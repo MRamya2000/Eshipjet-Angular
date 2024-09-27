@@ -3,18 +3,21 @@
     <!-- Quick Actions (inside scrollable area) -->
     <div class="chat-container p-5"  #chatContainer>
           <!-- Logo at the center -->
-      <ng-container *ngIf="showLogo">  
-      <div class="logo-center mt-2" style="text-align: center;">
-        <img  [@fadeOut]="logoState" src="../../assets/images/copilotlogo1.png" alt="Copilot Logo" />
-      </div>
-      
-      <div class="quick-actions mb-3">
-        <div class="action-card" *ngFor="let action of actions">
-          <img [src]="action.image" alt="{{ action.label }}" class="action-image" />
-          <span>{{ action.label }}</span>
-        </div>
-      </div>
-     </ng-container>   
+          <div class="container">
+            <ng-container *ngIf="showLogo">
+              <div class="logo-center mt-2" style="text-align: center;">
+                <img [@fadeOut]="logoState" src="../../assets/images/copilotlogo1.png" alt="Copilot Logo" />
+              </div>
+              
+              <div class="quick-actions mb-3">
+                <div class="action-card" *ngFor="let action of actions">
+                  <img [src]="action.image" alt="{{ action.label }}" class="action-image" />
+                  <span>{{ action.label }}</span>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+          
       <!-- Chat Messages -->
       <div *ngFor="let message of messages; let i = index" [ngClass]="{'message-container-closed': isSidebarOpen, 'message-container-open': !isSidebarOpen}">
         

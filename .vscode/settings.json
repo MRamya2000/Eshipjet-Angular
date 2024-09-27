@@ -1,0 +1,8 @@
+{
+    "appService.zipIgnorePattern": [
+        "node_modules{,/**}",
+        ".vscode{,/**}"
+    ],
+    "appService.defaultWebAppToDeploy": "/subscriptions/53bf361b-0cd3-49b1-8d69-7d9370b29263/resourceGroups/eshipjet-stage/providers/Microsoft.Web/sites/eshipjet-demo",
+    "appService.deploySubpath": "."
+}
