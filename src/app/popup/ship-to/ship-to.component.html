@@ -6,42 +6,42 @@
                 <label for="locationFrom">Company Name</label>
                 <div class="p-inputgroup p-input-icon-right">
                     <input  pInputText id="companyNameTo" maxlength="35"
-                        [(ngModel)]="shipment.ShipTo.COMPANY" [disabled]="isDisabled" />
+                        [(ngModel)]="shipment?.ShipTo.COMPANY" [disabled]="isDisabled" />
                 </div>
             </div>
             <div class="form-group">
                 <label for="locationName">Contact Name</label>
-                <input pInputText id="displayName" maxlength="35" [(ngModel)]="shipment.ShipTo.CONTACT"
+                <input pInputText id="displayName" maxlength="35" [(ngModel)]="shipment?.ShipTo.CONTACT"
                      [disabled]="isDisabled" />
             </div>
             <div class="form-group">
                 <label for="company">Address Line 1</label>
-                <input pInputText id="addressLine1" maxlength="35" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE1"
+                <input pInputText id="addressLine1" maxlength="35" [(ngModel)]="shipment?.ShipTo.ADDRESS_LINE1"
                      [disabled]="isDisabled" />
             </div>
             <div class="form-group">
                 <label for="contact">Address Line 2</label>
-                <input pInputText id="addressLine2" maxlength="35" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE2"
+                <input pInputText id="addressLine2" maxlength="35" [(ngModel)]="shipment?.ShipTo.ADDRESS_LINE2"
                      [disabled]="isDisabled" />
             </div>
             <div class="form-group" style="display: none;">
                 <label for="AddressLine 3">Address Line 3</label>
-                <input pInputText id="addressLine3" maxlength="35" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE3"
+                <input pInputText id="addressLine3" maxlength="35" [(ngModel)]="shipment?.ShipTo.ADDRESS_LINE3"
                      [disabled]="isDisabled" />
             </div>
             <div class="grid m-0">
                 <div class="col-6 pt-0 pl-0">
                     <div class="form-group">
                         <label for="city">City</label>
-                        <input pInputText id="city" maxlength="35" [(ngModel)]="shipment.ShipTo.CITY"
+                        <input pInputText id="city" maxlength="35" [(ngModel)]="shipment?.ShipTo.CITY"
                              [disabled]="isDisabled" />
                     </div>
                 </div>
                 <div class="col-6 p-0">
                     <div class="form-group">
                         <label for="stateFrom">State</label>
-                        <!-- <p-dropdown [(ngModel)]="shipment.ShipTo.STATE" [options]="Master_states" [disabled]="isDisabled"></p-dropdown> -->
-                        <input pInputText id="State" maxlength="3" [(ngModel)]="shipment.ShipTo.STATE"
+                        <!-- <p-dropdown [(ngModel)]="shipment?.ShipTo.STATE" [options]="Master_states" [disabled]="isDisabled"></p-dropdown> -->
+                        <input pInputText id="State" maxlength="3" [(ngModel)]="shipment?.ShipTo.STATE"
                              [disabled]="isDisabled" />
 
                     </div>
@@ -51,7 +51,7 @@
                 <div class="col-6 pt-0 pl-0">
                     <div class="form-group">
                         <label for="Zipcode">Zip Code</label>
-                        <input pInputText id="Zipcode" maxlength="10" [(ngModel)]="shipment.ShipTo.ZIPCODE"
+                        <input pInputText id="Zipcode" maxlength="10" [(ngModel)]="shipment?.ShipTo.ZIPCODE"
                              [disabled]="isDisabled" />
                     </div>
                 </div>
@@ -59,7 +59,7 @@
                     <div class="form-group">
                         <label for="countryFrom">Country</label>
                         <p-dropdown optionLabel="name" optionValue="code" id="countryTo" [style]="{'minWidth':'100px'}"
-                            [(ngModel)]="shipment.ShipTo.COUNTRY" 
+                            [(ngModel)]="shipment?.ShipTo.COUNTRY" 
                             [options]="countries"  [filter]="true"
                             [disabled]="isDisabled"></p-dropdown>
                     </div>
@@ -67,21 +67,21 @@
             </div>
             <div class="form-group">
                 <label for="city">Email</label>
-                <input pInputText id="email" maxlength="50" [(ngModel)]="shipment.ShipTo.EMAIL"
+                <input pInputText id="email" maxlength="50" [(ngModel)]="shipment?.ShipTo.EMAIL"
                      [disabled]="isDisabled" />
             </div>
             <div class="grid m-0">
                 <div class="col-6 pt-0 pl-0 pb-0">
                     <div class="form-group">
                         <label for="phone">Phone No</label>
-                        <input pInputText id="phone" maxlength="20" [(ngModel)]="shipment.ShipTo.PHONE"
+                        <input pInputText id="phone" maxlength="20" [(ngModel)]="shipment?.ShipTo.PHONE"
                              [disabled]="isDisabled" />
                     </div>
                 </div>
                 <div class="col-6 p-0">
                     <div class="form-group">
                         <label for="addressTypeFrom">Address Type</label>
-                        <p-dropdown [options]="addressTypes" [(ngModel)]="shipment.ShipTo.ADDRESS_TYPE"
+                        <p-dropdown [options]="addressTypes" [(ngModel)]="shipment?.ShipTo.ADDRESS_TYPE"
                              [disabled]="isDisabled"></p-dropdown>
                     </div>
                 </div>
