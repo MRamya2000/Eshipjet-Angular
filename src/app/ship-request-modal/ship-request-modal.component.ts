@@ -203,6 +203,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
   dimensionNameFlag: boolean;
   selectedProductRow: any;
+  businessCls:string = "";
   finalColumns: any;
   ConfigKey = 'shiprequest-items';
   columns = [
@@ -759,6 +760,7 @@ if (descriptionIndex !== -1) {
 
     // this.shipment.HeaderInfo.ShipDate = new Date();
     this.shipment.HeaderInfo.ShipmentType = 'Business';
+    this.businessCls = "hideElement";
     this.shipment.HeaderInfo.FeederSystem = 'Ship Request';
     this.shipment.HeaderInfo.DocumentType = 'Delivery Order';
     this.shipment.CarrierDetails.PaymentType = 'Sender';
@@ -2667,6 +2669,13 @@ prepareAndSendShipRequest(response: any, givenStatus = '') {
       this.warningPopup.showWarning('Error processing ship request. Please try again.');
     },
   });
+}
+onShipmentType(){
+  if(this.shipment.HeaderInfo.ShipmentType == "Business"){
+    this.businessCls = "hideElement";
+  }else{
+    this.businessCls = "";
+  }
 }
 printDocument(encodedLabel: string): void {
   const printWindow = window.open('', '_blank');
