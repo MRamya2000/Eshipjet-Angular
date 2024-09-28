@@ -587,10 +587,18 @@
   color: #444444;
   font-weight: bold;
 }
-.timeline-img{
+
+.timeline-img {
   max-width: 100%;
   height: auto;
+  border-radius: 22px;
+  padding: 4px;
 }
+
+.timeline-img:hover {
+  background-color: #e9ecef !important;
+}
+
 .add-ship-request-title {
   padding: 10px;
   background: #fff !important;
