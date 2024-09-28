@@ -384,12 +384,14 @@
 .mat-mdc-tab-label-container{
   z-index:0 !important
 }
+
 .settings-icon{
   position: relative;
-  top: 0px;
+  top: -4px;
   left: 98%;
   z-index: 1;
 }
+
 :host .p-dialog {
   height: 440px !important;
   overflow: auto !important;

@@ -575,7 +575,7 @@
   float: right;
   cursor: pointer;
   padding-top: 5px;
-  padding-right: 10px;
+  margin-right: 10px;
 }
 .tittle-icon-css{
   padding-left: 10px;
@@ -635,12 +635,14 @@
 .menu-dropdown-sec{
   position: relative;
 }
+
 .attachmentimagecss{
   position: absolute;
   top: 11px;
   left: 7px;
   z-index: 1;
 }
+
 ::ng-deep .attachment-dropdown >.p-dropdown{
   padding-left: 25px !important;
 }
