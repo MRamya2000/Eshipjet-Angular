@@ -30,6 +30,8 @@ import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.com
 import { OrdersComponent } from './orders/orders.component';
 import { LocationComponent } from './location/location.component';
 import { PaymentComponent } from './pages/payment/payment.component';
+import { RoutingGuideComponent } from './routing-guide/routing-guide.component';
+import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-modal.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
@@ -80,7 +82,18 @@ const routes: Routes = [
         path: 'shiprequest',
         component: ShipRequestComponent,
         pathMatch: 'full',
-      },{
+      },
+      {
+        path: 'routingguide',
+        component: RoutingGuideComponent,
+        pathMatch: 'full',
+      },
+      {
+        path: 'routingguidemodal',
+        component: RoutingGuideModalComponent,
+        pathMatch: 'full',
+      },
+      {
         path: 'location',
         component: LocationComponent,
         pathMatch: 'full',
