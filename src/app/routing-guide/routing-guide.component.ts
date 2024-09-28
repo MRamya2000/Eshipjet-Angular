@@ -441,10 +441,10 @@ export class RoutingGuideComponent {
             this.shippedRecordsCount = shippedCount;
             this.cancelledRecordsCount = cancelledCount // Add this property to track shipped count
             this.documentCountList = {
-              'totalRecords': this.totalRecords || 0,
-              'openRecords' : this.openRecordsCount|| 0,
-              'shippedRecords' : this.shippedRecordsCount|| 0,
-              'cancelledRecords': this.cancelledRecordsCount || 0
+              'totalRecords':  0,
+              'openRecords' :  0,
+              'shippedRecords' : 0,
+              'cancelledRecords':  0
             }
             this.isDataLoaded = true;
           });

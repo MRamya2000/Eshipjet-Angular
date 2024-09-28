@@ -14,7 +14,6 @@ import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.comp
 import { AddressBookPopupComponent } from '../popup/address-book-popup/address-book-popup.component';
 import { CookieService } from 'ngx-cookie-service';
 import { v4 as uuidv4 } from 'uuid'; // If you want to use UUID
-
 declare var Razorpay: any; // Declare Razorpay globally
 
 export interface DropdownOption {
@@ -41,8 +40,26 @@ export class RoutingGuideModalComponent {
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   @ViewChild(AddressBookPopupComponent) popup: AddressBookPopupComponent;
   @ViewChild('adddimension') dimensionOver: OverlayPanel;
-  routing={applicableDays:'',priority:'',statusRuleType:'',shipFrom:'',shipTo:'',notes:''}
-
+  
+  routingGuide={
+    Header: { applicableDays: '', priority: '', statusRuleType: '', shipFrom: '', shipTo: '', notes: '' },
+    ShipFrom: { fromCity: '', fromRegion: '', fromState: '', fromMinZip: '', fromMaxZip: '', fromCountry: '' },
+    ShipTo: { toCity: '', toRegion: '', toState: '', toMinZip: '', toMaxZip: '', toCountry: '' },
+    ShipmentCritieria: {
+        shippingPoint: '', vendorId: '', shipToPlantId: '', customerId: '', serviceLevel: '', hazmatFlag: '', FTZFlag: '',
+        maxWeight: '', minWeight: '', minLength: '', maxLength: '', minWidth: '', maxWidth: '', minHeight: '', maxHeight: '', minGirthHeight: '',
+        maxGirthHeight: '', minVolume: '', maxVolume: '', incoTerms: '', orderType: ''
+    },
+    ShipmentMethodDetails: {
+        primaryCarrier: '', primaryServiceLevel: '', primaryTransitTime: '', paymentType: '', firstLegCarrier: '',
+        firstLegServiceLevel: '', firstLegTransitTime: '', freightAccNum: '', exportBroker: '', exportBrokerService: '', exportBrokerTransitTime: '',
+        primaryMOT: '', importBroker: '', importBrokerServiceLevel: '', importBrokerTransitTime: '', primaryDimfactory: '', lastLegCarrier: '',
+        lastLegServiceLevel: '', lastLegCarrierTransitTime: '',
+    },
+    BillingDetails: {
+        billToContact: '', billToAddress1: '', billToAddress2: '', billToCity: '', billToState: '', billToCountry: '',
+        billToZip: '', billToPhone: '', billToCompany: ''
+    }}
 
   showOverlayPopup: boolean = false;
   formType: any;
@@ -263,92 +280,7 @@ export class RoutingGuideModalComponent {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.activeTabIndex = 1;
     this.selectedFilter = this.filters[0];
-    this.shipment = {
-      HeaderInfo: {
-        FeederSystem: '',
-        DocumentType: '',
-        ShipDate: '',
-        CreatedDate: '',
-        DocumentNumber: '',
-        Location: this.locationId,
-        ShipmentType: '',
-        Status: 'Open',
-      },
-      CarrierDetails: {
-        Carrier: '',
-        ShippingAccount: '',
-        PaymentType: '',
-        BillingAccount: '',
-        BillingCountry: '',
-        BillingZipCode: '',
-        Note: '',
-        Reference1: '',
-        Reference2: '',
-        Reference3: '',
-        Reference4: '',
-        ServiceName: '',
-        costCenter: '',
-        PoNo: '',
-        InvoiceNo: '',
-      },
-      ShipFrom: {
-        COMPANY: '',
-        CONTACT: '',
-        ADDRESS_LINE1: '',
-        ADDRESS_LINE2: '',
-        ADDRESS_LINE3: '',
-        CITY: '',
-        STATE: '',
-        ZIPCODE: '',
-        COUNTRY: '',
-        PHONE: '',
-        EMAIL: '',
-      },
-      ShipTo: {
-        COMPANY: '',
-        CONTACT: '',
-        ADDRESS_LINE1: '',
-        ADDRESS_LINE2: '',
-        ADDRESS_LINE3: '',
-        CITY: '',
-        STATE: '',
-        ZIPCODE: '',
-        COUNTRY: '',
-        PHONE: '',
-        EMAIL: '',
-      },
-      InternationalDetails: {},
-      Items: this.products,
-      Packages: [],
-      Shipper: {
-        COMPANY: '',
-        CONTACT: '',
-        ADDRESS_LINE1: '',
-        ADDRESS_LINE2: '',
-        ADDRESS_LINE3: '',
-        CITY: '',
-        STATE: '',
-        ZIPCODE: '',
-        COUNTRY: '',
-        PHONE: '',
-        EMAIL: '',
-      },
-      SoldTo: {
-        COMPANY: '',
-        CONTACT: '',
-        ADDRESS_LINE1: '',
-        ADDRESS_LINE2: '',
-        ADDRESS_LINE3: '',
-        CITY: '',
-        STATE: '',
-        ZIPCODE: '',
-        COUNTRY: '',
-        PHONE: '',
-        EMAIL: '',
-      },
-      ShipmentLevelServices: {},
-    };
-
+    this.resetform();
     this.paymentTypes = [
       { label: 'Sender', value: 'Sender' },
       { label: 'Receipient', value: 'Receipient' },
@@ -2435,6 +2367,27 @@ prepareAndSendShipRequest(response: any, givenStatus = '') {
       this.warningPopup.showWarning('Error processing ship request. Please try again.');
     },
   });
+}
+resetform(){
+  this.routingGuide={
+    Header: { applicableDays: '', priority: '', statusRuleType: '', shipFrom: '', shipTo: '', notes: '' },
+    ShipFrom: { fromCity: '', fromRegion: '', fromState: '', fromMinZip: '', fromMaxZip: '', fromCountry: '' },
+    ShipTo: { toCity: '', toRegion: '', toState: '', toMinZip: '', toMaxZip: '', toCountry: '' },
+    ShipmentCritieria: {
+        shippingPoint: '', vendorId: '', shipToPlantId: '', customerId: '', serviceLevel: '', hazmatFlag: '', FTZFlag: '',
+        maxWeight: '', minWeight: '', minLength: '', maxLength: '', minWidth: '', maxWidth: '', minHeight: '', maxHeight: '', minGirthHeight: '',
+        maxGirthHeight: '', minVolume: '', maxVolume: '', incoTerms: '', orderType: ''
+    },
+    ShipmentMethodDetails: {
+        primaryCarrier: '', primaryServiceLevel: '', primaryTransitTime: '', paymentType: '', firstLegCarrier: '',
+        firstLegServiceLevel: '', firstLegTransitTime: '', freightAccNum: '', exportBroker: '', exportBrokerService: '', exportBrokerTransitTime: '',
+        primaryMOT: '', importBroker: '', importBrokerServiceLevel: '', importBrokerTransitTime: '', primaryDimfactory: '', lastLegCarrier: '',
+        lastLegServiceLevel: '', lastLegCarrierTransitTime: '',
+    },
+    BillingDetails: {
+        billToContact: '', billToAddress1: '', billToAddress2: '', billToCity: '', billToState: '', billToCountry: '',
+        billToZip: '', billToPhone: '', billToCompany: ''
+    }}
 }
 
 }

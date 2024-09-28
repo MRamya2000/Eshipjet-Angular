@@ -22,7 +22,7 @@
             (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
           </div>
       </div>    
-      <app-config-table *ngIf="isDataLoaded" [displayedData]="shipRequests" 
+      <app-config-table *ngIf="isDataLoaded" [displayedData]="[]" 
       [columns]="finalColumns" [sharedViewFunction]="viewShipNow.bind(this)" [sharedShipFunction]="ship.bind(this)"
       [shipmentState]="progressDetails.shipmentState" [ConfigKey]="ConfigKey"></app-config-table>            
   </div>
