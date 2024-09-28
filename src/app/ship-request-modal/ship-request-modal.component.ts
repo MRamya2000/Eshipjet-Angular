@@ -14,6 +14,8 @@ import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.comp
 import { AddressBookPopupComponent } from '../popup/address-book-popup/address-book-popup.component';
 import { CookieService } from 'ngx-cookie-service';
 import { v4 as uuidv4 } from 'uuid'; // If you want to use UUID
+import { LoadingService } from '../services/loading-service.service';
+import { retry } from 'rxjs';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -254,7 +256,8 @@ export class ShipRequestModalComponent {
     private cookieService: CookieService,
     private datePipe: DatePipe,
     private userdata: UserDataService,
-    private ngZone: NgZone
+    private ngZone: NgZone,
+    private loaderService : LoadingService
     
   ) {
     // Initialize with current date
@@ -1386,8 +1389,13 @@ if (descriptionIndex !== -1) {
   // }
   // this.displaybuyPopup = true;
   // }
+  loading : boolean = false;
   shippingRates()
   {
+    this.loaderService.updateLoaderText(
+      'Getting Shipping rates.\nWe’re finding the best rates based on your requirements'
+    );
+  
     if (this.validateFormshippingLabel()) {
       this.shipment.Items = this.products.filter(
         (product) => product.ProductNo
@@ -1429,10 +1437,12 @@ if (descriptionIndex !== -1) {
       const payload = {
         ItemsInfo: this.products.map(product => ({
           ...product,
-          partialQuantity: product.balanceQuantity,
+          partialQuantity: 0,
+          balanceQuantity:0
         })),
         SpecialServices: {},
-        Weightunits: totalWeight, // Set the total weight, rounded to 2 decimal places // Use dimension units from the first product
+        Weight: totalWeight,
+        Weightunits : "LBS", // Set the total weight, rounded to 2 decimal places // Use dimension units from the first product
         id: this.idforHU,
         IsInternal: true,
       };
@@ -1445,7 +1455,7 @@ if (descriptionIndex !== -1) {
         const newPackages = res.ItemsInfo.map(item => ({
           ItemsInfo: [{
             ItemNo: '',  // Update with your logic
-            ProductNo: item.product,
+            ProductNo: item.ProductNo,  // Ensure the casing matches the response
             Description: item.Description || '',  // Map Description if available
             IsDG: false,
             UnitCost: '',  // Map UnitCost if needed
@@ -1462,26 +1472,25 @@ if (descriptionIndex !== -1) {
             IsStackable: null,
             IsActive: true,
             LocationId: '',
-            id: 1,
+            id: item.id || 1,  // You can use item.id if available, else default to 1
             Sno: 1,
-            Quantity: item.totalQuantity,
+            Quantity: item.Quantity,
             Partial: item.partialQuantity,
             Balance: item.balanceQuantity
           }],
-          SpecialServices: {},
-          Weightunits: item.UnitWeight || '',
-          DimensionUnits: res.DimensionUnits,
-          Sno: 1,
-          HU: res.HU,  // Example HU, map as needed
-          Weight: totalWeight.toString(),
-          Dimension: item.Dimension || '',  // Add dimension from response if available
-          PackageSpecialServiceTyeps: []
+          SpecialServices: {},  // Retain special services if needed
+          Weightunits: res.Weightunits || '',  // Use the weight unit from the response
+          DimensionUnits: res.DimensionUnits || '',  // Ensure DimensionUnits are mapped if available
+          Sno: 1,  // This can be adjusted as needed
+          HU: res.HU,  // Use the HU from the response
+          Weight: res.Weight ? res.Weight.toString() : '0',  // Ensure weight is converted to string if exists
+          Dimension: item.Dimension || '',  // Map dimension from item if available
+          PackageSpecialServiceTyeps: []  // Can be updated as needed
         }));
-    
         // Copying current shipment data
         console.log(shipmentData);
         // Append the new packages to the existing Packages
-        shipmentData.Packages = [...shipmentData.Packages, ...newPackages];
+        shipmentData.Packages = [...newPackages]; // Remove existing packages and add new packages
     
         // Ensure Items (products) stay the same unless specifically updated
         delete shipmentData.Items;
@@ -2181,8 +2190,11 @@ makeFreightShopAPICall() {
             console.log(response);
             if (this.FreightShopResult.length && !this.FreightShop_dialog) {
               this.FreightShop_dialog = true;
+             // this.loading = false;
+           
             }
           }
+          this.minPublishedFreight = Math.min(...this.FreightShopResult.map(item => item.publishedFreight));
         },
         error: (err) => {
           console.error('Error in UPS API call:', err);
@@ -2192,7 +2204,7 @@ makeFreightShopAPICall() {
   }
 }
 }
-
+minPublishedFreight
 validateData(data: any,checkServiceName = false): boolean {
   const errorMessages: string[] = [];
 
@@ -2293,32 +2305,63 @@ assigneServiceFromFreightshop(data: any) {
 generateDocumentNumber(): string {
   return `DO-${uuidv4().split('-')[0]}`; // Generate a document number like DO-xxxxxxxx
 }
-pay() {
+serviceNameSummary:any;
+openSummaryPopup()
+{
   let data = this.selectedFreightDataShop;
   console.log(data);
   console.log(Number(data.publishedFreight));
+  this.FreightShop_dialog = false;
+  this.shipment.CarrierDetails.Carrier = data.Carrier;
+  this.shipment.CarrierDetails.ServiceName = data.serviceName; // Set according to your logic
+  this.mailService = data.Carrier;
+  this.estimatedArrival = data.expectedDeliveryDate;
+  this.shippingRate = data.publishedFreight;
+  this.serviceNameSummary = data.serviceName;
+  this.displaybuyPopup = true;
+}
+isEditPopupVisible: boolean = false;
+editableShipment: any;
+isFromDialogVisible: boolean = false;
+isToDialogVisible: boolean = false;
+editableFrom: any = [];
+editableTo: any;
+showFromDialog() {
+  this.displaybuyPopup = false;
+  this.activeTabIndex = 0;
+}
 
+showToDialog() {
+  this.displaybuyPopup = false;
+  this.activeTabIndex = 1;
+}
+
+pay() {
+  let data = this.selectedFreightDataShop;
   const options: any = {
     key: 'rzp_test_8GRvPxkND9ILHI', // Enter the Key ID generated from the Dashboard
-    amount: 30000, // Amount is in paise, so 50000 means ₹500
-    currency: 'INR',
+    amount: (data.discountFreight * 100), // Amount is in paise, so 50000 means ₹500
+    currency: 'USD',
     name: 'EshipJet AI',
     description: data.serviceName,
     image: 'assets/images/company-logo.png',
     order_id: '', // You can create an order in your backend and get the order_id
     handler: (response: any) => {
       console.log(response);
+      this.loaderService.updateLoaderText(
+        'Generating the Label Please wait....'
+      );
       // Handle payment success
-      this.FreightShop_dialog = false;
-      this.shipment.CarrierDetails.Carrier = data.Carrier;
-      this.shipment.CarrierDetails.ServiceName = data.serviceName; // Set according to your logic
+      // this.FreightShop_dialog = false;
+      // this.shipment.CarrierDetails.Carrier = data.Carrier;
+      // this.shipment.CarrierDetails.ServiceName = data.serviceName; // Set according to your logic
   
-      this.makeAPICall();
+      this.makeAPICall(data);
       
       //alert(`Payment successful: ${response.razorpay_payment_id}`);
-      this.mailService = data.Carrier;
-      this.estimatedArrival = data.expectedDeliveryDate;
-      this.shippingRate = data.publishedFreight;
+      // this.mailService = data.Carrier;
+      // this.estimatedArrival = data.expectedDeliveryDate;
+      // this.shippingRate = data.publishedFreight;
 
     },
     prefill: {
@@ -2346,46 +2389,68 @@ Userid:any;
 Password : any;
 shipFromAddr :any;
 shipAcc = '';
-makeAPICall() {
-  let payload:any = this.shipment;
+makeAPICall(data:any) {
+
+  let payload: any = this.shipment;
   let shipAcc = '';
   let accessKey = '';
   let billingAcc = '';
   let packageClass = '';
-  // If both aut    console.log(this.autoPackEnabled);
+  let carrierName = payload.CarrierDetails.Carrier;
+  // Validate the data
   if (this.validateData(payload)) {
-    // If autoScan is enabled, call autoScan()
-    // Make the first API call based on Carrier
-    let carrierName = payload.CarrierDetails.Carrier;
-     this.shipFromAddr = {
+    // Get the carrier name
+ 
+  
+    // Set ShipFrom address
+    this.shipFromAddr = {
       CITY: 'Harrison',
       STATE: 'AR',
       ZIPCODE: '72601',
     };
-   
+  
+    // Check if the carrier is FedEx Freight
     if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
       payload.ShipFrom = { ...payload.ShipFrom, ...this.shipFromAddr };
       carrierName = 'FedExFreight';
     }
-    (this.Userid = 'l70c717f3eaf284dc9af42169e93874b6e'),
-    (this.Password = '7f271bf486084e8f8073945bb7e6a020');
- 
+  
+    // Default UserID and Password
+    this.Userid = 'l70c717f3eaf284dc9af42169e93874b6e';
+    this.Password = '7f271bf486084e8f8073945bb7e6a020';
+  
+    // Iterate over carrier accounts
     this.carrierAccounts.forEach((xitem) => {
-      if(xitem.CarrierName == 'FedEx'){
+      if (xitem.CarrierName === 'FedEx') {
         shipAcc = xitem.Account;
         this.Userid = xitem.UserId;
         this.Password = xitem.Password;
       }
-      if(xitem.CarrierName == this.shipment?.CarrierDetails?.Carrier?.CarrierName){
+      if (xitem.CarrierName === this.shipment?.CarrierDetails?.Carrier) {
         this.Userid = xitem.UserId || this.Userid;
         this.Password = xitem.Password || this.Password;
-        accessKey = (xitem.CarrierName == 'RL') ? xitem.AccessKey :'';
-        billingAcc = (xitem.CarrierName == 'FedEx Freight') ? xitem.Account : "";
+        accessKey = (xitem.CarrierName === 'RL') ? xitem.AccessKey : '';
+        billingAcc = (xitem.CarrierName === 'FedEx Freight') ? xitem.Account : '';
       }
     });
-  if (this.shipment?.CarrierDetails?.Carrier?.CarrierName == 'ABF' || this.shipment?.CarrierDetails?.Carrier?.CarrierName == 'RL') {
-    packageClass = '50';
+  
+    // Set the UserId and Password in the shipment object
+    this.shipment.CarrierDetails.UserId = this.Userid;
+    this.shipment.CarrierDetails.Password = this.Password;
+    this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
+    this.shipment.CarrierDetails.ServiceName = data.serviceCode;
+    // Set the billing account in the shipment object if it is for FedEx Freight
+    if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
+      this.shipment.CarrierDetails.ShippingAccount = billingAcc; // Set the account number
+    }
+  
+    // Check for specific carriers
+    if (this.shipment?.CarrierDetails?.Carrier === 'ABF' || this.shipment?.CarrierDetails?.Carrier === 'RL') {
+      packageClass = '50';
+    }
   }
+  
+  console.log(payload);
   this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
   next: (response) => {
     console.log(response);
@@ -2414,13 +2479,17 @@ makeAPICall() {
     });
   },
 });
-
   }
-}
-
+  shippingDocuments :any;
+  displayLabel : boolean = false;
 // Helper function to prepare response and send the second API request
 prepareAndSendShipRequest(response: any, givenStatus = '') {
   console.log(response);
+  this.loaderService.updateLoaderText(
+    'Please wait....'
+  );
+  
+  // Update HeaderInfo
   if (response.HeaderInfo) {
     response.HeaderInfo.Status = givenStatus || 'Shipped';
     response.HeaderInfo.CreatedUser = this.userContext.body.user_id;
@@ -2431,11 +2500,25 @@ prepareAndSendShipRequest(response: any, givenStatus = '') {
     };
   }
 
+  // Filter shipping documents
+  this.shippingDocuments = response.shippingDocuments.filter(x => x.contentType === "LABEL")[0];
+
+  
+  console.log(this.shippingDocuments);
+
+  // Use NgZone to ensure change detection is triggered
+  this.ngZone.run(() => {
+    this.displaybuyPopup = false;
+    this.displayLabel = true;
+    this.loaderService.hide();
+  });
+
+  // Send the ship request
   this.shipNowService.sendShipRequestCarrier(response).subscribe({
     next: (shipRequestResponse) => {
-      this.warningPopup.showWarning('Shipment processed successfully!');
-      this.FreightShop_dialog = false;
-      this.displaybuyPopup = true;
+      console.log(shipRequestResponse);
+      // Optionally show a success message or handle the response
+      // this.warningPopup.showWarning('Shipment processed successfully!');
     },
     error: (err) => {
       console.error('Error in Ship Request API call:', err);
@@ -2449,6 +2532,71 @@ onShipmentType(){
   }else{
     this.businessCls = "";
   }
+}
+printDocument(encodedLabel: string): void {
+  const printWindow = window.open('', '_blank');
+
+  if (encodedLabel) {
+      printWindow.document.write(`
+          <html>
+              <head>
+                  <title>Print Document</title>
+                  <style>
+                      @media print {
+                          body {
+                              margin: 0; 
+                              padding: 0; 
+                              width: 100%; 
+                              height: auto; 
+                              overflow: hidden;
+                          }
+                          img {
+                              display: block; 
+                              max-width: 100%; 
+                              max-height: 100vh; /* Ensure it fits within the height */
+                              height: auto;
+                              page-break-inside: avoid; /* Prevents breaks inside the image */
+                          }
+                      }
+                  </style>
+              </head>
+              <body>
+                  <img src="data:image/png;base64,${encodedLabel}" alt="Label" />
+              </body>
+          </html>
+      `);
+      
+      printWindow.document.close();
+      printWindow.onload = () => {
+          printWindow.print();
+          printWindow.close();
+      };
+  } else {
+      console.error('No encoded label available for printing.');
+  }
+}
+
+showLabel() {
+  let data = [
+    {
+        "contentType": "LABEL",
+        "copiesToPrint": 1,
+        "encodedLabel": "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",
+        "docType": "PNG"
+    },
+    {
+        "contentType": "PackingSlip",
+        "copiesToPrint": 1,
+        "encodedLabel": "JVBERi0xLjMKJf////8KNyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDEgMCBSCi9NZWRpYUJveCBbMCAwIDYxMiA3OTJdCi9Db250ZW50cyA1IDAgUgovUmVzb3VyY2VzIDYgMCBSCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Qcm9jU2V0IFsvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJXQovRm9udCA8PAovRjIgOCAwIFIKL0YzIDkgMCBSCj4+Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9MZW5ndGggODgyCi9GaWx0ZXIgL0ZsYXRlRGVjb2RlCj4+CnN0cmVhbQp4nLWX3WokRwyF7/sp9ALxqvRz1AVDXyzZBHKXZO5CLuyebgisA9mF5PWDemaMf8r21LCLYdy029LXmiPVUSEmph8KMUUVmu+HwlSYvDIF05dlKPTf8Pvw4cfl37/m5befP9L8deDtv77Ofw//DOVFhI/7081C4kxhuOEQ2t8PH34SKqD9Ovyxc54ojHZWJnKnnandWbXFQtjVZqv5BP9J+1+GT/vh1wSrRzDlR2TvEBQnjHFjOj4A2AlAMaIGCxtCJioj7bDiIHwCKjDYw188NPQ5UClM94NU364+X4YkToDflDgSadZ7IzKPExNu4WFZCKxAWMSUT+1QQuDCVrFAZXnCc0Fal0Za1zD4lA/sAlOWbLclOWS6ROpNo7WRRl1Di4awzZluSxMT5a8CPd6IOhGcdjK7hqMmmbCKurLMvRyC1usyZhQsWGV281FYI8OraFbcXXvTFG2nGbFigeutjLr9SBVWU2QiFVWFvtB4GetZUmOlz+/LSfldieMAx5KCMkthoaBifiZnqWc9g/mk5/eTF35FzI/ay1COCru8rPZqXGG9FVbWKquKjtvn9uX1xN+4jVtNqJvqBRWezd/J3Ix5ZDbAYebR1U8baXmlwh4SQIVeUd1mzDOpuZm5j75auExkTDtb3W2x7jp7bdXEbSLNjpfsftwhR1oIS1f72avxTzoJrWo6KufoUVdsn9H9Du2BbXDMqM9nZ0jUK97jDb138zZ16AIHki/nQapGSzflGwrvpmzr+iVldx+2I19HaU19WR4gi62AcDqVcjrHcIeCSLvQy9zOc9Jx1/e0Ubensk00ppFYt1NgTiuRsxmHK3jfnM890YqTj+PbJm0iZdr4qyR/j00TPp+peXXBsSZOjuapjomQ9ctpVaI+WDGGYu00Du7NJn2W4mSIlugqaYbXaNkwKFS0CJtsXiDN0CGtZpjMT+/JHNmBqQ9MJGcoR9cZkChirRY6QO04+JezI3xkAB97s1C+ypt5Ke94s6yF2tFhKrSmp3ihn1rO+qnlEv0UJxvRErSlsZjz0Dged5eLWMsZIq8uE7GhWffvvWeYN6v+rfcM0/H77Bndm4ZJc9h+603DSnN/u2bTSB3V8/Kq9Wj2N9N93LHrtmJfIvRScDOyPQhdnk7u4LPU88TMOr+UNkY/rR15lST/A1A0YKEKZW5kc3RyZWFtCmVuZG9iagoxMSAwIG9iagooUERGS2l0KQplbmRvYmoKMTIgMCBvYmoKKFBERktpdCkKZW5kb2JqCjEzIDAgb2JqCihEOjIwMjQwOTI4MDkzODI0WikKZW5kb2JqCjEwIDAgb2JqCjw8Ci9Qcm9kdWNlciAxMSAwIFIKL0NyZWF0b3IgMTIgMCBSCi9DcmVhdGlvbkRhdGUgMTMgMCBSCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9UeXBlIC9Gb250Ci9CYXNlRm9udCAvVGltZXMtQm9sZAovU3VidHlwZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKPj4KZW5kb2JqCjkgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL0Jhc2VGb250IC9UaW1lcy1Sb21hbgovU3VidHlwZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKPj4KZW5kb2JqCjQgMCBvYmoKPDwKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL1R5cGUgL0NhdGFsb2cKL1BhZ2VzIDEgMCBSCi9OYW1lcyAyIDAgUgo+PgplbmRvYmoKMSAwIG9iago8PAovVHlwZSAvUGFnZXMKL0NvdW50IDEKL0tpZHMgWzcgMCBSXQo+PgplbmRvYmoKMiAwIG9iago8PAovRGVzdHMgPDwKICAvTmFtZXMgWwpdCj4+Cj4+CmVuZG9iagp4cmVmCjAgMTQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAxNjE0IDAwMDAwIG4gCjAwMDAwMDE2NzEgMDAwMDAgbiAKMDAwMDAwMTU1MiAwMDAwMCBuIAowMDAwMDAxNTMxIDAwMDAwIG4gCjAwMDAwMDAyMTggMDAwMDAgbiAKMDAwMDAwMDExOSAwMDAwMCBuIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDEzMzQgMDAwMDAgbiAKMDAwMDAwMTQzMiAwMDAwMCBuIAowMDAwMDAxMjU4IDAwMDAwIG4gCjAwMDAwMDExNzIgMDAwMDAgbiAKMDAwMDAwMTE5NyAwMDAwMCBuIAowMDAwMDAxMjIyIDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgMTQKL1Jvb3QgMyAwIFIKL0luZm8gMTAgMCBSCi9JRCBbPGFiNjBiZmJjN2JiMGU2MGFmMDk0NzA5ZDgzZDhlMmM1PiA8YWI2MGJmYmM3YmIwZTYwYWYwOTQ3MDlkODNkOGUyYzU+XQo+PgpzdGFydHhyZWYKMTcxOAolJUVPRgo=",
+        "docType": "PDF"
+    }
+  ]
+  this.shippingDocuments = data;
+  this.shippingDocuments = this.shippingDocuments.filter(x => x.contentType === "LABEL")[0]
+  this.FreightShop_dialog = false;
+  this.displaybuyPopup = false;
+  console.log(this.shippingDocuments);
+  this.displayLabel = true;
 }
 
 }

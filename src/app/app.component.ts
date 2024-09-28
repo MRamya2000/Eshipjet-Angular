@@ -16,7 +16,7 @@ export class AppComponent implements OnInit {
   inputStyle = 'outlined';
   ripple: boolean = false;
   isLoading$: Observable<boolean>;
-
+  loaderText: string = 'Please wait...';
   constructor(
     private primengConfig: PrimeNGConfig,
     private loadingService: LoadingService
@@ -37,5 +37,11 @@ export class AppComponent implements OnInit {
 
   ngOnInit() {
     this.primengConfig.ripple = true;
+    this.loadingService.loaderText$.subscribe((text: string) => {
+      this.loaderText = text;
+    });
+  }
+  get formattedLoaderText(): string {
+    return this.loaderText.replace(/\n/g, '<br>');
   }
 }
