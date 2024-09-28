@@ -28,6 +28,7 @@
     "cors-anywhere": "^0.4.4",
     "crypto-js": "^4.2.0",
     "file-saver-es": "^2.0.5",
+    "i": "^0.3.7",
     "monaco-editor": "^0.52.0",
     "ng2-charts": "^4.1.1",
     "ngx-cookie-service": "^17.0.0",
