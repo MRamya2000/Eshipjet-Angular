@@ -405,14 +405,14 @@
       </div>
        
       <p-dialog showHeader="false" [(visible)]="displayDialog" [modal]="true"  
-          [style]="{'width': '75%'}">
+          [style]="{'width': '90%'}">
           <div class="dialog-header">
             <div class="grid m-0">
                 <div class="col-10 py-0">
                     <h4 class="mb-0">Product Details</h4>
                 </div>
                 <div class="col-2 py-0 text-right">
-                    <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="close()" />
+                    <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="displayDialog = false" />
                 </div>
             </div>
         </div>

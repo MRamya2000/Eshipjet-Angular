@@ -6,7 +6,7 @@
       currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" dataKey="id"
       responsiveLayout="stack" scrollable="true" [scrollHeight]="'300px'" 
       styleClass="dynamicHeight p-datatable-sm p-datatable-gridlines p-datatable-striped"
-      [tableStyle]="{ 'min-width': '50rem', 'overflow': 'scrollable' }"  scrollable="true" (onSort)="customSort($event)" >
+      [tableStyle]="{ 'min-width': '90%', 'overflow': 'scrollable' }"  scrollable="true" (onSort)="customSort($event)" >
       <ng-template pTemplate="header">
         <tr>
           <th *ngIf="snoFlag" style="white-space: nowrap; width: 50px;">#</th>

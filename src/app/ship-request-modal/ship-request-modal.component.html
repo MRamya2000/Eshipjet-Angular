@@ -524,14 +524,14 @@
                 </div>
                 <!-- Product Information Dialog -->
                 <p-dialog showHeader="false" [(visible)]="displayProductDialog" [modal]="true"
-                    [style]="{width: '60vw'}" scrollHeight="600px">
+                    [style]="{width: '90%'}">
                     <div class="dialog-header">
                         <div class="grid m-0">
                             <div class="col-10 py-0">
                                 <h4 class="mb-0">Products Information</h4>
                             </div>
                             <div class="col-2 py-0 text-right">
-                                <img src="../../../../assets/images/close-icon.png" class="dialog-close"  />
+                                <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="displayProductDialog = false"  />
                             </div>
                         </div>
                     </div>

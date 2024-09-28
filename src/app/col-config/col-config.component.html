@@ -2,13 +2,13 @@
 
 <p-overlayPanel #ot header="Configure Fields" [showCloseIcon]="true" [dismissable]="true">
     <span style="font-weight: 600; font-size: 1.25rem;">Columns</span>
-    <div class="p-inputgroup pt-2">
+    <div class="columnConfigtxt p-inputgroup pt-2">
       <input type="text"  pInputText placeholder="Search Columns" [(ngModel)]="searchQuery"
         (input)="filterColumns()" />
     </div>
 
-    <div style="margin-top: 10px;height: 250px !important;overflow: auto !important;">
-      <p-checkbox class="pb-3" [(ngModel)]="selectAll" label="SelectAll"  [binary]="true"
+    <div style="margin-top: 10px;height: 324px !important;overflow: auto !important;">
+      <p-checkbox class="pb-3 pt-2" [(ngModel)]="selectAll" label="SelectAll"  [binary]="true"
       (onChange)="SelectAll($event.checked)"></p-checkbox>
       <div *ngFor="let col of filteredColumns">
         <p-checkbox class="pb-3" [(ngModel)]="col.visible" [label]="col.header" [binary]="true"></p-checkbox>

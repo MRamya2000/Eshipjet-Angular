@@ -259,7 +259,7 @@ showOverlay(event: Event) {
       if (this.overlayPanel && this.overlayPanel.container) {
         this.overlayPanel.container.style.top = '120px';
         this.overlayPanel.container.style.left = '79%';
-        this.overlayPanel.container.style.width = '300px';
+        this.overlayPanel.container.style.width = '284px';
       }
     }, 0);
   }
