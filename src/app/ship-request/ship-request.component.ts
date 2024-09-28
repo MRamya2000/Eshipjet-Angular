@@ -510,4 +510,8 @@ export class ShipRequestComponent implements OnInit {
     this.finalColumns = data;
   }
 
+  modalOpenClick() {
+    this.router.navigate(['/home/shiprequestmodal']);
+  }
+
 }
