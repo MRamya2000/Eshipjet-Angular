@@ -91,7 +91,7 @@
                             </div>
                             <div class="col-8">
                                 <p-dropdown id="shipmenttype" [options]="ShipmentTypes" [filter]="true"
-                                    [(ngModel)]="shipment.HeaderInfo.ShipmentType">
+                                    [(ngModel)]="shipment.HeaderInfo.ShipmentType" (onChange)="onShipmentType()">
                                 </p-dropdown>
                             </div>
                         </div>
@@ -570,7 +570,7 @@
             </div>
             <div class="col p-0 text-center">
                 <button type="button" (click)="shippingRates()" class="btn-get">Get Shipping Rates</button>
-                <button type="button" (click)="Save('buy')" class="ml-3 btn-get">Buy Shipping Label</button>
+                <button type="button" [ngClass] = "businessCls" (click)="Save('buy')" class="ml-3 btn-get">Buy Shipping Label</button>
             </div>
             <div class="col p-0">
                 <!-- <button type="button" class="btn-save" (click)="Save()">Save</button> -->
