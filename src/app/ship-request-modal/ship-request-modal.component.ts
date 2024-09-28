@@ -203,6 +203,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
   dimensionNameFlag: boolean;
   selectedProductRow: any;
+  docNoDisplayFlag: boolean;
   ngAfterContentInit(): void {
     this.selectMinFreightRow()
   }
@@ -473,6 +474,7 @@ if (descriptionIndex !== -1) {
             .getxFormRecordsByFromName('ShipRequest/' + this.parameterId)
             .subscribe((data) => {
               this.shipment = data[0].details;
+              this.docNoDisplayFlag=true
               //this.shipment.HeaderInfo.ShipDate = '';
               this.products = [...this.shipment.Items, ...this.products];
               console.log('products', this.products);
@@ -520,6 +522,7 @@ if (descriptionIndex !== -1) {
             .getxFormRecordsByFromName('ShipRequest/' + this.parameterId)
             .subscribe((data) => {
               this.shipment = data[0].details;
+              this.docNoDisplayFlag=true
               //this.shipment.HeaderInfo.ShipDate = '';
               this.products = [...this.shipment.Items, ...this.products];
               console.log('products', this.products);
