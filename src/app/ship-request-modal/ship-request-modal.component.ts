@@ -1,4 +1,4 @@
-import { Component, ElementRef, NgZone, ViewChild } from '@angular/core';
+import { AfterContentInit, Component, ElementRef, NgZone, ViewChild } from '@angular/core';
 import { Table } from 'primeng/table';
 import { HttpClient } from '@angular/common/http';
 import { ERPSHIPService } from '../erpship.service';
@@ -30,7 +30,7 @@ export interface DropdownOption {
   styleUrls: ['./ship-request-modal.component.scss'],
   providers: [MessageService, ConfirmationService,DatePipe],
 })
-export class ShipRequestModalComponent {
+export class ShipRequestModalComponent implements AfterContentInit {
   @ViewChild('dt1') dt: any;
   @ViewChild('dt2') addrdt: any;
   @ViewChild('fsdt') freightdt: any;
@@ -203,6 +203,9 @@ export class ShipRequestModalComponent {
   dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
   dimensionNameFlag: boolean;
   selectedProductRow: any;
+  ngAfterContentInit(): void {
+    this.selectMinFreightRow()
+  }
   closeShipScreen(): void {
     // this.location.back();
     this.router.navigate(['home/shiprequest']);
@@ -2193,6 +2196,9 @@ makeFreightShopAPICall() {
             }
           }
           this.minPublishedFreight = Math.min(...this.FreightShopResult.map(item => item.publishedFreight));
+          this.selectedFreightProduct = this.FreightShopResult[1];
+          // this.cdr.detectChanges();
+          // this.selectMinFreightRow();
         },
         error: (err) => {
           console.error('Error in UPS API call:', err);
@@ -2202,6 +2208,19 @@ makeFreightShopAPICall() {
   }
 }
 }
+selectMinFreightRow() {
+  // Find the row with the minimum publishedFreight and select it
+  const minFreightRow = this.FreightShopResult.find(item => item.publishedFreight === this.minPublishedFreight);
+  if (minFreightRow) {
+    this.selectedFreightProduct = this.FreightShopResult[1];
+
+    // Force Angular to check for changes after setting the default
+    this.cdr.detectChanges();
+
+    console.log('Default selected freight product:', this.selectedFreightProduct);
+  }
+}
+
 minPublishedFreight
 validateData(data: any,checkServiceName = false): boolean {
   const errorMessages: string[] = [];
@@ -2276,6 +2295,7 @@ validateRateShopCarrier(xitem: any, locationId?) {
   return false;
 }
 
+
 createCarrierDetailsObject(xitem, data) {
   return {
     Carrier: xitem.CarrierName,
@@ -2308,6 +2328,13 @@ openSummaryPopup()
 {
   let data = this.selectedFreightDataShop;
   console.log(data);
+  if(data === undefined)
+  {
+    this.ngZone.run(() => {
+       
+      this.warningPopup.showWarning("Please select any one carrier shipping");
+    });
+  }
   console.log(Number(data.publishedFreight));
   this.FreightShop_dialog = false;
   this.shipment.CarrierDetails.Carrier = data.Carrier;
@@ -2346,15 +2373,13 @@ pay() {
     order_id: '', // You can create an order in your backend and get the order_id
     handler: (response: any) => {
       console.log(response);
-      this.loaderService.updateLoaderText(
-        'Generating the Label Please wait....'
-      );
+      this.processShipRequest();
       // Handle payment success
       // this.FreightShop_dialog = false;
       // this.shipment.CarrierDetails.Carrier = data.Carrier;
       // this.shipment.CarrierDetails.ServiceName = data.serviceName; // Set according to your logic
   
-      this.makeAPICall(data);
+   //   this.makeAPICall(data);
       
       //alert(`Payment successful: ${response.razorpay_payment_id}`);
       // this.mailService = data.Carrier;
@@ -2387,7 +2412,7 @@ Userid:any;
 Password : any;
 shipFromAddr :any;
 shipAcc = '';
-makeAPICall(data:any) {
+makeAPICall(data:any,DocumentNumber:any) {
 
   let payload: any = this.shipment;
   let shipAcc = '';
@@ -2437,6 +2462,7 @@ makeAPICall(data:any) {
     this.shipment.CarrierDetails.Password = this.Password;
     this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
     this.shipment.CarrierDetails.ServiceName = data.serviceCode;
+    this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
     // Set the billing account in the shipment object if it is for FedEx Freight
     if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
       this.shipment.CarrierDetails.ShippingAccount = billingAcc; // Set the account number
@@ -2452,7 +2478,7 @@ makeAPICall(data:any) {
   this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
   next: (response) => {
     console.log(response);
-    // Check if the status is 'Error'
+    // Check if the status is 'Error'https://www.intel.com/content/www/us/en/support/intel-driver-support-assistant.html?updatenow&fromnotif
     if (response.status === 'Error') {
       const errorMessage = response.Errors
         ? response.Errors.join(', ')
@@ -2483,10 +2509,6 @@ makeAPICall(data:any) {
 // Helper function to prepare response and send the second API request
 prepareAndSendShipRequest(response: any, givenStatus = '') {
   console.log(response);
-  this.loaderService.updateLoaderText(
-    'Please wait....'
-  );
-  
   // Update HeaderInfo
   if (response.HeaderInfo) {
     response.HeaderInfo.Status = givenStatus || 'Shipped';
@@ -2508,18 +2530,25 @@ prepareAndSendShipRequest(response: any, givenStatus = '') {
   this.ngZone.run(() => {
     this.displaybuyPopup = false;
     this.displayLabel = true;
-    this.loaderService.hide();
   });
 
   // Send the ship request
   this.shipNowService.sendShipRequestCarrier(response).subscribe({
     next: (shipRequestResponse) => {
+      this.loaderService.hide();
       console.log(shipRequestResponse);
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       // Optionally show a success message or handle the response
       // this.warningPopup.showWarning('Shipment processed successfully!');
     },
     error: (err) => {
       console.error('Error in Ship Request API call:', err);
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
+      this.loaderService.hide();
       this.warningPopup.showWarning('Error processing ship request. Please try again.');
     },
   });
@@ -2591,4 +2620,29 @@ console.log(this.shippingDocuments);
 this.displayLabel = true;
 }
 
+processShipRequest(): void {
+  this.loaderService.updateLoaderText(
+    'Generating the Label Please wait....'
+  );
+  this.loaderService.show();
+  // const isValid = this.validateProducts();
+  if (this.validateForm()) {
+    this.shipment.Items = this.products.filter(
+      (product) => product.ProductNo
+    );
+    this.shipment.HeaderInfo.Status = 'Open';
+    this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
+    {
+      this.xfservice.saveShipRequest(this.shipment).subscribe((data) => {
+        console.log(data);
+        if(data.DocumentNumber)
+        {
+          this.makeAPICall(this.selectedFreightDataShop,data.DocumentNumber);
+        }
+        this.loaderService.hide();
+      });
+  }
+}
+
+}
 }
