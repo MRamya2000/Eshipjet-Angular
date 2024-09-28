@@ -50,6 +50,7 @@
             </span>
             <span class="main-tittle-css vertical-align-middle">
                 Ship Request
+                <span *ngIf="docNoDisplayFlag" class="header-tile-docno">{{'- '+shipment.HeaderInfo.DocumentNumber}}</span>
             </span>
             <!-- <i class="pi pi-clock timeline-icon" (click)="showOverlay($event)" style="cursor: pointer; padding-left: 5px;"></i> -->
             <span>
@@ -570,7 +571,7 @@
             </div>
             <div class="col p-0 text-center">
                 <button type="button" class="btn-get">Get Shipping Rates</button>
-                <button type="button" [ngClass] = "businessCls" (click)="shippingRates()" class="ml-3 btn-get">Buy Shipping Label</button>
+                <button type="button" *ngIf="businessCls" (click)="shippingRates()" class="ml-3 btn-get">Buy Shipping Label</button>
             </div>
             <div class="col p-0">
                 <!-- <button type="button" class="btn-save" (click)="Save()">Save</button> -->
