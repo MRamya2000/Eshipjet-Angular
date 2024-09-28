@@ -729,9 +729,15 @@
 </p-sidebar>
 
 
-<p-sidebar [(visible)]="FreightShop_dialog" [showCloseIcon]="false" showheader="false" [modal]="false"
-    [baseZIndex]="9999999999999" position="right" [style]="{'width': '65%', 'height': '100vh'}"
-    styleClass="shipHistoryPopup">
+<p-sidebar 
+  [(visible)]="FreightShop_dialog" 
+  [showCloseIcon]="false" 
+  showheader="false" 
+  [modal]="false" 
+  [baseZIndex]="1000"
+  position="right" 
+  [style]="{'width': '65%', 'height': '100vh'}" 
+  styleClass="shipHistoryPopup">
 
     <ng-template pTemplate="header">
         <div #sidebarContent>
