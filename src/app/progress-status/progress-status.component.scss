@@ -112,19 +112,19 @@
    cursor: pointer;
 }
 .cancelledprogressbar-cls:hover,.cancelledprogressbar-cls.active{
-  border-bottom: 10px solid rgb(200, 20, 20) !important;
+  border-bottom: 10px solid  rgb(97 25 7) !important;
    translate: 0 -4px;
    transition: 0.3s;
    cursor: pointer;
 }
 .shippedProgressbar-cls:hover,.shippedProgressbar-cls.active{
-  border-bottom: 10px solid rgb(15, 70, 200) !important;
+  border-bottom: 10px solid rgb(14 107 28) !important;
    translate: 0 -4px;
    transition: 0.3s;
    cursor: pointer;
 }
 .openProgressbar-cls:hover,.openProgressbar-cls.active{
-  border-bottom: 10px solid rgb(14, 194, 210) !important;
+  border-bottom: 10px solid rgb(193 152 16) !important;
    translate: 0 -4px;
    transition: 0.3s;
    cursor: pointer;

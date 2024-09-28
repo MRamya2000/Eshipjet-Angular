@@ -7,7 +7,7 @@
             <div class="grid col-12 p-0 m-0">
               <div class="col-8 p-0">  
                 <div class="p-card-title align-btm title-border">
-                      Ship From <span><img src="assets/images/address-book-fill.png" (click)="showPopup('ShipFrom')" class="fa-icon"></span>
+                      Ship From <span><img src="assets/images/ph_address-book-bold.png" (click)="showPopup('ShipFrom')" class="fa-icon"></span>
                 <span class="pt-1" style="color: #514f4f;font-weight: normal;padding-left: 5px;font-size: 14px;"> - {{shipment.ShipFrom.LOCATIONNAME ? shipment.ShipFrom.LOCATIONNAME : shipment.ShipFrom.COMPANY}}</span>
                 </div>
               </div>
@@ -114,11 +114,11 @@
            <div class="header-container" style="margin-top: -40px !important;">
              <diV class="grid col-12 m-0 p-0">
                   <div class="col p-0">
-                    <div class="p-card-title align-btm title-border p-inputgroup p-input-icon-right" style="margin-top: 8px !important;margin-bottom: 0px;">Ship To <span class="p-2"><img src="assets/images/address-book-fill.png" (click)="showPopup('ShipTo')" class="fa-icon"></span></div>
+                    <div class="p-card-title align-btm title-border p-inputgroup p-input-icon-right" style="margin-top: 8px !important;margin-bottom: 0px;">Ship To <span class="p-2"><img src="assets/images/ph_address-book-bold.png" (click)="showPopup('ShipTo')" class="fa-icon"></span> 
+                      <span class="ship-to pl-1 pt-1"><i (click)="showPopupShipTo()" class="fa-regular fa-plus mt-0"></i></span>
+                    </div>               
                   </div>
-            
                   <div class="col p-0 d-flex justify-content-end">
-                    <span class="ship-to pr-6"><i (click)="showPopupShipTo()" class="fa-regular fa-plus mt-3"></i></span>
                     <button class="btn-default-css btn-validate-address">Validate Address</button>
                   </div>
              </diV>

@@ -4,7 +4,8 @@
 <p-toast position="bottom-center" key="bc"></p-toast>
 
 <app-progress-status *ngIf="isProgressDataAvl"
-  [parentResponse]="progressDetails" [documentsCount]="documentCountList"></app-progress-status>
+  [parentResponse]="progressDetails" [sharedViewFunction]="modalOpenClick.bind(this)"
+   [documentsCount]="documentCountList"></app-progress-status>
 
 <div class="grid-dev-sec">  
 

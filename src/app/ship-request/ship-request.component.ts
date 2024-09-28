@@ -235,6 +235,21 @@ export class ShipRequestComponent implements OnInit {
       editable: false,
       visible: true,
       datatype: 'string',
+    },
+    {
+      header: 'RF ID',
+      fieldName: 'HeaderInfo.Rfid',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },{
+      header: 'Updated',
+      fieldName: 'HeaderInfo.updated',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'boolean',
     }
   ];
   progressDetails: any = {
@@ -524,6 +539,10 @@ export class ShipRequestComponent implements OnInit {
 
   receiveData(data:any) {
     this.finalColumns = data;
+  }
+
+  modalOpenClick() {
+    this.router.navigate(['/home/shiprequestmodal']);
   }
 
   trackingSteps = [

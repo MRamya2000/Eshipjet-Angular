@@ -20,7 +20,7 @@ import { filter } from 'rxjs/operators'; // Import filter operator
 export class AppTopBarComponent {
   showNavbar: boolean = false;
   isOpen: boolean = false;
-  excludedUrls = ['/home/shipnow', '/home/shiprequestmodal','home/copilot']; // URLs where sidenav should not work
+  excludedUrls = ['/home/shipnow', '/home/shiprequestmodal','home/copilot','/home/routingguidemodal']; // URLs where sidenav should not work
  
   isDataLoaded: boolean = false;
   filetype = '.jpg, .jpeg, .bmp, .png';
