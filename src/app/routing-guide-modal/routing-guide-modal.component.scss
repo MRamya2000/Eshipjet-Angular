@@ -1,0 +1,1146 @@
+.routing-header-form-sec{
+    display: flex;
+}
+
+.ship{
+    display: flex;
+}
+
+.shipment-deatils{
+    display: flex;
+}
+
+.oascroll{
+    overflow-y: scroll;
+    height: 90vh;
+    overflow-x: hidden;
+}
+
+@import "../../../node_modules/primeng/resources/primeng.min.css";
+
+.form-section {
+  width: 100%;
+  border-radius: 5px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.validate-button {
+  background-color: rgba(3, 14, 76, 1);
+  color: white;
+  margin-top: 20px;
+  align-self: flex-end;
+  border-radius: 4px;
+}
+
+.save-validate-container {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.forms-sec {
+  margin-top: 10px !important;
+}
+
+.routing-billing-heading {
+  border-width: 0 0 1px 0;
+  padding: 16px 16px !important;
+  border: 1px solid #dfe7ef !important;
+  border-radius: 4px !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  height: 260px !important;
+  padding-top: 8px !important;
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+
+.routing-tittle {
+  color: #030e4c;
+  font-size: 14px;
+  font-weight: 600;
+  padding-bottom: 0px;
+  border-bottom: 1px solid #dfe7ef !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  display: block !important;
+  margin-bottom: 10px !important;
+}
+
+.pad0 {
+  padding: 0px;
+}
+
+::ng-deep .btn-freight-console {
+  margin-left: 10px;
+}
+
+.add-ship-request-title {
+  padding: 10px;
+  background: #fff !important;
+  color: #030927 !important;
+  font-size: 18px;
+  font-weight: 600;
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.card-item-css {
+  font-weight: 700 !important;
+  color: #030927 !important;
+  font-size: 14px !important;
+  margin-bottom: 0px !important;
+}
+
+.close-icon-css {
+  float: right;
+  font-size: 50px;
+  color: #030927 !important;
+  font-weight: bold;
+}
+
+::ng-deep .close-icon-css>.pi-times {
+  font-size: 24px !important;
+}
+
+.close-icon-css:hover {
+  color: #030927 !important;
+}
+
+.lbl-css {
+  line-height: 40px;
+  color: #514f4f  !important;
+  font-size: 15px !important;
+  float: right !important;
+}
+
+.add-ship-request-header {
+  padding-bottom: 10px;
+  margin-bottom: 0px;
+  border-top: 1px solid #D9D9D9 !important;
+  border-radius: 0px !important;
+  background: #EDEDED !important;
+  padding-top: 10px;
+}
+.shiprequestform-sec {
+  margin-left: 0px;
+  margin-right: 0px;
+  margin-top: 0px;
+  margin-bottom: 0px;
+}
+
+.shiprequest_grid_modal_css {
+  padding-top: 5px !important;
+  padding-bottom: 0px !important;
+  margin-bottom: 0px !important;
+  margin-top: 12px;
+  padding-right: 1rem !important;
+  height: 28vh;
+  border:none !important;
+  border-radius: 4px !important;
+}
+
+.setting_btn_css {
+  color: #030927 !important;
+  float: right;
+  margin-bottom: 0px !important;
+  padding-top: 0px !important;
+  cursor: pointer !important;
+  position: absolute;
+  padding-left: 5px !important;
+  top: 8px !important;
+}
+
+.pr-12 {
+  padding-right: 12px !important;
+}
+
+.pl-4px {
+  padding-left: 4px !important;
+}
+
+.chk-configure-fileds {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+::ng-deep .column-configure-footer {
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+  padding-bottom: 0px !important;
+  position: fixed !important;
+  bottom: 0 !important;
+  margin-bottom: 12px !important;
+}
+
+.btn-column-config-ship-cancel {
+  color: #030e4c !important;
+  margin-left: 50px !important;
+  border: 2px solid #030e4c !important;
+  background-color: #fff !important;
+  font-weight: bold;
+}
+
+.btn-ship-cancel {
+  color: #fff !important;
+  border: 2px solid #eca13f !important;
+  background-color: #eca13f !important;
+  font-weight: bold;
+}
+
+::ng-deep .shipto_labels {
+  font-family: AvenirNextCyr !important;
+}
+
+::ng-deep .shipto-sec>.p-component {
+  background-color: #fff !important;
+  border-radius: 4px !important;
+}
+::ng-deep .p-inputtext {
+  color: #514f4f !important;
+  font-size: 16px !important;
+  height: 40px !important;
+  border: 1px solid #8e9096 !important;
+  border-radius: 4px !important;
+  font-weight: 400 !important;
+  line-height: 25px !important;
+  text-align: left !important;
+  font-family: AvenirNextCyrMedium !important;
+}
+::ng-deep .p-dropdown{
+  height: 40px !important;
+  border: 1px solid #8e9096 !important;
+  padding-left: 5px;
+  font-family: AvenirNextCyrMedium !important;
+  color: #514f4f !important;
+}
+::ng-deep .attachment-dropdown >.p-dropdown{
+  padding-left: 25px !important;
+}
+::ng-deep .p-tabview-nav-container {
+  padding-left: 0px;
+}
+
+::ng-deep .p-tabview .p-tabview-nav {
+  margin-bottom: 0px !important;
+  border-bottom: 1px solid #d9d9d9 !important;
+  background: none !important;
+  padding-left: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+::ng-deep .p-tabview-nav li .p-tabview-nav-link {
+  color: #393A3D !important;
+  text-decoration: none !important;
+  font-family: AvenirNextCyr !important;
+  margin: 0 0 -3px 0 !important;
+  background-color: #fff !important;
+  padding-top: 15px !important;
+  padding-bottom: 10px !important;
+  padding-left: 10px !important;
+  border-top-left-radius: 0px !important;
+  border-top-right-radius: 0px !important;
+}
+::ng-deep .p-tabview .p-tabview-nav li .p-tabview-nav-link{
+  border-bottom: 0px !important;
+}
+::ng-deep .p-tabview-nav li.p-highlight .p-tabview-nav-link {
+  background-color: #fff !important;
+  color: #393A3D !important;
+  border-bottom: 3px solid #4ea732 !important;
+  padding-top: 15px !important;
+  padding-bottom: 10px !important;
+  padding-left: 10px !important;
+  border-top-left-radius: 0px !important;
+  border-top-right-radius: 0px !important;
+  margin-left: 10px;
+}
+::ng-deep .p-tabview .p-tabview-nav li .p-tabview-nav-link:not(.p-disabled):focus{
+  background-color: #fafafa !important;
+}
+
+::ng-deep .p-highlight {
+  border-color: #fff !important;
+  background: #fff !important;
+  margin-bottom: 1px !important;
+}
+
+::ng-deep .p-highlight:hover {
+  border-color: #fff !important;
+  background: #fff !important;
+}
+
+::ng-deep .p-tabview .p-tabview-panels {
+  border: none !important;
+  background: none !important;
+  padding-top: 0px !important;
+  padding-bottom: 20px !important;
+  padding-left: 20px;
+  padding-right: 20px;
+  height: 370px;
+}
+
+.footer-dialog-css {
+  position: relative;
+  bottom: 0px !important;
+  width: 100% !important;
+  background: #292929;
+  height: 60px;
+  z-index: 1;
+}
+::ng-deep .pt-8{
+  padding-top: 8px !important;
+}
+@media screen and (min-width: 1200px) and (max-height: 800px) {
+  .footer-dialog-css {
+    position: relative;
+    bottom: -15px !important;
+    width: 100% !important;
+    background: #292929;
+    height: 60px;
+    z-index: 1;
+  }
+  .dynamicHeight{
+    
+  }
+}
+.pt-10{
+  padding-top: 10px !important;
+}
+.pb-10{
+  padding-bottom: 10px !important;
+}
+
+::ng-deep .btnSave{
+  background-color: #4ea732 ;
+  border: 1px solid #4ea732 ;
+  float: right !important;
+  margin-right: 20px;
+  border-radius: 4px !important;
+  padding-left: 5px !important;
+  height: 40px !important;
+}
+::ng-deep .p-button {
+  font-family: "AvenirNextCyrMedium" !important;
+  height: 40px !important;
+  padding: 8px 12px;
+  color:#fff !important;
+  font-weight: 400 !important;
+}
+.ng-deep .btnSave:hover{
+  background-color: #086d37;
+  border: 1px solid #086d37;
+}
+::ng-deep .p-button .p-button-label{
+  font-size: 16px !important;
+}
+::ng-deep .btnSave .p-splitbutton-defaultbutton{
+  box-shadow: none !important;
+  border-right: 1px solid #fff !important;
+  border-radius: 0 !important;
+}
+::ng-deep .p-tieredmenu {
+  width: auto !important;
+  margin-right: 0px !important;
+  margin-left: -19px !important;
+  margin-top: -10px !important;
+  font-size: 13px;
+  padding-bottom: 0px;
+  padding-top: 0px;
+  height: 70px !important;
+}
+::ng-deep .p-tieredmenu .p-menuitem-link:focus {
+  box-shadow: none !important;
+}
+::ng-deep .p-button:focus{
+  box-shadow: none !important;
+}
+
+
+.productstable th,
+.productstable td {
+  /* Adjust based on your needs */
+  max-width: 300px;
+  min-width: 50px;
+  white-space: nowrap;
+  /* Prevents text from wrapping */
+}
+.productstable td{
+  height: 50px;
+}
+
+.productstable input {
+  width: 100%;
+  /* Ensures the input field fills the cell */
+  box-sizing: border-box;
+  /* Ensures padding and border are included in the width */
+}
+
+.ui-dialog {
+  z-index: 10000 !important;
+}
+
+.custom-yes-button {
+  background-color: #4caf50;
+  /* Green */
+  color: white;
+  border-radius: 5px;
+  padding: 5px 15px;
+}
+
+.custom-no-button {
+  background-color: #f44336;
+  /* Red */
+  color: white;
+  border-radius: 5px;
+  padding: 5px 15px;
+}
+
+
+// ::ng-deep .p-tabview-panel{
+//     padding: 10px 10px !important;
+//     margin-bottom: 0px;
+//     border-radius: 12px !important;
+//     box-shadow: 0px 4px 30px rgba(221, 224, 255, .54) !important;;
+// }
+::ng-deep .p-dialog .p-dialog-header {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  background-color: rgba(242, 243, 247, 1) !important;
+  padding-right: 3px;
+  padding-left: 15px;
+}
+
+::ng-deep .column-configure-popup .p-dialog {
+  width: 260px !important;
+}
+
+::ng-deep .p-fluid {
+  height: 410px !important;
+  overflow: auto !important;
+  margin-bottom: 40px !important;
+  border-radius: 10px;
+}
+
+::ng-deep .p-datatable .p-datatable-header {
+  border: none !important;
+  background-color: transparent;
+  margin-bottom: 6px;
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
+::ng-deep .p-datepicker-trigger{
+  position: absolute !important;
+  right: 0 !important;
+  top: 0 !important;
+  margin-top: 2px !important;
+  color: #000 !important;
+}
+::ng-deep .p-datepicker-trigger > .p-icon-wrapper > .p-icon{
+  height: 20px !important;
+  width: 20px !important;
+  color: #8E9096;
+}
+
+.pb-7px {
+  padding-bottom: 7px !important;
+}
+
+
+// .bodyshadow{
+//   overflow: hidden;
+//   background: #EFF4FA !important;
+//   height: 100%;
+// }
+
+// media queries in css
+@media screen and (max-width: 64em) {
+  :host ::ng-deep .p-datatable-table .p-datatable-thead>tr>th {
+    top: 0px;
+  }
+}
+
+// grid related css
+
+::ng-deep .productstable .p-element {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+::ng-deep .overflow-container {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  /* Ensures it fits within its container */
+}
+
+
+
+.shipment-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: space-around;
+  font-size: 16px;
+}
+
+.shipment-card h4 {
+  margin: 0;
+  color: #2F5597;
+}
+
+.shipment-card p {
+  margin: 4px 0;
+  padding: 0px 25px 0px 25px;
+}
+
+.shipment-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+}
+
+.shipment-card span {
+  margin: 4px 0;
+  padding: 0px 25px 0px 25px;
+}
+
+.shipment-card h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #2F5597;
+}
+
+.shipment-card p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.shipment-card-container{
+  margin-top: 10px !important;
+  overflow: auto;
+  height: 440px;
+}
+.timeline-img{
+  max-width: 100%;
+  height: auto;
+}
+.tittle-icon-css{
+  padding-left: 10px;
+}
+.main-tittle-css{
+  padding-left: 10px;
+  font-size: 18px;
+  text-align: left;
+  color: #444444;
+  font-weight: bold;
+}
+.close-icon-img{
+  float: right;
+  cursor: pointer;
+  padding-top: 5px;
+  padding-right: 10px;
+}
+
+.btn-get{
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 17.15px;
+  text-align: left;
+  width: Hug (148px)px;
+  height: Hug (33px)px;
+  top: 12px;
+  left: 646px;
+  padding: 8px 12px 8px 12px;
+  gap: 8px;
+  border-radius: 4px;
+  opacity: 0px;
+  background: #292929;
+  border:1px solid #fff !important;
+  color: #fff !important;
+  text-align: center;
+  height: 40px;
+  font-family: 'AvenirNextCyrMedium' !important;
+}
+.special-txtbox{
+  width: 645px;
+  height: 72px;
+  top: 351px;
+  left: 21px;
+  gap: 0px;
+  border-radius: 4px 0px 0px 0px;
+  border: 1px 0px 0px 0px;
+  opacity: 0px;
+  background: #FFFFFF;
+  border: 1px solid #8E9096;
+}
+label{
+  color:  #8d8d8d !important;
+  font-size: 14px !important;
+  font-weight: 400;
+  line-height: 17.15px;
+  text-align: left;
+  font-family: AvenirNextCyrMedium !important;
+}
+::ng-deep .addressline-txtbox{
+  height: 40px !important;
+  border-radius: 4px !important;
+  border: 1px solid #8e9096 !important;
+}
+.mid-section-css{
+  margin-top: 12px;
+  margin-left: 20px;
+  margin-right: 20px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+}
+.chk-box-sec{
+  margin-top: 42px !important;
+}
+
+
+
+::ng-deep .calendar-sec > .p-calendar{
+  width: 100% !important;
+}
+
+::ng-deep .calendar-sec > .p-calendar > .p-icon{
+  width: 19px !important;
+  height: 19px !important;
+}
+.attchment-icon-css{
+  position: absolute;
+  top: 0px;
+}
+::ng-deep .productGridCss > .p-datatable>.p-datatable-wrapper{
+  height: 240px !important;
+  overflow: auto !important;
+}
+.btn-addressbook{
+  border: 1px solid #8d8d8d;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: left;
+  background-color: #fff !important;
+  height: 40px;
+  border-radius: 4px;
+  margin-left: 0px;
+  margin-top: -4rem;
+  position: fixed;
+  font-family: AvenirNextCyrMedium !important;
+  padding: 8px 12px 8px 12px !important;
+  transition: 0.4s;
+  }
+  .btn-addressbook:hover{
+   background-color: #4ea732 !important;
+   border:1px solid #4ea732 !important;
+   color: #fff !important;
+  }
+  .attachment-icon-css{
+   position: relative;
+  }
+  .attachmentimagecss{
+    position: absolute;
+    top: 11px;
+    left: 6px;
+    z-index: 1;
+  }
+  ::ng-deep .p-splitbutton-menubutton{
+    color: #fff !important;
+  }
+
+.rfidcheckbox {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 22px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Hide the browser's default checkbox */
+.rfidcheckbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Create a custom checkbox */
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 40px;
+  width: 40px;
+  background-color: #fff;
+  border: 1px #8e9096 solid;
+  border-radius: 4px;
+}
+
+/* On mouse-over, add a grey background color */
+.rfidcheckbox:hover input ~ .checkmark {
+  background-color: #FFF;
+}
+
+/* When the checkbox is checked, add a blue background */
+.rfidcheckbox input:checked ~ .checkmark {
+  border-color: #4ea732 !important;
+  background: #4ea732 !important;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the checkmark when checked */
+.rfidcheckbox input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Style the checkmark/indicator */
+.rfidcheckbox .checkmark:after {
+  left: 14px;
+  top: 8px;
+  width: 10px;
+  height: 17px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+
+@media (resolution: 120dpi) {
+  ::ng-deep .main-dev {
+      zoom:82% !important;
+  }
+}
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr:hover {
+  background-color: #f1f1f1 !important; /* Light gray background for hover */
+  cursor: pointer; /* Change cursor to pointer */
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr {
+  transition: background-color 0.3s; /* Smooth transition for hover effect */
+}
+
+.searchicon {
+  position: absolute;
+  top: 50%;
+  margin-top: -0.5rem;
+}
+
+.confirm-dialog {
+  height: 180px !important;
+}
+:host ::ng-deep .p-datatable .p-datatable-thead>tr>th {
+  border-width: 0px 1px 1px 0px !important;
+}
+:host ::ng-deep .p-datatable .p-datatable-thead>tr>th:hover {
+  border-width: 0px 1px 1px 0px !important;
+}
+::ng-deep .productstable > .p-datatable>.p-datatable-wrapper{
+  height: 240px !important;
+  overflow: auto !important;
+}
+
+:host ::ng-deep .productgridrowcss > .p-datatable-tbody>tr>td {
+  border-bottom: 1px !important;
+  border-right: 0px !important;
+}
+:host ::ng-deep .productgridrowcss > .p-datatable-tbody>tr>td:hover {
+  border-bottom: 1px !important;
+  border-right: 0px !important;
+}
+::ng-deep.p-button.p-button-text:enabled:hover {
+  background-color: #4ea732 !important;
+  border: 1px solid #4ea732 !important;
+  color: #fff !important;
+}
+::ng-deep .p-dialog .p-dialog-footer button {
+  border: 1px solid #393A3D !important;
+  background-color: #fff !important;
+  color: #393b3d !important;
+  padding: 3px !important;
+  border-radius: 4px;
+  font-family: AvenirNextCyrMedium !important;
+  transition: 0.2s !important;
+  font-size: 15px !important;
+  height: 30px !important;
+  width: 56px !important;
+}
+
+::ng-deep .custom-button {
+  border: 1px solid #393A3D !important;
+  background-color: #fff !important;
+  color: #393b3d !important;
+  padding: 3px !important;
+  border-radius: 4px;
+  font-family: AvenirNextCyrMedium !important;
+  transition: 0.2s !important;
+  font-size: 16px !important;
+  height: 30px !important;
+  width: 56px !important;
+}
+
+::ng-deep .custom-button:hover {
+  background-color: #4ea732 !important;
+  border: 1px solid #4ea732 !important;
+  color: #fff !important;
+}
+
+::ng-deep hr {
+  margin-top: 2rem !important;
+  right: 16px;
+  position: relative;
+}
+
+::ng-deep .p-dialog.p-confirm-dialog .p-confirm-dialog-message {
+  margin-left: 1rem;
+  padding-top: 30px;
+}
+
+::ng-deep .p-dialog.p-confirm-dialog .p-confirm-dialog-icon {
+  font-size: 25px !important;
+  top: -5px;
+  position: relative;
+}
+
+::ng-deep .p-dialog .p-dialog-footer {
+  text-align: center !important;
+  padding-right: 0.5rem !important;
+  padding-bottom: 1rem !important;
+  display: flex;
+  justify-content: space-around;
+  padding: 0.5rem 1.5rem 1rem 2rem !important;
+  margin: 0px !important;
+}
+
+::ng-deep .p-dialog .p-dialog-content {
+  padding-bottom: 0px !important;
+}
+:host ::ng-deep .p-datatable.p-datatable-gridlines .p-datatable-header{
+  justify-content: flex-start !important;
+}
+
+
+
+@media screen and (min-width: 1200px) and (max-height: 800px) {
+  .btn-addressbook{
+    border: 1px solid #8d8d8d;
+    border-radius: 4px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: left;
+  background-color: #fff !important;
+  height: 40px;
+  border-radius: 4px;
+  margin-left: 0px;
+  margin-top: -4rem;
+  font-family: AvenirNextCyrMedium !important;
+  padding: 8px 12px 8px 12px !important;
+  transition: 0.4s;
+  }
+
+  .shiprequest_grid_modal_css {
+    padding-top: 5px !important;
+    padding-bottom: 0px !important;
+    margin-bottom: 0px !important;
+    margin-top: 12px;
+    padding-right: 1rem !important;
+    height: 25vh;
+    border:none !important;
+    border-radius: 4px !important;
+  }
+}
+
+/* styles.css or your component's stylesheet */
+.text-align-right {
+  text-align: right;
+}
+
+.text-align-left {
+  text-align: left;
+}
+
+.switch-container {
+  display: flex;
+  align-items: center;
+}
+
+.switch-container label {
+  margin-right: 10px;
+}
+
+.dimensionDropdown{
+  display: flex;
+  justify-content: space-between;
+}
+
+.button-container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.overlay-cancel, .overlay-apply {
+  flex: 1;
+  margin-right: 10px;
+}
+.overlay-apply {
+  margin-left: 105px; 
+}
+
+.dimensionform {
+  display: flex; 
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dimensionform input {
+  margin-right: 10px; 
+}
+
+.dimensionform input:last-child {
+  margin-right: 0;
+}
+
+
+
+/* General dialog styling */
+.dialog-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.edit-icon {
+  margin-left: 0.5rem;
+  cursor: pointer;
+}
+
+.dialog-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  p{
+    line-height: 0.5 !important;
+    font-size: 12px !important;
+  }
+}
+
+.shipper-details {
+  width: 60%;
+}
+
+.summary-card {
+  width: 75%;
+  background-color: #ffffff;
+  padding: 1rem;
+  height: max-content;
+  border-radius: 10px;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+  margin-top: 0;
+  p{
+    line-height: 2 !important;
+  }
+}
+.popTittle{
+  font-size: 16px;
+  color:#020101;
+  font-weight: 400 !important;
+  font-family: AvenirNextCyrMedium !important;
+}
+
+.summary-card h4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.card-content p {
+  margin-bottom: 0.5rem;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+  margin: 1rem 0;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2rem;
+  position: fixed;
+  bottom: 3rem;
+  right:2%;
+}
+::ng-deep .p-dialog {
+  height: auto !important;
+}
+
+.sidebar-header-history{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 5px;
+  margin-top: -20px;
+}
+
+.sidebar-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #514f4f;
+}
+
+.close-button {
+  background-color: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+  left: 25%;
+}
+
+
+.btnShipColumnApply:disabled {
+  cursor: not-allowed; 
+  pointer-events: none; 
+}
+
+.btnShipColumnApply:disabled:hover {
+  background-color: #ccc; 
+  border: 1px solid #ccc;
+  color: #666; 
+}
+
+/* Remove borders from the table */
+.freight-main-table {
+  border: none !important;
+}
+
+.freight-main-table th,
+.freight-main-table td {
+  border: none !important;
+}
+
+/* Add alternative row colors */
+::ng-deep .alt-row {
+  background-color: #f9f9f9; /* Light gray for even rows */
+}
+
+::ng-deep .freight-main-table tr:nth-child(odd) {
+  background-color: #EEEDF3 !important; /* White for odd rows */
+}
+
+/* Optional: Add padding for better readability */
+::ng-deep .freight-main-table th, 
+.freight-main-table td {
+  padding: 10px;
+}
+
+::ng-deep .freight-main-table .alt-row {
+  background-color: grey !important;
+}
+
+.pickTitle{
+font-family: Avenir Next Cyr;
+font-size: 24px;
+font-weight: 400;
+line-height: 29.4px;
+text-align: center;
+right: 39%;
+position: relative;
+}
+
+
+/* On mouse-over, add a grey background color */
+.hazmatflag:hover input ~ .checkmark {
+    background-color: #FFF;
+  }
+  
+  /* When the checkbox is checked, add a blue background */
+  .hazmatflag input:checked ~ .checkmark {
+    border-color: #4ea732 !important;
+    background: #4ea732 !important;
+  }
+
+  
+.hazmatflag {
+    display: block;
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 22px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+  
+  /* Hide the browser's default checkbox */
+  .hazmatflag input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+  }
+
+  
+/* Show the checkmark when checked */
+.hazmatflag input:checked ~ .checkmark:after {
+    display: block;
+  }
+  
+  /* Style the checkmark/indicator */
+  .hazmatflag .checkmark:after {
+    left: 14px;
+    top: 8px;
+    width: 10px;
+    height: 17px;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  
+  
