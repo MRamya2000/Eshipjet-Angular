@@ -215,6 +215,13 @@ export class ShipRequestModalComponent {
     { label: 'Cancelled', value: 'Cancelled' },
     { label: 'Ship Request Profiles', value: 'Ship Request Profiles' },
   ];
+  categoryOptions =  [
+    { label: 'P1', value: 'P1' },
+    { label: 'P2', value: 'P2' },
+    { label: 'P3', value: 'P3' },
+    { label: 'P4', value: 'P4' },
+    { label: 'P5', value: 'P5' }
+  ];
   selectedShipmentType: string = 'Shipped';
   shipments: any[] = [];
 
@@ -723,6 +730,7 @@ if (descriptionIndex !== -1) {
     this.shipment.ShipTo.COUNTRY = 'US';
     //this.shipment.HeaderInfo.ShipDate = '';
     this.shipment.HeaderInfo.CreatedDate = new Date();
+    this.shipment.HeaderInfo.category = 'P1';
 
     this.cdr.detectChanges();
   }
