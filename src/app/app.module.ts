@@ -176,6 +176,8 @@ import { ColConfigComponent } from './col-config/col-config.component';
 import { ConfirmPopupComponent } from './popup/confirm-popup/confirm-popup.component';
 import { DialogTableComponent } from './dialog-table/dialog-table.component';
 import { ShipToComponent } from './popup/ship-to/ship-to.component';
+import { RoutingGuideComponent } from './routing-guide/routing-guide.component';
+import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-modal.component';
 
 @NgModule({ declarations: [
         AppComponent,
@@ -239,7 +241,9 @@ import { ShipToComponent } from './popup/ship-to/ship-to.component';
         ColConfigComponent,
         ConfirmPopupComponent,
         DialogTableComponent,
-        ShipToComponent   
+        ShipToComponent,
+        RoutingGuideComponent,
+        RoutingGuideModalComponent
     ],
     bootstrap: [AppComponent], imports: [
         RouterModule.forRoot([]),
