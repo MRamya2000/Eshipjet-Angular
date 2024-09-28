@@ -203,6 +203,7 @@ export class ShipRequestModalComponent {
   dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
   dimensionNameFlag: boolean;
   selectedProductRow: any;
+  businessCls:string = "";
   closeShipScreen(): void {
     // this.location.back();
     this.router.navigate(['home/shiprequest']);
@@ -726,6 +727,7 @@ if (descriptionIndex !== -1) {
 
     // this.shipment.HeaderInfo.ShipDate = new Date();
     this.shipment.HeaderInfo.ShipmentType = 'Business';
+    this.businessCls = "hideElement";
     this.shipment.HeaderInfo.FeederSystem = 'Ship Request';
     this.shipment.HeaderInfo.DocumentType = 'Delivery Order';
     this.shipment.CarrierDetails.PaymentType = 'Sender';
@@ -2524,6 +2526,13 @@ prepareAndSendShipRequest(response: any, givenStatus = '') {
     },
   });
 }
+onShipmentType(){
+  if(this.shipment.HeaderInfo.ShipmentType == "Business"){
+    this.businessCls = "hideElement";
+  }else{
+    this.businessCls = "";
+  }
+}
 printDocument(encodedLabel: string): void {
   const printWindow = window.open('', '_blank');
 
@@ -2567,8 +2576,7 @@ printDocument(encodedLabel: string): void {
   }
 }
 
-showLabel()
-{
+showLabel() {
   let data = [
     {
         "contentType": "LABEL",
@@ -2582,13 +2590,13 @@ showLabel()
         "encodedLabel": "JVBERi0xLjMKJf////8KNyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDEgMCBSCi9NZWRpYUJveCBbMCAwIDYxMiA3OTJdCi9Db250ZW50cyA1IDAgUgovUmVzb3VyY2VzIDYgMCBSCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Qcm9jU2V0IFsvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJXQovRm9udCA8PAovRjIgOCAwIFIKL0YzIDkgMCBSCj4+Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9MZW5ndGggODgyCi9GaWx0ZXIgL0ZsYXRlRGVjb2RlCj4+CnN0cmVhbQp4nLWX3WokRwyF7/sp9ALxqvRz1AVDXyzZBHKXZO5CLuyebgisA9mF5PWDemaMf8r21LCLYdy029LXmiPVUSEmph8KMUUVmu+HwlSYvDIF05dlKPTf8Pvw4cfl37/m5befP9L8deDtv77Ofw//DOVFhI/7081C4kxhuOEQ2t8PH34SKqD9Ovyxc54ojHZWJnKnnandWbXFQtjVZqv5BP9J+1+GT/vh1wSrRzDlR2TvEBQnjHFjOj4A2AlAMaIGCxtCJioj7bDiIHwCKjDYw188NPQ5UClM94NU364+X4YkToDflDgSadZ7IzKPExNu4WFZCKxAWMSUT+1QQuDCVrFAZXnCc0Fal0Za1zD4lA/sAlOWbLclOWS6ROpNo7WRRl1Di4awzZluSxMT5a8CPd6IOhGcdjK7hqMmmbCKurLMvRyC1usyZhQsWGV281FYI8OraFbcXXvTFG2nGbFigeutjLr9SBVWU2QiFVWFvtB4GetZUmOlz+/LSfldieMAx5KCMkthoaBifiZnqWc9g/mk5/eTF35FzI/ay1COCru8rPZqXGG9FVbWKquKjtvn9uX1xN+4jVtNqJvqBRWezd/J3Ix5ZDbAYebR1U8baXmlwh4SQIVeUd1mzDOpuZm5j75auExkTDtb3W2x7jp7bdXEbSLNjpfsftwhR1oIS1f72avxTzoJrWo6KufoUVdsn9H9Du2BbXDMqM9nZ0jUK97jDb138zZ16AIHki/nQapGSzflGwrvpmzr+iVldx+2I19HaU19WR4gi62AcDqVcjrHcIeCSLvQy9zOc9Jx1/e0Ubensk00ppFYt1NgTiuRsxmHK3jfnM890YqTj+PbJm0iZdr4qyR/j00TPp+peXXBsSZOjuapjomQ9ctpVaI+WDGGYu00Du7NJn2W4mSIlugqaYbXaNkwKFS0CJtsXiDN0CGtZpjMT+/JHNmBqQ9MJGcoR9cZkChirRY6QO04+JezI3xkAB97s1C+ypt5Ke94s6yF2tFhKrSmp3ihn1rO+qnlEv0UJxvRErSlsZjz0Dged5eLWMsZIq8uE7GhWffvvWeYN6v+rfcM0/H77Bndm4ZJc9h+603DSnN/u2bTSB3V8/Kq9Wj2N9N93LHrtmJfIvRScDOyPQhdnk7u4LPU88TMOr+UNkY/rR15lST/A1A0YKEKZW5kc3RyZWFtCmVuZG9iagoxMSAwIG9iagooUERGS2l0KQplbmRvYmoKMTIgMCBvYmoKKFBERktpdCkKZW5kb2JqCjEzIDAgb2JqCihEOjIwMjQwOTI4MDkzODI0WikKZW5kb2JqCjEwIDAgb2JqCjw8Ci9Qcm9kdWNlciAxMSAwIFIKL0NyZWF0b3IgMTIgMCBSCi9DcmVhdGlvbkRhdGUgMTMgMCBSCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9UeXBlIC9Gb250Ci9CYXNlRm9udCAvVGltZXMtQm9sZAovU3VidHlwZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKPj4KZW5kb2JqCjkgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL0Jhc2VGb250IC9UaW1lcy1Sb21hbgovU3VidHlwZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKPj4KZW5kb2JqCjQgMCBvYmoKPDwKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL1R5cGUgL0NhdGFsb2cKL1BhZ2VzIDEgMCBSCi9OYW1lcyAyIDAgUgo+PgplbmRvYmoKMSAwIG9iago8PAovVHlwZSAvUGFnZXMKL0NvdW50IDEKL0tpZHMgWzcgMCBSXQo+PgplbmRvYmoKMiAwIG9iago8PAovRGVzdHMgPDwKICAvTmFtZXMgWwpdCj4+Cj4+CmVuZG9iagp4cmVmCjAgMTQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAxNjE0IDAwMDAwIG4gCjAwMDAwMDE2NzEgMDAwMDAgbiAKMDAwMDAwMTU1MiAwMDAwMCBuIAowMDAwMDAxNTMxIDAwMDAwIG4gCjAwMDAwMDAyMTggMDAwMDAgbiAKMDAwMDAwMDExOSAwMDAwMCBuIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDEzMzQgMDAwMDAgbiAKMDAwMDAwMTQzMiAwMDAwMCBuIAowMDAwMDAxMjU4IDAwMDAwIG4gCjAwMDAwMDExNzIgMDAwMDAgbiAKMDAwMDAwMTE5NyAwMDAwMCBuIAowMDAwMDAxMjIyIDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgMTQKL1Jvb3QgMyAwIFIKL0luZm8gMTAgMCBSCi9JRCBbPGFiNjBiZmJjN2JiMGU2MGFmMDk0NzA5ZDgzZDhlMmM1PiA8YWI2MGJmYmM3YmIwZTYwYWYwOTQ3MDlkODNkOGUyYzU+XQo+PgpzdGFydHhyZWYKMTcxOAolJUVPRgo=",
         "docType": "PDF"
     }
-]
-this.shippingDocuments = data;
-this.shippingDocuments = this.shippingDocuments.filter(x => x.contentType === "LABEL")[0]
-this.FreightShop_dialog = false;
-this.displaybuyPopup = false;
-console.log(this.shippingDocuments);
-this.displayLabel = true;
+  ]
+  this.shippingDocuments = data;
+  this.shippingDocuments = this.shippingDocuments.filter(x => x.contentType === "LABEL")[0]
+  this.FreightShop_dialog = false;
+  this.displaybuyPopup = false;
+  console.log(this.shippingDocuments);
+  this.displayLabel = true;
 }
 
 }
