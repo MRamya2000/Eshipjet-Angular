@@ -570,7 +570,7 @@
             </div>
             <div class="col p-0 text-center">
                 <button type="button" class="btn-get">Get Shipping Rates</button>
-                <button type="button" [ngClass] = "businessCls" (click)="shippingRates()" class="ml-3 btn-get">Buy Shipping Label</button>
+                <button type="button" *ngIf="businessCls" (click)="shippingRates()" class="ml-3 btn-get">Buy Shipping Label</button>
             </div>
             <div class="col p-0">
                 <!-- <button type="button" class="btn-save" (click)="Save()">Save</button> -->

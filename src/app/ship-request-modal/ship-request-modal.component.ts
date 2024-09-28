@@ -206,7 +206,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   ngAfterContentInit(): void {
     this.selectMinFreightRow()
   }
-  businessCls:string = "";
+  businessCls:boolean = false;;
   closeShipScreen(): void {
     // this.location.back();
     this.router.navigate(['home/shiprequest']);
@@ -730,7 +730,6 @@ if (descriptionIndex !== -1) {
 
     // this.shipment.HeaderInfo.ShipDate = new Date();
     this.shipment.HeaderInfo.ShipmentType = 'Business';
-    this.businessCls = "hideElement";
     this.shipment.HeaderInfo.FeederSystem = 'Ship Request';
     this.shipment.HeaderInfo.DocumentType = 'Delivery Order';
     this.shipment.CarrierDetails.PaymentType = 'Sender';
@@ -2465,6 +2464,17 @@ makeAPICall(data:any,DocumentNumber:any) {
     this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
     this.shipment.CarrierDetails.ServiceName = data.serviceCode;
     this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
+    let shipDate = new Date(this.shipment.HeaderInfo.ShipDate);
+
+// Manually set the desired time (23:59:00)
+shipDate.setHours(23, 59, 0, 0);
+
+// Convert the date to the desired format "YYYY-MM-DDTHH:MM:SS"
+const formattedShipDate = shipDate.toISOString().slice(0, 19);
+
+// Assign the formatted date to ShipDate
+this.shipment.HeaderInfo.ShipDate = formattedShipDate;
+
     // Set the billing account in the shipment object if it is for FedEx Freight
     if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
       this.shipment.CarrierDetails.ShippingAccount = billingAcc; // Set the account number
@@ -2557,9 +2567,9 @@ prepareAndSendShipRequest(response: any, givenStatus = '') {
 }
 onShipmentType(){
   if(this.shipment.HeaderInfo.ShipmentType == "Business"){
-    this.businessCls = "hideElement";
+    this.businessCls =  false;
   }else{
-    this.businessCls = "";
+    this.businessCls = true;
   }
 }
 printDocument(encodedLabel: string): void {
@@ -2628,29 +2638,40 @@ showLabel() {
   this.displayLabel = true;
 }
 
-processShipRequest(): void {
-  this.loaderService.updateLoaderText(
-    'Generating the Label Please wait....'
-  );
-  this.loaderService.show();
-  // const isValid = this.validateProducts();
-  if (this.validateForm()) {
-    this.shipment.Items = this.products.filter(
-      (product) => product.ProductNo
+  processShipRequest(): void {
+    this.loaderService.updateLoaderText(
+      'Generating the Label Please wait....'
     );
-    this.shipment.HeaderInfo.Status = 'Open';
-    this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
-    {
-      this.xfservice.saveShipRequest(this.shipment).subscribe((data) => {
-        console.log(data);
-        if(data.DocumentNumber)
-        {
-          this.makeAPICall(this.selectedFreightDataShop,data.DocumentNumber);
-        }
-        this.loaderService.hide();
-      });
-  }
-}
+    this.loaderService.show();
+    // const isValid = this.validateProducts();
+    if (this.validateForm()) {
+      this.shipment.Items = this.products.filter(
+        (product) => product.ProductNo
+      );
+      this.shipment.HeaderInfo.Status = 'Open';
+      this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.ShipDate;
+      let shipDate = new Date(this.shipment.HeaderInfo.ShipDate);
 
-}
+      // Manually set the desired time (23:59:00)
+      shipDate.setHours(23, 59, 0, 0);
+
+      // Convert the date to the desired format "YYYY-MM-DDTHH:MM:SS"
+      const formattedShipDate = shipDate.toISOString().slice(0, 19);
+
+      // Assign the formatted date to ShipDate
+      this.shipment.HeaderInfo.ShipDate = formattedShipDate;
+
+      this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
+      {
+        this.xfservice.saveShipRequest(this.shipment).subscribe((data) => {
+          console.log(data);
+          if (data.DocumentNumber) {
+            this.makeAPICall(this.selectedFreightDataShop, data.DocumentNumber);
+          }
+          this.loaderService.hide();
+        });
+      }
+    }
+
+  }
 }
