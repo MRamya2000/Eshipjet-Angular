@@ -295,8 +295,13 @@
     z-index: 1;
   }
   .dynamicHeight{
-    
+    height: 79vh !important; 
+    overflow: auto !important;
   }
+}
+.dynamicHeight{
+  height: 80vh; 
+  overflow: auto;
 }
 .pt-10{
   padding-top: 10px !important;
@@ -964,9 +969,10 @@ label{
 }
 .popTittle{
   font-size: 16px;
-  color:#020101;
-  font-weight: 400 !important;
+  color:#030927;
+  font-weight: 500 !important;
   font-family: AvenirNextCyrMedium !important;
+
 }
 
 .summary-card h4 {
@@ -1067,11 +1073,12 @@ hr {
 }
 
 .pickTitle{
-font-family: Avenir Next Cyr;
-font-size: 24px;
+font-size: 20px;
 font-weight: 400;
-line-height: 29.4px;
 text-align: center;
 right: 39%;
 position: relative;
+}
+.header-item-width{
+  width:20% !important;
 }
