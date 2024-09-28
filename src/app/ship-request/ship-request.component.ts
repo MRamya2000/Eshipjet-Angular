@@ -15,6 +15,8 @@ import { ColumnConfigService } from '../services/column-config-service';
 import { MessageService } from 'primeng/api';
 import { StorageService } from '../services/storage.service';
 import { UserDataService } from '../services/user-data.service';
+import { formatTrackingData, GetDateTimeFromNumber, GetStatusImageData, GetStatusPayload } from '../track-shipment/track-data/common-data';
+import shippingStatus from '../track-shipment/track-data/shippingStatus.json';
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -50,7 +52,20 @@ export class ShipRequestComponent implements OnInit {
   scrollHeight = '400px';
 
   displayColumnPopup: boolean = false;
+  filterShipment: any;
+  filterEventData: any;
+  //status sidebar
+  displaySidebar: boolean = false;
+  shippingStatusData: any = [];
+  moreItems: any = [];
+  travelHistory: any;
+  selectedShippingStatusData: any;
+  selectedCarrierType: string;
 
+  lastDate: string | null = null;
+  useAlternateColor: boolean = false;
+  colorCache: { [key: string]: string } = {};
+  
   columns = [
     {
       header: 'Request ID',
@@ -253,7 +268,8 @@ export class ShipRequestComponent implements OnInit {
     private columnConfigService: ColumnConfigService,
     private messageService: MessageService,
     private storageService : StorageService,
-    private userContext : UserDataService
+    private userContext : UserDataService,
+    private cd: ChangeDetectorRef
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
@@ -510,4 +526,183 @@ export class ShipRequestComponent implements OnInit {
     this.finalColumns = data;
   }
 
+  trackingSteps = [
+    { status: 'Cancelled', image: 'assets/images/Cancelled.png' },  // Arrow images for each status
+    { status: 'Delivered', image: 'assets/images/Delivered.png' },
+    { status: 'In-Transit', image: 'assets/images/In-Transit.png' },
+    { status: 'Shipped', image: 'assets/images/Shipped.png' }
+  ];
+  
+  getCurrentStepImage(status): string {
+    const currentStep = this.trackingSteps.find(step => step.status === status);
+    return currentStep ? currentStep.image : '';
+  }
+  
+  getRowBackgroundColor(date: string): string {
+    if (!this.colorCache[date]) {
+      if (this.lastDate !== date) {
+        this.useAlternateColor = !this.useAlternateColor;
+        this.lastDate = date;
+      }
+      this.colorCache[date] = this.useAlternateColor ? '#f0f0f0' : '#ffffff';
+    }
+    return this.colorCache[date];
+  }
+
+  OpenStatusbar = (shipRequest: any) => {
+    // console.log(shipRequest);
+    //
+    this.selectedCarrierType = shipRequest.CarrierDetails['Carrier']?.toLocaleLowerCase();
+    //
+    const payload = GetStatusPayload(this.selectedCarrierType);
+   this.filterShipment = {
+      carrierName: shipRequest.CarrierDetails.Carrier,
+      trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
+      service: shipRequest.CarrierDetails.ServiceName,
+      deliveredTo: shipRequest.ShipTo.COMPANY,
+      shipDate: shipRequest.HeaderInfo.ShipDate ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate): '',
+      standardTransit: shipRequest.HeaderInfo.ShipDate ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate)+ ' before '+ this.TableformatTime(shipRequest.HeaderInfo.ShipDate): '',
+      delivered: shipRequest.HeaderInfo.ShipDate ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate)+ ' at '+this.TableformatTime(shipRequest.HeaderInfo.ShipDate): '',
+      signedBy: shipRequest.ShipTo.CONTACT,
+      status: 'Delivered'
+    };
+    this.xfservice.getTrackShippingStatus(payload, this.selectedCarrierType).subscribe({
+      next: (data: any) => {
+        const dataResult = data[0].length > 0 ? data[0]: data;
+        this.selectedShippingStatusData = dataResult && dataResult.length > 0 && dataResult.map((record: any) => ({
+          ...record,
+          documentNumber: shipRequest.HeaderInfo?.DocumentNumber,
+          trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
+          carrierDetails: shipRequest.CarrierDetails,
+          shipFrom: shipRequest.ShipFrom,
+          shipTo: shipRequest.ShipFrom,
+          shipperContact: shipRequest.Shipper['CONTACT'],
+          shipDate: shipRequest.HeaderInfo['ShipDate'],
+          statusImgData: GetStatusImageData(record.StatusCode),
+          DateTime: GetDateTimeFromNumber(record.DateTime) // Update the 'date' column
+        }));
+        // this.selectedShippingStatusData = data[0];
+        this.shippingStatusData = shippingStatus;
+        this.filterEventData=this.transformDataList(this.selectedShippingStatusData)
+        if(this.selectedShippingStatusData.length > 0){
+          //
+          Promise.resolve(formatTrackingData(this.selectedShippingStatusData)).then((x) => {
+            this.travelHistory = x;
+            this.cd.markForCheck();
+          });
+        }
+        this.displaySidebar = true;
+      },
+      error: (err) => {
+        console.error('Error fetching shipping status:', err);
+      }
+    });
+  }
+
+  TableformatDate(input: string): string {
+    const date = new Date(input);
+    const options: Intl.DateTimeFormatOptions = { year: '2-digit', month: '2-digit', day: '2-digit' };
+    return date.toLocaleDateString('en-US', options).replace(/\//g, '/');
+  }
+  
+  TableformatTime(input: string): string {
+    const date = new Date(input);
+    const options: Intl.DateTimeFormatOptions = { hour: 'numeric', minute: 'numeric', hour12: true };
+    return date.toLocaleTimeString('en-US', options);
+  }
+
+  // Function to transform and sort data
+transformDataList(inputList: any[]): any[] {
+  const filteredInputList = inputList.filter(item => item.DateTime !== undefined);
+  const groupedData = this.groupByDate(filteredInputList);
+
+  return Object.keys(groupedData)
+    .sort((a, b) => new Date(a).getTime() - new Date(b).getTime()) // Sort by date
+    .map(date => ({
+      date: this.formatDate(new Date(date)),
+      details: this.sortByTime(groupedData[date].map(entry => ({
+        time: this.formatTime(new Date(entry.DateTime)),
+        location: entry.Location || '', // Handle optional location
+        status: entry.status
+      })))
+    }));
+  }
+  groupByDate(inputList: any[]): { [key: string]: any[] } {
+    return inputList.reduce((acc, item) => {
+      if (!this.isISO8601Format(item.DateTime)){
+        item.DateTime=this.convertToISO8601(item.DateTime)
+      }
+      const dateKey = new Date(item.DateTime).toISOString().split('T')[0]; // Group by date in YYYY-MM-DD format
+      if (!acc[dateKey]) {
+        acc[dateKey] = [];
+      }
+      acc[dateKey].push(item);
+      return acc;
+    }, {} as { [key: string]: any[] });
+  }
+  convertTo24HourTime(time: string): Date {
+    const [timePart, period] = time.split(' ');
+    let [hours, minutes] = timePart.split(':').map(Number);
+  
+    if (period === 'PM' && hours !== 12) {
+      hours += 12;
+    }
+    if (period === 'AM' && hours === 12) {
+      hours = 0;
+    }
+  
+    return new Date(1970, 0, 1, hours, minutes);
+  }
+  
+  sortByTime(details: any[]): any[] {
+    return details.sort((a, b) => {
+      const timeA = this.convertTo24HourTime(a.time);
+      const timeB = this.convertTo24HourTime(b.time);
+      return timeA.getTime() - timeB.getTime();
+    });
+  }
+  isISO8601Format(dateStr) {
+    // Regular expression to check for ISO 8601 format
+    const iso8601Pattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+\-]\d{2}:\d{2})$/;
+    return iso8601Pattern.test(dateStr);
+  }
+  
+  convertToISO8601(dateStr) {
+    // Parse the date and time string
+    const [datePart, timePart, period] = dateStr.split(/[\s:]+/);
+    const [month, day, year] = datePart.split('/').map(Number);
+    const [hours, minutes] = [parseInt(timePart, 10), parseInt(timePart, 10)];
+  
+    // Adjust hours for AM/PM
+    let hour24 = hours;
+    if (period === 'PM' && hour24 !== 12) {
+        hour24 += 12;
+    } else if (period === 'AM' && hour24 === 12) {
+        hour24 = 0;
+    }
+  
+    // Create a Date object
+    const date = new Date(year, month - 1, day, hour24, minutes);
+  
+    // Convert to ISO string
+    let isoString = date.toISOString();
+  
+    // Adjust to local time zone offset (replace with actual timezone if known)
+    const offset = new Date().getTimezoneOffset() * -1;
+    const offsetHours = String(Math.floor(offset / 60)).padStart(2, '0');
+    const offsetMinutes = String(offset % 60).padStart(2, '0');
+    const offsetSign = offset >= 0 ? '+' : '-';
+  
+    // Format ISO 8601 with timezone offset
+    isoString = isoString.replace('Z', `${offsetSign}${offsetHours}:${offsetMinutes}`);
+  
+    return isoString;
+  }
+  formatTime(date: Date): string {
+    return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+  }
+  formatDate(date: Date): string {
+    const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: '2-digit', day: '2-digit' };
+    return new Intl.DateTimeFormat('en-US', options).format(date);
+  }
 }
