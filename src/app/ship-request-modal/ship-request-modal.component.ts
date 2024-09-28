@@ -201,6 +201,7 @@ export class ShipRequestModalComponent {
   dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
   dimensionNameFlag: boolean;
   selectedProductRow: any;
+  docNoDisplayFlag: boolean;
   closeShipScreen(): void {
     // this.location.back();
     this.router.navigate(['home/shiprequest']);
@@ -459,6 +460,7 @@ if (descriptionIndex !== -1) {
             .getxFormRecordsByFromName('ShipRequest/' + this.parameterId)
             .subscribe((data) => {
               this.shipment = data[0].details;
+              this.docNoDisplayFlag=true
               //this.shipment.HeaderInfo.ShipDate = '';
               this.products = [...this.shipment.Items, ...this.products];
               console.log('products', this.products);
@@ -506,6 +508,7 @@ if (descriptionIndex !== -1) {
             .getxFormRecordsByFromName('ShipRequest/' + this.parameterId)
             .subscribe((data) => {
               this.shipment = data[0].details;
+              this.docNoDisplayFlag=true
               //this.shipment.HeaderInfo.ShipDate = '';
               this.products = [...this.shipment.Items, ...this.products];
               console.log('products', this.products);
