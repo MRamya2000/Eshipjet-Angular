@@ -2309,13 +2309,28 @@ makeFreightShopAPICall() {
             response.forEach((rec) => this.FreightShopResult.push(rec));
             console.log(response);
             if (this.FreightShopResult.length && !this.FreightShop_dialog) {
+           
               this.FreightShop_dialog = true;
              // this.loading = false;
            
             }
           }
           this.minPublishedFreight = Math.min(...this.FreightShopResult.map(item => item.publishedFreight));
-          this.selectedFreightProduct = this.FreightShopResult[1];
+          // this.selectedFreightProduct = this.FreightShopResult[1];
+          const minFreightRowIndex = this.FreightShopResult.findIndex(item => item.publishedFreight === this.minPublishedFreight);
+
+          // Check if a valid row is found
+          if (minFreightRowIndex !== -1) {
+            // Select the row with the minimum publishedFreight
+            this.selectedFreightProduct = this.FreightShopResult[minFreightRowIndex];
+            
+            // Force Angular to check for changes after setting the default
+            this.cdr.detectChanges();
+            this.selectedFreightDataShop = this.selectedFreightProduct;
+            console.log('Default selected freight product:', this.selectedFreightProduct);
+            this.FreightShopResult.sort((a, b) => a.publishedFreight - b.publishedFreight);
+          }
+
           // this.cdr.detectChanges();
           // this.selectMinFreightRow();
         },
@@ -2328,10 +2343,13 @@ makeFreightShopAPICall() {
 }
 }
 selectMinFreightRow() {
-  // Find the row with the minimum publishedFreight and select it
-  const minFreightRow = this.FreightShopResult.find(item => item.publishedFreight === this.minPublishedFreight);
-  if (minFreightRow) {
-    this.selectedFreightProduct = this.FreightShopResult[1];
+  // Find the row with the minimum publishedFreight
+  const minFreightRowIndex = this.FreightShopResult.findIndex(item => item.publishedFreight === this.minPublishedFreight);
+
+  // Check if a valid row is found
+  if (minFreightRowIndex !== -1) {
+    // Select the row with the minimum publishedFreight
+    this.selectedFreightProduct = this.FreightShopResult[minFreightRowIndex];
 
     // Force Angular to check for changes after setting the default
     this.cdr.detectChanges();
@@ -2339,6 +2357,7 @@ selectMinFreightRow() {
     console.log('Default selected freight product:', this.selectedFreightProduct);
   }
 }
+
 
 minPublishedFreight
 validateData(data: any,checkServiceName = false): boolean {
