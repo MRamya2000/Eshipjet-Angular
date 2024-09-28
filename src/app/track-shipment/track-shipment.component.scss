@@ -8,6 +8,15 @@
 :host ::ng-deep .layout-topbar.ng-star-inserted {
   position: relative !important;
 }
+::ng-deep .p-sidebar-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  background-color: #cfd0d6 !important;
+}
+::ng-deep .p-component-overlay{
+  width: 35%;
+}
+
 
 :host ::ng-deep .p-component-overlay-enter {
 height: 92vh;
@@ -15,7 +24,7 @@ height: 92vh;
 
 //sidebar
 :host ::ng-deep .p-sidebar{
-  width: 75vw !important;
+  width: 65vw !important;
   // height: 100vh;
 }
 .bg-button {
