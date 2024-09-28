@@ -262,3 +262,145 @@ td.sticky-action {
 :host ::ng-deep  .table>:not(caption)>*>* {
    padding: 0 !important; 
 }
+
+::ng-deep .p-sidebar-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  background-color: #cfd0d6 !important;
+}
+::ng-deep .p-component-overlay{
+  width: 35%;
+}
+:host ::ng-deep .p-sidebar{
+  width: 65vw !important;
+}
+
+.tracking-container {
+  width: 100%;
+  margin-top: 15px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.timeline-bar {
+  position: relative;
+  width: 40px;
+  text-align: center;
+}
+.timeline-icon {
+  font-size: 10px;
+  // padding-left: 2px;
+  background-color: black;
+  border-radius: 10px;
+  color: black;
+}
+
+.timeline-check-circle {
+  font-size: 13px;
+  color: black;
+}
+.timeline-line {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background-color:black;
+  top: 0;
+  left: 30%;
+}
+
+.timeline-line-top {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background-color:black;
+  left: 30%;
+  top: 20px;
+}
+.timeline-line-bottom {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background-color:black;
+  left: 30%;
+  bottom: 16px;
+}
+.timeline-line-bottom-check-circle {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  background-color:black;
+  left: 30%;
+  bottom: 27px;
+}
+
+.tracking-progress {
+  text-align: center; 
+}
+
+.tracking-progress img {
+  display: block; 
+  margin: 0 auto; 
+  width: 250px;
+}
+
+.tracking-progress span {
+  display: block; 
+  margin: 10px 20px 10px 0px;
+  font-weight: bolder;
+  color: #28a745;
+}
+
+.track-table th, .track-table td {
+  padding: 8px; 
+  text-align: left;
+  word-wrap: break-word; 
+  overflow-wrap: break-word; 
+  white-space: normal; 
+}
+
+td[rowspan] {
+  vertical-align: top;
+  padding-top: 10px;
+}
+
+.tracking-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.tracking-table thead th {
+  background-color: black;
+  color: white;
+  // border: none;
+}
+
+.tracking-table tbody td {
+  border: none;
+}
+
+
+.shipment-details {
+  display: grid;
+  grid-template-columns: 1fr 2fr; 
+  gap: 0;
+}
+.grid-row {
+  display: contents; 
+}
+
+.grid-label, .grid-value {
+  padding: 10px;
+  background-color: #ffffff;
+}
+
+.grid-row:nth-child(odd) .grid-label,
+.grid-row:nth-child(odd) .grid-value {
+  background-color: #f9f9f9; 
+}
+
+.grid-row:nth-child(even) .grid-label,
+.grid-row:nth-child(even) .grid-value {
+  background-color: #ffffff; 
+}
