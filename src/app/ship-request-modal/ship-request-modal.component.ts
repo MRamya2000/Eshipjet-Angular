@@ -203,7 +203,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
   dimensionNameFlag: boolean;
   selectedProductRow: any;
-  businessCls:string = "";
+  docNoDisplayFlag: boolean;
   finalColumns: any;
   ConfigKey = 'shiprequest-items';
   columns = [
@@ -237,6 +237,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   ngAfterContentInit(): void {
     this.selectMinFreightRow()
   }
+  businessCls:boolean = false;
   closeShipScreen(): void {
     // this.location.back();
     this.router.navigate(['home/shiprequest']);
@@ -762,7 +763,6 @@ if (descriptionIndex !== -1) {
 
     // this.shipment.HeaderInfo.ShipDate = new Date();
     this.shipment.HeaderInfo.ShipmentType = 'Business';
-    this.businessCls = "hideElement";
     this.shipment.HeaderInfo.FeederSystem = 'Ship Request';
     this.shipment.HeaderInfo.DocumentType = 'Delivery Order';
     this.shipment.CarrierDetails.PaymentType = 'Sender';
