@@ -15,7 +15,7 @@ import { AddressBookPopupComponent } from '../popup/address-book-popup/address-b
 import { CookieService } from 'ngx-cookie-service';
 import { v4 as uuidv4 } from 'uuid'; // If you want to use UUID
 import { LoadingService } from '../services/loading-service.service';
-import { retry } from 'rxjs';
+import { BehaviorSubject, retry } from 'rxjs';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -291,9 +291,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private datePipe: DatePipe,
     private userdata: UserDataService,
     private ngZone: NgZone,
-    private loaderService : LoadingService
-    
+    private loaderService : LoadingService,
+    private zone: NgZone 
   ) {
+
     // Initialize with current date
   }
 
@@ -2682,23 +2683,44 @@ prepareAndSendShipRequest(response: any, givenStatus = '') {
   });
 
   // Send the ship request
+  // this.shipNowService.sendShipRequestCarrier(response).subscribe({
+  //   next: (shipRequestResponse) => {
+  //     console.log(shipRequestResponse);
+  //     this.loading$.next(false);
+  //     this.loaderService.updateLoaderText(
+  //       'Please wait....'
+  //     );
+  //     // Optionally show a success message or handle the response
+  //     // this.warningPopup.showWarning('Shipment processed successfully!');
+  //   },
+  //   error: (err) => {
+  //     console.error('Error in Ship Request API call:', err);
+  //     this.loading$.next(false);
+  //     this.loaderService.updateLoaderText(
+  //       'Please wait....'
+  //     );
+
+  //     this.warningPopup.showWarning('Error processing ship request. Please try again.');
+  //   },
+  // });
   this.shipNowService.sendShipRequestCarrier(response).subscribe({
     next: (shipRequestResponse) => {
-      this.loaderService.hide();
-      console.log(shipRequestResponse);
-      this.loaderService.updateLoaderText(
-        'Please wait....'
-      );
-      // Optionally show a success message or handle the response
-      // this.warningPopup.showWarning('Shipment processed successfully!');
+      this.zone.run(() => {
+        console.log(shipRequestResponse);
+        this.loading$.next(false);
+        this.loaderService.hide(); // End loading inside NgZone to trigger change detection
+        this.loaderService.updateLoaderText('Please wait....');
+        // Optionally show a success message or handle the response
+        // this.warningPopup.showWarning('Shipment processed successfully!');
+      });
     },
     error: (err) => {
-      console.error('Error in Ship Request API call:', err);
-      this.loaderService.updateLoaderText(
-        'Please wait....'
-      );
-      this.loaderService.hide();
-      this.warningPopup.showWarning('Error processing ship request. Please try again.');
+      this.zone.run(() => {
+        console.error('Error in Ship Request API call:', err);
+        this.loading$.next(false); // End loading inside NgZone
+        this.loaderService.updateLoaderText('Please wait....');
+        this.warningPopup.showWarning('Error processing ship request. Please try again.');
+      });
     },
   });
 }
@@ -2775,40 +2797,92 @@ showLabel() {
   this.displayLabel = true;
 }
 
+  // processShipRequest(): void {
+  //   this.loaderService.updateLoaderText(
+  //     'Generating the Label Please wait....'
+  //   );
+  //     // Ensure loader is shown when process starts
+  //   this.loaderService.show();
+  //   // const isValid = this.validateProducts();
+  //   if (this.validateForm()) {
+  //     this.shipment.Items = this.products.filter(
+  //       (product) => product.ProductNo
+  //     );
+  //     this.shipment.HeaderInfo.Status = 'Open';
+  //     this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.ShipDate;
+  //     let shipDate = new Date(this.shipment.HeaderInfo.ShipDate);
+
+  //     // Manually set the desired time (23:59:00)
+  //     shipDate.setHours(23, 59, 0, 0);
+
+  //     // Convert the date to the desired format "YYYY-MM-DDTHH:MM:SS"
+  //     const formattedShipDate = shipDate.toISOString().slice(0, 19);
+
+  //     // Assign the formatted date to ShipDate
+  //     this.shipment.HeaderInfo.ShipDate = formattedShipDate;
+
+  //     this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
+  //     {
+  //       this.xfservice.saveShipRequest(this.shipment).subscribe((data) => {
+  //         console.log(data);
+  //         if (data.DocumentNumber) {
+  //           this.makeAPICall(this.selectedFreightDataShop, data.DocumentNumber);
+  //         }
+  //       });
+  //     }
+  //   }
+
+  // }
+  loading$ = new BehaviorSubject<boolean>(false);
   processShipRequest(): void {
-    this.loaderService.updateLoaderText(
-      'Generating the Label Please wait....'
-    );
-    this.loaderService.show();
-    // const isValid = this.validateProducts();
+    this.zone.run(() => {
+
+    this.loaderService.updateLoaderText('Generating the Label, Please wait...');
+  
+    // Ensure loader is shown when process starts
+    this.loading$.next(true);
+  
     if (this.validateForm()) {
-      this.shipment.Items = this.products.filter(
-        (product) => product.ProductNo
-      );
+      this.shipment.Items = this.products.filter(product => product.ProductNo);
       this.shipment.HeaderInfo.Status = 'Open';
       this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.ShipDate;
+  
       let shipDate = new Date(this.shipment.HeaderInfo.ShipDate);
-
-      // Manually set the desired time (23:59:00)
-      shipDate.setHours(23, 59, 0, 0);
-
-      // Convert the date to the desired format "YYYY-MM-DDTHH:MM:SS"
-      const formattedShipDate = shipDate.toISOString().slice(0, 19);
-
-      // Assign the formatted date to ShipDate
+      shipDate.setHours(23, 59, 0, 0); // Set time to 23:59:00
+      const formattedShipDate = shipDate.toISOString().slice(0, 19); // Format date
+  
       this.shipment.HeaderInfo.ShipDate = formattedShipDate;
-
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
-      {
-        this.xfservice.saveShipRequest(this.shipment).subscribe((data) => {
+  
+      // API call with loader handling
+      this.xfservice.saveShipRequest(this.shipment).subscribe({
+        next: (data) => {
           console.log(data);
           if (data.DocumentNumber) {
             this.makeAPICall(this.selectedFreightDataShop, data.DocumentNumber);
           }
-          this.loaderService.hide();
-        });
-      }
+        },
+        error: (err) => {
+          console.error(err);
+          // Handle error and hide loader
+          this.loading$.next(false);
+        },
+        complete: () => {
+          // Hide loader after API call is completed
+          this.loading$.next(false);
+        }
+      });
+    } else {
+      // Hide loader if form validation fails
+      this.loading$.next(false);
     }
-
+  });
   }
+
+  refreshpage()
+  { 
+    this.displayLabel = false;
+    window.location.reload();
+  }
+  
 }
