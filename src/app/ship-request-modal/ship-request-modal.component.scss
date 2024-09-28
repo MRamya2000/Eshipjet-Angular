@@ -534,7 +534,14 @@
 .timeline-img{
   max-width: 100%;
   height: auto;
+  border-radius: 22px;
+  padding: 4px;
 }
+
+.timeline-img:hover { 
+  background-color: #e9ecef !important;
+}
+
 .tittle-icon-css{
   padding-left: 10px;
 }
@@ -549,7 +556,7 @@
   float: right;
   cursor: pointer;
   padding-top: 5px;
-  padding-right: 10px;
+  margin-right: 10px;
 }
 
 .btn-get{
