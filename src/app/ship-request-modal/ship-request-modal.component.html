@@ -71,7 +71,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-3 pb-0 pt-0">
+                    <div class="col-3 pb-0 pt-0 header-item-width">
                         <div class="grid m-0">
                             <div class="col-4 pb-0">
                                 <label class="lbl-css" for="ordertype"> Order Type</label>
@@ -84,7 +84,7 @@
                         </div>
                     </div>
 
-                    <div class="col-3 pb-0 pt-0">
+                    <div class="col-3 pb-0 pt-0 header-item-width">
                         <div class="grid m-0">
                             <div class="col-4 pb-0">
                                 <label class="lbl-css" for="shipmenttype"> Shipment Type</label>
@@ -97,7 +97,20 @@
                         </div>
 
                     </div>
-                    <div class="col-3 pb-0 pt-0">
+                    <div class="col-3 pb-0 pt-0 header-item-width">
+                        <div class="grid m-0">
+                            <div class="col-4 pb-0">
+                                <label class="lbl-css" for="shipmenttype">Category</label>
+                            </div>
+                            <div class="col-8">
+                                <p-dropdown id="shipmenttype" [options]="categoryOptions" [filter]="true"
+                                    [(ngModel)]="shipment.HeaderInfo.category">
+                                </p-dropdown>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-3 pb-0 pt-0 header-item-width">
                         <div class="grid m-0">
                             <div class="col-4 pb-0">
                                 <label class="lbl-css" for="shipmenttype"> Shipment Date </label>
