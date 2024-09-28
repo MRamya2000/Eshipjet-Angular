@@ -22,6 +22,8 @@ export class ProgressStatusComponent implements OnInit {
   }
   @Input() parentResponse!: any;
   @Input() documentsCount!:any;
+  @Input() sharedViewFunction!: () => void;
+
   isButtonAvl:boolean;
 
   pageTitle: string = 'Ship Request';
@@ -66,5 +68,10 @@ export class ProgressStatusComponent implements OnInit {
       this.ele4.nativeElement.classList.add('active')
     }
  
+  }
+  callParentView(): void {
+    if (this.sharedViewFunction) {
+      this.sharedViewFunction(); 
+    }
   }
 }
