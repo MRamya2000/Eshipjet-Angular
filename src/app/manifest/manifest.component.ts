@@ -453,8 +453,16 @@ console.log(this.xfields)
                     ServiceName: serviceName // Use the updated ServiceName
                   }
                 });
-                } else {
-              }
+                } else
+                {
+                  this.shipRequests.push({
+                  ...item.details, // Spread the existing details object
+                  CarrierDetails: {
+                    ...item.details.CarrierDetails, // Spread the existing CarrierDetails
+                    ServiceName: item.details?.CarrierDetails.ServiceName  // Use the updated ServiceName
+                  }   }           
+                );
+                }
             }
           });
 

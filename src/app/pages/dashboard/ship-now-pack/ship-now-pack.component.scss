@@ -87,7 +87,15 @@ font-weight: normal !important;
 
 .ship-now-sec{
   background-color: #fff;
-  height: 100vh;
+  height: 73.5vh;
+}
+
+
+@media screen and (min-width: 1200px) and (max-height: 800px) {
+  .ship-now-sec{
+    background-color: #fff;
+    height: 82.5vh;
+  }
 }
 
 // :host ::ng-deep .p-dialog {
@@ -102,7 +110,6 @@ font-weight: normal !important;
   background-color: #fff !important;
   color: #393A3D !important;
   line-height: 0px;
-  width: 100%;
 }
 .btnAutoPack:hover{
   background-color: #4ea732 !important;
@@ -216,9 +223,9 @@ padding: 8px 12px 8px 12px !important;
 //   padding: 0.5rem 1.5rem 1rem 2rem !important;
 //   margin: 0px !important;
 // }
-::ng-deep .p-dialog{
-  height: 50% !important;
-}
+// ::ng-deep .p-dialog{
+//   height: 50% !important;
+// }
 ::ng-deep .p-button .p-button-label{
   font-size: 16px !important;
 }
@@ -275,3 +282,19 @@ padding: 8px 12px 8px 12px !important;
   border: 1px solid #ccc;
   color: #666; 
 }
+
+.btn-img{
+  width: 16px !important;
+  height: 16px !important;
+  // margin-left: 2px !important;
+  cursor: pointer;
+}
+
+// .p-dialog .p-dialog-header-icons {
+//   padding: 4px;
+//   border-radius: 22px !important;
+// }
+
+// .p-dialog .p-dialog-header-icons:hover {
+//   background-color: #e9ecef !important;
+// }

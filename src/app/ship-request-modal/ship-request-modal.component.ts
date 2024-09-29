@@ -15,7 +15,8 @@ import { AddressBookPopupComponent } from '../popup/address-book-popup/address-b
 import { CookieService } from 'ngx-cookie-service';
 import { v4 as uuidv4 } from 'uuid'; // If you want to use UUID
 import { LoadingService } from '../services/loading-service.service';
-import { retry } from 'rxjs';
+import { BehaviorSubject, retry } from 'rxjs';
+import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -39,6 +40,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   @ViewChild('manifestdt') manifestdata: any;
   @ViewChild('ot') overlayPanel: OverlayPanel;
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+  @ViewChild(ConfirmPopupComponent) alertPopup: ConfirmPopupComponent;
   @ViewChild(AddressBookPopupComponent) popup: AddressBookPopupComponent;
   @ViewChild('adddimension') dimensionOver: OverlayPanel;
 
@@ -204,10 +206,40 @@ export class ShipRequestModalComponent implements AfterContentInit {
   dimensionNameFlag: boolean;
   selectedProductRow: any;
   docNoDisplayFlag: boolean;
+  finalColumns: any;
+  ConfigKey = 'shiprequest-items';
+  columns = [
+    { header: "S.no", fieldName: "Sno", fieldType: "Textbox", editable: false, visible: false },
+    { header: "Item#", fieldName: "ItemNo", fieldType: "Textbox", editable: true, visible: false },
+    { header: "Product Code", fieldName: "ProductNo", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Description", fieldName: "Description", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Qty", fieldName: "Quantity", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Balance", fieldName: "Balance", fieldType: "Textbox", editable: true, visible: false },
+    { header: "Partial", fieldName: "Partial", fieldType: "Textbox", editable: true, visible: false },
+    { header: "DG", fieldName: "IsDG", fieldType: "Checkbox", editable: true, visible: false },
+    { header: 'EPC-RFID No',fieldName: 'epc',fieldType: 'Textbox',editable: true,visible: true,datatype: 'text'},
+    { header: "Unit Cost", fieldName: "UnitCost", fieldType: "Textbox", editable: true, visible: false },
+    { header: "Unit Weight", fieldName: "UnitWeight", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Dimensions", fieldName: "Dimension", fieldType: "Textbox", editable: true, visible: true },
+    { header: "HTS", fieldName: "HTSCode", fieldType: "Textbox", editable: true, visible: false },
+    { header: "ECCN", fieldName: "ECCN", fieldType: "Textbox", editable: true, visible: false },
+    { header: "UN#", fieldName: "UN", fieldType: "Textbox", editable: true, visible: false },
+    { header: "Class", fieldName: "Class", fieldType: "Textbox", editable: true, visible: false },
+    { header: "NMFC", fieldName: "NMFC", fieldType: "Textbox", editable: true, visible: false },
+    { header: "Category", fieldName: "Category", fieldType: "Textbox", editable: true, visible: false },
+    { header: "Serial", fieldName: "IsSerial", fieldType: "Checkbox", editable: true, visible: false },
+    { header: "Batch", fieldName: "IsBatch", fieldType: "Checkbox", editable: true, visible: false },
+    { header: "Stackable", fieldName: "IsStackable", fieldType: "Checkbox", editable: true, visible: false }
+  ];
+  receiveData(data: any) {
+    this.finalColumns = data;
+    this.allColumns = data;
+    this.cdr.detectChanges();
+  }
   ngAfterContentInit(): void {
     this.selectMinFreightRow()
   }
-  businessCls:string = "";
+  businessCls:boolean = false;
   closeShipScreen(): void {
     // this.location.back();
     this.router.navigate(['home/shiprequest']);
@@ -260,9 +292,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private datePipe: DatePipe,
     private userdata: UserDataService,
     private ngZone: NgZone,
-    private loaderService : LoadingService
-    
+    private loaderService : LoadingService,
+    private zone: NgZone 
   ) {
+
     // Initialize with current date
   }
 
@@ -738,7 +771,6 @@ if (descriptionIndex !== -1) {
 
     // this.shipment.HeaderInfo.ShipDate = new Date();
     this.shipment.HeaderInfo.ShipmentType = 'Business';
-    this.businessCls = "hideElement";
     this.shipment.HeaderInfo.FeederSystem = 'Ship Request';
     this.shipment.HeaderInfo.DocumentType = 'Delivery Order';
     this.shipment.CarrierDetails.PaymentType = 'Sender';
@@ -1501,13 +1533,10 @@ if (descriptionIndex !== -1) {
         // Copying current shipment data
         console.log(shipmentData);
         // Append the new packages to the existing Packages
-        shipmentData.Packages = [...newPackages]; // Remove existing packages and add new packages
+        shipmentData.Packages = [...newPackages.slice(0, 1)]; // Keep only the first package
     
         // Ensure Items (products) stay the same unless specifically updated
         delete shipmentData.Items;
-
-        // Assign the updated shipmentData back to this.shipment
-        this.shipment = shipmentData;
     
         console.log('Updated Shipment Data:', this.shipment);
         this.makeFreightShopAPICall();
@@ -1559,28 +1588,14 @@ if (descriptionIndex !== -1) {
     }
   }
   confirmDelete(rowIndex: number) {
-    this.confirmationService.confirm({
-      icon: 'pi pi-info-circle',
-      message: `
-      <div>
-        <p>Do you want to delete this record?</p>
-        <hr />
-      </div>`,
-      header: 'Confirmation',
-      acceptButtonStyleClass: 'p-button-danger p-button-text',
-      rejectButtonStyleClass: 'p-button-text p-button-text',
-      acceptIcon: 'none',
-      rejectIcon: 'none',
-
-      accept: () => {
+    this.alertPopup.showConfirm('Do you want to delete this record?',
+      () => {
         this.deleteProduct(rowIndex);
-        // this.messageService.add({
-        //   severity: 'info',
-        //   summary: 'Confirmed',
-        //   detail: 'Record deleted',
-        // });
       },
-    });
+      () => {
+
+      }
+    );
   }
   deleteProduct(rowIndex: number) {
     this.products.splice(rowIndex, 1);
@@ -1641,24 +1656,23 @@ if (descriptionIndex !== -1) {
   allColumns: any[] = [];
   dimensionOptions: DropdownOption[] = [];
   mandatoryColumns = [
-    'productno',
-    'epc',
-    'description',
-    'quantity',
-    'unitweight',
-    'dimension',
-    'insurance',
+    'Product Code',
+    'EPC-RFID No',
+    'Description',
+    'Qty',
+    'Unit Weight',
+    'Dimensions'
   ];
   // Columns selected by the user
   selectedColumns: string[] = [];
   numberOfFixedColumns = 4;
   defaultSelectedColumns: any[] = [];
-  isColumnVisible(field: string): boolean {
-    let fieldLowerCase = field.toLowerCase();
-    return this.selectedColumns.includes(fieldLowerCase);
+  isColumnVisible(fieldName: string): boolean {
+    const column = this.finalColumns.find(col => col.fieldName === fieldName);
+    return column ? column.visible : false;
   }
   isColAvailable(val: any): boolean {
-    const isAvailable = !this.selectedColumns.includes(
+    const isAvailable = !this.finalColumns.includes(
       val.fieldName.toLowerCase()
     );
     return isAvailable;
@@ -1697,46 +1711,132 @@ if (descriptionIndex !== -1) {
         !row.UnitWeight &&
         !row.Dimension // Adjust these fields based on your definition of an "empty" row
     );
+  
     // Update the corresponding row in the main table with the selected product's details
     if (emptyRowIndex !== -1) {
       this.selectedRowIndex = emptyRowIndex;
       this.products[this.selectedRowIndex] = {
         ...this.products[this.selectedRowIndex], // Keep existing fields if necessary
-        ProductNo: product.ProductNo,
-        Description: product.Description,
-        epc: product.epc,
-        Quantity:
-          product.Quantity || this.products[this.selectedRowIndex].Quantity, // Preserve if needed
-        UnitWeight:
-          product.UnitWeight || this.products[this.selectedRowIndex].UnitWeight, // Preserve if needed
-        Dimension:
-          product.Dimension || this.products[this.selectedRowIndex].Dimension, // Preserve if needed
+        LocationId: product.LocationId || this.products[this.selectedRowIndex].LocationId,
+        ItemNo: product.ItemNo || this.products[this.selectedRowIndex].ItemNo,
+        ProductNo: product.ProductNo || this.products[this.selectedRowIndex].ProductNo,
+        Description: product.Description || this.products[this.selectedRowIndex].Description,
+        Quantity: product.Quantity || this.products[this.selectedRowIndex].Quantity,
+        UnitCost: product.UnitCost || this.products[this.selectedRowIndex].UnitCost,
+        UnitWeight: product.UnitWeight || this.products[this.selectedRowIndex].UnitWeight,
+        Dimension: product.Dimension || this.products[this.selectedRowIndex].Dimension,
+        HTSCode: product.HTSCode || this.products[this.selectedRowIndex].HTSCode,
+        ECCN: product.ECCN || this.products[this.selectedRowIndex].ECCN,
+        UN: product.UN || this.products[this.selectedRowIndex].UN,
+        Class: product.Class || this.products[this.selectedRowIndex].Class,
+        NMFC: product.NMFC || this.products[this.selectedRowIndex].NMFC,
+        Category: product.Category || this.products[this.selectedRowIndex].Category,
+        IsSerial: product.IsSerial || this.products[this.selectedRowIndex].IsSerial,
+        IsDG: product.IsDG || this.products[this.selectedRowIndex].IsDG,
+        IsBatch: product.IsBatch || this.products[this.selectedRowIndex].IsBatch,
+        IsStackable: product.IsStackable || this.products[this.selectedRowIndex].IsStackable,
+        BatchNo: product.BatchNo || this.products[this.selectedRowIndex].BatchNo,
+        StockItemUUID: product.StockItemUUID || this.products[this.selectedRowIndex].StockItemUUID,
+        Volume: product.Volume || this.products[this.selectedRowIndex].Volume,
+        VolumeUoM: product.VolumeUoM || this.products[this.selectedRowIndex].VolumeUoM,
+        UOM: product.UOM || this.products[this.selectedRowIndex].UOM,
+        epc: product.epc || this.products[this.selectedRowIndex].epc,
+        IsActive: product.IsActive !== undefined ? product.IsActive : this.products[this.selectedRowIndex].IsActive,
+        id: product.id || this.products[this.selectedRowIndex].id
       };
     } else {
-      // If no empty row is found, add a new row
+      // If no empty row is found, add a new row with all fields from the selected product
       const newRow = {
+        LocationId: product.LocationId,
+        ItemNo: product.ItemNo,
         ProductNo: product.ProductNo,
         Description: product.Description,
-        epc: product.epc,
         Quantity: product.Quantity,
+        UnitCost: product.UnitCost,
         UnitWeight: product.UnitWeight,
         Dimension: product.Dimension,
-        Insurance: product.Insurance,
+        HTSCode: product.HTSCode,
+        ECCN: product.ECCN,
+        UN: product.UN,
+        Class: product.Class,
+        NMFC: product.NMFC,
+        Category: product.Category,
+        IsSerial: product.IsSerial,
+        IsDG: product.IsDG,
+        IsBatch: product.IsBatch,
+        IsStackable: product.IsStackable,
+        BatchNo: product.BatchNo,
+        StockItemUUID: product.StockItemUUID,
+        Volume: product.Volume,
+        VolumeUoM: product.VolumeUoM,
+        UOM: product.UOM,
+        epc: product.epc,
+        IsActive: product.IsActive,
+        id: product.id
       };
-
+  
       // Push the new row to the products array
       this.products.push(newRow);
-
+  
       // Set the selectedRowIndex to the index of the newly added row
       this.selectedRowIndex = this.products.length - 1;
-
+  
       // Optionally log the new row for debugging
       console.log('New row added:', newRow);
     }
-
+  
     // Close the dialog after selection
     this.displayProductDialog = false;
   }
+  // selectProduct(product: any): void {
+  //   const emptyRowIndex = this.products.findIndex(
+  //     (row) =>
+  //       !row.ProductNo &&
+  //       !row.Description &&
+  //       !row.Quantity &&
+  //       !row.UnitWeight &&
+  //       !row.Dimension // Adjust these fields based on your definition of an "empty" row
+  //   );
+  //   // Update the corresponding row in the main table with the selected product's details
+  //   if (emptyRowIndex !== -1) {
+  //     this.selectedRowIndex = emptyRowIndex;
+  //     this.products[this.selectedRowIndex] = {
+  //       ...this.products[this.selectedRowIndex], // Keep existing fields if necessary
+  //       ProductNo: product.ProductNo,
+  //       Description: product.Description,
+  //       epc: product.epc,
+  //       Quantity:
+  //         product.Quantity || this.products[this.selectedRowIndex].Quantity, // Preserve if needed
+  //       UnitWeight:
+  //         product.UnitWeight || this.products[this.selectedRowIndex].UnitWeight, // Preserve if needed
+  //       Dimension:
+  //         product.Dimension || this.products[this.selectedRowIndex].Dimension, // Preserve if needed
+  //     };
+  //   } else {
+  //     // If no empty row is found, add a new row
+  //     const newRow = {
+  //       ProductNo: product.ProductNo,
+  //       Description: product.Description,
+  //       epc: product.epc,
+  //       Quantity: product.Quantity,
+  //       UnitWeight: product.UnitWeight,
+  //       Dimension: product.Dimension,
+       
+  //     };
+
+  //     // Push the new row to the products array
+  //     this.products.push(newRow);
+
+  //     // Set the selectedRowIndex to the index of the newly added row
+  //     this.selectedRowIndex = this.products.length - 1;
+
+  //     // Optionally log the new row for debugging
+  //     console.log('New row added:', newRow);
+  //   }
+
+  //   // Close the dialog after selection
+  //   this.displayProductDialog = false;
+  // }
   openMasterProducts(): void {
     this.xfservice.getMasterDataByName('products').subscribe((data) => {
       // console.log("Products are 1:" + JSON.stringify(data))
@@ -2201,13 +2301,28 @@ makeFreightShopAPICall() {
             response.forEach((rec) => this.FreightShopResult.push(rec));
             console.log(response);
             if (this.FreightShopResult.length && !this.FreightShop_dialog) {
+           
               this.FreightShop_dialog = true;
              // this.loading = false;
            
             }
           }
           this.minPublishedFreight = Math.min(...this.FreightShopResult.map(item => item.publishedFreight));
-          this.selectedFreightProduct = this.FreightShopResult[1];
+          // this.selectedFreightProduct = this.FreightShopResult[1];
+          const minFreightRowIndex = this.FreightShopResult.findIndex(item => item.publishedFreight === this.minPublishedFreight);
+
+          // Check if a valid row is found
+          if (minFreightRowIndex !== -1) {
+            // Select the row with the minimum publishedFreight
+            this.selectedFreightProduct = this.FreightShopResult[minFreightRowIndex];
+            
+            // Force Angular to check for changes after setting the default
+            this.cdr.detectChanges();
+            this.selectedFreightDataShop = this.selectedFreightProduct;
+            console.log('Default selected freight product:', this.selectedFreightProduct);
+            this.FreightShopResult.sort((a, b) => a.publishedFreight - b.publishedFreight);
+          }
+
           // this.cdr.detectChanges();
           // this.selectMinFreightRow();
         },
@@ -2220,10 +2335,13 @@ makeFreightShopAPICall() {
 }
 }
 selectMinFreightRow() {
-  // Find the row with the minimum publishedFreight and select it
-  const minFreightRow = this.FreightShopResult.find(item => item.publishedFreight === this.minPublishedFreight);
-  if (minFreightRow) {
-    this.selectedFreightProduct = this.FreightShopResult[1];
+  // Find the row with the minimum publishedFreight
+  const minFreightRowIndex = this.FreightShopResult.findIndex(item => item.publishedFreight === this.minPublishedFreight);
+
+  // Check if a valid row is found
+  if (minFreightRowIndex !== -1) {
+    // Select the row with the minimum publishedFreight
+    this.selectedFreightProduct = this.FreightShopResult[minFreightRowIndex];
 
     // Force Angular to check for changes after setting the default
     this.cdr.detectChanges();
@@ -2231,6 +2349,7 @@ selectMinFreightRow() {
     console.log('Default selected freight product:', this.selectedFreightProduct);
   }
 }
+
 
 minPublishedFreight
 validateData(data: any,checkServiceName = false): boolean {
@@ -2415,7 +2534,7 @@ pay() {
   razorpay.open();
   razorpay.on('payment.failed', (response: any) => {
     // Handle payment failure
-    alert(`Payment failed: ${response.error.description}`);
+    this.warningPopup.showWarning(`Payment failed: ${response.error.description}`);
   });
 }
 
@@ -2474,6 +2593,8 @@ makeAPICall(data:any,DocumentNumber:any) {
     this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
     this.shipment.CarrierDetails.ServiceName = data.serviceCode;
     this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
+    this.shipment.HeaderInfo.ShipDate =this.shipment.HeaderInfo.CreatedDate;;
+    
     // Set the billing account in the shipment object if it is for FedEx Freight
     if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
       this.shipment.CarrierDetails.ShippingAccount = billingAcc; // Set the account number
@@ -2544,31 +2665,52 @@ prepareAndSendShipRequest(response: any, givenStatus = '') {
   });
 
   // Send the ship request
+  // this.shipNowService.sendShipRequestCarrier(response).subscribe({
+  //   next: (shipRequestResponse) => {
+  //     console.log(shipRequestResponse);
+  //     this.loading$.next(false);
+  //     this.loaderService.updateLoaderText(
+  //       'Please wait....'
+  //     );
+  //     // Optionally show a success message or handle the response
+  //     // this.warningPopup.showWarning('Shipment processed successfully!');
+  //   },
+  //   error: (err) => {
+  //     console.error('Error in Ship Request API call:', err);
+  //     this.loading$.next(false);
+  //     this.loaderService.updateLoaderText(
+  //       'Please wait....'
+  //     );
+
+  //     this.warningPopup.showWarning('Error processing ship request. Please try again.');
+  //   },
+  // });
   this.shipNowService.sendShipRequestCarrier(response).subscribe({
     next: (shipRequestResponse) => {
-      this.loaderService.hide();
-      console.log(shipRequestResponse);
-      this.loaderService.updateLoaderText(
-        'Please wait....'
-      );
-      // Optionally show a success message or handle the response
-      // this.warningPopup.showWarning('Shipment processed successfully!');
+      this.zone.run(() => {
+        console.log(shipRequestResponse);
+        this.loading$.next(false);
+        this.loaderService.hide(); // End loading inside NgZone to trigger change detection
+        this.loaderService.updateLoaderText('Please wait....');
+        // Optionally show a success message or handle the response
+        // this.warningPopup.showWarning('Shipment processed successfully!');
+      });
     },
     error: (err) => {
-      console.error('Error in Ship Request API call:', err);
-      this.loaderService.updateLoaderText(
-        'Please wait....'
-      );
-      this.loaderService.hide();
-      this.warningPopup.showWarning('Error processing ship request. Please try again.');
+      this.zone.run(() => {
+        console.error('Error in Ship Request API call:', err);
+        this.loading$.next(false); // End loading inside NgZone
+        this.loaderService.updateLoaderText('Please wait....');
+        this.warningPopup.showWarning('Error processing ship request. Please try again.');
+      });
     },
   });
 }
 onShipmentType(){
   if(this.shipment.HeaderInfo.ShipmentType == "Business"){
-    this.businessCls = "hideElement";
+    this.businessCls =  false;
   }else{
-    this.businessCls = "";
+    this.businessCls = true;
   }
 }
 printDocument(encodedLabel: string): void {
@@ -2637,29 +2779,88 @@ showLabel() {
   this.displayLabel = true;
 }
 
-processShipRequest(): void {
-  this.loaderService.updateLoaderText(
-    'Generating the Label Please wait....'
-  );
-  this.loaderService.show();
-  // const isValid = this.validateProducts();
-  if (this.validateForm()) {
-    this.shipment.Items = this.products.filter(
-      (product) => product.ProductNo
-    );
-    this.shipment.HeaderInfo.Status = 'Open';
-    this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
-    {
-      this.xfservice.saveShipRequest(this.shipment).subscribe((data) => {
-        console.log(data);
-        if(data.DocumentNumber)
-        {
-          this.makeAPICall(this.selectedFreightDataShop,data.DocumentNumber);
-        }
-        this.loaderService.hide();
-      });
-  }
-}
+  // processShipRequest(): void {
+  //   this.loaderService.updateLoaderText(
+  //     'Generating the Label Please wait....'
+  //   );
+  //     // Ensure loader is shown when process starts
+  //   this.loaderService.show();
+  //   // const isValid = this.validateProducts();
+  //   if (this.validateForm()) {
+  //     this.shipment.Items = this.products.filter(
+  //       (product) => product.ProductNo
+  //     );
+  //     this.shipment.HeaderInfo.Status = 'Open';
+  //     this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.ShipDate;
+  //     let shipDate = new Date(this.shipment.HeaderInfo.ShipDate);
 
-}
+  //     // Manually set the desired time (23:59:00)
+  //     shipDate.setHours(23, 59, 0, 0);
+
+  //     // Convert the date to the desired format "YYYY-MM-DDTHH:MM:SS"
+  //     const formattedShipDate = shipDate.toISOString().slice(0, 19);
+
+  //     // Assign the formatted date to ShipDate
+  //     this.shipment.HeaderInfo.ShipDate = formattedShipDate;
+
+  //     this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
+  //     {
+  //       this.xfservice.saveShipRequest(this.shipment).subscribe((data) => {
+  //         console.log(data);
+  //         if (data.DocumentNumber) {
+  //           this.makeAPICall(this.selectedFreightDataShop, data.DocumentNumber);
+  //         }
+  //       });
+  //     }
+  //   }
+
+  // }
+  loading$ = new BehaviorSubject<boolean>(false);
+  processShipRequest(): void {
+    console.log(this.selectedFreightDataShop);
+    this.zone.run(() => {
+
+    this.loaderService.updateLoaderText('Generating the Label, Please wait...');
+  
+    // Ensure loader is shown when process starts
+    this.loading$.next(true);
+  
+    if (this.validateForm()) {
+      this.shipment.Items = this.products.filter(product => product.ProductNo);
+      this.shipment.HeaderInfo.Status = 'Open';
+      this.shipment.CarrierDetails.ServiceName = this.selectedFreightDataShop.serviceCode;
+      this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.CreatedDate;
+      this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
+  
+      // API call with loader handling
+      this.xfservice.saveShipRequest(this.shipment).subscribe({
+        next: (data) => {
+          console.log(data);
+          if (data.DocumentNumber) {
+            this.makeAPICall(this.selectedFreightDataShop, data.DocumentNumber);
+          }
+        },
+        error: (err) => {
+          console.error(err);
+          // Handle error and hide loader
+          this.loading$.next(false);
+        },
+        complete: () => {
+          // Hide loader after API call is completed
+          this.loading$.next(false);
+        }
+      });
+    } else {
+      // Hide loader if form validation fails
+      this.loading$.next(false);
+    }
+  });
+  }
+
+  refreshpage()
+  { 
+    this.displayLabel = false;
+    window.location.reload();
+  }
+  
 }
