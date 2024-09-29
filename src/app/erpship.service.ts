@@ -750,4 +750,17 @@ export class ERPSHIPService {
     );
   }
   
+  postRoutingGuide(data):Observable<any> {
+    debugger
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+    return this.http.post<any>(
+      this.sourceurl + '/RoutingGuide',
+      data,
+      { headers }
+    );
+  }
+  
 }
