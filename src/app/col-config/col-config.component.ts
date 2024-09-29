@@ -266,11 +266,27 @@ export class ColConfigComponent {
       this.overlayPanel.show(event);
       // Call your function here when the panel is shown
       setTimeout(() => {
-        if (this.overlayPanel && this.overlayPanel.container) {
-          this.overlayPanel.container.style.top = '120px';
-          this.overlayPanel.container.style.left = '79%';
-          this.overlayPanel.container.style.width = '300px';
+        // if (this.overlayPanel && this.overlayPanel.container) {
+        //   this.overlayPanel.container.style.top = '120px';
+        //   this.overlayPanel.container.style.left = '79%';
+        //   this.overlayPanel.container.style.width = '300px';
+        // }
+        const viewportHeight = window.innerHeight;
+      const overlayElement = this.overlayPanel.container;
+
+      if (overlayElement) {
+        // Get the position of the target (the img element)
+        const targetRect = (event.target as HTMLElement).getBoundingClientRect();
+        const spaceAbove = targetRect.top;
+        const spaceBelow = viewportHeight - targetRect.bottom;
+
+        // Set max height for overlay
+        if (spaceBelow > spaceAbove) {
+          overlayElement.style.maxHeight = `${spaceBelow - 20}px`;
+        } else {
+          overlayElement.style.maxHeight = `${spaceAbove - 20}px`;
         }
+      }
       }, 0);
     }
   }
