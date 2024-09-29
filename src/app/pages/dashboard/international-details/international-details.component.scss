@@ -171,7 +171,7 @@ text-align: left;
 @media screen and (min-width: 1200px) and (max-height: 800px) {
   .international-sec{
     background-color: #fff;
-    height: 100vh;
+    height: 100vh !important;
   }
 }
 ::ng-deep .p-datatable .p-datatable-thead>tr>th {

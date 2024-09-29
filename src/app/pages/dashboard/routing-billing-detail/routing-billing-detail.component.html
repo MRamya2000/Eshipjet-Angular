@@ -156,7 +156,7 @@
             <p-dropdown [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'"  name="something" name={{field.name}} [options]="field.options" [(ngModel)]="selectedCostCenter" (onChange)="onAddDetailsDropdownChange($event,field)"></p-dropdown>
           </div>
         </div>
-        <div *ngIf = "selectedCarrierData.length == 0" class="routeBill" >Coming Soon</div>
+        <div *ngIf = "selectedCarrierData.length == 0" class="routeBill" ></div>
       </div>
      </div>
 
