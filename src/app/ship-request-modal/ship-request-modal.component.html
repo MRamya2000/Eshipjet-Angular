@@ -50,7 +50,8 @@
             </span>
             <span class="main-tittle-css vertical-align-middle">
                 Ship Request
-                <span *ngIf="docNoDisplayFlag" class="header-tile-docno">{{'- '+shipment.HeaderInfo.DocumentNumber}}</span>
+                <span *ngIf="docNoDisplayFlag" class="header-tile-docno">{{'-
+                    '+shipment.HeaderInfo.DocumentNumber}}</span>
             </span>
             <!-- <i class="pi pi-clock timeline-icon" (click)="showOverlay($event)" style="cursor: pointer; padding-left: 5px;"></i> -->
             <span>
@@ -416,8 +417,10 @@
                 </div>
                 <div class="card shiprequest_grid_modal_css pl-3">
                     <div class="grid">
-                        <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
-                            (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
+                        <div class="col-12 col-config-pos">
+                            <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
+                                (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
+                        </div>
                     </div>
                     <div class="item-info">
                         <p-confirmDialog [ngStyle]="{'height': '180px !important'}"></p-confirmDialog>
@@ -583,7 +586,8 @@
             </div>
             <div class="col p-0 text-center">
                 <button type="button" class="btn-get">Get Shipping Rates</button>
-                <button type="button" *ngIf="businessCls" (click)="shippingRates()" class="ml-3 btn-get">Buy Shipping Label</button>
+                <button type="button" *ngIf="businessCls" (click)="shippingRates()" class="ml-3 btn-get">Buy Shipping
+                    Label</button>
             </div>
             <div class="col p-0">
                 <!-- <button type="button" class="btn-save" (click)="Save()">Save</button> -->
@@ -729,15 +733,8 @@
     </div>
 </p-sidebar>
 
-<p-sidebar 
-  [(visible)]="FreightShop_dialog" 
-  [showCloseIcon]="false" 
-  showheader="false" 
-  [modal]="false" 
-  [baseZIndex]="1000"
-  position="right" 
-  [style]="{'width': '65%', 'height': '100vh'}" 
-  styleClass="shipHistoryPopup">
+<p-sidebar [(visible)]="FreightShop_dialog" [showCloseIcon]="false" showheader="false" [modal]="false"
+    [baseZIndex]="1000" position="right" [style]="{'width': '65%', 'height': '100vh'}" styleClass="shipHistoryPopup">
 
     <ng-template pTemplate="header">
         <div #sidebarContent>
@@ -789,7 +786,8 @@
                     <th style="color: #030927 !important" pSortableColumn="discountFreight">
                         Discount Rate $<p-sortIcon field="discountFreight"></p-sortIcon>
                     </th>
-                    <th style="color: #030927 !important" pSortableColumn="expectedDeliveryDate">Estimated Arrival<p-sortIcon field="transitDay"></p-sortIcon></th>
+                    <th style="color: #030927 !important" pSortableColumn="expectedDeliveryDate">Estimated
+                        Arrival<p-sortIcon field="transitDay"></p-sortIcon></th>
                     <th style="color: #030927 !important" pSortableColumn="transitDay">In-Days<p-sortIcon
                             field="expectedDeliveryDate"></p-sortIcon></th>
                 </tr>
@@ -816,11 +814,12 @@
                         <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
                             {{ rowData["discountFreight"] | currency : rowData["currency"] }}
                         </span>
-                    </td>                 
+                    </td>
                     <td style="font-size: 13px;color:#5A5C68;font-weight: 500;">
                         {{ rowData["expectedDeliveryDate"] | date: 'M/d/yy (EEE)' }}
                     </td>
-                    <td style="font-size: 13px;color:#5A5C68;font-weight: 500;text-align: right;">{{ rowData["transitDay"] }}</td>
+                    <td style="font-size: 13px;color:#5A5C68;font-weight: 500;text-align: right;">{{
+                        rowData["transitDay"] }}</td>
                 </tr>
 
             </ng-template>
