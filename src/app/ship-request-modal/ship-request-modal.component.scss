@@ -581,7 +581,7 @@
 }
 .special-txtbox{
   width: 645px;
-  height: 72px;
+  height: 300px !important;
   top: 351px;
   left: 21px;
   gap: 0px;
@@ -1101,19 +1101,21 @@ text-align: center;
   color: #030E4C !important;
   background-color: #fff !important;
   font-family: AvenirNextCyrMedium !important;
-  padding: 10px 16px !important;
   border-radius: 4px !important;
   border: 1px solid #030E4C !important;
-  font-size: 18px !important;
+  font-size: 16px !important;
+  height: 40px !important;
+  padding: 5px 10px;
 }
 ::ng-deep .frieghtReviewBtn{
   font-family: AvenirNextCyrMedium !important;
   background: #4E9C2D !important;
   color:#fff !important;
-  padding: 10px 16px !important;
   border-radius: 4px !important;
   border: 1px solid #4E9C2D !important;
-  font-size: 18px !important;
+  font-size: 16px !important;
+  height: 40px !important;
+  padding: 5px 10px;
 }
 .header-tile-docno{
   color: green;

@@ -1122,28 +1122,40 @@
    -->
    <app-warning-popup></app-warning-popup>
    <app-confirm-popup></app-confirm-popup>
-   <p-dialog header="Edit Profile" [(visible)]="shipLabelConfirmPopUpVisible" [modal]="true" [style]="{ width: '50%',height:'50% !important' }">
-    <span class="p-text-secondary block mb-5">Confirm with your order selection</span>
+   <p-dialog showHeader="false" class="notificationDialog" [(visible)]="shipLabelConfirmPopUpVisible" [modal]="true" [style]="{ width: '30%'}">
     
-    <div class="flex align-items-center gap-3 mb-5">
-        <label for="email" class="font-semibold w-6rem">Email</label>
+    <div class="dialog-header">
+                                <div class="grid m-0">
+                                    <div class="col-10 py-0">
+                                        <h4 class="mb-0">Mail Notification</h4>
+                                    </div>
+                                    <div class="col-2 py-0 text-right">
+                                        <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="shipLabelConfirmPopUpVisible = false" />
+                                    </div>
+                                </div>
+                            </div>
+    
+    <span class="p-text-secondary block mb-0" style="padding-left:20px;padding-top:10px;padding-bottom:10px;">Confirm with your order selection</span>
+    
+    <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
+        <label for="email" class="w-6rem">Email</label>
         <input pInputText name = "shipLableEmail" [(ngModel)] = "shipLabelConfirmFieldsData.email" class="flex-auto" autocomplete="off" />
     </div>
-    <div class="flex align-items-center gap-3 mb-3">
-        <label class="font-semibold w-6rem">Message</label>
-        <textarea maxlength="200" id="shiplabelReason" rows="4" class="special-txtbox"
+    <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
+        <label class="w-6rem">Message</label>
+        <textarea maxlength="200" id="shiplabelReason" rows="4" style="height: 177px !important;" class="special-txtbox"
             pInputTextarea name = "shipLableMessage" [(ngModel)]="shipLabelConfirmFieldsData.message"></textarea>
     </div>
-    <div class="dialog-footer"
-        style="display: flex; justify-content: flex-end; margin-top: 2rem; position: fixed; bottom: 2rem; right: 2%;">
-        <button (click)="shipLabelConfirmPopUpVisible = false" class="p-button-text"
-            style="background: gray; color: white; padding: 0.5rem 1rem; border: none; cursor: pointer; margin-left: 1rem;position: relative;right: 80%;"
-            pButton icon="pi pi-times" label="Cancel">
-        </button>
-        <button (click)="shipLableOrderConfirm()" class="p-button-text"
-            style="background: #4ea732; padding: 0.5rem 1rem; border: none; cursor: pointer;" pButton icon="pi pi-print"
-            label="Send">
-        </button>
+        <div class="flex justify-content-between flex-wrap" style="border-top: 1px solid #E0E0E0;  display: flex; justify-content: space-between; align-items: center;padding: 10px;padding-top: 15px;padding-left:20px !important;padding-right:20px !important">
+        <div class="flex">
+            <button (click)="shipLabelConfirmPopUpVisible = false"  class="frieghtCancelBtn">Cancel
+            </button>
+        </div>
+        <div class="flex"></div>
+        <div class="flex">
+            <button (click)="shipLableOrderConfirm()" class="frieghtReviewBtn">Send
+            </button>
+        </div>
     </div>
     
 </p-dialog>
