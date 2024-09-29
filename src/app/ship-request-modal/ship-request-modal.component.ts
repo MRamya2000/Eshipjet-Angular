@@ -231,6 +231,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "Batch", fieldName: "IsBatch", fieldType: "Checkbox", editable: true, visible: false },
     { header: "Stackable", fieldName: "IsStackable", fieldType: "Checkbox", editable: true, visible: false }
   ];
+  shipLabelConfirmPopUpVisible: boolean = false;
+  shipLabelConfirmFieldsData :any = {};
   receiveData(data: any) {
     this.finalColumns = data;
     this.allColumns = data;
@@ -2454,7 +2456,9 @@ createCarrierDetailsObject(xitem, data) {
 }
 selectedFreightDataShop : any;
 assigneServiceFromFreightshop(data: any) {
-  console.log(data);
+  if(this.minPublishedFreight != data.publishedFreight){
+    this.shipLabelConfirmPopUpVisible = true;
+  }
   this.selectedFreightDataShop = data;
 }
 generateDocumentNumber(): string {
@@ -2868,6 +2872,11 @@ showLabel() {
   { 
     this.displayLabel = false;
     window.location.reload();
+  }
+  shipLableOrderConfirm(){
+    console.log(this.shipLabelConfirmFieldsData);
+    this.shipLabelConfirmPopUpVisible = false;
+  
   }
   
 }
