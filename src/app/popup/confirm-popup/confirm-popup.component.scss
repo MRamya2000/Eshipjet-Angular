@@ -33,7 +33,7 @@
     padding: 0px !important;
     font-family: AvenirNextCyrMedium !important;
     transition: 0.2s !important;
-    margin: 0px 6rem;
+    margin: 0px 1.5rem;
   }
   
   ::ng-deep hr {
@@ -46,6 +46,9 @@
     height: 30px !important;
     width: 56px !important;
   }
+  ::ng-deep .cust-button .p-button:hover {
+    background-color: #4ea732 !important;
+  }
 
   ::ng-deep .cust-button .p-button .p-button-label {
     color: #393b3d !important;
@@ -55,10 +58,10 @@
     // padding-right: 13px;
   }
 
-  ::ng-deep .cust-button:hover {
-    background-color: #4ea732 !important;
-    color: #fff !important;
-  }
+  // ::ng-deep .cust-button:hover {
+  //   background-color: #4ea732 !important;
+  //   color: #fff !important;
+  // }
   
   ::ng-deep .cust-button .p-button .p-button-label:hover {
     color: #fff !important;

@@ -16,6 +16,7 @@ import { CookieService } from 'ngx-cookie-service';
 import { v4 as uuidv4 } from 'uuid'; // If you want to use UUID
 import { LoadingService } from '../services/loading-service.service';
 import { BehaviorSubject, retry } from 'rxjs';
+import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -39,6 +40,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   @ViewChild('manifestdt') manifestdata: any;
   @ViewChild('ot') overlayPanel: OverlayPanel;
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+  @ViewChild(ConfirmPopupComponent) alertPopup: ConfirmPopupComponent;
   @ViewChild(AddressBookPopupComponent) popup: AddressBookPopupComponent;
   @ViewChild('adddimension') dimensionOver: OverlayPanel;
 
@@ -1581,28 +1583,14 @@ if (descriptionIndex !== -1) {
     }
   }
   confirmDelete(rowIndex: number) {
-    this.confirmationService.confirm({
-      icon: 'pi pi-info-circle',
-      message: `
-      <div>
-        <p>Do you want to delete this record?</p>
-        <hr />
-      </div>`,
-      header: 'Confirmation',
-      acceptButtonStyleClass: 'p-button-danger p-button-text',
-      rejectButtonStyleClass: 'p-button-text p-button-text',
-      acceptIcon: 'none',
-      rejectIcon: 'none',
-
-      accept: () => {
+    this.alertPopup.showConfirm('Do you want to delete this record?',
+      () => {
         this.deleteProduct(rowIndex);
-        // this.messageService.add({
-        //   severity: 'info',
-        //   summary: 'Confirmed',
-        //   detail: 'Record deleted',
-        // });
       },
-    });
+      () => {
+
+      }
+    );
   }
   deleteProduct(rowIndex: number) {
     this.products.splice(rowIndex, 1);
@@ -2540,7 +2528,7 @@ pay() {
   razorpay.open();
   razorpay.on('payment.failed', (response: any) => {
     // Handle payment failure
-    alert(`Payment failed: ${response.error.description}`);
+    this.warningPopup.showWarning(`Payment failed: ${response.error.description}`);
   });
 }
 
