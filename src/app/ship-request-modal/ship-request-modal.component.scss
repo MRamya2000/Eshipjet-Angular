@@ -960,8 +960,12 @@ label{
 
 .shipper-details {
   width: 60%;
+  color: #898A8F !important;
+  font-family: AvenirNextCyrMedium !important;
 }
-
+::ng-deep .p-sidebar .p-sidebar-header{
+  padding-top: 0px !important;
+}
 .summary-card {
   width: 75%;
   background-color: #ffffff;
@@ -1009,9 +1013,9 @@ hr {
   bottom: 3rem;
   right:2%;
 }
-::ng-deep .p-dialog {
-  height: 120rem !important;
-}
+// ::ng-deep .p-dialog {
+//   height: 120rem !important;
+// }
 
 .sidebar-header-history{
   display: flex;
@@ -1080,11 +1084,37 @@ hr {
 }
 
 .pickTitle{
-font-size: 20px;
+font-family: AvenirNextCyrMedium;
+font-size: 20px !important;
 font-weight: 400;
+line-height: 29.4px;
 text-align: center;
 }
+.cancel-button{
+  color: #8E8E93;
+  font-family: AvenirNextCyrMedium;
+  color: #898A8F;
+}
 
+
+::ng-deep .frieghtCancelBtn{
+  color: #030E4C !important;
+  background-color: #fff !important;
+  font-family: AvenirNextCyrMedium !important;
+  padding: 10px 16px !important;
+  border-radius: 4px !important;
+  border: 1px solid #030E4C !important;
+  font-size: 18px !important;
+}
+::ng-deep .frieghtReviewBtn{
+  font-family: AvenirNextCyrMedium !important;
+  background: #4E9C2D !important;
+  color:#fff !important;
+  padding: 10px 16px !important;
+  border-radius: 4px !important;
+  border: 1px solid #4E9C2D !important;
+  font-size: 18px !important;
+}
 .header-tile-docno{
   color: green;
 }
