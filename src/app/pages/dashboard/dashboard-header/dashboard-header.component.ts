@@ -624,7 +624,7 @@ export class DashboardHeaderComponent implements OnInit {
     // Check if the payload has changed before making the API request
     this.xfservice.getdatafromfilters(this.formattedPayload).subscribe(
       (data) => {
-        this.historyOrders = data.reverse();  // Reverse the data if needed
+        this.historyOrders = data;
         this.Org_historyOrders = data;
   
         // Update the displayed data
