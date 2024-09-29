@@ -1532,6 +1532,7 @@ if (descriptionIndex !== -1) {
         delete shipmentData.Items;
 
         // Assign the updated shipmentData back to this.shipment
+        shipmentData.Packages = newPackages.filter(pkg => !!pkg); // Filter out any falsy values like null, undefined
         this.shipment = shipmentData;
     
         console.log('Updated Shipment Data:', this.shipment);
@@ -2604,15 +2605,28 @@ makeAPICall(data:any,DocumentNumber:any) {
     this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
     let shipDate = new Date(this.shipment.HeaderInfo.ShipDate);
 
-// Manually set the desired time (23:59:00)
-shipDate.setHours(23, 59, 0, 0);
-
-// Convert the date to the desired format "YYYY-MM-DDTHH:MM:SS"
-const formattedShipDate = shipDate.toISOString().slice(0, 19);
-
-// Assign the formatted date to ShipDate
-this.shipment.HeaderInfo.ShipDate = formattedShipDate;
-
+    // Get the current time in local timezone
+    const currentDate = new Date();
+    const currentHours = currentDate.getHours();
+    const currentMinutes = currentDate.getMinutes();
+    const currentSeconds = currentDate.getSeconds();
+    const currentMilliseconds = currentDate.getMilliseconds();
+    
+    // Set the time of shipDate to the current system time (local time)
+    shipDate.setHours(currentHours, currentMinutes, currentSeconds, currentMilliseconds);
+    
+    // Format the shipDate as "YYYY-MM-DDTHH:MM:SS" in local time
+    const formattedShipDate = shipDate.getFullYear() +
+        '-' + ('0' + (shipDate.getMonth() + 1)).slice(-2) +
+        '-' + ('0' + shipDate.getDate()).slice(-2) +
+        'T' + ('0' + shipDate.getHours()).slice(-2) +
+        ':' + ('0' + shipDate.getMinutes()).slice(-2) +
+        ':' + ('0' + shipDate.getSeconds()).slice(-2);
+    
+    // Assign the formatted date to ShipDate
+    this.shipment.HeaderInfo.ShipDate = formattedShipDate;
+    
+    this.shipment.HeaderInfo.ShipDate = formattedShipDate;    
     // Set the billing account in the shipment object if it is for FedEx Freight
     if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
       this.shipment.CarrierDetails.ShippingAccount = billingAcc; // Set the account number
@@ -2835,6 +2849,7 @@ showLabel() {
   // }
   loading$ = new BehaviorSubject<boolean>(false);
   processShipRequest(): void {
+    console.log(this.selectedFreightDataShop);
     this.zone.run(() => {
 
     this.loaderService.updateLoaderText('Generating the Label, Please wait...');
@@ -2846,11 +2861,29 @@ showLabel() {
       this.shipment.Items = this.products.filter(product => product.ProductNo);
       this.shipment.HeaderInfo.Status = 'Open';
       this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.ShipDate;
+      this.shipment.CarrierDetails.ServiceName = this.selectedFreightDataShop.serviceCode;
   
       let shipDate = new Date(this.shipment.HeaderInfo.ShipDate);
-      shipDate.setHours(23, 59, 0, 0); // Set time to 23:59:00
-      const formattedShipDate = shipDate.toISOString().slice(0, 19); // Format date
-  
+
+      // Get the current time in local timezone
+      const currentDate = new Date();
+      const currentHours = currentDate.getHours();
+      const currentMinutes = currentDate.getMinutes();
+      const currentSeconds = currentDate.getSeconds();
+      const currentMilliseconds = currentDate.getMilliseconds();
+      
+      // Set the time of shipDate to the current system time (local time)
+      shipDate.setHours(currentHours, currentMinutes, currentSeconds, currentMilliseconds);
+      
+      // Format the shipDate as "YYYY-MM-DDTHH:MM:SS" in local time
+      const formattedShipDate = shipDate.getFullYear() +
+          '-' + ('0' + (shipDate.getMonth() + 1)).slice(-2) +
+          '-' + ('0' + shipDate.getDate()).slice(-2) +
+          'T' + ('0' + shipDate.getHours()).slice(-2) +
+          ':' + ('0' + shipDate.getMinutes()).slice(-2) +
+          ':' + ('0' + shipDate.getSeconds()).slice(-2);
+      
+      // Assign the formatted date to ShipDate
       this.shipment.HeaderInfo.ShipDate = formattedShipDate;
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
   
