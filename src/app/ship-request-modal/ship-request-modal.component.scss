@@ -288,14 +288,15 @@
 @media screen and (min-width: 1200px) and (max-height: 800px) {
   .footer-dialog-css {
     position: relative;
-    bottom: -15px !important;
+    bottom: 28px !important;
     width: 100% !important;
     background: #292929;
     height: 60px;
     z-index: 1;
+    zoom:80%
   }
   .dynamicHeight{
-    height: 79vh !important; 
+    height: 82vh !important; 
     overflow: auto !important;
   }
 }
@@ -876,7 +877,7 @@ label{
     margin-bottom: 0px !important;
     margin-top: 12px;
     padding-right: 1rem !important;
-    height: 25vh;
+    height: 27vh;
     border:none !important;
     border-radius: 4px !important;
   }
