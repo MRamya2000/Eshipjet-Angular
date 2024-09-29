@@ -288,7 +288,7 @@
 @media screen and (min-width: 1200px) and (max-height: 800px) {
   .footer-dialog-css {
     position: relative;
-    bottom: 15px !important;
+    bottom: 26px !important;
     width: 100% !important;
     background: #292929;
     height: 70px;
@@ -296,12 +296,19 @@
     zoom:80%
   }
   .dynamicHeight{
-    height: 82vh !important; 
+    height: 70vh !important; 
     overflow: auto !important;
+  }
+  .dialog-content {
+    display: flex; justify-content: space-between; gap: 2rem;height: 80vh !important;padding-left: 30px !important;padding-right: 30px !important;padding-top: 50px !important;
+    p{
+      line-height: 0.5 !important;
+      font-size: 12px !important;
+    }
   }
 }
 .dynamicHeight{
-  height: 80vh; 
+  height: 77vh; 
   overflow: auto;
 }
 .pt-10{
@@ -949,9 +956,7 @@ label{
 }
 
 .dialog-content {
-  display: flex;
-  justify-content: space-between;
-  gap: 2rem;
+  display: flex; justify-content: space-between; gap: 2rem;height: 84vh !important;padding-left: 30px !important;padding-right: 30px !important;padding-top: 50px !important;
   p{
     line-height: 0.5 !important;
     font-size: 12px !important;
