@@ -463,6 +463,14 @@ export class ShipRequestComponent implements OnInit {
                     ServiceName: serviceName // push the dynamically found ServiceName
                   });
                 }
+                else
+                {
+                  this.shipRequests.push({
+                    ...details,
+                    TrackingNumber: details?.TrackingNumber,
+                    ServiceName: details?.CarrierDetails.ServiceName // push the dynamically found ServiceName
+                  });
+                }
         }
       });
       
