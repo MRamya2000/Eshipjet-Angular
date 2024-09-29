@@ -121,20 +121,21 @@ export class ColConfigComponent {
               this.cdr.detectChanges(); // Manually trigger change detection
             }
           } 
-        } 
-        else {
-          console.log("inside else")
-          // Handle missing or invalid columnConfig
-          if (this.userId) {
-            console.log(
-            );
-            this.postDefaultColumnConfiguration(this.userId);
-          } else {
-            console.error(
-              'User ID is missing, cannot post default column configuration.'
-            );
+          else {
+            console.log("inside else")
+            // Handle missing or invalid columnConfig
+            if (this.userId) {
+              console.log(
+              );
+              this.postDefaultColumnConfiguration(this.userId);
+            } else {
+              console.error(
+                'User ID is missing, cannot post default column configuration.'
+              );
+            }
           }
-        }
+        } 
+        
         this.filteredColumns = [...this.columns];
         this.filteredColumns.forEach((item)=>
           {
