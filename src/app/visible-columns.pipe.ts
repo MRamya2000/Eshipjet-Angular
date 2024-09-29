@@ -5,6 +5,6 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class VisibleColumnsPipe implements PipeTransform {
   transform(columns: any[]): any[] {
-    return columns.filter((col) => col.visible);
+    return columns?.filter((col) => col.visible);
   }
 }

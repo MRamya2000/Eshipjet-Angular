@@ -149,7 +149,7 @@
     border-radius: 4px !important;
     margin-top: 6px !important;
     padding-top: 0px !important;
-    height: 67vh !important;
+    height: 69vh !important;
   }
   
   ::ng-deep .card {
@@ -170,6 +170,10 @@
       border-radius: 4px !important;
       margin-top: 6px !important;
       padding-top: 0px !important;
-      height: 63vh !important;
+      height: 64.5vh !important;
     }
   }
+
+  :host ::ng-deep  .table>:not(caption)>*>* {
+    padding: 0 !important; 
+ }

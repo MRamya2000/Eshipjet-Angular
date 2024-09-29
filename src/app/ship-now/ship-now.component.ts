@@ -104,7 +104,7 @@ export class ShipNowComponent {
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     if (this.userContext !== undefined && this.userContext.body.user_id) {
-      this.saveProfile();
+      // this.saveProfile();
     }
     this.sharedService.trackingStatus$.subscribe((trackingStatus) => {
       if (trackingStatus === 'Shipped') {
@@ -314,39 +314,45 @@ export class ShipNowComponent {
     }
   }
   selectedTabIndex = 0;
+  ConfigKey='shipnow'
 
+  mandatoryTabs=['Ship From/To','Routing & Billing Details','Pack','Additional Info','International Details','Charges','Documents','Track']
   tabs = [
     {
+      header: 'Ship From/To',
       label: 'Ship From/To',
       content: 'ship-to-from',
       visible: true,
       default: true,
     },
     {
+      header: 'Routing & Billing Details',
       label: 'Routing & Billing Details',
       content: 'routing-billing-detail',
       visible: true,
       default: true,
     },
     {
+      header: 'Additional Info',
       label: 'Additional Info',
       content: 'additional-info',
       visible: true,
       default: true,
     },
-    { label: 'Pack', content: 'ship-now-pack', visible: true, default: true },
+    { header: 'Pack', label: 'Pack', content: 'ship-now-pack',  visible: true, default: true },
     {
+      header: 'International Details',
       label: 'International Details',
       content: 'international-details',
       visible: true,
       default: true,
     },
-    { label: 'DG', content: 'dg', visible: true, default: false },
-    { label: 'Charges', content: 'charges', visible: true, default: true },
-    { label: 'Documents', content: 'documents', visible: true, default: true },
-    { label: 'Track', content: 'track', visible: true, default: false },
-    { label: 'AutoPack', content: 'AutoPack', visible: false, default: false },
-    { label: 'AutoScan', content: 'AutoScan', visible: false, default: false },
+    { header: 'DG', label: 'DG', content: 'dg',  visible: true, default: false },
+    { header: 'Charges', label: 'Charges', content: 'charges',  visible: true, default: true },
+    { header: 'Documents', label: 'Documents', content: 'documents',  visible: true, default: true },
+    { header: 'Track', label: 'Track', content: 'track',  visible: true, default: false },
+    { header: 'AutoPack', label: 'AutoPack', content: 'AutoPack', visible: false, default: false },
+    { header: 'AutoScan', label: 'AutoScan', content: 'AutoScan', visible: false, default: false },
   ];
 
   drop(event: CdkDragDrop<string[]>) {
@@ -703,12 +709,7 @@ export class ShipNowComponent {
             const errorMessage = response.Errors
               ? response.Errors.join(', ')
               : 'Unknown error occurred.';
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Error',
-              detail: errorMessage,
-              life: 3000,
-            });
+            this.warningPopup.showWarning(errorMessage);
             return; // Exit the function without making the second API call
           }
 
@@ -717,12 +718,7 @@ export class ShipNowComponent {
         },
         error: (err) => {
           console.error('Error in FedEx API call:', err);
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Error',
-            detail: `Error processing ${carrierName} request. Please try again.`,
-            life: 3000,
-          });
+          this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
         },
       });
     }
@@ -743,22 +739,12 @@ export class ShipNowComponent {
 
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
       next: (shipRequestResponse) => {
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Success',
-          detail: 'Shipment processed successfully!',
-          life: 3000,
-        });
+       // this.warningPopup.showWarning('Shipment processed successfully!');
         window.location.reload(); // Refresh the component or reload the page
       },
       error: (err) => {
         console.error('Error in Ship Request API call:', err);
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: 'Error processing ship request. Please try again.',
-          life: 3000,
-        });
+        this.warningPopup.showWarning('Error processing ship request. Please try again.');
       },
     });
   }
@@ -917,12 +903,7 @@ export class ShipNowComponent {
               const errorMessage = response.Errors
                 ? response.Errors.join(', ')
                 : 'Unknown error occurred.';
-              this.messageService.add({
-                severity: 'error',
-                summary: 'Error',
-                detail: errorMessage,
-                life: 3000,
-              });
+              this.warningPopup.showWarning(errorMessage);
               return; // Exit the function without making the second API call
             }
 
@@ -931,12 +912,7 @@ export class ShipNowComponent {
           },
           error: (err) => {
             console.error('Error in FedEx API call:', err);
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Error',
-              detail: `Error processing ${carrierName} request. Please try again.`,
-              life: 3000,
-            });
+            this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
           },
         });
     }
@@ -947,8 +923,8 @@ export class ShipNowComponent {
 
     // Validate ServiceName
     if (
-      (Array.isArray(data.CarrierDetails) && data.CarrierDetails.length == 0) ||
-      (!Array.isArray(data.CarrierDetails) && !(data.CarrierDetails.ServiceName || checkServiceName))
+      (Array.isArray(data?.CarrierDetails) && data?.CarrierDetails?.length == 0) ||
+      (!Array.isArray(data?.CarrierDetails) && !(data?.CarrierDetails?.ServiceName || checkServiceName))
     ) {
       errorMessages.push(
         'Please select a service type from routing and billing details.'
@@ -995,13 +971,7 @@ export class ShipNowComponent {
     const showNextMessage = () => {
       if (index >= messages.length) return;
 
-      this.messageService.add({
-        severity: 'error',
-        summary: 'Error',
-        detail: messages[index],
-        life: 3000,
-      });
-
+      this.warningPopup.showWarning(messages[index]);
       index++;
       setTimeout(showNextMessage, 3000); // Adjust timeout as needed
     };
@@ -1093,12 +1063,7 @@ export class ShipNowComponent {
         this.checkForShipNowConfiguration(data.columnconfig);
       },
       (error) => {
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: 'Failed to pack items. Please try again.',
-          life: 3000,
-        });
+        this.warningPopup.showWarning('Failed to pack items. Please try again.');
       }
     );
   }
@@ -1107,16 +1072,16 @@ export class ShipNowComponent {
   autoScanEnabled: boolean = false;
   checkForShipNowConfiguration(data) {
     // Check if 'shipnow' key exists in the data
-    const shipNowExists = data.some((item) => item.hasOwnProperty('shipnow'));
+    // const shipNowExists = data.some((item) => item.hasOwnProperty('shipnow'));
 
-    if (!shipNowExists) {
-      // If 'shipnow' does not exist, call the API to post default column configuration
-      this.postDefaultColumnConfiguration();
-    } else {
-      // Find the object containing 'shipnow' and map it directly to 'this.tabs'
-      const shipNowConfig = data.find((item) => item.hasOwnProperty('shipnow'));
-      if (shipNowConfig && shipNowConfig.shipnow) {
-        this.tabs = shipNowConfig.shipnow;
+    // if (!shipNowExists) {
+    //   // If 'shipnow' does not exist, call the API to post default column configuration
+    //   this.postDefaultColumnConfiguration();
+    // } else {
+    //   // Find the object containing 'shipnow' and map it directly to 'this.tabs'
+    //   const shipNowConfig = data.find((item) => item.hasOwnProperty('shipnow'));
+      if (data) {
+        this.tabs = data;
         this.tempTabs = JSON.parse(JSON.stringify(this.tabs)); // Temporary array for managing settings dialog changes
         this.autoPackEnabled = this.isAutoPackEnabled(this.tabs);
         this.autoScanEnabled = this.isAutoScanEnabled(this.tabs);
@@ -1129,19 +1094,11 @@ export class ShipNowComponent {
 
             return;
           } else {
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Error',
-              detail:
-                'Auto Pack cannot be done as Handling Units are already created',
-              life: 3000,
-            });
+            this.warningPopup.showWarning('Auto Pack cannot be done as Handling Units are already created');
             return;
           }
         }
-      } else {
       }
-    }
   }
 
   isAutoPackEnabled(tabs: any[]): boolean {
@@ -1573,5 +1530,8 @@ this.warningPopup.showWarning(errorMessage);
         },
       ],
     };
+  }
+  colConfigReceiveData(data){
+    this.checkForShipNowConfiguration(data)
   }
 }

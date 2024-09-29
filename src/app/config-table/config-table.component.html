@@ -31,8 +31,13 @@
               <div *ngIf="col.fieldName === 'HeaderInfo.Status'">
                 <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                   <div *ngFor="let colour of shipmentState;">
-                    <div *ngIf="pathValue === colour.description">
+                    <div *ngIf="pathValue === colour.description && colour.code != 'SPD'">
                       <div [ngStyle]="{ 'color': colour.colorpicker }">
+                        {{ pathValue }}
+                      </div>
+                    </div>
+                    <div *ngIf="pathValue === colour.description && colour.code === 'SPD'">
+                      <div [ngStyle]="{ 'color': colour.colorpicker }"  (click)="callParentOpenStatusbar(shipRequest)">
                         {{ pathValue }}
                       </div>
                     </div>

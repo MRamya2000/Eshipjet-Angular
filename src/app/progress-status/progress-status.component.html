@@ -5,7 +5,7 @@
             <div class="pageTitle">{{ pageTitle }}</div>
         </div>
         <div *ngIf="isButtonAvl" class="col-8 text-right pb-0 pr-0 pt-3">
-            <button class="buttonTitle mt-3" (click)="onTitleBtnClick()">{{ buttonTitle }}</button>
+            <button class="buttonTitle mt-3" (click)="callParentView()">{{ buttonTitle }}</button>
           <!-- <p-splitButton label="Create Ship Request" class="buttonTitle"  [style]="{'color':'#fff'}" (click)="onTitleBtnClick()" /> -->
             <!-- <button class="buttonTitle" (click)="onTitleBtnClick()">{{ buttonTitle }}</button> -->
         </div>

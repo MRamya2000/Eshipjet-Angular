@@ -567,6 +567,7 @@
 :host ::ng-deep .p-datatable-wrapper{
   height: 260px !important;
   overflow: auto !important;
+  padding: 10px !important;
 }
 
 
@@ -574,7 +575,7 @@
   float: right;
   cursor: pointer;
   padding-top: 5px;
-  padding-right: 10px;
+  margin-right: 10px;
 }
 .tittle-icon-css{
   padding-left: 10px;
@@ -586,10 +587,18 @@
   color: #444444;
   font-weight: bold;
 }
-.timeline-img{
+
+.timeline-img {
   max-width: 100%;
   height: auto;
+  border-radius: 22px;
+  padding: 4px;
 }
+
+.timeline-img:hover {
+  background-color: #e9ecef !important;
+}
+
 .add-ship-request-title {
   padding: 10px;
   background: #fff !important;
@@ -634,12 +643,14 @@
 .menu-dropdown-sec{
   position: relative;
 }
+
 .attachmentimagecss{
   position: absolute;
   top: 11px;
   left: 7px;
   z-index: 1;
 }
+
 ::ng-deep .attachment-dropdown >.p-dropdown{
   padding-left: 25px !important;
 }
@@ -701,7 +712,7 @@
 }
 
 :host ::ng-deep .p-dialog {
-  height: 650px !important;
+  height: 580px !important;
 }
 ::ng-deep .flex-column > label{
   color: #514f4f  !important;
@@ -763,6 +774,7 @@
   margin-top: 21px;
   font-family: AvenirNextCyrMedium !important;
   transition: 0.4s;
+  font-size: 16px;
 }
 .applyButton:hover{
   background-color: #4ea732 !important;
@@ -780,6 +792,7 @@
   margin-left: 25px;
   font-family: AvenirNextCyrMedium !important;
   transition: 0.4s;
+  font-size: 16px;
 }
 .clearButton:hover{
   background-color: #4ea732 !important;

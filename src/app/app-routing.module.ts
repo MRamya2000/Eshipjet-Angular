@@ -31,11 +31,14 @@ import { OrdersComponent } from './orders/orders.component';
 import { LocationComponent } from './location/location.component';
 import { AESDirectComponent } from './aesdirect/aesdirect.component';
 import { AddEeiComponent } from './add-eei/add-eei.component';
-
+import { PaymentComponent } from './pages/payment/payment.component';
+import { RoutingGuideComponent } from './routing-guide/routing-guide.component';
+import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-modal.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
   { path: 'slogin', component: SloginComponent },
+  { path: 'payment', component: PaymentComponent },
   {
     path: 'home',
     component: AppMainComponent,
@@ -43,6 +46,11 @@ const routes: Routes = [
       {
         path: 'DashBoard',
         component: DashBoardComponent,
+        pathMatch: 'full',
+      },
+      {
+        path: 'payment',
+        component: PaymentComponent,
         pathMatch: 'full',
       },
       {
@@ -76,7 +84,18 @@ const routes: Routes = [
         path: 'shiprequest',
         component: ShipRequestComponent,
         pathMatch: 'full',
-      },{
+      },
+      {
+        path: 'routingguide',
+        component: RoutingGuideComponent,
+        pathMatch: 'full',
+      },
+      {
+        path: 'routingguidemodal',
+        component: RoutingGuideModalComponent,
+        pathMatch: 'full',
+      },
+      {
         path: 'location',
         component: LocationComponent,
         pathMatch: 'full',

@@ -90,7 +90,7 @@ export class DashboardHeaderComponent implements OnInit {
     
     {
       header: 'Tracking Number',
-      fieldName: 'details.packageDetail[0].trackingNumber',
+      fieldName: 'details.Packages[0].TrackingNumber',
     },
     {
       header: 'Status',
@@ -423,7 +423,7 @@ export class DashboardHeaderComponent implements OnInit {
     });
     const currentDate = new Date();
     const nextWeekDate = new Date();
-    nextWeekDate.setDate(currentDate.getDate() - 7);
+    nextWeekDate.setDate(currentDate.getDate() - 6);
 
     this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
     this.filterForm.get('status').patchValue("Shipped");
@@ -568,7 +568,7 @@ export class DashboardHeaderComponent implements OnInit {
     if (!this.isInitialized) {  // Run initialization logic only once
       const currentDate = new Date();
       const nextWeekDate = new Date();
-      nextWeekDate.setDate(currentDate.getDate() - 7);
+      nextWeekDate.setDate(currentDate.getDate() - 6);
   
       // Initialize filter form with default values
       this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
@@ -624,7 +624,7 @@ export class DashboardHeaderComponent implements OnInit {
     // Check if the payload has changed before making the API request
     this.xfservice.getdatafromfilters(this.formattedPayload).subscribe(
       (data) => {
-        this.historyOrders = data.reverse();  // Reverse the data if needed
+        this.historyOrders = data;
         this.Org_historyOrders = data;
   
         // Update the displayed data
@@ -772,12 +772,7 @@ export class DashboardHeaderComponent implements OnInit {
       this.updateHeaderFormData(this.shipment);
     } else {
       // this.dataEmitter.emit(this.shipment);
-      this.messageService.add({
-        severity: 'warn',
-        summary: 'Warning',
-        detail: 'Order record not found',
-        life: 3000,
-      });
+      this.warningPopup.showWarning('Order record not found');
     }
   }
 
@@ -944,7 +939,7 @@ private resolveField(obj: any, path: string) {
   initializeForm() {
     const currentDate = new Date();
     const nextWeekDate = new Date();
-    nextWeekDate.setDate(currentDate.getDate() - 7);
+    nextWeekDate.setDate(currentDate.getDate() - 6);
 
     this.filterForm = this.fb.group({
       locationid: [''],  // Default to id '1' (Venkat Inc)

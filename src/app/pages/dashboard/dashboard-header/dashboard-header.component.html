@@ -113,12 +113,24 @@
                            </p-overlayPanel>
                    
                    
-                   
                            <!-- HISTORY FILTER PANEL END-->
                    
                            <!-- HISTORY OPEN & MANIFEST LIST DIALOG  openorderloading-->
                            <p-dialog [(visible)]="history_Dialog" [modal]="true"
                            [style]="{'width': '77%', 'height': '30vh'}" showHeader="false"  styleClass="p-fluid shipHistoryPopup">
+                         
+                            <div class="dialog-header">
+                                <div class="grid m-0">
+                                    <div class="col-10 py-0">
+                                        <h4 class="mb-0">Shipment History</h4>
+                                    </div>
+                                    <div class="col-2 py-0 text-right">
+                                        <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="history_Dialog = false" />
+                                    </div>
+                                </div>
+                            </div>
+<!--                                                 
+                         
                            <div class="sidebar-header-history">
                             <div class="flex" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
                               <h1 class="popTittle mb-0">Shipment History</h1>
@@ -127,7 +139,9 @@
                                   [disabled]="shiphistoryloading || openorderloading" (click)="history_Dialog = false">
                               </button>
                             </div>
-                          </div>
+                          </div> -->
+                           
+
                           <div style="overflow-y: auto !important; height: 100%; overflow-x: hidden;">
 
                                                                              
@@ -143,9 +157,9 @@
                                <div [formGroup]="filterForm" >
                                 <!-- <p-button icon="pi pi-filter" (click)="historyop.toggle($event)"></p-button> -->
                               
-                                <div class="left d-flex">
+                                <div class="left d-flex py-1 px-3">
                                 <!-- Location Name Dropdown with Label -->
-                                <div class="flex flex-column col-2 px-3">
+                                <div class="flex flex-column col-2 px-2">
                                   <label for="location">Location Name</label>
                                   <!-- <input
                                   id="feederSystem"
@@ -175,7 +189,7 @@
                                     [options]="filteredCarrierOptions"
                                     optionLabel="CarrierName"
                                     optionValue="CarrierName"
-                                    placeholder="Select Carrier"
+                                    placeholder="Select"
                                   ></p-dropdown>
                                 </div>
                               
@@ -216,7 +230,7 @@
                                 </div>
                               
                                  <!-- Delivery Number Input with Label -->
-                                 <div class="flex flex-column col-2 px-3" >
+                                 <div class="flex flex-column col-2 pl-3 pr-2" >
                                   <label class="d-block" for="deliveryNumber">Delivery Number</label>
 
                                   <input
@@ -228,11 +242,11 @@
                                   />
                                 </div>
                                 </div>
-                                <div class="right d-flex py-3">
+                                <div class="right d-flex px-3">
 
                       
                                 <!-- Ship to Company Input with Label -->
-                                <div class="flex flex-column col-2 px-3" >
+                                <div class="flex flex-column col-2 px-2" >
                                   <label for="shipToCompany">Ship to Company</label>
                                   <input
                                     id="shipToCompany"
@@ -257,8 +271,8 @@
                                 </div>
                                 <div class="button">
                                   <span class="d-flex align-items-center px-3 py-3"> 
-                                   <p-button  (click)="applyFilter()" class="applyButton  mt-3" [style]="{'width': '120px','padding':'10px','margin-top':'8px','justify-content':'center'}">Apply</p-button>
-                                   <p-button  (click)="removeFilter()" class="clearButton  mt-3" [style]="{'width': '120px','padding':'10px','margin-top':'8px','justify-content':'center'}">Clear</p-button>
+                                   <button  (click)="applyFilter()" class="applyButton  mt-3" [style]="{'width': '120px','padding':'10px','margin-top':'8px','justify-content':'center'}">Apply</button>
+                                   <button  (click)="removeFilter()" class="clearButton  mt-3" [style]="{'width': '120px','padding':'10px','margin-top':'8px','justify-content':'center'}">Clear</button>
                                   </span>
                                   </div>
                               </div>

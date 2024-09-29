@@ -1,62 +1,66 @@
-.form-grid{
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-}
-
-::ng-deep .footer-save .p-button .p-button-label {
-    float: right;
-    background: #4ea732;
-    color: #ffffff !important;
-    width: 75px;
-    height: 30px;
-    padding: 5px;
-    outline-color: transparent;
-    box-shadow: none !important;
-    font-size: 12px !important;
-    border-radius: 2px;
-    font-style: italic;
-  }
-  ::ng-deep .footer-reset .p-button .p-button-label {
-    float: right;
-    background: #ffffff;
-    color: #ccc !important;
-    width: 75px;
-    height: 30px;
-    padding: 5px;
-    outline-color: transparent;
-    box-shadow: none !important;
-    font-size: 12px !important;
-    border: 2px solid #ccc !important;
-    border-radius: 2px;
-    font-style: italic;
-    
-  }
   ::ng-deep .shipToForm{
+    .ship-to-form{
+      margin: 0px 10px;
+      padding: 10px;
+      padding-top: 5px;
+      padding-bottom: 10px;
+    }
     .p-dialog{
-        max-height:95% !important;
-        height: 100% !important;
+      min-height: 96% !important;
+      height: 100% !important;
+      margin-bottom: 0px !important;
+      } 
+      .shipToForm .p-dialog-header {
+        background-color: #ffffff !important;
+        border-bottom: 1px solid #ccc !important;
+        z-index: 1 !important;
+      }
+      .p-dialog-title{
+        font-size: 16px !important;
+        font-weight: normal !important;
+        margin:auto !important;
+        padding:5px 0 !important;
       }
       .p-dialog-footer{
         border-top:1px solid #ccc !important;
+        padding-bottom: 15px !important;
         .p-button{
             padding:5px !important;
         }
       }
-  }
-  .ship-to-form{
-    border:2px solid #ffffff;
-    box-shadow: 0 1px 1px 2px #f5f1f1;
-    margin:15px 10px;
-    padding:16px;
-  }
-  ::ng-deep .shipToForm .p-dialog-header {
-    background-color: #ffffff !important;
-    border-bottom: 1px solid #ccc !important;
-    text-align: center !important;
-  }
-  ::ng-deep .shipToForm .p-dialog-title{
-    margin:auto !important;
-    padding:5px 0 !important;
-  }
-  
+      .btnSave{
+        background-color: #4ea732;
+        border: 1px solid #4ea732;
+        float: right;
+        color: #fff;
+        font-size: 16px !important;
+        margin-right: 0px !important;
+      }
+      .footer-save .p-button .p-button-label {
+        float: right;
+        background-color: #4ea732;
+        border: 1px solid #4ea732;
+        color: #ffffff !important;
+        width: 75px;
+        height: 30px;
+        padding: 5px;
+        outline-color: transparent;
+        box-shadow: none !important;
+        font-size: 12px !important;
+        border-radius: 2px;
+      }
+      .footer-reset .p-button .p-button-label {
+        float: right;
+        background: #ffffff;
+        color: #000 !important;
+        width: 75px;
+        height: 30px;
+        padding: 5px;
+        outline-color: transparent;
+        box-shadow: none !important;
+        font-size: 12px !important;
+        border: 2px solid #ccc !important;
+        border-radius: 2px;
+      
+      }
+   }

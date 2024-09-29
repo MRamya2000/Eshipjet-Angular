@@ -60,12 +60,12 @@ export class RGFieldPriorityComponent implements OnInit {
   savePriorityList() {
 
     this.xfservice.saveRGPriority(this.rgPriority).subscribe((data: any) => {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'success',
-        summary: 'Template',
-        detail: 'Routing Guide Priority fields are successfully saved.',
-      });
+      // this.messageService.add({
+      //   key: 'tc',
+      //   severity: 'success',
+      //   summary: 'Template',
+      //   detail: 'Routing Guide Priority fields are successfully saved.',
+      // });
       this.xfservice.getRGPriority().subscribe((data: any) => {
         this.rgPriority = data
 

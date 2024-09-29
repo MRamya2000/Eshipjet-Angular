@@ -318,9 +318,13 @@ polygon{
 .svg-viewer button:hover {
   background: #f9f8fa;
 }
+
 .fa-icon{
-  width:24px;
-  cursor:pointer
+  width:30px;
+  cursor:pointer;
+  padding: 4px !important;
+  border-radius: 22px !important;
+  display: inline-block !important;
 }
 .fa-icon:hover{
   background-color: #e9ecef;

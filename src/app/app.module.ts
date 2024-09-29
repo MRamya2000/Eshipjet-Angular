@@ -179,6 +179,8 @@ import { ShipToComponent } from './popup/ship-to/ship-to.component';
 import { AESDirectComponent } from './aesdirect/aesdirect.component';
 import { AddEeiComponent } from './add-eei/add-eei.component';
 import { IntermediateConsigneeFormComponent } from './intermediate-consignee-form/intermediate-consignee-form.component';
+import { RoutingGuideComponent } from './routing-guide/routing-guide.component';
+import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-modal.component';
 
 @NgModule({ declarations: [
         AppComponent,
@@ -246,6 +248,8 @@ import { IntermediateConsigneeFormComponent } from './intermediate-consignee-for
         AESDirectComponent,
         AddEeiComponent,
         IntermediateConsigneeFormComponent
+        RoutingGuideComponent,
+        RoutingGuideModalComponent
     ],
     bootstrap: [AppComponent], imports: [
         RouterModule.forRoot([]),

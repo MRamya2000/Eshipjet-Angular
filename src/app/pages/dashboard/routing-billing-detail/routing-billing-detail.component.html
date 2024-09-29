@@ -106,7 +106,7 @@
      <div class="additional-tab-sec mt-3">
       <div class="titleCard">
         <div class="name">
-          <h5>Additional options</h5>
+          <!-- <h5>Additional options</h5> -->
           <!-- Add any additional form elements here -->
         </div>
         <p-sidebar [(visible)]="popupVisible" styleClass="popupCls" position="right" [baseZIndex]="10000" [modal]="false"
@@ -156,7 +156,7 @@
             <p-dropdown [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'"  name="something" name={{field.name}} [options]="field.options" [(ngModel)]="selectedCostCenter" (onChange)="onAddDetailsDropdownChange($event,field)"></p-dropdown>
           </div>
         </div>
-        <div *ngIf = "selectedCarrierData.length == 0" class="routeBill" >Your content Goes Here </div>
+        <div *ngIf = "selectedCarrierData.length == 0" class="routeBill" ></div>
       </div>
      </div>
 

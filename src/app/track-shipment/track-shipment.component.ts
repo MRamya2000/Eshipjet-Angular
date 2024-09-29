@@ -499,7 +499,7 @@ colorCache: { [key: string]: string } = {};
     
     // Load options for dropdowns
     this.loadOptions();
-    this.shipDateFrom = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 7);
+    this.shipDateFrom = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6);
     //Old Code
     this.xfields=[];
     this.xfservice.getScreenTemplateByName('ManifestTable')
@@ -579,8 +579,15 @@ colorCache: { [key: string]: string } = {};
                     ServiceName: serviceName // Use the updated ServiceName
                   }
                 });
-                } else {
-              }
+                } else  {
+                  this.shipRequests.push({
+                  ...item.details, // Spread the existing details object
+                  CarrierDetails: {
+                    ...item.details.CarrierDetails, // Spread the existing CarrierDetails
+                    ServiceName: item.details?.CarrierDetails.ServiceName  // Use the updated ServiceName
+                  }   }           
+                );
+                }
             }
 
             if (item?.details.HeaderInfo?.Status === 'In-Transit') {
@@ -737,16 +744,13 @@ colorCache: { [key: string]: string } = {};
     this.xfservice
       .saveScreenTemplateByName(templatename, this.xfields)
       .subscribe((data) => {
-
         this.tableProperties_dialog = false
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Template',
-          detail: templatename + ' Properties are successfully saved.',
-        });
-
-
+        // this.messageService.add({
+        //   key: 'tc',
+        //   severity: 'success',
+        //   summary: 'Template',
+        //   detail: templatename + ' Properties are successfully saved.',
+        // });
       });
 
   }
@@ -845,10 +849,10 @@ colorCache: { [key: string]: string } = {};
 
 
 trackingSteps = [
-  { status: 'Cancelled', image: 'assets/images/Cancelled.png' },  // Arrow images for each status
-  { status: 'Delivered', image: 'assets/images/Delivered.png' },
-  { status: 'In-Transit', image: 'assets/images/In-Transit.png' },
-  { status: 'Shipped', image: 'assets/images/Shipped.png' }
+  { status: 'Cancelled', image: 'assets/images/statusProgress.png' },  // Arrow images for each status
+  { status: 'Delivered', image: 'assets/images/statusProgress.png' },
+  { status: 'In-Transit', image: 'assets/images/statusProgress.png' },
+  { status: 'Shipped', image: 'assets/images/statusProgress.png' }
 ];
 
 getCurrentStepImage(status): string {

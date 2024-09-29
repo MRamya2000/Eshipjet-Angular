@@ -1,53 +1,72 @@
 <div class="ship-now-sec">
   <div class="p-3">
     <form [formGroup]="form">
-      <div class="row align-items-center g-2 mb-4">
-        <!-- Scan Product -->
-        <div class="col-auto d-flex align-items-center">
-          <label style="min-width:100px !important;">Scan Product</label>
-          <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control" />
+      <div class="grid">
+        <div class="col-3">
+            <div class="grid">
+                <div class="col-3">
+                  <label>Scan Product</label>
+                </div>
+                <div class="col-4">
+                  <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control" />
+                </div>                
+                <div class="col-2">
+                  <label>Quantity</label>
+                </div>
+                <div class="col-3">
+                <input pInputText formControlName="quantity" id="quantity" type="number" min="0"  (keypress)="validateInput($event)"  class="form-control" />
+                </div>
+            </div>
         </div>
-        <!-- Quantity -->
-        <div class="col-auto d-flex align-items-center">
-          <label style="min-width: 70px !important;">Quantity</label>
-          <input pInputText formControlName="quantity" id="quantity" type="number" min="0"  (keypress)="validateInput($event)"  class="form-control" />
+        <div class="col-1">
+             &nbsp;
         </div>
-        <!-- Packing Options Dropdown -->
-        <div class="col-auto">
-          <p-dropdown formControlName="packingOptions" [options]="packingOptions"></p-dropdown>
+        <div class="col-8">
+            <div class="grid">
+              <div class="col-4">
+                <div class="grid">
+                  <div class="col-6">
+                    <p-dropdown formControlName="packingOptions" [options]="packingOptions"></p-dropdown>
+                  </div>
+                  <div class="col-6">
+                    <p-dropdown formControlName="dimensions" optionLabel="Name" optionValue="dimensionvalue" placeholder="Select"  [options]="Dimensions"></p-dropdown>
+                  </div>
+              </div>
+              </div>
+              <div class="col-4">
+                <div class="grid">            
+                  <div class="col-4">
+                    <input pInputText formControlName="length"  placeholder="L" id="length" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
+                  </div>
+                  <div class="col-4">
+                    <input pInputText formControlName="width"  placeholder="W" id="width"  type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
+                  </div>
+                  <div class="col-4">
+                    <input pInputText formControlName="height"   placeholder="H" id="height" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
+                  </div> 
+                </div>
+              </div>
+              <div class="col-4">
+                  <div class="grid">    
+                    <div class="col-8">    
+                      <div class="grid">            
+                        <div class="col-6">
+                          <input formControlName="package" pInputText  type="number" min="0"  (keypress)="validateInput($event)" />
+                       </div>
+                       <div class="col-6">
+                         <input formControlName="weight" pInputText  type="number" min="0"  (keypress)="validateInput($event)" />
+                       </div>
+                      </div>  
+                    </div>  
+                    <div class="col-4">
+                      <button  class="btn-default-css btnAutoPack" (click)="autoPack()">Auto Pack</button>
+                    </div> 
+                  </div>
+              </div>
+            </div>
         </div>
-        <!-- Dimensions Dropdown -->
-        <div class="col-auto">
-          <p-dropdown formControlName="dimensions" optionLabel="Name" optionValue="dimensionvalue" placeholder="Select"  [options]="Dimensions"></p-dropdown>
-        </div>
-        <!-- Length Input -->
-        <div class="col-auto">
-          <input pInputText formControlName="length"  placeholder="L" id="length" style="width: 55px !important;" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
-        </div>
-        <!-- Width Input -->
-        <div class="col-auto">
-          <input pInputText formControlName="width"  placeholder="W" id="width" style="width: 55px !important;" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
-        </div>
-        <!-- Height Input -->
-        <div class="col-auto">
-          <input pInputText formControlName="height"   placeholder="H" id="height" style="width: 55px !important;" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
-        </div>
-        <!-- Packages/Weight Labels -->
-        <div class="col-auto">
-          <span>Pkgs/Weight</span>
-        </div>
-        <!-- Package and Weight Inputs -->
-        <div class="col-auto">
-          <input formControlName="package" pInputText style="width: 150px !important;" type="number" min="0"  (keypress)="validateInput($event)" />
-        </div>
-        <div class="col-auto">
-          <input formControlName="weight" pInputText style="width: 150px !important;" type="number" min="0"  (keypress)="validateInput($event)" />
-        </div>
-        <!-- Auto Pack Button -->
-        <div class="col-auto">
-          <button  class="btn-default-css btnAutoPack" (click)="autoPack()">Auto Pack</button>
-        </div>
-      </div>
+
+    </div>
     </form>
     
   
@@ -261,23 +280,8 @@
        <tr *ngIf="packedItems.length > 0">
          <td>{{ i + 1 }}</td>
          
-         <td pEditableColumn>
-           <p-cellEditor>
-             <ng-template pTemplate="input">
-               <div class="overflow-container">
-                 <input
-                   [disabled]="true"
-                   pInputText
-                   type="number"
-                   [(ngModel)]="item.HU"
-                   (ngModelChange)="onInputChange()"
-                 />
-               </div>
-             </ng-template>
-             <ng-template pTemplate="output">
+         <td>
                <a href="javascript:void(0)" (click)="getProducts(item)">{{ item.HU }}</a>
-             </ng-template>
-           </p-cellEditor>
          </td>      
        <td pEditableColumn class="align-right">
          <p-cellEditor>
@@ -385,21 +389,43 @@
     
       </div>
        
-      <p-dialog header="Product Details" [(visible)]="displayDialog" [modal]="true"  (onHide)="closeDialog()"
+      <p-dialog showHeader="false" [(visible)]="displayDialog" [modal]="true"  
           [style]="{'width': '75%'}">
+          <div class="dialog-header">
+            <div class="grid m-0">
+                <div class="col-10 py-0">
+                    <h4 class="mb-0">Product Details</h4>
+                </div>
+                <div class="col-2 py-0 text-right">
+                    <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="close()" />
+                </div>
+            </div>
+        </div>
         <ng-container *ngIf="productDetails">
-          <div class="col-4" style="text-align: right">
-            <input type="text" pInputText size="50" placeholder="Global Filter"
-                   (input)="applyFilterGlobal($event)" style="width:auto">
+          <div class="py-1 px-3">
+            <div class="col-4" style="text-align: right">
+              <input type="text" pInputText size="50" placeholder="Global Filter"
+                     (input)="applyFilterGlobal($event)" style="width:auto">
+            </div>
+            <app-dialog-table [snoFlag]="true" [displayedData]="productDetails" [sharedViewFunction]="selectProduct.bind(this)"  [columns]="dialogColumns"></app-dialog-table>
+            <!-- Table with pagination and template reference variable #dt -->
           </div>
-          <app-dialog-table [snoFlag]="true" [displayedData]="productDetails" [sharedViewFunction]="selectProduct.bind(this)"  [columns]="dialogColumns"></app-dialog-table>
-          <!-- Table with pagination and template reference variable #dt -->
          
         </ng-container>
       </p-dialog>
       
-      <p-dialog header="Product Details" [(visible)]="displayProductDetails" [modal]="true"
-          [style]="{'width': '75%'}">      
+      <p-dialog showHeader="false" [(visible)]="displayProductDetails" [modal]="true"
+          [style]="{'width': '75%'}"> 
+          <div class="dialog-header">
+            <div class="grid m-0">
+                <div class="col-10 py-0">
+                    <h4 class="mb-0">Product Details</h4>
+                </div>
+                <div class="col-2 py-0 text-right">
+                    <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="displayProductDetails=false" />
+                </div>
+            </div>
+        </div>
         <app-dialog-table [displayedData]="selectedProduct.ItemsInfo" [snoFlag]="false"
         [columns]="selectedProductColumns"></app-dialog-table>
       </p-dialog>

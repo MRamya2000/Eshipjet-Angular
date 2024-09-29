@@ -8,6 +8,15 @@
 :host ::ng-deep .layout-topbar.ng-star-inserted {
   position: relative !important;
 }
+::ng-deep .p-sidebar-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  background-color: #cfd0d6 !important;
+}
+::ng-deep .p-component-overlay{
+  width: 35%;
+}
+
 
 :host ::ng-deep .p-component-overlay-enter {
 height: 92vh;
@@ -15,7 +24,7 @@ height: 92vh;
 
 //sidebar
 :host ::ng-deep .p-sidebar{
-  width: 75vw !important;
+  width: 65vw !important;
   // height: 100vh;
 }
 .bg-button {
@@ -209,25 +218,31 @@ h3 {
   // opacity: 0.7;
 }
 .shipped:hover,.shipped.active{
-  border-bottom: 10px solid rgb(15, 70, 200);
+  border-bottom: 10px solid rgb(14 107 28) !important;
   translate: 0 -6px;
   transition: 0.3s;
   height:32px;
 }
 .tracking:hover,.tracking.active{
-  border-bottom: 10px solid rgba(193, 98, 2, 0.8);
+  border-bottom: 10px solid rgb(22 117 153) !important;
   translate: 0 -6px;
   transition: 0.3s;
   height:32px;
 }
 .delivered:hover,.delivered.active{
-  border-bottom: 10px solid rgba(41, 115, 4, 0.97);
+  border-bottom: 10px solid rgb(7 83 11) !important;
   translate: 0 -6px;
   transition: 0.3s;
   height:32px;
 }
 .cancelled:hover,.cancelled.active{
-  border-bottom: 10px solid rgb(200, 20, 20);
+  border-bottom: 10px solid rgb(97 25 7) !important;
+  translate: 0 -6px;
+  transition: 0.3s;
+  height:32px;
+}
+.delivered:hover,.delivered.active{
+  border-bottom: 10px solid rgb(14 107 28) !important;
   translate: 0 -6px;
   transition: 0.3s;
   height:32px;
@@ -667,7 +682,7 @@ td[rowspan] {
   border-radius: 4px !important;
   margin-top: 6px !important;
   padding-top: 0px !important;
-  height: 67vh !important;
+  height: 69vh !important;
 }
 
 ::ng-deep .card {
@@ -688,6 +703,10 @@ td[rowspan] {
     border-radius: 4px !important;
     margin-top: 6px !important;
     padding-top: 0px !important;
-    height: 68vh !important;
+    height: 70.5vh !important;
   }
+}
+
+:host ::ng-deep  .table>:not(caption)>*>* {
+  padding: 0 !important; 
 }

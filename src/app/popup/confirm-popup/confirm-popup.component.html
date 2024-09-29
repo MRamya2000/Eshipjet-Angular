@@ -8,14 +8,18 @@ modal="modal"
 
 <div class="confirmbtn flex flex-column align-items-start">
   <!-- Confirm Modal Content -->
-  <div class="flex justify-content-center confirmmsg font-medium mt-4 mb-3">
+  <div class="flex justify-content-center confirmmsg font-medium m-3 mt-4">
     <i class="pi pi-info-circle text-lg mt-1 mr-2"></i>
     <div class="mt-0">{{ message }}</div>
   </div>
   <hr />
-  <div class="button-container mt-0">
-    <p-button label="Yes" class="custom-button accept-button" (click)="accept()"></p-button>
-    <p-button label="No" class="custom-button reject-button" (click)="reject()"></p-button>
+    <div class="flex justify-content-between w-full mt-0">
+      <div>
+      <p-button label="Yes" class="cust-button accept-button" (click)="accept()"></p-button>
+    </div>
+    <div>
+      <p-button label="No" class="cust-button reject-button" (click)="reject()"></p-button>
+    </div>
   </div>
 </div>
 </p-dialog>

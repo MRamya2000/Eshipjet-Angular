@@ -3,6 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { timeout } from 'rxjs/operators';
+import { environment } from 'src/environments/environment';
+import { Environment } from 'monaco-editor';
 @Injectable({
   providedIn: 'root',
 })
@@ -11,22 +13,20 @@ export class ERPSHIPService {
   //shipapiurl :string ='http://localhost:5001'
   // erpurl :string ='http://localhost:6001';
   //erpurl :string ='https://sapewmservices-unexpected-manatee-iy.cfapps.eu10-004.hana.ondemand.com';
-  erpurl: string =
-    'https://sapewmservices-responsible-antelope-aq.cfapps.eu10-004.hana.ondemand.com';
+  erpurl: string = environment.erpurl;
   //  erpurl:string ='http://localhost:6001'
   //sourceurl: string = 'https://xcservices.cfapps.eu10-004.hana.ondemand.com';
-  sourceurl: string =
-    'https://eshipjet-dev-srv.azurewebsites.net';
-  shipapiurl: string = 'https://shipapi.cfapps.eu10-004.hana.ondemand.com';
+  // sourceurl: string =
+  //   'https://eshipjet-dev-srv.azurewebsites.net';
+  sourceurl = environment.apiUrl
+  shipapiurl = environment.shipapiurl;
 
   //sourceurl: string = 'https://pcship2023.plutocloud.com/ESPServices';
   //  shipapiurl: string ='https://pcship2023.plutocloud.com/ShipApi'
 
-  chatbotServiceUrl: string =
-    'https://prest-mediating-crane-es.cfapps.eu10-004.hana.ondemand.com/query';
+  chatbotServiceUrl = environment.chatbotServiceUrl;
 
-  trackShippingStatusUrl: string =
-    'https://eshipjet-stg-scp-eqfjhwdvcef2edh6.eastus2-01.azurewebsites.net';
+  trackShippingStatusUrl = environment.trackShippingStatusUrl;
 
   constructor(private http: HttpClient) {}
 
@@ -745,6 +745,19 @@ export class ERPSHIPService {
     };
     return this.http.post<any>(
       this.sourceurl + '/formOperations/addressbook',
+      data,
+      { headers }
+    );
+  }
+  
+  postRoutingGuide(data):Observable<any> {
+    debugger
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+    return this.http.post<any>(
+      this.sourceurl + '/RoutingGuide',
       data,
       { headers }
     );

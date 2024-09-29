@@ -53,12 +53,12 @@ export class TokenInterceptor implements HttpInterceptor {
           // Handle 401 errors only if it's not from the login API
           if (!this.notificationShown) {
             this.notificationShown = true; // Set flag to prevent duplicate notifications
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Failure',
-              detail: 'Session expired. Please log in again.',
-              life: 3000
-            });
+            // this.messageService.add({
+            //   severity: 'error',
+            //   summary: 'Failure',
+            //   detail: 'Session expired. Please log in again.',
+            //   life: 3000
+            // });
 
             // Reset the flag after a timeout
             setTimeout(() => this.notificationShown = false, 3000);

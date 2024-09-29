@@ -51,8 +51,8 @@ export class ManifestComponent implements OnInit {
       datatype: 'string',
     },
     {
-      header: 'Service Level',
-      fieldName: 'ServiceName',
+      header: 'Service Level', 
+      fieldName: 'CarrierDetails.ServiceName',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -60,7 +60,7 @@ export class ManifestComponent implements OnInit {
     },
     {
       header: 'Tracking Number',
-      fieldName: 'TrackingNumber',
+      fieldName: 'Packages[0].TrackingNumber',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -453,8 +453,16 @@ console.log(this.xfields)
                     ServiceName: serviceName // Use the updated ServiceName
                   }
                 });
-                } else {
-              }
+                } else
+                {
+                  this.shipRequests.push({
+                  ...item.details, // Spread the existing details object
+                  CarrierDetails: {
+                    ...item.details.CarrierDetails, // Spread the existing CarrierDetails
+                    ServiceName: item.details?.CarrierDetails.ServiceName  // Use the updated ServiceName
+                  }   }           
+                );
+                }
             }
           });
 
@@ -506,12 +514,12 @@ console.log(this.xfields)
       .subscribe((data) => {
 
         this.tableProperties_dialog = false
-        this.messageService.add({
-          key: 'tc',
-          severity: 'success',
-          summary: 'Template',
-          detail: templatename + ' Properties are successfully saved.',
-        });
+        // this.messageService.add({
+        //   key: 'tc',
+        //   severity: 'success',
+        //   summary: 'Template',
+        //   detail: templatename + ' Properties are successfully saved.',
+        // });
 
 
       });

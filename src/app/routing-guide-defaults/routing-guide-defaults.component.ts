@@ -37,16 +37,13 @@ export class RoutingGuideDefaultsComponent  implements OnInit{
     this.xfservice
     .saveScreenTemplateByName(templatename, this.xfields)
     .subscribe((data) => {
-
       //this.tableProperties_dialog = false
-      this.messageService.add({
-        key: 'tc',
-        severity: 'success',
-        summary: 'Template',
-        detail: templatename + ' Properties are successfully saved.',
-      });
-
-
+      // this.messageService.add({
+      //   key: 'tc',
+      //   severity: 'success',
+      //   summary: 'Template',
+      //   detail: templatename + ' Properties are successfully saved.',
+      // });
     });
 
   }
