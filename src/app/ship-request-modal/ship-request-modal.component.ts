@@ -1889,6 +1889,13 @@ if (descriptionIndex !== -1) {
     );
     this.shipment = shipment.details;
     this.products=shipment.details.Items
+    this.processChange(
+      'CarrierDetails',
+      'Carrier',
+      this.shipment.CarrierDetails['Carrier'],
+      '',
+      ''
+    );
     this.overlayPanel.hide();
   }
 
