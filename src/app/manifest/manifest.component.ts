@@ -51,8 +51,8 @@ export class ManifestComponent implements OnInit {
       datatype: 'string',
     },
     {
-      header: 'Service Level',
-      fieldName: 'ServiceName',
+      header: 'Service Level', 
+      fieldName: 'CarrierDetails.ServiceName',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -60,7 +60,7 @@ export class ManifestComponent implements OnInit {
     },
     {
       header: 'Tracking Number',
-      fieldName: 'TrackingNumber',
+      fieldName: 'Packages[0].TrackingNumber',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
