@@ -270,8 +270,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       .filter(
         (shipment) =>
           shipment &&
-          shipment.details &&
-          shipment.details.TrackingStatus === this.selectedShipmentType
+          shipment.details
       )
       .sort(
         (a, b) =>
@@ -607,21 +606,27 @@ if (descriptionIndex !== -1) {
     // this.shipment.HeaderInfo.DocumentType = this.OrderTypes[0].value;
     // this.shipment.HeaderInfo.ShipmentType = this.ShipmentTypes[0].value;
   }
+  
   getTimelineData(): void {
     try {
-      this.shipNowService
-        .getTimelineData()
-        .toPromise()
-        .then((data) => {
+      const payload = {
+       "user_id": this.userContext.body.user_id,
+       "filters":
+        {
+        "status":'Open',
+        "locationid":this.locationId
+        }
+        }
+      this.shipNowService.getHistoryData(payload).toPromise()
+        .then(data => {
           this.shipments = data;
+          
           // this.connections = data.erp;
-          // this.orderTypeFilters = data.ordertypes;
+          // this.filters = data.ordertypes;
         })
         .catch((error) => {
-          console.error('Error fetching shipping data:', error);
         });
     } catch (error) {
-      console.error('Unexpected error:', error);
     }
   }
 
@@ -1883,6 +1888,7 @@ if (descriptionIndex !== -1) {
       shipment.details.HeaderInfo.ShipDate
     );
     this.shipment = shipment.details;
+    this.products=shipment.details.Items
     this.overlayPanel.hide();
   }
 

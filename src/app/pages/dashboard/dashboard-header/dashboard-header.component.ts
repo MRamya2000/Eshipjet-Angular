@@ -90,7 +90,7 @@ export class DashboardHeaderComponent implements OnInit {
     
     {
       header: 'Tracking Number',
-      fieldName: 'details.packageDetail[0].trackingNumber',
+      fieldName: 'details.Packages[0].TrackingNumber',
     },
     {
       header: 'Status',

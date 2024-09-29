@@ -73,92 +73,82 @@ export class ColConfigComponent {
         let columnConfig: ModuleConfig[] = item?.[0]?.details?.columnconfig;
         //this.userId = item[0].details.user_id;
         let visibleColumnList;
-
         if (columnConfig) {
-          const locationConfigKey = this.ConfigKey;
+          const locationConfigKey=this.ConfigKey
           var trackIndex;
-          for (let i = 0; i < columnConfig.length; i++) {
-            if (columnConfig[i][locationConfigKey]) {
-              trackIndex = i;
-            } else {
-              trackIndex = -1;
-            }
+          for (let i = 0; i < columnConfig.length; i++){
+           if(columnConfig[i][locationConfigKey]) {
+             trackIndex=i
           }
-          if (trackIndex == -1) {
-            this.postDefaultColumnConfiguration(this.userId);
-          } else {
-            if (
-              locationConfigKey &&
-              columnConfig[trackIndex][locationConfigKey]
-            ) {
-              const locationConfig =
-                columnConfig[trackIndex][locationConfigKey]; // This will give you the array of headers
-              // Now you can work with locationConfig
-            }
-
-            if (
-              locationConfigKey &&
-              columnConfig[trackIndex][locationConfigKey]
-            ) {
-              visibleColumnList = this.columns.map((columnItem) => {
-                let isVisible = false;
-
-                // Check if the header exists in the 'location' array
-                if (
-                  columnConfig[trackIndex][locationConfigKey].includes(
-                    columnItem.header
-                  )
-                ) {
-                  isVisible = true;
-                }
-
-                // Set visibility based on whether the header is found
-                if (isVisible) {
-                  this.countVisibleTrue++;
-                  columnItem.visible = true;
-                } else {
-                  this.countVisibleTrue--;
-                  columnItem.visible = false;
-                }
-                return columnItem; // Ensure each object is returned to update the array
-              });
-
-              // Check if columnConfig is a valid object and update columns
-              if (typeof columnConfig === 'object' && columnConfig !== null) {
-                this.filteredColumns = visibleColumnList.map((col) => ({
-                  ...col,
-                }));
-                this.columns = visibleColumnList.map((col) => ({ ...col }));
-                this.backupColumns = visibleColumnList.map((col) => ({
-                  ...col,
-                }));
-                this.cdr.detectChanges(); // Manually trigger change detection
+          }
+  
+          if (locationConfigKey && columnConfig[trackIndex][locationConfigKey]) {
+            const locationConfig = columnConfig[trackIndex][locationConfigKey]; // This will give you the array of headers
+            // Now you can work with locationConfig
+          }
+  
+          if (locationConfigKey && columnConfig[trackIndex][locationConfigKey]) {
+            visibleColumnList = this.columns.map((columnItem) => {
+              let isVisible = false;
+  
+              // Check if the header exists in the 'location' array
+              if (
+                columnConfig[trackIndex][locationConfigKey].includes(
+                  columnItem.header
+                )
+              ) {
+                isVisible = true;
               }
+  
+              // Set visibility based on whether the header is found
+              if (isVisible) {
+                this.countVisibleTrue++;
+                columnItem.visible = true;
+              } else {
+                this.countVisibleTrue--;
+                columnItem.visible = false;
+              }
+              return columnItem; // Ensure each object is returned to update the array
+            });
+  
+            // Check if columnConfig is a valid object and update columns
+            if (typeof columnConfig === 'object' && columnConfig !== null) {
+              this.filteredColumns = visibleColumnList.map((col) => ({
+                ...col,
+              }));
+              this.columns = visibleColumnList.map((col) => ({ ...col }));
+              this.backupColumns = visibleColumnList.map((col) => ({ ...col }));
+              this.cdr.detectChanges(); // Manually trigger change detection
+            }
+          } 
+          else {
+            console.log("inside else")
+            // Handle missing or invalid columnConfig
+            if (this.userId) {
+              console.log(
+              );
+              this.postDefaultColumnConfiguration(this.userId);
+            } else {
+              console.error(
+                'User ID is missing, cannot post default column configuration.'
+              );
             }
           }
-        } else {
-          console.log('inside else');
-          // Handle missing or invalid columnConfig
-          if (this.userId) {
-            console.log();
-            this.postDefaultColumnConfiguration(this.userId);
-          } else {
-            console.error(
-              'User ID is missing, cannot post default column configuration.'
-            );
-          }
-        }
+        } 
+        
         this.filteredColumns = [...this.columns];
-        this.filteredColumns.forEach((item) => {
-          if (item.visible == false) {
-            this.selectAll = false;
-          }
-        });
-        this.finalColumns.emit(this.filteredColumns);
+        this.filteredColumns.forEach((item)=>
+          {
+            if( item.visible ==false){
+              this.selectAll=false
+            }
+          })
+      this.finalColumns.emit(this.filteredColumns);
       }
+      
     });
   }
-
+  
   postDefaultColumnConfiguration(user) {
     //  const userId = user; // Replace with actual user ID
     this.postColumns = this.columns

@@ -117,7 +117,7 @@ export class ShipRequestComponent implements OnInit {
     },
     {
       header: 'Tracking Number',
-      fieldName: 'TrackingNumber',
+      fieldName: 'Packages[0].TrackingNumber',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
