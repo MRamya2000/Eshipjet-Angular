@@ -2876,6 +2876,31 @@ showLabel() {
   shipLableOrderConfirm(){
     console.log(this.shipLabelConfirmFieldsData);
     this.shipLabelConfirmPopUpVisible = false;
+    let payload = {
+      "locationid": "1001",
+      "toemail":[
+          {
+              "email":"suchihubby20@gmail.com" || this.shipLabelConfirmFieldsData.email
+          }
+      ],
+      "emailtype":"shiprequest",
+      "name":"Jenny"
+  };
+    this.shipNowService.sendMail(payload).subscribe({
+      next: (response) => {
+        if (response.status === 'Error') {
+          const errorMessage = response.Errors
+            ? response.Errors.join(', ')
+            : 'Unknown error occurred.';
+          this.warningPopup.showWarning(errorMessage);
+          return; 
+        }
+      },
+      error: (err) => {
+        console.error('Error in sendmail API call:', err);
+        this.warningPopup.showWarning(`Error processing sendmail request. Please try again.`);
+      },
+    });
   
   }
   

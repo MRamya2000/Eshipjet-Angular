@@ -94,6 +94,9 @@ export class ShipNowService {
   sendCarrierRequest(payload:any,carrier = ""): Observable<any> {
     return this.http.post<any>(`${this.mainUrl+carrier}`,payload);
   }
+  sendMail(payload:any): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}/sendmail`,payload);
+  }
 
     //Save Profile
     saveProfile(record: any): Observable<any> {
