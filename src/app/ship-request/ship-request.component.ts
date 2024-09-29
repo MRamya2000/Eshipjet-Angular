@@ -554,10 +554,10 @@ export class ShipRequestComponent implements OnInit {
   }
 
   trackingSteps = [
-    { status: 'Cancelled', image: 'assets/images/Cancelled.png' },  // Arrow images for each status
-    { status: 'Delivered', image: 'assets/images/Delivered.png' },
-    { status: 'In-Transit', image: 'assets/images/In-Transit.png' },
-    { status: 'Shipped', image: 'assets/images/Shipped.png' }
+    { status: 'Cancelled', image: 'assets/images/statusProgress.png' },  // Arrow images for each status
+    { status: 'Delivered', image: 'assets/images/statusProgress.png' },
+    { status: 'In-Transit', image: 'assets/images/statusProgress.png' },
+    { status: 'Shipped', image: 'assets/images/statusProgress.png' }
   ];
   
   getCurrentStepImage(status): string {
