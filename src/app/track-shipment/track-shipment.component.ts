@@ -499,7 +499,7 @@ colorCache: { [key: string]: string } = {};
     
     // Load options for dropdowns
     this.loadOptions();
-    this.shipDateFrom = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 7);
+    this.shipDateFrom = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6);
     //Old Code
     this.xfields=[];
     this.xfservice.getScreenTemplateByName('ManifestTable')

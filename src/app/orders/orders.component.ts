@@ -525,7 +525,7 @@ export class OrdersComponent {
     this.closeFilterOverlay();
     const today = new Date();
     const oneWeekBefore = new Date(today);
-    oneWeekBefore.setDate(today.getDate() - 7);
+    oneWeekBefore.setDate(today.getDate() - 6);
     this.shipFromDate = oneWeekBefore;
     this.shipToDate=today;
   }

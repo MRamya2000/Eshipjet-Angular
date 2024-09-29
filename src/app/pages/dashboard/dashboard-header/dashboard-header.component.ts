@@ -423,7 +423,7 @@ export class DashboardHeaderComponent implements OnInit {
     });
     const currentDate = new Date();
     const nextWeekDate = new Date();
-    nextWeekDate.setDate(currentDate.getDate() - 7);
+    nextWeekDate.setDate(currentDate.getDate() - 6);
 
     this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
     this.filterForm.get('status').patchValue("Shipped");
@@ -568,7 +568,7 @@ export class DashboardHeaderComponent implements OnInit {
     if (!this.isInitialized) {  // Run initialization logic only once
       const currentDate = new Date();
       const nextWeekDate = new Date();
-      nextWeekDate.setDate(currentDate.getDate() - 7);
+      nextWeekDate.setDate(currentDate.getDate() - 6);
   
       // Initialize filter form with default values
       this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
@@ -939,7 +939,7 @@ private resolveField(obj: any, path: string) {
   initializeForm() {
     const currentDate = new Date();
     const nextWeekDate = new Date();
-    nextWeekDate.setDate(currentDate.getDate() - 7);
+    nextWeekDate.setDate(currentDate.getDate() - 6);
 
     this.filterForm = this.fb.group({
       locationid: [''],  // Default to id '1' (Venkat Inc)
