@@ -6,7 +6,11 @@
     height:10%;
     flex-direction: row;
   }
-  
+  ::ng-deep .columnConfigtxt > .p-inputtext {
+    font-size: 14px !important;
+    font-family: AvenirNextCyrMedium !important;
+    height: 40px !important;
+}
   .overlay-cancel,
   .overlay-apply {
     flex: 0 0 auto; 

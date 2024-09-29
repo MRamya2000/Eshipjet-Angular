@@ -1528,13 +1528,10 @@ if (descriptionIndex !== -1) {
         // Copying current shipment data
         console.log(shipmentData);
         // Append the new packages to the existing Packages
-        shipmentData.Packages = [...newPackages]; // Remove existing packages and add new packages
+        shipmentData.Packages = [...newPackages.slice(0, 1)]; // Keep only the first package
     
         // Ensure Items (products) stay the same unless specifically updated
         delete shipmentData.Items;
-
-        // Assign the updated shipmentData back to this.shipment
-        this.shipment = shipmentData;
     
         console.log('Updated Shipment Data:', this.shipment);
         this.makeFreightShopAPICall();
@@ -2590,17 +2587,8 @@ makeAPICall(data:any,DocumentNumber:any) {
     this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
     this.shipment.CarrierDetails.ServiceName = data.serviceCode;
     this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
-    let shipDate = new Date(this.shipment.HeaderInfo.ShipDate);
-
-// Manually set the desired time (23:59:00)
-shipDate.setHours(23, 59, 0, 0);
-
-// Convert the date to the desired format "YYYY-MM-DDTHH:MM:SS"
-const formattedShipDate = shipDate.toISOString().slice(0, 19);
-
-// Assign the formatted date to ShipDate
-this.shipment.HeaderInfo.ShipDate = formattedShipDate;
-
+    this.shipment.HeaderInfo.ShipDate =this.shipment.HeaderInfo.CreatedDate;;
+    
     // Set the billing account in the shipment object if it is for FedEx Freight
     if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
       this.shipment.CarrierDetails.ShippingAccount = billingAcc; // Set the account number
@@ -2823,6 +2811,7 @@ showLabel() {
   // }
   loading$ = new BehaviorSubject<boolean>(false);
   processShipRequest(): void {
+    console.log(this.selectedFreightDataShop);
     this.zone.run(() => {
 
     this.loaderService.updateLoaderText('Generating the Label, Please wait...');
@@ -2833,13 +2822,8 @@ showLabel() {
     if (this.validateForm()) {
       this.shipment.Items = this.products.filter(product => product.ProductNo);
       this.shipment.HeaderInfo.Status = 'Open';
-      this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.ShipDate;
-  
-      let shipDate = new Date(this.shipment.HeaderInfo.ShipDate);
-      shipDate.setHours(23, 59, 0, 0); // Set time to 23:59:00
-      const formattedShipDate = shipDate.toISOString().slice(0, 19); // Format date
-  
-      this.shipment.HeaderInfo.ShipDate = formattedShipDate;
+      this.shipment.CarrierDetails.ServiceName = this.selectedFreightDataShop.serviceCode;
+      this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.CreatedDate;
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
   
       // API call with loader handling

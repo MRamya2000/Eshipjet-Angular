@@ -33,6 +33,10 @@
     font-family: AvenirNextCyrMedium !important;
     transition: 0.2s !important;
     margin: 0px 9rem;
+    margin-top: 10px !important;
+  }
+  ::ng-deep .p-dialog .p-dialog-content {
+    padding-bottom: 10px !important;
   }
   
   ::ng-deep hr {
@@ -54,7 +58,6 @@
   ::ng-deep .custom-button .p-button { 
     border: 1px solid #393A3D !important;
     height: 30px !important;
-    width: 50px !important;
   }
 
   ::ng-deep .custom-button .p-button .p-button-label {
@@ -62,17 +65,18 @@
     text-align: center;
     font-size: 16px !important;
     padding-bottom: 2px;
-    padding-right: 13px;
   }
 
   ::ng-deep .custom-button:hover {
     background-color: #4ea732 !important;
     color: #fff !important;
-    
+    border-color: #4ea732 !important;    
   }
-  
-  ::ng-deep .custom-button .p-button .p-button-label:hover {
+  ::ng-deep .custom-button .p-button-label:hover{
     color: #fff !important;
+  } 
+  .messageCss{
+    font-family:AvenirNextCyrMedium !important ;
   }
 
   :host ::ng-deep .p-dialog {
