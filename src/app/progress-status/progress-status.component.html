@@ -22,17 +22,17 @@
     <div class="open-container" (click)="statusProgressBarClick()">
       <div class="count">{{ documentsCount?.openRecords || 0 }}</div>
       <div class="thumbtitle">Open</div>
-      <div class="openProgressbar-cls" #openrecords (click)="activeCheck('open')" [ngStyle]="{'background-color': openProgress.colorpicker}"></div>
+      <div class="openProgressbar-cls" #openrecords (click)="activeCheck('open')" [ngStyle]="{'background-color': openProgress?.colorpicker}"></div>
     </div>
     <div class="shipped-container" (click)="statusProgressBarClick()">
       <div class="count">{{ documentsCount?.shippedRecords  || 0 }}</div>
       <div class="thumbtitle">Shipped</div>
-      <div class="shippedProgressbar-cls" #shippedrecords (click)="activeCheck('shipped')" [ngStyle]="{'background-color': shippedProgress.colorpicker}"></div>
+      <div class="shippedProgressbar-cls" #shippedrecords (click)="activeCheck('shipped')" [ngStyle]="{'background-color': shippedProgress?.colorpicker}"></div>
     </div>
     <div class="cancelled-container" (click)="statusProgressBarClick()">
       <div class="count">{{ documentsCount?.cancelledRecords  || 0 }}</div>
       <div class="thumbtitle">Cancelled</div>
-      <div class="cancelledprogressbar-cls" #cancelledrecords (click)="activeCheck('cancelled')" [ngStyle]="{'background-color': cancelProgress.colorpicker}" ></div>
+      <div class="cancelledprogressbar-cls" #cancelledrecords (click)="activeCheck('cancelled')" [ngStyle]="{'background-color': cancelProgress?.colorpicker}" ></div>
     </div>
   </div>
 </div>

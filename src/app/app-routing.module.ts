@@ -29,6 +29,9 @@ import { CopilotComponent } from './copilot/copilot.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 import { OrdersComponent } from './orders/orders.component';
 import { LocationComponent } from './location/location.component';
+import { AESDirectComponent } from './aesdirect/aesdirect.component';
+import { AddEeiComponent } from './add-eei/add-eei.component';
+
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
@@ -149,6 +152,16 @@ const routes: Routes = [
         component: OrdersComponent,
         pathMatch: 'full',
       },
+      {
+        path: 'aesdirect',
+        component: AESDirectComponent,
+        pathMatch: 'full',
+      },
+      {
+        path: 'AddEEIPopup',
+        component: AddEeiComponent,
+        pathMatch: 'full',
+      }
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,

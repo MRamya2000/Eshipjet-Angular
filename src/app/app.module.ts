@@ -176,6 +176,9 @@ import { ColConfigComponent } from './col-config/col-config.component';
 import { ConfirmPopupComponent } from './popup/confirm-popup/confirm-popup.component';
 import { DialogTableComponent } from './dialog-table/dialog-table.component';
 import { ShipToComponent } from './popup/ship-to/ship-to.component';
+import { AESDirectComponent } from './aesdirect/aesdirect.component';
+import { AddEeiComponent } from './add-eei/add-eei.component';
+import { IntermediateConsigneeFormComponent } from './intermediate-consignee-form/intermediate-consignee-form.component';
 
 @NgModule({ declarations: [
         AppComponent,
@@ -239,7 +242,10 @@ import { ShipToComponent } from './popup/ship-to/ship-to.component';
         ColConfigComponent,
         ConfirmPopupComponent,
         DialogTableComponent,
-        ShipToComponent   
+        ShipToComponent,
+        AESDirectComponent,
+        AddEeiComponent,
+        IntermediateConsigneeFormComponent
     ],
     bootstrap: [AppComponent], imports: [
         RouterModule.forRoot([]),
