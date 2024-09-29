@@ -1,6 +1,16 @@
 <div class="shipToForm">
-    <p-dialog header="Create Address" [(visible)]="showPopUp" modal="modal" 
+    <p-dialog showHeader="false" [(visible)]="showPopUp" modal="modal" 
         [style]="{ 'width': '25%' ,position: 'absolute', right: 0, top:0,'height':'200px','overflow':'auto' }">
+        <div class="dialog-header">
+            <div class="grid m-0">
+                <div class="col-10 py-0">
+                    <h4 class="mb-0">Create Address</h4>
+                </div>
+                <div class="col-2 py-0 text-right">
+                    <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="showPopUp = false" />
+                </div>
+            </div>
+        </div>
         <div class="ship-to-form">
             <div class="row">
                 <div class="form-group py-1">
