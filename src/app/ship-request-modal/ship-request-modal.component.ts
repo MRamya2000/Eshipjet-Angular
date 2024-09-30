@@ -206,6 +206,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   dimensionNameFlag: boolean;
   selectedProductRow: any;
   docNoDisplayFlag: boolean;
+  shipLabelInvalidEmail:boolean
   finalColumns: any;
   ConfigKey = 'shiprequest-items';
   columns = [
@@ -2861,18 +2862,27 @@ showLabel() {
     window.location.reload();
   }
   shipLableOrderConfirm(){
-    console.log(this.shipLabelConfirmFieldsData);
-    this.shipLabelConfirmPopUpVisible = false;
+    console.log(this.shipLabelConfirmFieldsData,this.Original_LocationMasterData);
+    
+    let {email} = this.shipLabelConfirmFieldsData,
+        {xLocationId} = this.Original_LocationMasterData,
+        emailValid = email.match(
+          /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+        );
     let payload = {
-      "locationid": "1001",
+      "locationid": xLocationId,
       "toemail":[
           {
-              "email":"suchihubby20@gmail.com" || this.shipLabelConfirmFieldsData.email
+              "email":email
           }
       ],
       "emailtype":"shiprequest",
-      "name":"Jenny"
+      "name":"user"
   };
+  if(emailValid){
+    this.shipLabelInvalidEmail = false;
+    this.shipLabelConfirmPopUpVisible = false;
+    this.shipLabelConfirmFieldsData = {};
     this.shipNowService.sendMail(payload).subscribe({
       next: (response) => {
         if (response.status === 'Error') {
@@ -2888,7 +2898,14 @@ showLabel() {
         this.warningPopup.showWarning(`Error processing sendmail request. Please try again.`);
       },
     });
+  }else{
+    this.shipLabelInvalidEmail = true;
+  }
   
+  }
+  shipLabelconfirmCancel(){
+    this.shipLabelConfirmFieldsData = {};
+    this.shipLabelConfirmPopUpVisible = false
   }
   
 }

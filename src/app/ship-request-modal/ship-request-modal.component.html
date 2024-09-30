@@ -1132,21 +1132,21 @@
    -->
    <app-warning-popup></app-warning-popup>
    <app-confirm-popup></app-confirm-popup>
-   <p-dialog header="Edit Profile" [(visible)]="shipLabelConfirmPopUpVisible" [modal]="true" [style]="{ width: '50%',height:'50% !important' }">
-    <span class="p-text-secondary block mb-5">Confirm with your order selection</span>
+   <p-dialog header="Confirm with your order selection?" [(visible)]="shipLabelConfirmPopUpVisible" [modal]="true" [style]="{ width: '50%',height:'50% !important' }">
     
-    <div class="flex align-items-center gap-3 mb-5">
+    <div class="shipLableConfirmPopUp_Fields">
         <label for="email" class="font-semibold w-6rem">Email</label>
         <input pInputText name = "shipLableEmail" [(ngModel)] = "shipLabelConfirmFieldsData.email" class="flex-auto" autocomplete="off" />
+        <span class = "invalid-cls" *ngIf = "shipLabelInvalidEmail">Invalid Email. Please enter Valid email</span>
     </div>
-    <div class="flex align-items-center gap-3 mb-3">
+    <div class="shipLableConfirmPopUp_Fields">
         <label class="font-semibold w-6rem">Message</label>
         <textarea maxlength="200" id="shiplabelReason" rows="4" class="special-txtbox"
             pInputTextarea name = "shipLableMessage" [(ngModel)]="shipLabelConfirmFieldsData.message"></textarea>
     </div>
     <div class="dialog-footer"
         style="display: flex; justify-content: flex-end; margin-top: 2rem; position: fixed; bottom: 2rem; right: 2%;">
-        <button (click)="shipLabelConfirmPopUpVisible = false" class="p-button-text"
+        <button (click)="shipLabelconfirmCancel()" class="p-button-text"
             style="background: gray; color: white; padding: 0.5rem 1rem; border: none; cursor: pointer; margin-left: 1rem;position: relative;right: 80%;"
             pButton icon="pi pi-times" label="Cancel">
         </button>
