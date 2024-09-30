@@ -94,7 +94,7 @@ export class DashboardHeaderComponent implements OnInit {
     },
     {
       header: 'Status',
-      fieldName: 'details.TrackingStatus',
+      fieldName: 'details.HeaderInfo.Status',
     }
   ]
 
