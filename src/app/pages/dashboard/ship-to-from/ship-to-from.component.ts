@@ -92,6 +92,8 @@ export class ShipToFromComponent {
   showOverlay: boolean = false;
   formType:any;
   @Output() countryChanged = new EventEmitter<any>();
+  addressBook: any;
+  refreshDataFlag: boolean;
   constructor(
     private router: Router,
     private cdr : ChangeDetectorRef,
@@ -380,10 +382,13 @@ export class ShipToFromComponent {
     this.popup.display = true;
     this.showOverlay = true;
     this.formType=type
+    this.refreshDataFlag=true
   };
   showPopupShipTo(): void {
     this.shipToPopup.showPopUp = true;
     this.showOverlay = true;
+    this.addressBook=this.shipment.ShipTo
+    this.refreshDataFlag=false
   }
   handlePopupClose(){
     this.showOverlay = false;

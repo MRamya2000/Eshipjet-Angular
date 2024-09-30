@@ -312,7 +312,6 @@ export class RoutingGuideModalComponent {
   // new save
   //Action from Table
   onSave() {
-    debugger
     this.xfservice.postRoutingGuide(this.routingGuide).subscribe(
       (data) => {})
   }
