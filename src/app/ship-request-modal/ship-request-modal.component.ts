@@ -2901,5 +2901,20 @@ showLabel() {
     });
   
   }
+
+  closeFreightModal() {
+    this.FreightShop_dialog = false;
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+  }
+
+  closeDisplayBuyPopup()
+  {
+    this.displaybuyPopup = false;
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+  }
   
 }
