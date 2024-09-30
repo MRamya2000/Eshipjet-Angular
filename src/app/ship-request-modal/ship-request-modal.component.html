@@ -642,7 +642,7 @@
             style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e0e0e0; margin-bottom: 5px; margin-top: 0px;padding-top:0px;">
             <button class="cancel-button"
                 style="cursor: pointer; font-size: 1rem; background: none; border: none; color: #020101; display: flex; align-items: center;"
-                (click)="displaybuyPopup = false">
+                (click)="closeDisplayBuyPopup()">
                 <i class="pi pi-chevron-left" style="margin-right: 5px;"></i>
                 Back
             </button>
@@ -650,12 +650,12 @@
             <h1 class="popTittle mb-0"
                 style="font-size: 20px; color: #030927; font-weight: 400; font-family: AvenirNextCyrMedium;">Review
                 Shipping and Label Details</h1>
-                <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="displaybuyPopup = false" />
+                <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="closeDisplayBuyPopup()" />
         </div>
         
         <div class="dialog-content">
             <!-- From Shipment Details -->
-            <div class="shipper-details" style="width: 80%;">
+            <div class="shipper-details" style="width: 60%;">
                 <h5 style="margin-bottom: 1rem;">From
                     <i class="pi pi-pencil edit-icon" style="margin-left: 0.5rem; cursor: pointer;"
                         (click)="showFromDialog()"></i>
@@ -685,11 +685,11 @@
                 <h5 style="margin-bottom: 1rem;">Package
                     <i class="pi pi-pencil edit-icon" style="margin-left: 0.5rem; cursor: pointer;"></i>
                 </h5>
-                <ul style="padding-left: 17px !important;">
-                    <li *ngFor="let item of shipment.Packages" style="font-size: 12px !important;">
-                        Quantity: {{ item.ItemsInfo.length }} - Weight: {{ item.Weight }} lbs
-                    </li>
-                </ul>
+                    <span *ngFor="let item of shipment.Packages" style="font-size: 12px !important;">
+                        Total Package: {{ item.ItemsInfo.length }}   <i class="pi pi-pencil edit-icon" style="margin-left: 0.5rem; cursor: pointer;"></i>
+                        <br>
+                        Total Weight: {{ item.Weight }} lbs
+                    </span>
             </div>
 
 
@@ -698,7 +698,7 @@
                 <h4 style="margin-bottom: 1rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; color:#030927;font-family:'AvenirNextCyrMedium' !important">Summary</h4>
                 <div class="card-content">
                     <p style="display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
-                        <span style="color: #5A5C68;font-size:16px !important;font-family:'AvenirNextCyrMedium' !important">Carrier Name</span>
+                        <span style="color: #5A5C68;font-family:'AvenirNextCyrMedium' !important">Carrier Name</span>
                         <span class="summaryView" style="font-weight: bold; color: #030927;">{{ mailService }}</span>
                     </p>
                     <p style="display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
@@ -722,7 +722,7 @@
     </div>
     <div class="flex justify-content-between flex-wrap" style="border-top: 1px solid #E0E0E0;  display: flex; justify-content: space-between; align-items: center;padding: 10px;padding-top: 15px;">
         <div class="flex">
-            <button (click)="displaybuyPopup = false" class="frieghtCancelBtn">Cancel
+            <button (click)="closeDisplayBuyPopup()" class="frieghtCancelBtn">Cancel
             </button>
         </div>
         <div class="flex"></div>
@@ -742,12 +742,12 @@
                 style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #E0E0E0; margin-bottom: 5px; margin-top: 0px;width: 63vw;">
                 <button class="cancel-button"
                     style="cursor: pointer; font-size: 1rem; background: none; border: none; color: #020101; display: flex; align-items: center;"
-                    (click)="FreightShop_dialog = false">
+                    (click)="closeFreightModal()">
                     <i class="pi pi-chevron-left" style="margin-right: 5px;"></i>
                     Back
                 </button>
                 <h1 class="pickTitle mb-0">Pick a Shipping Label</h1>
-                <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="FreightShop_dialog = false" />
+                <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="closeFreightModal()" />
             </div>
         </div>
     </ng-template>
@@ -835,7 +835,7 @@
     
     <div style="border-top: 1px solid #E0E0E0;  display: flex; justify-content: space-between; align-items: center;padding: 10px; margin-top: 4rem; padding-top: 15px;">
         <!-- Left aligned button -->
-        <button (click)="FreightShop_dialog = false" class="frieghtCancelBtn">Cancel
+        <button (click)="closeFreightModal()" class="frieghtCancelBtn">Cancel
         </button>
         <!-- Right aligned button -->
         <button (click)="openSummaryPopup()" class="frieghtReviewBtn">Review and Buy
