@@ -1,4 +1,4 @@
-import { Component,ViewChild,EventEmitter, Output,Input, OnInit } from '@angular/core';
+import { Component,ViewChild,EventEmitter, Output,Input, OnInit, SimpleChanges } from '@angular/core';
 import { ERPSHIPService } from 'src/app/erpship.service';
 
 @Component({
@@ -12,6 +12,7 @@ export class AddressBookPopupComponent implements OnInit {
   // @Output() onClose: EventEmitter<any> = new EventEmitter<any>();
   @Input() display: boolean = false;
   @Output() onSelect: EventEmitter<any> = new EventEmitter<any>();
+  @Input() refreshFlag: boolean = false;
   // @Output() onClose = new EventEmitter<any>();
   value: any; // This is the value to be returned
   showOverlay: boolean = false;
@@ -36,6 +37,13 @@ export class AddressBookPopupComponent implements OnInit {
   ngOnInit(){
     this.openAddressBook('ShipFrom')
   };
+
+  
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['refreshFlag'] && this.refreshFlag) {
+      this.openAddressBook('ShipFrom')
+    }
+  }
  
   applyFilterGlobal_Address($event: any, stringVal: any): void {
     this.addrdt.filterGlobal(($event.target as HTMLInputElement).value, stringVal);
