@@ -76,7 +76,8 @@ export class ShipRequestComponent implements OnInit {
   lastDate: string | null = null;
   useAlternateColor: boolean = false;
   colorCache: { [key: string]: string } = {};
-
+  footerlenght: any = '';
+  pdfserviceName: any = '';
   columns = [
     {
       header: 'Request ID',
@@ -334,6 +335,16 @@ export class ShipRequestComponent implements OnInit {
     console.log('delete functionality ');
   }
   print(shipRequest) {
+    //console.log('Shiprequest_log: ' + JSON.stringify(shipRequest));
+    const serviceCodeToMatch = shipRequest.CarrierDetails.ServiceName;
+    // Find the matching service based on ServiceCode
+    const matchedService = this.locationData?.carrierservices.find(
+      (service) => service.ServiceCode === serviceCodeToMatch
+    );
+
+    if (matchedService) {
+      this.pdfserviceName = matchedService.ServiceName;
+    }
     this.generatePDF(shipRequest);
   }
 
@@ -344,7 +355,8 @@ export class ShipRequestComponent implements OnInit {
     //console.log('ShipRequest_delno: ' + shipRequest.HeaderInfo.DocumentNumber);
 
     const qrCodeUrl = await this.generateQRCode(
-      shipRequest.HeaderInfo.DocumentNumber
+      shipRequest.HeaderInfo.DocumentNumber,
+      shipRequest
     );
 
     //const docDefinition = this.getDocDefinition(section);
@@ -359,7 +371,7 @@ export class ShipRequestComponent implements OnInit {
   }
 
   // Function to generate QR Code
-  async generateQRCode(data: string): Promise<string> {
+  async generateQRCode(data: string, shipRequest): Promise<string> {
     return new Promise((resolve, reject) => {
       QRCode.toDataURL(data, { errorCorrectionLevel: 'H' }, (err, url) => {
         if (err) {
@@ -381,11 +393,40 @@ export class ShipRequestComponent implements OnInit {
     return parseFloat(totalWeight.toFixed(2));
   }
 
+  formatPhoneNumber(phoneNumber: string): string {
+    // Check if the phone number exists
+    if (!phoneNumber) {
+      return ''; // Return an empty string or handle as needed if no phone number is provided
+    }
+
+    // Remove all non-digit characters to normalize the phone number
+    const cleanedPhoneNumber = phoneNumber.replace(/\D/g, '');
+
+    // Check if the phone number is 10 digits long
+    if (cleanedPhoneNumber.length !== 10) {
+      return phoneNumber; // Return the original if the phone number is not 10 digits
+    }
+
+    // Format the phone number to (XXX) XXX XXXX
+    const formattedPhoneNumber = cleanedPhoneNumber.replace(
+      /(\d{3})(\d{3})(\d{4})/,
+      '($1) $2 $3'
+    );
+
+    return formattedPhoneNumber;
+  }
+
   getDocDefinition(shipRequest, qrCodeUrl: string) {
     const formattedDate = this.datePipe.transform(
       shipRequest.HeaderInfo.ShipDate,
       'MM/dd/yyyy h:mm a'
     );
+
+    if (shipRequest.Items.length < 4) {
+      this.footerlenght = 70;
+    } else {
+      this.footerlenght = 40;
+    }
 
     const totalWeight = this.getTotalUnitWeight(shipRequest);
     return {
@@ -465,7 +506,7 @@ export class ShipRequestComponent implements OnInit {
                   [
                     { text: 'Service Name', margin: [0, 5, 0, 0] },
                     {
-                      text: shipRequest.CarrierDetails.ServiceName,
+                      text: this.pdfserviceName,
                       margin: [0, 5, 0, 0],
                     },
                   ],
@@ -504,7 +545,7 @@ export class ShipRequestComponent implements OnInit {
                         shipRequest.HeaderInfo.DocumentNumber,
                       bold: true,
 
-                      margin: [20, 0, 0, 5],
+                      margin: [20, 13, 0, 5],
                     },
                   ],
                   border: [false, false, false, false], // Add borders around the cell
@@ -594,7 +635,7 @@ export class ShipRequestComponent implements OnInit {
                       margin: [0, 5, 0, 0],
                     },
                     {
-                      text: shipRequest.Shipper.PHONE,
+                      text: this.formatPhoneNumber(shipRequest.Shipper.PHONE),
                       margin: [75, -10, 0, 0],
                       bold: true,
                     },
@@ -664,7 +705,7 @@ export class ShipRequestComponent implements OnInit {
                       margin: [0, 5, 0, 0],
                     },
                     {
-                      text: shipRequest.ShipTo.PHONE,
+                      text: this.formatPhoneNumber(shipRequest.ShipTo.PHONE),
                       margin: [75, -10, 0, 0],
                       bold: true,
                     },
@@ -797,10 +838,10 @@ export class ShipRequestComponent implements OnInit {
               lineColor: 'red',
             },
           ],
-          margin: [0, 20, 0, 10], // Adds some margin around the line for spacing
+          margin: [0, this.footerlenght, 0, 10], // Adds some margin around the line for spacing
         },
         {
-          text: 'Copyright ©2024 JPMorgan Chase & Co. All rights reserved.',
+          text: 'Copyright ©2024 eshipjet.ai, Inc. All rights reserved.',
           alignment: 'center',
           margin: [0, -5, 0, 0],
         },
@@ -852,7 +893,7 @@ export class ShipRequestComponent implements OnInit {
         item.Description, // Description
         { text: item.Quantity, alignment: 'right' }, // Quantity aligned right
         this.formatDimension(item.Dimension), // Dimensions
-        { text: item.UnitWeight, alignment: 'center' }, // Weight aligned center
+        { text: item.UnitWeight, alignment: 'right' }, // Weight aligned center
       ]);
     });
 
