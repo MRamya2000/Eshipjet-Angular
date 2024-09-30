@@ -1,0 +1,203 @@
+.add-eei {
+    position: relative;
+    z-index:1;
+    top:-60px;
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+        background: #fff !important;
+        color: #030927 !important;
+        font-size: 18px;
+        font-weight: 600;
+        padding-left: 10px;
+        padding-right: 10px;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    &__top-filter {
+        padding-bottom: 10px;
+        margin-bottom: 0px;
+        border-top: 1px solid #D9D9D9 !important;
+        border-radius: 0px !important;
+        background: #EDEDED !important;
+        padding-top: 10px;
+    }
+    &__eei-form,&__business-partners {
+        display: flex;
+        flex-direction: row;
+        background-color: #ffffff;
+        width: 97%;
+        margin: 10px 1.5% 0 1.5%
+    }
+    &__business-partners-block {
+        background-color: #ffffff;
+    }
+    &__eei-checkbox, &__eei-table{
+        background-color: #fff;
+        width: 97%;
+        margin: 10px 1.5% 0 1.5%
+    }
+}
+
+.label-padding {
+    padding: 0 8px;
+}
+
+.p-inputtext {
+    color: #514f4f !important;
+    font-size: 16px !important;
+    height: 30px !important;
+    border: 1px solid #8e9096 !important;
+    border-radius: 4px !important;
+    font-weight: 400 !important;
+    line-height: 25px !important;
+    text-align: left !important;
+    font-family: AvenirNextCyrMedium !important;
+}
+::ng-deep .p-dropdown{
+    height: 30px !important;
+    border: 1px solid #8e9096 !important;
+    padding-left: 5px;
+    font-family: AvenirNextCyrMedium !important;
+    color: #514f4f !important;
+}
+::ng-deep .layout-topbar{
+    position: relative;
+    z-index: 0 !important;
+}
+.padding-l{
+    padding-left:16px;
+}
+.padding-r{
+    padding-right:16px;
+}
+::ng-deep .p-tabview-nav-container {
+    padding-left: 0px;
+  }
+  
+  ::ng-deep .p-tabview .p-tabview-nav {
+    margin-bottom: 0px !important;
+    border-bottom: 1px solid #d9d9d9 !important;
+    background: none !important;
+    padding-left: 10px !important;
+    margin-bottom: 10px !important;
+  }
+  
+  ::ng-deep .p-tabview-nav li .p-tabview-nav-link {
+    color: #393A3D !important;
+    text-decoration: none !important;
+    font-family: AvenirNextCyr !important;
+    margin: 0 0 -3px 0 !important;
+    background-color: #fff !important;
+    padding-top: 15px !important;
+    padding-bottom: 10px !important;
+    padding-left: 10px !important;
+    border-top-left-radius: 0px !important;
+    border-top-right-radius: 0px !important;
+  }
+  ::ng-deep .p-tabview .p-tabview-nav li .p-tabview-nav-link{
+    border-bottom: 0px !important;
+  }
+  ::ng-deep .p-tabview-nav li.p-highlight .p-tabview-nav-link {
+    background-color: #fff !important;
+    color: #393A3D !important;
+    border-bottom: 3px solid #4ea732 !important;
+    padding-top: 15px !important;
+    padding-bottom: 10px !important;
+    padding-left: 10px !important;
+    border-top-left-radius: 0px !important;
+    border-top-right-radius: 0px !important;
+    margin-left: 10px;
+  }
+  ::ng-deep .p-tabview .p-tabview-nav li .p-tabview-nav-link:not(.p-disabled):focus{
+    background-color: #fafafa !important;
+  }
+  
+  ::ng-deep .p-highlight {
+    border-color: #fff !important;
+    background: #fff !important;
+    margin-bottom: 1px !important;
+  }
+  
+  ::ng-deep .p-highlight:hover {
+    border-color: #fff !important;
+    background: #fff !important;
+  }
+  
+  ::ng-deep .p-tabview .p-tabview-panels {
+    border: none !important;
+    background: none !important;
+    padding-top: 0px !important;
+    padding-bottom: 5px !important;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  ::ng-deep .p-tabview-title{
+    font-size: 12px;
+  }
+  ::ng-deep .p-datatable .p-datatable-thead>tr>th{
+    font-size: 12px !important;
+  }
+
+  
+.footer-dialog-css {
+    bottom: -3px !important;
+    width: 100% !important;
+    background: #292929;
+    height: 60px;
+    z-index: 1;
+    position: relative;
+  }
+  @media screen and (min-width: 1200px) and (max-height: 800px) {
+    .footer-dialog-css {
+      bottom: -15px !important;
+      width: 100% !important;
+      background: #292929;
+      height: 60px;
+      z-index: 1;
+    }
+  }
+  .btnSave {
+    background-color: #4ea732;
+    border: 1px solid #4ea732;
+    float: right !important;
+    margin-right: 20px;
+    border-radius: 4px !important;
+    padding-left: 5px !important;
+}
+.btn-get {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 17.15px;
+    text-align: left;
+    width: Hug 148px px;
+    height: Hug 33px px;
+    top: 12px;
+    left: 646px;
+    padding: 8px 12px 8px 12px;
+    gap: 8px;
+    border-radius: 4px;
+    opacity: 0px;
+    background: #292929;
+    border: 1px solid #fff !important;
+    color: #fff !important;
+    text-align: center;
+    height: 40px;
+    font-family: "AvenirNextCyrMedium" !important;
+}
+.padding-10{
+    padding:10px 0;
+}
+.btnSave .p-splitbutton-defaultbutton {
+    box-shadow: none !important;
+    border-right: 1px solid #fff !important;
+    border-radius: 0 !important;
+}
+::ng-deep .p-datatable-wrapper{
+    min-height: 120px!important;
+}
+.pt-10{
+    padding-top:10px
+}

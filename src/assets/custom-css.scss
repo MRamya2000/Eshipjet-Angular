@@ -1,5 +1,7 @@
 /* Override styles globally for input text fields */
-
+img {
+  cursor:  pointer !important;
+}
 .p-inputtext {
   color: #000 !important;
   font-size: 12px !important;
@@ -311,7 +313,7 @@ td {
 }
 
 .p-dialog {
-  height: 400px !important;
+  height: 480px !important;
   overflow: auto !important;
   margin-bottom: 40px !important;
   border-radius: 10px;
@@ -538,11 +540,6 @@ td {
 .close-icon-img:hover {
   background-color: #e9ecef !important;
 }
-
-.p-icon:hover {
-  background-color: #e9ecef !important;
-}
-
 svg.p-dialog-header-close-icon.p-icon:hover {
   background-color: #e9ecef !important;
 }

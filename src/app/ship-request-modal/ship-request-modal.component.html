@@ -429,7 +429,7 @@
                             <ng-template pTemplate="header">
                                 <tr>
                                     <th>#</th>
-                                    <ng-container *ngFor="let col of finalColumns">
+                                    <ng-container *ngFor="let col of finalColumns | visibleColumns">
                                         <th *ngIf="isColumnVisible(col.fieldName)"
                                             [ngStyle]="getHeaderStyle(col.fieldName)">
                                             {{ col.header }}
@@ -473,7 +473,7 @@
                                     <td [ngStyle]="{ 'width': '50px'}">
                                         {{ rowIndex + 1 }}
                                     </td>
-                                    <ng-container *ngFor="let col of finalColumns">
+                                    <ng-container *ngFor="let col of finalColumns | visibleColumns">
                                         <td *ngIf="isColumnVisible(col.fieldName)"
                                             [ngStyle]="getCellStyle(col.fieldName)" (click)="onRowClick(rowIndex)"
                                             pEditableColumn>
@@ -549,7 +549,7 @@
                                 <h4 class="mb-0">Products Information</h4>
                             </div>
                             <div class="col-2 py-0 text-right">
-                                <img src="../../../../assets/images/close-icon.png" class="dialog-close" />
+                                <img src="../../../../assets/images/close-icon.png" class="dialog-close"  (click)="displayProductDialog = false"   />
                             </div>
                         </div>
                     </div>
@@ -635,11 +635,11 @@
 </p-overlayPanel>
 
 <p-sidebar [(visible)]="displaybuyPopup" [showCloseIcon]="false" showheader="false" [modal]="false" [baseZIndex]="10000"
-    position="right" [style]="{'width': '35%', 'height': '100vh'}" styleClass="shipHistoryPopup">
+    position="right" [style]="{'width': '35%', 'height': '100vh','padding-top':'0px'}" styleClass="shipHistoryPopup">
 
     <div #sidebarContent>
         <div class="sidebar-header-history"
-            style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #ddd; margin-bottom: 5px; margin-top: -15px;">
+            style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e0e0e0; margin-bottom: 5px; margin-top: 0px;padding-top:0px;">
             <button class="cancel-button"
                 style="cursor: pointer; font-size: 1rem; background: none; border: none; color: #020101; display: flex; align-items: center;"
                 (click)="displaybuyPopup = false">
@@ -648,18 +648,18 @@
             </button>
 
             <h1 class="popTittle mb-0"
-                style="font-size: 16px; color: #020101; font-weight: 400; font-family: AvenirNextCyrMedium;">Review
+                style="font-size: 20px; color: #030927; font-weight: 400; font-family: AvenirNextCyrMedium;">Review
                 Shipping and Label Details</h1>
-            <i class="pi pi-times" style="cursor: pointer; font-size: 1rem;" (click)="displaybuyPopup = false">
-            </i>
+                <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="displaybuyPopup = false" />
         </div>
-        <div class="dialog-content" style="display: flex; justify-content: space-between; gap: 2rem;padding: 10px;">
+        
+        <div class="dialog-content">
             <!-- From Shipment Details -->
             <div class="shipper-details" style="width: 80%;">
-                <h4 style="margin-bottom: 1rem;">From
+                <h5 style="margin-bottom: 1rem;">From
                     <i class="pi pi-pencil edit-icon" style="margin-left: 0.5rem; cursor: pointer;"
                         (click)="showFromDialog()"></i>
-                </h4>
+                </h5>
                 <p>{{ shipment.ShipFrom.COMPANY }}</p>
                 <p>{{ shipment.ShipFrom.ADDRESS_LINE1 }}, {{ shipment.ShipFrom.ADDRESS_LINE2 }}</p>
                 <p>{{ shipment.ShipFrom.CITY }}, {{ shipment.ShipFrom.STATE }} {{ shipment.ShipFrom.ZIPCODE }}</p>
@@ -669,10 +669,10 @@
 
                 <hr style="border: 0; border-top: 1.5px solid gray; margin: 1rem 0;" />
 
-                <h4 style="margin-bottom: 1rem;">To
+                <h5 style="margin-bottom: 1rem;">To
                     <i class="pi pi-pencil edit-icon" style="margin-left: 0.5rem; cursor: pointer;"
                         (click)="showToDialog()"></i>
-                </h4>
+                </h5>
                 <p>{{ shipment.ShipTo.COMPANY }}</p>
                 <p>{{ shipment.ShipTo.ADDRESS_LINE1 }}, {{ shipment.ShipTo.ADDRESS_LINE2 }}</p>
                 <p>{{ shipment.ShipTo.CITY }}, {{ shipment.ShipTo.STATE }} {{ shipment.ShipTo.ZIPCODE }}</p>
@@ -682,10 +682,10 @@
 
                 <hr style="border: 0; border-top: 1.5px solid grey; margin: 1rem 0;" />
 
-                <h4 style="margin-bottom: 1rem;">Package
+                <h5 style="margin-bottom: 1rem;">Package
                     <i class="pi pi-pencil edit-icon" style="margin-left: 0.5rem; cursor: pointer;"></i>
-                </h4>
-                <ul>
+                </h5>
+                <ul style="padding-left: 17px !important;">
                     <li *ngFor="let item of shipment.Packages" style="font-size: 12px !important;">
                         Quantity: {{ item.ItemsInfo.length }} - Weight: {{ item.Weight }} lbs
                     </li>
@@ -695,41 +695,41 @@
 
             <div class="summary-card"
                 style="width: 100%; background-color: #ffffff; padding: 1rem; border-radius: 10px; box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);">
-                <h4 style="margin-bottom: 1rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem;">Summary</h4>
+                <h4 style="margin-bottom: 1rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; color:#030927;font-family:'AvenirNextCyrMedium' !important">Summary</h4>
                 <div class="card-content">
                     <p style="display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
-                        <span style="color: #7d7d7d;">Carrier Name</span>
-                        <span class="summaryView" style="font-weight: bold; color: #000;">{{ mailService }}</span>
+                        <span style="color: #5A5C68;font-size:16px !important;font-family:'AvenirNextCyrMedium' !important">Carrier Name</span>
+                        <span class="summaryView" style="font-weight: bold; color: #030927;">{{ mailService }}</span>
                     </p>
                     <p style="display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
-                        <span style="color: #7d7d7d;">Service Name</span>
-                        <span class="summaryView" style="font-weight: bold; color: #000;">{{ serviceNameSummary
+                        <span style="color: #5A5C68;font-family:'AvenirNextCyrMedium' !important">Service Name</span>
+                        <span class="summaryView" style="font-weight: bold; color: #030927;">{{ serviceNameSummary
                             }}</span>
                     </p>
                     <p style="display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
-                        <span style="color: #7d7d7d;">Estimated Arrival</span>
-                        <span class="summaryView" style="font-weight: bold; color: #000;">{{ estimatedArrival | date:
+                        <span style="color: #5A5C68;font-family:'AvenirNextCyrMedium' !important">Estimated Arrival</span>
+                        <span class="summaryView" style="font-weight: bold; color: #030927;">{{ estimatedArrival | date:
                             'M/d/yy (EEE)' }}</span>
                     </p>
                     <p style="display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
-                        <span style="color: #7d7d7d;">Shipping rate</span>
-                        <span class="summaryView" style="font-weight: bold; color: #000;">${{ shippingRate }}</span>
+                        <span style="color: #5A5C68;font-family:'AvenirNextCyrMedium' !important">Shipping rate</span>
+                        <span class="summaryView" style="font-weight: bold; color: #030927;">${{ shippingRate }}</span>
                     </p>
                 </div>
             </div>
 
         </div>
     </div>
-    <div class="dialog-footer"
-        style="display: flex; justify-content: flex-end; margin-top: 2rem; position: fixed; bottom: 2rem; right: 2%;">
-        <button (click)="displaybuyPopup = false" class="p-button-text"
-            style="background: gray; color: white; padding: 0.5rem 1rem; border: none; cursor: pointer; margin-left: 1rem;position: relative;right: 80%;"
-            pButton icon="pi pi-times" label="Cancel">
-        </button>
-        <button (click)="pay()" class="p-button-text"
-            style="background: #4ea732; padding: 0.5rem 1rem; border: none; cursor: pointer;" pButton icon="pi pi-print"
-            label="Buy and Print">
-        </button>
+    <div class="flex justify-content-between flex-wrap" style="border-top: 1px solid #E0E0E0;  display: flex; justify-content: space-between; align-items: center;padding: 10px;padding-top: 15px;">
+        <div class="flex">
+            <button (click)="displaybuyPopup = false" class="frieghtCancelBtn">Cancel
+            </button>
+        </div>
+        <div class="flex"></div>
+        <div class="flex">
+            <button (click)="pay()" class="frieghtReviewBtn">Buy and Print
+            </button>
+        </div>
     </div>
 </p-sidebar>
 
@@ -739,7 +739,7 @@
     <ng-template pTemplate="header">
         <div #sidebarContent>
             <div class="sidebar-header-history"
-                style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #ddd; margin-bottom: 5px; margin-top: -10px;width: 63vw;">
+                style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #E0E0E0; margin-bottom: 5px; margin-top: 0px;width: 63vw;">
                 <button class="cancel-button"
                     style="cursor: pointer; font-size: 1rem; background: none; border: none; color: #020101; display: flex; align-items: center;"
                     (click)="FreightShop_dialog = false">
@@ -747,8 +747,7 @@
                     Back
                 </button>
                 <h1 class="pickTitle mb-0">Pick a Shipping Label</h1>
-                <i class="pi pi-times" style="cursor: pointer; font-size: 1rem;" (click)="FreightShop_dialog = false">
-                </i>
+                <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="FreightShop_dialog = false" />
             </div>
         </div>
     </ng-template>
@@ -789,7 +788,7 @@
             <th style="width: 15%; color: #030927 !important; text-align: right;" pSortableColumn="expectedDeliveryDate">
                 Estimated Arrival<p-sortIcon field="expectedDeliveryDate"></p-sortIcon>
             </th>
-            <th style="width: 15%; color: #030927 !important; text-align: right;" pSortableColumn="transitDay">
+            <th style="width: 15%; color: #030927 !important; text-align: right;padding-right:15px !important;" pSortableColumn="transitDay">
                 In-Days<p-sortIcon field="transitDay"></p-sortIcon>
             </th>
         </tr>
@@ -803,24 +802,24 @@
                     (onClick)="assigneServiceFromFreightshop(rowData)">
                 </p-radioButton>
             </td>
-            <td style="font-size: 13px;color:#5A5C68;font-weight: 500;">{{ rowData["Carrier"] }}</td>
-            <td style="font-size: 13px;color:#5A5C68;font-weight: 500;">{{ rowData["serviceName"] }}</td>
-            <td style="font-size: 13px;color:#5A5C68;font-weight: 500;text-align: right;">
+            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["Carrier"] }}</td>
+            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["serviceName"] }}</td>
+            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
                 <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
                     {{ rowData["publishedFreight"] | currency : rowData["currency"] }}
                     <i *ngIf="rowData['publishedFreight'] === minPublishedFreight" class="pi pi-star"
                         style="color: red; margin-left: 5px;"></i>
                 </span>
             </td>
-            <td style="font-size: 13px;color:#5A5C68;font-weight: 500;text-align: right;">
+            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
                 <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
                     {{ rowData["discountFreight"] | currency : rowData["currency"] }}
                 </span>
             </td>
-            <td style="font-size: 13px;color:#5A5C68;font-weight: 500;text-align: right;">
+            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
                 {{ rowData["expectedDeliveryDate"] | date: 'M/d/yy (EEE)' }}
             </td>
-            <td style="font-size: 13px;color:#5A5C68;font-weight: 500;text-align: right;">
+            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;padding-right:15px !important;">
                 {{ rowData["transitDay"] }}
             </td>
         </tr>
@@ -833,19 +832,13 @@
         </div>
 
     </div>
-
-    <div style="display: flex; justify-content: space-between; align-items: center;padding: 10px;">
+    
+    <div style="border-top: 1px solid #E0E0E0;  display: flex; justify-content: space-between; align-items: center;padding: 10px; margin-top: 4rem; padding-top: 15px;">
         <!-- Left aligned button -->
-
-        <button (click)="FreightShop_dialog = false" class="p-button-text"
-            style="background: gray; color: white; padding: 0.5rem 1rem; border: none; cursor: pointer;" pButton
-            icon="pi pi-times" label="Cancel">
+        <button (click)="FreightShop_dialog = false" class="frieghtCancelBtn">Cancel
         </button>
-
         <!-- Right aligned button -->
-        <button (click)="openSummaryPopup()" class="p-button-text"
-            style="background: #4ea732; padding: 0.5rem 1rem; border: none; cursor: pointer;" pButton icon="pi pi-print"
-            label="Review and Buy">
+        <button (click)="openSummaryPopup()" class="frieghtReviewBtn">Review and Buy
         </button>
     </div>
 
@@ -862,7 +855,7 @@
     <ng-template pTemplate="header">
         <div #sidebarContent>
             <div class="sidebar-header-history"
-                style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #ddd; margin-bottom: 5px; margin-top: -10px;width: 33vw;">
+                style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #E0E0E0; margin-bottom: 5px; margin-top: 0px;width: 33vw;">
                 <button class="cancel-button"
                     style="cursor: pointer; font-size: 1rem; background: none; border: none; color: #020101; display: flex; align-items: center;"
                     (click)="refreshpage()">
@@ -870,13 +863,12 @@
                     Back
                 </button>
                 <h1 class="pickTitle mb-0">Print Label</h1>
-                <i class="pi pi-times" style="cursor: pointer; font-size: 1rem;" (click)="refreshpage()">
-                </i>
+                <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="refreshpage()" />
             </div>
         </div>
     </ng-template>
 
-    <div class="row p-4 dynamicHeight text-center">
+    <div class="row p-4 dynamicHeight text-center" style="overflow:hidden !important">
         <div>
             <img *ngIf="this.shippingDocuments?.encodedLabel"
                 [src]="'data:image/png;base64,' + this.shippingDocuments?.encodedLabel" alt="Label"
@@ -885,20 +877,18 @@
         </div>
     </div>
 
-    <div style="display: flex; justify-content: space-between; align-items: center;padding: 10px;">
+    <div style="border-top: 1px solid #E0E0E0;   display: flex; justify-content: space-between; align-items: center;padding: 10px; margin-top: 4rem; padding-top: 15px;">
         <!-- Left aligned button -->
 
-        <button (click)="refreshpage()" class="p-button-text"
-            style="background: gray; color: white; padding: 0.5rem 1rem; border: none; cursor: pointer;" pButton
-            icon="pi pi-times" label="Close">
+        <button (click)="refreshpage()" class="frieghtCancelBtn">Close
         </button>
 
         <!-- Right ali  <button (click)="printDocument(this.shippingDocuments?.encodedLabel)">Print</button>gned button -->
-        <button (click)="printDocument(this.shippingDocuments?.encodedLabel)" class="p-button-text"
-            style="background: #4ea732; padding: 0.5rem 1rem; border: none; cursor: pointer;" pButton icon="pi pi-print"
-            label="Print">
+        <button (click)="printDocument(this.shippingDocuments?.encodedLabel)" class="frieghtReviewBtn">Print
         </button>
     </div>
+
+   
 
 </p-sidebar>
 
@@ -1132,28 +1122,41 @@
    -->
    <app-warning-popup></app-warning-popup>
    <app-confirm-popup></app-confirm-popup>
-   <p-dialog header="Confirm with your order selection?" [(visible)]="shipLabelConfirmPopUpVisible" [modal]="true" [style]="{ width: '50%',height:'50% !important' }">
+   <p-dialog showHeader="false" class="notificationDialog" [(visible)]="shipLabelConfirmPopUpVisible" [modal]="true" [style]="{ width: '30%'}">
     
-    <div class="shipLableConfirmPopUp_Fields">
-        <label for="email" class="font-semibold w-6rem">Email</label>
+    <div class="dialog-header">
+                                <div class="grid m-0">
+                                    <div class="col-10 py-0">
+                                        <h4 class="mb-0">Mail Notification</h4>
+                                    </div>
+                                    <div class="col-2 py-0 text-right">
+                                        <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="shipLabelConfirmPopUpVisible = false" />
+                                    </div>
+                                </div>
+                            </div>
+    
+    <span class="p-text-secondary block mb-0" style="padding-left:20px;padding-top:10px;padding-bottom:10px;">Confirm with your order selection</span>
+    
+    <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
+        <label for="email" class="w-6rem">Email</label>
         <input pInputText name = "shipLableEmail" [(ngModel)] = "shipLabelConfirmFieldsData.email" class="flex-auto" autocomplete="off" />
         <span class = "invalid-cls" *ngIf = "shipLabelInvalidEmail">Invalid Email. Please enter Valid email</span>
     </div>
-    <div class="shipLableConfirmPopUp_Fields">
-        <label class="font-semibold w-6rem">Message</label>
-        <textarea maxlength="200" id="shiplabelReason" rows="4" class="special-txtbox"
+    <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
+        <label class="w-6rem">Message</label>
+        <textarea maxlength="200" id="shiplabelReason" rows="4" style="height: 177px !important;" class="special-txtbox"
             pInputTextarea name = "shipLableMessage" [(ngModel)]="shipLabelConfirmFieldsData.message"></textarea>
     </div>
-    <div class="dialog-footer"
-        style="display: flex; justify-content: flex-end; margin-top: 2rem; position: fixed; bottom: 2rem; right: 2%;">
-        <button (click)="shipLabelconfirmCancel()" class="p-button-text"
-            style="background: gray; color: white; padding: 0.5rem 1rem; border: none; cursor: pointer; margin-left: 1rem;position: relative;right: 80%;"
-            pButton icon="pi pi-times" label="Cancel">
-        </button>
-        <button (click)="shipLableOrderConfirm()" class="p-button-text"
-            style="background: #4ea732; padding: 0.5rem 1rem; border: none; cursor: pointer;" pButton icon="pi pi-print"
-            label="Send">
-        </button>
+        <div class="flex justify-content-between flex-wrap" style="border-top: 1px solid #E0E0E0;  display: flex; justify-content: space-between; align-items: center;padding: 10px;padding-top: 15px;padding-left:20px !important;padding-right:20px !important">
+        <div class="flex">
+            <button (click)="shipLableOrderConfirm()"  class="frieghtCancelBtn">Cancel
+            </button>
+        </div>
+        <div class="flex"></div>
+        <div class="flex">
+            <button (click)="shipLableOrderConfirm()" class="frieghtReviewBtn">Send
+            </button>
+        </div>
     </div>
     
 </p-dialog>

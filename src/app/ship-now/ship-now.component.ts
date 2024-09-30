@@ -86,6 +86,7 @@ export class ShipNowComponent {
   voidPopUpVisible: boolean = false;
   voidPayload: any = {};
   dataFromShipRequest: any = {};
+  VoidShipmentPayload: {};
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -377,6 +378,7 @@ export class ShipNowComponent {
       this.isShippedRecord = (status == "Shipped");
       this.isFooterEnabled = !this.isShippedRecord;
       this.voidPayload = this.constructVoidPayload(carrierDetails, packages);
+      this.VoidShipmentPayload= {"DocumentNumber": data?.HeaderInfo?.DocumentNumber,"Status": "Cancelled"}
     }catch(err){
       console.log(err);
     }
@@ -1490,18 +1492,19 @@ export class ShipNowComponent {
       .subscribe({
         next: (response) => {
           // Check if the status is 'Error'
-          if (response.status === 'Error') {
-            const errorMessage = response.Errors
-              ? response.Errors.join(', ')
-              : 'Unknown error occurred.';
-this.warningPopup.showWarning(errorMessage);
-            return; // Exit the function without making the second API call
-          } else {
-            this.prepareAndSendShipRequest(
-              this.dataFromShipRequest,
-              'Cancelled'
-            );
-          }
+//           if (response.status === 'Error') {
+//             const errorMessage = response.Errors
+//               ? response.Errors.join(', ')
+//               : 'Unknown error occurred.';
+// this.warningPopup.showWarning(errorMessage);
+//             return; // Exit the function without making the second API call
+//           } else {
+//             this.prepareAndSendShipRequest(
+//               this.dataFromShipRequest,
+//               'Cancelled'
+//             );
+//           }
+          this.shipNowService.sendVoidShipment(this.VoidShipmentPayload).subscribe((data) => {})
           this.voidPopUpVisible = false;
 
           // If no error, proceed to update the status and make the second API call

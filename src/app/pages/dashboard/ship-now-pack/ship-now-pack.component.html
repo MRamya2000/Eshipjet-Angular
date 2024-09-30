@@ -280,23 +280,8 @@
        <tr *ngIf="packedItems.length > 0">
          <td>{{ i + 1 }}</td>
          
-         <td pEditableColumn>
-           <p-cellEditor>
-             <ng-template pTemplate="input">
-               <div class="overflow-container">
-                 <input
-                   [disabled]="true"
-                   pInputText
-                   type="number"
-                   [(ngModel)]="item.HU"
-                   (ngModelChange)="onInputChange()"
-                 />
-               </div>
-             </ng-template>
-             <ng-template pTemplate="output">
+         <td>
                <a href="javascript:void(0)" (click)="getProducts(item)">{{ item.HU }}</a>
-             </ng-template>
-           </p-cellEditor>
          </td>      
        <td pEditableColumn class="align-right">
          <p-cellEditor>
@@ -431,6 +416,16 @@
       
       <p-dialog showHeader="false" [(visible)]="displayProductDetails" [modal]="true"
           [style]="{'width': '75%'}"> 
+          <div class="dialog-header">
+            <div class="grid m-0">
+                <div class="col-10 py-0">
+                    <h4 class="mb-0">Product Details</h4>
+                </div>
+                <div class="col-2 py-0 text-right">
+                    <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="displayProductDetails=false" />
+                </div>
+            </div>
+        </div>
         <app-dialog-table [displayedData]="selectedProduct.ItemsInfo" [snoFlag]="false"
         [columns]="selectedProductColumns"></app-dialog-table>
       </p-dialog>

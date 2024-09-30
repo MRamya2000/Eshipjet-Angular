@@ -31,7 +31,7 @@ export class DashBoardComponent implements OnInit {
 
   constructor(private xfservice: ERPSHIPService, private router: Router, private route: ActivatedRoute) {
 
-    this.requestDateRange.fromdate.setDate(this.requestDateRange.todate.getDate() - 7)
+    this.requestDateRange.fromdate.setDate(this.requestDateRange.todate.getDate() - 6)
 
 
 

@@ -15,8 +15,18 @@ import { ColumnConfigService } from '../services/column-config-service';
 import { MessageService } from 'primeng/api';
 import { StorageService } from '../services/storage.service';
 import { UserDataService } from '../services/user-data.service';
-import { formatTrackingData, GetDateTimeFromNumber, GetStatusImageData, GetStatusPayload } from '../track-shipment/track-data/common-data';
+import {
+  formatTrackingData,
+  GetDateTimeFromNumber,
+  GetStatusImageData,
+  GetStatusPayload,
+} from '../track-shipment/track-data/common-data';
 import shippingStatus from '../track-shipment/track-data/shippingStatus.json';
+import * as pdfMake from 'pdfmake/build/pdfMake';
+import * as pdfFonts from 'pdfmake/build/vfs_fonts';
+import * as QRCode from 'qrcode';
+import { DatePipe } from '@angular/common';
+(pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -24,6 +34,7 @@ interface ModuleConfig {
   selector: 'app-ship-requestlist',
   templateUrl: './ship-request.component.html',
   styleUrls: ['./ship-request.component.scss'],
+  providers: [DatePipe],
 })
 export class ShipRequestComponent implements OnInit {
   @ViewChild('ot') overlayPanel: OverlayPanel;
@@ -65,7 +76,7 @@ export class ShipRequestComponent implements OnInit {
   lastDate: string | null = null;
   useAlternateColor: boolean = false;
   colorCache: { [key: string]: string } = {};
-  
+
   columns = [
     {
       header: 'Request ID',
@@ -117,7 +128,7 @@ export class ShipRequestComponent implements OnInit {
     },
     {
       header: 'Tracking Number',
-      fieldName: 'TrackingNumber',
+      fieldName: 'Packages[0].TrackingNumber',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -147,7 +158,7 @@ export class ShipRequestComponent implements OnInit {
       visible: false,
       datatype: 'string',
     },
-   
+
     {
       header: 'Ship To Address Line 1',
       fieldName: 'ShipTo.ADDRESS_LINE1',
@@ -227,7 +238,7 @@ export class ShipRequestComponent implements OnInit {
       editable: false,
       visible: false,
       datatype: 'string',
-    }, 
+    },
     {
       header: 'Priority Level',
       fieldName: 'HeaderInfo.PriorityLevel',
@@ -243,14 +254,15 @@ export class ShipRequestComponent implements OnInit {
       editable: false,
       visible: true,
       datatype: 'string',
-    },{
+    },
+    {
       header: 'Updated',
       fieldName: 'HeaderInfo.updated',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
       datatype: 'boolean',
-    }
+    },
   ];
   progressDetails: any = {
     pageTitle: 'Ship Requests',
@@ -269,11 +281,10 @@ export class ShipRequestComponent implements OnInit {
     'Tracking Number',
     'Status',
     'Ship To Company',
-    'Ship To Contact'
+    'Ship To Contact',
   ];
   finalColumns: any;
-  ConfigKey='shiprequest';
-
+  ConfigKey = 'shiprequest';
 
   constructor(
     private router: Router,
@@ -282,9 +293,10 @@ export class ShipRequestComponent implements OnInit {
     private rowDataService: ShipRequestToShipNowService,
     private columnConfigService: ColumnConfigService,
     private messageService: MessageService,
-    private storageService : StorageService,
-    private userContext : UserDataService,
-    private cd: ChangeDetectorRef
+    private storageService: StorageService,
+    private userContext: UserDataService,
+    private cd: ChangeDetectorRef,
+    private datePipe: DatePipe
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
@@ -322,11 +334,533 @@ export class ShipRequestComponent implements OnInit {
     console.log('delete functionality ');
   }
   print(shipRequest) {
-    console.log('delete functionality ');
+    this.generatePDF(shipRequest);
   }
 
+  //////////////Generate PDF///////////////////
+  // Function to generate the PDF and open it in a new tab
+  async generatePDF(shipRequest) {
+    //console.log('ShipRequest1: ' + JSON.stringify(shipRequest));
+    //console.log('ShipRequest_delno: ' + shipRequest.HeaderInfo.DocumentNumber);
+
+    const qrCodeUrl = await this.generateQRCode(
+      shipRequest.HeaderInfo.DocumentNumber
+    );
+
+    //const docDefinition = this.getDocDefinition(section);
+    const docDefinition = this.getDocDefinition(shipRequest, qrCodeUrl);
+    // Generate the PDF and open it in a new tab
+    try {
+      pdfMake.createPdf(docDefinition).getBlob((blob) => {
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank'); // Open the generated PDF in a new tab
+      });
+    } catch {}
+  }
+
+  // Function to generate QR Code
+  async generateQRCode(data: string): Promise<string> {
+    return new Promise((resolve, reject) => {
+      QRCode.toDataURL(data, { errorCorrectionLevel: 'H' }, (err, url) => {
+        if (err) {
+          console.error('Error generating QR Code', err);
+          reject(err);
+        } else {
+          resolve(url);
+        }
+      });
+    });
+  }
+
+  getTotalUnitWeight(shipRequest): number {
+    const totalWeight = shipRequest.Items.reduce((total, item) => {
+      // Ensure that UnitWeight is treated as a number and add it to the total
+      return total + parseFloat(item.UnitWeight);
+    }, 0);
+    // Round the total to 2 decimal places and return it as a number
+    return parseFloat(totalWeight.toFixed(2));
+  }
+
+  getDocDefinition(shipRequest, qrCodeUrl: string) {
+    const formattedDate = this.datePipe.transform(
+      shipRequest.HeaderInfo.ShipDate,
+      'MM/dd/yyyy h:mm a'
+    );
+
+    const totalWeight = this.getTotalUnitWeight(shipRequest);
+    return {
+      content: [
+        // Header Section with the QR code and the red line
+        {
+          columns: [
+            //{ text: 'JPMorgan Chase & Co.', style: 'header' },
+            { text: shipRequest.Shipper.COMPANY, style: 'header' },
+            {
+              text: 'SHIP REQUEST FORM',
+              //style: 'header',
+              margin: [50, 0, 0, 0],
+              alignment: 'left',
+              fontSize: 18,
+              bold: true,
+              color: '#000084',
+            },
+          ],
+        },
+        // Adding a red horizontal line below the header
+        {
+          canvas: [
+            {
+              type: 'line',
+              x1: 0,
+              y1: 0,
+              x2: 515, // Width of the page to span the entire width
+              y2: 0,
+              lineWidth: 1,
+              lineColor: 'red',
+            },
+          ],
+          margin: [0, 10, 0, 10], // Adds some margin around the line for spacing
+        },
+        // QR Code and Shipment Type Information side by side
+        {
+          columns: [
+            {
+              //width: 'auto',
+              image: qrCodeUrl,
+              width: 140,
+              margin: [15, -10, 0, 0], // Margin around the Order ID box
+              alignment: 'left',
+            },
+            {
+              width: '*',
+              table: {
+                widths: ['auto', '*'],
+                body: [
+                  [{ text: 'Shipment Date' }, { text: formattedDate }],
+                  [
+                    { text: 'Shipment Type', margin: [0, 5, 0, 0] },
+                    {
+                      text: shipRequest.HeaderInfo.ShipmentType,
+                      margin: [0, 5, 0, 0],
+                    },
+                  ],
+                  [
+                    { text: 'Shipment Category', margin: [0, 5, 0, 0] },
+                    {
+                      text: shipRequest.HeaderInfo.category,
+                      margin: [0, 5, 0, 0],
+                    },
+                  ],
+                  [
+                    { text: 'Paid By', margin: [0, 5, 0, 0] },
+                    { text: 'John', margin: [0, 5, 0, 0] },
+                  ],
+                  [
+                    { text: 'Ship Method', margin: [0, 5, 0, 0] },
+                    {
+                      text: shipRequest.CarrierDetails.Carrier,
+                      margin: [0, 5, 0, 0],
+                    },
+                  ],
+                  [
+                    { text: 'Service Name', margin: [0, 5, 0, 0] },
+                    {
+                      text: shipRequest.CarrierDetails.ServiceName,
+                      margin: [0, 5, 0, 0],
+                    },
+                  ],
+                  // [
+                  //   { text: 'Dimensions', margin: [0, 5, 0, 0] },
+                  //   { text: '40X50X60', margin: [0, 5, 0, 0] },
+                  // ],
+                  [
+                    { text: 'Weight(lbs)', margin: [0, 5, 0, 0] },
+                    { text: totalWeight, margin: [0, 5, 0, 0] },
+                  ],
+                  [
+                    { text: 'Total Packages', margin: [0, 5, 0, 0] },
+                    { text: shipRequest.Items.length, margin: [0, 5, 0, 0] },
+                  ],
+                ],
+              },
+              layout: 'noBorders',
+              margin: [160, 0, 0, 0], // Adds spacing between the QR code and the text
+            },
+          ],
+          margin: [0, 10, 0, 0], // Margin to add space between the QR code and the content
+        },
+
+        // Order ID in a Box
+        {
+          table: {
+            widths: ['auto'],
+            body: [
+              [
+                {
+                  stack: [
+                    {
+                      text:
+                        'Ship Request ID: ' +
+                        shipRequest.HeaderInfo.DocumentNumber,
+                      bold: true,
+
+                      margin: [20, 0, 0, 5],
+                    },
+                  ],
+                  border: [false, false, false, false], // Add borders around the cell
+                  margin: [0, 0, 0, 0],
+                },
+              ],
+            ],
+          },
+          layout: {
+            hLineWidth: function () {
+              return 1; // Set the line width for the horizontal borders
+            },
+            vLineWidth: function () {
+              return 1; // Set the line width for the vertical borders
+            },
+          },
+          margin: [0, -40, 0, 0], // Margin around the Order ID box
+        },
+
+        // Sender and Recipient Information Table
+        {
+          table: {
+            widths: ['50%', '50%'],
+            body: [
+              [
+                {
+                  text: 'Sender Information',
+                  style: 'tableHeader',
+                  fillColor: '#eeeeee',
+                  color: 'black',
+                  alignment: 'left',
+                },
+                {
+                  text: 'Recipient Information',
+                  style: 'tableHeader',
+                  fillColor: '#eeeeee',
+                  color: 'black',
+                  alignment: 'left',
+                },
+              ],
+              [
+                {
+                  stack: [
+                    {
+                      text: 'Company Name: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.Shipper.COMPANY,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    {
+                      text: 'Contact Name: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.Shipper.CONTACT,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    {
+                      text: 'Address1: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.Shipper.ADDRESS_LINE1,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    {
+                      text: 'City, State Zip: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text:
+                        shipRequest.Shipper.CITY +
+                        ', ' +
+                        shipRequest.Shipper.STATE +
+                        ' ' +
+                        shipRequest.Shipper.ZIPCODE,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    {
+                      text: 'Phone: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.Shipper.PHONE,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    {
+                      text: 'Email: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.Shipper.EMAIL,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                  ],
+
+                  // { text: 'Contact Name: David' },
+                  // { text: 'Address1: 3695 Peachtree Pkwy' },
+                  // { text: 'Address2: St 678' },
+                  // { text: 'City, State Zip: Suwanee, GA 30024' },
+                  // { text: 'Phone: 8888888888' },
+                  // { text: 'Email: info@jpmorgan.com' },
+                },
+                {
+                  stack: [
+                    {
+                      text: 'Company Name: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.ShipTo.COMPANY,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    {
+                      text: 'Contact Name: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.ShipTo.CONTACT,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    {
+                      text: 'Address1: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.ShipTo.ADDRESS_LINE1,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    {
+                      text: 'City, State Zip: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text:
+                        shipRequest.ShipTo.CITY +
+                        ', ' +
+                        shipRequest.ShipTo.STATE +
+                        ' ' +
+                        shipRequest.ShipTo.ZIPCODE,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    {
+                      text: 'Phone: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.ShipTo.PHONE,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    {
+                      text: 'Email: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.ShipTo.EMAIL,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                  ],
+                },
+              ],
+            ],
+          },
+          layout: {
+            hLineWidth: function () {
+              return 1; // Set the line width for the horizontal borders
+            },
+            vLineWidth: function () {
+              return 1; // Set the line width for the vertical borders
+            },
+            hLineColor: function () {
+              return '#000'; // Black color for the borders
+            },
+            vLineColor: function () {
+              return '#000'; // Black color for the borders
+            },
+          },
+          margin: [0, 30, 0, 20], // Margin around the table
+        },
+
+        {
+          text: 'Item Details',
+          style: 'subheader',
+        },
+        // Shipment Details Table
+        {
+          table: {
+            headerRows: 1,
+            margin: [0, 10, 0, 0],
+            // fillColor: '#eeeeee',
+            // color: 'black',
+            widths: ['auto', '*', '*', 'auto', 'auto', 'auto'],
+            body: this.getBodyContent(shipRequest),
+          },
+        },
+
+        // Special Instructions and Services Section
+        {
+          text: 'Special Instructions and Services',
+          style: 'subheader',
+          margin: [0, 25, 0, 10],
+        },
+        {
+          columns: [
+            {
+              width: '*',
+              text: [
+                { text: 'Signature Required on Delivery ' },
+                { text: '[   ]  ' },
+                { text: 'Fragile ' },
+                { text: '[   ]  ' },
+                { text: 'Perishable ' },
+                { text: '[   ]  ' },
+                { text: 'Hazmat Materials ' },
+                { text: '[   ]' },
+              ],
+            },
+          ],
+          margin: [0, 0, 0, 10],
+        },
+
+        // Other Instructions Section with a Box
+        { text: 'Other Instructions', margin: [0, 10, 0, 0] },
+        {
+          table: {
+            widths: ['*'],
+            body: [
+              [
+                {
+                  text: '', // Empty space to create the appearance of an input box
+                  border: [true, true, true, true],
+                  margin: [0, 15, 0, 15],
+                },
+              ],
+            ],
+          },
+          layout: {
+            hLineWidth: function () {
+              return 1;
+            },
+            vLineWidth: function () {
+              return 1;
+            },
+          },
+          margin: [0, 5, 0, 20], // Margin around the other instructions box
+        },
+
+        // Payment Information Section
+        {
+          text: 'Payment Information',
+          style: 'subheader',
+          margin: [0, 0, 0, 0],
+        },
+        {
+          columns: [
+            {
+              width: '*',
+              stack: [
+                { text: 'Account Number:', margin: [0, 10, 0, 0] },
+                { text: 'Billing Information:', margin: [0, 10, 0, 0] },
+              ],
+            },
+          ],
+        },
+
+        // Adding a red horizontal line below the header
+        {
+          canvas: [
+            {
+              type: 'line',
+              x1: 0,
+              y1: 0,
+              x2: 515, // Width of the page to span the entire width
+              y2: 0,
+              lineWidth: 1,
+              lineColor: 'red',
+            },
+          ],
+          margin: [0, 20, 0, 10], // Adds some margin around the line for spacing
+        },
+        {
+          text: 'Copyright ©2024 JPMorgan Chase & Co. All rights reserved.',
+          alignment: 'center',
+          margin: [0, -5, 0, 0],
+        },
+      ],
+      styles: {
+        header: { fontSize: 16, bold: false },
+        subheader: { fontSize: 12, bold: false, margin: [0, 10, 0, 5] },
+        tableHeader: {
+          bold: false,
+          fontSize: 10,
+          fillColor: '#eeeeee',
+          color: 'black',
+          margin: [0, 5, 0, 5],
+        },
+      },
+      defaultStyle: {
+        fontSize: 9,
+      },
+    };
+  }
+
+  formatDimension(dimension) {
+    return dimension
+      .split('X')
+      .map((num) =>
+        parseInt(num, 10) < 10 && num.length === 1 ? '0' + num : num
+      )
+      .join('X');
+  }
+
+  getBodyContent(shipRequest) {
+    // Add the header row
+    const body = [
+      [
+        { text: '#', style: 'tableHeader' },
+        { text: 'Product Code', style: 'tableHeader' },
+        { text: 'Description', style: 'tableHeader' },
+        { text: 'Quantity', style: 'tableHeader' },
+        { text: 'Dimensions', style: 'tableHeader' },
+        { text: 'Weight(lbs)', style: 'tableHeader' },
+      ],
+    ];
+
+    // Add rows dynamically based on the items
+    shipRequest.Items.forEach((item, index) => {
+      body.push([
+        (index + 1).toString(), // Serial number
+        item.ProductNo, // Product Code
+        item.Description, // Description
+        { text: item.Quantity, alignment: 'right' }, // Quantity aligned right
+        this.formatDimension(item.Dimension), // Dimensions
+        { text: item.UnitWeight, alignment: 'center' }, // Weight aligned center
+      ]);
+    });
+
+    return body;
+  }
+  /////////////////////////////////////////////
   ship(shipRequest) {
-    console.log("issue",shipRequest);
+    console.log('issue', shipRequest);
     this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
     this.rowDataService.setFromURLData('shiprequest');
     this.rowDataService.setShipFromData(shipRequest);
@@ -391,24 +925,23 @@ export class ShipRequestComponent implements OnInit {
   columnConfig: any;
   userId: string;
   countVisibleTrue: number = 0;
-  locationData : any;
-  openRecordsCount
-  cancelledRecordsCount
-  shippedRecordsCount
-  documentCountList :any;
+  locationData: any;
+  openRecordsCount;
+  cancelledRecordsCount;
+  shippedRecordsCount;
+  documentCountList: any;
   ngOnInit(): void {
     console.log(this.userId);
-   // this.locationData = this.storageService.getItem('data');
+    // this.locationData = this.storageService.getItem('data');
     // Call the service method to post the column conf
     this.xfservice.getLocationMasterData().subscribe((data) => {
       this.progressDetails.shipmentState = data.shipmentstatuses;
       this.isProgressDataAvl = true;
       this.locationData = data;
-      if(this.locationData != undefined)
-        {
-          this.xfservice
+      if (this.locationData != undefined) {
+        this.xfservice
           .getxFormRecordsByFromName('ShipRequest')
-          .subscribe((data: any) => {  
+          .subscribe((data: any) => {
             data.sort((a, b) => b.id - a.id);
             const validData = data.filter((item: any) => {
               const details = item.details;
@@ -418,10 +951,10 @@ export class ShipRequestComponent implements OnInit {
             let openCount = 0;
             let shippedCount = 0;
             let cancelledCount = 0;
-      
+
             validData.forEach((item: any) => {
               const details = item.details;
-      
+
               // Handling Status and Open/Close logic
               if (details?.HeaderInfo?.Status === 'Open') {
                 details.items = this.generateOpenItems(details);
@@ -431,63 +964,63 @@ export class ShipRequestComponent implements OnInit {
                 details.items = this.generateItems(details);
                 details.isOpenStatus = false;
                 shippedCount++; // Increment shippedCount if status is 'Shipped'
-              } 
-              else if(details?.HeaderInfo?.Status === 'Cancelled'){
+              } else if (details?.HeaderInfo?.Status === 'Cancelled') {
                 details.items = this.generateItems(details);
                 details.isOpenStatus = false;
                 cancelledCount++; // Increment shippedCount if
-              }
-              else {
+              } else {
                 details.items = this.generateItems(details);
                 details.isOpenStatus = false;
               }
-      
+
               if (details?.Packages && details?.Packages.length > 0) {
                 // Loop through all packages to find the tracking number
-                const trackingNumber = details.Packages.find(pkg => pkg.TrackingNumber)?.TrackingNumber;
-                details.TrackingNumber = trackingNumber || '';  // Default if no tracking number is found
+                const trackingNumber = details.Packages.find(
+                  (pkg) => pkg.TrackingNumber
+                )?.TrackingNumber;
+                details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
               }
-      
+
               if (details?.CarrierDetails) {
                 // Assuming details contains a ServiceCode you want to match dynamically
                 const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
                 // Find the matching service based on ServiceCode
-                const matchedService = this.locationData?.carrierservices.find(service => service.ServiceCode === serviceCodeToMatch);
-      
+                const matchedService = this.locationData?.carrierservices.find(
+                  (service) => service.ServiceCode === serviceCodeToMatch
+                );
+
                 if (matchedService) {
                   const serviceName = matchedService.ServiceName;
                   // Push the details with the matched service name
                   this.shipRequests.push({
                     ...details,
                     TrackingNumber: details?.TrackingNumber,
-                    ServiceName: serviceName // push the dynamically found ServiceName
+                    ServiceName: serviceName, // push the dynamically found ServiceName
                   });
-                }
-                else
-                {
+                } else {
                   this.shipRequests.push({
                     ...details,
                     TrackingNumber: details?.TrackingNumber,
-                    ServiceName: details?.CarrierDetails.ServiceName // push the dynamically found ServiceName
+                    ServiceName: details?.CarrierDetails.ServiceName, // push the dynamically found ServiceName
                   });
                 }
-        }
-      });
-      
+              }
+            });
+
             // Store the counts in variables or use them as needed
             this.totalRecords = validData.length;
             this.openRecordsCount = openCount; // Add this property to track open count
             this.shippedRecordsCount = shippedCount;
-            this.cancelledRecordsCount = cancelledCount // Add this property to track shipped count
+            this.cancelledRecordsCount = cancelledCount; // Add this property to track shipped count
             this.documentCountList = {
-              'totalRecords': this.totalRecords || 0,
-              'openRecords' : this.openRecordsCount|| 0,
-              'shippedRecords' : this.shippedRecordsCount|| 0,
-              'cancelledRecords': this.cancelledRecordsCount || 0
-            }
+              totalRecords: this.totalRecords || 0,
+              openRecords: this.openRecordsCount || 0,
+              shippedRecords: this.shippedRecordsCount || 0,
+              cancelledRecords: this.cancelledRecordsCount || 0,
+            };
             this.isDataLoaded = true;
           });
-        }
+      }
     });
   }
 
@@ -539,13 +1072,12 @@ export class ShipRequestComponent implements OnInit {
       .join('\n');
   }
 
-  iconClick(event){
-    let d = document.getElementById("columnConfig");
+  iconClick(event) {
+    let d = document.getElementById('columnConfig');
     d.style.display = 'block';
-
   }
 
-  receiveData(data:any) {
+  receiveData(data: any) {
     this.finalColumns = data;
   }
 
@@ -554,17 +1086,19 @@ export class ShipRequestComponent implements OnInit {
   }
 
   trackingSteps = [
-    { status: 'Cancelled', image: 'assets/images/Cancelled.png' },  // Arrow images for each status
-    { status: 'Delivered', image: 'assets/images/Delivered.png' },
-    { status: 'In-Transit', image: 'assets/images/In-Transit.png' },
-    { status: 'Shipped', image: 'assets/images/Shipped.png' }
+    { status: 'Cancelled', image: 'assets/images/statusProgress.png' }, // Arrow images for each status
+    { status: 'Delivered', image: 'assets/images/statusProgress.png' },
+    { status: 'In-Transit', image: 'assets/images/statusProgress.png' },
+    { status: 'Shipped', image: 'assets/images/statusProgress.png' },
   ];
-  
+
   getCurrentStepImage(status): string {
-    const currentStep = this.trackingSteps.find(step => step.status === status);
+    const currentStep = this.trackingSteps.find(
+      (step) => step.status === status
+    );
     return currentStep ? currentStep.image : '';
   }
-  
+
   getRowBackgroundColor(date: string): string {
     if (!this.colorCache[date]) {
       if (this.lastDate !== date) {
@@ -579,85 +1113,117 @@ export class ShipRequestComponent implements OnInit {
   OpenStatusbar = (shipRequest: any) => {
     // console.log(shipRequest);
     //
-    this.selectedCarrierType = shipRequest.CarrierDetails['Carrier']?.toLocaleLowerCase();
+    this.selectedCarrierType =
+      shipRequest.CarrierDetails['Carrier']?.toLocaleLowerCase();
     //
     const payload = GetStatusPayload(this.selectedCarrierType);
-   this.filterShipment = {
+    this.filterShipment = {
       carrierName: shipRequest.CarrierDetails.Carrier,
       trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
       service: shipRequest.CarrierDetails.ServiceName,
       deliveredTo: shipRequest.ShipTo.COMPANY,
-      shipDate: shipRequest.HeaderInfo.ShipDate ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate): '',
-      standardTransit: shipRequest.HeaderInfo.ShipDate ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate)+ ' before '+ this.TableformatTime(shipRequest.HeaderInfo.ShipDate): '',
-      delivered: shipRequest.HeaderInfo.ShipDate ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate)+ ' at '+this.TableformatTime(shipRequest.HeaderInfo.ShipDate): '',
+      shipDate: shipRequest.HeaderInfo.ShipDate
+        ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate)
+        : '',
+      standardTransit: shipRequest.HeaderInfo.ShipDate
+        ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate) +
+          ' before ' +
+          this.TableformatTime(shipRequest.HeaderInfo.ShipDate)
+        : '',
+      delivered: shipRequest.HeaderInfo.ShipDate
+        ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate) +
+          ' at ' +
+          this.TableformatTime(shipRequest.HeaderInfo.ShipDate)
+        : '',
       signedBy: shipRequest.ShipTo.CONTACT,
-      status: 'Delivered'
+      status: 'Delivered',
     };
-    this.xfservice.getTrackShippingStatus(payload, this.selectedCarrierType).subscribe({
-      next: (data: any) => {
-        const dataResult = data[0].length > 0 ? data[0]: data;
-        this.selectedShippingStatusData = dataResult && dataResult.length > 0 && dataResult.map((record: any) => ({
-          ...record,
-          documentNumber: shipRequest.HeaderInfo?.DocumentNumber,
-          trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
-          carrierDetails: shipRequest.CarrierDetails,
-          shipFrom: shipRequest.ShipFrom,
-          shipTo: shipRequest.ShipFrom,
-          shipperContact: shipRequest.Shipper['CONTACT'],
-          shipDate: shipRequest.HeaderInfo['ShipDate'],
-          statusImgData: GetStatusImageData(record.StatusCode),
-          DateTime: GetDateTimeFromNumber(record.DateTime) // Update the 'date' column
-        }));
-        // this.selectedShippingStatusData = data[0];
-        this.shippingStatusData = shippingStatus;
-        this.filterEventData=this.transformDataList(this.selectedShippingStatusData)
-        if(this.selectedShippingStatusData.length > 0){
-          //
-          Promise.resolve(formatTrackingData(this.selectedShippingStatusData)).then((x) => {
-            this.travelHistory = x;
-            this.cd.markForCheck();
-          });
-        }
-        this.displaySidebar = true;
-      },
-      error: (err) => {
-        console.error('Error fetching shipping status:', err);
-      }
-    });
-  }
+    this.xfservice
+      .getTrackShippingStatus(payload, this.selectedCarrierType)
+      .subscribe({
+        next: (data: any) => {
+          const dataResult = data[0].length > 0 ? data[0] : data;
+          this.selectedShippingStatusData =
+            dataResult &&
+            dataResult.length > 0 &&
+            dataResult.map((record: any) => ({
+              ...record,
+              documentNumber: shipRequest.HeaderInfo?.DocumentNumber,
+              trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
+              carrierDetails: shipRequest.CarrierDetails,
+              shipFrom: shipRequest.ShipFrom,
+              shipTo: shipRequest.ShipFrom,
+              shipperContact: shipRequest.Shipper['CONTACT'],
+              shipDate: shipRequest.HeaderInfo['ShipDate'],
+              statusImgData: GetStatusImageData(record.StatusCode),
+              DateTime: GetDateTimeFromNumber(record.DateTime), // Update the 'date' column
+            }));
+          // this.selectedShippingStatusData = data[0];
+          this.shippingStatusData = shippingStatus;
+          this.filterEventData = this.transformDataList(
+            this.selectedShippingStatusData
+          );
+          if (this.selectedShippingStatusData.length > 0) {
+            //
+            Promise.resolve(
+              formatTrackingData(this.selectedShippingStatusData)
+            ).then((x) => {
+              this.travelHistory = x;
+              this.cd.markForCheck();
+            });
+          }
+          this.displaySidebar = true;
+        },
+        error: (err) => {
+          console.error('Error fetching shipping status:', err);
+        },
+      });
+  };
 
   TableformatDate(input: string): string {
     const date = new Date(input);
-    const options: Intl.DateTimeFormatOptions = { year: '2-digit', month: '2-digit', day: '2-digit' };
+    const options: Intl.DateTimeFormatOptions = {
+      year: '2-digit',
+      month: '2-digit',
+      day: '2-digit',
+    };
     return date.toLocaleDateString('en-US', options).replace(/\//g, '/');
   }
-  
+
   TableformatTime(input: string): string {
     const date = new Date(input);
-    const options: Intl.DateTimeFormatOptions = { hour: 'numeric', minute: 'numeric', hour12: true };
+    const options: Intl.DateTimeFormatOptions = {
+      hour: 'numeric',
+      minute: 'numeric',
+      hour12: true,
+    };
     return date.toLocaleTimeString('en-US', options);
   }
 
   // Function to transform and sort data
-transformDataList(inputList: any[]): any[] {
-  const filteredInputList = inputList.filter(item => item.DateTime !== undefined);
-  const groupedData = this.groupByDate(filteredInputList);
+  transformDataList(inputList: any[]): any[] {
+    const filteredInputList = inputList.filter(
+      (item) => item.DateTime !== undefined
+    );
+    const groupedData = this.groupByDate(filteredInputList);
 
-  return Object.keys(groupedData)
-    .sort((a, b) => new Date(a).getTime() - new Date(b).getTime()) // Sort by date
-    .map(date => ({
-      date: this.formatDate(new Date(date)),
-      details: this.sortByTime(groupedData[date].map(entry => ({
-        time: this.formatTime(new Date(entry.DateTime)),
-        location: entry.Location || '', // Handle optional location
-        status: entry.status
-      })))
-    }));
+    return Object.keys(groupedData)
+      .sort((a, b) => new Date(a).getTime() - new Date(b).getTime()) // Sort by date
+      .map((date) => ({
+        date: this.formatDate(new Date(date)),
+        details: this.sortByTime(
+          groupedData[date].map((entry) => ({
+            time: this.formatTime(new Date(entry.DateTime)),
+            location: entry.Location || '', // Handle optional location
+            status: entry.status,
+          }))
+        ),
+      }));
   }
   groupByDate(inputList: any[]): { [key: string]: any[] } {
     return inputList.reduce((acc, item) => {
-      if (!this.isISO8601Format(item.DateTime)){
-        item.DateTime=this.convertToISO8601(item.DateTime)
+      if (!this.isISO8601Format(item.DateTime)) {
+        item.DateTime = this.convertToISO8601(item.DateTime);
       }
       const dateKey = new Date(item.DateTime).toISOString().split('T')[0]; // Group by date in YYYY-MM-DD format
       if (!acc[dateKey]) {
@@ -670,17 +1236,17 @@ transformDataList(inputList: any[]): any[] {
   convertTo24HourTime(time: string): Date {
     const [timePart, period] = time.split(' ');
     let [hours, minutes] = timePart.split(':').map(Number);
-  
+
     if (period === 'PM' && hours !== 12) {
       hours += 12;
     }
     if (period === 'AM' && hours === 12) {
       hours = 0;
     }
-  
+
     return new Date(1970, 0, 1, hours, minutes);
   }
-  
+
   sortByTime(details: any[]): any[] {
     return details.sort((a, b) => {
       const timeA = this.convertTo24HourTime(a.time);
@@ -690,46 +1256,58 @@ transformDataList(inputList: any[]): any[] {
   }
   isISO8601Format(dateStr) {
     // Regular expression to check for ISO 8601 format
-    const iso8601Pattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+\-]\d{2}:\d{2})$/;
+    const iso8601Pattern =
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+\-]\d{2}:\d{2})$/;
     return iso8601Pattern.test(dateStr);
   }
-  
+
   convertToISO8601(dateStr) {
     // Parse the date and time string
     const [datePart, timePart, period] = dateStr.split(/[\s:]+/);
     const [month, day, year] = datePart.split('/').map(Number);
     const [hours, minutes] = [parseInt(timePart, 10), parseInt(timePart, 10)];
-  
+
     // Adjust hours for AM/PM
     let hour24 = hours;
     if (period === 'PM' && hour24 !== 12) {
-        hour24 += 12;
+      hour24 += 12;
     } else if (period === 'AM' && hour24 === 12) {
-        hour24 = 0;
+      hour24 = 0;
     }
-  
+
     // Create a Date object
     const date = new Date(year, month - 1, day, hour24, minutes);
-  
+
     // Convert to ISO string
     let isoString = date.toISOString();
-  
+
     // Adjust to local time zone offset (replace with actual timezone if known)
     const offset = new Date().getTimezoneOffset() * -1;
     const offsetHours = String(Math.floor(offset / 60)).padStart(2, '0');
     const offsetMinutes = String(offset % 60).padStart(2, '0');
     const offsetSign = offset >= 0 ? '+' : '-';
-  
+
     // Format ISO 8601 with timezone offset
-    isoString = isoString.replace('Z', `${offsetSign}${offsetHours}:${offsetMinutes}`);
-  
+    isoString = isoString.replace(
+      'Z',
+      `${offsetSign}${offsetHours}:${offsetMinutes}`
+    );
+
     return isoString;
   }
   formatTime(date: Date): string {
-    return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+    return date.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
   }
   formatDate(date: Date): string {
-    const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: '2-digit', day: '2-digit' };
+    const options: Intl.DateTimeFormatOptions = {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    };
     return new Intl.DateTimeFormat('en-US', options).format(date);
   }
 }

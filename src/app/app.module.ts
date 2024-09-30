@@ -176,6 +176,9 @@ import { ColConfigComponent } from './col-config/col-config.component';
 import { ConfirmPopupComponent } from './popup/confirm-popup/confirm-popup.component';
 import { DialogTableComponent } from './dialog-table/dialog-table.component';
 import { ShipToComponent } from './popup/ship-to/ship-to.component';
+import { AESDirectComponent } from './aesdirect/aesdirect.component';
+import { AddEeiComponent } from './add-eei/add-eei.component';
+import { IntermediateConsigneeFormComponent } from './intermediate-consignee-form/intermediate-consignee-form.component';
 import { RoutingGuideComponent } from './routing-guide/routing-guide.component';
 import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-modal.component';
 
@@ -242,6 +245,9 @@ import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-
         ConfirmPopupComponent,
         DialogTableComponent,
         ShipToComponent,
+        AESDirectComponent,
+        AddEeiComponent,
+        IntermediateConsigneeFormComponent,
         RoutingGuideComponent,
         RoutingGuideModalComponent
     ],
