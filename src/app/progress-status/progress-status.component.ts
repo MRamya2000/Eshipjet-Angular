@@ -33,12 +33,7 @@ export class ProgressStatusComponent implements OnInit {
   inActive: number = 20;
   statusProgressBarClick() {}
   onTitleBtnClick() {
-    if(this.buttonTitle === 'Add EEI'){
-      this.router.navigate(['/home/AddEEIPopup']);
-    }
-    else{
-      this.router.navigate(['/home/shiprequestmodal']);
-    }
+  
   }
   ngOnInit(): void {
   }
@@ -75,6 +70,12 @@ export class ProgressStatusComponent implements OnInit {
  
   }
   callParentView(): void {
+    if(this.buttonTitle === 'Add EEI'){
+      this.router.navigate(['/home/AddEEIPopup']);
+    }
+    else{
+      this.router.navigate(['/home/shiprequestmodal']);
+    }
     if (this.sharedViewFunction) {
       this.sharedViewFunction(); 
     }
