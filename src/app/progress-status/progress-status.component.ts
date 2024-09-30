@@ -33,7 +33,12 @@ export class ProgressStatusComponent implements OnInit {
   inActive: number = 20;
   statusProgressBarClick() {}
   onTitleBtnClick() {
-    this.router.navigate(['/home/shiprequestmodal']);
+    if(this.buttonTitle === 'Add EEI'){
+      this.router.navigate(['/home/AddEEIPopup']);
+    }
+    else{
+      this.router.navigate(['/home/shiprequestmodal']);
+    }
   }
   ngOnInit(): void {
   }
@@ -41,13 +46,13 @@ export class ProgressStatusComponent implements OnInit {
   ngOnChanges(changes: SimpleChanges) {
     if (changes['parentResponse'] && changes['parentResponse'].currentValue) {
       this.pageTitle=this.parentResponse.pageTitle
-      this.isButtonAvl=this.parentResponse.isButtonAvl
+      this.isButtonAvl=this.parentResponse.isButtonAvl;
       if (this.isButtonAvl){
         this.buttonTitle=this.parentResponse.buttonTitle
       }
-      this.cancelProgress = this.parentResponse.shipmentState.find(item => item.code=="CAN" );
-      this.shippedProgress = this.parentResponse.shipmentState.find(item => item.code=="SPD" );
-      this.openProgress = this.parentResponse.shipmentState.find(item => item.code=="OPN" );
+      this.cancelProgress = this.parentResponse.shipmentState?.find(item => item.code=="CAN" );
+      this.shippedProgress = this.parentResponse.shipmentState?.find(item => item.code=="SPD" );
+      this.openProgress = this.parentResponse.shipmentState?.find(item => item.code=="OPN" );
     }
   }
   activeCheck(type:string): void{
