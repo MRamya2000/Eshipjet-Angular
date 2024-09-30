@@ -74,23 +74,29 @@ export class ColConfigComponent {
         //this.userId = item[0].details.user_id;
         let visibleColumnList;
         if (columnConfig) {
-          const locationConfigKey=this.ConfigKey
+          const locationConfigKey = this.ConfigKey;
           var trackIndex;
-          for (let i = 0; i < columnConfig.length; i++){
-           if(columnConfig[i][locationConfigKey]) {
-             trackIndex=i
+          for (let i = 0; i < columnConfig.length; i++) {
+            if (columnConfig[i][locationConfigKey]) {
+              trackIndex = i;
+            }
           }
-          }
-  
-          if (locationConfigKey && columnConfig[trackIndex][locationConfigKey]) {
+
+          if (
+            locationConfigKey &&
+            columnConfig[trackIndex][locationConfigKey]
+          ) {
             const locationConfig = columnConfig[trackIndex][locationConfigKey]; // This will give you the array of headers
             // Now you can work with locationConfig
           }
-  
-          if (locationConfigKey && columnConfig[trackIndex][locationConfigKey]) {
+
+          if (
+            locationConfigKey &&
+            columnConfig[trackIndex][locationConfigKey]
+          ) {
             visibleColumnList = this.columns.map((columnItem) => {
               let isVisible = false;
-  
+
               // Check if the header exists in the 'location' array
               if (
                 columnConfig[trackIndex][locationConfigKey].includes(
@@ -99,7 +105,7 @@ export class ColConfigComponent {
               ) {
                 isVisible = true;
               }
-  
+
               // Set visibility based on whether the header is found
               if (isVisible) {
                 this.countVisibleTrue++;
@@ -110,7 +116,7 @@ export class ColConfigComponent {
               }
               return columnItem; // Ensure each object is returned to update the array
             });
-  
+
             // Check if columnConfig is a valid object and update columns
             if (typeof columnConfig === 'object' && columnConfig !== null) {
               this.filteredColumns = visibleColumnList.map((col) => ({
@@ -120,13 +126,11 @@ export class ColConfigComponent {
               this.backupColumns = visibleColumnList.map((col) => ({ ...col }));
               this.cdr.detectChanges(); // Manually trigger change detection
             }
-          } 
-          else {
-            console.log("inside else")
+          } else {
+            console.log('inside else');
             // Handle missing or invalid columnConfig
             if (this.userId) {
-              console.log(
-              );
+              console.log();
               this.postDefaultColumnConfiguration(this.userId);
             } else {
               console.error(
@@ -134,21 +138,19 @@ export class ColConfigComponent {
               );
             }
           }
-        } 
-        
+        }
+
         this.filteredColumns = [...this.columns];
-        this.filteredColumns.forEach((item)=>
-          {
-            if( item.visible ==false){
-              this.selectAll=false
-            }
-          })
-      this.finalColumns.emit(this.filteredColumns);
+        this.filteredColumns.forEach((item) => {
+          if (item.visible == false) {
+            this.selectAll = false;
+          }
+        });
+        this.finalColumns.emit(this.filteredColumns);
       }
-      
     });
   }
-  
+
   postDefaultColumnConfiguration(user) {
     //  const userId = user; // Replace with actual user ID
     this.postColumns = this.columns
@@ -250,40 +252,71 @@ export class ColConfigComponent {
     console.log('Filtered Columns:', this.filteredColumns); // Debugging
   }
 
-  showOverlay(event: Event) {
-    if (this.overlayPanel) {
-      this.cancelColumnConfig();
-      this.overlayPanel.show(event);
-      // Call your function here when the panel is shown
-      setTimeout(() => {
-        if (this.overlayPanel && this.overlayPanel.container) {
-          this.overlayPanel.container.style.top = '120px';
-          this.overlayPanel.container.style.left = '79%';
-          this.overlayPanel.container.style.width = '300px';
-        }
-      //   const viewportHeight = window.innerHeight;
-      // const overlayElement = this.overlayPanel.container;
+  // showOverlay(event: Event) {
+  //   if (this.overlayPanel) {
+  //     this.cancelColumnConfig();
+  //     this.overlayPanel.show(event);
+  //     // Call your function here when the panel is shown
+  //     setTimeout(() => {
+  //       if (this.overlayPanel && this.overlayPanel.container) {
+  //         this.overlayPanel.container.style.top = '120px';
+  //         this.overlayPanel.container.style.left = '79%';
+  //         this.overlayPanel.container.style.width = '300px';
+  //       }
+  //     //   const viewportHeight = window.innerHeight;
+  //     // const overlayElement = this.overlayPanel.container;
 
-      // if (overlayElement) {
-      //   // Get the position of the target (the img element)
-      //   const targetRect = (event.target as HTMLElement).getBoundingClientRect();
-      //   const spaceAbove = targetRect.top;
-      //   const spaceBelow = viewportHeight - targetRect.bottom;
+  //     // if (overlayElement) {
+  //     //   // Get the position of the target (the img element)
+  //     //   const targetRect = (event.target as HTMLElement).getBoundingClientRect();
+  //     //   const spaceAbove = targetRect.top;
+  //     //   const spaceBelow = viewportHeight - targetRect.bottom;
 
-      //   // Set max height for overlay
-      //   if (spaceBelow > spaceAbove) {
-      //     overlayElement.style.maxHeight = `${spaceBelow - 20}px`;
-      //   } else {
-      //     overlayElement.style.maxHeight = `${spaceAbove - 20}px`;
-      //   }
-      // }
-      }, 0);
-    }
-  }
+  //     //   // Set max height for overlay
+  //     //   if (spaceBelow > spaceAbove) {
+  //     //     overlayElement.style.maxHeight = `${spaceBelow - 20}px`;
+  //     //   } else {
+  //     //     overlayElement.style.maxHeight = `${spaceAbove - 20}px`;
+  //     //   }
+  //     // }
+  //     }, 0);
+  //   }
+  // }
+  showOverlay(event: MouseEvent): void {
+    this.overlayPanel.show(event);
   
-
-
-
+    setTimeout(() => {
+      // Perform the positioning adjustment after the overlay has been rendered
+      const targetElement = event.target as HTMLElement;
+      const targetRect = targetElement.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const overlayElement = this.overlayPanel.container;
+  
+      if (overlayElement) {
+        // Calculate the left position for the overlay to be placed to the left of the image
+        const overlayLeft = targetRect.left - overlayElement.offsetWidth + window.scrollX;
+  
+        // Calculate the default vertical midpoint position of the overlay
+        let overlayTop = targetRect.top + window.scrollY + targetRect.height / 2 - overlayElement.offsetHeight / 2;
+  
+        // Adjust the top position if the bottom half of the overlay is not visible
+        const overlayBottom = overlayTop + overlayElement.offsetHeight;
+        if (overlayBottom > viewportHeight) {
+          // Move up the overlay so the bottom fits in the viewport
+          overlayTop = viewportHeight - overlayElement.offsetHeight - 10; // Adjust for padding if needed
+        }
+  
+        // Ensure that the overlay does not go above the viewport
+        if (overlayTop < 10) {
+          overlayTop = 10; // Adjust to prevent it from going too far up
+        }
+  
+        // Set the final positioning of the overlay
+        overlayElement.style.left = `${overlayLeft}px`;
+        overlayElement.style.top = `${overlayTop}px`;
+      }
+    }, 0); // Execute after the current JavaScript task has completed
+  }
 
   SelectAll(event) {
     if (event) {
