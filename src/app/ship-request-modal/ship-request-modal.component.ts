@@ -234,9 +234,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
   shipLabelConfirmPopUpVisible: boolean = false;
   shipLabelConfirmFieldsData :any = {};
   receiveData(data: any) {
-    this.finalColumns = data;
-    this.allColumns = data;
-    this.cdr.detectChanges();
+    this.finalColumns = data.map(col=> ({...col}));
+    this.allColumns = data.map(col=> ({...col}));
   }
   ngAfterContentInit(): void {
     this.selectMinFreightRow()

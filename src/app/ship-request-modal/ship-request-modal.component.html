@@ -429,7 +429,7 @@
                             <ng-template pTemplate="header">
                                 <tr>
                                     <th>#</th>
-                                    <ng-container *ngFor="let col of finalColumns">
+                                    <ng-container *ngFor="let col of finalColumns | visibleColumns">
                                         <th *ngIf="isColumnVisible(col.fieldName)"
                                             [ngStyle]="getHeaderStyle(col.fieldName)">
                                             {{ col.header }}
@@ -473,7 +473,7 @@
                                     <td [ngStyle]="{ 'width': '50px'}">
                                         {{ rowIndex + 1 }}
                                     </td>
-                                    <ng-container *ngFor="let col of finalColumns">
+                                    <ng-container *ngFor="let col of finalColumns | visibleColumns">
                                         <td *ngIf="isColumnVisible(col.fieldName)"
                                             [ngStyle]="getCellStyle(col.fieldName)" (click)="onRowClick(rowIndex)"
                                             pEditableColumn>
