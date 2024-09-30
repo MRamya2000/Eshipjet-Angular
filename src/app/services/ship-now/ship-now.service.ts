@@ -69,6 +69,11 @@ export class ShipNowService {
   sendShipRequestCarrier(payload:any): Observable<any> {
     return this.http.post<any>(`${this.baseUrl}/shipments`,payload);
   }
+
+  sendVoidShipment(payload:any): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}/shipments/voidshipment`,payload);
+  }
+
   sendFreightShopRequest(payload:any): Observable<any> {
     return this.http.post<any>(`${this.rateAll}`,payload);
   }
