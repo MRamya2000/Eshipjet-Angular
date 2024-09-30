@@ -247,7 +247,7 @@ import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-
         ShipToComponent,
         AESDirectComponent,
         AddEeiComponent,
-        IntermediateConsigneeFormComponent
+        IntermediateConsigneeFormComponent,
         RoutingGuideComponent,
         RoutingGuideModalComponent
     ],
