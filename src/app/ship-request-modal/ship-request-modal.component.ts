@@ -257,11 +257,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { label: 'Ship Request Profiles', value: 'Ship Request Profiles' },
   ];
   categoryOptions =  [
-    { label: 'P1', value: 'P1' },
-    { label: 'P2', value: 'P2' },
-    { label: 'P3', value: 'P3' },
-    { label: 'P4', value: 'P4' },
-    { label: 'P5', value: 'P5' }
+    { label: 'P1 - Urgent', value: 'P1' },
+    { label: 'P2 - 2 Day Service', value: 'P2' },
+    { label: 'P3 - 3 Day Service', value: 'P3' },
+    { label: 'P4 - Ground', value: 'P4' }
   ];
   selectedShipmentType: string = 'Shipped';
   shipments: any[] = [];
