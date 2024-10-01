@@ -10,8 +10,11 @@ import { StorageService } from 'src/app/services/storage.service';
 export class ChargesComponent implements OnInit {
   shippingCharges :any [] = [];
   @Input() shipment!: any;
+  @Input() refreshFlag: boolean = false;
+
   constructor(private sanitizer: DomSanitizer,private storageService:StorageService){}
  ngOnInit(): void {
+  this.shippingCharges=[];
   //  const data:any = this.storageService.getItem('shipmentData');
   //  if(data)
   //  {
@@ -22,7 +25,12 @@ export class ChargesComponent implements OnInit {
  ngOnChanges(changes: SimpleChanges): void {
   if (changes['shipment'] && changes['shipment'].currentValue) { 
     this.shippingCharges = changes['shipment'].currentValue.shippingCharges || [];
-  }}
+  }
+  if (changes['refreshFlag'] && changes['refreshFlag'].currentValue) {
+    this.ngOnInit();
+  }
+
+}
 // shippingCharges = [
 //   {
 //       "description": "Discount Freight",

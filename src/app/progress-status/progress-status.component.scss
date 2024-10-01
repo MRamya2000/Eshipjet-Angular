@@ -20,7 +20,7 @@
   font-size: 18px !important;
   height: 44px !important;
   font-family: AvenirNextCyrMedium !important;
-  padding: 12px;
+  padding: 10px;
   text-align: center;
   line-height: 0px !important;
   margin-top: 10px !important;
@@ -112,19 +112,19 @@
    cursor: pointer;
 }
 .cancelledprogressbar-cls:hover,.cancelledprogressbar-cls.active{
-  border-bottom: 10px solid  rgb(97 25 7) !important;
+  border-bottom:  10px solid var(--cancelProgress-border-color) !important;
    translate: 0 -4px;
    transition: 0.3s;
    cursor: pointer;
 }
 .shippedProgressbar-cls:hover,.shippedProgressbar-cls.active{
-  border-bottom: 10px solid rgb(14 107 28) !important;
+  border-bottom: 10px solid var(--shippedProgress-border-color) !important;
    translate: 0 -4px;
    transition: 0.3s;
    cursor: pointer;
 }
 .openProgressbar-cls:hover,.openProgressbar-cls.active{
-  border-bottom: 10px solid rgb(193 152 16) !important;
+  border-bottom: 10px solid var(--openProgress-border-color) !important;
    translate: 0 -4px;
    transition: 0.3s;
    cursor: pointer;
