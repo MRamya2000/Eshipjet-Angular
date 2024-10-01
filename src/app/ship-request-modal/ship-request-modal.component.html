@@ -138,6 +138,9 @@
                 <div class="grid m-0">
                     <div class="col-6 pt-0 pb-0 pl-0 pr-0">
                         <!-- Ship from  -->
+                         <div class="tab-icon">
+                        <i (click)="showPopupShipTo()" class="fa-regular fa-plus mt-0" style="cursor: pointer; margin-left: 10px; font-size: 20px;"></i>
+                         </div>
                         <p-tabView class="shipto-sec" [(activeIndex)]="activeTabIndex">
                             <p-tabPanel header="Ship From">
                                 <div class="grid m-0">
@@ -252,7 +255,6 @@
                                             <div class="p-inputgroup p-input-icon-right">
                                                 <i class="pi pi-search" style="cursor: pointer;"
                                                     (click)="showPopup('ShipTo')"></i>
-                                                    <i (click)="showPopupShipTo()" class="fa-regular fa-plus mt-0"></i>
                                                 <input pInputText maxlength="35" id="companyNameTo"
                                                     [(ngModel)]="shipment.ShipTo.COMPANY" />
                                             </div>
@@ -603,7 +605,7 @@
 
 <app-address-book-popup #popup [refreshFlag]="refreshDataFlag" (onSelect)="handleAddressSelect($event)" (onClose)="handlePopupClose()">
 </app-address-book-popup>
-<app-ship-to #shipToPopup [shipment]="addressBook" [addressTypes]="addressTypes" [isDisabled]="isDisabled" [countries]="countries" (onClose)="handlePopupClose()"></app-ship-to>
+<app-ship-to #shipToPopup [shipment]="addressBook" [addressTypes]="addressTypes" [isDisabled]="isDisabled" [countries]="LocationMasterData.countrylist" (onClose)="handlePopupClose()"></app-ship-to>
 
 <app-warning-popup></app-warning-popup>
 
