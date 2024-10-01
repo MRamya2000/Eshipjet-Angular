@@ -11,6 +11,8 @@ import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
 export class InternationalDetailsComponent implements OnInit {
   constructor(private dataService : GetAllDataService,private sharedService: SharedService, private cdr:ChangeDetectorRef){}
   @Input() shipment!: any;
+  @Input() refreshFlag: boolean = false;
+
   ngOnInit(): void {
     this.sharedService.shipment$.subscribe(updatedShipment => {
       console.log(this.shipment);
@@ -304,6 +306,9 @@ ngOnChanges(changes: SimpleChanges): void {
     }
 
 
+  }
+  if (changes['refreshFlag'] && changes['refreshFlag'].currentValue) {
+    this.ngOnInit();
   }
 }
 

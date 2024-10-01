@@ -11,6 +11,7 @@ import {
   EventEmitter,
   SimpleChanges,
   ChangeDetectorRef,
+  Input,
 } from '@angular/core';
 import { Table } from 'primeng/table';
 import { HttpClient, withJsonpSupport } from '@angular/common/http';
@@ -53,6 +54,7 @@ export class DashboardHeaderComponent implements OnInit {
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   showWarning: boolean = false;
   @ViewChild('ot') overlayPanel: OverlayPanel;
+  @Input() refreshFlag: boolean = false;
 
   columns = [
     {
@@ -369,6 +371,13 @@ export class DashboardHeaderComponent implements OnInit {
     {
       this.shipment = dataFromShipRequest;
     } 
+  }
+  ngOnChanges(changes: SimpleChanges) {
+    // Check for changes in shipment or specifically the country
+    
+      if (changes['refreshFlag'] && changes['refreshFlag'].currentValue) {
+        this.ngOnInit();
+      }
   }
   applyFilter(): void {
     const payload = this.transformData(this.filterForm.value);
