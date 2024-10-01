@@ -305,7 +305,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       // Check if the product has no data (all fields are empty or zero)
       if (!product.product && !product.description && product.totalQuantity === 0 && product.balanceQuantity === 0 && product.partialQuantity === 0) {
         // Show a warning message if there is no data
-        this.warningPopup.showWarning('Failed to delete. At least one item is required.');
+        this.warningPopup.showWarning('At least one item is required to proceed with the deletion.');
       } else {
         this.confirmPopup.showConfirm(
           'Are you sure you want to delete this product?',
@@ -456,7 +456,7 @@ bindItemsInfoToProducts(itemsInfo: any[]): void {
 deleteAll() {
   if (this.products.length <= 1) {
     // Show error message if trying to delete when there is only one row
-    this.warningPopup.showWarning('Failed to delete items. At least one item is required.');
+    this.warningPopup.showWarning('At least one item is required to proceed with the deletion.');
   } else {
     this.confirmPopup.showConfirm(
       'Are you sure you want to delete all the product?',
@@ -503,7 +503,7 @@ deleteAllHU()
 {
   if (this.packedItems.length === 0) {
     // Show error message if trying to delete when there is only one row
-    this.warningPopup.showWarning('Nothing to Delete.');
+    this.warningPopup.showWarning('At least one H.U. is required to proceed with the deletion.');
   } else {
     this.confirmPopup.showConfirm(
       'Are you sure you want to delete this item?',

@@ -145,7 +145,7 @@ export class RoutingGuideModalComponent {
       icon: 'pi pi-info-circle',
       message: `
       <div>
-        <p>Do you want to delete this record?</p>
+        <p>Are you sure you want to delete this record?</p>
         <hr />
       </div>`,
       header: 'Confirmation',

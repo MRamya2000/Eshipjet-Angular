@@ -1589,7 +1589,7 @@ if (descriptionIndex !== -1) {
     }
   }
   confirmDelete(rowIndex: number) {
-    this.alertPopup.showConfirm('Do you want to delete this record?',
+    this.alertPopup.showConfirm('Are you sure you want to delete this record?',
       () => {
         this.deleteProduct(rowIndex);
       },
