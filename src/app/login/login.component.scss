@@ -1,14 +1,16 @@
+
 .companyTittleSec{
-  background-color: #062646;
-  height: 65px;
+  background-color:#1E254B;
+  height: 80px;
   text-align: center;
   color: #fff !important;
-  font-family: Baskerville SB  !important;
 }
 .companyTittleSec > h1{
-  line-height: 63px !important;
-  font-size: 25px !important;
+  line-height: 76px !important;
+  font-size: 26px !important;
+  font-weight: 500;
   letter-spacing: 1px;
+  font-family: AvenirNextCyrMedium !important;
 }
 .inner-container {
   height: 100%;
@@ -96,10 +98,10 @@
   opacity: 5;
 }
 
-::placeholder {
-  color: rgba(174, 173, 185, 1) !important;
-  opacity: 1;
-}
+// ::placeholder {
+//   color: rgba(174, 173, 185, 1) !important;
+//   opacity: 1;
+// }
 
 // .eyeicon {
 //   display: flex;
@@ -235,7 +237,7 @@
 // }
 
 .privacy-div {
-  color: #aeadb9 !important;
+  color: #E6E6E6 !important;
   font-weight: 400 !important;
   font-size: 18px !important;
 }
@@ -273,6 +275,17 @@
   align-items: center;
   justify-content: center;
   height: calc(100% - 100px);
+  text-align: left;
+}
+
+.login-fields-container1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: right;
+  height: 87.3vh;
+  background-color: #EDEDED !important;
 }
 
 .logo-container {
@@ -287,33 +300,38 @@
 }
 
 .login-form-container {
-  border: 1px solid #e2e2e2;
   width: 480px;
-  padding: 30px;
   border-radius: 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  hr {
-    width: 400px;
-    margin: 0;
-    border-color: #f2f2f2;
-    opacity: 1;
-    border-width: 2px;
-    position: relative;
-    bottom: 20px;
-  }
-  .title {
-    font-size: 28px;
-    font-weight: 400;
-    line-height: 34.3px;
-    color: #030927;
-    background-color: #ffffff;
-    z-index: 1;
-    width: 120px;
-    text-align: center;
-  }
 }
+
+.fieldsdiv {
+  padding-top: 40px;
+  padding-left: 40px;
+}
+
+  // hr {
+  //   width: 400px;
+  //   margin: 0;
+  //   border-color: #f2f2f2;
+  //   opacity: 1;
+  //   border-width: 2px;
+  //   position: relative;
+  //   bottom: 20px;
+  // }
+  // .title {
+  //   font-size: 28px;
+  //   font-weight: 400;
+  //   line-height: 34.3px;
+  //   color: #030927;
+  //   background-color: #ffffff;
+  //   z-index: 1;
+  //   width: 120px;
+  //   text-align: center;
+  // }
+
 
 .email-container {
   margin-top: 20px;
@@ -338,6 +356,7 @@
     line-height: 22.05px;
     background-color: #ffffff;
   }
+
   input {
     width: 400px !important;
     height: 56px !important;
@@ -358,6 +377,7 @@
       padding: 0px 9px;
     }
   }
+ 
   .pwd-input {
     position: relative;
     input {
@@ -378,13 +398,16 @@
   width: 400px;
   display: flex;
   align-items: center;
+  margin-left: 3rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.7rem;
   label {
-    font-size: 18px !important;
-    font-weight: 400;
+    font-size: 16px !important;
+    font-weight: 500;
     line-height: 22.05px;
     color: #14321a !important;
-    margin-bottom: 2px;
     margin-left: 5px;
+    padding-left: 8px;
   }
 }
 
@@ -392,13 +415,15 @@
   color: #ffffff !important;
   padding: 10px 18px;
   border-radius: 6px !important;
-  background-color: #ec9b1b;
+  background-color: #00B050;
+  border: none;
   display: block;
   width: 400px !important;
   margin-top: 24px;
   font-size: 20px !important;
-  font-weight: bolder;
+  font-weight: 700;
   line-height: 24.5px;
+  margin-left: 40px;
 }
 
 .forgot-password {
@@ -443,21 +468,22 @@
   justify-content: space-between;
   align-items: center;
   padding: 15px;
-  background-color: #e8eaf1;
-  color: #637467;
+  background-color: #000;
+  color: #E6E6E6;
   font-size: 14px;
   font-weight: 400;
   line-height: 17.15px;
-  height: 50px;
+  height: 40px;
 }
 
 .copyright-content {
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-left: 10rem;
   span {
     margin-right: 5px;
-    font-size: 18px;
+    font-size: 11px;
   }
 }
 
@@ -472,3 +498,209 @@
     }
   }
 }
+
+.copilotlogo {
+ width: 226px;
+ height: 228px;
+ margin-bottom: 9rem;
+}
+
+.userfield {
+  width: 400px !important;
+  height: 56px !important;
+  padding: 0px 13px !important;
+  border-radius: 8px !important;
+  font-size: 18px !important;
+  font-weight: 450 !important;
+  line-height: 22.05px !important;
+  border: 1px solid #bdbdbd !important;
+}
+
+.pwdfield {
+  width: 400px !important;
+  height: 56px !important;
+  padding: 0px 13px !important;
+  border-radius: 8px !important;
+  font-size: 18px !important;
+  font-weight: 450 !important;
+  line-height: 22.05px !important;
+  border: 1px solid #bdbdbd !important;
+}
+
+.fieldsdiv .p-inputtext {
+     width: 400px !important;
+     height: 56px !important;
+}
+
+.eye-icon {
+  position: absolute;
+  top: 44%;
+  right: 13%;
+  cursor: pointer;
+  color: #aeadb9;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.privacy {
+  color: #E6E6E6 !important;
+  font-weight: 400 !important;
+  font-size: 11px !important;
+  text-decoration: none;
+  margin-right: 9rem;
+}
+
+.unitedstates {
+  color: #E6E6E6 !important;
+  font-weight: 400 !important;
+  font-size: 11px !important;
+  text-decoration: none;
+  margin-right: 15px;
+}
+
+.userlabel {
+  color: #030927;
+  font-weight: 600;
+  font-size: 14px;
+
+ }
+
+ .pwd {
+  color: #030927;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 15px;
+ }
+
+ .sectiondiv {
+  width: 100%; 
+  text-align: center; 
+ border: 1px solid #E2E2E2;
+  line-height: 0.1em;
+  margin: 10px 0 20px;
+  font-size: 15px;
+  line-height: 18.38px;
+  color: #EC9B1B;
+  border-radius: 8px 8px 8px 8px;
+  padding: 30px;
+} 
+
+.sectiondiv span { 
+   background:#fff; 
+   padding:0 10px; 
+}
+
+// .box{
+//   background-image: url("https://i.sstatic.net/N39wV.jpg");
+//   width: 350px;
+//   padding: 10px;
+// }
+
+/*begin first box*/
+.first{
+  width: 480px;
+  height: 420px;
+  margin: 10px;
+  border-width: 0 1px 1px 1px;
+  border-color: #E2E2E2;
+  border-style: solid;
+  position: relative;
+}
+
+.first span {
+  position: absolute;
+  display: flex;
+  right: 0;
+  left: 0;
+}
+
+.first span:before{
+  margin-right: 15px;
+}
+
+.first span:after {
+  margin-left: 15px;
+}
+
+.first span:before , .first span:after {
+  content: ' ';
+  height: 1px;
+  background: #E2E2E2;
+  display: block;
+  width: 28%;
+}
+
+// .foo {
+//   color: #EC9B1B;
+//   margin-bottom: 3px;
+//   line-height: 1.38px;
+//   font-size: 15px;
+// }
+
+.chk {
+  width: 18px;
+  height: 19px;
+  margin-bottom: 1px;
+}
+
+.headerlabel {
+  color: #EC9B1B;
+  margin-bottom: 3px;
+  line-height: 1.38px;
+  font-size: 15px;
+  padding-right: 9px;
+  padding-left: 8px;
+  font-weight: 500;
+  font-family: AvenirNextCyrMedium !important;
+}
+
+.forgot {
+  color: #0070D2;
+  font-weight: 500;
+  text-decoration: none;
+  font-family: AvenirNextCyrMedium !important;
+  font-size: 14px;
+}
+
+.arrowicon {
+  border: none; 
+  color: #0070D2;
+  font-size: 13px;
+  padding-left: 5px;
+}
+
+
+
+
+
+
+
+
+
+
+
+//  h2 {
+//    overflow: hidden;
+//    text-align: center;
+//  }
+
+//  h2::before,
+//  h2::after {
+//    background-color: #000;
+//    content: "";
+//    display: inline-block;
+//    height: 1px;
+//    position: relative;
+//    vertical-align: middle;
+//    width: 50%;
+//  }
+
+//  h2::before {
+//    right: 0.5em;
+//    margin-left: -50%;
+//  }
+
+//  h2::after {
+//   left: 0.5em;
+//    margin-right: -50%;
+// }
