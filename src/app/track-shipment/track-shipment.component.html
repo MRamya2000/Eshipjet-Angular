@@ -514,7 +514,7 @@
     </div>
 </p-overlayPanel>
 
-    <p-sidebar position="right" [modal]="true" [(visible)]="displaySidebar">
+    <p-sidebar position="right" [style]="{'width': '65%', 'height': '100vh'}" [modal]="true" [(visible)]="displaySidebar">
         <ng-template pTemplate="header">
             <span class="font-semibold text-xl">ShipperCopilot™ Tracking ID - {{ filterShipment?.trackingNumber }}</span>
         </ng-template>
