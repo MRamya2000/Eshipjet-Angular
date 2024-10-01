@@ -24,8 +24,8 @@ export class DashBoardsComponent {
     this.dashboardList = [
       {
         icon: '/assets/images/quotenow.png',
-        label: 'Quote Now',
-        routePath: '/home/quotenow',
+        label: 'Ship Request',
+        routePath: '/home/shiprequest',
         active: false
       },
       {
