@@ -252,6 +252,7 @@
                                             <div class="p-inputgroup p-input-icon-right">
                                                 <i class="pi pi-search" style="cursor: pointer;"
                                                     (click)="showPopup('ShipTo')"></i>
+                                                    <i (click)="showPopupShipTo()" class="fa-regular fa-plus mt-0"></i>
                                                 <input pInputText maxlength="35" id="companyNameTo"
                                                     [(ngModel)]="shipment.ShipTo.COMPANY" />
                                             </div>
@@ -600,10 +601,10 @@
     </div>
 </div>
 
-<app-address-book-popup #popup (onSelect)="handleAddressSelect($event)" (onClose)="handlePopupClose()">
-
-
+<app-address-book-popup #popup [refreshFlag]="refreshDataFlag" (onSelect)="handleAddressSelect($event)" (onClose)="handlePopupClose()">
 </app-address-book-popup>
+<app-ship-to #shipToPopup [shipment]="addressBook" [addressTypes]="addressTypes" [isDisabled]="isDisabled" [countries]="countries" (onClose)="handlePopupClose()"></app-ship-to>
+
 <app-warning-popup></app-warning-popup>
 
 <p-overlayPanel #adddimension (onHide)="restDimensionForm()" [showCloseIcon]="true" [dismissable]="true"

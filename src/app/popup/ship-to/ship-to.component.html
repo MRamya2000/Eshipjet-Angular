@@ -89,7 +89,7 @@
                         <!-- <p-button label="Cancel" (click)="cancelShipTo()" ></p-button> -->
                     </div>
                     <div class="p-d-flex footer-save">
-                    <button class="btn-default-css btnSave" (click)="saveShipTo()">Save</button>
+                    <button class="btn-default-css btnSave" [disabled]="!isFormValid()" (click)="saveShipTo()">Save</button>
                     </div>
                 </div>
             </div>
