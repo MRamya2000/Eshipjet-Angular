@@ -15,6 +15,8 @@ export class DocumentsComponent implements OnInit {
     { label: 'Download', value: 'download', icon: 'pi pi-download' }
   ];
   @Input() shipment!: any;
+  @Input() refreshFlag: boolean = false;
+
   shippingDocuments:any[] = [];
   ngOnInit(): void {
    
@@ -27,6 +29,9 @@ export class DocumentsComponent implements OnInit {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['shipment'] && this.shipment) {
       this.shippingDocuments = this.shipment.shippingDocuments;    
+    }
+    if (changes['refreshFlag'] && changes['refreshFlag'].currentValue) {
+      this.shippingDocuments=[]
     }
   } 
   previewVisible: boolean = false;

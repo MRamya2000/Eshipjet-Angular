@@ -215,10 +215,9 @@ export class ShipToFromComponent {
     // Check for changes in shipment or specifically the country
     if (changes['shipment'] && changes['shipment'].currentValue) {
       this.dataService.setShipToFromData(this.shipment);
-      
-      if (changes['refreshFlag'] && changes['refreshFlag'].currentValue) {
-        this.ngOnInit();
-      }
+    }
+    if (changes['refreshFlag'] && changes['refreshFlag'].currentValue) {
+      this.ngOnInit();
     }
   }
     
