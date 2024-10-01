@@ -1140,6 +1140,7 @@
     <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
         <label for="email" class="w-6rem">Email</label>
         <input pInputText name = "shipLableEmail" [(ngModel)] = "shipLabelConfirmFieldsData.email" class="flex-auto" autocomplete="off" />
+        <span class = "invalid-cls" *ngIf = "shipLabelInvalidEmail">Invalid Email. Please enter Valid email</span>
     </div>
     <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
         <label class="w-6rem">Message</label>
@@ -1148,7 +1149,7 @@
     </div>
         <div class="flex justify-content-between flex-wrap" style="border-top: 1px solid #E0E0E0;  display: flex; justify-content: space-between; align-items: center;padding: 10px;padding-top: 15px;padding-left:20px !important;padding-right:20px !important">
         <div class="flex">
-            <button (click)="shipLabelConfirmPopUpVisible = false"  class="frieghtCancelBtn">Cancel
+            <button (click)="shipLabelconfirmCancel()"  class="frieghtCancelBtn">Cancel
             </button>
         </div>
         <div class="flex"></div>
