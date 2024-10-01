@@ -1,5 +1,6 @@
 <div class="transform shipnowdev">
   <app-dashboard-header
+  [refreshFlag]="refreshFlag"
     (triggerRefresh)="triggerRefresh()"
     (dataEmitter)="receiveData($event)"
   ></app-dashboard-header>
@@ -86,14 +87,17 @@
             [shipment]="selectedOrder"
           ></app-ship-now-pack>
           <app-international-details
+            [refreshFlag]="refreshFlag"
             [shipment]="selectedOrder"
             *ngSwitchCase="'international-details'"
           ></app-international-details>
           <app-documents
+            [refreshFlag]="refreshFlag"
             [shipment]="selectedOrder"
             *ngSwitchCase="'documents'"
           ></app-documents>
           <app-charges
+            [refreshFlag]="refreshFlag"
             [shipment]="selectedOrder"
             *ngSwitchCase="'charges'"
           ></app-charges>

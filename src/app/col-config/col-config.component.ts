@@ -290,14 +290,18 @@ export class ColConfigComponent {
       const targetElement = event.target as HTMLElement;
       const targetRect = targetElement.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
+      const viewportWidth = window.innerWidth;
       const overlayElement = this.overlayPanel.container;
   
       if (overlayElement) {
+        overlayElement.style.width = '15.625vw';
+        // Convert 100px to vw based on current viewport width
+        const offsetInVw = (100 / viewportWidth) * 100;
         // Calculate the left position for the overlay to be placed to the left of the image
-        const overlayLeft = targetRect.left - overlayElement.offsetWidth + window.scrollX;
+        const overlayLeft = targetRect.left - overlayElement.offsetWidth + window.scrollX - 30;
   
         // Calculate the default vertical midpoint position of the overlay
-        let overlayTop = targetRect.top + window.scrollY + targetRect.height / 2 - overlayElement.offsetHeight / 2;
+        let overlayTop = targetRect.top + window.scrollY + targetRect.height / 2 - overlayElement.offsetHeight / 2 + (offsetInVw * viewportWidth) / 100;
   
         // Adjust the top position if the bottom half of the overlay is not visible
         const overlayBottom = overlayTop + overlayElement.offsetHeight;

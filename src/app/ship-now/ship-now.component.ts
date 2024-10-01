@@ -1504,7 +1504,9 @@ export class ShipNowComponent {
 //               'Cancelled'
 //             );
 //           }
-          this.shipNowService.sendVoidShipment(this.VoidShipmentPayload).subscribe((data) => {})
+          this.shipNowService.sendVoidShipment(this.VoidShipmentPayload).subscribe((data) => {
+            this.triggerRefresh()
+          })
           this.voidPopUpVisible = false;
 
           // If no error, proceed to update the status and make the second API call

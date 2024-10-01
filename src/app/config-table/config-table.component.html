@@ -44,12 +44,12 @@
                   </div>
                 </ng-container>
               </div>
-              <div *ngIf="col.fieldName!='HeaderInfo.Status' && col.fieldName!='TrackingNumber' ">
+              <div *ngIf="col.fieldName!='HeaderInfo.Status' && col.fieldName!='Packages[0].TrackingNumber' ">
                 {{ getValueFromPath(rowData, col.fieldName) }}
               </div>
-              <div *ngIf="col.fieldName==='TrackingNumber' " style="color: #039d97;">
+              <div *ngIf="col.fieldName==='Packages[0].TrackingNumber' " style="color: #039d97;">
                 <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
-                  <span style="font-size: 20px;" *ngIf="getValueFromPath(rowData, col.fieldName)">&#8942; </span> <span
+                  <span style="font-size: 20px;">&#8942; </span> <span
                     style="vertical-align: text-bottom;">{{ pathValue }} </span>
                 </ng-container>
               </div>
@@ -68,7 +68,7 @@
               </div>
               <div *ngIf="col.fieldName==='Packages[0].TrackingNumber'" style="color: #039d97;">
                 <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
-                  <span style="font-size: 20px;" *ngIf="getValueFromPath(rowData, col.fieldName)">&#8942; </span> {{
+                  <span style="font-size: 20px;">&#8942; </span> {{
                   pathValue }}
                 </ng-container>
               </div>
