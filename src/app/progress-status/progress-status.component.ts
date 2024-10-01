@@ -48,6 +48,19 @@ export class ProgressStatusComponent implements OnInit {
       this.cancelProgress = this.parentResponse.shipmentState?.find(item => item.code=="CAN" );
       this.shippedProgress = this.parentResponse.shipmentState?.find(item => item.code=="SPD" );
       this.openProgress = this.parentResponse.shipmentState?.find(item => item.code=="OPN" );
+      if (this.cancelProgress){
+        const borderColor=this.darkenColor(this.cancelProgress?.colorpicker,30)
+        document.documentElement.style.setProperty('--cancelProgress-border-color', borderColor);
+      }
+      if (this.shippedProgress){
+        const borderColor=this.darkenColor(this.shippedProgress?.colorpicker,30)
+        document.documentElement.style.setProperty('--shippedProgress-border-color', borderColor);
+      }
+      if (this.openProgress){
+        const borderColor=this.darkenColor(this.openProgress?.colorpicker,30)
+        document.documentElement.style.setProperty('--openProgress-border-color', borderColor);
+      }
+    
     }
   }
   activeCheck(type:string): void{
@@ -79,5 +92,36 @@ export class ProgressStatusComponent implements OnInit {
     if (this.sharedViewFunction) {
       this.sharedViewFunction(); 
     }
+  }
+  darkenColor(color: string, percentage: number): string {
+    let r: number, g: number, b: number;
+
+    // Check if the color is a hex code
+    if (color.startsWith('#')) {
+      const hex = color.slice(1);
+      r = parseInt(hex.slice(0, 2), 16);
+      g = parseInt(hex.slice(2, 4), 16);
+      b = parseInt(hex.slice(4, 6), 16);
+    } else {
+      // Assume it's an RGB string
+      const match = color.match(/rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)/);
+      if (!match) {
+        throw new Error("Invalid color format");
+      }
+      r = parseInt(match[1], 10);
+      g = parseInt(match[2], 10);
+      b = parseInt(match[3], 10);
+    }
+
+    const darken = (value: number): number => {
+      return Math.max(0, Math.min(255, Math.round(value * (1 - percentage / 100))));
+    };
+
+    const darkenedR = darken(r);
+    const darkenedG = darken(g);
+    const darkenedB = darken(b);
+
+    // Convert back to hex
+    return `#${((1 << 24) + (darkenedR << 16) + (darkenedG << 8) + darkenedB).toString(16).slice(1)}`;
   }
 }
