@@ -17,6 +17,7 @@ import { v4 as uuidv4 } from 'uuid'; // If you want to use UUID
 import { LoadingService } from '../services/loading-service.service';
 import { BehaviorSubject, retry } from 'rxjs';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
+import { ShipToComponent } from '../popup/ship-to/ship-to.component';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -43,6 +44,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
   @ViewChild(ConfirmPopupComponent) alertPopup: ConfirmPopupComponent;
   @ViewChild(AddressBookPopupComponent) popup: AddressBookPopupComponent;
   @ViewChild('adddimension') dimensionOver: OverlayPanel;
+  @ViewChild(ShipToComponent) shipToPopup:  ShipToComponent;
+
 
 
   showOverlayPopup: boolean = false;
@@ -234,6 +237,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
   ];
   shipLabelConfirmPopUpVisible: boolean = false;
   shipLabelConfirmFieldsData :any = {};
+  addressBook: any;
+  isDisabled: boolean;
+  refreshDataFlag: boolean;
   receiveData(data: any) {
     this.finalColumns = data.map(col=> ({...col}));
     this.allColumns = data.map(col=> ({...col}));
@@ -1986,6 +1992,7 @@ if (descriptionIndex !== -1) {
     this.showOverlayPopup = true;
     this.popup.display = true;
     this.formType = type;
+    this.refreshDataFlag=true
   }
   handlePopupClose() {
     this.showOverlayPopup = false;
@@ -2933,5 +2940,14 @@ showLabel() {
       'Please wait....'
     );
   }
+
+  showPopupShipTo(): void {
+    this.shipToPopup.showPopUp = true;
+    this.addressBook=this.shipment.ShipTo
+    this.refreshDataFlag=false
+    this.isDisabled=false
+
+  }
+ 
   
 }

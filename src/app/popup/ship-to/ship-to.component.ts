@@ -72,5 +72,11 @@ export class ShipToComponent implements OnInit, OnDestroy {
     this.ngUnsubscribe.next();
     this.ngUnsubscribe.complete();
 }
-
+isFormValid(): boolean {
+  return this.addressBook.COMPANY && this.addressBook.CONTACT && 
+         this.addressBook.ADDRESS_LINE1 && this.addressBook.CITY && 
+         this.addressBook.STATE && this.addressBook.ZIPCODE && 
+         this.addressBook.COUNTRY && this.addressBook.EMAIL && 
+         this.addressBook.PHONE;
+}
 }
