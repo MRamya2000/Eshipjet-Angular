@@ -1127,3 +1127,47 @@ hr {
   // display: none;
   justify-content: right;
 }
+
+.tab-icon{
+  padding-left: 175px;
+  padding-top: 10px;
+  position: absolute;
+  z-index: 1;
+}
+
+:host ::ng-deep .shipToForm .p-dialog {
+  min-height: 108% !important;
+  height: 100% !important;
+  margin-bottom: 0px !important;
+}
+
+::ng-deep .shipToForm .p-fluid{
+  height: 59px !important;
+  margin-bottom: 0px !important;
+}
+
+::ng-deep .shipToForm .p-dialog .p-dialog-footer {
+  /* text-align: center !important; */
+  padding-right: 0.5rem !important;
+  padding-bottom: 1rem !important;
+  display: flex;
+  justify-content: end;
+  padding: 0.5rem 1.5rem 1rem 2rem !important;
+  margin: 0px !important;
+}
+
+::ng-deep .shipToForm .p-dialog .p-dialog-footer button{
+
+  background-color: #4ea732 !important;
+  border: 1px solid #4ea732 !important;
+  float: right !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  margin-right: 0px !important;
+}
+
+::ng-deep .shipToForm .p-card {
+  background: #fff;
+  padding: 1rem;
+  box-shadow: none !important;
+}
