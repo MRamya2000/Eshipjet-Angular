@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
@@ -99,10 +99,14 @@ export class ShipNowService {
   sendCarrierRequest(payload:any,carrier = ""): Observable<any> {
     return this.http.post<any>(`${this.mainUrl+carrier}`,payload);
   }
-  sendMail(payload:any): Observable<any> {
-    return this.http.post<any>(`${this.baseUrl}/sendmail`,payload);
+  sendMail(payload: any): Observable<any> {
+    const options = {
+      headers: new HttpHeaders({
+        'No-Loader': 'true' // Custom header to skip the loader
+      }),
+    };
+    return this.http.post<any>(`${this.baseUrl}/sendmail`, payload, options);
   }
-
     //Save Profile
     saveProfile(record: any): Observable<any> {
       const headers = {

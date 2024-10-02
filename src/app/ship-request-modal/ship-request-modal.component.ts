@@ -251,6 +251,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
   businessCls:boolean = false;
   closeShipScreen(): void {
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
     // this.location.back();
     this.router.navigate(['home/shiprequest']);
   }
@@ -1025,86 +1028,149 @@ if (descriptionIndex !== -1) {
   validateFormshippingLabel() {
     if (!this.shipment.HeaderInfo.DocumentType) {
       this.showError('Order Type is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.COMPANY) {
       this.showError('Ship From Company Name is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.CONTACT) {
       this.showError('Ship From Contact Name is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.ADDRESS_LINE1) {
       this.showError('Ship From Address Line 1 is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.ADDRESS_LINE2) {
       this.showError('Ship From Address Line 2 is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.CITY) {
       this.showError('Ship From City is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.STATE) {
       this.showError('Ship From State is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.ZIPCODE) {
       this.showError('Ship From Zip Code is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.COUNTRY) {
       this.showError('Ship From Country is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.PHONE) {
       this.showError('Ship From Phone is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.EMAIL) {
       this.showError('Ship From Email is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.COMPANY) {
       this.showError('Ship To Company Name is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.CONTACT) {
       this.showError('Ship To Contact Name is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.ADDRESS_LINE1) {
       this.showError('Ship To Address Line 1 is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.ADDRESS_LINE2) {
       this.showError('Ship To Address Line 2 is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.CITY) {
       this.showError('Ship To City is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.STATE) {
       this.showError('Ship To State is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.ZIPCODE) {
       this.showError('Ship To Zip Code is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.COUNTRY) {
       this.showError('Ship To Country is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.PHONE) {
       this.showError('Ship To Phone is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.EMAIL) {
       this.showError('Ship To Email is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     // if (!this.shipment.CarrierDetails.Carrier) {
@@ -1118,103 +1184,175 @@ if (descriptionIndex !== -1) {
     // If all fields are valid
     let isValid = this.validateProducts();
     if (!isValid) {
+
       return false;
+      
     }
     // this.showSuccess('All fields are valid.');
+
     return true;
   }
 
   validateForm() {
     if (!this.shipment.HeaderInfo.DocumentType) {
       this.showError('Order Type is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.COMPANY) {
       this.showError('Ship From Company Name is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.CONTACT) {
       this.showError('Ship From Contact Name is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.ADDRESS_LINE1) {
       this.showError('Ship From Address Line 1 is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.ADDRESS_LINE2) {
       this.showError('Ship From Address Line 2 is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.CITY) {
       this.showError('Ship From City is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.STATE) {
       this.showError('Ship From State is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.ZIPCODE) {
       this.showError('Ship From Zip Code is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.COUNTRY) {
       this.showError('Ship From Country is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.PHONE) {
       this.showError('Ship From Phone is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipFrom.EMAIL) {
       this.showError('Ship From Email is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.COMPANY) {
       this.showError('Ship To Company Name is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.CONTACT) {
       this.showError('Ship To Contact Name is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.ADDRESS_LINE1) {
       this.showError('Ship To Address Line 1 is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.ADDRESS_LINE2) {
       this.showError('Ship To Address Line 2 is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.CITY) {
       this.showError('Ship To City is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.STATE) {
       this.showError('Ship To State is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.ZIPCODE) {
       this.showError('Ship To Zip Code is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.COUNTRY) {
       this.showError('Ship To Country is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.PHONE) {
       this.showError('Ship To Phone is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.ShipTo.EMAIL) {
       this.showError('Ship To Email is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.CarrierDetails.Carrier) {
       this.showError('Ship Method is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     if (!this.shipment.CarrierDetails.ServiceName) {
       this.showError('Service Type is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       return false;
     }
     // If all fields are valid
@@ -1261,6 +1399,9 @@ if (descriptionIndex !== -1) {
 
     // If no complete row was found, show an error
     if (!hasAtLeastOneCompleteRow) {
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
       this.showError(
         'At least one row must have all required fields (ProductNo, Quantity, Unit Weight).'
       );
@@ -2959,7 +3100,9 @@ showLabel() {
     this.shipLabelInvalidEmail = false;
     this.shipLabelConfirmPopUpVisible = false;
     this.shipLabelConfirmFieldsData = {};
-    this.shipNowService.sendMail(payload).subscribe({
+    this.shipNowService.sendMail(payload).subscribe(
+      {
+      
       next: (response) => {
         if (response.status === 'Error') {
           const errorMessage = response.Errors
