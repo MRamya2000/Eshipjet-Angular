@@ -52,7 +52,7 @@ export class ShipToComponent implements OnInit, OnDestroy {
       ZIPCODE: this.shipment.ZIPCODE,
       COUNTRY: this.shipment.COUNTRY,
       PHONE: this.shipment.PHONE,
-      EMAIL: this.shipment.EMAIL,
+      // EMAIL: this.shipment.EMAIL,
       IsActive:true
       }
     }

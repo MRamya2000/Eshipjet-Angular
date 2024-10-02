@@ -249,7 +249,10 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     this.erpService.getLocationMasterData().subscribe((data) => {
       this.locationData = data;
       this.Dimensions = data.dimensions;
-      if(this.selectedTableArray&&this.selectedTableArray=='products'){
+      if(this.selectedProductRow==-1){
+        this.form.get('dimensions')?.setValue(value);
+      }
+      else if(this.selectedTableArray&&this.selectedTableArray=='products'){
       this.products[this.selectedProductRow]['dimension']=value
       }else if(this.selectedTableArray&&this.selectedTableArray=='packedItems'){
       this.packedItems[this.selectedProductRow]['dimension']=value
