@@ -8,6 +8,7 @@ import { formatTrackingData, GetDateTimeFromNumber, GetStatusImageData, GetStatu
 import { OverlayPanel } from 'primeng/overlaypanel';
 import { ColumnConfigService } from '../services/column-config-service';
 import { filter } from 'rxjs';
+import { ZIndexService } from '../services/zindex.service';
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -396,7 +397,7 @@ colorCache: { [key: string]: string } = {};
       // Implement your change status logic here
   }
 
-    constructor(private router: Router, public messageService: MessageService,  private cdr: ChangeDetectorRef,
+    constructor(private router: Router, public messageService: MessageService,  private cdr: ChangeDetectorRef,private zIndexService : ZIndexService,
     private columnConfigService: ColumnConfigService
     ,private xfservice: ERPSHIPService, private fb: FormBuilder, private cd: ChangeDetectorRef, ) {
     this.xfservice.processAuth().subscribe((data) => { }, error => {
@@ -635,7 +636,17 @@ colorCache: { [key: string]: string } = {};
   }
 
   //
+  closeSidebar()
+  {
+    this.displaySidebar = false;
+    // this.zIndexService.setZIndex(false);
+    setTimeout(() => {
+      this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
+  }, 1500); // 1500 milliseconds = 1.5 seconds
+
+  }
   OpenStatusbar = (shipRequest: any) => {
+    this.zIndexService.setZIndex(true);
     // console.log(shipRequest);
     //
     this.selectedCarrierType = shipRequest.CarrierDetails['Carrier']?.toLocaleLowerCase();

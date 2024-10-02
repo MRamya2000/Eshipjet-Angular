@@ -2520,11 +2520,16 @@ makeFreightShopAPICall() {
           this.updateMinFreight(); // Update minimum freight after successful response
         })
         .catch((err) => {
-          console.error(err);
-  
+          setTimeout(() => {
+            console.log("inside settime",this.FreightShopResult);
+            this.updateMinFreight();; // Reset to 999 and fixed position
+        }, 2500);
           // Handle error and still attempt to update minimum freight
           if (this.FreightShopResult.length > 0) {
-            this.updateMinFreight();
+            
+            setTimeout(() => {
+              this.updateMinFreight();; // Reset to 999 and fixed position
+          }, 2500);
           } else {
             this.selectedFreightProduct = null;
             console.log('No valid freight data available to select.');
@@ -2534,17 +2539,15 @@ makeFreightShopAPICall() {
   }  
 }
 
+
 private updateMinFreight() {
   if (this.FreightShopResult.length > 0) {
     this.minPublishedFreight = Math.min(...this.FreightShopResult.map(item => item.publishedFreight));
-    
+    console.log( this.minPublishedFreight);
     const minFreightRowIndex = this.FreightShopResult.findIndex(item => item.publishedFreight === this.minPublishedFreight);
 
     // Check if a valid row is found
-    if (minFreightRowIndex !== -1) {
-      // Select the row with the minimum publishedFreight
-      this.selectedFreightProduct = this.FreightShopResult[minFreightRowIndex];
-      
+    if (minFreightRowIndex) {
       // Force Angular to check for changes after setting the default
       this.cdr.detectChanges();
       this.selectedFreightDataShop = this.selectedFreightProduct;
@@ -2552,6 +2555,7 @@ private updateMinFreight() {
       
       // Sort the FreightShopResult array by publishedFreight
       this.FreightShopResult.sort((a, b) => a.publishedFreight - b.publishedFreight);
+      this.selectedFreightProduct = this.FreightShopResult[0];
     }
   }
 }
