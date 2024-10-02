@@ -605,7 +605,10 @@
 
 <app-address-book-popup #popup [refreshFlag]="refreshDataFlag" (onSelect)="handleAddressSelect($event)" (onClose)="handlePopupClose()">
 </app-address-book-popup>
-<app-ship-to *ngIf="loadAddressbook" #shipToPopup [shipment]="addressBook" [addressTypes]="addressTypes" [isDisabled]="isDisabled" [countries]="LocationMasterData.countrylist" (onClose)="handlePopupClose()"></app-ship-to>
+<app-ship-to *ngIf="loadAddressbook" #shipToPopup 
+[shipment]="addressBook" [addressTypes]="addressTypes" 
+ [isDisabled]="isDisabled" [countries]="addressBookCountries"
+ (onClose)="handlePopupClose()"></app-ship-to>
 
 <app-warning-popup></app-warning-popup>
 
