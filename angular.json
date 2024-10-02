@@ -26,7 +26,9 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "allowedCommonJsDependencies": [
-              "crypto-js"
+              "crypto-js",
+              "pdfMake",
+              "qrcode"
             ],
             "assets": [
               "src/favicon.ico",
