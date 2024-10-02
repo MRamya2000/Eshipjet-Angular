@@ -16,7 +16,7 @@
   border-bottom: 1px solid #eee !important;
 }
 ::ng-deep .p-component-overlay{
-  width: 35%;
+  width: 45%;
 }
 
 
@@ -26,7 +26,7 @@ height: 92vh;
 
 //sidebar
 :host ::ng-deep .p-sidebar{
-  width: 65vw !important;
+  width: 55vw !important;
   // height: 100vh;
 }
 .bg-button {
@@ -654,7 +654,7 @@ td[rowspan] {
 .tracking-progress img {
   display: block; 
   margin: 0 auto; 
-  width: 250px;
+  width: 65% !important;
 }
 
 .tracking-progress span {
