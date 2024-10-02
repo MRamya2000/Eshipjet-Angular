@@ -493,20 +493,14 @@ export class ShipNowComponent {
       (this.Password = '7f271bf486084e8f8073945bb7e6a020');
    
       this.carrierAccounts.forEach((xitem) => {
-        if (xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS' || xitem.CarrierName == 'ABF') {
+        if(xitem.CarrierName == 'FedEx' && routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'FedEx Freight'){
+          shipAcc = xitem.Account;
+        }
+        if(xitem.CarrierName == routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName){
           this.Userid = xitem.UserId;
           this.Password = xitem.Password;
-          if(xitem.CarrierName == 'FedEx'){
-            shipAcc = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName ==
-            'FedEx Freight' ? xitem.Account : "";
-          }
-        }
-        if (xitem.CarrierName == 'RL') {
-          accessKey = xitem.AccessKey || '';
-        }
-        if (xitem.CarrierName == 'FedEx Freight') {
-          billingAcc = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName ==
-          'FedEx Freight' ? xitem.Account : "";
+          accessKey = (xitem.CarrierName  == 'RL') ? xitem.AccessKey :'';
+          billingAcc = (xitem.CarrierName == 'FedEx Freight' ) ? xitem.Account : "";
         }
       });
     if (routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'ABF' || routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'RL') {
