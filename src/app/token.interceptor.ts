@@ -62,7 +62,7 @@ export class TokenInterceptor implements HttpInterceptor {
 
             // Reset the flag after a timeout
             setTimeout(() => this.notificationShown = false, 3000);
-
+            this.loadingService.updateLoaderText('Please wait....');
             this.router.navigate(['/']); // Redirect to login page
             window.sessionStorage.removeItem('X-Token'); // Clear expired token
           }

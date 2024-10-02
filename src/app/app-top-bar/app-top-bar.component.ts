@@ -119,6 +119,7 @@ export class AppTopBarComponent {
     private userContext : UserDataService,
     private sidebarService: SidebarService,
     private cdr: ChangeDetectorRef,
+    private userData : UserDataService
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext')
     this.user['Image'] =
@@ -130,7 +131,20 @@ export class AppTopBarComponent {
     this.xfservice
       .getUserProfile(this.udetails['user_id'])
       .subscribe((data: any) => {
-        if (data.length > 0) {
+        if (data?.[0]?.details) {
+          // Clone details object to avoid mutating the original data
+          const details = { ...data[0].details };
+          
+          // Remove unwanted fields
+          delete details.Image;
+          delete details.columnconfig;
+        
+          // Store the cleaned details object in the encrypted cookie for 7 days
+          this.userData.setEncryptedCookie('details', details, 7);
+        } else {
+          console.error('No details found in data');
+        }        
+              if (data.length > 0) {
           this.columnConfigService.setProfileDetails(data);
           if (data[0].details.Image) {
             this.profileImage =

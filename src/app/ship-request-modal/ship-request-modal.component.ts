@@ -271,7 +271,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
   ];
   selectedShipmentType: string = 'Shipped';
   shipments: any[] = [];
-
+  userDetails : any;
+  serviceNames : any;
   // Filtered shipments based on selectedShipmentType, sorted by ShipDate, and limited to the top 20 recent
   get filteredShipments() {
     return this.shipments
@@ -313,6 +314,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.rfIdShipFrom = true;
     this.rfIdShipTO = false;
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
+    this.userDetails = this.userdata.getDecryptedCookie('details')
+    console.log(this.userDetails);
     this.activeTabIndex = 1;
     this.selectedFilter = this.filters[0];
     this.shipment = {
@@ -408,7 +411,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       { label: 'Collect', value: 'Collect' },
     ];
     this.paymentTypes.sort((a, b) => a.label.localeCompare(b.label));
-
+  
     this.openMasterProducts();
     this.ShipmentTypes = [
       { label: 'Business', value: 'Business' },
@@ -419,6 +422,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
       this.carrierAccounts = this.Original_LocationMasterData?.carrieraccounts;
       this.carrierServices = this.Original_LocationMasterData?.carrierservices;
+      this.serviceNames = data.carrierservices
     });
     this.xfservice
       .getScreenTemplateByName('ShipMasterProductDialog')
@@ -941,6 +945,7 @@ if (descriptionIndex !== -1) {
         // Add the default defaultCountry to the beginning of the list
         this.ServiceList.unshift(defaultcarrierservices);
         this.ServiceList.sort((a, b) => a.label.localeCompare(b.label));
+        console.log(this.ServiceList);
       }
 
       //-------------------------------------------------------------
@@ -1285,7 +1290,7 @@ if (descriptionIndex !== -1) {
   displaybuyPopup :boolean = false;
   mailService = "USPS Media Mail";
   estimatedArrival = "Tuesday, September 24th, 2024";
-  shippingRate = "$4.63";
+  shippingRate:any = "$4.63";
   showDialog() {
     this.displaybuyPopup = true;
   }
@@ -1442,7 +1447,24 @@ if (descriptionIndex !== -1) {
   // this.displaybuyPopup = true;
   // }
   loading : boolean = false;
+  isFreightShippingCharges : boolean = false;
   shippingRates()
+  {
+    this.isFreightShippingCharges = true;
+    console.log(this.shipment.HeaderInfo.ShipmentType);
+    this.loaderService.updateLoaderText(
+      'Getting Shipping rates.\nWe’re finding the best rates based on your requirements'
+    );
+  
+    if (this.validateFormshippingLabel()) {
+      this.shipment.Items = this.products.filter(
+        (product) => product.ProductNo
+      );
+      console.log(this.shipment);
+      this.packAllItems(this.shipment);
+    }
+  }
+  shippingRatesFreight()
   {
     this.loaderService.updateLoaderText(
       'Getting Shipping rates.\nWe’re finding the best rates based on your requirements'
@@ -2074,6 +2096,7 @@ if (descriptionIndex !== -1) {
   refreshDimensionOptions(){
     this.xfservice.getLocationMasterData().subscribe((data) => {
       this.dimensionOptions = data.dimensions
+
       .filter(
         (item: any) => data.xLocationId === item.LocationId
       )
@@ -2081,6 +2104,7 @@ if (descriptionIndex !== -1) {
         label: item.Name,
         value: item.Name,
       }));
+  
   })
 }
 isdimensionFormValid(): boolean {
@@ -2291,65 +2315,83 @@ makeFreightShopAPICall() {
         EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
       },
       carrierName = CarrierDetails[i].Carrier;
+  
     if (CarrierDetails[i].Carrier == 'FedEx Freight') {
       ShipFrom = { ...ShipFrom, ...shipFromAddr };
       carrierName = 'FedExFreight';
       CarrierDetails[i].BillingAccount = fedExAcc;
     }
+  
     freightShopPayload = {
       ...freightShopPayload,
       CarrierDetails: CarrierDetails[i],
       ShipFrom,
     };
-    if (this.shipment) {
-    this.shipNowService
-      .sendRateRequest(freightShopPayload, carrierName)
-      .subscribe({
-        next: (response) => {
-          // Check if the status is 'Error'
-          if (response.status === 'Error') {
-            // If there is an error, display the error messages
-            // const errorMessage = response.Errors
-            //   ? response.Errors.join(', ')
-            //   : 'Unknown error occurred.';
-            //   this.warningPopup.showWarning(errorMessage);
-            return; // Exit the function without making the second API call
-          } else {
-            response.forEach((rec) => this.FreightShopResult.push(rec));
-            console.log(response);
-            if (this.FreightShopResult.length && !this.FreightShop_dialog) {
-           
-              this.FreightShop_dialog = true;
-             // this.loading = false;
-           
+  
+    const sendRateRequestPromise = (payload: any, carrier: string) => {
+      return new Promise((resolve, reject) => {
+        this.shipNowService.sendRateRequest(payload, carrier).subscribe({
+          next: (response) => {
+            if (response.status === 'Error') {
+              reject('Error occurred in response.');
+            } else {
+              resolve(response);
             }
+          },
+          error: (err) => {
+            reject(`Error in API call: ${err}`);
           }
-          this.minPublishedFreight = Math.min(...this.FreightShopResult.map(item => item.publishedFreight));
-          // this.selectedFreightProduct = this.FreightShopResult[1];
-          const minFreightRowIndex = this.FreightShopResult.findIndex(item => item.publishedFreight === this.minPublishedFreight);
-
-          // Check if a valid row is found
-          if (minFreightRowIndex !== -1) {
-            // Select the row with the minimum publishedFreight
-            this.selectedFreightProduct = this.FreightShopResult[minFreightRowIndex];
-            
-            // Force Angular to check for changes after setting the default
-            this.cdr.detectChanges();
-            this.selectedFreightDataShop = this.selectedFreightProduct;
-            console.log('Default selected freight product:', this.selectedFreightProduct);
-            this.FreightShopResult.sort((a, b) => a.publishedFreight - b.publishedFreight);
-          }
-
-          // this.cdr.detectChanges();
-          // this.selectMinFreightRow();
-        },
-        error: (err) => {
-          console.error('Error in UPS API call:', err);
-          // this.warningPopup.showWarning('Error processing the request. Please try again.');
-        },
+        });
       });
-  }
+    };
+  
+    if (this.shipment) {
+      sendRateRequestPromise(freightShopPayload, carrierName)
+        .then((response: any) => {
+          response.forEach((rec) => this.FreightShopResult.push(rec));
+          console.log(response);
+  
+          if (this.FreightShopResult.length && !this.FreightShop_dialog) {
+            this.FreightShop_dialog = true;
+          }
+  
+          this.updateMinFreight(); // Update minimum freight after successful response
+        })
+        .catch((err) => {
+          console.error(err);
+  
+          // Handle error and still attempt to update minimum freight
+          if (this.FreightShopResult.length > 0) {
+            this.updateMinFreight();
+          } else {
+            this.selectedFreightProduct = null;
+            console.log('No valid freight data available to select.');
+          }
+        });
+    }
+  }  
 }
+
+private updateMinFreight() {
+  if (this.FreightShopResult.length > 0) {
+    this.minPublishedFreight = Math.min(...this.FreightShopResult.map(item => item.publishedFreight));
+    
+    const minFreightRowIndex = this.FreightShopResult.findIndex(item => item.publishedFreight === this.minPublishedFreight);
+
+    // Check if a valid row is found
+    if (minFreightRowIndex !== -1) {
+      // Select the row with the minimum publishedFreight
+      this.selectedFreightProduct = this.FreightShopResult[minFreightRowIndex];
+      
+      // Force Angular to check for changes after setting the default
+      this.cdr.detectChanges();
+      this.selectedFreightDataShop = this.selectedFreightProduct;
+      console.log('Default selected freight product:', this.selectedFreightProduct);
+      
+      // Sort the FreightShopResult array by publishedFreight
+      this.FreightShopResult.sort((a, b) => a.publishedFreight - b.publishedFreight);
+    }
+  }
 }
 selectMinFreightRow() {
   // Find the row with the minimum publishedFreight
@@ -2464,10 +2506,16 @@ createCarrierDetailsObject(xitem, data) {
 }
 selectedFreightDataShop : any;
 assigneServiceFromFreightshop(data: any) {
-  if(this.minPublishedFreight != data.publishedFreight){
-    this.shipLabelConfirmPopUpVisible = true;
+  if(this.shipment.HeaderInfo.ShipmentType === "Business")
+  {
+    if(this.minPublishedFreight != data.publishedFreight){
+      this.shipLabelConfirmPopUpVisible = true;
+    }
   }
+  else
+  {
   this.selectedFreightDataShop = data;
+  }
 }
 generateDocumentNumber(): string {
   return `DO-${uuidv4().split('-')[0]}`; // Generate a document number like DO-xxxxxxxx
@@ -2490,7 +2538,8 @@ openSummaryPopup()
   this.shipment.CarrierDetails.ServiceName = data.serviceName; // Set according to your logic
   this.mailService = data.Carrier;
   this.estimatedArrival = data.expectedDeliveryDate;
-  this.shippingRate = data.publishedFreight;
+  const freightDiscount = (data.publishedFreight * 0.7).toFixed(2);
+  this.shippingRate = freightDiscount;
   this.serviceNameSummary = data.serviceName;
   this.displaybuyPopup = true;
 }
@@ -2512,13 +2561,18 @@ showToDialog() {
 
 pay() {
   let data = this.selectedFreightDataShop;
+  const freightDiscount = (data.publishedFreight * 0.7).toFixed(2);
+  
+  // Convert the discount to a number and then to cents
+  const amountInCents = Math.round(parseFloat(freightDiscount) * 100);
+
   const options: any = {
     key: 'rzp_test_8GRvPxkND9ILHI', // Enter the Key ID generated from the Dashboard
-    amount: (data.discountFreight * 100), // Amount is in paise, so 50000 means ₹500
+    amount:amountInCents, // Amount is in paise, so 50000 means ₹500
     currency: 'USD',
-    name: 'EshipJet AI',
+    name: 'eshipjet.ai',
     description: data.serviceName,
-    image: 'assets/images/company-logo.png',
+    image: 'assets/images/copilot.png',
     order_id: '', // You can create an order in your backend and get the order_id
     handler: (response: any) => {
       console.log(response);
@@ -2537,15 +2591,15 @@ pay() {
 
     },
     prefill: {
-      name: 'Customer Name',
-      email: 'customer@example.com',
-      contact: '9999999999'
+      name: `${this.userDetails.FirstName} ${this.userDetails.LastName}`,
+      email: this.userDetails.user_id,
+      contact: this.userDetails.Phone
     },
     notes: {
       address: 'note value'
     },
     theme: {
-      color: '#F37254'
+      color: '#ededed'
     }
   };
 
@@ -2930,6 +2984,7 @@ showLabel() {
   }
   closeFreightModal() {
     this.FreightShop_dialog = false;
+    this.FreightShopResult = [];
     this.loaderService.updateLoaderText(
       'Please wait....'
     );
@@ -2941,6 +2996,7 @@ showLabel() {
     this.loaderService.updateLoaderText(
       'Please wait....'
     );
+    this.FreightShop_dialog = true;
   }
 
   showPopupShipTo(): void {
@@ -2953,4 +3009,31 @@ showLabel() {
   }
  
   
+  bindCarrierfromFreightShop() {
+    this.serviceNames = this.ServiceList; // Ensure serviceNames is set
+
+    console.log(this.selectedFreightProduct);
+    
+    // Set the carrier from the selected freight product
+    this.shipment.CarrierDetails.Carrier = this.selectedFreightProduct.Carrier;
+
+    // Call processChange to handle updates for the Carrier field
+    this.processChange(
+        'CarrierDetails',              // blockname
+        'Carrier',                     // sourcefield
+        this.shipment.CarrierDetails.Carrier, // value
+        '',                            // effectedfields (if any)
+        ''                             // mappingfield (if any)
+    );
+
+    // Optionally set the service name based on the selected freight product
+    this.shipment.CarrierDetails.ServiceName = this.selectedFreightProduct.serviceCode;
+
+    console.log(this.shipment.CarrierDetails.serviceCode);
+
+    // Close the dialog and reset the results
+    this.FreightShop_dialog = false;
+    this.FreightShopResult = [];
+}
+
 }
