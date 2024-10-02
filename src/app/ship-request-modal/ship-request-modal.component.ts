@@ -3,7 +3,7 @@ import { Table } from 'primeng/table';
 import { HttpClient } from '@angular/common/http';
 import { ERPSHIPService } from '../erpship.service';
 import { MessageService, ConfirmationService } from 'primeng/api';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
 import { Location,DatePipe  } from '@angular/common';
 import { ChangeDetectorRef } from '@angular/core';
 import { GalleriaThumbnails } from 'primeng/galleria';
@@ -313,6 +313,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   ngOnInit() {
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationStart) {
+        // Update the loader text on route change start
+        this.loaderService.updateLoaderText('please wait...');
+      } else if (
+        event instanceof NavigationEnd ||
+        event instanceof NavigationCancel ||
+        event instanceof NavigationError
+      ) {
+        // Optionally hide or reset loader text after navigation is complete
+        this.loaderService.updateLoaderText('please wait...');
+        // You can also stop the loader here if needed
+      }
+    });
     this.setScrollHeight();
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.rfIdShipFrom = true;

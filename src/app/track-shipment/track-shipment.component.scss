@@ -11,7 +11,9 @@
 ::ng-deep .p-sidebar-header {
   display: flex !important;
   justify-content: space-between !important;
-  background-color: #cfd0d6 !important;
+  background-color: white;
+  padding: 10px !important;
+  border-bottom: 1px solid #eee !important;
 }
 ::ng-deep .p-component-overlay{
   width: 35%;
