@@ -1,0 +1,138 @@
+<!-- <div class="dashboard-container">
+    <div class="dashboard-area">
+        <div class="shipping-container">
+            <div class="shipping-area">
+                <div>
+                    <button class="btn_Edit" (click)="editDashboard()">
+                        <img src="assets/images/edit-icon.png" alt="Edit">
+                    </button>
+                </div>
+                <div class="shipping-wrapper">
+                    <div class="shipping-card" [ngClass]="{'active-shipping-card': item.active}" *ngFor="let item of dashboardList">
+                        <div class="dev_img_sec">
+                            <img src="{{item.icon}}" class="img-fluid" alt="{{item.label}}" />
+                        </div>
+                        <a routerLink='{{item.routePath}}' class="btn btn_common_Css">{{item.label}}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+<div class="dashboardmain">
+
+
+    <div class="dashboardpage">
+      <div class="dashboard__filter d-flex" #filterRef>
+        <div class="fromdate-container">
+          <div class="w-auto fromlabel calendar-label pb-0">
+            <label class="" for="shipmenttype"> From Date </label>
+          </div>
+          <div class="fromcalendar">
+            <p-calendar class="calendar-sec" showIcon="true" [(ngModel)]="requestDateRange.fromdate" />
+          </div>
+        </div>
+  
+  
+        <div class="todate-container">
+          <div class="w-auto tolabel calendar-label pb-0 ">
+            <label class="" for="shipmenttype"> To Date </label>
+          </div>
+          <div class="tocalendar">
+            <p-calendar class="calendar-sec" showIcon="true" [(ngModel)]="requestDateRange.todate" />
+          </div>
+        </div>
+  
+        <div class="p-0 apply">
+          <p-button label="Apply" (onClick)="processDashBoardrequest()"></p-button>
+          <!-- <button class="mr-2" (onClick)="processDashBoardrequest()">Apply</button> -->
+        </div>
+      </div>
+      <div class="dashboard-container" #chartRef >
+        <div class="chart-card shipment-volume">
+          <h5>By Shipment Volume</h5>
+          <ngx-charts-pie-chart [view]="viewSize" [results]="pieChartData1" [legend]="true" [labels]="true"
+            [doughnut]="false" [scheme]="customColorScheme">
+          </ngx-charts-pie-chart>
+        </div>
+  
+        <div class="chart-card by-spend">
+          <h5>By Shipment Weight</h5>
+          <ngx-charts-pie-chart [view]="viewSize" [results]="pieChartData2" [legend]="true" [labels]="true"
+            [doughnut]="false" [scheme]="customColorScheme">
+          </ngx-charts-pie-chart>
+        </div>
+  
+        <div class="chart-card shipment-total-freight">
+          <h5>Shipments and Total Freight Cost</h5>
+        
+          <ngx-charts-bar-vertical [view]="viewSizeBar" [results]="barChartData" [legend]="true" [xAxis]="true"
+            [yAxis]="true" [showXAxisLabel]="true" [showYAxisLabel]="true" [barPadding]="barPadding" xAxisLabel="Vendors"
+            yAxisLabel="Cost" [yAxisTickFormatting]="yAxisTickFormatting"  [scheme]="customColorScheme">
+          </ngx-charts-bar-vertical>
+        </div>
+      </div>
+      <div class="table-container" #tableRef>
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+          <ng-container matColumnDef="vendor">
+            <th mat-header-cell *matHeaderCellDef> Plant </th>
+            <td mat-cell *matCellDef="let element"> {{element.vendor}} </td>
+          </ng-container>
+    
+          <ng-container matColumnDef="plantname">
+            <th mat-header-cell *matHeaderCellDef> Plant Name </th>
+            <td mat-cell *matCellDef="let element"> {{element.plantname}} </td>
+          </ng-container>
+    
+          <ng-container matColumnDef="totalShipments" >
+            <th mat-header-cell *matHeaderCellDef> Total Shipments </th>
+            <td mat-cell *matCellDef="let element" class="right-align"> {{element.totalShipments}} </td>
+          </ng-container>
+    
+          <ng-container matColumnDef="totalOrderqty" >
+            <th mat-header-cell *matHeaderCellDef> Total Quantity </th>
+            <td mat-cell *matCellDef="let element" class="right-align"> {{element.totalShipments}} </td>
+          </ng-container>
+    
+          <ng-container matColumnDef="totalweight" >
+            <th mat-header-cell *matHeaderCellDef> Total Weight </th>
+            <td mat-cell *matCellDef="let element" class="right-align"> {{element.totalShipments}} </td>
+          </ng-container>
+    
+          <ng-container matColumnDef="totalFreight" >
+            <th mat-header-cell *matHeaderCellDef> Total Cost </th>
+            <td mat-cell *matCellDef="let element" class="right-align"> {{element.totalShipments}} </td>
+          </ng-container>
+    
+    
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+      
+  
+    </div>
+  </div>
+  <!-- <table id="example" class="display" style="width:100%">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Position</th>
+          <th>Office</th>
+          <th>Age</th>
+          <th>Start date</th>
+          <th>Salary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tiger Nixon</td>
+          <td>System Architect</td>
+          <td>Edinburgh</td>
+          <td>61</td>
+          <td>2011/04/25</td>
+          <td>$320,800</td>
+        </tr>
+    
+      </tbody>
+    </table> -->

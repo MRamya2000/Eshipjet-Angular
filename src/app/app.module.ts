@@ -102,7 +102,9 @@ import { VirtualScrollerModule } from 'primeng/virtualscroller';
 import { ShipRequestModalComponent } from './ship-request-modal/ship-request-modal.component';
 import { CopilotComponent } from './copilot/copilot.component';
 import { DatePipe } from '@angular/common';
-
+import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { GoogleChartsModule } from 'angular-google-charts';
+import { MatTableModule } from '@angular/material/table';
 //Interspector
 
 import { TokenInterceptor } from './token.interceptor';
@@ -181,8 +183,10 @@ import { AddEeiComponent } from './add-eei/add-eei.component';
 import { IntermediateConsigneeFormComponent } from './intermediate-consignee-form/intermediate-consignee-form.component';
 import { RoutingGuideComponent } from './routing-guide/routing-guide.component';
 import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-modal.component';
+import { ReportsComponent } from './reports/reports.component';
 
-@NgModule({ declarations: [
+@NgModule({ 
+  declarations: [
         AppComponent,
         LoginComponent,
         AppMainComponent,
@@ -215,6 +219,7 @@ import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-
         ChatbotComponent,
         EmailprocessComponent,
         DashBoardsComponent,
+        ReportsComponent,
         ShipNowComponent,
         RoutingBillingDetailsComponent,
         ShipNowPackComponent,
@@ -223,7 +228,7 @@ import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-
         ProgressStatusComponent,
         AdditionalInfoComponent,      
         TrackShipmentComponent,
-
+        
         DashboardHeaderComponent,
         RoutingBillingDetailComponent,
         InternationalDetailsComponent,
@@ -249,9 +254,11 @@ import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-
         AddEeiComponent,
         IntermediateConsigneeFormComponent,
         RoutingGuideComponent,
-        RoutingGuideModalComponent
+        RoutingGuideModalComponent,
+        
     ],
-    bootstrap: [AppComponent], imports: [
+    bootstrap: [AppComponent], 
+    imports: [
         RouterModule.forRoot([]),
         BrowserModule,
         FormsModule,
@@ -344,8 +351,10 @@ import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-
         MatButtonModule,
         InputGroupModule,
         InputGroupAddonModule,
-        CopilotComponent
-        ,
+        NgxChartsModule,
+        GoogleChartsModule,
+        MatTableModule,
+        CopilotComponent,
         VirtualScrollerModule, MonacoEditorModule, ServiceWorkerModule.register('ngsw-worker.js', {
   enabled: !isDevMode(),
   // Register the ServiceWorker as soon as the application is stable

@@ -1,0 +1,604 @@
+.mat-body,
+.mat-body-2,
+.mat-typography .mat-body,
+.mat-typography .mat-body-2,
+.mat-typography {
+  font: unset; /* Removes the applied font styling */
+  letter-spacing: 0.0178571429em; /* Keeps the letter-spacing */
+}
+.dashboardmain{
+  width:100%
+}
+
+.dashboard-container {
+  // background: #f5f5f7 !important;
+  // height: calc(80vh - 60px);
+  // background-color:#EFF4FA ;
+  margin-top: 0px;
+}
+.dashboard__filter {
+  background-color: #fff;
+}
+
+.dashboard__filter ::ng-deep .p-inputtext {
+  // height: 2.34375vw !important;
+  font-size: 0.8333333333vw !important;
+  font-family: AvenirNextCyr !important;
+  width: 11.3020833333vw !important;
+  height:40px !important;
+}
+.calendar-label {
+  display: flex;
+  align-items: center;
+}
+.calendar-label label {
+  font-size: 0.8333333333vw;
+  font-family: AvenirNextCyr !important;
+  color: #AEADB9 !important;
+}
+.calendar-label ::ng-deep .p-button {
+  font-size: 0.8333333333vw !important;
+  font-family: AvenirNextCyr !important;
+}
+.calendar-label ::ng-deep .p-button-icon-only {
+  font-size: 0.8333333333vw !important;
+  font-family: AvenirNextCyr !important;
+  
+
+}
+
+.apply {
+  display: flex;
+  align-items: center;
+  margin-left: 1.5625vw;
+}
+
+.apply ::ng-deep .p-button:hover {
+  // padding: 0.49vw;
+  border: 1px solid #1e1e1e;
+  background-color: #4ea732 !important;
+    border: 1px solid #4ea732 !important;
+    color: #fff !important;
+    opacity: 1;
+}
+.apply ::ng-deep .p-button {
+  /* Your custom styles here */
+  background-color: #F8F8F8; /* Example: change button background color */ /* Example: change button text color */
+  font-size: 0.8333333333vw; /* Example: change font size */
+  border-radius: 8px;
+  border: 1px solid #1E1E1E !important; /* Example: change border radius */
+  width: 5.7291666667vw;
+  height:40px;
+
+}
+.apply ::ng-deep .p-button-label {
+  font-size: 0.8333333333vw !important;
+  font-family: AvenirNextCyr !important;
+}
+.dashboard-area {
+  height: calc(100% - 25px);
+  display: flex;
+}
+
+.shipping-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  // background: #f5f5f7 !important;
+}
+
+.shipping-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin: 0px 10px;
+}
+
+.shipping-wrapper {
+  display: flex;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.shipping-card {
+  background-color: #ffffff;
+  width: 230px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-right: 7px;
+}
+
+.dev_img_sec {
+  // height: 13vh;
+  width: 82px;
+  height: 82px;
+}
+
+.btn_Edit {
+  border: none;
+  padding: 10px 10px;
+  font-size: 0.5208333333vw;
+  font-family: AvenirNextCyr !important;
+  border-radius: 5px;
+  background-color: #fff;
+}
+
+.bg_col {
+  background-color: #fff;
+  padding: 25px 0px;
+}
+
+.align-middle {
+  top: 50%;
+  -ms-transform: translateY(50%);
+  transform: translateY(50%);
+}
+
+.ps-7 {
+  padding-left: 3.5rem !important;
+}
+
+.btn_common_Css {
+  width: 190px;
+  height: 50px;
+  padding: 15px;
+  border-radius: 6px;
+  background-color: #ebedf9;
+  font-size: 0.8333333333vw;
+  font-weight: bold;
+  line-height: 19.6px;
+  text-align: center;
+  color: #030e4c;
+  transition-duration: 0.5s;
+  cursor: pointer;
+  transition: background-color 0.5s ease;
+}
+
+// .btn_common_Css:hover {
+//   background: #ffffff;
+//   color: #030e4c;
+// }
+
+.footer-label {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #f1f1f1;
+  color: #637467;
+  font-size: 0.7291666667vw;
+  font-family: AvenirNextCyr !important;
+}
+
+.dev_img_sec {
+  transition: background-color 0.5s ease, transform 0.5s ease;
+  /* Smooth transitions */
+}
+
+.dev_img_sec img {
+  transition: filter 0.5s ease;
+  /* Smooth transition for image color change */
+}
+
+.bg_col {
+  background-color: #fff;
+  width: 21%;
+  padding: 25px 0px;
+  transition: background-color 0.5s ease;
+  /* Smooth transition for background color */
+}
+
+.bg_col:hover .btn_common_Css {
+  background-color: #ffffff;
+}
+
+.active-shipping-card {
+  background-color: #030e4c;
+  transform: scale(1.05);
+  transition: 0.5s;
+  padding-bottom: 0px;
+  cursor: pointer;
+}
+
+// .shipping-card {
+//   &:hover {
+//     background-color: #030e4c;
+//     transform: scale(1.1);
+//     transition: 0.5s;
+//     padding-bottom: 0px;
+//     margin-top: -8px;
+//     cursor: pointer;
+//   }
+
+//   .btn_common_Css {
+//     &:active {
+//       background-color: #ffffff;
+//     }
+//   }
+// }
+
+.active-shipping-card .dev_img_sec img {
+  filter: invert(1);
+}
+
+.active-shipping-card .btn_common_Css {
+  background-color: #ffffff !important;
+  cursor: pointer;
+}
+
+.btn_Edit {
+  border: none;
+  padding: 0.5208333333vw 0.5208333333vw;
+  font-size: 0.5208333333vw;
+  font-family: AvenirNextCyr !important;
+  border-radius: 5px;
+  background-color: #ffffff;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  /* Transition for smooth hover effects */
+}
+
+.btn_Edit:hover {
+  background-color: #ffffff;
+  /* Change button background color on hover */
+  color: #030e4c;
+  /* Change text color to white on hover */
+}
+
+.btn_common_Css:hover {
+  transform: scale(1.05);
+  transition: 0.5s;
+}
+
+.dashboard {
+  &__header {
+    background-color: #ffffff;
+    padding: 8px;
+  }
+  &__filter {
+    background: #fff !important;
+    padding: 8px;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  &__chart-container {
+    background-color: #fff;
+    box-shadow: 1px 1px 1px 1px #ccc;
+    margin-left: 0.5%;
+    width: 49.5%;
+  }
+  &__table-container {
+    background-color: #fff;
+    box-shadow: 1px 1px 1px 1px #ccc;
+    margin: 0 1%;
+    width: 49%;
+    padding: 0px;
+  }
+  &__table {
+    width: 100%;
+  }
+  &__table-th {
+    font-size: 0.625vw;
+    font-family: AvenirNextCyr !important;
+    background-color: #3d5eb1;
+    color: #fff;
+    white-space: normal;
+  }
+  &__table-td {
+    min-height: 15px;
+    font-size: 0.625vw;
+    font-family: AvenirNextCyr !important;
+  }
+  &__table {
+    tr:nth-child(even) {
+      background-color: #ccc !important;
+    }
+    tr:nth-child(odd) {
+      background-color: #637467 !important;
+    }
+    th,
+    td {
+      border: 2px solid #fff !important;
+    }
+    tr {
+      border-width: 2px;
+      border: 2px solid #fff !important;
+    }
+  }
+}
+::ng-deep .calendar-sec > .p-calendar {
+  width: 100% !important;
+  height:40px;
+}
+
+::ng-deep .calendar-sec > .p-calendar > .p-icon {
+  // width: 19px !important;
+  // height: 19px !important;
+}
+.padding-t-10 {
+  padding-top: 10px;
+}
+::ng-deep .calendar-sec {
+  .p-datepicker-trigger {
+    position: relative;
+    right: 30px;
+  }
+}
+
+///////////Dash Board/////////
+
+/* You can add global styles to this file, and also import other style files */
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.chart-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+ngx-charts-pie-chart {
+  flex: 1;
+  margin: 0 2px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .chart-card {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+}
+
+.dashboard-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: #EFF4FA;
+}
+
+.chart-card {
+  border: 1px solid #ddd;
+  width: 33%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+}
+
+.chart-card h3 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+ngx-charts-pie-chart,
+ngx-charts-bar-vertical {
+  display: block;
+  margin: 0 auto;
+}
+///////////////////////////////////
+.chart-card {
+  position: relative;
+}
+.shipment-volume {
+  background-color: #fff;
+}
+.shipment-total-freight {
+  background-color: #fff;
+}
+.by-spend {
+  background-color: #fff;
+}
+.chart-container {
+  position: relative;
+  width: 100%; /* Adjust this width as needed */
+  height: auto; /* Adjust this height as needed */
+}
+
+::ng-deep .chart-container .legend {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 10px;
+  background-color: white; /* Optional: Set a background color for better visibility */
+  z-index: 10;
+  max-width: 150px; /* Adjust to ensure the legend text fits */
+}
+.chart-container {
+  position: relative;
+}
+
+::ng-deep .chart-container .legend {
+  max-width: 300px; /* Increase the width of the legend as required */
+  margin-left: 20px; /* Adjust positioning if necessary */
+}
+
+::ng-deep .chart-container .bar {
+  transform: scaleX(0.5); /* Reduces the visual width of the bar */
+}
+.fromdate-container,
+.todate-container {
+  width: 16.9895833333vw;
+  display: flex;
+  align-items: center;
+}
+.fromcalendar,
+.tocalendar {
+  width: 11.3020833333vw;
+  margin-left: 0.625vw;
+}
+.fromlabel {
+  width: 4.5625vw !important;
+  font-size: 0.8333333333vw;
+  font-family: AvenirNextCyr !important;
+  display: flex;
+  align-items: center;
+  justify-content: right;
+}
+
+.dashboardpage {
+  width: 98%;
+  margin: auto;
+}
+.dashboardmain {
+  background-color: #EFF4FA;
+}
+
+::ng-deep .mat-cell {
+  font-size: 0.6770833333vw;
+  font-family: AvenirNextCyr !important;
+}
+.mat-mdc-header-row {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: #fff !important;
+  font-weight: 700;
+  font-size: 0.6770833333vw;
+  font-family: AvenirNextCyr !important;
+}
+.mat-elevation-z8 {
+  overflow-y: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+ngx-charts-legend {
+  margin: 10px; /* Add a margin to the legend to move it away from boundaries */
+}
+.chart-container {
+  padding: 15px; /* Adjust the padding to suit your needs */
+}
+ngx-charts-pie-chart {
+  // margin: -20px; /* Adjust the value as per requirement */
+}
+ngx-charts-bar-chart {
+  // margin: -20px; /* Adjust the value as per requirement */
+}
+.chart-card shipment-total-freight ngx-charts-legend {
+  // margin-left: -10px;
+}
+.table-container {
+  position: relative;
+  height: 300px;
+  overflow: auto;
+  margin-top: 20px;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+table.mat-table {
+  border-collapse: collapse; /* Ensures no unnecessary space between table cells */
+}
+
+th {
+  font-size: 0.6770833333vw;
+  font-family: AvenirNextCyr !important;
+  border-right: none !important;
+  border-left: none !important;
+  border-top: none !important;
+  text-align: center;
+}
+td {
+  font-size: 0.6770833333vw;
+  font-family: AvenirNextCyr !important;
+  border-right:1px solid rgba(224, 224, 224, 0.3)!important;
+  border-left:1px solid rgba(224, 224, 224, 0.3)!important;
+//   border-right: none !important;
+//   border-left: none !important;
+  border-top: none !important;
+}
+.chart-legend .legend-title-text {
+  font-size: 0.6770833333vw !important;
+  font-family: AvenirNextCyr !important;
+}
+
+h5 {
+  padding-left: 16px;
+  padding-top: 12px;
+  font-size: 0.8291666667vw;
+  font-family: AvenirNextCyr !important;
+  font-weight: 700;
+}
+.shipment-total-freight h5 {
+  margin-bottom: 0px !important;
+}
+.dashboard-container {
+  margin-top: 1.5625vw;
+}
+.dashboardpage {
+  padding-top: 1.5625vw;
+}
+.todate-container {
+  margin-left: 2.08333333333vw;
+}
+
+.shipment-volume ::ng-deep {
+  .legend-title {
+    font-weight: normal;
+    font-size: 0.8333333333vw;
+    font-family: AvenirNextCyr !important;
+    margin-left: 0px !important;
+  }
+
+  .legend-labels {
+    background: rgba(0,0,0,.05) !important;
+  }
+  .legend-label-text {
+    color: #797979;
+    font-size: 0.7291666667vw;
+    font-family: AvenirNextCyr !important;
+    // color:black;
+  }
+}
+.by-spend ::ng-deep {
+  .legend-title {
+    font-weight: normal;
+    font-size: 0.8333333333vw;
+    font-family: AvenirNextCyr !important;
+    margin-left: 0px !important;
+  }
+
+  .legend-labels {
+    background: rgba(0,0,0,.05) !important;
+    width: 5.2083333333vw;
+  }
+  .legend-label-text {
+    color: #797979;
+    font-size: 0.7291666667vw;
+    font-family: AvenirNextCyr !important;
+    // color:black;
+  }
+}
+.shipment-total-freight ::ng-deep {
+  .legend-title {
+    font-weight: normal;
+    font-size: 0.8333333333vw;
+    font-family: AvenirNextCyr !important;
+    margin-left: 0px !important;
+  }
+
+  .legend-labels {
+    background: rgba(0,0,0,.05) important;
+  }
+  .legend-label-text {
+    color: #797979;
+    font-size: 0.7291666667vw;
+    font-family: AvenirNextCyr !important;
+    // color:black;
+  }
+}
+::ng-deep g.gridline-series .x.gridline {
+  display: none;
+}
+.right-align {
+  text-align: right;
+}
