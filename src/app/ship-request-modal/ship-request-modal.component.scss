@@ -1274,4 +1274,15 @@ hr {
 .invalid-cls{
   color:red;
 }
+::ng-deep .fa-plus{
+  font-size:22px !important;
+  cursor: pointer;
+  border-radius: 22px !important;
+  padding: 2px !important;
+  font-weight: 600 !important;
+  color: #393A3D !important;
+}
+::ng-deep .fa-plus:hover{
+  background-color: #e9ecef;
+}
 

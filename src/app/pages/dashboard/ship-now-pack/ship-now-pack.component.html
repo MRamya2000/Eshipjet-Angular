@@ -18,28 +18,31 @@
                 </div>
             </div>
         </div>
-        <div class="col-1">
-             &nbsp;
-        </div>
         <div class="col-8">
             <div class="grid">
-              <div class="col-4">
+              <div class="col-7">
                 <div class="grid">
-                  <div class="col-6">
-                    <p-dropdown formControlName="packingOptions" [options]="packingOptions"></p-dropdown>
-                  </div>
-                  <div class="col-6">
-                    <p-dropdown formControlName="dimensions" optionLabel="Name" optionValue="Name" placeholder="Select"  [options]="Dimensions"></p-dropdown>
-                  </div>
-              </div>
-              </div>
-              <div class="col-1" >
-                <div class="grid">            
+                  <div class="col-11">
+                    <div class="grid">
+                      <div class="col-3 text-right">
+                        <label>Package Type</label>
+                    </div>
+                    <div class="col-3 pr-0">
+                      <p-dropdown formControlName="packingOptions" [options]="packingOptions"></p-dropdown>
+                    </div>
+                    <div class="col-3 text-right">
+                      <label>Dimensions</label>
+                    </div>
+                    <div class="col-3 pr-0">
+                      <p-dropdown formControlName="dimensions" optionLabel="Name" optionValue="Name" placeholder="Select"  [options]="Dimensions"></p-dropdown>
+                    </div>
+                    </div>
+                    </div>
                   <div class="col-1">
                     <i class="pi pi-plus" (click)="addDimensionOpen($event,-1,'products')"
-                        style="cursor: pointer; color:gray; padding-top: 12px;"></i>
+                    style="cursor: pointer; color:gray; padding-top: 12px;"></i>
                   </div>
-                </div>
+              </div>
               </div>
               <!-- <div class="col-4" >
                 <div class="grid">            
@@ -55,14 +58,20 @@
                 </div>
               </div> -->
 
-              <div class="col-4">
+              <div class="col-5">
                   <div class="grid">    
-                    <div class="col-8">    
+                    <div class="col-4 text-right">
+                        <label>Total Pkgs/Weight</label>
+                    </div>
+                    <div class="col-4">    
                       <div class="grid">            
-                        <div class="col-6">
+                        <div class="col-5 pr-0">
                           <input formControlName="package" pInputText  type="number" min="0"  (keypress)="validateInput($event)" />
                        </div>
-                       <div class="col-6">
+                       <div class="col-2">
+                        <span style="font-size: 25px;">/</span>
+                       </div>
+                       <div class="col-5 pl-0">
                          <input formControlName="weight" pInputText  type="number" min="0"  (keypress)="validateInput($event)" />
                        </div>
                       </div>  
@@ -72,9 +81,12 @@
                     </div> 
                   </div>
               </div>
+
             </div>
         </div>
-
+        <div class="col-1">
+            &nbsp;
+        </div>
     </div>
     </form>
     
@@ -464,7 +476,7 @@
     </div>
     <div class="button-container">
       <div class="overlay-apply">
-        <button type="button" class="btnShipColumnApply" (click)="saveDimension()"  [disabled]="!isdimensionFormValid()" >Save</button>
+        <button type="button" class="btnShipColumnApply btndimension" (click)="saveDimension()"  [disabled]="!isdimensionFormValid()" >Save</button>
       </div>
     </div>
   </p-overlayPanel>
