@@ -56,8 +56,9 @@
 }
 
   ::ng-deep .custom-button .p-button { 
-    border: 1px solid #393A3D !important;
     height: 30px !important;
+    padding: 8px 12px !important;
+    width: 100% !important;
   }
 
   ::ng-deep .custom-button .p-button .p-button-label {

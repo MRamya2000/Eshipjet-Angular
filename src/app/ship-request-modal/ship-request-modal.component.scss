@@ -321,16 +321,20 @@
     border-radius: 4px !important;
     border: 1px solid #030E4C !important;
     font-size: 16px !important;
-    padding: 2px 50px !important;
+    padding: 7px 30px !important;
   }
-  ::ng-deep .frieghtReviewBtn {
+   ::ng-deep .frieghtReviewBtn {
     font-family: AvenirNextCyrMedium !important;
     background: #4E9C2D !important;
     color:#fff !important;
     border-radius: 4px !important;
     border: 1px solid #4E9C2D !important;
     font-size: 16px !important;
-    padding: 2px 50px !important;
+    padding: 7px 30px !important;
+  }
+  ::ng-deep .frieghtReviewBtn:hover{
+    background-color: #258f1d !important;
+    border:1px solid #258f1d !important;
   }
   .sidebar-header-history {
     display: flex;
@@ -1195,7 +1199,7 @@ hr {
   border-radius: 4px !important;
   border: 1px solid #030E4C !important;
   font-size: 16px !important;
-  padding: 7px 50px;
+  padding: 7px 30px;
 }
 ::ng-deep .frieghtReviewBtn {
   font-family: AvenirNextCyrMedium !important;
@@ -1204,7 +1208,12 @@ hr {
   border-radius: 4px !important;
   border: 1px solid #4E9C2D !important;
   font-size: 16px !important;
-  padding: 7px 50px;
+  padding: 7px 30px;
+}
+::ng-deep .frieghtReviewBtn:hover{
+  background-color: #258f1d !important;
+  color:#fff !important;
+  border: 1px solid #258f1d !important;
 }
 .header-tile-docno {
   color: green;
@@ -1257,6 +1266,10 @@ hr {
   color: #fff !important;
   font-size: 16px !important;
   margin-right: 0px !important;
+}
+::ng-deep .shipToForm .p-dialog .p-dialog-footer button:hover{
+  background-color:#258f1d !important;
+  border:1px solid #258f1d !important;
 }
 
 ::ng-deep .shipToForm .p-card {
