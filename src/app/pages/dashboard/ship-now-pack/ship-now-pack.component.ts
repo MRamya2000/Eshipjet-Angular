@@ -1444,7 +1444,6 @@ mapDataToProducts(data: any): void {
       event.preventDefault();
     }
   }
-
   saveDimension(){
     this.dimensionNameFlag=false
     this.Dimensions.forEach((item)=>{
