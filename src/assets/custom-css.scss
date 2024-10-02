@@ -49,7 +49,12 @@ img {
 .p-checkbox:not(.p-checkbox-disabled) .p-checkbox-box.p-focus {
   border-color: none !important;
 }
-
+.p-radiobutton .p-radiobutton-box:not(.p-disabled):not(.p-highlight):hover{
+  border-color:#4ea732 !important;
+}
+.p-radiobutton .p-radiobutton-box:not(.p-disabled):not(.p-highlight):focus{
+  box-shadow: none important;
+}
 .p-checkbox-icon {
   transition-duration: 0.2s !important;
   color: #ffffff !important;
@@ -64,6 +69,7 @@ img {
   outline: 0 none !important;
   outline-offset: 0 !important;
   border-color: #4ea732 !important;
+  box-shadow: none !important;
 }
 
 .p-highlight:hover {
