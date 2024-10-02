@@ -29,11 +29,19 @@
                     <p-dropdown formControlName="packingOptions" [options]="packingOptions"></p-dropdown>
                   </div>
                   <div class="col-6">
-                    <p-dropdown formControlName="dimensions" optionLabel="Name" optionValue="dimensionvalue" placeholder="Select"  [options]="Dimensions"></p-dropdown>
+                    <p-dropdown formControlName="dimensions" optionLabel="Name" optionValue="Name" placeholder="Select"  [options]="Dimensions"></p-dropdown>
                   </div>
               </div>
               </div>
-              <div class="col-4">
+              <div class="col-1" >
+                <div class="grid">            
+                  <div class="col-1">
+                    <i class="pi pi-plus" (click)="addDimensionOpen($event,-1,'products')"
+                        style="cursor: pointer; color:gray; padding-top: 12px;"></i>
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="col-4" >
                 <div class="grid">            
                   <div class="col-4">
                     <input pInputText formControlName="length"  placeholder="L" id="length" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
@@ -45,7 +53,8 @@
                     <input pInputText formControlName="height"   placeholder="H" id="height" type="number" min="0"  (keypress)="validateInput($event)" class="form-control" />
                   </div> 
                 </div>
-              </div>
+              </div> -->
+
               <div class="col-4">
                   <div class="grid">    
                     <div class="col-8">    
