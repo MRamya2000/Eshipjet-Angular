@@ -412,16 +412,16 @@
   padding-left: 5px !important;
   height: 40px !important;
 }
+::ng-deep .btnSave:hover{
+  background-color: #258f1d !important;
+  border: 1px solid #258f1d !important;
+}
 ::ng-deep .p-button {
   font-family: "AvenirNextCyrMedium" !important;
   height: 40px !important;
   padding: 8px 12px;
   color: #fff !important;
   font-weight: 400 !important;
-}
-.ng-deep .btnSave:hover {
-  background-color: #086d37;
-  border: 1px solid #086d37;
 }
 ::ng-deep .p-button .p-button-label {
   font-size: 16px !important;
@@ -430,6 +430,7 @@
   box-shadow: none !important;
   border-right: 1px solid #fff !important;
   border-radius: 0 !important;
+  height: 39px !important;
 }
 ::ng-deep .p-tieredmenu {
   width: auto !important;
@@ -667,6 +668,11 @@
   text-align: center;
   height: 40px;
   font-family: "AvenirNextCyrMedium" !important;
+}
+.btn-get:hover{
+  background-color: #404040 !important;
+  color:#fff !important;
+  border:1px solid #fff !important;
 }
 .special-txtbox {
   width: 645px;

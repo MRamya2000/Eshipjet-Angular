@@ -180,16 +180,20 @@
     border-radius: 4px 4px 4px 4px !important;
     border: none !important;
     background-color: #4ea732 !important;
-    height: 44px !important;
+    height: 40px !important;
     padding: 12px;
     margin-right: 18px !important;
+    font-weight: normal !important;
+}
+::ng-deep .buttonTitle .p-button:hover{
+    background-color:#258f1d !important ;
 }
 
 ::ng-deep .buttonTitle .p-button .p-button-label {
     justify-content: space-between;
     color: #fff !important;
     font-size: 16px !important;
-    font-family: AvenirNextCyr !important;
+    font-family: AvenirNextCyrMedium !important;
     text-align: center;
     width: auto;
     white-space: nowrap;
