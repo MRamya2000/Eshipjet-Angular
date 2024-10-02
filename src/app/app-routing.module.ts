@@ -34,6 +34,7 @@ import { AddEeiComponent } from './add-eei/add-eei.component';
 import { PaymentComponent } from './pages/payment/payment.component';
 import { RoutingGuideComponent } from './routing-guide/routing-guide.component';
 import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-modal.component';
+import { ReportsComponent } from './reports/reports.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
@@ -46,6 +47,11 @@ const routes: Routes = [
       {
         path: 'DashBoard',
         component: DashBoardComponent,
+        pathMatch: 'full',
+      },
+      {
+        path: 'Reports',
+        component: ReportsComponent,
         pathMatch: 'full',
       },
       {

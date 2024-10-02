@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { AppComponent } from '../app.component';
 import { AppMainComponent } from '../app-main/app-main.component';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
@@ -12,6 +12,7 @@ import { UserDataService } from '../services/user-data.service';
 import { SidebarService } from '../sidebar.service';
 import { filter } from 'rxjs/operators'; // Import filter operator
 import { ZIndexService } from '../services/zindex.service';
+import { LayoutService } from '../services/layout.service';
 
 @Component({
   selector: 'app-topbar',
@@ -39,7 +40,8 @@ export class AppTopBarComponent {
   himenu: any = [];
   hflag: boolean = true;
   chatflag: boolean = false;
-
+  @ViewChild('headerRef') headerRef!: ElementRef;
+  @ViewChild('footerRef') footerRef!: ElementRef;
   locationpopup_flag: boolean = false;
 
   items = [
@@ -60,6 +62,16 @@ export class AppTopBarComponent {
     },
   ];
   menuitems: any[] = [];
+  ngAfterViewInit(): void {
+    setTimeout(() => {
+      if (this.headerRef) {
+        const headerHeight = this.headerRef.nativeElement.clientHeight;
+        const footerHeight = this.footerRef.nativeElement.clientHeight;
+        
+        this.layoutService.setHeaderHeight(headerHeight); // Update the height in the shared service
+        this.layoutService.setFooterHeight(footerHeight); // Update the height in the shared service
+      }
+    }, 0); }
   
   ngOnInit() {  
     this.zIndexService.zindexVisible$.subscribe((zIndex) => {
@@ -129,7 +141,8 @@ export class AppTopBarComponent {
     private sidebarService: SidebarService,
     private cdr: ChangeDetectorRef,
     private userData : UserDataService,
-    private zIndexService : ZIndexService
+    private zIndexService : ZIndexService,
+    private layoutService: LayoutService
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext')
     this.user['Image'] =

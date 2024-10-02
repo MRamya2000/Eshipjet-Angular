@@ -1,5 +1,5 @@
 <!-- Topbar -->
-<div class="layout-topbar" style="background-color: #f0f1f8 !important;z-index: {{ zIndexValue }};" *ngIf="isDataLoaded && shouldShowSidenav()">
+<div class="layout-topbar" style="background-color: #f0f1f8 !important;z-index: {{ zIndexValue }};" *ngIf="isDataLoaded && shouldShowSidenav()" #headerRef>
   <div class="topbar-content">
     <!-- Sidebar toggle button (icon) -->
     <div class="nav-icon" (click)="toggle()" [ngClass]="{'close': !isOpen}">
@@ -471,6 +471,15 @@
         </div>
         <i class="pi pi-bookmark"></i>
       </div>
+      <div class="sidenav-field"  routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/Reports')" routerLink='/home/Reports'>
+        <div class="d-flex">
+          <div class="field-icon">
+            <img src="assets/images/dashboard_icon.png" alt="Edit">
+          </div>
+          <div class="sidenav-title">Reports</div>
+        </div>
+        <i class="pi pi-bookmark"></i>
+      </div>
       <div class="wrap">
         <div class="links">
           <div class="dot"></div>
@@ -514,7 +523,7 @@
 </div>
 
 
-<div *ngIf="isDataLoaded && shouldShowSidenav()" class="footer-Section" style="color:#b4afaf;position: {{ positionValue }} !important;bottom: 0 !important;width: 100% !important;background: #292929 !important;height: 40px !important;line-height: 25px;z-index: {{ zIndexValue }};">
+<div *ngIf="isDataLoaded && shouldShowSidenav()" class="footer-Section" style="color:#b4afaf;position: {{ positionValue }} !important;bottom: 0 !important;width: 100% !important;background: #292929 !important;height: 40px !important;line-height: 25px;z-index: {{ zIndexValue }};" #footerRef >
   <div class="grid m-0">
     <div class="col text-center">
       <div class="m-0 d-flex align-items-center" style="justify-content: center;">
