@@ -289,6 +289,10 @@
 ::ng-deep .pt-8 {
   padding-top: 8px !important;
 }
+.freight-main-table{
+ background-color: #fff !important;
+ box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
 @media screen and (min-width: 1200px) and (max-height: 800px) {
   .footer-dialog-css {
     position: relative;
@@ -1053,6 +1057,7 @@ label {
 }
 ::ng-deep .p-sidebar .p-sidebar-header {
   padding-top: 0px !important;
+  padding-bottom: 0px !important;
 }
 .summary-card {
   width: 75%;
