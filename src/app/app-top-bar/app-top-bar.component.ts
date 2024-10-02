@@ -11,6 +11,7 @@ import { ColumnConfigService } from '../services/column-config-service';
 import { UserDataService } from '../services/user-data.service';
 import { SidebarService } from '../sidebar.service';
 import { filter } from 'rxjs/operators'; // Import filter operator
+import { ZIndexService } from '../services/zindex.service';
 
 @Component({
   selector: 'app-topbar',
@@ -21,7 +22,8 @@ export class AppTopBarComponent {
   showNavbar: boolean = false;
   isOpen: boolean = false;
   excludedUrls = ['/home/shipnow', '/home/shiprequestmodal','home/copilot','/home/routingguidemodal']; // URLs where sidenav should not work
- 
+  zIndexValue: number = 999;
+  positionValue = 'fixed';
   isDataLoaded: boolean = false;
   filetype = '.jpg, .jpeg, .bmp, .png';
   filename: string = '';
@@ -59,7 +61,14 @@ export class AppTopBarComponent {
   ];
   menuitems: any[] = [];
   
-  ngOnInit() {   
+  ngOnInit() {  
+    this.zIndexService.zindexVisible$.subscribe((zIndex) => {
+      this.zIndexValue = zIndex;
+      console.log('TopBar zIndex updated to:', this.zIndexValue); // Log the updated z-index value
+    });
+    this.zIndexService.positionVisible$.subscribe((position) => {
+      this.positionValue = position; // Update position value
+    });
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe(() => {
@@ -119,7 +128,8 @@ export class AppTopBarComponent {
     private userContext : UserDataService,
     private sidebarService: SidebarService,
     private cdr: ChangeDetectorRef,
-    private userData : UserDataService
+    private userData : UserDataService,
+    private zIndexService : ZIndexService
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext')
     this.user['Image'] =

@@ -161,7 +161,7 @@
   // transition: 0.3s;       /* Smooth transition for the slide effect */
   // padding-top: 60px;      /* Padding at the top for sidebar content */
   width: 250px;
-  height: 94.3%;
+  height: 100%;
   position: fixed;
   margin-top: -10px;
   left: -250px;
@@ -419,7 +419,7 @@
 @media screen and (min-width: 1200px) and (max-height: 800px) {
   .sidebar {
     width: 250px;
-    height: 93%;
+    height: 100%;
     position: fixed;
     margin-top: -10px;
     left: -250px;
