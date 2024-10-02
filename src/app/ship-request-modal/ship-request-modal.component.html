@@ -605,7 +605,7 @@
 
 <app-address-book-popup #popup [refreshFlag]="refreshDataFlag" (onSelect)="handleAddressSelect($event)" (onClose)="handlePopupClose()">
 </app-address-book-popup>
-<app-ship-to *ngIf="loadAddressbook" #shipToPopup 
+<app-ship-to *ngIf="loadAddressbook" #shipToPopup (formError)="AddAddressBookError($event)"
 [shipment]="addressBook" [addressTypes]="addressTypes" 
  [isDisabled]="isDisabled" [countries]="addressBookCountries"
  (onClose)="handlePopupClose()"></app-ship-to>
@@ -616,9 +616,8 @@
     [style]="{ width: '300px' }" [baseZIndex]="1000">
     <span style="font-weight: 600; font-size: 1.25rem;">Add Dimension</span>
     <div style="margin-top: 10px;">
-        <label for="name">Name<p style="color: red; display: contents;">*</p></label>
-        <input id="name" type="text" maxlength="30" pInputText [(ngModel)]="dimensionForm.Name" placeholder="Enter Name"
-            (input)="isdimensionFormValid()" />
+        <label for="name">Name</label>
+        <input id="name" type="text" maxlength="30" pInputText [(ngModel)]="dimensionForm.Name" placeholder="Enter Name"/>
         <p *ngIf="dimensionNameFlag" style="color: red;">Dimension name already exist</p>
         <div class="dimensionform py-4">
             <input id="length" type="number" min="0" max="999" pInputText [(ngModel)]="dimensionForm.Length"
@@ -634,8 +633,7 @@
     </div>
     <div class="button-container">
         <div class="overlay-apply">
-            <button type="button" class="btnShipColumnApply" (click)="saveDimension()"
-                [disabled]="!isdimensionFormValid()">Save</button>
+            <button type="button" class="btnShipColumnApply" (click)="saveDimension()">Save</button>
         </div>
     </div>
 </p-overlayPanel>
