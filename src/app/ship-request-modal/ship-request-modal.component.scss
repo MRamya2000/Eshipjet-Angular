@@ -300,24 +300,106 @@
     zoom: 80%;
   }
   .dynamicHeight{
-    height: 70vh !important; 
+    height: 83.3vh !important; 
     overflow: auto !important;
   }
   .dialog-content {
-    display: flex; justify-content: space-between;padding: 10px !important;height:85vh;
+    display: flex; justify-content: space-between;padding: 10px !important;height:85.5vh !important;border-bottom: 1px solid #ddd;
     p{
       line-height:1 !important;
       font-size: 12px !important;
     }
   }
+  .dynamicHeightLabel{
+    height: 83.4vh !important; 
+    overflow: auto;
+  }
+  ::ng-deep .frieghtCancelBtn {
+    color: #030e4c !important;
+    background-color: #fff !important;
+    font-family: AvenirNextCyrMedium !important;
+    border-radius: 4px !important;
+    border: 1px solid #030E4C !important;
+    font-size: 16px !important;
+    padding: 2px 50px !important;
+  }
+  ::ng-deep .frieghtReviewBtn {
+    font-family: AvenirNextCyrMedium !important;
+    background: #4E9C2D !important;
+    color:#fff !important;
+    border-radius: 4px !important;
+    border: 1px solid #4E9C2D !important;
+    font-size: 16px !important;
+    padding: 2px 50px !important;
+  }
+  .sidebar-header-history {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0 !important;
+    border-bottom: 1px solid #E0E0E0;
+    margin-bottom: 5px;
+    margin-top: 0px;
+    width: 53vw;
+  }
+  .sidebar-header-history-buypopup{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0 !important;
+    border-bottom: 1px solid #E0E0E0;
+    margin-bottom: 5px;
+    margin-top: 0px;
+    width: 33vw;
+  }
+  .sidebar-header-history-label{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0 !important;
+    border-bottom: 1px solid #E0E0E0;
+    margin-bottom: 5px;
+    margin-top: 0px;
+    width: 33vw;
+  }
+    .label-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      bottom: -7px !important;
+    }
 }
 .dynamicHeight{
-  height: 77vh; 
+  height: 84.7vh; 
   overflow: auto;
+}
+.dynamicHeightLabel{
+  height: 84.6vh; 
+  overflow: auto;
+}
+.sidebar-header-history-buypopup{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #E0E0E0;
+  margin-bottom: 5px;
+  margin-top: 0px;
+  width: 33vw;
+}
+
+.label-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  bottom: -10px
 }
 .pt-10 {
   padding-top: 10px !important;
 }
+
 .pb-10 {
   padding-bottom: 10px !important;
 }
@@ -847,9 +929,6 @@ label {
   margin: 0px !important;
 }
 
-::ng-deep .p-dialog .p-dialog-content {
-  padding-bottom: 0px !important;
-}
 :host ::ng-deep .p-datatable.p-datatable-gridlines .p-datatable-header {
   justify-content: flex-start !important;
 }
@@ -950,7 +1029,7 @@ label {
 }
 
 .dialog-content {
-  display: flex; justify-content: space-between;padding: 10px !important;height:85vh;
+  display: flex; justify-content: space-between;padding: 10px !important;height:86.2vh;border-bottom: 1px solid #ddd;
   p{
     line-height:1 !important;
     font-size: 12px !important;
@@ -1019,12 +1098,22 @@ hr {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 0;
-  border-bottom: 1px solid #ddd;
+  padding: 20px 0;
+  border-bottom: 1px solid #E0E0E0;
   margin-bottom: 5px;
-  margin-top: -20px;
+  margin-top: 0px;
+  width: 53vw;
 }
-
+.sidebar-header-history-label{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #E0E0E0;
+  margin-bottom: 5px;
+  margin-top: 0px;
+  width: 33vw;
+}
 .sidebar-header h3 {
   margin: 0;
   font-size: 18px;
@@ -1100,8 +1189,7 @@ hr {
   border-radius: 4px !important;
   border: 1px solid #030E4C !important;
   font-size: 16px !important;
-  height: 40px !important;
-  padding: 5px 10px;
+  padding: 7px 50px;
 }
 ::ng-deep .frieghtReviewBtn {
   font-family: AvenirNextCyrMedium !important;
@@ -1110,8 +1198,7 @@ hr {
   border-radius: 4px !important;
   border: 1px solid #4E9C2D !important;
   font-size: 16px !important;
-  height: 40px !important;
-  padding: 5px 10px;
+  padding: 7px 50px;
 }
 .header-tile-docno {
   color: green;
@@ -1181,3 +1268,4 @@ hr {
 .invalid-cls{
   color:red;
 }
+
