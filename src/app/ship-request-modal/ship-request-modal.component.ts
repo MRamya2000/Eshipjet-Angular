@@ -102,6 +102,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { label: 'Cost Centre 2', value: 'Cost Centre 2' },
   ];
   isFooterButtonEnable: boolean = true;
+  loadAddressbook: boolean = false;
   ItemsList = [{}];
   countries: any[] = [{}];
   selectedShipMethod: string = '';
@@ -608,7 +609,8 @@ if (descriptionIndex !== -1) {
         });
       });
     });
-    
+    this.loadAddressbook=true
+
     // this.shipment.HeaderInfo.FeederSystem = this.ErpList[0].value;
     // this.shipment.HeaderInfo.DocumentType = this.OrderTypes[0].value;
     // this.shipment.HeaderInfo.ShipmentType = this.ShipmentTypes[0].value;
@@ -2946,6 +2948,7 @@ showLabel() {
     this.addressBook=this.shipment.ShipTo
     this.refreshDataFlag=false
     this.isDisabled=false
+    
 
   }
  
