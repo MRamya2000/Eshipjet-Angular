@@ -241,6 +241,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   addressBook: any;
   isDisabled: boolean;
   refreshDataFlag: boolean;
+  addressBookCountries: any;
   receiveData(data: any) {
     this.finalColumns = data.map(col=> ({...col}));
     this.allColumns = data.map(col=> ({...col}));
@@ -658,6 +659,7 @@ if (descriptionIndex !== -1) {
     }
   }
   initializeLocationMasterData(data) {
+    this.addressBookCountries=this.LocationMasterData.countrylist
     this.countries = this.LocationMasterData.countrylist.map((item: any) => ({
       label: item.name,
       value: item.code,
