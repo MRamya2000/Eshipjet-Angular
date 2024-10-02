@@ -2672,6 +2672,10 @@ assigneServiceFromFreightshop(data: any) {
   {
     if(this.minPublishedFreight != data.publishedFreight){
       this.shipLabelConfirmPopUpVisible = true;
+      this.shipLabelInvalidEmail = false;
+      this.shipLabelConfirmFieldsData.email = 'info@eshipjet.ai';
+      this.shipLabelConfirmFieldsData.message =
+        'Carrier or service level changes will be communicated to the cost center manager. Our policy is to adhere to the company-approved default carrier and service level, unless there is an urgent need for an exception.';
     }
   }
   else
@@ -3144,7 +3148,8 @@ showLabel() {
 
   shipLabelconfirmCancel(){
     this.shipLabelConfirmFieldsData = {};
-    this.shipLabelConfirmPopUpVisible = false
+    this.shipLabelConfirmPopUpVisible = false;
+    this.shipLabelInvalidEmail = false;
   }
   closeFreightModal() {
     this.FreightShop_dialog = false;
