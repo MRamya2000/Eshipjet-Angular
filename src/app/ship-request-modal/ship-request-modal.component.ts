@@ -2210,48 +2210,26 @@ if (descriptionIndex !== -1) {
     }
 
   }
-  
-validDimensionform(){
-  if(!this.dimensionForm.Name){
-    this.warningPopup.showWarning('Name is required');
-    return false
-  }
-  else if(!this.dimensionForm.Length){
-    this.warningPopup.showWarning('Length is required');
-    return false
-  }
-  else if(!this.dimensionForm.Width){
-    this.warningPopup.showWarning('Width is required');
-    return false
-  }
-  else if(!this.dimensionForm.Height){
-    this.warningPopup.showWarning('Height is required');
-    return false
-  }
-  return true
-}
   saveDimension(){
-    if(this.validDimensionform()){
-      this.dimensionNameFlag=false
-      this.dimensionOptions.forEach((item)=>{
-        if(item.label===this.dimensionForm.Name){
-          this.dimensionForm.Name=null
-          this.dimensionNameFlag=true
-        }
-      })
-      if(!this.dimensionNameFlag){
-        this.dimensionForm.LocationId=this.locationId
-      const dimesionValue=this.dimensionForm.Length+'x'+this.dimensionForm.Width+'x'+this.dimensionForm.Height
-      this.dimensionForm.dimensionvalue=dimesionValue
-      this.xfservice.saveRecordData('dimensions',this.dimensionForm).subscribe(
-        (response) => {
-        this.refreshDimensionOptions();
-        this.dimensionOver.hide();
-        this.products[this.selectedProductRow]['Dimension']=this.dimensionForm.Name;
-  
-        })
-  
+    this.dimensionNameFlag=false
+    this.dimensionOptions.forEach((item)=>{
+      if(item.label===this.dimensionForm.Name){
+        this.dimensionForm.Name=null
+        this.dimensionNameFlag=true
       }
+    })
+    if(!this.dimensionNameFlag){
+      this.dimensionForm.LocationId=this.locationId
+    const dimesionValue=this.dimensionForm.Length+'x'+this.dimensionForm.Width+'x'+this.dimensionForm.Height
+    this.dimensionForm.dimensionvalue=dimesionValue
+    this.xfservice.saveRecordData('dimensions',this.dimensionForm).subscribe(
+      (response) => {
+      this.refreshDimensionOptions();
+      this.dimensionOver.hide();
+      this.products[this.selectedProductRow]['Dimension']=this.dimensionForm.Name;
+
+      })
+
     }
       }
   
@@ -2289,7 +2267,12 @@ validDimensionform(){
   
   })
 }
-
+isdimensionFormValid(): boolean {
+  return this.dimensionForm.Name && 
+         this.dimensionForm.Length !== null && 
+         this.dimensionForm.Width !== null && 
+         this.dimensionForm.Height !== null;
+}
 addDimensionOpen(event: Event,i){
   if (this.dimensionOver) {
     this.dimensionOver.show(event);

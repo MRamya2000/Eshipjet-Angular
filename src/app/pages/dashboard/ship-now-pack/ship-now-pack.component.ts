@@ -1445,48 +1445,25 @@ mapDataToProducts(data: any): void {
     }
   }
 
-  
-validDimensionform(){
-  if(!this.dimensionForm.Name){
-    this.warningPopup.showWarning('Name is required');
-    return false
-  }
-  else if(!this.dimensionForm.Length){
-    this.warningPopup.showWarning('Length is required');
-    return false
-  }
-  else if(!this.dimensionForm.Width){
-    this.warningPopup.showWarning('Width is required');
-    return false
-  }
-  else if(!this.dimensionForm.Height){
-    this.warningPopup.showWarning('Height is required');
-    return false
-  }
-  return true
-}
   saveDimension(){
-    if(this.validDimensionform()){
-      this.dimensionNameFlag=false
-      this.Dimensions.forEach((item)=>{
-        if(item.Name===this.dimensionForm.Name){
-          this.dimensionForm.Name=null
-          this.dimensionNameFlag=true
-        }
-      })
-      if(!this.dimensionNameFlag){
-        this.dimensionForm.LocationId=this.locationId
-      const dimesionValue=this.dimensionForm.Length+'x'+this.dimensionForm.Width+'x'+this.dimensionForm.Height
-      this.dimensionForm.dimensionvalue=dimesionValue
-      this.erpService.saveRecordData('dimensions',this.dimensionForm).subscribe(
-        (response) => {
-       this.retrieveStoredItem(this.dimensionForm.Name);
-        this.dimensionOver.hide();
-              })
-  
+    this.dimensionNameFlag=false
+    this.Dimensions.forEach((item)=>{
+      if(item.Name===this.dimensionForm.Name){
+        this.dimensionForm.Name=null
+        this.dimensionNameFlag=true
       }
+    })
+    if(!this.dimensionNameFlag){
+      this.dimensionForm.LocationId=this.locationId
+    const dimesionValue=this.dimensionForm.Length+'x'+this.dimensionForm.Width+'x'+this.dimensionForm.Height
+    this.dimensionForm.dimensionvalue=dimesionValue
+    this.erpService.saveRecordData('dimensions',this.dimensionForm).subscribe(
+      (response) => {
+     this.retrieveStoredItem(this.dimensionForm.Name);
+      this.dimensionOver.hide();
+            })
+
     }
-   
       }
   
   cancelDimension(){
@@ -1499,13 +1476,19 @@ validDimensionform(){
     if (value < 0 || value > 999 ) {
       this.dimensionForm[field]=null
     }
+    this.isdimensionFormValid();
    
   }
   restDimensionForm(){
     this.dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
 
   }
-  
+isdimensionFormValid(): boolean {
+  return this.dimensionForm.Name && 
+         this.dimensionForm.Length !== null && 
+         this.dimensionForm.Width !== null && 
+         this.dimensionForm.Height !== null;
+}
 addDimensionOpen(event: Event,i,tableArray){
     if (this.dimensionOver) {
       this.dimensionOver.show(event);
