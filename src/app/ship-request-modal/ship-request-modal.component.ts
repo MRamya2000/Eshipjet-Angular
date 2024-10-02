@@ -2542,7 +2542,7 @@ makeFreightShopAPICall() {
 
 private updateMinFreight() {
   if (this.FreightShopResult.length > 0) {
-    this.minPublishedFreight = Math.min(...this.FreightShopResult.map(item => item.publishedFreight));
+    this.minPublishedFreight = Math.min(...this.FreightShopResult.map(item => item.publishedFreight)).toString();
     console.log( this.minPublishedFreight);
     const minFreightRowIndex = this.FreightShopResult.findIndex(item => item.publishedFreight === this.minPublishedFreight);
 
