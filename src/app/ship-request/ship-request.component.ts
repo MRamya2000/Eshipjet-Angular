@@ -26,6 +26,7 @@ import * as pdfMake from 'pdfmake/build/pdfMake';
 import * as pdfFonts from 'pdfmake/build/vfs_fonts';
 import * as QRCode from 'qrcode';
 import { DatePipe } from '@angular/common';
+import { ZIndexService } from '../services/zindex.service';
 (pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
 interface ModuleConfig {
   [key: string]: string[];
@@ -297,7 +298,8 @@ export class ShipRequestComponent implements OnInit {
     private storageService: StorageService,
     private userContext: UserDataService,
     private cd: ChangeDetectorRef,
-    private datePipe: DatePipe
+    private datePipe: DatePipe,
+    private zIndexService: ZIndexService
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
@@ -1154,6 +1156,7 @@ export class ShipRequestComponent implements OnInit {
   OpenStatusbar = (shipRequest: any) => {
     // console.log(shipRequest);
     //
+    this.zIndexService.setZIndex(true);
     this.selectedCarrierType =
       shipRequest.CarrierDetails['Carrier']?.toLocaleLowerCase();
     //
@@ -1350,5 +1353,14 @@ export class ShipRequestComponent implements OnInit {
       day: '2-digit',
     };
     return new Intl.DateTimeFormat('en-US', options).format(date);
+  }
+  closeSidebar()
+  {
+    this.displaySidebar = false;
+    // this.zIndexService.setZIndex(false);
+    setTimeout(() => {
+      this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
+  }, 1500); // 1500 milliseconds = 1.5 seconds
+
   }
 }
