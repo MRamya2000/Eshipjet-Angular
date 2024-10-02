@@ -669,7 +669,11 @@
   padding-left: 5px;
 }
 
-
+@media (resolution: 120dpi) {
+  ::ng-deep .login-container {
+    zoom: 96.4% !important;
+  }
+}
 
 
 
