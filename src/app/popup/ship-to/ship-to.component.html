@@ -19,35 +19,35 @@
               <div class="grid col-12 p-0 m-0">
                 <div class="col-8 p-0">  
                   <div class="p-card-title align-btm title-border">
-                      <span><img src="assets/images/ph_address-book-bold.png" class="fa-icon"></span>   Contact Info 
+                      <span><img src="assets/images/ph_address-book-bold.png" class="fa-icon"></span>  <span style="font-family: AvenirNextCyrMedium !important;font-size: 18px !important;">Contact Info </span> 
                   </div>
                 </div>
               </div>
             </div>
             <div class="row col-12">     
               <div class="form-group col-6 px-2">
-                  <label for="locationFrom">Company Name</label>
+                  <label for="locationFrom" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Company Name</label>
                              <div class="p-inputgroup p-input-icon-right">
-                                 <input  pInputText id="companyNameTo" maxlength="35"
+                                 <input  pInputText id="companyNameTo" maxlength="35" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;"
                                       [(ngModel)]="addressBook.COMPANY" [disabled]="isDisabled" />
                               </div>
                
               </div>         
               <div class="form-group col-6 px-2">
-                  <label for="locationName">Contact Name</label>
-                  <input pInputText id="displayName" maxlength="35" [(ngModel)]="addressBook.CONTACT"
+                  <label for="locationName" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Contact Name</label>
+                  <input pInputText id="displayName" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;" maxlength="35" [(ngModel)]="addressBook.CONTACT"
                        [disabled]="isDisabled" />
               </div>
             </div>
             <div class="row col-12">  
               <div class="form-group col-6 px-2">
-                  <label for="city">Email</label>
-                  <input pInputText id="email" maxlength="50" [(ngModel)]="addressBook.EMAIL"
+                  <label for="city" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Email</label>
+                  <input pInputText id="email" maxlength="50" [(ngModel)]="addressBook.EMAIL" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;"
                        [disabled]="isDisabled" />
               </div>
               <div class="form-group col-6 px-2">
-                  <label for="phone">Phone No</label>
-                  <input pInputText id="phone" maxlength="20" [(ngModel)]="addressBook.PHONE"
+                  <label for="phone" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Phone No</label>
+                  <input pInputText id="phone" maxlength="20" [(ngModel)]="addressBook.PHONE" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;"
                        [disabled]="isDisabled" />
               </div>
             </div>
@@ -59,48 +59,49 @@
             <div class="header-container">
               <div class="grid col-12 p-0 m-0">
                 <div class="col-8 p-0">  
-                  <div class="p-card-title align-btm title-border">
-                      <span><img src="assets/images/ph_address-book-bold.png" class="fa-icon"></span> Address Info 
+                  <div class="p-card-title align-btm title-border"> 
+  
+  <span><img src="assets/images/ph_address-book-bold.png" class="fa-icon"></span> <span class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 18px !important;">Address Info </span>
                   </div>
                 </div>
               </div>
             </div>
             <div class="row col-12">     
               <div class="form-group col-6 px-2">
-                <label for="company">Address Line 1</label>
-                <input pInputText id="addressLine1" maxlength="35" [(ngModel)]="addressBook.ADDRESS_LINE1"
+                <label for="company" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Address Line 1</label>
+                <input pInputText id="addressLine1" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;" maxlength="35" [(ngModel)]="addressBook.ADDRESS_LINE1"
                      [disabled]="isDisabled" />
                
               </div>         
               <div class="form-group col-6 px-2">
-                <label for="contact">Address Line 2</label>
-                <input pInputText id="addressLine2" maxlength="35" [(ngModel)]="addressBook.ADDRESS_LINE2"
+                <label for="contact" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Address Line 2</label>
+                <input pInputText id="addressLine2" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;" maxlength="35" [(ngModel)]="addressBook.ADDRESS_LINE2"
                      [disabled]="isDisabled" />
               </div>
             </div>
             <div class="row col-12">  
                 <div class="form-group col-6 px-2">
-                    <label for="stateFrom">State</label>
-                    <input pInputText id="State" maxlength="3" [(ngModel)]="addressBook.STATE"
+                    <label for="stateFrom" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">State</label>
+                    <input pInputText id="State" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;" maxlength="3" [(ngModel)]="addressBook.STATE"
                          [disabled]="isDisabled" />
                 </div>
                 <div class="form-group col-6 px-2">
-                    <label for="city">City</label>
-                <input pInputText id="city" maxlength="35" [(ngModel)]="addressBook.CITY"
+                    <label for="city" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">City</label>
+                <input pInputText id="city" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;" maxlength="35" [(ngModel)]="addressBook.CITY"
                      [disabled]="isDisabled" />
                    
                 </div>
               </div>
               <div class="row col-12">  
                 <div class="form-group col-6 px-2">
-                    <label for="Zipcode">Zip Code</label>
-                    <input pInputText id="Zipcode" maxlength="10" [(ngModel)]="addressBook.ZIPCODE"
+                    <label for="Zipcode" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Zip Code</label>
+                    <input pInputText id="Zipcode" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;" maxlength="10" [(ngModel)]="addressBook.ZIPCODE"
                          [disabled]="isDisabled" />
                     
                 </div>
                 <div class="form-group col-6 px-2">
-                        <label for="countryFrom">Country</label>
-                            <p-dropdown optionLabel="name" optionValue="code" id="createcountryTo" [style]="{'minWidth':'100px'}"
+                        <label for="countryFrom" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Country</label>
+                            <p-dropdown optionLabel="name" class="fontStyles"  optionValue="code" id="createcountryTo" [style]="{'minWidth':'100px'}"
                                 [(ngModel)]="addressBook.COUNTRY" 
                                 [options]="countries"  [filter]="true"
                                 [disabled]="isDisabled"></p-dropdown>
@@ -108,8 +109,8 @@
                 </div>
               </div>
               <div class="row col-12"> 
-                <label for="addressTypeFrom">Address Type</label>
-                <p-dropdown [options]="addressTypes" [(ngModel)]="addressBook.ADDRESS_TYPE"
+                <label for="addressTypeFrom" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Address Type</label>
+                <p-dropdown [options]="addressTypes" class="fontStyles" [(ngModel)]="addressBook.ADDRESS_TYPE"
                      [disabled]="isDisabled"></p-dropdown>
               </div>
           </p-card>
@@ -120,7 +121,7 @@
   <app-warning-popup></app-warning-popup>
           
         <ng-template pTemplate="footer">
-            <div class="row d-flex p-fluid pt-3">
+            <div class="row d-flex p-fluid pt-0">
                 <div class="d-flex justify-content-between">
                     <div class="p-d-flex footer-reset">
                         <!-- <p-button label="Cancel" (click)="cancelShipTo()" ></p-button> -->
@@ -129,7 +130,7 @@
                     <button class="btn-default-css btnSave" (click)="saveShipTo()">Save</button>
                     </div>
                 </div>
-            </div>
+            </div>  
         </ng-template>
     </p-dialog>
 </div>

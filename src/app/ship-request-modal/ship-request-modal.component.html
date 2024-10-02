@@ -725,7 +725,7 @@
 
         </div>
     </div>
-    <div class="flex justify-content-between flex-wrap" style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-7px;margin-left:5px !important;margin-right:5px !important">
+    <div class="flex justify-content-between flex-wrap" style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-9px;margin-left:5px !important;margin-right:5px !important">
         <div class="flex">
             <button (click)="closeDisplayBuyPopup()" class="frieghtCancelBtn">Cancel
             </button>
@@ -756,7 +756,7 @@
         </div>
     </ng-template>
 
-    <div class="row p-2 dynamicHeight" style="border-bottom: 1px solid #E0E0E0; ">
+    <div class="row p-3 dynamicHeight" style="border-bottom: 1px solid #E0E0E0;">
         <!-- Loader and message -->
         <!-- Loader and message -->
         <div *ngIf="loading" class="loading-container"
@@ -810,8 +810,7 @@
             <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["serviceName"] }}</td>
             <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
                 <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
-                    <i *ngIf="rowData['publishedFreight'] === minPublishedFreight" class="pi pi-star"
-                    style="color: red; margin-left: 5px;"></i>
+                    <i *ngIf="rowData['publishedFreight'].toString() === minPublishedFreight" class="pi pi-star" style="color: red; margin-left: 5px;"></i>
                     {{ rowData["publishedFreight"] | currency : rowData["currency"] }}
                 </span>
             </td>
@@ -837,7 +836,7 @@
 
     </div>
     
-    <div style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-7px;margin-left:5px !important;margin-right:5px !important">
+    <div style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-9px;margin-left:5px !important;margin-right:5px !important">
         <!-- Left aligned button -->
         <button (click)="closeFreightModal()" class="frieghtCancelBtn">Cancel
         </button>
