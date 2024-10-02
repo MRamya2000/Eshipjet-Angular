@@ -1738,6 +1738,11 @@ if (descriptionIndex !== -1) {
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
       if(type === 'save')
       {
+        // Check if there are any packages
+    if (this.shipment.Packages && this.shipment.Packages.length > 0) {
+      // Clear the Items if there are any Packages
+      this.shipment.Items = [];
+  }
         this.xfservice.saveShipRequest(this.shipment).subscribe((data) => {
           // this.messageService.add({
           //   key: 'tc',
@@ -3154,7 +3159,17 @@ showLabel() {
   }
  
   
+  getTransitDays(expectedDeliveryDate: Date): number {
+    const today = new Date();
+    const expectedDate = new Date(expectedDeliveryDate);
+    const timeDiff = expectedDate.getTime() - today.getTime(); // difference in milliseconds
+    const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)); // convert to days
+    return dayDiff >= 0 ? dayDiff : 0; // return 0 if negative (past date)
+  }
   bindCarrierfromFreightShop() {
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
     this.serviceNames = this.ServiceList; // Ensure serviceNames is set
 
     console.log(this.selectedFreightProduct);

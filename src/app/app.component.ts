@@ -22,6 +22,9 @@ export class AppComponent implements OnInit {
     private loadingService: LoadingService
   ) {
     this.isLoading$ = this.loadingService.loading$;
+    this.loadingService.updateLoaderText(
+      'Please wait....'
+    );
     try {
       var config: any = localStorage.getItem('configuration');
       var configSettings: any = JSON.parse(config);
