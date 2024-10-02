@@ -1,7 +1,8 @@
-import { Component, Input, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
 import { ERPSHIPService } from 'src/app/erpship.service';
 import { GetAllDataService } from 'src/app/services/ship-now/get-all-data.service';
+import { WarningPopupComponent } from '../warning-popup/warning-popup.component';
 
 @Component({
   selector: 'app-ship-to',
@@ -16,6 +17,7 @@ export class ShipToComponent implements OnInit, OnDestroy {
   @Input() isDisabled = false;
   @Input() addressTypes: any;
   @Input() countries: any;
+  @Output() formError: EventEmitter<any> = new EventEmitter<any>();
   addressBook:any;
   constructor(
     private dataService: GetAllDataService,
@@ -35,6 +37,7 @@ export class ShipToComponent implements OnInit, OnDestroy {
       COUNTRY: '',
       PHONE: '',
       EMAIL: '',
+      ADDRESS_TYPE:'',
       IsActive:true
   }
   }
@@ -52,6 +55,7 @@ export class ShipToComponent implements OnInit, OnDestroy {
       ZIPCODE: this.shipment.ZIPCODE,
       COUNTRY: this.shipment.COUNTRY,
       PHONE: this.shipment.PHONE,
+      ADDRESS_TYPE: this.shipment.ADDRESS_TYPE,
       // EMAIL: this.shipment.EMAIL,
       IsActive:true
       }
@@ -59,9 +63,12 @@ export class ShipToComponent implements OnInit, OnDestroy {
   }
 
   saveShipTo(): void{
-    this.service.updateShipToDetails(this.addressBook).subscribe((data) => {
-      this.showPopUp = false;
-    })
+    if (this.validform()){
+      this.service.updateShipToDetails(this.addressBook).subscribe((data) => {
+        this.showPopUp = false;
+      })
+    }
+    
   }
 
   cancelShipTo(): void {
@@ -72,11 +79,53 @@ export class ShipToComponent implements OnInit, OnDestroy {
     this.ngUnsubscribe.next();
     this.ngUnsubscribe.complete();
 }
-isFormValid(): boolean {
-  return this.addressBook.COMPANY && this.addressBook.CONTACT && 
-         this.addressBook.ADDRESS_LINE1 && this.addressBook.CITY && 
-         this.addressBook.STATE && this.addressBook.ZIPCODE && 
-         this.addressBook.COUNTRY && this.addressBook.EMAIL && 
-         this.addressBook.PHONE;
+
+validform(){
+  if(!this.addressBook.COMPANY){
+    this.formError.emit('Company name is required');
+    return false
+  }
+  else if(!this.addressBook.CONTACT){
+    this.formError.emit('Contact name is required');
+    return false
+
+  }
+  else if(!this.addressBook.ADDRESS_LINE1){
+    this.formError.emit('Address Line1 is required');
+    return false
+  }
+  else if(!this.addressBook.ADDRESS_LINE2){
+    this.formError.emit('Address Line2 is required');
+    return false
+  }
+  else if(!this.addressBook.CITY){
+    this.formError.emit('City is required');
+    return false
+  }
+  else if(!this.addressBook.STATE){
+    this.formError.emit('State is required');
+    return false
+  }
+  else if(!this.addressBook.ZIPCODE){
+    this.formError.emit('Zip Code is required');
+    return false
+  }
+  else if(!this.addressBook.COUNTRY){
+    this.formError.emit('Country is required');
+    return false
+  }
+  else if(!this.addressBook.EMAIL){
+    this.formError.emit('Email is required');
+    return false
+  }
+  else if(!this.addressBook.PHONE){
+    this.formError.emit('Phone is required');
+    return false
+  }
+  else if(!this.addressBook.ADDRESS_TYPE){
+    this.formError.emit('Address Type is required');
+    return false
+  }
+  return true
 }
 }

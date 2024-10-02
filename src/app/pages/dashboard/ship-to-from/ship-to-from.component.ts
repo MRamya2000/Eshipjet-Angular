@@ -24,6 +24,7 @@ import { SharedService } from 'src/app/services/ship-now/shared.service';
 import { ShipRequestToShipNowService } from 'src/app/services/ship-now/shiprequesttoshipnow.service';
 import {CookieService} from 'ngx-cookie-service';
 import { ShipToComponent } from 'src/app/popup/ship-to/ship-to.component';
+import { WarningPopupComponent } from 'src/app/popup/warning-popup/warning-popup.component';
 
 
 @Component({
@@ -36,6 +37,7 @@ export class ShipToFromComponent {
   @Input() shipment!: any;
   @ViewChild(AddressBookPopupComponent) popup: AddressBookPopupComponent;
   @ViewChild(ShipToComponent) shipToPopup:  ShipToComponent;
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
 
   @Input() refreshFlag: boolean = false;
 
@@ -412,6 +414,10 @@ export class ShipToFromComponent {
 
   getFormValues() {
     return this.shipment
+  }
+
+  AddAddressBookError(mess){
+    this.warningPopup.showWarning(mess);
   }
   
 }

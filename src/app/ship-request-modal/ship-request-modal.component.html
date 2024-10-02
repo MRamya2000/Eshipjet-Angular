@@ -605,7 +605,7 @@
 
 <app-address-book-popup #popup [refreshFlag]="refreshDataFlag" (onSelect)="handleAddressSelect($event)" (onClose)="handlePopupClose()">
 </app-address-book-popup>
-<app-ship-to *ngIf="loadAddressbook" #shipToPopup 
+<app-ship-to *ngIf="loadAddressbook" #shipToPopup (formError)="AddAddressBookError($event)"
 [shipment]="addressBook" [addressTypes]="addressTypes" 
  [isDisabled]="isDisabled" [countries]="addressBookCountries"
  (onClose)="handlePopupClose()"></app-ship-to>

@@ -2247,9 +2247,7 @@ if (descriptionIndex !== -1) {
     const value = this.dimensionForm[field];
     if (value < 0 || value > 999 ) {
       this.dimensionForm[field]=null
-    }
-    this.isdimensionFormValid();
-   
+    }   
   }
   restDimensionForm(){
     this.dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
@@ -3217,6 +3215,10 @@ showLabel() {
     // Close the dialog and reset the results
     this.FreightShop_dialog = false;
     this.FreightShopResult = [];
+}
+
+AddAddressBookError(mess){
+  this.warningPopup.showWarning(mess);
 }
 
 }
