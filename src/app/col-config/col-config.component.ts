@@ -298,7 +298,7 @@ export class ColConfigComponent {
         // Convert 100px to vw based on current viewport width
         const offsetInVw = (100 / viewportWidth) * 100;
         // Calculate the left position for the overlay to be placed to the left of the image
-        const overlayLeft = targetRect.left - overlayElement.offsetWidth + window.scrollX - 30;
+        const overlayLeft = targetRect.left - overlayElement.offsetWidth + window.scrollX - 10;
   
         // Calculate the default vertical midpoint position of the overlay
         let overlayTop = targetRect.top + window.scrollY + targetRect.height / 2 - overlayElement.offsetHeight / 2 + (offsetInVw * viewportWidth) / 100;
@@ -307,7 +307,7 @@ export class ColConfigComponent {
         const overlayBottom = overlayTop + overlayElement.offsetHeight;
         if (overlayBottom > viewportHeight) {
           // Move up the overlay so the bottom fits in the viewport
-          overlayTop = viewportHeight - overlayElement.offsetHeight - 10; // Adjust for padding if needed
+          overlayTop = viewportHeight - overlayElement.offsetHeight - 50; // Adjust for padding if needed
         }
   
         // Ensure that the overlay does not go above the viewport
