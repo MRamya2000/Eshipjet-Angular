@@ -13,6 +13,7 @@ import { SidebarService } from '../sidebar.service';
 import { filter } from 'rxjs/operators'; // Import filter operator
 import { ZIndexService } from '../services/zindex.service';
 import { LayoutService } from '../services/layout.service';
+import { SidenavService } from '../services/sidenav.service';
 
 @Component({
   selector: 'app-topbar',
@@ -142,7 +143,8 @@ export class AppTopBarComponent {
     private cdr: ChangeDetectorRef,
     private userData : UserDataService,
     private zIndexService : ZIndexService,
-    private layoutService: LayoutService
+    private layoutService: LayoutService,
+    private sidenavService: SidenavService
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext')
     this.user['Image'] =
@@ -316,6 +318,7 @@ export class AppTopBarComponent {
       topbar?.classList.remove('shifted');
     }
     this.sidebarService.setSidebarState(this.isOpen);
+    this.sidenavService.toggleSidenav();
   }
   shouldShowSidenav(): boolean {
     const isExcludedUrl = this.excludedUrls.some(excludedUrl => this.router.url.startsWith(excludedUrl));
