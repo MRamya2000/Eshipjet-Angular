@@ -916,7 +916,7 @@ onShipmentTypeChange(event: any): void {
   refreshForm() {
     this.triggerRefresh.emit(); // Emit event to parent
     this.ngOnInit()
-    window.location.reload();
+    // window.location.reload();
   }
 
 

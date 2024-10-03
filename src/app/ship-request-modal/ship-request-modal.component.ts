@@ -3101,7 +3101,8 @@ showLabel() {
   refreshpage()
   { 
     this.displayLabel = false;
-    window.location.reload();
+    // window.location.reload();
+    this.ngOnInit();
   }
   shipLableOrderConfirm(){
     console.log(this.shipLabelConfirmFieldsData,this.Original_LocationMasterData);

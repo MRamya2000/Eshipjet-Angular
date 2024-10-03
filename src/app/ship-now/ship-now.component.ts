@@ -736,7 +736,8 @@ export class ShipNowComponent {
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
       next: (shipRequestResponse) => {
        // this.warningPopup.showWarning('Shipment processed successfully!');
-        window.location.reload(); // Refresh the component or reload the page
+        // window.location.reload(); // Refresh the component or reload the page
+        this.triggerRefresh()
       },
       error: (err) => {
         console.error('Error in Ship Request API call:', err);
@@ -958,6 +959,8 @@ export class ShipNowComponent {
 
   triggerRefresh() {
     this.refreshFlag = !this.refreshFlag; // Toggle to trigger change detection
+    this.isFooterEnabled=true;
+    this.isShippedRecord=false;
   }
   displayErrorsSequentially(messages: string[]): void {
     if (messages.length === 0) return;
