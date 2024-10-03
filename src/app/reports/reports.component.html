@@ -67,7 +67,7 @@
           <h5>Shipments and Total Freight Cost</h5>
         
           <ngx-charts-bar-vertical [view]="viewSizeBar" [results]="barChartData" [legend]="true" [xAxis]="true"
-            [yAxis]="true" [showXAxisLabel]="true" [showYAxisLabel]="true" [barPadding]="barPadding" xAxisLabel="Vendors"
+            [yAxis]="true" [showXAxisLabel]="true" [showYAxisLabel]="true" [barPadding]="barPadding" xAxisLabel=""
             yAxisLabel="Cost" [yAxisTickFormatting]="yAxisTickFormatting"  [scheme]="customColorScheme">
           </ngx-charts-bar-vertical>
         </div>
@@ -100,7 +100,7 @@
           </ng-container>
     
           <ng-container matColumnDef="totalFreight" >
-            <th mat-header-cell *matHeaderCellDef> Total Cost </th>
+            <th mat-header-cell *matHeaderCellDef> Total Cost$ </th>
             <td mat-cell *matCellDef="let element" class="right-align"> {{element.totalShipments}} </td>
           </ng-container>
     

@@ -285,10 +285,10 @@ export class ReportsComponent implements AfterViewInit {
   ];
 
   barChartData = [
-    { name: 'Vendor A', value: 120000 },
-    { name: 'Vendor B', value: 650000 },
-    { name: 'Vendor C', value: 300000 },
-    { name: 'Vendor D', value: 950000 },
+    { name: 'Plant A', value: 120000 },
+    { name: 'Plant B', value: 650000 },
+    { name: 'Plant C', value: 300000 },
+    { name: 'Plant D', value: 950000 },
   ];
   yAxisTickFormatting = (value: number): string => {
     return value >= 1000 ? `${value / 1000}k` : `${value}`;
