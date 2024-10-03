@@ -1019,6 +1019,9 @@ deleteAllHU()
     
         // Push the transformed item into the packedItems array
         this.packedItems.push(packedItem);
+        this.shipment.Packages = [...this.packedItems];
+        this.dataService.setPackingInfoData(this.packedItems);
+
       });
           });
       // Optionally, add new item to packedItems if needed
