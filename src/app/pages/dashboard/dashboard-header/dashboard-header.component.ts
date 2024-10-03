@@ -359,6 +359,7 @@ export class DashboardHeaderComponent implements OnInit {
       searchTerm:''
     });
     this.searchId = this.rowDataFromShipRequest.getData();
+    this.rowDataFromShipRequest.setData('');
     this.searchTerm = this.searchId;
     this.getFilterData()
     this.form.controls['selectedFilter'].setValue('Delivery Order');
@@ -459,6 +460,9 @@ export class DashboardHeaderComponent implements OnInit {
         .getShippingData()
         .toPromise()
         .then((data) => {
+          this.connections = [
+            { LocationId: '1', Name: 'Manual', IsActive: true, id: 1 },
+          ];
           this.connections = this.connections.concat(data.erp);
           this.connections=this.sortByField(this.connections,'Name')
           this.filters = this.sortByField(data.ordertypes,'Name');
