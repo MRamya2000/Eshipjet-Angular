@@ -94,7 +94,7 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
     this.shipment.CarrierDetails.Note=this.shipment['CarrierDetails']['Note']
 
   }
-  if (changes['refreshFlag'] && changes['refreshFlag'].currentValue) {
+  if (changes['refreshFlag']) {
     this.shipment.CarrierDetails.Note=''
     this.shipment.CarrierDetails.Reference2=''
     this.shipment.CarrierDetails.Reference1=''

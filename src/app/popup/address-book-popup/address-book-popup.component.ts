@@ -40,7 +40,7 @@ export class AddressBookPopupComponent implements OnInit {
 
   
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['refreshFlag'] && this.refreshFlag) {
+    if (changes['refreshFlag']) {
       this.openAddressBook('ShipFrom')
     }
   }

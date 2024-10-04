@@ -26,7 +26,7 @@ export class ChargesComponent implements OnInit {
   if (changes['shipment'] && changes['shipment'].currentValue) { 
     this.shippingCharges = changes['shipment'].currentValue.shippingCharges || [];
   }
-  if (changes['refreshFlag'] && changes['refreshFlag'].currentValue) {
+  if (changes['refreshFlag']) {
     this.ngOnInit();
   }
 
