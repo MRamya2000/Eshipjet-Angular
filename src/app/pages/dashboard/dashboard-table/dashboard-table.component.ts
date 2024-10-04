@@ -40,7 +40,7 @@ export class DashboardTableComponent implements OnChanges {
       //   console.warn("ShipFrom is not an array or is undefined.");
       // }
     }
-    if (changes['refreshFlag']) {
+    if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
 
       this.ngOnInit();
     }

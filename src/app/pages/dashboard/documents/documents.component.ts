@@ -30,7 +30,7 @@ export class DocumentsComponent implements OnInit {
     if (changes['shipment'] && this.shipment) {
       this.shippingDocuments = this.shipment.shippingDocuments;    
     }
-    if (changes['refreshFlag']) {
+    if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
       this.shippingDocuments=[]
     }
   } 
