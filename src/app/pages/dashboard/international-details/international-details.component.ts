@@ -307,7 +307,7 @@ ngOnChanges(changes: SimpleChanges): void {
 
 
   }
-  if (changes['refreshFlag'] && changes['refreshFlag'].currentValue) {
+  if (changes['refreshFlag']) {
     this.ngOnInit();
   }
 }

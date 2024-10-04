@@ -376,7 +376,7 @@ export class DashboardHeaderComponent implements OnInit {
   ngOnChanges(changes: SimpleChanges) {
     // Check for changes in shipment or specifically the country
     
-      if (changes['refreshFlag'] && changes['refreshFlag'].currentValue) {
+      if (changes['refreshFlag']) {
         this.ngOnInit();
       }
   }

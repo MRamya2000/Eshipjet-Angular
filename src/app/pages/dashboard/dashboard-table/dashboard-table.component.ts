@@ -12,6 +12,7 @@ export class DashboardTableComponent implements OnChanges {
   products!: any[];
   @Input() shipment!: any;
   @ViewChild(AddressBookPopupComponent) popup: AddressBookPopupComponent;
+  @Input() refreshFlag: boolean = false;
   selectedProduct: any;
   selectedProductIndex: number | null = null;
   // showOverlay: boolean = false;
@@ -38,6 +39,10 @@ export class DashboardTableComponent implements OnChanges {
       // } else {
       //   console.warn("ShipFrom is not an array or is undefined.");
       // }
+    }
+    if (changes['refreshFlag']) {
+
+      this.ngOnInit();
     }
   }
   

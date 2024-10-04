@@ -114,7 +114,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
                 private erpService : ERPSHIPService, 
                 private dialogService: DialogService) { }
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(this.shipment);
     if(this.autopackFlag)
     {
       return;
@@ -174,7 +173,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     }
     this.dataService.setPackingInfoData(this.shipment.Packages);
   }
-    if (changes['refreshFlag'] && changes['refreshFlag'].currentValue) {
+    if (changes['refreshFlag']) {
       this.products=[]
       this.packedItems=[]
       this.productDetails=[]
