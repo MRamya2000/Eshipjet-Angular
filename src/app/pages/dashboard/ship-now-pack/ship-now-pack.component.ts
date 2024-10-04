@@ -173,7 +173,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     }
     this.dataService.setPackingInfoData(this.shipment.Packages);
   }
-    if (changes['refreshFlag']) {
+    if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
       this.products=[]
       this.packedItems=[]
       this.productDetails=[]

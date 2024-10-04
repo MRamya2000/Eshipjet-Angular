@@ -218,7 +218,7 @@ export class ShipToFromComponent {
     if (changes['shipment'] && changes['shipment'].currentValue) {
       this.dataService.setShipToFromData(this.shipment);
     }
-    if (changes['refreshFlag']) {
+    if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
       this.ngOnInit();
     }
   }
