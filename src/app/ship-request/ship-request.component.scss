@@ -47,9 +47,6 @@
   }
 }
 
-
-
-
 :host ::ng-deep .p-button .p-button-label {
   font-size: 12px !important;
 }
@@ -59,43 +56,89 @@
   display: block;
 }
 
+// Filter Popup Css Start
+
 ::ng-deep .footer-apply .p-button .p-button-label {
   float: right;
   background: #4ea732;
   border-radius: 20px;
   color: #ffffff !important;
-  width: 75px;
-  height: 30px;
+  width: 90px;
+  height: 35px !important;
+  line-height: 25px !important;
   padding: 6px;
   outline-color: transparent;
   box-shadow: none !important;
-  font-size: 12px !important;
+  font-size: 14px !important;
+  font-family: AvenirNextCyrMedium !important;
+}
+::ng-deep .footer-apply .p-button .p-button-label:hover{
+  background-color: #258f1d !important;
+  color: #fff !important;
+  border-color: 1px solid #258f1d !important;
 }
 ::ng-deep .footer-reset .p-button .p-button-label {
   float: right;
   background: #ffffff;
   border-radius: 20px;
-  color: #000000 !important;
-  width: 75px;
-  height: 30px;
-  padding: 5px;
-  outline-color: transparent;
-  box-shadow: none !important;
-  font-size: 12px !important;
-  border: 2px solid #ccc;
-}
-
-::ng-deep .footer-apply .p-button .p-button-label:active {
-  float: right;
-  background: #4ea732;
-  border-radius: 4px;
-  color: #ffffff !important;
-  width: 70px;
-  height: 30px;
+  color: #8d8d8d !important;
+  width: 90px;
+  height: 35px !important;
+  line-height: 20px !important;
   padding: 6px;
   outline-color: transparent;
   box-shadow: none !important;
+  font-size: 14px !important;
+  border: 2px solid #ccc;
+  font-family: AvenirNextCyrMedium !important;
 }
+::ng-deep .footer-reset .p-button .p-button-label:hover{
+  background-color: #258f1d !important;
+  color: #fff !important;
+  border: 2px solid #258f1d !important;
+
+}
+::ng-deep .p-overlaypanel .p-overlaypanel-close {
+  right: 5px !important;
+  top: 5px !important;
+  color: #79788A !important;
+  font-weight: 700 !important;
+}
+
+::ng-deep .dropDownCss > .p-dropdown{
+  height: 40px !important;
+  line-height: 28px !important;
+  border: 1px solid #8e9096 !important;
+
+}
+::ng-deep .calendarCss .p-inputtext{
+  height: 40px !important;
+  line-height: 28px !important;
+  color: #514f4f !important;
+  border: 1px solid #8e9096 !important;
+}
+::ng-deep .inputTextCss {
+  height: 40px !important;
+  line-height: 28px !important;
+}
+label{
+  font-size: 16px !important;
+  font-family: AvenirNextCyrMedium !important;
+  color: #8d8d8d !important;
+}
+::ng-deep .p-inputtext {
+  color: #514f4f !important;
+  font-size: 15px !important;
+  height: 40px !important;
+  border: 1px solid #8e9096 !important;
+  border-radius: 4px !important;
+  font-weight: 400 !important;
+  line-height: 25px !important;
+  text-align: left !important;
+  font-family: AvenirNextCyrMedium !important;
+}
+
+// Filter Popup Css End
 
 ::ng-deep .p-button {
   padding: 0px;
@@ -240,7 +283,6 @@ td.sticky-action {
 ::ng-deep .card {
   border-radius: 4px !important;
 }
-
 @media screen and (min-width: 1200px) and (max-height: 800px) {
   // .transform {
   //   transform: scale(0.8);
