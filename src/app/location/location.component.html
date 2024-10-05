@@ -4,7 +4,7 @@
 <p-toast position="bottom-center" key="bc"></p-toast>
 
 <app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="locationSidebar.bind(this)"
-[parentResponse]="thumbnailDetails"
+[parentResponse]="thumbnailDetails" [sharedThumbnailFunction]="filterByThumbnail.bind(this)"
 ></app-master-thumbnail>
 
 <div class="grid-dev-sec">
@@ -193,13 +193,13 @@
           </div>
           <div class="form-group col-6 pr-0">        
             <label for="country">Country</label>
-            <p-dropdown [options]="countries" [(ngModel)]="locationdata.Country"></p-dropdown>   
+            <p-dropdown [options]="countries"  optionLabel="name"   optionValue="code" [(ngModel)]="locationdata.Country" filter="true"></p-dropdown>   
           </div>
         </div>
         <div class="row col-12 pt-0 pb-0 pr-0">
           <div class="form-group col-6 px-2">        
             <label for="shipfromtax">Ship From Tax</label>
-            <input pInputText id="shipfromtax" type="text">    
+            <input pInputText id="shipfromtax" type="text"  [(ngModel)]="locationdata.shipFromTax">    
           </div>
           </div>
         </p-card>
@@ -218,17 +218,17 @@
             <div class="row col-12 pt-0 pb-0 pr-0">
               <div class="form-group col-6 px-2 pr-0">        
                 <label for="phone">Contact Name</label>
-                <input pInputText id="phone" type="text" [(ngModel)]="locationdata.Phone">        
+                <input pInputText id="phone" type="text" [(ngModel)]="locationdata.mailRoomContact">        
             </div>
               <div class="form-group col-6 pr-0">         
                   <label for="email">Email</label>
-                  <input pInputText id="email" type="email" [(ngModel)]="locationdata.Email">
+                  <input pInputText id="email" type="email" [(ngModel)]="locationdata.mailRoomEmail">
               </div>
               </div>
               <div class="row col-12 pt-0 pb-0 pr-0">
                 <div class="form-group col-6 px-2 pr-0">        
                   <label for="phone">Phone</label>
-                  <input pInputText id="phone" type="text" [(ngModel)]="locationdata.Phone">        
+                  <input pInputText id="phone" type="text" [(ngModel)]="locationdata.mailRoomPhone">        
               </div>
                 </div>
             </p-card>
@@ -272,15 +272,15 @@
                       
                       <div class="switch-container col-4 pr-0">
                         <label class="p-0 pr-1 mb-2" for="routingGudie">Routing Gudie</label>
-                        <p-inputSwitch id="routingGudie"></p-inputSwitch>
+                        <p-inputSwitch id="routingGudie" [(ngModel)]="locationdata.routingGudie"></p-inputSwitch>
                       </div>
                       <div class="switch-container col-4 pr-0">
                         <label class="p-0 pr-1 mb-2" for="addressValidation">Address Validation</label>
-                        <p-inputSwitch id="addressValidation"></p-inputSwitch>
+                        <p-inputSwitch id="addressValidation" [(ngModel)]="locationdata.addressValidation"></p-inputSwitch>
                       </div>
                       <div class="switch-container col-2 pr-0">
                         <label class="p-0 pr-1 mb-2" for="bps">BPS</label>
-                        <p-inputSwitch id="BPS"></p-inputSwitch>
+                        <p-inputSwitch id="BPS" [(ngModel)]="locationdata.BPS"></p-inputSwitch>
                       </div>
                     
                   </div>
