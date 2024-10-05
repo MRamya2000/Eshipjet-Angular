@@ -7,6 +7,8 @@ import { MessageService } from 'primeng/api';
 import { StorageService } from '../services/storage.service';
 import { UserDataService } from '../services/user-data.service';
 import { ERPSHIPService } from '../erpship.service';
+import { ZIndexService } from '../services/zindex.service';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -17,25 +19,7 @@ interface ModuleConfig {
   styleUrl: './location.component.scss'
 })
 export class LocationComponent {
-  locationdata={
-    "LocationName": "",
-    "Contact": "",
-    "LocationId": "",
-    "AddressLine1": "",
-    "AddressLine2": "",
-    "City": "",
-    "State": "",
-    "ZipCode": "",
-    "Country": "",
-    "Phone": "",
-    "Email": null,
-    "weightunit": null,
-    "dimensionunit": null,
-    "IsActive": true,
-    "id": "",
-    "Currency": null,
-    "Plant": null
-}
+  locationdata:any;
   ConfigKey='location'
   locationName: string = '';
   
@@ -49,6 +33,8 @@ export class LocationComponent {
   dimensionUnits = [{ label: 'CM', value: 'CM' }, { label: 'IN', value: 'IN' }];
 
  @ViewChild('ot') overlayPanel: OverlayPanel;
+ @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+
   first = 0;
   rows = 50;
   isDataLoaded: boolean = false;
@@ -74,7 +60,7 @@ export class LocationComponent {
 
   columns = [
     {
-      header: 'Location Id',
+      header: 'Location ID',
       fieldName: 'LocationId',
       fieldType: 'Textbox',
       editable: false,
@@ -98,6 +84,22 @@ export class LocationComponent {
       datatype: 'string',
     },
     {
+      header: 'Address Line 1',
+      fieldName: 'AddressLine1',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Address Line 2',
+      fieldName: 'AddressLine2',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
       header: 'Email',
       fieldName: 'Email',
       fieldType: 'Textbox',
@@ -114,32 +116,16 @@ export class LocationComponent {
       datatype: 'string',
     },
     {
-      header: 'Currency',
-      fieldName: 'Currency',
+      header: 'State',
+      fieldName: 'State',
       fieldType: 'Textbox',
       editable: false,
-      visible: true,
+      visible: false,
       datatype: 'string',
     },
     {
-      header: 'Dimension Unit',
-      fieldName: 'dimensionunit',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'Weight Unit',
-      fieldName: 'weightunit',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'Plant',
-      fieldName: 'Plant',
+      header: 'City',
+      fieldName: 'City',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
@@ -153,41 +139,41 @@ export class LocationComponent {
       visible: false,
       datatype: 'string',
     },
-   
+    
     {
-      header: 'State',
-      fieldName: 'City',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: false,
-      datatype: 'string',
-    },
-    {
-      header: 'Zip Code',
+      header: 'ZipCode',
       fieldName: 'ZipCode',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
-    },
+    }, 
     {
-      header: 'Address Line1',
-      fieldName: 'AddressLine1',
+      header: 'Currency',
+      fieldName: 'Currency',
       fieldType: 'Textbox',
       editable: false,
-      visible: false,
+      visible: true,
       datatype: 'string',
     },
     {
-      header: 'Address Line2',
-      fieldName: 'AddressLine2',
+      header: 'Dimension Units',
+      fieldName: 'dimensionunit',
       fieldType: 'Textbox',
       editable: false,
-      visible: false,
+      visible: true,
       datatype: 'string',
     },
     {
-      header: 'IsActive',
+      header: 'Weight Units',
+      fieldName: 'weightunit',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Status',
       fieldName: 'IsActive',
       fieldType: 'inputSwitch',
       editable: false,
@@ -198,32 +184,37 @@ export class LocationComponent {
   
   postColumns: any[] = [];
   mandatoryColumns = [
-    'Location Id',
+    'Location ID',
     'Location Name',
     'Contact Name',
     'Email',
-    'City'
+    'City',
+    'State',
+    'Country',
+    'Status'
   ];
   cancelProgress: any;
   shippedProgress: any;
   openProgress: any;
   showSidebarOverlay: boolean = false;
   displayedLocation: any;
-  loctionFormBtn:  any;
   filteredColumns: any;
   finalColumns: any;
-
-
+  thumbnailDetails: { Title: string; buttonName: string; documentCountList: { totalLocation: number; totalActive: number; totalInactive: number; }; };
+  isEditLocation: boolean;
   constructor(
     private xfservice: ERPSHIPService,
     private columnConfigService: ColumnConfigService,
+    private zIndexService : ZIndexService
 
   ) {
   }
   
   
-  delete(shipRequest) {
-    console.log('delete functionality ');
+  delete(data) {
+    this.xfservice.deleteMasterLocation(this.ConfigKey,data.id).subscribe((data) => {
+      this.ngOnInit()
+    });
   }
   
 
@@ -247,10 +238,11 @@ export class LocationComponent {
   shippedRecordsCount
   documentCountList :any;
   ngOnInit(): void {
+    this.resetForm()
    // this.locationData = this.storageService.getItem('data');
 
     // Call the service method to post the column conf
-    this.xfservice.getxFormRecordsByFromName('location').subscribe((data) => {
+    this.xfservice.getMasterLocation(this.ConfigKey).subscribe((data) => {
       var locationData = data.map(item=> item.details)
       if(locationData != undefined)
         {
@@ -262,16 +254,18 @@ export class LocationComponent {
       
             locationData.forEach((item: any) => {
               item.buttonItem=this.generateItems(item)
-      
-            
-            this.documentCountList = {
-              'totalRecords': this.totalRecords || 0,
-              'openRecords' : this.openRecordsCount|| 0,
-              'shippedRecords' : this.shippedRecordsCount|| 0,
-              'cancelledRecords': this.cancelledRecordsCount || 0
-            }
-            this.isDataLoaded = true;
           });
+          const documentCountList = {
+            'totalLocation': 0,
+            'totalActive' :  0,
+            'totalInactive' :  0,
+          }
+          this.thumbnailDetails={
+            Title:'Total ship from Locations',
+            buttonName:'Add Location',
+            documentCountList:documentCountList
+          }
+          this.isDataLoaded = true;
           this.locationData=locationData
         }
     });
@@ -280,33 +274,57 @@ export class LocationComponent {
 
   statusProgressBarClick(){}
   locationSidebar(){
-    this.addLocationFlag=true
+    this.resetForm()
+    this.isEditLocation=false;
+    this.zIndexService.setZIndex(true);
+    this.addLocationFlag=true;
     this.showSidebarOverlay = true;
-    this.loctionFormBtn="Save";
-
-
   }
   handleSidebarHide(){
     this.showSidebarOverlay = false;
+    this.zIndexService.setZIndex(false);
     this.addLocationFlag = false;
   }
-  editLocation(shipRequest){
-    console.log(shipRequest)
+  editLocationSidebar(data){
     this.locationSidebar()
-    this.loctionFormBtn='Update';
-    this.locationdata=shipRequest
+    this.locationdata=data;
+    this.isEditLocation=true;
   }
-  saveLocation(){
-    this.xfservice.postMasterData(this.locationdata,'location').subscribe(
-      (response) => {
-        
-        this.ngOnInit()
-        this. handleSidebarHide()
-      },
-      (error) => {
+  downloadFile(): void {
+    alert('DOWNLAOD STARTED');
+  }
 
-      }
-    );
+  saveLocation(){
+    if(this.validform()){
+      this.xfservice.postMasterLocation(this.ConfigKey,this.locationdata).subscribe(
+        (response) => {
+          
+          this.ngOnInit()
+          this. handleSidebarHide()
+        },
+        (error) => {
+  
+        }
+      );
+    }
+  
+  }
+
+
+  editLocation(){
+    if(this.validform()){
+      this.xfservice.putMasterLocation(this.ConfigKey,this.locationdata).subscribe(
+        (response) => {
+          
+          this.ngOnInit()
+          this. handleSidebarHide()
+        },
+        (error) => {
+  
+        }
+      );
+    }
+   
   }
   cancelSidebar(){
     this. handleSidebarHide()
@@ -319,5 +337,81 @@ receiveData(data:any) {
   this.finalColumns = data;
 }
 
+resetForm(){
+this.locationdata={
+  "id": "",
+  "City": null,
+  "Email": null,
+  "Phone": null,
+  "State": null,
+  "Contact": null,
+  "Country": null,
+  "ZipCode": null,
+  "IsActive": true,
+  "LocationId": null,
+  "weightunit": "LBS",
+  "AddressLine1": null,
+  "AddressLine2": null,
+  "LocationName": null,
+  "dimensionunit": "IN",
+  "DeleteLocation": false
+}
+}
+
+validform(){
+  if(!this.locationdata.City){
+    this.warningPopup.showWarning('City is required');
+    return false
+  }
+  else if(!this.locationdata.Email){
+    this.warningPopup.showWarning('Email is required');
+    return false
+
+  }
+  else if(!this.locationdata.Phone){
+    this.warningPopup.showWarning('Phone is required');
+    return false
+  }
+  else if(!this.locationdata.State){
+    this.warningPopup.showWarning('State is required');
+    return false
+  }
+  else if(!this.locationdata.Contact){
+    this.warningPopup.showWarning('Contact Name is required');
+    return false
+  }
+  else if(!this.locationdata.Country){
+    this.warningPopup.showWarning('Country is required');
+    return false
+  }
+  else if(!this.locationdata.ZipCode){
+    this.warningPopup.showWarning('Zip Code is required');
+    return false
+  }
+  else if(!this.locationdata.LocationId){
+    this.warningPopup.showWarning('Location Id is required');
+    return false
+  }
+  else if(!this.locationdata.weightunit){
+    this.warningPopup.showWarning('Weight Unit is required');
+    return false
+  }
+  else if(!this.locationdata.AddressLine1){
+    this.warningPopup.showWarning('Address Line1 is required');
+    return false
+  }
+  else if(!this.locationdata.AddressLine2){
+    this.warningPopup.showWarning('Address Line2 is required');
+    return false
+  }
+  else if(!this.locationdata.LocationName){
+    this.warningPopup.showWarning('Location Name is required');
+    return false
+  }else if(!this.locationdata.dimensionunit){
+    this.warningPopup.showWarning('Dimension Unit is required');
+    return false
+  }
+  return true
+}
   
 }

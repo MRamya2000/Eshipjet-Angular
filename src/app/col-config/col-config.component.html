@@ -8,7 +8,7 @@
     </div>
 
     <div style="margin-top: 10px;height: 324px !important;overflow: auto !important;">
-      <p-checkbox class="pb-3 pt-2" [(ngModel)]="selectAll" label="SelectAll"  [binary]="true"
+      <p-checkbox class="pb-3 pt-2" [(ngModel)]="selectAll" label="Select All"  [binary]="true"
       (onChange)="SelectAll($event.checked)"></p-checkbox>
       <div *ngFor="let col of filteredColumns">
         <p-checkbox class="pb-3" [(ngModel)]="col.visible" [label]="col.header" [binary]="true"></p-checkbox>
