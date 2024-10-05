@@ -7,6 +7,8 @@ import { Component, Input, SimpleChanges } from '@angular/core';
 })
 export class MasterThumbnailComponent {
   @Input() sharedViewFunction!: () => void;
+  @Input() sharedThumbnailFunction!: (value) => void;
+
   @Input() parentResponse!: any;
 
 
@@ -24,6 +26,12 @@ export class MasterThumbnailComponent {
   callParentView(): void {
     if (this.sharedViewFunction) {
       this.sharedViewFunction(); 
+    }
+  }
+
+  callParentThumbnail(value): void {
+    if (this.sharedThumbnailFunction) {
+      this.sharedThumbnailFunction(value); 
     }
   }
 

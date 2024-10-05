@@ -202,12 +202,20 @@ export class LocationComponent {
   finalColumns: any;
   thumbnailDetails: { Title: string; buttonName: string; documentCountList: { totalLocation: number; totalActive: number; totalInactive: number; }; };
   isEditLocation: boolean;
+  userContext: any;
+  locationDataBackup: any;
   constructor(
     private xfservice: ERPSHIPService,
     private columnConfigService: ColumnConfigService,
-    private zIndexService : ZIndexService
+    private zIndexService : ZIndexService,
+    private userdata: UserDataService,
+
 
   ) {
+    this.xfservice.getLocationMasterData().subscribe((data) => {
+
+      this.countries = data.countrylist;});
+
   }
   
   
@@ -238,27 +246,27 @@ export class LocationComponent {
   shippedRecordsCount
   documentCountList :any;
   ngOnInit(): void {
+    this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.resetForm()
    // this.locationData = this.storageService.getItem('data');
 
     // Call the service method to post the column conf
     this.xfservice.getMasterLocation(this.ConfigKey).subscribe((data) => {
-      var locationData = data.map(item=> item.details)
-      if(locationData != undefined)
+      this.locationDataBackup = data.map(item=> item.details)
+      if(this.locationDataBackup != undefined)
         {
-          
-            // Initialize counters
-            let openCount = 0;
-            let shippedCount = 0;
-            let cancelledCount = 0;
       
-            locationData.forEach((item: any) => {
+          this.locationDataBackup.forEach((item: any) => {
               item.buttonItem=this.generateItems(item)
           });
+          const totalCount=this.locationDataBackup.length;
+          const activeCount = this.locationDataBackup.filter(item => item.IsActive).length;
+          const inactiveCount = this.locationDataBackup.filter(item => !item.IsActive).length;
+
           const documentCountList = {
-            'totalLocation': 0,
-            'totalActive' :  0,
-            'totalInactive' :  0,
+            'totalLocation': totalCount|| 0,
+            'totalActive' : activeCount|| 0,
+            'totalInactive' : inactiveCount|| 0,
           }
           this.thumbnailDetails={
             Title:'Total ship from Locations',
@@ -266,11 +274,10 @@ export class LocationComponent {
             documentCountList:documentCountList
           }
           this.isDataLoaded = true;
-          this.locationData=locationData
+          this.locationData=this.locationDataBackup
         }
     });
   }
-
 
   statusProgressBarClick(){}
   locationSidebar(){
@@ -313,6 +320,9 @@ export class LocationComponent {
 
   editLocation(){
     if(this.validform()){
+      this.locationdata.UpdatedDate=new Date();
+      this.locationdata.UpdatedUser=this.userContext.body.user_id;
+      delete this.locationdata?.buttonItem;
       this.xfservice.putMasterLocation(this.ConfigKey,this.locationdata).subscribe(
         (response) => {
           
@@ -354,7 +364,18 @@ this.locationdata={
   "AddressLine2": null,
   "LocationName": null,
   "dimensionunit": "IN",
-  "DeleteLocation": false
+  "DeleteLocation": false,
+  "shipFromTax":null,
+  "mailRoomPhone":null,
+  "mailRoomEmail":null,
+  "mailRoomContact":null,
+  "routingGudie":false,
+  "addressValidation":false,
+  "BPS":false,
+  "CreatedUser":  this.userContext.body.user_id,
+  "UpdatedUser":  this.userContext.body.user_id,
+  "CreatedDate":new Date(),
+  "UpdatedDate":new Date(),
 }
 }
 
@@ -412,6 +433,18 @@ validform(){
     return false
   }
   return true
+}
+
+filterByThumbnail(value){
+  if(value=="totalLocation"){
+    this.locationData=this.locationDataBackup;
+
+  }else if(value=="totalActive"){
+    this.locationData=this.locationDataBackup.filter(item => item.IsActive);
+
+  }else if(value=="totalInactive"){
+    this.locationData=this.locationDataBackup.filter(item => !item.IsActive);
+  }
 }
   
 }
