@@ -297,7 +297,7 @@ export class LocationComponent {
     this.locationdata=shipRequest
   }
   saveLocation(){
-    this.xfservice.postLocation(this.locationdata).subscribe(
+    this.xfservice.postMasterData(this.locationdata,'location').subscribe(
       (response) => {
         
         this.ngOnInit()
