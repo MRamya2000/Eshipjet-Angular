@@ -35,6 +35,7 @@ import { PaymentComponent } from './pages/payment/payment.component';
 import { RoutingGuideComponent } from './routing-guide/routing-guide.component';
 import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-modal.component';
 import { ReportsComponent } from './reports/reports.component';
+import { CostCenterComponent } from './costcenter/costcenter.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
@@ -186,7 +187,12 @@ const routes: Routes = [
         path: 'AddEEIPopup',
         component: AddEeiComponent,
         pathMatch: 'full',
-      }
+      },
+      {
+        path: 'costcenter',
+        component: CostCenterComponent,
+        pathMatch: 'full',
+      },
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,

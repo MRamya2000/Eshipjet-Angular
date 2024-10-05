@@ -726,13 +726,13 @@ export class ERPSHIPService {
     );
   }
 
-  postLocation(data: any): Observable<any> {
+  postMasterData(data: any,endpoint = "location"): Observable<any> {
     const headers = {
       'content-type': 'application/json',
       'X-CSRF-Token': 'Fetch',
     };
     return this.http.post<any>(
-      this.sourceurl + '/formOperations/location',
+      this.sourceurl + '/formOperations/'+endpoint,
       data,
       { headers }
     );

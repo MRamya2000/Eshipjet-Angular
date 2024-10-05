@@ -84,7 +84,7 @@ export class ColConfigComponent {
 
           if (
             locationConfigKey &&
-            columnConfig[trackIndex][locationConfigKey]
+            columnConfig[trackIndex]?.[locationConfigKey]
           ) {
             const locationConfig = columnConfig[trackIndex][locationConfigKey]; // This will give you the array of headers
             // Now you can work with locationConfig
@@ -92,7 +92,7 @@ export class ColConfigComponent {
 
           if (
             locationConfigKey &&
-            columnConfig[trackIndex][locationConfigKey]
+            columnConfig[trackIndex]?.[locationConfigKey]
           ) {
             visibleColumnList = this.columns.map((columnItem) => {
               let isVisible = false;
