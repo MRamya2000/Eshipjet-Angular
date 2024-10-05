@@ -7,6 +7,7 @@ import { MessageService } from 'primeng/api';
 import { StorageService } from '../services/storage.service';
 import { UserDataService } from '../services/user-data.service';
 import { ERPSHIPService } from '../erpship.service';
+import { ZIndexService } from '../services/zindex.service';
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -220,6 +221,7 @@ export class LocationComponent {
   constructor(
     private xfservice: ERPSHIPService,
     private columnConfigService: ColumnConfigService,
+    private zIndexService : ZIndexService
 
   ) {
   }
@@ -283,6 +285,7 @@ export class LocationComponent {
 
   statusProgressBarClick(){}
   locationSidebar(){
+    this.zIndexService.setZIndex(true);
     this.addLocationFlag=true
     this.showSidebarOverlay = true;
     this.loctionFormBtn="Save";
@@ -291,6 +294,7 @@ export class LocationComponent {
   }
   handleSidebarHide(){
     this.showSidebarOverlay = false;
+    this.zIndexService.setZIndex(false);
     this.addLocationFlag = false;
   }
   editLocation(shipRequest){
