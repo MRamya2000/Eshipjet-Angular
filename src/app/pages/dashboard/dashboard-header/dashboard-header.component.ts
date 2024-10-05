@@ -1062,7 +1062,7 @@ private resolveField(obj: any, path: string) {
       this.shipment.Items = data.items.map(item => ({
           LocationId: '',
           ItemNo: item.itemId,
-          ProductNo: '',
+          ProductNo: item.itemId,
           Description: item.itemDescription,
           Quantity: item.totalQuantity,
           UnitCost: item.unitPrice,
