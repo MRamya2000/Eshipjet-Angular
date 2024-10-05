@@ -539,6 +539,7 @@ export class DashboardHeaderComponent implements OnInit {
     this.rowDataFromShipRequest.setFromURLData('shiprequest');
 
     this.shipment = ssd.details;
+    this.shipment.HeaderInfo.ShipmentType="Business"
     this.shipment.HeaderInfo.ShipDate = new Date(
       this.shipment.HeaderInfo.ShipDate
     );
@@ -780,6 +781,7 @@ export class DashboardHeaderComponent implements OnInit {
     );    
     if (filterData.length > 0) {
       this.shipment = filterData[0].details;
+      this.shipment.HeaderInfo.ShipmentType="Business"
       const value = this.form.get('selectedFilter')?.value;
       this.searchTerm = this.shipment.HeaderInfo.DocumentNumber;
       this.dataEmitter.emit(this.shipment);
@@ -1092,6 +1094,7 @@ private resolveField(obj: any, path: string) {
           Password: "",
           AccessKey: ""
       };
+      this.shipment.HeaderInfo.ShipmentType="Business"
       this.dataEmitter.emit(this.shipment);
   }
 }
