@@ -303,6 +303,10 @@ export class LocationComponent {
     this.loctionFormBtn='Update';
     this.locationdata=shipRequest
   }
+  downloadFile(): void {
+    alert('DOWNLAOD STARTED');
+  }
+
   saveLocation(){
     this.xfservice.postLocation(this.locationdata).subscribe(
       (response) => {

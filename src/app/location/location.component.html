@@ -6,7 +6,7 @@
   <div class="titleContainer col-12 pt-0 pl-0">
 
     <div class="col-4 pl-0 pt-0">
-      <div class="pageTitle">Total ship from Locations</div>
+      <div class="pageTitle">Locations</div>
     </div>
     <div class="col-8 text-right pt-0 pb-0 pr-0">
       <button class="buttonTitle mt-3" (click)="locationSidebar()">Add Location</button>
@@ -18,18 +18,20 @@
       <div class="count">{{ documentCountList?.totalRecords || 0 }}</div>
       <div class="thumbtitle">Locations</div>
 
-      <div class="totalProgressbar-cls" style="background-color:rgb(32, 172, 246) !important;"></div>
+
+      <div class="totalProgressbar-cls" style="background-color: #20ACF6 !important;"></div>
 
     </div>
     <div class="open-container" (click)="statusProgressBarClick()">
       <div class="count">{{ documentCountList?.openRecords || 0 }}</div>
       <div class="thumbtitle">Active</div>
-      <div class="openProgressbar-cls" style="background-color: rgb(70, 211, 240);"></div>
+      <div class="openProgressbar-cls" style="background-color: #FF8001;"></div>
+      
     </div>
     <div class="shipped-container" (click)="statusProgressBarClick()">
       <div class="count">{{ documentCountList?.shippedRecords || 0 }}</div>
       <div class="thumbtitle">Inactive</div>
-      <div class="shippedProgressbar-cls" style="background-color: rgb(31, 152, 222);"></div>
+      <div class="shippedProgressbar-cls" style="background-color: #D2D4DA;"></div>
     </div>
   </div>
 </div>
@@ -37,19 +39,17 @@
 <div class="grid-dev-sec">
 
   <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
-    <div class="filterSec">
-      <div class="grid m-0 pt-1 pb-0">
-        <div class="col pl-0 pb-0">
-          <i class="pi pi-filter mr-0" style="font-size: 18px; vertical-align: middle;" (click)="op.toggle($event)"></i>
+    <div class="filterSec col-12 pl-0 pr-0 pt-0">
+        <div class="icon-container">
+          <div class="col text-right pr-0 pb-0">
+            <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
+  
+            <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
+            (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey">
+  
+            </app-col-config>
+          </div>
         </div>
-        <div class="col text-right pr-0 pb-0">
-          <i class="pi pi-file-excel" style="font-size: 18px;padding-right: 10px;vertical-align: middle;"></i>
-          <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
-          (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey">
-
-          </app-col-config>
-        </div>
-      </div>
     </div>
     <app-config-table *ngIf="isDataLoaded" [displayedData]="locationData" 
     [columns]="finalColumns" [sharedViewFunction]="editLocation.bind(this)" 

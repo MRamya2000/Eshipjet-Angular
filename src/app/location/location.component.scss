@@ -1,3 +1,4 @@
+
 :host :ng-deep .p-datatable-sm {
     position: relative;
     height: 64vh !important;
@@ -215,10 +216,16 @@
   }
   
   :host ::ng-deep .p-datatable-wrapper{
-    height: 60vh !important;
+    height: 55.3vh !important;
+    padding-left: 0px !important;
+    padding-top: 0px !important;
   }
-
-
+  ::ng-deep .custom-paginator{
+    padding-bottom: 0px !important;
+}
+  ::ng-deep .p-datatable .p-datatable-thead>tr>th {
+     padding-right: 12px !important;
+  }
   .pagedetails-header {
     display: flex;
     justify-content: center;
@@ -343,6 +350,8 @@
     border-radius: 4px !important;
     margin-top: 6px !important;
     padding-top: 0px !important;
+    margin-left: 10px !important;
+    margin-right: 10px !important;
   }
   
   ::ng-deep .actionbtn > .p-button-text > .p-button{
@@ -410,7 +419,13 @@
     padding-bottom: 0px !important;
     padding-top: 0px !important;
   }
-  
+
+  ::ng-deep .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider{
+    background: green !important;
+  }
+  ::ng-deep .p-inputswitch .p-inputswitch-slider{
+    background: #B1B1B1 !important;
+  }
   @media (resolution: 120dpi) {
     .pagedetails-header {
         zoom: 80%;
