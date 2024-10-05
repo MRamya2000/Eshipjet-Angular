@@ -39,6 +39,7 @@ import { SharedService } from 'src/app/services/ship-now/shared.service';
 import { UserDataService } from 'src/app/services/user-data.service';
 import {CookieService} from 'ngx-cookie-service';
 import { OverlayPanel } from 'primeng/overlaypanel';
+import { OrderService } from 'src/app/services/order/order.service';
 
 
 @Component({
@@ -239,6 +240,7 @@ export class DashboardHeaderComponent implements OnInit {
     private userContext : UserDataService,
     private fb: FormBuilder,
     private cookieService: CookieService,
+    private orderService: OrderService
 
   ) {
     this.xfservice.getLocationMasterData().subscribe((data) => {
@@ -804,8 +806,27 @@ export class DashboardHeaderComponent implements OnInit {
     if (!searchTerm) {
       this.showWarning = true;
       this.warningPopup.showWarning('Please Enter Document Number');
-    } else {
-      this.filterShipment(searchTerm);
+    }else {
+      const erp = this.form.get('selectedConnection').value
+      if(erp.startsWith('SAP')){
+        this.orderService.getOrderAcumaticaData(searchTerm).subscribe(
+          (data) => {
+              if (data) {
+                this.mapShipment(data)
+              }
+              else{
+                this.warningPopup.showWarning('Order record not found');
+              }
+          },
+          (error) => {
+              this.warningPopup.showWarning(error.error.Message);
+          }
+      );
+      
+      }else{
+        this.filterShipment(searchTerm);
+      };
+      
     }
   }
 
@@ -1015,5 +1036,62 @@ private resolveField(obj: any, path: string) {
     });
   }
 
+  mapShipment(data){
+    this.shipment=[]
+      // Map ShipTo Address
+      const shipTo = data.addresses.find(address => address.addressType === "ShipTo");
+      if (shipTo) {
+          this.shipment.ShipTo = {
+              id: '',
+              CITY: shipTo.city,
+              EMAIL: shipTo.email,
+              PHONE: shipTo.phone,
+              STATE: shipTo.state,
+              COMPANY: shipTo.company,
+              CONTACT: shipTo.contact,
+              COUNTRY: shipTo.country,
+              ZIPCODE: shipTo.zipCode,
+              IsActive: true,
+              AddressLine3: shipTo.streetLine3,
+              ADDRESS_LINE1: shipTo.streetLine1,
+              ADDRESS_LINE2: shipTo.streetLine2
+          };
+      }
 
+      // Map Items
+      this.shipment.Items = data.items.map(item => ({
+          LocationId: '',
+          ItemNo: item.itemId,
+          ProductNo: '',
+          Description: item.itemDescription,
+          Quantity: item.totalQuantity,
+          UnitCost: item.unitPrice,
+          UnitWeight: item.unitWeight,
+          Dimension: '',
+          HTSCode: '',
+          epc: '',
+          IsActive: true,
+          id: ''
+      }));
+
+      // Map Carrier Details
+      this.shipment.CarrierDetails = {
+          Carrier: data.shipmentInformation.carrier,
+          ServiceName: data.shipmentInformation.service,
+          PaymentType: data.shipmentInformation.freightPayorType,
+          ShippingAccount: data.shipmentInformation.freightPayorAccountNumber,
+          BillingAccount: "",
+          BillingCountry: "",
+          BillingZipCode: "",
+          Reference1: data.shipmentInformation.carrierReference1,
+          Reference2: data.shipmentInformation.carrierReference2,
+          Reference3: "",
+          Reference4: "",
+          Note: data.shipmentInformation.shippingNotes,
+          UserId: "",
+          Password: "",
+          AccessKey: ""
+      };
+      this.dataEmitter.emit(this.shipment);
+  }
 }

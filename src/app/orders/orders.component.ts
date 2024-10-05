@@ -447,7 +447,7 @@ export class OrdersComponent {
 
   OrderFilter(){
     if(this.feederSystem?.Name=="Acumatica Cloud ERP"){
-      this.orderService.getOrderAcumaticaData().subscribe((data) => {
+      this.orderService.getOrderAcumaticaData('').subscribe((data) => {
         this.loadTableData(data);
       });
 

@@ -96,6 +96,7 @@ export class ShipToFromComponent {
   @Output() countryChanged = new EventEmitter<any>();
   addressBook: any;
   refreshDataFlag: boolean;
+  shipFromLocationBackup: any;
   constructor(
     private router: Router,
     private cdr : ChangeDetectorRef,
@@ -178,25 +179,26 @@ export class ShipToFromComponent {
       let rowdata = this.Original_LocationMasterData.location.filter((item: any) => 
         item.LocationId == data['xLocationId'])
     const shipFromLocation = rowdata[0];
+    this.shipFromLocationBackup={
+      LOCATIONID : shipFromLocation.LocationId,
+      LOCATIONNAME : shipFromLocation.LocationName,
+      COMPANY: shipFromLocation.LocationName,
+      CONTACT: shipFromLocation.Contact,
+      ADDRESS_LINE1: shipFromLocation.AddressLine1,
+      ADDRESS_LINE2: shipFromLocation.AddressLine2 || '',
+      CITY: shipFromLocation.City,
+      STATE: shipFromLocation.State,
+      ZIPCODE: shipFromLocation.ZipCode,
+      COUNTRY: shipFromLocation.Country,
+      PHONE: shipFromLocation.Phone,
+      EMAIL: shipFromLocation.Email
+    }
 
      // Map the location data to your form fields
      if (shipFromLocation) {
       this.shipment = {
         ...this.shipment,
-        ShipFrom: {
-          LOCATIONID : shipFromLocation.LocationId,
-          LOCATIONNAME : shipFromLocation.LocationName,
-          COMPANY: shipFromLocation.LocationName,
-          CONTACT: shipFromLocation.Contact,
-          ADDRESS_LINE1: shipFromLocation.AddressLine1,
-          ADDRESS_LINE2: shipFromLocation.AddressLine2 || '',
-          CITY: shipFromLocation.City,
-          STATE: shipFromLocation.State,
-          ZIPCODE: shipFromLocation.ZipCode,
-          COUNTRY: shipFromLocation.Country,
-          PHONE: shipFromLocation.Phone,
-          EMAIL: shipFromLocation.Email
-        }
+        ShipFrom: this.shipFromLocationBackup
       };
       this.onInputChange();
     }
@@ -216,6 +218,9 @@ export class ShipToFromComponent {
   ngOnChanges(changes: SimpleChanges) {
     // Check for changes in shipment or specifically the country
     if (changes['shipment'] && changes['shipment'].currentValue) {
+      if(!('ShipFrom' in this.shipment)){
+        this.shipment.ShipFrom=this.shipFromLocationBackup
+      }
       this.dataService.setShipToFromData(this.shipment);
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
