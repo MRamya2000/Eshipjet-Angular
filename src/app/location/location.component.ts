@@ -74,7 +74,7 @@ export class LocationComponent {
 
   columns = [
     {
-      header: 'Location Id',
+      header: 'Location ID',
       fieldName: 'LocationId',
       fieldType: 'Textbox',
       editable: false,
@@ -98,6 +98,22 @@ export class LocationComponent {
       datatype: 'string',
     },
     {
+      header: 'Address Line 1',
+      fieldName: 'AddressLine1',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Address Line 2',
+      fieldName: 'AddressLine2',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
       header: 'Email',
       fieldName: 'Email',
       fieldType: 'Textbox',
@@ -114,32 +130,16 @@ export class LocationComponent {
       datatype: 'string',
     },
     {
-      header: 'Currency',
-      fieldName: 'Currency',
+      header: 'State',
+      fieldName: 'State',
       fieldType: 'Textbox',
       editable: false,
-      visible: true,
+      visible: false,
       datatype: 'string',
     },
     {
-      header: 'Dimension Unit',
-      fieldName: 'dimensionunit',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'Weight Unit',
-      fieldName: 'weightunit',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'Plant',
-      fieldName: 'Plant',
+      header: 'City',
+      fieldName: 'City',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
@@ -153,41 +153,41 @@ export class LocationComponent {
       visible: false,
       datatype: 'string',
     },
-   
+    
     {
-      header: 'State',
-      fieldName: 'City',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: false,
-      datatype: 'string',
-    },
-    {
-      header: 'Zip Code',
+      header: 'ZipCode',
       fieldName: 'ZipCode',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
-    },
+    }, 
     {
-      header: 'Address Line1',
-      fieldName: 'AddressLine1',
+      header: 'Currency',
+      fieldName: 'Currency',
       fieldType: 'Textbox',
       editable: false,
-      visible: false,
+      visible: true,
       datatype: 'string',
     },
     {
-      header: 'Address Line2',
-      fieldName: 'AddressLine2',
+      header: 'Dimension Units',
+      fieldName: 'dimensionunit',
       fieldType: 'Textbox',
       editable: false,
-      visible: false,
+      visible: true,
       datatype: 'string',
     },
     {
-      header: 'IsActive',
+      header: 'Weight Units',
+      fieldName: 'weightunit',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Status',
       fieldName: 'IsActive',
       fieldType: 'inputSwitch',
       editable: false,
@@ -198,11 +198,14 @@ export class LocationComponent {
   
   postColumns: any[] = [];
   mandatoryColumns = [
-    'Location Id',
+    'Location ID',
     'Location Name',
     'Contact Name',
     'Email',
-    'City'
+    'City',
+    'State',
+    'Country',
+    'Status'
   ];
   cancelProgress: any;
   shippedProgress: any;
