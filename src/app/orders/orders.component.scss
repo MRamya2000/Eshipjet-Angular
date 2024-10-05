@@ -1,7 +1,10 @@
 // grid related css
 
 // Filter Popup Css Start
-
+::ng-deep .p-icon{
+  width: 1.3rem !important;
+  height: 1.3rem !important;
+}
 ::ng-deep .footer-apply .p-button .p-button-label {
   float: right;
   background: #4ea732;
