@@ -2,37 +2,10 @@
 <p-toast position="top-left" key="tl"></p-toast>
 <p-toast position="top-center" key="tc"></p-toast>
 <p-toast position="bottom-center" key="bc"></p-toast>
-<div class="main-container pagedetails-header">
-  <div class="titleContainer col-12 pt-0 pl-0">
 
-    <div class="col-4 pl-0 pt-0">
-      <div class="pageTitle">Locations</div>
-    </div>
-    <div class="col-8 text-right pt-0 pb-0 pr-0">
-      <button class="buttonTitle mt-3" (click)="locationSidebar()">Add Location</button>
-    </div>
-
-  </div>
-  <div class="pageStatus">
-    <div class="totalRec-container" (click)="statusProgressBarClick()">
-      <div class="count">{{ documentCountList?.totalRecords || 0 }}</div>
-      <div class="thumbtitle">Locations</div>
-
-      <div class="totalProgressbar-cls" style="background-color: #20ACF6 !important;"></div>
-
-    </div>
-    <div class="open-container" (click)="statusProgressBarClick()">
-      <div class="count">{{ documentCountList?.openRecords || 0 }}</div>
-      <div class="thumbtitle">Active</div>
-      <div class="openProgressbar-cls" style="background-color: #FF8001;"></div>
-    </div>
-    <div class="shipped-container" (click)="statusProgressBarClick()">
-      <div class="count">{{ documentCountList?.shippedRecords || 0 }}</div>
-      <div class="thumbtitle">Inactive</div>
-      <div class="shippedProgressbar-cls" style="background-color: #D2D4DA;"></div>
-    </div>
-  </div>
-</div>
+<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="locationSidebar.bind(this)"
+[parentResponse]="thumbnailDetails"
+></app-master-thumbnail>
 
 <div class="grid-dev-sec">
 
@@ -50,7 +23,7 @@
       </div>
     </div>
     <app-config-table *ngIf="isDataLoaded" [displayedData]="locationData"
-                      [columns]="finalColumns" [sharedViewFunction]="editLocation.bind(this)"
+                      [columns]="finalColumns" [sharedViewFunction]="editLocationSidebar.bind(this)"
                       [ConfigKey]="ConfigKey"></app-config-table>
 
 
@@ -173,7 +146,7 @@
         <div class="row col-12 pt-0 pb-0 pr-0">
           <div class="form-group col-6 px-2 pr-0">        
               <label for="phone">Contact Name</label>
-              <input pInputText id="contact" type="text">        
+              <input pInputText id="contact" type="text" [(ngModel)]="locationdata.Contact">        
           </div>
           </div>
       </p-card>
@@ -216,7 +189,7 @@
         <div class="row col-12 pt-0 pb-0 pr-0">
           <div class="form-group col-6 px-2">        
             <label for="state">State</label>
-            <p-dropdown [options]="states" [(ngModel)]="locationdata.State"></p-dropdown>  
+            <input pInputText id="state" type="text" [(ngModel)]="locationdata.State">
           </div>
           <div class="form-group col-6 pr-0">        
             <label for="country">Country</label>
@@ -321,7 +294,8 @@
         <div class="d-flex">
        
             <div class="p-d-flex footer-save">
-            <button class="btn-default-css btnSave" (click)="saveLocation()">Save</button>
+              <button *ngIf="!isEditLocation" class="btn-default-css btnSave" (click)="saveLocation()">Save</button>
+              <button *ngIf="isEditLocation" class="btn-default-css btnSave" (click)="editLocation()">Update</button>
             </div>
             </div>
         </div>
@@ -330,3 +304,4 @@
 
 
 
+<app-warning-popup></app-warning-popup>

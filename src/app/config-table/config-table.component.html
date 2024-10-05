@@ -94,7 +94,7 @@
           <td *ngIf="ConfigKey!='shiprequest'"
           style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
             <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="Edit"
-              (onClick)="callParentView('info')" styleClass="p-button-text" appendTo="body"
+              (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
               [model]="shipRequest.buttonItem" text>
             </p-splitButton>
           </td>

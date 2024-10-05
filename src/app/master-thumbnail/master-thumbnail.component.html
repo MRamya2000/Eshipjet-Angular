@@ -1,0 +1,31 @@
+<div class="main-container pagedetails-header">
+  <div class="titleContainer col-12 pt-0 pl-0">
+
+    <div class="col-4 pl-0 pt-0">
+      <div class="pageTitle">{{parentResponse.Title}}</div>
+    </div>
+    <div class="col-8 text-right pt-0 pb-0 pr-0">
+      <button class="buttonTitle mt-3" (click)="callParentView()">{{parentResponse.buttonName}}</button>
+    </div>
+
+  </div>
+  <div class="pageStatus">
+    <div class="totalRec-container">
+      <div class="count">{{ parentResponse.documentCountList?.totalLocation || 0 }}</div>
+      <div class="thumbtitle">Locations</div>
+
+      <div class="totalLocation-cls" style="background-color: #20ACF6 !important;"></div>
+
+    </div>
+    <div class="open-container">
+      <div class="count">{{ parentResponse.documentCountList?.totalActive || 0 }}</div>
+      <div class="thumbtitle">Active</div>
+      <div class="totalActive-cls" style="background-color: #FF8001;"></div>
+    </div>
+    <div class="shipped-container">
+      <div class="count">{{ parentResponse.documentCountList?.totalInactive || 0 }}</div>
+      <div class="thumbtitle">Inactive</div>
+      <div class="totalInactive-cls" style="background-color: #D2D4DA;"></div>
+    </div>
+  </div>
+</div>

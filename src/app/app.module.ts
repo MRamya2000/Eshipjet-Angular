@@ -184,6 +184,7 @@ import { IntermediateConsigneeFormComponent } from './intermediate-consignee-for
 import { RoutingGuideComponent } from './routing-guide/routing-guide.component';
 import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-modal.component';
 import { ReportsComponent } from './reports/reports.component';
+import { MasterThumbnailComponent } from './master-thumbnail/master-thumbnail.component';
 
 @NgModule({ 
   declarations: [
@@ -255,6 +256,7 @@ import { ReportsComponent } from './reports/reports.component';
         IntermediateConsigneeFormComponent,
         RoutingGuideComponent,
         RoutingGuideModalComponent,
+        MasterThumbnailComponent,
         
     ],
     bootstrap: [AppComponent], 

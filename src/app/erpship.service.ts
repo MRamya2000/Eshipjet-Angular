@@ -761,5 +761,53 @@ export class ERPSHIPService {
       { headers }
     );
   }
+
+  getMasterLocation(formName):Observable<any> {
+    const data={
+      "filters": {
+          "locationid": "",
+          "rowstart": 0,
+          "rowend": 50
+       }
+    }
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+    return this.http.post<any>(
+      this.sourceurl + '/masterOperations/getmasterdata/'+formName,
+      data,
+      { headers }
+    );
+  }
+
+  postMasterLocation(formName,data):Observable<any> {
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+    return this.http.post<any>(
+      this.sourceurl + '/masterOperations/insertmasterdata/'+formName,
+      data,
+      { headers }
+    );
+  }
+
+  putMasterLocation(formName,data):Observable<any> {
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+    return this.http.post<any>(
+      this.sourceurl + '/masterOperations/updatemasterdata/'+formName,
+      data,
+      { headers }
+    );
+  }
+  
+  deleteMasterLocation(formName,id: any): Observable<any> {
+    return this.http.get(this.sourceurl + '/masterOperations/deletemasterdata/'+formName+'/'+ id);
+  }
+
   
 }
