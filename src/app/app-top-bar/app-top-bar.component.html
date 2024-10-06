@@ -131,7 +131,7 @@
           <div class="col pl-0">
             <ul class="menu-items-css" style="list-style-type: none;padding-left: 0px;">
               <li role="menuitem">
-                <a (click)="navigateToLocation()">
+                <a (click)="reloadCurrentRoute('/home/location')">
                   <span>Locations </span>
                 </a>
               </li>
@@ -151,7 +151,7 @@
                 <a><span>Dimensions</span></a>
               </li>
               <li role="menuitem"><a><span>Payment Types</span></a></li>
-              <li role="menuitem"><a><span>Cost Center</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/costcenter')"><span>Cost Center</span></a></li>
               <li role="menuitem"><a><span>Shipment Status</span></a></li>
               <li role="menuitem"><a><span>Return Addresses</span></a></li>
               <li role="menuitem"><a><span>Incoterms</span></a></li>

@@ -345,9 +345,4 @@ export class AppTopBarComponent {
       this.router.navigate([route]);
     }
   }
-  navigateToLocation(){
-    this.router.navigate(['home/location']);
-  }
-  
 }
-
