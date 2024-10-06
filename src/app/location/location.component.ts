@@ -223,7 +223,6 @@ export class LocationComponent {
   
   
   delete(data) {
-    debugger
     this.xfservice.deleteMasterLocation(this.ConfigKey,data.id).subscribe((data) => {
       this.ngOnInit()
     });
