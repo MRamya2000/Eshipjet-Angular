@@ -9,6 +9,7 @@ import { UserDataService } from '../services/user-data.service';
 import { ERPSHIPService } from '../erpship.service';
 import { ZIndexService } from '../services/zindex.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
+import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -34,6 +35,8 @@ export class LocationComponent {
 
  @ViewChild('ot') overlayPanel: OverlayPanel;
  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+ @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
+
 
   first = 0;
   rows = 50;
@@ -220,6 +223,7 @@ export class LocationComponent {
   
   
   delete(data) {
+    debugger
     this.xfservice.deleteMasterLocation(this.ConfigKey,data.id).subscribe((data) => {
       this.ngOnInit()
     });
@@ -232,7 +236,7 @@ export class LocationComponent {
       {
         label: 'Delete',
         command: () => {
-          this.delete(record);
+          this.ConfirmPopup(record);
         },
       }
     ];
@@ -447,6 +451,18 @@ filterByThumbnail(value){
   }else if(value=="totalInactive"){
     this.locationData=this.locationDataBackup.filter(item => !item.IsActive);
   }
+}
+
+ConfirmPopup = (data) => {
+  this.confirmPopup.showConfirm(
+    'Are you sure you want to delete this record?',
+    ()=>{
+      this.delete(data);
+    },
+    ()=>{
+
+    }
+  )
 }
   
 }

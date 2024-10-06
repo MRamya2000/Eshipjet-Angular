@@ -9,6 +9,7 @@ import { UserDataService } from '../services/user-data.service';
 import { ERPSHIPService } from '../erpship.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { ZIndexService } from '../services/zindex.service';
+import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -25,6 +26,7 @@ export class CostCenterComponent {
 
  @ViewChild('ot') overlayPanel: OverlayPanel;
  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+ @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
 
 
   isDataLoaded: boolean = false;
@@ -130,7 +132,7 @@ export class CostCenterComponent {
       {
         label: 'Delete',
         command: () => {
-          this.delete(record);
+          this.ConfirmPopup(record);
         },
       }
     ];
@@ -283,5 +285,16 @@ filterByThumbnail(value){
   }
 }
 
+ConfirmPopup = (data) => {
+  this.confirmPopup.showConfirm(
+    'Are you sure you want to delete this record?',
+    ()=>{
+      this.delete(data);
+    },
+    ()=>{
+
+    }
+  )
+}
   
 }
