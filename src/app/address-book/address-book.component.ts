@@ -283,7 +283,7 @@ export class AddressBookComponent {
   
   
   delete(data) {
-    this.xfservice.deleteMasterLocation(this.ConfigKey,data.id).subscribe((data) => {
+    this.xfservice.deleteMasters(this.ConfigKey,data.id).subscribe((data) => {
       this.ngOnInit()
     });
   }
@@ -314,7 +314,7 @@ export class AddressBookComponent {
    // this.arrayData = this.storageService.getItem('data');
 
     // Call the service method to post the column conf
-    this.xfservice.getMasterLocation(this.ConfigKey).subscribe((data) => {
+    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
       this.dataBackup = data.map(item=> item.details)
       if(this.dataBackup != undefined)
         {
@@ -367,7 +367,7 @@ export class AddressBookComponent {
 
   save(){
     if(this.validform()){
-      this.xfservice.postMasterLocation(this.ConfigKey,this.formData).subscribe(
+      this.xfservice.postMasters(this.ConfigKey,this.formData).subscribe(
         (response) => {
           
           this.ngOnInit()
@@ -387,7 +387,7 @@ export class AddressBookComponent {
       this.formData.UpdatedDate=new Date();
       this.formData.UpdatedUser=this.userContext.body.user_id;
       delete this.formData?.buttonItem;
-      this.xfservice.putMasterLocation(this.ConfigKey,this.formData).subscribe(
+      this.xfservice.putMasters(this.ConfigKey,this.formData).subscribe(
         (response) => {
           
           this.ngOnInit()

@@ -205,7 +205,7 @@ export class LocationComponent {
   
   
   delete(data) {
-    this.xfservice.deleteMasterLocation(this.ConfigKey,data.id).subscribe((data) => {
+    this.xfservice.deleteMasters(this.ConfigKey,data.id).subscribe((data) => {
       this.ngOnInit()
     });
   }
@@ -236,7 +236,7 @@ export class LocationComponent {
    // this.locationData = this.storageService.getItem('data');
 
     // Call the service method to post the column conf
-    this.xfservice.getMasterLocation(this.ConfigKey).subscribe((data) => {
+    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
       this.locationDataBackup = data.map(item=> item.details)
       if(this.locationDataBackup != undefined)
         {
@@ -290,7 +290,7 @@ export class LocationComponent {
 
   saveLocation(){
     if(this.validform()){
-      this.xfservice.postMasterLocation(this.ConfigKey,this.locationdata).subscribe(
+      this.xfservice.postMasters(this.ConfigKey,this.locationdata).subscribe(
         (response) => {
           
           this.ngOnInit()
@@ -310,7 +310,7 @@ export class LocationComponent {
       this.locationdata.UpdatedDate=new Date();
       this.locationdata.UpdatedUser=this.userContext.body.user_id;
       delete this.locationdata?.buttonItem;
-      this.xfservice.putMasterLocation(this.ConfigKey,this.locationdata).subscribe(
+      this.xfservice.putMasters(this.ConfigKey,this.locationdata).subscribe(
         (response) => {
           
           this.ngOnInit()
