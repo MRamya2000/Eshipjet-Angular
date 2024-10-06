@@ -263,7 +263,7 @@ import { UserRolesComponent } from './user-roles/user-roles.component';
         MasterThumbnailComponent,
         CostCenterComponent,
         CommonMasterComponent,
-        AddressBookComponent,,
+        AddressBookComponent,
         UserRolesComponent        
     ],
     bootstrap: [AppComponent], 
