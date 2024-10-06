@@ -187,6 +187,7 @@ import { ReportsComponent } from './reports/reports.component';
 import { MasterThumbnailComponent } from './master-thumbnail/master-thumbnail.component';
 import { CostCenterComponent } from './costcenter/costcenter.component';
 import { CommonMasterComponent } from './commonmaster/commonmaster.component';
+import { AddressBookComponent } from './address-book/address-book.component';
 
 @NgModule({ 
   declarations: [
@@ -260,7 +261,8 @@ import { CommonMasterComponent } from './commonmaster/commonmaster.component';
         RoutingGuideModalComponent,
         MasterThumbnailComponent,
         CostCenterComponent,
-        CommonMasterComponent
+        CommonMasterComponent,
+        AddressBookComponent,
         
     ],
     bootstrap: [AppComponent], 

@@ -762,7 +762,7 @@ export class ERPSHIPService {
     );
   }
 
-  getMasterLocation(formName):Observable<any> {
+  getMasters(formName):Observable<any> {
     const data={
       "filters": {
           "locationid": "",
@@ -781,7 +781,7 @@ export class ERPSHIPService {
     );
   }
 
-  postMasterLocation(formName,data):Observable<any> {
+  postMasters(formName,data):Observable<any> {
     const headers = {
       'content-type': 'application/json',
       'X-CSRF-Token': 'Fetch',
@@ -793,7 +793,7 @@ export class ERPSHIPService {
     );
   }
 
-  putMasterLocation(formName,data):Observable<any> {
+  putMasters(formName,data):Observable<any> {
     const headers = {
       'content-type': 'application/json',
       'X-CSRF-Token': 'Fetch',
@@ -805,7 +805,7 @@ export class ERPSHIPService {
     );
   }
   
-  deleteMasterLocation(formName,id: any): Observable<any> {
+  deleteMasters(formName,id: any): Observable<any> {
     return this.http.get(this.sourceurl + '/masterOperations/deletemasterdata/'+formName+'/'+ id);
   }
 

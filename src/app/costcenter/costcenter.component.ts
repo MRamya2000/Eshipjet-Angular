@@ -9,6 +9,7 @@ import { UserDataService } from '../services/user-data.service';
 import { ERPSHIPService } from '../erpship.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { ZIndexService } from '../services/zindex.service';
+import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -25,6 +26,7 @@ export class CostCenterComponent {
 
  @ViewChild('ot') overlayPanel: OverlayPanel;
  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+ @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
 
 
   isDataLoaded: boolean = false;
@@ -118,7 +120,7 @@ export class CostCenterComponent {
   
   
   delete(data) {
-    this.xfservice.deleteMasterLocation(this.ConfigKey,data.id).subscribe((data) => {
+    this.xfservice.deleteMasters(this.ConfigKey,data.id).subscribe((data) => {
       this.ngOnInit()
     });
   }
@@ -130,7 +132,7 @@ export class CostCenterComponent {
       {
         label: 'Delete',
         command: () => {
-          this.delete(record);
+          this.ConfirmPopup(record);
         },
       }
     ];
@@ -142,7 +144,7 @@ export class CostCenterComponent {
    // this.locationData = this.storageService.getItem('data');
 
     // Call the service method to post the column conf
-    this.xfservice.getMasterLocation(this.ConfigKey).subscribe((data) => {
+    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
       this.costCenterDataBackup = data.map(item=> item.details)
       if(this.costCenterDataBackup != undefined)
         {
@@ -194,7 +196,7 @@ export class CostCenterComponent {
 
   save(){
     if(this.validform()){
-      this.xfservice.postMasterLocation(this.ConfigKey,this.costCenterFormData).subscribe(
+      this.xfservice.postMasters(this.ConfigKey,this.costCenterFormData).subscribe(
         (response) => {
           
           this.ngOnInit()
@@ -214,7 +216,7 @@ export class CostCenterComponent {
       this.costCenterFormData.UpdatedDate=new Date();
       this.costCenterFormData.UpdatedUser=this.userContext.body.user_id;
       delete this.costCenterFormData?.buttonItem;
-      this.xfservice.putMasterLocation(this.ConfigKey,this.costCenterFormData).subscribe(
+      this.xfservice.putMasters(this.ConfigKey,this.costCenterFormData).subscribe(
         (response) => {
           
           this.ngOnInit()
@@ -283,5 +285,16 @@ filterByThumbnail(value){
   }
 }
 
+ConfirmPopup = (data) => {
+  this.confirmPopup.showConfirm(
+    'Are you sure you want to delete this record?',
+    ()=>{
+      this.delete(data);
+    },
+    ()=>{
+
+    }
+  )
+}
   
 }

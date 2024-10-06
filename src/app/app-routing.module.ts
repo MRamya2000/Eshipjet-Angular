@@ -37,6 +37,7 @@ import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-
 import { ReportsComponent } from './reports/reports.component';
 import { CostCenterComponent } from './costcenter/costcenter.component';
 import { CommonMasterComponent } from './commonmaster/commonmaster.component';
+import { AddressBookComponent } from './address-book/address-book.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
@@ -200,6 +201,11 @@ const routes: Routes = [
         component: CommonMasterComponent,
         pathMatch: 'full',
         data:{masterName: 'usersMaster'}
+      },
+      {
+        path: 'addressbook',
+        component: AddressBookComponent,
+        pathMatch: 'full',
       },
       //  {
       //    path: 'Editor',SpecialService
