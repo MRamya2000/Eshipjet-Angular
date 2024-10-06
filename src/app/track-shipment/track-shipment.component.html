@@ -377,139 +377,214 @@
     (click)="SaveTemplate('ManifestTable')">
 </button>
 </p-dialog>
-<p-overlayPanel #op [showCloseIcon]="true" [dismissable]="true" [style]="{width: '50%'}">
+<p-overlayPanel #op [showCloseIcon]="true" [dismissable]="true" [style]="{width: '60%'}">
 
-        <div class="grid p-fluid">
-            <div class="col-12 md:col-3">
-                <div class="p-field">
+    <div class="grid m-0 p-fluid pt-0">
+
+        <div class="col-12 md:col-3 pr-3">
+
+            <div class="p-field">
+                <div>
                     <label for="location">Location Name <span class="p-error">*</span></label>
-                    <p-dropdown id="ddlLocation" [options]="locationOptions" 
+                </div>
+                <div class="pt-2">
+                    <p-dropdown id="ddlLocation" [options]="locationOptions" class="dropDownCss"
                     [(ngModel)]="selectedLocation" [filter]="true" [showClear]="true"
                     placeholder="Select Location" optionLabel="LocationName" optionValue="LocationId">
                 </p-dropdown>
+                </div>                   
             </div>
         </div>
-        <div class="col-12 md:col-3">
+        <div class="col-12 md:col-3 pr-3">
+
             <div class="p-field">
-                <label for="carrier">Carrier</label>
-                <p-dropdown id="ddlCarrier" [options]="carrierOptions" [(ngModel)]="selectedCarrier" [filter]="true"
+                <div>
+                    <label for="carrier">Carrier</label>
+                </div>
+                <div class="pt-2">
+                    <p-dropdown id="ddlCarrier" [options]="carrierOptions" [(ngModel)]="selectedCarrier" class="dropDownCss" [filter]="true"
                     [showClear]="true" placeholder="Select" optionLabel="CarrierName" optionValue="id">
                 </p-dropdown>
+                </div>
             </div>
         </div>
-        <div class="col-12 md:col-3">
+        <div class="col-12 md:col-3 pr-3">
+
             <div class="p-field">
-                <label for="paymentType">Payment Type</label>
-                <p-dropdown id="ddlPaymentType" [options]="paymentTypeOptions" [(ngModel)]="Track" optionLabel="label"
+                <div>
+                    <label for="paymentType">Payment Type</label>
+
+                </div>
+                <div class="pt-2">
+                    <p-dropdown id="ddlPaymentType" [options]="paymentTypeOptions" [(ngModel)]="Track" class="dropDownCss" optionLabel="label"
                     optionValue="value" placeholder="Select Payment Type"></p-dropdown>
-            </div>
-        </div>
-        <div class="col-12 md:col-3">
-            <label for="poNumber">PO Number</label>
-            <div class="p-inputgroup p-input-icon-right">
-                <i class="serch-div pi pi-search"></i>
-                <input id="poNumber" type="text" pInputText [(ngModel)]="Track" maxlength="30" />
-            </div>
-        </div>
-    </div>
-    <div class="grid p-fluid">
-        <div class="col-12 md:col-3">
-            <div class="p-inputgroup p-input-icon-right">
-                <label for="fromDate">Ship From Date</label>
-                <p-calendar inputId="from" [(ngModel)]="filters['shipDateFrom']" dateFormat="yy-mm-dd"
-                    placeholder="Select Date"></p-calendar>
-            </div>
-        </div>
-        <div class="col-12 md:col-3">
-            <div class="p-inputgroup p-input-icon-right">
-                <label for="fromDate">Ship From Date</label>
-                <p-calendar inputId="to" [(ngModel)]="filters['shipDateTo']" dateFormat="yy-mm-dd"
-                    placeholder="Select Date"></p-calendar>
-            </div>
-        </div>
-        <div class="col-12 md:col-3">
-            <div class="p-inputgroup p-input-icon-right">
-                <label for="shipperName">Shipper Name</label>
-                <div class="p-inputgroup p-input-icon-right">
-                    <i class="serch-div pi pi-search"></i>
-                    <input id="shipperName" [(ngModel)]="Track" type="text" pInputText placeholder="Shipper Name" />
                 </div>
             </div>
         </div>
-        <div class="col-12 md:col-3">
-            <div class="p-inputgroup p-input-icon-right">
-                <label for="shipToCompany">Ship To Company</label>
+        <div class="col-12 md:col-3 pr-3">
+            <div>
+                <label for="poNumber">PO Number</label>
+            </div>
+            <div class="pt-2">
                 <div class="p-inputgroup p-input-icon-right">
                     <i class="serch-div pi pi-search"></i>
-                    <input id="shipToCompany" type="email" pInputText [(ngModel)]="Track" maxlength="30" />
+                    <input id="poNumber" type="text" pInputText [(ngModel)]="Track" class="inputTextCss" maxlength="30" />
                 </div>
             </div>
         </div>
     </div>
-    <div class="grid p-fluid">
-        <div class="col-12 md:col-3">
+    <div class="grid m-0 p-fluid pt-1">
+
+        <div class="col-12 md:col-3 pr-3">
+
             <div class="p-inputgroup p-input-icon-right">
-                <label for="costCenter">Cost Center</label>
-                <div class="p-inputgroup p-input-icon-right">
-                    <i class="serch-div pi pi-search"></i>
-                    <input id="costCenter" type="text" pInputText [(ngModel)]="Track" maxlength="30" />
+                <div>
+                    <label for="fromDate">Ship From Date</label>
+                </div>
+                <div class="pt-2">
+                    <p-calendar inputId="from" [(ngModel)]="filters['shipDateFrom']" class="calendarCss" dateFormat="yy-mm-dd"></p-calendar>
                 </div>
             </div>
         </div>
-        <div class="col-12 md:col-3">
-            <div class="p-field">
-                <label for="feederSystem">Feeder System</label>
-                <p-dropdown id="ddlFeederSystem" [options]="feederSystemOptions" [(ngModel)]="Track"
-                    optionLabel="FEEDERSYSTEM_NAME" placeholder="Select Feeder System"></p-dropdown>
-            </div>
-        </div>
-        <div class="col-12 md:col-3">
+        <div class="col-12 md:col-3 pr-3">
+
             <div class="p-inputgroup p-input-icon-right">
-                <label for="deliveryNumber">Delivery Number</label>
-                <input id="deliveryNumber" type="text" pInputText [(ngModel)]="Track" maxlength="30" />
+                <div>
+                    <label for="fromDate">Ship From Date</label>
+                </div>
+                <div class="pt-2">
+                    <p-calendar inputId="to" [(ngModel)]="filters['shipDateTo']" class="calendarCss" dateFormat="yy-mm-dd"></p-calendar>
+                </div>
             </div>
         </div>
-        <div class="col-12 md:col-3">
-            <div class="p-field">
-                <label for="trackingNumber">Tracking/Pro/BOL#</label>
-                <input id="trackingNumber" type="text" pInputText [(ngModel)]="Track" maxlength="30" />
+        <div class="col-12 md:col-3 pr-3">
+            <div class="p-inputgroup p-input-icon-right">
+                <div>
+                    <label for="shipperName">Shipper Name</label>
+                </div>
+                <div class="pt-2">
+                    <div class="p-inputgroup p-input-icon-right">
+                        <i class="serch-div pi pi-search"></i>
+                        <input id="shipperName" [(ngModel)]="Track" type="text" class="inputTextCss" pInputText  />
+                </div>
+                </div>               
+            </div>
+        </div>
+        <div class="col-12 md:col-3 pr-3">
+
+            <div class="p-inputgroup p-input-icon-right">
+                <div>
+                    <label for="shipToCompany">Ship To Company</label>
+                </div>
+                <div class="pt-2">
+                    <div class="p-inputgroup p-input-icon-right">
+                        <i class="serch-div pi pi-search"></i>
+                        <input id="shipToCompany" type="email" pInputText [(ngModel)]="Track" class="inputTextCss" maxlength="30" />
+                </div>
+                </div>
             </div>
         </div>
     </div>
-    <div class="grid p-fluid">
-        <div class="col-12 md:col-3">
+    <div class="grid m-0 p-fluid pt-1">
+
+        <div class="col-12 md:col-3 pr-3">
+
+            <div class="p-inputgroup p-input-icon-right">
+                <div>
+                    <label for="costCenter">Cost Center</label>
+                </div>
+                <div class="pt-2">
+                    <div class="p-inputgroup p-input-icon-right">
+                        <i class="serch-div pi pi-search"></i>
+                        <input id="costCenter" type="text" pInputText [(ngModel)]="Track" class="inputTextCss" maxlength="30" />
+                </div>
+                </div>               
+            </div>
+        </div>
+        <div class="col-12 md:col-3 pr-3">
+
             <div class="p-field">
-                <label for="country">Country</label>
-                <p-dropdown id="ddlCountry" [options]="countryOptions" [(ngModel)]="selectedCountry" optionLabel="name"
+                <div>
+                    <label for="feederSystem">Feeder System</label>
+                </div>
+                <div class="pt-2">
+                    <p-dropdown id="ddlFeederSystem" [options]="feederSystemOptions" [(ngModel)]="Track"
+                    optionLabel="FEEDERSYSTEM_NAME" placeholder="Select Feeder System" class="dropDownCss"></p-dropdown>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 md:col-3 pr-3">
+            <div class="p-inputgroup p-input-icon-right">
+                <div>
+                    <label for="deliveryNumber">Delivery Number</label>
+                </div>
+                <div class="pt-2">
+                    <input id="deliveryNumber" type="text" pInputText [(ngModel)]="Track" class="inputTextCss" maxlength="30" />
+                </div>
+            </div>
+        </div>
+        <div class="col-12 md:col-3 pr-3">
+
+            <div class="p-field">
+                <div>
+                    <label for="trackingNumber">Tracking/Pro/BOL#</label>
+                </div>
+                <div class="pt-2">
+                    <input id="trackingNumber" type="text" pInputText [(ngModel)]="Track" class="inputTextCss" maxlength="30" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="grid m-0 p-fluid pt-1">
+
+        <div class="col-12 md:col-3 pr-3">
+
+            <div class="p-field">
+                <div>
+                    <label for="country">Country</label>
+                </div>
+                <div class="pt-2">
+                    <p-dropdown id="ddlCountry" [options]="countryOptions" [(ngModel)]="selectedCountry" class="dropDownCss" optionLabel="name"
                     placeholder="Select Country" optionValue="id" [filter]="true" [showClear]="true">
                 </p-dropdown>
+                </div>
             </div>
         </div>
-        <div class="col-12 md:col-3">
+        <div class="col-12 md:col-3 pr-3">
+
             <div class="p-field">
-                <label for="status">Status</label>
-                <p-dropdown id="ddlStatus" [options]="statusOptions" [(ngModel)]="selectedStatus"
+                <div>
+                    <label for="status">Status</label>
+                </div>
+                <div class="pt-2">
+                    <p-dropdown id="ddlStatus" [options]="statusOptions" [(ngModel)]="selectedStatus" class="dropDownCss"
                     optionLabel="description" optionValue="id" placeholder="Select Status">
                 </p-dropdown>
+                </div>
             </div>
         </div>
-        <div class="col-12 md:col-3">
+        <div class="col-12 md:col-3 pr-3">
+
             <div class="p-inputgroup p-input-icon-right">
-                <label for="user">User</label>
-                <div class="p-inputgroup p-input-icon-right">
-                    <i class="serch-div pi pi-search"></i>
-                    <input id="user" type="text" pInputText [(ngModel)]="Track" maxlength="30" />
+                <div>
+                    <label for="user">User</label>
+                </div>
+                <div class="pt-2">
+                    <div class="p-inputgroup p-input-icon-right">
+                        <i class="serch-div pi pi-search"></i>
+                        <input id="user" type="text" pInputText [(ngModel)]="Track" maxlength="30" class="inputTextCss" />
+                </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="p-d-flex apply-div">
-        <div class="footer-apply pr-2">
-            <p-button label="Apply" (click)="applyFilters()"></p-button>
-        </div>
+    <div class="p-d-flex apply-div pr-3 pt-2">       
         <div class="footer-reset">
-            <p-button class="p-d-flex footer-cancel" label="Reset"></p-button>
+            <p-button class="p-d-flex footer-cancel pr-4" label="Reset"></p-button>
+        </div>
+        <div class="footer-apply">
+            <p-button label="Apply" (click)="applyFilters()"></p-button>
         </div>
     </div>
 </p-overlayPanel>
