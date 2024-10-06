@@ -246,7 +246,7 @@ this.costCenterFormData={
   "managername": "",
   "code": "",
   "manageremail": "",
-  "status": false,
+  "status": true,
   "CreatedUser":  this.userContext.body.user_id,
   "UpdatedUser":  this.userContext.body.user_id,
   "CreatedDate":new Date(),

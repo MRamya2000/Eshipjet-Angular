@@ -29,6 +29,24 @@ export class AddressBookComponent {
   countries: any;
   
   addressType = [{ label: 'Residencial', value: 'Residencial' }, { label: 'Commercial', value: 'Commercial' }];
+
+  addressCategoryOptions = [{ label: 'Billing Address', value: 'Billing Address' },
+    { label: 'Shipping Address', value: 'Shipping Address' },
+    { label: 'Registered Address', value: 'Registered Address' },
+    { label: 'Warehouse Address', value: 'Warehouse Address' },
+    { label: 'Return Address', value: 'Return Address' },
+    { label: 'Pickup Address', value: 'Pickup Address' },
+    { label: 'Physical Address', value: 'Physical Address' },
+    { label: 'Mailing Address', value: 'Mailing Address' },
+    { label: 'Delivery Address', value: 'Delivery Address' },
+    { label: 'Alternate Address', value: 'Alternate Address' },
+    { label: 'Contact Address', value: 'Contact Address' },
+    { label: 'Corporate Address', value: 'Corporate Address' },
+    { label: 'Service Address', value: 'Service Address' },
+    ];
+
+
+
   
 
  @ViewChild('ot') overlayPanel: OverlayPanel;
@@ -178,7 +196,7 @@ export class AddressBookComponent {
     {
       header: 'Locker Number',
       fieldName: 'LockerNumber',
-      fieldType: 'inputSwitch',
+      fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
@@ -187,7 +205,7 @@ export class AddressBookComponent {
     {
       header: 'Locker Access Code',
       fieldName: 'LockerAccessCode',
-      fieldType: 'inputSwitch',
+      fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
@@ -196,7 +214,7 @@ export class AddressBookComponent {
     {
       header: 'Building Number',
       fieldName: 'BuildingNumber',
-      fieldType: 'inputSwitch',
+      fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
@@ -205,7 +223,7 @@ export class AddressBookComponent {
     {
       header: 'Floor Number',
       fieldName: 'FloorNumber',
-      fieldType: 'inputSwitch',
+      fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
@@ -213,7 +231,7 @@ export class AddressBookComponent {
     {
       header: 'Mail Stop',
       fieldName: 'MailStop',
-      fieldType: 'inputSwitch',
+      fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
@@ -229,6 +247,14 @@ export class AddressBookComponent {
     {
       header: 'Time Zone',
       fieldName: 'TimeZone',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Status',
+      fieldName: 'Status',
       fieldType: 'inputSwitch',
       editable: false,
       visible: false,
@@ -259,7 +285,8 @@ export class AddressBookComponent {
     "Floor Number",
     "Mail Stop",
     "RFID Tag",
-    "Time Zone"
+    "Time Zone",
+    'Status'
   ];
  
   showSidebarOverlay: boolean = false;
@@ -268,6 +295,7 @@ export class AddressBookComponent {
   isEditFlag: boolean;
   userContext: any;
   dataBackup: any;
+  costCenterOptions: any;
   constructor(
     private xfservice: ERPSHIPService,
     private zIndexService : ZIndexService,
@@ -276,8 +304,10 @@ export class AddressBookComponent {
 
   ) {
     this.xfservice.getLocationMasterData().subscribe((data) => {
-
-      this.countries = data.countrylist;});
+      this.countries = data.countrylist;
+      this.costCenterOptions=data.costcenter;
+    
+    });
 
   }
   
@@ -436,6 +466,7 @@ resetForm(){
 			"MailStop": null,
 			"RFIDTag": null,
 			"TimeZone": null,
+      "Status": true,
       "CreatedUser":  this.userContext.body.user_id,
       "UpdatedUser":  this.userContext.body.user_id,
       "CreatedDate":new Date(),
