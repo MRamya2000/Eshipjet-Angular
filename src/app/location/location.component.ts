@@ -38,12 +38,7 @@ export class LocationComponent {
  @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
 
 
-  first = 0;
-  rows = 50;
   isDataLoaded: boolean = false;
-  passingid: any = '';
-  items: any[] = [];
-  totalRecords = 0;
   shipToDate: any;
   shipFromDate:any;
 
@@ -52,13 +47,8 @@ export class LocationComponent {
   user: any;
   Status: any;
   feederSystemOptions = [];
-  page: number = 0; // Current page index
-  displayDialog: boolean = false;
-  searchQuery: string = '';
-  selectedColumns: any[] = [];
   scrollHeight = '400px';
 
-  displayColumnPopup: boolean = false;
   addLocationFlag:boolean=false;
 
   columns = [
@@ -196,12 +186,7 @@ export class LocationComponent {
     'Country',
     'Status'
   ];
-  cancelProgress: any;
-  shippedProgress: any;
-  openProgress: any;
   showSidebarOverlay: boolean = false;
-  displayedLocation: any;
-  filteredColumns: any;
   finalColumns: any;
   thumbnailDetails: any;
   isEditLocation: boolean;
@@ -209,11 +194,8 @@ export class LocationComponent {
   locationDataBackup: any;
   constructor(
     private xfservice: ERPSHIPService,
-    private columnConfigService: ColumnConfigService,
     private zIndexService : ZIndexService,
     private userdata: UserDataService,
-
-
   ) {
     this.xfservice.getLocationMasterData().subscribe((data) => {
 
@@ -223,7 +205,7 @@ export class LocationComponent {
   
   
   delete(data) {
-    this.xfservice.deleteMasterLocation(this.ConfigKey,data.id).subscribe((data) => {
+    this.xfservice.deleteMasters(this.ConfigKey,data.id).subscribe((data) => {
       this.ngOnInit()
     });
   }
@@ -254,7 +236,7 @@ export class LocationComponent {
    // this.locationData = this.storageService.getItem('data');
 
     // Call the service method to post the column conf
-    this.xfservice.getMasterLocation(this.ConfigKey).subscribe((data) => {
+    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
       this.locationDataBackup = data.map(item=> item.details)
       if(this.locationDataBackup != undefined)
         {
@@ -308,7 +290,7 @@ export class LocationComponent {
 
   saveLocation(){
     if(this.validform()){
-      this.xfservice.postMasterLocation(this.ConfigKey,this.locationdata).subscribe(
+      this.xfservice.postMasters(this.ConfigKey,this.locationdata).subscribe(
         (response) => {
           
           this.ngOnInit()
@@ -328,7 +310,7 @@ export class LocationComponent {
       this.locationdata.UpdatedDate=new Date();
       this.locationdata.UpdatedUser=this.userContext.body.user_id;
       delete this.locationdata?.buttonItem;
-      this.xfservice.putMasterLocation(this.ConfigKey,this.locationdata).subscribe(
+      this.xfservice.putMasters(this.ConfigKey,this.locationdata).subscribe(
         (response) => {
           
           this.ngOnInit()

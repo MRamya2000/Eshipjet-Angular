@@ -961,6 +961,8 @@ export class ShipNowComponent {
     this.refreshFlag = !this.refreshFlag; // Toggle to trigger change detection
     this.isFooterEnabled=true;
     this.isShippedRecord=false;
+    const index = this.tabs.findIndex(item => item.header === "Ship From/To");
+    this.onTabChange(index);
   }
   displayErrorsSequentially(messages: string[]): void {
     if (messages.length === 0) return;

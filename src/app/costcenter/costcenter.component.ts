@@ -120,7 +120,7 @@ export class CostCenterComponent {
   
   
   delete(data) {
-    this.xfservice.deleteMasterLocation(this.ConfigKey,data.id).subscribe((data) => {
+    this.xfservice.deleteMasters(this.ConfigKey,data.id).subscribe((data) => {
       this.ngOnInit()
     });
   }
@@ -144,7 +144,7 @@ export class CostCenterComponent {
    // this.locationData = this.storageService.getItem('data');
 
     // Call the service method to post the column conf
-    this.xfservice.getMasterLocation(this.ConfigKey).subscribe((data) => {
+    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
       this.costCenterDataBackup = data.map(item=> item.details)
       if(this.costCenterDataBackup != undefined)
         {
@@ -196,7 +196,7 @@ export class CostCenterComponent {
 
   save(){
     if(this.validform()){
-      this.xfservice.postMasterLocation(this.ConfigKey,this.costCenterFormData).subscribe(
+      this.xfservice.postMasters(this.ConfigKey,this.costCenterFormData).subscribe(
         (response) => {
           
           this.ngOnInit()
@@ -216,7 +216,7 @@ export class CostCenterComponent {
       this.costCenterFormData.UpdatedDate=new Date();
       this.costCenterFormData.UpdatedUser=this.userContext.body.user_id;
       delete this.costCenterFormData?.buttonItem;
-      this.xfservice.putMasterLocation(this.ConfigKey,this.costCenterFormData).subscribe(
+      this.xfservice.putMasters(this.ConfigKey,this.costCenterFormData).subscribe(
         (response) => {
           
           this.ngOnInit()

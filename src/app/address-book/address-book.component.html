@@ -1,0 +1,283 @@
+<p-toast></p-toast>
+<p-toast position="top-left" key="tl"></p-toast>
+<p-toast position="top-center" key="tc"></p-toast>
+<p-toast position="bottom-center" key="bc"></p-toast>
+
+<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="AddSidebar.bind(this)"
+[parentResponse]="thumbnailDetails" [sharedThumbnailFunction]="filterByThumbnail.bind(this)"
+></app-master-thumbnail>
+
+<div class="grid-dev-sec">
+
+  <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
+    <div class="filterSec col-12 pl-0 pr-0 pt-0">
+      <div class="icon-container">
+        <div class="col text-right pr-0 pb-0">
+          <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
+
+          <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
+                          (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey">
+
+          </app-col-config>
+        </div>
+      </div>
+    </div>
+    <app-config-table *ngIf="isDataLoaded" [displayedData]="arrayData"
+                      [columns]="finalColumns" [sharedViewFunction]="editSidebar.bind(this)"
+                      [ConfigKey]="ConfigKey"></app-config-table>
+
+
+    <p-overlayPanel #op [showCloseIcon]="true" [dismissable]="true" [style]="{width: '50%'}">
+
+      <div class="grid p-fluid">
+        <div class="col-12 md:col-3">
+          <div class="p-field">
+            <label for="locationName">Location Name</label>
+            <p-dropdown id="locationName" [options]="feederSystemOptions" [(ngModel)]="locationName"
+                        optionLabel="Location Name" placeholder="Select Location Name"></p-dropdown>
+          </div>
+        </div>
+        <div class="col-12 md:col-3">
+          <div class="p-field">
+            <label for="Carrier">Carrier</label>
+            <p-dropdown id="Carrier" [options]="feederSystemOptions" [(ngModel)]="Carrier" optionLabel="Carrier"
+                        placeholder="Select"></p-dropdown>
+          </div>
+        </div>
+        <div class="col-12 md:col-3">
+          <div class="p-inputgroup p-input-icon-right">
+            <span class="delivery-title">Ship From Date</span>
+            <p-calendar [(ngModel)]="shipFromDate" [iconDisplay]="'input'" [showIcon]="true" placeholder="Select Date"
+                        [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
+
+          </div>
+        </div>
+        <div class="col-12 md:col-3">
+          <div class="p-inputgroup p-input-icon-right">
+            <span class="delivery-title">Ship To Date</span>
+            <p-calendar [(ngModel)]="shipToDate" [iconDisplay]="'input'" [showIcon]="true" placeholder="Select Date"
+                        [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
+          </div>
+        </div>
+
+      </div>
+      <div class="grid p-fluid">
+
+        <div class="col-12 md:col-3">
+          <div class="p-field">
+            <label for="costCenter">Cost Center</label>
+            <p-dropdown id="costCenter" [options]="feederSystemOptions" [(ngModel)]="costCenter"
+                        optionLabel="Cost Center" placeholder="Select Cost Center"></p-dropdown>
+          </div>
+        </div>
+        <div class="col-12 md:col-3">
+          <div class="p-inputgroup p-input-icon-right">
+            <label for="user">User</label>
+            <div class="search-container">
+              <input id="user" type="text" pInputText [(ngModel)]="user" maxlength="30" />
+              <i class="pi pi-search search-icon"></i>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 md:col-3">
+          <div class="p-field">
+            <label for="Status">Status</label>
+            <p-dropdown id="Status" [options]="feederSystemOptions" [(ngModel)]="Status" optionLabel="Status"
+                        placeholder="Select Status"></p-dropdown>
+          </div>
+        </div>
+      </div>
+
+    </p-overlayPanel>
+  </div>
+</div>
+<div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
+<p-sidebar [(visible)]="addFlag" position="right"  [dismissible]="false" [style]="{'width': '39%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
+  <ng-template pTemplate="header">
+    <span class="font-semibold text-xl">Create Address Book</span>
+    <button
+        type="button"
+        class="p-button p-component p-button-icon-only"
+        style="float: right;"
+        (click)="handleSidebarHide()"
+        aria-label="Close">
+        <span class="p-button-icon p-c" aria-hidden="true">
+            <i class="pi pi-times" style="font-size: 1.5em;"></i> <!-- PrimeNG icon for close -->
+        </span>
+    </button>
+</ng-template>
+  <div class="p-fluid custom-form-container">
+    <div class="form-section py-0">
+      <div class="contact-info-card">
+    <p-card class="titleTypoh3 ">
+      <div class="header-container">
+        <div class="grid col-12 p-0 m-0">
+          <div class="col-8 p-0">  
+            <div class="p-card-title align-btm title-border">
+                <span><img src="assets/images/ph_address-book-bold.png" class="fa-icon"></span>  <span style="font-family: AvenirNextCyrMedium !important;font-size: 18px !important;">Name and Contact</span> 
+            </div>
+          </div>
+        </div>
+      </div>
+        <div class="row col-12 pt-0 pb-0 pr-0">
+          <div class="form-group col-6 px-2">
+            <label for="Company" style="font-family: AvenirNextCyrMedium !important; font-size: 14px !important;">Company</label>
+            <input pInputText maxlength="35" id="Company" style="font-family: AvenirNextCyrMedium !important; font-size: 14px !important;" type="text" [(ngModel)]="formData.COMPANY">
+          </div>
+        
+        <div class="form-group col-6 pr-0">
+          <label for="Contact">Contact</label>
+          <input pInputText maxlength="35" id="Contact" type="text" [(ngModel)]="formData.CONTACT">
+        </div>
+
+      </div>
+
+      <div class="row col-12 pt-0 pb-0 pr-0">
+        <div class="form-group col-6 px-2 pr-0">        
+            <label for="phone">Phone</label>
+            <input pInputText maxlength="15" id="phone" type="text" [(ngModel)]="formData.PHONE">        
+        </div>
+        <div class="form-group col-6 pr-0">         
+            <label for="email">Email</label>
+            <input pInputText maxlength="50" id="email" type="email" [(ngModel)]="formData.EMAIL">
+        </div>
+        </div>
+
+      </p-card>
+      </div>
+
+      <div class="address-info-card">
+      <p-card class="titleTypoh3">
+        <div class="header-container">
+          <div class="grid col-12 p-0 m-0">
+            <div class="col-8 p-0">  
+              <div class="p-card-title align-btm title-border">
+                <span><img src="assets/images/ph_address-book-bold.png" class="fa-icon"></span> <span class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 18px !important;">Address Info </span>
+              </div>
+            </div>
+          </div>
+        </div>
+          <div class="row col-12 pt-0 pb-0 pr-0">
+            <div class="form-group col-6 px-2">
+              <label for="addressLine1">Address Line 1</label>
+            <input pInputText maxlength="35" id="addressLine1" type="text" [(ngModel)]="formData.ADDRESS_LINE1">
+            </div>
+          
+          <div class="form-group col-6 pr-0">
+            <label for="addressLine2">Address Line 2</label>
+            <input pInputText maxlength="35" id="addressLine2" type="text" [(ngModel)]="formData.ADDRESS_LINE2">
+          </div>
+  
+        </div>
+  
+        <div class="row col-12 pt-0 pb-0 pr-0">
+            <div class="form-group col-6 pr-0">
+                <label for="AddressLine3">Address Line 3</label>
+                <input pInputText maxlength="35" id="AddressLine3" type="text" [(ngModel)]="formData.AddressLine3">
+            </div>
+          <div class="form-group col-6 px-2">         
+            <label for="zip">Zip/Postal Code</label>
+            <input pInputText maxlength="10" id="zip" type="text" [(ngModel)]="formData.ZIPCODE">
+          </div>
+        </div>
+        <div class="row col-12 pt-0 pb-0 pr-0">
+            <div class="form-group col-6 pr-0">        
+                <label for="city">City</label>
+                <input pInputText maxlength="35" id="city" type="text" [(ngModel)]="formData.CITY">   
+              </div>
+          <div class="form-group col-6 px-2">        
+            <label for="state">State</label>
+            <input pInputText maxlength="3" id="state" type="text" [(ngModel)]="formData.STATE">
+          </div>
+          
+        </div>
+        <div class="row col-12 pt-0 pb-0 pr-0">
+            <div class="form-group col-6 pr-0">        
+                <label for="country">Country</label>
+                <p-dropdown [options]="countries"  optionLabel="name"   optionValue="code" [(ngModel)]="formData.COUNTRY" filter="true"></p-dropdown>   
+            </div>
+          <div class="form-group col-6 px-2">        
+            <label for="AddressCategory">Address Category</label>
+            <input pInputText maxlength="35" id="AddressCategory" type="text"  [(ngModel)]="formData.AddressCategory">    
+          </div>
+        </div>
+
+        <div class="row col-12 pt-0 pb-0 pr-0">
+            <div class="form-group col-6 pr-0">        
+                <label for="AddressType">Address Type</label>
+                <p-dropdown [options]="addressType" id="AddressType" optionLabel="label"   optionValue="value" [(ngModel)]="formData.AddressType" ></p-dropdown>   
+            </div>
+          <div class="form-group col-6 px-2">        
+            <label for="CostCenter">Cost Center</label>
+            <input pInputText maxlength="35" id="CostCenter" type="text"  [(ngModel)]="formData.CostCenter">    
+          </div>
+        </div>
+
+        <div class="row col-12 pt-0 pb-0 pr-0">
+            <div class="form-group col-6 px-2">        
+                <label for="LockerNumber">Locker Number</label>
+                <input pInputText maxlength="35" id="LockerNumber" type="text"  [(ngModel)]="formData.LockerNumber">    
+              </div>
+          <div class="form-group col-6 px-2">        
+            <label for="LockerLocation">Locker Location</label>
+            <input pInputText maxlength="35" id="LockerLocation" type="text"  [(ngModel)]="formData.LockerLocation">    
+          </div>
+        </div>
+
+        <div class="row col-12 pt-0 pb-0 pr-0">
+            <div class="form-group col-6 px-2">        
+                <label for="LockerAccessCode">Locker Access Code</label>
+                <input pInputText maxlength="35" id="LockerAccessCode" type="text"  [(ngModel)]="formData.LockerAccessCode">    
+              </div>
+          <div class="form-group col-6 px-2">        
+            <label for="BuildingNumber">Building Number</label>
+            <input pInputText maxlength="35" id="BuildingNumber" type="text"  [(ngModel)]="formData.BuildingNumber">    
+          </div>
+        </div>
+
+        <div class="row col-12 pt-0 pb-0 pr-0">
+            <div class="form-group col-6 px-2">        
+                <label for="FloorNumber">Floor Number</label>
+                <input pInputText maxlength="35" id="FloorNumber" type="text"  [(ngModel)]="formData.FloorNumber">    
+              </div>
+          <div class="form-group col-6 px-2">        
+            <label for="MailStop">Mail Stop</label>
+            <input pInputText maxlength="35" id="MailStop" type="text"  [(ngModel)]="formData.MailStop">    
+          </div>
+        </div>
+
+        <div class="row col-12 pt-0 pb-0 pr-0">
+            <div class="form-group col-6 px-2">        
+                <label for="TimeZone">TimeZone</label>
+                <input pInputText maxlength="35" id="TimeZone" type="text"  [(ngModel)]="formData.TimeZone">    
+              </div>
+          <div class="form-group col-6 px-2">        
+            <label class="px-2 mb-2" for="RFIDTag">RFID Tag</label>
+            <p-inputSwitch id="RFIDTag" [(ngModel)]="formData.RFIDTag"></p-inputSwitch> 
+          </div>
+        </div>
+
+        
+        </p-card>
+        </div>
+        </div>
+  
+  </div>
+  <ng-template pTemplate="footer">
+    <div class="row p-fluid pt-0">
+        <div class="d-flex">
+       
+            <div class="p-d-flex footer-save">
+              <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="save()">Save</button>
+              <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="edit()">Update</button>
+            </div>
+            </div>
+        </div>
+</ng-template>
+</p-sidebar>
+
+
+
+<app-warning-popup></app-warning-popup>
+<app-confirm-popup></app-confirm-popup>
+
