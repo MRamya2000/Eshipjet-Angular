@@ -2670,11 +2670,15 @@ createCarrierDetailsObject(xitem, data) {
 }
 selectedFreightDataShop : any;
 assigneServiceFromFreightshop(data: any) {
+  console.log(data);
   if(this.shipment.HeaderInfo.ShipmentType === "Business")
   {
     if(this.minPublishedFreight != data.publishedFreight){
       this.shipLabelConfirmPopUpVisible = true;
       this.shipLabelInvalidEmail = false;
+      console.log(this.shipment);
+      this.shipment.CarrierDetails.Carrier = data.Carrier;
+      this.shipment.CarrierDetails.ServiceName = data.serviceCode;
       this.shipLabelConfirmFieldsData.email = 'info@eshipjet.ai';
       this.shipLabelConfirmFieldsData.message =
         'Carrier or service level changes will be communicated to the cost center manager. Our policy is to adhere to the company-approved default carrier and service level, unless there is an urgent need for an exception.';
@@ -2783,58 +2787,49 @@ Userid:any;
 Password : any;
 shipFromAddr :any;
 shipAcc = '';
-makeAPICall(data:any,DocumentNumber:any) {
-
+makeAPICall(data: any, DocumentNumber: any) {
   let payload: any = this.shipment;
   let shipAcc = '';
   let accessKey = '';
   let billingAcc = '';
   let packageClass = '';
   let carrierName = payload.CarrierDetails.Carrier;
+  
   // Validate the data
   if (this.validateData(payload)) {
-    // Get the carrier name
- 
-  
+    
     // Set ShipFrom address
     this.shipFromAddr = {
       CITY: 'Harrison',
       STATE: 'AR',
       ZIPCODE: '72601',
     };
-  
-    // Check if the carrier is FedEx Freight
-    if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
-      payload.ShipFrom = { ...payload.ShipFrom, ...this.shipFromAddr };
-      carrierName = 'FedExFreight';
-    }
-  
-    // Default UserID and Password
-    this.Userid = 'l70c717f3eaf284dc9af42169e93874b6e';
-    this.Password = '7f271bf486084e8f8073945bb7e6a020';
-  
-    // Iterate over carrier accounts
+
+    let isUserAssigned = false; // flag to prevent overwriting
+    
+    // Iterate over carrier accounts and match based on CarrierName
     this.carrierAccounts.forEach((xitem) => {
-      if (xitem.CarrierName === 'FedEx') {
+      if (xitem.CarrierName === 'FedEx' && this.shipment?.CarrierDetails?.Carrier === 'FedEx Freight') {
         shipAcc = xitem.Account;
+      }
+      
+      if (!isUserAssigned && xitem.CarrierName === this.shipment?.CarrierDetails?.Carrier) {
         this.Userid = xitem.UserId;
         this.Password = xitem.Password;
-      }
-      if (xitem.CarrierName === this.shipment?.CarrierDetails?.Carrier) {
-        this.Userid = xitem.UserId || this.Userid;
-        this.Password = xitem.Password || this.Password;
         accessKey = (xitem.CarrierName === 'RL') ? xitem.AccessKey : '';
         billingAcc = (xitem.CarrierName === 'FedEx Freight') ? xitem.Account : '';
+        
+        isUserAssigned = true; // stop further overwrites
       }
     });
-  
+
     // Set the UserId and Password in the shipment object
     this.shipment.CarrierDetails.UserId = this.Userid;
     this.shipment.CarrierDetails.Password = this.Password;
     this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
     this.shipment.CarrierDetails.ServiceName = data.serviceCode;
     this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
-    this.shipment.HeaderInfo.ShipDate =this.shipment.HeaderInfo.CreatedDate;;
+    this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.CreatedDate;
     
     // Set the billing account in the shipment object if it is for FedEx Freight
     if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
@@ -2846,37 +2841,34 @@ makeAPICall(data:any,DocumentNumber:any) {
       packageClass = '50';
     }
   }
-  
+
   console.log(payload);
+
   this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
-  next: (response) => {
-    console.log(response);
-    // Check if the status is 'Error'https://www.intel.com/content/www/us/en/support/intel-driver-support-assistant.html?updatenow&fromnotif
-    if (response.status === 'Error') {
-      const errorMessage = response.Errors
-        ? response.Errors.join(', ')
-        : 'Unknown error occurred.';
- 
-      // Wrap changes in ngZone.run
+    next: (response) => {
+      console.log(response);
+      if (response.status === 'Error') {
+        const errorMessage = response.Errors
+          ? response.Errors.join(', ')
+          : 'Unknown error occurred.';
+          
+        this.ngZone.run(() => {
+          this.warningPopup.showWarning(errorMessage);
+        });
+        return;
+      }
+      
+      this.prepareAndSendShipRequest(response);
+    },
+    error: (err) => {
+      console.error('Error in API call:', err);
       this.ngZone.run(() => {
-       
-        this.warningPopup.showWarning(errorMessage);
+        this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
       });
+    },
+  });
+}
 
-      return; // Exit the function without making the second API call
-    }
-
-    // If no error, proceed to update the status and make the second API call
-    this.prepareAndSendShipRequest(response);
-  },
-  error: (err) => {
-    console.error('Error in FedEx API call:', err);
-    this.ngZone.run(() => {
-      this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
-    });
-  },
-});
-  }
   shippingDocuments :any;
   displayLabel : boolean = false;
 // Helper function to prepare response and send the second API request
