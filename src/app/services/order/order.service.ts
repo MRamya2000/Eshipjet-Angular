@@ -8,7 +8,7 @@ import { environment } from 'src/environments/environment';
 })
 export class OrderService {
   private baseUrl: string = environment.apiUrl;
-  private AcumaticaUrl: string='https://eshipjet-stage-erp-fvckgpg7cfe3f3gk.eastus2-01.azurewebsites.net/';
+  private AcumaticaUrl: string= environment.erpurl + '/';
 
   constructor(private http: HttpClient) { }
 
