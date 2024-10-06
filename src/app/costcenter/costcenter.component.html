@@ -108,59 +108,78 @@
 
 <p-sidebar [(visible)]="addCostCenterFlag" position="right"  [dismissible]="false" [style]="{'width': '39%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
   <ng-template pTemplate="header">
-    <span class="font-semibold text-xl">Create Cost Center</span>
+    <span class="font-semibold text-xl col-7 header-sec">Create Cost Center</span>
+    <div class="col-5  pr-0">
     <button
         type="button"
         class="p-button p-component p-button-icon-only"
         style="float: right;"
         (click)="handleSidebarHide()"
         aria-label="Close">
-        <span class="p-button-icon p-c" aria-hidden="true">
-            <i class="pi pi-times" style="font-size: 1.5em;"></i> <!-- PrimeNG icon for close -->
+        <span class="col-2 py-0 text-right pl-0">
+          <img src="../../../../assets/images/close-icon.png" class="dialog-close"  />
         </span>
     </button>
+  </div>
 </ng-template>
   <div class="p-fluid custom-form-container">
     <div class="form-section py-0">
-      <div class="contact-info-card">
+      <div class="costcenter-info-card">
     <p-card class="titleTypoh3 ">
       <div class="header-container">
         <div class="grid col-12 p-0 m-0">
           <div class="col-8 p-0">  
-            <div class="p-card-title align-btm title-border">
+            <!-- <div class="p-card-title align-btm title-border">
                 <span><img src="assets/images/ph_address-book-bold.png" class="fa-icon"></span>  <span style="font-family: AvenirNextCyrMedium !important;font-size: 18px !important;">Cost Center</span> 
-            </div>
+            </div> -->
           </div>
         </div>
       </div>
+      <div class="row col-12 pt-0 pb-0 pr-0">
+        <div class="form-group col-6 px-2 pr-0">        
+          <label for="managername">Cost center Code</label>
+          <input pInputText maxlength="35" id="costcentercode" type="text">        
+      </div>
+      
+      <div class="form-group col-6 pr-0">
+        <label for="locationName">Cost Center Name</label>
+        <input pInputText maxlength="35" id="costcentername" type="text">
+      </div>
+
+    </div>
+
         <div class="row col-12 pt-0 pb-0 pr-0">
-          <div class="form-group col-6 px-2 pr-0">        
-            <label for="managername">Manager Name</label>
-            <input pInputText maxlength="35" id="managername" type="text" [(ngModel)]="costCenterFormData.managername">        
-        </div>
-        
         <div class="form-group col-6 pr-0">
-          <label for="locationName">Description</label>
+          <label for="locationName">Cost Center Description</label>
           <input pInputText maxlength="35" id="description" type="text" [(ngModel)]="costCenterFormData.description">
         </div>
+
+        <div class="form-group col-6 px-2 pr-0">        
+          <label for="managername">Approval Manager Name</label>
+          <input pInputText maxlength="35" id="managername" type="text" [(ngModel)]="costCenterFormData.managername">        
+      </div>
 
       </div>
 
       <div class="row col-12 pt-0 pb-0 pr-0">
         <div class="form-group col-6 px-2 pr-0">        
-          <label for="managerEmail">Manager Email</label>
+          <label for="managerEmail">Approval Manager Email</label>
           <input pInputText maxlength="35" id="managerEmail" type="mail" [(ngModel)]="costCenterFormData.manageremail">        
         </div>
        
         <div class="form-group col-6 pr-0">         
-            <label for="code">Code</label>
-            <input pInputText maxlength="35" id="code" type="text" [(ngModel)]="costCenterFormData.code">
+            <label for="phoneNo">Phone No</label>
+            <input pInputText maxlength="35" id="code" type="text">
         </div>
       </div>
 
         <div class="row col-12 pt-0 pb-0 pr-0">
-          <div class="switch-container col-2 pr-1">
-            <label class="p-0 pr-1 mb-2" for="status">Status</label>
+          <div class="form-group col-6 pr-0">         
+            <label for="accountNo">Account No</label>
+            <input pInputText maxlength="35" id="code" type="text">
+        </div>
+          <div class="switch-container col-2 pr-1" style="padding-top: 2rem !important;">
+            <label class="p-0 pr-1 mb-2 ml-1" for="status">Status</label>
             <p-inputSwitch id="status" [(ngModel)]="costCenterFormData.status"></p-inputSwitch>
           </div>
          
@@ -188,4 +207,3 @@
 
 
 <app-warning-popup></app-warning-popup>
-<app-confirm-popup></app-confirm-popup>
