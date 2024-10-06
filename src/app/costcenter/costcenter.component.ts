@@ -7,6 +7,8 @@ import { MessageService } from 'primeng/api';
 import { StorageService } from '../services/storage.service';
 import { UserDataService } from '../services/user-data.service';
 import { ERPSHIPService } from '../erpship.service';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
+import { ZIndexService } from '../services/zindex.service';
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -17,33 +19,15 @@ interface ModuleConfig {
   styleUrl: './costcenter.component.scss'
 })
 export class CostCenterComponent {
-  costCenterFormData={
-    "description": "",
-    "managername": "",
-    "code": "",
-    "manageremail": "",
-    "status": false,
-    
-}
-  ConfigKey='costCenter'
+  costCenterFormData:any;
+  ConfigKey='costcenter'
   costCenterCode: string = '';
-  
-  routingGuide: boolean = false;
-  addressValidation: boolean = false;
-
-  states = [{ label: 'CA', value: 'CA' }, { label: 'NY', value: 'NY' }];
-  countries = [{ label: 'USA', value: 'USA' }, { label: 'Canada', value: 'Canada' }];
-  weightUnits = [{ label: 'KGS', value: 'KGS' }, { label: 'LBS', value: 'LBS' }];
-  currencies = [{ label: 'USD', value: 'USD' }, { label: 'EUR', value: 'EUR' }];
-  dimensionUnits = [{ label: 'CM', value: 'CM' }, { label: 'IN', value: 'IN' }];
 
  @ViewChild('ot') overlayPanel: OverlayPanel;
-  first = 0;
-  rows = 50;
+ @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+
+
   isDataLoaded: boolean = false;
-  passingid: any = '';
-  items: any[] = [];
-  totalRecords = 0;
   shipToDate: any;
   shipFromDate:any;
 
@@ -112,26 +96,31 @@ export class CostCenterComponent {
     'Manager Email',
     'Status'
   ];
-  cancelProgress: any;
-  shippedProgress: any;
-  openProgress: any;
+  
   showSidebarOverlay: boolean = false;
-  displayedLocation: any;
-  costCenterFormBtn:  any;
-  filteredColumns: any;
   finalColumns: any;
+  userContext: any;
+  costCenterDataBackup: any;
+  thumbnailDetails: any;
+  costCenterData: any;
+  isEditFlag: boolean;
+  sidebarTitle: string;
 
 
   constructor(
     private xfservice: ERPSHIPService,
-    private columnConfigService: ColumnConfigService,
+    private userdata: UserDataService,
+    private zIndexService : ZIndexService,
+
 
   ) {
   }
   
   
-  delete(shipRequest) {
-    console.log('delete functionality ');
+  delete(data) {
+    this.xfservice.deleteMasterLocation(this.ConfigKey,data.id).subscribe((data) => {
+      this.ngOnInit()
+    });
   }
   
 
@@ -147,74 +136,96 @@ export class CostCenterComponent {
     ];
   };
 
- 
-  countVisibleTrue: number = 0;
-  costCenterData : any;
-  openRecordsCount
-  cancelledRecordsCount
-  shippedRecordsCount
-  documentCountList :any;
   ngOnInit(): void {
-   // this.costCenterData = this.storageService.getItem('data');
+    this.userContext = this.userdata.getDecryptedCookie('usercontext');
+    this.resetForm()
+   // this.locationData = this.storageService.getItem('data');
 
     // Call the service method to post the column conf
-    this.xfservice.getxFormRecordsByFromName('costcenter').subscribe((data) => {
-      var costCenterData = data.map(item=> item.details)
-      if(costCenterData != undefined)
+    this.xfservice.getMasterLocation(this.ConfigKey).subscribe((data) => {
+      this.costCenterDataBackup = data.map(item=> item.details)
+      if(this.costCenterDataBackup != undefined)
         {
-          
-            // Initialize counters
-            let openCount = 0;
-            let shippedCount = 0;
-            let cancelledCount = 0;
       
-            costCenterData.forEach((item: any) => {
+          this.costCenterDataBackup.forEach((item: any) => {
               item.buttonItem=this.generateItems(item)
-      
-            
-            this.documentCountList = {
-              'totalRecords': this.totalRecords || 0,
-              'openRecords' : this.openRecordsCount|| 0,
-              'shippedRecords' : this.shippedRecordsCount|| 0,
-              'cancelledRecords': this.cancelledRecordsCount || 0
-            }
-            this.isDataLoaded = true;
           });
-          this.costCenterData=costCenterData
+          const totalCount=this.costCenterDataBackup.length;
+          const activeCount = this.costCenterDataBackup.filter(item => item.status).length;
+          const inactiveCount = this.costCenterDataBackup.filter(item => !item.status).length;
+
+          const documentCountList = {
+            'totalLocation': totalCount|| 0,
+            'totalActive' : activeCount|| 0,
+            'totalInactive' : inactiveCount|| 0,
+          }
+          this.thumbnailDetails={
+            Title:'Total ship from Cost Center',
+            buttonName:'Add Cost Center',
+            documentCountList:documentCountList,
+            totalCountLabel: 'Cost Centers'
+          }
+          this.isDataLoaded = true;
+          this.costCenterData=this.costCenterDataBackup
         }
     });
   }
-
-
-  statusProgressBarClick(){}
   costCenterSidebar(){
-    this.addCostCenterFlag=true
+    this.isEditFlag=false
+    this.zIndexService.setZIndex(true);
+    this.resetForm()
+    this.addCostCenterFlag=true;
     this.showSidebarOverlay = true;
-    this.costCenterFormBtn="Save";
-
-
   }
   handleSidebarHide(){
     this.showSidebarOverlay = false;
     this.addCostCenterFlag = false;
-  }
-  editCostCenter(shipRequest){
-    console.log(shipRequest)
-    this.costCenterSidebar()
-    this.costCenterFormBtn='Update';
-    this.costCenterFormData=shipRequest
-  }
-  saveCostCenter(){
-    this.xfservice.postMasterData(this.costCenterFormData,'costcenter').subscribe(
-      (response) => {
-        
-        this.ngOnInit()
-        this. handleSidebarHide()
-      },
-      (error) => {
+    this.zIndexService.setZIndex(false);
 
-      }
-    );
+  }
+  editCostCenter(data){
+    this.isEditFlag=true
+    this.costCenterSidebar()
+    this.costCenterFormData=data;
+  }
+  downloadFile(): void {
+    alert('DOWNLAOD STARTED');
+  }
+
+  save(){
+    if(this.validform()){
+      this.xfservice.postMasterLocation(this.ConfigKey,this.costCenterFormData).subscribe(
+        (response) => {
+          
+          this.ngOnInit()
+          this. handleSidebarHide()
+        },
+        (error) => {
+  
+        }
+      );
+    }
+  
+  }
+
+
+  edit(){
+    if(this.validform()){
+      this.costCenterFormData.UpdatedDate=new Date();
+      this.costCenterFormData.UpdatedUser=this.userContext.body.user_id;
+      delete this.costCenterFormData?.buttonItem;
+      this.xfservice.putMasterLocation(this.ConfigKey,this.costCenterFormData).subscribe(
+        (response) => {
+          
+          this.ngOnInit()
+          this. handleSidebarHide()
+        },
+        (error) => {
+  
+        }
+      );
+    }
+   
   }
   cancelSidebar(){
     this. handleSidebarHide()
@@ -225,6 +236,51 @@ export class CostCenterComponent {
   
 receiveData(data:any) {
   this.finalColumns = data;
+}
+
+resetForm(){
+this.costCenterFormData={
+  "description": "",
+  "managername": "",
+  "code": "",
+  "manageremail": "",
+  "status": false,
+  "CreatedUser":  this.userContext.body.user_id,
+  "UpdatedUser":  this.userContext.body.user_id,
+  "CreatedDate":new Date(),
+  "UpdatedDate":new Date(),
+}
+}
+
+validform(){
+  if(!this.costCenterFormData.description){
+    this.warningPopup.showWarning('Description is required');
+    return false
+  }
+  else if(!this.costCenterFormData.managername){
+    this.warningPopup.showWarning('Manager Name Name is required');
+    return false
+  }
+  else if(!this.costCenterFormData.code){
+    this.warningPopup.showWarning('Code is required');
+    return false
+  } else if(!this.costCenterFormData.manageremail){
+    this.warningPopup.showWarning('Manager Email is required');
+    return false
+
+  }   return true
+}
+
+filterByThumbnail(value){
+  if(value=="totalLocation"){
+    this.costCenterData=this.costCenterDataBackup;
+
+  }else if(value=="totalActive"){
+    this.costCenterData=this.costCenterDataBackup.filter(item => item.status);
+
+  }else if(value=="totalInactive"){
+    this.costCenterData=this.costCenterDataBackup.filter(item => !item.status);
+  }
 }
 
   
