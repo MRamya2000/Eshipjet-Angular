@@ -38,6 +38,7 @@ import { ReportsComponent } from './reports/reports.component';
 import { CostCenterComponent } from './costcenter/costcenter.component';
 import { CommonMasterComponent } from './commonmaster/commonmaster.component';
 import { AddressBookComponent } from './address-book/address-book.component';
+import { UserRolesComponent } from './user-roles/user-roles.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
@@ -205,6 +206,16 @@ const routes: Routes = [
       {
         path: 'addressbook',
         component: AddressBookComponent,
+        pathMatch: 'full',
+      },
+      {
+        path: 'roles',
+        component: UserRolesComponent,
+        pathMatch: 'full',
+      },
+      {
+        path: 'roles',
+        component: UserRolesComponent,
         pathMatch: 'full',
       },
       //  {

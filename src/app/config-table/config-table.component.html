@@ -80,7 +80,7 @@
               <button (click)="callParentShip(rowData)">Ship</button>
             </ng-container>
             <ng-container *ngIf="col.fieldType === 'inputSwitch'">
-              <div *ngIf="col.fieldName==='IsActive' " style="color: #039d97;">
+              <div *ngIf="col.fieldName==='IsActive'" style="color: #039d97;">
                 <div class="p-col-12 custom-col">
                   <div class="switch-container">
                     <p-inputSwitch id="IsActive" [disabled]="true" [ngModel]="getValueFromPath(rowData, col.fieldName)">
@@ -91,7 +91,14 @@
               </div>
             </ng-container>
           </td>
-          <td *ngIf="ConfigKey!='shiprequest'"
+          <td *ngIf="ConfigKey==='roles'"
+            style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
+            <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="Edit"
+              (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
+              [model]="shipRequest.buttonItem" text>
+            </p-splitButton>
+          </td>
+          <td *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles'"
           style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
             <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="Edit"
               (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"

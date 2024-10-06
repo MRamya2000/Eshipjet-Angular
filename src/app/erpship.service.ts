@@ -497,6 +497,13 @@ export class ERPSHIPService {
   getMasterDataByName(formName: any): Observable<any> {
     return this.http.get<any>(this.sourceurl + '/MasterData/' + formName);
   }
+  getRolesMasterDataByName(formName: any): Observable<any> {
+    return this.http.post<any>(this.sourceurl + '/masterOperations/getmasterdata/'+ formName,{
+      filters: {
+        "locationid": ""
+      }
+    });
+  }
   getxFormRecordsByFromName(formName: any): Observable<any> {
     return this.http.get<any>(this.sourceurl + '/formOperations/' + formName);
   }
