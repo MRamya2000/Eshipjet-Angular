@@ -737,10 +737,10 @@ export class ShipNowComponent {
     }
 
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
-      next: (shipRequestResponse) => {
+      next: (shipRequestResponse:any) => {
        // this.warningPopup.showWarning('Shipment processed successfully!');
         // window.location.reload(); // Refresh the component or reload the page
-        this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber,shipRequestResponse.id).subscribe(
+        this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber, shipRequestResponse?.[0]?.id).subscribe(
           (data) => {});
           
         this.triggerRefresh()
