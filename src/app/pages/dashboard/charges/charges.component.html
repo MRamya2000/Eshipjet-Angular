@@ -11,8 +11,8 @@
       <tr>
         <td>{{ i + 1 }}</td>
         <td>{{ product.description }}</td>
-        <td><span style="color: #4ea732;">$</span>{{ product.amount }}</td>
-        <td>{{ product.currency }}</td>
+        <td><span style="color: #4ea732;">$</span>{{ product.amount || product.dmount || 0 }}</td>
+        <td>{{ product.currency || product.durrency }}</td>
       </tr>
     </ng-template>
   </p-table>

@@ -20,8 +20,8 @@ export class OrderService {
     return this.http.get<any>(`${this.AcumaticaUrl}api/GetDeliveryDetails?ErpName=SAPS4Hana&Environment=Qa&Operation=GetDeliveryInfo&DeliveryNo=`+DeliveryNo);
   }
 
-  updateAcumaticaData(DeliveryNo,shipmentId): Observable<any> {
-    return this.http.get<any>(`${this.AcumaticaUrl}api/GetDeliveryDetails?'ErpName=SAPS4Hana&Environment=Qa&Operation=UpdateShipmentInfo&DeliveryNo=`+DeliveryNo+`&ShippingNo=`+shipmentId);
+  updateAcumaticaData(DeliveryNo:any,shipmentId:any): Observable<any> {
+    return this.http.get<any>(`${this.AcumaticaUrl}api/GetDeliveryDetails?ErpName=SAPS4Hana&Environment=Qa&Operation=UpdateShipmentInfo&DeliveryNo=`+DeliveryNo+`&ShippingNo=`+shipmentId);
   }
   
 }

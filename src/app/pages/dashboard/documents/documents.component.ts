@@ -136,7 +136,7 @@ previewDocument(encodedDocument: string, docType: string,contentType :any) {
   if (docType === 'PDF') {
     this.isPdfDialogVisible = true;
     this.isImageDialogVisible = false;
-  } else if (docType === 'PNG' || docType === 'GIF') {
+  } else if (docType === 'PNG' || docType === 'GIF' || docType === undefined) {
     this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:image/png;base64,${encodedDocument}`); // Modify as per image type (e.g., png, jpeg)
     this.isImageDialogVisible = true;
     this.isPdfDialogVisible = false;

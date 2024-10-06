@@ -23,8 +23,11 @@ export class ChargesComponent implements OnInit {
  }
 
  ngOnChanges(changes: SimpleChanges): void {
+  console.log(this.shippingCharges);
+  console.log(this.shipment);
+
   if (changes['shipment'] && changes['shipment'].currentValue) { 
-    this.shippingCharges = changes['shipment'].currentValue.shippingCharges || [];
+    this.shippingCharges = changes['shipment'].currentValue.shippingCharges || changes['shipment'].currentValue.ShippingCharges || [];
   }
   if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
     this.ngOnInit();
