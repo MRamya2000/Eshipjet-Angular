@@ -1,0 +1,246 @@
+import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ChangeDetectorRef } from '@angular/core';
+import { OverlayPanel } from 'primeng/overlaypanel';
+import { ColumnConfigService } from '../services/column-config-service';
+import { MessageService } from 'primeng/api';
+import { StorageService } from '../services/storage.service';
+import { UserDataService } from '../services/user-data.service';
+import { ERPSHIPService } from '../erpship.service';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
+import { ZIndexService } from '../services/zindex.service';
+import {userMaster} from '../masters-json-data/usersMaster';
+
+interface ModuleConfig {
+  [key: string]: string[];
+}
+
+@Component({
+  selector: 'app-commonmaster',
+  templateUrl: './commonmaster.component.html',
+  styleUrl: './commonmaster.component.scss'
+})
+export class CommonMasterComponent {
+  masterFormData:any;
+  ConfigKey='users'
+  costCenterCode: string = '';
+
+ @ViewChild('ot') overlayPanel: OverlayPanel;
+ @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+
+ columns = userMaster?.columns;
+ mandatoryColumns = userMaster?.mandatoryColumns;
+ popupFormHeader = userMaster?.popupFormHeader;
+ pageTitle = userMaster?.pageTitle;
+ formFieldSections = userMaster?.formFieldSections;
+
+
+  isDataLoaded: boolean = false;
+  shipToDate: any;
+  shipFromDate:any;
+
+  Carrier: any;
+  costCenter: any;
+  user: any;
+  Status: any;
+  feederSystemOptions = [];
+  page: number = 0; // Current page index
+  displayDialog: boolean = false;
+  searchQuery: string = '';
+  selectedColumns: any[] = [];
+  scrollHeight = '400px';
+
+  displayColumnPopup: boolean = false;
+  addCostCenterFlag:boolean=false;
+
+  
+  
+  postColumns: any[] = [];
+  showSidebarOverlay: boolean = false;
+  finalColumns: any;
+  userContext: any;
+  costCenterDataBackup: any;
+  thumbnailDetails: any;
+  masterPageData: any;
+  isEditFlag: boolean;
+  sidebarTitle: string;
+  dataFromRoute: any;
+
+  constructor(
+    private xfservice: ERPSHIPService,
+    private userdata: UserDataService,
+    private zIndexService : ZIndexService,
+    private route: ActivatedRoute
+
+  ) {
+  }
+  
+  
+  delete(data) {
+    this.xfservice.deleteMasterLocation(this.ConfigKey,data.id).subscribe((data) => {
+      this.ngOnInit()
+    });
+  }
+  
+
+  generateItems = (record) => {
+    // this.cdr.detectChanges();
+    return [
+      {
+        label: 'Delete',
+        command: () => {
+          this.delete(record);
+        },
+      }
+    ];
+  };
+
+  ngOnDestroy() {
+    this.dataFromRoute.unsubscribe();
+  }
+  ngOnInit(): void {
+    this.userContext = this.userdata.getDecryptedCookie('usercontext');
+    this.resetForm()
+   // this.locationData = this.storageService.getItem('data');
+   
+    this.dataFromRoute = this.route.data.subscribe(v => console.log("checkzzzz",v));
+    
+    // Call the service method to post the column conf
+    this.xfservice.getMasterLocation(this.ConfigKey).subscribe((data) => {
+      this.costCenterDataBackup = data.map(item=> item.details)
+      if(this.costCenterDataBackup != undefined)
+        {
+      
+          this.costCenterDataBackup.forEach((item: any) => {
+              item.buttonItem=this.generateItems(item)
+          });
+          const totalCount=this.costCenterDataBackup.length;
+          const activeCount = this.costCenterDataBackup.filter(item => item.status).length;
+          const inactiveCount = this.costCenterDataBackup.filter(item => !item.status).length;
+
+          const documentCountList = {
+            'totalLocation': totalCount|| 0,
+            'totalActive' : activeCount|| 0,
+            'totalInactive' : inactiveCount|| 0,
+          }
+          this.thumbnailDetails={
+            ...userMaster?.thumbnailDetails,
+            documentCountList:documentCountList,
+          }
+          this.isDataLoaded = true;
+          this.masterPageData=this.costCenterDataBackup
+        }
+    });
+  }
+  masterSidebar(){
+    this.isEditFlag=false
+    this.zIndexService.setZIndex(true);
+    this.resetForm()
+    this.addCostCenterFlag=true;
+    this.showSidebarOverlay = true;
+  }
+  handleSidebarHide(){
+    this.showSidebarOverlay = false;
+    this.addCostCenterFlag = false;
+    this.zIndexService.setZIndex(false);
+
+  }
+  editMasterPageData(data){
+    this.isEditFlag=true
+    this.masterSidebar()
+    this.masterFormData=data;
+  }
+  downloadFile(): void {
+    alert('DOWNLAOD STARTED');
+  }
+
+  save(){
+    if(this.validform()){
+      this.xfservice.postMasterLocation(this.ConfigKey,this.masterFormData).subscribe(
+        (response) => {
+          
+          this.ngOnInit()
+          this. handleSidebarHide()
+        },
+        (error) => {
+  
+        }
+      );
+    }
+  
+  }
+
+
+  edit(){
+    if(this.validform()){
+      this.masterFormData.UpdatedDate=new Date();
+      this.masterFormData.UpdatedUser=this.userContext.body.user_id;
+      delete this.masterFormData?.buttonItem;
+      this.xfservice.putMasterLocation(this.ConfigKey,this.masterFormData).subscribe(
+        (response) => {
+          
+          this.ngOnInit()
+          this. handleSidebarHide()
+        },
+        (error) => {
+  
+        }
+      );
+    }
+   
+  }
+  cancelSidebar(){
+    this. handleSidebarHide()
+
+  }
+
+ 
+  
+receiveData(data:any) {
+  this.finalColumns = data;
+}
+
+resetForm(){
+this.masterFormData={
+  "CreatedUser":  this.userContext.body.user_id,
+  "UpdatedUser":  this.userContext.body.user_id,
+  "CreatedDate":new Date(),
+  "UpdatedDate":new Date(),
+}
+}
+
+validform(){
+
+  if(!this.masterFormData.description){
+    this.warningPopup.showWarning('Description is required');
+    return false
+  }
+  else if(!this.masterFormData.managername){
+    this.warningPopup.showWarning('Manager Name Name is required');
+    return false
+  }
+  else if(!this.masterFormData.code){
+    this.warningPopup.showWarning('Code is required');
+    return false
+  } else if(!this.masterFormData.manageremail){
+    this.warningPopup.showWarning('Manager Email is required');
+    return false
+
+  }   
+  return true
+}
+
+filterByThumbnail(value){
+  if(value=="totalLocation"){
+    this.masterPageData=this.costCenterDataBackup;
+
+  }else if(value=="totalActive"){
+    this.masterPageData=this.costCenterDataBackup.filter(item => item.status);
+
+  }else if(value=="totalInactive"){
+    this.masterPageData=this.costCenterDataBackup.filter(item => !item.status);
+  }
+}
+
+  
+}

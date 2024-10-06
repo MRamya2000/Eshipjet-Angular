@@ -36,6 +36,7 @@ import { RoutingGuideComponent } from './routing-guide/routing-guide.component';
 import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-modal.component';
 import { ReportsComponent } from './reports/reports.component';
 import { CostCenterComponent } from './costcenter/costcenter.component';
+import { CommonMasterComponent } from './commonmaster/commonmaster.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
@@ -192,6 +193,13 @@ const routes: Routes = [
         path: 'costcenter',
         component: CostCenterComponent,
         pathMatch: 'full',
+        data:{costCenterData: 'some costCenterData valuesss'}
+      },
+      {
+        path: 'users',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'usersMaster'}
       },
       //  {
       //    path: 'Editor',SpecialService
