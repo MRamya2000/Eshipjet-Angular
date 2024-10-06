@@ -1108,7 +1108,8 @@ private resolveField(obj: any, path: string) {
         if (!this.shipment.HeaderInfo) {
           this.shipment.HeaderInfo = {};
         }
-        this.shipment.HeaderInfo.ShipmentType="Business"
+        this.shipment.HeaderInfo.ShipmentType="Business";
+        this.shipment.HeaderInfo.DocumentNumber=data.deliveryNo;
         }
       this.dataEmitter.emit(this.shipment);
   }
