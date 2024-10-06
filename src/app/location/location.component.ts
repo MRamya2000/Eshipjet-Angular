@@ -200,7 +200,7 @@ export class LocationComponent {
   displayedLocation: any;
   filteredColumns: any;
   finalColumns: any;
-  thumbnailDetails: { Title: string; buttonName: string; documentCountList: { totalLocation: number; totalActive: number; totalInactive: number; }; };
+  thumbnailDetails: any;
   isEditLocation: boolean;
   userContext: any;
   locationDataBackup: any;
@@ -271,7 +271,9 @@ export class LocationComponent {
           this.thumbnailDetails={
             Title:'Total ship from Locations',
             buttonName:'Add Location',
-            documentCountList:documentCountList
+            documentCountList:documentCountList,
+            totalCountLabel: 'Locations'
+
           }
           this.isDataLoaded = true;
           this.locationData=this.locationDataBackup
@@ -380,41 +382,24 @@ this.locationdata={
 }
 
 validform(){
-  if(!this.locationdata.City){
-    this.warningPopup.showWarning('City is required');
+  if(!this.locationdata.LocationId){
+    this.warningPopup.showWarning('Location Id is required');
     return false
   }
-  else if(!this.locationdata.Email){
-    this.warningPopup.showWarning('Email is required');
+  else if(!this.locationdata.LocationName){
+    this.warningPopup.showWarning('Location Name is required');
     return false
-
   }
   else if(!this.locationdata.Phone){
     this.warningPopup.showWarning('Phone is required');
     return false
-  }
-  else if(!this.locationdata.State){
-    this.warningPopup.showWarning('State is required');
+  } else if(!this.locationdata.Email){
+    this.warningPopup.showWarning('Email is required');
     return false
+
   }
   else if(!this.locationdata.Contact){
     this.warningPopup.showWarning('Contact Name is required');
-    return false
-  }
-  else if(!this.locationdata.Country){
-    this.warningPopup.showWarning('Country is required');
-    return false
-  }
-  else if(!this.locationdata.ZipCode){
-    this.warningPopup.showWarning('Zip Code is required');
-    return false
-  }
-  else if(!this.locationdata.LocationId){
-    this.warningPopup.showWarning('Location Id is required');
-    return false
-  }
-  else if(!this.locationdata.weightunit){
-    this.warningPopup.showWarning('Weight Unit is required');
     return false
   }
   else if(!this.locationdata.AddressLine1){
@@ -425,14 +410,31 @@ validform(){
     this.warningPopup.showWarning('Address Line2 is required');
     return false
   }
-  else if(!this.locationdata.LocationName){
-    this.warningPopup.showWarning('Location Name is required');
+  else if(!this.locationdata.ZipCode){
+    this.warningPopup.showWarning('Zip Code is required');
     return false
-  }else if(!this.locationdata.dimensionunit){
+  }
+  else if(!this.locationdata.City){
+    this.warningPopup.showWarning('City is required');
+    return false
+  }
+  else if(!this.locationdata.State){
+    this.warningPopup.showWarning('State is required');
+    return false
+  }
+  else if(!this.locationdata.Country){
+    this.warningPopup.showWarning('Country is required');
+    return false
+  }
+  else if(!this.locationdata.weightunit){
+    this.warningPopup.showWarning('Weight Unit is required');
+    return false
+  }
+  else if(!this.locationdata.dimensionunit){
     this.warningPopup.showWarning('Dimension Unit is required');
     return false
   }
-  return true
+   return true
 }
 
 filterByThumbnail(value){
