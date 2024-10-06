@@ -1105,6 +1105,9 @@ private resolveField(obj: any, path: string) {
           AccessKey: ""
       };
       if(this.isFromShipNow){
+        if (!this.shipment.HeaderInfo) {
+          this.shipment.HeaderInfo = {};
+        }
         this.shipment.HeaderInfo.ShipmentType="Business"
         }
       this.dataEmitter.emit(this.shipment);

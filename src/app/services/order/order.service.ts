@@ -17,7 +17,11 @@ export class OrderService {
   }
 
   getOrderAcumaticaData(DeliveryNo): Observable<any> {
-    return this.http.get<any>(`${this.AcumaticaUrl}api/GetDeliveryDetails?ErpName=SAPS4Hana&Environment=Dev&Operation=GetDeliveryInfo&DeliveryNo=`+DeliveryNo);
+    return this.http.get<any>(`${this.AcumaticaUrl}api/GetDeliveryDetails?ErpName=SAPS4Hana&Environment=Qa&Operation=GetDeliveryInfo&DeliveryNo=`+DeliveryNo);
+  }
+
+  updateAcumaticaData(DeliveryNo,shipmentId): Observable<any> {
+    return this.http.get<any>(`${this.AcumaticaUrl}api/GetDeliveryDetails?'ErpName=SAPS4Hana&Environment=Qa&Operation=UpdateShipmentInfo&DeliveryNo=`+DeliveryNo+`&ShippingNo=`+shipmentId);
   }
   
 }
