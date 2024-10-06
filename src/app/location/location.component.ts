@@ -38,12 +38,7 @@ export class LocationComponent {
  @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
 
 
-  first = 0;
-  rows = 50;
   isDataLoaded: boolean = false;
-  passingid: any = '';
-  items: any[] = [];
-  totalRecords = 0;
   shipToDate: any;
   shipFromDate:any;
 
@@ -52,13 +47,8 @@ export class LocationComponent {
   user: any;
   Status: any;
   feederSystemOptions = [];
-  page: number = 0; // Current page index
-  displayDialog: boolean = false;
-  searchQuery: string = '';
-  selectedColumns: any[] = [];
   scrollHeight = '400px';
 
-  displayColumnPopup: boolean = false;
   addLocationFlag:boolean=false;
 
   columns = [
@@ -196,12 +186,7 @@ export class LocationComponent {
     'Country',
     'Status'
   ];
-  cancelProgress: any;
-  shippedProgress: any;
-  openProgress: any;
   showSidebarOverlay: boolean = false;
-  displayedLocation: any;
-  filteredColumns: any;
   finalColumns: any;
   thumbnailDetails: any;
   isEditLocation: boolean;
@@ -209,11 +194,8 @@ export class LocationComponent {
   locationDataBackup: any;
   constructor(
     private xfservice: ERPSHIPService,
-    private columnConfigService: ColumnConfigService,
     private zIndexService : ZIndexService,
     private userdata: UserDataService,
-
-
   ) {
     this.xfservice.getLocationMasterData().subscribe((data) => {
 

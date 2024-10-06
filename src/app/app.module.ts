@@ -186,6 +186,7 @@ import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-
 import { ReportsComponent } from './reports/reports.component';
 import { MasterThumbnailComponent } from './master-thumbnail/master-thumbnail.component';
 import { CostCenterComponent } from './costcenter/costcenter.component';
+import { AddressBookComponent } from './address-book/address-book.component';
 
 @NgModule({ 
   declarations: [
@@ -258,7 +259,8 @@ import { CostCenterComponent } from './costcenter/costcenter.component';
         RoutingGuideComponent,
         RoutingGuideModalComponent,
         MasterThumbnailComponent,
-        CostCenterComponent
+        CostCenterComponent,
+        AddressBookComponent,
         
     ],
     bootstrap: [AppComponent], 
