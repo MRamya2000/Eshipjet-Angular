@@ -20,6 +20,7 @@ import {CookieService} from 'ngx-cookie-service';
 
 import { OverlayPanel } from 'primeng/overlaypanel';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
+import { OrderService } from '../services/order/order.service';
 
 @Component({
   selector: 'app-ship-now',
@@ -98,7 +99,9 @@ export class ShipNowComponent {
     private userdata: UserDataService,
     private rowDataFromShipRequest: ShipRequestToShipNowService,
     private columnConfigService: ColumnConfigService,
-    private cookieService: CookieService
+    private cookieService: CookieService,
+    private orderService: OrderService
+
   ) {}
 
   ngOnInit() {
@@ -737,6 +740,9 @@ export class ShipNowComponent {
       next: (shipRequestResponse) => {
        // this.warningPopup.showWarning('Shipment processed successfully!');
         // window.location.reload(); // Refresh the component or reload the page
+        this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber,shipRequestResponse.id).subscribe(
+          (data) => {});
+          
         this.triggerRefresh()
       },
       error: (err) => {
