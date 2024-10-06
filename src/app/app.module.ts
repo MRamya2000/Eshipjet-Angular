@@ -186,6 +186,7 @@ import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-
 import { ReportsComponent } from './reports/reports.component';
 import { MasterThumbnailComponent } from './master-thumbnail/master-thumbnail.component';
 import { CostCenterComponent } from './costcenter/costcenter.component';
+import { CommonMasterComponent } from './commonmaster/commonmaster.component';
 import { AddressBookComponent } from './address-book/address-book.component';
 
 @NgModule({ 
@@ -260,6 +261,7 @@ import { AddressBookComponent } from './address-book/address-book.component';
         RoutingGuideModalComponent,
         MasterThumbnailComponent,
         CostCenterComponent,
+        CommonMasterComponent,
         AddressBookComponent,
         
     ],
