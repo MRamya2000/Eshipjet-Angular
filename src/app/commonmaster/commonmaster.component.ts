@@ -77,7 +77,7 @@ export class CommonMasterComponent {
   
   
   delete(data) {
-    this.xfservice.deleteMasterLocation(this.ConfigKey,data.id).subscribe((data) => {
+    this.xfservice.deleteMasters(this.ConfigKey,data.id).subscribe((data) => {
       this.ngOnInit()
     });
   }
@@ -103,10 +103,10 @@ export class CommonMasterComponent {
     this.resetForm()
    // this.locationData = this.storageService.getItem('data');
    
-    this.dataFromRoute = this.route.data.subscribe(v => console.log("checkzzzz",v));
+    // this.dataFromRoute = this.route.data.subscribe(v => console.log("checkzzzz",v));
     
     // Call the service method to post the column conf
-    this.xfservice.getMasterLocation(this.ConfigKey).subscribe((data) => {
+    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
       this.costCenterDataBackup = data.map(item=> item.details)
       if(this.costCenterDataBackup != undefined)
         {
@@ -156,7 +156,7 @@ export class CommonMasterComponent {
 
   save(){
     if(this.validform()){
-      this.xfservice.postMasterLocation(this.ConfigKey,this.masterFormData).subscribe(
+      this.xfservice.postMasters(this.ConfigKey,this.masterFormData).subscribe(
         (response) => {
           
           this.ngOnInit()
@@ -176,7 +176,7 @@ export class CommonMasterComponent {
       this.masterFormData.UpdatedDate=new Date();
       this.masterFormData.UpdatedUser=this.userContext.body.user_id;
       delete this.masterFormData?.buttonItem;
-      this.xfservice.putMasterLocation(this.ConfigKey,this.masterFormData).subscribe(
+      this.xfservice.putMasters(this.ConfigKey,this.masterFormData).subscribe(
         (response) => {
           
           this.ngOnInit()

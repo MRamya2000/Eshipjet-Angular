@@ -17,8 +17,6 @@ export class MasterThumbnailComponent {
   
   ngOnChanges(changes: SimpleChanges) {
     if (changes['parentResponse'] && changes['parentResponse'].currentValue) {
-     
-    
     }
   }
 
