@@ -608,85 +608,93 @@
     </ng-template>
     
     <div class="tracking-container">
-        <div class="tracking-progress">
-            <img [src]="getCurrentStepImage(filterShipment?.status)" alt="Tracking Progress" />
-            <span>{{filterShipment?.status}}</span>
-        </div>
+        <div class="shipmentDetailsDev">
+            <div class="tracking-progress">
+                <img [src]="getCurrentStepImage(filterShipment?.status)" alt="Tracking Progress" />
+                <span>{{filterShipment?.status}}</span>
+            </div>
+        
+            <div class="shipment-details">
+                <div class="grid-row">
+                <div class="grid-label"><strong>Carrier Name:</strong></div>
+                <div class="grid-value">{{ filterShipment?.carrierName }}</div>
+                </div>
+                <!-- <div class="grid-row">
+                <div class="grid-label"><strong>Tracking Number:</strong></div>
+                <div class="grid-value">{{ filterShipment?.trackingNumber }}</div> -->
+                <!-- </div> -->
+                <div class="grid-row">
+                <div class="grid-label"><strong>Service Name:</strong></div>
+                <div class="grid-value">{{ filterShipment?.service }}</div>
+                </div>
+                <div class="grid-row">
+                <div class="grid-label"><strong>Delivered To:</strong></div>
+                <div class="grid-value">{{ filterShipment?.deliveredTo }}</div>
+                </div>
+                <div class="grid-row">
+                <div class="grid-label"><strong>Ship Date:</strong></div>
+                <div class="grid-value">{{ filterShipment?.shipDate }}</div>
+                </div>
+                <div class="grid-row">
+                <div class="grid-label"><strong>Standard Transit:</strong></div>
+                <div class="grid-value">{{ filterShipment?.standardTransit }}</div>
+                </div>
+                <div class="grid-row">
+                <div class="grid-label"><strong>Delivered:</strong></div>
+                <div class="grid-value">{{ filterShipment?.delivered }}</div>
+                </div>
+                <div class="grid-row">
+                <div class="grid-label"><strong>Signed By:</strong></div>
+                <div class="grid-value">{{ filterShipment?.signedBy }}</div>
+                </div>
+            </div>
     
-        <div class="shipment-details">
-            <div class="grid-row">
-            <div class="grid-label"><strong>Carrier Name:</strong></div>
-            <div class="grid-value">{{ filterShipment?.carrierName }}</div>
-            </div>
-            <!-- <div class="grid-row">
-            <div class="grid-label"><strong>Tracking Number:</strong></div>
-            <div class="grid-value">{{ filterShipment?.trackingNumber }}</div> -->
-            <!-- </div> -->
-            <div class="grid-row">
-            <div class="grid-label"><strong>Service Name:</strong></div>
-            <div class="grid-value">{{ filterShipment?.service }}</div>
-            </div>
-            <div class="grid-row">
-            <div class="grid-label"><strong>Delivered To:</strong></div>
-            <div class="grid-value">{{ filterShipment?.deliveredTo }}</div>
-            </div>
-            <div class="grid-row">
-            <div class="grid-label"><strong>Ship Date:</strong></div>
-            <div class="grid-value">{{ filterShipment?.shipDate }}</div>
-            </div>
-            <div class="grid-row">
-            <div class="grid-label"><strong>Standard Transit:</strong></div>
-            <div class="grid-value">{{ filterShipment?.standardTransit }}</div>
-            </div>
-            <div class="grid-row">
-            <div class="grid-label"><strong>Delivered:</strong></div>
-            <div class="grid-value">{{ filterShipment?.delivered }}</div>
-            </div>
-            <div class="grid-row">
-            <div class="grid-label"><strong>Signed By:</strong></div>
-            <div class="grid-value">{{ filterShipment?.signedBy }}</div>
+            <div class="py-2 px-2" style="color: #23A1B7;font-family: AvenirNextCyrMedium !important;">
+
+                <i class="pi pi-download"></i>
+                <span class="px-2">Obtain proof of delivery</span>
             </div>
         </div>
-
-        <div class="py-2 px-2" style="color: #4cace4;">
-            <i class="pi pi-download"></i>
-            <span class="px-2">Obtain proof of delivery</span>
+        <div style="clear:both"></div>
+        <br>
+        <div class="shipmentTravelHistroyDev">
+            <div class="track-table py-2">
+                <span style="color: #ffc404; font-size: 20px;font-family: AvenirNextCyrMedium !important;">Shipment Travel History</span>
+                <table class="tracking-table">
+                    <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th></th> <!-- Placeholder for the timeline -->
+                        <th>Status</th>
+                        <th>Location</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <ng-container *ngFor="let event of filterEventData; let i = index">
+                        <ng-container *ngFor="let detail of event.details; let j = index">
+                        <tr [ngStyle]="{'background-color': getRowBackgroundColor(event.date)}">
+                            <td *ngIf="j === 0" [attr.rowspan]="event.details.length">{{ event.date }}</td>
+                            <td>{{ detail.time }}</td>
+                            <td class="timeline-bar">
+                            <i  *ngIf="!(i === filterEventData.length -1 && j === event.details.length -1)" class="pi pi-circle timeline-icon"></i>
+                            <i *ngIf="(i === filterEventData.length -1 && j === event.details.length -1 )" class="pi pi-check-circle timeline-check-circle"></i>
+                            <span *ngIf="i === 0 && j === 0" class="timeline-line-top"></span>
+                            <span *ngIf="(i !== 0 || j !== 0) && !(i === filterEventData.length -1 && j === event.details.length -1)" class="timeline-line"></span>
+                            <span *ngIf="(i === filterEventData.length -1 && j === event.details.length -1 ) " class="timeline-line-bottom-check-circle"></span>
+                            <!-- <span *ngIf="(i === filterEventData.length -1 && j === event.details.length -1 && detail.status==='DELIVERED' ) " class="timeline-line-bottom-check-circle"></span> -->
+                            
+                        </td>
+                            <td>{{ detail.status }}</td>
+                            <td>{{ detail.location }}</td>
+                        </tr>
+                        </ng-container>
+                    </ng-container>
+                    </tbody>
+                </table>
+            </div>
         </div>
         
-        <div class="track-table py-2">
-            <span style="color: #ffc404; font-size: 20px;font-weight: bolder;">Shipment Travel History</span>
-            <table class="tracking-table">
-                <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Time</th>
-                    <th></th> <!-- Placeholder for the timeline -->
-                    <th>Status</th>
-                    <th>Location</th>
-                </tr>
-                </thead>
-                <tbody>
-                <ng-container *ngFor="let event of filterEventData; let i = index">
-                    <ng-container *ngFor="let detail of event.details; let j = index">
-                    <tr [ngStyle]="{'background-color': getRowBackgroundColor(event.date)}">
-                        <td *ngIf="j === 0" [attr.rowspan]="event.details.length">{{ event.date }}</td>
-                        <td>{{ detail.time }}</td>
-                        <td class="timeline-bar">
-                        <i  *ngIf="!(i === filterEventData.length -1 && j === event.details.length -1)" class="pi pi-circle timeline-icon"></i>
-                        <i *ngIf="(i === filterEventData.length -1 && j === event.details.length -1 )" class="pi pi-check-circle timeline-check-circle"></i>
-                        <span *ngIf="i === 0 && j === 0" class="timeline-line-top"></span>
-                        <span *ngIf="(i !== 0 || j !== 0) && !(i === filterEventData.length -1 && j === event.details.length -1)" class="timeline-line"></span>
-                        <span *ngIf="(i === filterEventData.length -1 && j === event.details.length -1 ) " class="timeline-line-bottom-check-circle"></span>
-                        <!-- <span *ngIf="(i === filterEventData.length -1 && j === event.details.length -1 && detail.status==='DELIVERED' ) " class="timeline-line-bottom-check-circle"></span> -->
-                        
-                    </td>
-                        <td>{{ detail.status }}</td>
-                        <td>{{ detail.location }}</td>
-                    </tr>
-                    </ng-container>
-                </ng-container>
-                </tbody>
-            </table>
-        </div>
+        
     </div>         
 </p-sidebar>
