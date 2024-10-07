@@ -1,152 +1,244 @@
 export const userMaster = {
-    ConfigKey:'users',
-    columns:[
+  configKey: 'users',
+  documentCountList :{
+    'total': "totalUsers",
+    'active' : "totalActive",
+    'inActive' : "totalInactive"
+  },
+  thumbNailFilter:'IsActive',
+  columns: [
+    {
+      "header": "Location Id",
+      "fieldName": "LocationId",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string",
+    },
+    {
+      "header": "Company Name",
+      "fieldName": "CompanyName",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "Phone",
+      "fieldName": "Phone",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "Email",
+      "fieldName": "Email",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "Contact Name",
+      "fieldName": "ContactName",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "AddressLine1",
+      "fieldName": "AddressLine1",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "AddressLine2",
+      "fieldName": "AddressLine2",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "Pin/ZipCode",
+      "fieldName": "ZipCode",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "City",
+      "fieldName": "City",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "State",
+      "fieldName": "State",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "Country",
+      "fieldName": "Country",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "Role",
+      "fieldName": "Role",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "User Id",
+      "fieldName": "UserId",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "IsActive",
+      "fieldName": "IsActive",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },{
+      "header": "ID",
+      "fieldName": "id",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    }
+  ],
+  
+  mandatoryColumns: [
+    'LocationId',
+    'UserId',
+    'Role',
+    'IsActive',
+    'id'
+  ],
+  thumbnailDetails: {
+    Title: 'Total ship from Users',
+    buttonName: 'Add User',
+    totalCountLabel: 'Total Users'
+  },
+  requiredMasterFormData: [
+    "LocationId", "CompanyName", "Phone", "Email", "ContactName", "AddressLine1",
+    "AddressLine2", "ZipCode", "City", "State", "Country","UserId", "Password", "IsActive"
+  ],
+  formFieldSections: [
+    {
+      img: "assets/images/ph_address-book-bold.png", label: 'Users', masterFormFields: [
         {
-          header: 'Location ID',
-          fieldName: 'LocationId',
-          fieldType: 'Textbox',
-          editable: false,
-          visible: true,
-          datatype: 'string',
+          name: "LocationId",
+          label: 'Location Id',
+          type: 'dropdown',
+          options: [],
+          mappedOptionList: 'location',
+          optionLabel: 'LocationName',
+          optionValue: 'LocationId',
+          isActionable:true
         },
         {
-          header: 'User Id',
-          fieldName: 'UserId',
-          fieldType: 'Textbox',
-          editable: false,
-          visible: true,
-          datatype: 'string',
+          name: "CompanyName",
+          label: 'Company Name',
+          type: 'text',
         },
         {
-          header: 'Role',
-          fieldName: 'Role',
-          fieldType: 'Textbox',
-          editable: false,
-          visible: true,
-          datatype: 'string',
+          name: "Phone",
+          label: 'Phone',
+          type: 'text',
         },
         {
-          header: 'IsActive',
-          fieldName: 'IsActive',
-          fieldType: 'Textbox',
-          editable: false,
-          visible: true,
-          datatype: 'string',
+          name: "Email",
+          label: 'Email',
+          type: 'text',
         },
         {
-          header: 'ID',
-          fieldName: 'id',
-          fieldType: 'Textbox',
-          editable: false,
-          visible: false,
-          datatype: 'string',
+          name: "ContactName",
+          label: 'Contact Name',
+          type: 'text',
+        },
+        {
+          name: "AddressLine1",
+          label: 'Address Line 1',
+          type: 'text',
+        },
+        {
+          name: "AddressLine2",
+          label: 'Address Line 2',
+          type: 'text',
+        },
+        {
+          name: "ZipCode",
+          label: 'Zip/Postal Code',
+          type: 'text',
+        },
+        {
+          name: "City",
+          label: 'City',
+          type: 'text',
+        },
+        {
+          name: "State",
+          label: 'State',
+          type: 'text',
+        },
+        {
+          name: "Country",
+          label: 'Country',
+          type: 'dropdown',
+          options: [],
+          mappedOptionList: 'countrylist',
+          optionLabel: 'name',
+          optionValue: 'code'
+        },
+        {
+          name: "Role",
+          label: 'Role',
+          type: 'dropdown',
+          options: [],
+          mappedOptionList: '',
+          optionLabel: 'name',
+          optionValue: 'code'
+        },
+        {
+          name: "UserId",
+          label: 'User ID',
+          type: 'text',
+        },
+        {
+          name: "Password",
+          label: 'Password',
+          type: 'text',
+        },
+        {
+          name: "IsActive",
+          label: 'IsActive',
+          type: 'inputSwitch',
+          cls: 'switchCls'
         }
-      ],
-      mandatoryColumns : [
-        'LocationId',
-        'UserId',
-        'Role',
-        'IsActive',
-        'id'
-      ],
-      thumbnailDetails:{
-        Title:'Total ship from Users',
-        buttonName:'Add User',
-        // documentCountList:documentCountList,
-        totalCountLabel: 'Users'
-      },
-      requiredMasterFormData :[
-        "LocationId","companyName","phoneNumber","email","contactName","AddressLineOne",
-        "AddressLineTwo","postalCode","city",
-      ],
-      formFieldSections:[{img:"assets/images/ph_address-book-bold.png",label:'Users',masterFormFields : [
-        {
-            name:"LocationId",
-            label:'Location Id',
-            type:'dropdown',
-            options:[],
-        },
-        {
-            name:"companyName",
-            label:'Company Name',
-            type:'text',
-        },
-        {
-            name:"phoneNumber",
-            label:'Phone',
-            type:'text',
-        },
-        {
-            name:"email",
-            label:'Email',
-            type:'text',
-        },
-        {
-            name:"contactName",
-            label:'Contact Name',
-            type:'text',
-        },
-        {
-            name:"AddressLineOne",
-            label:'Address Line 1',
-            type:'text',
-        },
-        {
-            name:"AddressLineTwo",
-            label:'Address Line 2',
-            type:'text',
-        },
-        {
-            name:"postalCode",
-            label:'Zip/Postal Code',
-            type:'text',
-        },
-        {
-            name:"city",
-            label:'City',
-            type:'text',
-        },
-        {
-            name:"state",
-            label:'State',
-            type:'dropdown',
-            options:[]
-        },
-        {
-            name:"country",
-            label:'Country',
-            type:'dropdown',
-            options:[]
-        },
-        {
-            name:"UserId",
-            label:'User ID',
-            type:'text',
-        },
-        {
-            name:"password",
-            label:'Password',
-            type:'text',
-        },
-        {
-            name:"Role",
-            label:'Role',
-            type:'dropdown',
-            options:[]
-        },
-        {
-            name:"IsActive",
-            label:'IsActive',
-            type:'inputSwitch',
-        }
-        
-      ]}],
-      popupFormHeader:"Create User",
-      pageTitle:'Users',
-      
+
+      ]
+    }],
+  popupFormHeader: "Create User",
+  pageTitle: 'Users',
 }
-// lId
-// companyName
-// contactname
-// add1
-// add2
