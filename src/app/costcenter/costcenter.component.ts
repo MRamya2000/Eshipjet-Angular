@@ -189,7 +189,6 @@ export class CostCenterComponent {
     });
   }
   costCenterSidebar(){
-    debugger
     this.isEditFlag=false
     this.zIndexService.setZIndex(true);
     this.resetForm()
@@ -203,7 +202,6 @@ export class CostCenterComponent {
 
   }
   editCostCenter(data){
-    debugger
     this.isEditFlag=true
     this.zIndexService.setZIndex(true);
     this.addCostCenterFlag=true;
