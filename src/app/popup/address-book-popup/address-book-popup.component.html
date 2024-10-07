@@ -1,33 +1,82 @@
 <!-- ADDRESSBOOK  DIALOG START-->
- <div class="addressBookPopup">
-  <p-dialog [(visible)]="display" [modal]="true" showHeader="false" 
-  [style]="{'width': '75%', 'height': '120vh'}">
-  <div class="dialog-header">
-    <div class="grid m-0">
-        <div class="col-10 py-0">
-            <h4 class="mb-0">Address Book</h4>
-        </div>
-        <div class="col-2 py-0 text-right">
-            <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="closeDialog()" />
-        </div>
-    </div>
-</div>
-
-  <div class="py-1 px-3">
-    <div class="col-5 p-inputgroup p-input-icon-right">
-      <i class="pi pi-search" style="padding-right: 10px;"></i>
-      <input type="text" pInputText size="50" placeholder="Global Filter" (input)="applyFilterGlobal_Address($event, 'contains')" 
-         style="width:auto">
-    </div>
-  </div>
-
-
-  <app-dialog-table [displayedData]="displayedArray"
-  [sharedViewFunction]="selectAddress.bind(this)" [snoFlag]="false"
-  [columns]="addressbookcols"></app-dialog-table>
-
-</p-dialog>
- </div>
+ 
 
 
 <!-- ADDRESSBOOK DIALOG  END-->
+
+
+
+<p-sidebar [(visible)]="display" [showCloseIcon]="false" showheader="false" [modal]="false"
+    [baseZIndex]="1000" position="right" [style]="{'width': '55%', 'height': '100vh','overflow':'hidden !important'}" styleClass="shipHistoryPopup">
+
+    <ng-template pTemplate="header">
+        <div >
+            <div class="sidebar-header-history">
+                <button class="cancel-button"
+                    style="cursor: pointer; font-size: 1rem; background: none; border: none; color: #020101; display: flex; align-items: center;"
+                  (click)="close()" >
+                    <i class="pi pi-chevron-left" style="margin-right: 5px;"></i>
+                    Back
+                </button>
+                <h1 class="pickTitle mb-0">Pick a Address Book</h1>
+                <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="close()" />
+            </div>
+        </div>
+    </ng-template>
+
+    <div class="row p-3 dynamicHeight" style="border-bottom: 1px solid #E0E0E0;">
+        <!-- Loader and message -->
+
+        <!-- Display table only if data is available -->
+        <p-table  [value]="displayedArray" [columns]="addressbookcols" 
+    [style]="{ width: '100%' }" [scrollable]="true" responsiveLayout="stack" selectionMode="single" dataKey="serviceCode" [paginator]="false"
+    [metaKeySelection]="false" class="freight-main-table">
+
+    <ng-template pTemplate="header" let-columns>
+      <tr>
+        <th style="width: 5%;"></th>
+      <!-- <th alignFrozen="left" pFrozenColumn [frozen]="true">Select</th> -->
+      <ng-template ngFor let-col [ngForOf]="columns">
+        <th pSortableColumn="{{ col.fieldName }}">
+          {{ col.header }}<p-sortIcon field="{{ col.fieldName }}"></p-sortIcon>
+        </th>
+      </ng-template>
+      </tr>
+      </ng-template>
+
+      <!-- (click)="selectAddress(rowData)" 
+      [(ngModel)]="selectedFreightProduct" 
+      -->
+      <ng-template pTemplate="body" let-rowData let-columns="columns">
+        <tr>
+          <td>
+            <p-radioButton [value]="rowData" name="freightOptions" [(ngModel)]="selectedFreightProduct" (click)="selectAddress(rowData)" >
+            </p-radioButton>
+        </td>
+        <!-- <td alignFrozen="left" pFrozenColumn [frozen]="true">
+          <button pButton type="button" icon="pi pi-check" iconPos="left" class="p-button-rounded p-button-sm"
+                  (click)="selectAddress(rowData)"></button>
+        </td> -->
+        <ng-template ngFor let-col [ngForOf]="columns" let-i="index">
+          <td>{{ rowData[col.fieldName] }}</td>
+        </ng-template>
+        </tr>
+        </ng-template>
+</p-table>
+
+<app-paginator *ngIf="display" [page]="page" [rows]="rows" [totalRecords]="totalRecords" (pageChange)="onPageChange($event)">
+</app-paginator>
+
+
+    </div>
+    
+    <div style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-9px;margin-left:5px !important;margin-right:5px !important">
+        <!-- Left aligned button -->
+        <button  class="frieghtCancelBtn" (click)="close()">Cancel
+        </button>
+        <!-- Right aligned button -->
+        <button   class="frieghtReviewBtn" (click)="emitResponse()">Submit
+        </button>
+    </div>
+
+</p-sidebar>

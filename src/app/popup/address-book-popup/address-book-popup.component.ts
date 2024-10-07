@@ -29,7 +29,9 @@ export class AddressBookPopupComponent implements OnInit {
   page: number = 0; // Current page index
   rows = 50;
   totalRecords = 0;
-
+  dataLoad: boolean;
+  selectedFreightProduct:any;
+  selectedData: any;
 
   constructor(
     private xfservice: ERPSHIPService
@@ -51,8 +53,7 @@ export class AddressBookPopupComponent implements OnInit {
   
 
   selectAddress(rowData: any) {
-    this.onSelect.emit(rowData); // Emit the selected row data
-    this.close(); 
+    this.selectedData=rowData;
   };
 
   close() {
@@ -129,7 +130,7 @@ export class AddressBookPopupComponent implements OnInit {
       const end = Math.min(this.Master_addressBook.length, start + this.rows);
       this.displayedArray = this.Master_addressBook.slice(start, end);
       this.totalRecords = this.Master_addressBook.length;
-
+    
     }
   
     // Handle page change event from paginator
@@ -137,4 +138,11 @@ export class AddressBookPopupComponent implements OnInit {
       this.page = page;
       this.updateDisplayedData();
     }
+
+    emitResponse(){
+      this.onSelect.emit(this.selectedData); // Emit the selected row data
+      this.close(); 
+    }
+ 
+
 }
