@@ -3094,6 +3094,8 @@ showLabel() {
   { 
     this.displayLabel = false;
     // window.location.reload();
+    this.products = [{}];
+    this.businessCls=false;
     this.ngOnInit();
   }
   shipLableOrderConfirm(){
