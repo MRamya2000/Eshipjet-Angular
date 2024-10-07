@@ -611,7 +611,7 @@ export class ShipNowComponent {
           Sno: pkg?.Sno ?? 1,
           HU: pkg?.HU ?? null,
           Weight: pkg?.Weight ?? '',
-          Dimension: pkg?.dimension ?? '',
+          Dimension:  '',
           PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
         })) ?? [],
       ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},

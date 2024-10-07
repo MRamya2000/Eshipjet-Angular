@@ -1691,7 +1691,7 @@ if (descriptionIndex !== -1) {
             IsDG: false,
             UnitCost: '',  // Map UnitCost if needed
             UnitWeight: item.UnitWeight,
-            Dimension: item.Dimension || '10X10X10',  // Map Dimension if available
+            Dimension: '',  // Map Dimension if available
             HTSCode: '',
             ECCN: '',
             UN: '',
@@ -1715,7 +1715,7 @@ if (descriptionIndex !== -1) {
           Sno: 1,  // This can be adjusted as needed
           HU: res.HU,  // Use the HU from the response
           Weight: res.Weight ? res.Weight.toString() : '0',  // Ensure weight is converted to string if exists
-          Dimension: item.Dimension || '',  // Map dimension from item if available
+          Dimension: '',  // Map dimension from item if available
           PackageSpecialServiceTyeps: []  // Can be updated as needed
         }));
         // Copying current shipment data
