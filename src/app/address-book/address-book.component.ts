@@ -70,6 +70,7 @@ export class AddressBookComponent {
 
   displayColumnPopup: boolean = false;
   addFlag:boolean=false;
+  arrayData : any;
 
   columns = [
     {
@@ -331,13 +332,6 @@ export class AddressBookComponent {
     ];
   };
 
- 
-  countVisibleTrue: number = 0;
-  arrayData : any;
-  openRecordsCount
-  cancelledRecordsCount
-  shippedRecordsCount
-  documentCountList :any;
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.resetForm()

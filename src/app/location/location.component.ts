@@ -50,6 +50,7 @@ export class LocationComponent {
   scrollHeight = '400px';
 
   addLocationFlag:boolean=false;
+  locationData : any;
 
   columns = [
     {
@@ -224,12 +225,6 @@ export class LocationComponent {
   };
 
  
-  countVisibleTrue: number = 0;
-  locationData : any;
-  openRecordsCount
-  cancelledRecordsCount
-  shippedRecordsCount
-  documentCountList :any;
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.resetForm()
@@ -266,7 +261,6 @@ export class LocationComponent {
     });
   }
 
-  statusProgressBarClick(){}
   locationSidebar(){
     this.resetForm()
     this.isEditLocation=false;

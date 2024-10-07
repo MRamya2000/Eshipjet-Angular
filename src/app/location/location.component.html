@@ -94,7 +94,9 @@
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
 <p-sidebar [(visible)]="addLocationFlag" position="right"  [dismissible]="false" [style]="{'width': '39%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
   <ng-template pTemplate="header">
-    <span class="font-semibold text-xl col-7 header-sec">Create Location</span>
+    <span class="font-semibold text-xl col-7 header-sec" *ngIf="!isEditLocation">Create Location</span>
+    <span class="font-semibold text-xl col-7 header-sec" *ngIf="isEditLocation">Edit Location</span>
+
     <div class="col-5 close-icon">
     <button
         type="button"
@@ -307,3 +309,5 @@
 
 
 <app-warning-popup></app-warning-popup>
+<app-confirm-popup></app-confirm-popup>
+
