@@ -548,3 +548,14 @@
   :host ::ng-deep a {
     text-decoration: none !important;
   }
+
+.checkbox-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 3 columns */
+    gap: 1rem; /* spacing between checkboxes */
+    max-height: 450px; /* Set the max height as needed */
+    overflow-y: auto; /* Enable vertical scrolling */
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}

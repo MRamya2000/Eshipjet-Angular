@@ -7,6 +7,7 @@ import { MessageService } from 'primeng/api';
 import { StorageService } from '../services/storage.service';
 import { UserDataService } from '../services/user-data.service';
 import { ERPSHIPService } from '../erpship.service';
+import { masterList, moduleList } from './masterList';
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -142,6 +143,10 @@ export class UserRolesComponent implements OnInit {
   inActiveRecords = 0;
   documentCountList :any;
   tabs: any;
+  selectedMasters: any[];
+  selecteModules: any[];
+  masterList: any[];
+  moduleList: any[];
   ngOnInit(): void {
     
     this.tabs = [
@@ -149,6 +154,11 @@ export class UserRolesComponent implements OnInit {
       { title: 'Modules', content: 'Tab 2 Content' },
       { title: 'Functions', content: 'Tab 3 Content' }
     ];
+    this.selectedMasters= [];
+    this.selecteModules= [];
+
+    this.masterList= masterList;
+    this.moduleList= moduleList;
 
     this.xfservice.getLocationMasterData().subscribe((data) => {
       //var result = [];
@@ -179,6 +189,31 @@ export class UserRolesComponent implements OnInit {
     });
   }
 
+  isSelected(item: any): boolean {
+    return this.selectedMasters.some(selected => selected.key === item.key);
+  }
+
+  isModuleSelected(item: any): boolean {
+    return this.selectedMasters.some(selected => selected.key === item.key);
+  }
+
+  onMasterListChange(event: any, item: any): void {
+    if (event.checked) {
+      this.selectedMasters.push(item);
+    } else {
+      this.selectedMasters = this.selectedMasters.filter(selected => selected.key !== item.key);
+    }
+    console.log('Selected List:', this.selectedMasters);
+  }
+
+  onModuleListChange(event: any, item: any): void {
+    if (event.checked) {
+      this.selecteModules.push(item);
+    } else {
+      this.selecteModules = this.selecteModules.filter(selected => selected.key !== item.key);
+    }
+    console.log('Selected List:', this.selecteModules);
+  }
 
   statusProgressBarClick(){}
   RoleSidebar(){
