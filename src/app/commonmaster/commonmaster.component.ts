@@ -22,17 +22,23 @@ interface ModuleConfig {
 })
 export class CommonMasterComponent {
   masterFormData:any;
-  ConfigKey='users'
-  costCenterCode: string = '';
+
+  // add your master json data to multipleMasters object
+  multipleMasters:any = {
+    userMaster
+  };
+  currentMaster:any = {}
+  ConfigKey=this.currentMaster?.configKey;
+  costCenterCode: string = ''; // for filter. todo
 
  @ViewChild('ot') overlayPanel: OverlayPanel;
  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
 
- columns = userMaster?.columns;
- mandatoryColumns = userMaster?.mandatoryColumns;
- popupFormHeader = userMaster?.popupFormHeader;
- pageTitle = userMaster?.pageTitle;
- formFieldSections = userMaster?.formFieldSections;
+ columns:any;
+ mandatoryColumns:any;
+ popupFormHeader:any;
+ pageTitle:any;
+ formFieldSections:any;
 
 
   isDataLoaded: boolean = false;
@@ -41,7 +47,7 @@ export class CommonMasterComponent {
 
   Carrier: any;
   costCenter: any;
-  user: any;
+  user: any; // for filter. todo
   Status: any;
   feederSystemOptions = [];
   page: number = 0; // Current page index
@@ -59,12 +65,15 @@ export class CommonMasterComponent {
   showSidebarOverlay: boolean = false;
   finalColumns: any;
   userContext: any;
-  costCenterDataBackup: any;
+  currentMasterDataBackup: any;
   thumbnailDetails: any;
   masterPageData: any;
   isEditFlag: boolean;
   sidebarTitle: string;
   dataFromRoute: any;
+  countries: any;
+  locationList:any;
+  dropdownsData:any;
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -103,33 +112,51 @@ export class CommonMasterComponent {
     this.resetForm()
    // this.locationData = this.storageService.getItem('data');
    
-    // this.dataFromRoute = this.route.data.subscribe(v => console.log("checkzzzz",v));
+    this.dataFromRoute = this.route.data.subscribe(({ masterName }) => {
+      this.currentMaster = this.multipleMasters[masterName];
+      this.ConfigKey = this.currentMaster?.configKey;
+      this.columns = this.currentMaster?.columns;
+      this.mandatoryColumns = this.currentMaster?.mandatoryColumns;
+      this.popupFormHeader = this.currentMaster?.popupFormHeader;
+      this.pageTitle = this.currentMaster?.pageTitle;
+      this.formFieldSections = this.currentMaster?.formFieldSections;
+    });
     
-    // Call the service method to post the column conf
-    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
-      this.costCenterDataBackup = data.map(item=> item.details)
-      if(this.costCenterDataBackup != undefined)
-        {
-      
-          this.costCenterDataBackup.forEach((item: any) => {
-              item.buttonItem=this.generateItems(item)
-          });
-          const totalCount=this.costCenterDataBackup.length;
-          const activeCount = this.costCenterDataBackup.filter(item => item.status).length;
-          const inactiveCount = this.costCenterDataBackup.filter(item => !item.status).length;
+    // Call the service method to post the column conf   masterPageData
+    this.xfservice.getLocationMasterData().subscribe((data) => {
+      this.formFieldSections.forEach((section)=>{
+        section?.masterFormFields?.forEach((field)=>{
+          if(field.type == "dropdown" && data[field.mappedOptionList]){
+            field.options = [...data[field.mappedOptionList]];
+          }
+        })
+      })
+    });
 
-          const documentCountList = {
-            'totalLocation': totalCount|| 0,
-            'totalActive' : activeCount|| 0,
-            'totalInactive' : inactiveCount|| 0,
+    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+      let requiredMasterData = data.map(item=> item.details);
+        this.currentMasterDataBackup = requiredMasterData;
+        if(this.currentMasterDataBackup != undefined)
+          {
+        
+            this.currentMasterDataBackup.forEach((item: any) => {
+                item.buttonItem=this.generateItems(item)
+            });
+            const totalCount=this.currentMasterDataBackup.length;
+            const activeCount = this.currentMasterDataBackup.filter(item => item.status).length;
+            const inactiveCount = this.currentMasterDataBackup.filter(item => !item.status).length;
+            const documentCountList = {
+              [this.currentMaster.documentCountList?.total]: totalCount|| 0,
+              [this.currentMaster.documentCountList?.active] : activeCount|| 0,
+              [this.currentMaster.documentCountList?.inActive] : inactiveCount|| 0,
+            }
+            this.thumbnailDetails={
+              ...this.currentMaster?.thumbnailDetails,
+              documentCountList:documentCountList,
+            }
+            this.isDataLoaded = true;
+            this.masterPageData=this.currentMasterDataBackup
           }
-          this.thumbnailDetails={
-            ...userMaster?.thumbnailDetails,
-            documentCountList:documentCountList,
-          }
-          this.isDataLoaded = true;
-          this.masterPageData=this.costCenterDataBackup
-        }
     });
   }
   masterSidebar(){
@@ -210,35 +237,48 @@ this.masterFormData={
 }
 
 validform(){
+  let warning = "",
+      flag = true,
+      reqData = this.currentMaster?.requiredMasterFormData,
+      reqDataLength = reqData.length;
 
-  if(!this.masterFormData.description){
-    this.warningPopup.showWarning('Description is required');
-    return false
+  for(let i = 0;i<reqDataLength;i++){
+    let isPropertyExists = this.masterFormData.hasOwnProperty([reqData[i]]);
+    if(!isPropertyExists ){
+      flag = false;
+      warning = reqData[i]+ " is required"
+      break;
+    }
+    if(this.masterFormData?.[reqData[i]] !== 'boolean' && !this.masterFormData?.[reqData[i]] ){
+      flag = false;
+      warning = reqData[i]+ " is required"
+      break;
+    }
   }
-  else if(!this.masterFormData.managername){
-    this.warningPopup.showWarning('Manager Name Name is required');
-    return false
-  }
-  else if(!this.masterFormData.code){
-    this.warningPopup.showWarning('Code is required');
-    return false
-  } else if(!this.masterFormData.manageremail){
-    this.warningPopup.showWarning('Manager Email is required');
-    return false
-
-  }   
-  return true
+  warning && this.warningPopup.showWarning(warning);
+  return flag;
 }
 
 filterByThumbnail(value){
-  if(value=="totalLocation"){
-    this.masterPageData=this.costCenterDataBackup;
+  if(value== this.currentMaster.documentCountList?.total){
+    this.masterPageData=this.currentMasterDataBackup;
 
-  }else if(value=="totalActive"){
-    this.masterPageData=this.costCenterDataBackup.filter(item => item.status);
+  }else if(value== this.currentMaster.documentCountList?.active){
+    this.masterPageData=this.currentMasterDataBackup.filter(item => (item?.[this.currentMaster?.thumbNailFilter] || item.status));
 
-  }else if(value=="totalInactive"){
-    this.masterPageData=this.costCenterDataBackup.filter(item => !item.status);
+  }else if(value==this.currentMaster.documentCountList?.inActive){
+    this.masterPageData=this.currentMasterDataBackup.filter(item => !item.status);
+  }
+}
+onDropdownChange(event,data:any = {}){
+  if(data?.isActionable){ 
+    let selectedOptData = data?.options?.find(rec=>event.value == rec[data.optionValue]) || {};
+
+    this.masterFormData = {
+      ...this.masterFormData,
+      ...selectedOptData
+    }
+
   }
 }
 

@@ -195,13 +195,13 @@ const routes: Routes = [
         path: 'costcenter',
         component: CostCenterComponent,
         pathMatch: 'full',
-        data:{costCenterData: 'some costCenterData valuesss'}
+        data:{masterName: 'costcenter'}
       },
       {
         path: 'users',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        data:{masterName: 'usersMaster'}
+        data:{masterName: 'userMaster'}
       },
       {
         path: 'addressbook',

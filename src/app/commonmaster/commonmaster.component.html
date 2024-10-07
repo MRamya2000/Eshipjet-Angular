@@ -131,15 +131,15 @@
             </div>
           </div>
           <div class = "fields-container" >
-            <div class="fieldItem" [ngClass]="field.cls" *ngFor = "let field of rec.masterFormFields">
-              <label  *ngIf = "field.type !== 'inputSwitch'" for={{field.name}}>{{field.label}}</label>
+            <div class="fieldItem" [ngClass]='field.cls' *ngFor = "let field of rec.masterFormFields">
+              <label for={{field.name}}>{{field.label}}</label>
               <input *ngIf = "field.type == 'text'" type = {{field.type}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]"/>
               <textarea  *ngIf = "field.type == 'textarea'" name={{field.name}} rows="5"cols="30" pInputTextarea [(ngModel)]="masterFormData[field.name]"></textarea>
               
                 <p-checkbox *ngIf = "field.type == 'checkbox'" name={{field.name}} [(ngModel)]="masterFormData[field.name]" label={{field.label}} name={{field.name}} value={{field.label}} ></p-checkbox>
-                
+                <p-inputSwitch *ngIf = "field.type == 'inputSwitch'" name={{field.name}} id = "[field.name]" [(ngModel)]="masterFormData[field.name]"></p-inputSwitch>
               <p-calendar *ngIf = "field.type == 'date'" name={{field.name}}  [(ngModel)]="masterFormData[field.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay"  ></p-calendar>
-              <p-dropdown [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'" name={{field.name}} [options]="field.options"  [(ngModel)]="masterFormData[field.name]" ></p-dropdown>
+              <p-dropdown [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'" name={{field.name}} [options]="field.options" optionValue = {{field.optionValue}} optionLabel = {{field.optionLabel}} [(ngModel)]="masterFormData[field.name]" (onChange)="onDropdownChange($event,field)"></p-dropdown>
             </div>
 
 
