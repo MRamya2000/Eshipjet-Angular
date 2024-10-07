@@ -475,18 +475,38 @@ h3 {
 .tracking-container {
   width: 100%;
   // max-width: 800px;
-  margin-top: 15px;
+  margin-top: 10px;
   padding: 20px;
-  border: 1px solid #ccc;
   border-radius: 8px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.shipmentDetailsDev{
+  background: #fff !important;
+  border-radius: 4px !important;
+  padding-left: 15px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding-top: 10px;
+  padding-bottom: 0px;
 }
 
 
+.shipmentTravelHistroyDev{
+  background: #fff !important;
+  border-radius: 4px !important;
+  padding-left: 15px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding-top: 10px;
+  padding-bottom: 10px;
+  height: 406px;
+  overflow-y: auto;
+}
 
 .tracking-table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 20px;
+  font-family: AvenirNextCyrMedium !important;
 }
 
 .tracking-table th, .tracking-table td {
@@ -498,7 +518,7 @@ h3 {
 .timeline-bar {
   position: relative;
   width: 40px;
-  text-align: center;
+  text-align: center !important;
 }
 
 .timeline-icon {
@@ -512,6 +532,7 @@ h3 {
 .timeline-check-circle {
   font-size: 13px;
   color: black;
+  text-align: center !important;
 }
 .timeline-line {
   position: absolute;
@@ -519,7 +540,7 @@ h3 {
   height: 100%;
   background-color:black;
   top: 0;
-  left: 30%;
+  left: 48%;
 }
 
 .timeline-line-top {
@@ -527,7 +548,7 @@ h3 {
   width: 2px;
   height: 100%;
   background-color:black;
-  left: 30%;
+  left: 48%;
   top: 20px;
 }
 .timeline-line-bottom {
@@ -535,7 +556,7 @@ h3 {
   width: 2px;
   height: 100%;
   background-color:black;
-  left: 30%;
+  left: 48%;
   bottom: 16px;
 }
 .timeline-line-bottom-check-circle {
@@ -543,7 +564,7 @@ h3 {
   width: 2px;
   height: 100%;
   background-color:black;
-  left: 30%;
+  left: 48%;
   bottom: 27px;
 }
 
@@ -582,6 +603,7 @@ td[rowspan] {
 .grid-label, .grid-value {
   padding: 10px;
   background-color: #ffffff;
+  font-family: AvenirNextCyrMedium !important;
 }
 
 .grid-row:nth-child(odd) .grid-label,
@@ -602,14 +624,14 @@ td[rowspan] {
 .tracking-progress img {
   display: block; 
   margin: 0 auto; 
-  width: 65% !important;
 }
 
 .tracking-progress span {
   display: block; 
-  margin: 10px 20px 10px 0px;
+  margin: 5px 20px 10px 0px;
   font-weight: bolder;
   color: #28a745;
+  font-size: 16px;
 }
 
 .track-table th, .track-table td {
