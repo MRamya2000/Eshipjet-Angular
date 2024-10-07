@@ -146,19 +146,64 @@
         <div *ngIf="message.type === 'svg-content'">
           <div [id]="'pack-list-'+ i"></div>
         </div>
+
+       <!--- Shipping Label Generations-->
+       <!-- <div *ngIf="message.type === 'shipping-label-array'"  [ngClass]="{'shipping-label-array-closed': isSidebarOpen, 'shipping-label-array-open': !isSidebarOpen}">
+        <gallery (click)="openInFullScreen(1)" [items]="galleryImages" thumbPosition="left"></gallery> 
+      </div> -->
+      <ng-container *ngIf="message.type === 'shipping-label-array'">
+        <div 
+        [ngClass]="{'shipping-label-array-closed': isSidebarOpen, 'shipping-label-array-open': !isSidebarOpen}">
+      
+        <!-- <gallery gallerize   [items]="galleryImages" ></gallery> -->
+        <gallery gallerize thumbPosition="left"   [items]="galleryImages">
+          <!-- <ng-container *galleryImageDef="let item; let active = active">
+            <div style="position: fixed;top: 63%;left: 18%;" *ngIf="active" class="item-text">
+              <div class="card">
+                <span style="color:red">
+                  {{ item?.alt }}
+                </span>
+              </div>
+
+            </div>
+            
+          </ng-container> -->
+        </gallery>
+        <!-- <div class="card">
+          <p-galleria 
+              [value]="galleryImages" 
+              [responsiveOptions]="responsiveOptions" 
+              [containerStyle]="{ 'max-width': '640px' }" 
+              [numVisible]="5"> 
+                  <ng-template pTemplate="item" let-item>
+                      <img [src]="item.src" style="width: 100%;" />
+                  </ng-template>
+                  <ng-template pTemplate="thumbnail" let-item>
+                      <div class="grid grid-nogutter justify-content-center">
+                          <img style="width: 5vw;" [src]="item.src" />
+                      </div>
+                  </ng-template>
+          </p-galleria>
+      </div> -->
+        <!-- Feedback and Download All section -->
+        <div class="action-icons" style="margin-top: 20px;">
+          <i 
+          style="font-size: 22px; margin-right: 20px;" 
+          class="pi pi-download" 
+          (click)="downloadAll()"></i>
+      <i 
+          style="font-size: 22px; margin-right: 20px;" 
+          class="pi pi-print" 
+          (click)="printAll()"></i>
+
+        </div>
       </div>
+
+      </ng-container>
+
+
+ 
     </div>
-    
-    <!-- Input Field at the bottom -->
-<!-- Input Field at the bottom -->
-<!-- <div class="input-group-wrapper"  [ngStyle]="{'margin-left': isSidebarOpen ? '20px' : '10%'}">
-  <div class="p-inputgroup p-input-icon-right" type="button" id="button-addon2" (click)="sendMessage()">
-    <img class="chain-link-icon" src="assets/images/chain-link.png" (click)="showConnect = !showConnect" />
-    <input class="copilotinput" [(ngModel)]="value" [placeholder]="timeOfDay" (keyup.enter)="sendMessage()"
-           type="text" aria-label="Recipient's username" aria-describedby="button-addon2" />
-    <i class="fa-solid fa-circle-arrow-up" (click)="sendMessage()"></i>
-  </div>
-</div> -->
 <div class="input-group-wrapper"  [ngClass]="{'margin-left-open': isSidebarOpen, 'margin-left-closed': !isSidebarOpen}">
   <div class="p-inputgroup p-input-icon-right">
     <img class="chain-link-icon" src="assets/images/chain-link.png" (click)="showConnect = !showConnect" />
@@ -174,9 +219,6 @@
   </div>
 </div>
 
-
-
-    <!-- Connect Container -->
     <div class="connect-container" *ngIf="showConnect">
       <div class="connect-card" *ngFor="let item of connectList">
         <img [src]="item.icon" alt="{{ item.label }}" />
@@ -188,6 +230,7 @@
       </div>
     </div>
   </div>
+</div>
 </div>
 
 <!-- Dialog for showing large image -->

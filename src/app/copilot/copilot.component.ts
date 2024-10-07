@@ -7,17 +7,29 @@ import { FormsModule } from '@angular/forms';
 import { UserDataService } from '../services/user-data.service';
 import { HttpClient,HttpHeaders  } from '@angular/common/http';
 import { DialogModule } from 'primeng/dialog';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { DomSanitizer, HammerModule, SafeHtml } from '@angular/platform-browser';
 import { SidebarService } from '../sidebar.service';
 import { trigger, state, style, animate, transition } from '@angular/animations';
+import { Gallery, GALLERY_CONFIG, GalleryConfig, GalleryItem, GalleryModule, ImageItem } from 'ng-gallery';
+import { Lightbox, LightboxModule } from 'ng-gallery/lightbox';
+import { GalleriaModule } from 'primeng/galleria';
+
+
+
 
 @Component({
   selector: 'app-copilot',
   standalone: true,
-  imports: [CommonModule,FormsModule, DialogModule],
+  imports: [CommonModule,FormsModule, DialogModule,HammerModule,GalleryModule,LightboxModule,GalleriaModule],
   templateUrl: './copilot.component.html',
   styleUrl: './copilot.component.scss',
-  providers: [CopilotchatbotService,ERPSHIPService,MessageService],
+  providers: [CopilotchatbotService,ERPSHIPService,MessageService,{
+    provide: GALLERY_CONFIG,
+    useValue: {
+      autoHeight: true,
+      imageSize: 'cover'
+    } as GalleryConfig
+  }],
   animations: [
     trigger('fadeOut', [
       state('visible', style({
@@ -39,6 +51,21 @@ export class CopilotComponent implements OnInit,AfterViewChecked  {
   @ViewChild('chatContainer') private chatContainer: ElementRef;
   isCollapsed = false;
   isSidebarOpen = false;
+   responsiveOptions: any[] = [
+        {
+            breakpoint: '1024px',
+            numVisible: 5
+        },
+        {
+            breakpoint: '768px',
+            numVisible: 3
+        },
+        {
+            breakpoint: '560px',
+            numVisible: 1
+        }
+    ];
+  galleryId = 'myLightbox';
   toggleSidebar() {
     this.isCollapsed = !this.isCollapsed;
   }
@@ -62,6 +89,7 @@ export class CopilotComponent implements OnInit,AfterViewChecked  {
       image: '../../assets/images/solar_box-outline.png',
     },
   ];
+  
   connectList = [
     {
       label: 'Connect to SAP S/4 HANA',
@@ -111,7 +139,7 @@ export class CopilotComponent implements OnInit,AfterViewChecked  {
   gridData: any[] = [];
   lowestPrice: number | null = null;  
 
-  
+  galleryImages:any;
   value: any;
   username: String;
   timeOfDay: string = '';
@@ -132,6 +160,8 @@ export class CopilotComponent implements OnInit,AfterViewChecked  {
   openImageDialog: boolean = false;
   shipImage: any;
   carrierName: string = '';
+  shippingLabelDetails : any;
+  currentIndex: number = 0;
   getKeys(obj: any): string[] {
     return Object.keys(obj);
   }
@@ -145,7 +175,8 @@ export class CopilotComponent implements OnInit,AfterViewChecked  {
     private renderer: Renderer2, private el: ElementRef,
     private sanitizer: DomSanitizer,
     private sidebarService: SidebarService,
-    private ngZone: NgZone
+    private ngZone: NgZone,
+    public gallery: Gallery, private lightbox: Lightbox
 ) {
    this.userData = this.userContext.getDecryptedCookie('usercontext');
 }
@@ -156,6 +187,7 @@ get logoState() {
 }
 
  ngOnInit(): void {
+
   this.sidebarService.sidebarState$.subscribe((state: boolean) => {
     this.isSidebarOpen = state;
     console.log('Sidebar state changed:', state);  // Check if state change is triggered
@@ -176,8 +208,59 @@ get logoState() {
 
   this.CopilotchatbotService.conversation.subscribe((val) => {
   this.messages = this.messages.concat(val);
-  
-  if (this.messages[1].type === 'json-array' && this.messages[1].content.length > 0) {
+if (this.messages.length > 0) {
+    const shippingLabelMessage = this.messages.find(message => message.type === 'shipping-label-array');
+
+    if (shippingLabelMessage) {
+        console.log("here");
+
+        this.shippingLabelDetails = shippingLabelMessage.content;
+          console.log("messages here", this.shippingLabelDetails);
+
+        const shippingDocuments = this.shippingLabelDetails.successLabel.flatMap(detail => detail.shippingDocuments || []); // Flatten the array of shippingDocuments
+
+        console.log('Shipping Documents:', shippingDocuments);
+
+        const filteredDocuments = shippingDocuments.filter(doc => doc.contentType === 'LABEL');
+        console.log('Filtered Documents:', filteredDocuments);
+
+        const encodedLabels = filteredDocuments.flatMap(doc => doc.encodedLabel || []);
+        console.log('Encoded Labels:', encodedLabels);
+
+        // Create gallery images from encoded labels as Blob URLs
+        this.galleryImages = filteredDocuments.map((doc, index) => {
+            const image = doc.encodedLabel; // Assuming there's only one encoded label per document
+
+            const byteCharacters = atob(image); // Decode base64 string
+            const byteNumbers = new Array(byteCharacters.length);
+            
+            // Convert to byte array
+            for (let i = 0; i < byteCharacters.length; i++) {
+                byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            
+            const byteArray = new Uint8Array(byteNumbers);
+            const blob = new Blob([byteArray], { type: 'image/png' }); // Create a Blob
+            const blobUrl = URL.createObjectURL(blob); // Create a Blob URL
+
+            // Get the tracking number for the current document
+            //const trackingNumber = this.shippingLabelDetails[index]?.Packages[0]?.TrackingNumber || 'No Tracking Number'; // Use the current index to get the right tracking number
+            
+            return new ImageItem({
+                src: blobUrl,
+                thumb: blobUrl,
+                // alt: `Tracking Number: ${trackingNumber} | Carrier: ${this.shippingLabelDetails[index].CarrierDetails.Carrier}`, // Constructing alt text
+            });
+        });
+
+        console.log('Gallery Images:', this.galleryImages);
+        const galleryRef = this.gallery.ref(this.galleryId);
+        galleryRef.load(this.galleryImages);
+    }
+}
+
+
+  else if (this.messages[1]?.type === 'json-array' && this.messages[1]?.content.length > 0) {
 
     const values = this.messages[1].content.map(item => parseFloat(item['discountFreight']));
     const minValue = Math.min(...values);
@@ -185,8 +268,10 @@ get logoState() {
     this.lowestValueIndex = values.indexOf(minValue);
    
   }
-  this.CopilotchatbotService.messages = this.messages;
+ 
   
+  
+ // this.CopilotchatbotService.messages = this.messages;
  });
 
  this.columns = [
@@ -205,6 +290,79 @@ this.trackcolumns = [
 ];
 
 }
+
+onImageClick(event: any): void {
+  this.currentIndex = event.index;
+}
+openInFullScreen(index: number) {
+  this.lightbox.open(index, this.galleryId, {
+    panelClass: 'fullscreen'
+  });
+}
+downloadImage(blobUrl: any, filename: string) {
+  const link = document.createElement('a');
+  link.href = blobUrl;
+  link.download = filename; // Specify the filename for download
+  link.click();
+}
+userFeedback: string = ''; // Store user feedback
+
+downloadAll() {
+  this.galleryImages.forEach((image) => {
+      const link = document.createElement('a'); // Create a link element
+      link.href = image.data.src; // Set the URL to the image src
+      link.download = image.data.alt; // Set the download attribute to the alt text or any desired filename
+      link.click(); // Trigger the download
+  });
+}
+
+printAll() {
+  const printWindow = window.open('', '_blank'); // Open a new window
+  const printContent = this.galleryImages.map((image) => {
+      return `<div style="text-align: center; margin: 20px;">
+                  <img src="${image.data.src}" style="width: 100%; max-width: 600px; margin-bottom: 10px;" />
+              </div>`; // Wrap each image in a div
+  }).join(''); // Join all image elements into a single HTML string
+
+  // Set the content of the new window and trigger the print dialog
+  printWindow.document.write(`
+      <html>
+          <head>
+              <title>Print Images</title>
+              <style>
+                  body {
+                      margin: 0; /* Remove default margin */
+                      padding: 0; /* Remove default padding */
+                      text-align: center;
+                  }
+                  img {
+                      max-width: 100%;
+                      height: auto;
+                  }
+                  @media print {
+                      img {
+                          page-break-after: always; /* Ensure page break after each image */
+                      }
+                  }
+              </style>
+          </head>
+          <body>
+              ${printContent}
+          </body>
+      </html>
+  `);
+
+  printWindow.document.close(); // Close the document
+  printWindow.focus(); // Focus on the new window before printing
+
+  // Ensure the print dialog opens after the content has loaded
+  setTimeout(() => {
+      printWindow.print(); // Open the print dialog
+      printWindow.close(); // Optionally close the window after printing
+  }, 100); // Delay to ensure content is rendered before printing
+}
+
+
 
 ngOnDestroy() {
   // Remove the class when the component is destroyed to avoid potential issues

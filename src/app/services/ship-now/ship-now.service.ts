@@ -598,5 +598,9 @@ export class ShipNowService {
  
   }
 
-  ////////////////////////////End Paccurate Changes///////////////////////////////////
+  ////////////////////////////End Paccurate Changes///////////////////////////////////${this.baseUrl}
+
+  doShippingbyNameCopilot(payload:any): Observable<any> {
+    return this.http.get<any>(`http://localhost:3000/shippercopilot?company=${payload}`);
+  }
 }
