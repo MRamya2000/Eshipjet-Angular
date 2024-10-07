@@ -80,7 +80,7 @@
               <button (click)="callParentShip(rowData)">Ship</button>
             </ng-container>
             <ng-container *ngIf="col.fieldType === 'inputSwitch'">
-              <div *ngIf="col.fieldName==='IsActive'" style="color: #039d97;">
+              <div  style="color: #039d97;">
                 <div class="p-col-12 custom-col">
                   <div class="switch-container">
                     <p-inputSwitch id="IsActive" [disabled]="true" [ngModel]="getValueFromPath(rowData, col.fieldName)">

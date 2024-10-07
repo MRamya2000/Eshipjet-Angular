@@ -50,15 +50,15 @@ export class CostCenterComponent {
   columns = [
     {
       header: 'Cost Center Code',
-      fieldName: 'code',
+      fieldName: 'CostCenterCode',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
       datatype: 'string',
     },
     {
-      header: 'Description',
-      fieldName: 'description',
+      header: 'Cost Center Description',
+      fieldName: 'CostCenterDescription',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -66,7 +66,7 @@ export class CostCenterComponent {
     },
     {
       header: 'Manager Name',
-      fieldName: 'managername',
+      fieldName: 'ManagerName',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -74,7 +74,23 @@ export class CostCenterComponent {
     },
     {
       header: 'Manager Email',
-      fieldName: 'manageremail',
+      fieldName: 'ManagerEmail',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Phone',
+      fieldName: 'Phone',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Account No',
+      fieldName: 'AccountNo',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -96,6 +112,8 @@ export class CostCenterComponent {
     'Cost Center Description',
     'Manager Name',
     'Manager Email',
+    'Phone',
+    'Account No',
     'Status'
   ];
   
@@ -106,8 +124,6 @@ export class CostCenterComponent {
   thumbnailDetails: any;
   costCenterData: any;
   isEditFlag: boolean;
-  sidebarTitle: string;
-
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -187,7 +203,9 @@ export class CostCenterComponent {
   }
   editCostCenter(data){
     this.isEditFlag=true
-    this.costCenterSidebar()
+    this.zIndexService.setZIndex(true);
+    this.addCostCenterFlag=true;
+    this.showSidebarOverlay = true;
     this.costCenterFormData=data;
   }
   downloadFile(): void {
@@ -242,10 +260,13 @@ receiveData(data:any) {
 
 resetForm(){
 this.costCenterFormData={
-  "description": "",
-  "managername": "",
-  "code": "",
-  "manageremail": "",
+  "CostCenterCode":"",
+  "CostCenterDescription":"",
+  "CostCenterName":"",
+  "ManagerName":"",
+  "ManagerEmail":"",
+  "Phone":"",
+  "AccountNo":"",
   "status": true,
   "CreatedUser":  this.userContext.body.user_id,
   "UpdatedUser":  this.userContext.body.user_id,
@@ -255,22 +276,35 @@ this.costCenterFormData={
 }
 
 validform(){
-  if(!this.costCenterFormData.description){
-    this.warningPopup.showWarning('Description is required');
+  if(!this.costCenterFormData.CostCenterCode){
+    this.warningPopup.showWarning('Cost Center Code is required');
     return false
   }
-  else if(!this.costCenterFormData.managername){
-    this.warningPopup.showWarning('Manager Name Name is required');
+  else if(!this.costCenterFormData.CostCenterDescription){
+    this.warningPopup.showWarning('Cost Center Description is required');
     return false
   }
-  else if(!this.costCenterFormData.code){
-    this.warningPopup.showWarning('Code is required');
+  else if(!this.costCenterFormData.CostCenterName){
+    this.warningPopup.showWarning('Cost Center Name is required');
     return false
-  } else if(!this.costCenterFormData.manageremail){
+  } else if(!this.costCenterFormData.ManagerName){
+    this.warningPopup.showWarning('Manager Name is required');
+    return false
+
+  }  else if(!this.costCenterFormData.ManagerEmail){
     this.warningPopup.showWarning('Manager Email is required');
     return false
 
-  }   return true
+  } else if(!this.costCenterFormData.Phone){
+    this.warningPopup.showWarning('Phone is required');
+    return false
+
+  } else if(!this.costCenterFormData.AccountNo){
+    this.warningPopup.showWarning('Account No is required');
+    return false
+
+  }
+   return true
 }
 
 filterByThumbnail(value){

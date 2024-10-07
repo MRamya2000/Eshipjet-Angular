@@ -108,7 +108,9 @@
 
 <p-sidebar [(visible)]="addCostCenterFlag" position="right"  [dismissible]="false" [style]="{'width': '39%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
   <ng-template pTemplate="header">
-    <span class="font-semibold text-xl col-7 header-sec">Create Cost Center</span>
+    <span class="font-semibold text-xl col-7 header-sec" *ngIf="!isEditFlag">Create Cost Center</span>
+    <span class="font-semibold text-xl col-7 header-sec" *ngIf="isEditFlag">Edit Cost Center</span>
+
     <div class="col-5  pr-0">
     <button
         type="button"
@@ -138,25 +140,26 @@
       <div class="row col-12 pt-0 pb-0 pr-0">
         <div class="form-group col-6 px-2 pr-0">        
           <label for="managername">Cost center Code</label>
-          <input pInputText maxlength="35" id="costcentercode" type="text">        
+          <input pInputText maxlength="35" id="costcentercode" type="text" [(ngModel)]="costCenterFormData.CostCenterCode">        
+      </div>
+      <div class="form-group col-6 pr-0">
+        <label for="locationName">Cost Center Description</label>
+        <input pInputText maxlength="35" id="description" type="text" [(ngModel)]="costCenterFormData.CostCenterDescription">
       </div>
       
-      <div class="form-group col-6 pr-0">
-        <label for="locationName">Cost Center Name</label>
-        <input pInputText maxlength="35" id="costcentername" type="text">
-      </div>
+      
 
     </div>
 
         <div class="row col-12 pt-0 pb-0 pr-0">
-        <div class="form-group col-6 pr-0">
-          <label for="locationName">Cost Center Description</label>
-          <input pInputText maxlength="35" id="description" type="text" [(ngModel)]="costCenterFormData.description">
-        </div>
+          <div class="form-group col-6 pr-0">
+            <label for="locationName">Cost Center Name</label>
+            <input pInputText maxlength="35" id="costcentername" type="text" [(ngModel)]="costCenterFormData.CostCenterName">
+          </div>
 
         <div class="form-group col-6 px-2 pr-0">        
           <label for="managername">Approval Manager Name</label>
-          <input pInputText maxlength="35" id="managername" type="text" [(ngModel)]="costCenterFormData.managername">        
+          <input pInputText maxlength="35" id="managername" type="text" [(ngModel)]="costCenterFormData.ManagerName">        
       </div>
 
       </div>
@@ -164,19 +167,19 @@
       <div class="row col-12 pt-0 pb-0 pr-0">
         <div class="form-group col-6 px-2 pr-0">        
           <label for="managerEmail">Approval Manager Email</label>
-          <input pInputText maxlength="35" id="managerEmail" type="mail" [(ngModel)]="costCenterFormData.manageremail">        
+          <input pInputText maxlength="35" id="managerEmail" type="mail" [(ngModel)]="costCenterFormData.ManagerEmail">        
         </div>
        
         <div class="form-group col-6 pr-0">         
             <label for="phoneNo">Phone No</label>
-            <input pInputText maxlength="35" id="code" type="text">
+            <input pInputText maxlength="15" id="code" type="text" [(ngModel)]="costCenterFormData.Phone">
         </div>
       </div>
 
         <div class="row col-12 pt-0 pb-0 pr-0">
           <div class="form-group col-6 pr-0">         
             <label for="accountNo">Account No</label>
-            <input pInputText maxlength="35" id="code" type="text">
+            <input pInputText maxlength="35" id="code" type="text" [(ngModel)]="costCenterFormData.AccountNo">
         </div>
           <div class="switch-container col-2 pr-1" style="padding-top: 2rem !important;">
             <label class="p-0 pr-1 mb-2 ml-1" for="status">Status</label>
@@ -207,3 +210,4 @@
 
 
 <app-warning-popup></app-warning-popup>
+<app-confirm-popup></app-confirm-popup>
