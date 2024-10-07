@@ -50,7 +50,7 @@ export class CostCenterComponent {
   columns = [
     {
       header: 'Cost Center Code',
-      fieldName: 'CostCenterCode',
+      fieldName: 'code',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -58,7 +58,7 @@ export class CostCenterComponent {
     },
     {
       header: 'Cost Center Description',
-      fieldName: 'CostCenterDescription',
+      fieldName: 'description',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -66,7 +66,7 @@ export class CostCenterComponent {
     },
     {
       header: 'Manager Name',
-      fieldName: 'ManagerName',
+      fieldName: 'managername',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -74,7 +74,7 @@ export class CostCenterComponent {
     },
     {
       header: 'Manager Email',
-      fieldName: 'ManagerEmail',
+      fieldName: 'manageremail',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -260,11 +260,11 @@ receiveData(data:any) {
 
 resetForm(){
 this.costCenterFormData={
-  "CostCenterCode":"",
-  "CostCenterDescription":"",
+  "description": "",
+  "managername": "",
+  "code": "",
+  "manageremail": "",
   "CostCenterName":"",
-  "ManagerName":"",
-  "ManagerEmail":"",
   "Phone":"",
   "AccountNo":"",
   "status": true,
@@ -276,22 +276,22 @@ this.costCenterFormData={
 }
 
 validform(){
-  if(!this.costCenterFormData.CostCenterCode){
+  if(!this.costCenterFormData.code){
     this.warningPopup.showWarning('Cost Center Code is required');
     return false
   }
-  else if(!this.costCenterFormData.CostCenterDescription){
+  else if(!this.costCenterFormData.description){
     this.warningPopup.showWarning('Cost Center Description is required');
     return false
   }
   else if(!this.costCenterFormData.CostCenterName){
     this.warningPopup.showWarning('Cost Center Name is required');
     return false
-  } else if(!this.costCenterFormData.ManagerName){
+  } else if(!this.costCenterFormData.managername){
     this.warningPopup.showWarning('Manager Name is required');
     return false
 
-  }  else if(!this.costCenterFormData.ManagerEmail){
+  }  else if(!this.costCenterFormData.manageremail){
     this.warningPopup.showWarning('Manager Email is required');
     return false
 
