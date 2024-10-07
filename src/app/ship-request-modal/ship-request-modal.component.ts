@@ -1760,7 +1760,7 @@ if (descriptionIndex !== -1) {
         this.xfservice.saveShipRequest(this.shipment).subscribe(
           {
             next: (response) => {
-              this.triggerMail();
+              this.triggerMail(response.DocumentNumber);
               if (response.id) {
                 this.products = [{}];
                 this.ngOnInit();
@@ -3119,8 +3119,9 @@ showLabel() {
               "email":email
           }
       ],
-      "emailtype":"shiprequest",
-      "name":"user"
+      "emailtype":"rateschange",
+      "name":this.shipment.ShipTo.CONTACT,
+      "documentnumber" : ""
   };
   if(emailValid){
     this.shipLabelInvalidEmail = false;
@@ -3222,7 +3223,7 @@ AddAddressBookError(mess){
   this.warningPopup.showWarning(mess);
 }
 
-triggerMail(){
+triggerMail(DocumentNumber){
   let email=this.shipment.ShipTo.EMAIL;
   const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   let emailValid = emailPattern.test(email)
@@ -3234,7 +3235,8 @@ triggerMail(){
       }
   ],
   "emailtype":"shiprequest",
-  "name":"user"
+  "name":this.shipment.ShipTo.CONTACT,
+  "documentnumber" : DocumentNumber
   };
   if(emailValid){
   this.shipNowService.sendMail(payload).subscribe(
