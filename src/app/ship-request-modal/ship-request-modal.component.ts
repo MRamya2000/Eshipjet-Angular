@@ -1757,22 +1757,26 @@ if (descriptionIndex !== -1) {
       // Clear the Items if there are any Packages
       this.shipment.Items = [];
   }
-        this.xfservice.saveShipRequest(this.shipment).subscribe((data) => {
-          // this.messageService.add({
-          //   key: 'tc',
-          //   severity: 'success',
-          //   summary: 'Ship Request',
-          //   detail: 'ShipRequest Successfully saved',
-          // });
-          this.triggerMail();
-          // if (JSON.parse(data).id) {
-          //   this.closeShipScreen();
-          // }
-          this.warningPopup.showWarning('failed to save');
-          this.products = [{}];
-          this.ngOnInit();
-          this.activeTabIndex = 1;
-        });
+        this.xfservice.saveShipRequest(this.shipment).subscribe(
+          {
+            next: (response) => {
+              this.triggerMail();
+              if (response.id) {
+                this.products = [{}];
+                this.ngOnInit();
+                this.activeTabIndex = 1;
+                // this.closeShipScreen();
+              }else{
+              this.warningPopup.showWarning('failed to save');
+              }
+              
+              
+            },
+            error: (err) => {
+              this.warningPopup.showWarning('failed to save');
+            
+            },
+            });
         
       }
       else{
