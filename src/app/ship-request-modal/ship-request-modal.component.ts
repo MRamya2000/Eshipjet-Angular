@@ -1764,14 +1764,16 @@ if (descriptionIndex !== -1) {
           //   summary: 'Ship Request',
           //   detail: 'ShipRequest Successfully saved',
           // });
-          if (JSON.parse(data).id) {
-            this.closeShipScreen();
-          }
+          this.triggerMail();
+          // if (JSON.parse(data).id) {
+          //   this.closeShipScreen();
+          // }
           this.warningPopup.showWarning('failed to save');
+          this.products = [{}];
+          this.ngOnInit();
+          this.activeTabIndex = 1;
         });
-        this.products = [{}];
-        this.ngOnInit();
-        this.activeTabIndex = 1;
+        
       }
       else{
         console.log(this.shipment);
@@ -3214,6 +3216,33 @@ showLabel() {
 
 AddAddressBookError(mess){
   this.warningPopup.showWarning(mess);
+}
+
+triggerMail(){
+  let email=this.shipment.ShipTo.EMAIL;
+  const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  let emailValid = emailPattern.test(email)
+  let payload = {
+  "locationid": this.Original_LocationMasterData.xLocationId,
+  "toemail":[
+      {
+          "email":email
+      }
+  ],
+  "emailtype":"shiprequest",
+  "name":"user"
+  };
+  if(emailValid){
+  this.shipNowService.sendMail(payload).subscribe(
+  {
+  next: (response) => {
+    
+  },
+  error: (err) => {
+  
+  },
+  });
+  }
 }
 
 }
