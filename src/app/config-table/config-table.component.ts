@@ -59,7 +59,7 @@ export class ConfigTableComponent {
     const start = this.page * this.rows;
     const end = Math.min(this.displayedData.length, start + this.rows);
     this.displayedArray = this.displayedData.slice(start, end);
-    this.totalRecords=this.displayedArray.length
+    this.totalRecords=this.displayedData.length;
 
   }
 
