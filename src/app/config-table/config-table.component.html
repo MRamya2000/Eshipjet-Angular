@@ -26,7 +26,7 @@
   
         <tr>
           <td hidden>{{ shipRequest.id }}</td>
-          <td *ngFor="let col of columns | visibleColumns">
+          <td *ngFor="let col of columns | visibleColumns" (click)="callParentOpenStatusbar(shipRequest)">
             <ng-container *ngIf="col.fieldType === 'Textbox' && ConfigKey==='shiprequest'">
               <div *ngIf="col.fieldName === 'HeaderInfo.Status'">
                 <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
@@ -37,7 +37,7 @@
                       </div>
                     </div>
                     <div *ngIf="pathValue === colour.description && colour.code === 'SPD'">
-                      <div [ngStyle]="{ 'color': colour.colorpicker }"  (click)="callParentOpenStatusbar(shipRequest)">
+                      <div [ngStyle]="{ 'color': colour.colorpicker }" >
                         {{ pathValue }}
                       </div>
                     </div>
@@ -58,7 +58,7 @@
             <ng-container *ngIf="col.fieldType === 'Textbox' && ConfigKey!='shiprequest'">
               <div *ngIf="col.fieldName === 'HeaderInfo.Status'">
                 <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
-                  <div class="pe-auto text-success" (click)="callParentOpenStatusbar(shipRequest)">
+                  <div class="pe-auto text-success">
                     {{ pathValue }}
                   </div>
                 </ng-container>
