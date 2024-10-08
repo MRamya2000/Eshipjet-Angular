@@ -11,10 +11,10 @@
   </div>
   <div class="pageStatus">
     <div class="totalRec-container">
-      <div class="count">{{ parentResponse.documentCountList?.totalLocation || 0 }}</div>
+      <div class="count">{{ parentResponse.documentCountList?.totalRecords || 0 }}</div>
       <div class="thumbtitle">{{parentResponse?.totalCountLabel}}</div>
 
-      <div class="totalLocation-cls" (click)="callParentThumbnail('totalLocation')" style="background-color: #20ACF6 !important;"></div>
+      <div class="totalLocation-cls" (click)="callParentThumbnail('totalRecords')" style="background-color: #20ACF6 !important;"></div>
 
     </div>
     <div class="open-container">

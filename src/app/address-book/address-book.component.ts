@@ -351,7 +351,7 @@ export class AddressBookComponent {
           const inactiveCount = this.dataBackup.filter(item => !item.IsActive).length;
 
           const documentCountList = {
-            'totalLocation': totalCount|| 0,
+            'totalRecords': totalCount|| 0,
             'totalActive' : activeCount|| 0,
             'totalInactive' : inactiveCount|| 0,
           }
@@ -554,7 +554,7 @@ validform(){
 }
 
 filterByThumbnail(value){
-  if(value=="totalLocation"){
+  if(value=='totalRecords'){
     this.arrayData=this.dataBackup;
 
   }else if(value=="totalActive"){

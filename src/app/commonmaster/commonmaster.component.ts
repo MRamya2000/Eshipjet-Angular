@@ -142,9 +142,18 @@ export class CommonMasterComponent {
             this.currentMasterDataBackup.forEach((item: any) => {
                 item.buttonItem=this.generateItems(item)
             });
+            let filterStr = this.currentMaster?.thumbNailFilter;
             const totalCount=this.currentMasterDataBackup.length;
-            const activeCount = this.currentMasterDataBackup.filter(item => item.status).length;
-            const inactiveCount = this.currentMasterDataBackup.filter(item => !item.status).length;
+            const activeCount = this.currentMasterDataBackup.filter(item => {
+              let filterConfig = item?.hasOwnProperty(filterStr);
+              filterConfig = filterConfig ? filterStr : 'status';
+              return item?.[filterConfig];
+            }).length;
+            const inactiveCount = this.currentMasterDataBackup.filter(item => {
+              let filterConfig = item?.hasOwnProperty(filterStr);
+              filterConfig = filterConfig ? filterStr : 'status';
+              return !item?.[filterConfig];
+            }).length;
             const documentCountList = {
               [this.currentMaster.documentCountList?.total]: totalCount|| 0,
               [this.currentMaster.documentCountList?.active] : activeCount|| 0,
@@ -260,14 +269,23 @@ validform(){
 }
 
 filterByThumbnail(value){
+  let filterStr = this.currentMaster?.thumbNailFilter;
   if(value== this.currentMaster.documentCountList?.total){
     this.masterPageData=this.currentMasterDataBackup;
 
   }else if(value== this.currentMaster.documentCountList?.active){
-    this.masterPageData=this.currentMasterDataBackup.filter(item => (item?.[this.currentMaster?.thumbNailFilter] || item.status));
+    this.masterPageData=this.currentMasterDataBackup.filter(item => {
+      let filterConfig = item?.hasOwnProperty(filterStr);
+      filterConfig = filterConfig ? filterStr : 'status';
+      return item?.[filterConfig];
+    });
 
   }else if(value==this.currentMaster.documentCountList?.inActive){
-    this.masterPageData=this.currentMasterDataBackup.filter(item => !item.status);
+    this.masterPageData=this.currentMasterDataBackup.filter(item => {
+      let filterConfig = item?.hasOwnProperty(filterStr);
+      filterConfig = filterConfig ? filterStr : 'status';
+      return !item?.[filterConfig];
+    });
   }
 }
 onDropdownChange(event,data:any = {}){

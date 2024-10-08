@@ -1,7 +1,7 @@
 export const userMaster = {
   configKey: 'users',
   documentCountList :{
-    'total': "totalUsers",
+    'total': "totalRecords",
     'active' : "totalActive",
     'inActive' : "totalInactive"
   },
@@ -48,7 +48,7 @@ export const userMaster = {
       "datatype": "string"
     },
     {
-      "header": "AddressLine1",
+      "header": "Address Line 1",
       "fieldName": "AddressLine1",
       "fieldType": "Textbox",
       "editable": false,
@@ -56,7 +56,7 @@ export const userMaster = {
       "datatype": "string"
     },
     {
-      "header": "AddressLine2",
+      "header": "Address Line 2",
       "fieldName": "AddressLine2",
       "fieldType": "Textbox",
       "editable": false,
@@ -112,9 +112,9 @@ export const userMaster = {
       "datatype": "string"
     },
     {
-      "header": "IsActive",
+      "header": "Status",
       "fieldName": "IsActive",
-      "fieldType": "Textbox",
+      "fieldType": "inputSwitch",
       "editable": false,
       "visible": true,
       "datatype": "string"
@@ -232,7 +232,7 @@ export const userMaster = {
         },
         {
           name: "IsActive",
-          label: 'IsActive',
+          label: 'Status',
           type: 'inputSwitch',
           cls: 'switchCls'
         }

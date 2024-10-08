@@ -173,7 +173,7 @@ export class CostCenterComponent {
           const inactiveCount = this.costCenterDataBackup.filter(item => !item.status).length;
 
           const documentCountList = {
-            'totalLocation': totalCount|| 0,
+            'totalRecords': totalCount|| 0,
             'totalActive' : activeCount|| 0,
             'totalInactive' : inactiveCount|| 0,
           }
@@ -308,7 +308,7 @@ validform(){
 }
 
 filterByThumbnail(value){
-  if(value=="totalLocation"){
+  if(value=='totalRecords'){
     this.costCenterData=this.costCenterDataBackup;
 
   }else if(value=="totalActive"){
