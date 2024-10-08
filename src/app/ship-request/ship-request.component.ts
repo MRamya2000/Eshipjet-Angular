@@ -287,6 +287,8 @@ export class ShipRequestComponent implements OnInit {
   ];
   finalColumns: any;
   ConfigKey = 'shiprequest';
+  loadAllTackStatusFlag: boolean;
+  displayTrackStatusArray: any;
 
   constructor(
     private router: Router,
@@ -1207,6 +1209,7 @@ export class ShipRequestComponent implements OnInit {
           this.filterEventData = this.transformDataList(
             this.selectedShippingStatusData
           );
+          this.displayTrackStatusArray=this.loadTableData('minus');
           if (this.selectedShippingStatusData.length > 0) {
             //
             Promise.resolve(
@@ -1363,4 +1366,46 @@ export class ShipRequestComponent implements OnInit {
   }, 1500); // 1500 milliseconds = 1.5 seconds
 
   }
+
+  
+loadTableData(value){
+  if(value=='plus'){
+    this.loadAllTackStatusFlag=true;
+    this.displayTrackStatusArray=this.filterEventData;
+  }
+  else{
+    this.loadAllTackStatusFlag=false;
+    this.displayTrackStatusArray=this.getLatestRecords(this.filterEventData);
+  }
+
+  return this.displayTrackStatusArray;
+}
+
+getLatestRecords(data) {
+  return data.map(function(entry) {
+      const allSameTime = entry.details.every(function(detail) {
+          return detail.time === entry.details[0].time;
+      });
+
+      if (allSameTime) {
+          // If all records have the same time, return the first one
+          return {
+              date: entry.date,
+              details: [entry.details[0]]
+          };
+      } else {
+          // Otherwise, find the latest detail
+          const latestDetail = entry.details.reduce(function(latest, current) {
+              const latestTime = new Date(`1970-01-01T${latest.time}`);
+              const currentTime = new Date(`1970-01-01T${current.time}`);
+              return currentTime > latestTime ? current : latest;
+          });
+          return {
+              date: entry.date,
+              details: [latestDetail]
+          };
+      }
+  });
+}
+
 }
