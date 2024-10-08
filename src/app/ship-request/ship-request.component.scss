@@ -284,8 +284,8 @@ td.sticky-action {
   margin-top: 6px !important;
   padding-top: 0px !important;
   height: 69vh !important;
-  margin-left: 10px !important;
-  margin-right: 10px !important;
+  margin-left: 13px !important;
+  margin-right: 13px !important;
 }
 
 ::ng-deep .card {
@@ -331,14 +331,42 @@ td.sticky-action {
   width: 100%;
   margin-top: 15px;
   padding: 20px;
-  border: 1px solid #ccc;
   border-radius: 8px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
+.shipmentDetailsDev{
+  background: #fff !important;
+  border-radius: 4px !important;
+  padding-left: 15px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding-top: 10px;
+  padding-bottom: 0px;
+}
+.load-track-table-data{
+    float: right;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.shipmentTravelHistroyDev{
+  background: #fff !important;
+  border-radius: 4px !important;
+  padding-left: 15px !important;
+  padding-right: 15px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding-top: 10px;
+  padding-bottom: 10px;
+  height: 400px;
+  overflow-y: auto;
+}
+
+
 
 .timeline-bar {
   position: relative;
   width: 40px;
-  text-align: center;
+  text-align: center !important;
 }
 .timeline-icon {
   font-size: 10px;
@@ -352,13 +380,18 @@ td.sticky-action {
   font-size: 13px;
   color: black;
 }
+.timeline-check-circle {
+  font-size: 13px;
+  color: black;
+  text-align: center !important;
+}
 .timeline-line {
   position: absolute;
   width: 2px;
   height: 100%;
   background-color:black;
   top: 0;
-  left: 30%;
+  left: 48%;
 }
 
 .timeline-line-top {
@@ -366,7 +399,7 @@ td.sticky-action {
   width: 2px;
   height: 100%;
   background-color:black;
-  left: 30%;
+  left: 48%;
   top: 20px;
 }
 .timeline-line-bottom {
@@ -374,7 +407,7 @@ td.sticky-action {
   width: 2px;
   height: 100%;
   background-color:black;
-  left: 30%;
+  left: 48%;
   bottom: 16px;
 }
 .timeline-line-bottom-check-circle {
@@ -382,7 +415,7 @@ td.sticky-action {
   width: 2px;
   height: 100%;
   background-color:black;
-  left: 30%;
+  left: 48%;
   bottom: 27px;
 }
 
@@ -393,14 +426,14 @@ td.sticky-action {
 .tracking-progress img {
   display: block; 
   margin: 0 auto; 
-  width: 65% !important;
 }
 
 .tracking-progress span {
   display: block; 
-  margin: 10px 20px 10px 0px;
+  margin: 5px 20px 10px 0px;
   font-weight: bolder;
-  color: #28a745;
+  color: #008300;  
+  font-family: AvenirNextCyrMedium !important;
 }
 
 .track-table th, .track-table td {
@@ -420,6 +453,7 @@ td[rowspan] {
   width: 100%;
   border-collapse: collapse;
   margin-top: 20px;
+  font-family: AvenirNextCyrMedium !important;
 }
 
 .tracking-table thead th {
@@ -437,6 +471,7 @@ td[rowspan] {
   display: grid;
   grid-template-columns: 1fr 2fr; 
   gap: 0;
+  font-family: AvenirNextCyrMedium !important;
 }
 .grid-row {
   display: contents; 
