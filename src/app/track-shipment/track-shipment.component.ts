@@ -61,7 +61,8 @@ export class TrackShipmentComponent implements OnInit {
   feederSystemOptions: any[] = []; // Populate with real data
   filteredColumns: any[] = []; // Start with all columns
   countVisibleTrue: number = 0;
-  
+
+  locationMasterData;
   selectedLocation: any;
   selectedSupplierLocation: any;
   selectedCarrier: any;
@@ -482,26 +483,43 @@ colorCache: { [key: string]: string } = {};
     });
     
     this.xfservice.getLocationMasterData().subscribe((data) => {
-      this.countryOptions = data.countrylist;
-      this.statusOptions = data.shipmentstatuses;
+      this.locationMasterData = data;
+      this.countryOptions = [{ id: null, name: 'Select' }, ...data.countrylist];
+      this.feederSystemOptions = [{id:null , Name:"Select"}, ...this.locationMasterData.erp.filter((item)=> item.LocationId === data.xLocationId )]
+      this.statusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
       const requiredStatuses = [
         "Shipped",
         "In-Transit",
         "Delivered",
         "Cancelled"
       ];
-      this.statusOptions = this.statusOptions.filter(status => 
+      this.statusOptions = [{ id: null, description: 'Select' },...this.statusOptions.filter(status => 
         requiredStatuses.includes(status.description)
-      );
+      )];
+     
       
-      console.log(this.statusOptions.sort((a, b) => a.id - b.id));
-      this.carrierOptions = data?.carriers;
-      this.locationOptions = data?.location;
-      this.serviceNames = data?.carrierservices;
+      console.log(data)
+      this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carriers];
+      this.locationOptions = [{ id: null, LocationName: 'Select' }, ...data?.location];
+      this.serviceNames = [{ id: null, name: 'Select' }, ...data?.carrierservices];
+      this.selectedLocation = data?.xLocationId;
+      // Set the default date to be one week back from today
+    const currentDate = new Date();
+    const oneWeekBack = new Date();
+    oneWeekBack.setDate(currentDate.getDate() - 7);
+
+    this.filters['shipDateFrom'] = oneWeekBack;
+    this.filters['shipDateTo'] = currentDate;
+    this.selectedStatus = null;
+    this.selectedCountry=null;
+    this.selectedFeederSystem=null;
+    this.selectedCarrier = null;
+    this.selectedPaymentType = null;
     });
     
     // Load options for dropdowns
     this.loadOptions();
+
     this.shipDateFrom = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6);
     //Old Code
     this.xfields=[];
@@ -636,7 +654,24 @@ colorCache: { [key: string]: string } = {};
       //--------------------------------------------
     })
   }
-
+  updateCarrierOptions(locationId: number): void {
+    // Filter the carrier options based on the selected location
+  this.carrierOptions = [
+    { id: null, CarrierName: 'Select' },
+    ...this.locationMasterData?.carriers.filter((item) => item.LocationId === locationId)
+  ];
+  this.feederSystemOptions =  this.feederSystemOptions = [{id:null , Name:"Select"}, ...this.locationMasterData.erp.filter((item)=> item.LocationId === locationId )]
+    // Clear the selected carrier
+    this.selectedCarrier = null;
+    this.selectedFeederSystem = null;
+    if(locationId === null){
+      this.selectedLocation = null;
+    }
+  }
+  onLocationChange(event: any): void {
+    const selectedLocationId = event.value;
+    this.updateCarrierOptions(selectedLocationId);
+  }
   //
   closeSidebar()
   {
@@ -718,7 +753,7 @@ colorCache: { [key: string]: string } = {};
     this.supplierLocationOptions = [{ label: 'Supplier Location 1', value: 'supplier1' }];
     this.regionOptions = [{ label: 'Region 1', value: 'region1' }];
     this.statusOptions = [{ label: 'Status 1', value: 'status1' }];
-    this.paymentTypeOptions = [    { label: 'Sender', value: 'Sender' },
+    this.paymentTypeOptions = [  { value: null, label: 'Select' },  { label: 'Sender', value: 'Sender' },
       { label: 'Receipient', value: 'Receipient' },
       { label: 'Third Party', value: 'Third Party' },
       { label: 'Collect', value: 'Collect' }];
