@@ -76,6 +76,9 @@ export class ConfigTableComponent {
     }
   }
   callParentOpenStatusbar(data){
+    if(data?.HeaderInfo?.Status=='Open'){
+      return;
+    }
     if (this.OpenStatusbar) {
       this.OpenStatusbar(data); 
     }
