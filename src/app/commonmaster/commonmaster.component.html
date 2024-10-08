@@ -135,66 +135,19 @@
               <label for={{field.name}}>{{field.label}}</label>
               <input *ngIf = "field.type == 'text'" type = {{field.type}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]"/>
               <textarea  *ngIf = "field.type == 'textarea'" name={{field.name}} rows="5"cols="30" pInputTextarea [(ngModel)]="masterFormData[field.name]"></textarea>
-              
                 <p-checkbox *ngIf = "field.type == 'checkbox'" name={{field.name}} [(ngModel)]="masterFormData[field.name]" label={{field.label}} name={{field.name}} value={{field.label}} ></p-checkbox>
                 <p-inputSwitch *ngIf = "field.type == 'inputSwitch'" name={{field.name}} id = "[field.name]" [(ngModel)]="masterFormData[field.name]"></p-inputSwitch>
               <p-calendar *ngIf = "field.type == 'date'" name={{field.name}}  [(ngModel)]="masterFormData[field.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay"  ></p-calendar>
               <p-dropdown [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'" name={{field.name}} [options]="field.options" optionValue = {{field.optionValue}} optionLabel = {{field.optionLabel}} [(ngModel)]="masterFormData[field.name]" (onChange)="onDropdownChange($event,field)"></p-dropdown>
             </div>
-
-
-
-
-
-
-
-
           </div>
-
-
-          
-
-          <!-- <div class="row col-12 pt-0 pb-0 pr-0">
-            <div class="form-group col-6 px-2 pr-0">
-              <label for="managername">Manager Name</label>
-              <input pInputText maxlength="35" id="managername" type="text" [(ngModel)]="masterFormData.managername">
-            </div>
-
-            <div class="form-group col-6 pr-0">
-              <label for="locationName">Description</label>
-              <input pInputText maxlength="35" id="description" type="text" [(ngModel)]="masterFormData.description">
-            </div>
-          </div>
-          <div class="row col-12 pt-0 pb-0 pr-0">
-            <div class="form-group col-6 px-2 pr-0">
-              <label for="managerEmail">Manager Email</label>
-              <input pInputText maxlength="35" id="managerEmail" type="mail" [(ngModel)]="masterFormData.manageremail">
-            </div>
-
-            <div class="form-group col-6 pr-0">
-              <label for="code">Code</label>
-              <input pInputText maxlength="35" id="code" type="text" [(ngModel)]="masterFormData.code">
-            </div>
-          </div>
-
-          <div class="row col-12 pt-0 pb-0 pr-0">
-            <div class="switch-container col-2 pr-1">
-              <label class="p-0 pr-1 mb-2" for="status">Status</label>
-              <p-inputSwitch id="status" [(ngModel)]="masterFormData.status"></p-inputSwitch>
-            </div>
-          </div> -->
-
-
         </p-card>
       </div>
-
     </div>
-
   </div>
   <ng-template pTemplate="footer">
     <div class="row p-fluid pt-0">
       <div class="d-flex">
-
         <div class="p-d-flex footer-save">
           <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="save()">Save</button>
           <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="edit()">Update</button>

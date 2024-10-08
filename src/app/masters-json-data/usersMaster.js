@@ -138,7 +138,8 @@ export const userMaster = {
   thumbnailDetails: {
     Title: 'Users',
     buttonName: 'Add User',
-    totalCountLabel: 'Total Users'
+    totalCountLabel: 'Total Users',
+    splitBtnOptions:[{name:"importUsers",label:'import users'}]
   },
   requiredMasterFormData: [
     "LocationId", "CompanyName", "Phone", "Email", "ContactName", "AddressLine1",
