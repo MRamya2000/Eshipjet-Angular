@@ -8,6 +8,9 @@ import { StorageService } from '../services/storage.service';
 import { UserDataService } from '../services/user-data.service';
 import { ERPSHIPService } from '../erpship.service';
 import { masterList, moduleList } from './masterList';
+import { ZIndexService } from '../services/zindex.service';
+import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -18,24 +21,15 @@ interface ModuleConfig {
   styleUrl: './user-roles.component.scss'
 })
 export class UserRolesComponent implements OnInit {
-  roledata={
-    "LocationId": "",
-    "LocationName": "",
-    "RoleName": "",
-    "RoleDescription": "",
-    "IsActive": "",
-  }
+  roleFormData:any;
   ConfigKey='roles'
   locationName: string = '';
 
-
  @ViewChild('ot') overlayPanel: OverlayPanel;
-  first = 0;
-  rows = 50;
+ @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+ @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
+
   isDataLoaded: boolean = false;
-  passingid: any = '';
-  items: any[] = [];
-  totalRecords = 0;
   shipToDate: any;
   shipFromDate:any;
 
@@ -44,13 +38,8 @@ export class UserRolesComponent implements OnInit {
   user: any;
   Status: any;
   feederSystemOptions = [];
-  page: number = 0; // Current page index
-  displayDialog: boolean = false;
-  searchQuery: string = '';
-  selectedColumns: any[] = [];
   scrollHeight = '400px';
 
-  displayColumnPopup: boolean = false;
   addRoleFlag:boolean=false;
 
   columns = [
@@ -96,7 +85,6 @@ export class UserRolesComponent implements OnInit {
     }
   ];
   
-  postColumns: any[] = [];
   mandatoryColumns = [
     'Location Id',
     'Location Name',
@@ -104,50 +92,72 @@ export class UserRolesComponent implements OnInit {
     'Role Description',
     'Status'
   ];
-  cancelProgress: any;
-  shippedProgress: any;
-  openProgress: any;
   showSidebarOverlay: boolean = false;
-  displayedLocation: any;
-  roleFormBtn:  any;
-  filteredColumns: any;
   finalColumns: any;
   Original_LocationMasterData: any;
   locationMasterData: any;
   locations: any;
-
-  constructor(private xfservice: ERPSHIPService) {}
-  
-  delete(role: any) {
-    console.log('delete functionality ');
-  }
-  
-
-  generateItems = (record) => {
-    // this.cdr.detectChanges();
-    return [
-      {
-        label: 'Delete',
-        command: () => {
-          this.delete(record);
-        },
-      }
-    ];
-  };
-
- 
-  countVisibleTrue: number = 0;
+  isEditFlag: boolean;
+  userContext: any;
+  roleDataBackup: any;
+  thumbnailDetails: any;
   roleData: any;
-  activeRecords = 0;
-  cancelledRecordsCount
-  inActiveRecords = 0;
-  documentCountList :any;
   tabs: any;
   selectedMasters: any[];
   selecteModules: any[];
   masterList: any[];
   moduleList: any[];
+
+  constructor(private xfservice: ERPSHIPService,
+    private userdata: UserDataService,
+    private zIndexService : ZIndexService,
+
+  ) {
+
+    this.masterList= masterList;
+    this.moduleList= moduleList;
+    this.xfservice.getLocationMasterData().subscribe((data) => {
+      this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
+      this.locationMasterData = data;
+      this.locations = Object.assign(this.locationMasterData['location']);
+    });
+    
+  }
+   
   ngOnInit(): void {
+
+    this.userContext = this.userdata.getDecryptedCookie('usercontext');
+    this.resetForm()
+
+    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+      
+      this.roleDataBackup = data.map(item=> item.details)
+      console.log(this.roleDataBackup)
+      if(this.roleDataBackup != undefined)
+        {
+      
+          this.roleDataBackup.forEach((item: any) => {
+              item.buttonItem=this.generateItems(item)
+          });
+          const totalCount=this.roleDataBackup.length;
+          const activeCount = this.roleDataBackup.filter(item => item.IsActive).length;
+          const inactiveCount = this.roleDataBackup.filter(item => !item.IsActive).length;
+
+          const documentCountList = {
+            'totalLocation': totalCount|| 0,
+            'totalActive' : activeCount|| 0,
+            'totalInactive' : inactiveCount|| 0,
+          }
+          this.thumbnailDetails={
+            Title:'Total ship from Role',
+            buttonName:'Add Role',
+            documentCountList:documentCountList,
+            totalCountLabel: 'Role'
+          }
+          this.isDataLoaded = true;
+          this.roleData=this.roleDataBackup
+        }
+    });
     
     this.tabs = [
       { title: 'Masters', content: 'Tab 1 Content' },
@@ -156,93 +166,84 @@ export class UserRolesComponent implements OnInit {
     ];
     this.selectedMasters= [];
     this.selecteModules= [];
+  }
 
-    this.masterList= masterList;
-    this.moduleList= moduleList;
-
-    this.xfservice.getLocationMasterData().subscribe((data) => {
-      //var result = [];
-      //result = data;
-      this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
-      this.locationMasterData = data;
-      this.locations = Object.assign(this.locationMasterData['location']);
-    });
-    // Call the service method to post the column conf
-    this.xfservice.getRolesMasterDataByName('roles').subscribe((data) => {
-      var roleData = data.map(item=> item.details)
-      if(roleData != undefined)
-        {
-          this.totalRecords = roleData.length;
-
-          roleData.forEach((item: any) => {
-            item.buttonItem=this.generateItems(item)
-            item.IsActive ? this.activeRecords++ : this.inActiveRecords++;
-            this.isDataLoaded = true;
-          });
-          this.documentCountList = {
-            'totalRecords': this.totalRecords || 0,
-            'activeRecords' : this.activeRecords || 0,
-            'inActiveRecords' : this.inActiveRecords || 0
-          }
-          this.roleData=roleData
-        }
+  delete(data) {
+    this.xfservice.deleteMasters(this.ConfigKey,data.id).subscribe((data) => {
+      this.ngOnInit()
     });
   }
+  
+  generateItems = (record) => {
+    // this.cdr.detectChanges();
+    return [
+      {
+        label: 'Delete',
+        command: () => {
+          this.ConfirmPopup(record);
+        },
+      }
+    ];
+  };
 
-  isSelected(item: any): boolean {
-    return this.selectedMasters.some(selected => selected.key === item.key);
-  }
-
-  isModuleSelected(item: any): boolean {
-    return this.selectedMasters.some(selected => selected.key === item.key);
-  }
-
-  onMasterListChange(event: any, item: any): void {
-    if (event.checked) {
-      this.selectedMasters.push(item);
-    } else {
-      this.selectedMasters = this.selectedMasters.filter(selected => selected.key !== item.key);
-    }
-    console.log('Selected List:', this.selectedMasters);
-  }
-
-  onModuleListChange(event: any, item: any): void {
-    if (event.checked) {
-      this.selecteModules.push(item);
-    } else {
-      this.selecteModules = this.selecteModules.filter(selected => selected.key !== item.key);
-    }
-    console.log('Selected List:', this.selecteModules);
-  }
-
-  statusProgressBarClick(){}
   RoleSidebar(){
-    this.addRoleFlag=true
+    this.isEditFlag=false
+    this.zIndexService.setZIndex(true);
+    this.resetForm()
+    this.addRoleFlag=true;
     this.showSidebarOverlay = true;
-    this.roleFormBtn="Save";
   }
   handleSidebarHide(){
     this.showSidebarOverlay = false;
     this.addRoleFlag = false;
-  }
-  editRole(role: any){
-    console.log(role)
-    this.RoleSidebar();
-    this.roleFormBtn='Update';
-    this.roledata=role
-  }
-  saveRole(){
-    this.xfservice.postMasterData(this.roledata,'role').subscribe(
-      (response) => {
-        
-        this.ngOnInit()
-        this. handleSidebarHide()
-      },
-      (error) => {
+    this.zIndexService.setZIndex(false);
 
-      }
-    );
   }
+  editRole(data){
+    this.isEditFlag=true
+    this.zIndexService.setZIndex(true);
+    this.addRoleFlag=true;
+    this.showSidebarOverlay = true;
+    this.roleFormData=data;
+  }
+  
+  save(){
+    console.log(this.roleFormData)
+    if(this.validform()){
+      this.xfservice.postMasters(this.ConfigKey,this.roleFormData).subscribe(
+        (response) => {
+          
+          this.ngOnInit()
+          this. handleSidebarHide()
+        },
+        (error) => {
+  
+        }
+      );
+    }
+  
+  }
+
+
+  edit(){
+    if(this.validform()){
+      this.roleFormData.UpdatedDate=new Date();
+      this.roleFormData.UpdatedUser=this.userContext.body.user_id;
+      delete this.roleFormData?.buttonItem;
+      this.xfservice.putMasters(this.ConfigKey,this.roleFormData).subscribe(
+        (response) => {
+          
+          this.ngOnInit()
+          this. handleSidebarHide()
+        },
+        (error) => {
+  
+        }
+      );
+    }
+   
+  }
+
   cancelSidebar(){
     this. handleSidebarHide()
 
@@ -250,4 +251,124 @@ export class UserRolesComponent implements OnInit {
   receiveData(data:any) {
     this.finalColumns = data;
   }
+  
+  resetForm(){
+    this.roleFormData={
+      "LocationId": "",
+      "LocationName": "",
+      "RoleName": "",
+      "RoleDescription": "",
+      "IsActive": true,
+      "masters":{
+        'Locations': "",
+        'AddressBook': "",
+        'Carriers': "",
+        'TrackingRange': "",
+        'Dimensions': "",
+        'PaymentTypes': "",
+        'CostCenter': "",
+        'ShipmentStatus': "",
+        'ReturnAddresses': "",
+        'Incoterms': "",
+        'OrderTypes': "",
+        'AdvancedRoutingGuide': "",
+        'HandlingCharges': "",
+        'ReasonsCodes': "",
+        'LTLClasses': "",
+        'NMFC': "",
+        'TrackingURLS': "",
+        'CommodityDescription': "",
+        'Embargo': "",
+        'MOT': "",
+        'Surcharges': "",
+        'DimensionFactor': "",
+        'ACEAESDirect': "",
+        'DGLicenseConfiguration': "",
+        'Suppliers': "",
+        'SupplierLocation': "",
+        'SupplierUserRegistration': "",
+        'SupplierAdvancedRoutingGuide': ""
+      },
+      "modules":{
+        'Orders': "",
+        'ShipRequest': "",
+        'TrackNow': "",
+        'ShipNow': "",
+        'QuoteNow': "",
+        'Manifest': "",
+        'AESDirect': "",
+        'Dashboard': "",
+        'Reports': "",
+        'Returns': "",
+        'RoutingGuide': "",
+        'QuickShip': "",
+        'BatchShip': ""
+      },
+      "functions":{
+        "AutoPack":"",
+        "AutoScan":""
+      },
+      "CreatedUser":  this.userContext.body.user_id,
+      "UpdatedUser":  this.userContext.body.user_id,
+      "CreatedDate":new Date(),
+      "UpdatedDate":new Date(),
+    }
+    }
+
+    
+validform(){
+  if(!this.roleFormData.LocationId){
+    this.warningPopup.showWarning('Location Id is required');
+    return false
+  }
+  else if(!this.roleFormData.LocationName){
+    this.warningPopup.showWarning('Location Name is required');
+    return false
+  }
+  else if(!this.roleFormData.RoleName){
+    this.warningPopup.showWarning('Role Code is required');
+    return false
+  } else if(!this.roleFormData.RoleDescription){
+    this.warningPopup.showWarning('Role Description is required');
+    return false
+
+  } 
+   return true
+}
+
+    
+ConfirmPopup = (data) => {
+  this.confirmPopup.showConfirm(
+    'Are you sure you want to delete this record?',
+    ()=>{
+      this.delete(data);
+    },
+    ()=>{
+
+    }
+  )
+}
+
+filterByThumbnail(value){
+  if(value=="totalLocation"){
+    this.roleData=this.roleDataBackup;
+
+  }else if(value=="totalActive"){
+    this.roleData=this.roleDataBackup.filter(item => item.IsActive);
+
+  }else if(value=="totalInactive"){
+    this.roleData=this.roleDataBackup.filter(item => !item.IsActive);
+  }
+}
+
+onLocationChange(value) {
+  const selectedLocation = this.locations.find(location => location.LocationId === value);
+  if (selectedLocation) {
+    this.roleFormData.LocationName = selectedLocation.LocationName;
+  } else {
+    this.roleFormData.LocationName = null; 
+  }
+}
+
+
 }

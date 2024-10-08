@@ -2,37 +2,10 @@
 <p-toast position="top-left" key="tl"></p-toast>
 <p-toast position="top-center" key="tc"></p-toast>
 <p-toast position="bottom-center" key="bc"></p-toast>
-<div class="main-container pagedetails-header">
-  <div class="titleContainer col-12 pt-0 pl-0">
 
-    <div class="col-4 pl-0 pt-0">
-      <div class="pageTitle">User Roles</div>
-    </div>
-    <div class="col-8 text-right pt-0 pb-0 pr-0">
-      <button class="buttonTitle mt-3" (click)="RoleSidebar()">Add Role</button>
-    </div>
-
-  </div>
-  <div class="pageStatus">
-    <div class="totalRec-container" (click)="statusProgressBarClick()">
-      <div class="count">{{ documentCountList?.totalRecords || 0 }}</div>
-      <div class="thumbtitle">Total Roles</div>
-
-      <div class="totalProgressbar-cls" style="background-color:rgb(32, 172, 246) !important;"></div>
-
-    </div>
-    <div class="open-container" (click)="statusProgressBarClick()">
-      <div class="count">{{ documentCountList?.activeRecords || 0 }}</div>
-      <div class="thumbtitle">Active</div>
-      <div class="openProgressbar-cls" style="background-color: rgb(70, 211, 240);"></div>
-    </div>
-    <div class="shipped-container" (click)="statusProgressBarClick()">
-      <div class="count">{{ documentCountList?.inActiveRecords || 0 }}</div>
-      <div class="thumbtitle">Inactive</div>
-      <div class="shippedProgressbar-cls" style="background-color: rgb(31, 152, 222);"></div>
-    </div>
-  </div>
-</div>
+<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="RoleSidebar.bind(this)"
+[parentResponse]="thumbnailDetails" [sharedThumbnailFunction]="filterByThumbnail.bind(this)"
+></app-master-thumbnail>
 
 <div class="grid-dev-sec">
 
@@ -129,42 +102,72 @@
   </div>
 </div>
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
-<p-sidebar [(visible)]="addRoleFlag" position="right" (onHide)="handleSidebarHide()" [modal]="false"
-  [style]="{'width': '50%', 'height': '125vh'}" styleClass="ui-sidebar-lg">
+
+<p-sidebar [(visible)]="addRoleFlag" position="right"  [dismissible]="false" [style]="{'width': '39%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
+  <ng-template pTemplate="header">
+    <span class="font-semibold text-xl col-7 header-sec" *ngIf="!isEditFlag">Create Role</span>
+    <span class="font-semibold text-xl col-7 header-sec" *ngIf="isEditFlag">Edit Role</span>
+
+    <div class="col-5  pr-0">
+    <button
+        type="button"
+        class="p-button p-component p-button-icon-only"
+        style="float: right;"
+        (click)="handleSidebarHide()"
+        aria-label="Close">
+        <span class="col-2 py-0 text-right pl-0">
+          <img src="../../../../assets/images/close-icon.png" class="dialog-close"  />
+        </span>
+    </button>
+  </div>
+</ng-template>
   <div class="p-fluid custom-form-container">
-    <p-card header="" class="p-mb-3">
-      <div class="p-grid custom-row">
-        <div class="p-col-12 custom-col">
-            <label for="locationName">Location Name</label>
-            <span class="p-float-label">
-                <p-dropdown [options]="locations" optionLabel="LocationName" [showClear]="true"
-                    optionValue="LocationId" [autoDisplayFirst]="false" [(ngModel)]="roledata.LocationId"
-                    id="location" [filter]="true" placeholder="Select Location">
-                </p-dropdown>
-            </span>
-        </div>
-        <div class="p-col-12 custom-col">
-          <div class="p-field">
-            <label for="locationName">Role Code</label>
-            <input pInputText id="locationName" type="text" [(ngModel)]="roledata.RoleName">
+    <div class="form-section py-0">
+      <div class="form-info-card">
+    <p-card class="titleTypoh3 ">
+      <div class="header-container">
+        <div class="grid col-12 p-0 m-0">
+          <div class="col-8 p-0">  
+            <!-- <div class="p-card-title align-btm title-border">
+                <span><img src="assets/images/ph_address-book-bold.png" class="fa-icon"></span>  <span style="font-family: AvenirNextCyrMedium !important;font-size: 18px !important;">Cost Center</span> 
+            </div> -->
           </div>
         </div>
-        <div class="p-col-12 custom-col">
-          <div class="p-field">
-            <label for="locationName">Role Description</label>
-            <input pInputText id="locationName" type="text" [(ngModel)]="roledata.RoleDescription">
+      </div>
+      <div class="row col-12 pt-0 pb-0 pr-0">
+        <div class="form-group col-6 px-2 pr-0">        
+          <label for="locationName">Location Name</label>
+          <p-dropdown [options]="locations" optionLabel="LocationName" [showClear]="true"
+          optionValue="LocationId" [autoDisplayFirst]="false" [(ngModel)]="roleFormData.LocationId" (onChange)="onLocationChange($event.value)"
+          id="location" [filter]="true" placeholder="Select Location">
+      </p-dropdown>       
+      </div>
+      <div class="form-group col-6 pr-0">
+        <label for="RoleName">Role Code</label>
+        <input pInputText id="RoleName" type="text" [(ngModel)]="roleFormData.RoleName">
+      </div>
+      
+      
+
+    </div>
+
+        <div class="row col-12 pt-0 pb-0 pr-0">
+          <div class="form-group col-6 pr-0">
+            <label for="RoleDescription">Role Description</label>
+            <input pInputText id="RoleDescription" type="text" [(ngModel)]="roleFormData.RoleDescription">
           </div>
-        </div>
-        
-        <div class="p-col-12 custom-col mt-3">
-            <div class="switch-container">
+
+          <div class="form-group col-6 pr-0">
+            <div class="switch-container mt-4">
               <label for="status">Status</label>
-              <p-inputSwitch id="status" [(ngModel)]="roledata.IsActive"></p-inputSwitch>
-            </div>
-        </div>
-        </div>
-    </p-card>
-    <div class="card mt-3">
+              <p-inputSwitch id="status" [(ngModel)]="roleFormData.IsActive"></p-inputSwitch>
+            </div>  
+          </div>
+          
+      </div>
+
+      </p-card>
+      <div class="card mt-3">
         <p-tabView>
             <p-tabPanel>
                 <ng-template pTemplate="header">
@@ -175,10 +178,9 @@
                         <div *ngFor="let master of masterList" class="field-checkbox">
                             <p-checkbox
                                 [binary]="true"
-                                (ngModel)="isSelected(master)"
+                                [(ngModel)]="roleFormData.masters[master.key]"
                                 [label]="master.name"
                                 name="group"
-                                (onChange)="onMasterListChange($event, master)"
                                 [value]="master" />
                         </div>
                     </div>
@@ -193,10 +195,9 @@
                         <div *ngFor="let module of moduleList" class="field-checkbox">
                             <p-checkbox
                                 [binary]="true"
-                                (ngModel)="isModuleSelected(module)"
+                                [(ngModel)]="roleFormData.modules[module.key]"
                                 [label]="module.name"
                                 name="group"
-                                (onChange)="onModuleListChange($event, module)"
                                 [value]="module" />
                         </div>
                     </div>
@@ -206,40 +207,43 @@
                 <ng-template pTemplate="header">
                     <span class="mr-2">Functions</span>
                 </ng-template>
-                <p>
-                    {{ tabs[2].content }}
-                </p>
+
                 <div class="flex align-items-center mt-3">
                     <p-checkbox 
-                        label="Location Name"
-                        name="Location"
-                        value="LocationName" />
+                    [binary]="true"
+                    [(ngModel)]="roleFormData.functions.AutoPack"
+                    label="Auto Pack"
+                    name="group"/>
                 </div>
                 <div class="flex align-items-center mt-3">
                     <p-checkbox 
-                        label="Role Code"
-                        name="Role"
-                        value="RoleCode" />
+                    [binary]="true"
+                    [(ngModel)]="roleFormData.functions.AutoScan"
+                    label="Auto Scan"
+                    name="group"/>
                 </div>
-                <div class="flex align-items-center mt-3">
-                    <p-checkbox 
-                        label="Role Description"
-                        name="Description"
-                        value="RoleDescription" />
-                </div>
+
             </p-tabPanel>
         </p-tabView>
     </div>
+      </div>
+
+        </div>
+  
   </div>
-
-
-
-
-
-  <div class="p-mt-3">
-    <button (click)="cancelSidebar()" pButton type="button" label="Cancel" class="p-button-secondary"></button>
-    <button (click)="saveRole()" pButton type="button" label="{{roleFormBtn}}" class="p-button-primary"></button>
-
-  </div>
-
+  <ng-template pTemplate="footer">
+    <div class="row p-fluid pt-0">
+        <div class="d-flex">
+       
+            <div class="p-d-flex footer-save">
+              <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="save()">Save</button>
+              <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="edit()">Update</button>
+            </div>
+            </div>
+        </div>
+</ng-template>
 </p-sidebar>
+
+
+<app-warning-popup></app-warning-popup>
+<app-confirm-popup></app-confirm-popup>
