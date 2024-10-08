@@ -191,6 +191,7 @@
 .freight-main-table th,
 .freight-main-table td {
   border: none !important;
+  width: 140px;
 }
 
 ::ng-deep .freight-main-table tr:nth-child(odd) {
