@@ -207,7 +207,10 @@ get logoState() {
   });
 
   this.CopilotchatbotService.conversation.subscribe((val) => {
+  console.log(val);
+  this.startTypingEffect(1,val[0].content)
   this.messages = this.messages.concat(val);
+
 if (this.messages.length > 0) {
     const shippingLabelMessage = this.messages.find(message => message.type === 'shipping-label-array');
 
@@ -755,6 +758,23 @@ openDetailImage(image: string):void{
   this.openImageDialog = true;
   this.shipImage = image;
 }
+displayedMessage
+typingInterval
+typingSpeed = 50;
+private startTypingEffect(index: number, fullText: any) {
+  console.log(fullText);
+  return;
+  this.displayedMessage[index] = ''; // Reset the displayed message for this index
+  let i = 0;
 
+  this.typingInterval[index] = setInterval(() => {
+      if (i < fullText.length) {
+          this.displayedMessage[index] += fullText.charAt(i);
+          i++;
+      } else {
+          clearInterval(this.typingInterval[index]); // Stop when complete
+      }
+  }, this.typingSpeed);
+}
 
 }

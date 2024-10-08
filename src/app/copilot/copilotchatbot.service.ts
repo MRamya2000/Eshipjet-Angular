@@ -731,6 +731,54 @@ export class CopilotchatbotService {
     this.xfservice.getShipRequest(docno).subscribe(data => {
       let error = "";       
       try {
+        console.log(data?.[0]?.details);
+        let getShipStatus = data?.[0]?.details.HeaderInfo.Status
+        data = data?.[0]?.details;
+        if (getShipStatus === "Shipped" || getShipStatus === "shipped") {
+          const shipTo = `
+              Ship To:
+              Company: ${data.ShipTo.COMPANY}
+              Contact: ${data.ShipTo.CONTACT}
+              Address: ${data.ShipTo.ADDRESS_LINE1}, ${data.ShipTo.CITY}, ${data.ShipTo.STATE}, ${data.ShipTo.COUNTRY}, ${data.ShipTo.ZIPCODE}
+              Email: ${data.ShipTo.EMAIL}
+              Phone: ${data.ShipTo.PHONE}`;
+      
+          const shipFrom = `
+              Ship From:
+              Company: ${data.ShipFrom.COMPANY}
+              Contact: ${data.ShipFrom.CONTACT}
+              Address: ${data.ShipFrom.ADDRESS_LINE1}, ${data.ShipFrom.CITY}, ${data.ShipFrom.STATE}, ${data.ShipFrom.COUNTRY}, ${data.ShipFrom.ZIPCODE}
+              Email: ${data.ShipFrom.EMAIL}
+              Phone: ${data.ShipFrom.PHONE}`;
+      
+          const carrierDetails = `
+              Carrier Details:
+              Carrier: ${data.CarrierDetails.Carrier}
+              Service: ${data.CarrierDetails.ServiceName}
+              Tracking Number: ${data.Packages[0].TrackingNumber}`;
+      
+          let packagesInfo = `Packages:\n`;
+          data.Packages.forEach((pkg, index) => {
+              packagesInfo += `
+              Package ${index + 1}:
+              Weight: ${pkg.Weight} ${pkg.Weightunits}
+              Product No: ${pkg.ItemsInfo[0].ProductNo}
+              Quantity: ${pkg.ItemsInfo[0].Quantity}\n`;
+          });
+      
+          let resmsg = `Order Status: Shipped\n
+              ${shipTo}\n
+              ${shipFrom}\n
+              ${carrierDetails}\n
+              ${packagesInfo}`;
+      
+          const usercustomMessage = new Message('user', resmsg, 'custom-text');
+          setTimeout(() => {
+              this.conversation.next([usercustomMessage]);
+          }, 200);
+          return;
+      }
+      
         if (data.length === 0) {            
           error = "Invalid Doc Number";            
           messagereturn = error;
