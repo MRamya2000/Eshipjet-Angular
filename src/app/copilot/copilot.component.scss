@@ -1033,7 +1033,7 @@ body {
     float: right;
   } 
 .message-container-open {
-  margin-bottom: 10px; /* Adds some space between messages */
+  margin-bottom:0px; /* Adds some space between messages */
   width: 92%;
   margin-right: 55px;
   float: right;
@@ -1131,3 +1131,84 @@ body {
     margin-top:5rem;
   }
 }
+
+
+/// Here Comes Shipping Label 
+
+ .shipping-label-array-open  {
+  /* border: 1px solid #ddd; */
+  clear: both;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  left: 10%;
+  margin-bottom: 10px;
+  width: 85%;
+  margin-right: 22rem;
+  float: right;
+  margin-top: 0rem;
+  height: 68vh;
+}
+
+.shipping-label-array-closed {
+  margin-bottom: 40px;
+  border: 1px solid #ddd;
+  clear: both;
+  display: flex;
+  flex-direction: column;
+  width: 88%;
+  position: relative;
+  left: 9%;
+}
+
+:host ::ng-deep .g-slider{
+//  background-color:linear-gradient(315deg, #f3f4f7 0%, #caccd1 74%) !important;
+  background-color: grey;
+// background-image: linear-gradient(315deg, #f3f4f7 0%, #caccd1 74%);
+}
+
+.feedback-container  {
+  padding: 10px;
+  border-radius: 4px;
+  position: relative;
+  left: 12%;
+  bottom: 0rem;
+
+}
+
+.feedback-container h3 {
+  margin-bottom: 10px; /* Space below heading */
+}
+
+.feedback-icons {
+  display: flex;
+  justify-content: space-around; /* Space icons evenly */
+  margin-bottom: 10px; /* Space below feedback icons */
+}
+
+.feedback-icon {
+  background: none; /* Remove background */
+  border: none; /* Remove border */
+  cursor: pointer; /* Pointer cursor for button */
+  font-size: 24px; /* Adjust size of the icons */
+  color: #007bff; /* Icon color */
+}
+
+.feedback-icon:hover {
+  color: #0056b3; /* Change color on hover */
+}
+
+.download-all-button {
+  padding: 8px 12px;
+  font-size: 14px;
+  background-color: #007bff; /* Button color */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.download-all-button i {
+  margin-right: 5px; /* Space between icon and text */
+}
+
