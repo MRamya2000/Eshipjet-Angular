@@ -975,11 +975,70 @@ export class ShipRequestComponent implements OnInit {
   cancelledRecordsCount;
   shippedRecordsCount;
   documentCountList: any;
+
+  locationMasterData:any;
+  statusOptions:any;
+  carrierOptions:any;
+  locationOptions:any;
+  selectedLocation:any;
+  selectedStatus:any;
+  selectedCountry:any;
+  selectedCarrier:any;
+  filters:any={};
+  selectedCostCenter:any;
+  costCenterOptions:any;
+  updateFilterOptions = (data)=>{
+      this.locationMasterData = data;
+      this.statusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
+      const requiredStatuses = [
+        "Shipped",
+        "In-Transit",
+        "Delivered",
+        "Cancelled"
+      ];
+      this.statusOptions = [{ id: null, description: 'Select' },...this.statusOptions.filter(status => 
+        requiredStatuses.includes(status.description)
+      )];
+      this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carriers];
+      this.locationOptions = [{ id: null, LocationName: 'Select' }, ...data?.location];
+      this.costCenterOptions = [{label:"Select", value: null},{ label: 'Cost Center 1', value: 'costcenter1' }];
+      this.selectedCostCenter = null;
+      // this.serviceNames = [{ id: null, name: 'Select' }, ...data?.carrierservices];
+      this.selectedLocation = data?.xLocationId;
+      // Set the default date to be one week back from today
+    const currentDate = new Date();
+    const oneWeekBack = new Date();
+    oneWeekBack.setDate(currentDate.getDate() - 7);
+
+    this.filters['shipDateFrom'] = oneWeekBack;
+    this.filters['shipDateTo'] = currentDate;
+    this.selectedStatus = null;
+    this.selectedCarrier = null;
+  }
+  updateCarrierOptions(locationId: number): void {
+    // Filter the carrier options based on the selected location
+    this.carrierOptions = [
+      { id: null, CarrierName: 'Select' },
+      ...this.locationMasterData?.carriers.filter((item) => item.LocationId === locationId)
+    ];
+
+    // Clear the selected carrier
+    this.selectedCarrier = null;
+
+    if(locationId === null){
+      this.selectedLocation = null;
+    }
+  }
+  onLocationChange(event: any): void {
+    const selectedLocationId = event.value;
+    this.updateCarrierOptions(selectedLocationId);
+  }
   ngOnInit(): void {
     console.log(this.userId);
     // this.locationData = this.storageService.getItem('data');
     // Call the service method to post the column conf
     this.xfservice.getLocationMasterData().subscribe((data) => {
+      this.updateFilterOptions(data);
       this.progressDetails.shipmentState = data.shipmentstatuses;
       this.isProgressDataAvl = true;
       this.locationData = data;
