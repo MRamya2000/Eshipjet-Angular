@@ -1013,17 +1013,29 @@ loadTableData(value){
 
 getLatestRecords(data) {
   return data.map(function(entry) {
-      const latestDetail = entry.details.reduce(function(latest, current) {
-          const latestTime = new Date(`1970-01-01T${latest.time}`);
-          const currentTime = new Date(`1970-01-01T${current.time}`);
-          return currentTime > latestTime ? current : latest;
+      const allSameTime = entry.details.every(function(detail) {
+          return detail.time === entry.details[0].time;
       });
-      return {
-          date: entry.date,
-          details: [latestDetail]
-      };
-  });
 
+      if (allSameTime) {
+          // If all records have the same time, return the first one
+          return {
+              date: entry.date,
+              details: [entry.details[0]]
+          };
+      } else {
+          // Otherwise, find the latest detail
+          const latestDetail = entry.details.reduce(function(latest, current) {
+              const latestTime = new Date(`1970-01-01T${latest.time}`);
+              const currentTime = new Date(`1970-01-01T${current.time}`);
+              return currentTime > latestTime ? current : latest;
+          });
+          return {
+              date: entry.date,
+              details: [latestDetail]
+          };
+      }
+  });
 }
 
 }
