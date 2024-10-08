@@ -107,6 +107,7 @@ export class UserRolesComponent implements OnInit {
   selecteModules: any[];
   masterList: any[];
   moduleList: any[];
+  xLocationId: any;
 
   constructor(private xfservice: ERPSHIPService,
     private userdata: UserDataService,
@@ -119,7 +120,9 @@ export class UserRolesComponent implements OnInit {
     this.xfservice.getLocationMasterData().subscribe((data) => {
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
       this.locationMasterData = data;
+      this.xLocationId=this.locationMasterData.xLocationId
       this.locations = Object.assign(this.locationMasterData['location']);
+      this.onLocationChange(this.xLocationId)
     });
     
   }
@@ -254,7 +257,7 @@ export class UserRolesComponent implements OnInit {
   
   resetForm(){
     this.roleFormData={
-      "LocationId": "",
+      "LocationId": this.xLocationId,
       "LocationName": "",
       "RoleName": "",
       "RoleDescription": "",
