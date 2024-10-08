@@ -74,6 +74,8 @@ export class CommonMasterComponent {
   countries: any;
   locationList:any;
   dropdownsData:any;
+  locationMasterData:any = {};
+  actionableDropdowns: any;
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -123,14 +125,20 @@ export class CommonMasterComponent {
     });
     
     // Call the service method to post the column conf   masterPageData
+    let actionableDropdowns = [];
     this.xfservice.getLocationMasterData().subscribe((data) => {
+      this.locationMasterData = data;
       this.formFieldSections.forEach((section)=>{
         section?.masterFormFields?.forEach((field)=>{
           if(field.type == "dropdown" && data[field.mappedOptionList]){
+            if(field?.isActionable){
+              actionableDropdowns.push(field);
+            }
             field.options = [...data[field.mappedOptionList]];
           }
         })
-      })
+      });
+      this.actionableDropdowns = [...actionableDropdowns];
     });
 
     this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
@@ -174,6 +182,11 @@ export class CommonMasterComponent {
     this.resetForm()
     this.addCostCenterFlag=true;
     this.showSidebarOverlay = true;
+    this.actionableDropdowns.forEach(rec=>this.onDropdownChange(
+      { value: this.locationMasterData.xLocationId },
+      rec
+    )
+  )
   }
   handleSidebarHide(){
     this.showSidebarOverlay = false;
