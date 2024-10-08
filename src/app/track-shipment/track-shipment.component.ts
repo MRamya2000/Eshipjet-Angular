@@ -277,6 +277,8 @@ colorCache: { [key: string]: string } = {};
   filterEventData: any;
   filterShipment: any;
   finalColumns: { header: string; fieldName: string; fieldType: string; editable: boolean; visible: boolean; datatype: string; }[];
+  loadAllTackStatusFlag: boolean;
+  displayTrackStatusArray: any;
 
 
 
@@ -681,6 +683,7 @@ colorCache: { [key: string]: string } = {};
         // this.selectedShippingStatusData = data[0];
         this.shippingStatusData = shippingStatus;
         this.filterEventData=this.transformDataList(this.selectedShippingStatusData)
+        this.displayTrackStatusArray=this.loadTableData('plus');
         if(this.selectedShippingStatusData.length > 0){
           //
           Promise.resolve(formatTrackingData(this.selectedShippingStatusData)).then((x) => {
@@ -995,9 +998,50 @@ receiveData(data:any) {
   this.finalColumns = data;
 }
 
+loadTableData(value){
+  if(value=='plus'){
+    this.loadAllTackStatusFlag=true;
+    this.displayTrackStatusArray=this.filterEventData;
+  }
+  else{
+    this.loadAllTackStatusFlag=false;
+    this.displayTrackStatusArray=this.getLatestRecords(this.filterEventData);
+  }
+
+  return this.displayTrackStatusArray;
+}
+
+getLatestRecords(data) {
+  return data.map(function(entry) {
+      const allSameTime = entry.details.every(function(detail) {
+          return detail.time === entry.details[0].time;
+      });
+
+      if (allSameTime) {
+          // If all records have the same time, return the first one
+          return {
+              date: entry.date,
+              details: [entry.details[0]]
+          };
+      } else {
+          // Otherwise, find the latest detail
+          const latestDetail = entry.details.reduce(function(latest, current) {
+              const latestTime = new Date(`1970-01-01T${latest.time}`);
+              const currentTime = new Date(`1970-01-01T${current.time}`);
+              return currentTime > latestTime ? current : latest;
+          });
+          return {
+              date: entry.date,
+              details: [latestDetail]
+          };
+      }
+  });
+}
+
 }
   
 function subscribe(arg0: (data: any) => void) {
   throw new Error('Function not implemented.');
 }
+
 

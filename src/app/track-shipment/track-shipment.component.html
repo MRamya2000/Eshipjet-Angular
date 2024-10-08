@@ -667,22 +667,27 @@
                         <th>Time</th>
                         <th></th> <!-- Placeholder for the timeline -->
                         <th>Status</th>
-                        <th>Location</th>
+                        <th>Location
+                            <span class="load-track-table-data">
+                                <i class="pi pi-plus" *ngIf="!loadAllTackStatusFlag" (click)="loadTableData('plus')"></i>
+                                <i class="pi pi-minus" *ngIf="loadAllTackStatusFlag" (click)="loadTableData('minus')"></i>
+                            </span>
+                        </th>
                     </tr>
                     </thead>
                     <tbody>
-                    <ng-container *ngFor="let event of filterEventData; let i = index">
+                    <ng-container *ngFor="let event of displayTrackStatusArray; let i = index">
                         <ng-container *ngFor="let detail of event.details; let j = index">
                         <tr [ngStyle]="{'background-color': getRowBackgroundColor(event.date)}">
                             <td *ngIf="j === 0" [attr.rowspan]="event.details.length">{{ event.date }}</td>
                             <td>{{ detail.time }}</td>
                             <td class="timeline-bar">
-                            <i  *ngIf="!(i === filterEventData.length -1 && j === event.details.length -1)" class="pi pi-circle timeline-icon"></i>
-                            <i *ngIf="(i === filterEventData.length -1 && j === event.details.length -1 )" class="pi pi-check-circle timeline-check-circle"></i>
+                            <i  *ngIf="!(i === displayTrackStatusArray.length -1 && j === event.details.length -1)" class="pi pi-circle timeline-icon"></i>
+                            <i *ngIf="(i === displayTrackStatusArray.length -1 && j === event.details.length -1 )" class="pi pi-check-circle timeline-check-circle"></i>
                             <span *ngIf="i === 0 && j === 0" class="timeline-line-top"></span>
-                            <span *ngIf="(i !== 0 || j !== 0) && !(i === filterEventData.length -1 && j === event.details.length -1)" class="timeline-line"></span>
-                            <span *ngIf="(i === filterEventData.length -1 && j === event.details.length -1 ) " class="timeline-line-bottom-check-circle"></span>
-                            <!-- <span *ngIf="(i === filterEventData.length -1 && j === event.details.length -1 && detail.status==='DELIVERED' ) " class="timeline-line-bottom-check-circle"></span> -->
+                            <span *ngIf="(i !== 0 || j !== 0) && !(i === displayTrackStatusArray.length -1 && j === event.details.length -1)" class="timeline-line"></span>
+                            <span *ngIf="(i === displayTrackStatusArray.length -1 && j === event.details.length -1 ) " class="timeline-line-bottom-check-circle"></span>
+                            <!-- <span *ngIf="(i === displayTrackStatusArray.length -1 && j === event.details.length -1 && detail.status==='DELIVERED' ) " class="timeline-line-bottom-check-circle"></span> -->
                             
                         </td>
                             <td>{{ detail.status }}</td>
