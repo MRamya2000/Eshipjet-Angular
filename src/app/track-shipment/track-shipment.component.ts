@@ -484,7 +484,7 @@ colorCache: { [key: string]: string } = {};
     
     this.xfservice.getLocationMasterData().subscribe((data) => {
       this.locationMasterData = data;
-      this.countryOptions = [{ id: null, name: 'Select' }, ...data.countrylist];
+      this.countryOptions = [{ id: null, name: 'Select' }, ...data.countrylist.sort((a, b) => a.name.localeCompare(b.name))];
       this.feederSystemOptions = [{id:null , Name:"Select"}, ...this.locationMasterData.erp.filter((item)=> item.LocationId === data.xLocationId )]
       this.statusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
       const requiredStatuses = [
