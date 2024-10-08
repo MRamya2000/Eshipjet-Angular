@@ -784,22 +784,42 @@ export class DashboardHeaderComponent implements OnInit {
   }
 
   filterShipment(search) {
-    var filterData = this.filterHistoryOrders.filter(
-      (item) => item.details?.HeaderInfo?.DocumentNumber === search.toString()
-    );    
-    if (filterData.length > 0) {
-      this.shipment = filterData[0].details;
-      if(this.isFromShipNow){
-      this.shipment.HeaderInfo.ShipmentType="Business"
-      }
-      const value = this.form.get('selectedFilter')?.value;
-      this.searchTerm = this.shipment.HeaderInfo.DocumentNumber;
-      this.dataEmitter.emit(this.shipment);
-      this.updateHeaderFormData(this.shipment);
-    } else {
-      // this.dataEmitter.emit(this.shipment);
-      this.warningPopup.showWarning('Order record not found');
-    }
+
+    this.xfservice.getShipmentByDocumentNo(search).subscribe({
+      next: (response:any) => {
+        if(response && response.length>0){
+          this.shipment = response[0].details;
+        }
+        else{
+          var filterData = this.filterHistoryOrders.filter(
+            (item) => item.details?.HeaderInfo?.DocumentNumber === search.toString()
+          );  
+          if (filterData.length > 0) {
+            this.shipment = filterData[0].details;
+            
+          }
+          else {
+            // this.dataEmitter.emit(this.shipment);
+            this.warningPopup.showWarning('Order record not found');
+            return;
+          }
+          
+        }
+        if(this.isFromShipNow){
+          this.shipment.HeaderInfo.ShipmentType="Business"
+          }
+          const value = this.form.get('selectedFilter')?.value;
+          this.searchTerm = this.shipment.HeaderInfo.DocumentNumber;
+          this.dataEmitter.emit(this.shipment);
+          this.updateHeaderFormData(this.shipment);
+      
+      },
+      error: (err) => {
+        
+      },
+    });
+      
+    
   }
 
   updateHeaderFormData(data) {
