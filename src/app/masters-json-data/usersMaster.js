@@ -136,7 +136,7 @@ export const userMaster = {
     'id'
   ],
   thumbnailDetails: {
-    Title: 'Total ship from Users',
+    Title: 'Users',
     buttonName: 'Add User',
     totalCountLabel: 'Total Users'
   },
@@ -239,6 +239,6 @@ export const userMaster = {
 
       ]
     }],
-  popupFormHeader: "Create User",
+  popupFormHeader: "Create a User",
   pageTitle: 'Users',
 }

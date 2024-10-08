@@ -356,10 +356,10 @@ export class AddressBookComponent {
             'totalInactive' : inactiveCount|| 0,
           }
           this.thumbnailDetails={
-            Title:'Total ship from Address Book',
-            buttonName:'Add Address Book',
+            Title:'Address Book',
+            buttonName:'Add Address',
             documentCountList:documentCountList,
-            totalCountLabel: 'Address Books'
+            totalCountLabel: 'Total Addresses'
 
           }
           this.isDataLoaded = true;

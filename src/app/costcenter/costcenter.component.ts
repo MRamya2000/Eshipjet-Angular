@@ -178,10 +178,10 @@ export class CostCenterComponent {
             'totalInactive' : inactiveCount|| 0,
           }
           this.thumbnailDetails={
-            Title:'Total ship from Cost Center',
+            Title:'Cost Centers',
             buttonName:'Add Cost Center',
             documentCountList:documentCountList,
-            totalCountLabel: 'Cost Centers'
+            totalCountLabel: 'Total Cost Centers'
           }
           this.isDataLoaded = true;
           this.costCenterData=this.costCenterDataBackup
