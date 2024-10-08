@@ -601,6 +601,6 @@ export class ShipNowService {
   ////////////////////////////End Paccurate Changes///////////////////////////////////${this.baseUrl}
 
   doShippingbyNameCopilot(payload:any): Observable<any> {
-    return this.http.get<any>(`http://localhost:3000/shippercopilot?company=${payload}`);
+    return this.http.get<any>(`${this.baseUrl}/shippercopilot?company=${payload}`);
   }
 }
