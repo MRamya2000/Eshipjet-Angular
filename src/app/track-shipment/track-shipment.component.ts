@@ -683,7 +683,7 @@ colorCache: { [key: string]: string } = {};
         // this.selectedShippingStatusData = data[0];
         this.shippingStatusData = shippingStatus;
         this.filterEventData=this.transformDataList(this.selectedShippingStatusData)
-        this.displayTrackStatusArray=this.loadTableData('plus');
+        this.displayTrackStatusArray=this.loadTableData('minus');
         if(this.selectedShippingStatusData.length > 0){
           //
           Promise.resolve(formatTrackingData(this.selectedShippingStatusData)).then((x) => {
