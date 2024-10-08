@@ -17,7 +17,7 @@
                     <div *ngIf="x==0" class="flex justify-content-between grid col-12 ps-2"
                         style="padding-bottom: 0px !important;">
                         <ng-container *ngFor="let status of statusOptions">
-                            <div class="col ps-0 border-round-sm totalRec-container">
+                            <div *ngIf="status.id !== null" class="col ps-0 border-round-sm totalRec-container">
                                 <div class="w-6rem">
                                     <span class="count text-left font-bold text-base">{{status.count}}</span>
                                 </div>
@@ -26,7 +26,7 @@
                     </div>
                      <div *ngIf="x==1" class="flex justify-content-between grid col-12 ps-2 pt-0">
                         <ng-container *ngFor="let status of statusOptions">
-                            <div class="col pt-0 ps-0 border-round-sm">
+                            <div  *ngIf="status.id !== null" class="col pt-0 ps-0 border-round-sm">
                                 <div class="w-6rem">
                                     <span class="text-left font-bold thumbtitle">{{status.description}}</span>
                                 </div>
@@ -37,7 +37,7 @@
                         style="padding-bottom: 10px !important;">
                         <ng-container *ngFor="let status of statusOptions">
                             <!-- <span>{{status.description}}</span> -->
-                            <div class="totalProgressbar col pr-2 mr-1 border-round-sm {{status.active}}"
+                            <div  *ngIf="status.id !== null" class="totalProgressbar col pr-2 mr-1 border-round-sm {{status.active}}"
                                 (click)="changeStatus(status)"
                                 [ngClass]="{'shipped': status.code === 'SPD', 'tracking' : status.code === 'INT','delivered': status.code === 'DLV', 'cancelled' : status.code === 'CAN' }"
                                 [ngStyle]="{'background-color': status.colorpicker, 'cursor': 'pointer'}">
@@ -390,7 +390,7 @@
                 <div class="pt-2">
                     <p-dropdown id="ddlLocation" [options]="locationOptions" class="dropDownCss"
                     [(ngModel)]="selectedLocation" [filter]="true" [showClear]="true"
-                    placeholder="Select Location" optionLabel="LocationName" optionValue="LocationId">
+                     optionLabel="LocationName" optionValue="LocationId" (onChange)="onLocationChange($event)">
                 </p-dropdown>
                 </div>                   
             </div>
@@ -403,7 +403,7 @@
                 </div>
                 <div class="pt-2">
                     <p-dropdown id="ddlCarrier" [options]="carrierOptions" [(ngModel)]="selectedCarrier" class="dropDownCss" [filter]="true"
-                    [showClear]="true" placeholder="Select" optionLabel="CarrierName" optionValue="id">
+                    [showClear]="true" optionLabel="CarrierName" optionValue="id">
                 </p-dropdown>
                 </div>
             </div>
@@ -416,8 +416,8 @@
 
                 </div>
                 <div class="pt-2">
-                    <p-dropdown id="ddlPaymentType" [options]="paymentTypeOptions" [(ngModel)]="Track" class="dropDownCss" optionLabel="label"
-                    optionValue="value" placeholder="Select Payment Type"></p-dropdown>
+                    <p-dropdown id="ddlPaymentType" [options]="paymentTypeOptions" [(ngModel)]="selectedPaymentType" class="dropDownCss" optionLabel="label"
+                    optionValue="value"></p-dropdown>
                 </div>
             </div>
         </div>
@@ -427,7 +427,7 @@
             </div>
             <div class="pt-2">
                 <div class="p-inputgroup p-input-icon-right">
-                    <i class="serch-div pi pi-search"></i>
+                    <!-- <i class="serch-div pi pi-search"></i> -->
                     <input id="poNumber" type="text" pInputText [(ngModel)]="Track" class="inputTextCss" maxlength="30" />
                 </div>
             </div>
@@ -439,7 +439,7 @@
 
             <div class="p-inputgroup p-input-icon-right">
                 <div>
-                    <label for="fromDate">Ship From Date</label>
+                    <label for="fromDate">Ship From</label>
                 </div>
                 <div class="pt-2">
                     <p-calendar inputId="from" [(ngModel)]="filters['shipDateFrom']" class="calendarCss" dateFormat="yy-mm-dd"></p-calendar>
@@ -450,7 +450,7 @@
 
             <div class="p-inputgroup p-input-icon-right">
                 <div>
-                    <label for="fromDate">Ship From Date</label>
+                    <label for="fromDate">Ship To</label>
                 </div>
                 <div class="pt-2">
                     <p-calendar inputId="to" [(ngModel)]="filters['shipDateTo']" class="calendarCss" dateFormat="yy-mm-dd"></p-calendar>
@@ -464,7 +464,7 @@
                 </div>
                 <div class="pt-2">
                     <div class="p-inputgroup p-input-icon-right">
-                        <i class="serch-div pi pi-search"></i>
+                        <!-- <i class="serch-div pi pi-search"></i> -->
                         <input id="shipperName" [(ngModel)]="Track" type="text" class="inputTextCss" pInputText  />
                 </div>
                 </div>               
@@ -478,7 +478,7 @@
                 </div>
                 <div class="pt-2">
                     <div class="p-inputgroup p-input-icon-right">
-                        <i class="serch-div pi pi-search"></i>
+                        <!-- <i class="serch-div pi pi-search"></i> -->
                         <input id="shipToCompany" type="email" pInputText [(ngModel)]="Track" class="inputTextCss" maxlength="30" />
                 </div>
                 </div>
@@ -495,7 +495,7 @@
                 </div>
                 <div class="pt-2">
                     <div class="p-inputgroup p-input-icon-right">
-                        <i class="serch-div pi pi-search"></i>
+                        <!-- <i class="serch-div pi pi-search"></i> -->
                         <input id="costCenter" type="text" pInputText [(ngModel)]="Track" class="inputTextCss" maxlength="30" />
                 </div>
                 </div>               
@@ -508,8 +508,8 @@
                     <label for="feederSystem">Feeder System</label>
                 </div>
                 <div class="pt-2">
-                    <p-dropdown id="ddlFeederSystem" [options]="feederSystemOptions" [(ngModel)]="Track"
-                    optionLabel="FEEDERSYSTEM_NAME" placeholder="Select Feeder System" class="dropDownCss"></p-dropdown>
+                    <p-dropdown id="ddlFeederSystem" [options]="feederSystemOptions" [(ngModel)]="selectedFeederSystem"
+                    optionLabel="Name" optionValue="id" class="dropDownCss"></p-dropdown>
                 </div>
             </div>
         </div>
@@ -545,7 +545,7 @@
                 </div>
                 <div class="pt-2">
                     <p-dropdown id="ddlCountry" [options]="countryOptions" [(ngModel)]="selectedCountry" class="dropDownCss" optionLabel="name"
-                    placeholder="Select Country" optionValue="id" [filter]="true" [showClear]="true">
+                     optionValue="id" [filter]="true" [showClear]="true">
                 </p-dropdown>
                 </div>
             </div>
@@ -558,7 +558,7 @@
                 </div>
                 <div class="pt-2">
                     <p-dropdown id="ddlStatus" [options]="statusOptions" [(ngModel)]="selectedStatus" class="dropDownCss"
-                    optionLabel="description" optionValue="id" placeholder="Select Status">
+                    optionLabel="description" optionValue="id" >
                 </p-dropdown>
                 </div>
             </div>
@@ -571,7 +571,7 @@
                 </div>
                 <div class="pt-2">
                     <div class="p-inputgroup p-input-icon-right">
-                        <i class="serch-div pi pi-search"></i>
+                        <!-- <i class="serch-div pi pi-search"></i> -->
                         <input id="user" type="text" pInputText [(ngModel)]="Track" maxlength="30" class="inputTextCss" />
                 </div>
                 </div>

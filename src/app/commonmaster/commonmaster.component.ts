@@ -74,6 +74,8 @@ export class CommonMasterComponent {
   countries: any;
   locationList:any;
   dropdownsData:any;
+  locationMasterData:any = {};
+  actionableDropdowns: any;
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -123,14 +125,20 @@ export class CommonMasterComponent {
     });
     
     // Call the service method to post the column conf   masterPageData
+    let actionableDropdowns = [];
     this.xfservice.getLocationMasterData().subscribe((data) => {
+      this.locationMasterData = data;
       this.formFieldSections.forEach((section)=>{
         section?.masterFormFields?.forEach((field)=>{
           if(field.type == "dropdown" && data[field.mappedOptionList]){
+            if(field?.isActionable){
+              actionableDropdowns.push(field);
+            }
             field.options = [...data[field.mappedOptionList]];
           }
         })
-      })
+      });
+      this.actionableDropdowns = [...actionableDropdowns];
     });
 
     this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
@@ -142,9 +150,18 @@ export class CommonMasterComponent {
             this.currentMasterDataBackup.forEach((item: any) => {
                 item.buttonItem=this.generateItems(item)
             });
+            let filterStr = this.currentMaster?.thumbNailFilter;
             const totalCount=this.currentMasterDataBackup.length;
-            const activeCount = this.currentMasterDataBackup.filter(item => item.status).length;
-            const inactiveCount = this.currentMasterDataBackup.filter(item => !item.status).length;
+            const activeCount = this.currentMasterDataBackup.filter(item => {
+              let filterConfig = item?.hasOwnProperty(filterStr);
+              filterConfig = filterConfig ? filterStr : 'status';
+              return item?.[filterConfig];
+            }).length;
+            const inactiveCount = this.currentMasterDataBackup.filter(item => {
+              let filterConfig = item?.hasOwnProperty(filterStr);
+              filterConfig = filterConfig ? filterStr : 'status';
+              return !item?.[filterConfig];
+            }).length;
             const documentCountList = {
               [this.currentMaster.documentCountList?.total]: totalCount|| 0,
               [this.currentMaster.documentCountList?.active] : activeCount|| 0,
@@ -165,6 +182,11 @@ export class CommonMasterComponent {
     this.resetForm()
     this.addCostCenterFlag=true;
     this.showSidebarOverlay = true;
+    this.actionableDropdowns.forEach(rec=>this.onDropdownChange(
+      { value: this.locationMasterData.xLocationId },
+      rec
+    )
+  )
   }
   handleSidebarHide(){
     this.showSidebarOverlay = false;
@@ -260,14 +282,23 @@ validform(){
 }
 
 filterByThumbnail(value){
+  let filterStr = this.currentMaster?.thumbNailFilter;
   if(value== this.currentMaster.documentCountList?.total){
     this.masterPageData=this.currentMasterDataBackup;
 
   }else if(value== this.currentMaster.documentCountList?.active){
-    this.masterPageData=this.currentMasterDataBackup.filter(item => (item?.[this.currentMaster?.thumbNailFilter] || item.status));
+    this.masterPageData=this.currentMasterDataBackup.filter(item => {
+      let filterConfig = item?.hasOwnProperty(filterStr);
+      filterConfig = filterConfig ? filterStr : 'status';
+      return item?.[filterConfig];
+    });
 
   }else if(value==this.currentMaster.documentCountList?.inActive){
-    this.masterPageData=this.currentMasterDataBackup.filter(item => !item.status);
+    this.masterPageData=this.currentMasterDataBackup.filter(item => {
+      let filterConfig = item?.hasOwnProperty(filterStr);
+      filterConfig = filterConfig ? filterStr : 'status';
+      return !item?.[filterConfig];
+    });
   }
 }
 onDropdownChange(event,data:any = {}){

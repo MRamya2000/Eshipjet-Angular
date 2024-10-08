@@ -92,10 +92,9 @@
   justify-content: space-between;
   align-items: center;
   padding: 20px 0;
-  border-bottom: 1px solid #E0E0E0;
   margin-bottom: 5px;
   margin-top: 0px;
-  width: 53vw;
+  width: 54vw;
 }
 .sidebar-header-history-label{
   display: flex;
@@ -112,8 +111,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 0 !important;
-  border-bottom: 1px solid #E0E0E0;
+  padding: 8px 0 !important;
   margin-bottom: 5px;
   margin-top: 0px;
   width: 53vw;
@@ -156,32 +154,38 @@
   color: #898a8f;
 }
 
-.dynamicHeight{
-  height: 83.3vh !important; 
-  overflow: auto !important;
-}
+// .dynamicHeight{
+//   height: 83.3vh !important; 
+//   overflow: auto !important;
+// }
 
 .dynamicHeightLabel{
   height: 83.4vh !important; 
   overflow: auto;
 }
 
-.dynamicHeight{
-  height: 84.7vh; 
-  overflow: auto;
-}
+// .dynamicHeight{
+//   height: 84.7vh; 
+//   overflow: auto;
+// }
 .dynamicHeightLabel{
   height: 84.6vh; 
   overflow: auto;
 }
 
-.freight-main-table{
-  background-color: #fff !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
- }
-
  .freight-main-table {
-  border: none !important;
+  background: #fff !important;
+    border-radius: 4px !important;
+    height: 755px;
+    padding: 1rem !important;
+    padding-right: 7px !important;
+    padding-left: 15px !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+::ng-deep .p-datatable-scrollable>.p-datatable-wrapper {     
+  height: 77.1vh !important;
+  overflow: auto !important; 
 }
 
 .freight-main-table th,
@@ -202,4 +206,64 @@
 ::ng-deep .freight-main-table .alt-row {
   background-color: grey !important;
 }
+
+::ng-deep .p-sidebar-header {
+  padding: 0px !important;
+  background-color: white !important;
+  font-family: AvenirNextCyrMedium !important;
+  box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
+}
+
+::ng-deep .custom-paginator {
+  padding: 2px !important;
+}
+
+::ng-deep .p-fluid {
+  height: 0px !important;
+  overflow: auto !important;
+  margin-bottom: 0px !important; 
+  border-radius: 10px;
+}
+.footer-sec {
+  border-top: 1px solid #ccc !important;
+  display: flex;
+  justify-content: end;
+  padding-top: 0.5rem;
+  // padding: 0.5rem 1.5rem 1rem 0.5rem !important;
+  margin: 0px !important;
+}
+
+:host :ng-deep .p-sidebar .p-sidebar-header + .p-sidebar-content  {
+  padding-bottom: 0px !important;
+}
+
+:host ::ng-deep .p-datatable-wrapper {
+  height: 77.1vh !important;
+  overflow: auto !important; 
+}
+
+.frieghtReviewBtn {
+  font-family: AvenirNextCyrMedium !important;
+  background: #4E9C2D !important;
+  color: #fff !important;
+  border-radius: 4px !important;
+  border: 1px solid #4E9C2D !important;
+  font-size: 16px !important;
+  padding: 7px 30px;
+}
+
+
+.frieghtReviewBtn:hover {
+  background-color: #258f1d !important;
+  border: 1px solid #258f1d !important;
+  font-size: 16px !important;
+  justify-content: space-between;
+  border-radius: 4px 4px 4px 4px !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  padding: 7px 30px;
+}
+ 
+  
+  
 

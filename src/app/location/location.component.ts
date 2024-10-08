@@ -244,15 +244,15 @@ export class LocationComponent {
           const inactiveCount = this.locationDataBackup.filter(item => !item.IsActive).length;
 
           const documentCountList = {
-            'totalLocation': totalCount|| 0,
+            'totalRecords': totalCount|| 0,
             'totalActive' : activeCount|| 0,
             'totalInactive' : inactiveCount|| 0,
           }
           this.thumbnailDetails={
-            Title:'Total ship from Locations',
+            Title:'Ship From Locations',
             buttonName:'Add Location',
             documentCountList:documentCountList,
-            totalCountLabel: 'Locations'
+            totalCountLabel: 'Total Locations'
 
           }
           this.isDataLoaded = true;
@@ -417,7 +417,7 @@ validform(){
 }
 
 filterByThumbnail(value){
-  if(value=="totalLocation"){
+  if(value=='totalRecords'){
     this.locationData=this.locationDataBackup;
 
   }else if(value=="totalActive"){
