@@ -105,7 +105,6 @@ export class ShipNowComponent {
   ) {}
 
   ngOnInit() {
-    debugger
     this.isFooterEnabled=true;
     this.isShippedRecord=false;
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
@@ -301,7 +300,6 @@ export class ShipNowComponent {
     dataFromShipRequest.isFooterEnabled = true;
     this.rowDataFromShipRequest.setShipFromData(null);
     let fromURL = this.rowDataFromShipRequest.getFromURLData();
-    debugger
     this.isShippedRecord = !(
       dataFromShipRequest?.isOpenStatus ?? dataFromShipRequest?.isFooterEnabled
     );
