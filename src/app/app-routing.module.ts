@@ -218,6 +218,18 @@ const routes: Routes = [
         component: UserRolesComponent,
         pathMatch: 'full',
       },
+      {
+        path: 'orderTypes',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'orderTypes'}
+      },
+      {
+        path: 'erp',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'erpMaster'}
+      },
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,

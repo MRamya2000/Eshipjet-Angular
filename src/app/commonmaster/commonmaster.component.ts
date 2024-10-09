@@ -10,6 +10,9 @@ import { ERPSHIPService } from '../erpship.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { ZIndexService } from '../services/zindex.service';
 import {userMaster} from '../masters-json-data/usersMaster';
+import {orderTypes} from '../masters-json-data/orderTypesMaster';
+import {erpMaster} from '../masters-json-data/erpMaster';
+
 
 interface ModuleConfig {
   [key: string]: string[];
@@ -25,7 +28,9 @@ export class CommonMasterComponent {
 
   // add your master json data to multipleMasters object
   multipleMasters:any = {
-    userMaster
+    userMaster,
+    orderTypes,
+    erpMaster
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
