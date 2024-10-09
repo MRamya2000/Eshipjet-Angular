@@ -3,60 +3,36 @@
 <p-toast position="top-center" key="tc"></p-toast>
 <p-toast position="bottom-center" key="bc"></p-toast>
 
-<p-overlayPanel #ot header="Configure Fields" [showCloseIcon]="true" [style]="{ 'min-width': '300px' }"  [dismissable]="true">
-
-    <!-- <ng-template pTemplate="headless">
-        <div class="p-2">
-            <div class="sidebar-header">
-                <h5>Recent Ship Requests</h5>
-            </div>
-            <div class="shipment-card-container"
-                *ngIf="(filteredShipments!=undefined && filteredShipments.length > 0); else noData">
-                <div class="shipment-card" *ngFor="let shipment of filteredShipments">
-                    <span style="cursor: pointer;" (click)="selectHistory(shipment)">
-                        {{shipment.details.HeaderInfo.DocumentNumber}}
-                    </span>
-                    <span>{{shipment.details.HeaderInfo.CreatedDate | date:'MM/dd/yyyy'}}</span>
-                    <span>{{shipment.details.ShipTo.COMPANY}}</span>
-                    <p>{{shipment.details.CarrierDetails.Carrier}}</p>
+<p-overlayPanel #ot header="Configure Fields" [showCloseIcon]="true" [style]="{ 'min-width': '300px' }"  [dismissable]="true">            
+                <div class="p-2">
+                    <div class="sidebar-header">
+                        <h5>Recent Ship Requests</h5>
+                    </div>
                 </div>
-            </div> -->
+            
+        <div class="recent-ship-table">
             <p-table [value]="filteredShipments" responsiveLayout="stack">
-            <!-- <ng-template pTemplate="header">
-                <tr>
-                    <th>Document Number</th>
-                    <th>Created Date</th>
-                    <th>Company</th>
-                    <th>Carrier</th>
-                </tr>
-            </ng-template> -->
-            <ng-template pTemplate="body" let-fielddata let-expanded="expanded">
-                <tr (click)="selectHistory(shipment)">
-                    <td>
-                        {{fielddata.details.HeaderInfo.DocumentNumber}}
-                    </td>
-                    <td> {{fielddata.details.HeaderInfo.CreatedDate | date:'MM/dd/yyyy'}}</td>
-                    <td>
-                        {{fielddata.details.ShipTo.COMPANY}}
-                    </td>
-                    <td>
-                        {{fielddata.details.CarrierDetails.Carrier}}
-                    </td>
-                </tr>
-            </ng-template>
-            <ng-template pTemplate="emptymessage">
-                <tr>
-                    <td colspan="10">No data available</td>
-                </tr>
-            </ng-template>
-    </p-table>
-            <!-- <ng-template #noData>
-                <div class="no-data-message">
-                    <p>No data available</p>
-                </div>
-            </ng-template> -->
-        <!-- </div> -->
-    <!-- </ng-template> -->
+                <ng-template pTemplate="body" let-fielddata let-expanded="expanded">
+                    <tr (click)="selectHistory(shipment)">
+                        <td style="font-weight: bold; color: rgb(61, 61, 220); border: none;" >
+                            {{fielddata.details.HeaderInfo.DocumentNumber}}
+                        </td>
+                        <td style=" border: none;"> {{fielddata.details.HeaderInfo.CreatedDate | date:'MM/dd/yyyy'}}</td>
+                        <td style=" border: none;">
+                            {{fielddata.details.ShipTo.COMPANY}}
+                        </td>
+                        <td style=" border: none;">
+                            {{fielddata.details.CarrierDetails.Carrier}}
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="10" style=" border: none;">No data available</td>
+                    </tr>
+                </ng-template>
+        </p-table>
+        </div>
 </p-overlayPanel>
 <!-- <p-toast position="bottom-center" key="c" [baseZIndex]="5000"> -->
 <!-- Header Section Starts Here -->

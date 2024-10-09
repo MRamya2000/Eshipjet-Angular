@@ -296,12 +296,15 @@ export class ShipNowComponent {
     this.isFooterEnabled =
       dataFromShipRequest?.isFooterEnabled ?? this.isFooterEnabled;
     dataFromShipRequest.isFooterEnabled = true;
-    this.rowDataFromShipRequest.setShipFromData(dataFromShipRequest);
+    this.rowDataFromShipRequest.setShipFromData(null);
     let fromURL = this.rowDataFromShipRequest.getFromURLData();
     this.isShippedRecord = !(
       dataFromShipRequest?.isOpenStatus ?? dataFromShipRequest?.isFooterEnabled
     );
     this.isFooterEnabled = !this.isShippedRecord;
+    if (dataFromShipRequest){
+      this.migrateTab("Pack");
+    }
 
     this.voidPayload = this.isShippedRecord
       ? this.constructVoidPayload(
@@ -967,8 +970,7 @@ export class ShipNowComponent {
     this.refreshFlag = !this.refreshFlag; // Toggle to trigger change detection
     this.isFooterEnabled=true;
     this.isShippedRecord=false;
-    const index = this.tabs.findIndex(item => item.header === "Ship From/To");
-    this.onTabChange(index);
+    this.migrateTab("Ship From/To");
   }
   displayErrorsSequentially(messages: string[]): void {
     if (messages.length === 0) return;
@@ -1543,5 +1545,10 @@ export class ShipNowComponent {
   }
   colConfigReceiveData(data){
     this.checkForShipNowConfiguration(data)
+  }
+
+  migrateTab(tabName){
+    const index = this.tabs.findIndex(item => item.header === tabName);
+    this.onTabChange(index);
   }
 }
