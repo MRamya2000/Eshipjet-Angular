@@ -12,6 +12,7 @@ import { ZIndexService } from '../services/zindex.service';
 import {userMaster} from '../masters-json-data/usersMaster';
 import {orderTypes} from '../masters-json-data/orderTypesMaster';
 import {erpMaster} from '../masters-json-data/erpMaster';
+import { shipmentStatusMaster } from '../masters-json-data/shipmentStatusMaster';
 
 
 interface ModuleConfig {
@@ -30,7 +31,8 @@ export class CommonMasterComponent {
   multipleMasters:any = {
     userMaster,
     orderTypes,
-    erpMaster
+    erpMaster,
+    shipmentStatusMaster
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;

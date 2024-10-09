@@ -230,6 +230,12 @@ const routes: Routes = [
         pathMatch: 'full',
         data:{masterName: 'erpMaster'}
       },
+      {
+        path: 'shipmentstatus',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'shipmentStatusMaster'}
+      },
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,
