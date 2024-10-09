@@ -35,15 +35,15 @@
         <!-- Display table only if data is available -->
         <p-table  [value]="displayedArray" [columns]="addressbookcols" 
     [style]="{ width: '100%' }" [scrollable]="true" responsiveLayout="stack" selectionMode="single" dataKey="serviceCode" [paginator]="false"
-    [metaKeySelection]="false" class="freight-main-table">
+    [metaKeySelection]="false" class="freight-main-table" scrollable="true" [scrollHeight]="'85%'">
 
     <ng-template pTemplate="header" let-columns>
       <tr>
-        <th style="width: 5%;"></th>
+        <th style="width: 40px;"></th>
       <!-- <th alignFrozen="left" pFrozenColumn [frozen]="true">Select</th> -->
       <ng-template ngFor let-col [ngForOf]="columns">
         <th pSortableColumn="{{ col.fieldName }}">
-          {{ col.header }}<p-sortIcon field="{{ col.fieldName }}"></p-sortIcon>
+          {{ col.header | titlecase }}<p-sortIcon field="{{ col.fieldName }}"></p-sortIcon>
         </th>
       </ng-template>
       </tr>
