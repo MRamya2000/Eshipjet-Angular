@@ -176,7 +176,7 @@
  .freight-main-table {
   background: #fff !important;
     border-radius: 4px !important;
-    height: 755px;
+    height: auto;
     padding: 1rem !important;
     padding-right: 7px !important;
     padding-left: 15px !important;
@@ -191,7 +191,7 @@
 .freight-main-table th,
 .freight-main-table td {
   border: none !important;
-  width: 140px;
+  width: 135px;
 }
 
 ::ng-deep .freight-main-table tr:nth-child(odd) {
