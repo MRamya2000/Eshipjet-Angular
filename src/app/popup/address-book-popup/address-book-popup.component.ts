@@ -30,8 +30,8 @@ export class AddressBookPopupComponent implements OnInit {
   rows = 50;
   totalRecords = 0;
   dataLoad: boolean;
-  selectedFreightProduct:any;
   selectedData: any;
+  selectedAddress:any;
 
   constructor(
     private xfservice: ERPSHIPService
@@ -141,6 +141,7 @@ export class AddressBookPopupComponent implements OnInit {
 
     emitResponse(){
       this.onSelect.emit(this.selectedData); // Emit the selected row data
+      this.selectedAddress=null;
       this.close(); 
     }
  

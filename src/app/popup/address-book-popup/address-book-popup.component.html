@@ -49,13 +49,10 @@
       </tr>
       </ng-template>
 
-      <!-- (click)="selectAddress(rowData)" 
-      [(ngModel)]="selectedFreightProduct" 
-      -->
       <ng-template pTemplate="body" let-rowData let-columns="columns">
         <tr>
           <td>
-            <p-radioButton [value]="rowData" name="freightOptions" [(ngModel)]="selectedFreightProduct" (click)="selectAddress(rowData)" >
+            <p-radioButton [value]="rowData" [(ngModel)]="selectedAddress" name="address" (click)="selectAddress(rowData)" >
             </p-radioButton>
         </td>
         <!-- <td alignFrozen="left" pFrozenColumn [frozen]="true">
