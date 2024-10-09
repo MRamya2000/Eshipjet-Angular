@@ -53,9 +53,12 @@ export const orderTypes = {
       totalCountLabel: 'Total Order Types',
       splitBtnOptions:[{name:"importOrderTypes",label:'import Order Types'}]
     },
-    requiredMasterFormData: [
-      "LocationId", "Name", "code", "IsActive"
-    ],
+    requiredMasterFormData: {
+        LocationId: "Location Id",
+        Name: "Document Type",
+        code: "Code",
+        IsActive: "Status"
+    },
     formFieldSections: [
       {
         img: "assets/images/ph_address-book-bold.png", label: 'Order Type', masterFormFields: [
@@ -67,7 +70,8 @@ export const orderTypes = {
             mappedOptionList: 'location',
             optionLabel: 'LocationName',
             optionValue: 'LocationId',
-            isActionable:true
+            isActionable:true,
+            bindData:false
           },
           {
             name: "Name",
@@ -83,7 +87,8 @@ export const orderTypes = {
             name: "IsActive",
             label: 'Status',
             type: 'inputSwitch',
-            cls: 'switchCls'
+            cls: 'switchCls',
+            valueType:'boolean',
           }
         ]
       }],

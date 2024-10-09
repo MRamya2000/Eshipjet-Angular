@@ -1,5 +1,5 @@
 export const erpMaster = {
-    configKey: 'orderTypes',
+    configKey: 'erp',
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",
@@ -44,9 +44,11 @@ export const erpMaster = {
       totalCountLabel: 'Total ERP',
       splitBtnOptions:[{name:"importErp",label:'import ERP'}]
     },
-    requiredMasterFormData: [
-      "LocationId", "Name", "IsActive"
-    ],
+    requiredMasterFormData: {
+        'LocationId':"Location Id",
+        'Name': "ERP Name",
+        'IsActive':'Status',
+      },
     formFieldSections: [
       {
         img: "assets/images/ph_address-book-bold.png", label: 'ERP', masterFormFields: [
@@ -58,7 +60,8 @@ export const erpMaster = {
             mappedOptionList: 'location',
             optionLabel: 'LocationName',
             optionValue: 'LocationId',
-            isActionable:true
+            isActionable:true,
+            bindData:false
           },
           {
             name: "Name",
@@ -69,7 +72,8 @@ export const erpMaster = {
             name: "IsActive",
             label: 'Status',
             type: 'inputSwitch',
-            cls: 'switchCls'
+            cls: 'switchCls',
+            valueType:'boolean'
           }
         ]
       }],

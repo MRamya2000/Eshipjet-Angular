@@ -133,10 +133,22 @@ export const userMaster = {
     totalCountLabel: 'Total Users',
     splitBtnOptions:[{name:"importUsers",label:'import users'}]
   },
-  requiredMasterFormData: [
-    "LocationId", "CompanyName", "Phone", "Email", "ContactName", "AddressLine1",
-    "AddressLine2", "ZipCode", "City", "State", "Country","UserId", "Password", "IsActive"
-  ],
+  requiredMasterFormData: {
+    LocationId: "Location Id",
+    CompanyName: "Company Name",
+    Phone: "Phone",
+    Email: "Email",
+    ContactName: "Contact Name",
+    AddressLine1: "Address Line 1",
+    AddressLine2: "Address Line 2",
+    ZipCode: "Zip/Postal Code",
+    City: "City",
+    State: "State",
+    Country: "Country",
+    UserId: "User ID",
+    Password: "Password",
+    IsActive: "Status",
+  },
   formFieldSections: [
     {
       img: "assets/images/ph_address-book-bold.png", label: 'Users', masterFormFields: [
@@ -148,7 +160,8 @@ export const userMaster = {
           mappedOptionList: 'location',
           optionLabel: 'LocationName',
           optionValue: 'LocationId',
-          isActionable:true
+          isActionable:true,
+          bindData:true
         },
         {
           name: "CompanyName",
@@ -227,7 +240,8 @@ export const userMaster = {
           name: "IsActive",
           label: 'Status',
           type: 'inputSwitch',
-          cls: 'switchCls'
+          cls: 'switchCls',
+          valueType:'boolean'
         }
 
       ]
