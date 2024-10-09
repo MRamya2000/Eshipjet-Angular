@@ -81,6 +81,7 @@ export class CommonMasterComponent {
   dropdownsData:any;
   locationMasterData:any = {};
   actionableDropdowns: any;
+  booleanTypeFields:any = [];
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -140,6 +141,8 @@ export class CommonMasterComponent {
               actionableDropdowns.push(field);
             }
             field.options = [...data[field.mappedOptionList]];
+          }else if(field?.valueType == "boolean"){
+            this.booleanTypeFields.push(field);
           }
         })
       });
@@ -190,8 +193,12 @@ export class CommonMasterComponent {
     this.actionableDropdowns.forEach(rec=>this.onDropdownChange(
       { value: this.locationMasterData.xLocationId },
       rec
-    )
-  )
+    ));
+    this.booleanTypeFields.forEach(field=>{
+      if(field?.valueType == 'boolean'){
+        this.masterFormData[field?.name] = false;
+      }
+    });
   }
   handleSidebarHide(){
     this.showSidebarOverlay = false;
@@ -266,19 +273,17 @@ this.masterFormData={
 validform(){
   let warning = "",
       flag = true,
-      reqData = this.currentMaster?.requiredMasterFormData,
-      reqDataLength = reqData.length;
-
-  for(let i = 0;i<reqDataLength;i++){
-    let isPropertyExists = this.masterFormData.hasOwnProperty([reqData[i]]);
+      reqData = this.currentMaster?.requiredMasterFormData || {};
+  for(let fieldName in reqData){
+    let isPropertyExists = this.masterFormData.hasOwnProperty(fieldName);
     if(!isPropertyExists ){
       flag = false;
-      warning = reqData[i]+ " is required"
+      warning = reqData[fieldName]+ " is required"
       break;
     }
-    if(this.masterFormData?.[reqData[i]] !== 'boolean' && !this.masterFormData?.[reqData[i]] ){
+    if(typeof this.masterFormData?.[fieldName] !== 'boolean' && !this.masterFormData?.[fieldName] ){
       flag = false;
-      warning = reqData[i]+ " is required"
+      warning = reqData[fieldName]+ " is required"
       break;
     }
   }
@@ -307,9 +312,13 @@ filterByThumbnail(value){
   }
 }
 onDropdownChange(event,data:any = {}){
-  if(data?.isActionable){ 
+  if(data?.isActionable){
     let selectedOptData = data?.options?.find(rec=>event.value == rec[data.optionValue]) || {};
-
+    selectedOptData = data?.bindData ? selectedOptData : {
+                        [data?.optionValue]:event?.value,
+                        [data?.optionLabel]:selectedOptData[data?.optionLabel]
+                       };
+    selectedOptData = selectedOptData || {};               
     this.masterFormData = {
       ...this.masterFormData,
       ...selectedOptData
