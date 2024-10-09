@@ -118,13 +118,6 @@ export const userMaster = {
       "editable": false,
       "visible": true,
       "datatype": "string"
-    },{
-      "header": "ID",
-      "fieldName": "id",
-      "fieldType": "Textbox",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
     }
   ],
   
@@ -133,7 +126,6 @@ export const userMaster = {
     'UserId',
     'Role',
     'IsActive',
-    'id'
   ],
   thumbnailDetails: {
     Title: 'Users',
