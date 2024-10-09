@@ -105,8 +105,6 @@ export class ShipNowComponent {
   ) {}
 
   ngOnInit() {
-    this.isFooterEnabled=true;
-    this.isShippedRecord=false;
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     if (this.userContext !== undefined && this.userContext.body.user_id) {
