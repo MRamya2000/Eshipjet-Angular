@@ -3236,8 +3236,8 @@ triggerMail(DocumentNumber){
   ],
   "emailtype":"shiprequest",
   "name":this.shipment.ShipTo.CONTACT,
-  "documentnumber" : DocumentNumber,
-  "fromemail": this.shipment.ShipFrom.EMAIL,
+  "documentNumber" : DocumentNumber,
+  "fromEmail": this.shipment.ShipFrom.EMAIL,
   "fromName":this.shipment.ShipFrom.CONTACT,
   "fromPhoneNo":this.shipment.ShipFrom.PHONE  
   };
