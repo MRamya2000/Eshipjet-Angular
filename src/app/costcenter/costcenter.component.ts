@@ -150,7 +150,6 @@ export class CostCenterComponent {
       this.locationMasterData = data;
       this.xLocationId=this.locationMasterData.xLocationId
       this.locations = Object.assign(this.locationMasterData['location']);
-      this.onLocationChange(this.xLocationId)
     });
   }
   
@@ -177,6 +176,7 @@ export class CostCenterComponent {
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.resetForm()
+    this.onLocationChange(this.xLocationId)
    // this.locationData = this.storageService.getItem('data');
 
     // Call the service method to post the column conf

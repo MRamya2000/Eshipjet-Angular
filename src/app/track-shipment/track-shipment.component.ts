@@ -13,7 +13,7 @@ interface ModuleConfig {
   [key: string]: string[];
 }
 @Component({
-  selector: 'app-manifest',
+  selector: 'app-track-shipment',
   templateUrl: './track-shipment.component.html',
   styleUrls: ['./track-shipment.component.scss'], providers: [MessageService],
 })
@@ -280,6 +280,7 @@ colorCache: { [key: string]: string } = {};
   finalColumns: { header: string; fieldName: string; fieldType: string; editable: boolean; visible: boolean; datatype: string; }[];
   loadAllTackStatusFlag: boolean;
   displayTrackStatusArray: any;
+  thumbnailStatusOptions: any;
 
 
 
@@ -393,7 +394,7 @@ colorCache: { [key: string]: string } = {};
   }
 
   changeStatus(status) {
-    this.statusOptions.forEach(item=>{
+    this.thumbnailStatusOptions.forEach(item=>{
       item.active = '';
     })
     status.active = 'active'
@@ -486,14 +487,14 @@ colorCache: { [key: string]: string } = {};
       this.locationMasterData = data;
       this.countryOptions = [{ id: null, name: 'Select' }, ...data.countrylist.sort((a, b) => a.name.localeCompare(b.name))];
       this.feederSystemOptions = [{id:null , Name:"Select"}, ...this.locationMasterData.erp.filter((item)=> item.LocationId === data.xLocationId )]
-      this.statusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
+      this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
       const requiredStatuses = [
         "Shipped",
         "In-Transit",
         "Delivered",
         "Cancelled"
       ];
-      this.statusOptions = [{ id: null, description: 'Select' },...this.statusOptions.filter(status => 
+      this.thumbnailStatusOptions = [{ id: null, description: 'Select' },...this.thumbnailStatusOptions.filter(status => 
         requiredStatuses.includes(status.description)
       )];
      
@@ -642,13 +643,13 @@ colorCache: { [key: string]: string } = {};
             "In-Transit": intransistCount,
             "Shipped": shippedCount,
           };
-          this.statusOptions = this.statusOptions.map(status => {
+          this.thumbnailStatusOptions = this.thumbnailStatusOptions.map(status => {
             return {
               ...status,
               count: countsMap[status.description] || 0 // Add count if available, otherwise default to 0
             };
           });
-          console.log(this.statusOptions);
+          console.log(this.thumbnailStatusOptions);
         });
       })
       //--------------------------------------------
