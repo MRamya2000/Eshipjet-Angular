@@ -9,6 +9,7 @@ import { OverlayPanel } from 'primeng/overlaypanel';
 import { ColumnConfigService } from '../services/column-config-service';
 import { filter } from 'rxjs';
 import { ZIndexService } from '../services/zindex.service';
+
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -73,7 +74,11 @@ export class TrackShipmentComponent implements OnInit {
   selectedCostCenter: any;
   selectedCountry: any;
   selectedFeederSystem: any;
-
+  selectedShipToCompany:any;
+  selectedDeliverNo: any;
+  selectedTrackNo: any;
+  selectedPuchaseOrderNo: any;
+  selectedUserId:any;
   items: MenuItem[];
   Track: any;
 
@@ -411,7 +416,10 @@ colorCache: { [key: string]: string } = {};
 
     constructor(private router: Router, public messageService: MessageService,  private cdr: ChangeDetectorRef,private zIndexService : ZIndexService,
     private columnConfigService: ColumnConfigService
-    ,private xfservice: ERPSHIPService, private fb: FormBuilder, private cd: ChangeDetectorRef, ) {
+    ,private xfservice: ERPSHIPService, 
+    private fb: FormBuilder, 
+    private cd: ChangeDetectorRef, 
+  ) {
     this.xfservice.processAuth().subscribe((data) => { }, error => {
       console.log("No token found")
       this.router.navigate(['']);
@@ -507,7 +515,7 @@ colorCache: { [key: string]: string } = {};
       )];
      
       
-      console.log(data)
+      // console.log(data)
       this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carriers];
       this.locationOptions = [{ id: null, LocationName: 'Select' }, ...data?.location];
       this.serviceNames = [{ id: null, name: 'Select' }, ...data?.carrierservices];
@@ -852,56 +860,88 @@ colorCache: { [key: string]: string } = {};
     // console.log(JSON.stringify(this.conditions))
   }
   
-  applyFilters(){
-    var fromdate=''
-    var toDate=''
-    // console.log(this.filters['shipDateFrom'])
-    if(this.filters['shipDateFrom']!='' && this.filters['shipDateto']!=''){
+  // applyFilters(){
+  //   var fromdate=''
+  //   var toDate=''
+  //   // console.log(this.filters['shipDateFrom'])
+  //   if(this.filters['shipDateFrom']!='' && this.filters['shipDateto']!=''){
     
-      this.shipDateFrom=this.filters['shipDateFrom'];
-      this.shipDateTo=this.filters['shipDateTo']
-      // console.log(this.shipDateFrom)
+  //     this.shipDateFrom=this.filters['shipDateFrom'];
+  //     this.shipDateTo=this.filters['shipDateTo']
+  //     // console.log(this.shipDateFrom)
     
-      fromdate += this.shipDateFrom.getFullYear();
-      if((this.shipDateFrom.getMonth() + 1) < 10){
-       fromdate += '-0' +  (this.shipDateFrom.getMonth()+1) 
-      }
-      else
-       fromdate += '-' + (this.shipDateFrom.getMonth()+1)
-      if(this.shipDateFrom.getDate()<10)
-       fromdate += '-0' +this.shipDateFrom.getDate();
-      else
-       fromdate += '-' + this.shipDateFrom.getDate();
-      toDate += this.shipDateTo.getFullYear() ;
-      if((this.shipDateTo.getMonth() + 1) < 10){
-       toDate += '-0' +  (this.shipDateTo.getMonth()+1) 
-      }
-      else
-       toDate += '-' + (this.shipDateTo.getMonth()+1)
-      if(this.shipDateTo.getDate()<10)
-       toDate += '-0' +this.shipDateTo.getDate();
-      else
-       toDate += '-' + this.shipDateTo.getDate();  
+  //     fromdate += this.shipDateFrom.getFullYear();
+  //     if((this.shipDateFrom.getMonth() + 1) < 10){
+  //      fromdate += '-0' +  (this.shipDateFrom.getMonth()+1) 
+  //     }
+  //     else
+  //      fromdate += '-' + (this.shipDateFrom.getMonth()+1)
+  //     if(this.shipDateFrom.getDate()<10)
+  //      fromdate += '-0' +this.shipDateFrom.getDate();
+  //     else
+  //      fromdate += '-' + this.shipDateFrom.getDate();
+  //     toDate += this.shipDateTo.getFullYear() ;
+  //     if((this.shipDateTo.getMonth() + 1) < 10){
+  //      toDate += '-0' +  (this.shipDateTo.getMonth()+1) 
+  //     }
+  //     else
+  //      toDate += '-' + (this.shipDateTo.getMonth()+1)
+  //     if(this.shipDateTo.getDate()<10)
+  //      toDate += '-0' +this.shipDateTo.getDate();
+  //     else
+  //      toDate += '-' + this.shipDateTo.getDate();  
    
-      this.conditions['shipdate']="details->'HeaderInfo'->>'ShipDate' between '" + fromdate +"' and '" + toDate +"'"
-    }
+  //     this.conditions['shipdate']="details->'HeaderInfo'->>'ShipDate' between '" + fromdate +"' and '" + toDate +"'"
+  //   }
 
-    var keys=Object.keys(this.filters);
-    // console.log(keys)
-    keys.forEach((item,index)=>{
-      var condition='';
-      var fields: any =[];
-      if(item !="shipDateFrom" && item !="shipDateTo"){
-        if(this.filters[item]!=''){
-          fields=item.split('.')
-          condition += "details->'" + fields[0] + "'->>'" + fields[1] +"'='" + this.filters[item] +"'";
-          // console.log(condition)
-          this.conditions["condition" + index]=condition
-        }
+  //   var keys=Object.keys(this.filters);
+  //   // console.log(keys)
+  //   keys.forEach((item,index)=>{
+  //     var condition='';
+  //     var fields: any =[];
+  //     if(item !="shipDateFrom" && item !="shipDateTo"){
+  //       if(this.filters[item]!=''){
+  //         fields=item.split('.')
+  //         condition += "details->'" + fields[0] + "'->>'" + fields[1] +"'='" + this.filters[item] +"'";
+  //         // console.log(condition)
+  //         this.conditions["condition" + index]=condition
+  //       }
+  //     }
+  //   })
+  //   // console.log(JSON.stringify(this.conditions))
+  //   this.xfservice.getShipRequestByFilters(JSON.stringify(this.conditions)).subscribe((data:any)=>{ 
+  //     this.shipRequests=data
+  //     this.totalRecords = data.length;
+  //     this.isDataLoaded = true;
+
+  //   });
+
+  // }
+
+  applyFilters(){
+    this.conditions = {
+      "user_id": this.selectedUserId,
+      "filters": {
+          "locationid": this.selectedLocation,
+          "fromdate": this.filters['shipDateFrom'],
+          "todate": this.filters['shipDateTo'],
+          "carrier": this.selectedCarrier,
+          "paymentype": this.selectedPaymentType,
+          "status": this.selectedStatus,
+          "feedersystem": this.selectedFeederSystem,
+          "country": this.selectedCountry,
+          "shippername": this.selectedShipper,
+          "shiptocompany": this.selectedShipToCompany,
+          "costcenter": this.selectedCostCenter,
+          "deliveryno": this.selectedDeliverNo,
+          "trackingno": this.selectedTrackNo,
+          "purchaseorderno": this.selectedPuchaseOrderNo,
+          "rowstart": 0,
+          "rowend": 50
       }
-    })
+    }
     // console.log(JSON.stringify(this.conditions))
-    this.xfservice.getShipRequestByFilters(JSON.stringify(this.conditions)).subscribe((data:any)=>{ 
+    this.xfservice.getTrackByFilters(JSON.stringify(this.conditions)).subscribe((data:any)=>{ 
       this.shipRequests=data
       this.totalRecords = data.length;
       this.isDataLoaded = true;
@@ -909,8 +949,6 @@ colorCache: { [key: string]: string } = {};
     });
 
   }
-
-
 trackingSteps = [
   { status: 'Cancelled', image: 'assets/images/statusProgress.png' },  // Arrow images for each status
   { status: 'Delivered', image: 'assets/images/statusProgress.png' },

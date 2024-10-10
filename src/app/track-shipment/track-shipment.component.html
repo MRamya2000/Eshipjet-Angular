@@ -428,7 +428,7 @@
             <div class="pt-2">
                 <div class="p-inputgroup p-input-icon-right">
                     <!-- <i class="serch-div pi pi-search"></i> -->
-                    <input id="poNumber" type="text" pInputText [(ngModel)]="Track" class="inputTextCss" maxlength="30" />
+                    <input id="poNumber" type="text" pInputText [(ngModel)]="selectedPuchaseOrderNo" class="inputTextCss" maxlength="30" />
                 </div>
             </div>
         </div>
@@ -465,7 +465,7 @@
                 <div class="pt-2">
                     <div class="p-inputgroup p-input-icon-right">
                         <!-- <i class="serch-div pi pi-search"></i> -->
-                        <input id="shipperName" [(ngModel)]="Track" type="text" class="inputTextCss" pInputText  />
+                        <input id="shipperName" [(ngModel)]="selectedShipper" type="text" class="inputTextCss" pInputText  />
                 </div>
                 </div>               
             </div>
@@ -479,7 +479,7 @@
                 <div class="pt-2">
                     <div class="p-inputgroup p-input-icon-right">
                         <!-- <i class="serch-div pi pi-search"></i> -->
-                        <input id="shipToCompany" type="email" pInputText [(ngModel)]="Track" class="inputTextCss" maxlength="30" />
+                        <input id="shipToCompany" type="email" pInputText [(ngModel)]="selectedShipToCompany" class="inputTextCss" maxlength="30" />
                 </div>
                 </div>
             </div>
@@ -496,7 +496,7 @@
                 <div class="pt-2">
                     <div class="p-inputgroup p-input-icon-right">
                         <!-- <i class="serch-div pi pi-search"></i> -->
-                        <input id="costCenter" type="text" pInputText [(ngModel)]="Track" class="inputTextCss" maxlength="30" />
+                        <input id="costCenter" type="text" pInputText [(ngModel)]="selectedCostCenter" class="inputTextCss" maxlength="30" />
                 </div>
                 </div>               
             </div>
@@ -519,7 +519,7 @@
                     <label for="deliveryNumber">Delivery Number</label>
                 </div>
                 <div class="pt-2">
-                    <input id="deliveryNumber" type="text" pInputText [(ngModel)]="Track" class="inputTextCss" maxlength="30" />
+                    <input id="deliveryNumber" type="text" pInputText [(ngModel)]="selectedDeliverNo" class="inputTextCss" maxlength="30" />
                 </div>
             </div>
         </div>
@@ -530,7 +530,7 @@
                     <label for="trackingNumber">Tracking/Pro/BOL#</label>
                 </div>
                 <div class="pt-2">
-                    <input id="trackingNumber" type="text" pInputText [(ngModel)]="Track" class="inputTextCss" maxlength="30" />
+                    <input id="trackingNumber" type="text" pInputText [(ngModel)]="selectedTrackNo" class="inputTextCss" maxlength="30" />
                 </div>
             </div>
         </div>
@@ -572,7 +572,7 @@
                 <div class="pt-2">
                     <div class="p-inputgroup p-input-icon-right">
                         <!-- <i class="serch-div pi pi-search"></i> -->
-                        <input id="user" type="text" pInputText [(ngModel)]="Track" maxlength="30" class="inputTextCss" />
+                        <input id="user" type="text" pInputText [(ngModel)]="selectedUserId" maxlength="30" class="inputTextCss" />
                 </div>
                 </div>
             </div>
