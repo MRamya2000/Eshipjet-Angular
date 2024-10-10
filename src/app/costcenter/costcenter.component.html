@@ -136,17 +136,36 @@
           </div>
         </div>
       </div>
+
       <div class="row col-12 pt-0 pb-0 pr-0">
-        <div class="form-group col-6 px-2">        
-          <label for="managername">Cost center Code</label>
-          <input pInputText maxlength="35" id="costcentercode" type="text" [(ngModel)]="costCenterFormData.code">        
+      <div class="form-group col-6 px-2 pr-0">   
+        <div>
+          <label for="locationName">Location Name</label>
+        </div>     
+        <div class="pt-2">            
+        <p-dropdown [options]="locations" optionLabel="LocationName" [showClear]="true"
+        optionValue="LocationId" [autoDisplayFirst]="false" [(ngModel)]="costCenterFormData.LocationId" (onChange)="onLocationChange($event.value)"
+        id="location" [filter]="true" placeholder="Select Location">
+    </p-dropdown>       
+    </div>
+    
+    </div>
+    <div class="form-group col-6 px-2 pr-0">        
+      <label for="managername">Cost center Code</label>
+      <input pInputText maxlength="35" id="costcentercode" type="text" [(ngModel)]="costCenterFormData.code">        
+  </div>
       </div>
+      <div class="row col-12 pt-0 pb-0 pr-0">
+       
       <div class="form-group col-6 pr-0">
         <label for="locationName">Cost Center Description</label>
         <input pInputText maxlength="35" id="description" type="text" [(ngModel)]="costCenterFormData.description">
       </div>
       
-      
+      <div class="form-group col-6 pr-0">
+        <label for="locationName">Cost Center Name</label>
+        <input pInputText maxlength="35" id="costcentername" type="text" [(ngModel)]="costCenterFormData.name">
+      </div>
 
     </div>
 
@@ -173,6 +192,10 @@
             <label for="phoneNo">Phone No</label>
             <input pInputText maxlength="15" id="code" type="text" [(ngModel)]="costCenterFormData.Phone">
         </div>
+        <div class="form-group col-6 pr-0">         
+          <label for="accountNo">Account No</label>
+          <input pInputText maxlength="35" id="code" type="text" [(ngModel)]="costCenterFormData.AccountNo">
+      </div>
       </div>
 
         <div class="row col-12 pt-0 pb-0 pr-0">

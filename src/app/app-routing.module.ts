@@ -39,6 +39,7 @@ import { CostCenterComponent } from './costcenter/costcenter.component';
 import { CommonMasterComponent } from './commonmaster/commonmaster.component';
 import { AddressBookComponent } from './address-book/address-book.component';
 import { UserRolesComponent } from './user-roles/user-roles.component';
+import { BatchShippingComponent } from './batch-shipping/batch-shipping.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
@@ -61,6 +62,11 @@ const routes: Routes = [
       {
         path: 'payment',
         component: PaymentComponent,
+        pathMatch: 'full',
+      },
+      {
+        path: 'BatchShip',
+        component: BatchShippingComponent,
         pathMatch: 'full',
       },
       {

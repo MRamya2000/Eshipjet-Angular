@@ -49,7 +49,15 @@ export class CostCenterComponent {
 
   columns = [
     {
-      header: 'Cost Center Code',
+      header: 'Location Name',
+      fieldName: 'LocationName',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Code',
       fieldName: 'code',
       fieldType: 'Textbox',
       editable: false,
@@ -57,7 +65,7 @@ export class CostCenterComponent {
       datatype: 'string',
     },
     {
-      header: 'Cost Center Description',
+      header: 'Description',
       fieldName: 'description',
       fieldType: 'Textbox',
       editable: false,
@@ -108,8 +116,9 @@ export class CostCenterComponent {
   
   postColumns: any[] = [];
   mandatoryColumns = [
-    'Cost Center Code',
-    'Cost Center Description',
+    'Location Name',
+    'Code',
+    'Description',
     'Manager Name',
     'Manager Email',
     'Phone',
@@ -124,6 +133,10 @@ export class CostCenterComponent {
   thumbnailDetails: any;
   costCenterData: any;
   isEditFlag: boolean;
+  locationMasterData: any;
+  xLocationId: any;
+  locations: any;
+  xLocationName: any;
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -132,6 +145,12 @@ export class CostCenterComponent {
 
 
   ) {
+
+    this.xfservice.getLocationMasterData().subscribe((data) => {
+      this.locationMasterData = data;
+      this.xLocationId=this.locationMasterData.xLocationId
+      this.locations = Object.assign(this.locationMasterData['location']);
+    });
   }
   
   
@@ -157,6 +176,7 @@ export class CostCenterComponent {
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.resetForm()
+    this.onLocationChange(this.xLocationId)
    // this.locationData = this.storageService.getItem('data');
 
     // Call the service method to post the column conf
@@ -260,11 +280,13 @@ receiveData(data:any) {
 
 resetForm(){
 this.costCenterFormData={
+  "LocationId": this.xLocationId,
+  "LocationName": this.xLocationName,
   "description": "",
   "managername": "",
   "code": "",
   "manageremail": "",
-  "CostCenterName":"",
+  "name":"",
   "Phone":"",
   "AccountNo":"",
   "status": true,
@@ -284,25 +306,9 @@ validform(){
     this.warningPopup.showWarning('Cost Center Description is required');
     return false
   }
-  else if(!this.costCenterFormData.CostCenterName){
+  else if(!this.costCenterFormData.name){
     this.warningPopup.showWarning('Cost Center Name is required');
     return false
-  } else if(!this.costCenterFormData.managername){
-    this.warningPopup.showWarning('Manager Name is required');
-    return false
-
-  }  else if(!this.costCenterFormData.manageremail){
-    this.warningPopup.showWarning('Manager Email is required');
-    return false
-
-  } else if(!this.costCenterFormData.Phone){
-    this.warningPopup.showWarning('Phone is required');
-    return false
-
-  } else if(!this.costCenterFormData.AccountNo){
-    this.warningPopup.showWarning('Account No is required');
-    return false
-
   }
    return true
 }
@@ -329,6 +335,16 @@ ConfirmPopup = (data) => {
 
     }
   )
+}
+
+onLocationChange(value) {
+  const selectedLocation = this.locations.find(location => location.LocationId === value);
+  if (selectedLocation) {
+    this.costCenterFormData.LocationName = selectedLocation.LocationName;
+    this.xLocationName = selectedLocation.LocationName;
+  } else {
+    this.costCenterFormData.LocationName = null; 
+  }
 }
   
 }

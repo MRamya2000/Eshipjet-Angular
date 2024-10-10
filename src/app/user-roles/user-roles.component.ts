@@ -44,14 +44,6 @@ export class UserRolesComponent implements OnInit {
 
   columns = [
     {
-      header: 'Location ID',
-      fieldName: 'LocationId',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: false,
-      datatype: 'string',
-    },
-    {
       header: 'Location Name',
       fieldName: 'LocationName',
       fieldType: 'Textbox',
@@ -60,7 +52,7 @@ export class UserRolesComponent implements OnInit {
       datatype: 'string',
     },
     {
-      header: 'Role Code',
+      header: 'Code',
       fieldName: 'code',
       fieldType: 'Textbox',
       editable: false,
@@ -68,7 +60,7 @@ export class UserRolesComponent implements OnInit {
       datatype: 'string',
     },
     {
-      header: 'Role Description',
+      header: 'Description',
       fieldName: 'name',
       fieldType: 'Textbox',
       editable: false,
@@ -87,8 +79,8 @@ export class UserRolesComponent implements OnInit {
   
   mandatoryColumns = [
     'Location Name',
-    'Role Code',
-    'Role Description',
+    'Code',
+    'Description',
     'Status'
   ];
   showSidebarOverlay: boolean = false;
@@ -114,7 +106,6 @@ export class UserRolesComponent implements OnInit {
     private zIndexService : ZIndexService,
 
   ) {
-
     this.masterList= masterList;
     this.moduleList= moduleList;
     this.xfservice.getLocationMasterData().subscribe((data) => {
@@ -122,16 +113,14 @@ export class UserRolesComponent implements OnInit {
       this.locationMasterData = data;
       this.xLocationId=this.locationMasterData.xLocationId
       this.locations = Object.assign(this.locationMasterData['location']);
-      this.onLocationChange(this.xLocationId)
     });
     
   }
    
   ngOnInit(): void {
-
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.resetForm()
-
+    this.onLocationChange(this.xLocationId)
     this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
       
       this.roleDataBackup = data.map(item=> item.details)
@@ -147,12 +136,12 @@ export class UserRolesComponent implements OnInit {
           const inactiveCount = this.roleDataBackup.filter(item => !item.IsActive).length;
 
           const documentCountList = {
-            'totalLocation': totalCount|| 0,
+            'totalRecords': totalCount|| 0,
             'totalActive' : activeCount|| 0,
             'totalInactive' : inactiveCount|| 0,
           }
           this.thumbnailDetails={
-            Title:'Total ship from Role',
+            Title:'Roles',
             buttonName:'Add Role',
             documentCountList:documentCountList,
             totalCountLabel: 'Role'
@@ -349,7 +338,7 @@ ConfirmPopup = (data) => {
 }
 
 filterByThumbnail(value){
-  if(value=="totalLocation"){
+  if(value=="totalRecords"){
     this.roleData=this.roleDataBackup;
 
   }else if(value=="totalActive"){

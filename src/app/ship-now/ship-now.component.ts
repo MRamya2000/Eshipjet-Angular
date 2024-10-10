@@ -705,6 +705,10 @@ export class ShipNowComponent {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         carrierName = 'FedExFreight';
       }
+      else if (payload.CarrierDetails.Carrier === 'LTL') {
+        payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
+        carrierName = 'generic';
+      }
       this.shipNowService.sendCarrierRequest(payload,carrierName).subscribe({
         next: (response) => {
           // Check if the status is 'Error'

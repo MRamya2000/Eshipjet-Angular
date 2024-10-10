@@ -189,6 +189,7 @@ import { CostCenterComponent } from './costcenter/costcenter.component';
 import { CommonMasterComponent } from './commonmaster/commonmaster.component';
 import { AddressBookComponent } from './address-book/address-book.component';
 import { UserRolesComponent } from './user-roles/user-roles.component';
+import { BatchShippingComponent } from './batch-shipping/batch-shipping.component';
 
 @NgModule({ 
   declarations: [
@@ -264,7 +265,8 @@ import { UserRolesComponent } from './user-roles/user-roles.component';
         CostCenterComponent,
         CommonMasterComponent,
         AddressBookComponent,
-        UserRolesComponent        
+        UserRolesComponent,
+        BatchShippingComponent
     ],
     bootstrap: [AppComponent], 
     imports: [

@@ -203,11 +203,11 @@
         <div class="row col-12 pt-0 pb-0 pr-0">
             <div class="form-group col-6 px-2">        
                 <label for="country">Country</label>
-                <p-dropdown [options]="countries"  optionLabel="name"   optionValue="code" [(ngModel)]="formData.COUNTRY" filter="true"></p-dropdown>   
+                <p-dropdown [options]="countries"  optionLabel="name"  placeholder="select"   optionValue="code" [(ngModel)]="formData.COUNTRY" filter="true"></p-dropdown>   
             </div>
           <div class="form-group col-6 pr-0">        
             <label for="AddressCategory">Address Category</label>
-            <p-dropdown  id="AddressCategory"  [options]="addressCategoryOptions"  optionLabel="label"   optionValue="value" [(ngModel)]="formData.AddressCategory" filter="true"></p-dropdown>   
+            <p-dropdown  id="AddressCategory"  [options]="addressCategoryOptions"  optionLabel="label" placeholder="select"  optionValue="value" [(ngModel)]="formData.AddressCategory" filter="true"></p-dropdown>   
           </div>
         </div>
 
@@ -218,7 +218,7 @@
             </div>
           <div class="form-group col-6 pr-0">        
             <label for="CostCenter">Cost Center</label>
-            <p-dropdown [options]="costCenterOptions" id="CostCenter" optionLabel="code"   optionValue="code" [(ngModel)]="formData.CostCenter" ></p-dropdown>   
+            <p-dropdown [options]="costCenterOptions" id="CostCenter" optionLabel="code" placeholder="select"  optionValue="code" [(ngModel)]="formData.CostCenter" ></p-dropdown>   
           </div>
         </div>
 
@@ -264,9 +264,7 @@
             <label class="p-0 pr-1 mb-2 ml-1" for="Status" style="padding-left: 10px !important;">Status</label>
             <p-inputSwitch id="Status" [(ngModel)]="formData.Status"></p-inputSwitch> 
           </div>
-        </div>
-
-        
+        </div> 
         </p-card>
         </div>
         </div>

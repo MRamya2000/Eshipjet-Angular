@@ -187,7 +187,7 @@ export class CommonMasterComponent {
     });
   }
   masterSidebar(){
-    this.isEditFlag=false
+    // this.isEditFlag=false
     this.zIndexService.setZIndex(true);
     this.resetForm()
     this.addCostCenterFlag=true;
@@ -198,11 +198,12 @@ export class CommonMasterComponent {
     ));
     this.booleanTypeFields.forEach(field=>{
       if(field?.valueType == 'boolean'){
-        this.masterFormData[field?.name] = false;
+        this.masterFormData[field?.name] = field?.name.toLowerCase() == "isactive" ? true : false;
       }
     });
   }
   handleSidebarHide(){
+    this.isEditFlag = false;
     this.showSidebarOverlay = false;
     this.addCostCenterFlag = false;
     this.zIndexService.setZIndex(false);
@@ -325,6 +326,15 @@ onDropdownChange(event,data:any = {}){
       ...this.masterFormData,
       ...selectedOptData
     }
+
+  }
+  if(data.label=='Location Name'){
+   const selectedLocation = this.locationMasterData.location.find(location => location.LocationId === event.value);
+  if (selectedLocation) {
+    this.masterFormData.LocationName = selectedLocation.LocationName;
+  } else {
+    this.masterFormData.LocationName = null; 
+  }
 
   }
 }

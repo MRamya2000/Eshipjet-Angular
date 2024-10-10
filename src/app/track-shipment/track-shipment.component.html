@@ -16,7 +16,7 @@
 
                     <div *ngIf="x==0" class="flex justify-content-between grid col-12 ps-2"
                         style="padding-bottom: 0px !important;">
-                        <ng-container *ngFor="let status of statusOptions">
+                        <ng-container *ngFor="let status of thumbnailStatusOptions">
                             <div *ngIf="status.id !== null" class="col ps-0 border-round-sm totalRec-container">
                                 <div class="w-6rem">
                                     <span class="count text-left font-bold text-base">{{status.count}}</span>
@@ -25,7 +25,7 @@
                         </ng-container>
                     </div>
                      <div *ngIf="x==1" class="flex justify-content-between grid col-12 ps-2 pt-0">
-                        <ng-container *ngFor="let status of statusOptions">
+                        <ng-container *ngFor="let status of thumbnailStatusOptions">
                             <div  *ngIf="status.id !== null" class="col pt-0 ps-0 border-round-sm">
                                 <div class="w-6rem">
                                     <span class="text-left font-bold thumbtitle">{{status.description}}</span>
@@ -35,7 +35,7 @@
                     </div> 
                     <div *ngIf="x==2" class="flex justify-content-between grid col-12 ps-2"
                         style="padding-bottom: 10px !important;">
-                        <ng-container *ngFor="let status of statusOptions">
+                        <ng-container *ngFor="let status of thumbnailStatusOptions">
                             <!-- <span>{{status.description}}</span> -->
                             <div  *ngIf="status.id !== null" class="totalProgressbar col pr-2 mr-1 border-round-sm {{status.active}}"
                                 (click)="changeStatus(status)"

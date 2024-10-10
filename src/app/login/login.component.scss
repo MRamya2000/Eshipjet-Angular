@@ -605,6 +605,8 @@
   border-color: #E2E2E2;
   border-style: solid;
   position: relative;
+  box-shadow: 0px 1px 5px 2px rgba(0, 0, 0, 0.15) !important;
+  border-radius: 4px !important;
 }
 
 .first span {
@@ -612,6 +614,7 @@
   display: flex;
   right: 0;
   left: 0;
+  top:5px !important;
 }
 
 .first span:before{
@@ -625,7 +628,7 @@
 .first span:before , .first span:after {
   content: ' ';
   height: 1px;
-  background: #E2E2E2;
+  background: #fff;
   display: block;
   width: 28%;
 }
@@ -652,6 +655,7 @@
   padding-left: 8px;
   font-weight: 500;
   font-family: AvenirNextCyrMedium !important;
+  margin-top: 10px;
 }
 
 .forgot {
@@ -667,6 +671,24 @@
   color: #0070D2;
   font-size: 13px;
   padding-left: 5px;
+}
+::ng-deep .ssoLoginSec{
+  margin-top: 10px !important;
+}
+::ng-deep .ssoLoginSec .signIn-btn{
+  margin-left: 5px !important;
+}
+.ssoLoginSec > h4 {
+  width: 100%; 
+  text-align: center; 
+  border-bottom: 1px solid #000; 
+  line-height: 0.1em;
+  margin: 10px 0 20px; 
+} 
+
+.ssoLoginSec > h4 > span { 
+   background:#fff; 
+   padding:0 10px; 
 }
 
 @media (resolution: 120dpi) {

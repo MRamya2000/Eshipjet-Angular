@@ -13,8 +13,6 @@ import { UserDataService } from '../services/user-data.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { AddressBookPopupComponent } from '../popup/address-book-popup/address-book-popup.component';
 import { CookieService } from 'ngx-cookie-service';
-import { v4 as uuidv4 } from 'uuid'; // If you want to use UUID
-declare var Razorpay: any; // Declare Razorpay globally
 
 export interface DropdownOption {
   label: string;
@@ -30,44 +28,34 @@ export interface DropdownOption {
 })
 export class RoutingGuideModalComponent {
 
-  @ViewChild('dt1') dt: any;
-  @ViewChild('dt2') addrdt: any;
-  @ViewChild('fsdt') freightdt: any;
-  @ViewChild('loc') loc: any;
-  @ViewChild('requiredData') requiredData: any;
-  @ViewChild('manifestdt') manifestdata: any;
   @ViewChild('ot') overlayPanel: OverlayPanel;
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   @ViewChild(AddressBookPopupComponent) popup: AddressBookPopupComponent;
-  @ViewChild('adddimension') dimensionOver: OverlayPanel;
   
   routingGuide:any;
-  FreightShop_dialog: boolean = false;
-  selectedFreightProduct: any = {};
   
-  isFooterButtonEnable: boolean = true;
-
-  //empty model
 
   shipment: any = {}; //super master data
   isDataLoaded: boolean = false;
   
   saveButtontitle = 'Save';
   showOverlayPopup: boolean;
+  countryOptions: any;
+
+  paymentTypes = [
+    { label: 'Sender', value: 'Sender' },
+    { label: 'Receipient', value: 'Receipient' },
+    { label: 'Third Party', value: 'Third Party' },
+    { label: 'Collect', value: 'Collect' }
+  ];
+  carrierData: any;
+  allCarrierServicesData: any;
+  carrierServiceData: any;
   
   closeShipScreen(): void {
-    // this.location.back();
     this.router.navigate(['home/routingguide']);
   }
 
-  shipmentTypes: any[] = [
-    { label: 'Open', value: 'Open' },
-    { label: 'Planning', value: 'Planning' },
-    { label: 'Planned', value: 'Planned' },
-    { label: 'Shipped', value: 'Shipped' },
-    { label: 'Cancelled', value: 'Cancelled' },
-    { label: 'Ship Request Profiles', value: 'Ship Request Profiles' },
-  ];
   selectedShipmentType: string = 'Shipped';
   shipments: any[] = [];
 
@@ -106,6 +94,16 @@ export class RoutingGuideModalComponent {
     
   ) {
     // Initialize with current date
+    this.xfservice.getLocationMasterData().subscribe((data) => {
+
+      this.countryOptions = data.countrylist;
+
+      this.carrierData = data?.carriers.filter((x: any) => x.LocationId == data['xLocationId']);
+      this.carrierData=this.sortByField(this.carrierData,'CarrierName');
+      this.allCarrierServicesData = data?.carrierservices.filter((x: any) => x.LocationId == data['xLocationId']);
+    
+    });
+      
   }
 
   ngOnInit() {
@@ -113,13 +111,6 @@ export class RoutingGuideModalComponent {
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     
-    
-    this.xfservice
-      .getScreenTemplateByName('ShipMasterProductDialog')
-      .subscribe((data) => {
-        // Assuming the new field should be added to allColumns
-
-      });
   }
   getTimelineData(): void {
     try {
@@ -138,8 +129,7 @@ export class RoutingGuideModalComponent {
       console.error('Unexpected error:', error);
     }
   }
-  Save(type:any): void {
-  }
+
   confirmDelete(rowIndex: number) {
     this.confirmationService.confirm({
       icon: 'pi pi-info-circle',
@@ -155,121 +145,14 @@ export class RoutingGuideModalComponent {
       rejectIcon: 'none',
 
       accept: () => {
-        this.deleteProduct(rowIndex);
-        // this.messageService.add({
-        //   severity: 'info',
-        //   summary: 'Confirmed',
-        //   detail: 'Record deleted',
-        // });
+        this.deleteRouting(rowIndex);
       },
     });
   }
-  deleteProduct(rowIndex: number) {
-    this.products.splice(rowIndex, 1);
-    // this.messageService.add({
-    //   severity: 'info',
-    //   summary: 'Confirmed',
-    //   detail: 'Product deleted',
-    // });
+  deleteRouting(rowIndex: number) {
+    // this.products.splice(rowIndex, 1);
   }
-  // Save Ship Request end
-  getKeys(obj: any): string[] {
-    const keys: string[] = [];
-    for (const key in obj) {
-      if (obj.hasOwnProperty(key)) {
-        keys.push(key);
-        if (typeof obj[key] === 'object' && obj[key] !== null) {
-          const nestedKeys = this.getKeys(obj[key]);
-          keys.push(...nestedKeys.map((nestedKey) => `${key}.${nestedKey}`));
-        }
-      }
-    }
-    return keys;
-  }
-  applyFilterGlobal_Address($event: any, stringVal: any): void {
-    this.addrdt.filterGlobal(
-      ($event.target as HTMLInputElement).value,
-      stringVal
-    );
-  }
-  // Data for the table
-  products: any[] = [{}];
-  allProducts: any[] = [];
-  // All available columns
-  allColumns: any[] = [];
-  dimensionOptions: DropdownOption[] = [];
-  mandatoryColumns = [
-    'productno',
-    'epc',
-    'description',
-    'quantity',
-    'unitweight',
-    'dimension',
-    'insurance',
-  ];
-  // Columns selected by the user
-  selectedColumns: string[] = [];
-  numberOfFixedColumns = 4;
-  defaultSelectedColumns: any[] = [];
-  isColumnVisible(field: string): boolean {
-    let fieldLowerCase = field.toLowerCase();
-    return this.selectedColumns.includes(fieldLowerCase);
-  }
-  isColAvailable(val: any): boolean {
-    const isAvailable = !this.selectedColumns.includes(
-      val.fieldName.toLowerCase()
-    );
-    return isAvailable;
-  }
-  // Toggle column visibility when a checkbox is clicked
-  toggleColumnVisibility(columnName: string, isVisible: boolean): void {
-    if (this.mandatoryColumns.includes(columnName.toLowerCase())) {
-      return; // Prevent toggling mandatory columns
-    }
-
-    if (isVisible) {
-      this.selectedColumns.push(columnName.toLowerCase());
-    } else {
-      this.selectedColumns = this.selectedColumns.filter(
-        (col) => col !== columnName.toLowerCase()
-      );
-    }
-  }
-  applyColumnConfiguration(): void {
-    this.selectedColumns = [
-      ...new Set([...this.mandatoryColumns, ...this.selectedColumns]),
-    ];
-  }
-
-  onRowClick(rowIndex: number): void {
-    if (
-      rowIndex === this.products.length - 1 &&
-      this.products[rowIndex].ProductNo
-    ) {
-      // If it's the last row, add a new row
-      this.addNewRow();
-    }
-  }
-  addNewRow(): void {
-    const newRow = {
-      sno: this.products.length + 1, // Automatically increment S.No
-      itemNo: '',
-      productNo: '',
-      description: '',
-    };
-    this.products.push(newRow);
-  }
-
-  // Method to handle "Select All" change
-  selectAll: boolean = false;
-  onSelectAllChange(isChecked: boolean): void {
-    this.allColumns.forEach((col) => {
-      this.toggleColumnVisibility(col.fieldName, isChecked);
-    });
-
-    // Ensure default columns are always visible even if unchecked
-  }
-
+  
   showOverlay(event: Event) {
     if (this.overlayPanel) {
       this.overlayPanel.show(event);
@@ -285,46 +168,20 @@ export class RoutingGuideModalComponent {
     this.overlayPanel.hide();
   }
 
-  getHeaderStyle(columnName: string): any {
-    if (
-      columnName == 'ProductNo' ||
-      columnName == 'epc' ||
-      columnName == 'UnitWeight' ||
-      columnName == 'Quantity'
-    ) {
-      return { width: '150px' };
-    } else if (columnName == 'Dimension') {
-      return { width: '300px' };
-    } else {
-      return { width: 'auto' };
-    }
-  }
-
-  getCellStyle(columnName: string): any {
-    switch (columnName) {
-      case 'Quantity':
-      case 'UnitWeight':
-        return { textAlign: 'right' }; // Align text to the right
-      default:
-        return { textAlign: 'left' }; // Default alignment
-    }
-  }
-  // new save
-  //Action from Table
   onSave() {
     this.xfservice.postRoutingGuide(this.routingGuide).subscribe(
       (data) => {})
   }
-  status() {
-    throw new Error('Method not implemented.');
-  }
+  
   saveClose() {
-    this.Save('save');
+    this.onSave();
     this.closeShipScreen();
-    // this.router.navigate(['/home/shiprequestmodal', 'COPY-' + shipRequest.id]);
   }
 
-  saveNew(){}
+  saveNew(){
+    this.onSave();
+    this.ngOnInit();
+  }
   
 
   saveOptions = [
@@ -341,14 +198,6 @@ export class RoutingGuideModalComponent {
       },
     },
   ];
-  handleAddressSelect(address: any) {
-      this.shipment = {
-        ...this.shipment,
-        ShipTo: address,
-      };
-    
-    }
-    // this.showOverlay = false;
   
   handlePopupClose() {
     this.showOverlayPopup = false;
@@ -374,5 +223,35 @@ export class RoutingGuideModalComponent {
           billToContact: '', billToAddress1: '', billToAddress2: '', billToCity: '', billToState: '', billToCountry: '',
           billToZip: '', billToPhone: '', billToCompany: ''
       }}
+  }
+
+  sortByField<T>(array: T[], fieldName: keyof T, ascending: boolean = true): T[] {
+    return array.sort((a, b) => {
+      const valueA = a[fieldName];
+      const valueB = b[fieldName];
+  
+      if (valueA === undefined || valueB === undefined) {
+        return 0;
+      }
+  
+      if (typeof valueA === 'string' && typeof valueB === 'string') {
+        return ascending ? valueA.localeCompare(valueB) : valueB.localeCompare(valueA);
+      }
+  
+      if (valueA < valueB) return ascending ? -1 : 1;
+      if (valueA > valueB) return ascending ? 1 : -1;
+      return 0;
+    });
+  }
+
+  onCarrierChange(event){
+    if(event != undefined)
+    {
+      const value = event?.value?.CarrierName || event.CarrierName;
+      this.carrierServiceData = this.allCarrierServicesData.filter((rec)=>{
+        return rec.CarrierName == value;
+      });
+      this.carrierServiceData=this.sortByField(this.carrierServiceData,'ServiceName')
+    }
   }
 }
