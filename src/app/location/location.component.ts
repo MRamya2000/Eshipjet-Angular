@@ -54,14 +54,6 @@ export class LocationComponent {
 
   columns = [
     {
-      header: 'Location ID',
-      fieldName: 'LocationId',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
       header: 'Location Name',
       fieldName: 'LocationName',
       fieldType: 'Textbox',
@@ -178,7 +170,6 @@ export class LocationComponent {
   
   postColumns: any[] = [];
   mandatoryColumns = [
-    'Location ID',
     'Location Name',
     'Contact Name',
     'Email',

@@ -44,14 +44,6 @@ export class UserRolesComponent implements OnInit {
 
   columns = [
     {
-      header: 'Location ID',
-      fieldName: 'LocationId',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: false,
-      datatype: 'string',
-    },
-    {
       header: 'Location Name',
       fieldName: 'LocationName',
       fieldType: 'Textbox',
@@ -60,7 +52,7 @@ export class UserRolesComponent implements OnInit {
       datatype: 'string',
     },
     {
-      header: 'Role Code',
+      header: 'Code',
       fieldName: 'code',
       fieldType: 'Textbox',
       editable: false,
@@ -68,7 +60,7 @@ export class UserRolesComponent implements OnInit {
       datatype: 'string',
     },
     {
-      header: 'Role Description',
+      header: 'Description',
       fieldName: 'name',
       fieldType: 'Textbox',
       editable: false,
@@ -87,8 +79,8 @@ export class UserRolesComponent implements OnInit {
   
   mandatoryColumns = [
     'Location Name',
-    'Role Code',
-    'Role Description',
+    'Code',
+    'Description',
     'Status'
   ];
   showSidebarOverlay: boolean = false;

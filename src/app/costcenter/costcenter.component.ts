@@ -49,7 +49,15 @@ export class CostCenterComponent {
 
   columns = [
     {
-      header: 'Cost Center Code',
+      header: 'Location Name',
+      fieldName: 'LocationName',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Code',
       fieldName: 'code',
       fieldType: 'Textbox',
       editable: false,
@@ -57,7 +65,7 @@ export class CostCenterComponent {
       datatype: 'string',
     },
     {
-      header: 'Cost Center Description',
+      header: 'Description',
       fieldName: 'description',
       fieldType: 'Textbox',
       editable: false,
@@ -108,8 +116,9 @@ export class CostCenterComponent {
   
   postColumns: any[] = [];
   mandatoryColumns = [
-    'Cost Center Code',
-    'Cost Center Description',
+    'Location Name',
+    'Code',
+    'Description',
     'Manager Name',
     'Manager Email',
     'Phone',
@@ -124,6 +133,10 @@ export class CostCenterComponent {
   thumbnailDetails: any;
   costCenterData: any;
   isEditFlag: boolean;
+  locationMasterData: any;
+  xLocationId: any;
+  locations: any;
+  xLocationName: any;
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -132,6 +145,13 @@ export class CostCenterComponent {
 
 
   ) {
+
+    this.xfservice.getLocationMasterData().subscribe((data) => {
+      this.locationMasterData = data;
+      this.xLocationId=this.locationMasterData.xLocationId
+      this.locations = Object.assign(this.locationMasterData['location']);
+      this.onLocationChange(this.xLocationId)
+    });
   }
   
   
@@ -260,11 +280,13 @@ receiveData(data:any) {
 
 resetForm(){
 this.costCenterFormData={
+  "LocationId": this.xLocationId,
+  "LocationName": this.xLocationName,
   "description": "",
   "managername": "",
   "code": "",
   "manageremail": "",
-  "CostCenterName":"",
+  "name":"",
   "Phone":"",
   "AccountNo":"",
   "status": true,
@@ -329,6 +351,16 @@ ConfirmPopup = (data) => {
 
     }
   )
+}
+
+onLocationChange(value) {
+  const selectedLocation = this.locations.find(location => location.LocationId === value);
+  if (selectedLocation) {
+    this.costCenterFormData.LocationName = selectedLocation.LocationName;
+    this.xLocationName = selectedLocation.LocationName;
+  } else {
+    this.costCenterFormData.LocationName = null; 
+  }
 }
   
 }
