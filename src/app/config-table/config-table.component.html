@@ -12,6 +12,9 @@
   
       <ng-template pTemplate="header">
         <tr>
+          <th *ngIf="ConfigKey ==='batchship'">
+            <input type="checkbox" [(ngModel)]="allChecked" (change)="toggleAllCheckboxes($event)">
+          </th>
           <th hidden>Id</th>
           <th *ngFor="let col of columns | visibleColumns" pSortableColumn="{{col.fieldName}}">
             {{ col.header }}  <p-sortIcon field="{{col.fieldName}}"></p-sortIcon>
@@ -25,6 +28,9 @@
       <ng-template pTemplate="body" let-shipRequest let-expanded="expanded" let-rowData let-columns="columns">
   
         <tr>
+          <th *ngIf="ConfigKey ==='batchship'">
+            <input type="checkbox" [(ngModel)]="shipRequest.selected" (change)="checkIfAllSelected()">
+          </th>
           <td hidden>{{ shipRequest.id }}</td>
           <td *ngFor="let col of columns | visibleColumns" (click)="callParentOpenStatusbar(shipRequest)">
             <ng-container *ngIf="col.fieldType === 'Textbox' && ConfigKey==='shiprequest'">

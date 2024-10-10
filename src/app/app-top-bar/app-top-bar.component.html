@@ -344,10 +344,10 @@
         </div>
         <i class="pi pi-bookmark"></i>
       </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/batchship')" routerLink='/home/batchship'>
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/BatchShip')" routerLink='/home/BatchShip'>
         <div class="d-flex">
           <div class="field-icon">
-            <img src="assets/images/batchship_icon.png" alt="Edit">
+            <img src="assets/images/BatchShip_icon.png" alt="Edit">
           </div>
           <div class="sidenav-title">Batch Ship</div>
         </div>
@@ -455,7 +455,7 @@
 </div>
 
 
-<div *ngIf="isDataLoaded && shouldShowSidenav()" class="footer-Section" style="color:#b4afaf;position: {{ positionValue }} !important;bottom: 0 !important;width: 100% !important;background: #292929 !important;height: 40px !important;line-height: 25px;z-index: {{ zIndexValue }};" #footerRef >
+<div *ngIf="isDataLoaded && shouldShowSidenav()" class="footer-Section" style="color:#b4afaf;position: {{ positionValue }} !important;bottom: 0 !important;width: 100% !important;background: #292929 !important;height: 40px !important;line-height: 25px;z-index:999;" #footerRef >
   <div class="grid m-0">
     <div class="col text-center">
       <div class="m-0 d-flex align-items-center" style="justify-content: center;">

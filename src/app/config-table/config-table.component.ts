@@ -124,4 +124,19 @@ export class ConfigTableComponent {
       return 0;
     });
   }
+  allChecked: boolean = false;
+  shipRequests: any[] = [];  // Assuming this holds your row data.
+
+  toggleAllCheckboxes(event: any) {
+    // Toggle all checkboxes based on the header checkbox
+    this.displayedData.forEach(request => {
+      request.selected = this.allChecked;
+    });
+  }
+
+  checkIfAllSelected() {
+    // Check if all rows are selected
+    const allSelected = this.displayedData.every(request => request.selected);
+    this.allChecked = allSelected;
+  }
 }
