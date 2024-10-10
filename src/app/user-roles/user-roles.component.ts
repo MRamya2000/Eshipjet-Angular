@@ -139,7 +139,7 @@ export class UserRolesComponent implements OnInit {
           const inactiveCount = this.roleDataBackup.filter(item => !item.IsActive).length;
 
           const documentCountList = {
-            'totalLocation': totalCount|| 0,
+            'totalRecords': totalCount|| 0,
             'totalActive' : activeCount|| 0,
             'totalInactive' : inactiveCount|| 0,
           }
@@ -341,7 +341,7 @@ ConfirmPopup = (data) => {
 }
 
 filterByThumbnail(value){
-  if(value=="totalLocation"){
+  if(value=="totalRecords"){
     this.roleData=this.roleDataBackup;
 
   }else if(value=="totalActive"){
