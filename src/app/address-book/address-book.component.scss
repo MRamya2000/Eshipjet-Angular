@@ -56,7 +56,7 @@
   ::ng-deep .contact-info-card .p-card .p-card-body {
     background: #fff !important;
     border-radius: 4px !important;
-    height: 293px;
+    height: 222px;
     padding: 0.5rem !important;
     padding-left: 15px !important;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -71,13 +71,11 @@
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   }
   
-  
   .switch-container {
     display: flex;
     align-items: center;
   }
-  
-  
+   
   .footer-save .p-button .p-button-label {
     float: right;
     background-color: #4ea732 !important;
@@ -92,7 +90,6 @@
     border-radius: 2px !important;
   }
   
-  
   ::ng-deep .btnSave{
     background-color: #4ea732 !important;
     border: 1px solid #4ea732 !important;
@@ -102,15 +99,12 @@
     margin-right: 0px !important;
   }
   
-  
   :host :ng-deep .p-datatable-sm {
       position: relative;
       height: 64vh !important;
       overflow: auto !important;
     }
   
-    
-    
     ::ng-deep .p-datatable-thead>tr>th {
       padding: 7px 7px !important;
       background-color: #030e4c !important;
@@ -183,8 +177,8 @@
   
   :host ::ng-deep .p-sidebar-header { 
     padding: 0.9rem !important;
-    padding-top: 1.1rem !important;
-    padding-bottom: 0.9rem !important;
+    padding-top: 0.8rem !important;
+    padding-bottom: 0.1rem !important;
     background-color: white !important;
     font-family: AvenirNextCyrMedium !important;
     box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
@@ -216,4 +210,39 @@
   ::ng-deep .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
     background-color: #4ea732 !important;
   }
+
+  .close-icon {
+    display: flex;
+    justify-content: flex-end;
+  } 
+  
+  .header-sec {
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  ::ng-deep .p-button-icon-only {
+    padding-right: 17px !important;
+  }
+  
+  ::ng-deep .p-card .p-card-content {
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+
+.custom-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 125%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.btnSave:hover {
+  background-color: #258f1d !important;
+  border: 1px solid #258f1d !important;
+}
+
   

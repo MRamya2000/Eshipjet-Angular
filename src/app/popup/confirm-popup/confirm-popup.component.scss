@@ -54,6 +54,12 @@
   border: 1px solid #4ea732 !important;
   }
 
+  ::ng-deep .accept-button .p-button:hover {
+    color: #fff !important;
+    background-color: #258f1d !important;
+    border: 1px solid #258f1d !important;
+    }
+
   ::ng-deep .cust-button .p-button .p-button-label {
     color: #393b3d !important;
     text-align: center;
@@ -112,4 +118,9 @@
 
   ::ng-deep .p-dialog .p-dialog-content {
     padding-bottom: 15px !important;
+  }
+
+  .dialog-close {
+    height: 24px !important;
+    margin-right: 5px !important;
   }
