@@ -187,7 +187,7 @@
             <label for="locationName">Location Name</label>
           </div>     
           <div class="pt-2">            
-          <p-dropdown [options]="locations" optionLabel="LocationName" [showClear]="true"
+          <p-dropdown [options]="locations" optionLabel="LocationName" 
           optionValue="LocationId" [autoDisplayFirst]="false" [(ngModel)]="roleFormData.LocationId" (onChange)="onLocationChange($event.value)"
           id="location" [filter]="true" placeholder="Select Location">
       </p-dropdown>       
