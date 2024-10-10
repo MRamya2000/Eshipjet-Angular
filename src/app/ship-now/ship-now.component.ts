@@ -113,6 +113,7 @@ export class ShipNowComponent {
     this.sharedService.trackingStatus$.subscribe((trackingStatus) => {
       if (trackingStatus === 'Shipped') {
         this.trackingStatusFlag = true;
+        this.sharedService.updateTrackingStatus(null);
       } else {
         this.trackingStatusFlag = false;
       }
