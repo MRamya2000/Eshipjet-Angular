@@ -11,6 +11,7 @@ export class MasterThumbnailComponent {
 
   @Input() parentResponse!: any;
   splitBtnOptions:any = [];
+  selectedBar: any;
 
   ngOnInit(): void {
     console.log(this.parentResponse)
@@ -41,6 +42,7 @@ export class MasterThumbnailComponent {
   }
 
   callParentThumbnail(value): void {
+    this.selectedBar = value;
     if (this.sharedThumbnailFunction) {
       this.sharedThumbnailFunction(value); 
     }
