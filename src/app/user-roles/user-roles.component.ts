@@ -144,7 +144,7 @@ export class UserRolesComponent implements OnInit {
             'totalInactive' : inactiveCount|| 0,
           }
           this.thumbnailDetails={
-            Title:'Total ship from Role',
+            Title:'Roles',
             buttonName:'Add Role',
             documentCountList:documentCountList,
             totalCountLabel: 'Role'
