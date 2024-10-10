@@ -11,17 +11,16 @@
 <div class="grid-dev-sec">
 
   <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
-    <div class="filterSec">
-      <div class="grid m-0 pt-1 pb-0">
-        <div class="col pl-0 pb-0">
-          <i class="pi pi-filter mr-0" style="font-size: 18px; vertical-align: middle;" (click)="op.toggle($event)"></i>
+    <div class="filterSec col-12 pl-0 pr-0">
+
+      <div class="icon-container">
+        <div class="pl-0 pb-0">
+          <img class="filter-icon" src="assets/icon/filter.png" alt="download"  style="font-size: 18px; vertical-align: middle;" (click)="op.toggle($event)" />
         </div>
         <div class="col text-right pr-0 pb-0">
-          <i class="pi pi-file-excel" style="font-size: 18px;padding-right: 10px;vertical-align: middle;"></i>
+          <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
           <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
-          (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey">
-
-          </app-col-config>
+          (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
         </div>
       </div>
     </div>
@@ -138,7 +137,7 @@
         </div>
       </div>
       <div class="row col-12 pt-0 pb-0 pr-0">
-        <div class="form-group col-6 px-2 pr-0">        
+        <div class="form-group col-6 px-2">        
           <label for="managername">Cost center Code</label>
           <input pInputText maxlength="35" id="costcentercode" type="text" [(ngModel)]="costCenterFormData.code">        
       </div>
@@ -152,12 +151,12 @@
     </div>
 
         <div class="row col-12 pt-0 pb-0 pr-0">
-          <div class="form-group col-6 pr-0">
+          <div class="form-group col-6 px-2">
             <label for="locationName">Cost Center Name</label>
             <input pInputText maxlength="35" id="costcentername" type="text" [(ngModel)]="costCenterFormData.CostCenterName">
           </div>
 
-        <div class="form-group col-6 px-2 pr-0">        
+        <div class="form-group col-6 pr-0">        
           <label for="managername">Approval Manager Name</label>
           <input pInputText maxlength="35" id="managername" type="text" [(ngModel)]="costCenterFormData.managername">        
       </div>
@@ -165,7 +164,7 @@
       </div>
 
       <div class="row col-12 pt-0 pb-0 pr-0">
-        <div class="form-group col-6 px-2 pr-0">        
+        <div class="form-group col-6 px-2">        
           <label for="managerEmail">Approval Manager Email</label>
           <input pInputText maxlength="35" id="managerEmail" type="mail" [(ngModel)]="costCenterFormData.manageremail">        
         </div>
@@ -177,7 +176,7 @@
       </div>
 
         <div class="row col-12 pt-0 pb-0 pr-0">
-          <div class="form-group col-6 pr-0">         
+          <div class="form-group col-6 px-2">         
             <label for="accountNo">Account No</label>
             <input pInputText maxlength="35" id="code" type="text" [(ngModel)]="costCenterFormData.AccountNo">
         </div>
