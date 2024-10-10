@@ -1,4 +1,4 @@
-import { Component, Input, SimpleChanges } from '@angular/core';
+import { Component, ElementRef, Input, SimpleChanges, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-master-thumbnail',
@@ -11,6 +11,11 @@ export class MasterThumbnailComponent {
 
   @Input() parentResponse!: any;
   splitBtnOptions:any = [];
+  selectedBar: any;
+
+  @ViewChild('totalRecords') ele1: ElementRef;
+  @ViewChild('totalActive') ele2: ElementRef;
+  @ViewChild('totalInactive') ele3: ElementRef;
 
   ngOnInit(): void {
     console.log(this.parentResponse)
@@ -41,6 +46,19 @@ export class MasterThumbnailComponent {
   }
 
   callParentThumbnail(value): void {
+    this.ele1.nativeElement.classList.remove('active')
+    this.ele2.nativeElement.classList.remove('active')
+    this.ele3.nativeElement.classList.remove('active')
+
+    if(value ==='totalRecords'){
+      this.ele1.nativeElement.classList.add('active')
+    }
+    else if(value ==='totalActive'){
+      this.ele2.nativeElement.classList.add('active')
+    }
+    else if(value ==='totalInactive'){
+      this.ele3.nativeElement.classList.add('active')
+    }
     if (this.sharedThumbnailFunction) {
       this.sharedThumbnailFunction(value); 
     }

@@ -246,14 +246,6 @@ export class AddressBookComponent {
       datatype: 'string',
     },
     {
-      header: 'Time Zone',
-      fieldName: 'TimeZone',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: false,
-      datatype: 'string',
-    },
-    {
       header: 'Status',
       fieldName: 'Status',
       fieldType: 'inputSwitch',
@@ -286,7 +278,6 @@ export class AddressBookComponent {
     "Floor Number",
     "Mail Stop",
     "RFID Tag",
-    "Time Zone",
     'Status'
   ];
  
@@ -459,7 +450,6 @@ resetForm(){
 			"FloorNumber": null,
 			"MailStop": null,
 			"RFIDTag": null,
-			"TimeZone": null,
       "Status": true,
       "CreatedUser":  this.userContext.body.user_id,
       "UpdatedUser":  this.userContext.body.user_id,
@@ -521,35 +511,6 @@ validform(){
     this.warningPopup.showWarning('Address Type is required');
     return false
   }
-  else if(!this.formData.CostCenter){
-    this.warningPopup.showWarning('Cost Center is required');
-    return false
-  }
-  else if(!this.formData.LockerNumber){
-    this.warningPopup.showWarning('Locker Number is required');
-    return false
-  }
-  else if(!this.formData.LockerLocation){
-    this.warningPopup.showWarning('Locker Location is required');
-    return false
-  }
-  else if(!this.formData.LockerAccessCode){
-    this.warningPopup.showWarning('Locker Access Code is required');
-    return false
-  }
-  else if(!this.formData.BuildingNumber){
-    this.warningPopup.showWarning('Building Number is required');
-    return false
-  }
-  else if(!this.formData.FloorNumber){
-    this.warningPopup.showWarning('Floor Number is required');
-    return false
-  }
-  else if(!this.formData.MailStop){
-    this.warningPopup.showWarning('Mail Stop is required');
-    return false
-  }
-  
    return true
 }
 
