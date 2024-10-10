@@ -1547,7 +1547,6 @@ export class ShipNowComponent {
     };
   }
   colConfigReceiveData(data){
-    debugger
     this.checkForShipNowConfiguration(data)
   }
 
