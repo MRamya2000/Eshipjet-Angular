@@ -421,7 +421,6 @@
 ::ng-deep .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
   background: green !important;
 }
-
 ::ng-deep .p-inputswitch .p-inputswitch-slider {
   background: #B1B1B1 !important;
 }
@@ -533,6 +532,8 @@
   background-color: white !important;
   font-family: AvenirNextCyrMedium !important;
   box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
+  padding-bottom: 7px !important;
+  padding-top: 7px !important;
 }
 
 ::ng-deep .p-sidebar .p-sidebar-header + .p-sidebar-content {
@@ -682,10 +683,6 @@ font-family: AvenirNextCyrMedium !important;
   border: 2px solid #ccc !important;
   border-radius: 2px;
 
-}
-
-::ng-deep .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
-  background-color: #4ea732 !important;
 }
 
 .close-icon {

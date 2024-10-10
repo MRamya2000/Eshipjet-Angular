@@ -421,7 +421,6 @@ margin-right: 10px !important;
 ::ng-deep .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
 background: green !important;
 }
-
 ::ng-deep .p-inputswitch .p-inputswitch-slider {
 background: #B1B1B1 !important;
 }
@@ -683,11 +682,6 @@ border: 2px solid #ccc !important;
 border-radius: 2px;
 
 }
-
-::ng-deep .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
-background-color: #4ea732 !important;
-}
-
 .fieldItem{
   width:48%;
   margin-top:3%;
