@@ -80,11 +80,6 @@
 :host::ng-deep .action-head {
   text-align: center !important;
 }
-
-:host::ng-deep .p-button .p-button-label {
-  font-size: 14px !important;
-}
-
 .search-container {
   display: flex;
   align-items: center;
@@ -103,12 +98,6 @@
 }
 
 
-
-
-:host ::ng-deep .p-button .p-button-label {
-  font-size: 12px !important;
-}
-
 :host ::ng-deep .p-ripple .footer-apply {
   color: #ffffff !important;
   display: block;
@@ -125,7 +114,7 @@
   outline-color: transparent;
   box-shadow: none !important;
   font-size: 12px !important;
-
+  font-weight: bold !important;
 }
 
 ::ng-deep .footer-apply .p-button .p-button-label:active {
@@ -164,6 +153,93 @@
   box-shadow: none !important;
   outline: none !important;
 }
+
+::ng-deep .footer-apply .p-button .p-button-label {
+  float: right;
+  background: #4ea732;
+  border-radius: 20px;
+  color: #ffffff !important;
+  width: 90px;
+  height: 35px !important;
+  line-height: 25px !important;
+  padding: 6px;
+  outline-color: transparent;
+  box-shadow: none !important;
+  font-size: 14px !important;
+  font-family: AvenirNextCyrMedium !important;
+
+
+}
+::ng-deep .p-icon{
+  width: 1.3rem !important;
+  height: 1.3rem !important;
+}
+::ng-deep .footer-apply .p-button .p-button-label:hover{
+  background-color: #258f1d !important;
+  color: #fff !important;
+  border-color: 1px solid #258f1d !important;
+}
+::ng-deep .footer-reset .p-button .p-button-label {
+  float: right;
+  background: #ffffff;
+  border-radius: 20px;
+  color: #8d8d8d !important;
+  width: 90px;
+  height: 35px !important;
+  line-height: 20px !important;
+  padding: 6px;
+  outline-color: transparent;
+  box-shadow: none !important;
+  font-size: 14px !important;
+  border: 2px solid #ccc;
+  font-family: AvenirNextCyrMedium !important;
+}
+::ng-deep .footer-reset .p-button .p-button-label:hover{
+  background-color: #258f1d !important;
+  color: #fff !important;
+  border: 2px solid #258f1d !important;
+
+}
+::ng-deep .p-overlaypanel .p-overlaypanel-close {
+  right: 5px !important;
+  top: 5px !important;
+  color: #79788A !important;
+  font-weight: 700 !important;
+}
+
+::ng-deep .dropDownCss > .p-dropdown{
+  height: 40px !important;
+  line-height: 28px !important;
+  border: 1px solid #8e9096 !important;
+
+}
+::ng-deep .calendarCss .p-inputtext{
+  height: 40px !important;
+  line-height: 28px !important;
+  color: #514f4f !important;
+  border: 1px solid #8e9096 !important;
+}
+::ng-deep .inputTextCss {
+  height: 40px !important;
+  line-height: 28px !important;
+}
+label{
+  font-size: 16px !important;
+  font-family: AvenirNextCyrMedium !important;
+  color: #8d8d8d !important;
+}
+::ng-deep .p-inputtext {
+  color: #514f4f !important;
+  font-size: 15px !important;
+  height: 40px !important;
+  border: 1px solid #8e9096 !important;
+  border-radius: 4px !important;
+  font-weight: 400 !important;
+  line-height: 25px !important;
+  text-align: left !important;
+  font-family: AvenirNextCyrMedium !important;
+}
+
 
 ::ng-deep .p-ink {
   box-shadow: none !important;
@@ -436,8 +512,11 @@ margin-right: 10px !important;
   color: #fff !important;
 }
 ::ng-deep .p-button .p-button-label{
-  font-size: 14px !important;
+  font-size: 16px !important;
+  font-family: AvenirNextCyrMedium !important;
+  font-weight: normal !important;
 }
+
 ::ng-deep .footer-sec{
   background: #F1F1F1;
   position: fixed;
@@ -569,6 +648,8 @@ justify-content: space-between;
 .switch-container {
 display: flex;
 align-items: center;
+margin-left: 5px !important;
+margin-top: 30px !important;
 }
 
 // .switch-container label {
@@ -688,6 +769,7 @@ margin-bottom: 0px !important;
   margin-right: 0px !important;
   border-radius: 4px !important;
   height: 40px !important;
+  padding: 7px 30px !important;
 }
 
 .btnColumnCancel {
@@ -738,11 +820,6 @@ border: 2px solid #ccc !important;
 border-radius: 2px;
 
 }
-
-::ng-deep .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
-background-color: #4ea732 !important;
-}
-
 .close-icon {
   display: flex;
   justify-content: flex-end;
@@ -760,4 +837,47 @@ background-color: #4ea732 !important;
 .btnSave:hover {
   background-color: #258f1d !important;
   border: 1px solid #258f1d !important;
+}
+::ng-deep .p-splitbutton-menubutton{
+  color: #fff !important;
+}
+.filter-icon{
+  padding: 4px !important;
+}
+.download-icon{
+  padding: 4px !important;
+}
+::ng-deep .filter-icon:hover{
+  border-radius: 22px !important;
+  padding: 4px !important;
+}
+::ng-deep .download-icon:hover{
+  border-radius: 22px !important;
+  padding: 4px !important;
+}
+::ng-deep .p-tieredmenu {
+  width: 10rem !important;
+}
+::ng-deep .p-tieredmenu .p-menuitem-link:focus{
+  box-shadow: none !important;
+}
+::ng-deep .TabsCardSec{
+  background: #fff !important;
+    border-radius: 4px !important;
+    height: auto;
+    padding: 0.5rem !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important;
+    border: none !important;
+    margin-left: 15px !important;
+    margin-right: 15px !important;
+}
+::ng-deep .statusRadioBtn{
+ margin-left: 15px !important;
+}
+::ng-deep .p-tabview .p-tabview-panels {
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+  padding-top: 0px !important;
 }
