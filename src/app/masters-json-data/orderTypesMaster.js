@@ -8,7 +8,7 @@ export const orderTypes = {
     thumbNailFilter:'IsActive',
     columns: [
       {
-        "header": "Location Id",
+        "header": "Location ID",
         "fieldName": "LocationId",
         "fieldType": "Textbox",
         "editable": false,
@@ -54,7 +54,7 @@ export const orderTypes = {
       splitBtnOptions:[{name:"importOrderTypes",label:'import Order Types'}]
     },
     requiredMasterFormData: {
-        LocationId: "Location Id",
+        LocationId: "Location ID",
         Name: "Document Type",
         code: "Code",
         IsActive: "Status"
@@ -64,7 +64,7 @@ export const orderTypes = {
         img: "assets/images/ph_address-book-bold.png", label: 'Order Type', masterFormFields: [
           {
             name: "LocationId",
-            label: 'Location Id',
+            label: 'Location ID',
             type: 'dropdown',
             options: [],
             mappedOptionList: 'location',

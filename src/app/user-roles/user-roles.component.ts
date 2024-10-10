@@ -44,7 +44,7 @@ export class UserRolesComponent implements OnInit {
 
   columns = [
     {
-      header: 'Location Id',
+      header: 'Location ID',
       fieldName: 'LocationId',
       fieldType: 'Textbox',
       editable: false,
@@ -61,7 +61,7 @@ export class UserRolesComponent implements OnInit {
     },
     {
       header: 'Role Code',
-      fieldName: 'RoleName',
+      fieldName: 'code',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -69,7 +69,7 @@ export class UserRolesComponent implements OnInit {
     },
     {
       header: 'Role Description',
-      fieldName: 'RoleDescription',
+      fieldName: 'name',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -86,7 +86,6 @@ export class UserRolesComponent implements OnInit {
   ];
   
   mandatoryColumns = [
-    'Location Id',
     'Location Name',
     'Role Code',
     'Role Description',
@@ -108,6 +107,7 @@ export class UserRolesComponent implements OnInit {
   masterList: any[];
   moduleList: any[];
   xLocationId: any;
+  xLocationName:any;
 
   constructor(private xfservice: ERPSHIPService,
     private userdata: UserDataService,
@@ -258,9 +258,9 @@ export class UserRolesComponent implements OnInit {
   resetForm(){
     this.roleFormData={
       "LocationId": this.xLocationId,
-      "LocationName": "",
-      "RoleName": "",
-      "RoleDescription": "",
+      "LocationName": this.xLocationName,
+      "code": "",
+      "name": "",
       "IsActive": true,
       "masters":{
         'Locations': "",
@@ -321,17 +321,13 @@ export class UserRolesComponent implements OnInit {
     
 validform(){
   if(!this.roleFormData.LocationId){
-    this.warningPopup.showWarning('Location Id is required');
+    this.warningPopup.showWarning('Location ID is required');
     return false
   }
-  else if(!this.roleFormData.LocationName){
-    this.warningPopup.showWarning('Location Name is required');
-    return false
-  }
-  else if(!this.roleFormData.RoleName){
+  else if(!this.roleFormData.code){
     this.warningPopup.showWarning('Role Code is required');
     return false
-  } else if(!this.roleFormData.RoleDescription){
+  } else if(!this.roleFormData.name){
     this.warningPopup.showWarning('Role Description is required');
     return false
 
@@ -368,6 +364,7 @@ onLocationChange(value) {
   const selectedLocation = this.locations.find(location => location.LocationId === value);
   if (selectedLocation) {
     this.roleFormData.LocationName = selectedLocation.LocationName;
+    this.xLocationName = selectedLocation.LocationName;
   } else {
     this.roleFormData.LocationName = null; 
   }

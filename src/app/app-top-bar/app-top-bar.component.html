@@ -140,45 +140,40 @@
                   <span>Address Book </span>
                 </a>
               </li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/users')"><span>Users</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/roles')"><span>Roles</span></a></li>
               <li role="menuitem">
                 <a>
                   <span>Carriers</span>
                 </a>
               </li>
-
+              <li role="menuitem"><a><span>Carrier Accounts </span></a></li>
+              <li role="menuitem"><a><span>Service Types</span></a></li>
+              <li role="menuitem"><a><span>Payment Types</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/costcenter')"><span>Cost Centers</span></a></li>
+              <li role="menuitem"><a><span>Statuses</span></a></li>
+             
+             
+            </ul>
+          </div>
+          <div class="col">
+            <ul class="menu-items-css" style="list-style-type: none;padding-left: 0px;">
+             
               <li role="menuitem">
                 <a>
-                  <span>Tracking Range</span>
+                  <span>Products</span>
                 </a>
               </li>
-
               <li role="menuitem">
                 <a><span>Dimensions</span></a>
               </li>
-              <li role="menuitem"><a><span>Payment Types</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/costcenter')"><span>Cost Center</span></a></li>
-              <li role="menuitem"><a><span>Shipment Status</span></a></li>
-              <li role="menuitem"><a><span>Return Addresses</span></a></li>
-              <li role="menuitem"><a><span>Incoterms</span></a></li>
-              <li role="menuitem"><a><span>Order Types</span></a></li>
-              <li role="menuitem"><a><span>Advanced Routing Guide</span></a></li>
-              <li role="menuitem"><a><span>Handling Charges</span></a></li>
-              <li role="menuitem"><a><span>Reasons Codes</span></a></li>
+              <li role="menuitem"><a><span>Package Types</span></a></li>
               <li role="menuitem"><a><span>LTL Classes</span></a></li>
               <li role="menuitem"><a><span>NMFC</span></a></li>
-              <li role="menuitem"><a><span>Tracking URLS</span></a></li>
-              <li role="menuitem"><a><span>Commodity Description</span></a></li>
-              <li role="menuitem"><a><span>Embargo</span></a></li>
               <li role="menuitem"><a><span>MOT</span></a></li>
-              <li role="menuitem"><a><span>Surcharges</span></a></li>
-              <li role="menuitem"><a><span>Dimension Factor</span></a></li>
-              <br>
-              <li role="menuitem"><a><span>ACE AESDirect</span></a></li>
-              <li role="menuitem"><a><span>DG License Configuration</span></a></li>
-              <li role="menuitem"><a><span>Suppliers</span></a></li>
-              <li role="menuitem"><a><span>Supplier Location</span></a></li>
-              <li role="menuitem"><a><span>Supplier User Registration </span></a></li>
-              <li role="menuitem"><a><span>Supplier Advanced Routing Guide</span></a></li>
+              <li role="menuitem"><a><span>Incoterms</span></a></li>
+              <li role="menuitem"><a><span>Order Types</span></a></li>
+              <li role="menuitem"><a><span>Tracking Range</span></a></li>
             </ul>
           </div>
           <div class="col">
@@ -188,76 +183,8 @@
                   <span>Company Settings</span>
                 </a>
               </li>
-              <li role="menuitem">
-                <a>
-                  <span>Prefix Format</span>
-                </a>
-              </li>
-
-              <li role="menuitem">
-                <a>
-                  <span>Products</span>
-                </a>
-              </li>
-
-              <li role="menuitem">
-                <a><span>Regions</span></a>
-              </li>
-              <li role="menuitem"><a><span>Trailor</span></a></li>
-              <li role="menuitem"><a><span>DG Template</span></a></li>
-              <li role="menuitem"><a><span>DG MOT Configuration</span></a></li>
-              <li role="menuitem"><a><span>Forms and Labels</span></a></li>
-              <br>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/users')"><span>Users</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/roles')"><span>Roles</span></a></li>
-              <li role="menuitem"><a><span>Packing Material</span></a></li>
-              <li role="menuitem"><a><span>Cartonization Rules</span></a></li>
-              <br>
-              <li role="menuitem"><a><span>Messages</span></a></li>
-              <li role="menuitem"><a><span>Package Types</span></a></li>
-              <li role="menuitem"><a><span>Container </span></a></li>
-              <li role="menuitem"><a><span>Container Type</span></a></li>
-              <li role="menuitem"><a><span>Freight Forwarder</span></a></li>
-              <li role="menuitem"><a><span>Carrier Communication</span></a></li>
-              <li role="menuitem"><a><span>Third Party Configuration</span></a></li>
-              <li role="menuitem"><a><span>LTL Class NMFC</span></a></li>
-              <li role="menuitem"><a><span>Carrier Rates</span></a></li>
-              <li role="menuitem"><a><span>Ports</span></a></li>
-              <br>
-            </ul>
-          </div>
-          <div class="col">
-            <ul class="menu-items-css" style="list-style-type: none;padding-left: 0px;">
-              <li role="menuitem">
-                <a>
-                  <span>Import Data</span>
-                </a>
-              </li>
-              <li role="menuitem">
-                <a>
-                  <span>EFA Tolerance Levels</span>
-                </a>
-              </li>
-
-              <li role="menuitem">
-                <a>
-                  <span>Integration Manager</span>
-                </a>
-              </li>
-
-              <li role="menuitem">
-                <a><span>EDI Configuration</span></a>
-              </li>
               <li role="menuitem"><a><span>SMTP Configuration</span></a></li>
-              <li role="menuitem"><a><span>Generic Email API Configuration</span></a></li>
-              <li role="menuitem"><a><span>System Configuration</span></a></li>
-              <li role="menuitem"><a><span>ERP Configuration</span></a></li>
-              <br>
-              <li role="menuitem"><a><span>E-mail Templates</span></a></li>
-              <li role="menuitem"><a><span>Registration API</span></a></li>
-              <li role="menuitem"><a><span>Access License API</span></a></li>
-              <li role="menuitem"><a><span>Printer Configuration</span></a></li>
-              <li role="menuitem"><a><span>Field Permissions</span></a></li>
+
             </ul>
           </div>
         </div>

@@ -8,7 +8,7 @@ export const erpMaster = {
     thumbNailFilter:'IsActive',
     columns: [
       {
-        "header": "Location Id",
+        "header": "Location ID",
         "fieldName": "LocationId",
         "fieldType": "Textbox",
         "editable": false,
@@ -45,7 +45,7 @@ export const erpMaster = {
       splitBtnOptions:[{name:"importErp",label:'import ERP'}]
     },
     requiredMasterFormData: {
-        'LocationId':"Location Id",
+        'LocationId':"Location ID",
         'Name': "ERP Name",
         'IsActive':'Status',
       },
@@ -54,7 +54,7 @@ export const erpMaster = {
         img: "assets/images/ph_address-book-bold.png", label: 'ERP', masterFormFields: [
           {
             name: "LocationId",
-            label: 'Location Id',
+            label: 'Location ID',
             type: 'dropdown',
             options: [],
             mappedOptionList: 'location',

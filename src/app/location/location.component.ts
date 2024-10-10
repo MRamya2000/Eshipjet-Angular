@@ -249,7 +249,7 @@ export class LocationComponent {
             'totalInactive' : inactiveCount|| 0,
           }
           this.thumbnailDetails={
-            Title:'Ship From Locations',
+            Title:'Locations',
             buttonName:'Add Location',
             documentCountList:documentCountList,
             totalCountLabel: 'Total Locations'

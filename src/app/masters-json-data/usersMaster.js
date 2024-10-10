@@ -8,7 +8,7 @@ export const userMaster = {
   thumbNailFilter:'IsActive',
   columns: [
     {
-      "header": "Location Id",
+      "header": "Location ID",
       "fieldName": "LocationId",
       "fieldType": "Textbox",
       "editable": false,
@@ -134,7 +134,7 @@ export const userMaster = {
     splitBtnOptions:[{name:"importUsers",label:'import users'}]
   },
   requiredMasterFormData: {
-    LocationId: "Location Id",
+    LocationId: "Location ID",
     CompanyName: "Company Name",
     Phone: "Phone",
     Email: "Email",
@@ -154,7 +154,7 @@ export const userMaster = {
       img: "assets/images/ph_address-book-bold.png", label: 'Users', masterFormFields: [
         {
           name: "LocationId",
-          label: 'Location Id',
+          label: 'Location ID',
           type: 'dropdown',
           options: [],
           mappedOptionList: 'location',
