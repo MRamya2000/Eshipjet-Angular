@@ -703,3 +703,7 @@ background-color: #4ea732 !important;
   flex-direction: row;
   gap:4%;
 }
+:host::ng-deep .p-colorpicker-preview, .p-fluid .p-colorpicker-preview.p-inputtext {
+  width: 3rem !important;
+  margin-left: 1rem !important;
+}
