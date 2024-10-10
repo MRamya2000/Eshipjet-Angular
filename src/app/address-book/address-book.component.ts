@@ -28,7 +28,7 @@ export class AddressBookComponent {
 
   countries: any;
   
-  addressType = [{ label: 'Residencial', value: 'Residencial' }, { label: 'Commercial', value: 'Commercial' }];
+  addressType = [{ label: 'Residential', value: 'Residential' }, { label: 'Commercial', value: 'Commercial' }];
 
   addressCategoryOptions = [{ label: 'Billing Address', value: 'Billing Address' },
     { label: 'Shipping Address', value: 'Shipping Address' },
