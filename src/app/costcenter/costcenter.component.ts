@@ -150,7 +150,6 @@ export class CostCenterComponent {
       this.locationMasterData = data;
       this.xLocationId=this.locationMasterData.xLocationId
       this.locations = Object.assign(this.locationMasterData['location']);
-      this.onLocationChange(this.xLocationId)
     });
   }
   
@@ -177,6 +176,7 @@ export class CostCenterComponent {
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.resetForm()
+    this.onLocationChange(this.xLocationId)
    // this.locationData = this.storageService.getItem('data');
 
     // Call the service method to post the column conf
@@ -306,25 +306,9 @@ validform(){
     this.warningPopup.showWarning('Cost Center Description is required');
     return false
   }
-  else if(!this.costCenterFormData.CostCenterName){
+  else if(!this.costCenterFormData.name){
     this.warningPopup.showWarning('Cost Center Name is required');
     return false
-  } else if(!this.costCenterFormData.managername){
-    this.warningPopup.showWarning('Manager Name is required');
-    return false
-
-  }  else if(!this.costCenterFormData.manageremail){
-    this.warningPopup.showWarning('Manager Email is required');
-    return false
-
-  } else if(!this.costCenterFormData.Phone){
-    this.warningPopup.showWarning('Phone is required');
-    return false
-
-  } else if(!this.costCenterFormData.AccountNo){
-    this.warningPopup.showWarning('Account No is required');
-    return false
-
   }
    return true
 }

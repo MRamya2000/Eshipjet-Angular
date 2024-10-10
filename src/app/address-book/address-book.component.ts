@@ -441,7 +441,7 @@ resetForm(){
       "IsActive": true,
       "AddressLine3": null,
 			"AddressCategory": null,
-			"AddressType": null,
+			"AddressType": 'Residential',
 			"CostCenter": null,
 			"LockerNumber": null,
 			"LockerLocation": null,

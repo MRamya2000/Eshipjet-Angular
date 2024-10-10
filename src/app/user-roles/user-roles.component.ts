@@ -106,7 +106,6 @@ export class UserRolesComponent implements OnInit {
     private zIndexService : ZIndexService,
 
   ) {
-
     this.masterList= masterList;
     this.moduleList= moduleList;
     this.xfservice.getLocationMasterData().subscribe((data) => {
@@ -114,16 +113,14 @@ export class UserRolesComponent implements OnInit {
       this.locationMasterData = data;
       this.xLocationId=this.locationMasterData.xLocationId
       this.locations = Object.assign(this.locationMasterData['location']);
-      this.onLocationChange(this.xLocationId)
     });
     
   }
    
   ngOnInit(): void {
-
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.resetForm()
-
+    this.onLocationChange(this.xLocationId)
     this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
       
       this.roleDataBackup = data.map(item=> item.details)
