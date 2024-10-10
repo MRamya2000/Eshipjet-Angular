@@ -193,8 +193,8 @@
                                 <div class="col-3 pb-0 pl-2">
                             <label for="fromCountry" class="pb-2 pl-2">From Country</label></div>
                             <div class="col-9 pb-0">
-                            <input pInputText maxlength="35" id="fromCountry" [(ngModel)]="routingGuide.ShipFrom.fromCountry"
-                                class="addressline-txtbox" />
+                                <p-dropdown [options]="countryOptions"  optionLabel="name"   optionValue="code"
+                                 [(ngModel)]="routingGuide.ShipFrom.fromCountry" filter="true"></p-dropdown>
                         </div>
                     </div>
                     </div>
@@ -258,8 +258,10 @@
                                 <div class="col-3 pb-0 pl-2 pl-2">
                             <label for="toCountry" class="pb-2 pl-2">To Country</label></div>
                             <div class="col-9 pb-0">
-                            <input pInputText maxlength="35" id="toCountry" [(ngModel)]="routingGuide.ShipTo.toCountry"
-                                class="addressline-txtbox"/>
+                                <p-dropdown [options]="countryOptions"  optionLabel="name"   optionValue="code" 
+                                [(ngModel)]="routingGuide.ShipTo.toCountry" filter="true"></p-dropdown>
+                            <!-- <input pInputText maxlength="35" id="toCountry" [(ngModel)]="routingGuide.ShipTo.toCountry"
+                                class="addressline-txtbox"/> -->
                             </div>
                         </div>
                         </div>
@@ -477,10 +479,10 @@
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                           id="primaryCarrier"
-                          optionLabel="label"
+                          [options]="carrierData" optionLabel="CarrierName" value="CarrierName" 
                           name="primaryCarrier"
                           placeholder="Select"
-                          [(ngModel)]="routingGuide.ShipmentMethodDetails.primaryCarrier"
+                          [(ngModel)]="routingGuide.ShipmentMethodDetails.primaryCarrier" (onChange)="onCarrierChange($event)" 
                         ></p-dropdown>
                         </div>
                         </div>
@@ -492,7 +494,7 @@
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                           id="primaryServiceLevel"
-                          optionLabel="label"
+                          [options]="carrierServiceData"  optionLabel="ServiceName" optionValue="ServiceCode"
                           name="primaryServiceLevel"
                           placeholder="Select"
                           [(ngModel)]="routingGuide.ShipmentMethodDetails.primaryServiceLevel"
@@ -517,12 +519,13 @@
                         <label for="paymentType" class="pb-2">Payment Type</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
-                          id="paymentType"
-                          optionLabel="label"
-                          name="paymentType"
-                          placeholder="Select"
-                          [(ngModel)]="routingGuide.ShipmentMethodDetails.paymentType"
-                        ></p-dropdown>
+                        id="paymentType"
+                        [options]="paymentTypes"
+                        [(ngModel)]="routingGuide.ShipmentMethodDetails.paymentType"
+                        optionLabel="label"  
+                        name="PaymentType"
+                        placeholder="Payment Type">
+                        </p-dropdown>
                     </div>
                 </div>
                     <div class="form-group pt-1 col-3">
@@ -741,8 +744,10 @@
                         <div class="col-4 pb-0 pr-0 pl-2">
                         <label for="billToCountry" class="pt-2 pb-2">Bill To Country</label></div>
                         <div class="col-8 pb-0 pt-0">
-                        <input pInputText maxlength="35" id="billToCountry" [(ngModel)]="routingGuide.BillingDetails.billToCountry"
-                            class="addressline-txtbox" />
+                            <p-dropdown [options]="countryOptions"  optionLabel="name"   optionValue="code"
+                             [(ngModel)]="routingGuide.BillingDetails.billToCountry" filter="true"></p-dropdown>
+                        <!-- <input pInputText maxlength="35" id="billToCountry" [(ngModel)]="routingGuide.BillingDetails.billToCountry"
+                            class="addressline-txtbox" /> -->
                     </div>
                     </div>
                     <div class="form-group pt-1 col-3">
@@ -773,19 +778,11 @@
             </div>
              <!-- Footer Seaction Starts here -->
     <div class="footer-dialog-css">
-        <div class="grid m-0 pt-8 pb-10" *ngIf="isFooterButtonEnable">
+        <div class="grid m-0 pt-8 pb-10">
             <div class="col p-0">
-                <!-- <button type="button" class="btn-common-css btn-ship-cancel" (click)="closeShipScreen()"
-                    label="Cancel">Cancel</button> -->
-            </div>
-            <div class="col p-0 text-center">
-                <button type="button"  class="btn-get">Get Shipping Rates</button>
-                <button type="button" class="ml-3 btn-get">Buy Shipping Label</button>
             </div>
             <div class="col p-0">
-                <!-- <button type="button" class="btn-save" (click)="Save()">Save</button> -->
-
-                <p-splitButton label="{{saveButtontitle}}" class="btnSave"
+                <p-splitButton label="{{saveButtontitle}}" class="btnSave" (onClick)="onSave()"
                     [model]="saveOptions"/>Save
 
             </div>
@@ -800,10 +797,6 @@
    
 </div>
 
-<app-address-book-popup #popup (onSelect)="handleAddressSelect($event)" (onClose)="handlePopupClose()">
-
-
-</app-address-book-popup>
 <app-warning-popup></app-warning-popup>
 
 <script>
