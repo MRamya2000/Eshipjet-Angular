@@ -306,25 +306,9 @@ validform(){
     this.warningPopup.showWarning('Cost Center Description is required');
     return false
   }
-  else if(!this.costCenterFormData.CostCenterName){
+  else if(!this.costCenterFormData.name){
     this.warningPopup.showWarning('Cost Center Name is required');
     return false
-  } else if(!this.costCenterFormData.managername){
-    this.warningPopup.showWarning('Manager Name is required');
-    return false
-
-  }  else if(!this.costCenterFormData.manageremail){
-    this.warningPopup.showWarning('Manager Email is required');
-    return false
-
-  } else if(!this.costCenterFormData.Phone){
-    this.warningPopup.showWarning('Phone is required');
-    return false
-
-  } else if(!this.costCenterFormData.AccountNo){
-    this.warningPopup.showWarning('Account No is required');
-    return false
-
   }
    return true
 }

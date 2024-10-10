@@ -8,8 +8,8 @@ export const userMaster = {
   thumbNailFilter:'IsActive',
   columns: [
     {
-      "header": "Location ID",
-      "fieldName": "LocationId",
+      "header": "Location Name",
+      "fieldName": "LocationName",
       "fieldType": "Textbox",
       "editable": false,
       "visible": true,
@@ -122,7 +122,7 @@ export const userMaster = {
   ],
   
   mandatoryColumns: [
-    'LocationId',
+    'Location Name',
     'UserId',
     'Role',
     'IsActive',
@@ -154,7 +154,7 @@ export const userMaster = {
       img: "assets/images/ph_address-book-bold.png", label: 'Users', masterFormFields: [
         {
           name: "LocationId",
-          label: 'Location ID',
+          label: 'Location Name',
           type: 'dropdown',
           options: [],
           mappedOptionList: 'location',

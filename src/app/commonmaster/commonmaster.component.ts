@@ -327,6 +327,15 @@ onDropdownChange(event,data:any = {}){
     }
 
   }
+  if(data.label=='Location Name'){
+   const selectedLocation = this.locationMasterData.location.find(location => location.LocationId === event.value);
+  if (selectedLocation) {
+    this.masterFormData.LocationName = selectedLocation.LocationName;
+  } else {
+    this.masterFormData.LocationName = null; 
+  }
+
+  }
 }
 
   
