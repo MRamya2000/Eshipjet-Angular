@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { HttpHeaders, HttpResponse } from '@angular/common/http';
-import { Observable, tap } from 'rxjs';
-import { timeout } from 'rxjs/operators';
+import { Observable, of, tap } from 'rxjs';
+import { switchMap, timeout } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
 import { Environment } from 'monaco-editor';
+import { StorageService } from './services/storage.service';
 @Injectable({
   providedIn: 'root',
 })
@@ -28,7 +29,7 @@ export class ERPSHIPService {
 
   trackShippingStatusUrl = environment.trackShippingStatusUrl;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient,private storageService:StorageService) {}
 
   //Chatbot communication
 
@@ -467,7 +468,23 @@ export class ERPSHIPService {
   }
 
   getLocationMasterData(): Observable<any> {
-    return this.http.get<any>(this.sourceurl + '/LocationMaster');
+    // Check if data exists in localStorage
+    const storedData:any = this.storageService.getItem('data');
+  
+    if (storedData) {
+      // If data is found in localStorage, return it as an observable
+      return of(storedData);
+    } else {
+      // If data is not found, make the API call
+      return this.http.get<any>(this.sourceurl + '/LocationMaster').pipe(
+        switchMap((data) => {
+          // Store the received data in localStorage
+          this.storageService.setItem('data', JSON.stringify(data));
+          // Return the data as an observable
+          return of(data);
+        })
+      );
+    }
   }
 
   getScreenTemplateByName(screenName: any): Observable<any> {
