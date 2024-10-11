@@ -323,7 +323,7 @@ onDropdownChange(event,data:any = {}){
                         [data?.optionValue]:event?.value,
                         [data?.optionLabel]:selectedOptData[data?.optionLabel]
                        };
-    selectedOptData = selectedOptData || {};               
+    selectedOptData = selectedOptData || {};
     this.masterFormData = {
       ...this.masterFormData,
       ...selectedOptData
@@ -334,9 +334,10 @@ onDropdownChange(event,data:any = {}){
    const selectedLocation = this.locationMasterData.location.find(location => location.LocationId === event.value);
   if (selectedLocation) {
     this.masterFormData.LocationName = selectedLocation.LocationName;
-  } else {
-    this.masterFormData.LocationName = null; 
-  }
+  } 
+  // else {
+  //   this.masterFormData.LocationName = null; 
+  // }
 
   }
 }
