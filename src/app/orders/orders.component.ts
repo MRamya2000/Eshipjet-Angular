@@ -91,7 +91,7 @@ export class OrdersComponent {
       datatype: 'string',
     },
     {
-      header: 'Carrier Name',
+      header: 'Ship Method',
       fieldName: 'CarrierDetails.Carrier',
       fieldType: 'Textbox',
       editable: false,
@@ -99,7 +99,7 @@ export class OrdersComponent {
       datatype: 'string',
     },
     {
-      header: 'Service Level',
+      header: 'Service Name',
       fieldName: 'CarrierDetails.ServiceName',
       fieldType: 'Textbox',
       editable: false,
@@ -232,8 +232,8 @@ export class OrdersComponent {
     'Order ID',
     'Created Date',
     'Ship Date',
-    'Carrier Name',
-    'Service Level',
+    'Ship Method',
+    'Service Name',
     'Tracking Number',
     'Status',
     'Ship To Company',

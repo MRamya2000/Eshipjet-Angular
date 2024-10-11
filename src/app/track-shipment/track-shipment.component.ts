@@ -115,7 +115,7 @@ colorCache: { [key: string]: string } = {};
       datatype: 'date',
     },
     {
-      header: 'Carrier Name',
+      header: 'Ship Method',
       fieldName: 'CarrierDetails.Carrier',
       fieldType: 'Textbox',
       editable: false,
@@ -123,7 +123,7 @@ colorCache: { [key: string]: string } = {};
       datatype: 'string',
     },
     {
-      header: 'Service Level',
+      header: 'Service Name',
       fieldName: 'CarrierDetails.ServiceName',
       fieldType: 'Textbox',
       editable: false,
@@ -196,7 +196,7 @@ colorCache: { [key: string]: string } = {};
       datatype: 'string',
     },
     {
-      header: 'Ship To State',
+      header: 'Ship To State / Province',
       fieldName: 'ShipTo.STATE',
       fieldType: 'Textbox',
       editable: false,
@@ -212,7 +212,7 @@ colorCache: { [key: string]: string } = {};
       datatype: 'string',
     },
     {
-      header: 'Ship To Zipcode',
+      header: 'Ship To Zip / Postal code',
       fieldName: 'ShipTo.ZIPCODE',
       fieldType: 'Textbox',
       editable: false,
@@ -265,8 +265,8 @@ colorCache: { [key: string]: string } = {};
     'Request ID',
     'Created Date',
     'Ship Date',
-    'Carrier Name',
-    'Service Level',
+    'Ship Method',
+    'Service Name',
     'Status',
     'Tracking Number',
     'Ship To Company',

@@ -129,31 +129,13 @@
                                     </div>
                                 </div>
                             </div>
-<!--                                                 
-                         
-                           <div class="sidebar-header-history">
-                            <div class="flex" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                              <h1 class="popTittle mb-0">Shipment History</h1>
-                              <button pButton pRipple type="button" icon="pi pi-times" class="p-button-text"
-                                  [ngClass]="{'active-btn': activeButton === 'shiprequest'}" [loading]="openorderloading"
-                                  [disabled]="shiphistoryloading || openorderloading" (click)="history_Dialog = false">
-                              </button>
-                            </div>
-                          </div> -->
-                           
+
 
                           <div style="overflow-y: auto !important; height: 100%; overflow-x: hidden;">
 
                                                                              
                            <!-- MANIFEST TABLE -->
-                           <!-- <p-table #manifestdt [value]="displayedArray"
-                               [tableStyle]="{ 'min-width': '50rem', 'height': '25vh', 'overflow': 'scrollable' }"
-                               [(selection)]="selectedHistoryOrder" selectionMode="single" [paginator]="true"
-                               [scrollable]="true" responsiveLayout="stack"
-                               styleClass="p-datatable-sm p-datatable-gridlines p-datatable-striped"
-                               [rows]="rows" [first]="page * rows"
-                               [showCurrentPageReport]="true" [rowsPerPageOptions]="[10, 25, 50]" [rowHover]="true"
-                               currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" dataKey="id"> -->
+                          
                                <div [formGroup]="filterForm" >
                                 <!-- <p-button icon="pi pi-filter" (click)="historyop.toggle($event)"></p-button> -->
                               
@@ -161,14 +143,7 @@
                                 <!-- Location Name Dropdown with Label -->
                                 <div class="flex flex-column col-2 px-2">
                                   <label for="location">Location Name</label>
-                                  <!-- <input
-                                  id="feederSystem"
-                                  type="text"
-                                  pInputText
-                                  formControlName="locationid"
-                                  placeholder="Enter location name"
-                                  [style]="{'width': '150px !important'}"
-                                /> -->
+                                  
                                 <p-dropdown
                                 id="locationid"
                                 formControlName="locationid"
@@ -182,7 +157,7 @@
                               
                                 <!-- Carrier Dropdown with Label -->
                                 <div class="flex flex-column col-2 px-3">
-                                  <label for="carrier">Carrier</label>
+                                  <label for="carrier">Ship Method</label>
                                   <p-dropdown
                                     id="carrier"
                                     formControlName="carrier"
@@ -195,7 +170,7 @@
                               
                                 <!-- Ship From Date Input with Label -->
                                 <div class="flex flex-column col-2 px-3">
-                                  <label for="shipFromDate">Ship From Date</label>
+                                  <label for="shipFromDate">From Date</label>
                                   <p-calendar
                                     id="shipFromDate"
                                     formControlName="fromdate"
@@ -207,7 +182,7 @@
                               
                                 <!-- Ship To Date Input with Label -->
                                 <div class="flex flex-column col-2 px-3">
-                                  <label for="shipToDate">Ship To Date</label>
+                                  <label for="shipToDate">To Date</label>
                                   <p-calendar
                                     id="shipToDate"
                                     formControlName="todate"
@@ -231,7 +206,7 @@
                               
                                  <!-- Delivery Number Input with Label -->
                                  <div class="flex flex-column col-2 pl-3 pr-2" >
-                                  <label class="d-block" for="deliveryNumber">Delivery Number</label>
+                                  <label class="d-block" for="deliveryNumber">Request ID</label>
 
                                   <input
                                     id="deliveryno"
@@ -247,7 +222,7 @@
                       
                                 <!-- Ship to Company Input with Label -->
                                 <div class="flex flex-column col-2 px-2" >
-                                  <label for="shipToCompany">Ship to Company</label>
+                                  <label for="shipToCompany">Ship To Company Name</label>
                                   <input
                                     id="shipToCompany"
                                     type="text"
@@ -276,20 +251,7 @@
                                   </span>
                                   </div>
                               </div>
-                                <!-- Search Input and Settings Button -->
-                                <!-- <div class="flex align-items-center ml-auto mr-2">
-                                  <i class="pi pi-search" style="margin-right: 8px; font-size: 1.2em;"></i>
-                                  <input
-                                    type="text"
-                                    pInputText
-                                    size="50"
-                                    placeholder="Global Filter"
-                                    (input)="applyManifestFilterGlobal($event, 'contains')"
-                                    style="width:auto; margin-right: 8px;"
-                                  />
-                                </div>               -->
-                                <!-- Apply and Remove Filter Buttons -->
-                                 
+                               
                                 </div>
 
                                 <app-dialog-table [displayedData]="historyOrders"
