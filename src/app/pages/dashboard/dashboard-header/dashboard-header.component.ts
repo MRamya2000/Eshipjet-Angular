@@ -59,7 +59,7 @@ export class DashboardHeaderComponent implements OnInit {
 
   columns = [
     {
-      header: 'Requests ID',
+      header: 'Request ID',
       fieldName: 'details.HeaderInfo.DocumentNumber',
     },
     {
@@ -67,11 +67,11 @@ export class DashboardHeaderComponent implements OnInit {
       fieldName: 'details.HeaderInfo.ShipDate',
     },
     {
-      header: 'Carrier Name',
+      header: 'Ship Method',
       fieldName: 'details.CarrierDetails.Carrier',
     },
     {
-      header: 'Service Level',
+      header: 'Service Name',
       fieldName: 'details.Packages[0].ItemsInfo[0].Class',
     },
     {
@@ -79,16 +79,16 @@ export class DashboardHeaderComponent implements OnInit {
       fieldName: 'details.ShipTo.COMPANY',
     },
     {
-      header: 'Ship To Contact Name',
+      header: 'Ship To Contact',
       fieldName: 'details.ShipTo.CONTACT',
+    },
+    {
+      header: 'Ship To Zip / Postal Code',
+      fieldName: 'details.ShipTo.ZIPCODE',
     },
     {
       header: 'Country',
       fieldName: 'details.ShipTo.COUNTRY',
-    },
-    {
-      header: 'Ship To Zipcode',
-      fieldName: 'details.ShipTo.ZIPCODE',
     },
     
     {

@@ -85,7 +85,7 @@ export class RoutingGuideComponent {
       datatype: 'string',
     },
     {
-      header: 'Carrier Name',
+      header: 'Ship Method',
       fieldName: 'CarrierDetails.Carrier',
       fieldType: 'Textbox',
       editable: false,
@@ -93,7 +93,7 @@ export class RoutingGuideComponent {
       datatype: 'string',
     },
     {
-      header: 'Service Level',
+      header: 'Service Name',
       fieldName: 'ServiceName',
       fieldType: 'Textbox',
       editable: false,
@@ -234,8 +234,8 @@ export class RoutingGuideComponent {
     'Request ID',
     'Created Date',
     'Ship Date',
-    'Carrier Name',
-    'Service Level',
+    'Ship Method',
+    'Service Name',
     'Tracking Number',
     'Status',
     'Ship To Company',
