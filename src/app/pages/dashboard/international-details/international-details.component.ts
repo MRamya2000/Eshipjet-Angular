@@ -117,21 +117,6 @@ export class InternationalDetailsComponent implements OnInit {
               };
               this.packedItems.push(newPackItem);
             }
-      // const newPackItem = {
-      //   HU: internationalHU.HU ?? '',
-      //   ItemsInfo: internationalHU.ItemsInfo || [], // Use the provided ItemsInfo array
-      //   licenseNo: internationalHU.licenseNo ?? '', // Example property, replace with correct data if needed
-      //   ecc: internationalHU.ecc ?? '', // Example property, replace with correct data if needed
-      //   uom: internationalHU.uom ?? '', // Example property, replace with correct data if needed
-      //   currency: internationalHU.currency ?? '', // Example property, replace with correct data if needed
-      //   countryOfMFR: internationalHU.countryOfMFR ?? '', // Example property, replace with correct data if needed
-      //   harmonized: internationalHU.harmonized ?? '', // Example property, replace with correct data if needed
-      //   weight: internationalHU.Weightunits ?? '', // Example property, replace with correct data if needed
-      //   unitValue: internationalHU.unitValue ?? '', // Example property, replace with correct data if needed
-      // };
-    
-      // // Push the new pack item to the packedItems array
-      // this.packedItems.push(newPackItem);
       }
     });
     
