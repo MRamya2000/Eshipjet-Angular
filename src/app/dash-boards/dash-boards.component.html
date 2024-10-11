@@ -8,7 +8,7 @@
                     </button>
                 </div>
                 <div class="shipping-wrapper">
-                    <div class="shipping-card" [ngClass]="{'active-shipping-card': item.active}" *ngFor="let item of dashboardList">
+                    <div routerLink='{{item.routePath}}' class="shipping-card" [ngClass]="{'active-shipping-card': item.active}" *ngFor="let item of dashboardList">
                         <div class="dev_img_sec">
                             <img src="{{item.icon}}" class="img-fluid" alt="{{item.label}}" />
                         </div>
