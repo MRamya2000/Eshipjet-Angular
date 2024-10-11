@@ -308,10 +308,10 @@
       padding-top: 0px !important;
       height: 64.5vh !important;
     }
-    ::ng-deep .p-component-overlay{
-      width: 55%;
-      height: 97vh;
-    }
+    // ::ng-deep .p-component-overlay{
+    //   width: 55%;
+    //   height: 97vh;
+    // }
     :host ::ng-deep .p-sidebar{
       width: 45vw !important;
     }
@@ -328,10 +328,10 @@
     padding: 8px !important;
     border-bottom: 1px solid #eee !important;
   }
-  ::ng-deep .p-component-overlay{
-    width: 55%;
-    height: 97vh;
-  }
+  // ::ng-deep .p-component-overlay{
+  //   width: 55%;
+  //   height: 97vh;
+  // }
   :host ::ng-deep .p-sidebar{
     width: 45vw !important;
   }
@@ -502,11 +502,11 @@
   }
 
   ::ng-deep .frieghtCancelBtn {
-    color: #030e4c !important;
+    color: #007ad9 !important;
     background-color: #fff !important;
     font-family: AvenirNextCyrMedium !important;
     border-radius: 4px !important;
-    border: 1px solid #030E4C !important;
+    border: 1px solid #007ad9 !important;
     font-size: 16px !important;
     padding: 7px 30px !important;
   }
@@ -567,4 +567,20 @@
 
 :host ::ng-deep .p-fileupload-buttonbar{
   display: none !important;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 20px;
+}
+
+.sidebar-header h3 {
+  margin: 0;
+  font-size: 22px;
+  color: #444444;
+  font-weight:  700;
 }
