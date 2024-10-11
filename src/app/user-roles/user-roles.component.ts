@@ -39,6 +39,7 @@ export class UserRolesComponent implements OnInit {
   Status: any;
   feederSystemOptions = [];
   scrollHeight = '400px';
+  locations:any=[];
 
   addRoleFlag:boolean=false;
 
@@ -87,7 +88,6 @@ export class UserRolesComponent implements OnInit {
   finalColumns: any;
   Original_LocationMasterData: any;
   locationMasterData: any;
-  locations: any;
   isEditFlag: boolean;
   userContext: any;
   roleDataBackup: any;

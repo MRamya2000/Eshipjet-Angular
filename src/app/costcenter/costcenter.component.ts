@@ -46,6 +46,7 @@ export class CostCenterComponent {
 
   displayColumnPopup: boolean = false;
   addCostCenterFlag:boolean=false;
+  locations:any=[];
 
   columns = [
     {
@@ -135,7 +136,6 @@ export class CostCenterComponent {
   isEditFlag: boolean;
   locationMasterData: any;
   xLocationId: any;
-  locations: any;
   xLocationName: any;
 
   constructor(
