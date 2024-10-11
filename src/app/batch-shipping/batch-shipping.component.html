@@ -329,6 +329,9 @@
     <div *ngIf="batchShipDetails?.length > 0" class="row mt-4">
       <span>Total {{batchShipDetails?.length}} orders will be imported</span>
     </div>
+    <div *ngIf="ErrorfromExcel" class="row mt-4">
+      <span style="color: red;font-weight: 700;"> {{errorMessage}}  </span>
+    </div>
 </div>
 </div>
 
