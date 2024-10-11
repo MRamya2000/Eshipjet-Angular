@@ -190,6 +190,8 @@ import { CommonMasterComponent } from './commonmaster/commonmaster.component';
 import { AddressBookComponent } from './address-book/address-book.component';
 import { UserRolesComponent } from './user-roles/user-roles.component';
 import { BatchShippingComponent } from './batch-shipping/batch-shipping.component';
+import { PhoneInputDirective } from './directive/phone-input.directive';
+import { EmailInputDirective } from './directive/email-input.directive';
 
 @NgModule({ 
   declarations: [
@@ -266,7 +268,9 @@ import { BatchShippingComponent } from './batch-shipping/batch-shipping.componen
         CommonMasterComponent,
         AddressBookComponent,
         UserRolesComponent,
-        BatchShippingComponent
+        BatchShippingComponent,
+        PhoneInputDirective,
+        EmailInputDirective
     ],
     bootstrap: [AppComponent], 
     imports: [
