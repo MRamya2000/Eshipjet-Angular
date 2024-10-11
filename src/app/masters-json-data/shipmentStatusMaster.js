@@ -8,6 +8,14 @@ export const shipmentStatusMaster = {
     thumbNailFilter:'IsActive',
     columns: [
       {
+        "header": "Location Name",
+        "fieldName": "LocationName",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": true,
+        "datatype": "string",
+      },
+      {
         "header": "Code",
         "fieldName": "code",
         "fieldType": "Textbox",
@@ -61,6 +69,17 @@ export const shipmentStatusMaster = {
       {
         img: "", label: 'Shipment Status', 
         masterFormFields: [
+          {
+            name: "LocationId",
+            label: 'Location Name',
+            type: 'dropdown',
+            options: [],
+            mappedOptionList: 'location',
+            optionLabel: 'LocationName',
+            optionValue: 'LocationId',
+            isActionable:true,
+            bindData:true
+          },
           {
             name: "code",
             label: 'Code',

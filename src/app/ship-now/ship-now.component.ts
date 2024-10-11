@@ -361,6 +361,8 @@ export class ShipNowComponent {
     { header: 'Track', label: 'Track', content: 'track',  visible: true, default: false },
     { header: 'AutoPack', label: 'AutoPack', content: 'AutoPack', visible: false, default: false },
     { header: 'AutoScan', label: 'AutoScan', content: 'AutoScan', visible: false, default: false },
+    { header: 'Cartonization', label: 'Cartonization', content: 'Cartonization', visible: false, default: false },
+    { header: 'Return Label', label: 'ReturnLabel', content: 'ReturnLabel', visible: false, default: false },
   ];
 
   drop(event: CdkDragDrop<string[]>) {
