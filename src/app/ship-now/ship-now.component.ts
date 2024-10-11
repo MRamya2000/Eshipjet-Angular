@@ -660,7 +660,7 @@ export class ShipNowComponent {
           Currency: item.currency,
         })),
         termsofShipment: '',
-        reasonforExport: '',
+        reasonforExport: 'SOLD',
         customDecVal: '',
         documentsContentType: '',
         iNTDutiesTaxes: '',
