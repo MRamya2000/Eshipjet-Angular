@@ -979,19 +979,30 @@ export class BatchShippingComponent {
     ];
   };
 
+  showLabel(shipRequest)
+  {
+   console.log(shipRequest);
+  }
+
   generateItems = (shipRequest) => {
     // this.cdr.detectChanges();
     return [
       {
-        label: 'Copy',
+        label: 'View Label',
         command: () => {
-          this.copy(shipRequest);
+          this.showLabel(shipRequest);
         },
       },
       {
         label: 'Print',
         command: () => {
           this.print(shipRequest);
+        },
+      },
+      {
+        label: 'Copy',
+        command: () => {
+          this.copy(shipRequest);
         },
       },
     ];
@@ -1181,15 +1192,138 @@ export class BatchShippingComponent {
             this.openRecordsCount = openCount; // Add this property to track open count
             this.shippedRecordsCount = shippedCount;
             this.cancelledRecordsCount = cancelledCount; // Add this property to track shipped count
-            this.documentCountList = {
-              totalRecords: this.totalRecords || 0,
-              openRecords: this.openRecordsCount || 0,
-              shippedRecords: this.shippedRecordsCount || 0,
-              cancelledRecords: this.cancelledRecordsCount || 0,
-            };
+            // this.documentCountList = {
+            //   totalRecords: this.totalRecords || 0,
+            //   openRecords: this.openRecordsCount || 0,
+            //   shippedRecords: this.shippedRecordsCount || 0,
+            //   cancelledRecords: this.cancelledRecordsCount || 0,
+            // };
             this.isDataLoaded = true;
           });
       }
+    });
+  }
+
+  updateDataonSave()
+  {
+    this.shipRequests = [];
+    this.xfservice
+    .getxFormRecordsByFromName('ShipRequest')
+    .subscribe((data: any) => {
+       // Filter out records that do not have a BatchID in HeaderInfo
+const validData = data.filter((item: any) => {
+const details = item.details;
+return (
+  details &&
+  Object.keys(details).length > 1 && // Ensure 'details' has more than just 'id'
+  details.HeaderInfo?.BatchID // Ensure BatchID exists in HeaderInfo
+);
+});
+
+      // data.sort((a, b) => b.id - a.id);
+      // const validData = data.filter((item: any) => {
+      //   const details = item.details;
+      //   return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
+      // });
+      // Initialize counters
+      let openCount = 0;
+      let shippedCount = 0;
+      let cancelledCount = 0;
+
+      validData.forEach((item: any) => {
+        const details = item.details;
+
+        // Handling Status and Open/Close logic
+        if (details?.HeaderInfo?.Status === 'Open') {
+          details.items = this.generateOpenItems(details);
+          details.isOpenStatus = true;
+          openCount++; // Increment openCount if status is 'Open'
+        } else if (details?.HeaderInfo?.Status === 'Shipped') {
+          details.items = this.generateItems(details);
+          details.isOpenStatus = false;
+          shippedCount++; // Increment shippedCount if status is 'Shipped'
+        } else if (details?.HeaderInfo?.Status === 'Cancelled') {
+          details.items = this.generateItems(details);
+          details.isOpenStatus = false;
+          cancelledCount++; // Increment shippedCount if
+        } else {
+          details.items = this.generateItems(details);
+          details.isOpenStatus = false;
+        }
+
+        if (details?.Packages && details?.Packages.length > 0) {
+          // Loop through all packages to find the tracking number
+          const trackingNumber = details.Packages.find(
+            (pkg) => pkg.TrackingNumber
+          )?.TrackingNumber;
+          details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
+        }
+
+        if (details?.CarrierDetails) {
+          // Assuming details contains a ServiceCode you want to match dynamically
+          const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
+          // Find the matching service based on ServiceCode
+          const matchedService = this.locationData?.carrierservices.find(
+            (service) => service.ServiceCode === serviceCodeToMatch
+          );
+
+          if (matchedService) {
+            const serviceName = matchedService.ServiceName;
+            // Push the details with the matched service name
+            this.shipRequests.push({
+              ...details,
+              TrackingNumber: details?.TrackingNumber,
+              ServiceName: serviceName, // push the dynamically found ServiceName
+            });
+          } else {
+            this.shipRequests.push({
+              ...details,
+              TrackingNumber: details?.TrackingNumber,
+              ServiceName: details?.CarrierDetails.ServiceName, // push the dynamically found ServiceName
+            });
+          }
+        }
+      });
+      // Create a Set to keep track of unique BatchIDs and Descriptions
+      const batchInfoMap = new Map<string, string>();
+
+      this.shipRequests.forEach(record => {
+        const batchID = record.HeaderInfo.BatchID;
+        const batchDescription = record.HeaderInfo.batchDescription;
+
+        // Add only unique BatchIDs with their description
+        if (!batchInfoMap.has(batchID)) {
+          batchInfoMap.set(batchID, batchDescription);
+        }
+      });
+
+      // Convert the Map into an array to use as dropdown options
+      this.batchShipDetailsDropdown = Array.from(batchInfoMap).map(([batchID, batchDescription]) => {
+        return {
+          label: `Batch ID: ${batchID} - ${batchDescription}`,
+          value: batchID
+        };
+      });
+      // const batchIds = this.shipRequests.map(item => item.HeaderInfo.BatchID);  // Extract batch IDs
+      // this.batchShipDetailsDropdown = Array.from(new Set(batchIds)); // Remove duplicates
+      // this.batchShipDetailsDropdown = this.shipRequests;
+      // Store the counts in variables or use them as needed
+      console.log(this.batchShipDetailsDropdown);
+      this.selectedBatchID = this.selectedBatchID; // Select the first BatchID by default
+      console.log("selectedBatchID",this.selectedBatchID);
+
+  this.onBatchSelect({ value: this.selectedBatchID }); // Call the method to filter based on this selection
+      // this.totalRecords = validData.length;
+      // this.openRecordsCount = openCount; // Add this property to track open count
+      // this.shippedRecordsCount = shippedCount;
+      // this.cancelledRecordsCount = cancelledCount; // Add this property to track shipped count
+      // this.documentCountList = {
+      //   totalRecords: this.totalRecords || 0,
+      //   openRecords: this.openRecordsCount || 0,
+      //   shippedRecords: this.shippedRecordsCount || 0,
+      //   cancelledRecords: this.cancelledRecordsCount || 0,
+      // };
+      this.isDataLoaded = true;
     });
   }
 
@@ -1502,31 +1636,65 @@ export class BatchShippingComponent {
   }
 
   finishImport() {
-    // Handle the finish import logic here
-    // console.log('Import finished with:', {
-    //   batchId: this.batchId,
-    //   description: this.description,
-    //   batchSource: this.batchSource
-    // });
-    if(this.batchId === '')
-    {
-      this.showError("Please enter the Batch ID")
+    // Clear previous error messages or flags if necessary
+    this.messageService.clear();
+  
+    // Validate Batch ID
+    if (!this.batchId || this.batchId.trim() === '') {
+      this.messageService.add({
+        key: 'tc',
+        severity: 'error',
+        summary: 'Batch Shipment',
+        detail: 'Please enter the Batch ID',
+      });
+      return;
     }
-    if(this.description === '')
-      {
-        this.showError("Please enter the Batch description")
+  
+    // Check if Batch ID already exists
+    this.xfservice.checkBatchID(this.batchId).subscribe((sdata) => {
+      let exists = sdata[0]?.exists;
+      if (exists) {
+        this.messageService.add({
+          key: 'tc',
+          severity: 'error',
+          summary: 'Batch Shipment',
+          detail: `Batch ID ${this.batchId} already exists, please use a different Batch ID.`,
+        });
+        return;
       }
-      if(this.batchShipDetails === undefined)
-      {
-        this.showError("Please upload the file")
+  
+      // Continue the validation after checking Batch ID existence
+  
+      // Validate Description
+      if (!this.description || this.description.trim() === '') {
+        this.messageService.add({
+          key: 'tc',
+          severity: 'error',
+          summary: 'Batch Shipment',
+          detail: 'Please enter the Batch description.',
+        });
+        return;
       }
-    console.log(this.batchShipDetails);
-    this.batchShipDetails.forEach(element => {
-      this.Save('save',element);
+  
+      // Validate File Upload (batchShipDetails)
+      if (!this.batchShipDetails || this.batchShipDetails.length === 0) {
+        this.messageService.add({
+          key: 'tc',
+          severity: 'error',
+          summary: 'Batch Shipment',
+          detail: 'Please upload the file.',
+        });
+        return;
+      }
+  
+      // If all validations pass, proceed with saving the shipment details
+      this.SaveBatchShipment('save', this.batchShipDetails);
+  
+      // Close the batch shipment modal and refresh the component
+  
     });
-    this.batchShipment = false;
-    this.ngOnInit();
   }
+  
   
 loadTableData(value){
   if(value=='plus'){
@@ -1568,13 +1736,68 @@ getLatestRecords(data) {
   });
 }
 onFileSelected(event: any) {
-  const file = event.target.files[0];
+  const fileInput = event.target;
+  let file = fileInput.files[0];
+
   if (file) {
     this.readExcelFile(file);
   }
+
+  // Reset the file input to allow the same file to be selected again
+  fileInput.value = ''; 
 }
 userDetails:any;
 batchShipDetails : any;
+expectedHeaders = [
+  "REQUESTNO",
+  "SHIPDATE",
+  "SHIPTOCOMPANY",
+  "SHIPTOCONTACT",
+  "SHIPTOADDRESSLINE1",
+  "SHIPTOADDRESSLINE2",
+  "SHIPTOCITY",
+  "SHIPTOSTATE",
+  "SHIPTOCOUNTRY",
+  "SHIPTOZIPCODE",
+  "SHIPTOPHONE",
+  "SHIPTOEMAIL",
+  "CARRIER",
+  "SERVICE",
+  "TOTALWEIGHT",
+  "PACKAGETYPE",
+  "DIMENSIONS",
+  "MATERIALID",
+  "HTSCODE",
+  "DESCRIPTION",
+  "COUNTRYOFORIGIN",
+  "WEIGHT",
+  "LTLCLASS",
+  "NMFCNO",
+  "NOOFBOXES",
+  "WEIGHTUNIT",
+  "QTY",
+  "QTYUNIT",
+  "UNITVALUE",
+  "ECCN",
+  "ITNNUMBER",
+  "TERMSOFSHIPMENT",
+  "DUTIESORTAXES",
+  "PO",
+  "INVOICENO",
+  "NOTESORREASON",
+  "REF2",
+  "REF1",
+  "PAYER_ACC_NO",
+  "REASONFOREXPORT",
+  "SATURDAY_DEL",
+  "INSURANCE_AMOUNT",
+  "COD_AMOUNT",
+  "SHIPVIACODE",
+  "FREIGHTCURRENCY"
+];
+
+ErrorfromExcel : boolean = false;
+errorMessage : any;
 readExcelFile(file: File) {
   const reader = new FileReader();
   reader.onload = (e: any) => {
@@ -1587,7 +1810,25 @@ readExcelFile(file: File) {
 
     // Map the data to a structured JSON format
     if (jsonData.length > 0) {
-      const headers:any = jsonData[0]; // The first row contains the headers
+      const headers: any = jsonData[0]; // The first row contains the headers
+
+      // Compare headers with expected headers
+      const missingHeaders = this.expectedHeaders.filter(expected => !headers.includes(expected));
+      const extraHeaders = headers.filter(header => !this.expectedHeaders.includes(header));
+
+      if (missingHeaders.length > 0 || extraHeaders.length > 0) {
+        console.error('Header mismatch found!');
+        if (missingHeaders.length > 0) {
+          console.error('Missing headers:', missingHeaders.join(', '));
+          this.ErrorfromExcel = true;
+        }
+        if (extraHeaders.length > 0) {
+          console.error('Unexpected headers:', extraHeaders.join(', '));
+        }
+         this.errorMessage = `Header mismatch found! \n\n Missing headers: ${missingHeaders.join(', ')} \n\n Unexpected headers: ${extraHeaders.join(', ')}`
+        throw new Error('Header mismatch found! Please make sure the Excel file contains the correct headers.');
+      }
+
       const rows = jsonData.slice(1); // The rest are data rows
       
       const structuredData = rows.map(row => {
@@ -1597,18 +1838,18 @@ readExcelFile(file: File) {
         });
         return rowData;
       });
-      this.userDetails = this.userdata.getDecryptedCookie('details')
+
+      this.userDetails = this.userdata.getDecryptedCookie('details');
       console.log(this.userDetails);
       console.log('Structured JSON Data:', structuredData);
+      
       let payload = structuredData.map(element => {
         return this.formatJsonPayload(element); // Assuming formatJsonPayload returns a value
-    });
-    console.log(payload);
-    this.batchShipDetails = payload;
-    
-//       const formattedPayload = this.formatJsonPayload(structuredData);
-// console.log(JSON.stringify(formattedPayload, null, 2)); // Pretty print the formatted payload
-      // Now you can use structuredData as needed
+      });
+      console.log(payload);
+      this.batchShipDetails = payload;
+      this.ErrorfromExcel = false;
+
     } else {
       console.error('No data found in the Excel file.');
     }
@@ -1616,7 +1857,6 @@ readExcelFile(file: File) {
 
   reader.readAsBinaryString(file);
 }
-
 formatJsonPayload(sourceData: any): any {
   const currentDate = new Date();
   const formattedDate = currentDate.toISOString(); // Format to ISO string
@@ -1743,6 +1983,7 @@ Save(type:any,data:any): void {
       this.xfservice.saveShipRequest(data).subscribe(
         {
           next: (response) => {
+          
             this.triggerMail(response.DocumentNumber);
             if (response.id) {
               this.batchShipDetails = [];
@@ -1761,6 +2002,33 @@ Save(type:any,data:any): void {
           },
           });
   }
+}
+
+SaveBatchShipment(type:any,data:any){
+
+        this.xfservice.SaveBatchShipment(data).subscribe(
+          {
+            next: (response) => {
+            //  this.triggerMail(response.DocumentNumber);
+              if (response.id) {
+                this.batchShipDetails = [];
+                this.batchShipment = false;
+                this.selectedBatchID = this.batchId;
+                this.updateDataonSave();
+                // this.activeTabIndex = 1;
+                // this.closeShipScreen();
+              }else{
+              this.warningPopup.showWarning('failed to save');
+              }
+              
+              
+            },
+            error: (err) => {
+              this.warningPopup.showWarning('failed to save');
+            
+            },
+            });
+    
 }
 
 validateForm(data) {
@@ -2028,13 +2296,27 @@ validateProducts(): boolean {
   onBatchSelect(event: any) {
      this.selectedBatchID = event.value; // Get the selected BatchID
     console.log(this.selectedBatchID);
+    console.log("selectedBatchID",this.shipRequests);
 
     // Filter the shipRequests based on the selected BatchID
     this.filteredShipRequests = this.shipRequests.filter(item => {
       return item.HeaderInfo.BatchID === this.selectedBatchID;
     });
-   // this.shipRequests = this.filteredShipRequests;
 
+   // this.shipRequests = this.filteredShipRequests;
+   let openCount = this.filteredShipRequests.filter(x => x.HeaderInfo?.Status === 'Open').length;
+   let shippedCount =this.filteredShipRequests.filter(x => x.HeaderInfo?.Status === 'Shipped').length;
+   let cancelledCount = this.filteredShipRequests.filter(x => x.HeaderInfo?.Status === 'Cancelled').length;
+   this.totalRecords = this.filteredShipRequests.length;
+   this.openRecordsCount = openCount; // Add this property to track open count
+   this.shippedRecordsCount = shippedCount;
+   this.cancelledRecordsCount = cancelledCount; // Add this property to track shipped count
+   this.documentCountList = {
+     totalRecords: this.totalRecords || 0,
+     openRecords: this.openRecordsCount || 0,
+     shippedRecords: this.shippedRecordsCount || 0,
+     cancelledRecords: this.cancelledRecordsCount || 0,
+   };
     // Log the filtered data to verify
     console.log('Filtered Ship Requests:', this.filteredShipRequests);
   }
@@ -2189,9 +2471,19 @@ async shipBatchNow() {
       if (packingResponses.length > 0) {
           const getError: any = packingResponses.filter(x => x.status === "Error");
           const getSuccess: any = packingResponses.filter(x => x.status === "Success");
+          console.log("getSuccess getSuccess:", getSuccess);
+
+          let foundData = false; // To track if any data is found
 
           for (let i = 0; i < getSuccess.length; i++) {
-              await this.saveShippingRespone(getSuccess[i]);
+            let data = await this.saveShippingRespone(getSuccess[i]);
+            if (data != undefined) {
+              foundData = true; // Set flag if valid data is found
+            }
+          }
+          
+          if (foundData) {
+            this.updateDataonSave(); // Call once after all iterations
           }
           if(getError.length > 0)
           {
@@ -2247,7 +2539,15 @@ async packAllItems(shipmentData) {
   return new Promise((resolve, reject) => {
       this.ShipNowService.packAllItems(payload).subscribe(
           async (response) => {
-              const res = JSON.parse(response);
+            let res;
+            try {
+              // Check if response is already an object (parsed)
+              res = typeof response === "string" ? JSON.parse(response) : response;
+            } catch (error) {
+              // If JSON parsing fails, handle the error (if needed)
+              console.error("Error parsing response:", error);
+              res = response; // Assign the original response if parsing fails
+            }
               if (res && res.ItemsInfo) {
                   const newPackages = res.ItemsInfo.map(item => ({
                       ItemsInfo: [{
@@ -2389,6 +2689,7 @@ async makeAPICall(payload) {
 
 async saveShippingRespone(payload)
 {
+  payload.HeaderInfo.Status = "Shipped"
   this.xfservice
   .SaveShipment(payload)
   .subscribe((sdata) => {

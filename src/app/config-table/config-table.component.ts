@@ -27,8 +27,11 @@ export class ConfigTableComponent {
  ngOnChanges(changes: SimpleChanges): void {
   if (changes['displayedData'] && this.displayedData) {
     this.updateDisplayedData()
+    console.log(this.displayedData)
+
   
   }
+  
 }
 
   getValueFromPath(
