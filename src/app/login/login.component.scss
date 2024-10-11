@@ -534,7 +534,7 @@
 
 .eye-icon {
   position: absolute;
-  top: 39%;
+  top: 44%;
   right: 13%;
   cursor: pointer;
   color: #aeadb9;
@@ -599,12 +599,15 @@
 /*begin first box*/
 .first{
   width: 480px;
-  height: 480px;
+  height: 420px;
   margin: 10px;
   border-width: 0 1px 1px 1px;
   border-color: #E2E2E2;
   border-style: solid;
   position: relative;
+  border-radius: 3px 3px 8px 8px;
+box-shadow: 0px 4px 6px 0px #00000040;
+
 }
 
 .first span {
@@ -625,11 +628,33 @@
 .first span:before , .first span:after {
   content: ' ';
   height: 1px;
-  background: #E2E2E2;
+  background: #fff;
   display: block;
   width: 28%;
 }
+.ssoBgcolor{
+  background-color: #062646 !important;
+  margin-left: 0px !important;
+}
+.ssoLoginSec > h4 {
+  width: 119%;
+  text-align: center;
+  border-bottom: 1px solid #606D62;
+  line-height: 0.1em;
+  margin: 10px 0 20px;
+  color: #14321A !important;
+  margin-left: -40px;
+  margin-top: 35px;
+  margin-bottom: 35px;
+  font-weight: bold;
+}
 
+
+
+.ssoLoginSec > h4 > span { 
+   background:#fff; 
+   padding:0 10px; 
+}
 // .foo {
 //   color: #EC9B1B;
 //   margin-bottom: 3px;
