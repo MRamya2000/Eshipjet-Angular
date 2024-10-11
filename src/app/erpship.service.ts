@@ -367,6 +367,27 @@ export class ERPSHIPService {
     });
   }
 
+  checkBatchID(record: any): Observable<any> {
+
+    // this.getShip().subscribe((data) =>{console.log('Get Respons is : ' + data)});
+    //this.sourceurl + '/Ship'
+    return this.http.get(this.sourceurl + `/batchshipment/CheckBatchID/${record}`, {
+    });
+  }
+
+  SaveBatchShipment(record: any): Observable<any> {
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+
+    // this.getShip().subscribe((data) =>{console.log('Get Respons is : ' + data)});
+    //this.sourceurl + '/Ship'
+    return this.http.post(this.sourceurl + '/batchshipment/createbatchshipment/', record, {
+      headers,
+    });
+  }
+
   //SHIP Booking SERVICE END
 
   getxForms(): Observable<any> {
