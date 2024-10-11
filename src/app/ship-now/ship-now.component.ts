@@ -707,7 +707,7 @@ export class ShipNowComponent {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         carrierName = 'FedExFreight';
       }
-      else if (payload.CarrierDetails.Carrier === 'LTL') {
+      else if (payload.CarrierDetails.Carrier === 'LTL' ||  payload.CarrierDetails.Carrier === 'JPMorgan Chase Internal' ) {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         carrierName = 'generic';
       }
