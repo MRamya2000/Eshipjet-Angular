@@ -14,6 +14,7 @@ import {orderTypes} from '../masters-json-data/orderTypesMaster';
 import {erpMaster} from '../masters-json-data/erpMaster';
 import {productsMaster} from '../masters-json-data/productsMaster';
 import { shipmentStatusMaster } from '../masters-json-data/shipmentStatusMaster';
+import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 
 
 interface ModuleConfig {
@@ -42,6 +43,7 @@ export class CommonMasterComponent {
 
  @ViewChild('ot') overlayPanel: OverlayPanel;
  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+ @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
 
  columns:any;
  mandatoryColumns:any;
@@ -110,7 +112,7 @@ export class CommonMasterComponent {
       {
         label: 'Delete',
         command: () => {
-          this.delete(record);
+          this.ConfirmPopup(record);
         },
       }
     ];
@@ -191,7 +193,7 @@ export class CommonMasterComponent {
   masterSidebar(){
     // this.isEditFlag=false
     this.zIndexService.setZIndex(true);
-    this.resetForm()
+    this.resetForm();
     this.addCostCenterFlag=true;
     this.showSidebarOverlay = true;
     this.actionableDropdowns.forEach(rec=>this.onDropdownChange(
@@ -339,6 +341,16 @@ onDropdownChange(event,data:any = {}){
   }
 
   }
+}
+ConfirmPopup = (data) => {
+  this.confirmPopup.showConfirm(
+    'Are you sure you want to delete this record?',
+    ()=>{
+      this.delete(data);
+    },
+    ()=>{
+    }
+  )
 }
 
   

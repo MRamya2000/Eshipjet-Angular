@@ -351,6 +351,9 @@ export class ShipRequestComponent implements OnInit {
     }
     this.generatePDF(shipRequest);
   }
+  returnLabel(shipRequest) {
+    console.log('returnLabelClick',shipRequest);
+  }
 
   //////////////Generate PDF///////////////////
   // Function to generate the PDF and open it in a new tab
@@ -965,6 +968,12 @@ export class ShipRequestComponent implements OnInit {
           this.print(shipRequest);
         },
       },
+      {
+        label: 'Return',
+        command: () => {
+          this.returnLabel(shipRequest);
+        },
+      }
     ];
   };
   columnConfig: any;
