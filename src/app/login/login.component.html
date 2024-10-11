@@ -1,7 +1,8 @@
 
 <div class="login-container">
     <div class="companyTittleSec">
-        <h1 *ngIf="true">JPMorgan Chase & Co.</h1>
+        <!-- <h1 *ngIf="true">JPMorgan Chase & Co.</h1> -->
+        <img class="JPMorgan" src="assets/images/jpmorganfontheight.png" alt="jpmorganfont" style="height: 20px; width: 240px; top:30px; left: -19px; position: relative;" />
     </div>
 
     <div class="mid-section-css">
@@ -15,42 +16,48 @@
         <div class="login-fields-container">
             <div class="login-form-container">    
                 <div class="box">
-                    <div class="first">
-                        <span class="foo"><h3 class="headerlabel">Ship Smart, Ship Secure</h3></span>
+                    <!-- <fieldset class="fieldset-custom">
+                        <legend class="legend-custom">Ship Smart, Ship Secure</legend>
                         <div class="fieldsdiv">
-                            <div class="flex flex-column gap-2">
-                                <label for="username" class="userlabel">Email or Phone number</label>
-                                <input pInputText id="username" aria-describedby="username-help" class="userfield"
-                                    [(ngModel)]="payload.login" />
-                            </div>
-                            <div class="flex flex-column gap-2">
-                                <label for="password" class="pwd">Password</label>
-                                <input id="password" [(ngModel)]="payload.password"
-                                    [type]="!showPassword ? 'password': 'text'" placeholder=" " pInputText
-                                    (keydown.enter)="processlogin()">
-                                <i class="pi eye-icon" [ngClass]="!showPassword ? 'pi-eye-slash': 'pi-eye'"
-                                    (click)="togglePassword()"></i>
-                            </div>
+                           
                         </div>
-    
-                        <button class="signIn-btn" (click)="processlogin()">
-                            Log In
-                        </button>
-                       
-    
-                        <div class="checkbox-container">
-                            <input type="checkbox" class="chk" id="rememberme">
-                            <label for="rememberme">Remember me</label>
-                        </div>
-                         <hr style="width: 81%; text-align: center; margin-left: 62px;color:#ddd;">
-                        <div class="forgot-password">
-                            <a href="#" class="forgot">Forgot Password?</a><div class="material-symbols-outlined arrowicon">
-                                north_east
+                    </fieldset> -->
+                    <div class="first">
+                        <fieldset class="fieldset-custom">
+                            <legend class="legend-custom">Ship Smart, Ship Secure</legend>
+                            <div class="fieldsdiv">
+                                <div class="flex flex-column gap-2">
+                                    <label for="username" class="userlabel">Email or Phone number</label>
+                                    <input pInputText id="username" aria-describedby="username-help" class="userfield" [(ngModel)]="payload.login" />
+                                </div>
+                                <div class="flex flex-column gap-2">
+                                    <label for="password" class="pwd">Password</label>
+                                    <input id="password" [(ngModel)]="payload.password" [type]="!showPassword ? 'password' : 'text'" placeholder=" " pInputText (keydown.enter)="processlogin()">
+                                    <i class="pi eye-icon" [ngClass]="!showPassword ? 'pi-eye-slash' : 'pi-eye'" (click)="togglePassword()"></i>
+                                </div>
                             </div>
-                            
-
-                        </div>
+                    
+                            <button class="signIn-btn" (click)="processlogin()">
+                                Log In
+                            </button>
+                    
+                            <div class="checkbox-container">
+                                <input type="checkbox" class="chk" id="rememberme">
+                                <label for="rememberme">Remember me</label>
+                            </div>
+                    
+                            <hr style="width: 81%; text-align: center; margin-left: 62px; color:#ddd;">
+                    
+                            <div class="forgot-password">
+                                <a href="#" class="forgot">Forgot Password?</a>
+                                <div class="material-symbols-outlined arrowicon">
+                                    north_east
+                                </div>
+                            </div>
+                        </fieldset>
                     </div>
+                    
+                    
                 </div>
                            
             </div>
@@ -58,7 +65,7 @@
                     <h4><span>OR</span></h4>
                     
                 <button class="signIn-btn ssoBgcolor">
-                    Log In with SSO
+                    Log in with SSO
                 </button>
                 </div> 
                 
