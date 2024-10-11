@@ -324,11 +324,11 @@ export class ShipNowComponent {
   selectedTabIndex = 0;
   ConfigKey='shipnow'
 
-  mandatoryTabs=['Ship From/To','Routing & Billing Details','Pack','Additional Info','International Details','Charges','Documents','Track']
+  mandatoryTabs=['Ship From / To','Routing & Billing Details','Pack','Additional Info','International Details','Charges','Documents','Track']
   tabs = [
     {
-      header: 'Ship From/To',
-      label: 'Ship From/To',
+      header: 'Ship From / To',
+      label: 'Ship From / To',
       content: 'ship-to-from',
       visible: true,
       default: true,
@@ -977,7 +977,7 @@ export class ShipNowComponent {
     this.refreshFlag = !this.refreshFlag; // Toggle to trigger change detection
     this.isFooterEnabled=true;
     this.isShippedRecord=false;
-    this.migrateTab("Ship From/To");
+    this.migrateTab("Ship From / To");
   }
   displayErrorsSequentially(messages: string[]): void {
     if (messages.length === 0) return;

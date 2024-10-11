@@ -16,6 +16,6 @@ export class AdditionalInfoComponent {
   selectedMoveCode: string = '';
   shipmentMethodOptions: any[] = [];
   selectedShipmentMethod: string = '';
-  reeferOptions: any[] = [];
-  selectedReefer: string = '';
+  referOptions: any[] = [];
+  selectedRefer: string = '';
 }
