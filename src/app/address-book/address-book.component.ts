@@ -74,7 +74,7 @@ export class AddressBookComponent {
 
   columns = [
     {
-      header: 'Company',
+      header: 'Company Name',
       fieldName: 'COMPANY',
       fieldType: 'Textbox',
       editable: false,
@@ -82,7 +82,7 @@ export class AddressBookComponent {
       datatype: 'string',
     },
     {
-      header: 'Contact',
+      header: 'Contact Name',
       fieldName: 'CONTACT',
       fieldType: 'Textbox',
       editable: false,
@@ -90,63 +90,7 @@ export class AddressBookComponent {
       datatype: 'string',
     },
     {
-      header: 'Address Line1',
-      fieldName: 'ADDRESS_LINE1',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'Address Line2',
-      fieldName: 'ADDRESS_LINE2',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: false,
-      datatype: 'string',
-    },
-    {
-      header: 'Address Line3',
-      fieldName: 'AddressLine3',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: false,
-      datatype: 'string',
-    },
-    {
-      header: 'City',
-      fieldName: 'CITY',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: false,
-      datatype: 'string',
-    },
-    {
-      header: 'State',
-      fieldName: 'STATE',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'ZipCode',
-      fieldName: 'ZIPCODE',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'Country',
-      fieldName: 'COUNTRY',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: false,
-      datatype: 'string',
-    },
-    {
-      header: 'Phone',
+      header: 'Phone No',
       fieldName: 'PHONE',
       fieldType: 'Textbox',
       editable: false,
@@ -161,10 +105,58 @@ export class AddressBookComponent {
       visible: false,
       datatype: 'string',
     },
+    {
+      header: 'Address Line 1',
+      fieldName: 'ADDRESS_LINE1',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Address Line 2',
+      fieldName: 'ADDRESS_LINE2',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Address Line 3',
+      fieldName: 'AddressLine3',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'State / Province',
+      fieldName: 'STATE',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'City',
+      fieldName: 'CITY',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
     
     {
-      header: 'IsActive',
-      fieldName: 'IsActive',
+      header: 'Zip / Postal Code',
+      fieldName: 'ZIPCODE',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Country',
+      fieldName: 'COUNTRY',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
@@ -195,14 +187,13 @@ export class AddressBookComponent {
       datatype: 'string',
     },
     {
-      header: 'Locker Number',
+      header: 'Locker No',
       fieldName: 'LockerNumber',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
-    }
-    ,
+    },
     {
       header: 'Locker Access Code',
       fieldName: 'LockerAccessCode',
@@ -210,19 +201,17 @@ export class AddressBookComponent {
       editable: false,
       visible: false,
       datatype: 'string',
-    }
-    ,
+    },
     {
-      header: 'Building Number',
+      header: 'Building No',
       fieldName: 'BuildingNumber',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
-    }
-    ,
+    },
     {
-      header: 'Floor Number',
+      header: 'Floor No',
       fieldName: 'FloorNumber',
       fieldType: 'Textbox',
       editable: false,
@@ -238,16 +227,16 @@ export class AddressBookComponent {
       datatype: 'string',
     },
     {
-      header: 'RFID Tag',
-      fieldName: 'RFIDTag',
+      header: 'Status',
+      fieldName: 'Status',
       fieldType: 'inputSwitch',
       editable: false,
       visible: false,
       datatype: 'string',
     },
     {
-      header: 'Status',
-      fieldName: 'Status',
+      header: 'RFID',
+      fieldName: 'RFIDTag',
       fieldType: 'inputSwitch',
       editable: false,
       visible: false,
@@ -257,27 +246,15 @@ export class AddressBookComponent {
   
   postColumns: any[] = [];
   mandatoryColumns = [
-    "Company",
-    "Contact",
-    "Address Line1",
-    "Address Line2",
-    "Address Line3",
-    "City",
-    "State",
-    "ZipCode",
-    "Country",
-    "Phone",
+    "Company Name",
+    "Contact Name",
+    "Phone No",
     "Email",
-    "IsActive",
-    "Address Category",
-    "Address Type",
-    "Cost Center",
-    "Locker Number",
-    "Locker Access Code",
-    "Building Number",
-    "Floor Number",
-    "Mail Stop",
-    "RFID Tag",
+    "Address Line 1",
+    "State / Province",
+    "City",
+    "Zip / Postal Code",
+    "Country",
     'Status'
   ];
  
@@ -460,15 +437,15 @@ resetForm(){
 
 validform(){
   if(!this.formData.COMPANY){
-    this.warningPopup.showWarning('Company is required');
+    this.warningPopup.showWarning('Company Name is required');
     return false
   }
   else if(!this.formData.CONTACT){
-    this.warningPopup.showWarning('Contact is required');
+    this.warningPopup.showWarning('Contact Name is required');
     return false
   }
   else if(!this.formData.PHONE){
-    this.warningPopup.showWarning('Phone is required');
+    this.warningPopup.showWarning('Phone No is required');
     return false
   } else if(!this.formData.EMAIL){
     this.warningPopup.showWarning('Email is required');
@@ -483,20 +460,16 @@ validform(){
     this.warningPopup.showWarning('Address Line2 is required');
     return false
   }
-  else if(!this.formData.AddressLine3){
-    this.warningPopup.showWarning('Address Line3 is required');
+  else if(!this.formData.STATE){
+    this.warningPopup.showWarning('State / Province is required');
     return false
   }
   else if(!this.formData.CITY){
     this.warningPopup.showWarning('City is required');
     return false
   }
-  else if(!this.formData.STATE){
-    this.warningPopup.showWarning('State is required');
-    return false
-  }
   else if(!this.formData.ZIPCODE){
-    this.warningPopup.showWarning('ZipCode is required');
+    this.warningPopup.showWarning('Zip / Postal Code is required');
     return false
   }
   else if(!this.formData.COUNTRY){
