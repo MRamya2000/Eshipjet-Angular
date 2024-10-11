@@ -31,6 +31,7 @@ import * as XLSX from 'xlsx';
 import { LoadingService } from '../services/loading-service.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { ShipNowService } from '../services/ship-now/ship-now.service';
+import { lastValueFrom } from 'rxjs';
 
 (pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
 interface ModuleConfig {
@@ -1186,7 +1187,7 @@ export class BatchShippingComponent {
             // this.batchShipDetailsDropdown = this.shipRequests;
             // Store the counts in variables or use them as needed
             console.log(this.batchShipDetailsDropdown);
-            this.selectedBatchID = this.batchShipDetailsDropdown[0].value; // Select the first BatchID by default
+            this.selectedBatchID = this.batchShipDetailsDropdown?.[0]?.value; // Select the first BatchID by default
         this.onBatchSelect({ value: this.selectedBatchID }); // Call the method to filter based on this selection
             this.totalRecords = validData.length;
             this.openRecordsCount = openCount; // Add this property to track open count
@@ -2010,7 +2011,7 @@ SaveBatchShipment(type:any,data:any){
           {
             next: (response) => {
             //  this.triggerMail(response.DocumentNumber);
-              if (response.id) {
+              if (response) {
                 this.batchShipDetails = [];
                 this.batchShipment = false;
                 this.selectedBatchID = this.batchId;
@@ -2473,18 +2474,18 @@ async shipBatchNow() {
           const getSuccess: any = packingResponses.filter(x => x.status === "Success");
           console.log("getSuccess getSuccess:", getSuccess);
 
-          let foundData = false; // To track if any data is found
+        let foundData = false; // Initialize flag
+        for (let i = 0; i < getSuccess.length; i++) {
+          let data = await this.saveShippingRespone(getSuccess[i]);
+          console.log(data);
+          if (data != undefined) {
+            foundData = true; // Set flag if valid data is found
+          }
+        }
+        if (foundData) {
+          this.updateDataonSave(); // Call once after all iterations
+        }
 
-          for (let i = 0; i < getSuccess.length; i++) {
-            let data = await this.saveShippingRespone(getSuccess[i]);
-            if (data != undefined) {
-              foundData = true; // Set flag if valid data is found
-            }
-          }
-          
-          if (foundData) {
-            this.updateDataonSave(); // Call once after all iterations
-          }
           if(getError.length > 0)
           {
             this.messageService.add({
@@ -2687,16 +2688,29 @@ async makeAPICall(payload) {
 }
 
 
-async saveShippingRespone(payload)
-{
-  payload.HeaderInfo.Status = "Shipped"
-  this.xfservice
-  .SaveShipment(payload)
-  .subscribe((sdata) => {
-    let successmsg = 'Shipment Processed Successfully';
+// async saveShippingRespone(payload)
+// {
+//   payload.HeaderInfo.Status = "Shipped"
+//   this.xfservice
+//   .SaveShipment(payload)
+//   .subscribe((sdata) => {
+//     let successmsg = 'Shipment Processed Successfully';
+//     return sdata;
  
-  });
+//   });
+// }
+async saveShippingRespone(payload) {
+  payload.HeaderInfo.Status = "Shipped";
+  try {
+    const sdata = await lastValueFrom(this.xfservice.SaveShipment(payload));
+    let successmsg = 'Shipment Processed Successfully';
+    return sdata;
+  } catch (error) {
+    console.error('Error while saving shipment', error);
+    return undefined; // return undefined in case of error
+  }
 }
+
 }
 
 
