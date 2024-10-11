@@ -221,46 +221,43 @@ let fedExFields = [
           value: "",
           mandatory:true
         },{
-          label: "Address Line1",
+          label: "Address Line 1",
           name: "AddressLine1",
           type: "text",
           value: "",
           mandatory:true
         },{
-          label: "Address Line2",
+          label: "Address Line 2",
           name: "AddressLine2",
           type: "text",
           value: "",
-        },{
-          label: "City",
-          name: "City",
-          type: "text",
-          value: "",
-          cls: "equalTwo",
-          mandatory:true
-        },{
-          label: "State",
+        },
+        {
+          label: "State / Province",
           name: "State",
           type: "dropdown",
           value: "",
           cls: "equalTwo",
           mandatory:true,
           options:[],
-        },{
-          label: "Zip/Postal Code",
+        },
+        {
+          label: "City",
+          name: "City",
+          type: "text",
+          value: "",
+          cls: "equalTwo",
+          mandatory:true
+        },
+        {
+          label: "Zip / Postal Code",
           name: "PostalCode",
           type: "text",
           value: "",
           cls: "equalTwo",
           mandatory:true
-        },{
-          label: "Currency",
-          name: "Currency",
-          type: "dropdown",
-          value: "",
-          options:currency,
-          cls: "equalTwo",
-        },{
+        },
+        {
           label: "Country",
           name: "Country",
           type: "dropdown",
@@ -273,7 +270,17 @@ let fedExFields = [
           name: "PhoneNo",
           type: "text",
           value: "",
+        },
+        {
+          label: "Currency",
+          name: "Currency",
+          type: "dropdown",
+          value: "",
+          options:currency,
+          cls: "equalTwo",
         }
+        
+        
       ]
     ]
   },
@@ -296,88 +303,22 @@ let fedExFields = [
         cls: "brokerInfo-item-cls",
       },
       {
-        label: "State / ZIP Code",
-        name: "State",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-doubleitem-cls",
-      },
-      {
-        label: "",
-        name: "ZIPCode",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-doubleitem-cls",
-      },
-      {
-        label: " Tin Number",
-        name: "TinNumber",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-
-      {
-        label: "Company",
-        name: "Company",
+        label: "Company Name",
+        name: "CompanyName",
         type: "text",
         value: "",
         cls: "brokerInfo-item-cls",
       },
       {
-        label: "Country Code",
-        name: "CountryCode",
+        label: "Contact Name",
+        name: "ContactName",
         type: "text",
         value: "",
         cls: "brokerInfo-item-cls",
       },
-      {
-        label: " Email Address",
-        name: "EmailAddress",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-
-      {
-        label: "Name",
-        name: "Name",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
-        label: "Phone Number",
-        name: "PhoneNumber",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
-        label: " Fax Number",
-        name: "FaxNumber",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-
       {
         label: "Address Line 1",
         name: "AddressLine1",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
-        label: "Account Number",
-        name: "AccountNumber",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
-        label: " Pager Number",
-        name: "PagerNumber",
         type: "text",
         value: "",
         cls: "brokerInfo-item-cls",
@@ -390,12 +331,77 @@ let fedExFields = [
         cls: "brokerInfo-item-cls",
       },
       {
+        label: "State / ZIP Code",
+        name: "State",
+        type: "text",
+        value: "",
+        cls: "brokerInfo-doubleitem-cls",
+      },
+      {
         label: "City",
         name: "City",
         type: "text",
         value: "",
         cls: "brokerInfo-item-cls",
       },
+      {
+        label: "Zip / Postal Code",
+        name: "ZIPCode",
+        type: "text",
+        value: "",
+        cls: "brokerInfo-doubleitem-cls",
+      },
+      {
+        label: "Country",
+        name: "CountryCode",
+        type: "text",
+        value: "",
+        cls: "brokerInfo-item-cls",
+      },
+      {
+        label: "Phone No",
+        name: "PhoneNo",
+        type: "text",
+        value: "",
+        cls: "brokerInfo-item-cls",
+      },
+      {
+        label: "Email",
+        name: "EmailAddress",
+        type: "text",
+        value: "",
+        cls: "brokerInfo-item-cls",
+      },
+      {
+        label: "Fax No",
+        name: "FaxNumber",
+        type: "text",
+        value: "",
+        cls: "brokerInfo-item-cls",
+      },
+      {
+        label: "Tin Number",
+        name: "TinNumber",
+        type: "text",
+        value: "",
+        cls: "brokerInfo-item-cls",
+      },
+      {
+        label: "Account No",
+        name: "AccountNumber",
+        type: "text",
+        value: "",
+        cls: "brokerInfo-item-cls",
+      },
+      {
+        label: "Pager No",
+        name: "PagerNumber",
+        type: "text",
+        value: "",
+        cls: "brokerInfo-item-cls",
+      },
+      
+      
       {
         label: "Broker Type",
         name: "BrokerType",
@@ -447,18 +453,49 @@ let fedExFields = [
     popupTitle: "Hold Location Information",
     popupCls: "holdlocPopUp",
     popupFields: [
-      [{
+      [
+      {
         label: "Company Name",
         name: "companyName",
         type: "text",
         value: "",
       },
       {
-        label: "State",
+        label: "Contact Name",
+        type: "text",
+        value: "",
+        name: "contactName",
+      },
+      {
+        label: "Address Line 1",
+        type: "text",
+        value: "",
+        name: "addressLineOne",
+      },
+      {
+        label: "Address Line 2",
+        type: "text",
+        value: "",
+        name: "addressLineTwo",
+      },
+      {
+        label: "State / Province",
         type: "text",
         value: "",
         name: "state",
         cls: "equalTwo",
+      },
+      {
+        label: "City",
+        type: "text",
+        value: "",
+        name: "city",
+      },
+      {
+        label: "Zip / Postal Code",
+        type: "text",
+        value: "",
+        name: "zipCode",
       },
       {
         label: "Country",
@@ -468,41 +505,13 @@ let fedExFields = [
         cls: "equalTwo",
       },
       {
-        label: "Contact Name",
-        type: "text",
-        value: "",
-        name: "contactName",
-      },
-      {
-        label: "City",
-        type: "text",
-        value: "",
-        name: "city",
-      },
-      {
-        label: "Address Line 1",
-        type: "text",
-        value: "",
-        name: "addressLineOne",
-      },
-      {
-        label: "ZIP Code",
-        type: "text",
-        value: "",
-        name: "zipCode",
-      },
-      {
-        label: "Address Line 2",
-        type: "text",
-        value: "",
-        name: "addressLineTwo",
-      },
-      {
         label: "Phone No",
         type: "text",
         value: "",
         name: "phoneNo",
-      }]
+      }
+    ]
+
     ],
   },
   {
@@ -522,23 +531,47 @@ let fedExFields = [
         value: "",
       },
       {
-        label: "City",
-        type: "text",
-        value: "",
-        name: "city",
-      },
-      {
         label: "Contact Name",
         type: "text",
         value: "",
         name: "contactName",
       },
       {
-        label: "State",
+        label: "Address Line 1",
+        type: "text",
+        value: "",
+        name: "addressLineOne",
+      },
+      {
+        label: "Address Line 2",
+        type: "text",
+        value: "",
+        name: "addressLineTwo",
+      },
+      {
+        label: "Address Line 3",
+        type: "text",
+        value: "",
+        name: "addressLineThree",
+      },
+      {
+        label: "State / Province",
         type: "text",
         value: "",
         name: "state",
         cls: "equalTwo",
+      },
+      {
+        label: "City",
+        type: "text",
+        value: "",
+        name: "city",
+      },
+      {
+        label: "Zip / Postal Code",
+        type: "text",
+        value: "",
+        name: "zipCode",
       },
       {
         label: "Country",
@@ -548,35 +581,12 @@ let fedExFields = [
         cls: "equalTwo",
       },
       {
-        label: "Address Line 1",
-        type: "text",
-        value: "",
-        name: "addressLineOne",
-      },
-      {
-        label: "ZIP Code",
-        type: "text",
-        value: "",
-        name: "zipCode",
-      },
-      {
-        label: "Address Line 2",
-        type: "text",
-        value: "",
-        name: "addressLineTwo",
-      },
-      {
         label: "Phone No",
         type: "text",
         value: "",
         name: "phoneNo",
       },
-      {
-        label: "Address Line 3",
-        type: "text",
-        value: "",
-        name: "addressLineThree",
-      },
+    
       {
         label: "Email",
         type: "text",
