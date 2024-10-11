@@ -24,7 +24,15 @@ export const userMaster = {
       "datatype": "string"
     },
     {
-      "header": "Phone",
+      "header": "Contact Name",
+      "fieldName": "ContactName",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "Phone No",
       "fieldName": "Phone",
       "fieldType": "Textbox",
       "editable": false,
@@ -34,14 +42,6 @@ export const userMaster = {
     {
       "header": "Email",
       "fieldName": "Email",
-      "fieldType": "Textbox",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
-      "header": "Contact Name",
-      "fieldName": "ContactName",
       "fieldType": "Textbox",
       "editable": false,
       "visible": true,
@@ -64,8 +64,8 @@ export const userMaster = {
       "datatype": "string"
     },
     {
-      "header": "Pin/ZipCode",
-      "fieldName": "ZipCode",
+      "header": "State / Province",
+      "fieldName": "State",
       "fieldType": "Textbox",
       "editable": false,
       "visible": true,
@@ -80,8 +80,8 @@ export const userMaster = {
       "datatype": "string"
     },
     {
-      "header": "State",
-      "fieldName": "State",
+      "header": "Zip / Postal Code",
+      "fieldName": "ZipCode",
       "fieldType": "Textbox",
       "editable": false,
       "visible": true,
@@ -96,16 +96,16 @@ export const userMaster = {
       "datatype": "string"
     },
     {
-      "header": "Role",
-      "fieldName": "Role",
+      "header": "User ID",
+      "fieldName": "UserId",
       "fieldType": "Textbox",
       "editable": false,
       "visible": true,
       "datatype": "string"
     },
     {
-      "header": "User Id",
-      "fieldName": "UserId",
+      "header": "Role",
+      "fieldName": "Role",
       "fieldType": "Textbox",
       "editable": false,
       "visible": true,
@@ -123,9 +123,14 @@ export const userMaster = {
   
   mandatoryColumns: [
     'Location Name',
-    'UserId',
-    'Role',
-    'IsActive',
+    'Company Name',
+    'Contact Name',
+    'Phone No',
+    'Email',
+    'Address Line 1',
+    'User ID',
+    'Role Name',
+    'Status',
   ],
   thumbnailDetails: {
     Title: 'Users',
@@ -134,16 +139,16 @@ export const userMaster = {
     splitBtnOptions:[{name:"importUsers",label:'import users'}]
   },
   requiredMasterFormData: {
-    LocationId: "Location ID",
+    LocationId: "Location Name",
     CompanyName: "Company Name",
-    Phone: "Phone",
-    Email: "Email",
     ContactName: "Contact Name",
+    Phone: "Phone No",
+    Email: "Email",
     AddressLine1: "Address Line 1",
     AddressLine2: "Address Line 2",
-    ZipCode: "Zip/Postal Code",
+    State: "State / Province",
     City: "City",
-    State: "State",
+    ZipCode: "Zip / Postal Code",
     Country: "Country",
     UserId: "User ID",
     Password: "Password",
@@ -151,7 +156,7 @@ export const userMaster = {
   },
   formFieldSections: [
     {
-      img: "assets/images/ph_address-book-bold.png", label: 'Users', masterFormFields: [
+       masterFormFields: [
         {
           name: "LocationId",
           label: 'Location Name',
@@ -169,18 +174,18 @@ export const userMaster = {
           type: 'text',
         },
         {
+          name: "ContactName",
+          label: 'Contact Name',
+          type: 'text',
+        },
+        {
           name: "Phone",
-          label: 'Phone',
+          label: 'Phone No',
           type: 'text',
         },
         {
           name: "Email",
           label: 'Email',
-          type: 'text',
-        },
-        {
-          name: "ContactName",
-          label: 'Contact Name',
           type: 'text',
         },
         {
@@ -194,8 +199,8 @@ export const userMaster = {
           type: 'text',
         },
         {
-          name: "ZipCode",
-          label: 'Zip/Postal Code',
+          name: "State",
+          label: 'State / Province',
           type: 'text',
         },
         {
@@ -204,8 +209,8 @@ export const userMaster = {
           type: 'text',
         },
         {
-          name: "State",
-          label: 'State',
+          name: "ZipCode",
+          label: 'Zip / Postal Code',
           type: 'text',
         },
         {
@@ -219,7 +224,7 @@ export const userMaster = {
         },
         {
           name: "Role",
-          label: 'Role',
+          label: 'Role Name',
           type: 'dropdown',
           options: [],
           mappedOptionList: '',
@@ -246,6 +251,6 @@ export const userMaster = {
 
       ]
     }],
-  popupFormHeader: "Create a User",
+  popupFormHeader: "Create User",
   pageTitle: 'Users',
 }
