@@ -13,27 +13,6 @@
       (finalColumns)="colConfigReceiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
       </div>
      
-      <!-- Settings Dialog -->
-       
-      <div class="grid-dev-sec" *ngIf="showSettingsDialog">
-        <p-overlayPanel #ot header="Configure Fields" [showCloseIcon]="true" [dismissable]="true" [style]="{ width: '279px' }" [baseZIndex]="1000">
-          <span class="columnHeaderCss">Settings</span>
-          <div style="margin-top: 10px;height: 250px !important;overflow: auto !important;">
-            <!-- Individual Tab Visibility Checkboxes -->
-            <div *ngFor="let tab of tempTabs; let i = index">
-              <p-checkbox class="pb-3" [(ngModel)]="tab.visible" binary="true" [label]="tab.label" (onChange)="onTabVisibilityChange($event.checked, i)"></p-checkbox>
-            </div>
-          </div>
-          <div class="button-container">
-            <div class="overlay-cancel">
-              <button type="button" class="btnShipColumnCancel" style="display: none;" (click)="removeFilter()">Cancel</button>
-            </div>
-            <div class="overlay-apply">
-              <button type="button" class="btnShipColumnApply" (click)="applyFilter()">Apply</button>
-            </div>
-          </div>
-        </p-overlayPanel>
-      </div>
     </div>
   
     <!-- Mat Tab Group -->
