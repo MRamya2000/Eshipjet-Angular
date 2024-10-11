@@ -242,6 +242,12 @@ const routes: Routes = [
         pathMatch: 'full',
         data:{masterName: 'shipmentStatusMaster'}
       },
+      {
+        path: 'products',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'productsMaster'}
+      },
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,
