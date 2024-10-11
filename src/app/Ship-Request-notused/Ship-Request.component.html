@@ -34,20 +34,20 @@
 
 <p-tabView>
   <!-- Ship from / to starts  -->
-  <p-tabPanel header="Ship From/To">
+  <p-tabPanel header="Ship From / To">
       <div class="form-container">
           <div class="form-section">
           <h3>Ship From</h3>
           <div class="form-grid">
               <div class="form-group">
-              <label for="locationFrom">Company</label>
+              <label for="locationFrom">Company Name</label>
               <div class="p-inputgroup">
                   <input pInputText id="locationFrom" placeholder="Location name" />
                   <button pButton icon="pi pi-search" class="p-button-secondary"></button>
               </div>
               </div>
               <div class="form-group">
-              <label for="contact">Contact</label>
+              <label for="contact">Contact Name</label>
               <input pInputText id="contact" placeholder="Contact" />
               </div>
                 <div class="form-group">
@@ -58,24 +58,25 @@
                 <label for="addressLine2">Address Line 2</label>
                 <input pInputText id="addressLine2" placeholder="Address Line 2" />
                 </div>
+                <div class="form-group">
+                  <label for="stateFrom">State / Province</label>
+                  <p-dropdown [options]="states" placeholder="Select state"></p-dropdown>
+                  </div>
               <div class="form-group">
               <label for="city">City</label>
               <input pInputText id="city" placeholder="City" />
               </div>
               <div class="form-group">
-              <label for="stateFrom">State</label>
-              <p-dropdown [options]="states" placeholder="Select state"></p-dropdown>
-              </div>
+                <label for="Zipcode">Zip / Postal Code</label>
+                <input pInputText id="Zipcode" placeholder="Zipcode" />
+            </div>
               <div class="form-group">
               <label for="countryFrom">Country</label>
               <p-dropdown [options]="countries" placeholder="Select country"></p-dropdown>
               </div>
+              
               <div class="form-group">
-                  <label for="Zipcode">Zipcode</label>
-                  <input pInputText id="Zipcode" placeholder="Zipcode" />
-              </div>
-              <div class="form-group">
-              <label for="phone">Phone</label>
+              <label for="phone">Phone No</label>
               <input pInputText id="phone" placeholder="Phone" />
               </div>
               <div class="form-group">
@@ -95,14 +96,14 @@
           </div>
           <div class="form-grid">
               <div class="form-group">
-              <label for="companyNameTo">Company name</label>
+              <label for="companyNameTo">Company Name</label>
               <div class="p-inputgroup">
                   <input pInputText id="companyNameTo" placeholder="Company name" />
                   <button pButton icon="pi pi-search" class="p-button-secondary"></button>
               </div>
               </div>
               <div class="form-group">
-              <label for="displayName">Contact name</label>
+              <label for="displayName">Contact Name</label>
               <input pInputText id="displayName" placeholder="Contact name" />
               </div>
               <div class="form-group">
@@ -114,23 +115,25 @@
               <input pInputText id="addressLine2" placeholder="Address Line 2" />
               </div>
               <div class="form-group">
-                  <label for="city">City</label>
-                  <input pInputText id="city" placeholder="City" />
-                  </div>
-              <div class="form-group">
-              <label for="stateTo">State</label>
-              <p-dropdown [options]="states" placeholder="Select state"></p-dropdown>
+                <label for="stateTo">State / Province</label>
+                <p-dropdown [options]="states" placeholder="Select state"></p-dropdown>
+                
               </div>
+              <div class="form-group">
+                <label for="city">City</label>
+                <input pInputText id="city" placeholder="City" />
+              </div>
+              <div class="form-group">
+                <label for="Zipcode">Zip / Postal Code</label>
+                <input pInputText id="Zipcode" placeholder="Zipcode" />
+                </div>
               <div class="form-group">
               <label for="countryTo">Country</label>
               <p-dropdown [options]="countries" placeholder="Select country"></p-dropdown>
               </div>
+             
               <div class="form-group">
-                  <label for="Zipcode">Zipcode</label>
-                  <input pInputText id="Zipcode" placeholder="Zipcode" />
-                  </div>
-              <div class="form-group">
-              <label for="phone">Phone</label>
+              <label for="phone">Phone No</label>
               <input pInputText id="phone" placeholder="Phone" />
               </div>
               <div class="form-group">
@@ -160,21 +163,21 @@
       
       <div class="p-col-12 p-md-6">
         <div class="p-field">
-          <label for="serviceType">Service Type</label>
+          <label for="serviceType">Service Name</label>
           <p-dropdown id="serviceType" [options]="serviceTypes" [(ngModel)]="selectedServiceType"></p-dropdown>
         </div>
       </div>
       
       <div class="p-col-12 p-md-6">
         <div class="p-field">
-          <label for="carrierId">Carrier ID *</label>
+          <label for="carrierId">Ship Method ID *</label>
           <input id="carrierId" type="text" pInputText [(ngModel)]="carrierId" />
         </div>
       </div>
       
       <div class="p-col-12 p-md-6">
         <div class="p-field">
-          <label for="accountNumber">Account #</label>
+          <label for="accountNumber">Account No</label>
           <input id="accountNumber" type="text" pInputText [(ngModel)]="accountNumber" />
         </div>
       </div>
@@ -199,14 +202,14 @@
       
       <div class="p-col-12 p-md-6">
         <div class="p-field">
-          <label for="poNo">PO no</label>
+          <label for="poNo">PO No</label>
           <input id="poNo" type="text" pInputText [(ngModel)]="poNo" />
         </div>
       </div>
       
       <div class="p-col-12 p-md-6">
         <div class="p-field">
-          <label for="invoiceNo">Invoice no</label>
+          <label for="invoiceNo">Invoice No</label>
           <input id="invoiceNo" type="text" pInputText [(ngModel)]="invoiceNo" />
         </div>
       </div>
