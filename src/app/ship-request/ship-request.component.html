@@ -52,7 +52,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-field">
             <div>
-              <label for="Carrier">Carrier</label>
+              <label for="Carrier">Ship Method</label>
             </div>
             <div class="pt-2">
               <p-dropdown id="Carrier" [options]="carrierOptions" class="dropDownCss" [(ngModel)]="selectedCarrier" optionLabel="CarrierName" optionValue="id"
@@ -63,7 +63,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-inputgroup p-input-icon-right">
             <div>
-              <label class="delivery-title">Ship From </label>
+              <label class="delivery-title">From Date</label>
             </div>
             <div class="pt-2">
               <p-calendar [(ngModel)]="filters['shipDateFrom']" [iconDisplay]="'input'" class="calendarCss" [showIcon]="true"
@@ -74,7 +74,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-inputgroup p-input-icon-right">
             <div>
-              <label class="delivery-title">Ship To</label>
+              <label class="delivery-title">To Date</label>
             </div>
             <div class="pt-2">
               <p-calendar [(ngModel)]="filters['shipDateTo']" [iconDisplay]="'input'" class="calendarCss" [showIcon]="true" 
@@ -138,17 +138,19 @@
 <!-- <p-sidebar position="right" [modal]="true" [(visible)]="displaySidebar"> -->
   <p-sidebar position="right"  [dismissible]="false" [style]="{'width': '65%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="true" [(visible)]="displaySidebar">
     <ng-template pTemplate="header">
-      <span style="padding: 11px" class="font-semibold text-xl">ShipperCopilot™ Tracking ID - {{ filterShipment?.trackingNumber }}</span>
+      <span style="padding: 11px; margin-top: 5px;" class="font-semibold text-xl col-8 header-sec">ShipperCopilot™ Tracking ID - {{ filterShipment?.trackingNumber }}</span>
+      <div class="col-4 close-icon">
       <button
           type="button"
           class="p-button p-component p-button-icon-only"
           style="float: right; margin: 5px;"
           (click)="closeSidebar()"
           aria-label="Close">
-          <span class="p-button-icon p-c" aria-hidden="true">
-              <i class="pi pi-times" style="font-size: 1.5em;"></i> <!-- PrimeNG icon for close -->
-          </span>
+          <span>
+            <img src="../../assets/images/close-icon.png" class="close-icon-img vertical-align-middle"/>
+        </span>
       </button>
+      </div>
   </ng-template>
   <div class="tracking-container">
       <div class="shipmentDetailsDev">
@@ -159,7 +161,7 @@
   
       <div class="shipment-details">
           <div class="grid-row">
-          <div class="grid-label"><strong>Carrier Name:</strong></div>
+          <div class="grid-label"><strong>Ship Method:</strong></div>
           <div class="grid-value">{{ filterShipment?.carrierName }}</div>
           </div>
           <!-- <div class="grid-row">

@@ -10,19 +10,18 @@
 <div class="grid-dev-sec">
 
   <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
-    <div class="filterSec">
-      <div class="grid m-0 pt-1 pb-0">
-        <div class="col pl-0 pb-0">
-          <i class="pi pi-filter mr-0" style="font-size: 18px; vertical-align: middle;" (click)="op.toggle($event)"></i>
+    <div class="filterSec col-12 pl-0 pr-0">
+
+      <div class="icon-container">
+        <div class="pl-0 pb-0">
+          <img class="filter-icon" src="assets/icon/filter.png" alt="download"  style="font-size: 18px; vertical-align: middle;" (click)="op.toggle($event)" />
         </div>
         <div class="col text-right pr-0 pb-0">
-          <i class="pi pi-file-excel" style="font-size: 18px;padding-right: 10px;vertical-align: middle;"></i>
-          <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns" (finalColumns)="receiveData($event)"
-            [ConfigKey]="ConfigKey">
-
-          </app-col-config>
+          <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
+          <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
+          (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
         </div>
-      </div>
+    </div>
     </div>
     <app-config-table *ngIf="isDataLoaded" [displayedData]="masterPageData" [columns]="finalColumns"
       [sharedViewFunction]="editMasterPageData.bind(this)" [ConfigKey]="ConfigKey"></app-config-table>
@@ -134,8 +133,9 @@
             <div class="fieldItem" [ngClass]='field.cls' *ngFor = "let field of rec.masterFormFields">
               <label for={{field.name}}>{{field.label}}</label>
               <input *ngIf = "field.type == 'text'" type = {{field.type}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]"/>
+              <input *ngIf = "field.type == 'number'" type = {{field.type}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]"/>
               <textarea  *ngIf = "field.type == 'textarea'" name={{field.name}} rows="5"cols="30" pInputTextarea [(ngModel)]="masterFormData[field.name]"></textarea>
-              <p-checkbox *ngIf = "field.type == 'checkbox'" name={{field.name}} [(ngModel)]="masterFormData[field.name]" label={{field.label}} name={{field.name}} value={{field.label}} ></p-checkbox>
+              <p-checkbox *ngIf = "field.type == 'checkbox'" name={{field.name}} [(ngModel)]="masterFormData[field.name]" name={{field.name}} value={{field.label}} ></p-checkbox>
               <p-inputSwitch *ngIf = "field.type == 'inputSwitch'" name={{field.name}} id = "[field.name]" [(ngModel)]="masterFormData[field.name]"></p-inputSwitch>
               <p-colorPicker *ngIf = "field.type == 'colorPicker'" name={{field.name}} id = "[field.name]" [(ngModel)]="masterFormData[field.name]"></p-colorPicker>
               <p-calendar *ngIf = "field.type == 'date'" name={{field.name}}  [(ngModel)]="masterFormData[field.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay"  ></p-calendar>

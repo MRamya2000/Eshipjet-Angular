@@ -12,6 +12,7 @@ import { ZIndexService } from '../services/zindex.service';
 import {userMaster} from '../masters-json-data/usersMaster';
 import {orderTypes} from '../masters-json-data/orderTypesMaster';
 import {erpMaster} from '../masters-json-data/erpMaster';
+import {productsMaster} from '../masters-json-data/productsMaster';
 import { shipmentStatusMaster } from '../masters-json-data/shipmentStatusMaster';
 
 
@@ -32,7 +33,8 @@ export class CommonMasterComponent {
     userMaster,
     orderTypes,
     erpMaster,
-    shipmentStatusMaster
+    shipmentStatusMaster,
+    productsMaster
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
@@ -187,7 +189,7 @@ export class CommonMasterComponent {
     });
   }
   masterSidebar(){
-    this.isEditFlag=false
+    // this.isEditFlag=false
     this.zIndexService.setZIndex(true);
     this.resetForm()
     this.addCostCenterFlag=true;
@@ -198,11 +200,12 @@ export class CommonMasterComponent {
     ));
     this.booleanTypeFields.forEach(field=>{
       if(field?.valueType == 'boolean'){
-        this.masterFormData[field?.name] = false;
+        this.masterFormData[field?.name] = field?.name.toLowerCase() == "isactive" ? true : false;
       }
     });
   }
   handleSidebarHide(){
+    this.isEditFlag = false;
     this.showSidebarOverlay = false;
     this.addCostCenterFlag = false;
     this.zIndexService.setZIndex(false);

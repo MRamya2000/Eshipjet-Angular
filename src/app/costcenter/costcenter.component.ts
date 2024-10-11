@@ -46,6 +46,7 @@ export class CostCenterComponent {
 
   displayColumnPopup: boolean = false;
   addCostCenterFlag:boolean=false;
+  locations:any=[];
 
   columns = [
     {
@@ -89,7 +90,7 @@ export class CostCenterComponent {
       datatype: 'string',
     },
     {
-      header: 'Phone',
+      header: 'Phone No',
       fieldName: 'Phone',
       fieldType: 'Textbox',
       editable: false,
@@ -121,7 +122,7 @@ export class CostCenterComponent {
     'Description',
     'Manager Name',
     'Manager Email',
-    'Phone',
+    'Phone No',
     'Account No',
     'Status'
   ];
@@ -135,7 +136,6 @@ export class CostCenterComponent {
   isEditFlag: boolean;
   locationMasterData: any;
   xLocationId: any;
-  locations: any;
   xLocationName: any;
 
   constructor(
@@ -299,15 +299,15 @@ this.costCenterFormData={
 
 validform(){
   if(!this.costCenterFormData.code){
-    this.warningPopup.showWarning('Cost Center Code is required');
+    this.warningPopup.showWarning('Code is required');
     return false
   }
   else if(!this.costCenterFormData.description){
-    this.warningPopup.showWarning('Cost Center Description is required');
+    this.warningPopup.showWarning('Description is required');
     return false
   }
   else if(!this.costCenterFormData.name){
-    this.warningPopup.showWarning('Cost Center Name is required');
+    this.warningPopup.showWarning('Name is required');
     return false
   }
    return true

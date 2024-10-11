@@ -64,11 +64,7 @@ const routes: Routes = [
         component: PaymentComponent,
         pathMatch: 'full',
       },
-      {
-        path: 'BatchShip',
-        component: BatchShippingComponent,
-        pathMatch: 'full',
-      },
+
       {
         path: 'DashBoards',
         component: DashBoardsComponent,
@@ -96,6 +92,11 @@ const routes: Routes = [
       // { path: 'ShipNow',    component: ShipNowComponent,   pathMatch: 'full',       },
       { path: 'xShip', component: XShipComponent, pathMatch: 'full' },
       { path: 'xShip/:id', component: XShipComponent, pathMatch: 'full' },
+      {
+        path: 'BatchShip',
+        component: BatchShippingComponent,
+        pathMatch: 'full',
+      },
       {
         path: 'shiprequest',
         component: ShipRequestComponent,
@@ -241,6 +242,12 @@ const routes: Routes = [
         component: CommonMasterComponent,
         pathMatch: 'full',
         data:{masterName: 'shipmentStatusMaster'}
+      },
+      {
+        path: 'products',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'productsMaster'}
       },
       //  {
       //    path: 'Editor',SpecialService

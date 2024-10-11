@@ -39,6 +39,7 @@ export class UserRolesComponent implements OnInit {
   Status: any;
   feederSystemOptions = [];
   scrollHeight = '400px';
+  locations:any=[];
 
   addRoleFlag:boolean=false;
 
@@ -87,7 +88,6 @@ export class UserRolesComponent implements OnInit {
   finalColumns: any;
   Original_LocationMasterData: any;
   locationMasterData: any;
-  locations: any;
   isEditFlag: boolean;
   userContext: any;
   roleDataBackup: any;
@@ -136,12 +136,12 @@ export class UserRolesComponent implements OnInit {
           const inactiveCount = this.roleDataBackup.filter(item => !item.IsActive).length;
 
           const documentCountList = {
-            'totalLocation': totalCount|| 0,
+            'totalRecords': totalCount|| 0,
             'totalActive' : activeCount|| 0,
             'totalInactive' : inactiveCount|| 0,
           }
           this.thumbnailDetails={
-            Title:'Total ship from Role',
+            Title:'Roles',
             buttonName:'Add Role',
             documentCountList:documentCountList,
             totalCountLabel: 'Role'
@@ -338,7 +338,7 @@ ConfirmPopup = (data) => {
 }
 
 filterByThumbnail(value){
-  if(value=="totalLocation"){
+  if(value=="totalRecords"){
     this.roleData=this.roleDataBackup;
 
   }else if(value=="totalActive"){

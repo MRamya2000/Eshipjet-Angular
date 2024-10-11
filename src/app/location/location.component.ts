@@ -70,6 +70,22 @@ export class LocationComponent {
       datatype: 'string',
     },
     {
+      header: 'Phone No',
+      fieldName: 'Phone',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Email',
+      fieldName: 'Email',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
       header: 'Address Line 1',
       fieldName: 'AddressLine1',
       fieldType: 'Textbox',
@@ -86,23 +102,7 @@ export class LocationComponent {
       datatype: 'string',
     },
     {
-      header: 'Email',
-      fieldName: 'Email',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'Phone',
-      fieldName: 'Phone',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'State',
+      header: 'State / Province',
       fieldName: 'State',
       fieldType: 'Textbox',
       editable: false,
@@ -118,6 +118,14 @@ export class LocationComponent {
       datatype: 'string',
     },
     {
+      header: 'Zip / Postal Code',
+      fieldName: 'ZipCode',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    }, 
+    {
       header: 'Country',
       fieldName: 'Country',
       fieldType: 'Textbox',
@@ -125,15 +133,14 @@ export class LocationComponent {
       visible: false,
       datatype: 'string',
     },
-    
     {
-      header: 'ZipCode',
-      fieldName: 'ZipCode',
+      header: 'Weight Units',
+      fieldName: 'weightunit',
       fieldType: 'Textbox',
       editable: false,
-      visible: false,
+      visible: true,
       datatype: 'string',
-    }, 
+    },
     {
       header: 'Currency',
       fieldName: 'Currency',
@@ -145,14 +152,6 @@ export class LocationComponent {
     {
       header: 'Dimension Units',
       fieldName: 'dimensionunit',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'Weight Units',
-      fieldName: 'weightunit',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -172,9 +171,10 @@ export class LocationComponent {
   mandatoryColumns = [
     'Location Name',
     'Contact Name',
+    'Phone No',
     'Email',
+    'State / Province',
     'City',
-    'State',
     'Country',
     'Status'
   ];
@@ -341,7 +341,7 @@ this.locationdata={
   "mailRoomPhone":null,
   "mailRoomEmail":null,
   "mailRoomContact":null,
-  "routingGudie":false,
+  "routingGuide":false,
   "addressValidation":false,
   "BPS":false,
   "CreatedUser":  this.userContext.body.user_id,
@@ -360,36 +360,33 @@ validform(){
     this.warningPopup.showWarning('Location Name is required');
     return false
   }
-  else if(!this.locationdata.Phone){
-    this.warningPopup.showWarning('Phone is required');
-    return false
-  } else if(!this.locationdata.Email){
-    this.warningPopup.showWarning('Email is required');
-    return false
-
-  }
   else if(!this.locationdata.Contact){
     this.warningPopup.showWarning('Contact Name is required');
     return false
   }
+  else if(!this.locationdata.Phone){
+    this.warningPopup.showWarning('Phone No is required');
+    return false
+  } 
+  else if(!this.locationdata.Email){
+    this.warningPopup.showWarning('Email is required');
+    return false
+  }
+ 
   else if(!this.locationdata.AddressLine1){
     this.warningPopup.showWarning('Address Line1 is required');
     return false
   }
-  else if(!this.locationdata.AddressLine2){
-    this.warningPopup.showWarning('Address Line2 is required');
-    return false
-  }
-  else if(!this.locationdata.ZipCode){
-    this.warningPopup.showWarning('Zip Code is required');
+  else if(!this.locationdata.State){
+    this.warningPopup.showWarning('State / Province is required');
     return false
   }
   else if(!this.locationdata.City){
     this.warningPopup.showWarning('City is required');
     return false
   }
-  else if(!this.locationdata.State){
-    this.warningPopup.showWarning('State is required');
+  else if(!this.locationdata.ZipCode){
+    this.warningPopup.showWarning('Zip / Postal Code is required');
     return false
   }
   else if(!this.locationdata.Country){
@@ -397,11 +394,11 @@ validform(){
     return false
   }
   else if(!this.locationdata.weightunit){
-    this.warningPopup.showWarning('Weight Unit is required');
+    this.warningPopup.showWarning('Weight Units is required');
     return false
   }
   else if(!this.locationdata.dimensionunit){
-    this.warningPopup.showWarning('Dimension Unit is required');
+    this.warningPopup.showWarning('Dimension Units is required');
     return false
   }
    return true

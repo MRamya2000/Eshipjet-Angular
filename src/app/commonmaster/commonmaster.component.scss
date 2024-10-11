@@ -421,7 +421,6 @@ margin-right: 10px !important;
 ::ng-deep .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
 background: green !important;
 }
-
 ::ng-deep .p-inputswitch .p-inputswitch-slider {
 background: #B1B1B1 !important;
 }
@@ -551,6 +550,7 @@ height: auto;
 padding: 0.5rem !important;
 padding-left: 15px !important;
 box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+padding-bottom: 1.5rem !important;
 }
 
 ::ng-deep .address-info-card .p-card .p-card-body {
@@ -683,11 +683,6 @@ border: 2px solid #ccc !important;
 border-radius: 2px;
 
 }
-
-::ng-deep .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
-background-color: #4ea732 !important;
-}
-
 .fieldItem{
   width:48%;
   margin-top:3%;

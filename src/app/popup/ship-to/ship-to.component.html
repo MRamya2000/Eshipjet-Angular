@@ -41,14 +41,15 @@
             </div>
             <div class="row col-12">  
               <div class="form-group col-6 px-2">
-                  <label for="city" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Email</label>
-                  <input emailInput pInputText id="email" maxlength="50" [(ngModel)]="addressBook.EMAIL" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;"
-                       [disabled]="isDisabled" />
+                <label for="phone" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Phone No</label>
+                <input phoneInput pInputText id="phone" maxlength="20" [(ngModel)]="addressBook.PHONE" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;"
+                     [disabled]="isDisabled" />
+                 
               </div>
               <div class="form-group col-6 px-2">
-                  <label for="phone" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Phone No</label>
-                  <input phoneInput pInputText id="phone" maxlength="20" [(ngModel)]="addressBook.PHONE" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;"
-                       [disabled]="isDisabled" />
+                <label for="city" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Email</label>
+                <input emailInput pInputText id="email" maxlength="50" [(ngModel)]="addressBook.EMAIL" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;"
+                     [disabled]="isDisabled" />
               </div>
             </div>
           </p-card>
@@ -81,7 +82,7 @@
             </div>
             <div class="row col-12">  
                 <div class="form-group col-6 px-2">
-                    <label for="stateFrom" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">State</label>
+                    <label for="stateFrom" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">State / Province</label>
                     <input pInputText id="State" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;" maxlength="3" [(ngModel)]="addressBook.STATE"
                          [disabled]="isDisabled" />
                 </div>
@@ -94,7 +95,7 @@
               </div>
               <div class="row col-12">  
                 <div class="form-group col-6 px-2">
-                    <label for="Zipcode" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Zip Code</label>
+                    <label for="Zipcode" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Zip / Postal Code</label>
                     <input pInputText id="Zipcode" class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;" maxlength="10" [(ngModel)]="addressBook.ZIPCODE"
                          [disabled]="isDisabled" />
                     

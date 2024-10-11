@@ -65,23 +65,25 @@
   color: #ffffff !important;
   width: 90px;
   height: 35px !important;
-  line-height: 25px !important;
   padding: 6px;
   outline-color: transparent;
   box-shadow: none !important;
   font-size: 14px !important;
   font-family: AvenirNextCyrMedium !important;
-
-
+  font-weight: normal !important;
 }
-::ng-deep .p-icon{
-  width: 1.3rem !important;
-  height: 1.3rem !important;
+::ng-deep .footer-apply .p-button .p-button-label:active {
+  box-shadow: none !important;
+  outline: none !important;
 }
 ::ng-deep .footer-apply .p-button .p-button-label:hover{
   background-color: #258f1d !important;
   color: #fff !important;
   border-color: 1px solid #258f1d !important;
+}
+::ng-deep .p-icon{
+  width: 1.3rem !important;
+  height: 1.3rem !important;
 }
 ::ng-deep .footer-reset .p-button .p-button-label {
   float: right;
@@ -102,7 +104,6 @@
   background-color: #258f1d !important;
   color: #fff !important;
   border: 2px solid #258f1d !important;
-
 }
 ::ng-deep .p-overlaypanel .p-overlaypanel-close {
   right: 5px !important;
@@ -110,12 +111,10 @@
   color: #79788A !important;
   font-weight: 700 !important;
 }
-
 ::ng-deep .dropDownCss > .p-dropdown{
   height: 40px !important;
   line-height: 28px !important;
   border: 1px solid #8e9096 !important;
-
 }
 ::ng-deep .calendarCss .p-inputtext{
   height: 40px !important;
@@ -166,10 +165,7 @@ label{
   box-shadow: none !important;
 }
 
-::ng-deep .footer-apply .p-button .p-button-label:active {
-  box-shadow: none !important;
-  outline: none !important;
-}
+
 
 ::ng-deep .p-ink {
   box-shadow: none !important;
@@ -317,7 +313,7 @@ td.sticky-action {
   display: flex !important;
   justify-content: space-between !important;
   background-color: white;
-  padding: 8px !important;
+  padding: 2px !important;
   border-bottom: 1px solid #eee !important;
 }
 ::ng-deep .p-component-overlay{
@@ -442,6 +438,7 @@ td.sticky-action {
   word-wrap: break-word; 
   overflow-wrap: break-word; 
   white-space: normal; 
+  font-size: 12px !important;
 }
 
 td[rowspan] {
@@ -480,6 +477,7 @@ td[rowspan] {
 .grid-label, .grid-value {
   padding: 10px;
   background-color: #ffffff;
+  font-size: 12px !important;
 }
 
 .grid-row:nth-child(odd) .grid-label,
@@ -490,4 +488,16 @@ td[rowspan] {
 .grid-row:nth-child(even) .grid-label,
 .grid-row:nth-child(even) .grid-value {
   background-color: #ffffff; 
+}
+
+.close-icon-img {
+  padding: 4px;
+  border-radius: 22px;
+  display: inline-block;
+  height: 28px;
+}
+
+.header-sec {
+  display: flex;
+  justify-content: flex-end;
 }

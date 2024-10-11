@@ -606,6 +606,15 @@ export class CopilotchatbotService {
       console.log(msgwords);
       this.shipByName(msgwords); // Call the shipByName method
     }
+    else if(msgwords[0].toLowerCase() === "batchship") {
+      // Normalize the message to check for spaces or formatting
+      if(msg.toLowerCase().includes('ship to')) {
+        this.checkspc = true; // Handle cases with spaces like "ship to"
+      }
+      
+      console.log(msgwords);
+      this.shipByName(msgwords); // Call the shipByName method
+    }
     
     else if (msgwords[0] == "SHIP" || msgwords[0] == "ship" || msgwords[0] == "Ship"){
       if(msg.includes(' ')){
@@ -1552,7 +1561,7 @@ export class CopilotchatbotService {
     console.log(refactor);
   
     // Check if the first word is 'shipto' (case-insensitive)
-    if (refactor[0].toLowerCase() === "shipto") {
+    if (refactor[0].toLowerCase() === "shipto" || refactor[0].toLowerCase() === "batchship") {
       // Combine everything after "shipto" into a single string
       this.companyName = refactor.slice(1).join(' '); // Join all elements from index 1 onwards
       console.log("Company Name:", this.companyName);
@@ -1561,7 +1570,7 @@ export class CopilotchatbotService {
       console.log("Encoded Company Name:", encodedCompanyName);
       
       // API call to fetch shipping information
-      this.ShipNowService.doShippingbyNameCopilot(this.companyName)
+      this.ShipNowService.doShippingbyNameCopilot(refactor)
         .subscribe(
           (res) => { // Success handling
             console.log(res);
