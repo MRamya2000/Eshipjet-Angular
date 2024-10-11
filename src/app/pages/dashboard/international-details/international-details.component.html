@@ -188,27 +188,117 @@
     
       <!-- Updated Table Body with Data -->
       <ng-template pTemplate="body" let-item let-i="rowIndex">
-        <tr *ngFor="let product of item.ItemsInfo; let j = index">
+        <tr>
           <td>{{ item.HU }}</td>
-          <td>{{ product.product }}</td>
-          <td>{{ item.licenseNo }}</td>
-          <td>{{ item.ecc }}</td>
-          <td>{{ product.description }}</td>
-          <td>{{ item.uom }}</td>
-          <td>{{ item.currency }}</td>
-          <td>{{ item.countryOfMFR }}</td>
-          <td>{{ item.harmonized }}</td>
+          <td pEditableColumn>
+            <p-cellEditor>
+                <ng-template pTemplate="input">
+                    <div class="overflow-container">
+                        <input pInputText [(ngModel)]="item.product" class="textfieldstyling" />
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="output">
+                    {{ item.product }}
+                </ng-template>
+            </p-cellEditor>
+        </td>
+        <td pEditableColumn>
+          <p-cellEditor>
+              <ng-template pTemplate="input">
+                  <div class="overflow-container">
+                      <input pInputText [(ngModel)]="item.licenseNo" class="textfieldstyling" />
+                  </div>
+              </ng-template>
+              <ng-template pTemplate="output">
+                  {{ item.licenseNo }}
+              </ng-template>
+          </p-cellEditor>
+      </td>
+
+    <td pEditableColumn>
+      <p-cellEditor>
+          <ng-template pTemplate="input">
+              <div class="overflow-container">
+                  <input pInputText [(ngModel)]="item.ecc" class="textfieldstyling" />
+              </div>
+          </ng-template>
+          <ng-template pTemplate="output">
+              {{item.ecc }}
+          </ng-template>
+      </p-cellEditor>
+  </td>
+  <td pEditableColumn>
+    <p-cellEditor>
+        <ng-template pTemplate="input">
+            <div class="overflow-container">
+                <input pInputText [(ngModel)]="item.description" class="textfieldstyling" />
+            </div>
+        </ng-template>
+        <ng-template pTemplate="output">
+            {{item.description }}
+        </ng-template>
+    </p-cellEditor>
+</td>
+<td pEditableColumn>
+  <p-cellEditor>
+      <ng-template pTemplate="input">
+          <div class="overflow-container">
+              <input pInputText [(ngModel)]="item.uom" class="textfieldstyling" />
+          </div>
+      </ng-template>
+      <ng-template pTemplate="output">
+          {{item.uom}}
+      </ng-template>
+  </p-cellEditor>
+</td>
+<td pEditableColumn>
+  <p-cellEditor>
+      <ng-template pTemplate="input">
+          <div class="overflow-container">
+              <input pInputText [(ngModel)]="item.currency" class="textfieldstyling" />
+          </div>
+      </ng-template>
+      <ng-template pTemplate="output">
+          {{item.currency}}
+      </ng-template>
+  </p-cellEditor>
+</td>
+<td pEditableColumn>
+  <p-cellEditor>
+      <ng-template pTemplate="input">
+          <div class="overflow-container">
+              <input pInputText [(ngModel)]="item.countryOfMFR" class="textfieldstyling" />
+          </div>
+      </ng-template>
+      <ng-template pTemplate="output">
+          {{item.countryOfMFR}}
+      </ng-template>
+  </p-cellEditor>
+</td>
+<td pEditableColumn>
+  <p-cellEditor>
+      <ng-template pTemplate="input">
+          <div class="overflow-container">
+              <input pInputText [(ngModel)]="item.harmonized" class="textfieldstyling" />
+          </div>
+      </ng-template>
+      <ng-template pTemplate="output">
+          {{item.harmonized}}
+      </ng-template>
+  </p-cellEditor>
+</td>
+         
           <td>
             <!-- Input field for Weight -->
-            <input pInputText type="text" [(ngModel)]="packedItems[i].weight" />
+            <input pInputText type="text" [(ngModel)]="item.weight" />
           </td>
           <td>
             <!-- Input field for Quantity -->
-            <input pInputText type="text" [(ngModel)]="packedItems[i].ItemsInfo[j].totalQuantity" />
+            <input pInputText type="text" [(ngModel)]="item.totalQuantity" />
           </td>
           <td>
             <!-- Input field for Unit Value -->
-            <input pInputText type="text" [(ngModel)]="packedItems[i].unitValue" />
+            <input pInputText type="text" [(ngModel)]="item.unitValue" />
           </td>
           <!-- <td>
             <img

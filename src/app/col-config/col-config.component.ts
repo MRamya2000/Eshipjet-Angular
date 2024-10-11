@@ -25,7 +25,7 @@ interface ModuleConfig {
   styleUrl: './col-config.component.scss',
 })
 export class ColConfigComponent {
-  @ViewChild('ot') overlayPanel: OverlayPanel;
+  @ViewChild('columnConfig') overlayPanel: OverlayPanel;
   @Input() columns: any[] = [];
   @Input() mandatoryColumns: any[] = [];
   @Input() ConfigKey: any;
