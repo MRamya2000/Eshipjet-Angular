@@ -27,6 +27,11 @@ import * as pdfFonts from 'pdfmake/build/vfs_fonts';
 import * as QRCode from 'qrcode';
 import { DatePipe } from '@angular/common';
 import { ZIndexService } from '../services/zindex.service';
+import * as XLSX from 'xlsx';
+import { LoadingService } from '../services/loading-service.service';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
+import { ShipNowService } from '../services/ship-now/ship-now.service';
+
 (pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
 interface ModuleConfig {
   [key: string]: string[];
@@ -39,16 +44,18 @@ interface ModuleConfig {
 })
 export class BatchShippingComponent {
 
+  @ViewChild('fileUploadInput') fileUploadInput: any;
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   @ViewChild('ot') overlayPanel: OverlayPanel;
   first = 0;
   rows = 50;
   isDataLoaded: boolean = false;
   passingid: any = '';
-  shipRequests: any[] = [];
+  shipRequests: any = [];
   selectedShipRequest: any[] = [];
   items: any[] = [];
   totalRecords = 0;
-
+  batchShipment : boolean = false;
   locationName: any;
   Carrier: any;
   shipFromDate: any;
@@ -81,6 +88,22 @@ export class BatchShippingComponent {
   footerlenght: any = '';
   pdfserviceName: any = '';
   columns = [
+    {
+      header: 'Batch ID',
+      fieldName: 'HeaderInfo.BatchID',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Batch Description',
+      fieldName: 'HeaderInfo.batchDescription',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
     {
       header: 'Request ID',
       fieldName: 'HeaderInfo.DocumentNumber',
@@ -276,6 +299,8 @@ export class BatchShippingComponent {
 
   postColumns: any[] = [];
   mandatoryColumns = [
+    'Batch ID',
+    'Batch Description',
     'Request ID',
     'Created Date',
     'Ship Date',
@@ -287,7 +312,7 @@ export class BatchShippingComponent {
     'Ship To Contact',
   ];
   finalColumns: any;
-  ConfigKey = 'shiprequest';
+  ConfigKey = 'batchship';
   loadAllTackStatusFlag: boolean;
   displayTrackStatusArray: any;
 
@@ -302,7 +327,10 @@ export class BatchShippingComponent {
     private userContext: UserDataService,
     private cd: ChangeDetectorRef,
     private datePipe: DatePipe,
-    private zIndexService: ZIndexService
+    private zIndexService: ZIndexService,
+    private userdata:UserDataService,
+    private loaderService : LoadingService,
+    private ShipNowService:ShipNowService
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
@@ -1034,6 +1062,7 @@ export class BatchShippingComponent {
     const selectedLocationId = event.value;
     this.updateCarrierOptions(selectedLocationId);
   }
+  batchShipDetailsDropdown : any;
   ngOnInit(): void {
     console.log(this.userId);
     // this.locationData = this.storageService.getItem('data');
@@ -1047,11 +1076,21 @@ export class BatchShippingComponent {
         this.xfservice
           .getxFormRecordsByFromName('ShipRequest')
           .subscribe((data: any) => {
-            data.sort((a, b) => b.id - a.id);
-            const validData = data.filter((item: any) => {
-              const details = item.details;
-              return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
-            });
+             // Filter out records that do not have a BatchID in HeaderInfo
+    const validData = data.filter((item: any) => {
+      const details = item.details;
+      return (
+        details &&
+        Object.keys(details).length > 1 && // Ensure 'details' has more than just 'id'
+        details.HeaderInfo?.BatchID // Ensure BatchID exists in HeaderInfo
+      );
+    });
+
+            // data.sort((a, b) => b.id - a.id);
+            // const validData = data.filter((item: any) => {
+            //   const details = item.details;
+            //   return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
+            // });
             // Initialize counters
             let openCount = 0;
             let shippedCount = 0;
@@ -1111,8 +1150,33 @@ export class BatchShippingComponent {
                 }
               }
             });
+            // Create a Set to keep track of unique BatchIDs and Descriptions
+            const batchInfoMap = new Map<string, string>();
 
+            this.shipRequests.forEach(record => {
+              const batchID = record.HeaderInfo.BatchID;
+              const batchDescription = record.HeaderInfo.batchDescription;
+
+              // Add only unique BatchIDs with their description
+              if (!batchInfoMap.has(batchID)) {
+                batchInfoMap.set(batchID, batchDescription);
+              }
+            });
+
+            // Convert the Map into an array to use as dropdown options
+            this.batchShipDetailsDropdown = Array.from(batchInfoMap).map(([batchID, batchDescription]) => {
+              return {
+                label: `Batch ID: ${batchID} - ${batchDescription}`,
+                value: batchID
+              };
+            });
+            // const batchIds = this.shipRequests.map(item => item.HeaderInfo.BatchID);  // Extract batch IDs
+            // this.batchShipDetailsDropdown = Array.from(new Set(batchIds)); // Remove duplicates
+            // this.batchShipDetailsDropdown = this.shipRequests;
             // Store the counts in variables or use them as needed
+            console.log(this.batchShipDetailsDropdown);
+            this.selectedBatchID = this.batchShipDetailsDropdown[0].value; // Select the first BatchID by default
+        this.onBatchSelect({ value: this.selectedBatchID }); // Call the method to filter based on this selection
             this.totalRecords = validData.length;
             this.openRecordsCount = openCount; // Add this property to track open count
             this.shippedRecordsCount = shippedCount;
@@ -1187,7 +1251,9 @@ export class BatchShippingComponent {
   }
 
   modalOpenClick() {
-    this.router.navigate(['/home/shiprequestmodal']);
+    console.log();
+    this.batchShipment = true;
+    //this.router.navigate(['/home/shiprequestmodal']);
   }
 
   trackingSteps = [
@@ -1420,13 +1486,47 @@ export class BatchShippingComponent {
   closeSidebar()
   {
     this.displaySidebar = false;
+    this.batchShipment = false;
     // this.zIndexService.setZIndex(false);
     setTimeout(() => {
       this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
   }, 1500); // 1500 milliseconds = 1.5 seconds
 
   }
+  batchId: string = '';
+  description: string = '';
+  batchSource: string = '';
+  onFileUpload(event: any) {
+    // Handle file upload logic here
+    console.log('File uploaded', event);
+  }
 
+  finishImport() {
+    // Handle the finish import logic here
+    // console.log('Import finished with:', {
+    //   batchId: this.batchId,
+    //   description: this.description,
+    //   batchSource: this.batchSource
+    // });
+    if(this.batchId === '')
+    {
+      this.showError("Please enter the Batch ID")
+    }
+    if(this.description === '')
+      {
+        this.showError("Please enter the Batch description")
+      }
+      if(this.batchShipDetails === undefined)
+      {
+        this.showError("Please upload the file")
+      }
+    console.log(this.batchShipDetails);
+    this.batchShipDetails.forEach(element => {
+      this.Save('save',element);
+    });
+    this.batchShipment = false;
+    this.ngOnInit();
+  }
   
 loadTableData(value){
   if(value=='plus'){
@@ -1467,6 +1567,835 @@ getLatestRecords(data) {
       }
   });
 }
-
-
+onFileSelected(event: any) {
+  const file = event.target.files[0];
+  if (file) {
+    this.readExcelFile(file);
+  }
 }
+userDetails:any;
+batchShipDetails : any;
+readExcelFile(file: File) {
+  const reader = new FileReader();
+  reader.onload = (e: any) => {
+    const binaryStr = e.target.result;
+    const workbook = XLSX.read(binaryStr, { type: 'binary' });
+
+    // Assuming you want to read the first sheet
+    const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+    const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+    // Map the data to a structured JSON format
+    if (jsonData.length > 0) {
+      const headers:any = jsonData[0]; // The first row contains the headers
+      const rows = jsonData.slice(1); // The rest are data rows
+      
+      const structuredData = rows.map(row => {
+        const rowData: { [key: string]: any } = {};
+        headers.forEach((header: string, index: number) => {
+          rowData[header] = row[index]; // Map header to row value
+        });
+        return rowData;
+      });
+      this.userDetails = this.userdata.getDecryptedCookie('details')
+      console.log(this.userDetails);
+      console.log('Structured JSON Data:', structuredData);
+      let payload = structuredData.map(element => {
+        return this.formatJsonPayload(element); // Assuming formatJsonPayload returns a value
+    });
+    console.log(payload);
+    this.batchShipDetails = payload;
+    
+//       const formattedPayload = this.formatJsonPayload(structuredData);
+// console.log(JSON.stringify(formattedPayload, null, 2)); // Pretty print the formatted payload
+      // Now you can use structuredData as needed
+    } else {
+      console.error('No data found in the Excel file.');
+    }
+  };
+
+  reader.readAsBinaryString(file);
+}
+
+formatJsonPayload(sourceData: any): any {
+  const currentDate = new Date();
+  const formattedDate = currentDate.toISOString(); // Format to ISO string
+  const carrier = this.locationData?.carrieraccounts.find(service => service.CarrierName === sourceData.CARRIER);
+  console.log(carrier);
+
+  const payload = {
+      HeaderInfo: {
+          FeederSystem: "Manual",
+          DocumentNumber: sourceData.REQUESTNO,
+          DocumentType: "Delivery Order",
+          ShipDate: sourceData.SHIPDATE, // Use the SHIPDATE from the source
+          ShipmentType: "Business",
+          CreatedDate: formattedDate,
+          category: "",
+          Location: this.selectedLocation,
+          Status: "Open",
+          CreatedUser:this.userId,
+          sourceFrom: "Batch",
+          BatchID : this.batchId,
+          batchDescription : this.description
+      },
+      Shipper: {
+        COMPANY: "Eshipjet Software Inc.",
+        CONTACT: `${this.userDetails.FirstName} ${this.userDetails.LastName}`, // From userDetails
+        ADDRESS_LINE1: this.userDetails.Address1, // From userDetails
+        ADDRESS_LINE2: this.userDetails.Address2, // From userDetails
+        ADDRESS_LINE3: "",
+        CITY: this.userDetails.City, // From userDetails
+        STATE: this.userDetails.State, // From userDetails
+        ZIPCODE: this.userDetails.ZipCode, // From userDetails
+        COUNTRY: this.userDetails.Country, // From userDetails
+        PHONE: this.userDetails.Phone.trim(), // From userDetails, trimming whitespace
+        EMAIL: this.userDetails.Email // From userDetails
+    },
+      ShipTo: {
+          COMPANY: sourceData.SHIPTOCOMPANY, // From source
+          CONTACT: sourceData.SHIPTOCONTACT, // From source
+          ADDRESS_LINE1: sourceData.SHIPTOADDRESSLINE1, // From source
+          ADDRESS_LINE2: sourceData.SHIPTOADDRESSLINE2, // From source
+          CITY: sourceData.SHIPTOCITY, // From source
+          STATE: sourceData.SHIPTOSTATE, // From source
+          ZIPCODE: sourceData?.SHIPTOZIPCODE || 0, // From source, converted to string
+          COUNTRY: sourceData.SHIPTOCOUNTRY, // From source
+          PHONE: sourceData.SHIPTOPHONE, // From source
+          EMAIL: sourceData.SHIPTOEMAIL, // From source
+          IsActive: true,
+          id: 23 // Assuming this is a static ID
+      },
+      ShipFrom: {
+        COMPANY: "Eshipjet Software Inc.",
+        CONTACT: `${this.userDetails.FirstName} ${this.userDetails.LastName}`, // From userDetails
+        ADDRESS_LINE1: this.userDetails.Address1, // From userDetails
+        ADDRESS_LINE2: this.userDetails.Address2, // From userDetails
+        ADDRESS_LINE3: "",
+        CITY: this.userDetails.City, // From userDetails
+        STATE: this.userDetails.State, // From userDetails
+        ZIPCODE: this.userDetails.ZipCode, // From userDetails
+        COUNTRY: this.userDetails.Country, // From userDetails
+        PHONE: this.userDetails.Phone.trim(), // From userDetails, trimming whitespace
+        EMAIL: this.userId // From userDetails
+    },
+      SoldTo: {
+          COMPANY: "",
+          CONTACT: "",
+          ADDRESS_LINE1: "",
+          ADDRESS_LINE2: "",
+          ADDRESS_LINE3: "",
+          CITY: "",
+          STATE: "",
+          ZIPCODE: "",
+          COUNTRY: "",
+          PHONE: "",
+          EMAIL: ""
+      },
+      CarrierDetails: {
+        Carrier: sourceData.CARRIER, // From source
+        ServiceName: sourceData.SERVICE, // From source
+        PaymentType: "Sender",
+        ShippingAccount: carrier?.Account || "", // From carrierService
+        BillingAccount: "",
+        BillingCountry: "",
+        BillingZipCode: "",
+        Reference1: "",
+        Reference2: "",
+        Reference3: "",
+        Reference4: "",
+        Note: "",
+        UserId: carrier?.UserId || "", // From carrierService
+        Password: carrier?.Password || "", // From carrierService
+        AccessKey: carrier?.AccessKey || null // From carrierService
+    },
+      Items: [
+          {
+              ItemNo: sourceData.MATERIALID, // Static; modify based on source
+              ProductNo: sourceData.MATERIALID, // Static; modify based on source
+              Description: sourceData.DESCRIPTION, // From source
+              Quantity: sourceData.QTY, // From source, converted to string
+              UnitCost: sourceData.UNITVALUE, // From source, converted to string
+              UnitWeight: sourceData.WEIGHT, // From source, converted to string
+              Dimension: sourceData.DIMENSIONS, // From source
+              HTSCode: sourceData.HTSCODE, // From source, converted to string
+              epc: "", // Assuming static; modify as needed
+              IsActive: true,
+          }
+      ],
+      Packages: [],
+      ShipmentLevelServices: {},
+      InternationalDetails: {}
+  };
+
+  return payload;
+}
+
+Save(type:any,data:any): void {
+  // const isValid = this.validateProducts();
+  if (this.validateForm(data)) {
+    // this.batchShipDetails.Items = this.products.filter(
+    //   (product) => product.ProductNo
+    // );
+    // this.batchShipDetails.HeaderInfo.Status = 'Open';
+    // this.batchShipDetails.HeaderInfo.CreatedUser = this.userContext.body.user_id;
+    if(type === 'save')
+      this.xfservice.saveShipRequest(data).subscribe(
+        {
+          next: (response) => {
+            this.triggerMail(response.DocumentNumber);
+            if (response.id) {
+              this.batchShipDetails = [];
+              this.ngOnInit();
+              // this.activeTabIndex = 1;
+              // this.closeShipScreen();
+            }else{
+            this.warningPopup.showWarning('failed to save');
+            }
+            
+            
+          },
+          error: (err) => {
+            this.warningPopup.showWarning('failed to save');
+          
+          },
+          });
+  }
+}
+
+validateForm(data) {
+  if (!data.HeaderInfo.DocumentType) {
+    this.showError('Order Type is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipFrom.COMPANY) {
+    this.showError('Ship From Company Name is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipFrom.CONTACT) {
+    this.showError('Ship From Contact Name is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipFrom.ADDRESS_LINE1) {
+    this.showError('Ship From Address Line 1 is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipFrom.ADDRESS_LINE2) {
+    this.showError('Ship From Address Line 2 is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipFrom.CITY) {
+    this.showError('Ship From City is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipFrom.STATE) {
+    this.showError('Ship From State is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipFrom.ZIPCODE) {
+    this.showError('Ship From Zip Code is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipFrom.COUNTRY) {
+    this.showError('Ship From Country is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipFrom.PHONE) {
+    this.showError('Ship From Phone is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipFrom.EMAIL) {
+    this.showError('Ship From Email is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipTo.COMPANY) {
+    this.showError('Ship To Company Name is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipTo.CONTACT) {
+    this.showError('Ship To Contact Name is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipTo.ADDRESS_LINE1) {
+    this.showError('Ship To Address Line 1 is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipTo.ADDRESS_LINE2) {
+    this.showError('Ship To Address Line 2 is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipTo.CITY) {
+    this.showError('Ship To City is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipTo.STATE) {
+    this.showError('Ship To State is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipTo.ZIPCODE) {
+    this.showError('Ship To Zip Code is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipTo.COUNTRY) {
+    this.showError('Ship To Country is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipTo.PHONE) {
+    this.showError('Ship To Phone is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.ShipTo.EMAIL) {
+    this.showError('Ship To Email is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.CarrierDetails.Carrier) {
+    this.showError('Ship Method is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  if (!data.CarrierDetails.ServiceName) {
+    this.showError('Service Type is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  // If all fields are valid
+  // let isValid = this.validateProducts();
+  // if (!isValid) {
+  //   return false;
+  // }
+  // this.showSuccess('All fields are valid.');
+  return true;
+}
+
+triggerMail(DocumentNumber){
+  let email=this.batchShipDetails.ShipTo.EMAIL;
+  const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  let emailValid = emailPattern.test(email)
+  let payload = {
+  "locationid": this.selectedLocation,
+  "toemail":[
+      {
+          "email":email
+      }
+  ],
+  "emailtype":"shiprequest",
+  "name":this.batchShipDetails.ShipTo.CONTACT,
+  "documentNumber" : DocumentNumber,
+  "fromEmail": this.batchShipDetails.ShipFrom.EMAIL,
+  "fromName":this.batchShipDetails.ShipFrom.CONTACT,
+  "fromPhoneNo":this.batchShipDetails.ShipFrom.PHONE  
+  };
+
+  if(emailValid){
+  this.batchShipDetails.sendMail(payload).subscribe(
+  {
+  next: (response) => {
+    
+  },
+  error: (err) => {
+  
+  },
+  });
+  }
+}
+
+showError(detail: string) {
+  // this.messageService.add({
+  //   key: 'tc',
+  //   severity: 'error',
+  //   summary: 'Validation Error',
+  //   detail,
+  // });
+  this.warningPopup.showWarning(detail);
+}
+validateProducts(): boolean {
+  let hasAtLeastOneCompleteRow = false;
+
+  // for (const [index, product] of this.batchShipmen.entries()) {
+  //   // Check if all fields in the row are filled
+  //   const isRowComplete =
+  //     product.ProductNo && product.Quantity && product.UnitWeight;
+
+  //   // If all fields are filled in this row, mark as having at least one complete row
+  //   if (isRowComplete) {
+  //     hasAtLeastOneCompleteRow = true;
+  //   }
+
+  //   // Check if the row has partial data (some fields are filled, but not all)
+  //   const hasPartialData =
+  //     product.ProductNo || product.Quantity || product.UnitWeight;
+
+  //   // If there is partial data but the row isn't fully complete, return an error
+  //   if (hasPartialData && !isRowComplete) {
+  //     if (!product.ProductNo) {
+  //       this.showError(`ProductNo is required at row ${index + 1}.`);
+  //       return false;
+  //     }
+  //     if (!product.Quantity) {
+  //       this.showError(`Quantity is required at row ${index + 1}.`);
+  //       return false;
+  //     }
+  //     if (!product.UnitWeight) {
+  //       this.showError(`Unit Weight is required at row ${index + 1}.`);
+  //       return false;
+  //     }
+  //   }
+  // }
+
+  // If no complete row was found, show an error
+  if (!hasAtLeastOneCompleteRow) {
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    this.showError(
+      'At least one row must have all required fields (ProductNo, Quantity, Unit Weight).'
+    );
+    return false;
+  }
+
+  // If validation passes, return true
+  return true;
+}
+  filteredShipRequests: any[] = []; // Filtered data array
+  selectedBatchID: string = ''; // To store selected BatchID
+  onBatchSelect(event: any) {
+     this.selectedBatchID = event.value; // Get the selected BatchID
+    console.log(this.selectedBatchID);
+
+    // Filter the shipRequests based on the selected BatchID
+    this.filteredShipRequests = this.shipRequests.filter(item => {
+      return item.HeaderInfo.BatchID === this.selectedBatchID;
+    });
+   // this.shipRequests = this.filteredShipRequests;
+
+    // Log the filtered data to verify
+    console.log('Filtered Ship Requests:', this.filteredShipRequests);
+  }
+
+  // Call this method when your component loads data (already in your code)
+  loadData() {
+    this.xfservice.getxFormRecordsByFromName('ShipRequest').subscribe((data: any) => {
+      // Your existing data processing logic (filtering, mapping, etc.)
+      // Filter data and push to shipRequests array
+
+      // Filter the shipRequests initially if needed
+      this.filteredShipRequests = [...this.shipRequests]; // Start with all data
+    });
+  }
+
+  // async shipBatchNow() {
+  //  // console.log(this.filteredShipRequests);
+  //   const packingResponses: any = await Promise.all(
+  //     this.filteredShipRequests.map(async (shipmentData) => {
+  //         console.log("Packing item for shipmentData:", shipmentData);
+  //         const response = await this.packAllItems(shipmentData);
+  //         console.log("Response for shipmentData:", shipmentData, response);
+  //         return response;
+  //     })
+  // );
+
+  // // Log all packing responses
+  // console.log("Packing Responses:", packingResponses);
+
+  //   const successfulResponses:any = packingResponses.filter(res => res !== null);
+  //   if (successfulResponses.length > 0) {
+  //     const getError:any = successfulResponses.filter(x => x.status === "Error")
+  //     const getSuccess:any = successfulResponses.filter(x => x.status === "Success")
+  //     for (let i = 0; i < getSuccess.length; i++) {
+  //         await this.saveShippingRespone(getSuccess[i]);
+  //     }
+  //     this.messageService.add({
+  //       key: 'tc',
+  //       severity: 'success',
+  //       summary: 'Shipment',
+  //       detail: 'Batch Shipment Processed Successfully',
+  //     });
+  //   }
+    
+  // }
+
+//   async packAllItems(shipmentData) {
+//     // Filter valid products
+//     const validProducts = shipmentData.Items.filter(product => 
+//         product.ProductNo && product.Quantity > 0
+//     ).map(product => ({
+//         ...product,
+//         partialQuantity: product.Quantity, // Update partialQuantity
+//     }));
+
+//     // Calculate total weight
+//     const totalWeight = validProducts.reduce((sum, product) => {
+//         const unitWeight = parseFloat(product.UnitWeight || 0);
+//         return sum + unitWeight;
+//     }, 0);
+
+//     // Prepare payload for API
+//     const payload = {
+//         ItemsInfo: validProducts.map(product => ({
+//             ...product,
+//             partialQuantity: 0,  // Reset partialQuantity after packing
+//             balanceQuantity: 0   // Reset balanceQuantity
+//         })),
+//         SpecialServices: {},
+//         Weight: totalWeight,
+//         Weightunits: "LBS",
+//         id: shipmentData.id,  // Use shipment ID
+//         IsInternal: true,
+//     };
+
+//         // API call to pack items
+//         // const response = await axios.post('https://eshipjet-stg-srv-atembyaqgjanfdgg.eastus2-01.azurewebsites.net/hu', payload, {
+//         //     headers: {
+//         //         'X-Token': JWTtoken
+//         //     }
+//         // });
+//         this.ShipNowService.packAllItems(payload).subscribe(async (response) => {
+//         const res = JSON.parse(response);
+//         if (res && res.ItemsInfo) {
+//             // Mapping ItemsInfo from response to package structure
+//             const newPackages = res.ItemsInfo.map(item => ({
+//                 ItemsInfo: [{
+//                     ItemNo: '',
+//                     ProductNo: item.ProductNo,
+//                     Description: item.Description || '',
+//                     IsDG: false,
+//                     UnitCost: '',
+//                     UnitWeight: item.UnitWeight,
+//                     Dimension: item.Dimension || '10X10X10',
+//                     HTSCode: '',
+//                     ECCN: '',
+//                     UN: '',
+//                     Class: '50',
+//                     NMFC: '',
+//                     Category: '',
+//                     IsSerial: null,
+//                     IsBatch: null,
+//                     IsStackable: null,
+//                     IsActive: true,
+//                     LocationId: '',
+//                     id: item.id || 1,
+//                     Sno: 1,
+//                     Quantity: item.Quantity,
+//                     Partial: item.partialQuantity,
+//                     Balance: item.balanceQuantity
+//                 }],
+//                 SpecialServices: {},
+//                 Weightunits: res.Weightunits || '',
+//                 DimensionUnits: res.DimensionUnits || '',
+//                 Sno: 1,
+//                 HU: res.HU,
+//                 Weight: totalWeight.toString(),
+//                 Dimension: '',
+//                 PackageSpecialServiceTyeps: []
+//             }));
+
+//             // Copying current shipment data
+//             // Append the new packages to the existing Packages
+//             shipmentData.Packages = [...newPackages.slice(0, 1)]; // Keep only the first package
+
+//             // Ensure Items (products) stay the same unless specifically updated
+//             delete shipmentData.Items;
+
+//             // Make API call with the updated shipmentData
+//             // // console.log(("shipmentData",shipmentData);
+//             const apiResponse = await this.makeAPICall(shipmentData);
+//             return apiResponse; // Return the response from makeAPICall
+//         } else {
+//             throw new Error('Invalid response format from packing API');
+//         }
+//   });
+// }
+async shipBatchNow() {
+  try {
+      const packingResponses: any = await Promise.all(
+          this.filteredShipRequests.map(async (shipmentData) => {
+              console.log("Packing item for shipmentData:", shipmentData);
+              const response = await this.packAllItems(shipmentData);
+              console.log("Response for shipmentData:", shipmentData, response);
+              return response;
+          })
+      );
+
+      console.log("Packing Responses:", packingResponses);
+
+      //const successfulResponses: any = packingResponses.filter(res => res !== null);
+      if (packingResponses.length > 0) {
+          const getError: any = packingResponses.filter(x => x.status === "Error");
+          const getSuccess: any = packingResponses.filter(x => x.status === "Success");
+
+          for (let i = 0; i < getSuccess.length; i++) {
+              await this.saveShippingRespone(getSuccess[i]);
+          }
+          if(getError.length > 0)
+          {
+            this.messageService.add({
+              key: 'tc',
+              severity: 'error',
+              summary: 'Batch Shipment',
+              detail: `Batch shipping failed for ${getError.length} orders`,
+          });
+          return;
+          }
+
+          this.messageService.add({
+              key: 'tc',
+              severity: 'success',
+              summary: 'Batch Shipment',
+              detail: 'Batch Shipment Processed Successfully',
+          });
+      }
+  } catch (error) {
+      console.error("Error during batch shipment:", error);
+      // Handle error appropriately, e.g., show an error message
+  }
+}
+
+async packAllItems(shipmentData) {
+  const validProducts = shipmentData.Items.filter(product => 
+      product.ProductNo && product.Quantity > 0
+  ).map(product => ({
+      ...product,
+      partialQuantity: product.Quantity,
+  }));
+
+  const totalWeight = validProducts.reduce((sum, product) => {
+      const unitWeight = parseFloat(product.UnitWeight || 0);
+      return sum + unitWeight;
+  }, 0);
+
+  const payload = {
+      ItemsInfo: validProducts.map(product => ({
+          ...product,
+          partialQuantity: 0,
+          balanceQuantity: 0
+      })),
+      SpecialServices: {},
+      Weight: totalWeight,
+      Weightunits: "LBS",
+      id: shipmentData.id,
+      IsInternal: true,
+  };
+
+  // Wrap the observable in a Promise to await the result
+  return new Promise((resolve, reject) => {
+      this.ShipNowService.packAllItems(payload).subscribe(
+          async (response) => {
+              const res = JSON.parse(response);
+              if (res && res.ItemsInfo) {
+                  const newPackages = res.ItemsInfo.map(item => ({
+                      ItemsInfo: [{
+                          ItemNo: '',
+                          ProductNo: item.ProductNo,
+                          Description: item.Description || '',
+                          IsDG: false,
+                          UnitCost: '',
+                          UnitWeight: item.UnitWeight,
+                          Dimension: item.Dimension || '10X10X10',
+                          HTSCode: '',
+                          ECCN: '',
+                          UN: '',
+                          Class: '50',
+                          NMFC: '',
+                          Category: '',
+                          IsSerial: null,
+                          IsBatch: null,
+                          IsStackable: null,
+                          IsActive: true,
+                          LocationId: '',
+                          id: item.id || 1,
+                          Sno: 1,
+                          Quantity: item.Quantity,
+                          Partial: item.partialQuantity,
+                          Balance: item.balanceQuantity
+                      }],
+                      SpecialServices: {},
+                      Weightunits: res.Weightunits || '',
+                      DimensionUnits: res.DimensionUnits || '',
+                      Sno: 1,
+                      HU: res.HU,
+                      Weight: totalWeight.toString(),
+                      Dimension: '',
+                      PackageSpecialServiceTyeps: []
+                  }));
+
+                  shipmentData.Packages = [...newPackages.slice(0, 1)];
+                  delete shipmentData.Items;
+
+                  const apiResponse = await this.makeAPICall(shipmentData);
+                  resolve(apiResponse);  // Return the final API response
+              } else {
+                  reject('Invalid response format from packing API');
+              }
+          },
+          (error) => {
+              reject(error);  // Handle API call failure
+          }
+      );
+  });
+}
+
+// async makeAPICall(payload) {
+//   // // // console.log(("payload", payload.details);
+//   this.xfservice.BookShipment(payload, payload.CarrierDetails.Carrier).subscribe(shipresponse => {
+//     // Existing BookShipment logic
+//     console.log("Shipment_Response: " + JSON.stringify(shipresponse));
+//     // if(shipresponse)
+//     // {
+
+//     // }
+//     let error = "";
+//     console.log("Shipment_Response: " + JSON.stringify(shipresponse));
+//   });
+// //   return new Promise((resolve, reject) => {
+// //       let Userid;
+// //       let Password;
+// //       let accessKey;
+// //       let billingAcc;
+// //       const carrierDetails = payload.details.CarrierDetails;
+// //       const carrierName = carrierDetails.Carrier;
+// //       // Set ShipFrom address and other details
+// //       if (carrierName === 'FedEx Freight') {
+// //           payload.ShipFrom = { CITY: 'Harrison', STATE: 'AR', ZIPCODE: '72601' };
+// //           carrierName = 'FedExFreight';
+// //       }
+      
+  
+// //       // Set the UserId and Password in the shipment object
+// //       // payload.details.shipment.CarrierDetails.UserId = Userid;
+// //       // payload.details.shipment.CarrierDetails.Password = Password;
+
+// // // Update CarrierDetails based on carrier accounts
+
+// // // Find the matching carrier account
+// // const matchingAccount = carrieraccounts.find(account => account.CarrierName === carrierName);
+
+// // // If a matching account is found, update CarrierDetails
+// // if (matchingAccount) {
+// //   payload.details.CarrierDetails.UserId = matchingAccount.UserId; // Update UserId
+// //   payload.details.CarrierDetails.Password = matchingAccount.Password; // Update Password
+// //   payload.details.CarrierDetails.ShippingAccount = matchingAccount.Account; // Update ShippingAccount
+// // }
+
+// // // Log the updated shipment data
+// // // console.log(("Updated Shipment Data:",payload.details);
+
+      
+
+
+// //       // Add additional carrier-specific logic
+// //       if (carrierName === 'ABF' || carrierName === 'RL') {
+// //           packageClass = '50';
+// //       }
+// //       // // // console.log(("final Payload",payload.details);
+// //       // API Call to external service
+// //       // axios.post(`https://eshipjet-stg-scp-eqfjhwdvcef2edh6.eastus2-01.azurewebsites.net/${carrierName}`, payload.details, { 
+// //       //     headers: {
+// //       //        'X-Token': JWTtoken
+// //       //     }
+// //       // })
+// //       .then(response => {
+// //           // // // console.log(('Response:', response.data);
+// //           resolve(response);
+// //           return  response;// Resolve the promise with response data
+// //       })
+// //       .catch(error => {
+// //           console.error('Error:', error.response ? error.response.data : error.message);
+// //           reject(new Error('API call failed: ' + (error.response ? error.response.data : error.message)));
+// //       });
+// //   });
+// }
+async makeAPICall(payload) {
+  return new Promise((resolve, reject) => {
+      this.xfservice.BookShipment(payload, payload.CarrierDetails.Carrier).subscribe(
+          (shipresponse) => {
+              console.log("Shipment_Response:", JSON.stringify(shipresponse));
+              resolve(shipresponse);  // Return response on success
+          },
+          (error) => {
+              console.error("Shipment API call failed:", error);
+              reject(error);  // Reject on error
+          }
+      );
+  });
+}
+
+
+async saveShippingRespone(payload)
+{
+  this.xfservice
+  .SaveShipment(payload)
+  .subscribe((sdata) => {
+    let successmsg = 'Shipment Processed Successfully';
+ 
+  });
+}
+}
+
+

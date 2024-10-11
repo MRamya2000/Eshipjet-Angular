@@ -7,7 +7,15 @@ import { BehaviorSubject } from 'rxjs';
 export class SidebarService {
   // Create a BehaviorSubject to store the sidebar state (default is 'false', meaning closed)
   private sidebarState = new BehaviorSubject<boolean>(false);
+  batchShipment: boolean = false;
 
+  show() {
+    this.batchShipment = true;
+  }
+
+  hide() {
+    this.batchShipment = false;
+  }
   // Observable that can be subscribed to by components
   sidebarState$ = this.sidebarState.asObservable();
 

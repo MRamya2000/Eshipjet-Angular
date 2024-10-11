@@ -131,7 +131,8 @@
     font-size: 16px !important;
     font-family: AvenirNextCyrMedium !important;
     color: #8d8d8d !important;
-  }
+    width: 170px;
+}
   ::ng-deep .p-inputtext {
     color: #514f4f !important;
     font-size: 15px !important;
@@ -321,10 +322,11 @@
     border-bottom: 1px solid #eee !important;
   }
   ::ng-deep .p-component-overlay{
-    width: 45%;
+    width: 55%;
+    height: 97vh;
   }
   :host ::ng-deep .p-sidebar{
-    width: 55vw !important;
+    width: 45vw !important;
   }
   
   .tracking-container {
@@ -491,3 +493,71 @@
   .grid-row:nth-child(even) .grid-value {
     background-color: #ffffff; 
   }
+
+  ::ng-deep .frieghtCancelBtn {
+    color: #030e4c !important;
+    background-color: #fff !important;
+    font-family: AvenirNextCyrMedium !important;
+    border-radius: 4px !important;
+    border: 1px solid #030E4C !important;
+    font-size: 16px !important;
+    padding: 7px 30px !important;
+  }
+   ::ng-deep .frieghtReviewBtn {
+    font-family: AvenirNextCyrMedium !important;
+    background: #4E9C2D !important;
+    color:#fff !important;
+    border-radius: 4px !important;
+    border: 1px solid #4E9C2D !important;
+    font-size: 16px !important;
+    padding: 7px 30px !important;
+  }
+  ::ng-deep .frieghtReviewBtn:hover{
+    background-color: #258f1d !important;
+    border:1px solid #258f1d !important;
+  }
+  .sidebar-header-history {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0 !important;
+    border-bottom: 1px solid #E0E0E0;
+    margin-bottom: 5px;
+    margin-top: 0px;
+    width: 53vw;
+  }
+
+  .file-upload {
+    margin-top: 1rem;
+}
+
+.upload-area {
+    border: 2px dashed #007ad9; /* Dashed border color */
+    padding: 2rem; /* Padding for the upload area */
+    text-align: center; /* Center align text */
+    border-radius: 8px; /* Rounded corners */
+    background-color: #f9f9f9; /* Light background color */
+    position: relative; /* Relative positioning for child elements */
+    height: 150px; /* Set a fixed height */
+}
+
+.upload-instruction {
+    display: block; /* Block display for text */
+    color: #007ad9; /* Text color */
+    margin-top: 20px; /* Spacing above text */
+    font-weight: bold; /* Bold text */
+}
+
+.select-file-button {
+    border: none; /* No border */
+    background-color: transparent; /* Transparent background */
+    color: #007ad9; /* Text color */
+    cursor: pointer; /* Pointer cursor on hover */
+    font-size: 1rem; /* Font size */
+    margin-top: 10px; /* Spacing above the button */
+    text-decoration: underline; /* Underlined text */
+}
+
+:host ::ng-deep .p-fileupload-buttonbar{
+  display: none !important;
+}

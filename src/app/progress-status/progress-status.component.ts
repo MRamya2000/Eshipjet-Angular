@@ -2,6 +2,8 @@ import { Component, ElementRef, Input, OnInit, SimpleChanges, ViewChild, ViewEnc
 import { Router } from '@angular/router';
 import { Inject }  from '@angular/core';
 import { DOCUMENT } from '@angular/common'; 
+import { SidebarService } from '../sidebar.service';
+import { ZIndexService } from '../services/zindex.service';
 @Component({
   selector: 'app-progress-status',
   templateUrl: './progress-status.component.html',
@@ -17,7 +19,7 @@ export class ProgressStatusComponent implements OnInit {
   @ViewChild('shippedrecords') ele3: ElementRef;
   @ViewChild('cancelledrecords') ele4: ElementRef;
   constructor(private router: Router,
-    private myElement: ElementRef
+    private myElement: ElementRef,private sidebar : SidebarService,private zIndex : ZIndexService
   ) {
   }
   @Input() parentResponse!: any;
@@ -85,6 +87,12 @@ export class ProgressStatusComponent implements OnInit {
   callParentView(): void {
     if(this.buttonTitle === 'Add EEI'){
       this.router.navigate(['/home/AddEEIPopup']);
+    }
+    else if(this.buttonTitle === "Create Batch")
+    {
+      this.sidebar.show();
+      this.zIndex.setZIndex(true);
+
     }
     else{
       this.router.navigate(['/home/shiprequestmodal']);
