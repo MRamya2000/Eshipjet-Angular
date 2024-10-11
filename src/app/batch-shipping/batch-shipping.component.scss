@@ -308,6 +308,13 @@
       padding-top: 0px !important;
       height: 64.5vh !important;
     }
+    ::ng-deep .p-component-overlay{
+      width: 55%;
+      height: 97vh;
+    }
+    :host ::ng-deep .p-sidebar{
+      width: 45vw !important;
+    }
   }
   
   :host ::ng-deep  .table>:not(caption)>*>* {
