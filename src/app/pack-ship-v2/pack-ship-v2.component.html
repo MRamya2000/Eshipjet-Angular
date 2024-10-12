@@ -649,7 +649,7 @@
                             <input type="text" id="currentbatch" pInputText #inputBatch
                                 (keydown.enter)="processBatchEnter()" [(ngModel)]="currentProductBach"
                                 class="p-inputtext-sm" />
-                            <label for="currentbatch" class="mr-1">Batch# </label>
+                            <label for="currentbatch" class="mr-1">Batch ID </label>
                         </span>
 
 
@@ -992,7 +992,7 @@
                             <tr>
                                 <ng-template ngFor let-col [ngForOf]="columns">
                                     <ng-template
-                                        [ngIf]="(col.header != 'S.no') && (col.header != 'Quantity') && (col.header != 'Balance') && (col.header !='DG') && (col.header !='Dimension') && (col.header !='UN#') && (col.header !='Class') && (col.header !='NMFC') && (col.header !='Category') && (col.header !='Serial') && (col.header !='Batch') && (col.header !='Stackable')">
+                                        [ngIf]="(col.header != 'S.no') && (col.header != 'Quantity') && (col.header != 'Balance') && (col.header !='DG') && (col.header !='Dimension') && (col.header !='UN No') && (col.header !='Class') && (col.header !='NMFC') && (col.header !='Category') && (col.header !='Serial') && (col.header !='Batch') && (col.header !='Stackable')">
                                         <ng-container *ngIf="col.header =='Partial'; then parial; else nonPartial">
                                         </ng-container>
                                         <!-- <th>{{ col.header }}</th> -->
@@ -1018,7 +1018,7 @@
                                 <ng-template ngFor let-col [ngForOf]="columns" let-i="index">
 
                                     <ng-template
-                                        [ngIf]="(col.header != 'S.no') && (col.header != 'Quantity') && (col.header != 'Balance') && (col.header !='DG') && (col.header !='Dimension') && (col.header !='UN#') && (col.header !='Class') && (col.header !='NMFC') && (col.header !='Category') && (col.header !='Serial') && (col.header !='Batch') && (col.header !='Stackable')">
+                                        [ngIf]="(col.header != 'S.no') && (col.header != 'Quantity') && (col.header != 'Balance') && (col.header !='DG') && (col.header !='Dimension') && (col.header !='UN No') && (col.header !='Class') && (col.header !='NMFC') && (col.header !='Category') && (col.header !='Serial') && (col.header !='Batch') && (col.header !='Stackable')">
 
                                         <ng-template [ngIf]="col.fieldType === 'Textbox'">
                                             <td pEditableColumn [pEditableColumn]="rowData"

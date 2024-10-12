@@ -121,10 +121,6 @@
 
                     </div>
 
-                    <!-- <button pButton label="New" class="p-button-primary"
-            style="background-color: rgba(3, 14, 76, 1); color: white; border-radius: 5px;"></button>
-          <button pButton icon="pi pi-refresh" class="p-button-secondary"></button> -->
-
                 </div>
             </div>
             <!-- Tabs starts  -->
@@ -157,35 +153,38 @@
                                         <div class="grid m-0 pt-3">
                                             <div class="col-6 pl-0 pt-0">
                                                 <div class="form-group">
-                                                    <label for="city" class="pt-2 pb-2">City</label>
-                                                    <input pInputText maxlength="35" id="city"
-                                                        [(ngModel)]="shipment.ShipFrom.CITY" />
+                                                    <label for="stateFrom" class="pt-2 pb-2">State / Province</label>
+                                                    <input pInputText maxlength="3" id="stateFrom"
+                                                        [(ngModel)]="shipment.ShipFrom.STATE" />
+                                                   
                                                 </div>
                                             </div>
                                             <div class="col-6 pr-0 pl-3 pt-0">
                                                 <div class="form-group">
-                                                    <label for="stateFrom" class="pt-2 pb-2">State</label>
-                                                    <input pInputText maxlength="3" id="stateFrom"
-                                                        [(ngModel)]="shipment.ShipFrom.STATE" />
+                                                    <label for="city" class="pt-2 pb-2">City</label>
+                                                    <input pInputText maxlength="35" id="city"
+                                                        [(ngModel)]="shipment.ShipFrom.CITY" />
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="grid pt-3">
                                             <div class="col-6">
                                                 <div class="form-group">
-                                                    <label for="email" class="pt-2 pb-2">Email</label>
-                                                    <input pInputText maxlength="50" id="email"
-                                                        [(ngModel)]="shipment.ShipFrom.EMAIL" />
+                                                    <label for="phone" class="pt-2 pb-2">Phone No</label>
+                                                    <input phoneInput pInputText id="phone" maxlength="20"
+                                                        [(ngModel)]="shipment.ShipFrom.PHONE" />
+                                                   
                                                 </div>
                                             </div>
                                             <div class="col-6 pl-3">
                                                 <div class="form-group">
-                                                    <label for="phone" class="pt-2 pb-2">Phone No</label>
-                                                    <input pInputText id="phone" maxlength="20"
-                                                        [(ngModel)]="shipment.ShipFrom.PHONE" />
+                                                    <label for="email" class="pt-2 pb-2">Email</label>
+                                                    <input emailInput pInputText maxlength="50" id="email"
+                                                        [(ngModel)]="shipment.ShipFrom.EMAIL" />
                                                 </div>
                                             </div>
                                         </div>
+                                        
                                     </div>
                                     <div class="col-6 pt-0 pr-0 pb-0 pl-3">
                                         <div class="form-group">
@@ -193,17 +192,17 @@
                                             <input pInputText id="contact" maxlength="35"
                                                 [(ngModel)]="shipment.ShipFrom.CONTACT" />
                                         </div>
+                                       
                                         <div class="form-group pt-3">
                                             <label for="addressLine2" class="pt-2 pb-2">Address Line 2</label>
                                             <input pInputText id="addressLine2" maxlength="35"
                                                 class="addressline-txtbox"
                                                 [(ngModel)]="shipment.ShipFrom.ADDRESS_LINE2" />
                                         </div>
-
                                         <div class="grid m-0 pt-3">
                                             <div class="col-6 pl-0 pt-0">
                                                 <div class="form-group">
-                                                    <label for="Zipcode" class="pt-2 pb-2">Zip/Postal Code</label>
+                                                    <label for="Zipcode" class="pt-2 pb-2">Zip / Postal Code</label>
                                                     <input pInputText id="Zipcode" maxlength="15"
                                                         [(ngModel)]="shipment.ShipFrom.ZIPCODE" />
                                                 </div>
@@ -227,13 +226,12 @@
                                             </div>
                                             <div class="col-3 pt-0 pr-0 pl-2">
                                                 <div class="form-group">
-                                                    <label for="RFID Tag" class="pt-2 pb-2">RFID Tag</label>
+                                                    <label for="RFID Tag" class="pt-2 pb-2">RFID</label>
 
                                                     <label class="rfidcheckbox">
                                                         <input type="checkbox" [(ngModel)]="rfIdShipFrom">
                                                         <span class="checkmark"></span>
                                                     </label>
-                                                    <!-- <input type="checkbox" id="RFID Tag" class="pt-0 rfid-chk-box" name="RFID Tag" value="RFID Tag"> -->
                                                 </div>
                                             </div>
                                         </div>
@@ -244,8 +242,8 @@
                                 <div class="grid m-0">
                                     <div class="col-6 pl-0 pr-2 pt-0 pb-0">
                                         <div class="form-group">
-                                            <label class="shipto_labels pt-2 pb-2" for="companyNameTo">Company
-                                                Name</label>
+                                            <label class="shipto_labels pt-2 pb-2" for="companyNameTo">Company Name
+                                            </label>
                                             <div class="p-inputgroup p-input-icon-right">
                                                 <i class="pi pi-search" style="cursor: pointer;"
                                                     (click)="showPopup('ShipTo')"></i>
@@ -260,39 +258,42 @@
                                                 class="addressline-txtbox"
                                                 [(ngModel)]="shipment.ShipTo.ADDRESS_LINE1" />
                                         </div>
-
                                         <div class="grid m-0 pt-3">
                                             <div class="col-6 pl-0 pt-0">
+                                                <div class="form-group">
+                                                    <label class="shipto_labels pt-2 pb-2" for="stateTo">State / Province </label>
+                                                    <input pInputText maxlength="3" id="stateTo"
+                                                        [(ngModel)]="shipment.ShipTo.STATE" />
+                                                   
+                                                </div>
+                                            </div>
+                                            <div class="col-6 pr-0 pt-0 pl-3">
                                                 <div class="form-group">
                                                     <label class="shipto_labels pt-2 pb-2" for="city">City </label>
                                                     <input pInputText maxlength="35" id="city"
                                                         [(ngModel)]="shipment.ShipTo.CITY" />
                                                 </div>
                                             </div>
-                                            <div class="col-6 pr-0 pt-0 pl-3">
-                                                <div class="form-group">
-                                                    <label class="shipto_labels pt-2 pb-2" for="stateTo">State </label>
-                                                    <input pInputText maxlength="3" id="stateTo"
-                                                        [(ngModel)]="shipment.ShipTo.STATE" />
-                                                </div>
-                                            </div>
                                         </div>
                                         <div class="grid m-0 pt-3">
                                             <div class="col-6 pl-0 pt-0">
                                                 <div class="form-group">
-                                                    <label class="shipto_labels pt-2 pb-2" for="email">Email </label>
-                                                    <input pInputText id="email" maxlength="50"
-                                                        [(ngModel)]="shipment.ShipTo.EMAIL" />
+                                                    <label class="shipto_labels pt-2 pb-2" for="phone">Phone No </label>
+                                                    <input phoneInput pInputText id="phone" maxlength="20"
+                                                        [(ngModel)]="shipment.ShipTo.PHONE" />
                                                 </div>
                                             </div>
                                             <div class="col-6 pr-0 pt-0 pl-3">
                                                 <div class="form-group">
-                                                    <label class="shipto_labels pt-2 pb-2" for="phone">Phone No </label>
-                                                    <input pInputText id="phone" maxlength="20"
-                                                        [(ngModel)]="shipment.ShipTo.PHONE" />
+                                                    <label class="shipto_labels pt-2 pb-2" for="email">Email </label>
+                                                    <input emailInput pInputText id="email" maxlength="50"
+                                                        [(ngModel)]="shipment.ShipTo.EMAIL" />
+                                                  
                                                 </div>
                                             </div>
                                         </div>
+                                        
+                                        
                                     </div>
                                     <div class="col-6 pt-0 pr-0 pb-0 pl-3">
                                         <div class="form-group">
@@ -301,6 +302,7 @@
                                             <input pInputText id="displayName" maxlength="35"
                                                 [(ngModel)]="shipment.ShipTo.CONTACT" />
                                         </div>
+                                        
                                         <div class="form-group pt-3">
                                             <label class="shipto_labels pt-2 pb-2" for="addressLine2">Address Line 2
                                             </label>
@@ -308,11 +310,11 @@
                                                 class="addressline-txtbox"
                                                 [(ngModel)]="shipment.ShipTo.ADDRESS_LINE2" />
                                         </div>
-
+                                        <!--  -->
                                         <div class="grid m-0 pt-3">
                                             <div class="col-6 pt-0 pl-0">
                                                 <div class="form-group">
-                                                    <label class="shipto_labels pt-2 pb-2" for="Zipcode">Zip/Postal Code
+                                                    <label class="shipto_labels pt-2 pb-2" for="Zipcode">Zip / Postal Code
                                                     </label>
                                                     <input pInputText id="Zipcode" maxlength="15"
                                                         [(ngModel)]="shipment.ShipTo.ZIPCODE" />
@@ -328,11 +330,11 @@
                                                 </div>
                                             </div>
                                         </div>
+                                       
                                         <div class="grid m-0 pt-3">
                                             <div class="col-9 pt-0 pl-0">
                                                 <div class="form-group">
-                                                    <label class="shipto_labels pt-2 pb-2" for="addressTypeFrom">Address
-                                                        Type</label>
+                                                    <label class="shipto_labels pt-2 pb-2" for="addressTypeFrom">Address Type</label>
                                                     <p-dropdown [options]="addressTypes" optionLabel="label"
                                                         optionValue="value"
                                                         [(ngModel)]="ShipToAddressType"></p-dropdown>
@@ -340,7 +342,7 @@
                                             </div>
                                             <div class="col-3 pt-0 pr-0 pl-2">
                                                 <div class="form-group">
-                                                    <label for="RFID Tag" class="pt-2 pb-2">RFID Tag</label>
+                                                    <label for="RFID Tag" class="pt-2 pb-2">RFID</label>
                                                     <label class="rfidcheckbox">
                                                         <input type="checkbox" [(ngModel)]="rfIdShipTO">
                                                         <span class="checkmark"></span>
@@ -697,7 +699,7 @@
                 <h4 style="margin-bottom: 1rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; color:#030927;font-family:'AvenirNextCyrMedium' !important">Summary</h4>
                 <div class="card-content">
                     <p style="display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
-                        <span style="color: #5A5C68;font-family:'AvenirNextCyrMedium' !important">Carrier Name</span>
+                        <span style="color: #5A5C68;font-family:'AvenirNextCyrMedium' !important">Ship Method</span>
                         <span class="summaryView" style="font-weight: bold; color: #030927;">{{ mailService }}</span>
                     </p>
                     <p style="display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
@@ -1132,11 +1134,11 @@
                                 </div>
                             </div>
     
-    <span class="p-text-secondary block mb-0" style="padding-left:20px;padding-top:10px;padding-bottom:10px;">Updated Carrier & Service Level Notification</span>
+    <span class="p-text-secondary block mb-0" style="padding-left:20px;padding-top:10px;padding-bottom:10px;">Updated Carrier & Service Name Notification</span>
     
     <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
         <label for="email" class="w-6rem">Email</label>
-        <input pInputText name = "shipLableEmail" [(ngModel)] = "shipLabelConfirmFieldsData.email" class="flex-auto" autocomplete="autocompleteoff_str-ing" />
+        <input emailInput pInputText name = "shipLableEmail" [(ngModel)] = "shipLabelConfirmFieldsData.email" class="flex-auto" autocomplete="autocompleteoff_str-ing" />
         <span class = "invalid-cls" *ngIf = "shipLabelInvalidEmail">Invalid Email. Please enter Valid email</span>
     </div>
     <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">

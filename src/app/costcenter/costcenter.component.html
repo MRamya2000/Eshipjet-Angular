@@ -46,22 +46,6 @@
               placeholder="Select"></p-dropdown>
           </div>
         </div>
-        <div class="col-12 md:col-3">
-          <div class="p-inputgroup p-input-icon-right">
-            <span class="delivery-title">Ship From Date</span>
-            <p-calendar [(ngModel)]="shipFromDate" [iconDisplay]="'input'" [showIcon]="true" placeholder="Select Date"
-              [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
-
-          </div>
-        </div>
-        <div class="col-12 md:col-3">
-          <div class="p-inputgroup p-input-icon-right">
-            <span class="delivery-title">Ship To Date</span>
-            <p-calendar [(ngModel)]="shipToDate" [iconDisplay]="'input'" [showIcon]="true" placeholder="Select Date"
-              [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
-          </div>
-        </div>
-
       </div>
       <div class="grid p-fluid">
 
@@ -72,27 +56,12 @@
               optionLabel="Cost Center" placeholder="Select Cost Center"></p-dropdown>
           </div>
         </div>
-        <div class="col-12 md:col-3">
-          <div class="p-inputgroup p-input-icon-right">
-            <label for="user">User</label>
-            <div class="search-container">
-              <input id="user" type="text" pInputText [(ngModel)]="user" maxlength="30" />
-              <i class="pi pi-search search-icon"></i>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 md:col-3">
-          <div class="p-field">
-            <label for="Status">Status</label>
-            <p-dropdown id="Status" [options]="feederSystemOptions" [(ngModel)]="Status" optionLabel="Status"
-              placeholder="Select Status"></p-dropdown>
-          </div>
-        </div>
+       
+        
       </div>
 
       <div class="grid p-d-flex">
         <div class="col-12 md:col-4">
-          <!-- <p-button class="p-d-flex justify-content-start footer-cancel" label="Cancel"></p-button>           -->
         </div>
         <div class="col-12 md:col-4">
         </div>
@@ -108,7 +77,7 @@
 <p-sidebar [(visible)]="addCostCenterFlag" position="right"  [dismissible]="false" [style]="{'width': '39%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
   <ng-template pTemplate="header">
     <span class="font-semibold text-xl col-7 header-sec" *ngIf="!isEditFlag">Create Cost Center</span>
-    <span class="font-semibold text-xl col-7 header-sec" *ngIf="isEditFlag">Edit Cost Center</span>
+    <span class="font-semibold text-xl col-7 header-sec" *ngIf="isEditFlag">Update Cost Center</span>
 
     <div class="col-5  pr-0">
     <button
@@ -184,7 +153,7 @@
       <div class="row col-12 pt-0 pb-0 pr-0">
         <div class="form-group col-6 px-2">         
             <label for="phoneNo">Phone No</label>
-            <input pInputText maxlength="15" id="code" type="text" [(ngModel)]="costCenterFormData.Phone">
+            <input pInputText phoneInput maxlength="15" id="code" type="text" [(ngModel)]="costCenterFormData.Phone">
         </div>
         <div class="form-group col-6 pr-0">         
           <label for="accountNo">Account No</label>

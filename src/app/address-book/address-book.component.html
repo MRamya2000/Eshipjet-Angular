@@ -13,7 +13,7 @@
     <div class="filterSec">
       <div class="grid m-0 pt-1 pb-0">
         <div class="col pl-0 pb-0">
-          <i class="pi pi-filter mr-0" style="font-size: 18px; vertical-align: middle;" (click)="addressbookfilter.toggle($event)"></i>
+          <img class="filter-icon" src="assets/icon/filter.png" alt="download"  style="font-size: 18px; vertical-align: middle; padding: 4px; border-radius: 22px; display: inline-block;" (click)="addressbookfilter.toggle($event)" />
         </div>
       <div class="icon-container">
         <div class="col text-right pr-0 pb-0">
@@ -39,7 +39,7 @@
           <div class="p-field">
             <label for="locationName">Location Name</label>
             <p-dropdown id="locationName" [options]="feederSystemOptions" [(ngModel)]="locationName"
-                        optionLabel="Location Name" placeholder="Select Location Name"></p-dropdown>
+                        optionLabel="Location Name" placeholder="Select"></p-dropdown>
           </div>
         </div>
         <div class="col-12 md:col-3">
@@ -52,7 +52,7 @@
         <div class="col-12 md:col-3">
           <div class="p-inputgroup p-input-icon-right">
             <span class="delivery-title">Ship From Date</span>
-            <p-calendar [(ngModel)]="shipFromDate" [iconDisplay]="'input'" [showIcon]="true" placeholder="Select Date"
+            <p-calendar [(ngModel)]="shipFromDate" [iconDisplay]="'input'" [showIcon]="true" placeholder="From Date"
                         [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
 
           </div>
@@ -60,7 +60,7 @@
         <div class="col-12 md:col-3">
           <div class="p-inputgroup p-input-icon-right">
             <span class="delivery-title">Ship To Date</span>
-            <p-calendar [(ngModel)]="shipToDate" [iconDisplay]="'input'" [showIcon]="true" placeholder="Select Date"
+            <p-calendar [(ngModel)]="shipToDate" [iconDisplay]="'input'" [showIcon]="true" placeholder="To Date"
                         [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
           </div>
         </div>
@@ -72,7 +72,7 @@
           <div class="p-field">
             <label for="costCenter">Cost Center</label>
             <p-dropdown id="costCenter" [options]="feederSystemOptions" [(ngModel)]="costCenter"
-                        optionLabel="Cost Center" placeholder="Select Cost Center"></p-dropdown>
+                        optionLabel="Cost Center" placeholder="Select"></p-dropdown>
           </div>
         </div>
         <div class="col-12 md:col-3">
@@ -88,7 +88,7 @@
           <div class="p-field">
             <label for="Status">Status</label>
             <p-dropdown id="Status" [options]="feederSystemOptions" [(ngModel)]="Status" optionLabel="Status"
-                        placeholder="Select Status"></p-dropdown>
+                        placeholder="Select"></p-dropdown>
           </div>
         </div>
       </div>
@@ -100,7 +100,7 @@
 <p-sidebar [(visible)]="addFlag" position="right"  [dismissible]="false" [style]="{'width': '39%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
   <ng-template pTemplate="header">
     <span class="font-semibold text-xl col-7 header-sec" *ngIf="!isEditFlag">Create Address</span>
-    <span class="font-semibold text-xl col-7 header-sec" *ngIf="isEditFlag">Edit Address</span>
+    <span class="font-semibold text-xl col-7 header-sec" *ngIf="isEditFlag">Update Address</span>
 
     <div class="col-5 close-icon">
     <button
@@ -130,12 +130,12 @@
       </div>
         <div class="row col-12 pt-0 pb-0 pr-0">
           <div class="form-group col-6 px-2">
-            <label for="Company" style="font-family: AvenirNextCyrMedium !important; font-size: 14px !important;">Company</label>
+            <label for="Company" style="font-family: AvenirNextCyrMedium !important; font-size: 14px !important;">Company Name</label>
             <input pInputText maxlength="35" id="Company" style="font-family: AvenirNextCyrMedium !important; font-size: 14px !important;" type="text" [(ngModel)]="formData.COMPANY">
           </div>
         
         <div class="form-group col-6 pr-0">
-          <label for="Contact">Contact</label>
+          <label for="Contact">Contact Name</label>
           <input pInputText maxlength="35" id="Contact" type="text" [(ngModel)]="formData.CONTACT">
         </div>
 
@@ -143,12 +143,12 @@
 
       <div class="row col-12 pt-0 pb-0 pr-0">
         <div class="form-group col-6 px-2 pr-0">        
-            <label for="phone">Phone</label>
-            <input pInputText maxlength="15" id="phone" type="text" [(ngModel)]="formData.PHONE">        
+            <label for="phone">Phone No</label>
+            <input phoneInput pInputText maxlength="15" id="phone" type="text" [(ngModel)]="formData.PHONE">        
         </div>
         <div class="form-group col-6 pr-0">         
             <label for="email">Email</label>
-            <input pInputText maxlength="50" id="email" type="email" [(ngModel)]="formData.EMAIL">
+            <input emailInput pInputText maxlength="50" id="email" type="email" [(ngModel)]="formData.EMAIL">
         </div>
         </div>
 
@@ -184,9 +184,10 @@
                 <label for="AddressLine3">Address Line 3</label>
                 <input pInputText maxlength="35" id="AddressLine3" type="text" [(ngModel)]="formData.AddressLine3">
             </div>
-          <div class="form-group col-6 pr-0">         
-            <label for="zip">Zip/Postal Code</label>
-            <input pInputText maxlength="10" id="zip" type="text" [(ngModel)]="formData.ZIPCODE">
+          <div class="form-group col-6 pr-0">    
+            <label for="state">State / Province</label>
+            <input pInputText maxlength="3" id="state" type="text" [(ngModel)]="formData.STATE">     
+           
           </div>
         </div>
         <div class="row col-12 pt-0 pb-0 pr-0">
@@ -195,19 +196,19 @@
                 <input pInputText maxlength="35" id="city" type="text" [(ngModel)]="formData.CITY">   
               </div>
           <div class="form-group col-6 pr-0">        
-            <label for="state">State</label>
-            <input pInputText maxlength="3" id="state" type="text" [(ngModel)]="formData.STATE">
+            <label for="zip">Zip / Postal Code</label>
+            <input pInputText maxlength="10" id="zip" type="text" [(ngModel)]="formData.ZIPCODE">
           </div>
           
         </div>
         <div class="row col-12 pt-0 pb-0 pr-0">
             <div class="form-group col-6 px-2">        
                 <label for="country">Country</label>
-                <p-dropdown [options]="countries"  optionLabel="name"  placeholder="select"   optionValue="code" [(ngModel)]="formData.COUNTRY" filter="true"></p-dropdown>   
+                <p-dropdown [options]="countries"  optionLabel="name"  placeholder="Select"   optionValue="code" [(ngModel)]="formData.COUNTRY" filter="true"></p-dropdown>   
             </div>
           <div class="form-group col-6 pr-0">        
             <label for="AddressCategory">Address Category</label>
-            <p-dropdown  id="AddressCategory"  [options]="addressCategoryOptions"  optionLabel="label" placeholder="select"  optionValue="value" [(ngModel)]="formData.AddressCategory" filter="true"></p-dropdown>   
+            <p-dropdown  id="AddressCategory"  [options]="addressCategoryOptions"  optionLabel="label" placeholder="Select"  optionValue="value" [(ngModel)]="formData.AddressCategory" filter="true"></p-dropdown>   
           </div>
         </div>
 
@@ -218,13 +219,13 @@
             </div>
           <div class="form-group col-6 pr-0">        
             <label for="CostCenter">Cost Center</label>
-            <p-dropdown [options]="costCenterOptions" id="CostCenter" optionLabel="code" placeholder="select"  optionValue="code" [(ngModel)]="formData.CostCenter" ></p-dropdown>   
+            <p-dropdown [options]="costCenterOptions" id="CostCenter" optionLabel="code" placeholder="Select"  optionValue="code" [(ngModel)]="formData.CostCenter" ></p-dropdown>   
           </div>
         </div>
 
         <div class="row col-12 pt-0 pb-0 pr-0">
             <div class="form-group col-6 px-2">        
-                <label for="LockerNumber">Locker Number</label>
+                <label for="LockerNumber">Locker No</label>
                 <input pInputText maxlength="35" id="LockerNumber" type="text"  [(ngModel)]="formData.LockerNumber">    
               </div>
           <div class="form-group col-6 pr-0">        
@@ -239,14 +240,14 @@
                 <input pInputText maxlength="35" id="LockerAccessCode" type="text"  [(ngModel)]="formData.LockerAccessCode">    
               </div>
           <div class="form-group col-6 pr-0">        
-            <label for="BuildingNumber">Building Number</label>
+            <label for="BuildingNumber">Building No</label>
             <input pInputText maxlength="35" id="BuildingNumber" type="text"  [(ngModel)]="formData.BuildingNumber">    
           </div>
         </div>
 
         <div class="row col-12 pt-0 pb-0 pr-0">
             <div class="form-group col-6 px-2">        
-                <label for="FloorNumber">Floor Number</label>
+                <label for="FloorNumber">Floor No</label>
                 <input pInputText maxlength="35" id="FloorNumber" type="text"  [(ngModel)]="formData.FloorNumber">    
               </div>
           <div class="form-group col-6 pr-0">        
@@ -256,14 +257,15 @@
         </div>
 
         <div class="row col-12 pt-0 pb-0 pr-0">
-          <div class="switch-container col-2 pr-1" style="padding-top: 2rem !important;">      
-            <label class="col-7 p-0 pr-1 mb-2 ml-1" for="RFIDTag">RFID</label>
-            <p-inputSwitch id="RFIDTag" [(ngModel)]="formData.RFIDTag"></p-inputSwitch> 
-          </div>
           <div class="switch-container col-2 pr-1" style="padding-top: 2rem !important;">       
             <label class="p-0 pr-1 mb-2 ml-1" for="Status" style="padding-left: 10px !important;">Status</label>
             <p-inputSwitch id="Status" [(ngModel)]="formData.Status"></p-inputSwitch> 
           </div>
+          <div class="switch-container col-2 pr-1" style="padding-top: 2rem !important;">      
+            <label class="col-7 p-0 pr-1 mb-2 ml-1" for="RFIDTag">RFID</label>
+            <p-inputSwitch id="RFIDTag" [(ngModel)]="formData.RFIDTag"></p-inputSwitch> 
+          </div>
+         
         </div> 
         </p-card>
         </div>
@@ -289,10 +291,11 @@
   <div class="grid p-fluid">
     <div class="col-12 md:col-4">
       <div class="p-field">
-        <label for="email">Email</label>
+        <label for="locationName">Location Name</label>
         <div class="pt-2">
-        <input pInputText maxlength="50" id="email" type="email">
-      </div>
+          <p-dropdown id="locationName"  class="dropDownCss" 
+          optionLabel="LocationName" optionValue="LocationId"></p-dropdown>
+        </div>
       </div>
     </div>
     <div class="col-12 md:col-4">
@@ -305,10 +308,9 @@
     </div>
     <div class="col-12 md:col-4 pr-3">
       <div class="p-field">
-          <label for="locationName">Location Name</label>
+        <label for="email">Email</label>
         <div class="pt-2">
-          <p-dropdown id="locationName"  class="dropDownCss" 
-          optionLabel="LocationName" optionValue="LocationId"></p-dropdown>
+        <input pInputText maxlength="50" id="email" type="email">
         </div>
       </div>
     </div>
@@ -316,8 +318,6 @@
  
 </p-overlayPanel>
 </div> 
-
-
 
 
 <app-warning-popup></app-warning-popup>

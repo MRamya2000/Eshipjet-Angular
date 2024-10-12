@@ -313,7 +313,7 @@ td.sticky-action {
   display: flex !important;
   justify-content: space-between !important;
   background-color: white;
-  padding: 8px !important;
+  padding: 2px !important;
   border-bottom: 1px solid #eee !important;
 }
 ::ng-deep .p-component-overlay{
@@ -438,6 +438,7 @@ td.sticky-action {
   word-wrap: break-word; 
   overflow-wrap: break-word; 
   white-space: normal; 
+  font-size: 12px !important;
 }
 
 td[rowspan] {
@@ -476,6 +477,7 @@ td[rowspan] {
 .grid-label, .grid-value {
   padding: 10px;
   background-color: #ffffff;
+  font-size: 12px !important;
 }
 
 .grid-row:nth-child(odd) .grid-label,
@@ -486,4 +488,16 @@ td[rowspan] {
 .grid-row:nth-child(even) .grid-label,
 .grid-row:nth-child(even) .grid-value {
   background-color: #ffffff; 
+}
+
+.close-icon-img {
+  padding: 4px;
+  border-radius: 22px;
+  display: inline-block;
+  height: 28px;
+}
+
+.header-sec {
+  display: flex;
+  justify-content: flex-end;
 }

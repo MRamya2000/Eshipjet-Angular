@@ -48,23 +48,21 @@
             <div class="grid m-0">
               <div class="col-6 pt-0 pl-0">
                 <div class="form-group">
-                  <label for="city">City</label>
-                  <input pInputText id="city" (ngModelChange)="onInputChange()" maxlength="35" [(ngModel)]="shipment.ShipFrom.CITY" [disabled]="isDisabled"/>
+                  <label for="stateFrom">State / Province</label>             
+                  <input (ngModelChange)="onInputChange()" pInputText id="State" maxlength="3" [(ngModel)]="shipment.ShipFrom.STATE" />
                 </div>
               </div>
               <div class="col-6 p-0">
                 <div class="form-group">             
-                  <label for="stateFrom">State</label>             
-                     <!-- <p-dropdown [(ngModel)]="shipment.ShipFrom.STATE"[options]="states" ></p-dropdown> -->
-                     <input (ngModelChange)="onInputChange()" pInputText id="State" maxlength="3" [(ngModel)]="shipment.ShipFrom.STATE" />
-  
+                  <label for="city">City</label>
+                  <input pInputText id="city" (ngModelChange)="onInputChange()" maxlength="35" [(ngModel)]="shipment.ShipFrom.CITY" [disabled]="isDisabled"/>
                 </div>
               </div>
             </div>
             <div class="grid m-0">
                  <div class="col-6 pt-0 pl-0">
                   <div class="form-group">
-                    <label for="Zipcode">Zip/Postal Code</label>
+                    <label for="Zipcode">Zip / Postal Code</label>
                     <input (ngModelChange)="onInputChange()" pInputText id="Zipcode" maxlength="10" [(ngModel)]="shipment.ShipFrom.ZIPCODE" [disabled]="isDisabled"/>
                   </div>
                  </div>
@@ -78,13 +76,13 @@
             </div>
             <div class="form-group">
               <label for="email">Email</label>
-              <input (ngModelChange)="onInputChange()" pInputText id="email" maxlength="50" [(ngModel)]="shipment.ShipFrom.EMAIL" [disabled]="isDisabled"/>
+              <input emailInput (ngModelChange)="onInputChange()" pInputText id="email" maxlength="50" [(ngModel)]="shipment.ShipFrom.EMAIL" [disabled]="isDisabled"/>
             </div>
             <div class="grid m-0">
                 <div class="col-6 pt-0 pl-0">
                   <div class="form-group">
                     <label for="phone">Phone No</label>
-                    <input (ngModelChange)="onInputChange()" pInputText id="phone" maxlength="15" [(ngModel)]="shipment.ShipFrom.PHONE" [disabled]="isDisabled"/>
+                    <input  phoneInput (ngModelChange)="onInputChange()" pInputText id="phone" maxlength="15" [(ngModel)]="shipment.ShipFrom.PHONE" [disabled]="isDisabled"/>
                   </div>
                 </div>
                 <div class="col-6 p-0">
@@ -94,13 +92,7 @@
                   </div>
                 </div>
             </div>         
-            <!-- Uncomment if needed -->
-            <!--
-            <div class="form-group">
-              <label for="addressTypeFrom">Address Type</label>
-              <p-dropdown [options]="addressTypes"></p-dropdown>
-            </div>
-            -->
+           
           </div>
         </p-card>
   
@@ -150,23 +142,22 @@
              <div class="grid m-0">
                  <div class="col-6 pt-0 pl-0">
                   <div class="form-group">
-                    <label for="city">City</label>
-                    <input pInputText id="city" maxlength="35" [(ngModel)]="shipment.ShipTo.CITY" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+                    <label for="stateFrom">State / Province</label>
+                   <input pInputText id="State" maxlength="3" [(ngModel)]="shipment.ShipTo.STATE" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+                   
                   </div>
                  </div>
                  <div class="col-6 p-0">
                   <div class="form-group">
-                    <label for="stateFrom">State</label>
-                   <!-- <p-dropdown [(ngModel)]="shipment.ShipTo.STATE" [options]="Master_states" [disabled]="isDisabled"></p-dropdown> -->
-                   <input pInputText id="State" maxlength="3" [(ngModel)]="shipment.ShipTo.STATE" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
-  
+                     <label for="city">City</label>
+                    <input pInputText id="city" maxlength="35" [(ngModel)]="shipment.ShipTo.CITY" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
                   </div>
                  </div>
              </div>        
              <div class="grid m-0">
                   <div class="col-6 pt-0 pl-0">
                     <div class="form-group">
-                      <label for="Zipcode">Zip/Postal Code</label>
+                      <label for="Zipcode">Zip / Postal Code</label>
                       <input pInputText id="Zipcode" maxlength="10" [(ngModel)]="shipment.ShipTo.ZIPCODE" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
                     </div>
                   </div>
@@ -179,13 +170,13 @@
              </div>
              <div class="form-group">
                <label for="city">Email</label>
-               <input pInputText id="email" maxlength="50"  [(ngModel)]="shipment.ShipTo.EMAIL" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+               <input emailInput pInputText id="email" maxlength="50"  [(ngModel)]="shipment.ShipTo.EMAIL" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
              </div>
              <div class="grid m-0">
                   <div class="col-6 pt-0 pl-0 pb-0">
                     <div class="form-group">
                       <label for="phone">Phone No</label>
-                      <input pInputText id="phone" maxlength="20"  [(ngModel)]="shipment.ShipTo.PHONE" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+                      <input phoneInput pInputText id="phone" maxlength="20"  [(ngModel)]="shipment.ShipTo.PHONE" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
                     </div>
                   </div>
                   <div class="col-6 p-0">

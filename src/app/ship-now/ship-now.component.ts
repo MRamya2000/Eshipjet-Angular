@@ -21,6 +21,7 @@ import {CookieService} from 'ngx-cookie-service';
 import { OverlayPanel } from 'primeng/overlaypanel';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import { OrderService } from '../services/order/order.service';
+import { InternationalDetailsComponent } from '../pages/dashboard/international-details/international-details.component';
 
 @Component({
   selector: 'app-ship-now',
@@ -43,6 +44,8 @@ export class ShipNowComponent {
   RoutingBillingComponent: RoutingBillingDetailComponent;
   @ViewChild(DashboardHeaderComponent)
   dashboardHeaderComponent: DashboardHeaderComponent;
+  @ViewChild(InternationalDetailsComponent) internationalDetailsComponent: InternationalDetailsComponent;
+
   @ViewChild('ot') overlayPanel: OverlayPanel;
 
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
@@ -324,11 +327,11 @@ export class ShipNowComponent {
   selectedTabIndex = 0;
   ConfigKey='shipnow'
 
-  mandatoryTabs=['Ship From/To','Routing & Billing Details','Pack','Additional Info','International Details','Charges','Documents','Track']
+  mandatoryTabs=['Ship From / To','Routing & Billing Details','Pack','Additional Info','International Details','Charges','Documents','Track']
   tabs = [
     {
-      header: 'Ship From/To',
-      label: 'Ship From/To',
+      header: 'Ship From / To',
+      label: 'Ship From / To',
       content: 'ship-to-from',
       visible: true,
       default: true,
@@ -495,6 +498,7 @@ export class ShipNowComponent {
       routingAndBillingData,
       packNowData,
     } = allData;
+    const internationalData=this.internationalDetailsComponent.getFormValues();
     const todayDate = new Date().toISOString();
     let billingAcc = '',
       shipAcc = '';
@@ -515,7 +519,7 @@ export class ShipNowComponent {
     if (routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'ABF' || routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'RL') {
       packageClass = '50';
     }
-    let payload: any = {};
+    let payload: any = {}; 
 
     payload = {
       HeaderInfo: {
@@ -625,36 +629,38 @@ export class ShipNowComponent {
       ShipmentSpecialServiceTyeps:
         packNowData?.ShipmentSpecialServiceTyeps ?? [],
       InternationalDetails: {
-        ItemInfo: [
-          {
-            ItemNo: '',
-            ProductNo: '',
-            Description: '',
-            IsDG: null,
-            UnitCost: '',
-            UnitWeight: '',
-            Dimension: '',
-            HTSCode: '',
-            ECCN: '',
-            UN: '',
-            Class: '',
-            NMFC: '',
-            Category: '',
-            IsSerial: null,
-            IsBatch: null,
-            IsStackable: null,
-            IsActive: true,
-            LocationId: this.locationId,
-            id: 1,
-            Sno: 1,
-            Quantity: null,
-            Partial: 1,
-            Balance: null,
-            UOM: null,
-          },
-        ],
+        ItemInfo: internationalData.map((item) => ({
+          ItemNo: item.product,
+          ProductNo: item.product,
+          Description: item.description,
+          IsDG: item.isDG,
+          UnitCost: item.unitValue,
+          UnitWeight: item.weight,
+          Dimension: item.dimension,
+          HTSCode: '',
+          ECCN: item.ecc,
+          UN: '',
+          Class: '',
+          NMFC: '',
+          Category: '',
+          IsSerial: null,
+          IsBatch: null,
+          IsStackable: null,
+          IsActive: true,
+          LocationId: this.locationId,
+          id: 1,
+          Sno: 1,
+          Quantity: item.totalQuantity,
+          Partial: item.partialQuantity,
+          Balance: item.balanceQuantity,
+          UOM: item.uom,
+          Harmonized: item.harmonized,
+          LicenseNo: item.licenseNo,
+          CountryOfMFR: item.countryOfMFR,
+          Currency: item.currency,
+        })),
         termsofShipment: '',
-        reasonforExport: '',
+        reasonforExport: 'SOLD',
         customDecVal: '',
         documentsContentType: '',
         iNTDutiesTaxes: '',
@@ -707,7 +713,7 @@ export class ShipNowComponent {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         carrierName = 'FedExFreight';
       }
-      else if (payload.CarrierDetails.Carrier === 'LTL') {
+      else if (payload.CarrierDetails.Carrier === 'LTL' ||  payload.CarrierDetails.Carrier === 'JPMorgan Chase Internal' ) {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         carrierName = 'generic';
       }
@@ -750,9 +756,10 @@ export class ShipNowComponent {
       next: (shipRequestResponse:any) => {
        // this.warningPopup.showWarning('Shipment processed successfully!');
         // window.location.reload(); // Refresh the component or reload the page
-        this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber, shipRequestResponse?.[0]?.id).subscribe(
-          (data) => {});
-          
+        if(response?.HeaderInfo?.ERP.startsWith('SAP')){
+          this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber, shipRequestResponse?.[0]?.id).subscribe(
+            (data) => {});
+        } 
         this.triggerRefresh()
       },
       error: (err) => {
@@ -977,7 +984,7 @@ export class ShipNowComponent {
     this.refreshFlag = !this.refreshFlag; // Toggle to trigger change detection
     this.isFooterEnabled=true;
     this.isShippedRecord=false;
-    this.migrateTab("Ship From/To");
+    this.migrateTab("Ship From / To");
   }
   displayErrorsSequentially(messages: string[]): void {
     if (messages.length === 0) return;
@@ -1551,7 +1558,8 @@ export class ShipNowComponent {
     };
   }
   colConfigReceiveData(data){
-    this.checkForShipNowConfiguration(data)
+    const response = JSON.parse(JSON.stringify(data));
+    this.checkForShipNowConfiguration(response)
   }
 
   migrateTab(tabName){
