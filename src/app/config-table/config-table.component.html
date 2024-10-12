@@ -61,7 +61,7 @@
                   </ng-container>
                 </div>
                 
-                <div *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages[0].TrackingNumber' && col.fieldName != 'description'">
+                <div *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages[0].TrackingNumber' && !(ConfigKey === 'shipmentstatuses' && col.fieldName === 'description')">
                   {{ getValueFromPath(rowData, col.fieldName) }}
                 </div>
                 
