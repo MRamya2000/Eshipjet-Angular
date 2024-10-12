@@ -235,3 +235,9 @@ label{
 ::ng-deep .PackingSlipdialog .p-dialog {
   height: 100vh !important;
 }
+
+::ng-deep .p-button.p-button-text:enabled:hover {
+  background-color: inherit !important;
+  border: inherit !important;
+  color: inherit !important;
+}

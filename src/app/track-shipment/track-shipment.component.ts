@@ -91,6 +91,14 @@ colorCache: { [key: string]: string } = {};
 
   columns = [
     {
+      header: 'Location Name',
+      fieldName: 'HeaderInfo.LocationName',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
       header: 'Request ID',
       fieldName: 'HeaderInfo.DocumentNumber',
       fieldType: 'Textbox',
@@ -584,7 +592,7 @@ colorCache: { [key: string]: string } = {};
           const filteredData = data?.filter((x:any)=>x.details?.HeaderInfo?.Status?.toLocaleLowerCase() !='open');
           filteredData?.map((item: any) => {
             //  this.shipRequests.push(item.details)
-            if (item?.details.CarrierDetails) {
+            if (item?.details?.CarrierDetails) {
               // Assuming details contains a ServiceCode you want to match dynamically
               const serviceCodeToMatch = item.details.CarrierDetails.ServiceName; // dynamically set ServiceCode            
               // Find the matching service based on ServiceCode
@@ -607,23 +615,28 @@ colorCache: { [key: string]: string } = {};
                   CarrierDetails: {
                     ...item.details.CarrierDetails, // Spread the existing CarrierDetails
                     ServiceName: item.details?.CarrierDetails.ServiceName  // Use the updated ServiceName
-                  }   }           
+                  }
+                }           
                 );
                 }
+                this.shipRequests.forEach((item)=>{
+                  const locationDetails= this.locationMasterData.location.find(location => location.LocationId === item.HeaderInfo.Location);
+                  item.HeaderInfo.LocationName=locationDetails?.LocationName||null;
+                })
             }
 
-            if (item?.details.HeaderInfo?.Status === 'In-Transit') {
+            if (item?.details?.HeaderInfo?.Status === 'In-Transit') {
               intransistCount++; // Increment openCount if status is 'Open'
-            } else if (item?.details.HeaderInfo?.Status === 'Shipped') {
+            } else if (item?.details?.HeaderInfo?.Status === 'Shipped') {
               shippedCount++; // Increment shippedCount if status is 'Shipped'
             } 
-            else if(item?.details.HeaderInfo?.Status === 'Cancelled'){
+            else if(item?.details?.HeaderInfo?.Status === 'Cancelled'){
               cancelledCount++; // Increment shippedCount if
             }
-            else if(item?.details.HeaderInfo?.Status === 'Delivered'){
+            else if(item?.details?.HeaderInfo?.Status === 'Delivered'){
               deleiverRecordsCount++; // Increment shippedCount if
             }
-            else if(item?.details.HeaderInfo?.Status === 'Open'){
+            else if(item?.details?.HeaderInfo?.Status === 'Open'){
               openRecordsCount++; // Increment shippedCount if
             }
           });
@@ -706,13 +719,13 @@ colorCache: { [key: string]: string } = {};
         const dataResult = data[0].length > 0 ? data[0]: data;
         this.selectedShippingStatusData = dataResult && dataResult.length > 0 && dataResult.map((record: any) => ({
           ...record,
-          documentNumber: shipRequest.HeaderInfo?.DocumentNumber,
-          trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
-          carrierDetails: shipRequest.CarrierDetails,
-          shipFrom: shipRequest.ShipFrom,
-          shipTo: shipRequest.ShipFrom,
-          shipperContact: shipRequest.Shipper['CONTACT'],
-          shipDate: shipRequest.HeaderInfo['ShipDate'],
+          documentNumber: shipRequest?.HeaderInfo?.DocumentNumber,
+          trackingNumber: shipRequest?.Packages[0]?.TrackingNumber,
+          carrierDetails: shipRequest?.CarrierDetails,
+          shipFrom: shipRequest?.ShipFrom,
+          shipTo: shipRequest?.ShipFrom,
+          shipperContact: shipRequest?.Shipper['CONTACT'],
+          shipDate: shipRequest?.HeaderInfo['ShipDate'],
           statusImgData: GetStatusImageData(record.StatusCode),
           DateTime: GetDateTimeFromNumber(record.DateTime) // Update the 'date' column
         }));

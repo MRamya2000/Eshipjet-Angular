@@ -142,15 +142,7 @@ export class CostCenterComponent {
     private xfservice: ERPSHIPService,
     private userdata: UserDataService,
     private zIndexService : ZIndexService,
-
-
   ) {
-
-    this.xfservice.getLocationMasterData().subscribe((data) => {
-      this.locationMasterData = data;
-      this.xLocationId=this.locationMasterData.xLocationId
-      this.locations = Object.assign(this.locationMasterData['location']);
-    });
   }
   
   
@@ -176,17 +168,26 @@ export class CostCenterComponent {
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.resetForm()
-    this.onLocationChange(this.xLocationId)
    // this.locationData = this.storageService.getItem('data');
 
-    // Call the service method to post the column conf
+   this.xfservice.getLocationMasterData().subscribe((data) => {
+    this.locationMasterData = data;
+    this.xLocationId=this.locationMasterData.xLocationId
+    this.locations = Object.assign(this.locationMasterData['location']);
+    this.loadcostCenter();
+  });
+   
+  }
+
+  loadcostCenter(){
     this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
       this.costCenterDataBackup = data.map(item=> item.details)
       if(this.costCenterDataBackup != undefined)
         {
-      
           this.costCenterDataBackup.forEach((item: any) => {
-              item.buttonItem=this.generateItems(item)
+              item.buttonItem=this.generateItems(item);
+              const locationDetails= this.locations.find(location => location.LocationId === item.LocationId);
+              item.LocationName=locationDetails?.LocationName||null;
           });
           const totalCount=this.costCenterDataBackup.length;
           const activeCount = this.costCenterDataBackup.filter(item => item.status).length;
@@ -207,6 +208,7 @@ export class CostCenterComponent {
           this.costCenterData=this.costCenterDataBackup
         }
     });
+
   }
   costCenterSidebar(){
     this.isEditFlag=false
@@ -281,7 +283,6 @@ receiveData(data:any) {
 resetForm(){
 this.costCenterFormData={
   "LocationId": this.xLocationId,
-  "LocationName": this.xLocationName,
   "description": "",
   "managername": "",
   "code": "",
@@ -335,16 +336,6 @@ ConfirmPopup = (data) => {
 
     }
   )
-}
-
-onLocationChange(value) {
-  const selectedLocation = this.locations.find(location => location.LocationId === value);
-  if (selectedLocation) {
-    this.costCenterFormData.LocationName = selectedLocation.LocationName;
-    this.xLocationName = selectedLocation.LocationName;
-  } else {
-    this.costCenterFormData.LocationName = null; 
-  }
 }
   
 }

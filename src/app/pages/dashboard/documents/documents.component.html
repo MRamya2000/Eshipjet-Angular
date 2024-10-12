@@ -18,13 +18,17 @@
         <td>{{ product.contentType | titlecase }}</td>
         <td>
           <span style="display: flex;align-items: center;justify-content: center;">
-            <img src="/assets/images/ph_eye-bold.png" class="fa-icon fa-icon-white mr-2" (click)="previewDocument(product.encodedLabel, product.docType,product.contentType)">
+            <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="View"
+            (onClick)="previewDocument(product.encodedLabel, product.docType,product.contentType)" styleClass="p-button-text" appendTo="body"
+            [model]="product.buttonItem" text>
+          </p-splitButton>
+            <!-- <img src="/assets/images/ph_eye-bold.png" class="fa-icon fa-icon-white mr-2" (click)="previewDocument(product.encodedLabel, product.docType,product.contentType)">
             <img src="/assets/images/material-symbols_download.png" class="fa-icon fa-icon-white mr-2" (click)="downloadDocument(product.encodedLabel, product.description, product.docType)">
-            <img src="/assets/images/uil_print.png" class="fa-icon fa-icon-white mr-2" (click)="printDocument(product.encodedLabel, product.docType)">
+            <img src="/assets/images/uil_print.png" class="fa-icon fa-icon-white mr-2" (click)="printDocument(product.encodedLabel, product.docType)"> -->
         </span>
         </td>
       </tr>
-    </ng-template>
+    </ng-template> 
   </p-table>
   
 <!-- Dialog for PDF Preview -->

@@ -81,6 +81,14 @@ export class ShipRequestComponent implements OnInit {
   pdfserviceName: any = '';
   columns = [
     {
+      header: 'Location Name',
+      fieldName: 'HeaderInfo.LocationName',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
       header: 'Request ID',
       fieldName: 'HeaderInfo.DocumentNumber',
       fieldType: 'Textbox',
@@ -267,6 +275,7 @@ export class ShipRequestComponent implements OnInit {
 
   postColumns: any[] = [];
   mandatoryColumns = [
+    'Location Name',
     'Request ID',
     'Created Date',
     'Ship Date',
@@ -1100,6 +1109,10 @@ export class ShipRequestComponent implements OnInit {
                     ServiceName: details?.CarrierDetails.ServiceName, // push the dynamically found ServiceName
                   });
                 }
+                this.shipRequests.forEach((item)=>{
+                  const locationDetails= this.locationData.location.find(location => location.LocationId === item.HeaderInfo.Location);
+                  item.HeaderInfo.LocationName=locationDetails?.LocationName||null;
+                })
               }
             });
 

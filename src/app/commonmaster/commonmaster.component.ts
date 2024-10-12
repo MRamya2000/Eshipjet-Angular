@@ -14,6 +14,7 @@ import {orderTypes} from '../masters-json-data/orderTypesMaster';
 import {erpMaster} from '../masters-json-data/erpMaster';
 import {productsMaster} from '../masters-json-data/productsMaster';
 import { shipmentStatusMaster } from '../masters-json-data/shipmentStatusMaster';
+import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 
 
 interface ModuleConfig {
@@ -42,6 +43,7 @@ export class CommonMasterComponent {
 
  @ViewChild('ot') overlayPanel: OverlayPanel;
  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+ @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
 
  columns:any;
  mandatoryColumns:any;
@@ -110,7 +112,7 @@ export class CommonMasterComponent {
       {
         label: 'Delete',
         command: () => {
-          this.delete(record);
+          this.ConfirmPopup(record);
         },
       }
     ];
@@ -133,7 +135,7 @@ export class CommonMasterComponent {
       this.pageTitle = this.currentMaster?.pageTitle;
       this.formFieldSections = this.currentMaster?.formFieldSections;
     });
-    
+     
     // Call the service method to post the column conf   masterPageData
     let actionableDropdowns = [];
     this.xfservice.getLocationMasterData().subscribe((data) => {
@@ -151,8 +153,11 @@ export class CommonMasterComponent {
         })
       });
       this.actionableDropdowns = [...actionableDropdowns];
+      this.loadData();
     });
+  }
 
+  loadData(){
     this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
       let requiredMasterData = data.map(item=> item.details);
         this.currentMasterDataBackup = requiredMasterData;
@@ -160,7 +165,9 @@ export class CommonMasterComponent {
           {
         
             this.currentMasterDataBackup.forEach((item: any) => {
-                item.buttonItem=this.generateItems(item)
+                item.buttonItem=this.generateItems(item);
+                const locationDetails= this.locationMasterData.location.find(location => location.LocationId === item.LocationId);
+              item.LocationName=locationDetails?.LocationName||null;
             });
             let filterStr = this.currentMaster?.thumbNailFilter;
             const totalCount=this.currentMasterDataBackup.length;
@@ -191,7 +198,7 @@ export class CommonMasterComponent {
   masterSidebar(){
     // this.isEditFlag=false
     this.zIndexService.setZIndex(true);
-    this.resetForm()
+    this.resetForm();
     this.addCostCenterFlag=true;
     this.showSidebarOverlay = true;
     this.actionableDropdowns.forEach(rec=>this.onDropdownChange(
@@ -200,7 +207,7 @@ export class CommonMasterComponent {
     ));
     this.booleanTypeFields.forEach(field=>{
       if(field?.valueType == 'boolean'){
-        this.masterFormData[field?.name] = field?.name.toLowerCase() == "isactive" ? true : false;
+        this.masterFormData[field?.name] = (field?.name?.toLowerCase() == this.currentMaster?.thumbNailFilter?.toLowerCase()) ? true : false;
       }
     });
   }
@@ -321,26 +328,23 @@ onDropdownChange(event,data:any = {}){
     let selectedOptData = data?.options?.find(rec=>event.value == rec[data.optionValue]) || {};
     selectedOptData = data?.bindData ? selectedOptData : {
                         [data?.optionValue]:event?.value,
-                        [data?.optionLabel]:selectedOptData[data?.optionLabel]
+                        // [data?.optionLabel]:selectedOptData[data?.optionLabel]
                        };
     selectedOptData = selectedOptData || {};
     this.masterFormData = {
       ...this.masterFormData,
       ...selectedOptData
     }
-
-  }
-  if(data.label=='Location Name'){
-   const selectedLocation = this.locationMasterData.location.find(location => location.LocationId === event.value);
-  if (selectedLocation) {
-    this.masterFormData.LocationName = selectedLocation.LocationName;
-  } 
-  // else {
-  //   this.masterFormData.LocationName = null; 
-  // }
-
   }
 }
-
-  
+ConfirmPopup = (data) => {
+  this.confirmPopup.showConfirm(
+    'Are you sure you want to delete this record?',
+    ()=>{
+      this.delete(data);
+    },
+    ()=>{
+    }
+  )
+}
 }
