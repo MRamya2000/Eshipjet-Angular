@@ -27,6 +27,8 @@ import * as pdfFonts from 'pdfmake/build/vfs_fonts';
 import * as QRCode from 'qrcode';
 import { DatePipe } from '@angular/common';
 import { ZIndexService } from '../services/zindex.service';
+import { ShipNowService } from '../services/ship-now/ship-now.service';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 (pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
 interface ModuleConfig {
   [key: string]: string[];
@@ -39,6 +41,7 @@ interface ModuleConfig {
 })
 export class ShipRequestComponent implements OnInit {
   @ViewChild('ot') overlayPanel: OverlayPanel;
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   first = 0;
   rows = 50;
   isDataLoaded: boolean = false;
@@ -293,7 +296,8 @@ export class ShipRequestComponent implements OnInit {
     private userContext: UserDataService,
     private cd: ChangeDetectorRef,
     private datePipe: DatePipe,
-    private zIndexService: ZIndexService
+    private zIndexService: ZIndexService,
+    private shipNowService: ShipNowService,
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
@@ -345,6 +349,46 @@ export class ShipRequestComponent implements OnInit {
   }
   returnLabel(shipRequest) {
     console.log('returnLabelClick',shipRequest);
+    if(shipRequest?.isOpenStatus === false){
+      let carrierName = shipRequest?.CarrierDetails?.Carrier || "",
+          endPoint = carrierName+"Return",
+          ShipmentLevelSpecialServices= {},
+          ShipmentSpecialServiceTypes = [];
+
+          if (carrierName == 'FedEx' || carrierName == 'UPS') {
+            ShipmentLevelSpecialServices = {
+              RETURN_SHIPMENT_merchantPhoneNumber: '9999999999',
+              RETURN_SHIPMENT_allowedSpecialService: 'SATURDAY_DELIVERY',
+              RETURN_SHIPMENT_reason: '111',
+              RETURN_SHIPMENT_shipDatestamp: '111',
+              RETURN_SHIPMENT_trackingNumber: '',
+              RETURN_SHIPMENT_returnType: 'PRINT_RETURN_LABEL',
+            };
+            ShipmentSpecialServiceTypes = ['RETURN'];
+          }
+          let payload = {
+            ...shipRequest,
+            ShipmentLevelSpecialServices,
+            ShipmentSpecialServiceTypes
+          }
+      this.shipNowService?.sendCarrierRequest(payload,endPoint).subscribe({
+        next: (response) => {
+          // Check if the status is 'Error'
+          let responses = Array.isArray(response) ? response[0]:response;
+          if (responses.status === 'Error') {
+            const errorMessage = responses.Errors
+              ? responses.Errors.join(', ')
+              : 'Unknown error occurred.';
+            this.warningPopup.showWarning(errorMessage);
+            return; // Exit the function without making the second API call
+          }
+        },
+        error: (err) => {
+          console.error('Error in '+endPoint+ ' API call:', err);
+          this.warningPopup.showWarning(`Error processing ${endPoint} request. Please try again.`);
+        }
+      })
+    }
   }
 
   //////////////Generate PDF///////////////////

@@ -202,7 +202,7 @@ export class CommonMasterComponent {
     ));
     this.booleanTypeFields.forEach(field=>{
       if(field?.valueType == 'boolean'){
-        this.masterFormData[field?.name] = field?.name.toLowerCase() == "isactive" ? true : false;
+        this.masterFormData[field?.name] = (field?.name?.toLowerCase() == this.currentMaster?.thumbNailFilter?.toLowerCase()) ? true : false;
       }
     });
   }
@@ -330,17 +330,6 @@ onDropdownChange(event,data:any = {}){
       ...this.masterFormData,
       ...selectedOptData
     }
-
-  }
-  if(data.label=='Location Name'){
-   const selectedLocation = this.locationMasterData.location.find(location => location.LocationId === event.value);
-  if (selectedLocation) {
-    this.masterFormData.LocationName = selectedLocation.LocationName;
-  } 
-  // else {
-  //   this.masterFormData.LocationName = null; 
-  // }
-
   }
 }
 ConfirmPopup = (data) => {
@@ -353,6 +342,4 @@ ConfirmPopup = (data) => {
     }
   )
 }
-
-  
 }
