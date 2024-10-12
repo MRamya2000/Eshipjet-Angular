@@ -16,7 +16,7 @@ export const productsMaster = {
         "datatype": "string",
       },
       {
-        "header": "Item#",
+        "header": "Item No",
         "fieldName": "ItemNo",
         "fieldType": "Textbox",
         "editable": false,
@@ -24,7 +24,7 @@ export const productsMaster = {
         "datatype": "string"
       },
       {
-        "header": "Product#",
+        "header": "Product No",
         "fieldName": "ProductNo",
         "fieldType": "Textbox",
         "editable": false,
@@ -88,7 +88,7 @@ export const productsMaster = {
         "datatype": "string"
       },
       {
-        "header": "UN#",
+        "header": "UN No",
         "fieldName": "UN",
         "fieldType": "Textbox",
         "editable": false,
@@ -152,7 +152,7 @@ export const productsMaster = {
         "datatype": "string"
       },
       {
-        "header": "Batch#",
+        "header": "Batch ID",
         "fieldName": "BatchNo",
         "fieldType": "Textbox",
         "editable": false,
@@ -239,7 +239,7 @@ export const productsMaster = {
     },
     requiredMasterFormData: {
         'LocationId':"Location ID",
-        'ItemNo': "Item#",
+        'ItemNo': "Item No",
         'Description': "Description"
       },
     formFieldSections: [
@@ -258,12 +258,12 @@ export const productsMaster = {
           },
           {
             name: "ItemNo",
-            label: 'Item#',
+            label: 'Item No',
             type: 'text',
           },
           {
             name: "ProductNo",
-            label: 'Product#',
+            label: 'Product No',
             type: 'text',
           },
           {
@@ -298,7 +298,7 @@ export const productsMaster = {
           },
           {
             name: "UN",
-            label: 'UN#',
+            label: 'UN No',
             type: 'text',
           },
           {

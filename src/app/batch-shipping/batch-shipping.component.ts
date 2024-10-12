@@ -32,6 +32,7 @@ import { LoadingService } from '../services/loading-service.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { ShipNowService } from '../services/ship-now/ship-now.service';
 import { lastValueFrom } from 'rxjs';
+import { DomSanitizer } from '@angular/platform-browser';
 
 (pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
 interface ModuleConfig {
@@ -331,7 +332,8 @@ export class BatchShippingComponent {
     private zIndexService: ZIndexService,
     private userdata:UserDataService,
     private loaderService : LoadingService,
-    private ShipNowService:ShipNowService
+    private ShipNowService:ShipNowService,
+    private sanitizer:DomSanitizer
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
@@ -979,10 +981,28 @@ export class BatchShippingComponent {
       },
     ];
   };
-
+  isImageDialogVisible : boolean = false;
+  previewUrl :any;
   showLabel(shipRequest)
   {
-   console.log(shipRequest);
+   console.log(shipRequest.shippingDocuments);
+   let getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL')[0]
+   console.log(getLabel);
+   this.isImageDialogVisible = true;
+   this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${getLabel.encodedLabel}`); // Assuming base64 encoding
+
+  }
+
+  downloadTemplate() {
+    const link = document.createElement('a');
+    link.href = 'assets/templates/BatchShipment.xlsx'; // Update the path to your template file
+    link.download = 'BatchShipment.xlsx';
+    link.click();
+}
+
+  onImageDialogHide()
+  {
+    this.isImageDialogVisible = false;
   }
 
   generateItems = (shipRequest) => {
@@ -2475,8 +2495,8 @@ async shipBatchNow() {
           console.log("getSuccess getSuccess:", getSuccess);
 
         let foundData = false; // Initialize flag
-        for (let i = 0; i < getSuccess.length; i++) {
-          let data = await this.saveShippingRespone(getSuccess[i]);
+        for (let i = 0; i < packingResponses.length; i++) {
+          let data = await this.saveShippingRespone(packingResponses[i]);
           console.log(data);
           if (data != undefined) {
             foundData = true; // Set flag if valid data is found

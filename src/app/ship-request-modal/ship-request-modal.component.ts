@@ -214,8 +214,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
   finalColumns: any;
   ConfigKey = 'shiprequest-items';
   columns = [
-    { header: "S.no", fieldName: "Sno", fieldType: "Textbox", editable: false, visible: false },
-    { header: "Item#", fieldName: "ItemNo", fieldType: "Textbox", editable: true, visible: false },
+    // { header: "S.no", fieldName: "Sno", fieldType: "Textbox", editable: false, visible: false },
+    { header: "Item No", fieldName: "ItemNo", fieldType: "Textbox", editable: true, visible: false },
     { header: "Product Code", fieldName: "ProductNo", fieldType: "Textbox", editable: true, visible: true },
     { header: "Description", fieldName: "Description", fieldType: "Textbox", editable: true, visible: true },
     { header: "Qty", fieldName: "Quantity", fieldType: "Textbox", editable: true, visible: true },
@@ -228,7 +228,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "Dimensions", fieldName: "Dimension", fieldType: "Textbox", editable: true, visible: true },
     { header: "HTS", fieldName: "HTSCode", fieldType: "Textbox", editable: true, visible: false },
     { header: "ECCN", fieldName: "ECCN", fieldType: "Textbox", editable: true, visible: false },
-    { header: "UN#", fieldName: "UN", fieldType: "Textbox", editable: true, visible: false },
+    { header: "UN No", fieldName: "UN", fieldType: "Textbox", editable: true, visible: false },
     { header: "Class", fieldName: "Class", fieldType: "Textbox", editable: true, visible: false },
     { header: "NMFC", fieldName: "NMFC", fieldType: "Textbox", editable: true, visible: false },
     { header: "Category", fieldName: "Category", fieldType: "Textbox", editable: true, visible: false },
