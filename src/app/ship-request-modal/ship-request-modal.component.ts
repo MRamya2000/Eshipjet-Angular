@@ -2257,7 +2257,7 @@ if (descriptionIndex !== -1) {
         ShipFrom: address,
       };
     }
-    this.checkAddressIsValid(address);
+   // this.checkAddressIsValid(address);
     // this.showOverlay = false;
   } 
   scrollHeight ='180px'
