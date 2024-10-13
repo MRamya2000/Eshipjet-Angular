@@ -315,6 +315,8 @@ td.sticky-action {
   background-color: white;
   padding: 2px !important;
   border-bottom: 1px solid #eee !important;
+  margin-top:10%;
+  box-shadow: 0px 5px rgba(0, 0, 0, 0.2)
 }
 ::ng-deep .p-component-overlay{
   width: 45%;
@@ -501,3 +503,14 @@ td[rowspan] {
   display: flex;
   justify-content: flex-end;
 }
+.btnSave{
+  background-color: #d10d0d !important;
+  border: 1px solid #d10d0d !important;
+  float: right !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  margin-right: 0px !important;
+  }
+  ::ng-deep .p-sidebar .p-sidebar-footer{
+    margin-bottom: 5% !important;
+  }

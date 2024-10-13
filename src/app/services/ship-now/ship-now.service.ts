@@ -55,6 +55,9 @@ export class ShipNowService {
   getTimelineData(): Observable<any> {
     return this.http.get<any>(`${this.baseUrl}/formOperations/shipments`);
   }
+  updateReturnLabel(payload: any): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}/shipRequest/UpdateReturnLabel`, payload);
+  }
 
   sendFedExRequest(payload:any): Observable<any> {
     return this.http.post<any>(`${this.fedExUrl}`,payload);

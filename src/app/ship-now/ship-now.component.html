@@ -47,6 +47,7 @@
             *ngSwitchCase="'routing-billing-detail'"
             [refreshFlag]="refreshFlag"
             [shipment]="selectedOrder"
+            [returnLabel] = "returnLabel"
           ></app-routing-billing-detail>
           <!-- <p *ngSwitchCase="'additional-info'">
             This tab contains Additional Info. This is some dummy text for the
