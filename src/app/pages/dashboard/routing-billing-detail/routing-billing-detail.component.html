@@ -110,7 +110,7 @@
           <!-- Add any additional form elements here -->
         </div>
         <p-sidebar [(visible)]="popupVisible" styleClass="popupCls" position="right" [baseZIndex]="10000" [modal]="false"
-          [style]="{width:'50%',height:'125vh'}">
+          [style]="{width:'39%',height:'100vh'}">
           <ng-template pTemplate="header">
             <span class="font-semibold text-xl">
               {{popupHeader}}
@@ -118,8 +118,8 @@
           </ng-template>
           <ng-template pTemplate="content">
             <div style="display:flex;flex-direction: column; justify-content: space-between;">
-              <div>
-                <div *ngFor="let fieldArr of popupFields; index as i">
+              <div class="popupcontainer">
+                <div class="poup-content" *ngFor="let fieldArr of popupFields; index as i">
                   <div *ngIf="popupSubcontainer.containerNames[i]" class="subTitle"> {{popupSubcontainer.containerNames[i]}}
                   </div>
                   <div class="routeBill" [ngClass]="popupSubcontainer?.cls">
@@ -137,9 +137,9 @@
             </div>
           </ng-template>
           <ng-template pTemplate="footer">
-            <div style="height:40px;" class="popup-footer">
-              <button class="footerBtn cancelBtn" (click)="onPopUpHide($event)">Cancel</button>
-              <button class="footerBtn saveBtn">Save</button>
+            <div style="height:38px;" class="popup-footer">
+              <button class="footerBtn btncancel" (click)="onPopUpHide($event)">Cancel</button>
+              <button class="btn-default-css btnSave">Save</button>
             </div>
           </ng-template>
         </p-sidebar>
