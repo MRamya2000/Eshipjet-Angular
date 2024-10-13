@@ -82,6 +82,7 @@ export class ShipRequestComponent implements OnInit {
   colorCache: { [key: string]: string } = {};
   footerlenght: any = '';
   pdfserviceName: any = '';
+  returnLableSidebar:boolean = false;
   columns = [
     {
       header: 'Location Name',
@@ -293,6 +294,7 @@ export class ShipRequestComponent implements OnInit {
   ConfigKey = 'shiprequest';
   loadAllTackStatusFlag: boolean;
   displayTrackStatusArray: any;
+  baseImgUrl: string;
 
   constructor(
     private router: Router,
@@ -380,6 +382,15 @@ export class ShipRequestComponent implements OnInit {
             ShipmentLevelSpecialServices,
             ShipmentSpecialServiceTypes
           }
+          let returnLbl;
+          if(payload?.shippingDocuments?.length){
+            returnLbl = payload?.shippingDocuments.find(rec=>rec?.contentType == 'Return Label');
+            if(returnLbl){
+              this.baseImgUrl = ("data:image/png;base64,"+returnLbl?.encodedLabel);
+              this.returnLableSidebar = true;
+              return;
+            }
+          }
       this.shipNowService?.sendCarrierRequest(payload,endPoint).subscribe({
         next: (response) => {
           // Check if the status is 'Error'
@@ -391,10 +402,34 @@ export class ShipRequestComponent implements OnInit {
             this.warningPopup.showWarning(errorMessage);
             return; // Exit the function without making the second API call
           }
+          this.returnLableSidebar = true;
+          let shipDoc = responses?.shippingDocuments || [],
+              returnLbl = shipDoc.find(rec=>rec?.contentType == 'Return Label');
+          this.baseImgUrl = ("data:image/png;base64,"+returnLbl?.encodedLabel) || "";
+          let updateReturnPayload = {
+            "DocumentNumber": responses?.HeaderInfo?.DocumentNumber,
+            "id":responses?.id,
+            "shippingDocuments": responses?.shippingDocuments
+        }
+          this.shipNowService?.updateReturnLabel(updateReturnPayload).subscribe({
+            next: (response) => {
+              // Check if the status is 'Error'
+              let responses = Array.isArray(response) ? response[0]:response;
+              if (responses.status === 'Error') {
+                const errorMessage = responses.Errors
+                  ? responses.Errors.join(', ')
+                  : 'Unknown error occurred.';
+                this.warningPopup.showWarning(errorMessage);
+                return; // Exit the function without making the second API call
+              }
+            },
+            error: (err) => {
+              console.error('Error in updateReturnLabel API call:', err);
+            }
+          })
         },
         error: (err) => {
           console.error('Error in '+endPoint+ ' API call:', err);
-          this.warningPopup.showWarning(`Error processing ${endPoint} request. Please try again.`);
         }
       })
     }
@@ -1523,6 +1558,9 @@ getLatestRecords(data) {
           };
       }
   });
+}
+handleReturnLableSidebar(){
+  this.returnLableSidebar = false;
 }
 
 }

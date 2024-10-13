@@ -248,3 +248,28 @@
     
   </div>
 </p-sidebar>
+<p-sidebar [(visible)]="returnLableSidebar" position="right" [dismissible]="false"
+  [style]="{'width': '39%', 'height': '101vh','margin-top':'-5rem'}" [showCloseIcon]="false" showheader="false"
+  [modal]="false" (onHide)="handleReturnLableSidebar()" styleClass="ui-sidebar-lg">
+  <ng-template pTemplate="header">
+    <span class="font-semibold text-xl">Return Label</span>
+    <button type="button" class="p-button p-component p-button-icon-only" style="float: right;"
+      (click)="handleReturnLableSidebar()" aria-label="Close">
+      <span class="p-button-icon p-c" aria-hidden="true">
+        <i class="pi pi-times" style="font-size: 1.5em;"></i> <!-- PrimeNG icon for close -->
+      </span>
+    </button>
+  </ng-template>
+  <div class="p-fluid custom-form-container">
+    <div><img src={{baseImgUrl}}/></div>
+  </div>
+  <ng-template pTemplate="footer">
+    <div class="row p-fluid pt-0">
+      <div class="d-flex">
+        <div class="p-d-flex footer-save">
+          <button class="btn-default-css btnSave" (click)="handleReturnLableSidebar()">Close</button>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</p-sidebar>
