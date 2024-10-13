@@ -236,7 +236,6 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
   }
 
   paymentTypeOnChange(value){
-    debugger
     if (value.value==="THIRDPARTY"){
       this.thirdPartyFlag=true
       if(this.shipment.CarrierDetails.Carrier?.CarrierName==='UPS'){

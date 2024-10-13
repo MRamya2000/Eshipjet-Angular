@@ -653,6 +653,7 @@ export class ShipNowComponent {
         ShipmentLevelSpecialServices:packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
       InternationalDetails: {
         ItemInfo: internationalData.map((item) => ({
+          HU: item.HU,
           ItemNo: item.product,
           ProductNo: item.product,
           Description: item.description,
