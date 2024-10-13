@@ -99,13 +99,15 @@ export class UserRolesComponent implements OnInit {
   masterList: any[];
   moduleList: any[];
   xLocationId: any;
-  xLocationName:any;
 
   constructor(private xfservice: ERPSHIPService,
     private userdata: UserDataService,
     private zIndexService : ZIndexService,
 
   ) {
+  }
+   
+  ngOnInit(): void {
     this.masterList= masterList;
     this.moduleList= moduleList;
     this.xfservice.getLocationMasterData().subscribe((data) => {
@@ -113,14 +115,14 @@ export class UserRolesComponent implements OnInit {
       this.locationMasterData = data;
       this.xLocationId=this.locationMasterData.xLocationId
       this.locations = Object.assign(this.locationMasterData['location']);
+      this.loadData();
     });
-    
-  }
    
-  ngOnInit(): void {
+  }
+
+  loadData(){
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.resetForm()
-    this.onLocationChange(this.xLocationId)
     this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
       
       this.roleDataBackup = data.map(item=> item.details)
@@ -129,7 +131,9 @@ export class UserRolesComponent implements OnInit {
         {
       
           this.roleDataBackup.forEach((item: any) => {
-              item.buttonItem=this.generateItems(item)
+              item.buttonItem=this.generateItems(item);
+              const locationDetails= this.locations.find(location => location.LocationId === item.LocationId);
+              item.LocationName=locationDetails?.LocationName||null;
           });
           const totalCount=this.roleDataBackup.length;
           const activeCount = this.roleDataBackup.filter(item => item.IsActive).length;
@@ -247,7 +251,6 @@ export class UserRolesComponent implements OnInit {
   resetForm(){
     this.roleFormData={
       "LocationId": this.xLocationId,
-      "LocationName": this.xLocationName,
       "code": "",
       "name": "",
       "IsActive": true,
@@ -348,16 +351,5 @@ filterByThumbnail(value){
     this.roleData=this.roleDataBackup.filter(item => !item.IsActive);
   }
 }
-
-onLocationChange(value) {
-  const selectedLocation = this.locations.find(location => location.LocationId === value);
-  if (selectedLocation) {
-    this.roleFormData.LocationName = selectedLocation.LocationName;
-    this.xLocationName = selectedLocation.LocationName;
-  } else {
-    this.roleFormData.LocationName = null; 
-  }
-}
-
 
 }

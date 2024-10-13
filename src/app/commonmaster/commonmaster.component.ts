@@ -153,8 +153,11 @@ export class CommonMasterComponent {
         })
       });
       this.actionableDropdowns = [...actionableDropdowns];
+      this.loadData();
     });
+  }
 
+  loadData(){
     this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
       let requiredMasterData = data.map(item=> item.details);
         this.currentMasterDataBackup = requiredMasterData;
@@ -162,7 +165,9 @@ export class CommonMasterComponent {
           {
         
             this.currentMasterDataBackup.forEach((item: any) => {
-                item.buttonItem=this.generateItems(item)
+                item.buttonItem=this.generateItems(item);
+                const locationDetails= this.locationMasterData.location.find(location => location.LocationId === item.LocationId);
+              item.LocationName=locationDetails?.LocationName||null;
             });
             let filterStr = this.currentMaster?.thumbNailFilter;
             const totalCount=this.currentMasterDataBackup.length;
@@ -320,10 +325,16 @@ filterByThumbnail(value){
 }
 onDropdownChange(event,data:any = {}){
   if(data?.isActionable){
+    let dropDownValObj = {};
     let selectedOptData = data?.options?.find(rec=>event.value == rec[data.optionValue]) || {};
+    if(data?.isOptionLabelMapToPayLoad){
+      dropDownValObj[data?.optionValue]=event?.value;
+      dropDownValObj[data?.optionLabel]=selectedOptData[data?.optionLabel];
+    }else{
+      dropDownValObj[data?.optionValue]=event?.value;
+    }
     selectedOptData = data?.bindData ? selectedOptData : {
-                        [data?.optionValue]:event?.value,
-                        [data?.optionLabel]:selectedOptData[data?.optionLabel]
+                        ...dropDownValObj
                        };
     selectedOptData = selectedOptData || {};
     this.masterFormData = {

@@ -24,11 +24,14 @@ export class DocumentsComponent implements OnInit {
     if(data)
     {
      this.shippingDocuments = data.shippingDocuments;
+     this.mapSplitBtn();
+     
     }
   }
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['shipment'] && this.shipment) {
       this.shippingDocuments = this.shipment.shippingDocuments;    
+     this.mapSplitBtn();
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
       this.shippingDocuments=[]
@@ -238,5 +241,29 @@ printDocument(encodedDocument: string, docType: string) {
   }
 }
 
+generateItems = (product) => {
+  // this.cdr.detectChanges();
+  return [
+    
+    {
+      label: 'Download',
+      command: () => {
+        this.downloadDocument(product.encodedLabel, product.description, product.docType);
+      },
+    },
+    {
+      label: 'Print',
+      command: () => {
+        this.printDocument(product.encodedLabel, product.docType);
+      },
+    },
+  ];
+};
+
+mapSplitBtn(){
+  this.shippingDocuments.forEach((item)=>{
+    item.buttonItem=this.generateItems(item)
+   });
+}
 
 }

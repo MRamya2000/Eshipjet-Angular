@@ -1588,6 +1588,12 @@ export class ShipNowComponent {
   }
   colConfigReceiveData(data){
     const response = JSON.parse(JSON.stringify(data));
+    response.forEach((item)=>{
+      if(item.header === "Cartonization" || item.header === "Return Label"){
+        item.visible=false;
+      }
+
+    })
     this.checkForShipNowConfiguration(response)
   }
 
