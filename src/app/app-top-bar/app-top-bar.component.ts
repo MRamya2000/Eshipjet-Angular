@@ -23,7 +23,7 @@ import { SidenavService } from '../services/sidenav.service';
 export class AppTopBarComponent {
   showNavbar: boolean = false;
   isOpen: boolean = false;
-  excludedUrls = ['/home/shipnow', '/home/shiprequestmodal','home/copilot','/home/routingguidemodal']; // URLs where sidenav should not work
+  excludedUrls = ['/home/shipnow', '/home/shiprequestmodal','home/copilot','/home/routingguidemodal', '/home/AddEEIPopup']; // URLs where sidenav should not work
   zIndexValue: number = 999;
   positionValue = 'fixed';
   isDataLoaded: boolean = false;
