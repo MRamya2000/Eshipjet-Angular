@@ -40,11 +40,11 @@ export class ReportsComponent implements AfterViewInit {
   footerHeight: number = 0;
   todate: Date = new Date();
   fromdate: Date = new Date();
+  locationOptions: any[] = [];
+  selectedLocation: string | null = null;
+  onloadlocationId: string = '';
   barPadding = 40;
-  requestDateRange = {
-    fromdate: new Date(new Date().setMonth(new Date().getMonth() - 3)),
-    todate: new Date(),
-  };
+
   chart = {
     type: ChartType.LineChart,
     data: [
@@ -75,6 +75,7 @@ export class ReportsComponent implements AfterViewInit {
     width: 500,
   };
   private sidenavSubscription!: Subscription;
+
   constructor(
     private xfservice: ERPSHIPService,
     private dialogService: DialogService,
@@ -86,107 +87,13 @@ export class ReportsComponent implements AfterViewInit {
   }
 
   ngOnInit() {
-    this.tableInfo = [
-      {
-        carrier: 'FedEx',
-        shiping_method: 'FedEx Ground',
-        no_of_shipments: '10',
-        total_cost: '100',
-        freight_cost: '80',
-        surcharges: '60',
-        avg_cost_per_shippment: '200',
-      },
-      {
-        carrier: 'UPS',
-        shiping_method: 'UPS Ground',
-        no_of_shipments: '9',
-        total_cost: '70',
-        freight_cost: '90',
-        surcharges: '60',
-        avg_cost_per_shippment: '150',
-      },
-      {
-        carrier: 'SAIA',
-        shiping_method: 'SAIA',
-        no_of_shipments: '6',
-        total_cost: '60',
-        freight_cost: '40',
-        surcharges: '30',
-        avg_cost_per_shippment: '25',
-      },
-      {
-        carrier: ' ',
-        shiping_method: '',
-        no_of_shipments: '',
-        total_cost: '',
-        freight_cost: '',
-        surcharges: '',
-        avg_cost_per_shippment: '',
-      },
-      {
-        carrier: '',
-        shiping_method: '',
-        no_of_shipments: '',
-        total_cost: '',
-        freight_cost: '',
-        surcharges: '',
-        avg_cost_per_shippment: '',
-      },
-      {
-        carrier: '',
-        shiping_method: '',
-        no_of_shipments: '',
-        total_cost: '',
-        freight_cost: '',
-        surcharges: '',
-        avg_cost_per_shippment: '',
-      },
-      {
-        carrier: '',
-        shiping_method: '',
-        no_of_shipments: '',
-        total_cost: '',
-        freight_cost: '',
-        surcharges: '',
-        avg_cost_per_shippment: '',
-      },
-      {
-        carrier: '',
-        shiping_method: '',
-        no_of_shipments: '',
-        total_cost: '',
-        freight_cost: '',
-        surcharges: '',
-        avg_cost_per_shippment: '',
-      },
-      {
-        carrier: '',
-        shiping_method: '',
-        no_of_shipments: '',
-        total_cost: '',
-        freight_cost: '',
-        surcharges: '',
-        avg_cost_per_shippment: '',
-      },
-      {
-        carrier: '',
-        shiping_method: '',
-        no_of_shipments: '',
-        total_cost: '',
-        freight_cost: '',
-        surcharges: '',
-        avg_cost_per_shippment: '',
-      },
-      {
-        carrier: '',
-        shiping_method: '',
-        no_of_shipments: '',
-        total_cost: '',
-        freight_cost: '',
-        surcharges: '',
-        avg_cost_per_shippment: '',
-      },
-    ];
+    this.xfservice.getLocationMasterData().subscribe((data) => {
+      this.locationOptions = data?.location;
+      this.onloadlocationId = data?.location[0].LocationId;
+      this.selectedLocation = this.onloadlocationId;
+      this.processDashBoardrequest();
+    });
+
     this.dashboardList = [
       {
         icon: '/assets/images/quotenow.png',
@@ -207,6 +114,7 @@ export class ReportsComponent implements AfterViewInit {
         active: false,
       },
     ];
+
     this.sidenavSubscription = this.sidenavService.sidenavState$.subscribe(
       (isOpen) => {
         this.isOpen = isOpen;
@@ -214,7 +122,7 @@ export class ReportsComponent implements AfterViewInit {
       }
     );
     $('#example').DataTable();
-    this.processDashBoardrequest();
+
     this.setViewSize();
     this.layoutService.headerHeight$.subscribe((height) => {
       this.headerHeight = height;
@@ -225,15 +133,27 @@ export class ReportsComponent implements AfterViewInit {
       this.setTableHeight();
     });
   }
-
+  requestDateRange = {
+    fromdate: new Date(new Date().setMonth(new Date().getMonth() - 3)),
+    todate: new Date(),
+    locationid: this.selectedLocation,
+  };
   processDashBoardrequest() {
-    // alert('enetered');
     console.log('Request_Date: ' + this.requestDateRange);
+    this.requestDateRange = {
+      //fromdate: new Date(new Date().setMonth(new Date().getMonth() - 3)),
+      fromdate: this.requestDateRange.fromdate,
+      todate: new Date(),
+      locationid: this.selectedLocation,
+    };
     this.xfservice
       .getDashBoardData(this.requestDateRange)
       .subscribe((responsedata) => {
         console.log('Dashboard Response: ' + JSON.stringify(responsedata));
         this.appendshipmentsbyvolume(responsedata);
+        this.appendshipmentsbyweight(responsedata);
+        this.appendshipmentsbyfreight(responsedata);
+        this.transformResponse(responsedata.getShipmentsMatrix);
       });
   }
   @HostListener('window:resize', ['$event'])
@@ -254,10 +174,11 @@ export class ReportsComponent implements AfterViewInit {
     // Set width as 31.25vw (equivalent to 600px for a 1920px viewport width)
   }
 
-  // pieChartData1 = [];
+  pieChartData1 = [];
   appendshipmentsbyvolume(responsedata: any) {
     const carriers = responsedata.getCarrierWiseCountByDate.carriers;
     const datasets = responsedata.getCarrierWiseCountByDate.datasets;
+    console.log('Carriers: ' + JSON.stringify(carriers));
     // Iterate over carriers
     this.pieChartData1 = carriers.map((carrier) => {
       // Sum the dataset for the current carrier
@@ -269,27 +190,58 @@ export class ReportsComponent implements AfterViewInit {
     });
   }
 
-  pieChartData1 = [
-    { name: 'Warehouse', value: 14 },
-    { name: 'Air Freight', value: 9 },
-    { name: 'LTL', value: 9 },
-    { name: 'TL', value: 71 },
-  ];
+  pieChartData2 = [];
+  appendshipmentsbyweight(responsedata: any) {
+    const carriers = responsedata.getCountByShipmentbyWeight.carriers;
+    const datasets = responsedata.getCountByShipmentbyWeight.datasets;
 
-  pieChartData2 = [
-    { name: 'Warehouse', value: 21 },
-    { name: 'Air Freight', value: 36 },
-    { name: 'LTL', value: 9 },
-    { name: 'TL', value: 9 },
-    { name: 'Parcel', value: 21 },
-  ];
+    // Iterate over carriers
+    this.pieChartData2 = carriers.map((carrier) => {
+      // Sum the dataset for the current carrier
+      const totalValue = datasets[carrier].reduce(
+        (acc, value) => acc + value,
+        0
+      );
+      return { name: carrier, value: totalValue };
+    });
+  }
+  barChartData = [];
+  appendshipmentsbyfreight(responsedata: any) {
+    const carriers = responsedata.getCountByShipmentbyFreight.carriers;
+    const datasets = responsedata.getCountByShipmentbyFreight.datasets;
 
-  barChartData = [
-    { name: 'Plant A', value: 120000 },
-    { name: 'Plant B', value: 650000 },
-    { name: 'Plant C', value: 300000 },
-    { name: 'Plant D', value: 950000 },
-  ];
+    // Iterate over carriers
+    this.barChartData = carriers.map((carrier) => {
+      // Sum the dataset for the current carrier
+      const totalValue = datasets[carrier].reduce(
+        (acc, value) => acc + value,
+        0
+      );
+      return { name: carrier, value: totalValue };
+    });
+  }
+
+  // pieChartData1 = [
+  //   { name: 'Warehouse', value: 14 },
+  //   { name: 'Air Freight', value: 9 },
+  //   { name: 'LTL', value: 9 },
+  //   { name: 'TL', value: 71 },
+  // ];
+
+  // pieChartData2 = [
+  //   { name: 'Warehouse', value: 21 },
+  //   { name: 'Air Freight', value: 36 },
+  //   { name: 'LTL', value: 9 },
+  //   { name: 'TL', value: 9 },
+  //   { name: 'Parcel', value: 21 },
+  // ];
+
+  // barChartData = [
+  //   { name: 'Plant A', value: 120000 },
+  //   { name: 'Plant B', value: 650000 },
+  //   { name: 'Plant C', value: 300000 },
+  //   { name: 'Plant D', value: 950000 },
+  // ];
   yAxisTickFormatting = (value: number): string => {
     return value >= 1000 ? `${value / 1000}k` : `${value}`;
   };
@@ -301,114 +253,138 @@ export class ReportsComponent implements AfterViewInit {
   };
 
   displayedColumns: string[] = [
-    'vendor',
-    'plantname',
-    'totalShipments',
-    'totalOrderqty',
+    'location',
+    'locationname',
+    'carrier',
     'totalweight',
-    'totalFreight',
+    'totalpackages',
+    'totalfreight',
+    'totaldiscountfreight',
+    'averagefreight',
   ];
+  dataSource = new MatTableDataSource<any>();
+  transformResponse(response: any) {
+    const transformedData = [];
 
-  ELEMENT_DATA = [
-    {
-      vendor: '1001',
-      plantname: 'Plant A',
-      totalShipments: 414,
-      totalOrderqty: 100,
-      totalweight: 500,
-      totalFreight: 1020,
-    },
-    {
-      vendor: '1002',
-      plantname: 'Plant B',
-      totalShipments: 104,
-      totalOrderqty: 120,
-      totalweight: 180,
-      totalFreight: 1500,
-    },
-    {
-      vendor: '1003',
-      plantname: 'Plant C',
-      totalShipments: 78,
-      totalOrderqty: 55,
-      totalweight: 350,
-      totalFreight: 1365,
-    },
-    {
-      vendor: '1004',
-      plantname: 'Plant D',
-      totalShipments: 78,
-      totalOrderqty: 55,
-      totalweight: 350,
-      totalFreight: 1365,
-    },
-    {
-      vendor: '1005',
-      plantname: 'Plant E',
-      totalShipments: 78,
-      totalOrderqty: 55,
-      totalweight: 350,
-      totalFreight: 1365,
-    },
-    {
-      vendor: '1006',
-      plantname: 'Plant F',
-      totalShipments: 78,
-      totalOrderqty: 55,
-      totalweight: 350,
-      totalFreight: 1365,
-    },
-    {
-      vendor: '1007',
-      plantname: 'Plant G',
-      totalShipments: 78,
-      totalOrderqty: 55,
-      totalweight: 350,
-      totalFreight: 1365,
-    },
-    {
-      vendor: '1008',
-      plantname: 'Plant G',
-      totalShipments: 78,
-      totalOrderqty: 55,
-      totalweight: 350,
-      totalFreight: 1365,
-    },
-    {
-      vendor: '1009',
-      plantname: 'Plant G',
-      totalShipments: 78,
-      totalOrderqty: 55,
-      totalweight: 350,
-      totalFreight: 1365,
-    },
-    {
-      vendor: '1010',
-      plantname: 'Plant G',
-      totalShipments: 78,
-      totalOrderqty: 55,
-      totalweight: 350,
-      totalFreight: 1365,
-    },
-    {
-      vendor: '1011',
-      plantname: 'Plant G',
-      totalShipments: 78,
-      totalOrderqty: 55,
-      totalweight: 350,
-      totalFreight: 1365,
-    },
-    {
-      vendor: '10',
-      plantname: 'Plant G',
-      totalShipments: 78,
-      totalOrderqty: 55,
-      totalweight: 350,
-      totalFreight: 1365,
-    },
-    // Add more rows as needed
-  ];
-  dataSource = new MatTableDataSource(this.ELEMENT_DATA);
+    // Iterate through each carrier in the response and create table rows
+    response.carriers.forEach((carrier: string) => {
+      const dataset = response.datasets[carrier];
+      const row = {
+        location: dataset[0],
+        locationname: dataset[1],
+        carrier: dataset[2],
+        totalweight: dataset[3],
+        totalpackages: dataset[4],
+        totalfreight: '$' + dataset[5],
+        totaldiscountfreight: '$' + dataset[6],
+        averagefreight: '$' + dataset[7],
+      };
+      transformedData.push(row);
+    });
+    this.dataSource = new MatTableDataSource(transformedData);
+    // return transformedData;
+  }
+
+  // ELEMENT_DATA = [
+  //   {
+  //     vendor: '1001',
+  //     plantname: 'Plant A',
+  //     totalShipments: 414,
+  //     totalOrderqty: 100,
+  //     totalweight: 500,
+  //     totalFreight: 1020,
+  //   },
+  //   {
+  //     vendor: '1002',
+  //     plantname: 'Plant B',
+  //     totalShipments: 104,
+  //     totalOrderqty: 120,
+  //     totalweight: 180,
+  //     totalFreight: 1500,
+  //   },
+  //   {
+  //     vendor: '1003',
+  //     plantname: 'Plant C',
+  //     totalShipments: 78,
+  //     totalOrderqty: 55,
+  //     totalweight: 350,
+  //     totalFreight: 1365,
+  //   },
+  //   {
+  //     vendor: '1004',
+  //     plantname: 'Plant D',
+  //     totalShipments: 78,
+  //     totalOrderqty: 55,
+  //     totalweight: 350,
+  //     totalFreight: 1365,
+  //   },
+  //   {
+  //     vendor: '1005',
+  //     plantname: 'Plant E',
+  //     totalShipments: 78,
+  //     totalOrderqty: 55,
+  //     totalweight: 350,
+  //     totalFreight: 1365,
+  //   },
+  //   {
+  //     vendor: '1006',
+  //     plantname: 'Plant F',
+  //     totalShipments: 78,
+  //     totalOrderqty: 55,
+  //     totalweight: 350,
+  //     totalFreight: 1365,
+  //   },
+  //   {
+  //     vendor: '1007',
+  //     plantname: 'Plant G',
+  //     totalShipments: 78,
+  //     totalOrderqty: 55,
+  //     totalweight: 350,
+  //     totalFreight: 1365,
+  //   },
+  //   {
+  //     vendor: '1008',
+  //     plantname: 'Plant G',
+  //     totalShipments: 78,
+  //     totalOrderqty: 55,
+  //     totalweight: 350,
+  //     totalFreight: 1365,
+  //   },
+  //   {
+  //     vendor: '1009',
+  //     plantname: 'Plant G',
+  //     totalShipments: 78,
+  //     totalOrderqty: 55,
+  //     totalweight: 350,
+  //     totalFreight: 1365,
+  //   },
+  //   {
+  //     vendor: '1010',
+  //     plantname: 'Plant G',
+  //     totalShipments: 78,
+  //     totalOrderqty: 55,
+  //     totalweight: 350,
+  //     totalFreight: 1365,
+  //   },
+  //   {
+  //     vendor: '1011',
+  //     plantname: 'Plant G',
+  //     totalShipments: 78,
+  //     totalOrderqty: 55,
+  //     totalweight: 350,
+  //     totalFreight: 1365,
+  //   },
+  //   {
+  //     vendor: '10',
+  //     plantname: 'Plant G',
+  //     totalShipments: 78,
+  //     totalOrderqty: 55,
+  //     totalweight: 350,
+  //     totalFreight: 1365,
+  //   },
+  //   // Add more rows as needed
+  // ];
+  // dataSource = new MatTableDataSource(this.ELEMENT_DATA);
 
   toggle() {
     this.isOpen = !this.isOpen;
@@ -439,6 +415,7 @@ export class ReportsComponent implements AfterViewInit {
     setTimeout(() => {
       this.setTableHeight();
     }, 0);
+    this.ngOnInit();
   }
   @HostListener('window:resize', ['$event'])
   onResizeTable(event: Event) {

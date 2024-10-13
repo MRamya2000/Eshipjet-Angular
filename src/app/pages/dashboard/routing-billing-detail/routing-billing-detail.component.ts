@@ -15,6 +15,7 @@ import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
 export class RoutingBillingDetailComponent implements OnChanges,OnInit {
   @Input() shipment!: any;
   @Input() refreshFlag: boolean = false;
+  @Input() returnLabel: any={}
   todayDate: Date = new Date();
   Original_LocationMasterData: any;
   carrierData: any [] = [];
@@ -36,7 +37,9 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
   popupHeader : string = "";
   popupCls : string="";
   popupSubcontainer : any = {};
-  additionalOptionsFormData : any = {};
+  additionalOptionsFormData : any = {
+    returnLabel:this?.returnLabel.visible ?? false
+  };
   isConsLoaded:boolean=false;
   costCenter :any = [];
   thirdPartyFlag: boolean;
@@ -113,6 +116,9 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
     {
       const value = event?.value?.CarrierName || event.CarrierName;
       this.selectedCarrierData = this.detailsData[value] || [];
+      if(Object.keys(this.returnLabel).length && this.returnLabel && this.returnLabel?.name == "returnLabel"){
+        this.additionalOptionsFormData.returnLabel = this.returnLabel?.visible;
+      }
       this.carrierServiceData = this.allCarrierServicesData.filter((rec)=>{
         return rec.CarrierName == value;
       });

@@ -256,7 +256,7 @@
 }
 .popup-footer{
   display: flex;
-  margin-top: 20px;
+  margin-top: 0px;
   justify-content: space-between;
   width:100%;
 }
@@ -295,10 +295,6 @@
 }
 .cancelBtn{
   background-color: lightgray;
-}
-.saveBtn{
-  background-color: #001F54;
-  color:#fff;
 }
 .p-calendar.p-calendar-w-btn{
   width:100%;
@@ -358,4 +354,66 @@
 
 ::ng-deep .p-datatable .p-datatable-thead>tr>th {
   border-width: 0px 1px 1px 0 !important;
+}
+
+::ng-deep .p-sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.9rem !important;
+  padding-top: 1.5rem !important;
+  padding-bottom: 1.5rem !important;
+  background-color: white !important;
+  font-family: AvenirNextCyrMedium !important;
+  box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
+}
+
+::ng-deep .popupcontainer{
+  padding-top: 1.5rem;
+  padding-bottom: 0.5rem;
+  box-shadow: none !important;
+}
+
+.poup-content {
+    background: #fff !important;
+    border-radius: 4px !important;
+    height: 417px;
+    padding: 0.5rem !important;
+    padding-left: 15px !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+::ng-deep .p-sidebar-footer {
+  border-top: 1px solid #ccc !important;
+  display: flex;
+  justify-content: end;
+  padding: 0.7rem 1rem 0.8rem 1.3rem !important;
+  margin: 0px !important;
+}
+
+.btnSave {
+  background-color: #4ea732 !important;
+  border: 1px solid #4ea732 !important;
+  float: right !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  margin-right: 0px !important;
+  border-radius: 4px !important;
+  height: 40px !important;
+  padding: 7px 30px !important;
+}
+
+.btnSave:hover {
+  background-color: #258f1d !important;
+  border: 1px solid #258f1d !important;
+}
+
+.btncancel {
+  font-size: 16px !important;
+  margin-right: 0px !important;
+  border-radius: 4px !important;
+  height: 40px !important;
+  padding: 7px 30px !important;
+  border: 1.06px solid #6D6E73;
+  background-color: none !important;
+  color: #6D6E73;
 }
