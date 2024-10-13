@@ -515,8 +515,8 @@ let fedExFields = [
     ],
   },
   {
-    name: "returnlabel",
-    label: "Return label",
+    name: "returnLabel",
+    label: "Return Label",
     type: "checkbox",
     cls: "check-container",
     action: true,

@@ -135,7 +135,7 @@ export class CommonMasterComponent {
       this.pageTitle = this.currentMaster?.pageTitle;
       this.formFieldSections = this.currentMaster?.formFieldSections;
     });
-     
+    
     // Call the service method to post the column conf   masterPageData
     let actionableDropdowns = [];
     this.xfservice.getLocationMasterData().subscribe((data) => {
@@ -325,10 +325,16 @@ filterByThumbnail(value){
 }
 onDropdownChange(event,data:any = {}){
   if(data?.isActionable){
+    let dropDownValObj = {};
     let selectedOptData = data?.options?.find(rec=>event.value == rec[data.optionValue]) || {};
+    if(data?.isOptionLabelMapToPayLoad){
+      dropDownValObj[data?.optionValue]=event?.value;
+      dropDownValObj[data?.optionLabel]=selectedOptData[data?.optionLabel];
+    }else{
+      dropDownValObj[data?.optionValue]=event?.value;
+    }
     selectedOptData = data?.bindData ? selectedOptData : {
-                        [data?.optionValue]:event?.value,
-                        // [data?.optionLabel]:selectedOptData[data?.optionLabel]
+                        ...dropDownValObj
                        };
     selectedOptData = selectedOptData || {};
     this.masterFormData = {

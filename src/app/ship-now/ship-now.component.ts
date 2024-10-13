@@ -91,6 +91,7 @@ export class ShipNowComponent {
   voidPayload: any = {};
   dataFromShipRequest: any = {};
   VoidShipmentPayload: {};
+  returnLabel:any={};
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -290,10 +291,11 @@ export class ShipNowComponent {
         ],
       },
       id: 86,
-      ShipmentSpecialServiceTyeps: [],
+      ShipmentSpecialServiceTypes: [],
+      ShipmentLevelSpecialServices:{}
     };
     // this.triggerRefresh()
-    let dataFromShipRequest = this.rowDataFromShipRequest.getShipFromData(),
+    let dataFromShipRequest = this.rowDataFromShipRequest.getShipFromData() || {},
       dataFromShipRequestCarrierDetails =
         dataFromShipRequest?.CarrierDetails ?? {};
     this.dataFromShipRequest = dataFromShipRequest;
@@ -519,7 +521,27 @@ export class ShipNowComponent {
     if (routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'ABF' || routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'RL') {
       packageClass = '50';
     }
-    let payload: any = {}; 
+    let carName = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName;
+    let ShipmentSpecialServiceTypes = [],
+    ShipmentLevelSpecialServices = {};
+    if((carName == "FedEx" || carName == 'UPS') && Object.keys(this.returnLabel).length ){
+
+      if(this.returnLabel.visible){
+        ShipmentSpecialServiceTypes = ['RETURN'];
+        ShipmentLevelSpecialServices = {
+          "RETURN_SHIPMENT_merchantPhoneNumber": "9999999999",
+          "RETURN_SHIPMENT_allowedSpecialService": "SATURDAY_DELIVERY",
+          "RETURN_SHIPMENT_reason": "111",
+          "RETURN_SHIPMENT_shipDatestamp": "111",
+          "RETURN_SHIPMENT_trackingNumber": "",
+          "RETURN_SHIPMENT_returnType": "PRINT_RETURN_LABEL"
+      }
+      }else{
+        ShipmentSpecialServiceTypes = [];
+        ShipmentLevelSpecialServices = {}
+      }
+    }
+    let payload: any = {};
 
     payload = {
       HeaderInfo: {
@@ -626,8 +648,9 @@ export class ShipNowComponent {
         })) ?? [],
       ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
       id: packNowData?.id ?? 86,
-      ShipmentSpecialServiceTyeps:
-        packNowData?.ShipmentSpecialServiceTyeps ?? [],
+      ShipmentSpecialServiceTypes:
+        packNowData?.ShipmentSpecialServiceTyeps || ShipmentSpecialServiceTypes,
+        ShipmentLevelSpecialServices:packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
       InternationalDetails: {
         ItemInfo: internationalData.map((item) => ({
           ItemNo: item.product,
@@ -659,11 +682,11 @@ export class ShipNowComponent {
           CountryOfMFR: item.countryOfMFR,
           Currency: item.currency,
         })),
-        termsofShipment: '',
+        termsofShipment: 'DDU',
         reasonforExport: 'SOLD',
         customDecVal: '',
         documentsContentType: '',
-        iNTDutiesTaxes: '',
+        iNTDutiesTaxes: 'Recipient',
         dutiesAccountnumber: '',
         bookingConfirmnumber: '',
         B13AFilingOption: '',
@@ -1109,6 +1132,12 @@ export class ShipNowComponent {
         this.autoPackEnabled = this.isAutoPackEnabled(this.tabs);
         this.autoScanEnabled = this.isAutoScanEnabled(this.tabs);
         let dataFromShipRequest = this.rowDataFromShipRequest.getShipFromData();
+        
+        let returnLabel = (Array.isArray(data) && data.length) && data.find(rec=> rec.label == "ReturnLabel");
+        this.returnLabel = returnLabel ? {
+          name:'returnLabel',
+          ...returnLabel
+        }: {};
         if (this.autoPackEnabled) {
           this.sharedService.setAutopack(this.autoPackEnabled);
 
@@ -1117,7 +1146,7 @@ export class ShipNowComponent {
 
             return;
           } else {
-            this.warningPopup.showWarning('Auto Pack cannot be done as Handling Units are already created');
+            dataFromShipRequest.Packages.length && this.warningPopup.showWarning('Auto Pack cannot be done as Handling Units are already created');
             return;
           }
         }
@@ -1309,7 +1338,7 @@ export class ShipNowComponent {
       ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
       id: packNowData?.id ?? 86,
       items: [],
-      ShipmentSpecialServiceTyeps:
+      ShipmentSpecialServiceTypes:
         packNowData?.ShipmentSpecialServiceTyeps ?? [],
       InternationalDetails: {
         ItemInfo: [

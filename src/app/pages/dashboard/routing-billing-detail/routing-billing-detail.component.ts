@@ -15,6 +15,7 @@ import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
 export class RoutingBillingDetailComponent implements OnChanges,OnInit {
   @Input() shipment!: any;
   @Input() refreshFlag: boolean = false;
+  @Input() returnLabel: any={}
   todayDate: Date = new Date();
   Original_LocationMasterData: any;
   carrierData: any [] = [];
@@ -36,9 +37,12 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
   popupHeader : string = "";
   popupCls : string="";
   popupSubcontainer : any = {};
-  additionalOptionsFormData : any = {};
+  additionalOptionsFormData : any = {
+    returnLabel:this?.returnLabel.visible ?? false
+  };
   isConsLoaded:boolean=false;
   costCenter :any = [];
+  thirdPartyFlag: boolean;
   constructor( private xfservice: ERPSHIPService,private dataService:GetAllDataService,private shipNowService:ShipNowService) {
     this.todayDate = new Date();
     this.detailsData = {
@@ -102,6 +106,7 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
     this.shipment.CarrierDetails.ShippingAccount=''
     this.shipment.CarrierDetails.ServiceName=''
     this.shipment.CarrierDetails.Carrier=''
+    this.shipment.CarrierDetails.BillingAccount=''
     this.selectedCarrierData=[]
     this.carrierServiceData=[]
   }
@@ -111,6 +116,9 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
     {
       const value = event?.value?.CarrierName || event.CarrierName;
       this.selectedCarrierData = this.detailsData[value] || [];
+      if(Object.keys(this.returnLabel).length && this.returnLabel && this.returnLabel?.name == "returnLabel"){
+        this.additionalOptionsFormData.returnLabel = this.returnLabel?.visible;
+      }
       this.carrierServiceData = this.allCarrierServicesData.filter((rec)=>{
         return rec.CarrierName == value;
       });
@@ -122,6 +130,12 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
         this.shipment.CarrierDetails.ShippingAccount=locationDetails[0].Account
         this.shipment.CarrierDetails.Carrier.UserId=locationDetails[0].UserId
         this.shipment.CarrierDetails.Carrier.Password=locationDetails[0].Password
+      }
+      this.thirdPartyFlag = this.shipment.CarrierDetails.PaymentType?.value === "Third Party";
+      if (this.thirdPartyFlag) {
+          this.shipment.CarrierDetails.BillingAccount = this.shipment.CarrierDetails.Carrier?.CarrierName === 'UPS' ? '563260' : '';
+      } else {
+          this.shipment.CarrierDetails.BillingAccount = '';
       }
     }
   }
@@ -219,5 +233,16 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
       if (valueA > valueB) return ascending ? 1 : -1;
       return 0;
     });
+  }
+
+  paymentTypeOnChange(value){
+    if (value.value==="Third Party"){
+      this.thirdPartyFlag=true
+      if(this.shipment.CarrierDetails.Carrier?.CarrierName==='UPS'){
+        this.shipment.CarrierDetails.BillingAccount='563260'
+      }
+    }else{
+      this.thirdPartyFlag=false;
+    }
   }
 }

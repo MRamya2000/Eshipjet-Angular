@@ -166,7 +166,8 @@ export const userMaster = {
           optionLabel: 'LocationName',
           optionValue: 'LocationId',
           isActionable:true,
-          bindData:false
+          bindData:false,
+          isOptionLabelMapToPayLoad:false
         },
         {
           name: "CompanyName",

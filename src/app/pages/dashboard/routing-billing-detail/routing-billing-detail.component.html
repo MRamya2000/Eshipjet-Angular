@@ -50,7 +50,7 @@
     <!-- Row for remaining dropdowns and inputs -->
     <div class="row mb-3">
       <!-- Payment Type Dropdown -->
-      <div class="col-md-3">
+      <div  *ngIf="!thirdPartyFlag" class="col-md-3">
         <div class="form-group">
           <label for="paymentType">Payment Type</label>
             <p-dropdown
@@ -58,9 +58,26 @@
             [options]="paymentTypes"
             [(ngModel)]="shipment.CarrierDetails.PaymentType"
             optionLabel="label"  
-            name="PaymentType"
+            name="PaymentType"(onChange)=paymentTypeOnChange($event.value)
             placeholder="Payment Type">
           </p-dropdown>
+        </div>
+      </div>
+      <div *ngIf="thirdPartyFlag" class="col-md-3 d-flex">
+          <div class="form-group px-2" style="width: 50%;">
+            <label for="paymentType">Payment Type</label>
+              <p-dropdown
+              id="paymentType"
+              [options]="paymentTypes"
+              [(ngModel)]="shipment.CarrierDetails.PaymentType"
+              optionLabel="label"  
+              name="PaymentType"(onChange)=paymentTypeOnChange($event.value)
+              placeholder="Payment Type">
+            </p-dropdown>
+        </div>
+          <div class="form-group px-2" style="width: 50%;">
+            <label for="AccountNo">Account No</label>
+            <input id="AccountNo" type="text" name="AccountNo" pInputText class="form-control" [(ngModel)]="shipment.CarrierDetails.BillingAccount"/>
         </div>
       </div>
   
@@ -147,13 +164,13 @@
           <div class="item details-item" [ngClass]="field.cls" *ngFor = "let field of selectedCarrierData">
             <label  *ngIf = "field.type !== 'checkbox'" for={{field.name}}>{{field.label}}</label>
             <input *ngIf = "field.type == 'text'" type = {{field.type}} name={{field.name}} pInputText [(ngModel)]="additionalOptionsFormData[field.name]" (change)="onAdditioanlOptInputChange($event,field)"/>
-            <textarea  *ngIf = "field.type == 'textarea'" name="something" rows="5"cols="30" pInputTextarea [(ngModel)]="field.name"></textarea>
+            <textarea  *ngIf = "field.type == 'textarea'" name="something" rows="5"cols="30" pInputTextarea [(ngModel)]="additionalOptionsFormData[field.name]"></textarea>
             <div class = "checkbox-action">
-              <p-checkbox *ngIf = "field.type == 'checkbox'" name="something" [(ngModel)]="field.name" label={{field.label}} name={{field.name}} value={{field.label}} ></p-checkbox>
+              <p-checkbox *ngIf = "field.type == 'checkbox'" [binary]="true" name="field.name" [(ngModel)]="additionalOptionsFormData[field.name]" label={{field.label}} [value]="additionalOptionsFormData[field.name]" ></p-checkbox>
               <i [ngClass]="field.actionCls" *ngIf = "field.action" (click)="onEditClick($event,field)" class="fa fa-2x fa-pencil-square-o" style="font-size: 1.5rem"></i>
             </div>
-            <p-calendar *ngIf = "field.type == 'date'" name="something" [(ngModel)]="field.name" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay" [minDate]="todayDate" ></p-calendar>
-            <p-dropdown [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'"  name="something" name={{field.name}} [options]="field.options" [(ngModel)]="selectedCostCenter" (onChange)="onAddDetailsDropdownChange($event,field)"></p-dropdown>
+            <p-calendar *ngIf = "field.type == 'date'" name={{field.name}} [(ngModel)]="additionalOptionsFormData[field.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay" [minDate]="todayDate" ></p-calendar>
+            <p-dropdown [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'" name={{field.name}} [options]="field.options" [(ngModel)]="additionalOptionsFormData[field.name]" (onChange)="onAddDetailsDropdownChange($event,field)"></p-dropdown>
           </div>
         </div>
         <div *ngIf = "selectedCarrierData.length == 0" class="routeBill" ></div>
