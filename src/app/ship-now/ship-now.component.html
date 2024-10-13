@@ -27,7 +27,7 @@
       <!-- Use ng-container to handle *ngIf condition -->
       <ng-container *ngFor="let tab of tabs; let i = index">
         <ng-container *ngIf="tab.content !== 'AutoPack' && tab.content !== 'AutoScan'">
-          <mat-tab *ngIf="tab.visible">
+          <mat-tab *ngIf="tab.visible && tab.header != 'Cartonization' && tab.header != 'Return Label'" >
             <ng-template mat-tab-label>
               <!-- Tab Label with Gear Icon -->
               <span cdkDrag cdkDragPreviewClass="background" class="mat-tab-label">
