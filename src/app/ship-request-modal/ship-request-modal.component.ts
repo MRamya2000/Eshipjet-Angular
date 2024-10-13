@@ -242,6 +242,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   isDisabled: boolean;
   refreshDataFlag: boolean;
   addressBookCountries: any;
+  thirdPartyFlag: boolean;
   receiveData(data: any) {
     this.finalColumns = data.map(col=> ({...col}));
     this.allColumns = data.map(col=> ({...col}));
@@ -425,7 +426,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.paymentTypes = [
       { label: 'Sender', value: 'Sender' },
       { label: 'Receipient', value: 'Receipient' },
-      { label: 'Third Party', value: 'ThirdParty' },
+      { label: 'Third Party', value: 'THIRDPARTY' },
       { label: 'Collect', value: 'Collect' },
     ];
     this.paymentTypes.sort((a, b) => a.label.localeCompare(b.label));
@@ -1030,6 +1031,17 @@ if (descriptionIndex !== -1) {
         this.Original_LocationMasterData,
         this.LocationMasterData
       );
+    }
+    if(this.shipment.CarrierDetails.PaymentType?.value==="THIRDPARTY" || this.shipment.CarrierDetails.PaymentType?.value==="Receipient"){
+      this.thirdPartyFlag=true;
+    }
+    else{
+      this.thirdPartyFlag=false;
+    }
+    if (this.thirdPartyFlag) {
+        this.shipment.CarrierDetails.BillingAccount = this.shipment.CarrierDetails?.Carrier === 'UPS' ? '563260' : '';
+    } else {
+        this.shipment.CarrierDetails.BillingAccount = '';
     }
   }
 
@@ -3255,6 +3267,17 @@ triggerMail(DocumentNumber){
   
   },
   });
+  }
+}
+
+paymentTypeOnChange(value){
+  if (value==="THIRDPARTY" || value==="Receipient"){
+    this.thirdPartyFlag=true
+    if(this.shipment.CarrierDetails?.Carrier==='UPS'){
+      this.shipment.CarrierDetails.BillingAccount='563260'
+    }
+  }else{
+    this.thirdPartyFlag=false;
   }
 }
 

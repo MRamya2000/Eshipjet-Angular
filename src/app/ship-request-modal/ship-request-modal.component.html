@@ -371,10 +371,25 @@
                                                 (onChange)="processChange('CarrierDetails', 'Carrier', this.shipment.CarrierDetails['Carrier'], '', '')"></p-dropdown>
 
                                         </div>
-                                        <div class="form-group pt-3">
+                                        
+                                        <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
                                             <label for="paymentType" class="pt-2 pb-2">Payment Type</label>
                                             <p-dropdown id="paymentType" [options]="paymentTypes" [filter]="true"
-                                                [(ngModel)]="shipment.CarrierDetails.PaymentType"></p-dropdown>
+                                                [(ngModel)]="shipment.CarrierDetails.PaymentType" (onChange)=paymentTypeOnChange($event.value)></p-dropdown>
+                                        </div>
+
+                                        <div *ngIf="thirdPartyFlag" class="form-group pt-3" style="display: ruby;">
+                                            <div class="pt-3 px-1" style="width: 50%;">
+                                                <label for="paymentType" class="pt-2 pb-2">Payment Type</label>
+                                            <p-dropdown id="paymentType" [options]="paymentTypes" [filter]="true"
+                                                [(ngModel)]="shipment.CarrierDetails.PaymentType" (onChange)=paymentTypeOnChange($event.value)></p-dropdown>
+                                            </div>
+                                            <div class="pt-3 px-1" style="width: 50%;">
+                                                <label for="BillingAccount" class="pt-2 pb-2">Billing Account No</label>
+                                                <input id="BillingAccount" type="text" pInputText maxlength="30"
+                                                    [(ngModel)]="shipment.CarrierDetails.BillingAccount" />
+                                            </div>
+                                                
                                         </div>
                                         <div class="form-group pt-3">
                                             <label for="costCenter" class="pt-2 pb-2">Cost Center</label>

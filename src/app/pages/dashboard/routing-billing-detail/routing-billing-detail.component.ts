@@ -125,7 +125,12 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
         this.shipment.CarrierDetails.Carrier.UserId=locationDetails[0].UserId
         this.shipment.CarrierDetails.Carrier.Password=locationDetails[0].Password
       }
-      this.thirdPartyFlag = this.shipment.CarrierDetails.PaymentType?.value === "THIRDPARTY";
+      if(this.shipment.CarrierDetails.PaymentType?.value==="THIRDPARTY" || this.shipment.CarrierDetails.PaymentType?.value==="Receipient"){
+        this.thirdPartyFlag=true;
+      }
+      else{
+        this.thirdPartyFlag=false;
+      }
       if (this.thirdPartyFlag) {
           this.shipment.CarrierDetails.BillingAccount = this.shipment.CarrierDetails.Carrier?.CarrierName === 'UPS' ? '563260' : '';
       } else {
@@ -230,7 +235,7 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
   }
 
   paymentTypeOnChange(value){
-    if (value.value==="THIRDPARTY"){
+    if (value.value==="THIRDPARTY" || value.value==="Receipient"){
       this.thirdPartyFlag=true
       if(this.shipment.CarrierDetails.Carrier?.CarrierName==='UPS'){
         this.shipment.CarrierDetails.BillingAccount='563260'
