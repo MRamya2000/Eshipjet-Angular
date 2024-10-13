@@ -135,6 +135,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         partialQuantity: productItem[i]['Partial'] ?? 0,
         s: false,
         isDG: productItem[i]['IsDG'] ?? false,
+        unitWeight: productItem[i]?.UnitWeight || '',
+        unitCost: productItem[i]?.UnitCost || '',
+        HTSCode: productItem[i]?.HTSCode || ''
       };
       this.products.push(newProduct);
     }
@@ -155,6 +158,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           partialQuantity: packProduct[j]['Partial'] ?? 0,
           isSerial: packProduct[j]['IsSerial'] ?? false,
           isDG: packProduct[j]['IsDG'] ?? false,
+          unitWeight: productItem[i]?.UnitWeight || '',
+          unitCost: productItem[i]?.UnitCost || '',
+          HTSCode: productItem[i]?.HTSCode || ''
         };
         packProductList.push(newPack);
       }
@@ -1070,7 +1076,6 @@ mapDataToProducts(data: any): void {
   itemsInfo.forEach(item => {
       // Check if the product already exists in the array
       const existingProductIndex = this.products.findIndex(p => p.product === item.product);
-
       if (existingProductIndex !== -1) {
           // Update existing product
           this.products[existingProductIndex] = {
