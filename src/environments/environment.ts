@@ -3,7 +3,7 @@ export const environment = {
   apiUrl: 'https://eshipjet-stg-srv-atembyaqgjanfdgg.eastus2-01.azurewebsites.net',
   deleteAPI : 'https://sapewmservices-responsible-antelope-aq.cfapps.eu10-004.hana.ondemand.com/transactions/clouddeletehu',
   erpurl : "https://eshipjet-stage-erp-fvckgpg7cfe3f3gk.eastus2-01.azurewebsites.net",
-  shipapiurl : 'https://eshipjet-stg-scp-eqfjhwdvcef2edh6.eastus2-01.azurewebsites.net',
+  shipapiurl : 'http://localhost:3000',
   chatbotServiceUrl : "https://prest-mediating-crane-es.cfapps.eu10-004.hana.ondemand.com/query",
   trackShippingStatusUrl : "https://eshipjet-stg-scp-eqfjhwdvcef2edh6.eastus2-01.azurewebsites.net",
 };

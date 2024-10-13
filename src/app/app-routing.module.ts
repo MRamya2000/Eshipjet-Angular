@@ -40,6 +40,8 @@ import { CommonMasterComponent } from './commonmaster/commonmaster.component';
 import { AddressBookComponent } from './address-book/address-book.component';
 import { UserRolesComponent } from './user-roles/user-roles.component';
 import { BatchShippingComponent } from './batch-shipping/batch-shipping.component';
+import { QuickShipComponent } from './pages/dashboard/quick-ship/quick-ship.component';
+import { QuoteNowComponent } from './pages/dashboard/quote-now/quote-now.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
@@ -54,6 +56,7 @@ const routes: Routes = [
         component: DashBoardComponent,
         pathMatch: 'full',
       },
+
       {
         path: 'Reports',
         component: ReportsComponent,
@@ -73,6 +76,16 @@ const routes: Routes = [
       {
         path: 'DynamicForms',
         component: DynamicformsComponent,
+        pathMatch: 'full',
+      },
+      {
+        path: 'quickShip',
+        component: QuickShipComponent,
+        pathMatch: 'full',
+      },
+      {
+        path: 'quoteNow',
+        component: QuoteNowComponent,
         pathMatch: 'full',
       },
       {

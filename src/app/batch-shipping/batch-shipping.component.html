@@ -38,7 +38,8 @@
       
         <!-- Ship Batch Now Button -->
         <div>
-          <button class="frieghtReviewBtn" (click)="shipBatchNow()">Ship Batch Now</button>
+          <button  [ngClass]="{'disabled-btn': haveOpenOrders}" [disabled]="haveOpenOrders" class="frieghtReviewBtn mr-4" (click)="shipBatchNow()">Ship Batch Now</button>
+          <button  [ngClass]="{'disabled-btn': !haveOpenOrders}" [disabled]="!haveOpenOrders" class="frieghtReviewBtn ml-3" (click)="cancelShipment()">Void Batch Now</button>
         </div>
       
         <!-- Download Icon -->
@@ -276,7 +277,7 @@
 
 <p-sidebar position="right" 
   [dismissible]="false" 
-  [style]="{'width': '45%', 'height': '97vh', 'margin-top':'-5rem'}"  
+  [style]="{'width': '45%', 'height': '97.5vh', 'margin-top':'-5rem'}"  
   [showCloseIcon]="false" 
   [modal]="false" 
   [(visible)]="batchShipment">
@@ -297,11 +298,11 @@
   
   <div style="padding: 20px;height: 62vh;">
     <div class="row mb-3">
-      <div class="col-md-4 d-flex align-items-center">
+      <div class="col-md-6 d-flex align-items-center">
           <label for="batchId" class="p-d-block">Batch ID</label>
           <input id="batchId" type="text" pInputText [(ngModel)]="batchId" class="form-control" />
       </div>
-      <div class="col-md-4 d-flex align-items-center">
+      <div class="col-md-6 d-flex align-items-center">
           <label for="description" class="p-d-block">Description</label>
           <input id="description" type="text" pInputText [(ngModel)]="description" class="form-control" />
       </div>
@@ -310,13 +311,14 @@
           <input id="batchSource" type="text" pInputText [(ngModel)]="batchSource" class="form-control" />
       </div> -->
   </div>
-  <div class="p-field file-upload">
+  <div class="p-field file-upload mt-5">
     <!-- <label>Upload File</label> -->
     <p-fileUpload 
         name="file" 
         url="YOUR_UPLOAD_URL" 
         accept=".xlsx" 
         maxFileSize="1000000" 
+        class="mb-5 mt-5"
         (onUpload)="onFileSelected($event)">
         <ng-template pTemplate="content">
             <div class="upload-area">
@@ -326,7 +328,7 @@
             </div>
         </ng-template>
     </p-fileUpload>
-    <button class="frieghtCancelBtn mt-4" (click)="downloadTemplate()">Download Template</button>
+    <button class="frieghtCancelBtn mt-5" (click)="downloadTemplate()">Download Sample</button>
 
     <div *ngIf="batchShipDetails?.length > 0" class="row mt-4">
       <span>Total {{batchShipDetails?.length}} orders will be imported</span>
@@ -352,10 +354,10 @@
 </p-sidebar>
 
 
-<p-dialog  [(visible)]="isImageDialogVisible" showHeader="false" [modal]="true" 
+<p-dialog  [(visible)]="isImageDialogVisible" showHeader="false" [modal]="false" 
 [style]="{'width': '25%'}" styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
 <div class="sidebar-header">
-  <h3 style="margin-right: 10px !important;">Label</h3>
+  <h3 style="margin-right: 10px !important;">Carrier Label</h3>
   <button type="button" pButton icon="pi pi-times" (click)="onImageDialogHide()"
     class="ui-button-secondary ui-button-sm close-button"></button>
 </div> 

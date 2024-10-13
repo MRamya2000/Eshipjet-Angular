@@ -10,6 +10,7 @@ import { ERPSHIPService } from '../erpship.service';
 import { ZIndexService } from '../services/zindex.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
+import { LoqateService } from '../loqate.service';
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -188,6 +189,7 @@ export class LocationComponent {
     private xfservice: ERPSHIPService,
     private zIndexService : ZIndexService,
     private userdata: UserDataService,
+    private loqateService: LoqateService
   ) {
     this.xfservice.getLocationMasterData().subscribe((data) => {
 
@@ -273,21 +275,99 @@ export class LocationComponent {
     alert('DOWNLAOD STARTED');
   }
 
-  saveLocation(){
-    if(this.validform()){
-      this.xfservice.postMasters(this.ConfigKey,this.locationdata).subscribe(
-        (response) => {
+  saveLocation() {
+    if (this.validform()) {
+     
+      //const addressQuery = `${this.locationdata.AddressLine1}, ${this.locationdata.City}, ${this.locationdata.State}, ${this.locationdata.ZipCode}, ${this.locationdata.Country}`;
+      const addressData = [{
+        AddressLine1: this.locationdata.AddressLine1,
+        Locality: this.locationdata.City,
+        State: this.locationdata.State,
+        PostalCode : this.locationdata.ZipCode,
+        Country: this.locationdata.Country,
+        // You can add more fields if required
+      }];
+
+  this.loqateService.cleanseAddresses(addressData).subscribe(
+    (response) => {
+      console.log('Cleanse Response:', response);
+
+      // Check if there are matches for the input address
+      if (response && response.length > 0) {
+          if (this.validateAddress(response[0])) {
+            this.xfservice.postMasters(this.ConfigKey, this.locationdata).subscribe(
+              (saveResponse) => {
+                console.log('Location Saved Successfully:', saveResponse);
+                this.ngOnInit();
+                this.handleSidebarHide();
+              },
+              (error) => {
+                console.error('Error saving location:', error);
+              }
+            );            // Proceed to save the location
+          } else {
+            console.log("inside else");
+
+            // Handle invalid address scenario
+          }
           
-          this.ngOnInit()
-          this. handleSidebarHide()
-        },
-        (error) => {
-  
-        }
-      );
+      } else {
+        console.warn('No response from the address validation service.');
+        // Handle no response scenario
+      }
+    },
+    (error) => {
+      console.error('Error validating addresses:', error);
+      // Handle error from the service
     }
-  
+  );
+    }
   }
+
+  validateAddress(response: any): boolean {
+    // Check AQI for validity
+    const aqi = response.Matches?.[0].AQI;
+    console.log(aqi);
+  
+    if (aqi === 'A' || aqi === 'B') {
+      console.log('Address is valid:', response);
+      return true; // Address is valid
+    } else if (aqi === 'C') {
+     // console.warn('Address is potentially valid but may need review.');
+      this.warningPopup.showWarning('Address is potentially valid but may need review.');
+
+      // You might allow saving but with a warning
+      return true; // Optionally allow but warn
+    } else {
+      this.warningPopup.showWarning('Address is invalid:');
+     // console.error('Address is invalid:', response);
+      return false; // Address is not valid
+    }
+  }
+  
+  checkAddressChanges(validatedAddress: any, inputAddress: any): boolean {
+    // Compare properties of validatedAddress and inputAddress
+    // For simplicity, only checking relevant properties; expand as needed
+    return validatedAddress.AddressLine1 !== inputAddress.AddressLine1 ||
+           validatedAddress.City !== inputAddress.City ||
+           validatedAddress.State !== inputAddress.State ||
+           validatedAddress.ZipCode !== inputAddress.ZipCode ||
+           validatedAddress.Country !== inputAddress.Country;
+  }
+
+  showAddressChanges(validatedAddress: any) {
+    // You can implement a modal or alert to show changes
+    const changes = `
+      The validated address is different from what you entered:
+      Address Line 1: ${validatedAddress.AddressLine1}
+      City: ${validatedAddress.City}
+      State: ${validatedAddress.State}
+      Zip Code: ${validatedAddress.ZipCode}
+      Country: ${validatedAddress.Country}
+    `;
+    alert(changes); // For demonstration; replace with a better UI dialog/modal
+  }
+  
 
 
   editLocation(){
