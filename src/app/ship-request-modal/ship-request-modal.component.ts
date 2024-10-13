@@ -18,6 +18,7 @@ import { LoadingService } from '../services/loading-service.service';
 import { BehaviorSubject, retry } from 'rxjs';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import { ShipToComponent } from '../popup/ship-to/ship-to.component';
+import { LoqateService } from '../loqate.service';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -307,7 +308,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private userdata: UserDataService,
     private ngZone: NgZone,
     private loaderService : LoadingService,
-    private zone: NgZone 
+    private zone: NgZone,
+    private loqateService:LoqateService
   ) {
 
     // Initialize with current date
@@ -2202,7 +2204,48 @@ if (descriptionIndex !== -1) {
     this.showOverlayPopup = false;
   }
 
+  checkAddressIsValid(address: any) {
+    const addressData = [{
+      AddressLine1: address.ADDRESS_LINE1,
+      AddressLine2: address.ADDRESS_LINE2,
+      Locality: address.CITY,
+      State: address.STATE,
+      PostalCode: address.ZIPCODE,
+      Country: address.COUNTRY,
+      // You can add more fields if required
+    }];
+  
+    // Call the Loqate service for address validation/cleansing
+    this.loqateService.cleanseAddresses(addressData).subscribe(
+      (response: any[]) => {
+        console.log('Cleanse Response:', response);
+  
+        // If response is not empty, validate the first match
+        if (response && response.length > 0) {
+          const cleansedAddress = response[0]; // Use the first result as the cleansed address
+          if (this.validateAddress(cleansedAddress)) {
+            console.log('Address is valid.');
+           // this.handleAddressSelect(cleansedAddress); // Select the valid address
+          } else {
+            console.log('Invalid address received.');
+            // You can notify the user or handle invalid address scenario here
+           // this.handleInvalidAddress(address); // Optional: handle invalid case
+          }
+        } else {
+          console.warn('No response from the address validation service.');
+          // Optionally, handle no response scenario
+         // this.handleNoResponse(); 
+        }
+      },
+      (error) => {
+        console.error('Error validating addresses:', error);
+        // Handle error from the service
+      }
+    );
+  }
+
   handleAddressSelect(address: any) {
+    console.log(address);
     if (this.formType == 'ShipTo') {
       this.shipment = {
         ...this.shipment,
@@ -2214,6 +2257,7 @@ if (descriptionIndex !== -1) {
         ShipFrom: address,
       };
     }
+   // this.checkAddressIsValid(address);
     // this.showOverlay = false;
   } 
   scrollHeight ='180px'
@@ -3270,6 +3314,17 @@ triggerMail(DocumentNumber){
   }
 }
 
+// paymentTypeOnChange(value){
+//   if (value==="THIRDPARTY" || value==="Receipient"){
+//     this.thirdPartyFlag=true
+//     if(this.shipment.CarrierDetails?.Carrier==='UPS'){
+//       this.shipment.CarrierDetails.BillingAccount='563260'
+//     }
+//   }else{
+//     this.thirdPartyFlag=false;
+//   }
+// }
+
 paymentTypeOnChange(value){
   if (value==="THIRDPARTY" || value==="Receipient"){
     this.thirdPartyFlag=true
@@ -3281,4 +3336,54 @@ paymentTypeOnChange(value){
   }
 }
 
+query: string = '';
+searchResults: any[] = [];
+onCompanyNameInput() {
+  if (this.shipment.ShipTo.ADDRESS_LINE1.length > 2) {
+    this.loqateService.lookupAddress(this.shipment.ShipTo.ADDRESS_LINE1).subscribe((response) => {
+      this.searchResults = response.Items; // Adjust based on actual API response structure
+    });
+  }
+}
+
+onSelectAddress(id: string) {
+  this.loqateService.retrieveAddress(id).subscribe((response) => {
+    const addressDetails = response.Items?.[0]    ; // Adjust based on actual response structure
+    console.log(addressDetails)
+    this.shipment.ShipTo.ADDRESS_LINE1 = addressDetails.Line1 || '';
+    this.shipment.ShipTo.ADDRESS_LINE2 = addressDetails.Line2 || '';
+    this.shipment.ShipTo.CITY = addressDetails.City || '';
+    this.shipment.ShipTo.STATE = addressDetails.Province || '';
+    this.shipment.ShipTo.ZIPCODE = addressDetails.PostalCode || '';
+    this.shipment.ShipTo.COUNTRY = addressDetails.CountryIso2 || '';
+    const typeMapping = {
+      'Residential': 'residential',
+      'Commercial': 'commercial',
+    };
+
+    this.shipment.ShipTo.ADDRESS_TYPE = typeMapping[addressDetails.Type] || ''; // Ensure it matches dropdown values
+    this.searchResults = [];
+  });
+}
+
+validateAddress(response: any): boolean {
+  // Check AQI for validity
+  const aqi = response.Matches?.[0].AQI;
+  console.log(aqi);
+
+  if (aqi === 'A' || aqi === 'B') {
+    console.log('Address is valid:', response);
+    return true; // Address is valid
+  } else if (aqi === 'C') {
+   // console.warn('Address is potentially valid but may need review.');
+    this.warningPopup.showWarning('Address is potentially valid but may need review.');
+
+    // You might allow saving but with a warning
+    return true; // Optionally allow but warn
+  } else {
+    this.warningPopup.showWarning('The address provided is invalid. Please enter a correct address.');
+   // console.error('Address is invalid:', response);
+    return false; // Address is not valid
+  }
+}
 }

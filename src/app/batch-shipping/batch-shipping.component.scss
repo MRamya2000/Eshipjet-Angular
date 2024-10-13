@@ -579,8 +579,13 @@
 }
 
 .sidebar-header h3 {
-  margin: 0;
+  margin: 15px;
   font-size: 22px;
   color: #444444;
   font-weight:  700;
+}
+.disabled-btn {
+  background-color: gray !important; /* Disabled button color */
+  color: #ccc; /* Text color when disabled */
+  cursor: not-allowed; /* Indicate disabled state */
 }
