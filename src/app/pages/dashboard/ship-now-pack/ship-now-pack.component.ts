@@ -1170,7 +1170,10 @@ mapDataToProducts(data: any): void {
         partialQuantity: product.partialQuantity,
         totalQuantity: product.totalQuantity,
         balanceQuantity: product.balanceQuantity,
-        description: product.description
+        description: product.description,
+        HTSCode: product.HTSCode,
+        unitCost: product.unitCost,
+        unitWeight: product.unitWeight
       })),
       SpecialServices: {},
       Weightunits: '',
@@ -1181,6 +1184,7 @@ mapDataToProducts(data: any): void {
   
     this.ShipNowService.packItem(payload).subscribe(
       (response) => {
+        this.sharedService.updateinternationalHU(response);
         // Update the products table
         validProducts.forEach(product => {
           this.updateBalanceAfterPacking(product, product.partialQuantity);
@@ -1192,7 +1196,6 @@ mapDataToProducts(data: any): void {
   
         // Check if there's already a packed item with the same HU
         const existingPackedItem = this.packedItems.find(packedItem => packedItem.HU === response.HU);
-  
         if (existingPackedItem) {
           // Merge ItemsInfo for existing packed item
           response.ItemsInfo.forEach(item => existingPackedItem.ItemsInfo.push(item));
@@ -1206,7 +1209,10 @@ mapDataToProducts(data: any): void {
             dimensionUnits: response.DimensionUnits,
             tracking: response.tracking || '',
             ItemsInfo: response.ItemsInfo,
-            id: response.id
+            id: response.id,
+            HTSCode: response?.HTSCode,
+            unitCost: response?.unitCost,
+            unitWeight: response?.unitWeight
           });
         }
   

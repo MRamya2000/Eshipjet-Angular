@@ -99,7 +99,7 @@ export class InternationalDetailsComponent implements OnInit {
       const shipFromCountry = this.shipment?.ShipFrom?.COUNTRY ?? "";
       const shipToCountry = this.shipment?.ShipTo?.COUNTRY ?? "";
       // Assuming packedItems is initialized as an empty array
-      this.packedItems = [];
+      // this.packedItems = [];
       if (shipFromCountry !== shipToCountry) {
              // Prepare the new pack item based on the data received
              for (let i = 0; i < internationalHU.ItemsInfo.length; i++) {
@@ -280,42 +280,67 @@ bindItemsInfoToProducts(itemsInfo: any[]): void {
 ngOnChanges(changes: SimpleChanges): void {
   if (changes['shipment'] && this.shipment) {
     console.log(this.shipment);
-    this.packedItems = []; // Reset packedItems
+    // this.packedItems = []; // Reset packedItems
     const shipFromCountry = this.shipment?.ShipFrom?.COUNTRY ?? "";
     const shipToCountry = this.shipment?.ShipTo?.COUNTRY ?? "";
-    if (shipFromCountry !== shipToCountry) {
-      const packItem = this.shipment.Packages || [];
+    const internationalHU  = this.shipment?.InternationalDetails;
+    for (let i = 0; i < internationalHU.ItemInfo.length; i++) {
+      const newPackItem = {
+        HU: internationalHU?.HU ?? '',
+        licenseNo: internationalHU?.LicenseNo ?? '', // Example property, replace with correct data if needed
+        ecc: internationalHU?.ECCN ?? '', // Example property, replace with correct data if needed
+        uom: internationalHU?.UOM ?? '', // Example property, replace with correct data if needed
+        currency: internationalHU?.Currency ?? '', // Example property, replace with correct data if needed
+        countryOfMFR: internationalHU?.CountryOfMFR ?? '', // Example property, replace with correct data if needed
+        harmonized: internationalHU?.ItemInfo[i]?.HTSCode ?? '', // Example property, replace with correct data if needed
+        weight: internationalHU?.ItemInfo[i]?.UnitWeight ?? '', // Example property, replace with correct data if needed
+        unitValue: internationalHU?.ItemInfo[i]?.UnitCost ?? '', // Example property, replace with correct data if needed
+        balanceQuantity:internationalHU?.ItemInfo[i]?.Balance,
+        description:internationalHU?.ItemInfo[i]?.Description,
+        dimensionvalue:internationalHU?.ItemInfo[i]?.dimensionvalue,
+        epc:internationalHU?.ItemInfo[i]?.epc,
+        isDG:internationalHU?.ItemInfo[i]?.IsDG,
+        isSerial:internationalHU?.ItemInfo[i]?.IsSerial,
+        partialQuantity:internationalHU?.ItemInfo[i]?.Partial,
+        product:internationalHU?.ItemInfo[i]?.ProductNo,
+        totalQuantity:internationalHU?.ItemInfo[i]?.Quantity
+      };
+      this.packedItems.push(newPackItem);
+    }
 
-      for (let i = 0; i < packItem.length; i++) {
-        const packProduct = packItem[i].ItemsInfo || [];
-        const packProductList = [];
+    if (shipFromCountry !== shipToCountry) {
+      // this.packedItems = this.shipment?.InternationalDetails || [];
+
+      // for (let i = 0; i < packItem.length; i++) {
+      //   const packProduct = packItem[i].ItemsInfo || [];
+      //   const packProductList = [];
   
-        for (let j = 0; j < packProduct.length; j++) {
-          const newPack = {
-            product: packProduct[j]['ProductNo'] ?? '',
-            description: packProduct[j]['Description'] ?? '',
-            totalQuantity: packProduct[j]['Quantity'] ?? 0,
-            balanceQuantity: packProduct[j]['Balance'] ?? 0,
-            partialQuantity: packProduct[j]['Partial'] ?? 0,
-            isSerial: packProduct[j]['IsSerial'] ?? false,
-            isDG: packProduct[j]['IsDG'] ?? false,
-          };
-          packProductList.push(newPack);
-        }
+      //   for (let j = 0; j < packProduct.length; j++) {
+      //     const newPack = {
+      //       product: packProduct[j]['ProductNo'] ?? '',
+      //       description: packProduct[j]['Description'] ?? '',
+      //       totalQuantity: packProduct[j]['Quantity'] ?? 0,
+      //       balanceQuantity: packProduct[j]['Balance'] ?? 0,
+      //       partialQuantity: packProduct[j]['Partial'] ?? 0,
+      //       isSerial: packProduct[j]['IsSerial'] ?? false,
+      //       isDG: packProduct[j]['IsDG'] ?? false,
+      //     };
+      //     packProductList.push(newPack);
+      //   }
   
-        const newPack = {
-          hu: packItem[i]['HU'] ?? '',
-          Weight: packItem[i]['Weight'] ?? 0,
-          WeightUnits: packItem[i]['Weightunits'] ?? '',
-          dimension: packItem[i]['Dimension'] ?? '',
-          dimensionUnits: packItem[i]['DimensionUnits'] ?? '',
-          class: '',
-          tracking: packItem[i]['TrackingNumber'] ?? '',
-          ItemsInfo: packProductList,
-        };
-        this.packedItems.push(newPack);
+      //   const newPack = {
+      //     hu: packItem[i]['HU'] ?? '',
+      //     Weight: packItem[i]['Weight'] ?? 0,
+      //     WeightUnits: packItem[i]['Weightunits'] ?? '',
+      //     dimension: packItem[i]['Dimension'] ?? '',
+      //     dimensionUnits: packItem[i]['DimensionUnits'] ?? '',
+      //     class: '',
+      //     tracking: packItem[i]['TrackingNumber'] ?? '',
+      //     ItemsInfo: packProductList,
+      //   };
+      //   this.packedItems.push(newPack);
         // this.cdr.detectChanges();
-      }
+      // }
 
     }
     else{
@@ -324,6 +349,7 @@ ngOnChanges(changes: SimpleChanges): void {
 
   }
   if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
+    this.packedItems=[]
     this.ngOnInit();
   }
 }
