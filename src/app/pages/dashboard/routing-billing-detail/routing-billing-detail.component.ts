@@ -131,7 +131,7 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
         this.shipment.CarrierDetails.Carrier.UserId=locationDetails[0].UserId
         this.shipment.CarrierDetails.Carrier.Password=locationDetails[0].Password
       }
-      this.thirdPartyFlag = this.shipment.CarrierDetails.PaymentType?.value === "Third Party";
+      this.thirdPartyFlag = this.shipment.CarrierDetails.PaymentType?.value === "THIRDPARTY";
       if (this.thirdPartyFlag) {
           this.shipment.CarrierDetails.BillingAccount = this.shipment.CarrierDetails.Carrier?.CarrierName === 'UPS' ? '563260' : '';
       } else {
@@ -172,7 +172,7 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
   paymentTypes = [
     { label: 'Sender', value: 'Sender' },
     { label: 'Receipient', value: 'Receipient' },
-    { label: 'Third Party', value: 'Third Party' },
+    { label: 'Third Party', value: 'THIRDPARTY' },
     { label: 'Collect', value: 'Collect' }
   ];
 
@@ -236,7 +236,8 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
   }
 
   paymentTypeOnChange(value){
-    if (value.value==="Third Party"){
+    debugger
+    if (value.value==="THIRDPARTY"){
       this.thirdPartyFlag=true
       if(this.shipment.CarrierDetails.Carrier?.CarrierName==='UPS'){
         this.shipment.CarrierDetails.BillingAccount='563260'
