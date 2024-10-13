@@ -166,7 +166,7 @@
             <input *ngIf = "field.type == 'text'" type = {{field.type}} name={{field.name}} pInputText [(ngModel)]="additionalOptionsFormData[field.name]" (change)="onAdditioanlOptInputChange($event,field)"/>
             <textarea  *ngIf = "field.type == 'textarea'" name="something" rows="5"cols="30" pInputTextarea [(ngModel)]="additionalOptionsFormData[field.name]"></textarea>
             <div class = "checkbox-action">
-              <p-checkbox *ngIf = "field.type == 'checkbox'" [binary]="true" name="field.name" [(ngModel)]="additionalOptionsFormData[field.name]" label={{field.label}} [value]="additionalOptionsFormData[field.name]" ></p-checkbox>
+              <p-checkbox *ngIf = "field.type == 'checkbox'" [binary]="true" name="{{field.name}}" [(ngModel)]="additionalOptionsFormData[field.name]" label={{field.label}} [value]="additionalOptionsFormData[field.name]" ></p-checkbox>
               <i [ngClass]="field.actionCls" *ngIf = "field.action" (click)="onEditClick($event,field)" class="fa fa-2x fa-pencil-square-o" style="font-size: 1.5rem"></i>
             </div>
             <p-calendar *ngIf = "field.type == 'date'" name={{field.name}} [(ngModel)]="additionalOptionsFormData[field.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay" [minDate]="todayDate" ></p-calendar>
