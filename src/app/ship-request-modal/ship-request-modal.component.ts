@@ -3224,11 +3224,14 @@ AddAddressBookError(mess){
 }
 
 triggerMail(DocumentNumber){
-  let email=this.shipment.ShipTo.EMAIL;
+  const locationId=this.Original_LocationMasterData.xLocationId;
+  const email = this.Original_LocationMasterData.location.find(
+    (item: any) => item.LocationId == locationId
+  )?.mailRoomEmail||null;
   const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   let emailValid = emailPattern.test(email)
   let payload = {
-  "locationid": this.Original_LocationMasterData.xLocationId,
+  "locationid": locationId,
   "toemail":[
       {
           "email":email

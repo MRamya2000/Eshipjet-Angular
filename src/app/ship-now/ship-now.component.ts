@@ -637,7 +637,7 @@ export class ShipNowComponent {
           UnitCost: item.unitValue,
           UnitWeight: item.weight,
           Dimension: item.dimension,
-          HTSCode: '',
+          HTSCode: item.harmonized,
           ECCN: item.ecc,
           UN: '',
           Class: '',
