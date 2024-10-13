@@ -261,9 +261,11 @@ generateItems = (product) => {
 };
 
 mapSplitBtn(){
-  this.shippingDocuments.forEach((item)=>{
-    item.buttonItem=this.generateItems(item)
-   });
+  if(this.shippingDocuments){
+    this.shippingDocuments.forEach((item)=>{
+      item.buttonItem=this.generateItems(item)
+     });
+  }
 }
 
 }

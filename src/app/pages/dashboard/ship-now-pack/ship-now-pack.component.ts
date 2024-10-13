@@ -829,7 +829,10 @@ deleteAllHU()
       partialQuantity: 0, // Initialize partial quantity as 0
       isSerial: product.IsSerial || false, // Map IsSerial
       isDG: product.IsDG || false, // Map IsDG
-      epc: product.epc
+      epc: product.epc,
+      unitWeight: product?.UnitWeight || '',
+      unitCost: product?.UnitCost || '',
+      HTSCode: product?.HTSCode || ''
     };
     // Check if the product is not empty and index i is valid
     this.products.push(mappedProduct);
