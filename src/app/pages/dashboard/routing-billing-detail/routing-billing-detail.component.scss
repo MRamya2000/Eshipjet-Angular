@@ -356,16 +356,16 @@
   border-width: 0px 1px 1px 0 !important;
 }
 
-::ng-deep .p-sidebar-header {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.9rem !important;
-  padding-top: 1.5rem !important;
-  padding-bottom: 1.5rem !important;
-  background-color: white !important;
-  font-family: AvenirNextCyrMedium !important;
-  box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
-}
+// ::ng-deep .p-sidebar-header {
+//   display: flex;
+//   justify-content: space-between;
+//   padding: 0.9rem !important;
+//   padding-top: 1.5rem !important;
+//   padding-bottom: 1.5rem !important;
+//   background-color: white !important;
+//   font-family: AvenirNextCyrMedium !important;
+//   box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
+// }
 
 ::ng-deep .popupcontainer{
   padding-top: 1.5rem;

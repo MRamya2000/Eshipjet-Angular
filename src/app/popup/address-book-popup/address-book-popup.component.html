@@ -7,27 +7,17 @@
 
 
 <p-sidebar [(visible)]="display" [showCloseIcon]="false" showheader="false" [modal]="false"
-    [baseZIndex]="1000" position="right" [style]="{'width': '55%', 'height': '100vh','overflow':'hidden !important'}" styleClass="shipHistoryPopup">
+    [baseZIndex]="1000" position="right" [style]="{'width': '55%','overflow':'hidden !important', 'height': '100vh'}" styleClass="shipHistoryPopup">
 
-    <ng-template pTemplate="header">
-      
-     
-            <div class="sidebar-header-history">
-              <div class="col-5 close-icon">
-                <button class="cancel-button col-5  pr-0"
-                    style="cursor: pointer; font-size: 1rem; background: none; border: none; color: #020101; display: flex; align-items: center;"
-                  (click)="close()" >
-                    <i class="pi pi-chevron-left" style="margin-right: 5px;"></i>
-                    Back
-                </button>
-              </div>
-                <span class="font-semibold text-xl col-4 header-sec">Pick an Address</span>
-                <span class="col-2 pr-0 py-0 text-right pl-0">
-                  <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="close()" />
-                </span>
-            </div>
-       
+    <ng-template pTemplate="header">  
+      <div class="siderbar-header-container">
+        <div class="font-semibold text-xl">Pick an Address</div>
+        <div class="close-icon-container" (click)="close()">
+          <img src="../../../../assets/images/close-icon.png" class="close-icon-img" />
+        </div> 
+      </div>
     </ng-template>
+    
 
     <div class="row p-3 pb-0">
         <!-- Loader and message -->
@@ -72,9 +62,8 @@
 </div>
     
     <div class="footer-sec">
-      
-        <button   class="frieghtReviewBtn" (click)="emitResponse()">Submit
-        </button>
+      <button   class="cancelReviewBtn" (click)="close()">Cancel</button>
+      <button   class="frieghtReviewBtn" (click)="emitResponse()">Submit</button>
     </div>
 
 </p-sidebar>
