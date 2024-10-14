@@ -1,4 +1,5 @@
 import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation } from '@angular/core';
+import { ZIndexService } from '../services/zindex.service';
 
 @Component({
   selector: 'app-config-table',
@@ -7,6 +8,12 @@ import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation } from
   encapsulation: ViewEncapsulation.None
 })
 export class ConfigTableComponent {
+closeDisplayBuyPopup() {
+this.displaySidebarNotes = false;
+}
+save() {
+throw new Error('Method not implemented.');
+}
   @Input() displayedData: any[] = [];
   @Input() columns: any[] = [];
   @Input() shipmentState:any;
@@ -20,9 +27,14 @@ export class ConfigTableComponent {
   displayedArray: any;
   totalRecords = 0;
  scrollHeight = '400px';
+ displaySidebarNotes : boolean = false;
+ 
+ constructor(private zIndexService : ZIndexService){}
+
  ngOnInit(){
  //this.setScrollHeight();
-
+  console.log(this.displayedArray);
+  this.loadHistoryNotes();
  }
 
  ngOnChanges(changes: SimpleChanges): void {
@@ -33,6 +45,14 @@ export class ConfigTableComponent {
   
   }
   
+}
+
+viewNotes(rowData)
+{
+this.zIndexService.setZIndex(true);
+ console.log(rowData);
+ this.displaySidebarNotes = true;
+
 }
 
   getValueFromPath(
@@ -171,4 +191,58 @@ export class ConfigTableComponent {
   isArray(value: any): boolean {
     return Array.isArray(value);
   }
+  closeSidebar()
+  {
+    this.displaySidebarNotes = false;
+    setTimeout(() => {
+      this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
+  }, 1500); // 1500 milliseconds = 1.5 seconds
+
+  }
+
+  selectedNoteType: string | null = null; // Holds the selected note type
+  noteTypes: any[] = []; // Dropdown options for note types
+  currentNote: string = ''; // Holds the current note input
+  historyNotes: any[] = []; // Array to hold the history notes
+ // Initialize note types dropdown
+ initializeNoteTypes() {
+  this.noteTypes = [
+    { label: 'Issue', value: 'Issue' },
+    { label: 'Information', value: 'Information' }
+  ];
+}
+
+// Mock function to load history notes
+loadHistoryNotes() {
+  this.historyNotes = [
+    { date: '', name: '', notes: '' },
+    { date: '', name: '', notes: '' },
+    { date: '', name: '', notes: '' },
+    { date: '', name: '', notes: '' }
+  ];
+}
+
+// Function to close the sidebar
+
+// Function to save current notes (could be connected to a service)
+saveNotes() {
+  if (this.currentNote.trim() && this.selectedNoteType) {
+    const newNote = {
+      date: new Date().toISOString().split('T')[0],
+      name: 'Current User', // This would usually be the logged-in user's name
+      notes: this.currentNote
+    };
+    this.historyNotes.push(newNote);
+    this.currentNote = ''; // Clear the current note input
+    this.selectedNoteType = null; // Reset the note type selection
+  } else {
+    alert('Please enter a note and select a note type');
+  }
+}
+
+// Function to cancel and reset the input fields
+cancel() {
+  this.currentNote = '';
+  this.selectedNoteType = null;
+}
 }

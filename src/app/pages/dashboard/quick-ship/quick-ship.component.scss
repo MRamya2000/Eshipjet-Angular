@@ -273,7 +273,7 @@
   }
   
   :host ::ng-deep .p-datatable-wrapper{
-    height: 67vh !important;
+    height: 58vh !important;
   }
   
   :host ::ng-deep .p-overlaypanel .p-overlaypanel-content {
@@ -284,7 +284,7 @@
     border-radius: 4px !important;
     margin-top: 6px !important;
     padding-top: 0px !important;
-    height: 77.5vh !important;
+    height: 67.5vh !important;
     margin-left: 13px !important;
     margin-right: 13px !important;
   }
@@ -517,7 +517,7 @@
     border-radius: 15px !important;
     border: 1px solid #4E9C2D !important;
     font-size: 16px !important;
-    padding: 15px 30px !important;
+    padding: 7px 30px !important;
   }
   ::ng-deep .frieghtReviewBtn:hover{
     background-color: #258f1d !important;
@@ -599,23 +599,24 @@
   padding: 10px 0px;
   /* width: 100%; */
   color: #030927;
-  margin-left: -17rem;
+  margin-left: -0.5rem;
+
 }
 
   .inputField {
     width: 400px; /* Set width to match the dropdown */
     font-size: 15px; /* Font size */
     font-weight: 500 !important; /* Font weight */
-    padding: 15px !important;
+    // padding: 15px !important;
    // border: 2px solid #0071E3 !important; /* Border color */
-    border-radius: 10px; /* Rounded corners */
+   //  border-radius: 10px; /* Rounded corners */
     background-color: #3B3B3C !important; /* Dark background matching the dropdown */
     color: white !important; /* Text color */
     padding: 10px; /* Inner padding for the input */
     box-shadow: 0 0 0 1px transparent; /* Initial shadow */
     transition: border-color 0.3s, box-shadow 0.3s; /* Smooth transition for focus effects */
-    border-bottom-right-radius : 10px !important;
-    border-top-right-radius: 10px !important;
+    // border-bottom-right-radius : 10px !important;
+    // border-top-right-radius: 10px !important;
     opacity: 0.8 !important;
   }
   

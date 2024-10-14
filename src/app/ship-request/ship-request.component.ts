@@ -269,6 +269,14 @@ export class ShipRequestComponent implements OnInit {
       visible: true,
       datatype: 'boolean',
     },
+    {
+      header: 'Notes',
+      fieldName: 'Notes',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'boolean',
+    },
   ];
   progressDetails: any = {
     pageTitle: 'Ship Requests',
@@ -1188,13 +1196,15 @@ export class ShipRequestComponent implements OnInit {
                   this.shipRequests.push({
                     ...details,
                     TrackingNumber: details?.TrackingNumber,
-                    ServiceName: serviceName, // push the dynamically found ServiceName
+                    ServiceName: serviceName, 
+                    Notes: [],// push the dynamically found ServiceName
                   });
                 } else {
                   this.shipRequests.push({
                     ...details,
                     TrackingNumber: details?.TrackingNumber,
-                    ServiceName: details?.CarrierDetails.ServiceName, // push the dynamically found ServiceName
+                    ServiceName: details?.CarrierDetails.ServiceName,
+                    Notes: [], // push the dynamically found ServiceName
                   });
                 }
                 this.shipRequests.forEach((item)=>{

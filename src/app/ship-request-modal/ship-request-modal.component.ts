@@ -2620,11 +2620,13 @@ private updateMinFreight() {
       // Force Angular to check for changes after setting the default
       this.cdr.detectChanges();
       this.selectedFreightDataShop = this.selectedFreightProduct;
-      console.log('Default selected freight product:', this.selectedFreightProduct);
       
       // Sort the FreightShopResult array by publishedFreight
       this.FreightShopResult.sort((a, b) => a.publishedFreight - b.publishedFreight);
       this.selectedFreightProduct = this.FreightShopResult[0];
+      this.selectedFreightDataShop = this.selectedFreightProduct;
+      console.log('Default selected freight product:', this.selectedFreightDataShop);
+
     }
   }
 }
@@ -2775,7 +2777,7 @@ openSummaryPopup()
       this.warningPopup.showWarning("Please select any one carrier shipping");
     });
   }
-  console.log(Number(data.publishedFreight));
+  // console.log(Number(data.publishedFreight));
   this.FreightShop_dialog = false;
   this.shipment.CarrierDetails.Carrier = data.Carrier;
   this.shipment.CarrierDetails.ServiceName = data.serviceName; // Set according to your logic
@@ -2957,7 +2959,7 @@ prepareAndSendShipRequest(response: any, givenStatus = '') {
   }
 
   // Filter shipping documents
-  this.shippingDocuments = response.shippingDocuments.filter(x => x.contentType === "LABEL")[0];
+  this.shippingDocuments = response.shippingDocuments.filter(x => x.contentType === "LABEL" || x.contentType === "Label")[0];
 
   
   console.log(this.shippingDocuments);
