@@ -136,7 +136,7 @@
 
 
 <!-- <p-sidebar position="right" [modal]="true" [(visible)]="displaySidebar"> -->
-  <p-sidebar position="right"  [dismissible]="false" [style]="{'width': '65%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false" [(visible)]="displaySidebar">
+  <p-sidebar position="right"  [dismissible]="false" [style]="{'width': '65%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="true" [(visible)]="displaySidebar">
     <ng-template pTemplate="header">
       <span style="padding: 11px; margin-top: 5px;" class="font-semibold text-xl col-8 header-sec">ShipperCopilot™ Tracking ID - {{ filterShipment?.trackingNumber }}</span>
       <div class="col-4 close-icon">
@@ -248,33 +248,53 @@
     
   </div>
 </p-sidebar>
-<p-sidebar [(visible)]="returnLableSidebar" position="right" [dismissible]="false"
-  [style]="{'width': '39%', 'height': '101vh','margin-top':'-5rem'}" [showCloseIcon]="false" showheader="false"
+<p-sidebar [(visible)]="returnLableSidebar" position="right" [dismissible]="false" [modal]="false"
+  [style]="{'width': '39%', 'height': '99vh','margin-top':'-4.5rem'}" [showCloseIcon]="false" showheader="false"
   [modal]="false" (onHide)="handleReturnLableSidebar()" styleClass="ui-sidebar-lg">
-  <ng-template pTemplate="header">
+  <!-- <ng-template pTemplate="header">
     <span class="font-semibold text-xl">Return Label</span>
-    <button type="button" class="p-button p-component p-button-icon-only" style="float: right;"
-      (click)="handleReturnLableSidebar()" aria-label="Close">
-      <span class="p-button-icon p-c" aria-hidden="true">
-        <i class="pi pi-times" style="font-size: 1.5em;"></i> <!-- PrimeNG icon for close -->
-      </span>
-    </button>
+    <div class="close-icon">
+      <button
+  type="button"
+  class="p-button p-component p-button-icon-only custom-close-btn"  
+  style="float: right;"
+  (click)="handleReturnLableSidebar()"
+  aria-label="Close">
+  <span class="py-0 text-right pl-0">
+    <img src="../../../../assets/images/close.png" class="dialog-close" />
+  </span>
+</button>
+      </div>
+    
+  </ng-template> -->
+
+  <ng-template pTemplate="header">  
+    <div class="siderbar-header-container">
+      <div class="font-semibold text-xl">Return Label</div>
+      <div class="close-icon-container" (click)="handleReturnLableSidebar()">
+        <img src="../../../../assets/images/close-icon.png" class="close-icon-img" />
+      </div> 
+    </div>
   </ng-template>
+
   <div class="p-fluid custom-form-container">
-    <div><img src={{baseImgUrl}}/></div>
-  </div>
+    <div class="form-section py-0">
+      <div class="return-info-card">
+    <p-card class="titleTypoh3 ">
+      <div><img src={{baseImgUrl}} style="height: 750px; width: 664px;"/></div>
+        </p-card>
+        </div>
+        </div>
+        </div>
+
+
   <ng-template pTemplate="footer">
     <div class="row p-fluid pt-0">
       <div class="d-flex">
         <div class="p-d-flex footer-save">
-          <button class="btn-default-css btnSave" (click)="handleReturnLableSidebar()">Close</button>
+          <button class="btn-default-css btncancel" (click)="handleReturnLableSidebar()">Close</button>
         </div>
       </div>
     </div>
   </ng-template>
 </p-sidebar>
-
-
-
-<!-- Sidebar for Notes  -->
-
