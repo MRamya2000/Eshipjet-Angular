@@ -678,7 +678,6 @@ deleteAllHU()
     };
   
     this.ShipNowService.packAllItems(payload).subscribe((response) => {
-      this.sharedService.updateinternationalHU(response);
         // Process each item in the response
         response.ItemsInfo.forEach(item => {
           const product = this.products.find(p => p.product === item.product);
@@ -728,9 +727,12 @@ deleteAllHU()
             class: '', // You may need to adjust this field if needed
             tracking: response.tracking || '',
             ItemsInfo: response.ItemsInfo,
-            id: response.id  // Store the ID for future reference
+            id: response.id,  // Store the ID for future reference,
+            orginalProductData:response
           });
           this.dataService.setPackingInfoData(this.packedItems);
+          this.sharedService.updateinternationalHU(this.packedItems);
+
         }
       this.dataService.setPackingInfoData(this.packedItems);
       if (this.products.length === 0) {
@@ -1163,18 +1165,8 @@ mapDataToProducts(data: any): void {
       // });
       return; // Stop execution if any partial quantity is greater than balance quantity
     }
-  
     const payload = {
-      ItemsInfo: validProducts.map(product => ({
-        product: product.product,
-        partialQuantity: product.partialQuantity,
-        totalQuantity: product.totalQuantity,
-        balanceQuantity: product.balanceQuantity,
-        description: product.description,
-        HTSCode: product.HTSCode,
-        unitCost: product.unitCost,
-        unitWeight: product.unitWeight
-      })),
+      ItemsInfo: validProducts,
       SpecialServices: {},
       Weightunits: '',
       DimensionUnits: '',
@@ -1184,7 +1176,6 @@ mapDataToProducts(data: any): void {
   
     this.ShipNowService.packItem(payload).subscribe(
       (response) => {
-        this.sharedService.updateinternationalHU(response);
         // Update the products table
         validProducts.forEach(product => {
           this.updateBalanceAfterPacking(product, product.partialQuantity);
@@ -1212,10 +1203,12 @@ mapDataToProducts(data: any): void {
             id: response.id,
             HTSCode: response?.HTSCode,
             unitCost: response?.unitCost,
-            unitWeight: response?.unitWeight
+            unitWeight: response?.unitWeight,
+            orginalProductData:response
           });
         }
-  
+        this.sharedService.updateinternationalHU(this.packedItems);
+        
         this.dataService.setPackingInfoData(this.packedItems);
         // After all products are packed, create 3 empty rows if the products list is empty
         if (this.products.length === 0) {

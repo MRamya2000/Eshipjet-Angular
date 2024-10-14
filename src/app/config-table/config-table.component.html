@@ -26,12 +26,12 @@
   
         <tr>
           <td hidden>{{ shipRequest.id }}</td>
-          <td *ngFor="let col of columns | visibleColumns" (click)="callParentOpenStatusbar(shipRequest)">
+          <td *ngFor="let col of columns | visibleColumns">
   
           
             <ng-container *ngIf="col.fieldType === 'Textbox'">
               <ng-container *ngIf="ConfigKey === 'shiprequest'">
-                <div *ngIf="col.fieldName === 'HeaderInfo.Status'">
+                <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <div *ngFor="let colour of shipmentState" 
                          [ngStyle]="{ 'color': pathValue === colour.description ? colour.colorpicker : undefined }">
@@ -46,7 +46,7 @@
                   {{ getValueFromPath(rowData, col.fieldName) }}
                 </div>
                 
-                <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber'" style="color: #039d97;">
+                <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber'" style="color: #039d97;" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <span style="font-size: 20px;">&#8942; </span>
                     <span style="vertical-align: text-bottom;">{{ pathValue }}</span>
@@ -55,9 +55,9 @@
               </ng-container>
             
               <ng-container *ngIf="ConfigKey !== 'shiprequest'">
-                <div *ngIf="col.fieldName === 'HeaderInfo.Status'">
+                <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
-                    <div class="pe-auto text-success">{{ pathValue }}</div>
+                    <div class="pe-auto text-success" >{{ pathValue }}</div>
                   </ng-container>
                 </div>
                 
@@ -65,7 +65,7 @@
                   {{ getValueFromPath(rowData, col.fieldName) }}
                 </div>
                 
-                <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber'" style="color: #039d97;">
+                <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber'" style="color: #039d97; " (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <span style="font-size: 20px;">&#8942; </span>
                     {{ pathValue }}

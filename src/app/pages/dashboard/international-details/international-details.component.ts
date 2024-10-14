@@ -64,29 +64,31 @@ export class InternationalDetailsComponent implements OnInit {
             this.packedItems = [];
             if (shipFromCountry !== shipToCountry) {
                    // Prepare the new pack item based on the data received
-                   for (let i = 0; i < internationalHU.ItemsInfo.length; i++) {
-                    const newPackItem = {
-                      HU: internationalHU?.HU ?? '',
-                      licenseNo: internationalHU?.licenseNo ?? '', // Example property, replace with correct data if needed
-                      ecc: internationalHU?.ecc ?? '', // Example property, replace with correct data if needed
-                      uom: internationalHU?.uom ?? '', // Example property, replace with correct data if needed
-                      currency: internationalHU?.currency ?? '', // Example property, replace with correct data if needed
-                      countryOfMFR: internationalHU?.countryOfMFR ?? '', // Example property, replace with correct data if needed
-                      harmonized: internationalHU?.ItemsInfo[i]?.HTSCode ?? '', // Example property, replace with correct data if needed
-                      weight: internationalHU?.ItemsInfo[i]?.unitWeight ?? '', // Example property, replace with correct data if needed
-                      unitValue: internationalHU?.ItemsInfo[i]?.unitCost ?? '', // Example property, replace with correct data if needed
-                      balanceQuantity:internationalHU?.ItemsInfo[i]?.balanceQuantity,
-                      description:internationalHU?.ItemsInfo[i]?.description,
-                      dimensionvalue:internationalHU?.ItemsInfo[i]?.dimensionvalue,
-                      epc:internationalHU?.ItemsInfo[i]?.epc,
-                      isDG:internationalHU?.ItemsInfo[i]?.isDG,
-                      isSerial:internationalHU?.ItemsInfo[i]?.isSerial,
-                      partialQuantity:internationalHU?.ItemsInfo[i]?.partialQuantity,
-                      product:internationalHU?.ItemsInfo[i]?.product,
-                      totalQuantity:internationalHU?.ItemsInfo[i]?.totalQuantity
-                    };
-                    this.packedItems.push(newPackItem);
-                  }
+                   for(let j=0; j < internationalHU.length; j++){
+                    for (let i = 0; i < internationalHU[j].orginalProductData.ItemsInfo.length; i++) {
+                      const newPackItem = {
+                        HU: internationalHU[j]?.orginalProductData?.HU ?? '',
+                        licenseNo: internationalHU[j]?.orginalProductData?.licenseNo ?? '', // Example property, replace with correct data if needed
+                        ecc: internationalHU[j]?.orginalProductData?.ecc ?? '', // Example property, replace with correct data if needed
+                        uom: internationalHU[j]?.orginalProductData?.uom ?? '', // Example property, replace with correct data if needed
+                        currency: internationalHU[j]?.orginalProductData?.currency ?? '', // Example property, replace with correct data if needed
+                        countryOfMFR: internationalHU[j]?.orginalProductData?.countryOfMFR ?? '', // Example property, replace with correct data if needed
+                        harmonized: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.HTSCode ?? '', // Example property, replace with correct data if needed
+                        weight: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.unitWeight ?? '', // Example property, replace with correct data if needed
+                        unitValue: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.unitCost ?? '', // Example property, replace with correct data if needed
+                        balanceQuantity:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.balanceQuantity,
+                        description:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.description,
+                        dimensionvalue:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.dimensionvalue,
+                        epc:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.epc,
+                        isDG:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.isDG,
+                        isSerial:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.isSerial,
+                        partialQuantity:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.partialQuantity,
+                        product:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.product,
+                        totalQuantity:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.totalQuantity
+                      };
+                      this.packedItems.push(newPackItem);
+                    }
+                   }
             }
           });
         }
@@ -95,36 +97,40 @@ export class InternationalDetailsComponent implements OnInit {
     });
 
     this.sharedService.internationalHU$.subscribe(internationalHU => {
-      console.log(internationalHU)
       const shipFromCountry = this.shipment?.ShipFrom?.COUNTRY ?? "";
       const shipToCountry = this.shipment?.ShipTo?.COUNTRY ?? "";
       // Assuming packedItems is initialized as an empty array
-      // this.packedItems = [];
+      this.packedItems = [];
+      
       if (shipFromCountry !== shipToCountry) {
-             // Prepare the new pack item based on the data received
-             for (let i = 0; i < internationalHU.ItemsInfo.length; i++) {
+           // Prepare the new pack item based on the data received
+           for(let j=0; j < internationalHU.length; j++){
+            for (let i = 0; i < internationalHU[j].orginalProductData.ItemsInfo.length; i++) {
               const newPackItem = {
-                HU: internationalHU?.HU ?? '',
-                licenseNo: internationalHU?.licenseNo ?? '', // Example property, replace with correct data if needed
-                ecc: internationalHU?.ecc ?? '', // Example property, replace with correct data if needed
-                uom: internationalHU?.uom ?? '', // Example property, replace with correct data if needed
-                currency: internationalHU?.currency ?? '', // Example property, replace with correct data if needed
-                countryOfMFR: internationalHU.countryOfMFR ?? '', // Example property, replace with correct data if needed
-                harmonized: internationalHU?.ItemsInfo[i]?.HTSCode ?? '', // Example property, replace with correct data if needed
-                weight: internationalHU?.ItemsInfo[i]?.unitWeight ?? '', // Example property, replace with correct data if needed
-                unitValue: internationalHU?.ItemsInfo[i]?.unitCost ?? '', // Example property, replace with correct data if needed
-                balanceQuantity:internationalHU?.ItemsInfo[i]?.balanceQuantity,
-                description:internationalHU?.ItemsInfo[i]?.description,
-                dimensionvalue:internationalHU?.ItemsInfo[i]?.dimensionvalue,
-                epc:internationalHU?.ItemsInfo[i]?.epc,
-                isDG:internationalHU?.ItemsInfo[i]?.isDG,
-                isSerial:internationalHU?.ItemsInfo[i]?.isSerial,
-                partialQuantity:internationalHU?.ItemsInfo[i]?.partialQuantity,
-                product:internationalHU?.ItemsInfo[i]?.product,
-                totalQuantity:internationalHU?.ItemsInfo[i]?.totalQuantity
+                HU: internationalHU[j]?.orginalProductData?.HU ?? '',
+                licenseNo: internationalHU[j]?.orginalProductData?.licenseNo ?? '', // Example property, replace with correct data if needed
+                ecc: internationalHU[j]?.orginalProductData?.ecc ?? '', // Example property, replace with correct data if needed
+                uom: internationalHU[j]?.orginalProductData?.uom ?? '', // Example property, replace with correct data if needed
+                currency: internationalHU[j]?.orginalProductData?.currency ?? '', // Example property, replace with correct data if needed
+                countryOfMFR: internationalHU[j]?.orginalProductData?.countryOfMFR ?? '', // Example property, replace with correct data if needed
+                harmonized: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.HTSCode ?? '', // Example property, replace with correct data if needed
+                weight: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.unitWeight ?? '', // Example property, replace with correct data if needed
+                unitValue: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.unitCost ?? '', // Example property, replace with correct data if needed
+                balanceQuantity:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.balanceQuantity,
+                description:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.description,
+                dimensionvalue:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.dimensionvalue,
+                epc:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.epc,
+                isDG:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.isDG,
+                isSerial:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.isSerial,
+                partialQuantity:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.partialQuantity,
+                product:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.product,
+                totalQuantity:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.totalQuantity
               };
               this.packedItems.push(newPackItem);
             }
+           }
+            
+            
       }
     });
     

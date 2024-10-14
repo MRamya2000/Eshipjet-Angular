@@ -138,9 +138,18 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
         this.thirdPartyFlag=false;
       }
       if (this.thirdPartyFlag) {
-          this.shipment.CarrierDetails.BillingAccount = this.shipment.CarrierDetails.Carrier?.CarrierName === 'UPS' ? '563260' : '';
-          this.shipment.CarrierDetails.BillingZipCode='55441';
-          this.shipment.CarrierDetails.BillingCountry='US';
+          if(this.shipment.CarrierDetails.Carrier?.CarrierName === 'UPS'){
+            if(!this.shipment.CarrierDetails.BillingAccount){
+              this.shipment.CarrierDetails.BillingAccount='563260';
+              this.shipment.CarrierDetails.BillingZipCode='55441';
+              this.shipment.CarrierDetails.BillingCountry='US';
+            }
+          }
+          else{
+            this.shipment.CarrierDetails.BillingAccount='';
+            this.shipment.CarrierDetails.BillingZipCode='';
+            this.shipment.CarrierDetails.BillingCountry='';
+          }
       } else {
           this.shipment.CarrierDetails.BillingAccount = '';
           this.shipment.CarrierDetails.BillingZipCode='';
