@@ -973,8 +973,8 @@ if (descriptionIndex !== -1) {
           LocationId: '',
         };
         // Add the default defaultCountry to the beginning of the list
-        this.ServiceList.unshift(defaultcarrierservices);
         this.ServiceList.sort((a, b) => a.label.localeCompare(b.label));
+        this.ServiceList.unshift(defaultcarrierservices);
         console.log(this.ServiceList);
       }
 
