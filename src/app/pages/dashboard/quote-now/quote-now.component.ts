@@ -1,5 +1,5 @@
 import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 import { saveAs } from 'file-saver-es';
 import {
@@ -35,6 +35,8 @@ import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
   styleUrl: './quote-now.component.scss'
 })
 export class QuoteNowComponent   {
+
+
   @ViewChild('fileUploadInput') fileUploadInput: any;
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   @ViewChild('ot') overlayPanel: OverlayPanel;
@@ -1097,6 +1099,20 @@ export class QuoteNowComponent   {
   carrierServices
   serviceNames
   ngOnInit(): void {
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationStart) {
+        // Update the loader text on route change start
+        this.loaderService.updateLoaderText('please wait...');
+      } else if (
+        event instanceof NavigationEnd ||
+        event instanceof NavigationCancel ||
+        event instanceof NavigationError
+      ) {
+        // Optionally hide or reset loader text after navigation is complete
+        this.loaderService.updateLoaderText('please wait...');
+        // You can also stop the loader here if needed
+      }
+    });
     console.log(this.userId);
     // this.locationData = this.storageService.getItem('data');
     // Call the service method to post the column conf
@@ -2890,7 +2906,7 @@ shippingRatesFreight()
   this.loaderService.updateLoaderText(
     'Getting Shipping rates.\nWe’re finding the best rates based on your requirements'
   );
-  console.log(this.filteredShipRequests[0])
+  console.log(this.filteredShipRequests[0]);
     this.packAllItems(this.filteredShipRequests[0]);
 }
 
@@ -3129,7 +3145,12 @@ makeFreightShopAPICall(shipmentdata) {
           if (this.FreightShopResult.length && !this.FreightShop_dialog) {
             this.FreightShop_dialog = true;
           }
-  
+          console.log(this.FreightShopResult);
+          const finalData = this.constructFinalData(this.shipment, this.FreightShopResult);
+          console.log(finalData);
+          this.FreightShopResult = finalData;
+          console.log("finalData", this.FreightShopResult);
+
           this.updateMinFreight(); // Update minimum freight after successful response
         })
         .catch((err) => {
@@ -3152,6 +3173,34 @@ makeFreightShopAPICall(shipmentdata) {
   }  
 }
 
+constructFinalData(shippingData, carrierRates) {
+  const finalData = carrierRates.map(rate => {
+      // Extract total weight from packages
+      const totalWeight = shippingData.Packages.reduce((acc, pkg) => acc + parseFloat(pkg.Weight), 0);
+
+      return {
+          "Ship Date": shippingData.HeaderInfo.ShipDate,
+          "Ship From City": shippingData.ShipFrom.CITY,
+          "Ship From Zip": shippingData.ShipFrom.ZIPCODE,
+          "Ship From Country": shippingData.ShipFrom.COUNTRY,
+          "Ship To City": shippingData.ShipTo.CITY,
+          "Ship To Zip": shippingData.ShipTo.ZIPCODE,
+          "Ship To Country": shippingData.ShipTo.COUNTRY,
+          "Total Weight": totalWeight.toFixed(2), // Convert to 2 decimal places
+          "Package Count": shippingData.Packages.length,
+          "Carrier": rate.Carrier,
+          "Service Name": rate.serviceName,
+          "publishedFreight": rate.publishedFreight,
+          "Discounted Rate": rate.discountFreight,
+          "Estimated Arrival": rate.expectedDeliveryDate,
+          "Transit Days": rate.transitDay || 'N/A', // Some rates may not have transit days
+      };
+  });
+
+  return finalData;
+}
+
+
 selectedFreightDataShop
 private updateMinFreight() {
   if (this.FreightShopResult.length > 0) {
@@ -3169,6 +3218,10 @@ private updateMinFreight() {
       // Sort the FreightShopResult array by publishedFreight
       this.FreightShopResult.sort((a, b) => a.publishedFreight - b.publishedFreight);
       this.selectedFreightProduct = this.FreightShopResult[0];
+      const alertSound = new Audio('../../../../assets/sounds/shippingdone.mp3'); // Path to your sound file
+      alertSound.play().catch(error => {
+          console.error("Error playing sound:", error);
+      });
     }
   }
 }
@@ -3241,5 +3294,47 @@ validateRateShopCarrier(xitem: any, locationId?) {
   }
   return false;
 }
+
+bindCarrierfromFreightShop() {
+  this.loaderService.updateLoaderText(
+    'Please wait....'
+  );
+ // this.serviceNames = this.ServiceList; // Ensure serviceNames is set
+
+  console.log(this.selectedFreightProduct);
+  
+  // Set the carrier from the selected freight product
+  this.shipment.CarrierDetails.Carrier = this.selectedFreightProduct.Carrier;
+
+  // // Call processChange to handle updates for the Carrier field
+  // this.processChange(
+  //     'CarrierDetails',              // blockname
+  //     'Carrier',                     // sourcefield
+  //     this.shipment.CarrierDetails.Carrier, // value
+  //     '',                            // effectedfields (if any)
+  //     ''                             // mappingfield (if any)
+  // );
+
+  // Optionally set the service name based on the selected freight product
+  this.shipment.CarrierDetails.ServiceName = this.selectedFreightProduct.serviceCode;
+
+  console.log(this.shipment.CarrierDetails.serviceCode);
+
+  // Close the dialog and reset the results
+  this.FreightShop_dialog = false;
+  this.additionalInfo = '';
+  this.FreightShopResult = [];
+  this.ngOnInit();
+}
+
+closeFreightModal() {
+  this.loaderService.updateLoaderText(
+    'Please wait....'
+  );
+  this.FreightShop_dialog = false;
+  this.FreightShopResult = [];
+  this.ngOnInit();
+  this.additionalInfo = '';
+  }
 
 }

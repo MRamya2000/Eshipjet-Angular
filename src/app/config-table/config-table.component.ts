@@ -21,7 +21,7 @@ export class ConfigTableComponent {
   totalRecords = 0;
  scrollHeight = '400px';
  ngOnInit(){
-  this.setScrollHeight();
+ //this.setScrollHeight();
 
  }
 
@@ -118,11 +118,11 @@ export class ConfigTableComponent {
     const width = window.innerWidth;
     const height = window.innerHeight;
 
-    if (width >= 1200 && height <= 800) {
-      this.scrollHeight = '430px';
-    } else {
-      this.scrollHeight = '580px';
-    }
+    // if (width >= 1200 && height <= 800) {
+    //   this.scrollHeight = '430px';
+    // } else {
+    //   this.scrollHeight = '580px';
+    // }
   }
 
   customSort(event) {

@@ -8,41 +8,45 @@
    [documentsCount]="documentCountList"></app-progress-status> -->
    <div class="p-3">
     <div class="card p-3">
-      <div class="card-body">
-        <div class="col-4 pl-0 pt-0">  
-          <div class="pageTitle">Quick Ship</div>
-        </div>
-        <div class="d-flex justify-content-between align-items-center">
-          <!-- Input field and Ship Batch Now button on the left -->
-          <div class="d-flex align-items-center">
+      <div class="d-flex justify-content-between align-items-center">
+        <!-- Input field and Ship Batch Now button on the left -->
+        <div class="d-flex align-items-center flex-grow-0">
             <div class="input-group mx-2">
-              <input type="text" class="form-control inputField mr-5"  [(ngModel)]="additionalInfo" 
-              (input)="filterShipRequests()" placeholder="Scan or Enter Shipment Order" aria-label="Additional Info">
-              <button 
-                [ngClass]="{'disabled-btn': !disableShipBtn}" 
-                [disabled]="!disableShipBtn" 
-                class="frieghtReviewBtn" 
-                (click)="shipBatchNow()">
-                Ship Now
-              </button>
+                <input type="text" 
+                       class="form-control inputField mr-4" 
+                       [(ngModel)]="additionalInfo" 
+                       (input)="filterShipRequests()" 
+                       placeholder="Scan or Enter Shipment Order" 
+                       aria-label="Additional Info">       
+                <button 
+                    [ngClass]="{'disabled-btn': !disableShipBtn}" 
+                    [disabled]="!disableShipBtn" 
+                    class="frieghtReviewBtn" 
+                    (click)="shipBatchNow()">
+                    Ship Now
+                </button>
             </div>
-          </div>
-  
-          <!-- Void Batch Now button on the right -->
-          <button 
+        </div>
+    
+        <!-- Centered Title -->
+        <div class="text-center flex-grow-2">
+            <div class="pageTitle">Quick Ship</div>
+        </div>
+    
+        <!-- Void Batch Now button on the right -->
+        <button 
             [ngClass]="{'disabled-btn': !disableOpenBtn}" 
             [disabled]="!disableOpenBtn" 
             class="frieghtReviewBtn" 
             (click)="cancelShipment()">
             Void Now
-          </button>
-        </div>
-      </div>
-    </div>
+        </button>
+    </div>    
+  </div>  
   </div>
   
 
-<div class="grid-dev-sec" style="margin-top:-35px">  
+<div class="grid-dev-sec" style="margin-top:-45px">  
 
   <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
     <div class="filterSec col-12 pl-0 pr-0">

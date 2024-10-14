@@ -1,5 +1,5 @@
 import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 import { saveAs } from 'file-saver-es';
 import {
@@ -8,7 +8,6 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-
 
 import * as pdfMake from 'pdfmake/build/pdfMake';
 import * as pdfFonts from 'pdfmake/build/vfs_fonts';
@@ -86,23 +85,7 @@ export class QuickShipComponent {
   pdfserviceName: any = '';
   columns = [
     {
-      header: 'Batch ID',
-      fieldName: 'HeaderInfo.BatchID',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'Batch Description',
-      fieldName: 'HeaderInfo.batchDescription',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'Batch-Request ID',
+      header: 'Request ID',
       fieldName: 'HeaderInfo.DocumentNumber',
       fieldType: 'Textbox',
       editable: false,
@@ -304,9 +287,7 @@ export class QuickShipComponent {
 
   postColumns: any[] = [];
   mandatoryColumns = [
-    'Batch ID',
-    'Batch Description',
-    'Batch-Request ID',
+    'Request ID',
     'Created Date',
     'Ship Date',
     'Ship Method',
@@ -1099,6 +1080,20 @@ export class QuickShipComponent {
   }
   batchShipDetailsDropdown : any;
   ngOnInit(): void {
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationStart) {
+        // Update the loader text on route change start
+        this.loaderService.updateLoaderText('please wait...');
+      } else if (
+        event instanceof NavigationEnd ||
+        event instanceof NavigationCancel ||
+        event instanceof NavigationError
+      ) {
+        // Optionally hide or reset loader text after navigation is complete
+        this.loaderService.updateLoaderText('please wait...');
+        // You can also stop the loader here if needed
+      }
+    });
     console.log(this.userId);
     // this.locationData = this.storageService.getItem('data');
     // Call the service method to post the column conf
@@ -2497,14 +2492,18 @@ async shipBatchNow() {
         if (foundData) {
           this.updateDataonSave(); // Call once after all iterations
         }
+        const alertSound = new Audio('../../../../assets/sounds/shippingdone.mp3'); // Path to your sound file
+        alertSound.play().catch(error => {
+            console.error("Error playing sound:", error);
+        });
 
           if(getError.length > 0)
           {
             this.messageService.add({
               key: 'tc',
               severity: 'error',
-              summary: 'Batch Shipment',
-              detail: `Batch shipping failed for ${getError.length} orders`,
+              summary: 'Quick Shipment',
+              detail: `Quick shipping failed for ${getError.length} orders`,
           });
           return;
           }
@@ -2512,9 +2511,11 @@ async shipBatchNow() {
           this.messageService.add({
               key: 'tc',
               severity: 'success',
-              summary: 'Batch Shipment',
-              detail: 'Batch Shipment Processed Successfully',
+              summary: 'Quick Shipment',
+              detail: 'Quick Shipment Processed Successfully',
           });
+  
+
       }
   } catch (error) {
       console.error("Error during batch shipment:", error);
@@ -2690,6 +2691,8 @@ async makeAPICall(payload) {
           },
           (error) => {
               console.error("Shipment API call failed:", error);
+              this.warningPopup.showWarning('Error processing Shipment. Please try again.');
+
               reject(error);  // Reject on error
           }
       );
@@ -2816,37 +2819,92 @@ onVoidConfirm(payload: any, docNo: any) {
 }
 disableShipBtn : boolean = false;
 disableOpenBtn : boolean = false;
+// filterShipRequests() {
+//   console.log(this.shipRequests);
+
+//   // Filter based on DocumentNumber matching the additionalInfo
+//   this.filteredShipRequests = this.shipRequests.filter(item => {
+//     return item.HeaderInfo.DocumentNumber === this.additionalInfo;
+//   });
+  
+//   console.log(this.filteredShipRequests);
+  
+//   // Check if there are any filtered requests
+//   if (this.filteredShipRequests.length > 0) {
+//     const firstItem = this.filteredShipRequests[0];
+//     const getShipped = firstItem.HeaderInfo.Status === "Shipped";
+//     const getStatus = firstItem.HeaderInfo.Status === "Open";
+//     if(getShipped)
+//     {
+//       this.disableShipBtn = false;
+//       this.disableOpenBtn = true;
+//     }
+//     if(getStatus)
+//       {
+//         this.disableOpenBtn = false;
+//         this.disableShipBtn = true;
+
+//       }
+//   } else {
+//     // Reset button states if no items are filtered
+//     this.disableShipBtn = false;
+//     this.disableOpenBtn = false;
+//   }
+// }
 filterShipRequests() {
   console.log(this.shipRequests);
 
   // Filter based on DocumentNumber matching the additionalInfo
-  this.filteredShipRequests = this.shipRequests.filter(item => {
+  const newFilteredRequests = this.shipRequests.filter(item => {
     return item.HeaderInfo.DocumentNumber === this.additionalInfo;
   });
   
-  console.log(this.filteredShipRequests);
-  
+  console.log(newFilteredRequests);
+
+  // Append the new filtered requests to the existing filteredShipRequests array
+  this.filteredShipRequests = [...newFilteredRequests];
+
   // Check if there are any filtered requests
-  if (this.filteredShipRequests.length > 0) {
-    const firstItem = this.filteredShipRequests[0];
+  if (newFilteredRequests.length > 0) {
+    const firstItem = newFilteredRequests[0];
     const getShipped = firstItem.HeaderInfo.Status === "Shipped";
     const getStatus = firstItem.HeaderInfo.Status === "Open";
-    if(getShipped)
-    {
+
+    if (getShipped) {
       this.disableShipBtn = false;
       this.disableOpenBtn = true;
     }
-    if(getStatus)
-      {
-        this.disableOpenBtn = false;
-        this.disableShipBtn = true;
 
-      }
+    if (getStatus) {
+      this.disableOpenBtn = false;
+      this.disableShipBtn = true;
+    }
   } else {
     // Reset button states if no items are filtered
     this.disableShipBtn = false;
     this.disableOpenBtn = false;
   }
+}
+
+// Function to update or append new data based on DocumentNumber
+updateFilteredShipRequests(newFilteredRequests: any[]) {
+  newFilteredRequests.forEach(newRequest => {
+      // Check if the request already exists in filteredShipRequests based on DocumentNumber
+      const existingRequestIndex = this.filteredShipRequests.findIndex(request => 
+          request.HeaderInfo.DocumentNumber === newRequest.HeaderInfo.DocumentNumber
+      );
+
+      if (existingRequestIndex !== -1) {
+          // If the document exists, update the existing object
+          this.filteredShipRequests[existingRequestIndex] = {
+              ...this.filteredShipRequests[existingRequestIndex], 
+              ...newRequest
+          };
+      } else {
+          // If the document does not exist, add the new request to the array
+          this.filteredShipRequests.push(newRequest);
+      }
+  });
 }
 
 

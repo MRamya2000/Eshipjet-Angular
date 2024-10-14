@@ -273,7 +273,7 @@
   }
   
   :host ::ng-deep .p-datatable-wrapper{
-    height: 58vh;
+    height: 67vh !important;
   }
   
   :host ::ng-deep .p-overlaypanel .p-overlaypanel-content {
@@ -284,7 +284,7 @@
     border-radius: 4px !important;
     margin-top: 6px !important;
     padding-top: 0px !important;
-    height: 69vh !important;
+    height: 77.5vh !important;
     margin-left: 13px !important;
     margin-right: 13px !important;
   }
@@ -514,10 +514,10 @@
     font-family: AvenirNextCyrMedium !important;
     background: #4E9C2D !important;
     color:#fff !important;
-    border-radius: 4px !important;
+    border-radius: 15px !important;
     border: 1px solid #4E9C2D !important;
     font-size: 16px !important;
-    padding: 7px 30px !important;
+    padding: 15px 30px !important;
   }
   ::ng-deep .frieghtReviewBtn:hover{
     background-color: #258f1d !important;
@@ -591,31 +591,49 @@
 }
 
 .pageTitle {
-    font-size: 22px;
-    line-height: 32.78px;
-    font-weight: bold;
-    text-align: left;
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 0px;
-    width: 100%;
-    color: #030927;
+  font-size: 22px;
+  font-weight: bold;
+  /* text-align: left; */
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0px;
+  /* width: 100%; */
+  color: #030927;
+  margin-left: -17rem;
+}
+
+  .inputField {
+    width: 400px; /* Set width to match the dropdown */
+    font-size: 15px; /* Font size */
+    font-weight: 500 !important; /* Font weight */
+    padding: 15px !important;
+   // border: 2px solid #0071E3 !important; /* Border color */
+    border-radius: 10px; /* Rounded corners */
+    background-color: #3B3B3C !important; /* Dark background matching the dropdown */
+    color: white !important; /* Text color */
+    padding: 10px; /* Inner padding for the input */
+    box-shadow: 0 0 0 1px transparent; /* Initial shadow */
+    transition: border-color 0.3s, box-shadow 0.3s; /* Smooth transition for focus effects */
+    border-bottom-right-radius : 10px !important;
+    border-top-right-radius: 10px !important;
+    opacity: 0.8 !important;
   }
-
-  .input-with-placeholder::placeholder {
+  
+  /* Placeholder styling */
+  .inputField::placeholder {
     color: white !important; /* Change the placeholder color to white */
-    opacity: 0.7; /* Optional: Adjusts the opacity of the placeholder */
-}
-
-
-.inputField {
-  width: 400px;
-  font-size: 16px;
-  font-weight: 800;
-  border: 4px solid #0071E3 !important;
-  border-radius: 10px;
-  background: #161617;
-  color: white;
-  padding: 10px;
-  opacity: 0.7;
-}
+    opacity: 1 !important; /* Adjusts the opacity of the placeholder */
+  }
+  
+  /* Focus styling */
+  .inputField:focus {
+    border-color: #258f1d   !important; /* Change border color on focus  #0071E3*/
+    background-color:  #3B3B3C !important; /* Keep background consistent */
+    box-shadow: 0 0 0 2px  #258f1d !important; /* Add blue shadow on #0071E3focus */ 
+  }
+  
+  /* Hover effect */
+  .inputField:hover {
+    box-shadow: 0 0 0 2px  #258f1d  !important; /* #0071E3 Maintain shadow on hover */
+  }
+  
