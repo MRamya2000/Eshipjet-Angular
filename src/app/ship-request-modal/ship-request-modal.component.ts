@@ -278,10 +278,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { label: 'Ship Request Profiles', value: 'Ship Request Profiles' },
   ];
   categoryOptions =  [
-    { label: 'P1 - Urgent', value: 'P1' },
+    { label: 'P1 - Urgent (Same/Next Day)', value: 'P1' },
     { label: 'P2 - 2 Day Service', value: 'P2' },
     { label: 'P3 - 3 Day Service', value: 'P3' },
-    { label: 'P4 - Ground', value: 'P4' }
+    { label: 'P4 - Ground (4-5 Days)', value: 'P4' }
   ];
   selectedShipmentType: string = 'Shipped';
   shipments: any[] = [];
@@ -445,7 +445,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.ShipmentTypes = [
       { label: 'Business', value: 'Business' },
       { label: 'Personal', value: 'Personal' },
-      { label: 'Inter Company', value: 'Inter Company' },
+      { label: 'Inter Branch', value: 'Inter Branch' },
     ];
     this.xfservice.getLocationMasterData().subscribe((data) => {
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
@@ -3016,7 +3016,7 @@ onShipmentType(){
   }else{
     this.businessCls = true;
   }
-  if(this.shipment.HeaderInfo.ShipmentType == "Inter Company"){
+  if(this.shipment.HeaderInfo.ShipmentType == "Inter Branch"){
     this.shipment.CarrierDetails.Carrier="JPMorgan Chase Internal";
     this.processChange('CarrierDetails', 'Carrier', this.shipment.CarrierDetails['Carrier'], '', '')
     this.shipment.CarrierDetails.ServiceName="IntraExpressService";
