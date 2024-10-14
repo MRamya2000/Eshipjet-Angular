@@ -1919,7 +1919,7 @@ formatJsonPayload(sourceData: any): any {
           FeederSystem: "Manual",
           DocumentNumber: `${this.batchId}-${sourceData.REQUESTNO}`,
           DocumentType: "Delivery Order",
-          ShipDate: sourceData.SHIPDATE, // Use the SHIPDATE from the source
+          ShipDate: formattedDate, // Use the SHIPDATE from the source
           ShipmentType: sourceData.SHIPMENTTYPE,
           CreatedDate: formattedDate,
           category: "",

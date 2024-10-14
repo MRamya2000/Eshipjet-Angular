@@ -6,40 +6,43 @@
 <!-- <app-progress-status *ngIf="isProgressDataAvl"
   [parentResponse]="progressDetails" [sharedViewFunction]="modalOpenClick.bind(this)"
    [documentsCount]="documentCountList"></app-progress-status> -->
-   <div class="p-3">
+  <div class="p-3">
     <div class="card p-3">
-      <div class="card-body">
- 
-        <div class="d-flex justify-content-between align-items-center">
-          <!-- Input field and Ship Batch Now button on the left -->
-          <div class="d-flex align-items-center">
-            <div class="col-4 pl-0 pt-0">  
-              <div class="pageTitle">Quote Now</div>
-            </div>
+      <div class="d-flex justify-content-between align-items-center">
+        <!-- Input field and Ship Batch Now button on the left -->
+        <div class="d-flex align-items-center flex-grow-0">
             <div class="input-group mx-2">
-              <input type="text" class="form-control mr-5"    [(ngModel)]="additionalInfo" 
-              (input)="filterShipRequests()" placeholder="Scan or Enter Shipment Order" aria-label="Additional Info">
-              <button 
-                [ngClass]="{'disabled-btn': !disableShipBtn}" 
-                [disabled]="!disableShipBtn" 
-                class="frieghtReviewBtn" 
-                (click)="shippingRatesFreight()">
-                Get Quote
-              </button>
+                <input type="text" 
+                       class="form-control inputField mr-4" 
+                       [(ngModel)]="additionalInfo" 
+                       (input)="filterShipRequests()" 
+                       placeholder="Scan or Enter Shipment Order" 
+                       aria-label="Additional Info">       
+                <button 
+                    [ngClass]="{'disabled-btn': !disableShipBtn}" 
+                    [disabled]="!disableShipBtn" 
+                    class="frieghtReviewBtn" 
+                    (click)="shippingRatesFreight()">
+                    Quote Now
+                </button>
             </div>
-          </div>
-  
-          <!-- Void Batch Now button on the right -->
-          <!-- <button 
-            [ngClass]="{'disabled-btn': !disableOpenBtn}" 
-            [disabled]="!disableOpenBtn" 
-            class="frieghtReviewBtn" 
-            (click)="cancelShipment()">
-            Void Now
-          </button> -->
         </div>
-      </div>
-    </div>
+    
+        <!-- Centered Title -->
+        <div class="text-center flex-grow-2">
+            <div class="pageTitle">Quote Now</div>
+        </div>
+    
+        <!-- Void Batch Now button on the right -->
+        <button 
+            [ngClass]="{'disabled-btn': loading && FreightShopResult.length}" 
+            [disabled]="loading && FreightShopResult.length" 
+            class="frieghtReviewBtn" 
+            (click)="closeFreightModal()">
+            Clear
+        </button>
+    </div>    
+  </div>  
   </div>
   
 
@@ -65,67 +68,186 @@
     [(selection)]="selectedFreightProduct" dataKey="serviceCode" [paginator]="false"
     [metaKeySelection]="false" class="freight-main-table">
 
-    <ng-template pTemplate="header" let-columns>
-        <tr>
-            <!-- <th style="width: 5%;"></th> -->
-            <th style="color: #030927 !important" pSortableColumn="Carrier">
-                Carrier<p-sortIcon field="Carrier"></p-sortIcon>
-            </th>
-            <th style=" color: #030927 !important" pSortableColumn="serviceName">
-                Service Name<p-sortIcon field="serviceName"></p-sortIcon>
-            </th>
-            <th style="color: #030927 !important; text-align: right;" pSortableColumn="publishedFreight">
-                Published Rate $<p-sortIcon field="publishedFreight"></p-sortIcon>
-            </th>
-            <th style=" color: #030927 !important; text-align: right;" pSortableColumn="discountFreight">
-                Discount Rate $<p-sortIcon field="discountFreight"></p-sortIcon>
-            </th>
-            <th style=" color: #030927 !important; text-align: right;" pSortableColumn="expectedDeliveryDate">
-                Estimated Arrival<p-sortIcon field="expectedDeliveryDate"></p-sortIcon>
-            </th>
-            <th style=" color: #030927 !important; text-align: right;padding-right:15px !important;" pSortableColumn="transitDay">
-                In-Days<p-sortIcon field="transitDay"></p-sortIcon>
-            </th>
-        </tr>
-    </ng-template>
+<!-- Header Template -->
+<ng-template pTemplate="header" let-columns>
+  <tr>
+    <th style="width: 5%;"></th>
 
-    <ng-template pTemplate="body" let-rowData let-i="rowIndex">
-        <tr [ngClass]="{'alt-row': i % 2 === 0, 'highlight-row': rowData['publishedFreight'] === minPublishedFreight}"
-            style="height:60px !important">
-            <!-- <td>
-                <p-radioButton [value]="rowData" name="freightOptions" [(ngModel)]="selectedFreightProduct"
-                    (onClick)="assigneServiceFromFreightshop(rowData)">
-                </p-radioButton>
-            </td> -->
-            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["Carrier"] }}</td>
-            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["serviceName"] }}</td>
-            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
-                <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
-                    <i *ngIf="rowData['publishedFreight'].toString() === minPublishedFreight" class="pi pi-star" style="color: red; margin-left: 5px;"></i>
-                    {{ rowData["publishedFreight"] | currency : rowData["currency"] }}
-                </span>
-            </td>
-            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
-                <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
-                    {{ (rowData["discountFreight"] * 0.7) | currency : rowData["currency"] }}
-                </span>
-            </td>
-            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: left;">
-                {{ rowData["expectedDeliveryDate"] | date: 'M/d/yy (EEE)' }}
-            </td>
-            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;padding-right:15px !important;">
-                {{ getTransitDays(rowData["expectedDeliveryDate"]) }}
-            </td>
-        </tr>
-    </ng-template>
+      <!-- Ship Date -->
+      <th style="color: #030927 !important" pSortableColumn="shipDate">
+          Ship Date
+          <p-sortIcon field="shipDate"></p-sortIcon>
+      </th>
+
+      <!-- Ship From City -->
+      <th style="color: #030927 !important" pSortableColumn="shipFromCity">
+          Ship From City
+          <p-sortIcon field="shipFromCity"></p-sortIcon>
+      </th>
+
+      <!-- Ship From Zip -->
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="shipFromZip">
+          Ship From Zip
+          <p-sortIcon field="shipFromZip"></p-sortIcon>
+      </th>
+
+      <!-- Ship To City -->
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="shipToCity">
+          Ship To City
+          <p-sortIcon field="shipToCity"></p-sortIcon>
+      </th>
+
+      <!-- Ship To Zip -->
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="shipToZip">
+          Ship To Zip
+          <p-sortIcon field="shipToZip"></p-sortIcon>
+      </th>
+
+      <!-- Total Weight -->
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="totalWeight">
+          Total Weight (lbs)
+          <p-sortIcon field="totalWeight"></p-sortIcon>
+      </th>
+
+      <!-- Package Count -->
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="packageCount">
+          Package Count
+          <p-sortIcon field="packageCount"></p-sortIcon>
+      </th>
+
+      <!-- Carrier -->
+      <th style="color: #030927 !important" pSortableColumn="Carrier">
+          Carrier
+          <p-sortIcon field="Carrier"></p-sortIcon>
+      </th>
+
+      <!-- Service Name -->
+      <th style="color: #030927 !important" pSortableColumn="serviceName">
+          Service Name
+          <p-sortIcon field="serviceName"></p-sortIcon>
+      </th>
+
+      <!-- Published Rate -->
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="publishedFreight">
+          Published Rate $
+          <p-sortIcon field="publishedFreight"></p-sortIcon>
+      </th>
+
+      <!-- Discounted Rate -->
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="discountFreight">
+          Discounted Rate $
+          <p-sortIcon field="discountFreight"></p-sortIcon>
+      </th>
+
+      <!-- Estimated Arrival -->
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="expectedDeliveryDate">
+          Estimated Arrival
+          <p-sortIcon field="expectedDeliveryDate"></p-sortIcon>
+      </th>
+
+      <!-- Transit Days -->
+      <th style="color: #030927 !important; text-align: right;padding-right:15px !important;" pSortableColumn="transitDay">
+          Transit Days
+          <p-sortIcon field="transitDay"></p-sortIcon>
+      </th>
+  </tr>
+</ng-template>
+
+<!-- Body Template -->
+<ng-template pTemplate="body" let-rowData let-i="rowIndex">
+  <tr [ngClass]="{'alt-row': i % 2 === 0, 'highlight-row': rowData['publishedFreight'] === minPublishedFreight}" style="height: 50px !important;">
+    <td style="text-align: center;">
+      <p-radioButton [value]="rowData" name="freightOptions" [(ngModel)]="selectedFreightProduct"
+          (onClick)="assigneServiceFromFreightshop(rowData)">
+      </p-radioButton>
+  </td>
+      <!-- Ship Date Data -->
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500; text-align: center;">
+          {{ rowData["Ship Date"] }}
+      </td>
+
+      <!-- Ship From City Data -->
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500; text-align: center;">
+          {{ rowData["Ship From City"] }}
+      </td>
+
+      <!-- Ship From Zip Data -->
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500; text-align: center;">
+          {{ rowData["Ship From Zip"] }}
+      </td>
+
+      <!-- Ship To City Data -->
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500; text-align: center;">
+          {{ rowData["Ship To City"] }}
+      </td>
+
+      <!-- Ship To Zip Data -->
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500; text-align: center;">
+          {{ rowData["Ship To Zip"] }}
+      </td>
+
+      <!-- Total Weight Data -->
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500; text-align: center;">
+          {{ rowData["Total Weight"] }}
+      </td>
+
+      <!-- Package Count Data -->
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500; text-align: center;">
+          {{ rowData["Package Count"] }}
+      </td>
+
+      <!-- Carrier Data -->
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">
+          {{ rowData["Carrier"] }}
+      </td>
+
+      <!-- Service Name Data -->
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">
+          {{ rowData["Service Name"] }}
+      </td>
+
+      <!-- Published Rate Data (right-aligned) -->
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;">
+        <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
+          <i *ngIf="rowData['publishedFreight'] === minPublishedFreight" class="pi pi-star" style="color: red; margin-left: 5px;"></i>
+          {{ rowData["publishedFreight"] | currency : rowData["currency"] }}
+      </span>
+          <!-- {{ rowData["Published Rate"] | currency : 'USD' }} -->
+      </td>
+
+      <!-- Discounted Rate Data (right-aligned) -->
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;">
+          {{ rowData["Discounted Rate"] | currency : 'USD' }}
+      </td>
+
+      <!-- Estimated Arrival Data -->
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;">
+          {{ rowData["Estimated Arrival"] | date: 'M/d/yy (EEE)' }}
+      </td>
+
+      <!-- Transit Days Data -->
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;padding-right:15px !important;">
+          {{ rowData["Transit Days"] }}
+      </td>
+  </tr>
+</ng-template>
+
 </p-table>
     </div>
            
 
         <div *ngIf="!loading && !FreightShopResult.length" style="text-align: center; padding: 2rem;">
-          <p>Enter Shipment Order to get the latest and best quote available.</p>
+          <p style="font-size: 16px;font-weight: 700;">Enter Shipment Order to get the latest and best quote available.</p>
       </div>
   </div>
+  <div *ngIf="!loading && FreightShopResult.length"  style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-9px;margin-left:5px !important;margin-right:5px !important">
+    <!-- Left aligned button -->
+    <button (click)="closeFreightModal()" class="frieghtCancelBtn">Cancel
+    </button>
+    <!-- Right aligned button -->
+    <button (click)="bindCarrierfromFreightShop()" class="frieghtReviewBtn" style="padding: 8px 30px !important;">Submit Selection
+    </button>
+</div>
 
      <!-- <div class="col-12 pb-0 pr-0 text-right">
       <button pButton icon="pi pi-filter" type="button" (click)="op.toggle($event)"></button>

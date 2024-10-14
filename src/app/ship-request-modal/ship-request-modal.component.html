@@ -326,7 +326,7 @@
         <div class="col-9 pt-0 pl-0">
           <div class="form-group">
             <label class="shipto_labels pt-2 pb-2" for="addressTypeFrom">Address Type</label>
-            <p-dropdown [options]="addressTypes" optionLabel="label" optionValue="value" [(ngModel)]="ShipToAddressType"></p-dropdown>
+            <p-dropdown [options]="addressTypes" optionLabel="label" optionValue="value" [(ngModel)]="shipment.ShipTo.ADDRESS_TYPE"></p-dropdown>
           </div>
         </div>
         <div class="col-3 pt-0 pr-0 pl-2">
@@ -585,8 +585,8 @@
     <div class="footer-dialog-css">
         <div class="grid m-0 pt-8 pb-10" *ngIf="isFooterButtonEnable">
             <div class="col p-0">
-                <!-- <button type="button" class="btn-common-css btn-ship-cancel" (click)="closeShipScreen()"
-                    label="Cancel">Cancel</button> -->
+                <button type="button" class="ml-3 btn-get" (click)="clearShipScreen()"
+                    label="Clear">Clear</button>
             </div>
             <div class="col p-0 text-center">
                 <button type="button" (click)="shippingRates()" class="btn-get">Get Shipping Rates</button>

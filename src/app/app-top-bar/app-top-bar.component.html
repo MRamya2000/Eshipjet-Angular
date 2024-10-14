@@ -1,5 +1,5 @@
 <!-- Topbar -->
-<div class="layout-topbar" style="background-color: #f0f1f8 !important;z-index: {{ zIndexValue }};" *ngIf="isDataLoaded && shouldShowSidenav()" #headerRef>
+<div class="layout-topbar p-1 mb-3" style="background-color: #f0f1f8 !important;border:1px solid #B2B2B2; z-index: {{ zIndexValue }}" *ngIf="isDataLoaded && shouldShowSidenav()" #headerRef>
   <div class="topbar-content">
     <!-- Sidebar toggle button (icon) -->
     <div class="nav-icon" (click)="toggle()" [ngClass]="{'close': !isOpen}">
@@ -11,7 +11,8 @@
   <ul class="topbar-menu fadeInDown" [ngClass]="{'topbar-menu-visible': appMain.topbarMenuActive}">
 
 
-    <li #profile class="user-profile" *ngIf="app.profileMode==='popup'||appMain.isHorizontal()"
+    
+    <li class="user-profile" #profile  *ngIf="app.profileMode==='popup'||appMain.isHorizontal()"
         [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === profile}">
 
       <a href="#" (click)="appMain.onTopbarItemClick($event,profile)">

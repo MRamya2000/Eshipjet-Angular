@@ -25,6 +25,7 @@ import { ShipRequestToShipNowService } from 'src/app/services/ship-now/shipreque
 import {CookieService} from 'ngx-cookie-service';
 import { ShipToComponent } from 'src/app/popup/ship-to/ship-to.component';
 import { WarningPopupComponent } from 'src/app/popup/warning-popup/warning-popup.component';
+import { LoqateService } from 'src/app/loqate.service';
 
 
 @Component({
@@ -107,6 +108,7 @@ export class ShipToFromComponent {
     private xfservice: ERPSHIPService, public messageService: MessageService,
     private ShipRequestToShipNowService : ShipRequestToShipNowService,
     private cookieService: CookieService,
+    private loqateService: LoqateService,
     private primengConfig: PrimeNGConfig, private route: ActivatedRoute, private location: Location,private storageService: StorageService
   ) {
 
@@ -423,6 +425,36 @@ export class ShipToFromComponent {
 
   AddAddressBookError(mess){
     this.warningPopup.showWarning(mess);
+  }
+
+  onSelectAddress(id: string) {
+    this.loqateService.retrieveAddress(id).subscribe((response) => {
+      const addressDetails = response.Items?.[0]    ; // Adjust based on actual response structure
+      console.log(addressDetails)
+      this.shipment.ShipTo.ADDRESS_LINE1 = addressDetails.Line1 || '';
+      this.shipment.ShipTo.ADDRESS_LINE2 = addressDetails.Line2 || '';
+      this.shipment.ShipTo.CITY = addressDetails.City || '';
+      this.shipment.ShipTo.STATE = addressDetails.Province || '';
+      this.shipment.ShipTo.ZIPCODE = addressDetails.PostalCode ? addressDetails.PostalCode.split('-')[0] : '';
+      this.shipment.ShipTo.COUNTRY = addressDetails.CountryIso2 || '';
+      const typeMapping = {
+        'Residential': 'residential',
+        'Commercial': 'commercial',
+      };
+  
+      this.shipment.ShipTo.ADDRESS_TYPE = typeMapping[addressDetails.Type] || ''; // Ensure it matches dropdown values
+      this.searchResults = [];
+    });
+  }
+  
+  query: string = '';
+  searchResults: any[] = [];
+  onCompanyNameInput() {
+    if (this.shipment.ShipTo.ADDRESS_LINE1.length > 2) {
+      this.loqateService.lookupAddress(this.shipment.ShipTo.ADDRESS_LINE1).subscribe((response) => {
+        this.searchResults = response.Items; // Adjust based on actual API response structure
+      });
+    }
   }
   
 }

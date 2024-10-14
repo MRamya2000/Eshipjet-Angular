@@ -259,6 +259,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
     // this.location.back();
     this.router.navigate(['home/shiprequest']);
   }
+
+  clearShipScreen(): void {
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    // this.location.back();
+    this.ngOnInit()
+  }
   activeTabIndex: number;
 
   shipmentTypes: any[] = [
@@ -3365,7 +3373,7 @@ onSelectAddress(id: string) {
     this.shipment.ShipTo.ADDRESS_LINE2 = addressDetails.Line2 || '';
     this.shipment.ShipTo.CITY = addressDetails.City || '';
     this.shipment.ShipTo.STATE = addressDetails.Province || '';
-    this.shipment.ShipTo.ZIPCODE = addressDetails.PostalCode || '';
+    this.shipment.ShipTo.ZIPCODE = addressDetails.PostalCode ? addressDetails.PostalCode.split('-')[0] : '';
     this.shipment.ShipTo.COUNTRY = addressDetails.CountryIso2 || '';
     const typeMapping = {
       'Residential': 'residential',
