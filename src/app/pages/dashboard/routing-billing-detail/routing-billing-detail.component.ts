@@ -42,6 +42,7 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
   };
   isConsLoaded:boolean=false;
   costCenter :any = [];
+  thirdPartyFlag: boolean;
   constructor( private xfservice: ERPSHIPService,private dataService:GetAllDataService,private shipNowService:ShipNowService) {
     this.todayDate = new Date();
     this.detailsData = {
@@ -82,31 +83,32 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
       const selectedPayment = this.paymentTypes.find(item => item.value === paymentTypeValue);
      
       this.shipment.CarrierDetails.Carrier = selectedCarrier;
-      this.shipment.CarrierDetails.PaymentType = selectedPayment;
+      this.shipment.CarrierDetails.PaymentType = selectedPayment || this.paymentTypes[0];
+
       this.shipment.CarrierDetails.CostCenter = this.shipment.CarrierDetails.CostCenter
       this.onCarrierChange(selectedCarrier)
       const ServiceCode = this.shipment['CarrierDetails']?.['ServiceName']
-      console.log(ServiceCode);
-      console.log(this.carrierServiceData);
       let carrierServiceName = this.carrierServiceData.filter(item => item.ServiceCode  === ServiceCode);
       this.shipment.CarrierDetails.ServiceName= carrierServiceName?.[0]?.ServiceCode;
-      console.log( this.shipment.CarrierDetails.ServiceName);
-
-      this.shipment.CarrierDetails.PaymentType = this.paymentTypes[0];
     this.shipment.CarrierDetails.ShippingAccount=this.shipment['CarrierDetails']['ShippingAccount']
     this.shipment.CarrierDetails.Note=this.shipment['CarrierDetails']['Note']
 
   }
   if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
-    this.shipment.CarrierDetails.Note=''
-    this.shipment.CarrierDetails.Reference2=''
-    this.shipment.CarrierDetails.Reference1=''
-    this.shipment.CarrierDetails.PaymentType=''
-    this.shipment.CarrierDetails.ShippingAccount=''
-    this.shipment.CarrierDetails.ServiceName=''
-    this.shipment.CarrierDetails.Carrier=''
-    this.selectedCarrierData=[]
-    this.carrierServiceData=[]
+    this.shipment.CarrierDetails.Note='';
+    this.shipment.CarrierDetails.Reference2='';
+    this.shipment.CarrierDetails.Reference1='';
+    this.shipment.CarrierDetails.PaymentType='';
+    this.shipment.CarrierDetails.ShippingAccount='';
+    this.shipment.CarrierDetails.ServiceName='';
+    this.shipment.CarrierDetails.Carrier='';
+    this.shipment.CarrierDetails.BillingAccount='';
+    this.shipment.CarrierDetails.BillingZipCode='';
+    this.shipment.CarrierDetails.BillingCountry='';
+    this.selectedCarrierData=[];
+    this.carrierServiceData=[];
+    this.thirdPartyFlag=false;
+    this.shipment.CarrierDetails.PaymentType = this.paymentTypes[0];
   }
   } 
  onCarrierChange(event){
@@ -128,6 +130,30 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
         this.shipment.CarrierDetails.ShippingAccount=locationDetails[0].Account
         this.shipment.CarrierDetails.Carrier.UserId=locationDetails[0].UserId
         this.shipment.CarrierDetails.Carrier.Password=locationDetails[0].Password
+      }
+      if(this.shipment.CarrierDetails.PaymentType?.value==="THIRDPARTY" || this.shipment.CarrierDetails.PaymentType?.value==="Receipient"){
+        this.thirdPartyFlag=true;
+      }
+      else{
+        this.thirdPartyFlag=false;
+      }
+      if (this.thirdPartyFlag) {
+          if(this.shipment.CarrierDetails.Carrier?.CarrierName === 'UPS'){
+            if(!this.shipment.CarrierDetails.BillingAccount){
+              this.shipment.CarrierDetails.BillingAccount='563260';
+            }
+            this.shipment.CarrierDetails.BillingZipCode='55441';
+            this.shipment.CarrierDetails.BillingCountry='US';
+          }
+          else{
+            this.shipment.CarrierDetails.BillingAccount='';
+            this.shipment.CarrierDetails.BillingZipCode='';
+            this.shipment.CarrierDetails.BillingCountry='';
+          }
+      } else {
+          this.shipment.CarrierDetails.BillingAccount = '';
+          this.shipment.CarrierDetails.BillingZipCode='';
+          this.shipment.CarrierDetails.BillingCountry='';
       }
     }
   }
@@ -164,7 +190,7 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
   paymentTypes = [
     { label: 'Sender', value: 'Sender' },
     { label: 'Receipient', value: 'Receipient' },
-    { label: 'Third Party', value: 'Third Party' },
+    { label: 'Third Party', value: 'THIRDPARTY' },
     { label: 'Collect', value: 'Collect' }
   ];
 
@@ -203,6 +229,8 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
         this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
       }
     });
+    this.thirdPartyFlag=false;
+    this.shipment.CarrierDetails.PaymentType = this.paymentTypes[0];
   }
   getFormValues() {
     return this.shipment
@@ -225,5 +253,21 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
       if (valueA > valueB) return ascending ? 1 : -1;
       return 0;
     });
+  }
+
+  paymentTypeOnChange(value){
+    if (value.value==="THIRDPARTY" || value.value==="Receipient"){
+      this.thirdPartyFlag=true
+      if(this.shipment.CarrierDetails.Carrier?.CarrierName==='UPS'){
+        this.shipment.CarrierDetails.BillingAccount='563260';
+        this.shipment.CarrierDetails.BillingZipCode='55441';
+        this.shipment.CarrierDetails.BillingCountry='US';
+      }
+    }else{
+      this.thirdPartyFlag=false;
+      this.shipment.CarrierDetails.BillingAccount='';
+      this.shipment.CarrierDetails.BillingZipCode='';
+      this.shipment.CarrierDetails.BillingCountry='';
+    }
   }
 }

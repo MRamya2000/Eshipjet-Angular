@@ -1,5 +1,5 @@
 <!-- Topbar -->
-<div class="layout-topbar" style="background-color: #f0f1f8 !important;z-index: {{ zIndexValue }};" *ngIf="isDataLoaded && shouldShowSidenav()" #headerRef>
+<div class="layout-topbar p-1 mb-3" style="background-color: #f0f1f8 !important;border:1px solid #B2B2B2; z-index: {{ zIndexValue }}" *ngIf="isDataLoaded && shouldShowSidenav()" #headerRef>
   <div class="topbar-content">
     <!-- Sidebar toggle button (icon) -->
     <div class="nav-icon" (click)="toggle()" [ngClass]="{'close': !isOpen}">
@@ -11,7 +11,8 @@
   <ul class="topbar-menu fadeInDown" [ngClass]="{'topbar-menu-visible': appMain.topbarMenuActive}">
 
 
-    <li #profile class="user-profile" *ngIf="app.profileMode==='popup'||appMain.isHorizontal()"
+    
+    <li class="user-profile" #profile  *ngIf="app.profileMode==='popup'||appMain.isHorizontal()"
         [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === profile}">
 
       <a href="#" (click)="appMain.onTopbarItemClick($event,profile)">
@@ -148,7 +149,7 @@
                 </a>
               </li>
               <li role="menuitem"><a><span>Carrier Accounts </span></a></li>
-              <li role="menuitem"><a><span>Service Types</span></a></li>
+              <li role="menuitem"><a><span>Service Names</span></a></li>
               <li role="menuitem"><a><span>Payment Types</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/costcenter')"><span>Cost Centers</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/shipmentstatus')"><span>Statuses</span></a></li>
@@ -265,7 +266,7 @@
         </div>
         <i class="pi pi-bookmark"></i>
       </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quotenow')" routerLink='/home/quotenow'>
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quoteNow')" routerLink='/home/quoteNow'>
         <div class="d-flex">
           <div class="field-icon">
             <img src="assets/images/quotenow.png" alt="Edit">
@@ -335,7 +336,7 @@
 
 
 
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quick')" routerLink='/home/quick'>
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quickShip')" routerLink='/home/quickShip'>
         <div class="d-flex">
           <div class="field-icon">
             <img src="assets/images/quickship_icon.png" alt="Edit">

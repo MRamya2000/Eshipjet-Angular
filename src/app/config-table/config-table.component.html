@@ -4,7 +4,7 @@
       [paginator]="false" [rows]="10" [showCurrentPageReport]="true" [rowsPerPageOptions]="[10,25,50]"
       [resizableColumns]="true" [rowHover]="true"
       currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" dataKey="id"
-      [scrollHeight]="scrollHeight" responsiveLayout="stack"
+       responsiveLayout="stack"
       styleClass="dynamicHeight p-datatable-sm p-datatable-gridlines p-datatable-striped"
       [tableStyle]="{ 'min-width': '50rem'}"  scrollable="true" (onSort)="customSort($event)" >
   
@@ -26,17 +26,18 @@
   
         <tr>
           <td hidden>{{ shipRequest.id }}</td>
-          <td *ngFor="let col of columns | visibleColumns" (click)="callParentOpenStatusbar(shipRequest)">
+          <td *ngFor="let col of columns | visibleColumns">
   
           
             <ng-container *ngIf="col.fieldType === 'Textbox'">
               <ng-container *ngIf="ConfigKey === 'shiprequest'">
-                <div *ngIf="col.fieldName === 'HeaderInfo.Status'">
+                <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <div *ngFor="let colour of shipmentState" 
                          [ngStyle]="{ 'color': pathValue === colour.description ? colour.colorpicker : undefined }">
                       <ng-container *ngIf="pathValue === colour.description">
                         {{ pathValue }}
+                        
                       </ng-container>
                     </div>
                   </ng-container>
@@ -46,18 +47,49 @@
                   {{ getValueFromPath(rowData, col.fieldName) }}
                 </div>
                 
-                <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber'" style="color: #039d97;">
+                <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber'" style="color: #039d97;" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <span style="font-size: 20px;">&#8942; </span>
                     <span style="vertical-align: text-bottom;">{{ pathValue }}</span>
                   </ng-container>
                 </div>
               </ng-container>
+
+
             
               <ng-container *ngIf="ConfigKey !== 'shiprequest'">
-                <div *ngIf="col.fieldName === 'HeaderInfo.Status'">
+                <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
-                    <div class="pe-auto text-success">{{ pathValue }}</div>
+                    <div class="pe-auto text-success">
+                      <!-- <span [matTooltip]="shippingChargesTooltip(rowData)"
+                      matTooltipPosition="above"
+                      [ngStyle]="{ 'color': shippingChargesTooltip(rowData) ? 'red' : 'inherit' }">
+                  {{ pathValue }}
+                </span>  
+                               -->
+                <!-- <div class="tooltip-container" [ngClass]="{ 'has-error': shippingChargesTooltip(rowData) }">
+                  {{ pathValue }}
+                  <div *ngIf="shippingChargesTooltip(rowData)" class="custom-tooltip">
+                    <span class="tooltip-dot"></span>
+                    <span class="tooltip-text">{{ shippingChargesTooltip(rowData) }}</span>
+                  </div>
+                </div> -->
+                <span *ngIf="!shippingChargesTooltip(rowData)"
+                >
+                {{ pathValue }}
+              </span>
+                
+                <span *ngIf="shippingChargesTooltip(rowData)"
+                [ngStyle]="{ 'color': shippingChargesTooltip(rowData) ? 'red' : 'inherit' }" 
+                pTooltip="{{ shippingChargesTooltip(rowData) }}"  
+                tooltipPosition="top" 
+                tooltipStyleClass="custom-tooltip-text" 
+                >
+                {{ pathValue }}
+              </span>
+              
+                
+                    </div>
                   </ng-container>
                 </div>
                 
@@ -65,7 +97,7 @@
                   {{ getValueFromPath(rowData, col.fieldName) }}
                 </div>
                 
-                <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber'" style="color: #039d97;">
+                <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber'" style="color: #039d97; " (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <span style="font-size: 20px;">&#8942; </span>
                     {{ pathValue }}
@@ -80,6 +112,7 @@
                   </div>
                 </ng-container>
               </ng-container>
+
             </ng-container>
             <ng-container *ngIf="col.fieldType === 'Date'">
               {{ getValueFromPath(rowData, col.fieldName) | date: 'MM/dd/yyyy' }}
@@ -99,21 +132,21 @@
               </div>
             </ng-container>
           </td>
-          <td *ngIf="ConfigKey==='roles'"
+          <td *ngIf="ConfigKey ==='roles'"
             style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
             <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="Edit"
               (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
               [model]="shipRequest.buttonItem" text>
             </p-splitButton>
           </td>
-          <td *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles' &&  ConfigKey!='batchship'"
+          <td *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles' && ConfigKey != 'batchship'"
           style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
             <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="Edit"
               (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
               [model]="shipRequest.buttonItem" text>
             </p-splitButton>
           </td>
-          <td *ngIf="ConfigKey==='shiprequest' || ConfigKey==='batchship'"
+          <td *ngIf="ConfigKey==='shiprequest' || ConfigKey === 'batchship'"
           style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
             <p-splitButton *ngIf="shipRequest.isOpenStatus" class="bg-none actionbtn" [style]="{float:'right'}" outlined
               label="Ship Now" (onClick)="callParentShip(shipRequest)" styleClass="p-button-text" appendTo="body"

@@ -1,9 +1,10 @@
-import { Component, HostListener, Input, SimpleChanges } from '@angular/core';
+import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation } from '@angular/core';
 
 @Component({
   selector: 'app-config-table',
   templateUrl: './config-table.component.html',
-  styleUrl: './config-table.component.scss'
+  styleUrl: './config-table.component.scss',
+  encapsulation: ViewEncapsulation.None
 })
 export class ConfigTableComponent {
   @Input() displayedData: any[] = [];
@@ -20,7 +21,7 @@ export class ConfigTableComponent {
   totalRecords = 0;
  scrollHeight = '400px';
  ngOnInit(){
-  this.setScrollHeight();
+ //this.setScrollHeight();
 
  }
 
@@ -56,6 +57,20 @@ export class ConfigTableComponent {
     return data;
   }
   
+  getValueFromPathShipping(data: any) {
+    console.log(data);
+    
+    // Check if the data is an array
+    if (Array.isArray(data)) {
+        // Check if it contains a string (third type)
+        if (data.length === 1 && typeof data[0] === 'string') {
+            return data; // Return the third type data
+        }
+    }
+
+    // For other cases (first or second type), return an empty array
+    return [];
+}
 
   // Update the displayed data based on the current page
   updateDisplayedData() {
@@ -103,11 +118,11 @@ export class ConfigTableComponent {
     const width = window.innerWidth;
     const height = window.innerHeight;
 
-    if (width >= 1200 && height <= 800) {
-      this.scrollHeight = '430px';
-    } else {
-      this.scrollHeight = '580px';
-    }
+    // if (width >= 1200 && height <= 800) {
+    //   this.scrollHeight = '430px';
+    // } else {
+    //   this.scrollHeight = '580px';
+    // }
   }
 
   customSort(event) {
@@ -141,5 +156,19 @@ export class ConfigTableComponent {
     // Check if all rows are selected
     const allSelected = this.displayedData.every(request => request.selected);
     this.allChecked = allSelected;
+  }
+
+  shippingChargesTooltip(rowData: any): string | null {
+    const status = rowData.HeaderInfo?.Status;
+    const shippingCharges = rowData.shippingCharges;
+  
+    // Check if status is 'Open' and shippingCharges exist
+    if (status === 'Open' && shippingCharges?.length) {
+      return shippingCharges[0];  // Display the first error message in the array
+    }
+    return null;  // No tooltip if no shipping charges or status is not 'Open'
+  }
+  isArray(value: any): boolean {
+    return Array.isArray(value);
   }
 }

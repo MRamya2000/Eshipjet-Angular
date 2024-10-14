@@ -9,7 +9,7 @@ import { Environment } from 'monaco-editor';
   providedIn: 'root',
 })
 export class ERPSHIPService {
-   //sourceurl: string = 'http://localhost:3000';
+  //sourceurl: string = 'http://localhost:3000';
   //shipapiurl :string ='http://localhost:5001'
   // erpurl :string ='http://localhost:6001';
   //erpurl :string ='https://sapewmservices-unexpected-manatee-iy.cfapps.eu10-004.hana.ondemand.com';
@@ -19,6 +19,7 @@ export class ERPSHIPService {
   // sourceurl: string =
   //   'https://eshipjet-dev-srv.azurewebsites.net';
   sourceurl = environment.apiUrl
+  //sourceurl = 'http://localhost:3000';
   shipapiurl = environment.shipapiurl;
 
   //sourceurl: string = 'https://pcship2023.plutocloud.com/ESPServices';
@@ -367,11 +368,12 @@ export class ERPSHIPService {
   }
 
   checkBatchID(record: any): Observable<any> {
-
     // this.getShip().subscribe((data) =>{console.log('Get Respons is : ' + data)});
     //this.sourceurl + '/Ship'
-    return this.http.get(this.sourceurl + `/batchshipment/CheckBatchID/${record}`, {
-    });
+    return this.http.get(
+      this.sourceurl + `/batchshipment/CheckBatchID/${record}`,
+      {}
+    );
   }
 
   SaveBatchShipment(record: any): Observable<any> {
@@ -382,9 +384,13 @@ export class ERPSHIPService {
 
     // this.getShip().subscribe((data) =>{console.log('Get Respons is : ' + data)});
     //this.sourceurl + '/Ship'
-    return this.http.post(this.sourceurl + '/batchshipment/createbatchshipment/', record, {
-      headers,
-    });
+    return this.http.post(
+      this.sourceurl + '/batchshipment/createbatchshipment/',
+      record,
+      {
+        headers,
+      }
+    );
   }
 
   //SHIP Booking SERVICE END
@@ -519,11 +525,14 @@ export class ERPSHIPService {
     return this.http.get<any>(this.sourceurl + '/MasterData/' + formName);
   }
   getRolesMasterDataByName(formName: any): Observable<any> {
-    return this.http.post<any>(this.sourceurl + '/masterOperations/getmasterdata/'+ formName,{
-      filters: {
-        "locationid": ""
+    return this.http.post<any>(
+      this.sourceurl + '/masterOperations/getmasterdata/' + formName,
+      {
+        filters: {
+          locationid: '',
+        },
       }
-    });
+    );
   }
   getxFormRecordsByFromName(formName: any): Observable<any> {
     return this.http.get<any>(this.sourceurl + '/formOperations/' + formName);
@@ -533,9 +542,8 @@ export class ERPSHIPService {
   }
 
   getdatafromfilters(payload: any): Observable<any> {
-    return this.http.post<any>(this.sourceurl + '/shipments/filter',payload);
+    return this.http.post<any>(this.sourceurl + '/shipments/filter', payload);
   }
-
 
   addForm(name: string, xformdata: any): Observable<any> {
     const headers = {
@@ -757,19 +765,19 @@ export class ERPSHIPService {
     );
   }
 
-  postMasterData(data: any,endpoint = "location"): Observable<any> {
+  postMasterData(data: any, endpoint = 'location'): Observable<any> {
     const headers = {
       'content-type': 'application/json',
       'X-CSRF-Token': 'Fetch',
     };
     return this.http.post<any>(
-      this.sourceurl + '/formOperations/'+endpoint,
+      this.sourceurl + '/formOperations/' + endpoint,
       data,
       { headers }
     );
   }
 
-  updateShipToDetails(data):Observable<any> {
+  updateShipToDetails(data): Observable<any> {
     const headers = {
       'content-type': 'application/json',
       'X-CSRF-Token': 'Fetch',
@@ -780,65 +788,67 @@ export class ERPSHIPService {
       { headers }
     );
   }
-  
-  postRoutingGuide(data):Observable<any> {
+
+  postRoutingGuide(data): Observable<any> {
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+    return this.http.post<any>(this.sourceurl + '/RoutingGuide', data, {
+      headers,
+    });
+  }
+
+  getMasters(formName): Observable<any> {
+    const data = {
+      filters: {
+        locationid: '',
+        rowstart: 0,
+        rowend: 50,
+      },
+    };
     const headers = {
       'content-type': 'application/json',
       'X-CSRF-Token': 'Fetch',
     };
     return this.http.post<any>(
-      this.sourceurl + '/RoutingGuide',
+      this.sourceurl + '/masterOperations/getmasterdata/' + formName,
       data,
       { headers }
     );
   }
 
-  getMasters(formName):Observable<any> {
-    const data={
-      "filters": {
-          "locationid": "",
-          "rowstart": 0,
-          "rowend": 50
-       }
-    }
+  postMasters(formName, data): Observable<any> {
     const headers = {
       'content-type': 'application/json',
       'X-CSRF-Token': 'Fetch',
     };
     return this.http.post<any>(
-      this.sourceurl + '/masterOperations/getmasterdata/'+formName,
+      this.sourceurl + '/masterOperations/insertmasterdata/' + formName,
       data,
       { headers }
     );
   }
 
-  postMasters(formName,data):Observable<any> {
+  putMasters(formName, data): Observable<any> {
     const headers = {
       'content-type': 'application/json',
       'X-CSRF-Token': 'Fetch',
     };
     return this.http.post<any>(
-      this.sourceurl + '/masterOperations/insertmasterdata/'+formName,
+      this.sourceurl + '/masterOperations/updatemasterdata/' + formName,
       data,
       { headers }
     );
   }
 
-  putMasters(formName,data):Observable<any> {
-    const headers = {
-      'content-type': 'application/json',
-      'X-CSRF-Token': 'Fetch',
-    };
-    return this.http.post<any>(
-      this.sourceurl + '/masterOperations/updatemasterdata/'+formName,
-      data,
-      { headers }
+  deleteMasters(formName, id: any): Observable<any> {
+    return this.http.get(
+      this.sourceurl +
+        '/masterOperations/deletemasterdata/' +
+        formName +
+        '/' +
+        id
     );
   }
-  
-  deleteMasters(formName,id: any): Observable<any> {
-    return this.http.get(this.sourceurl + '/masterOperations/deletemasterdata/'+formName+'/'+ id);
-  }
-
-  
 }

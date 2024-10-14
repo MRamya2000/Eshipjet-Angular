@@ -292,6 +292,11 @@ export const productsMaster = {
             type: 'text',
           },
           {
+            name: "HTSCode",
+            label: 'HTSCode',
+            type: 'text',
+          },
+          {
             name: "ECCN",
             label: 'ECCN',
             type: 'text',

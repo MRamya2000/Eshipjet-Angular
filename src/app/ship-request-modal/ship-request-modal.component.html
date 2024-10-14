@@ -239,120 +239,110 @@
                                 </div>
                             </p-tabPanel>
                             <p-tabPanel header="Ship To">
-                                <div class="grid m-0">
-                                    <div class="col-6 pl-0 pr-2 pt-0 pb-0">
-                                        <div class="form-group">
-                                            <label class="shipto_labels pt-2 pb-2" for="companyNameTo">Company Name
-                                            </label>
-                                            <div class="p-inputgroup p-input-icon-right">
-                                                <i class="pi pi-search" style="cursor: pointer;"
-                                                    (click)="showPopup('ShipTo')"></i>
-                                                <input pInputText maxlength="35" id="companyNameTo"
-                                                    [(ngModel)]="shipment.ShipTo.COMPANY" />
-                                            </div>
-                                        </div>
-                                        <div class="form-group pt-3">
-                                            <label class="shipto_labels pt-2 pb-2" for="addressLine1">Address Line 1
-                                            </label>
-                                            <input pInputText maxlength="35" id="addressLine1"
-                                                class="addressline-txtbox"
-                                                [(ngModel)]="shipment.ShipTo.ADDRESS_LINE1" />
-                                        </div>
-                                        <div class="grid m-0 pt-3">
-                                            <div class="col-6 pl-0 pt-0">
-                                                <div class="form-group">
-                                                    <label class="shipto_labels pt-2 pb-2" for="stateTo">State / Province </label>
-                                                    <input pInputText maxlength="3" id="stateTo"
-                                                        [(ngModel)]="shipment.ShipTo.STATE" />
-                                                   
-                                                </div>
-                                            </div>
-                                            <div class="col-6 pr-0 pt-0 pl-3">
-                                                <div class="form-group">
-                                                    <label class="shipto_labels pt-2 pb-2" for="city">City </label>
-                                                    <input pInputText maxlength="35" id="city"
-                                                        [(ngModel)]="shipment.ShipTo.CITY" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="grid m-0 pt-3">
-                                            <div class="col-6 pl-0 pt-0">
-                                                <div class="form-group">
-                                                    <label class="shipto_labels pt-2 pb-2" for="phone">Phone No </label>
-                                                    <input phoneInput pInputText id="phone" maxlength="20"
-                                                        [(ngModel)]="shipment.ShipTo.PHONE" />
-                                                </div>
-                                            </div>
-                                            <div class="col-6 pr-0 pt-0 pl-3">
-                                                <div class="form-group">
-                                                    <label class="shipto_labels pt-2 pb-2" for="email">Email </label>
-                                                    <input emailInput pInputText id="email" maxlength="50"
-                                                        [(ngModel)]="shipment.ShipTo.EMAIL" />
-                                                  
-                                                </div>
-                                            </div>
-                                        </div>
-                                        
-                                        
-                                    </div>
-                                    <div class="col-6 pt-0 pr-0 pb-0 pl-3">
-                                        <div class="form-group">
-                                            <label class="shipto_labels pt-2 pb-2" for="displayName">Contact Name
-                                            </label>
-                                            <input pInputText id="displayName" maxlength="35"
-                                                [(ngModel)]="shipment.ShipTo.CONTACT" />
-                                        </div>
-                                        
-                                        <div class="form-group pt-3">
-                                            <label class="shipto_labels pt-2 pb-2" for="addressLine2">Address Line 2
-                                            </label>
-                                            <input pInputText id="addressLine2" maxlength="35"
-                                                class="addressline-txtbox"
-                                                [(ngModel)]="shipment.ShipTo.ADDRESS_LINE2" />
-                                        </div>
-                                        <!--  -->
-                                        <div class="grid m-0 pt-3">
-                                            <div class="col-6 pt-0 pl-0">
-                                                <div class="form-group">
-                                                    <label class="shipto_labels pt-2 pb-2" for="Zipcode">Zip / Postal Code
-                                                    </label>
-                                                    <input pInputText id="Zipcode" maxlength="15"
-                                                        [(ngModel)]="shipment.ShipTo.ZIPCODE" />
-                                                </div>
+  <div class="grid m-0">
+    <div class="col-6 pl-0 pr-2 pt-0 pb-0">
+      <div class="form-group">
+        <label class="shipto_labels pt-2 pb-2" for="companyNameTo">Company Name</label>
+        <div class="p-inputgroup p-input-icon-right">
+          <i class="pi pi-search" style="cursor: pointer;" (click)="showPopup('ShipTo')"></i>
+          <input
+            pInputText
+            maxlength="35"
+            id="companyNameTo"
+            [(ngModel)]="shipment.ShipTo.COMPANY"
+            placeholder=""
+          />
+        </div>
+      </div>
 
-                                            </div>
-                                            <div class="col-6 pt-0 pr-0 pl-3">
-                                                <div class="form-group">
-                                                    <label class="shipto_labels pt-2 pb-2" for="countryTo">Country
-                                                    </label>
-                                                    <p-dropdown [options]="countries"
-                                                        [(ngModel)]="shipment.ShipTo.COUNTRY"></p-dropdown>
-                                                </div>
-                                            </div>
-                                        </div>
-                                       
-                                        <div class="grid m-0 pt-3">
-                                            <div class="col-9 pt-0 pl-0">
-                                                <div class="form-group">
-                                                    <label class="shipto_labels pt-2 pb-2" for="addressTypeFrom">Address Type</label>
-                                                    <p-dropdown [options]="addressTypes" optionLabel="label"
-                                                        optionValue="value"
-                                                        [(ngModel)]="ShipToAddressType"></p-dropdown>
-                                                </div>
-                                            </div>
-                                            <div class="col-3 pt-0 pr-0 pl-2">
-                                                <div class="form-group">
-                                                    <label for="RFID Tag" class="pt-2 pb-2">RFID</label>
-                                                    <label class="rfidcheckbox">
-                                                        <input type="checkbox" [(ngModel)]="rfIdShipTO">
-                                                        <span class="checkmark"></span>
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </p-tabPanel>
+      <div class="form-group pt-3">
+        <label class="shipto_labels pt-2 pb-2" for="addressLine1">Address Line 1</label>
+        <input pInputText maxlength="35"  id="addressLine1" class="addressline-txtbox" (input)="onCompanyNameInput()" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE1" />
+        <ul *ngIf="searchResults.length > 0" class="suggestion-list">
+          <li *ngFor="let result of searchResults" (click)="onSelectAddress(result.Id)">
+            {{ result.Text }}
+          </li>
+        </ul>
+        </div>
+
+      <div class="grid m-0 pt-3">
+        <div class="col-6 pl-0 pt-0">
+          <div class="form-group">
+            <label class="shipto_labels pt-2 pb-2" for="stateTo">State / Province</label>
+            <input pInputText maxlength="3" id="stateTo" [(ngModel)]="shipment.ShipTo.STATE" />
+          </div>
+        </div>
+        <div class="col-6 pr-0 pt-0 pl-3">
+          <div class="form-group">
+            <label class="shipto_labels pt-2 pb-2" for="city">City</label>
+            <input pInputText maxlength="35" id="city" [(ngModel)]="shipment.ShipTo.CITY" />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid m-0 pt-3">
+        <div class="col-6 pl-0 pt-0">
+          <div class="form-group">
+            <label class="shipto_labels pt-2 pb-2" for="phone">Phone No</label>
+            <input pInputText id="phone" maxlength="20" [(ngModel)]="shipment.ShipTo.PHONE" />
+          </div>
+        </div>
+        <div class="col-6 pr-0 pt-0 pl-3">
+          <div class="form-group">
+            <label class="shipto_labels pt-2 pb-2" for="email">Email</label>
+            <input pInputText id="email" maxlength="50" [(ngModel)]="shipment.ShipTo.EMAIL" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 pt-0 pr-0 pb-0 pl-3">
+      <div class="form-group">
+        <label class="shipto_labels pt-2 pb-2" for="displayName">Contact Name</label>
+        <input pInputText id="displayName" maxlength="35" [(ngModel)]="shipment.ShipTo.CONTACT" />
+      </div>
+
+      <div class="form-group pt-3">
+        <label class="shipto_labels pt-2 pb-2" for="addressLine2">Address Line 2</label>
+        <input pInputText id="addressLine2" maxlength="35" class="addressline-txtbox" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE2" />
+      </div>
+
+      <div class="grid m-0 pt-3">
+        <div class="col-6 pt-0 pl-0">
+          <div class="form-group">
+            <label class="shipto_labels pt-2 pb-2" for="Zipcode">Zip / Postal Code</label>
+            <input pInputText id="Zipcode" maxlength="15" [(ngModel)]="shipment.ShipTo.ZIPCODE" />
+          </div>
+        </div>
+        <div class="col-6 pt-0 pr-0 pl-3">
+          <div class="form-group">
+            <label class="shipto_labels pt-2 pb-2" for="countryTo">Country</label>
+            <p-dropdown [options]="countries" [(ngModel)]="shipment.ShipTo.COUNTRY"></p-dropdown>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid m-0 pt-3">
+        <div class="col-9 pt-0 pl-0">
+          <div class="form-group">
+            <label class="shipto_labels pt-2 pb-2" for="addressTypeFrom">Address Type</label>
+            <p-dropdown [options]="addressTypes" optionLabel="label" optionValue="value" [(ngModel)]="shipment.ShipTo.ADDRESS_TYPE"></p-dropdown>
+          </div>
+        </div>
+        <div class="col-3 pt-0 pr-0 pl-2">
+          <div class="form-group">
+            <label for="RFID Tag" class="pt-2 pb-2">RFID</label>
+            <label class="rfidcheckbox">
+              <input type="checkbox" [(ngModel)]="rfIdShipTO" />
+              <span class="checkmark"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</p-tabPanel>
+
                         </p-tabView>
                     </div>
                     <!-- Tabs End  -->
@@ -371,10 +361,25 @@
                                                 (onChange)="processChange('CarrierDetails', 'Carrier', this.shipment.CarrierDetails['Carrier'], '', '')"></p-dropdown>
 
                                         </div>
-                                        <div class="form-group pt-3">
+                                        
+                                        <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
                                             <label for="paymentType" class="pt-2 pb-2">Payment Type</label>
                                             <p-dropdown id="paymentType" [options]="paymentTypes" [filter]="true"
-                                                [(ngModel)]="shipment.CarrierDetails.PaymentType"></p-dropdown>
+                                                [(ngModel)]="shipment.CarrierDetails.PaymentType" (onChange)=paymentTypeOnChange($event.value)></p-dropdown>
+                                        </div>
+
+                                        <div *ngIf="thirdPartyFlag" class="form-group pt-3" style="display: ruby;">
+                                            <div class="pt-3 px-1" style="width: 50%;">
+                                                <label for="paymentType" class="pt-2 pb-2">Payment Type</label>
+                                            <p-dropdown id="paymentType" [options]="paymentTypes" [filter]="true"
+                                                [(ngModel)]="shipment.CarrierDetails.PaymentType" (onChange)=paymentTypeOnChange($event.value)></p-dropdown>
+                                            </div>
+                                            <div class="pt-3 px-1" style="width: 50%;">
+                                                <label for="BillingAccount" class="pt-2 pb-2">Billing Account No</label>
+                                                <input id="BillingAccount" type="text" pInputText maxlength="30"
+                                                    [(ngModel)]="shipment.CarrierDetails.BillingAccount" />
+                                            </div>
+                                                
                                         </div>
                                         <div class="form-group pt-3">
                                             <label for="costCenter" class="pt-2 pb-2">Cost Center</label>
@@ -580,8 +585,8 @@
     <div class="footer-dialog-css">
         <div class="grid m-0 pt-8 pb-10" *ngIf="isFooterButtonEnable">
             <div class="col p-0">
-                <!-- <button type="button" class="btn-common-css btn-ship-cancel" (click)="closeShipScreen()"
-                    label="Cancel">Cancel</button> -->
+                <button type="button" class="ml-3 btn-get" (click)="clearShipScreen()"
+                    label="Clear">Clear</button>
             </div>
             <div class="col p-0 text-center">
                 <button type="button" (click)="shippingRates()" class="btn-get">Get Shipping Rates</button>

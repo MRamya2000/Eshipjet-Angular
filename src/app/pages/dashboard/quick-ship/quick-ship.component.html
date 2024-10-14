@@ -1,0 +1,386 @@
+<p-toast></p-toast>
+<p-toast position="top-left" key="tl"></p-toast>
+<p-toast position="top-center" key="tc"></p-toast>
+<p-toast position="bottom-center" key="bc"></p-toast>
+
+<!-- <app-progress-status *ngIf="isProgressDataAvl"
+  [parentResponse]="progressDetails" [sharedViewFunction]="modalOpenClick.bind(this)"
+   [documentsCount]="documentCountList"></app-progress-status> -->
+   <div class="p-3">
+    <div class="card p-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <!-- Input field and Ship Batch Now button on the left -->
+        <div class="d-flex align-items-center flex-grow-0">
+            <div class="input-group mx-2">
+                <input type="text" 
+                       class="form-control inputField mr-4" 
+                       [(ngModel)]="additionalInfo" 
+                       (input)="filterShipRequests()" 
+                       placeholder="Scan or Enter Shipment Order" 
+                       aria-label="Additional Info">       
+                <button 
+                    [ngClass]="{'disabled-btn': !disableShipBtn}" 
+                    [disabled]="!disableShipBtn" 
+                    class="frieghtReviewBtn" 
+                    (click)="shipBatchNow()">
+                    Ship Now
+                </button>
+            </div>
+        </div>
+    
+        <!-- Centered Title -->
+        <div class="text-center flex-grow-2">
+            <div class="pageTitle">Quick Ship</div>
+        </div>
+    
+        <!-- Void Batch Now button on the right -->
+        <button 
+            [ngClass]="{'disabled-btn': !disableOpenBtn}" 
+            [disabled]="!disableOpenBtn" 
+            class="frieghtReviewBtn" 
+            (click)="cancelShipment()">
+            Void Now
+        </button>
+    </div>    
+  </div>  
+  </div>
+  
+
+<div class="grid-dev-sec" style="margin-top:-45px">  
+
+  <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
+    <div class="filterSec col-12 pl-0 pr-0">
+      <div class="icon-container d-flex align-items-center">
+        <!-- Filter Icon -->
+        <div class="pl-0 pb-0">
+          <img class="filter-icon" src="assets/icon/filter.png" alt="filter" style="font-size: 18px; vertical-align: middle;" (click)="op.toggle($event)" />
+        </div>
+      
+        <!-- Space between filter icon and dropdown -->
+        <div style="width: 80px;"></div>
+      
+        <!-- Dropdown -->
+
+        <!-- Download Icon -->
+        <div class="ml-auto text-right pr-0 pb-0">
+          <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
+          <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns" (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
+        </div>
+      </div>
+      
+      <app-config-table *ngIf="isDataLoaded" [displayedData]="filteredShipRequests" 
+      [columns]="finalColumns" [sharedViewFunction]="viewShipNow.bind(this)" [sharedShipFunction]="ship.bind(this)"
+      [shipmentState]="progressDetails.shipmentState" [OpenStatusbar]="OpenStatusbar.bind(this)" [ConfigKey]="ConfigKey"></app-config-table>            
+  </div>
+
+     <!-- <div class="col-12 pb-0 pr-0 text-right">
+      <button pButton icon="pi pi-filter" type="button" (click)="op.toggle($event)"></button>
+      <button pButton type="button" pButton pRipple icon="pi pi-file" (click)="downloadFile()" pTooltip="CSV" tooltipPosition="bottom"></button>
+      <button pButton  class="pt-0"  type="button" (click)="showOverlay($event)" icon="pi pi-cog"></button>
+     </div> -->
+  </div>
+</div>
+<div class="filterPopup" >
+  <p-overlayPanel #op [showCloseIcon]="true" class="filterPopupCss"  [dismissable]="true" [style]="{width: '60%'}">
+    <!-- <img src="../../assets/images/close-icon.png" class="closeImg" (click)="this.filterPopup = false" /> -->
+      <div style="clear: both;"></div> 
+      <div class="grid m-0 p-fluid pt-0">
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-field">
+            <div>
+              <label for="locationName">Location Name</label>
+            </div>
+            <div class="pt-2">
+              <p-dropdown id="locationName" [options]="locationOptions" class="dropDownCss" [(ngModel)]="selectedLocation"
+              optionLabel="LocationName" optionValue="LocationId" (onChange)="onLocationChange($event)"></p-dropdown>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-field">
+            <div>
+              <label for="Carrier">Carrier</label>
+            </div>
+            <div class="pt-2">
+              <p-dropdown id="Carrier" [options]="carrierOptions" class="dropDownCss" [(ngModel)]="selectedCarrier" optionLabel="CarrierName" optionValue="id"
+              ></p-dropdown>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-inputgroup p-input-icon-right">
+            <div>
+              <label class="delivery-title">Ship From </label>
+            </div>
+            <div class="pt-2">
+              <p-calendar [(ngModel)]="filters['shipDateFrom']" [iconDisplay]="'input'" class="calendarCss" [showIcon]="true"
+              [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
+            </div>
+          </div>
+        </div>
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-inputgroup p-input-icon-right">
+            <div>
+              <label class="delivery-title">Ship To</label>
+            </div>
+            <div class="pt-2">
+              <p-calendar [(ngModel)]="filters['shipDateTo']" [iconDisplay]="'input'" class="calendarCss" [showIcon]="true" 
+              [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
+            </div>
+          </div>
+        </div>
+    
+      </div>
+      <div class="grid m-0 p-fluid pt-1">
+    
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-field">
+            <div>
+              <label for="costCenter">Cost Center</label>
+            </div>
+            <div class="pt-2">
+              <p-dropdown id="costCenter" [options]="costCenterOptions" class="dropDownCss" [(ngModel)]="selectedCostCenter" optionLabel="label" optionValue= "value"
+             ></p-dropdown>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-inputgroup p-input-icon-right">
+            <div>
+              <label for="user">User</label>
+            </div>
+            <div class="search-container pt-2">
+                <input id="user" type="text" pInputText class="inputTextCss" [(ngModel)]="user" maxlength="30" />
+                <i class="pi pi-search search-icon"></i>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-field">
+            <div>
+              <label for="Status">Status</label>
+            </div>
+            <div class="pt-2">
+              <p-dropdown id="Status" [options]="statusOptions" class="dropDownCss" [(ngModel)]="selectedStatus" optionLabel="description" optionValue="id"
+              ></p-dropdown>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+      <div class="d-flex p-fluid justify-content-end pr-3 pt-2">
+        <div class="flex flex-end">
+          <div class="p-d-flex footer-reset pr-4">
+            <p-button styleClass="text-primary" label="Reset"></p-button>
+        </div>
+            <div class="p-d-flex footer-apply">
+                <p-button  label="Apply"></p-button> 
+            </div>
+        </div>
+      </div>
+    </p-overlayPanel>
+</div>
+
+
+<!-- <p-sidebar position="right" [modal]="true" [(visible)]="displaySidebar"> -->
+  <p-sidebar position="right"  [dismissible]="false" [style]="{'width': '65%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="true" [(visible)]="displaySidebar">
+    <ng-template pTemplate="header">
+      <span style="padding: 11px" class="font-semibold text-xl">ShipperCopilot™ Tracking ID - {{ filterShipment?.trackingNumber }}</span>
+      <button
+          type="button"
+          class="p-button p-component p-button-icon-only"
+          style="float: right; margin: 5px;"
+          (click)="closeSidebar()"
+          aria-label="Close">
+          <span class="p-button-icon p-c" aria-hidden="true">
+              <i class="pi pi-times" style="font-size: 1.5em;"></i> <!-- PrimeNG icon for close -->
+          </span>
+      </button>
+  </ng-template>
+  <div class="tracking-container">
+      <div class="shipmentDetailsDev">
+        <div class="tracking-progress">
+          <img [src]="getCurrentStepImage(filterShipment?.status)" alt="Tracking Progress" />
+          <span>{{filterShipment?.status}}</span>
+      </div>
+  
+      <div class="shipment-details">
+          <div class="grid-row">
+          <div class="grid-label"><strong>Ship Method:</strong></div>
+          <div class="grid-value">{{ filterShipment?.carrierName }}</div>
+          </div>
+          <!-- <div class="grid-row">
+          <div class="grid-label"><strong>TRACKING NUMBER:</strong></div>
+          <div class="grid-value">{{ filterShipment?.trackingNumber }}</div>
+          </div> -->
+          <div class="grid-row">
+          <div class="grid-label"><strong>Service Name:</strong></div>
+          <div class="grid-value">{{ filterShipment?.service }}</div>
+          </div>
+          <div class="grid-row">
+          <div class="grid-label"><strong>Delivered To:</strong></div>
+          <div class="grid-value">{{ filterShipment?.deliveredTo }}</div>
+          </div>
+          <div class="grid-row">
+          <div class="grid-label"><strong>Ship Date:</strong></div>
+          <div class="grid-value">{{ filterShipment?.shipDate }}</div>
+          </div>
+          <div class="grid-row">
+          <div class="grid-label"><strong>Standard Transit:</strong></div>
+          <div class="grid-value">{{ filterShipment?.standardTransit }}</div>
+          </div>
+          <div class="grid-row">
+          <div class="grid-label"><strong>Delivered:</strong></div>
+          <div class="grid-value">{{ filterShipment?.delivered }}</div>
+          </div>
+          <div class="grid-row">
+          <div class="grid-label"><strong>Signed By:</strong></div>
+          <div class="grid-value">{{ filterShipment?.signedBy }}</div>
+          </div>
+      </div>
+
+      <div class="py-2 px-2" style="color: #23A1B7;font-family: AvenirNextCyrMedium !important;">
+          <i class="pi pi-download"></i>
+          <span class="px-2">Obtain proof of delivery</span>
+      </div>
+      </div>
+      <div style="clear:both"></div>
+        <br>
+        <div class="shipmentTravelHistroyDev">
+          <div class="track-table py-2">
+            <span style="color: #ffc404; font-size: 20px;font-family: AvenirNextCyrMedium !important;">Shipment Travel History</span>
+            <table class="tracking-table">
+                <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th></th> <!-- Placeholder for the timeline -->
+                    <th>Status</th>
+                    <th>Location
+                      <span class="load-track-table-data">
+                        <i class="pi pi-plus" *ngIf="!loadAllTackStatusFlag" (click)="loadTableData('plus')"></i>
+                        <i class="pi pi-minus" *ngIf="loadAllTackStatusFlag" (click)="loadTableData('minus')"></i>
+                      </span>
+  
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                <ng-container *ngFor="let event of displayTrackStatusArray; let i = index">
+                    <ng-container *ngFor="let detail of event.details; let j = index">
+                    <tr [ngStyle]="{'background-color': getRowBackgroundColor(event.date)}">
+                        <td *ngIf="j === 0" [attr.rowspan]="event.details.length">{{ event.date }}</td>
+                        <td>{{ detail.time }}</td>
+                        <td class="timeline-bar">
+                        <i  *ngIf="!(i === displayTrackStatusArray.length -1 && j === event.details.length -1)" class="pi pi-circle timeline-icon"></i>
+                        <i *ngIf="(i === displayTrackStatusArray.length -1 && j === event.details.length -1 )" class="pi pi-check-circle timeline-check-circle"></i>
+                        <span *ngIf="i === 0 && j === 0" class="timeline-line-top"></span>
+                        <span *ngIf="(i !== 0 || j !== 0) && !(i === displayTrackStatusArray.length -1 && j === event.details.length -1)" class="timeline-line"></span>
+                        <span *ngIf="(i === displayTrackStatusArray.length -1 && j === event.details.length -1 ) " class="timeline-line-bottom-check-circle"></span>
+                        <!-- <span *ngIf="(i === displayTrackStatusArray.length -1 && j === event.details.length -1 && detail.status==='DELIVERED' ) " class="timeline-line-bottom-check-circle"></span> -->
+                        
+                    </td>
+                        <td>{{ detail.status }}</td>
+                        <td>{{ detail.location }}</td>
+                    </tr>
+                    </ng-container>
+                </ng-container>
+                </tbody>
+            </table>
+        </div>
+        </div>
+      
+    
+  </div>
+</p-sidebar>
+
+<p-sidebar position="right" 
+  [dismissible]="false" 
+  [style]="{'width': '45%', 'height': '97.5vh', 'margin-top':'-5rem'}"  
+  [showCloseIcon]="false" 
+  [modal]="false" 
+  [(visible)]="batchShipment">
+  <app-warning-popup></app-warning-popup>
+  <ng-template pTemplate="header">
+      <span style="padding: 11px" class="font-semibold text-xl">Create New Batch</span>
+      <button
+          type="button"
+          class="p-button p-component p-button-icon-only"
+          style="float: right; margin: 5px;"
+          (click)="closeSidebar()"
+          aria-label="Close">
+          <span class="p-button-icon p-c" aria-hidden="true">
+              <i class="pi pi-times" style="font-size: 1.5em;"></i>
+          </span>
+      </button>
+  </ng-template>
+  
+  <div style="padding: 20px;height: 62vh;">
+    <div class="row mb-3">
+      <div class="col-md-6 d-flex align-items-center">
+          <label for="batchId" class="p-d-block">Batch ID</label>
+          <input id="batchId" type="text" pInputText [(ngModel)]="batchId" class="form-control" />
+      </div>
+      <div class="col-md-6 d-flex align-items-center">
+          <label for="description" class="p-d-block">Description</label>
+          <input id="description" type="text" pInputText [(ngModel)]="description" class="form-control" />
+      </div>
+      <!-- <div class="col-md-4 d-flex align-items-center">
+          <label for="batchSource" class="p-d-block">Batch Source</label>
+          <input id="batchSource" type="text" pInputText [(ngModel)]="batchSource" class="form-control" />
+      </div> -->
+  </div>
+  <div class="p-field file-upload mt-5">
+    <!-- <label>Upload File</label> -->
+    <p-fileUpload 
+        name="file" 
+        url="YOUR_UPLOAD_URL" 
+        accept=".xlsx" 
+        maxFileSize="1000000" 
+        class="mb-5 mt-5"
+        (onUpload)="onFileSelected($event)">
+        <ng-template pTemplate="content">
+            <div class="upload-area">
+                <span class="upload-instruction">Please drag and drop your CSV or Excel file here, and I'll take care of the rest!</span>
+                <button class="frieghtCancelBtn mt-4" (click)="fileUploadInput.click()">Select file</button>
+                <input type="file" accept=".xlsx" #fileUploadInput style="display: none;" (change)="onFileSelected($event)" />
+            </div>
+        </ng-template>
+    </p-fileUpload>
+    <button class="frieghtCancelBtn mt-5" (click)="downloadTemplate()">Download Sample</button>
+
+    <div *ngIf="batchShipDetails?.length > 0" class="row mt-4">
+      <span>Total {{batchShipDetails?.length}} orders will be imported</span>
+    </div>
+    <div *ngIf="ErrorfromExcel" class="row mt-4">
+      <span style="color: red;font-weight: 700;"> {{errorMessage}}  </span>
+    </div>
+</div>
+</div>
+
+
+<div class="flex justify-content-between flex-wrap" style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-15rem;margin-left:5px !important;margin-right:5px !important">
+  <div class="flex">
+      <!-- <button (click)="closeSidebar()" class="frieghtCancelBtn">Cancel
+      </button> -->
+  </div>
+  <div class="flex"></div>
+  <div class="flex">
+      <button (click)="finishImport()" class="frieghtReviewBtn">Finish Importing
+      </button>
+  </div>R
+</div>
+</p-sidebar>
+
+
+<p-dialog  [(visible)]="isImageDialogVisible" showHeader="false" [modal]="true" 
+[style]="{'width': '25%'}" styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
+<div class="sidebar-header">
+  <h3 style="margin-right: 10px !important;">Carrier Label</h3>
+  <button type="button" pButton icon="pi pi-times" (click)="onImageDialogHide()"
+    class="ui-button-secondary ui-button-sm close-button"></button>
+</div> 
+<div style="width: 100%; display: flex; align-items: center; justify-content: center;">
+    <img *ngIf="isImageDialogVisible" [src]="previewUrl" style="width: 40vh; padding-top: 5px !important; object-fit: contain;" />
+  </div>
+</p-dialog>

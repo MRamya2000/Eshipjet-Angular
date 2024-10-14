@@ -135,6 +135,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         partialQuantity: productItem[i]['Partial'] ?? 0,
         s: false,
         isDG: productItem[i]['IsDG'] ?? false,
+        unitWeight: productItem[i]?.UnitWeight || '',
+        unitCost: productItem[i]?.UnitCost || '',
+        HTSCode: productItem[i]?.HTSCode || ''
       };
       this.products.push(newProduct);
     }
@@ -155,6 +158,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           partialQuantity: packProduct[j]['Partial'] ?? 0,
           isSerial: packProduct[j]['IsSerial'] ?? false,
           isDG: packProduct[j]['IsDG'] ?? false,
+          unitWeight: productItem[i]?.UnitWeight || '',
+          unitCost: productItem[i]?.UnitCost || '',
+          HTSCode: productItem[i]?.HTSCode || ''
         };
         packProductList.push(newPack);
       }
@@ -672,7 +678,6 @@ deleteAllHU()
     };
   
     this.ShipNowService.packAllItems(payload).subscribe((response) => {
-      this.sharedService.updateinternationalHU(response);
         // Process each item in the response
         response.ItemsInfo.forEach(item => {
           const product = this.products.find(p => p.product === item.product);
@@ -722,9 +727,12 @@ deleteAllHU()
             class: '', // You may need to adjust this field if needed
             tracking: response.tracking || '',
             ItemsInfo: response.ItemsInfo,
-            id: response.id  // Store the ID for future reference
+            id: response.id,  // Store the ID for future reference,
+            orginalProductData:response
           });
           this.dataService.setPackingInfoData(this.packedItems);
+          this.sharedService.updateinternationalHU(this.packedItems);
+
         }
       this.dataService.setPackingInfoData(this.packedItems);
       if (this.products.length === 0) {
@@ -829,7 +837,10 @@ deleteAllHU()
       partialQuantity: 0, // Initialize partial quantity as 0
       isSerial: product.IsSerial || false, // Map IsSerial
       isDG: product.IsDG || false, // Map IsDG
-      epc: product.epc
+      epc: product.epc,
+      unitWeight: product?.UnitWeight || '',
+      unitCost: product?.UnitCost || '',
+      HTSCode: product?.HTSCode || ''
     };
     // Check if the product is not empty and index i is valid
     this.products.push(mappedProduct);
@@ -1067,7 +1078,6 @@ mapDataToProducts(data: any): void {
   itemsInfo.forEach(item => {
       // Check if the product already exists in the array
       const existingProductIndex = this.products.findIndex(p => p.product === item.product);
-
       if (existingProductIndex !== -1) {
           // Update existing product
           this.products[existingProductIndex] = {
@@ -1155,15 +1165,8 @@ mapDataToProducts(data: any): void {
       // });
       return; // Stop execution if any partial quantity is greater than balance quantity
     }
-  
     const payload = {
-      ItemsInfo: validProducts.map(product => ({
-        product: product.product,
-        partialQuantity: product.partialQuantity,
-        totalQuantity: product.totalQuantity,
-        balanceQuantity: product.balanceQuantity,
-        description: product.description
-      })),
+      ItemsInfo: validProducts,
       SpecialServices: {},
       Weightunits: '',
       DimensionUnits: '',
@@ -1184,7 +1187,6 @@ mapDataToProducts(data: any): void {
   
         // Check if there's already a packed item with the same HU
         const existingPackedItem = this.packedItems.find(packedItem => packedItem.HU === response.HU);
-  
         if (existingPackedItem) {
           // Merge ItemsInfo for existing packed item
           response.ItemsInfo.forEach(item => existingPackedItem.ItemsInfo.push(item));
@@ -1198,10 +1200,15 @@ mapDataToProducts(data: any): void {
             dimensionUnits: response.DimensionUnits,
             tracking: response.tracking || '',
             ItemsInfo: response.ItemsInfo,
-            id: response.id
+            id: response.id,
+            HTSCode: response?.HTSCode,
+            unitCost: response?.unitCost,
+            unitWeight: response?.unitWeight,
+            orginalProductData:response
           });
         }
-  
+        this.sharedService.updateinternationalHU(this.packedItems);
+        
         this.dataService.setPackingInfoData(this.packedItems);
         // After all products are packed, create 3 empty rows if the products list is empty
         if (this.products.length === 0) {

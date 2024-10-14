@@ -652,7 +652,8 @@ export class ShipNowComponent {
         packNowData?.ShipmentSpecialServiceTyeps || ShipmentSpecialServiceTypes,
         ShipmentLevelSpecialServices:packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
       InternationalDetails: {
-        ItemInfo: internationalData.map((item) => ({
+        ItemInfo: internationalData?.map((item) => ({
+          HU: item.HU,
           ItemNo: item.product,
           ProductNo: item.product,
           Description: item.description,
@@ -660,7 +661,7 @@ export class ShipNowComponent {
           UnitCost: item.unitValue,
           UnitWeight: item.weight,
           Dimension: item.dimension,
-          HTSCode: '',
+          HTSCode: item.harmonized,
           ECCN: item.ecc,
           UN: '',
           Class: '',
@@ -681,12 +682,42 @@ export class ShipNowComponent {
           LicenseNo: item.licenseNo,
           CountryOfMFR: item.countryOfMFR,
           Currency: item.currency,
-        })),
-        termsofShipment: '',
+        }))||[{
+          HU: '',
+          ItemNo: '',
+          ProductNo: '',
+          Description: '',
+          IsDG: '',
+          UnitCost: '',
+          UnitWeight: '',
+          Dimension: '',
+          HTSCode: '',
+          ECCN: '',
+          UN: '',
+          Class: '',
+          NMFC: '',
+          Category: '',
+          IsSerial: null,
+          IsBatch: null,
+          IsStackable: null,
+          IsActive: true,
+          LocationId: this.locationId,
+          id: 1,
+          Sno: 1,
+          Quantity: '',
+          Partial: '',
+          Balance: '',
+          UOM: '',
+          Harmonized: '',
+          LicenseNo: '',
+          CountryOfMFR: '',
+          Currency: '',
+        }],
+        termsofShipment: 'DDU',
         reasonforExport: 'SOLD',
         customDecVal: '',
         documentsContentType: '',
-        iNTDutiesTaxes: '',
+        iNTDutiesTaxes: 'Recipient',
         dutiesAccountnumber: '',
         bookingConfirmnumber: '',
         B13AFilingOption: '',
@@ -970,7 +1001,7 @@ export class ShipNowComponent {
       (!Array.isArray(data?.CarrierDetails) && !(data?.CarrierDetails?.ServiceName || checkServiceName))
     ) {
       errorMessages.push(
-        'Please select a service type from routing and billing details.'
+        'Please select a service name from routing and billing details.'
       );
       this.displayErrorsSequentially(errorMessages);
       return false;
@@ -1588,13 +1619,7 @@ export class ShipNowComponent {
   }
   colConfigReceiveData(data){
     const response = JSON.parse(JSON.stringify(data));
-    response.forEach((item)=>{
-      if(item.header === "Cartonization" || item.header === "Return Label"){
-        item.visible=false;
-      }
-
-    })
-    this.checkForShipNowConfiguration(response)
+    this.checkForShipNowConfiguration(response);
   }
 
   migrateTab(tabName){

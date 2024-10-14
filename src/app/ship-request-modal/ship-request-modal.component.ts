@@ -18,6 +18,7 @@ import { LoadingService } from '../services/loading-service.service';
 import { BehaviorSubject, retry } from 'rxjs';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import { ShipToComponent } from '../popup/ship-to/ship-to.component';
+import { LoqateService } from '../loqate.service';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -242,6 +243,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   isDisabled: boolean;
   refreshDataFlag: boolean;
   addressBookCountries: any;
+  thirdPartyFlag: boolean;
   receiveData(data: any) {
     this.finalColumns = data.map(col=> ({...col}));
     this.allColumns = data.map(col=> ({...col}));
@@ -256,6 +258,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
     );
     // this.location.back();
     this.router.navigate(['home/shiprequest']);
+  }
+
+  clearShipScreen(): void {
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    // this.location.back();
+    this.ngOnInit()
   }
   activeTabIndex: number;
 
@@ -306,7 +316,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private userdata: UserDataService,
     private ngZone: NgZone,
     private loaderService : LoadingService,
-    private zone: NgZone 
+    private zone: NgZone,
+    private loqateService:LoqateService
   ) {
 
     // Initialize with current date
@@ -316,14 +327,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationStart) {
         // Update the loader text on route change start
-        this.loaderService.updateLoaderText('please wait...');
+        this.loaderService.updateLoaderText('Please wait...');
       } else if (
         event instanceof NavigationEnd ||
         event instanceof NavigationCancel ||
         event instanceof NavigationError
       ) {
         // Optionally hide or reset loader text after navigation is complete
-        this.loaderService.updateLoaderText('please wait...');
+        this.loaderService.updateLoaderText('Please wait...');
         // You can also stop the loader here if needed
       }
     });
@@ -425,7 +436,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.paymentTypes = [
       { label: 'Sender', value: 'Sender' },
       { label: 'Receipient', value: 'Receipient' },
-      { label: 'Third Party', value: 'ThirdParty' },
+      { label: 'Third Party', value: 'THIRDPARTY' },
       { label: 'Collect', value: 'Collect' },
     ];
     this.paymentTypes.sort((a, b) => a.label.localeCompare(b.label));
@@ -1030,6 +1041,17 @@ if (descriptionIndex !== -1) {
         this.Original_LocationMasterData,
         this.LocationMasterData
       );
+    }
+    if(this.shipment.CarrierDetails.PaymentType?.value==="THIRDPARTY" || this.shipment.CarrierDetails.PaymentType?.value==="Receipient"){
+      this.thirdPartyFlag=true;
+    }
+    else{
+      this.thirdPartyFlag=false;
+    }
+    if (this.thirdPartyFlag) {
+        this.shipment.CarrierDetails.BillingAccount = this.shipment.CarrierDetails?.Carrier === 'UPS' ? '563260' : '';
+    } else {
+        this.shipment.CarrierDetails.BillingAccount = '';
     }
   }
 
@@ -1765,6 +1787,7 @@ if (descriptionIndex !== -1) {
                 this.products = [{}];
                 this.ngOnInit();
                 this.activeTabIndex = 1;
+                this.thirdPartyFlag=false;
                 // this.closeShipScreen();
               }else{
               this.warningPopup.showWarning('failed to save');
@@ -2190,7 +2213,48 @@ if (descriptionIndex !== -1) {
     this.showOverlayPopup = false;
   }
 
+  checkAddressIsValid(address: any) {
+    const addressData = [{
+      AddressLine1: address.ADDRESS_LINE1,
+      AddressLine2: address.ADDRESS_LINE2,
+      Locality: address.CITY,
+      State: address.STATE,
+      PostalCode: address.ZIPCODE,
+      Country: address.COUNTRY,
+      // You can add more fields if required
+    }];
+  
+    // Call the Loqate service for address validation/cleansing
+    this.loqateService.cleanseAddresses(addressData).subscribe(
+      (response: any[]) => {
+        console.log('Cleanse Response:', response);
+  
+        // If response is not empty, validate the first match
+        if (response && response.length > 0) {
+          const cleansedAddress = response[0]; // Use the first result as the cleansed address
+          if (this.validateAddress(cleansedAddress)) {
+            console.log('Address is valid.');
+           // this.handleAddressSelect(cleansedAddress); // Select the valid address
+          } else {
+            console.log('Invalid address received.');
+            // You can notify the user or handle invalid address scenario here
+           // this.handleInvalidAddress(address); // Optional: handle invalid case
+          }
+        } else {
+          console.warn('No response from the address validation service.');
+          // Optionally, handle no response scenario
+         // this.handleNoResponse(); 
+        }
+      },
+      (error) => {
+        console.error('Error validating addresses:', error);
+        // Handle error from the service
+      }
+    );
+  }
+
   handleAddressSelect(address: any) {
+    console.log(address);
     if (this.formType == 'ShipTo') {
       this.shipment = {
         ...this.shipment,
@@ -2202,6 +2266,7 @@ if (descriptionIndex !== -1) {
         ShipFrom: address,
       };
     }
+   // this.checkAddressIsValid(address);
     // this.showOverlay = false;
   } 
   scrollHeight ='180px'
@@ -2590,7 +2655,7 @@ validateData(data: any,checkServiceName = false): boolean {
     (!Array.isArray(data.CarrierDetails) && !(data.CarrierDetails.ServiceName || checkServiceName))
   ) {
     errorMessages.push(
-      'Please select a service type from routing and billing details.'
+      'Please select a service name from routing and billing details.'
     );
     // this.displayErrorsSequentially(errorMessages);
     return false;
@@ -2951,7 +3016,17 @@ onShipmentType(){
   }else{
     this.businessCls = true;
   }
+  if(this.shipment.HeaderInfo.ShipmentType == "Inter Company"){
+    this.shipment.CarrierDetails.Carrier="JPMorgan Chase Internal";
+    this.processChange('CarrierDetails', 'Carrier', this.shipment.CarrierDetails['Carrier'], '', '')
+    this.shipment.CarrierDetails.ServiceName="IntraExpressService";
+  }
+  else{
+    this.shipment.CarrierDetails.Carrier="";
+    this.shipment.CarrierDetails.ServiceName="";
+  }
 }
+
 printDocument(encodedLabel: string): void {
   const printWindow = window.open('', '_blank');
 
@@ -3224,11 +3299,14 @@ AddAddressBookError(mess){
 }
 
 triggerMail(DocumentNumber){
-  let email=this.shipment.ShipTo.EMAIL;
+  const locationId=this.Original_LocationMasterData.xLocationId;
+  const email = this.Original_LocationMasterData.location.find(
+    (item: any) => item.LocationId == locationId
+  )?.mailRoomEmail||null;
   const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   let emailValid = emailPattern.test(email)
   let payload = {
-  "locationid": this.Original_LocationMasterData.xLocationId,
+  "locationid": locationId,
   "toemail":[
       {
           "email":email
@@ -3255,4 +3333,76 @@ triggerMail(DocumentNumber){
   }
 }
 
+// paymentTypeOnChange(value){
+//   if (value==="THIRDPARTY" || value==="Receipient"){
+//     this.thirdPartyFlag=true
+//     if(this.shipment.CarrierDetails?.Carrier==='UPS'){
+//       this.shipment.CarrierDetails.BillingAccount='563260'
+//     }
+//   }else{
+//     this.thirdPartyFlag=false;
+//   }
+// }
+
+paymentTypeOnChange(value){
+  if (value==="THIRDPARTY" || value==="Receipient"){
+    this.thirdPartyFlag=true
+    if(this.shipment.CarrierDetails?.Carrier==='UPS'){
+      this.shipment.CarrierDetails.BillingAccount='563260'
+    }
+  }else{
+    this.thirdPartyFlag=false;
+  }
+}
+
+query: string = '';
+searchResults: any[] = [];
+onCompanyNameInput() {
+  if (this.shipment.ShipTo.ADDRESS_LINE1.length > 2) {
+    this.loqateService.lookupAddress(this.shipment.ShipTo.ADDRESS_LINE1).subscribe((response) => {
+      this.searchResults = response.Items; // Adjust based on actual API response structure
+    });
+  }
+}
+
+onSelectAddress(id: string) {
+  this.loqateService.retrieveAddress(id).subscribe((response) => {
+    const addressDetails = response.Items?.[0]    ; // Adjust based on actual response structure
+    console.log(addressDetails)
+    this.shipment.ShipTo.ADDRESS_LINE1 = addressDetails.Line1 || '';
+    this.shipment.ShipTo.ADDRESS_LINE2 = addressDetails.Line2 || '';
+    this.shipment.ShipTo.CITY = addressDetails.City || '';
+    this.shipment.ShipTo.STATE = addressDetails.Province || '';
+    this.shipment.ShipTo.ZIPCODE = addressDetails.PostalCode ? addressDetails.PostalCode.split('-')[0] : '';
+    this.shipment.ShipTo.COUNTRY = addressDetails.CountryIso2 || '';
+    const typeMapping = {
+      'Residential': 'residential',
+      'Commercial': 'commercial',
+    };
+
+    this.shipment.ShipTo.ADDRESS_TYPE = typeMapping[addressDetails.Type] || ''; // Ensure it matches dropdown values
+    this.searchResults = [];
+  });
+}
+
+validateAddress(response: any): boolean {
+  // Check AQI for validity
+  const aqi = response.Matches?.[0].AQI;
+  console.log(aqi);
+
+  if (aqi === 'A' || aqi === 'B') {
+    console.log('Address is valid:', response);
+    return true; // Address is valid
+  } else if (aqi === 'C') {
+   // console.warn('Address is potentially valid but may need review.');
+    this.warningPopup.showWarning('Address is potentially valid but may need review.');
+
+    // You might allow saving but with a warning
+    return true; // Optionally allow but warn
+  } else {
+    this.warningPopup.showWarning('The address provided is invalid. Please enter a correct address.');
+   // console.error('Address is invalid:', response);
+    return false; // Address is not valid
+  }
+}
 }
