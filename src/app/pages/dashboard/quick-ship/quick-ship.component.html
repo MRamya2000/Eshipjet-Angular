@@ -17,7 +17,9 @@
         <div class="d-flex align-items-center flex-grow-0">
             <div class="input-group mx-2">
                 <input type="text" 
+                
                        class="form-control inputField mr-4" 
+                       style="margin-left: -1rem;"
                        [(ngModel)]="additionalInfo" 
                        (input)="filterShipRequests()" 
                        placeholder="Scan or Enter Shipment Order" 
@@ -375,13 +377,13 @@
 
 
 <p-dialog  [(visible)]="isImageDialogVisible" showHeader="false" [modal]="true" 
-[style]="{'width': '25%'}" styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
+[style]="{'width': '30%','margin-top':'-5px !important'}" styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
 <div class="sidebar-header">
   <h3 style="margin-right: 10px !important;">Carrier Label</h3>
   <button type="button" pButton icon="pi pi-times" (click)="onImageDialogHide()"
-    class="ui-button-secondary ui-button-sm close-button"></button>
+    class="ui-button-secondary ui-button-sm close-button mr-3"></button>
 </div> 
 <div style="width: 100%; display: flex; align-items: center; justify-content: center;">
-    <img *ngIf="isImageDialogVisible" [src]="previewUrl" style="width: 40vh; padding-top: 5px !important; object-fit: contain;" />
+    <img *ngIf="isImageDialogVisible" [src]="previewUrl" style="width: 53vh; object-fit: contain;" />
   </div>
 </p-dialog>

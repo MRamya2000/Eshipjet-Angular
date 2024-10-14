@@ -30,7 +30,6 @@ export class LoqateService {
     return this.http.get(url, { params, ...this.options });
   }
   
-
   // Retrieve Address API
   retrieveAddress(id: string): Observable<any> {
     const url = `${this.baseUrl}/Capture/Interactive/Retrieve/v1.1/json3.ws`;
@@ -50,4 +49,10 @@ export class LoqateService {
 
     return this.http.post(url, body, { params, ...this.options }); // Add options with headers
   }
+
+  findMoreDetails(params: { Key: string; Text: string; Id: string }): Observable<any> {
+    const url = `https://api.addressy.com/Capture/Interactive/Find/v1.1/json3.ws`;
+    return this.http.get(url, { params }); // Ensure you're using the correct request format
+  }
+  
 }
