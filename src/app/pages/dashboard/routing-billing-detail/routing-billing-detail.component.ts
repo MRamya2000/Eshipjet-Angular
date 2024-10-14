@@ -103,6 +103,8 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
     this.shipment.CarrierDetails.ServiceName='';
     this.shipment.CarrierDetails.Carrier='';
     this.shipment.CarrierDetails.BillingAccount='';
+    this.shipment.CarrierDetails.BillingZipCode='';
+    this.shipment.CarrierDetails.BillingCountry='';
     this.selectedCarrierData=[];
     this.carrierServiceData=[];
     this.thirdPartyFlag=false;
@@ -137,8 +139,12 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
       }
       if (this.thirdPartyFlag) {
           this.shipment.CarrierDetails.BillingAccount = this.shipment.CarrierDetails.Carrier?.CarrierName === 'UPS' ? '563260' : '';
+          this.shipment.CarrierDetails.BillingZipCode='55441';
+          this.shipment.CarrierDetails.BillingCountry='US';
       } else {
           this.shipment.CarrierDetails.BillingAccount = '';
+          this.shipment.CarrierDetails.BillingZipCode='';
+          this.shipment.CarrierDetails.BillingCountry='';
       }
     }
   }
@@ -244,10 +250,15 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
     if (value.value==="THIRDPARTY" || value.value==="Receipient"){
       this.thirdPartyFlag=true
       if(this.shipment.CarrierDetails.Carrier?.CarrierName==='UPS'){
-        this.shipment.CarrierDetails.BillingAccount='563260'
+        this.shipment.CarrierDetails.BillingAccount='563260';
+        this.shipment.CarrierDetails.BillingZipCode='55441';
+        this.shipment.CarrierDetails.BillingCountry='US';
       }
     }else{
       this.thirdPartyFlag=false;
+      this.shipment.CarrierDetails.BillingAccount='';
+      this.shipment.CarrierDetails.BillingZipCode='';
+      this.shipment.CarrierDetails.BillingCountry='';
     }
   }
 }
