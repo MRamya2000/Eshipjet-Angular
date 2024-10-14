@@ -2183,7 +2183,7 @@ validateForm(data) {
     return false;
   }
   if (!data.CarrierDetails.ServiceName) {
-    this.showError('Service Type is required.');
+    this.showError('Service Name is required.');
     this.loaderService.updateLoaderText(
       'Please wait....'
     );

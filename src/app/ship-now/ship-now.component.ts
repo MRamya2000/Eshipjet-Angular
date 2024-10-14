@@ -1001,7 +1001,7 @@ export class ShipNowComponent {
       (!Array.isArray(data?.CarrierDetails) && !(data?.CarrierDetails?.ServiceName || checkServiceName))
     ) {
       errorMessages.push(
-        'Please select a service type from routing and billing details.'
+        'Please select a service name from routing and billing details.'
       );
       this.displayErrorsSequentially(errorMessages);
       return false;

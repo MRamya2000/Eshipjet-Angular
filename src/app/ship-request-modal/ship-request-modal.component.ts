@@ -319,14 +319,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationStart) {
         // Update the loader text on route change start
-        this.loaderService.updateLoaderText('please wait...');
+        this.loaderService.updateLoaderText('Please wait...');
       } else if (
         event instanceof NavigationEnd ||
         event instanceof NavigationCancel ||
         event instanceof NavigationError
       ) {
         // Optionally hide or reset loader text after navigation is complete
-        this.loaderService.updateLoaderText('please wait...');
+        this.loaderService.updateLoaderText('Please wait...');
         // You can also stop the loader here if needed
       }
     });
@@ -2646,7 +2646,7 @@ validateData(data: any,checkServiceName = false): boolean {
     (!Array.isArray(data.CarrierDetails) && !(data.CarrierDetails.ServiceName || checkServiceName))
   ) {
     errorMessages.push(
-      'Please select a service type from routing and billing details.'
+      'Please select a service name from routing and billing details.'
     );
     // this.displayErrorsSequentially(errorMessages);
     return false;
