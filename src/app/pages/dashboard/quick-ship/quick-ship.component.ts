@@ -1080,6 +1080,7 @@ export class QuickShipComponent {
   }
   batchShipDetailsDropdown : any;
   ngOnInit(): void {
+    this.loadStoredResponses();
     this.router.events.subscribe(event => {
       if (event instanceof NavigationStart) {
         // Update the loader text on route change start
@@ -2458,7 +2459,7 @@ additionalInfo: string = ''; // For storing the input value
 async shipBatchNow() {
   try {
       const packingResponses: any = await Promise.all(
-          this.filteredShipRequests.map(async (shipmentData) => {
+          this.sendFilteredData.map(async (shipmentData) => {
               console.log("Packing item for shipmentData:", shipmentData);
               const response = await this.packAllItems(shipmentData);
               console.log("Response for shipmentData:", shipmentData, response);
@@ -2466,8 +2467,11 @@ async shipBatchNow() {
           })
       );
 
-      console.log("Packing Responses:", packingResponses);
-
+  
+        this.filteredShipRequests = packingResponses;
+        localStorage.setItem('shipmentResponses', JSON.stringify(this.filteredShipRequests));
+        localStorage.setItem('shipmentTimestamp', Date.now().toString());
+        console.log("Packing Responses:", this.filteredShipRequests);
       //const successfulResponses: any = packingResponses.filter(res => res !== null);
       if (packingResponses.length > 0) {
           const getError: any = packingResponses.filter(x => x.status === "Error");
@@ -2522,6 +2526,82 @@ async shipBatchNow() {
       // Handle error appropriately, e.g., show an error message
   }
 }
+// async shipBatchNow() {
+//   try {
+//     const packingResponses: any = await Promise.all(
+//       this.sendFilteredData.map(async (shipmentData) => {
+//         console.log("Packing item for shipmentData:", shipmentData);
+//         const response = await this.packAllItems(shipmentData);
+//         console.log("Response for shipmentData:", shipmentData, response);
+//         return response;
+//       })
+//     );
+
+//     console.log("Packing Responses:", packingResponses);
+
+//     // Separate success and error responses
+//     const getError = packingResponses.filter(x => x.status === "Error");
+//     const getSuccess = packingResponses.filter(x => x.status === "Success");
+//     console.log("Successful Shipments:", getSuccess);
+
+//     // Check for duplicate responses
+//     const uniqueResponses = new Set(this.filteredShipRequests.map(req => req.HeaderInfo.DocumentNumber));
+
+//     // Array to hold the new valid responses
+//     const validResponses = [];
+
+//     // Process Successful Responses
+//     for (const success of getSuccess) {
+//       const documentNumber = success.HeaderInfo.DocumentNumber;
+
+//       // Check if the response is unique
+//       if (!uniqueResponses.has(documentNumber)) {
+//         uniqueResponses.add(documentNumber); // Add to set to prevent future duplicates
+//         validResponses.push(success); // Store valid responses
+//       }
+//     }
+
+//     // Update the filteredShipRequests to show the valid responses in the table
+//     if (validResponses.length > 0) {
+//       this.filteredShipRequests = validResponses;
+//       // Store the responses in local storage for 24 hours
+//       localStorage.setItem('shipmentResponses', JSON.stringify(validResponses));
+//       localStorage.setItem('shipmentTimestamp', Date.now().toString());
+//     }
+
+//     // Handle Error Responses
+//     if (getError.length > 0) {
+//       this.messageService.add({
+//         key: 'tc',
+//         severity: 'error',
+//         summary: 'Quick Shipment',
+//         detail: `Quick shipping failed for ${getError.length} orders`,
+//       });
+//     } else {
+//       this.messageService.add({
+//         key: 'tc',
+//         severity: 'success',
+//         summary: 'Quick Shipment',
+//         detail: 'Quick Shipment Processed Successfully',
+//       });
+//     }
+
+//     // Play notification sound
+//     const alertSound = new Audio('../../../../assets/sounds/shippingdone.mp3');
+//     alertSound.play().catch(error => {
+//       console.error("Error playing sound:", error);
+//     });
+
+//   } catch (error) {
+//     console.error("Error during batch shipment:", error);
+//     this.messageService.add({
+//       key: 'tc',
+//       severity: 'error',
+//       summary: 'Quick Shipment',
+//       detail: 'An error occurred during the shipment process.',
+//     });
+//   }
+// }
 
 async packAllItems(shipmentData) {
   const validProducts = shipmentData.Items;
@@ -2851,6 +2931,7 @@ disableOpenBtn : boolean = false;
 //     this.disableOpenBtn = false;
 //   }
 // }
+sendFilteredData : any;
 filterShipRequests() {
   console.log(this.shipRequests);
 
@@ -2862,7 +2943,7 @@ filterShipRequests() {
   console.log(newFilteredRequests);
 
   // Append the new filtered requests to the existing filteredShipRequests array
-  this.filteredShipRequests = [...newFilteredRequests];
+  this.sendFilteredData = newFilteredRequests;
 
   // Check if there are any filtered requests
   if (newFilteredRequests.length > 0) {
@@ -2907,7 +2988,26 @@ updateFilteredShipRequests(newFilteredRequests: any[]) {
   });
 }
 
+ // Load the filtered data from localStorage if available and not expired
+ loadStoredResponses() {
+  const storedResponses = JSON.parse(localStorage.getItem('shipmentResponses') || '[]');
+  const storedTimestamp = localStorage.getItem('shipmentTimestamp');
 
+  // Check if the stored responses are older than 24 hours
+  if (storedResponses && storedTimestamp) {
+    const timestamp = Number(storedTimestamp);
+    const currentTime = Date.now();
+
+    // If the responses are within 24 hours, show them
+    if (currentTime - timestamp < 24 * 60 * 60 * 1000) {
+      this.filteredShipRequests = storedResponses;
+    } else {
+      // Clear old data
+      localStorage.removeItem('shipmentResponses');
+      localStorage.removeItem('shipmentTimestamp');
+    }
+  }
+}
 }
 
 
