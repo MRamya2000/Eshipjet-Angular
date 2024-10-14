@@ -107,7 +107,7 @@ export class BatchShippingComponent {
       datatype: 'string',
     },
     {
-      header: 'Request ID',
+      header: 'Batch-Request ID',
       fieldName: 'HeaderInfo.DocumentNumber',
       fieldType: 'Textbox',
       editable: false,
@@ -291,6 +291,14 @@ export class BatchShippingComponent {
       visible: true,
       datatype: 'boolean',
     },
+    {
+      header: 'Notes',
+      fieldName: 'Notes',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'boolean',
+    },
   ];
   progressDetails: any = {
     pageTitle: 'Batch Shipping',
@@ -303,7 +311,7 @@ export class BatchShippingComponent {
   mandatoryColumns = [
     'Batch ID',
     'Batch Description',
-    'Request ID',
+    'Batch-Request ID',
     'Created Date',
     'Ship Date',
     'Ship Method',
@@ -333,7 +341,8 @@ export class BatchShippingComponent {
     private userdata:UserDataService,
     private loaderService : LoadingService,
     private ShipNowService:ShipNowService,
-    private sanitizer:DomSanitizer
+    private sanitizer:DomSanitizer,
+    private shipNowService : ShipNowService
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
@@ -986,7 +995,7 @@ export class BatchShippingComponent {
   showLabel(shipRequest)
   {
    console.log(shipRequest.shippingDocuments);
-   let getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL')[0]
+   let getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
    console.log(getLabel);
    this.isImageDialogVisible = true;
    this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${getLabel.encodedLabel}`); // Assuming base64 encoding
@@ -1096,6 +1105,7 @@ export class BatchShippingComponent {
   }
   batchShipDetailsDropdown : any;
   ngOnInit(): void {
+    this.getLastBatchID();
     console.log(this.userId);
     // this.locationData = this.storageService.getItem('data');
     // Call the service method to post the column conf
@@ -1198,7 +1208,7 @@ export class BatchShippingComponent {
             // Convert the Map into an array to use as dropdown options
             this.batchShipDetailsDropdown = Array.from(batchInfoMap).map(([batchID, batchDescription]) => {
               return {
-                label: `Batch ID: ${batchID} - ${batchDescription}`,
+                label: `${batchID} - ${batchDescription}`,
                 value: batchID
               };
             });
@@ -1321,7 +1331,7 @@ return (
       // Convert the Map into an array to use as dropdown options
       this.batchShipDetailsDropdown = Array.from(batchInfoMap).map(([batchID, batchDescription]) => {
         return {
-          label: `Batch ID: ${batchID} - ${batchDescription}`,
+          label: `${batchID} - ${batchDescription}`,
           value: batchID
         };
       });
@@ -1334,6 +1344,7 @@ return (
       console.log("selectedBatchID",this.selectedBatchID);
 
   this.onBatchSelect({ value: this.selectedBatchID }); // Call the method to filter based on this selection
+  this.getLastBatchID();
       // this.totalRecords = validData.length;
       // this.openRecordsCount = openCount; // Add this property to track open count
       // this.shippedRecordsCount = shippedCount;
@@ -1661,59 +1672,90 @@ return (
     this.messageService.clear();
   
     // Validate Batch ID
-    if (!this.batchId || this.batchId.trim() === '') {
+    // if (!this.batchId || this.batchId.trim() === '') {
+    //   this.messageService.add({
+    //     key: 'tc',
+    //     severity: 'error',
+    //     summary: 'Batch Shipment',
+    //     detail: 'Please enter the Batch ID',
+    //   });
+    //   return;
+    // }
+  
+    // Check if Batch ID already exists
+    // if(this.batchId != "")
+    // {
+    //   this.xfservice.checkBatchID(this.batchId).subscribe((sdata) => {
+    //     let exists = sdata[0]?.exists;
+    //     if (exists) {
+    //       this.messageService.add({
+    //         key: 'tc',
+    //         severity: 'error',
+    //         summary: 'Batch Shipment',
+    //         detail: `Batch ID ${this.batchId} already exists, please use a different Batch ID.`,
+    //       });
+    //       return;
+    //     }
+    
+    //     // Continue the validation after checking Batch ID existence
+    
+    //     // Validate Description
+    //     if (!this.description || this.description.trim() === '') {
+    //       this.messageService.add({
+    //         key: 'tc',
+    //         severity: 'error',
+    //         summary: 'Batch Shipment',
+    //         detail: 'Please enter the Batch description.',
+    //       });
+    //       return;
+    //     }
+    
+    //     // Validate File Upload (batchShipDetails)
+    //     if (!this.batchShipDetails || this.batchShipDetails.length === 0) {
+    //       this.messageService.add({
+    //         key: 'tc',
+    //         severity: 'error',
+    //         summary: 'Batch Shipment',
+    //         detail: 'Please upload the file.',
+    //       });
+    //       return;
+    //     }
+    
+    //     // If all validations pass, proceed with saving the shipment details
+    //     this.SaveBatchShipment('save', this.batchShipDetails);
+    
+    //     // Close the batch shipment modal and refresh the component
+    
+    //   });
+    // }
+
+    if (!this.description || this.description.trim() === '') {
       this.messageService.add({
         key: 'tc',
         severity: 'error',
         summary: 'Batch Shipment',
-        detail: 'Please enter the Batch ID',
+        detail: 'Please enter the Batch description.',
       });
       return;
     }
-  
-    // Check if Batch ID already exists
-    this.xfservice.checkBatchID(this.batchId).subscribe((sdata) => {
-      let exists = sdata[0]?.exists;
-      if (exists) {
-        this.messageService.add({
-          key: 'tc',
-          severity: 'error',
-          summary: 'Batch Shipment',
-          detail: `Batch ID ${this.batchId} already exists, please use a different Batch ID.`,
-        });
-        return;
-      }
-  
-      // Continue the validation after checking Batch ID existence
-  
-      // Validate Description
-      if (!this.description || this.description.trim() === '') {
-        this.messageService.add({
-          key: 'tc',
-          severity: 'error',
-          summary: 'Batch Shipment',
-          detail: 'Please enter the Batch description.',
-        });
-        return;
-      }
-  
-      // Validate File Upload (batchShipDetails)
-      if (!this.batchShipDetails || this.batchShipDetails.length === 0) {
-        this.messageService.add({
-          key: 'tc',
-          severity: 'error',
-          summary: 'Batch Shipment',
-          detail: 'Please upload the file.',
-        });
-        return;
-      }
-  
-      // If all validations pass, proceed with saving the shipment details
-      this.SaveBatchShipment('save', this.batchShipDetails);
-  
-      // Close the batch shipment modal and refresh the component
-  
-    });
+
+    // Validate File Upload (batchShipDetails)
+    if (!this.batchShipDetails || this.batchShipDetails.length === 0) {
+      this.messageService.add({
+        key: 'tc',
+        severity: 'error',
+        summary: 'Batch Shipment',
+        detail: 'Please upload the file.',
+      });
+      return;
+    }
+
+    // If all validations pass, proceed with saving the shipment details
+    this.SaveBatchShipment('save', this.batchShipDetails);
+
+    // Close the batch shipment modal and refresh the component
+
+
   }
   
   
@@ -1785,7 +1827,7 @@ expectedHeaders = [
   "CARRIER",
   "SERVICE",
   "TOTALWEIGHT",
-  "PACKAGETYPE",
+  "SHIPMENTTYPE",
   "DIMENSIONS",
   "MATERIALID",
   "HTSCODE",
@@ -1801,19 +1843,6 @@ expectedHeaders = [
   "UNITVALUE",
   "ECCN",
   "ITNNUMBER",
-  "TERMSOFSHIPMENT",
-  "DUTIESORTAXES",
-  "PO",
-  "INVOICENO",
-  "NOTESORREASON",
-  "REF2",
-  "REF1",
-  "PAYER_ACC_NO",
-  "REASONFOREXPORT",
-  "SATURDAY_DEL",
-  "INSURANCE_AMOUNT",
-  "COD_AMOUNT",
-  "SHIPVIACODE",
   "FREIGHTCURRENCY"
 ];
 
@@ -1838,6 +1867,7 @@ readExcelFile(file: File) {
       const extraHeaders = headers.filter(header => !this.expectedHeaders.includes(header));
 
       if (missingHeaders.length > 0 || extraHeaders.length > 0) {
+        this.ErrorfromExcel = true;
         console.error('Header mismatch found!');
         if (missingHeaders.length > 0) {
           console.error('Missing headers:', missingHeaders.join(', '));
@@ -1887,10 +1917,10 @@ formatJsonPayload(sourceData: any): any {
   const payload = {
       HeaderInfo: {
           FeederSystem: "Manual",
-          DocumentNumber: sourceData.REQUESTNO,
+          DocumentNumber: `${this.batchId}-${sourceData.REQUESTNO}`,
           DocumentType: "Delivery Order",
           ShipDate: sourceData.SHIPDATE, // Use the SHIPDATE from the source
-          ShipmentType: "Business",
+          ShipmentType: sourceData.SHIPMENTTYPE,
           CreatedDate: formattedDate,
           category: "",
           Location: this.selectedLocation,
@@ -1920,7 +1950,7 @@ formatJsonPayload(sourceData: any): any {
           ADDRESS_LINE2: sourceData.SHIPTOADDRESSLINE2, // From source
           CITY: sourceData.SHIPTOCITY, // From source
           STATE: sourceData.SHIPTOSTATE, // From source
-          ZIPCODE: sourceData?.SHIPTOZIPCODE || 0, // From source, converted to string
+          ZIPCODE: sourceData?.SHIPTOZIPCODE.toString(), // From source, converted to string
           COUNTRY: sourceData.SHIPTOCOUNTRY, // From source
           PHONE: sourceData.SHIPTOPHONE, // From source
           EMAIL: sourceData.SHIPTOEMAIL, // From source
@@ -2208,7 +2238,7 @@ validateForm(data) {
     return false;
   }
   if (!data.CarrierDetails.ServiceName) {
-    this.showError('Service Type is required.');
+    this.showError('Service Name is required.');
     this.loaderService.updateLoaderText(
       'Please wait....'
     );
@@ -2327,7 +2357,23 @@ validateProducts(): boolean {
    // this.shipRequests = this.filteredShipRequests;
    let openCount = this.filteredShipRequests.filter(x => x.HeaderInfo?.Status === 'Open').length;
    let shippedCount =this.filteredShipRequests.filter(x => x.HeaderInfo?.Status === 'Shipped').length;
+
+   if(openCount == 0)
+    {
+     this.haveOpenOrders = true;
+     this.cdr.detectChanges();
+    }
+    if(openCount > 0)
+    {
+      this.haveOpenOrders = false;
+      this.cdr.detectChanges();
+    }
    let cancelledCount = this.filteredShipRequests.filter(x => x.HeaderInfo?.Status === 'Cancelled').length;
+   if(openCount === 0 && shippedCount === 0 )
+    {
+      this.haveOpenOrders = false;
+      this.cdr.detectChanges();
+    }
    this.totalRecords = this.filteredShipRequests.length;
    this.openRecordsCount = openCount; // Add this property to track open count
    this.shippedRecordsCount = shippedCount;
@@ -2495,8 +2541,15 @@ async shipBatchNow() {
           console.log("getSuccess getSuccess:", getSuccess);
 
         let foundData = false; // Initialize flag
-        for (let i = 0; i < packingResponses.length; i++) {
-          let data = await this.saveShippingRespone(packingResponses[i]);
+        for (let i = 0; i < getSuccess.length; i++) {
+          let data = await this.saveShippingRespone(getSuccess[i]);
+          console.log(data);
+          if (data != undefined) {
+            foundData = true; // Set flag if valid data is found
+          }
+        }
+        for (let i = 0; i < getError.length; i++) {
+          let data = await this.saveShippingResponeFailed(getError[i]);
           console.log(data);
           if (data != undefined) {
             foundData = true; // Set flag if valid data is found
@@ -2531,12 +2584,7 @@ async shipBatchNow() {
 }
 
 async packAllItems(shipmentData) {
-  const validProducts = shipmentData.Items.filter(product => 
-      product.ProductNo && product.Quantity > 0
-  ).map(product => ({
-      ...product,
-      partialQuantity: product.Quantity,
-  }));
+  const validProducts = shipmentData.Items;
 
   const totalWeight = validProducts.reduce((sum, product) => {
       const unitWeight = parseFloat(product.UnitWeight || 0);
@@ -2621,6 +2669,8 @@ async packAllItems(shipmentData) {
       );
   });
 }
+
+haveOpenOrders : boolean = false;
 
 // async makeAPICall(payload) {
 //   // // // console.log(("payload", payload.details);
@@ -2719,6 +2769,24 @@ async makeAPICall(payload) {
  
 //   });
 // }
+async saveShippingResponeFailed(payload) {
+  console.log(payload);
+  try {
+    let error = payload.Errors;
+
+    payload.shippingCharges = [error[0]];
+    payload.shippingDocuments = [];
+    payload.status = "Open";
+    console.log("Final Payload",payload);
+
+    const sdata = await lastValueFrom(this.xfservice.SaveShipment(payload));
+    let successmsg = 'Shipment Processed Successfully';
+    return sdata;
+  } catch (error) {
+    console.error('Error while saving shipment', error);
+    return undefined; // return undefined in case of error
+  }
+}
 async saveShippingRespone(payload) {
   payload.HeaderInfo.Status = "Shipped";
   try {
@@ -2730,6 +2798,128 @@ async saveShippingRespone(payload) {
     return undefined; // return undefined in case of error
   }
 }
+
+async cancelShipment() {
+  // Ensure both arrays have data before processing
+  if (this.filteredShipRequests && this.locationData && this.locationData.carrierservices) {
+    
+    // Loop through each item in filteredShipRequests
+    for (let request of this.filteredShipRequests) {
+      
+      // Check if carrier services are available and process them
+      if (this.locationData.carrierservices.length > 0) {
+        
+        for (let carrierService of this.locationData.carrierservices) {
+          
+          // Match the ServiceCode and ServiceName
+          if (carrierService.ServiceCode === request.CarrierDetails.ServiceName) {
+            console.log('Matched Carrier Service:', carrierService);
+
+            // Construct data payload
+            let data = {
+              "CarrierDetails": carrierService,
+              "Packages": [
+                {
+                  "TrackingNumber": request.TrackingNumber
+                }
+              ]
+            };
+
+            // Document number payload
+            let docNo = {
+              "DocumentNumber": request.HeaderInfo.DocumentNumber,
+              "Status": "Open"
+            };
+
+            // Call the method to confirm the void request and pass the payload
+            await this.onVoidConfirm(data, docNo);
+            console.log("Final Payload:", data);
+          }
+        }
+      } else {
+        console.log('No carrier services available.');
+      }
+    }
+    
+    // Call updateDataonSave after the for loop completes
+    this.updateDataonSave();
+
+  } else {
+    console.log('No data available.');
+  }
+}
+
+
+// Function to handle void confirmation and sending requests
+// onVoidConfirm(payload: any, docNo: any) {
+//   return new Promise((resolve, reject) => {
+//     this.shipNowService.sendVoidRequest(payload,payload.CarrierDetails.CarrierName)
+//       .subscribe({
+//         next: (response) => {
+//           this.shipNowService.sendVoidShipment(docNo).subscribe({
+//             next: (data) => {
+//               resolve(data);
+//             },
+//             error: (err) => {
+//               console.error('Error in void shipment:', err);
+//               this.warningPopup.showWarning('Error processing shipment cancellation. Please try again.');
+//               reject(err);
+//             }
+//           });
+//         },
+//         error: (err) => {
+//           console.error('Error in void request API call:', err);
+//           this.warningPopup.showWarning('Error processing void request. Please try again.');
+//           reject(err);
+//         }
+//       });
+//   });
+// }
+lastBatchID : any;
+getLastBatchID() {
+  this.shipNowService.getLastBatchNumber().subscribe({
+    next: (data) => {
+      console.log("Batch ID from API:", data.batchid);
+
+      const currentBatchID = data.batchid; // Assume this is like 'BS0000001'
+
+      // Extract the prefix (e.g., 'BS')
+      const prefix = currentBatchID.substring(0, 2);
+
+      // Extract the numeric part (e.g., '0000001')
+      const numericPart = currentBatchID.substring(2);
+
+      // Convert the numeric part to a number, increment it, and pad it with leading zeros
+      const incrementedNumericPart = (parseInt(numericPart, 10) + 1).toString().padStart(numericPart.length, '0');
+
+      // Combine the prefix with the incremented numeric part
+      this.lastBatchID = prefix + incrementedNumericPart;
+
+      // Assign the new batch ID
+      this.batchId = this.lastBatchID;
+
+      console.log("Incremented Batch ID:", this.lastBatchID);
+    }
+  });
+}
+
+
+onVoidConfirm(payload: any, docNo: any) {
+  return new Promise((resolve, reject) => {
+          this.shipNowService.sendVoidShipment(docNo).subscribe({
+            next: (data) => {
+              resolve(data);
+            },
+            error: (err) => {
+              console.error('Error in void shipment:', err);
+              this.warningPopup.showWarning('Error processing shipment cancellation. Please try again.');
+              reject(err);
+            }
+          });
+      });
+}
+
+
 
 }
 

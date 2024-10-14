@@ -10,6 +10,7 @@ import { ERPSHIPService } from '../erpship.service';
 import { ZIndexService } from '../services/zindex.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
+import { LoqateService } from '../loqate.service';
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -269,7 +270,7 @@ export class AddressBookComponent {
     private xfservice: ERPSHIPService,
     private zIndexService : ZIndexService,
     private userdata: UserDataService,
-
+    private loqateService:LoqateService
 
   ) {
     this.xfservice.getLocationMasterData().subscribe((data) => {
@@ -359,20 +360,84 @@ export class AddressBookComponent {
 
   save(){
     if(this.validform()){
-      this.xfservice.postMasters(this.ConfigKey,this.formData).subscribe(
-        (response) => {
+      // this.xfservice.postMasters(this.ConfigKey,this.formData).subscribe(
+      //   (response) => {
           
-          this.ngOnInit()
-          this. handleSidebarHide()
-        },
-        (error) => {
+      //     this.ngOnInit()
+      //     this. handleSidebarHide()
+      //   },
+      //   (error) => {
   
-        }
-      );
+      //   }
+      // );
+       //const addressQuery = `${this.locationdata.AddressLine1}, ${this.locationdata.City}, ${this.locationdata.State}, ${this.locationdata.ZipCode}, ${this.locationdata.Country}`;
+       const addressData = [{
+        AddressLine1: this.formData.ADDRESS_LINE1,
+        AddressLine2 : this.formData.ADDRESS_LINE2,
+        Locality: this.formData.CITY,
+        State: this.formData.STATE,
+        PostalCode : this.formData.ZIPCODE,
+        Country: this.formData.COUNTRY,
+        // You can add more fields if required
+      }];
+
+  this.loqateService.cleanseAddresses(addressData).subscribe(
+    (response) => {
+      console.log('Cleanse Response:', response);
+
+      // Check if there are matches for the input address
+      if (response && response.length > 0) {
+          if (this.validateAddress(response[0])) {
+            this.xfservice.postMasters(this.ConfigKey,this.formData).subscribe(
+              (saveResponse) => {
+                console.log('Location Saved Successfully:', saveResponse);
+                this.ngOnInit();
+                this.handleSidebarHide();
+              },
+              (error) => {
+                console.error('Error saving location:', error);
+              }
+            );            // Proceed to save the location
+          } else {
+            console.log("inside else");
+
+            // Handle invalid address scenario
+          }
+          
+      } else {
+        console.warn('No response from the address validation service.');
+        // Handle no response scenario
+      }
+    },
+    (error) => {
+      console.error('Error validating addresses:', error);
+      // Handle error from the service
+    }
+  );
+      
     }
   
   }
+  validateAddress(response: any): boolean {
+    // Check AQI for validity
+    const aqi = response.Matches?.[0].AQI;
+    console.log(aqi);
+  
+    if (aqi === 'A' || aqi === 'B') {
+      console.log('Address is valid:', response);
+      return true; // Address is valid
+    } else if (aqi === 'C') {
+     // console.warn('Address is potentially valid but may need review.');
+      this.warningPopup.showWarning('Address is potentially valid but may need review.');
 
+      // You might allow saving but with a warning
+      return true; // Optionally allow but warn
+    } else {
+      this.warningPopup.showWarning('Address is invalid:');
+     // console.error('Address is invalid:', response);
+      return false; // Address is not valid
+    }
+  }
 
   edit(){
     if(this.validform()){

@@ -606,4 +606,8 @@ export class ShipNowService {
   doShippingbyNameCopilot(payload:any): Observable<any> {
     return this.http.get<any>(`${this.baseUrl}/shippercopilot?company=${payload}`);
   }
+
+  getLastBatchNumber(): Observable<any> {
+    return this.http.get<any>(`http://localhost:3000/batchshipment/getLastID`,);
+  }
 }

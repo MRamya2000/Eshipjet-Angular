@@ -3,6 +3,7 @@ import { Subject, takeUntil } from 'rxjs';
 import { ERPSHIPService } from 'src/app/erpship.service';
 import { GetAllDataService } from 'src/app/services/ship-now/get-all-data.service';
 import { WarningPopupComponent } from '../warning-popup/warning-popup.component';
+import { LoqateService } from 'src/app/loqate.service';
 
 @Component({
   selector: 'app-ship-to',
@@ -21,7 +22,7 @@ export class ShipToComponent implements OnInit, OnDestroy {
   addressBook:any;
   constructor(
     private dataService: GetAllDataService,
-    private service: ERPSHIPService
+    private service: ERPSHIPService,private loqateService:LoqateService
   ){}
 
   ngOnInit(): void {
@@ -40,6 +41,7 @@ export class ShipToComponent implements OnInit, OnDestroy {
       ADDRESS_TYPE:'',
       IsActive:true
   }
+  console.log(this.addressTypes);
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -62,6 +64,31 @@ export class ShipToComponent implements OnInit, OnDestroy {
     }
   }
 
+  onSelectAddress(id: string) {
+    this.loqateService.retrieveAddress(id).subscribe((response) => {
+      const addressDetails = response.Items?.[0]; // Adjust based on actual response structure
+      console.log(addressDetails);
+      
+      this.addressBook.ADDRESS_LINE1 = addressDetails.Line1 || '';
+      this.addressBook.ADDRESS_LINE2 = addressDetails.Line2 || '';
+      this.addressBook.ADDRESS_LINE3 = addressDetails.Line3 || '';
+      this.addressBook.CITY = addressDetails.City || '';
+      this.addressBook.STATE = addressDetails.Province || '';
+      this.addressBook.ZIPCODE = addressDetails.PostalCode ? addressDetails.PostalCode.split('-')[0] : '';
+      this.addressBook.COUNTRY = addressDetails.CountryIso2 || '';
+  
+      // Map the address type from the response to match dropdown values
+      const typeMapping = {
+        'Residential': 'residential',
+        'Commercial': 'commercial',
+      };
+  
+      this.addressBook.ADDRESS_TYPE = typeMapping[addressDetails.Type] || ''; // Ensure it matches dropdown values
+  
+      this.searchResults = [];
+    });
+  }
+
   saveShipTo(): void{
     if (this.validform()){
       this.service.updateShipToDetails(this.addressBook).subscribe((data) => {
@@ -70,6 +97,16 @@ export class ShipToComponent implements OnInit, OnDestroy {
     }
     
   }
+
+  query: string = '';
+searchResults: any[] = [];
+onCompanyNameInput() {
+  if (this.addressBook.ADDRESS_LINE1.length > 2) {
+    this.loqateService.lookupAddress(this.addressBook.ADDRESS_LINE1).subscribe((response) => {
+      this.searchResults = response.Items; // Adjust based on actual API response structure
+    });
+  }
+}
 
   cancelShipTo(): void {
     this.showPopUp = false;

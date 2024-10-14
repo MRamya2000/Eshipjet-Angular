@@ -1,7 +1,6 @@
 .add-eei {
-    position: relative;
-    z-index:1;
-    top:-60px;
+  position: relative;
+  min-height: 100vh;
     &__header {
         display: flex;
         justify-content: space-between;
@@ -143,22 +142,14 @@
 
   
 .footer-dialog-css {
-    bottom: -3px !important;
+    bottom: 0px !important;
     width: 100% !important;
     background: #292929;
     height: 60px;
     z-index: 1;
-    position: relative;
+    position: absolute; 
   }
-  @media screen and (min-width: 1200px) and (max-height: 800px) {
-    .footer-dialog-css {
-      bottom: -15px !important;
-      width: 100% !important;
-      background: #292929;
-      height: 60px;
-      z-index: 1;
-    }
-  }
+
   .btnSave {
     background-color: #4ea732;
     border: 1px solid #4ea732;

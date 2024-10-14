@@ -192,6 +192,9 @@ import { UserRolesComponent } from './user-roles/user-roles.component';
 import { BatchShippingComponent } from './batch-shipping/batch-shipping.component';
 import { PhoneInputDirective } from './directive/phone-input.directive';
 import { EmailInputDirective } from './directive/email-input.directive';
+import { QuickShipComponent } from './pages/dashboard/quick-ship/quick-ship.component';
+import { QuoteNowComponent } from './pages/dashboard/quote-now/quote-now.component';
+import { MatTooltip, MatTooltipModule } from '@angular/material/tooltip';
 
 @NgModule({ 
   declarations: [
@@ -236,7 +239,6 @@ import { EmailInputDirective } from './directive/email-input.directive';
         ProgressStatusComponent,
         AdditionalInfoComponent,      
         TrackShipmentComponent,
-        
         DashboardHeaderComponent,
         RoutingBillingDetailComponent,
         InternationalDetailsComponent,
@@ -270,7 +272,9 @@ import { EmailInputDirective } from './directive/email-input.directive';
         UserRolesComponent,
         BatchShippingComponent,
         PhoneInputDirective,
-        EmailInputDirective
+        EmailInputDirective,
+        QuickShipComponent,
+        QuoteNowComponent
     ],
     bootstrap: [AppComponent], 
     imports: [
@@ -369,6 +373,7 @@ import { EmailInputDirective } from './directive/email-input.directive';
         NgxChartsModule,
         GoogleChartsModule,
         MatTableModule,
+        MatTooltipModule,
         CopilotComponent,
         VirtualScrollerModule, MonacoEditorModule, ServiceWorkerModule.register('ngsw-worker.js', {
   enabled: !isDevMode(),
