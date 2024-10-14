@@ -1777,6 +1777,7 @@ if (descriptionIndex !== -1) {
                 this.products = [{}];
                 this.ngOnInit();
                 this.activeTabIndex = 1;
+                this.thirdPartyFlag=false;
                 // this.closeShipScreen();
               }else{
               this.warningPopup.showWarning('failed to save');
@@ -2963,7 +2964,17 @@ onShipmentType(){
   }else{
     this.businessCls = true;
   }
+  if(this.shipment.HeaderInfo.ShipmentType == "Inter Company"){
+    this.shipment.CarrierDetails.Carrier="JPMorgan Chase Internal";
+    this.processChange('CarrierDetails', 'Carrier', this.shipment.CarrierDetails['Carrier'], '', '')
+    this.shipment.CarrierDetails.ServiceName="IntraExpressService";
+  }
+  else{
+    this.shipment.CarrierDetails.Carrier="";
+    this.shipment.CarrierDetails.ServiceName="";
+  }
 }
+
 printDocument(encodedLabel: string): void {
   const printWindow = window.open('', '_blank');
 
