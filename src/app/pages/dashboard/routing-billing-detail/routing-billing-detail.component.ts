@@ -141,9 +141,9 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
           if(this.shipment.CarrierDetails.Carrier?.CarrierName === 'UPS'){
             if(!this.shipment.CarrierDetails.BillingAccount){
               this.shipment.CarrierDetails.BillingAccount='563260';
-              this.shipment.CarrierDetails.BillingZipCode='55441';
-              this.shipment.CarrierDetails.BillingCountry='US';
             }
+            this.shipment.CarrierDetails.BillingZipCode='55441';
+            this.shipment.CarrierDetails.BillingCountry='US';
           }
           else{
             this.shipment.CarrierDetails.BillingAccount='';
