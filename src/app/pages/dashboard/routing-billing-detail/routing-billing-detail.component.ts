@@ -77,6 +77,8 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
     this.dataService.setRoutingAndBillingData(this.shipment)
 
     if (changes['shipment'] && this.shipment && this.isConsLoaded) {
+      const data=JSON.parse(JSON.stringify(this.shipment));
+      this.shipment=data;
       const carrierName = this.shipment['CarrierDetails']?.['Carrier'];
       const selectedCarrier = this.carrierData.find(item => item.CarrierName === carrierName);
       const paymentTypeValue = this.shipment['CarrierDetails']?.['PaymentType'];
