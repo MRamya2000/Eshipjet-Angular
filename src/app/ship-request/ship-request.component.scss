@@ -313,17 +313,15 @@ td.sticky-action {
   display: flex !important;
   justify-content: space-between !important;
   background-color: white;
-  padding: 2px !important;
+  padding: 10px !important;
   border-bottom: 1px solid #eee !important;
-  margin-top:10%;
-  box-shadow: 0px 5px rgba(0, 0, 0, 0.2)
 }
-::ng-deep .p-component-overlay{
-  width: 45%;
-}
-:host ::ng-deep .p-sidebar{
-  width: 55vw !important;
-}
+// ::ng-deep .p-component-overlay{
+//   width: 45%;
+// }
+// :host ::ng-deep .p-sidebar{
+//   width: 55vw !important;
+// }
 
 .tracking-container {
   width: 100%;
