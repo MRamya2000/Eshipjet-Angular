@@ -25,6 +25,8 @@ export class TrackShipmentComponent implements OnInit {
 
 
   template: any;
+  start: number = 0;
+  end: number = 50;
   first = 0;
   rows = 50;
 
@@ -501,9 +503,15 @@ colorCache: { [key: string]: string } = {};
     
     this.xfservice.getLocationMasterData().subscribe((data) => {
       this.locationMasterData = data;
+<<<<<<< Updated upstream
       this.countryOptions = [{ id: null, name: 'Select' }, ...data.countrylist.sort((a, b) => a.name.localeCompare(b.name))];
       this.feederSystemOptions = [{id:null , Name:"Select"}, ...this.locationMasterData.erp.filter((item)=> item.LocationId === data.xLocationId )]
       this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
+=======
+      this.countryOptions = [{ code: null, name: 'Select' }, ...data.countrylist.sort((a, b) => a.name.localeCompare(b.name))];
+      this.feederSystemOptions = [{LocationId:null , Name:"Select"}, ...this.locationMasterData.erp.filter((item)=> item.LocationId === data.xLocationId )]
+      this.statusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
+>>>>>>> Stashed changes
       const requiredStatuses = [
         "Shipped",
         "In-Transit",
@@ -517,7 +525,7 @@ colorCache: { [key: string]: string } = {};
       
       // console.log(data)
       this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carriers];
-      this.locationOptions = [{ id: null, LocationName: 'Select' }, ...data?.location];
+      this.locationOptions = [{ LocationId: null, LocationName: 'Select' }, ...data?.location];
       this.serviceNames = [{ id: null, name: 'Select' }, ...data?.carrierservices];
       this.selectedLocation = data?.xLocationId;
       // Set the default date to be one week back from today
@@ -527,10 +535,10 @@ colorCache: { [key: string]: string } = {};
 
     this.filters['shipDateFrom'] = oneWeekBack;
     this.filters['shipDateTo'] = currentDate;
-    this.selectedStatus = null;
+    this.selectedStatus = 'Select';
     this.selectedCountry=null;
-    this.selectedFeederSystem=null;
-    this.selectedCarrier = null;
+    this.selectedFeederSystem="Select";
+    this.selectedCarrier = 'Select';
     this.selectedPaymentType = null;
     });
     
@@ -540,6 +548,9 @@ colorCache: { [key: string]: string } = {};
     this.shipDateFrom = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6);
     //Old Code
     this.xfields=[];
+    // this.xfservice.getTrackByFilters().subscribe((data) => {
+    //   this.shipRequests = data;
+    // })
     this.xfservice.getScreenTemplateByName('ManifestTable')
     .subscribe((mdata:any)=>{
       if (mdata.length >0)
@@ -678,14 +689,14 @@ colorCache: { [key: string]: string } = {};
   }
   updateCarrierOptions(locationId: number): void {
     // Filter the carrier options based on the selected location
-  this.carrierOptions = [
-    { id: null, CarrierName: 'Select' },
-    ...this.locationMasterData?.carriers.filter((item) => item.LocationId === locationId)
-  ];
-  this.feederSystemOptions =  this.feederSystemOptions = [{id:null , Name:"Select"}, ...this.locationMasterData.erp.filter((item)=> item.LocationId === locationId )]
+    this.carrierOptions = [
+      { id: null, CarrierName: 'Select' },
+      ...this.locationMasterData?.carriers.filter((item) => item.LocationId === locationId)
+    ];
+    this.feederSystemOptions =  this.feederSystemOptions = [{LocationId:null , Name:"Select"}, ...this.locationMasterData.erp.filter((item)=> item.LocationId === locationId )]
     // Clear the selected carrier
-    this.selectedCarrier = null;
-    this.selectedFeederSystem = null;
+    this.selectedCarrier = 'Select';
+    this.selectedFeederSystem = 'Select';
     if(locationId === null){
       this.selectedLocation = null;
     }
@@ -917,30 +928,33 @@ colorCache: { [key: string]: string } = {};
   //   });
 
   // }
-
+  handlePageRangeChange(event:{start: number, end: number}) {
+    this.start = event.start;
+    this.end = event.end;
+  }
   applyFilters(){
     this.conditions = {
-      "user_id": this.selectedUserId,
+      "user_id": this.selectedUserId? this.selectedUserId : null,
       "filters": {
-          "locationid": this.selectedLocation,
-          "fromdate": this.filters['shipDateFrom'],
-          "todate": this.filters['shipDateTo'],
-          "carrier": this.selectedCarrier,
-          "paymentype": this.selectedPaymentType,
-          "status": this.selectedStatus,
-          "feedersystem": this.selectedFeederSystem,
-          "country": this.selectedCountry,
-          "shippername": this.selectedShipper,
-          "shiptocompany": this.selectedShipToCompany,
-          "costcenter": this.selectedCostCenter,
-          "deliveryno": this.selectedDeliverNo,
-          "trackingno": this.selectedTrackNo,
-          "purchaseorderno": this.selectedPuchaseOrderNo,
-          "rowstart": 0,
-          "rowend": 50
+          "locationid": this.selectedLocation !== 'Select'? this.selectedLocation : null,
+          "fromdate": this.filters['shipDateFrom']? this.filters['shipDateFrom'] : null,
+          "todate": this.filters['shipDateTo']? this.filters['shipDateTo'] : null,
+          "carrier": this.selectedCarrier !== 'Select'? this.selectedCarrier : null,
+          "paymentype": this.selectedPaymentType? this.selectedPaymentType : null,
+          "status": this.selectedStatus? this.selectedStatus : null,
+          "feedersystem": this.selectedFeederSystem !== 'Select'? this.selectedFeederSystem : null,
+          "country": this.selectedCountry? this.selectedCountry : null,
+          "shippername": this.selectedShipper? this.selectedShipper : null,
+          "shiptocompany": this.selectedShipToCompany? this.selectedShipToCompany : null,
+          "costcenter": this.selectedCostCenter? this.selectedCostCenter : null,
+          "deliveryno": this.selectedDeliverNo? this.selectedDeliverNo : null,
+          "trackingno": this.selectedTrackNo? this.selectedTrackNo : null,
+          "po": this.selectedPuchaseOrderNo? this.selectedPuchaseOrderNo : null,
+          "rowstart": this.start,
+          "rowend": this.end
       }
     }
-    // console.log(JSON.stringify(this.conditions))
+    
     this.xfservice.getTrackByFilters(JSON.stringify(this.conditions)).subscribe((data:any)=>{ 
       this.shipRequests=data
       this.totalRecords = data.length;
