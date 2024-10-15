@@ -74,10 +74,14 @@
                     <span class="tooltip-text">{{ shippingChargesTooltip(rowData) }}</span>
                   </div>
                 </div> -->
-                <span *ngIf="!shippingChargesTooltip(rowData)"
-                >
+                <span 
+                *ngIf="!shippingChargesTooltip(rowData)" 
+                [ngClass]="{ 'cancelled-text': pathValue === 'Cancelled' }"
+              >
                 {{ pathValue }}
               </span>
+              
+              
                 
                 <span *ngIf="shippingChargesTooltip(rowData)"
                 [ngStyle]="{ 'color': shippingChargesTooltip(rowData) ? 'red' : 'inherit' }" 

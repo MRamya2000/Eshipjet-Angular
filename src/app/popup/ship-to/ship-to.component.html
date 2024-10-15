@@ -12,7 +12,7 @@
             </div>
         </div>
         
-<div class="form-section py-2">
+<div class="form-section py-2" style="zoom: 95%;">
     <div class="contact-info-card">
         <p-card class="titleTypoh3 ">
             <div class="header-container">
@@ -144,22 +144,21 @@
       </span>
      
     </div>
-    
+              
+    <!-- <ng-template pTemplate="footer"> -->
+  <!-- </ng-template> -->
 
   </div>
   <app-warning-popup></app-warning-popup>
-          
-        <ng-template pTemplate="footer">
-            <div class="row d-flex p-fluid pt-0">
-                <div class="d-flex justify-content-between">
-                    <div class="p-d-flex footer-reset">
-                        <!-- <p-button label="Cancel" (click)="cancelShipTo()" ></p-button> -->
-                    </div>
-                    <div class="p-d-flex footer-save">
-                    <button class="btn-default-css btnSave" (click)="saveShipTo()">Save</button>
-                    </div>
-                </div>
-            </div>  
-        </ng-template>
+  <div class="row d-flex pt-0">
+    <div class="d-flex justify-content-between">
+        <div class="p-d-flex footer-reset">
+            <!-- <p-button label="Cancel" (click)="cancelShipTo()" ></p-button> -->
+        </div>
+        <div class="p-d-flex footer-save">
+        <button class="btn-default-css btnSave mr-3" (click)="saveShipTo()">Save</button>
+        </div>
+    </div>
+</div>  
     </p-dialog>
 </div>
