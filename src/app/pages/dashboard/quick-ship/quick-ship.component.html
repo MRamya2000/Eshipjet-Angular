@@ -20,16 +20,15 @@
                 
                        class="form-control inputField mr-4" 
                        style="margin-left: -1rem;"
-                       [(ngModel)]="additionalInfo" 
-                       (input)="filterShipRequests()" 
+                       [(ngModel)]="additionalInfo"  
                        placeholder="Scan or Enter Shipment Order" 
                        aria-label="Additional Info"
-                       (keyup.enter)="onEnter()">       
-                <button 
-                    [ngClass]="{'disabled-btn': !disableShipBtn}" 
-                    [disabled]="!disableShipBtn" 
+                       (keyup.enter)="getOpenOrders()">       
+                <button
+                [ngClass]="{'disabled-btn': !isInputValid()}" 
+                [disabled]="!isInputValid()"
                     class="frieghtReviewBtn" 
-                    (click)="shipBatchNow()"
+                    (click)="getOpenOrders()"
                    >
                     Ship Now
                 </button>
@@ -40,8 +39,6 @@
 
         <!-- Void Batch Now button on the right -->
         <button 
-            [ngClass]="{'disabled-btn': !disableOpenBtn}" 
-            [disabled]="!disableOpenBtn" 
             class="frieghtReviewBtn" 
             (click)="cancelShipment()">
             Void Now
