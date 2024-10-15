@@ -1,9 +1,5 @@
-<<<<<<< Updated upstream
-import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation } from '@angular/core';
+import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation,EventEmitter,Output } from '@angular/core';
 import { ZIndexService } from '../services/zindex.service';
-=======
-import { Component, HostListener, Input, Output, SimpleChanges, EventEmitter } from '@angular/core';
->>>>>>> Stashed changes
 
 @Component({
   selector: 'app-config-table',

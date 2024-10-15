@@ -600,7 +600,6 @@ export class CopilotchatbotService {
       if (this.checkspc) {
         const words = msg.split(' ');
         this.processFreightShop(words[1]);
-<<<<<<< Updated upstream
       }else{
         const botMessage = new Message('bot', this.getShipReqByDocNo(msg,'RATE'),'text');
         setTimeout(()=>{
@@ -681,10 +680,6 @@ export class CopilotchatbotService {
         setTimeout(()=>{
           this.conversation.next([botMessage]);
         }, 2000);
-=======
-      } else {
-        this.sendBotResponse(this.getShipReqByDocNo(msg, 'RATE'));
->>>>>>> Stashed changes
       }
     } 
   

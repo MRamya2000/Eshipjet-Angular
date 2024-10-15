@@ -503,15 +503,9 @@ colorCache: { [key: string]: string } = {};
     
     this.xfservice.getLocationMasterData().subscribe((data) => {
       this.locationMasterData = data;
-<<<<<<< Updated upstream
       this.countryOptions = [{ id: null, name: 'Select' }, ...data.countrylist.sort((a, b) => a.name.localeCompare(b.name))];
       this.feederSystemOptions = [{id:null , Name:"Select"}, ...this.locationMasterData.erp.filter((item)=> item.LocationId === data.xLocationId )]
       this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
-=======
-      this.countryOptions = [{ code: null, name: 'Select' }, ...data.countrylist.sort((a, b) => a.name.localeCompare(b.name))];
-      this.feederSystemOptions = [{LocationId:null , Name:"Select"}, ...this.locationMasterData.erp.filter((item)=> item.LocationId === data.xLocationId )]
-      this.statusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
->>>>>>> Stashed changes
       const requiredStatuses = [
         "Shipped",
         "In-Transit",
@@ -522,7 +516,6 @@ colorCache: { [key: string]: string } = {};
         requiredStatuses.includes(status.description)
       )];
      
-      
       // console.log(data)
       this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carriers];
       this.locationOptions = [{ LocationId: null, LocationName: 'Select' }, ...data?.location];
