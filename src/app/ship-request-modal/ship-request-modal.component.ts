@@ -278,10 +278,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { label: 'Ship Request Profiles', value: 'Ship Request Profiles' },
   ];
   categoryOptions =  [
-    { label: 'P1 - Urgent', value: 'P1' },
+    { label: 'P1 - Urgent (Same/Next Day)', value: 'P1' },
     { label: 'P2 - 2 Day Service', value: 'P2' },
     { label: 'P3 - 3 Day Service', value: 'P3' },
-    { label: 'P4 - Ground', value: 'P4' }
+    { label: 'P4 - Ground (4-5 Days)', value: 'P4' }
   ];
   selectedShipmentType: string = 'Shipped';
   shipments: any[] = [];
@@ -445,7 +445,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.ShipmentTypes = [
       { label: 'Business', value: 'Business' },
       { label: 'Personal', value: 'Personal' },
-      { label: 'Inter Company', value: 'Inter Company' },
+      { label: 'Inter Branch', value: 'Inter Branch' },
     ];
     this.xfservice.getLocationMasterData().subscribe((data) => {
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
@@ -973,8 +973,8 @@ if (descriptionIndex !== -1) {
           LocationId: '',
         };
         // Add the default defaultCountry to the beginning of the list
-        this.ServiceList.unshift(defaultcarrierservices);
         this.ServiceList.sort((a, b) => a.label.localeCompare(b.label));
+        this.ServiceList.unshift(defaultcarrierservices);
         console.log(this.ServiceList);
       }
 
@@ -2620,11 +2620,13 @@ private updateMinFreight() {
       // Force Angular to check for changes after setting the default
       this.cdr.detectChanges();
       this.selectedFreightDataShop = this.selectedFreightProduct;
-      console.log('Default selected freight product:', this.selectedFreightProduct);
       
       // Sort the FreightShopResult array by publishedFreight
       this.FreightShopResult.sort((a, b) => a.publishedFreight - b.publishedFreight);
       this.selectedFreightProduct = this.FreightShopResult[0];
+      this.selectedFreightDataShop = this.selectedFreightProduct;
+      console.log('Default selected freight product:', this.selectedFreightDataShop);
+
     }
   }
 }
@@ -2775,7 +2777,7 @@ openSummaryPopup()
       this.warningPopup.showWarning("Please select any one carrier shipping");
     });
   }
-  console.log(Number(data.publishedFreight));
+  // console.log(Number(data.publishedFreight));
   this.FreightShop_dialog = false;
   this.shipment.CarrierDetails.Carrier = data.Carrier;
   this.shipment.CarrierDetails.ServiceName = data.serviceName; // Set according to your logic
@@ -2957,7 +2959,7 @@ prepareAndSendShipRequest(response: any, givenStatus = '') {
   }
 
   // Filter shipping documents
-  this.shippingDocuments = response.shippingDocuments.filter(x => x.contentType === "LABEL")[0];
+  this.shippingDocuments = response.shippingDocuments.filter(x => x.contentType === "LABEL" || x.contentType === "Label")[0];
 
   
   console.log(this.shippingDocuments);
@@ -3016,7 +3018,7 @@ onShipmentType(){
   }else{
     this.businessCls = true;
   }
-  if(this.shipment.HeaderInfo.ShipmentType == "Inter Company"){
+  if(this.shipment.HeaderInfo.ShipmentType == "Inter Branch"){
     this.shipment.CarrierDetails.Carrier="JPMorgan Chase Internal";
     this.processChange('CarrierDetails', 'Carrier', this.shipment.CarrierDetails['Carrier'], '', '')
     this.shipment.CarrierDetails.ServiceName="IntraExpressService";

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { PrimeNGConfig } from 'primeng/api';
 import { LoadingService } from './services/loading-service.service';
 import { Observable } from 'rxjs';
+import { CopilotAuthService } from './services/copilot-auth.service';
 
 @Component({
   selector: 'app-root',
@@ -19,7 +20,8 @@ export class AppComponent implements OnInit {
   loaderText: string = 'Please wait...';
   constructor(
     private primengConfig: PrimeNGConfig,
-    private loadingService: LoadingService
+    private loadingService: LoadingService,
+    private copilotAuthService: CopilotAuthService
   ) {
     this.isLoading$ = this.loadingService.loading$;
     this.loadingService.updateLoaderText(

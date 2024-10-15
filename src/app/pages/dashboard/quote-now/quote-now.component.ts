@@ -3319,6 +3319,7 @@ bindCarrierfromFreightShop() {
   this.shipment.CarrierDetails.ServiceName = this.selectedFreightProduct.serviceCode;
 
   console.log(this.shipment.CarrierDetails.serviceCode);
+  this.router.navigateByUrl('/home/shipnow')
 
   // Close the dialog and reset the results
   this.FreightShop_dialog = false;

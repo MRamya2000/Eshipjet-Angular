@@ -241,7 +241,8 @@ export class DashboardHeaderComponent implements OnInit {
     private userContext : UserDataService,
     private fb: FormBuilder,
     private cookieService: CookieService,
-    private orderService: OrderService
+    private orderService: OrderService,
+    private location: Location
 
   ) {
     this.xfservice.getLocationMasterData().subscribe((data) => {
@@ -512,10 +513,11 @@ export class DashboardHeaderComponent implements OnInit {
   navigateToDashboard() {
     this.triggerRefresh.emit(); // Emit event to parent
     this.rowDataFromShipRequest.setData('');
-    this.ngOnInit()
-    this.router.navigate(['home/DashBoards']);
-  }
+    this.ngOnInit(); // Re-initialize data if needed
 
+    // Navigate back to the previous route
+    this.location.back();
+  }
   refreshPage() {
     window.location.reload();
   }

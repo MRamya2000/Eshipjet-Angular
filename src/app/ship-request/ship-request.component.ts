@@ -388,6 +388,7 @@ export class ShipRequestComponent implements OnInit {
             if(returnLbl){
               this.baseImgUrl = ("data:image/png;base64,"+returnLbl?.encodedLabel);
               this.returnLableSidebar = true;
+              this.zIndexService.setZIndex(true);
               return;
             }
           }
@@ -403,6 +404,8 @@ export class ShipRequestComponent implements OnInit {
             return; // Exit the function without making the second API call
           }
           this.returnLableSidebar = true;
+          this.zIndexService.setZIndex(true);
+
           let shipDoc = responses?.shippingDocuments || [],
               returnLbl = shipDoc.find(rec=>rec?.contentType == 'Return Label');
           this.baseImgUrl = ("data:image/png;base64,"+returnLbl?.encodedLabel) || "";
@@ -1049,7 +1052,7 @@ export class ShipRequestComponent implements OnInit {
         },
       },
       {
-        label: 'Return',
+        label: 'Return Label',
         command: () => {
           this.returnLabel(shipRequest);
         },
@@ -1561,6 +1564,7 @@ getLatestRecords(data) {
 }
 handleReturnLableSidebar(){
   this.returnLableSidebar = false;
+  this.zIndexService.setZIndex(false);
 }
 
 }

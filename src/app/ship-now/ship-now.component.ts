@@ -508,20 +508,20 @@ export class ShipNowComponent {
       (this.Password = '7f271bf486084e8f8073945bb7e6a020');
    
       this.carrierAccounts.forEach((xitem) => {
-        if(xitem.CarrierName == 'FedEx' && routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'FedEx Freight'){
+        if(xitem.CarrierName == 'FedEx' && routingAndBillingData?.CarrierDetails?.Carrier == 'FedEx Freight'){
           shipAcc = xitem.Account;
         }
-        if(xitem.CarrierName == routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName){
+        if(xitem.CarrierName == routingAndBillingData?.CarrierDetails?.Carrier){
           this.Userid = xitem.UserId;
           this.Password = xitem.Password;
           accessKey = (xitem.CarrierName  == 'RL') ? xitem.AccessKey :'';
           billingAcc = (xitem.CarrierName == 'FedEx Freight' ) ? xitem.Account : "";
         }
       });
-    if (routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'ABF' || routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'RL') {
+    if (routingAndBillingData?.CarrierDetails?.Carrier == 'ABF' || routingAndBillingData?.CarrierDetails?.Carrier == 'RL') {
       packageClass = '50';
     }
-    let carName = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName;
+    let carName = routingAndBillingData?.CarrierDetails?.Carrier;
     let ShipmentSpecialServiceTypes = [],
     ShipmentLevelSpecialServices = {};
     if((carName == "FedEx" || carName == 'UPS') && Object.keys(this.returnLabel).length ){
@@ -729,7 +729,7 @@ export class ShipNowComponent {
     };
     const CarrierDetails = {
       Carrier:
-        routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName ?? '',
+        routingAndBillingData?.CarrierDetails?.Carrier ?? '',
       ServiceName: routingAndBillingData?.CarrierDetails?.ServiceName ?? '',
       PaymentType:
         routingAndBillingData?.CarrierDetails?.PaymentType?.value ?? '',
@@ -1275,6 +1275,28 @@ export class ShipNowComponent {
         }
       }
     });
+   
+    let ShipmentSpecialServiceTypes = [],
+      ShipmentLevelSpecialServices = {};
+    this.carrierAccounts.forEach((xitem) => {
+      if ( Object.keys(this.returnLabel).length) {
+
+        if (this.returnLabel.visible) {
+          ShipmentSpecialServiceTypes = ['RETURN'];
+          ShipmentLevelSpecialServices = {
+            "RETURN_SHIPMENT_merchantPhoneNumber": "9999999999",
+            "RETURN_SHIPMENT_allowedSpecialService": "SATURDAY_DELIVERY",
+            "RETURN_SHIPMENT_reason": "111",
+            "RETURN_SHIPMENT_shipDatestamp": "111",
+            "RETURN_SHIPMENT_trackingNumber": "",
+            "RETURN_SHIPMENT_returnType": "PRINT_RETURN_LABEL"
+          }
+        } else {
+          ShipmentSpecialServiceTypes = [];
+          ShipmentLevelSpecialServices = {}
+        }
+      }
+    });
     let freightShopPayload: any = {};
 
     freightShopPayload = {
@@ -1367,6 +1389,7 @@ export class ShipNowComponent {
           PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
         })) ?? [],
       ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
+      ShipmentLevelSpecialServices:packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
       id: packNowData?.id ?? 86,
       items: [],
       ShipmentSpecialServiceTypes:
