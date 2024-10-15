@@ -86,11 +86,11 @@
 }
 
 :host ::ng-deep .p-datatable-wrapper{
-  height: 29vh !important;
+  height: 78vh !important;
 }
 
-@media screen and (min-width: 1200px) and (max-height: 800px) {
-  :host ::ng-deep .p-datatable-wrapper{
-    height: 25vh;
-  }
-}
+// @media screen and (min-width: 1200px) and (max-height: 800px) {
+//   :host ::ng-deep .p-datatable-wrapper{
+//     height: 100vh !important;
+//   }
+// }
