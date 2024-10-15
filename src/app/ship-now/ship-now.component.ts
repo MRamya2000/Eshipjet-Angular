@@ -22,6 +22,7 @@ import { OverlayPanel } from 'primeng/overlaypanel';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import { OrderService } from '../services/order/order.service';
 import { InternationalDetailsComponent } from '../pages/dashboard/international-details/international-details.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-ship-now',
@@ -104,11 +105,26 @@ export class ShipNowComponent {
     private rowDataFromShipRequest: ShipRequestToShipNowService,
     private columnConfigService: ColumnConfigService,
     private cookieService: CookieService,
-    private orderService: OrderService
+    private orderService: OrderService,
+    private router: Router
 
   ) {}
 
   ngOnInit() {
+    const navigation = this.router.getCurrentNavigation();
+  
+    // Try to get shipment from router state first
+    if (navigation && navigation.extras.state && navigation.extras.state['shipment']) {
+      this.shipment = navigation.extras.state['shipment'];
+      console.log("Shipment received in ShipNow via state:", this.shipment);
+    } else {
+      // If not available in state, try sessionStorage
+      const storedShipment = sessionStorage.getItem('shipment');
+      if (storedShipment) {
+        this.shipment = JSON.parse(storedShipment);
+        console.log("Shipment received in ShipNow via sessionStorage:", this.shipment);
+      }
+    }
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     if (this.userContext !== undefined && this.userContext.body.user_id) {
@@ -324,6 +340,7 @@ export class ShipNowComponent {
   }
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['shipment'] && this.shipment) {
+      console.log(this.shipment);
     }
   }
   selectedTabIndex = 0;

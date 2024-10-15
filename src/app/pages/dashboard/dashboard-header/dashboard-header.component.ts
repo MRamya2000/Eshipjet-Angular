@@ -40,6 +40,7 @@ import { UserDataService } from 'src/app/services/user-data.service';
 import {CookieService} from 'ngx-cookie-service';
 import { OverlayPanel } from 'primeng/overlaypanel';
 import { OrderService } from 'src/app/services/order/order.service';
+import { NavigationService } from 'src/app/services/navigation.service';
 
 
 @Component({
@@ -242,7 +243,8 @@ export class DashboardHeaderComponent implements OnInit {
     private fb: FormBuilder,
     private cookieService: CookieService,
     private orderService: OrderService,
-    private location: Location
+    private location: Location,
+    private navigationService: NavigationService
 
   ) {
     this.xfservice.getLocationMasterData().subscribe((data) => {
@@ -510,14 +512,36 @@ export class DashboardHeaderComponent implements OnInit {
     this.menuVisible = !this.menuVisible;
   }
 
+  // navigateToDashboard() {
+  //   this.triggerRefresh.emit(); // Emit event to parent
+  //   this.rowDataFromShipRequest.setData('');
+
+  //   // Call ngOnInit() if necessary (make sure this is appropriate here)
+  //   this.ngOnInit(); 
+
+  //   // Navigate to the dashboard
+  //   this.router.navigate(['home/DashBoards']).then(() => {
+  //     // Using the Location service to maintain history
+  //     this.location.go(this.router.url);
+  //   });
+  // }
   navigateToDashboard() {
     this.triggerRefresh.emit(); // Emit event to parent
     this.rowDataFromShipRequest.setData('');
     this.ngOnInit(); // Re-initialize data if needed
 
-    // Navigate back to the previous route
-    this.location.back();
+    // Get the last visited URL from the navigation service
+    const lastVisitedPage = this.navigationService.getLastVisitedUrl();
+    
+    if (lastVisitedPage) {
+      // Navigate back to the last visited page if available
+      this.router.navigateByUrl(lastVisitedPage);
+    } else {
+      // If no last page is found, navigate to dashboard as fallback
+      this.router.navigate(['/home/DashBoards']);
+    }
   }
+
   refreshPage() {
     window.location.reload();
   }
