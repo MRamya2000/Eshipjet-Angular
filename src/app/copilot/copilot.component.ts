@@ -1,70 +1,161 @@
-import { Component, OnInit, Renderer2, ElementRef,ViewChild, AfterViewChecked, Input, NgZone } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Renderer2,
+  ElementRef,
+  ViewChild,
+  HostListener,
+  AfterViewChecked,
+  Input,
+  NgZone,
+  ChangeDetectorRef,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {Message,CopilotchatbotService} from './copilotchatbot.service';
+import { Message, CopilotchatbotService } from './copilotchatbot.service';
 import { ERPSHIPService } from '../erpship.service';
 import { MessageService } from 'primeng/api';
 import { FormsModule } from '@angular/forms';
 import { UserDataService } from '../services/user-data.service';
-import { HttpClient,HttpHeaders  } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { DialogModule } from 'primeng/dialog';
-import { DomSanitizer, HammerModule, SafeHtml } from '@angular/platform-browser';
+import {
+  DomSanitizer,
+  HammerModule,
+  SafeHtml,
+} from '@angular/platform-browser';
 import { SidebarService } from '../sidebar.service';
-import { trigger, state, style, animate, transition } from '@angular/animations';
-import { Gallery, GALLERY_CONFIG, GalleryConfig, GalleryItem, GalleryModule, ImageItem } from 'ng-gallery';
+import {
+  trigger,
+  state,
+  style,
+  animate,
+  transition,
+} from '@angular/animations';
+import {
+  Gallery,
+  GALLERY_CONFIG,
+  GalleryConfig,
+  GalleryItem,
+  GalleryModule,
+  ImageItem,
+} from 'ng-gallery';
 import { Lightbox, LightboxModule } from 'ng-gallery/lightbox';
 import { GalleriaModule } from 'primeng/galleria';
-
-
-
+import { QueryService } from '../services/query.service';
+import * as XLSX from 'xlsx';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-copilot',
   standalone: true,
-  imports: [CommonModule,FormsModule, DialogModule,HammerModule,GalleryModule,LightboxModule,GalleriaModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    DialogModule,
+    HammerModule,
+    GalleryModule,
+    LightboxModule,
+    GalleriaModule,
+  ],
   templateUrl: './copilot.component.html',
   styleUrl: './copilot.component.scss',
-  providers: [CopilotchatbotService,ERPSHIPService,MessageService,{
-    provide: GALLERY_CONFIG,
-    useValue: {
-      autoHeight: true,
-      imageSize: 'cover'
-    } as GalleryConfig
-  }],
+  providers: [
+    CopilotchatbotService,
+    ERPSHIPService,
+    MessageService,
+    {
+      provide: GALLERY_CONFIG,
+      useValue: {
+        autoHeight: true,
+        imageSize: 'cover',
+      } as GalleryConfig,
+    },
+  ],
   animations: [
     trigger('fadeOut', [
-      state('visible', style({
-        opacity: 1,
-      })),
-      state('hidden', style({
-        opacity: 0,
-      })),
-      transition('visible => hidden', [
-        animate('0.5s ease-out')
-      ]),
-      transition('hidden => visible', [
-        animate('0.5s ease-in')
-      ])
-    ])
-  ]
+      state(
+        'visible',
+        style({
+          opacity: 1,
+        })
+      ),
+      state(
+        'hidden',
+        style({
+          opacity: 0,
+        })
+      ),
+      transition('visible => hidden', [animate('0.5s ease-out')]),
+      transition('hidden => visible', [animate('0.5s ease-in')]),
+    ]),
+  ],
 })
-export class CopilotComponent implements OnInit,AfterViewChecked  {
+export class CopilotComponent implements OnInit, AfterViewChecked {
   @ViewChild('chatContainer') private chatContainer: ElementRef;
+  @ViewChild('chainIcon', { static: false }) chainIcon!: ElementRef;
+  @ViewChild('connectPopupRef', { static: false }) connectPopupRef!: ElementRef;
+  // @ViewChild('chatContainer') chatContainer!: ElementRef;
+  @ViewChild('headerRef') headerRef!: ElementRef;
+  @ViewChild('footerRef') footerRef!: ElementRef;
+
+  adjustChatContainerHeight(): void {
+    const headerHeight = this.headerRef?.nativeElement.offsetHeight || 0;
+    const footerHeight = this.footerRef?.nativeElement.offsetHeight || 0;
+    const chatContainerHeight =
+      this.chatContainer?.nativeElement.offsetHeight || 0;
+    const chatContainer = this.chatContainer?.nativeElement;
+    const inputGroupHeight =
+      document.querySelector('.input-group-wrapper')?.clientHeight || 0;
+
+    const totalAvailableHeight = window.innerHeight - (220 + inputGroupHeight);
+
+    // const firstChildDiv = this.chatContainer.nativeElement.querySelector(
+    //   '.messageCont-open'
+    // );
+
+    if (chatContainerHeight) {
+      (chatContainer as HTMLElement).style.height = `${totalAvailableHeight}px`; // Apply calculated height to the first child div
+    }
+  }
+  showConnect: boolean = false;
+  popupPosition: any;
+
+  toggleConnectPopup(): void {
+    this.showConnect = !this.showConnect;
+    if (this.showConnect) {
+      this.setPosition();
+      this.cdr.detectChanges();
+    }
+  }
+
+  setPosition(): void {
+    if (this.chainIcon?.nativeElement) {
+      const iconRect = this.chainIcon.nativeElement.getBoundingClientRect();
+      this.popupPosition = {
+        position: 'absolute',
+        left: `${iconRect.left + window.scrollX}px`, // Align horizontally with the icon
+        top: `${iconRect.top + window.scrollY}px`, // Align vertically with the icon
+        transform: 'translateY(-120%)', // Center vertically if needed
+      };
+    }
+  }
+  // }
   isCollapsed = false;
   isSidebarOpen = false;
-   responsiveOptions: any[] = [
-        {
-            breakpoint: '1024px',
-            numVisible: 5
-        },
-        {
-            breakpoint: '768px',
-            numVisible: 3
-        },
-        {
-            breakpoint: '560px',
-            numVisible: 1
-        }
-    ];
+  responsiveOptions: any[] = [
+    {
+      breakpoint: '1024px',
+      numVisible: 5,
+    },
+    {
+      breakpoint: '768px',
+      numVisible: 3,
+    },
+    {
+      breakpoint: '560px',
+      numVisible: 1,
+    },
+  ];
   galleryId = 'myLightbox';
   toggleSidebar() {
     this.isCollapsed = !this.isCollapsed;
@@ -89,7 +180,7 @@ export class CopilotComponent implements OnInit,AfterViewChecked  {
       image: '../../assets/images/solar_box-outline.png',
     },
   ];
-  
+
   connectList = [
     {
       label: 'Connect to SAP S/4 HANA',
@@ -116,7 +207,7 @@ export class CopilotComponent implements OnInit,AfterViewChecked  {
       icon: 'assets/images/oracle.png',
     },
   ];
- 
+
   // Additional logic to handle chat input and communication with the backend
 
   messages: Message[] = [];
@@ -137,198 +228,525 @@ export class CopilotComponent implements OnInit,AfterViewChecked  {
   LocationMasterData: any;
 
   gridData: any[] = [];
-  lowestPrice: number | null = null;  
+  lowestPrice: number | null = null;
 
-  galleryImages:any;
+  galleryImages: any;
   value: any;
+  copilotInputMsg: string = '';
   username: String;
   timeOfDay: string = '';
- 
-  columns: { header: string; alias: string; align: string; extraText?: string }[] = []; // Array to define columns
-  lowestValueIndex: number = 0; 
-  userData : any;
-  userid : any;
+  copilotColumns;
+  columns: {
+    header: string;
+    alias: string;
+    align: string;
+    extraText?: string;
+  }[] = []; // Array to define columns
+  lowestValueIndex: number = 0;
+  userData: any;
+  userid: any;
   respusername: any;
-  trackcolumns: { header: string; alias: string; align: string; extraText?: string, width: string, height: string }[] = [];
+  trackcolumns: {
+    header: string;
+    alias: string;
+    align: string;
+    extraText?: string;
+    width: string;
+    height: string;
+  }[] = [];
 
-
-  colorDots: string[] = ['#ff0000', '#ffa500', '#ffff00', '#008000', '#0000ff', '#4b0082', '#ee82ee']; // Color dots array
+  colorDots: string[] = [
+    '#ff0000',
+    '#ffa500',
+    '#ffff00',
+    '#008000',
+    '#0000ff',
+    '#4b0082',
+    '#ee82ee',
+  ]; // Color dots array
   expandedRowIndex: number | null = null; // Keep track of the expanded row
 
   showGrid: boolean = false;
-  showConnect: boolean = false;
+
   openImageDialog: boolean = false;
   shipImage: any;
   carrierName: string = '';
-  shippingLabelDetails : any;
+  shippingLabelDetails: any;
   currentIndex: number = 0;
   getKeys(obj: any): string[] {
     return Object.keys(obj);
   }
+  // downloadExcel(): void {
+  //   const copilotMessage = this.messages.find(
+  //     (msg) => msg.type === 'copilot-json-array'
+  //   );
+  
+  //   // Ensure the message and its content exist
+  //   if (copilotMessage && Array.isArray(copilotMessage.content)) {
+  //     const content = copilotMessage.content;
+  
+  //     // Transform data to match the structure in the UI
+  //     const transformedData = content.map((item) =>
+  //       this.copilotColumns.reduce((acc, column) => {
+  //         acc[column.header] = this.getNestedValue(item, column.fieldName);
+  //         return acc;
+  //       }, {})
+  //     );
+  
+  //     // Generate Excel worksheet from the transformed data
+  //     const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(transformedData);
+  
+  //     // Create workbook and add the worksheet
+  //     const workbook: XLSX.WorkBook = {
+  //       Sheets: { Data: worksheet },
+  //       SheetNames: ['Data'],
+  //     };
+  
+  //     // Generate Excel buffer
+  //     const excelBuffer: any = XLSX.write(workbook, {
+  //       bookType: 'xlsx',
+  //       type: 'array',
+  //     });
+  
+  //     // Trigger file download
+  //     this.saveAsExcelFile(excelBuffer, 'copilot-data');
+  //   } else {
+  //     console.error('No valid message content found.');
+  //   }
+  // }
+  downloadExcel(message): void {
+    const content = message.content.content;  // Extract the grid data
+  
+    if (Array.isArray(content)) {
+      const transformedData = content.map((item) =>
+        this.copilotColumns.reduce((acc, column) => {
+          acc[column.header] = this.getNestedValue(item, column.fieldName);
+          return acc;
+        }, {})
+      );
+  
+      const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(transformedData);
+      const workbook: XLSX.WorkBook = {
+        Sheets: { Data: worksheet },
+        SheetNames: ['Data'],
+      };
+  
+      const excelBuffer: any = XLSX.write(workbook, {
+        bookType: 'xlsx',
+        type: 'array',
+      });
+  
+      this.saveAsExcelFile(
+        excelBuffer,
+        `copilot-data-${message.content.copilotInputMsg.replace(/\s/g, '_')}`
+      );
+    } else {
+      console.error('No valid message content found.');
+    }
+  }
+  // Helper method to save the Excel file
+  private saveAsExcelFile(buffer: any, fileName: string): void {
+    const data: Blob = new Blob([buffer], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8',
+    });
+    saveAs(data, `${fileName}.xlsx`);
+  }
 
-  constructor( 
+  // // Helper method to save the Excel file
+  // private saveAsExcelFile(buffer: any, fileName: string): void {
+  //   const data: Blob = new Blob([buffer], {
+  //     type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8',
+  //   });
+  //   saveAs(data, `${fileName}.xlsx`);
+  // }
+  constructor(
     public CopilotchatbotService: CopilotchatbotService,
     private xfservice: ERPSHIPService,
     public messageService: MessageService,
-    private userContext : UserDataService,
+    private userContext: UserDataService,
     private http: HttpClient,
-    private renderer: Renderer2, private el: ElementRef,
+    private renderer: Renderer2,
+    private el: ElementRef,
     private sanitizer: DomSanitizer,
     private sidebarService: SidebarService,
     private ngZone: NgZone,
-    public gallery: Gallery, private lightbox: Lightbox
-) {
-   this.userData = this.userContext.getDecryptedCookie('usercontext');
-}
+    public gallery: Gallery,
+    private lightbox: Lightbox,
+    private queryService: QueryService,
+    private cdr: ChangeDetectorRef
+  ) {
+    this.userData = this.userContext.getDecryptedCookie('usercontext');
+  }
 
+  get logoState() {
+    return this.showLogo ? 'visible' : 'hidden';
+  }
 
-get logoState() {
-  return this.showLogo ? 'visible' : 'hidden';
-}
-
- ngOnInit(): void {
-
-  this.sidebarService.sidebarState$.subscribe((state: boolean) => {
-    this.isSidebarOpen = state;
-    console.log('Sidebar state changed:', state);  // Check if state change is triggered
-    this.ngZone.run(() => {
-      if (this.isSidebarOpen) {
-        this.renderer.addClass(document.body, 'sidebar-open');
-      } else {
-        this.renderer.removeClass(document.body, 'sidebar-open');
-      }
+  ngOnInit(): void {
+    // this.sendMessage();
+    this.sidebarService.sidebarState$.subscribe((state: boolean) => {
+      this.isSidebarOpen = state;
+      console.log('Sidebar state changed:', state); // Check if state change is triggered
+      this.ngZone.run(() => {
+        if (this.isSidebarOpen) {
+          this.renderer.addClass(document.body, 'sidebar-open');
+        } else {
+          this.renderer.removeClass(document.body, 'sidebar-open');
+        }
+      });
     });
-  });
-  this.getUserDetails();
-  this.xfservice.getUserProfile(this.userid).subscribe((val)=>{
-    const objdata = val;
-    this.respusername = objdata[0].details?.FirstName;
-    this.timeOfDay = this.getTimeOfDay(); 
-  });
+    this.getUserDetails();
+    this.xfservice.getUserProfile(this.userid).subscribe((val) => {
+      const objdata = val;
+      this.respusername = objdata[0].details?.FirstName;
+      this.timeOfDay = this.getTimeOfDay();
+    });
 
-  this.CopilotchatbotService.conversation.subscribe((val) => {
-  console.log(val);
-  this.startTypingEffect(1,val[0].content)
-  this.messages = this.messages.concat(val);
+    this.CopilotchatbotService.conversation.subscribe((val) => {
+      console.log(val);
+      this.startTypingEffect(1, val[0].content);
+      this.messages = this.messages.concat(val);
 
-if (this.messages.length > 0) {
-    const shippingLabelMessage = this.messages.find(message => message.type === 'shipping-label-array');
+      if (this.messages.length > 0) {
+        const shippingLabelMessage = this.messages.find(
+          (message) => message.type === 'shipping-label-array'
+        );
 
-    if (shippingLabelMessage) {
-        console.log("here");
+        if (shippingLabelMessage) {
+          console.log('here');
 
-        this.shippingLabelDetails = shippingLabelMessage.content;
-          console.log("messages here", this.shippingLabelDetails);
+          this.shippingLabelDetails = shippingLabelMessage.content;
+          console.log('messages here', this.shippingLabelDetails);
 
-        const shippingDocuments = this.shippingLabelDetails.successLabel.flatMap(detail => detail.shippingDocuments || []); // Flatten the array of shippingDocuments
+          const shippingDocuments =
+            this.shippingLabelDetails.successLabel.flatMap(
+              (detail) => detail.shippingDocuments || []
+            ); // Flatten the array of shippingDocuments
 
-        console.log('Shipping Documents:', shippingDocuments);
+          console.log('Shipping Documents:', shippingDocuments);
 
-        const filteredDocuments = shippingDocuments.filter(doc => doc.contentType === 'LABEL');
-        console.log('Filtered Documents:', filteredDocuments);
+          const filteredDocuments = shippingDocuments.filter(
+            (doc) => doc.contentType === 'LABEL'
+          );
+          console.log('Filtered Documents:', filteredDocuments);
 
-        const encodedLabels = filteredDocuments.flatMap(doc => doc.encodedLabel || []);
-        console.log('Encoded Labels:', encodedLabels);
+          const encodedLabels = filteredDocuments.flatMap(
+            (doc) => doc.encodedLabel || []
+          );
+          console.log('Encoded Labels:', encodedLabels);
 
-        // Create gallery images from encoded labels as Blob URLs
-        this.galleryImages = filteredDocuments.map((doc, index) => {
+          // Create gallery images from encoded labels as Blob URLs
+          this.galleryImages = filteredDocuments.map((doc, index) => {
             const image = doc.encodedLabel; // Assuming there's only one encoded label per document
 
             const byteCharacters = atob(image); // Decode base64 string
             const byteNumbers = new Array(byteCharacters.length);
-            
+
             // Convert to byte array
             for (let i = 0; i < byteCharacters.length; i++) {
-                byteNumbers[i] = byteCharacters.charCodeAt(i);
+              byteNumbers[i] = byteCharacters.charCodeAt(i);
             }
-            
+
             const byteArray = new Uint8Array(byteNumbers);
             const blob = new Blob([byteArray], { type: 'image/png' }); // Create a Blob
             const blobUrl = URL.createObjectURL(blob); // Create a Blob URL
 
             // Get the tracking number for the current document
             //const trackingNumber = this.shippingLabelDetails[index]?.Packages[0]?.TrackingNumber || 'No Tracking Number'; // Use the current index to get the right tracking number
-            
+
             return new ImageItem({
-                src: blobUrl,
-                thumb: blobUrl,
-                // alt: `Tracking Number: ${trackingNumber} | Carrier: ${this.shippingLabelDetails[index].CarrierDetails.Carrier}`, // Constructing alt text
+              src: blobUrl,
+              thumb: blobUrl,
+              // alt: `Tracking Number: ${trackingNumber} | Carrier: ${this.shippingLabelDetails[index].CarrierDetails.Carrier}`, // Constructing alt text
             });
-        });
+          });
 
-        console.log('Gallery Images:', this.galleryImages);
-        const galleryRef = this.gallery.ref(this.galleryId);
-        galleryRef.load(this.galleryImages);
-    }
-}
+          console.log('Gallery Images:', this.galleryImages);
+          const galleryRef = this.gallery.ref(this.galleryId);
+          galleryRef.load(this.galleryImages);
+        }
+      } else if (
+        this.messages[1]?.type === 'json-array' &&
+        this.messages[1]?.content.length > 0
+      ) {
+        const values = this.messages[1].content.map((item) =>
+          parseFloat(item['discountFreight'])
+        );
+        const minValue = Math.min(...values);
 
+        this.lowestValueIndex = values.indexOf(minValue);
+      }else if(this.messages[1]?.type === 'copilot-json-array' &&
+        this.messages[1]?.content.length > 0){
+          console.log("messages",this.messages[1]?.content);
+      }
 
-  else if (this.messages[1]?.type === 'json-array' && this.messages[1]?.content.length > 0) {
+      // this.CopilotchatbotService.messages = this.messages;
+    });
+    this.copilotColumns = [
+      {
+        header: 'Request ID',
+        fieldName: 'details.HeaderInfo.DocumentNumber',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'Created Date',
+        fieldName: 'details.HeaderInfo.CreatedDate',
+        fieldType: 'Date',
+        editable: false,
+        visible: true,
+        datatype: 'date',
+      },
+      {
+        header: 'Ship Date',
+        fieldName: 'details.HeaderInfo.ShipDate',
+        fieldType: 'Date',
+        editable: false,
+        visible: true,
+        datatype: 'date',
+      },
+      {
+        header: 'Shipment Type',
+        fieldName: 'details.HeaderInfo.ShipmentType',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'Carrier Name',
+        fieldName: 'details.CarrierDetails.Carrier',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'Service Level',
+        fieldName: 'details.ServiceName',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'Tracking Number',
+        fieldName: 'details.Packages[0].TrackingNumber',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'Status',
+        fieldName: 'details.HeaderInfo.Status',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To Company',
+        fieldName: 'details.ShipTo.COMPANY',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To Contact',
+        fieldName: 'details.ShipTo.CONTACT',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
 
-    const values = this.messages[1].content.map(item => parseFloat(item['discountFreight']));
-    const minValue = Math.min(...values);
-    
-    this.lowestValueIndex = values.indexOf(minValue);
-   
+      {
+        header: 'Ship To Address Line 1',
+        fieldName: 'details.ShipTo.ADDRESS_LINE1',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To City',
+        fieldName: 'details.ShipTo.CITY',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To State',
+        fieldName: 'details.ShipTo.STATE',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To Country',
+        fieldName: 'details.ShipTo.COUNTRY',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To Zipcode',
+        fieldName: 'details.ShipTo.ZIPCODE',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To Phone',
+        fieldName: 'details.ShipTo.PHONE',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To Email',
+        fieldName: 'details.ShipTo.EMAIL',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Requester Name',
+        fieldName: 'details.HeaderInfo.CreatedUser',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Connected To',
+        fieldName: 'details.HeaderInfo.FeederSystem',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Order Type',
+        fieldName: 'details.HeaderInfo.DocumentType',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Priority Level',
+        fieldName: 'details.HeaderInfo.PriorityLevel',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'RF ID',
+        fieldName: 'details.HeaderInfo.Rfid',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'Updated',
+        fieldName: 'details.HeaderInfo.updated',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'boolean',
+      },
+    ];
+    this.columns = [
+      { header: 'Carrier', alias: 'Carrier', align: 'left' },
+      { header: 'serviceName', alias: 'Service Name', align: 'left' },
+      { header: 'publishedFreight', alias: 'Published Rate$', align: 'right' },
+      { header: 'discountFreight', alias: 'Discounted Rate$', align: 'right' },
+      {
+        header: 'transitDay',
+        alias: 'Estimated Delivery Days',
+        align: 'center',
+      },
+      { header: 'expectedDeliveryDate', alias: 'Arrival On', align: 'center' },
+    ];
+
+    this.trackcolumns = [
+      {
+        header: 'start',
+        alias: 'Date Timestamp',
+        align: 'center',
+        width: '40%',
+        height: '37px',
+      },
+      {
+        header: 'description',
+        alias: 'Status',
+        align: 'left',
+        width: '40%',
+        height: '37px',
+      },
+      {
+        header: 'location',
+        alias: 'Location',
+        align: 'left',
+        width: '40%',
+        height: '37px',
+      },
+    ];
   }
- 
-  
-  
- // this.CopilotchatbotService.messages = this.messages;
- });
+  getNestedValue(item: any, path: string): any {
+    return path.split('.').reduce((acc, part) => acc && acc[part], item);
+  }
 
- this.columns = [
-  { header: 'Carrier', alias: 'Carrier', align: 'left' },
-  { header: 'serviceName', alias: 'Service Name', align: 'left' },
-  { header: 'publishedFreight', alias: 'Published Rate$', align: 'right' },
-  { header: 'discountFreight', alias: 'Discounted Rate$', align: 'right' },
-  { header: 'transitDay', alias: 'Estimated Delivery Days', align: 'center' },
-  { header: 'expectedDeliveryDate', alias: 'Arrival On', align: 'center' }
-];
+  onImageClick(event: any): void {
+    this.currentIndex = event.index;
+  }
+  openInFullScreen(index: number) {
+    this.lightbox.open(index, this.galleryId, {
+      panelClass: 'fullscreen',
+    });
+  }
+  downloadImage(blobUrl: any, filename: string) {
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = filename; // Specify the filename for download
+    link.click();
+  }
+  userFeedback: string = ''; // Store user feedback
 
-this.trackcolumns = [
-  { header: 'start', alias: 'Date Timestamp', align: 'center', width: '40%', height: '37px' },
-  { header: 'description', alias: 'Status', align: 'left', width: '40%', height: '37px' },
-  { header: 'location', alias: 'Location', align: 'left', width: '40%', height: '37px' }
-];
-
-}
-
-onImageClick(event: any): void {
-  this.currentIndex = event.index;
-}
-openInFullScreen(index: number) {
-  this.lightbox.open(index, this.galleryId, {
-    panelClass: 'fullscreen'
-  });
-}
-downloadImage(blobUrl: any, filename: string) {
-  const link = document.createElement('a');
-  link.href = blobUrl;
-  link.download = filename; // Specify the filename for download
-  link.click();
-}
-userFeedback: string = ''; // Store user feedback
-
-downloadAll() {
-  this.galleryImages.forEach((image) => {
+  downloadAll() {
+    this.galleryImages.forEach((image) => {
       const link = document.createElement('a'); // Create a link element
       link.href = image.data.src; // Set the URL to the image src
       link.download = image.data.alt; // Set the download attribute to the alt text or any desired filename
       link.click(); // Trigger the download
-  });
-}
+    });
+  }
 
-printAll() {
-  const printWindow = window.open('', '_blank'); // Open a new window
-  const printContent = this.galleryImages.map((image) => {
-      return `<div style="text-align: center; margin: 20px;">
+  printAll() {
+    const printWindow = window.open('', '_blank'); // Open a new window
+    const printContent = this.galleryImages
+      .map((image) => {
+        return `<div style="text-align: center; margin: 20px;">
                   <img src="${image.data.src}" style="width: 100%; max-width: 600px; margin-bottom: 10px;" />
               </div>`; // Wrap each image in a div
-  }).join(''); // Join all image elements into a single HTML string
+      })
+      .join(''); // Join all image elements into a single HTML string
 
-  // Set the content of the new window and trigger the print dialog
-  printWindow.document.write(`
+    // Set the content of the new window and trigger the print dialog
+    printWindow.document.write(`
       <html>
           <head>
               <title>Print Images</title>
@@ -355,308 +773,1203 @@ printAll() {
       </html>
   `);
 
-  printWindow.document.close(); // Close the document
-  printWindow.focus(); // Focus on the new window before printing
+    printWindow.document.close(); // Close the document
+    printWindow.focus(); // Focus on the new window before printing
 
-  // Ensure the print dialog opens after the content has loaded
-  setTimeout(() => {
+    // Ensure the print dialog opens after the content has loaded
+    setTimeout(() => {
       printWindow.print(); // Open the print dialog
       printWindow.close(); // Optionally close the window after printing
-  }, 100); // Delay to ensure content is rendered before printing
-}
-
-
-
-ngOnDestroy() {
-  // Remove the class when the component is destroyed to avoid potential issues
-  document.body.classList.remove('sidebar-open');
-}
-getUserDetails(): any {
-  // let cookies = document.cookie;
-  // let cparts = cookies.split('=');
-  var udetails = this.userData.body;
-  this.userid = udetails.user_id;
-  return udetails.user_id;
-}
-
-//Get The time of the Day
-getTimeOfDay(): string {
-  const currentHour = new Date().getHours(); // Get the current hour (0-23)
-
-  if (currentHour >= 5 && currentHour < 12) {
-    return 'Good morning ' + this.respusername +', I\'m ready for the task';
-  } else if (currentHour >= 12 && currentHour < 17) {
-    return 'Good Afternoon ' + this.respusername +', I\'m ready for the task';
-  } else if (currentHour >= 17 && currentHour < 21) {
-    return 'Good Evening ' + this.respusername +', I\'m ready for the task';
-  } else {
-    return 'Good Evening ' + this.respusername +', I\'m ready for the task';
+    }, 100); // Delay to ensure content is rendered before printing
   }
-}
 
-svgContent: string = "";
-svgResponse: String = "";
-getColorClass(description: string): string {
-  switch (description) {
-    case 'Delivered':
-      return 'green-dot';
-    case 'PENDING':
-      return 'yellow-dot';
-    case 'IN TRANSIT':
-      return 'blue-dot';
-    default:
-      return 'default-dot'; // fallback class
+  ngOnDestroy() {
+    // Remove the class when the component is destroyed to avoid potential issues
+    document.body.classList.remove('sidebar-open');
   }
-}
+  getUserDetails(): any {
+    // let cookies = document.cookie;
+    // let cparts = cookies.split('=');
+    var udetails = this.userData.body;
+    this.userid = udetails.user_id;
+    return udetails.user_id;
+  }
 
-onInputChange() {
-  // Hide the logo when the user types anything in the input field
-  this.showLogo = this.value === '';
-}
-sendMessage() {
-  this.showLogo = this.value === '';
-  this.gridData = [];
-  if(this.value.includes(' ')){
-    this.checkspc = true;
+  //Get The time of the Day
+  getTimeOfDay(): string {
+    const currentHour = new Date().getHours(); // Get the current hour (0-23)
+
+    if (currentHour >= 5 && currentHour < 12) {
+      return 'Good morning ' + this.respusername + ", I'm ready for the task";
+    } else if (currentHour >= 12 && currentHour < 17) {
+      return 'Good Afternoon ' + this.respusername + ", I'm ready for the task";
+    } else if (currentHour >= 17 && currentHour < 21) {
+      return 'Good Evening ' + this.respusername + ", I'm ready for the task";
+    } else {
+      return 'Good Evening ' + this.respusername + ", I'm ready for the task";
+    }
   }
-  if(this.checkspc){
-    const words: string[] = this.value.split(" ");
-    if(this.value.includes('TRACK') || this.value.includes('Track') || this.value.includes('track')){
-      this.messages.push({ author: 'user', content: this.value ,type:'text'});
-      if(words[1] == "DL0000000085"){
-        
-        //setTimeout(()=>{
-          this.carrierNamefedex = "FedEx";
-          let custommsg: any = "Tracking details provided for Delivery "+ words[1] +" by ShipperCopilot.";
+
+  svgContent: string = '';
+  svgResponse: String = '';
+  getColorClass(description: string): string {
+    switch (description) {
+      case 'Delivered':
+        return 'green-dot';
+      case 'PENDING':
+        return 'yellow-dot';
+      case 'IN TRANSIT':
+        return 'blue-dot';
+      default:
+        return 'default-dot'; // fallback class
+    }
+  }
+
+  onInputChange() {
+    // Hide the logo when the user types anything in the input field
+    this.showLogo = this.value === '';
+  }
+  executeSqlQuery(sqlQuery: string): void {
+    this.queryService.executeQuery(sqlQuery).subscribe({
+      next: (data) => {
+        // Handle data and display results in grid or messages
+        this.gridData = data;
+        this.messages.push({
+          author: 'bot',
+          content: this.gridData,
+          type: 'json-array',
+        });
+      },
+      error: (error) => {
+        console.error('Error executing SQL query:', error);
+        this.messages.push({
+          author: 'bot',
+          content: 'Error retrieving data.',
+          type: 'text',
+        });
+      },
+    });
+  }
+  sendMessage() {
+    // this.value = "show me personal shipments";
+    this.showLogo = this.value === '';
+    this.gridData = [];
+    const userInput = this.value.trim().toLowerCase();
+    this.copilotInputMsg = this.value;
+    const exactQueries = [
+      'show all orders',
+      'show me business shipments',
+      'show me personal shipments',
+      'show me inter company shipments',
+      'show all orders with high priority',
+      'get me orders with open status',
+      'orders made today',
+      'show shipments sent to', // this might be dynamic, e.g., "show shipments sent to XYZ"
+    ];
+    if (this.value.includes(' ')) {
+      this.checkspc = true;
+    }
+    if (this.checkspc) {
+      const words: string[] = this.value.split(' ');
+      if (
+        this.value.includes('TRACK') ||
+        this.value.includes('Track') ||
+        this.value.includes('track')
+      ) {
+        this.messages.push({
+          author: 'user',
+          content: this.value,
+          type: 'text',
+        });
+        if (words[1] == 'DL0000000085') {
+          //setTimeout(()=>{
+          this.carrierNamefedex = 'FedEx';
+          let custommsg: any =
+            'Tracking details provided for Delivery ' +
+            words[1] +
+            ' by ShipperCopilot.';
           //this.trackmsg = words[1];
           //DL456789098765
-          this.trackmsgfedex = "411819246142";
-          this.messages.push({ author: 'user', content: custommsg ,type:'custom-text'});
-        //}, 200);
-        const data  = {"shipmentStatus":[{"result":{"pro":531041028,"billOfLadingNumber":638157062344974300,"purchaseOrder":"NS","status":"DELIVERED","statusDateTime":"2023-04-08T03:50:10","comment":"","consignee":{"name":"MARKS FARM","address1":"6314 CANNAN RD","address2":"","city":"LOWVILLE","state":"NY","zip":133674802},"shipper":{"name":"ARMOR ANIMAL HEALTH","address1":"3910 N GEORGE ST EXT","address2":"","city":"MANCHESTER","state":"PA","zip":17345},"billTo":{"name":"ARMOR ANIMAL HEALTH","address1":"3910 N GEORGE ST EXT","address2":"","city":"MANCHESTER","state":"PA","zip":17345},"interlineFrom":"","interlineFromPro":"","interlineTo":"","interlineToPro":"","shipmentDetails":{"weight":333,"pieces":1},"statusHistory":{"statusDetail":[{"description":"PICKED UP","location":"MANCHESTER, PA","start":"2023-03-29 14:15:00","end":"2023-03-29T14:15:00"},{"description":"DEPARTED TERMINAL","location":"YORK, PA","start":"2023-03-29 19:48:00","end":"2023-03-29T19:48:00"},{"description":"ARRIVED AT TERMINAL","location":"SYRACUSE, NY","start":"2023-03-30 00:37:00","end":"2023-03-30T00:37:00"},{"description":"OUT FOR DELIVERY","location":"SYRACUSE, NY","start":"2023-03-30 09:03:00","end":"2023-03-30T09:03:00"},{"description":"OUT FOR DELIVERY","location":"SYRACUSE, NY","start":"2023-03-31 08:50:00","end":"2023-03-31T08:50:00"},{"description":"DELIVERED","location":"LOWVILLE, NY","start":"2023-03-31 14:22:00","end":"2023-03-31T14:22:00"},{"description":"ETA WINDOW","location":"LOWVILLE, NY","start":"2023-03-31 16:22:00","end":"2023-03-31T17:22:00"}]}}},{"result":{"pro":531041028456789,"errorMessage":"We are unable to find this shipment."}}]};
-        const result = data.shipmentStatus[0]?.result;
-        const arraygridData = [
-          { description: 'Picked up', location: 'SUWANEE, GA, US 30024', start: '2024-09-11 19:15:00'},
-          { description: 'Arrived at FedEx location', location: 'SUWANEE, GA, US 30024', start: '2024-09-11 19:36:00'},
-          { description: 'Shipment arriving On-Time', location: 'SUWANEE, GA, US 30024', start: '2024-09-11 19:46:00'},
-          { description: 'Left FedEx origin facility', location: 'SUWANEE, GA, US 30024', start: '2024-09-11 20:34:00'},
-          { description: 'Arrived at FedEx location', location: 'CHARLOTTE NC US 28214', start: '2024-09-12 03:13:00'},
-          
-          { description: 'Departed FedEx Location', location: 'CHARLOTTE NC US 28214', start: '2024-09-12 10:31:00'},
-          { description: 'At local FedEx facility', location: 'LADSON SC US 29456', start: '2024-09-13 06:31:00'},
-          { description: 'On FedEx vehicle for delivery', location: 'LADSON SC US 29456', start: '2024-09-13 18:35:00'},
-          { description: 'Delivered', location: 'Huger SC US 29450', start: '2024-09-13 19:05:00'}
-          
-          
-          // Additional rows here...
-        ].map((item, index) => ({
-          ...item,
-          colorClass: this.getColorClass(item.description) // Assign color dots
-        }));
-      
-        //this.showGrid = true;
-        this.messages.push({ author: 'bot', content: arraygridData, type:'json-array-track-fedex' });
-        
-      }
-      else if(words[1] == "DL0000000086"){
-        
-        //setTimeout(()=>{
-          this.carrierNamefedex = "FedEx";
-          let custommsg: any = "Tracking details provided for Delivery "+ words[1] +" by ShipperCopilot.";
+          this.trackmsgfedex = '411819246142';
+          this.messages.push({
+            author: 'user',
+            content: custommsg,
+            type: 'custom-text',
+          });
+          //}, 200);
+          const data = {
+            shipmentStatus: [
+              {
+                result: {
+                  pro: 531041028,
+                  billOfLadingNumber: 638157062344974300,
+                  purchaseOrder: 'NS',
+                  status: 'DELIVERED',
+                  statusDateTime: '2023-04-08T03:50:10',
+                  comment: '',
+                  consignee: {
+                    name: 'MARKS FARM',
+                    address1: '6314 CANNAN RD',
+                    address2: '',
+                    city: 'LOWVILLE',
+                    state: 'NY',
+                    zip: 133674802,
+                  },
+                  shipper: {
+                    name: 'ARMOR ANIMAL HEALTH',
+                    address1: '3910 N GEORGE ST EXT',
+                    address2: '',
+                    city: 'MANCHESTER',
+                    state: 'PA',
+                    zip: 17345,
+                  },
+                  billTo: {
+                    name: 'ARMOR ANIMAL HEALTH',
+                    address1: '3910 N GEORGE ST EXT',
+                    address2: '',
+                    city: 'MANCHESTER',
+                    state: 'PA',
+                    zip: 17345,
+                  },
+                  interlineFrom: '',
+                  interlineFromPro: '',
+                  interlineTo: '',
+                  interlineToPro: '',
+                  shipmentDetails: { weight: 333, pieces: 1 },
+                  statusHistory: {
+                    statusDetail: [
+                      {
+                        description: 'PICKED UP',
+                        location: 'MANCHESTER, PA',
+                        start: '2023-03-29 14:15:00',
+                        end: '2023-03-29T14:15:00',
+                      },
+                      {
+                        description: 'DEPARTED TERMINAL',
+                        location: 'YORK, PA',
+                        start: '2023-03-29 19:48:00',
+                        end: '2023-03-29T19:48:00',
+                      },
+                      {
+                        description: 'ARRIVED AT TERMINAL',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-30 00:37:00',
+                        end: '2023-03-30T00:37:00',
+                      },
+                      {
+                        description: 'OUT FOR DELIVERY',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-30 09:03:00',
+                        end: '2023-03-30T09:03:00',
+                      },
+                      {
+                        description: 'OUT FOR DELIVERY',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-31 08:50:00',
+                        end: '2023-03-31T08:50:00',
+                      },
+                      {
+                        description: 'DELIVERED',
+                        location: 'LOWVILLE, NY',
+                        start: '2023-03-31 14:22:00',
+                        end: '2023-03-31T14:22:00',
+                      },
+                      {
+                        description: 'ETA WINDOW',
+                        location: 'LOWVILLE, NY',
+                        start: '2023-03-31 16:22:00',
+                        end: '2023-03-31T17:22:00',
+                      },
+                    ],
+                  },
+                },
+              },
+              {
+                result: {
+                  pro: 531041028456789,
+                  errorMessage: 'We are unable to find this shipment.',
+                },
+              },
+            ],
+          };
+          const result = data.shipmentStatus[0]?.result;
+          const arraygridData = [
+            {
+              description: 'Picked up',
+              location: 'SUWANEE, GA, US 30024',
+              start: '2024-09-11 19:15:00',
+            },
+            {
+              description: 'Arrived at FedEx location',
+              location: 'SUWANEE, GA, US 30024',
+              start: '2024-09-11 19:36:00',
+            },
+            {
+              description: 'Shipment arriving On-Time',
+              location: 'SUWANEE, GA, US 30024',
+              start: '2024-09-11 19:46:00',
+            },
+            {
+              description: 'Left FedEx origin facility',
+              location: 'SUWANEE, GA, US 30024',
+              start: '2024-09-11 20:34:00',
+            },
+            {
+              description: 'Arrived at FedEx location',
+              location: 'CHARLOTTE NC US 28214',
+              start: '2024-09-12 03:13:00',
+            },
+
+            {
+              description: 'Departed FedEx Location',
+              location: 'CHARLOTTE NC US 28214',
+              start: '2024-09-12 10:31:00',
+            },
+            {
+              description: 'At local FedEx facility',
+              location: 'LADSON SC US 29456',
+              start: '2024-09-13 06:31:00',
+            },
+            {
+              description: 'On FedEx vehicle for delivery',
+              location: 'LADSON SC US 29456',
+              start: '2024-09-13 18:35:00',
+            },
+            {
+              description: 'Delivered',
+              location: 'Huger SC US 29450',
+              start: '2024-09-13 19:05:00',
+            },
+
+            // Additional rows here...
+          ].map((item, index) => ({
+            ...item,
+            colorClass: this.getColorClass(item.description), // Assign color dots
+          }));
+
+          //this.showGrid = true;
+          this.messages.push({
+            author: 'bot',
+            content: arraygridData,
+            type: 'json-array-track-fedex',
+          });
+        } else if (words[1] == 'DL0000000086') {
+          //setTimeout(()=>{
+          this.carrierNamefedex = 'FedEx';
+          let custommsg: any =
+            'Tracking details provided for Delivery ' +
+            words[1] +
+            ' by ShipperCopilot.';
           //this.trackmsg = words[1];
           //DL456789098765
-          this.trackmsgfedex = "415685896990";
-          this.messages.push({ author: 'user', content: custommsg ,type:'custom-text'});
-        //}, 200);
-        const data  = {"shipmentStatus":[{"result":{"pro":531041028,"billOfLadingNumber":638157062344974300,"purchaseOrder":"NS","status":"DELIVERED","statusDateTime":"2023-04-08T03:50:10","comment":"","consignee":{"name":"MARKS FARM","address1":"6314 CANNAN RD","address2":"","city":"LOWVILLE","state":"NY","zip":133674802},"shipper":{"name":"ARMOR ANIMAL HEALTH","address1":"3910 N GEORGE ST EXT","address2":"","city":"MANCHESTER","state":"PA","zip":17345},"billTo":{"name":"ARMOR ANIMAL HEALTH","address1":"3910 N GEORGE ST EXT","address2":"","city":"MANCHESTER","state":"PA","zip":17345},"interlineFrom":"","interlineFromPro":"","interlineTo":"","interlineToPro":"","shipmentDetails":{"weight":333,"pieces":1},"statusHistory":{"statusDetail":[{"description":"PICKED UP","location":"MANCHESTER, PA","start":"2023-03-29 14:15:00","end":"2023-03-29T14:15:00"},{"description":"DEPARTED TERMINAL","location":"YORK, PA","start":"2023-03-29 19:48:00","end":"2023-03-29T19:48:00"},{"description":"ARRIVED AT TERMINAL","location":"SYRACUSE, NY","start":"2023-03-30 00:37:00","end":"2023-03-30T00:37:00"},{"description":"OUT FOR DELIVERY","location":"SYRACUSE, NY","start":"2023-03-30 09:03:00","end":"2023-03-30T09:03:00"},{"description":"OUT FOR DELIVERY","location":"SYRACUSE, NY","start":"2023-03-31 08:50:00","end":"2023-03-31T08:50:00"},{"description":"DELIVERED","location":"LOWVILLE, NY","start":"2023-03-31 14:22:00","end":"2023-03-31T14:22:00"},{"description":"ETA WINDOW","location":"LOWVILLE, NY","start":"2023-03-31 16:22:00","end":"2023-03-31T17:22:00"}]}}},{"result":{"pro":531041028456789,"errorMessage":"We are unable to find this shipment."}}]};
-        const result = data.shipmentStatus[0]?.result;
-        this.gridData = [
-          { description: 'Picked up', location: 'MANCHESTER, PA', start: '2023-03-29 14:15:00'},
-          { description: 'Departed Terminal', location: 'YORK, PA', start: '2023-03-29 19:48:00'},
-          { description: 'Arrived At Terminal', location: 'YORK, PA', start: '2023-03-29 19:48:00'},
-          { description: 'Out For Delivery', location: 'YORK, PA', start: '2023-03-29 19:48:00'},
-          { description: 'Delivered', location: 'YORK, PA', start: '2023-03-29 19:48:00'},
-          { description: 'Eta Window', location: 'YORK, PA', start: '2023-03-29 19:48:00'}
-          
-          
-          // Additional rows here...
-        ].map((item, index) => ({
-          ...item,
-          colorClass: this.getColorClass(item.description) // Assign color dots
-        }));
-      
-        //this.showGrid = true;
-        this.messages.push({ author: 'bot', content: this.gridData, type:'json-array-track-fedex' });
-      }
-      else if(words[1] == "DL0000000087"){
-        
-        //setTimeout(()=>{
-          this.carrierNamefedex = "FedEx";
-          let custommsg: any = "Tracking details provided for Delivery "+ words[1] +" by ShipperCopilot.";
+          this.trackmsgfedex = '415685896990';
+          this.messages.push({
+            author: 'user',
+            content: custommsg,
+            type: 'custom-text',
+          });
+          //}, 200);
+          const data = {
+            shipmentStatus: [
+              {
+                result: {
+                  pro: 531041028,
+                  billOfLadingNumber: 638157062344974300,
+                  purchaseOrder: 'NS',
+                  status: 'DELIVERED',
+                  statusDateTime: '2023-04-08T03:50:10',
+                  comment: '',
+                  consignee: {
+                    name: 'MARKS FARM',
+                    address1: '6314 CANNAN RD',
+                    address2: '',
+                    city: 'LOWVILLE',
+                    state: 'NY',
+                    zip: 133674802,
+                  },
+                  shipper: {
+                    name: 'ARMOR ANIMAL HEALTH',
+                    address1: '3910 N GEORGE ST EXT',
+                    address2: '',
+                    city: 'MANCHESTER',
+                    state: 'PA',
+                    zip: 17345,
+                  },
+                  billTo: {
+                    name: 'ARMOR ANIMAL HEALTH',
+                    address1: '3910 N GEORGE ST EXT',
+                    address2: '',
+                    city: 'MANCHESTER',
+                    state: 'PA',
+                    zip: 17345,
+                  },
+                  interlineFrom: '',
+                  interlineFromPro: '',
+                  interlineTo: '',
+                  interlineToPro: '',
+                  shipmentDetails: { weight: 333, pieces: 1 },
+                  statusHistory: {
+                    statusDetail: [
+                      {
+                        description: 'PICKED UP',
+                        location: 'MANCHESTER, PA',
+                        start: '2023-03-29 14:15:00',
+                        end: '2023-03-29T14:15:00',
+                      },
+                      {
+                        description: 'DEPARTED TERMINAL',
+                        location: 'YORK, PA',
+                        start: '2023-03-29 19:48:00',
+                        end: '2023-03-29T19:48:00',
+                      },
+                      {
+                        description: 'ARRIVED AT TERMINAL',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-30 00:37:00',
+                        end: '2023-03-30T00:37:00',
+                      },
+                      {
+                        description: 'OUT FOR DELIVERY',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-30 09:03:00',
+                        end: '2023-03-30T09:03:00',
+                      },
+                      {
+                        description: 'OUT FOR DELIVERY',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-31 08:50:00',
+                        end: '2023-03-31T08:50:00',
+                      },
+                      {
+                        description: 'DELIVERED',
+                        location: 'LOWVILLE, NY',
+                        start: '2023-03-31 14:22:00',
+                        end: '2023-03-31T14:22:00',
+                      },
+                      {
+                        description: 'ETA WINDOW',
+                        location: 'LOWVILLE, NY',
+                        start: '2023-03-31 16:22:00',
+                        end: '2023-03-31T17:22:00',
+                      },
+                    ],
+                  },
+                },
+              },
+              {
+                result: {
+                  pro: 531041028456789,
+                  errorMessage: 'We are unable to find this shipment.',
+                },
+              },
+            ],
+          };
+          const result = data.shipmentStatus[0]?.result;
+          this.gridData = [
+            {
+              description: 'Picked up',
+              location: 'MANCHESTER, PA',
+              start: '2023-03-29 14:15:00',
+            },
+            {
+              description: 'Departed Terminal',
+              location: 'YORK, PA',
+              start: '2023-03-29 19:48:00',
+            },
+            {
+              description: 'Arrived At Terminal',
+              location: 'YORK, PA',
+              start: '2023-03-29 19:48:00',
+            },
+            {
+              description: 'Out For Delivery',
+              location: 'YORK, PA',
+              start: '2023-03-29 19:48:00',
+            },
+            {
+              description: 'Delivered',
+              location: 'YORK, PA',
+              start: '2023-03-29 19:48:00',
+            },
+            {
+              description: 'Eta Window',
+              location: 'YORK, PA',
+              start: '2023-03-29 19:48:00',
+            },
+
+            // Additional rows here...
+          ].map((item, index) => ({
+            ...item,
+            colorClass: this.getColorClass(item.description), // Assign color dots
+          }));
+
+          //this.showGrid = true;
+          this.messages.push({
+            author: 'bot',
+            content: this.gridData,
+            type: 'json-array-track-fedex',
+          });
+        } else if (words[1] == 'DL0000000087') {
+          //setTimeout(()=>{
+          this.carrierNamefedex = 'FedEx';
+          let custommsg: any =
+            'Tracking details provided for Delivery ' +
+            words[1] +
+            ' by ShipperCopilot.';
           //this.trackmsg = words[1];
           //DL456789098765
-          this.trackmsgfedex = "778488243438";
-          this.messages.push({ author: 'user', content: custommsg ,type:'custom-text'});
-        //}, 200);
-        const data  = {"shipmentStatus":[{"result":{"pro":531041028,"billOfLadingNumber":638157062344974300,"purchaseOrder":"NS","status":"DELIVERED","statusDateTime":"2023-04-08T03:50:10","comment":"","consignee":{"name":"MARKS FARM","address1":"6314 CANNAN RD","address2":"","city":"LOWVILLE","state":"NY","zip":133674802},"shipper":{"name":"ARMOR ANIMAL HEALTH","address1":"3910 N GEORGE ST EXT","address2":"","city":"MANCHESTER","state":"PA","zip":17345},"billTo":{"name":"ARMOR ANIMAL HEALTH","address1":"3910 N GEORGE ST EXT","address2":"","city":"MANCHESTER","state":"PA","zip":17345},"interlineFrom":"","interlineFromPro":"","interlineTo":"","interlineToPro":"","shipmentDetails":{"weight":333,"pieces":1},"statusHistory":{"statusDetail":[{"description":"PICKED UP","location":"MANCHESTER, PA","start":"2023-03-29 14:15:00","end":"2023-03-29T14:15:00"},{"description":"DEPARTED TERMINAL","location":"YORK, PA","start":"2023-03-29 19:48:00","end":"2023-03-29T19:48:00"},{"description":"ARRIVED AT TERMINAL","location":"SYRACUSE, NY","start":"2023-03-30 00:37:00","end":"2023-03-30T00:37:00"},{"description":"OUT FOR DELIVERY","location":"SYRACUSE, NY","start":"2023-03-30 09:03:00","end":"2023-03-30T09:03:00"},{"description":"OUT FOR DELIVERY","location":"SYRACUSE, NY","start":"2023-03-31 08:50:00","end":"2023-03-31T08:50:00"},{"description":"DELIVERED","location":"LOWVILLE, NY","start":"2023-03-31 14:22:00","end":"2023-03-31T14:22:00"},{"description":"ETA WINDOW","location":"LOWVILLE, NY","start":"2023-03-31 16:22:00","end":"2023-03-31T17:22:00"}]}}},{"result":{"pro":531041028456789,"errorMessage":"We are unable to find this shipment."}}]};
-        const result = data.shipmentStatus[0]?.result;
-        this.gridData = [
-          { description: 'Picked up', location: 'FREMONT CA, US 94538', start: '2024-09-11 19:15:00'},
-          { description: 'Arrived at FedEx location', location: 'FREMONT CA, US 94538', start: '2024-09-11 19:36:00'},
-          { description: 'Shipment arriving On-Time', location: 'FREMONT CA, US 94538', start: '2024-09-11 19:46:00'},
-          { description: 'Left FedEx origin facility', location: 'FREMONT CA, US 94538', start: '2024-09-11 20:34:00'},
-          { description: 'Customs Clearance - In Progress', location: 'SAN FRANCISCO CA US 94016', start: '2024-09-13 03:13:00'},
-          { description: 'Customs Clearance - Complete', location: 'SAN FRANCISCO CA US 94016', start: '2024-09-13 06:02:00'},
-          { description: 'Departed FedEx Location', location: 'SAN FRANCISCO CA US 94016', start: '2024-09-13 10:31:00'},
-          { description: 'At local FedEx facility', location: 'HYDERABAD TS IND 500086', start: '2024-09-15 06:31:00'},
-          { description: 'On FedEx vehicle for delivery', location: 'HYDERABAD TS IND 500086', start: '2024-09-15 18:35:00'},
-          { description: 'Delivered', location: 'HYDERABAD TS IND 500018', start: '2024-09-15 19:05:00'}
-          
-          
-          // Additional rows here...
-        ].map((item, index) => ({
-          ...item,
-          colorClass: this.getColorClass(item.description) // Assign color dots
-        }));
-      
-        //this.showGrid = true;
-        this.messages.push({ author: 'bot', content: this.gridData, type:'json-array-track-fedex' });
+          this.trackmsgfedex = '778488243438';
+          this.messages.push({
+            author: 'user',
+            content: custommsg,
+            type: 'custom-text',
+          });
+          //}, 200);
+          const data = {
+            shipmentStatus: [
+              {
+                result: {
+                  pro: 531041028,
+                  billOfLadingNumber: 638157062344974300,
+                  purchaseOrder: 'NS',
+                  status: 'DELIVERED',
+                  statusDateTime: '2023-04-08T03:50:10',
+                  comment: '',
+                  consignee: {
+                    name: 'MARKS FARM',
+                    address1: '6314 CANNAN RD',
+                    address2: '',
+                    city: 'LOWVILLE',
+                    state: 'NY',
+                    zip: 133674802,
+                  },
+                  shipper: {
+                    name: 'ARMOR ANIMAL HEALTH',
+                    address1: '3910 N GEORGE ST EXT',
+                    address2: '',
+                    city: 'MANCHESTER',
+                    state: 'PA',
+                    zip: 17345,
+                  },
+                  billTo: {
+                    name: 'ARMOR ANIMAL HEALTH',
+                    address1: '3910 N GEORGE ST EXT',
+                    address2: '',
+                    city: 'MANCHESTER',
+                    state: 'PA',
+                    zip: 17345,
+                  },
+                  interlineFrom: '',
+                  interlineFromPro: '',
+                  interlineTo: '',
+                  interlineToPro: '',
+                  shipmentDetails: { weight: 333, pieces: 1 },
+                  statusHistory: {
+                    statusDetail: [
+                      {
+                        description: 'PICKED UP',
+                        location: 'MANCHESTER, PA',
+                        start: '2023-03-29 14:15:00',
+                        end: '2023-03-29T14:15:00',
+                      },
+                      {
+                        description: 'DEPARTED TERMINAL',
+                        location: 'YORK, PA',
+                        start: '2023-03-29 19:48:00',
+                        end: '2023-03-29T19:48:00',
+                      },
+                      {
+                        description: 'ARRIVED AT TERMINAL',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-30 00:37:00',
+                        end: '2023-03-30T00:37:00',
+                      },
+                      {
+                        description: 'OUT FOR DELIVERY',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-30 09:03:00',
+                        end: '2023-03-30T09:03:00',
+                      },
+                      {
+                        description: 'OUT FOR DELIVERY',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-31 08:50:00',
+                        end: '2023-03-31T08:50:00',
+                      },
+                      {
+                        description: 'DELIVERED',
+                        location: 'LOWVILLE, NY',
+                        start: '2023-03-31 14:22:00',
+                        end: '2023-03-31T14:22:00',
+                      },
+                      {
+                        description: 'ETA WINDOW',
+                        location: 'LOWVILLE, NY',
+                        start: '2023-03-31 16:22:00',
+                        end: '2023-03-31T17:22:00',
+                      },
+                    ],
+                  },
+                },
+              },
+              {
+                result: {
+                  pro: 531041028456789,
+                  errorMessage: 'We are unable to find this shipment.',
+                },
+              },
+            ],
+          };
+          const result = data.shipmentStatus[0]?.result;
+          this.gridData = [
+            {
+              description: 'Picked up',
+              location: 'FREMONT CA, US 94538',
+              start: '2024-09-11 19:15:00',
+            },
+            {
+              description: 'Arrived at FedEx location',
+              location: 'FREMONT CA, US 94538',
+              start: '2024-09-11 19:36:00',
+            },
+            {
+              description: 'Shipment arriving On-Time',
+              location: 'FREMONT CA, US 94538',
+              start: '2024-09-11 19:46:00',
+            },
+            {
+              description: 'Left FedEx origin facility',
+              location: 'FREMONT CA, US 94538',
+              start: '2024-09-11 20:34:00',
+            },
+            {
+              description: 'Customs Clearance - In Progress',
+              location: 'SAN FRANCISCO CA US 94016',
+              start: '2024-09-13 03:13:00',
+            },
+            {
+              description: 'Customs Clearance - Complete',
+              location: 'SAN FRANCISCO CA US 94016',
+              start: '2024-09-13 06:02:00',
+            },
+            {
+              description: 'Departed FedEx Location',
+              location: 'SAN FRANCISCO CA US 94016',
+              start: '2024-09-13 10:31:00',
+            },
+            {
+              description: 'At local FedEx facility',
+              location: 'HYDERABAD TS IND 500086',
+              start: '2024-09-15 06:31:00',
+            },
+            {
+              description: 'On FedEx vehicle for delivery',
+              location: 'HYDERABAD TS IND 500086',
+              start: '2024-09-15 18:35:00',
+            },
+            {
+              description: 'Delivered',
+              location: 'HYDERABAD TS IND 500018',
+              start: '2024-09-15 19:05:00',
+            },
+
+            // Additional rows here...
+          ].map((item, index) => ({
+            ...item,
+            colorClass: this.getColorClass(item.description), // Assign color dots
+          }));
+
+          //this.showGrid = true;
+          this.messages.push({
+            author: 'bot',
+            content: this.gridData,
+            type: 'json-array-track-fedex',
+          });
+        } else if (words[1] == 'DL0000000088') {
+          //setTimeout(()=>{
+          this.carrierNameups = 'UPS';
+          const words: string[] = this.value.split(' ');
+          let custommsg: any =
+            'Tracking details provided for Delivery ' +
+            words[1] +
+            ' by ShipperCopilot.';
+          //this.trackmsg = words[1];
+          //DL456789098765
+          this.trackmsgups = '1Z846A626673015944';
+          this.messages.push({
+            author: 'user',
+            content: custommsg,
+            type: 'custom-text',
+          });
+          //}, 200);
+          const data = {
+            shipmentStatus: [
+              {
+                result: {
+                  pro: 531041028,
+                  billOfLadingNumber: 638157062344974300,
+                  purchaseOrder: 'NS',
+                  status: 'DELIVERED',
+                  statusDateTime: '2023-04-08T03:50:10',
+                  comment: '',
+                  consignee: {
+                    name: 'MARKS FARM',
+                    address1: '6314 CANNAN RD',
+                    address2: '',
+                    city: 'LOWVILLE',
+                    state: 'NY',
+                    zip: 133674802,
+                  },
+                  shipper: {
+                    name: 'ARMOR ANIMAL HEALTH',
+                    address1: '3910 N GEORGE ST EXT',
+                    address2: '',
+                    city: 'MANCHESTER',
+                    state: 'PA',
+                    zip: 17345,
+                  },
+                  billTo: {
+                    name: 'ARMOR ANIMAL HEALTH',
+                    address1: '3910 N GEORGE ST EXT',
+                    address2: '',
+                    city: 'MANCHESTER',
+                    state: 'PA',
+                    zip: 17345,
+                  },
+                  interlineFrom: '',
+                  interlineFromPro: '',
+                  interlineTo: '',
+                  interlineToPro: '',
+                  shipmentDetails: { weight: 333, pieces: 1 },
+                  statusHistory: {
+                    statusDetail: [
+                      {
+                        description: 'PICKED UP',
+                        location: 'MANCHESTER, PA',
+                        start: '2023-03-29 14:15:00',
+                        end: '2023-03-29T14:15:00',
+                      },
+                      {
+                        description: 'DEPARTED TERMINAL',
+                        location: 'YORK, PA',
+                        start: '2023-03-29 19:48:00',
+                        end: '2023-03-29T19:48:00',
+                      },
+                      {
+                        description: 'ARRIVED AT TERMINAL',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-30 00:37:00',
+                        end: '2023-03-30T00:37:00',
+                      },
+                      {
+                        description: 'OUT FOR DELIVERY',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-30 09:03:00',
+                        end: '2023-03-30T09:03:00',
+                      },
+                      {
+                        description: 'OUT FOR DELIVERY',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-31 08:50:00',
+                        end: '2023-03-31T08:50:00',
+                      },
+                      {
+                        description: 'DELIVERED',
+                        location: 'LOWVILLE, NY',
+                        start: '2023-03-31 14:22:00',
+                        end: '2023-03-31T14:22:00',
+                      },
+                      {
+                        description: 'ETA WINDOW',
+                        location: 'LOWVILLE, NY',
+                        start: '2023-03-31 16:22:00',
+                        end: '2023-03-31T17:22:00',
+                      },
+                    ],
+                  },
+                },
+              },
+              {
+                result: {
+                  pro: 531041028456789,
+                  errorMessage: 'We are unable to find this shipment.',
+                },
+              },
+            ],
+          };
+          const result = data.shipmentStatus[0]?.result;
+          const arraygridDataups = [
+            {
+              description: 'Shipment Created',
+              location: 'New York, NY, USA',
+              start: '2024-09-05 08:12:00',
+            },
+            {
+              description: 'Origin Scan',
+              location: 'New York, NY, USA',
+              start: '2024-09-05 17:30:00',
+            },
+            {
+              description: 'Departure Scan',
+              location: 'New York, NY, USA',
+              start: '2024-09-05 21:00:00',
+            },
+            {
+              description: 'Arrival Scan',
+              location: 'Louisville, KY, USA',
+              start: '2024-09-06 02:15:00',
+            },
+            {
+              description: 'Departure Scan (International Hub)',
+              location: 'Louisville, KY, USA',
+              start: '2024-09-06 04:30:00',
+            },
+            {
+              description: 'Customs Clearance - In Progress',
+              location: 'London, UK',
+              start: '2024-09-07 08:45:00',
+            },
+
+            {
+              description: 'Customs Clearance - Completed',
+              location: 'London, UK',
+              start: '2024-09-07 12:15:00',
+            },
+            {
+              description: 'Arrival Scan',
+              location: 'London, UK',
+              start: '2024-09-07 02:30:00',
+            },
+            {
+              description: 'Out for Delivery',
+              location: 'London, UK',
+              start: '2024-09-08 09:30:00',
+            },
+            {
+              description: 'Delivered',
+              location: 'London, UK',
+              start: '2024-09-08 05:5:00',
+            },
+
+            // Additional rows here...
+          ].map((item, index) => ({
+            ...item,
+            colorClass: this.getColorClass(item.description), // Assign color dots
+          }));
+
+          //this.showGrid = true;
+          this.messages.push({
+            author: 'bot',
+            content: arraygridDataups,
+            type: 'json-array-track-ups',
+          });
+          this.gridData = [];
+        } else if (words[1] == 'DL0000000089') {
+          //setTimeout(()=>{
+          this.carrierNameups = 'UPS';
+          const words: string[] = this.value.split(' ');
+          let custommsg: any =
+            'Tracking details provided for Delivery ' +
+            words[1] +
+            ' by ShipperCopilot.';
+          //this.trackmsg = words[1];
+          //DL456789098765
+          this.trackmsgups = '1ZY1668V0398808549';
+          this.messages.push({
+            author: 'user',
+            content: custommsg,
+            type: 'custom-text',
+          });
+          //}, 200);
+          const data = {
+            shipmentStatus: [
+              {
+                result: {
+                  pro: 531041028,
+                  billOfLadingNumber: 638157062344974300,
+                  purchaseOrder: 'NS',
+                  status: 'DELIVERED',
+                  statusDateTime: '2023-04-08T03:50:10',
+                  comment: '',
+                  consignee: {
+                    name: 'MARKS FARM',
+                    address1: '6314 CANNAN RD',
+                    address2: '',
+                    city: 'LOWVILLE',
+                    state: 'NY',
+                    zip: 133674802,
+                  },
+                  shipper: {
+                    name: 'ARMOR ANIMAL HEALTH',
+                    address1: '3910 N GEORGE ST EXT',
+                    address2: '',
+                    city: 'MANCHESTER',
+                    state: 'PA',
+                    zip: 17345,
+                  },
+                  billTo: {
+                    name: 'ARMOR ANIMAL HEALTH',
+                    address1: '3910 N GEORGE ST EXT',
+                    address2: '',
+                    city: 'MANCHESTER',
+                    state: 'PA',
+                    zip: 17345,
+                  },
+                  interlineFrom: '',
+                  interlineFromPro: '',
+                  interlineTo: '',
+                  interlineToPro: '',
+                  shipmentDetails: { weight: 333, pieces: 1 },
+                  statusHistory: {
+                    statusDetail: [
+                      {
+                        description: 'PICKED UP',
+                        location: 'MANCHESTER, PA',
+                        start: '2023-03-29 14:15:00',
+                        end: '2023-03-29T14:15:00',
+                      },
+                      {
+                        description: 'DEPARTED TERMINAL',
+                        location: 'YORK, PA',
+                        start: '2023-03-29 19:48:00',
+                        end: '2023-03-29T19:48:00',
+                      },
+                      {
+                        description: 'ARRIVED AT TERMINAL',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-30 00:37:00',
+                        end: '2023-03-30T00:37:00',
+                      },
+                      {
+                        description: 'OUT FOR DELIVERY',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-30 09:03:00',
+                        end: '2023-03-30T09:03:00',
+                      },
+                      {
+                        description: 'OUT FOR DELIVERY',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-31 08:50:00',
+                        end: '2023-03-31T08:50:00',
+                      },
+                      {
+                        description: 'DELIVERED',
+                        location: 'LOWVILLE, NY',
+                        start: '2023-03-31 14:22:00',
+                        end: '2023-03-31T14:22:00',
+                      },
+                      {
+                        description: 'ETA WINDOW',
+                        location: 'LOWVILLE, NY',
+                        start: '2023-03-31 16:22:00',
+                        end: '2023-03-31T17:22:00',
+                      },
+                    ],
+                  },
+                },
+              },
+              {
+                result: {
+                  pro: 531041028456789,
+                  errorMessage: 'We are unable to find this shipment.',
+                },
+              },
+            ],
+          };
+          const result = data.shipmentStatus[0]?.result;
+          this.gridData = [
+            {
+              description: 'Shipper created a label',
+              location: 'New York, NY, USA',
+              start: '2024-09-11 18:44:00',
+            },
+            {
+              description: 'Departed from Facility',
+              location: 'New York, NY, USA',
+              start: '2024-09-11 20:10:00',
+            },
+            {
+              description: 'Arrived at Facility',
+              location: 'New Stanton PA, US',
+              start: '2024-09-11 23:44:00',
+            },
+            {
+              description: 'Departed from Facility',
+              location: 'New Stanton PA, US',
+              start: '2024-09-12 03:48:00',
+            },
+            {
+              description: 'Arrived at Facility',
+              location: 'Sharonville OH, US',
+              start: '2024-09-12 09:19:00',
+            },
+            {
+              description: 'Departed from Facility',
+              location: 'Sharonville OH, US',
+              start: '2024-09-12 14:23:00',
+            },
+
+            {
+              description: 'Arrived at Facility',
+              location: 'Lexington KY, US',
+              start: '2024-09-12 15:57:00',
+            },
+            {
+              description: 'Processing at UPS Facility',
+              location: 'Lexington KY, US',
+              start: '2024-09-12 19:12:00',
+            },
+            {
+              description: 'Out For Delivery Today',
+              location: 'Lexington KY, US',
+              start: '2024-09-13 09:05:00',
+            },
+            {
+              description: 'Delivered',
+              location: 'Paris KY US',
+              start: '2024-09-13 10:15:00',
+            },
+
+            // Additional rows here...
+          ].map((item, index) => ({
+            ...item,
+            colorClass: this.getColorClass(item.description), // Assign color dots
+          }));
+
+          //this.showGrid = true;
+          this.messages.push({
+            author: 'bot',
+            content: this.gridData,
+            type: 'json-array-track-ups',
+          });
+        } else if (words[1] == 'DL0000000090') {
+          //setTimeout(()=>{
+          this.carrierNameups = 'UPS';
+          const words: string[] = this.value.split(' ');
+          let custommsg: any =
+            'Tracking details provided for Delivery ' +
+            words[1] +
+            ' by ShipperCopilot.';
+          //this.trackmsg = words[1];
+          //DL456789098765
+          this.trackmsgups = '1ZX580110134528031';
+          this.messages.push({
+            author: 'user',
+            content: custommsg,
+            type: 'custom-text',
+          });
+          //}, 200);
+          const data = {
+            shipmentStatus: [
+              {
+                result: {
+                  pro: 531041028,
+                  billOfLadingNumber: 638157062344974300,
+                  purchaseOrder: 'NS',
+                  status: 'DELIVERED',
+                  statusDateTime: '2023-04-08T03:50:10',
+                  comment: '',
+                  consignee: {
+                    name: 'MARKS FARM',
+                    address1: '6314 CANNAN RD',
+                    address2: '',
+                    city: 'LOWVILLE',
+                    state: 'NY',
+                    zip: 133674802,
+                  },
+                  shipper: {
+                    name: 'ARMOR ANIMAL HEALTH',
+                    address1: '3910 N GEORGE ST EXT',
+                    address2: '',
+                    city: 'MANCHESTER',
+                    state: 'PA',
+                    zip: 17345,
+                  },
+                  billTo: {
+                    name: 'ARMOR ANIMAL HEALTH',
+                    address1: '3910 N GEORGE ST EXT',
+                    address2: '',
+                    city: 'MANCHESTER',
+                    state: 'PA',
+                    zip: 17345,
+                  },
+                  interlineFrom: '',
+                  interlineFromPro: '',
+                  interlineTo: '',
+                  interlineToPro: '',
+                  shipmentDetails: { weight: 333, pieces: 1 },
+                  statusHistory: {
+                    statusDetail: [
+                      {
+                        description: 'PICKED UP',
+                        location: 'MANCHESTER, PA',
+                        start: '2023-03-29 14:15:00',
+                        end: '2023-03-29T14:15:00',
+                      },
+                      {
+                        description: 'DEPARTED TERMINAL',
+                        location: 'YORK, PA',
+                        start: '2023-03-29 19:48:00',
+                        end: '2023-03-29T19:48:00',
+                      },
+                      {
+                        description: 'ARRIVED AT TERMINAL',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-30 00:37:00',
+                        end: '2023-03-30T00:37:00',
+                      },
+                      {
+                        description: 'OUT FOR DELIVERY',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-30 09:03:00',
+                        end: '2023-03-30T09:03:00',
+                      },
+                      {
+                        description: 'OUT FOR DELIVERY',
+                        location: 'SYRACUSE, NY',
+                        start: '2023-03-31 08:50:00',
+                        end: '2023-03-31T08:50:00',
+                      },
+                      {
+                        description: 'DELIVERED',
+                        location: 'LOWVILLE, NY',
+                        start: '2023-03-31 14:22:00',
+                        end: '2023-03-31T14:22:00',
+                      },
+                      {
+                        description: 'ETA WINDOW',
+                        location: 'LOWVILLE, NY',
+                        start: '2023-03-31 16:22:00',
+                        end: '2023-03-31T17:22:00',
+                      },
+                    ],
+                  },
+                },
+              },
+              {
+                result: {
+                  pro: 531041028456789,
+                  errorMessage: 'We are unable to find this shipment.',
+                },
+              },
+            ],
+          };
+          const result = data.shipmentStatus[0]?.result;
+          this.gridData = [
+            {
+              description: 'Shipper created a label',
+              location: 'Erie PA, US',
+              start: '2024-09-11 18:44:00',
+            },
+            {
+              description: 'Departed from Facility',
+              location: 'Erie PA, US',
+              start: '2024-09-11 20:10:00',
+            },
+            {
+              description: 'Arrived at Facility',
+              location: 'New Stanton PA, US',
+              start: '2024-09-11 23:44:00',
+            },
+            {
+              description: 'Departed from Facility',
+              location: 'New Stanton PA, US',
+              start: '2024-09-12 03:48:00',
+            },
+            {
+              description: 'Arrived at Facility',
+              location: 'Sharonville OH, US',
+              start: '2024-09-12 09:19:00',
+            },
+            {
+              description: 'Departed from Facility',
+              location: 'Sharonville OH, US',
+              start: '2024-09-12 14:23:00',
+            },
+
+            {
+              description: 'Arrived at Facility',
+              location: 'Lexington KY, US',
+              start: '2024-09-12 15:57:00',
+            },
+            {
+              description: 'Processing at UPS Facility',
+              location: 'Lexington KY, US',
+              start: '2024-09-12 19:12:00',
+            },
+            {
+              description: 'Out For Delivery Today',
+              location: 'Lexington KY, US',
+              start: '2024-09-13 09:05:00',
+            },
+            {
+              description: 'Delivered',
+              location: 'PARIS KY US',
+              start: '2024-09-13 10:15:00',
+            },
+
+            // Additional rows here...
+          ].map((item, index) => ({
+            ...item,
+            colorClass: this.getColorClass(item.description), // Assign color dots
+          }));
+
+          //this.showGrid = true;
+          this.messages.push({
+            author: 'bot',
+            content: this.gridData,
+            type: 'json-array-track-ups',
+          });
+        } else {
+          const words: string[] = this.value.split(' ');
+          let custommsg: any =
+            'I am unable to locate the tracking number ' + words[1] + '.';
+
+          this.messages.push({
+            author: 'user',
+            content: custommsg,
+            type: 'custom-text',
+          });
+        }
+      } // Handle exact matches for specific queries
+      else if (
+        this.value.includes('Dim') ||
+        this.value.includes('Dims') ||
+        this.value.includes('Weight') ||
+        this.value.includes('Dimension') ||
+        this.value.includes('Weight')
+      ) {
+        this.getScaleweight();
+      } else {
+        this.CopilotchatbotService.getBotAnswer(this.value);
       }
-      else if(words[1] == "DL0000000088") {
-      
-      //setTimeout(()=>{
-        this.carrierNameups = "UPS";
-        const words: string[] = this.value.split(" ");
-        let custommsg: any = "Tracking details provided for Delivery "+ words[1] +" by ShipperCopilot.";
-        //this.trackmsg = words[1];
-        //DL456789098765
-        this.trackmsgups = "1Z846A626673015944";
-        this.messages.push({ author: 'user', content: custommsg ,type:'custom-text'});
-      //}, 200);
-      const data  = {"shipmentStatus":[{"result":{"pro":531041028,"billOfLadingNumber":638157062344974300,"purchaseOrder":"NS","status":"DELIVERED","statusDateTime":"2023-04-08T03:50:10","comment":"","consignee":{"name":"MARKS FARM","address1":"6314 CANNAN RD","address2":"","city":"LOWVILLE","state":"NY","zip":133674802},"shipper":{"name":"ARMOR ANIMAL HEALTH","address1":"3910 N GEORGE ST EXT","address2":"","city":"MANCHESTER","state":"PA","zip":17345},"billTo":{"name":"ARMOR ANIMAL HEALTH","address1":"3910 N GEORGE ST EXT","address2":"","city":"MANCHESTER","state":"PA","zip":17345},"interlineFrom":"","interlineFromPro":"","interlineTo":"","interlineToPro":"","shipmentDetails":{"weight":333,"pieces":1},"statusHistory":{"statusDetail":[{"description":"PICKED UP","location":"MANCHESTER, PA","start":"2023-03-29 14:15:00","end":"2023-03-29T14:15:00"},{"description":"DEPARTED TERMINAL","location":"YORK, PA","start":"2023-03-29 19:48:00","end":"2023-03-29T19:48:00"},{"description":"ARRIVED AT TERMINAL","location":"SYRACUSE, NY","start":"2023-03-30 00:37:00","end":"2023-03-30T00:37:00"},{"description":"OUT FOR DELIVERY","location":"SYRACUSE, NY","start":"2023-03-30 09:03:00","end":"2023-03-30T09:03:00"},{"description":"OUT FOR DELIVERY","location":"SYRACUSE, NY","start":"2023-03-31 08:50:00","end":"2023-03-31T08:50:00"},{"description":"DELIVERED","location":"LOWVILLE, NY","start":"2023-03-31 14:22:00","end":"2023-03-31T14:22:00"},{"description":"ETA WINDOW","location":"LOWVILLE, NY","start":"2023-03-31 16:22:00","end":"2023-03-31T17:22:00"}]}}},{"result":{"pro":531041028456789,"errorMessage":"We are unable to find this shipment."}}]};
-      const result = data.shipmentStatus[0]?.result;
-      const arraygridDataups = [
-        { description: 'Shipment Created', location: 'New York, NY, USA', start: '2024-09-05 08:12:00'},
-        { description: 'Origin Scan', location: 'New York, NY, USA', start: '2024-09-05 17:30:00'},
-        { description: 'Departure Scan', location: 'New York, NY, USA', start: '2024-09-05 21:00:00'},
-        { description: 'Arrival Scan', location: 'Louisville, KY, USA', start: '2024-09-06 02:15:00'},
-        { description: 'Departure Scan (International Hub)', location: 'Louisville, KY, USA', start: '2024-09-06 04:30:00'},
-        { description: 'Customs Clearance - In Progress', location: 'London, UK', start: '2024-09-07 08:45:00'},
-        
-        { description: 'Customs Clearance - Completed', location: 'London, UK', start: '2024-09-07 12:15:00'},
-        { description: 'Arrival Scan', location: 'London, UK', start: '2024-09-07 02:30:00'},
-        { description: 'Out for Delivery', location: 'London, UK', start: '2024-09-08 09:30:00'},
-        { description: 'Delivered', location: 'London, UK', start: '2024-09-08 05:5:00'}
-        
-        // Additional rows here...
-      ].map((item, index) => ({
-        ...item,
-        colorClass: this.getColorClass(item.description) // Assign color dots
-      }));
-    
-      //this.showGrid = true;
-      this.messages.push({ author: 'bot', content: arraygridDataups, type:'json-array-track-ups' });
-      this.gridData = [];
-      }
-      else if(words[1] == "DL0000000089") {
-        
-      //setTimeout(()=>{
-        this.carrierNameups = "UPS";
-        const words: string[] = this.value.split(" ");
-        let custommsg: any = "Tracking details provided for Delivery "+ words[1] +" by ShipperCopilot.";
-        //this.trackmsg = words[1];
-        //DL456789098765
-        this.trackmsgups = "1ZY1668V0398808549";
-        this.messages.push({ author: 'user', content: custommsg ,type:'custom-text'});
-      //}, 200);
-      const data  = {"shipmentStatus":[{"result":{"pro":531041028,"billOfLadingNumber":638157062344974300,"purchaseOrder":"NS","status":"DELIVERED","statusDateTime":"2023-04-08T03:50:10","comment":"","consignee":{"name":"MARKS FARM","address1":"6314 CANNAN RD","address2":"","city":"LOWVILLE","state":"NY","zip":133674802},"shipper":{"name":"ARMOR ANIMAL HEALTH","address1":"3910 N GEORGE ST EXT","address2":"","city":"MANCHESTER","state":"PA","zip":17345},"billTo":{"name":"ARMOR ANIMAL HEALTH","address1":"3910 N GEORGE ST EXT","address2":"","city":"MANCHESTER","state":"PA","zip":17345},"interlineFrom":"","interlineFromPro":"","interlineTo":"","interlineToPro":"","shipmentDetails":{"weight":333,"pieces":1},"statusHistory":{"statusDetail":[{"description":"PICKED UP","location":"MANCHESTER, PA","start":"2023-03-29 14:15:00","end":"2023-03-29T14:15:00"},{"description":"DEPARTED TERMINAL","location":"YORK, PA","start":"2023-03-29 19:48:00","end":"2023-03-29T19:48:00"},{"description":"ARRIVED AT TERMINAL","location":"SYRACUSE, NY","start":"2023-03-30 00:37:00","end":"2023-03-30T00:37:00"},{"description":"OUT FOR DELIVERY","location":"SYRACUSE, NY","start":"2023-03-30 09:03:00","end":"2023-03-30T09:03:00"},{"description":"OUT FOR DELIVERY","location":"SYRACUSE, NY","start":"2023-03-31 08:50:00","end":"2023-03-31T08:50:00"},{"description":"DELIVERED","location":"LOWVILLE, NY","start":"2023-03-31 14:22:00","end":"2023-03-31T14:22:00"},{"description":"ETA WINDOW","location":"LOWVILLE, NY","start":"2023-03-31 16:22:00","end":"2023-03-31T17:22:00"}]}}},{"result":{"pro":531041028456789,"errorMessage":"We are unable to find this shipment."}}]};
-      const result = data.shipmentStatus[0]?.result;
-      this.gridData = [
-        { description: 'Shipper created a label', location: 'New York, NY, USA', start: '2024-09-11 18:44:00'},
-        { description: 'Departed from Facility', location: 'New York, NY, USA', start: '2024-09-11 20:10:00'},
-        { description: 'Arrived at Facility', location: 'New Stanton PA, US', start: '2024-09-11 23:44:00'},
-        { description: 'Departed from Facility', location: 'New Stanton PA, US', start: '2024-09-12 03:48:00'},
-        { description: 'Arrived at Facility', location: 'Sharonville OH, US', start: '2024-09-12 09:19:00'},
-        { description: 'Departed from Facility', location: 'Sharonville OH, US', start: '2024-09-12 14:23:00'},
-        
-        { description: 'Arrived at Facility', location: 'Lexington KY, US', start: '2024-09-12 15:57:00'},
-        { description: 'Processing at UPS Facility', location: 'Lexington KY, US', start: '2024-09-12 19:12:00'},
-        { description: 'Out For Delivery Today', location: 'Lexington KY, US', start: '2024-09-13 09:05:00'},
-        { description: 'Delivered', location: 'Paris KY US', start: '2024-09-13 10:15:00'}
-        
-        // Additional rows here...
-      ].map((item, index) => ({
-        ...item,
-        colorClass: this.getColorClass(item.description) // Assign color dots
-      }));
-    
-      //this.showGrid = true;
-      this.messages.push({ author: 'bot', content: this.gridData, type:'json-array-track-ups' });
-      }
-      else if(words[1] == "DL0000000090") {
-        
-      //setTimeout(()=>{
-        this.carrierNameups = "UPS";
-        const words: string[] = this.value.split(" ");
-        let custommsg: any = "Tracking details provided for Delivery "+ words[1] +" by ShipperCopilot.";
-        //this.trackmsg = words[1];
-        //DL456789098765
-        this.trackmsgups = "1ZX580110134528031";
-        this.messages.push({ author: 'user', content: custommsg ,type:'custom-text'});
-      //}, 200);
-      const data  = {"shipmentStatus":[{"result":{"pro":531041028,"billOfLadingNumber":638157062344974300,"purchaseOrder":"NS","status":"DELIVERED","statusDateTime":"2023-04-08T03:50:10","comment":"","consignee":{"name":"MARKS FARM","address1":"6314 CANNAN RD","address2":"","city":"LOWVILLE","state":"NY","zip":133674802},"shipper":{"name":"ARMOR ANIMAL HEALTH","address1":"3910 N GEORGE ST EXT","address2":"","city":"MANCHESTER","state":"PA","zip":17345},"billTo":{"name":"ARMOR ANIMAL HEALTH","address1":"3910 N GEORGE ST EXT","address2":"","city":"MANCHESTER","state":"PA","zip":17345},"interlineFrom":"","interlineFromPro":"","interlineTo":"","interlineToPro":"","shipmentDetails":{"weight":333,"pieces":1},"statusHistory":{"statusDetail":[{"description":"PICKED UP","location":"MANCHESTER, PA","start":"2023-03-29 14:15:00","end":"2023-03-29T14:15:00"},{"description":"DEPARTED TERMINAL","location":"YORK, PA","start":"2023-03-29 19:48:00","end":"2023-03-29T19:48:00"},{"description":"ARRIVED AT TERMINAL","location":"SYRACUSE, NY","start":"2023-03-30 00:37:00","end":"2023-03-30T00:37:00"},{"description":"OUT FOR DELIVERY","location":"SYRACUSE, NY","start":"2023-03-30 09:03:00","end":"2023-03-30T09:03:00"},{"description":"OUT FOR DELIVERY","location":"SYRACUSE, NY","start":"2023-03-31 08:50:00","end":"2023-03-31T08:50:00"},{"description":"DELIVERED","location":"LOWVILLE, NY","start":"2023-03-31 14:22:00","end":"2023-03-31T14:22:00"},{"description":"ETA WINDOW","location":"LOWVILLE, NY","start":"2023-03-31 16:22:00","end":"2023-03-31T17:22:00"}]}}},{"result":{"pro":531041028456789,"errorMessage":"We are unable to find this shipment."}}]};
-      const result = data.shipmentStatus[0]?.result;
-      this.gridData = [
-        { description: 'Shipper created a label', location: 'Erie PA, US', start: '2024-09-11 18:44:00'},
-        { description: 'Departed from Facility', location: 'Erie PA, US', start: '2024-09-11 20:10:00'},
-        { description: 'Arrived at Facility', location: 'New Stanton PA, US', start: '2024-09-11 23:44:00'},
-        { description: 'Departed from Facility', location: 'New Stanton PA, US', start: '2024-09-12 03:48:00'},
-        { description: 'Arrived at Facility', location: 'Sharonville OH, US', start: '2024-09-12 09:19:00'},
-        { description: 'Departed from Facility', location: 'Sharonville OH, US', start: '2024-09-12 14:23:00'},
-        
-        { description: 'Arrived at Facility', location: 'Lexington KY, US', start: '2024-09-12 15:57:00'},
-        { description: 'Processing at UPS Facility', location: 'Lexington KY, US', start: '2024-09-12 19:12:00'},
-        { description: 'Out For Delivery Today', location: 'Lexington KY, US', start: '2024-09-13 09:05:00'},
-        { description: 'Delivered', location: 'PARIS KY US', start: '2024-09-13 10:15:00'}
-        
-        // Additional rows here...
-      ].map((item, index) => ({
-        ...item,
-        colorClass: this.getColorClass(item.description) // Assign color dots
-      }));
-    
-      //this.showGrid = true;
-      this.messages.push({ author: 'bot', content: this.gridData, type:'json-array-track-ups' });
-      }
-      else{
-        const words: string[] = this.value.split(" ");
-        let custommsg: any = "I am unable to locate the tracking number "+ words[1] +".";
-        //this.trackmsg = words[1];
-        //this.trackmsg = "";
-        this.messages.push({ author: 'user', content: custommsg ,type:'custom-text'});
+    } else {
+      if (
+        this.value.includes('Dim') ||
+        this.value.includes('Dims') ||
+        this.value.includes('Weight') ||
+        this.value.includes('Dimension') ||
+        this.value.includes('Weight')
+      ) {
+        this.getScaleweight();
+      } else {
+        this.CopilotchatbotService.getBotAnswer(this.value);
       }
     }
-    else if(this.value.includes('Dim') || this.value.includes('Dims') || this.value.includes('Weight') || this.value.includes('Dimension') || this.value.includes('Weight')){
-      this.getScaleweight();
-    }
-    else{
-      this.CopilotchatbotService.getBotAnswer(this.value);
-    }
-  }else{
-    if(this.value.includes('Dim') || this.value.includes('Dims') || this.value.includes('Weight') || this.value.includes('Dimension') || this.value.includes('Weight')){
-      this.getScaleweight();
-    }else{
-      this.CopilotchatbotService.getBotAnswer(this.value);
-    }
-    
-  }
-  this.value = '';
-  this.timeOfDay = 'I\'m ready for the task';
+    this.value = '';
+    this.timeOfDay = "I'm ready for the task";
     // Scroll after the message is added
     setTimeout(() => this.scrollToBottom(), 0); // Scroll after view has updated
-}
+    this.adjustChatContainerHeight();
+  }
 
-
+  isDynamicQuery(input: string): boolean {
+    // Check for dynamic queries like "show shipments sent to [company]"
+    if (input.startsWith('show shipments sent to')) {
+      return true;
+    }
+    return false;
+  }
   // Scroll to the bottom of the chat container
   private scrollToBottom(): void {
     try {
@@ -673,39 +1986,50 @@ sendMessage() {
     this.scrollToBottom();
   }
 
+  getScaleweight() {
+    this.messages.push({ author: 'user', content: this.value, type: 'text' });
+    this.messages.push({
+      author: 'user',
+      content: 'Weight and dimensions capturing from ShipperCopilot.',
+      type: 'custom-text',
+    });
+    this.CopilotchatbotService.triggerMeasurement().subscribe(
+      (response) => {
+        console.log('FirstScale_Response' + response);
+        // Step 1: Convert raw response to string if necessary
+        const responseStr = response.toString();
+        console.log('SecondScale_Response' + responseStr);
+        // Step 2: Remove special characters (STX, ETX, CR, LF)
+        const cleanedResponse = responseStr.replace(
+          /<STX>|<ETX>|<CR>|<LF>/g,
+          ''
+        );
+        console.log('ThirdScale_Response' + cleanedResponse);
+        try {
+          // Step 3: Parse the cleaned response as JSON
+          const jsonResponse = JSON.parse(cleanedResponse);
+          console.log('FourthScale_Response' + JSON.parse(jsonResponse));
+          // Step 4: Extract the measurement data (weight, dimensions, etc.)
+          const measurement = jsonResponse.measurement;
 
+          // Append the extracted data to the grid
+          const weight = measurement.weight;
+          const length = measurement.length;
+          const width = measurement.width;
+          const height = measurement.height;
 
+          console.log(
+            'FINALScale_Response' +
+              weight +
+              '_' +
+              length +
+              '_' +
+              width +
+              '_' +
+              height
+          );
 
-getScaleweight(){
-
-  this.messages.push({ author: 'user', content: this.value ,type:'text'});
-  this.messages.push({ author: 'user', content: "Weight and dimensions capturing from ShipperCopilot." ,type:'custom-text'});
-   this.CopilotchatbotService.triggerMeasurement().subscribe(
-     (response) => {
-      console.log("FirstScale_Response" + response);
-      // Step 1: Convert raw response to string if necessary
-    const responseStr = response.toString();
-    console.log("SecondScale_Response" + responseStr);
-    // Step 2: Remove special characters (STX, ETX, CR, LF)
-    const cleanedResponse = responseStr.replace(/<STX>|<ETX>|<CR>|<LF>/g, '');
-    console.log("ThirdScale_Response" + cleanedResponse);
-    try {
-      // Step 3: Parse the cleaned response as JSON
-     const jsonResponse = JSON.parse(cleanedResponse);
-     console.log("FourthScale_Response" + JSON.parse(jsonResponse));
-      // Step 4: Extract the measurement data (weight, dimensions, etc.)
-      const measurement = jsonResponse.measurement;
-
-      // Append the extracted data to the grid
-      const weight = measurement.weight;
-      const length = measurement.length;
-      const width = measurement.width;
-      const height = measurement.height;
-
-      console.log("FINALScale_Response" + weight + "_" + length + "_" + width + "_" + height);
-
-
-      const htmlContent = `
+          const htmlContent = `
       <table style="border-collapse: collapse; width: 100%;">
         <thead>
           <tr>
@@ -726,55 +2050,58 @@ getScaleweight(){
       </table>
     `;
 
-    // Sanitize the HTML content
-    //this.messageContent = this.sanitizer.bypassSecurityTrustHtml(htmlContent);
+          // Sanitize the HTML content
+          //this.messageContent = this.sanitizer.bypassSecurityTrustHtml(htmlContent);
 
-      // const weight = 10;
-      // const length = 11;
-      // const width = 12;
-      // const height = 13;
-      // this.gridData = [{Weight:weight, Length: length,Width: width,Height: height}]
-      console.log("SixthScale_Response");
-      
-      this.messages.push({ author: 'bot', content: this.sanitizer.bypassSecurityTrustHtml(htmlContent) ,type:'json-array-Weight'});
-      // Step 5: Update the grid data array
-      //this.gridData.push({ weight, length, width, height });
-    } catch (error) {
-      console.error('Error parsing Cubiscan response:', error);
-    }
-     // console.log('Measurement triggered:', response);
-    },
-    (error) => {
-      console.error('Error triggering measurement:', error);
-    }
-  );
-}
+          // const weight = 10;
+          // const length = 11;
+          // const width = 12;
+          // const height = 13;
+          // this.gridData = [{Weight:weight, Length: length,Width: width,Height: height}]
+          console.log('SixthScale_Response');
 
-setSVGContent(svgString: string) {
-  this.svgContent = "svgString";
-}
-
-openDetailImage(image: string):void{
-  this.openImageDialog = true;
-  this.shipImage = image;
-}
-displayedMessage
-typingInterval
-typingSpeed = 50;
-private startTypingEffect(index: number, fullText: any) {
-  console.log(fullText);
-  return;
-  this.displayedMessage[index] = ''; // Reset the displayed message for this index
-  let i = 0;
-
-  this.typingInterval[index] = setInterval(() => {
-      if (i < fullText.length) {
-          this.displayedMessage[index] += fullText.charAt(i);
-          i++;
-      } else {
-          clearInterval(this.typingInterval[index]); // Stop when complete
+          this.messages.push({
+            author: 'bot',
+            content: this.sanitizer.bypassSecurityTrustHtml(htmlContent),
+            type: 'json-array-Weight',
+          });
+          // Step 5: Update the grid data array
+          //this.gridData.push({ weight, length, width, height });
+        } catch (error) {
+          console.error('Error parsing Cubiscan response:', error);
+        }
+        // console.log('Measurement triggered:', response);
+      },
+      (error) => {
+        console.error('Error triggering measurement:', error);
       }
-  }, this.typingSpeed);
-}
+    );
+  }
 
+  setSVGContent(svgString: string) {
+    this.svgContent = 'svgString';
+  }
+
+  openDetailImage(image: string): void {
+    this.openImageDialog = true;
+    this.shipImage = image;
+  }
+  displayedMessage;
+  typingInterval;
+  typingSpeed = 50;
+  private startTypingEffect(index: number, fullText: any) {
+    console.log(fullText);
+    return;
+    this.displayedMessage[index] = ''; // Reset the displayed message for this index
+    let i = 0;
+
+    this.typingInterval[index] = setInterval(() => {
+      if (i < fullText.length) {
+        this.displayedMessage[index] += fullText.charAt(i);
+        i++;
+      } else {
+        clearInterval(this.typingInterval[index]); // Stop when complete
+      }
+    }, this.typingSpeed);
+  }
 }

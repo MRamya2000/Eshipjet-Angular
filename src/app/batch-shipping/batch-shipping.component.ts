@@ -995,6 +995,7 @@ export class BatchShippingComponent {
   showLabel(shipRequest)
   {
    console.log(shipRequest.shippingDocuments);
+   this.zIndexService.setZIndex(true);
    let getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
    console.log(getLabel);
    this.isImageDialogVisible = true;
