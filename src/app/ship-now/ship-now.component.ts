@@ -1462,7 +1462,7 @@ export class ShipNowComponent {
         CarrierDetails: CarrierDetails[i],
         ShipFrom,
       };
-      if (this.validateData(freightShopPayload,true) && this.validateRateShopCarrier(freightShopPayload.CarrierDetails)) {
+      if (this.validateData(freightShopPayload,true) && this.validateRateShopCarrier(freightShopPayload.CarrierDetails,locationId)) {
       this.shipNowService
         .sendRateRequest(freightShopPayload, carrierName)
         .subscribe({
@@ -1528,7 +1528,7 @@ export class ShipNowComponent {
   }
   validateRateShopCarrier(xitem: any, locationId?) {
     if (
-      ((xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS') || (xitem.Carrier == 'FedEx' || xitem.Carrier == 'UPS')) &&
+      ((xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS' || xitem.CarrierName == 'USPS') || (xitem.Carrier == 'FedEx' || xitem.Carrier == 'UPS' || xitem.Carrier == 'USPS')) &&
       xitem.Password &&
       xitem.UserId &&
       xitem.Account &&
@@ -1573,6 +1573,8 @@ export class ShipNowComponent {
       UserId: xitem.UserId || data.UserId,
       Password: xitem.Password || data.Password,
       AccessKey: xitem.AccessKey || data.AccessKey,
+      LocationId:xitem.LocationId,
+      Account: xitem.Account
     };
   }
 
