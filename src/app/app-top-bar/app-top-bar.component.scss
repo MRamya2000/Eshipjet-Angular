@@ -442,7 +442,7 @@
 .user-profile::before {
   content: ''; /* Required for the pseudo-element */
   position: absolute;
-  top: -10px; /* Adjust to extend the border above */
+  top: -13px; /* Adjust to extend the border above */
   bottom: -10px; /* Adjust to extend the border below */
   left: 0; /* Position the border on the left */
   width: 2px; /* Border width */
