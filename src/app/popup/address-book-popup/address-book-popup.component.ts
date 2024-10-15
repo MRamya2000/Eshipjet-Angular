@@ -53,6 +53,7 @@ export class AddressBookPopupComponent implements OnInit {
   
 
   selectAddress(rowData: any) {
+    this.selectedAddress=rowData;
     this.selectedData=rowData;
   };
 

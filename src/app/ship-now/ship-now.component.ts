@@ -1,6 +1,6 @@
 import { animate, style, transition, trigger } from '@angular/animations';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
-import { ChangeDetectorRef, Component, ViewEncapsulation,ViewChild, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewEncapsulation,ViewChild, SimpleChanges, NgZone } from '@angular/core';
 import { ShipToFromComponent } from '../pages/dashboard/ship-to-from/ship-to-from.component';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { GetAllDataService } from '../services/ship-now/get-all-data.service';
@@ -15,13 +15,14 @@ import { DashboardHeaderComponent } from '../pages/dashboard/dashboard-header/da
 import { UserDataService } from '../services/user-data.service';
 import { ShipRequestToShipNowService } from '../services/ship-now/shiprequesttoshipnow.service';
 import { ColumnConfigService } from '../services/column-config-service';
-import { retry } from 'rxjs';
+import { BehaviorSubject, retry } from 'rxjs';
 import {CookieService} from 'ngx-cookie-service';
 
 import { OverlayPanel } from 'primeng/overlaypanel';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import { OrderService } from '../services/order/order.service';
 import { InternationalDetailsComponent } from '../pages/dashboard/international-details/international-details.component';
+import { LoadingService } from '../services/loading-service.service';
 import { Router } from '@angular/router';
 
 @Component({
@@ -52,6 +53,8 @@ export class ShipNowComponent {
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
   @ViewChild('fsdt') freightdt: any;
+  
+  selectedFreightDataShop : any;
   showWarning: boolean = false;
   warningMessage: string = '';
   selectedOrder: any;
@@ -106,6 +109,8 @@ export class ShipNowComponent {
     private columnConfigService: ColumnConfigService,
     private cookieService: CookieService,
     private orderService: OrderService,
+    private zone: NgZone,
+    private loaderService : LoadingService,
     private router: Router
 
   ) {}
@@ -444,10 +449,10 @@ export class ShipNowComponent {
       this.warningPopup.showWarning('Please Enter Company Name');
       return false;
     }
-    if (!formValues?.CarrierDetails?.Carrier) {
-      this.warningPopup.showWarning('Please select Ship Method');
-      return false;
-    }
+    // if (!formValues?.CarrierDetails?.Carrier) {
+    //   this.warningPopup.showWarning('Please select Ship Method');
+    //   return false;
+    // }
     if (!formValues?.HeaderInfo?.documentNumber) {
       this.warningPopup.showWarning('Enter Delivery/Shipment #');
       return false;
@@ -810,6 +815,9 @@ export class ShipNowComponent {
     }
   }
 
+  loading$ = new BehaviorSubject<boolean>(false);
+  loading : boolean = false;
+
   // Helper function to prepare response and send the second API request
   prepareAndSendShipRequest(response: any, givenStatus = '') {
     console.log(response);
@@ -825,6 +833,14 @@ export class ShipNowComponent {
 
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
       next: (shipRequestResponse:any) => {
+        this.zone.run(() => {
+          console.log(shipRequestResponse);
+          this.loading$.next(false);
+          this.loaderService.hide(); // End loading inside NgZone to trigger change detection
+          this.loaderService.updateLoaderText('Please wait....');
+          // Optionally show a success message or handle the response
+          // this.warningPopup.showWarning('Shipment processed successfully!');
+        });
        // this.warningPopup.showWarning('Shipment processed successfully!');
         // window.location.reload(); // Refresh the component or reload the page
         if(response?.HeaderInfo?.ERP.startsWith('SAP')){
@@ -834,8 +850,14 @@ export class ShipNowComponent {
         this.triggerRefresh()
       },
       error: (err) => {
-        console.error('Error in Ship Request API call:', err);
-        this.warningPopup.showWarning('Error processing ship request. Please try again.');
+        this.zone.run(() => {
+          console.error('Error in Ship Request API call:', err);
+          this.loading$.next(false); // End loading inside NgZone
+          this.loaderService.updateLoaderText('Please wait....');
+          this.warningPopup.showWarning('Error processing ship request. Please try again.');
+        });
+        // console.error('Error in Ship Request API call:', err);
+        // this.warningPopup.showWarning('Error processing ship request. Please try again.');
       },
     });
   }
@@ -1079,8 +1101,8 @@ export class ShipNowComponent {
       stringVal
     );
   }
-  assigneServiceFromFreightshop(data: any) {
-    this.shipNowService.freightShopRowData.next(data);
+  assigneServiceFromFreightshop() {
+    this.shipNowService.freightShopRowData.next(this.selectedFreightDataShop);
     this.FreightShop_dialog = false;
   }
   showSettingsMenu = false;
@@ -1666,4 +1688,19 @@ export class ShipNowComponent {
     const index = this.tabs.findIndex(item => item.header === tabName);
     this.onTabChange(index);
   }
+
+  closeFreightModal() {
+    this.FreightShop_dialog = false;
+    this.FreightShopResult = [];
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+  }
+
+selectFreightshop(data: any) {
+  this.selectedFreightProduct=data
+  this.selectedFreightDataShop = data;
+
+}
+
 }
