@@ -101,7 +101,7 @@
     display: flex;
     align-items: center;
     cursor: pointer; 
-    padding: 20px;
+    padding: 25px;
     border-left: 1px solid gray; 
     background-color: transparent; 
     transition: background-color 0.3s; 
@@ -112,11 +112,11 @@
     background-color: #2f4169; 
   }
   
-  .close-icon-container:hover .close-icon-img {
+  .close-icon-container:hover .close-icon-tag {
     filter: brightness(0) invert(1); 
   }
 
-  .close-icon-img:hover {
+  .close-icon-tag:hover {
     background-color: transparent !important;
 }
 
@@ -212,13 +212,13 @@
 }
 
 .cancelReviewBtn {
+  color: #030e4c !important;
+  background-color: #fff !important;
   font-family: AvenirNextCyrMedium !important;
-  color: #6D6E73 !important;
   border-radius: 4px !important;
-  border: 1px solid #6D6E73 !important;
+  border: 1px solid #030E4C !important;
   font-size: 16px !important;
   padding: 7px 30px;
-  background-color: transparent;
 }
 
 

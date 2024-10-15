@@ -378,6 +378,62 @@
       bottom: -7px !important;
     }
 }
+
+.dialog-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 6.5px;
+}
+
+.label-dialog {
+    flex: 1; /* Allow title to grow and occupy available space */
+    text-align: center; /* Center the title */
+    margin-left: 350px; /* Add left margin for spacing */
+}
+
+.title-dialog {
+  flex: 1; /* Allow title to grow and occupy available space */
+  text-align: center; /* Center the title */
+  margin-left: 200px; /* Add left margin for spacing */
+}
+
+.siderbar-header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 6.5px;
+}
+
+.close-icon-container {
+  position: absolute; 
+  top: 0; 
+  right: 0;
+  display: flex;
+  align-items: center;
+  cursor: pointer; 
+  padding: 25px;
+  border-left: 1px solid gray; 
+  background-color: transparent; 
+  transition: background-color 0.3s; 
+}
+
+
+.close-icon-container:hover {
+  background-color: #2f4169; 
+}
+
+.close-icon-container:hover .close-icon-tag {
+  filter: brightness(0) invert(1); 
+}
+
+.close-icon-tag:hover {
+  background-color: transparent !important;
+}
+
+
 .dynamicHeight{
   height: 84.7vh; 
   overflow: auto;
@@ -1043,7 +1099,8 @@ label {
 }
 
 .dialog-content {
-  display: flex; justify-content: space-between;padding: 10px !important;height:86.2vh;border-bottom: 1px solid #ddd;
+  display: flex; justify-content: space-between;padding: 10px !important;
+  // height:86.2vh;
   p{
     line-height:1 !important;
     font-size: 12px !important;
@@ -1100,6 +1157,20 @@ hr {
   position: fixed;
   bottom: 3rem;
   right: 2%;
+}
+
+.footer-section-container {
+  background-color: #fbfbfb !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.6rem;
+  margin: 0px !important;
+  padding-bottom: 0.6rem;
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+  position: relative;
+  bottom:-36%;
 }
 // ::ng-deep .p-dialog {
 //   height: 120rem !important;
