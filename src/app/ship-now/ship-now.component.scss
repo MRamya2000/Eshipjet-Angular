@@ -200,6 +200,8 @@
 }
 
 
+
+
 .example-drag-tabs {
   display: flex;
   overflow: hidden; /* Hide overflow */
@@ -418,4 +420,97 @@
 .col-config-icon{
   padding-top: 8px;
   cursor: pointer;
+}
+
+.sidebar-header-history-label{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #E0E0E0;
+  margin-bottom: 5px;
+  margin-top: 0px;
+  width: 33vw;
+}
+
+.sidebar-header-history {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0 !important;
+  border-bottom: 1px solid #E0E0E0;
+  margin-bottom: 5px;
+  margin-top: 0px;
+  width: 53vw;
+}
+.sidebar-header-history-buypopup{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0 !important;
+  border-bottom: 1px solid #E0E0E0;
+  margin-bottom: 5px;
+  margin-top: 0px;
+  width: 33vw;
+}
+
+.cancel-button {
+  color: #8e8e93;
+  font-family: AvenirNextCyrMedium;
+  color: #898a8f;
+}
+
+.freight-main-table{
+  background-color: #fff !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+ }
+
+ .freight-main-table {
+  border: none !important;
+}
+
+.freight-main-table th,
+.freight-main-table td {
+  border: none !important;
+  width: 165px;
+  max-width: 250px;
+}
+
+
+.freight-main-table tr:nth-child(odd) {
+  background-color: #eeedf3 !important; /* White for odd rows */
+}
+
+// /* Optional: Add padding for better readability */
+// .freight-main-table th,
+// .freight-main-table td {
+//   padding: 10px;
+// }
+
+.freight-main-table .alt-row {
+  background-color: grey !important;
+}
+
+.frieghtCancelBtn {
+  color: #030e4c !important;
+  background-color: #fff !important;
+  font-family: AvenirNextCyrMedium !important;
+  border-radius: 4px !important;
+  border: 1px solid #030E4C !important;
+  font-size: 16px !important;
+  padding: 7px 30px !important;
+}
+
+ .frieghtReviewBtn {
+  font-family: AvenirNextCyrMedium !important;
+  background: #4E9C2D !important;
+  color:#fff !important;
+  border-radius: 4px !important;
+  border: 1px solid #4E9C2D !important;
+  font-size: 16px !important;
+  padding: 7px 30px !important;
+}
+ .frieghtReviewBtn:hover{
+  background-color: #258f1d !important;
+  border:1px solid #258f1d !important;
 }

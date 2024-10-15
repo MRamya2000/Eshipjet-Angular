@@ -127,7 +127,7 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
       this.carrierServiceData=this.sortByField(this.carrierServiceData,'ServiceName')
       console.log(this.carrierServiceData)
       const locationDetails=this.Original_LocationMasterData.carrieraccounts.filter(item=> 
-        item.CarrierName==value && item.LocationId==this.shipment.CarrierDetails.Carrier.LocationId )
+        item.CarrierName==value && item.LocationId==this.shipment?.CarrierDetails?.Carrier?.LocationId )
       if (locationDetails.length>0){
         this.shipment.CarrierDetails.ShippingAccount=locationDetails[0].Account
         this.shipment.CarrierDetails.Carrier.UserId=locationDetails[0].UserId
