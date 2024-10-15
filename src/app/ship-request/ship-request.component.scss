@@ -493,6 +493,7 @@ td[rowspan] {
   border-radius: 22px;
   display: inline-block;
   height: 28px;
+  margin-top: -1px;
 }
 
   ::ng-deep .p-sidebar-header {
@@ -624,3 +625,24 @@ td[rowspan] {
 ::ng-deep .close-icon-container:hover .close-icon-img {
   filter: brightness(0) invert(1);
 }
+
+::ng-deep .returnlabel-img {
+  height: 750px;
+  width: 664px;
+}
+
+.labeldiv {
+  padding-top: 15px !important;
+  padding-bottom: 13px !important;
+}
+
+@media screen and (min-width: 1200px) and (max-height: 800px) {
+  .returnlabel-img {
+    height: 750px;
+    width: 507px;
+  }
+  ::ng-deep .return-info-card .p-card .p-card-body {
+    width: 535px;
+  }
+}
+  
