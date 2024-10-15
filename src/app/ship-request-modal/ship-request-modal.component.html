@@ -13,7 +13,7 @@
         <div class="recent-ship-table">
             <p-table [value]="filteredShipments" responsiveLayout="stack">
                 <ng-template pTemplate="body" let-fielddata let-expanded="expanded">
-                    <tr (click)="selectHistory(shipment)">
+                    <tr (click)="selectHistory(shipment)" [ngClass]="{'table-row-overlay': fielddata !== filteredShipments[filteredShipments.length - 1]}">
                         <td style="font-weight: bold; color: rgb(61, 61, 220); border: none;" >
                             {{fielddata.details.HeaderInfo.DocumentNumber}}
                         </td>
