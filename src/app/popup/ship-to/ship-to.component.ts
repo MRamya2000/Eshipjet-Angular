@@ -138,7 +138,12 @@ findMoreDetails(text: string, id: string) {
         this.addressBook.STATE = addressDetails.Province || '';
         this.addressBook.ZIPCODE = addressDetails.PostalCode ? addressDetails.PostalCode.split('-')[0] : '';
         this.addressBook.COUNTRY = addressDetails.CountryIso2 || '';
-        
+        const typeMapping = {
+          'Residential': 'residential',
+          'Commercial': 'commercial',
+        };
+    
+        this.addressBook.ADDRESS_TYPE = typeMapping[addressDetails.Type] || ''; // Ensure it matches dropdown values
         // Update any other fields as necessary
       }
   
