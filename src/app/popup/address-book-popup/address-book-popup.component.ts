@@ -1,4 +1,4 @@
-import { Component,ViewChild,EventEmitter, Output,Input, OnInit, SimpleChanges } from '@angular/core';
+import { Component, ViewChild, EventEmitter, Output, Input, OnInit, SimpleChanges } from '@angular/core';
 import { ERPSHIPService } from 'src/app/erpship.service';
 
 @Component({
@@ -7,7 +7,7 @@ import { ERPSHIPService } from 'src/app/erpship.service';
   styleUrl: './address-book-popup.component.scss'
 })
 export class AddressBookPopupComponent implements OnInit {
-  
+
   @ViewChild('dt2') addrdt: any;
   // @Output() onClose: EventEmitter<any> = new EventEmitter<any>();
   @Input() display: boolean = false;
@@ -15,136 +15,163 @@ export class AddressBookPopupComponent implements OnInit {
   @Input() refreshFlag: boolean = false;
   // @Output() onClose = new EventEmitter<any>();
   value: any; // This is the value to be returned
-  showOverlay: boolean = false;
 
   AddressBook_dialog: boolean = false;
-  addressbookcols: any[] = [];
+  addressbookcols: any = [{
+    "fieldName": "COMPANY",
+    "header": "COMPANY NAME",
+    "visible": true,
+    "fieldType": "Textbox",
+    "datatype": "text"
+  },
+  {
+    "fieldName": "CONTACT",
+    "header": "CONTACT NAME",
+    "visible": true,
+    "fieldType": "Textbox",
+    "datatype": "text"
+  },
+  {
+    "fieldName": "ADDRESS_LINE1",
+    "header": "ADDRESS LINE1",
+    "visible": true,
+    "fieldType": "Textbox",
+    "datatype": "text"
+  }, {
+    "fieldName": "ADDRESS_LINE2",
+    "header": "ADDRESS LINE2",
+    "visible": true,
+    "fieldType": "Textbox",
+    "datatype": "text"
+  }, {
+    "fieldName": "AddressLine3",
+    "header": "ADDRESS LINE3",
+    "visible": true,
+    "fieldType": "Textbox"
+  }, {
+    "fieldName": "CITY",
+    "header": "CITY",
+    "visible": true,
+    "fieldType": "Textbox",
+    "datatype": "text"
+  }, {
+    "fieldName": "STATE",
+    "header": "STATE",
+    "visible": true,
+    "fieldType": "Textbox",
+    "datatype": "text"
+  }, {
+    "fieldName": "ZIPCODE",
+    "header": "ZIPCODE",
+    "visible": true,
+    "fieldType": "Textbox",
+    "datatype": "text"
+  }, {
+    "fieldName": "COUNTRY",
+    "header": "COUNTRY",
+    "visible": true,
+    "fieldType": "Textbox",
+    "datatype": "text"
+  }, {
+    "fieldName": "PHONE",
+    "header": "PHONE",
+    "visible": true,
+    "fieldType": "Textbox",
+    "datatype": "text"
+  }, {
+    "fieldName": "EMAIL",
+    "header": "EMAIL",
+    "visible": true,
+    "fieldType": "Textbox",
+    "datatype": "text"
+  }, {
+    "fieldName": "AddressType",
+    "header": "Address Type",
+    "visible": true,
+    "fieldType": "Textbox",
+    "datatype": "text"
+  }];
   Master_addressBook: any[] = [];
-  addressbookfilters: any[] = [];
-  shipment!: any;
-  currentAddressBlock: any;
-  addressbookgrid: any[] = [];
 
   displayedArray: any[] = []; // Data to display in the table
   page: number = 0; // Current page index
   rows = 50;
   totalRecords = 0;
-  dataLoad: boolean;
   selectedData: any;
-  selectedAddress:any;
+  selectedAddress: any;
+
 
   constructor(
     private xfservice: ERPSHIPService
-  ){}
-  ngOnInit(){
-    this.openAddressBook('ShipFrom')
+  ) { }
+
+
+  ngOnInit() {
+    this.openAddressBook()
   };
 
-  
+
+
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['refreshFlag'] && this.refreshFlag) {
-      this.openAddressBook('ShipFrom')
+      this.openAddressBook()
     }
   }
- 
+
   applyFilterGlobal_Address($event: any, stringVal: any): void {
     this.addrdt.filterGlobal(($event.target as HTMLInputElement).value, stringVal);
   };
-  
+
 
   selectAddress(rowData: any) {
-    this.selectedAddress=rowData;
-    this.selectedData=rowData;
+    this.selectedAddress = rowData;
+    this.selectedData = rowData;
   };
 
   close() {
     this.display = false;
   }
-  closeDialog(){
+  closeDialog() {
     this.display = false;
   }
-  
+
 
   // handleSidebarHide(){
   //   this.onClose.emit();
   // }
 
-  openAddressBook(fromblock: any): void {
-    this.currentAddressBlock = fromblock;
-    this.addressbookcols = [];
-    this.addressbookfilters = [];
-    this.xfservice.getAddressBookTemplate().subscribe((data) => {
-      this.addressbookgrid = data[0].fields;
-      this.addressbookgrid.forEach((colfield) => {
-        // console.log(colfield);
-        let col = {
-          fieldName: '',
-          header: '',
-          visible: true,
-          editable: false,
-          fieldType: '',
-          datatype: '',
-        };
-        col.fieldName = colfield.fieldName;
-        col.header = colfield.fieldName;
-        col.editable = colfield.editable;
-        col.fieldType = colfield.fieldType;
-        col.datatype = colfield.datatype;
-        this.addressbookfilters.push(colfield.fieldName)
-        if (col.fieldName == 'id' || col.fieldName == 'IsActive') {
-          col.visible = false;
-        }
-        if (col.visible) {
-          if (col.header==="COMPANY"){
-            col.header='COMPANY NAME'
-          }else if(col.header=="CONTACT"){
-              col.header='CONTACT NAME'
-          }else if(col.header=="ADDRESS_LINE1"){
-            col.header='ADDRESS LINE1'
-          }else if(col.header=="ADDRESS_LINE2"){
-            col.header='ADDRESS LINE2'
-          }else if(col.header=="AddressLine3"){
-            col.header='ADDRESS LINE3'
-          }
 
-          if (col.fieldName === "AddressLine3"){
-            this.addressbookcols.splice(4, 0, col);
-          }else 
-          {this.addressbookcols.push(col);}
-        }
-        
-      });
-      //console.log('addressbook fields are: ' + JSON.stringify(this.addressbookcols));
-      
-      this.xfservice.getMasterDataByName('addressBook').subscribe((data) => {
-        this.Master_addressBook = data;
-        // console.log('Address:' + data)
-        this.AddressBook_dialog = true;
-        this.totalRecords = data.length;
-        this.updateDisplayedData()
-      });
+
+  openAddressBook(): void {
+
+    this.xfservice.getMasterDataByName('addressBook').subscribe((data) => {
+      this.Master_addressBook = data;
+      // console.log('Address:' + data)
+      this.AddressBook_dialog = true;
+      this.totalRecords = data.length;
+      this.updateDisplayedData()
     });
   };
-    // Update the displayed data based on the current page
-    updateDisplayedData() {
-      const start = this.page * this.rows;
-      const end = Math.min(this.Master_addressBook.length, start + this.rows);
-      this.displayedArray = this.Master_addressBook.slice(start, end);
-      this.totalRecords = this.Master_addressBook.length;
-    
-    }
-  
-    // Handle page change event from paginator
-    onPageChange(page: number) {
-      this.page = page;
-      this.updateDisplayedData();
-    }
+  // Update the displayed data based on the current page
+  updateDisplayedData() {
+    const start = this.page * this.rows;
+    const end = Math.min(this.Master_addressBook.length, start + this.rows);
+    this.displayedArray = this.Master_addressBook.slice(start, end);
+    this.totalRecords = this.Master_addressBook.length;
 
-    emitResponse(){
-      this.onSelect.emit(this.selectedData); // Emit the selected row data
-      this.selectedAddress=null;
-      this.close(); 
-    }
- 
+  }
+
+  // Handle page change event from paginator
+  onPageChange(page: number) {
+    this.page = page;
+    this.updateDisplayedData();
+  }
+
+  emitResponse() {
+    this.onSelect.emit(this.selectedData); // Emit the selected row data
+    this.selectedAddress = null;
+    this.close();
+  }
+
 
 }

@@ -76,11 +76,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { label: 'State 1', value: 'state1' },
     { label: 'State 2', value: 'state2' },
   ];
-  ShipFromAddressType='commercial'
-  ShipToAddressType='commercial'
   addressTypes: Array<any> = [
-    { label: 'Residential', value: 'residential' },
-    { label: 'Commercial', value: 'commercial' },
+    { label: 'Residential', value: 'Residential' },
+    { label: 'Commercial', value: 'Commercial' },
   ];
 
   shipMethods = [
@@ -931,7 +929,10 @@ if (descriptionIndex !== -1) {
       //-------------------------------------------------
       if (sourcefield == 'Carrier') {
         //console.log( 'Current selectttd Location is : ' +  JSON.stringify(this.currentSelectedLocationid ))
-        this.shipment.CarrierDetails.PaymentType = 'Sender';
+        if(!this.shipment.CarrierDetails.PaymentType){
+          this.shipment.CarrierDetails.PaymentType = 'Sender';
+        }
+        
         this.LocationMasterData.carrieraccounts = [];
         if (this.shipment.CarrierDetails.Carrier) {
           this.LocationMasterData.carrieraccounts =
@@ -1042,7 +1043,7 @@ if (descriptionIndex !== -1) {
         this.LocationMasterData
       );
     }
-    if(this.shipment.CarrierDetails.PaymentType?.value==="THIRDPARTY" || this.shipment.CarrierDetails.PaymentType?.value==="Receipient"){
+    if(this.shipment.CarrierDetails.PaymentType==="THIRDPARTY" || this.shipment.CarrierDetails.PaymentType==="Receipient"){
       this.thirdPartyFlag=true;
     }
     else{
@@ -2254,7 +2255,6 @@ if (descriptionIndex !== -1) {
   }
 
   handleAddressSelect(address: any) {
-    console.log(address);
     if (this.formType == 'ShipTo') {
       this.shipment = {
         ...this.shipment,
