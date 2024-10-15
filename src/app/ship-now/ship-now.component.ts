@@ -526,24 +526,24 @@ export class ShipNowComponent {
     const todayDate = new Date().toISOString();
     let billingAcc = '',
       shipAcc = '';
-    (this.Userid = 'l70c717f3eaf284dc9af42169e93874b6e'),
-      (this.Password = '7f271bf486084e8f8073945bb7e6a020');
+    // (this.Userid = 'l70c717f3eaf284dc9af42169e93874b6e'),
+    //   (this.Password = '7f271bf486084e8f8073945bb7e6a020');
    
       this.carrierAccounts.forEach((xitem) => {
-        if(xitem.CarrierName == 'FedEx' && routingAndBillingData?.CarrierDetails?.Carrier == 'FedEx Freight'){
+        if(xitem.CarrierName == 'FedEx' && routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'FedEx Freight'){
           shipAcc = xitem.Account;
         }
-        if(xitem.CarrierName == routingAndBillingData?.CarrierDetails?.Carrier){
+        if(xitem.CarrierName == routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName){
           this.Userid = xitem.UserId;
           this.Password = xitem.Password;
           accessKey = (xitem.CarrierName  == 'RL') ? xitem.AccessKey :'';
           billingAcc = (xitem.CarrierName == 'FedEx Freight' ) ? xitem.Account : "";
         }
       });
-    if (routingAndBillingData?.CarrierDetails?.Carrier == 'ABF' || routingAndBillingData?.CarrierDetails?.Carrier == 'RL') {
+    if (routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'ABF' || routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'RL') {
       packageClass = '50';
     }
-    let carName = routingAndBillingData?.CarrierDetails?.Carrier;
+    let carName = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName;
     let ShipmentSpecialServiceTypes = [],
     ShipmentLevelSpecialServices = {};
     if((carName == "FedEx" || carName == 'UPS') && Object.keys(this.returnLabel).length ){
@@ -784,12 +784,12 @@ export class ShipNowComponent {
     if (this.validateData(payload)) {
       // If autoScan is enabled, call autoScan()
       // Make the first API call based on Carrier
-      let carrierName = payload.CarrierDetails?.Carrier?.CarrierName;
-      if (payload.CarrierDetails?.Carrier?.CarrierName === 'FedEx Freight') {
+      let carrierName = payload.CarrierDetails?.Carrier;
+      if (payload.CarrierDetails?.Carrier === 'FedEx Freight') {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         carrierName = 'FedExFreight';
       }
-      else if (payload.CarrierDetails?.Carrier?.CarrierName === 'LTL' ||  payload.CarrierDetails?.Carrier?.CarrierName === 'JPMorgan Chase Internal' ) {
+      else if (payload.CarrierDetails?.Carrier === 'LTL' ||  payload.CarrierDetails?.Carrier === 'JPMorgan Chase Internal' ) {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         carrierName = 'generic';
       }
