@@ -1391,3 +1391,12 @@ hr {
   left: 51rem;
   top: 10%;
 }
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 10px;
+  margin-top: -15px;
+}
