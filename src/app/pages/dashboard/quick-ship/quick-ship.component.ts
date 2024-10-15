@@ -2495,7 +2495,8 @@ async shipBatchNow() {
         if (foundData) {
           this.updateDataonSave(); // Call once after all iterations
         }
-        const alertSound = new Audio('../../../../assets/sounds/shippingdone.mp3'); // Path to your sound file
+        const alertSound = new Audio('../../../../assets/sounds/shippingdone.mp3');
+        this.isProcessing = false;   // Path to your sound file
         alertSound.play().catch(error => {
             console.error("Error playing sound:", error);
         });
@@ -2601,9 +2602,32 @@ async shipBatchNow() {
 //     });
 //   }
 // }
-
+onEnter(): void {
+  console.log('Enter key pressed!'); 
+  if (this.isProcessing) {
+   // console.log('Already processing, ignoring this Enter key press.');
+    this.messageService.add({
+      key: 'tc',
+      severity: 'error',
+      summary: 'Batch Shipment',
+      detail: 'Already processing, ignoring this Enter key press.',
+    });
+    return;  // Exit if already processing
+  }
+// Check if this logs
+this.shipBatchNow().finally(() => {
+// Reset the flag when processing is done
+}); // Optionally call filterShipRequests
+}
 async packAllItems(shipmentData) {
   const validProducts = shipmentData.Items;
+
+  // Check if there are no valid products
+  if (!validProducts || validProducts.length === 0) {
+      // Call makeAPICall directly and resolve the response
+      const apiResponse = await this.makeAPICall(shipmentData);
+      return apiResponse;  // Return the API response if no items are present
+  }
 
   const totalWeight = validProducts.reduce((sum, product) => {
       const unitWeight = parseFloat(product.UnitWeight || 0);
@@ -2627,15 +2651,15 @@ async packAllItems(shipmentData) {
   return new Promise((resolve, reject) => {
       this.shipNowService.packAllItems(payload).subscribe(
           async (response) => {
-            let res;
-            try {
-              // Check if response is already an object (parsed)
-              res = typeof response === "string" ? JSON.parse(response) : response;
-            } catch (error) {
-              // If JSON parsing fails, handle the error (if needed)
-              console.error("Error parsing response:", error);
-              res = response; // Assign the original response if parsing fails
-            }
+              let res;
+              try {
+                  // Check if response is already an object (parsed)
+                  res = typeof response === "string" ? JSON.parse(response) : response;
+              } catch (error) {
+                  // If JSON parsing fails, handle the error (if needed)
+                  console.error("Error parsing response:", error);
+                  res = response; // Assign the original response if parsing fails
+              }
               if (res && res.ItemsInfo) {
                   const newPackages = res.ItemsInfo.map(item => ({
                       ItemsInfo: [{
@@ -2688,6 +2712,7 @@ async packAllItems(shipmentData) {
       );
   });
 }
+private isProcessing: boolean = false;  // Flag to prevent multiple calls
 
 haveOpenOrders : boolean = false;
 

@@ -24,12 +24,14 @@
                        [(ngModel)]="additionalInfo" 
                        (input)="filterShipRequests()" 
                        placeholder="Scan or Enter Shipment Order" 
-                       aria-label="Additional Info">       
+                       aria-label="Additional Info"
+                       (keyup.enter)="onEnter()">       
                 <button 
                     [ngClass]="{'disabled-btn': !disableShipBtn}" 
                     [disabled]="!disableShipBtn" 
                     class="frieghtReviewBtn" 
-                    (click)="shippingRatesFreight()">
+                    (click)="shippingRatesFreight()"
+                    >
                     Quote Now
                 </button>
             </div>

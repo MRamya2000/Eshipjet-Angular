@@ -2668,7 +2668,11 @@ async shipBatchNow() {
 
 async packAllItems(shipmentData) {
   const validProducts = shipmentData.Items;
-
+  if (!validProducts || validProducts.length === 0) {
+    // Call makeAPICall directly and resolve the response
+    const apiResponse = await this.makeFreightShopAPICall(shipmentData);
+    return apiResponse;  // Return the API response if no items are present
+}
   const totalWeight = validProducts.reduce((sum, product) => {
       const unitWeight = parseFloat(product.UnitWeight || 0);
       return sum + unitWeight;
@@ -2700,7 +2704,6 @@ async packAllItems(shipmentData) {
               console.error("Error parsing response:", error);
               res = response; // Assign the original response if parsing fails
             }
-            console.log(JSON.parse(response));
               if (res && res.ItemsInfo) {
                   const newPackages = res.ItemsInfo.map(item => ({
                       ItemsInfo: [{
@@ -2962,7 +2965,7 @@ onVoidConfirm(payload: any, docNo: any) {
 disableShipBtn : boolean = false;
 disableOpenBtn : boolean = false;
 filterShipRequests() {
-  console.log(this.shipRequests);
+  console.log(this.additionalInfo);
 
   // Filter based on DocumentNumber matching the additionalInfo
   this.filteredShipRequests = this.shipRequests.filter(item => {
@@ -3028,15 +3031,44 @@ assigneServiceFromFreightshop(data: any) {
   // this.selectedFreightDataShop = data;
   // }
 }
+private isProcessing: boolean = false;  // Flag to prevent multiple calls
 
-shippingRatesFreight()
-{
+onEnter(): void {
+  console.log('Enter key pressed!'); 
+  if (this.isProcessing) {
+   // console.log('Already processing, ignoring this Enter key press.');
+    this.messageService.add({
+      key: 'tc',
+      severity: 'error',
+      summary: 'Batch Shipment',
+      detail: 'Already processing, ignoring this Enter key press.',
+    });
+    return;  // Exit if already processing
+  }
+  this.isProcessing = true;
+// Check if this logs
+this.shippingRatesFreight().finally(() => {
+// Reset the flag when processing is done
+}); // Optionally call filterShipRequests
+}
+
+shippingRatesFreight(): Promise<void> {
+  console.log('Enter key pressed!'); 
   this.loaderService.updateLoaderText(
     'Getting Shipping rates.\nWe’re finding the best rates based on your requirements'
   );
   console.log(this.filteredShipRequests[0]);
-    this.packAllItems(this.filteredShipRequests[0]);
+
+  // Call packAllItems and return the Promise it returns
+  return this.packAllItems(this.filteredShipRequests[0]).then(() => {
+    // Optionally, call filterShipRequests if needed
+    this.filterShipRequests();
+  }).catch((error) => {
+    console.error('Error in shippingRatesFreight:', error);
+    // Handle any errors here
+  });
 }
+
 
 FreightShop_dialog
 makeFreightShopAPICall(shipmentdata) {
@@ -3277,7 +3309,7 @@ makeFreightShopAPICall(shipmentdata) {
           console.log(finalData);
           this.FreightShopResult = finalData;
           console.log("finalData", this.FreightShopResult);
-
+          this.isProcessing = false;  
           this.updateMinFreight(); // Update minimum freight after successful response
         })
         .catch((err) => {
