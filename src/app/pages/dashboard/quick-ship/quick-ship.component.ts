@@ -2604,6 +2604,16 @@ async shipBatchNow() {
 // }
 onEnter(): void {
   console.log('Enter key pressed!'); 
+  if(this.filteredShipRequests[0] === undefined)
+    {
+      this.messageService.add({
+        key: 'tc',
+        severity: 'error',
+        summary: 'Quick Ship',
+        detail: 'Invalid document number.Please enter a valid document number.',
+      });
+      return;  // Exit if already processing
+    }
   if (this.isProcessing) {
    // console.log('Already processing, ignoring this Enter key press.');
     this.messageService.add({

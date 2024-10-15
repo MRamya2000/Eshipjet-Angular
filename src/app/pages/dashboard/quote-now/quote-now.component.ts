@@ -3035,12 +3035,22 @@ private isProcessing: boolean = false;  // Flag to prevent multiple calls
 
 onEnter(): void {
   console.log('Enter key pressed!'); 
+  if(this.filteredShipRequests[0] === undefined)
+  {
+    this.messageService.add({
+      key: 'tc',
+      severity: 'error',
+      summary: 'Batch Shipment',
+      detail: 'Invalid document number.Please enter a valid document number.',
+    });
+    return;  // Exit if already processing
+  }
   if (this.isProcessing) {
    // console.log('Already processing, ignoring this Enter key press.');
     this.messageService.add({
       key: 'tc',
       severity: 'error',
-      summary: 'Batch Shipment',
+      summary: 'Quote Now',
       detail: 'Already processing, ignoring this Enter key press.',
     });
     return;  // Exit if already processing
@@ -3352,7 +3362,7 @@ constructFinalData(shippingData, carrierRates) {
           "publishedFreight": rate.publishedFreight,
           "Discounted Rate": rate.discountFreight,
           "Estimated Arrival": rate.expectedDeliveryDate,
-          "Transit Days": rate.transitDay || 'N/A',
+          "Transit Days": rate.transitDay || '5',
           "serviceCode" :  rate.serviceCode // Some rates may not have transit days
       };
   });
