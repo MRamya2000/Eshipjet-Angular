@@ -221,7 +221,7 @@
                                                     <label for="addressTypeFrom" class="pt-2 pb-2">Address Type</label>
                                                     <p-dropdown [options]="addressTypes" optionLabel="label"
                                                         optionValue="value"
-                                                        [(ngModel)]="ShipFromAddressType"></p-dropdown>
+                                                        [(ngModel)]="shipment.ShipFrom.AddressType"></p-dropdown>
                                                 </div>
                                             </div>
                                             <div class="col-3 pt-0 pr-0 pl-2">
@@ -337,7 +337,7 @@
                                                     <label class="shipto_labels pt-2 pb-2" for="addressTypeFrom">Address Type</label>
                                                     <p-dropdown [options]="addressTypes" optionLabel="label"
                                                         optionValue="value"
-                                                        [(ngModel)]="ShipToAddressType"></p-dropdown>
+                                                        [(ngModel)]="shipment.ShipTo.AddressType"></p-dropdown>
                                                 </div>
                                             </div>
                                             <div class="col-3 pt-0 pr-0 pl-2">
@@ -599,8 +599,8 @@
                     label="Cancel">Cancel</button> -->
             </div>
             <div class="col p-0 text-center">
-                <button type="button" (click)="shippingRates()" class="btn-get">Get Shipping Rates</button>
-                <button type="button" *ngIf="businessCls" (click)="shippingRatesFreight()" class="ml-3 btn-get">Buy Shipping
+                <button type="button" (click)="shippingRates()" *ngIf="shipment?.HeaderInfo?.ShipmentType != 'Inter Branch'" class="btn-get">Get Shipping Rates</button>
+                <button type="button" *ngIf="businessCls && shipment?.HeaderInfo?.ShipmentType != 'Inter Branch'" (click)="shippingRatesFreight()" class="ml-3 btn-get">Buy Shipping
                     Label</button>
             </div>
             <div class="col p-0">
