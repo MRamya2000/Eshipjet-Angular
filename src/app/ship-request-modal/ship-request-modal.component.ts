@@ -1786,10 +1786,14 @@ if (descriptionIndex !== -1) {
               this.triggerMail(response.DocumentNumber);
               if (response.id) {
                 this.products = [{}];
+                this.router.navigate(['/home/shiprequestmodal']);
                 this.ngOnInit();
                 this.activeTabIndex = 1;
                 this.thirdPartyFlag=false;
-                // this.closeShipScreen();
+                if(this.saveButtontitle=='Update'){
+                  this.closeShipScreen();
+                }
+                
               }else{
               this.warningPopup.showWarning('failed to save');
               }
