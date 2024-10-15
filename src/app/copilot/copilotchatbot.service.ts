@@ -576,7 +576,7 @@ export class CopilotchatbotService {
     const body = { question };
 
     // Call the Node.js API (localhost) without a token
-    return this.http.post<any>(`${environment.shipapiurl}/shippercopilotai/execute-query`, body, { headers });
+    return this.http.post<any>(`${environment.apiUrl}/shippercopilotai/execute-query`, body, { headers });
     // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
   }
 
