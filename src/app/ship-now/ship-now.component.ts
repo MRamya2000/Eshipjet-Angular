@@ -751,10 +751,10 @@ export class ShipNowComponent {
     };
     const CarrierDetails = {
       Carrier:
-        routingAndBillingData?.CarrierDetails?.Carrier ?? '',
+        routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName ?? '',
       ServiceName: routingAndBillingData?.CarrierDetails?.ServiceName ?? '',
       PaymentType:
-        routingAndBillingData?.CarrierDetails?.PaymentType ?? '',
+        routingAndBillingData?.CarrierDetails?.PaymentType?.value ?? '',
       ShippingAccount:
         shipAcc || routingAndBillingData?.CarrierDetails?.ShippingAccount || '',
       BillingAccount:
@@ -784,12 +784,12 @@ export class ShipNowComponent {
     if (this.validateData(payload)) {
       // If autoScan is enabled, call autoScan()
       // Make the first API call based on Carrier
-      let carrierName = payload.CarrierDetails.Carrier;
-      if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
+      let carrierName = payload.CarrierDetails?.Carrier?.CarrierName;
+      if (payload.CarrierDetails?.Carrier?.CarrierName === 'FedEx Freight') {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         carrierName = 'FedExFreight';
       }
-      else if (payload.CarrierDetails.Carrier === 'LTL' ||  payload.CarrierDetails.Carrier === 'JPMorgan Chase Internal' ) {
+      else if (payload.CarrierDetails?.Carrier?.CarrierName === 'LTL' ||  payload.CarrierDetails?.Carrier?.CarrierName === 'JPMorgan Chase Internal' ) {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         carrierName = 'generic';
       }
@@ -1005,8 +1005,8 @@ export class ShipNowComponent {
     if (this.validateData(payload)) {
       // If autoScan is enabled, call autoScan()
       // Make the first API call based on Carrier
-      let carrierName = payload.CarrierDetails.Carrier;
-      if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
+      let carrierName = payload.CarrierDetails?.Carrier?.CarrierName;
+      if (payload.CarrierDetails?.Carrier?.CarrierName === 'FedEx Freight') {
         carrierName = 'FedExFreight';
       }
         this.shipNowService.sendCarrierRequest(payload,carrierName).subscribe({
