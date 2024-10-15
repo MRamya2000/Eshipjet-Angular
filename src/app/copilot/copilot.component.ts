@@ -426,8 +426,10 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
           console.log('Shipping Documents:', shippingDocuments);
 
           const filteredDocuments = shippingDocuments.filter(
-            (doc) => doc.contentType === 'LABEL'
+            (doc) => (doc.contentType === 'LABEL' || doc.contentType === 'Label') && doc.docType !== "PDF"
           );
+          console.log('Filtered Documents:', filteredDocuments);
+          
           console.log('Filtered Documents:', filteredDocuments);
 
           const encodedLabels = filteredDocuments.flatMap(
