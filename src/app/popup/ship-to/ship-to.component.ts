@@ -63,32 +63,92 @@ export class ShipToComponent implements OnInit, OnDestroy {
       }
     }
   }
+  onSelectAddress(id: string, type: string) {
+    if (type === 'Address') {
+      // If it's an address, call the Retrieve API
+      this.retrieveAddressDetails(id);
+    } else if (type === 'Postcode') {
+      const postcode = this.extractPostcodeFromId(id); // Extract postcode from ID
+      this.findMoreDetails(postcode, id); // Pass both postcode and ID
+    } else {
+      // Handle other types appropriately
+      this.findMoreDetails(id, id); // Provide appropriate text and id
+    }
+  }
 
-  onSelectAddress(id: string) {
+  // Utility function to extract postcode from the ID string
+extractPostcodeFromId(id: string): string {
+  // Here you may need to implement logic to parse out the postcode from the ID
+  // Assuming the ID is something like "us-lp|U2MPGZIB1H6m_iwEKgmx"
+  // You'll need to replace this logic with whatever parsing is necessary.
+  const parts = id.split('|');
+  return parts.length > 1 ? parts[1] : id; // Adjust based on your actual ID format
+}
+
+findMoreDetails(text: string, id: string) {
+  // Ensure that the required parameters are not undefined
+  if (!text || !id) {
+    console.error('Missing parameters for Find API:', { text, id });
+    return; // Exit if parameters are not available
+  }
+
+  // Prepare the request payload with required parameters
+  const params = {
+    Key: "WA26-UD72-EE89-GY67",  // Your API key
+    Text: text,        // Address or postcode
+    Id: id,            // The ID from the selected item
+  };
+
+  this.loqateService.findMoreDetails(params).subscribe({
+    next: (response) => {
+      const newResults = response.Items || [];  // Ensure Items exists
+      console.log('New Results:', newResults);
+
+      // Filter the results to include only addresses
+      const addressResults = newResults.filter(item => item.Type === 'Address');
+      console.log('Filtered Address Results:', addressResults);
+
+      if (addressResults.length > 0) {
+        // If we find addresses, let the user select one
+        this.searchResults = addressResults;
+      } else {
+        // Continue drilling down if no addresses found
+        if (newResults.length > 0) {
+          const firstResult = newResults[0];
+          console.log('Drilling down to:', firstResult);
+          this.onSelectAddress(firstResult.Id, firstResult.Type);
+        } else {
+          console.log('No further results to drill down.');
+        }
+      }
+    },
+    error: (error) => {
+      console.error('Error fetching more details:', error);
+    }
+  });
+}
+  retrieveAddressDetails(id: string) {
     this.loqateService.retrieveAddress(id).subscribe((response) => {
-      const addressDetails = response.Items?.[0]; // Adjust based on actual response structure
-      console.log(addressDetails);
+      const addressDetails = response.Items?.[0];
       
-      this.addressBook.ADDRESS_LINE1 = addressDetails.Line1 || '';
-      this.addressBook.ADDRESS_LINE2 = addressDetails.Line2 || '';
-      this.addressBook.ADDRESS_LINE3 = addressDetails.Line3 || '';
-      this.addressBook.CITY = addressDetails.City || '';
-      this.addressBook.STATE = addressDetails.Province || '';
-      this.addressBook.ZIPCODE = addressDetails.PostalCode ? addressDetails.PostalCode.split('-')[0] : '';
-      this.addressBook.COUNTRY = addressDetails.CountryIso2 || '';
+      if (addressDetails) {
+        this.addressBook.ADDRESS_LINE1 = addressDetails.Line1 || '';
+        this.addressBook.ADDRESS_LINE2 = addressDetails.Line2 || '';
+        this.addressBook.CITY = addressDetails.City || '';
+        this.addressBook.STATE = addressDetails.Province || '';
+        this.addressBook.ZIPCODE = addressDetails.PostalCode ? addressDetails.PostalCode.split('-')[0] : '';
+        this.addressBook.COUNTRY = addressDetails.CountryIso2 || '';
+        
+        // Update any other fields as necessary
+      }
   
-      // Map the address type from the response to match dropdown values
-      const typeMapping = {
-        'Residential': 'residential',
-        'Commercial': 'commercial',
-      };
-  
-      this.addressBook.ADDRESS_TYPE = typeMapping[addressDetails.Type] || ''; // Ensure it matches dropdown values
-  
+      // Clear search results after selection
       this.searchResults = [];
     });
   }
-
+  
+  
+  
   saveShipTo(): void{
     if (this.validform()){
       this.service.updateShipToDetails(this.addressBook).subscribe((data) => {

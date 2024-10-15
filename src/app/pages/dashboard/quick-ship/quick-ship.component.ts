@@ -298,7 +298,7 @@ export class QuickShipComponent {
     'Ship To Contact',
   ];
   finalColumns: any;
-  ConfigKey = 'batchship';
+  ConfigKey = 'quickShip';
   loadAllTackStatusFlag: boolean;
   displayTrackStatusArray: any;
 
@@ -969,6 +969,7 @@ export class QuickShipComponent {
   previewUrl :any;
   showLabel(shipRequest)
   {
+   this.zIndexService.setZIndex(true);
    console.log(shipRequest.shippingDocuments);
    let getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
    console.log(getLabel);
@@ -2468,9 +2469,7 @@ async shipBatchNow() {
       );
 
   
-        this.filteredShipRequests = packingResponses;
-        localStorage.setItem('shipmentResponses', JSON.stringify(this.filteredShipRequests));
-        localStorage.setItem('shipmentTimestamp', Date.now().toString());
+
         console.log("Packing Responses:", this.filteredShipRequests);
       //const successfulResponses: any = packingResponses.filter(res => res !== null);
       if (packingResponses.length > 0) {
@@ -2480,14 +2479,14 @@ async shipBatchNow() {
 
         let foundData = false; // Initialize flag
         for (let i = 0; i < getSuccess.length; i++) {
-          let data = await this.saveShippingRespone(getSuccess[i]);
+          let data = await this.saveShippingResponse(getSuccess[i]);
           console.log(data);
           if (data != undefined) {
             foundData = true; // Set flag if valid data is found
           }
         }
         for (let i = 0; i < getError.length; i++) {
-          let data = await this.saveShippingResponeFailed(getError[i]);
+          let data = await this.saveShippingResponseFailed(getError[i]);
           console.log(data);
           if (data != undefined) {
             foundData = true; // Set flag if valid data is found
@@ -2791,17 +2790,27 @@ async makeAPICall(payload) {
  
 //   });
 // }
-async saveShippingResponeFailed(payload) {
+async saveShippingResponseFailed(payload) {
   console.log(payload);
   try {
     let error = payload.Errors;
-
     payload.shippingCharges = [error[0]];
     payload.shippingDocuments = [];
     payload.status = "Open";
-    console.log("Final Payload",payload);
+    console.log("Final Payload", payload);
 
     const sdata = await lastValueFrom(this.xfservice.SaveShipment(payload));
+
+    // Load existing data from localStorage
+    const storedResponses = JSON.parse(localStorage.getItem('shipmentResponses') || '[]');
+
+    // Add the new payload to the existing data
+    storedResponses.push(payload);
+
+    // Save updated data back to localStorage
+    localStorage.setItem('shipmentResponses', JSON.stringify(storedResponses));
+    localStorage.setItem('shipmentTimestamp', Date.now().toString());
+    this.loadStoredResponses();
     let successmsg = 'Shipment Processed Successfully';
     return sdata;
   } catch (error) {
@@ -2809,17 +2818,32 @@ async saveShippingResponeFailed(payload) {
     return undefined; // return undefined in case of error
   }
 }
-async saveShippingRespone(payload) {
+
+async saveShippingResponse(payload) {
   payload.HeaderInfo.Status = "Shipped";
+  payload.isOpenStatus = false;
   try {
     const sdata = await lastValueFrom(this.xfservice.SaveShipment(payload));
+    
+    // Load existing data from localStorage
+    const storedResponses = JSON.parse(localStorage.getItem('shipmentResponses') || '[]');
+
+    // Add the new payload to the existing data
+    storedResponses.push(payload);
+
+    // Save updated data back to localStorage
+    localStorage.setItem('shipmentResponses', JSON.stringify(storedResponses));
+    localStorage.setItem('shipmentTimestamp', Date.now().toString());
+   
     let successmsg = 'Shipment Processed Successfully';
+    this.loadStoredResponses();
     return sdata;
   } catch (error) {
     console.error('Error while saving shipment', error);
     return undefined; // return undefined in case of error
   }
 }
+
 
 async cancelShipment() {
   // Ensure both arrays have data before processing
@@ -2932,6 +2956,62 @@ disableOpenBtn : boolean = false;
 //   }
 // }
 sendFilteredData : any;
+// filterShipRequests() {
+//   console.log(this.shipRequests);
+
+//   // Filter based on DocumentNumber matching the additionalInfo
+//   const newFilteredRequests = this.shipRequests.filter(item => {
+//     return item.HeaderInfo.DocumentNumber === this.additionalInfo;
+//   });
+  
+//   console.log(newFilteredRequests);
+
+//   // Append the new filtered requests to the existing filteredShipRequests array
+//   this.sendFilteredData = newFilteredRequests;
+
+//   // Check if there are any filtered requests
+//   if (newFilteredRequests.length > 0) {
+//     const firstItem = newFilteredRequests[0];
+//     const getShipped = firstItem.HeaderInfo.Status === "Shipped";
+//     const getStatus = firstItem.HeaderInfo.Status === "Open";
+
+//     if (getShipped) {
+//       this.disableShipBtn = false;
+//       this.disableOpenBtn = true;
+//     }
+
+//     if (getStatus) {
+//       this.disableOpenBtn = false;
+//       this.disableShipBtn = true;
+//     }
+//   } else {
+//     // Reset button states if no items are filtered
+//     this.disableShipBtn = false;
+//     this.disableOpenBtn = false;
+//   }
+// }
+
+// Function to update or append new data based on DocumentNumber
+updateFilteredShipRequests(newFilteredRequests: any[]) {
+  newFilteredRequests.forEach(newRequest => {
+      // Check if the request already exists in filteredShipRequests based on DocumentNumber
+      const existingRequestIndex = this.filteredShipRequests.findIndex(request => 
+          request.HeaderInfo.DocumentNumber === newRequest.HeaderInfo.DocumentNumber
+      );
+
+      if (existingRequestIndex !== -1) {
+          // If the document exists, update the existing object
+          this.filteredShipRequests[existingRequestIndex] = {
+              ...this.filteredShipRequests[existingRequestIndex], 
+              ...newRequest
+          };
+      } else {
+          // If the document does not exist, add the new request to the array
+          this.filteredShipRequests.push(newRequest);
+      }
+  });
+}
+
 filterShipRequests() {
   console.log(this.shipRequests);
 
@@ -2939,7 +3019,7 @@ filterShipRequests() {
   const newFilteredRequests = this.shipRequests.filter(item => {
     return item.HeaderInfo.DocumentNumber === this.additionalInfo;
   });
-  
+
   console.log(newFilteredRequests);
 
   // Append the new filtered requests to the existing filteredShipRequests array
@@ -2964,50 +3044,181 @@ filterShipRequests() {
     // Reset button states if no items are filtered
     this.disableShipBtn = false;
     this.disableOpenBtn = false;
+
+    // Make API call to fetch location master data and related ship requests
+    this.xfservice.getLocationMasterData().subscribe((data) => {
+      this.updateFilterOptions(data);
+      this.progressDetails.shipmentState = data.shipmentstatuses;
+      this.isProgressDataAvl = true;
+      this.locationData = data;
+
+      if (this.locationData != undefined) {
+        this.xfservice.getxFormRecordsByFromName('ShipRequest').subscribe((data: any) => {
+          // Filter out records that do not have a valid details structure
+          const validData = data.filter((item: any) => {
+            const details = item.details;
+            return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
+          });
+
+          validData.sort((a, b) => b.id - a.id);
+          
+          // Initialize counters
+          let openCount = 0;
+          let shippedCount = 0;
+          let cancelledCount = 0;
+
+          validData.forEach((item: any) => {
+            const details = item.details;
+
+            // Handling Status and Open/Close logic
+            if (details?.HeaderInfo?.Status === 'Open') {
+              details.items = this.generateOpenItems(details);
+              details.isOpenStatus = true;
+              openCount++; // Increment openCount if status is 'Open'
+            } else if (details?.HeaderInfo?.Status === 'Shipped') {
+              details.items = this.generateItems(details);
+              details.isOpenStatus = false;
+              shippedCount++; // Increment shippedCount if status is 'Shipped'
+            } else if (details?.HeaderInfo?.Status === 'Cancelled') {
+              details.items = this.generateItems(details);
+              details.isOpenStatus = false;
+              cancelledCount++; // Increment cancelledCount if status is 'Cancelled'
+            } else {
+              details.items = this.generateItems(details);
+              details.isOpenStatus = false;
+            }
+
+            // Handling TrackingNumber
+            if (details?.Packages && details.Packages.length > 0) {
+              const trackingNumber = details.Packages.find(pkg => pkg.TrackingNumber)?.TrackingNumber;
+              details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
+            }
+
+            // Handling CarrierDetails and ServiceName
+            if (details?.CarrierDetails) {
+              const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
+              const matchedService = this.locationData?.carrierservices.find(service => service.ServiceCode === serviceCodeToMatch);
+
+              if (matchedService) {
+                const serviceName = matchedService.ServiceName;
+                this.shipRequests.push({
+                  ...details,
+                  TrackingNumber: details?.TrackingNumber,
+                  ServiceName: serviceName,
+                });
+              } else {
+                this.shipRequests.push({
+                  ...details,
+                  TrackingNumber: details?.TrackingNumber,
+                  ServiceName: details?.CarrierDetails.ServiceName,
+                });
+              }
+            }
+          });
+
+          // Create a Set to keep track of unique BatchIDs and Descriptions
+          const batchInfoMap = new Map<string, string>();
+
+          this.shipRequests.forEach(record => {
+            const batchID = record.HeaderInfo.BatchID;
+            const batchDescription = record.HeaderInfo.batchDescription;
+
+            // Add only unique BatchIDs with their description
+            if (!batchInfoMap.has(batchID)) {
+              batchInfoMap.set(batchID, batchDescription);
+            }
+          });
+
+          // Convert the Map into an array to use as dropdown options
+          this.batchShipDetailsDropdown = Array.from(batchInfoMap).map(([batchID, batchDescription]) => ({
+            label: `${batchID} - ${batchDescription}`,
+            value: batchID,
+          }));
+
+          // Store counts and update records
+          this.totalRecords = validData.length;
+          this.openRecordsCount = openCount; 
+          this.shippedRecordsCount = shippedCount;
+          this.cancelledRecordsCount = cancelledCount; 
+          this.isDataLoaded = true;
+        });
+      }
+    });
   }
 }
 
-// Function to update or append new data based on DocumentNumber
-updateFilteredShipRequests(newFilteredRequests: any[]) {
-  newFilteredRequests.forEach(newRequest => {
-      // Check if the request already exists in filteredShipRequests based on DocumentNumber
-      const existingRequestIndex = this.filteredShipRequests.findIndex(request => 
-          request.HeaderInfo.DocumentNumber === newRequest.HeaderInfo.DocumentNumber
-      );
-
-      if (existingRequestIndex !== -1) {
-          // If the document exists, update the existing object
-          this.filteredShipRequests[existingRequestIndex] = {
-              ...this.filteredShipRequests[existingRequestIndex], 
-              ...newRequest
-          };
-      } else {
-          // If the document does not exist, add the new request to the array
-          this.filteredShipRequests.push(newRequest);
-      }
-  });
-}
 
  // Load the filtered data from localStorage if available and not expired
  loadStoredResponses() {
   const storedResponses = JSON.parse(localStorage.getItem('shipmentResponses') || '[]');
   const storedTimestamp = localStorage.getItem('shipmentTimestamp');
 
-  // Check if the stored responses are older than 24 hours
+  // Check if the stored responses exist
   if (storedResponses && storedTimestamp) {
-    const timestamp = Number(storedTimestamp);
-    const currentTime = Date.now();
+    const storedDate = new Date(Number(storedTimestamp));
+    const currentDate = new Date();
 
-    // If the responses are within 24 hours, show them
-    if (currentTime - timestamp < 24 * 60 * 60 * 1000) {
+    // Reset to 12 AM for both storedDate and currentDate
+    storedDate.setHours(0, 0, 0, 0);
+    currentDate.setHours(0, 0, 0, 0);
+
+    // Compare dates; if they are the same, show the stored responses
+    if (storedDate.getTime() === currentDate.getTime()) {
+      console.log(storedResponses);
+      storedResponses.forEach((item: any) => {
+        const details = item;
+
+        // Handling Status and Open/Close logic
+        if (details?.HeaderInfo?.Status === 'Open') {
+          details.items = this.generateOpenItems(details);
+          details.isOpenStatus = true;
+        } else if (details?.HeaderInfo?.Status === 'Shipped') {
+          details.items = this.generateItems(details);
+          details.isOpenStatus = false;
+        } else if (details?.HeaderInfo?.Status === 'Cancelled') {
+          details.items = this.generateItems(details);
+          details.isOpenStatus = false;
+        } else {
+          details.items = this.generateItems(details);
+          details.isOpenStatus = false;
+        }
+
+        // Handling TrackingNumber
+        if (details?.Packages && details.Packages.length > 0) {
+          const trackingNumber = details.Packages.find(pkg => pkg.TrackingNumber)?.TrackingNumber;
+          details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
+        }
+
+        // Handling CarrierDetails and ServiceName
+        if (details?.CarrierDetails) {
+          const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
+          const matchedService = this.locationData?.carrierservices.find(service => service.ServiceCode === serviceCodeToMatch);
+
+          if (matchedService) {
+            const serviceName = matchedService.ServiceName;
+            this.shipRequests.push({
+              ...details,
+              TrackingNumber: details?.TrackingNumber,
+              ServiceName: serviceName,
+            });
+          } else {
+            this.shipRequests.push({
+              ...details,
+              TrackingNumber: details?.TrackingNumber,
+              ServiceName: details?.CarrierDetails.ServiceName,
+            });
+          }
+        }
+      });
       this.filteredShipRequests = storedResponses;
     } else {
-      // Clear old data
+      // Clear old data if the stored date is not today
       localStorage.removeItem('shipmentResponses');
       localStorage.removeItem('shipmentTimestamp');
     }
   }
 }
+
 }
 
 

@@ -1134,7 +1134,7 @@ export class CopilotchatbotService {
             // Existing BookShipment logic
             console.log("Shipment_Response: " + JSON.stringify(shipresponse));
             let error = "";
-        const shippingDocument = shipresponse.shippingDocuments.find((doc: any) => doc.contentType === 'LABEL');
+        const shippingDocument = shipresponse.shippingDocuments.find((doc: any) => doc.contentType === 'LABEL' || doc.contentType === 'Label');
         if (shippingDocument && shippingDocument.encodedLabel) {
             this.imagecode = `data:image/png;base64,${shippingDocument.encodedLabel}`;
             const userMessage = new Message('bot', this.imagecode, 'image');

@@ -445,12 +445,12 @@ colorCache: { [key: string]: string } = {};
               this.View();
           }
       },
-      {
-          label: 'Update Status',
-          command: () => {
-              this.Status();
-          }
-      }
+      // {
+      //     label: 'Update Status',
+      //     command: () => {
+      //         this.Status();
+      //     }
+      // }
     ];
   }
   openRecordsCount
