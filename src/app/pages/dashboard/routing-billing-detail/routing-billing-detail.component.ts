@@ -74,8 +74,6 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
  
 
   ngOnChanges(changes: SimpleChanges): void {
-    this.dataService.setRoutingAndBillingData(this.shipment)
-
     if (changes['shipment'] && this.shipment && this.isConsLoaded) {
       const data=JSON.parse(JSON.stringify(this.shipment));
       this.shipment=data;
@@ -94,7 +92,7 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
       this.shipment.CarrierDetails.ServiceName= carrierServiceName?.[0]?.ServiceCode;
     this.shipment.CarrierDetails.ShippingAccount=this.shipment['CarrierDetails']['ShippingAccount']
     this.shipment.CarrierDetails.Note=this.shipment['CarrierDetails']['Note']
-
+    this.dataService.setRoutingAndBillingData(this.shipment);
   }
   if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
     this.shipment.CarrierDetails.Note='';
