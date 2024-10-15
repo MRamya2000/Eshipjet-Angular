@@ -23,6 +23,7 @@ import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.comp
 import { OrderService } from '../services/order/order.service';
 import { InternationalDetailsComponent } from '../pages/dashboard/international-details/international-details.component';
 import { LoadingService } from '../services/loading-service.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-ship-now',
@@ -110,10 +111,25 @@ export class ShipNowComponent {
     private orderService: OrderService,
     private zone: NgZone,
     private loaderService : LoadingService,
+    private router: Router
 
   ) {}
 
   ngOnInit() {
+    const navigation = this.router.getCurrentNavigation();
+  
+    // Try to get shipment from router state first
+    if (navigation && navigation.extras.state && navigation.extras.state['shipment']) {
+      this.shipment = navigation.extras.state['shipment'];
+      console.log("Shipment received in ShipNow via state:", this.shipment);
+    } else {
+      // If not available in state, try sessionStorage
+      const storedShipment = sessionStorage.getItem('shipment');
+      if (storedShipment) {
+        this.shipment = JSON.parse(storedShipment);
+        console.log("Shipment received in ShipNow via sessionStorage:", this.shipment);
+      }
+    }
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     if (this.userContext !== undefined && this.userContext.body.user_id) {
@@ -329,6 +345,7 @@ export class ShipNowComponent {
   }
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['shipment'] && this.shipment) {
+      console.log(this.shipment);
     }
   }
   selectedTabIndex = 0;
@@ -737,7 +754,7 @@ export class ShipNowComponent {
         routingAndBillingData?.CarrierDetails?.Carrier ?? '',
       ServiceName: routingAndBillingData?.CarrierDetails?.ServiceName ?? '',
       PaymentType:
-        routingAndBillingData?.CarrierDetails?.PaymentType?.value ?? '',
+        routingAndBillingData?.CarrierDetails?.PaymentType ?? '',
       ShippingAccount:
         shipAcc || routingAndBillingData?.CarrierDetails?.ShippingAccount || '',
       BillingAccount:

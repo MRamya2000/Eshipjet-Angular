@@ -273,7 +273,7 @@ td.sticky-action {
 }
 
 :host ::ng-deep .p-datatable-wrapper{
-  height: 55vh;
+  height: 60vh;
 }
 
 :host ::ng-deep .p-overlaypanel .p-overlaypanel-content {
@@ -284,7 +284,7 @@ td.sticky-action {
   border-radius: 4px !important;
   margin-top: 6px !important;
   padding-top: 0px !important;
-  height: 76.5vh !important;
+  height: 73vh !important;
   margin-left: 13px !important;
   margin-right: 13px !important;
 }
@@ -516,7 +516,7 @@ td[rowspan] {
   color:#fff !important;
   border: 1px solid #4E9C2D !important;
   font-size: 16px !important;
-  padding: 15px 30px !important;
+  padding: 10px 30px !important;
 }
 ::ng-deep .frieghtReviewBtn:hover{
   background-color: #258f1d !important;
@@ -599,6 +599,7 @@ padding: 10px 0px;
 /* width: 100%; */
 color: #030927;
 margin-left: -0.5rem;
+width: 180px;
 }
 
 .inputField {
@@ -610,7 +611,7 @@ margin-left: -0.5rem;
   border-radius: 5px; /* Rounded corners */
   background-color: #3B3B3C !important; /* Dark background matching the dropdown */
   color: white !important; /* Text color */
-  padding: 12px; /* Inner padding for the input */
+  padding: 10px; /* Inner padding for the input */
   box-shadow: 0 0 0 1px transparent; /* Initial shadow */
   transition: border-color 0.3s, box-shadow 0.3s; /* Smooth transition for focus effects */
   border-bottom-right-radius : 5px !important;

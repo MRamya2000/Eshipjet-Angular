@@ -3021,7 +3021,7 @@ onShipmentType(){
   if(this.shipment.HeaderInfo.ShipmentType == "Inter Branch"){
     this.shipment.CarrierDetails.Carrier="JPMorgan Chase Internal";
     this.processChange('CarrierDetails', 'Carrier', this.shipment.CarrierDetails['Carrier'], '', '')
-    this.shipment.CarrierDetails.ServiceName="IntraExpressService";
+    this.shipment.CarrierDetails.ServiceName="Intra Express Service";
   }
   else{
     this.shipment.CarrierDetails.Carrier="";
