@@ -1,4 +1,4 @@
-import { Component , Injectable } from '@angular/core';
+import { ChangeDetectorRef, Component , Injectable } from '@angular/core';
 import { Observable, retry, Subject } from 'rxjs';
 import { BehaviorSubject,forkJoin  } from 'rxjs';
 import { ERPSHIPService } from '../erpship.service';
@@ -7,9 +7,11 @@ import { HttpClient,HttpHeaders  } from '@angular/common/http';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DatePipe } from '@angular/common';
 import { ShipNowService } from '../services/ship-now/ship-now.service';
+import { CopilotAuthService } from '../services/copilot-auth.service';
+import { environment } from 'src/environments/environment';
 
 export class Message {
-  constructor(public author: string, public content: any, public type: string) {}
+  constructor(public author: string, public content: any, public type: string) { }
 }
 @Injectable({ providedIn: 'root' })
 export class CopilotchatbotService {
@@ -35,7 +37,8 @@ export class CopilotchatbotService {
 
   constructor(
     private xfservice: ERPSHIPService,public messageService: MessageService,private http: HttpClient,
-    private sanitizer: DomSanitizer,private datePipe: DatePipe,private ShipNowService: ShipNowService,
+    private sanitizer: DomSanitizer,private datePipe: DatePipe,private ShipNowService: ShipNowService,private copilotAuthService:CopilotAuthService,
+    private cdr: ChangeDetectorRef
   ) {}
   conversation = new Subject<Message[]>();
   image = new Subject<any>();
@@ -565,29 +568,37 @@ export class CopilotchatbotService {
     return this.http.get(url);
     }
   ////////////////////////////End Paccurate Changes///////////////////////////////////
+  askQuestion(question: string): Observable<any> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'
+    });
 
+    const body = { question };
+
+    // Call the Node.js API (localhost) without a token
+    return this.http.post<any>(`${environment.shipapiurl}/shippercopilotai/execute-query`, body, { headers });
+    // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
+  }
+
+  gridData:any;
+  
+  
   getBotAnswer(msg: string) {
     const msgwords: string[] = msg.split(" ");
-   console.log("module here",msg);
-    if(msg.includes('png')){
+    console.log("Received Message:", msg);
+  
+    const hasSpaces = msg.includes(' ');
+    const userMessage = new Message('user', msg, 'text');
     
-    }else if(msg.includes('RATE') || msg.includes('Rate') || msg.includes('rate')){
-      
-      if(msg.includes(' ')){
-        this.checkspc = true;
-      }
-
-      if(this.checkspc){
-        const words: string[] = msg.split(" ");
-        const userMessage = new Message('user', msg,'text');
-        setTimeout(()=>{
-          this.conversation.next([userMessage]);
-        }, 200);
-
-        
-        //this.messages.push({ author: 'user', content: custommsg ,type:'custom-text'});
-
-
+    // Send user message to the conversation
+    setTimeout(() => this.conversation.next([userMessage]), 200);
+  
+    if (msg.toLowerCase().includes('png')) return;
+  
+    if (this.containsKeyword(msg, ['rate', 'RATE'])) {
+      this.checkspc = hasSpaces;
+      if (this.checkspc) {
+        const words = msg.split(' ');
         this.processFreightShop(words[1]);
       }else{
         const botMessage = new Message('bot', this.getShipReqByDocNo(msg,'RATE'),'text');
@@ -670,63 +681,91 @@ export class CopilotchatbotService {
           this.conversation.next([botMessage]);
         }, 2000);
       }
-    }
-    else if(msgwords[0] == "PACK" || msgwords[0] == "Pack"){
-      if(msg.includes(' ')){
-        this.checkspc = true;
+    } 
+  
+    else if (msgwords[0].toLowerCase() === 'shipto') {
+      if (msg.toLowerCase().includes('ship to')) this.checkspc = true;
+      this.shipByName(msgwords);
+    } 
+  
+    else if (this.containsKeyword(msgwords[0], ['ship', 'SHIP'])) {
+      this.checkspc = hasSpaces;
+      if (this.checkspc) {
+        const words = msg.split(' ');
+        this.getShipReqByDocNo(words[1], 'SHIP');
+      } else {
+        this.sendBotResponse(this.getShipReqByDocNo(msg, 'SHIP'));
       }
-
-      if(this.checkspc){
-        const words: string[] = msg.split(" ");
-        const userMessage = new Message('user', msg,'text');
-        setTimeout(()=>{
-          this.conversation.next([userMessage]);
-        }, 200);
-        setTimeout(()=>{
-          const botMessage = new Message('bot', '','svg-content');
-          this.conversation.next([botMessage]);
-        }, 1000);
-        
-        const abc: any[]=[];
-        setTimeout(()=>{
-          //this.getpaccurateinfo(abc).subscribe(() => {});
-          this.getShipReqByDocNo(words[1],'PACK');
-        },2000);
-        
-      }else{
-        const botMessage = new Message('bot', 'Invalid Entry!','text');
-        setTimeout(()=>{
-          this.conversation.next([botMessage]);
-        }, 2000);
-      }
+    } 
+  
+    else if (this.containsKeyword(msgwords[0], ['PACKSHIP', 'PackShip', 'Pack&Ship', 'PackAndShip'])) {
+      this.handlePackShipRequest(msg, msgwords, 'PACKSHIP');
+    } 
+  
+    else if (this.containsKeyword(msgwords[0], ['PACK', 'Pack'])) {
+      this.handlePackShipRequest(msg, msgwords, 'PACK');
+    } 
+  
+    else if (msg.toLowerCase() === 'hello' || msg.toLowerCase() === 'hi') {
+      this.sendBotResponse('Welcome to ShipperCopilot');
+    } 
+  
+    else {
+      this.callInferenceAPI(msg);
     }
-
-    else{
-      
-      const userMessage = new Message('user', msg,'text');
-      setTimeout(()=>{
-        this.conversation.next([userMessage]);
-      }, 200);
-      
-      if(msg == 'Hello' || msg == 'hello' || msg == 'Hi' || msg == 'hi'){
-        const botMessage = new Message('bot', 'Welcome to ShipperCopilot','text');
-        setTimeout(()=>{
-          this.conversation.next([botMessage]);
-        }, 2000);
-      }else{
-        const botMessage = new Message('bot', 'Invalid Entry!','text');
-        setTimeout(()=>{
-          this.conversation.next([botMessage]);
-        }, 2000);
-      }
-
-      
-    }
-    
-    
   }
-
-
+  
+  private callInferenceAPI(msg: string) {
+    this.messages.push({ author: 'user', content: msg, type: 'text' });
+  
+    this.askQuestion(msg).subscribe({
+      next: (data) => {
+        if (data) {
+          this.gridData = data;
+          // this.conversation.next([ new Message('bot', this.gridData , 'copilot-json-array'),]);
+          this.conversation.next([ new Message('bot', { 
+            content: this.gridData, 
+            copilotInputMsg: msg 
+          } , 'copilot-json-array'),]);
+          // this.messages.push({ author: 'bot', content: this.gridData, type: 'copilot-json-array' });
+          this.cdr.detectChanges();
+        } else {
+          this.sendBotResponse('Sorry, I could not understand your query.');
+        }
+      },
+      error: (error) => {
+        console.error('Error calling Inference API:', error);
+        this.sendBotResponse('Error processing your request.');
+      },
+    });
+  }
+  
+  private handlePackShipRequest(msg: string, msgwords: string[], type: string) {
+    const hasSpaces = msg.includes(' ');
+    if (hasSpaces) {
+      const words = msg.split(' ');
+      this.conversation.next([new Message('user', msg, 'text')]);
+  
+      setTimeout(() => {
+        this.conversation.next([new Message('bot', '', 'svg-content')]);
+      }, 1000);
+  
+      setTimeout(() => {
+        this.getShipReqByDocNo(words[1], type);
+      }, 2000);
+    } else {
+      this.sendBotResponse('Invalid Entry!');
+    }
+  }
+  
+  private sendBotResponse(content: string, delay: number = 2000) {
+    const botMessage = new Message('bot', content, 'text');
+    setTimeout(() => this.conversation.next([botMessage]), delay);
+  }
+  
+  private containsKeyword(value: string, keywords: string[]): boolean {
+    return keywords.some(keyword => value.includes(keyword));
+  }
   getBotMessage(question: string){
     let answer = this.messageMap[question];
     return answer || this.messageMap['defaultmsg'];
@@ -1319,7 +1358,7 @@ export class CopilotchatbotService {
           //rateResponse.push(this.xfservice.processRateShop(rateRequest[index], rateRequest[index].CarrierDetails['Carrier'] + 'Rate'))
           const request = new XMLHttpRequest();
           const method = 'POST';
-          const url = 'https://shipapiv2.cfapps.eu10-004.hana.ondemand.com/' + rateRequest[0].CarrierDetails['Carrier'] + 'Rate';
+          const url = environment.shipapiurl+ '/' + rateRequest[0].CarrierDetails['Carrier'] + 'Rate';
           const packObj = rateRequest[0];
           request.open(method, url, true);
           request.setRequestHeader('Content-Type', 'application/json');
@@ -1339,7 +1378,7 @@ export class CopilotchatbotService {
 
                   const upsrequest = new XMLHttpRequest();
                   const method = 'POST';
-                  const url = 'https://shipapiv2.cfapps.eu10-004.hana.ondemand.com/' + 'UPSRate';
+                  const url = environment.shipapiurl + '/UPSRate';
                   const upspackObj = rateRequest[0];
                   upsrequest.open(method, url, true);
                   upsrequest.setRequestHeader('Content-Type', 'application/json');

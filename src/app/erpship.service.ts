@@ -678,6 +678,21 @@ export class ERPSHIPService {
       { headers }
     );
   }
+  
+    // track filter 
+  getTrackByFilters(condition: any): Observable<any> {
+    //alert("COndition is: " + condition)
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+    console.log(condition);
+    return this.http.post<any>(
+      this.sourceurl + '/track/filter',
+      condition,
+      { headers }
+    );
+  }
 
   //get Shipments  with filters getShipments
   getShipmentstByFilters(condition: any): Observable<any> {

@@ -189,7 +189,7 @@
   
   
   
-    <app-paginator [page]="page" [rows]="rows" [totalRecords]="totalRecords" (pageChange)="onPageChange($event)">
+    <app-paginator [page]="page" [rows]="rows" [totalRecords]="totalRecords" (pageChange)="onPageChange($event)" (pageRangeChange)="onPageRangeChange($event)">
     </app-paginator>
   </div>
 
