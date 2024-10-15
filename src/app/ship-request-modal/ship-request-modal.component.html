@@ -239,110 +239,120 @@
                                 </div>
                             </p-tabPanel>
                             <p-tabPanel header="Ship To">
-  <div class="grid m-0">
-    <div class="col-6 pl-0 pr-2 pt-0 pb-0">
-      <div class="form-group">
-        <label class="shipto_labels pt-2 pb-2" for="companyNameTo">Company Name</label>
-        <div class="p-inputgroup p-input-icon-right">
-          <i class="pi pi-search" style="cursor: pointer;" (click)="showPopup('ShipTo')"></i>
-          <input
-            pInputText
-            maxlength="35"
-            id="companyNameTo"
-            [(ngModel)]="shipment.ShipTo.COMPANY"
-            placeholder=""
-          />
-        </div>
-      </div>
+                                <div class="grid m-0">
+                                    <div class="col-6 pl-0 pr-2 pt-0 pb-0">
+                                        <div class="form-group">
+                                            <label class="shipto_labels pt-2 pb-2" for="companyNameTo">Company Name
+                                            </label>
+                                            <div class="p-inputgroup p-input-icon-right">
+                                                <i class="pi pi-search" style="cursor: pointer;"
+                                                    (click)="showPopup('ShipTo')"></i>
+                                                <input pInputText maxlength="35" id="companyNameTo"
+                                                    [(ngModel)]="shipment.ShipTo.COMPANY" />
+                                            </div>
+                                        </div>
+                                        <div class="form-group pt-3">
+                                            <label class="shipto_labels pt-2 pb-2" for="addressLine1">Address Line 1
+                                            </label>
+                                            <input pInputText maxlength="35" id="addressLine1"
+                                                class="addressline-txtbox"
+                                                [(ngModel)]="shipment.ShipTo.ADDRESS_LINE1" />
+                                        </div>
+                                        <div class="grid m-0 pt-3">
+                                            <div class="col-6 pl-0 pt-0">
+                                                <div class="form-group">
+                                                    <label class="shipto_labels pt-2 pb-2" for="stateTo">State / Province </label>
+                                                    <input pInputText maxlength="3" id="stateTo"
+                                                        [(ngModel)]="shipment.ShipTo.STATE" />
+                                                   
+                                                </div>
+                                            </div>
+                                            <div class="col-6 pr-0 pt-0 pl-3">
+                                                <div class="form-group">
+                                                    <label class="shipto_labels pt-2 pb-2" for="city">City </label>
+                                                    <input pInputText maxlength="35" id="city"
+                                                        [(ngModel)]="shipment.ShipTo.CITY" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="grid m-0 pt-3">
+                                            <div class="col-6 pl-0 pt-0">
+                                                <div class="form-group">
+                                                    <label class="shipto_labels pt-2 pb-2" for="phone">Phone No </label>
+                                                    <input phoneInput pInputText id="phone" maxlength="20"
+                                                        [(ngModel)]="shipment.ShipTo.PHONE" />
+                                                </div>
+                                            </div>
+                                            <div class="col-6 pr-0 pt-0 pl-3">
+                                                <div class="form-group">
+                                                    <label class="shipto_labels pt-2 pb-2" for="email">Email </label>
+                                                    <input emailInput pInputText id="email" maxlength="50"
+                                                        [(ngModel)]="shipment.ShipTo.EMAIL" />
+                                                  
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        
+                                    </div>
+                                    <div class="col-6 pt-0 pr-0 pb-0 pl-3">
+                                        <div class="form-group">
+                                            <label class="shipto_labels pt-2 pb-2" for="displayName">Contact Name
+                                            </label>
+                                            <input pInputText id="displayName" maxlength="35"
+                                                [(ngModel)]="shipment.ShipTo.CONTACT" />
+                                        </div>
+                                        
+                                        <div class="form-group pt-3">
+                                            <label class="shipto_labels pt-2 pb-2" for="addressLine2">Address Line 2
+                                            </label>
+                                            <input pInputText id="addressLine2" maxlength="35"
+                                                class="addressline-txtbox"
+                                                [(ngModel)]="shipment.ShipTo.ADDRESS_LINE2" />
+                                        </div>
+                                        <!--  -->
+                                        <div class="grid m-0 pt-3">
+                                            <div class="col-6 pt-0 pl-0">
+                                                <div class="form-group">
+                                                    <label class="shipto_labels pt-2 pb-2" for="Zipcode">Zip / Postal Code
+                                                    </label>
+                                                    <input pInputText id="Zipcode" maxlength="15"
+                                                        [(ngModel)]="shipment.ShipTo.ZIPCODE" />
+                                                </div>
 
-      <div class="form-group pt-3">
-        <label class="shipto_labels pt-2 pb-2" for="addressLine1">Address Line 1</label>
-        <input pInputText maxlength="35"  id="addressLine1" class="addressline-txtbox" (input)="onCompanyNameInput()" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE1" />
-        <ul *ngIf="searchResults.length > 0" class="suggestion-list">
-          <li *ngFor="let result of searchResults" (click)="onSelectAddress(result.Id)">
-            {{ result.Text }}
-          </li>
-        </ul>
-        </div>
-
-      <div class="grid m-0 pt-3">
-        <div class="col-6 pl-0 pt-0">
-          <div class="form-group">
-            <label class="shipto_labels pt-2 pb-2" for="stateTo">State / Province</label>
-            <input pInputText maxlength="3" id="stateTo" [(ngModel)]="shipment.ShipTo.STATE" />
-          </div>
-        </div>
-        <div class="col-6 pr-0 pt-0 pl-3">
-          <div class="form-group">
-            <label class="shipto_labels pt-2 pb-2" for="city">City</label>
-            <input pInputText maxlength="35" id="city" [(ngModel)]="shipment.ShipTo.CITY" />
-          </div>
-        </div>
-      </div>
-
-      <div class="grid m-0 pt-3">
-        <div class="col-6 pl-0 pt-0">
-          <div class="form-group">
-            <label class="shipto_labels pt-2 pb-2" for="phone">Phone No</label>
-            <input pInputText id="phone" maxlength="20" [(ngModel)]="shipment.ShipTo.PHONE" />
-          </div>
-        </div>
-        <div class="col-6 pr-0 pt-0 pl-3">
-          <div class="form-group">
-            <label class="shipto_labels pt-2 pb-2" for="email">Email</label>
-            <input pInputText id="email" maxlength="50" [(ngModel)]="shipment.ShipTo.EMAIL" />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 pt-0 pr-0 pb-0 pl-3">
-      <div class="form-group">
-        <label class="shipto_labels pt-2 pb-2" for="displayName">Contact Name</label>
-        <input pInputText id="displayName" maxlength="35" [(ngModel)]="shipment.ShipTo.CONTACT" />
-      </div>
-
-      <div class="form-group pt-3">
-        <label class="shipto_labels pt-2 pb-2" for="addressLine2">Address Line 2</label>
-        <input pInputText id="addressLine2" maxlength="35" class="addressline-txtbox" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE2" />
-      </div>
-
-      <div class="grid m-0 pt-3">
-        <div class="col-6 pt-0 pl-0">
-          <div class="form-group">
-            <label class="shipto_labels pt-2 pb-2" for="Zipcode">Zip / Postal Code</label>
-            <input pInputText id="Zipcode" maxlength="15" [(ngModel)]="shipment.ShipTo.ZIPCODE" />
-          </div>
-        </div>
-        <div class="col-6 pt-0 pr-0 pl-3">
-          <div class="form-group">
-            <label class="shipto_labels pt-2 pb-2" for="countryTo">Country</label>
-            <p-dropdown [options]="countries" [(ngModel)]="shipment.ShipTo.COUNTRY"></p-dropdown>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid m-0 pt-3">
-        <div class="col-9 pt-0 pl-0">
-          <div class="form-group">
-            <label class="shipto_labels pt-2 pb-2" for="addressTypeFrom">Address Type</label>
-            <p-dropdown [options]="addressTypes" optionLabel="label" optionValue="value" [(ngModel)]="shipment.ShipTo.ADDRESS_TYPE"></p-dropdown>
-          </div>
-        </div>
-        <div class="col-3 pt-0 pr-0 pl-2">
-          <div class="form-group">
-            <label for="RFID Tag" class="pt-2 pb-2">RFID</label>
-            <label class="rfidcheckbox">
-              <input type="checkbox" [(ngModel)]="rfIdShipTO" />
-              <span class="checkmark"></span>
-            </label>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</p-tabPanel>
-
+                                            </div>
+                                            <div class="col-6 pt-0 pr-0 pl-3">
+                                                <div class="form-group">
+                                                    <label class="shipto_labels pt-2 pb-2" for="countryTo">Country
+                                                    </label>
+                                                    <p-dropdown [options]="countries"
+                                                        [(ngModel)]="shipment.ShipTo.COUNTRY"></p-dropdown>
+                                                </div>
+                                            </div>
+                                        </div>
+                                       
+                                        <div class="grid m-0 pt-3">
+                                            <div class="col-9 pt-0 pl-0">
+                                                <div class="form-group">
+                                                    <label class="shipto_labels pt-2 pb-2" for="addressTypeFrom">Address Type</label>
+                                                    <p-dropdown [options]="addressTypes" optionLabel="label"
+                                                        optionValue="value"
+                                                        [(ngModel)]="ShipToAddressType"></p-dropdown>
+                                                </div>
+                                            </div>
+                                            <div class="col-3 pt-0 pr-0 pl-2">
+                                                <div class="form-group">
+                                                    <label for="RFID Tag" class="pt-2 pb-2">RFID</label>
+                                                    <label class="rfidcheckbox">
+                                                        <input type="checkbox" [(ngModel)]="rfIdShipTO">
+                                                        <span class="checkmark"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </p-tabPanel>
                         </p-tabView>
                     </div>
                     <!-- Tabs End  -->
@@ -585,8 +595,8 @@
     <div class="footer-dialog-css">
         <div class="grid m-0 pt-8 pb-10" *ngIf="isFooterButtonEnable">
             <div class="col p-0">
-                <button type="button" class="ml-3 btn-get" (click)="clearShipScreen()"
-                    label="Clear">Clear</button>
+                <!-- <button type="button" class="btn-common-css btn-ship-cancel" (click)="closeShipScreen()"
+                    label="Cancel">Cancel</button> -->
             </div>
             <div class="col p-0 text-center">
                 <button type="button" (click)="shippingRates()" class="btn-get">Get Shipping Rates</button>
@@ -642,10 +652,26 @@
 </p-overlayPanel>
 
 <p-sidebar [(visible)]="displaybuyPopup" [showCloseIcon]="false" showheader="false" [modal]="false" [baseZIndex]="10000"
-    position="right" [style]="{'width': '35%', 'height': '100vh','padding-top':'0px'}" styleClass="shipHistoryPopup">
+    position="right" [style]="{'width': '45%', 'height': '100vh','padding-top':'0px'}" styleClass="shipHistoryPopup">
+    <ng-template pTemplate="header">
+        <div #sidebarContent>
+            <div class="siderbar-header-container">
+                <button class="cancel-button text-xl"
+                style="cursor: pointer; background: none; border: none; color: #020101;"
+                (click)="closeDisplayBuyPopup()">
+                <i class="pi pi-chevron-left" style="margin-right: 5px;"></i>
+                Back
+                </button>
+                <div class="font-semibold text-xl title-dialog">Review Shipping and Label Details</div>
+                <div class="close-icon-container" (click)="closeDisplayBuyPopup()">
+                    <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+                </div> 
+            </div>
+        </div>
+    </ng-template>
 
     <div #sidebarContent>
-        <div class="sidebar-header-history-buypopup">
+        <!-- <div class="sidebar-header-history-buypopup">
             <button class="cancel-button"
                 style="cursor: pointer; font-size: 1rem; background: none; border: none; color: #020101; display: flex; align-items: center;"
                 (click)="closeDisplayBuyPopup()">
@@ -657,7 +683,7 @@
                 style="font-size: 20px; color: #030927; font-weight: 400; font-family: AvenirNextCyrMedium;">Review
                 Shipping and Label Details</h1>
                 <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="closeDisplayBuyPopup()" />
-        </div>
+        </div> -->
         
         <div class="dialog-content">
             <!-- From Shipment Details -->
@@ -726,7 +752,7 @@
 
         </div>
     </div>
-    <div class="flex justify-content-between flex-wrap" style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-9px;margin-left:5px !important;margin-right:5px !important">
+    <!-- <div class="flex justify-content-between flex-wrap" style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-9px;margin-left:5px !important;margin-right:5px !important">
         <div class="flex">
             <button (click)="closeDisplayBuyPopup()" class="frieghtCancelBtn">Cancel
             </button>
@@ -736,6 +762,10 @@
             <button (click)="pay()" class="frieghtReviewBtn">Buy and Print
             </button>
         </div>
+    </div> -->
+    <div class="footer-section-container">
+        <button (click)="closeDisplayBuyPopup()" class="frieghtCancelBtn">Cancel</button>
+        <button (click)="pay()" class="frieghtReviewBtn">Buy and Print</button>
     </div>
 </p-sidebar>
 
@@ -744,20 +774,22 @@
 
     <ng-template pTemplate="header">
         <div #sidebarContent>
-            <div class="sidebar-header-history">
-                <button class="cancel-button"
-                    style="cursor: pointer; font-size: 1rem; background: none; border: none; color: #020101; display: flex; align-items: center;"
-                    (click)="closeFreightModal()">
-                    <i class="pi pi-chevron-left" style="margin-right: 5px;"></i>
-                    Back
+            <div class="siderbar-header-container">
+                <button class="cancel-button text-xl"
+                style="cursor: pointer; background: none; border: none; color: #020101;"
+                (click)="closeFreightModal()">
+                <i class="pi pi-chevron-left" style="margin-right: 5px;"></i>
+                Back
                 </button>
-                <h1 class="pickTitle mb-0">Pick a Carrier</h1>
-                <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="closeFreightModal()" />
+                <div class="font-semibold text-xl label-dialog">Pick a Carrier</div>
+                <div class="close-icon-container" (click)="closeFreightModal()">
+                    <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+                </div> 
             </div>
         </div>
     </ng-template>
 
-    <div class="row p-3 dynamicHeight" style="border-bottom: 1px solid #E0E0E0;">
+    <div class="row p-3 dynamicHeight">
         <!-- Loader and message -->
         <!-- Loader and message -->
         <div *ngIf="loading" class="loading-container"
@@ -837,7 +869,7 @@
 
     </div>
     
-    <div style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-9px;margin-left:5px !important;margin-right:5px !important">
+    <div style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-9px; padding: 10px; background-color: #fbfbfb !important;">
         <!-- Left aligned button -->
         <button (click)="closeFreightModal()" class="frieghtCancelBtn">Cancel
         </button>
