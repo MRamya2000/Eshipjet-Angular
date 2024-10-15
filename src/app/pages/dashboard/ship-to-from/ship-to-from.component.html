@@ -46,16 +46,16 @@
               <input pInputText id="addressLine2" maxlength="35" [(ngModel)]="shipment.ShipFrom.ADDRESS_LINE2" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
             </div>
             <div class="grid m-0">
-              <div class="col-6 pt-0 pl-0">
-                <div class="form-group">
-                  <label for="stateFrom">State / Province</label>             
-                  <input (ngModelChange)="onInputChange()" pInputText id="State" maxlength="3" [(ngModel)]="shipment.ShipFrom.STATE" />
-                </div>
-              </div>
-              <div class="col-6 p-0">
+              <div class="col-6  pt-0 pl-0">
                 <div class="form-group">             
                   <label for="city">City</label>
                   <input pInputText id="city" (ngModelChange)="onInputChange()" maxlength="35" [(ngModel)]="shipment.ShipFrom.CITY" [disabled]="isDisabled"/>
+                </div>
+              </div>
+              <div class="col-6 p-0">
+                <div class="form-group">
+                  <label for="stateFrom">State / Province</label>             
+                  <input (ngModelChange)="onInputChange()" pInputText id="State" maxlength="3" [(ngModel)]="shipment.ShipFrom.STATE" />
                 </div>
               </div>
             </div>

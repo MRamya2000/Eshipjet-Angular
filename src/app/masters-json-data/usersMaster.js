@@ -180,41 +180,31 @@ export const userMaster = {
           type: 'text',
         },
         {
-          name: "Phone",
-          label: 'Phone No',
-          type: 'text',
-        },
-        {
-          name: "Email",
-          label: 'Email',
-          type: 'text',
-        },
-        {
           name: "AddressLine1",
           label: 'Address Line 1',
           type: 'text',
         },
-        {
+		{
           name: "AddressLine2",
           label: 'Address Line 2',
           type: 'text',
         },
-        {
-          name: "State",
-          label: 'State / Province',
-          type: 'text',
-        },
-        {
+		{
           name: "City",
           label: 'City',
           type: 'text',
         },
-        {
+		{
+          name: "State",
+          label: 'State / Province',
+          type: 'text',
+        },
+		{
           name: "ZipCode",
           label: 'Zip / Postal Code',
           type: 'text',
         },
-        {
+		{
           name: "Country",
           label: 'Country',
           type: 'dropdown',
@@ -223,6 +213,17 @@ export const userMaster = {
           optionLabel: 'name',
           optionValue: 'code'
         },
+        {
+          name: "Phone",
+          label: 'Phone No',
+          type: 'text',
+        },
+		{
+          name: "Email",
+          label: 'Email',
+          type: 'text',
+        },
+        
         {
           name: "Role",
           label: 'Role Name',
