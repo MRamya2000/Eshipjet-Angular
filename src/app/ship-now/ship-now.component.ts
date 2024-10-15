@@ -732,7 +732,7 @@ export class ShipNowComponent {
         routingAndBillingData?.CarrierDetails?.Carrier ?? '',
       ServiceName: routingAndBillingData?.CarrierDetails?.ServiceName ?? '',
       PaymentType:
-        routingAndBillingData?.CarrierDetails?.PaymentType?.value ?? '',
+        routingAndBillingData?.CarrierDetails?.PaymentType ?? '',
       ShippingAccount:
         shipAcc || routingAndBillingData?.CarrierDetails?.ShippingAccount || '',
       BillingAccount:
