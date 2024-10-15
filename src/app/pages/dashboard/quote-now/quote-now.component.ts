@@ -1098,7 +1098,164 @@ export class QuoteNowComponent   {
   carrierAccounts
   carrierServices
   serviceNames
+  shipment: any = {}; //super master data
   ngOnInit(): void {
+    this.shipment = {
+      HeaderInfo: {
+        FeederSystem: '',
+        DocumentNumber: '',
+        DocumentType: '',
+        ShipDate: '',
+        CreatedDate: '',
+        ShipmentType: '',
+        Location: '',
+        ERP: '',
+        TotalWeight: '',
+      },
+      Shipper: {
+        COMPANY: '',
+        CONTACT: '',
+        ADDRESS_LINE1: '',
+        address_line2: '',
+        address_line3: '',
+        city: '',
+        state: '',
+        zipcode: '',
+        country: '',
+        phone: '',
+        email: '',
+      },
+      ShipTo: {
+        COMPANY: '',
+        CONTACT: '',
+        ADDRESS_LINE1: '',
+        address_line2: '',
+        address_line3: '',
+        city: '',
+        state: '',
+        zipcode: '',
+        country: '',
+        phone: '',
+        email: '',
+        TAXID: '',
+      },
+      ShipFrom: {
+        COMPANY: '',
+        CONTACT: '',
+        ADDRESS_LINE1: '',
+        address_line2: '',
+        address_line3: '',
+        city: '',
+        state: '',
+        zipcode: '',
+        country: '',
+        phone: '',
+        email: '',
+      },
+      SoldTo: {
+        COMPANY: '',
+        CONTACT: '',
+        ADDRESS_LINE1: '',
+        ADDRESS_LINE2: '',
+        ADDRESS_LINE3: '',
+        CITY: '',
+        STATE: '',
+        ZIPCODE: '',
+        COUNTRY: '',
+        PHONE: '',
+        EMAIL: '',
+      },
+      CarrierDetails: {
+        Carrier: '',
+        ServiceName: '',
+        PaymentType: '',
+        ShippingAccount: '',
+        BillingAccount: '',
+        BillingCountry: '',
+        BillingZipCode: '',
+        Reference1: '',
+        Reference2: '',
+        Reference3: '',
+        Reference4: '',
+        Note: '',
+        UserId: '',
+        Password: '',
+        AccessKey: '',
+      },
+      Items: [],
+      Packages: [
+        {
+          ItemsInfo: [
+            {
+              ItemNo: '',
+              ProductNo: '',
+              Description: '',
+              IsDG: null,
+              UnitCost: '',
+              UnitWeight: '',
+              Dimension: '',
+              HTSCode: '',
+              ECCN: '',
+              UN: '',
+              Class: '',
+              NMFC: '',
+              Category: '',
+              IsSerial: null,
+              IsBatch: null,
+              IsStackable: null,
+              IsActive: true,
+              LocationId: '',
+              id: 1,
+              Sno: 1,
+              Quantity: '',
+              Partial: '',
+              Balance: '',
+            },
+          ],
+          SpecialServices: {},
+          Weightunits: '',
+          DimensionUnits: '',
+          Sno: 1,
+          HU: null,
+          Weight: '',
+          Dimension: '',
+          PackageSpecialServiceTyeps: [],
+        },
+      ],
+      ShipmentLevelServices: {},
+      InternationalDetails: {
+        ItemInfo: [
+          {
+            ItemNo: '',
+            ProductNo: '',
+            Description: '',
+            IsDG: null,
+            UnitCost: '',
+            UnitWeight: '',
+            Dimension: '',
+            HTSCode: '',
+            ECCN: '',
+            UN: '',
+            Class: '',
+            NMFC: '',
+            Category: '',
+            IsSerial: null,
+            IsBatch: null,
+            IsStackable: null,
+            IsActive: null,
+            LocationId: '',
+            id: 1,
+            Sno: 1,
+            Quantity: '',
+            Partial: '',
+            Balance: '',
+          },
+        ],
+      },
+      id: 86,
+      ShipmentSpecialServiceTypes: [],
+      ShipmentLevelSpecialServices:{}
+    };
     this.router.events.subscribe(event => {
       if (event instanceof NavigationStart) {
         // Update the loader text on route change start
@@ -1983,38 +2140,7 @@ formatJsonPayload(sourceData: any): any {
   return payload;
 }
 
-Save(type:any,data:any): void {
-  // const isValid = this.validateProducts();
-  if (this.validateForm(data)) {
-    // this.batchShipDetails.Items = this.products.filter(
-    //   (product) => product.ProductNo
-    // );
-    // this.batchShipDetails.HeaderInfo.Status = 'Open';
-    // this.batchShipDetails.HeaderInfo.CreatedUser = this.userContext.body.user_id;
-    if(type === 'save')
-      this.xfservice.saveShipRequest(data).subscribe(
-        {
-          next: (response) => {
-          
-            this.triggerMail(response.DocumentNumber);
-            if (response.id) {
-              this.batchShipDetails = [];
-              this.ngOnInit();
-              // this.activeTabIndex = 1;
-              // this.closeShipScreen();
-            }else{
-            this.warningPopup.showWarning('failed to save');
-            }
-            
-            
-          },
-          error: (err) => {
-            this.warningPopup.showWarning('failed to save');
-          
-          },
-          });
-  }
-}
+
 
 SaveBatchShipment(type:any,data:any){
 
@@ -2574,6 +2700,7 @@ async packAllItems(shipmentData) {
               console.error("Error parsing response:", error);
               res = response; // Assign the original response if parsing fails
             }
+            console.log(JSON.parse(response));
               if (res && res.ItemsInfo) {
                   const newPackages = res.ItemsInfo.map(item => ({
                       ItemsInfo: [{
@@ -2605,7 +2732,7 @@ async packAllItems(shipmentData) {
                       Weightunits: res.Weightunits || '',
                       DimensionUnits: res.DimensionUnits || '',
                       Sno: 1,
-                      HU: res.HU,
+                      HU: res.id,
                       Weight: totalWeight.toString(),
                       Dimension: '',
                       PackageSpecialServiceTyeps: []
@@ -2842,8 +2969,9 @@ filterShipRequests() {
     return item.HeaderInfo.DocumentNumber === this.additionalInfo;
   });
   
-  console.log(this.filteredShipRequests);
-  
+  this.shipment = this.filteredShipRequests[0];
+  console.log("this.shipment",this.shipment);
+
   // Check if there are any filtered requests
   if (this.filteredShipRequests.length > 0) {
     const firstItem = this.filteredShipRequests[0];
@@ -2910,7 +3038,6 @@ shippingRatesFreight()
     this.packAllItems(this.filteredShipRequests[0]);
 }
 
-shipment:any;
 FreightShop_dialog
 makeFreightShopAPICall(shipmentdata) {
   this.shipment = shipmentdata;
@@ -3193,7 +3320,8 @@ constructFinalData(shippingData, carrierRates) {
           "publishedFreight": rate.publishedFreight,
           "Discounted Rate": rate.discountFreight,
           "Estimated Arrival": rate.expectedDeliveryDate,
-          "Transit Days": rate.transitDay || 'N/A', // Some rates may not have transit days
+          "Transit Days": rate.transitDay || 'N/A',
+          "serviceCode" :  rate.serviceCode // Some rates may not have transit days
       };
   });
 
@@ -3294,38 +3422,57 @@ validateRateShopCarrier(xitem: any, locationId?) {
   }
   return false;
 }
-
 bindCarrierfromFreightShop() {
-  this.loaderService.updateLoaderText(
-    'Please wait....'
-  );
- // this.serviceNames = this.ServiceList; // Ensure serviceNames is set
-
-  console.log(this.selectedFreightProduct);
+  this.loaderService.updateLoaderText('Please wait....');
   
-  // Set the carrier from the selected freight product
-  this.shipment.CarrierDetails.Carrier = this.selectedFreightProduct.Carrier;
+  console.log(this.selectedFreightProduct);
+  console.log(this.shipment);
 
-  // // Call processChange to handle updates for the Carrier field
-  // this.processChange(
-  //     'CarrierDetails',              // blockname
-  //     'Carrier',                     // sourcefield
-  //     this.shipment.CarrierDetails.Carrier, // value
-  //     '',                            // effectedfields (if any)
-  //     ''                             // mappingfield (if any)
-  // );
+  // Create a new reference for the shipment
+  const updatedShipment = {
+    ...this.shipment,
+    CarrierDetails: {
+      ...this.shipment.CarrierDetails,
+      Carrier: this.selectedFreightProduct.Carrier,
+      ServiceName: this.selectedFreightProduct.serviceCode
+    }
+  };
 
-  // Optionally set the service name based on the selected freight product
-  this.shipment.CarrierDetails.ServiceName = this.selectedFreightProduct.serviceCode;
+  this.shipment = updatedShipment;
+  this.shipment.items = [];
+  this.Save(this.shipment)
 
-  console.log(this.shipment.CarrierDetails.serviceCode);
-
-  // Close the dialog and reset the results
-  this.FreightShop_dialog = false;
-  this.additionalInfo = '';
-  this.FreightShopResult = [];
-  this.ngOnInit();
 }
+
+Save(data:any): void {
+
+      this.xfservice.saveShipRequest(data).subscribe(
+        {
+          next: (response) => {
+          
+            if (response) {
+              this.rowDataService.setData(this.shipment.HeaderInfo.DocumentNumber);
+              this.rowDataService.setShipFromData(this.shipment);
+              this.router.navigate(['/home/shipnow'], {
+                state: { data: JSON.stringify(this.shipment) },
+              });
+              // this.activeTabIndex = 1;
+              // this.closeShipScreen();
+            }
+            else{
+            this.warningPopup.showWarning('failed to save');
+            }
+            
+            
+          },
+          error: (err) => {
+            this.warningPopup.showWarning('failed to save');
+          
+          },
+          });
+
+}
+
 
 closeFreightModal() {
   this.loaderService.updateLoaderText(

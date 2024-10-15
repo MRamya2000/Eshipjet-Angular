@@ -313,15 +313,13 @@ td.sticky-action {
   display: flex !important;
   justify-content: space-between !important;
   background-color: white;
-  padding: 10px !important;
+  padding: 2px !important;
   border-bottom: 1px solid #eee !important;
+  box-shadow: 0px 5px rgba(0, 0, 0, 0.2)
 }
-// ::ng-deep .p-component-overlay{
-//   width: 45%;
-// }
-// :host ::ng-deep .p-sidebar{
-//   width: 55vw !important;
-// }
+::ng-deep .p-component-overlay{
+  width: 45%;
+}
 
 .tracking-container {
   width: 100%;
@@ -495,20 +493,156 @@ td[rowspan] {
   border-radius: 22px;
   display: inline-block;
   height: 28px;
+  margin-top: -1px;
 }
 
-.header-sec {
-  display: flex;
-  justify-content: flex-end;
+  ::ng-deep .p-sidebar-header {
+    background-color: white;
+    padding: 10px !important;
+    border-bottom: 1px solid #eee !important;
+  }
+  
+  :host ::ng-deep .p-sidebar-header { 
+    padding: 0 !important;
+   padding-left: 26px !important;
+    background-color: white !important;
+    font-family: AvenirNextCyrMedium !important;
+    box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
+    margin-bottom: 10px;
+    height: 64px !important;
+  }
+
+  ::ng-deep .return-info-card .p-card .p-card-body {
+    background: #fff !important;
+    border-radius: 4px !important;
+    height: 775px;
+    padding: 0.5rem !important;
+    padding-left: 15px !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
-.btnSave{
-  background-color: #d10d0d !important;
-  border: 1px solid #d10d0d !important;
-  float: right !important;
-  color: #fff !important;
-  font-size: 16px !important;
-  margin-right: 0px !important;
+
+::ng-deep .p-card.p-component {
+  background: #fff;
+  padding: 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  box-shadow: none !important;
+}
+// .custom-close-btn:hover {
+// background-color: #2F4169;
+// }
+
+// .custom-close-btn:hover {
+//   color: #ffffff !important;
+//   height: 62px;
+//   width: 56px;
+//   padding-right: 0px !important;
+// }
+
+// .custom-close-btn {
+//   color: #ffffff !important;
+//   height: 62px;
+//   width: 56px;
+//   padding-right: 0px !important;
+// }
+
+.btncancel {
+  border: 1px solid #6D6E73 !important;
+  background-color: #fff !important;
+  color: #6D6E73 !important;
+  padding: 5px 15px !important;
+  border-radius: 4px !important;
+  font-family: AvenirNextCyrMedium !important;
+  transition: 0.4s important;
+  font-size: 15px !important;
+  width: 80px;
+    height: 38px !important;
+}
+
+.btncancel:hover {
+  background-color: #f1f1f1 !important;
+  border: 1px solid #6D6E73 !important;
+  color: #6D6E73 !important;
+}
+
+::ng-deep .p-sidebar-footer {
+  border-top: 1px solid #ccc !important;
+  display: flex;
+  // justify-content: end;
+  padding: 0.5rem 1.5rem 0.6rem 2rem !important;
+  margin: 0px !important;
+}
+
+.close-icon-container[_ngcontent-ng-c1804088513] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 20px;
+  border-left: 1px solid gray;
+  background-color: transparent;
+  transition: background-color 0.3s;
+}
+
+.close-icon-container:hover {
+  background-color: #2f4169;
+}
+
+::ng-deep .p-sidebar-header {
+  background-color: #f5f5f5 !important;
+  font-family: AvenirNextCyrMedium !important;
+  box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
+}
+
+::ng-deep .siderbar-header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 6.5px;
+}
+
+.close-icon-container {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 16px;
+  border-left: 1px solid gray;
+  background-color: transparent;
+  transition: background-color 0.3s;
+  margin-top: -11px;
+}
+
+.close-icon-img:hover {
+    background-color: transparent !important;
+}
+
+::ng-deep .close-icon-container:hover .close-icon-img {
+  filter: brightness(0) invert(1);
+}
+
+::ng-deep .returnlabel-img {
+  height: 750px;
+  width: 664px;
+}
+
+.labeldiv {
+  padding-top: 15px !important;
+  padding-bottom: 13px !important;
+}
+
+@media screen and (min-width: 1200px) and (max-height: 800px) {
+  .returnlabel-img {
+    height: 750px;
+    width: 507px;
   }
-  ::ng-deep .p-sidebar .p-sidebar-footer{
-    margin-bottom: 5% !important;
+  ::ng-deep .return-info-card .p-card .p-card-body {
+    width: 535px;
   }
+}
+  

@@ -249,3 +249,27 @@ color: #484848 !important;
 .close-button:hover .close-icon-img {
   color: #2F4169; /* Change icon color on hover */
 }
+
+.chevron-icon {
+  animation: pulse 1.5s infinite; /* Apply pulse animation */
+  transition: opacity 0.3s ease; /* Smooth opacity transition */
+}
+
+@keyframes pulse {
+  0%, 100% {
+      transform: scale(1); /* Original size */
+      opacity: 1; /* Fully opaque */
+  }
+  50% {
+      transform: scale(1.1); /* Slightly larger */
+      opacity: 0.8; /* Slightly transparent */
+  }
+}
+
+.chevron-icon:hover {
+  animation: none; /* Stop pulsing on hover */
+}
+
+.cancelled-text {
+  color: red;
+}

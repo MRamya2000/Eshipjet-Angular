@@ -269,14 +269,6 @@ export class ShipRequestComponent implements OnInit {
       visible: true,
       datatype: 'boolean',
     },
-    {
-      header: 'Notes',
-      fieldName: 'Notes',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'boolean',
-    },
   ];
   progressDetails: any = {
     pageTitle: 'Ship Requests',
@@ -396,6 +388,7 @@ export class ShipRequestComponent implements OnInit {
             if(returnLbl){
               this.baseImgUrl = ("data:image/png;base64,"+returnLbl?.encodedLabel);
               this.returnLableSidebar = true;
+              this.zIndexService.setZIndex(true);
               return;
             }
           }
@@ -411,6 +404,8 @@ export class ShipRequestComponent implements OnInit {
             return; // Exit the function without making the second API call
           }
           this.returnLableSidebar = true;
+          this.zIndexService.setZIndex(true);
+
           let shipDoc = responses?.shippingDocuments || [],
               returnLbl = shipDoc.find(rec=>rec?.contentType == 'Return Label');
           this.baseImgUrl = ("data:image/png;base64,"+returnLbl?.encodedLabel) || "";
@@ -1057,7 +1052,7 @@ export class ShipRequestComponent implements OnInit {
         },
       },
       {
-        label: 'Return',
+        label: 'Return Label',
         command: () => {
           this.returnLabel(shipRequest);
         },
@@ -1196,15 +1191,13 @@ export class ShipRequestComponent implements OnInit {
                   this.shipRequests.push({
                     ...details,
                     TrackingNumber: details?.TrackingNumber,
-                    ServiceName: serviceName, 
-                    Notes: [],// push the dynamically found ServiceName
+                    ServiceName: serviceName, // push the dynamically found ServiceName
                   });
                 } else {
                   this.shipRequests.push({
                     ...details,
                     TrackingNumber: details?.TrackingNumber,
-                    ServiceName: details?.CarrierDetails.ServiceName,
-                    Notes: [], // push the dynamically found ServiceName
+                    ServiceName: details?.CarrierDetails.ServiceName, // push the dynamically found ServiceName
                   });
                 }
                 this.shipRequests.forEach((item)=>{
@@ -1571,6 +1564,7 @@ getLatestRecords(data) {
 }
 handleReturnLableSidebar(){
   this.returnLableSidebar = false;
+  this.zIndexService.setZIndex(false);
 }
 
 }

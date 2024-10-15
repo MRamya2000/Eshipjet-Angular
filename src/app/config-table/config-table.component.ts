@@ -1,4 +1,4 @@
-import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation } from '@angular/core';
+import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation,EventEmitter,Output } from '@angular/core';
 import { ZIndexService } from '../services/zindex.service';
 
 @Component({
@@ -22,6 +22,7 @@ throw new Error('Method not implemented.');
   @Input() sharedViewFunction!: (data: any) => void;
   @Input() OpenStatusbar!:(shipRequest: any)=> void;
   @Input() sharedShipFunction!: (data: any) => void;
+  @Output() pageRangeChangeToParent = new EventEmitter<{ start: number; end: number }>();
   page: number = 0; // Current page index
   rows = 50;
   displayedArray: any;
@@ -107,7 +108,10 @@ this.zIndexService.setZIndex(true);
     this.page = page;
     this.updateDisplayedData();
   }
-
+  // Handle page range change 
+  onPageRangeChange(event: { start: number; end: number }) {
+    this.pageRangeChangeToParent.emit(event);
+  }
   callParentView(data): void {
     if (this.sharedViewFunction) {
       this.sharedViewFunction(data); 
