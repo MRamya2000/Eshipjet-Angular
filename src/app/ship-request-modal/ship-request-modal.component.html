@@ -13,7 +13,7 @@
         <div class="recent-ship-table">
             <p-table [value]="filteredShipments" responsiveLayout="stack">
                 <ng-template pTemplate="body" let-fielddata let-expanded="expanded">
-                    <tr (click)="selectHistory(shipment)">
+                    <tr (click)="selectHistory(shipment)" [ngClass]="{'table-row-overlay': fielddata !== filteredShipments[filteredShipments.length - 1]}">
                         <td style="font-weight: bold; color: rgb(61, 61, 220); border: none;" >
                             {{fielddata.details.HeaderInfo.DocumentNumber}}
                         </td>
@@ -221,7 +221,7 @@
                                                     <label for="addressTypeFrom" class="pt-2 pb-2">Address Type</label>
                                                     <p-dropdown [options]="addressTypes" optionLabel="label"
                                                         optionValue="value"
-                                                        [(ngModel)]="ShipFromAddressType"></p-dropdown>
+                                                        [(ngModel)]="shipment.ShipFrom.AddressType"></p-dropdown>
                                                 </div>
                                             </div>
                                             <div class="col-3 pt-0 pr-0 pl-2">
@@ -338,7 +338,7 @@
                                                     <label class="shipto_labels pt-2 pb-2" for="addressTypeFrom">Address Type</label>
                                                     <p-dropdown [options]="addressTypes" optionLabel="label"
                                                         optionValue="value"
-                                                        [(ngModel)]="ShipToAddressType"></p-dropdown>
+                                                        [(ngModel)]="shipment.ShipTo.AddressType"></p-dropdown>
                                                 </div>
                                             </div>
                                             <div class="col-3 pt-0 pr-0 pl-2">
@@ -596,12 +596,12 @@
     <div class="footer-dialog-css">
         <div class="grid m-0 pt-8 pb-10" *ngIf="isFooterButtonEnable">
             <div class="col p-0">
-                <!-- <button type="button" class="btn-common-css btn-ship-cancel" (click)="closeShipScreen()"
-                    label="Cancel">Cancel</button> -->
+                <button type="button" class="ml-3 btn-get" (click)="clearShipScreen()"
+                label="Clear">Clear</button>
             </div>
             <div class="col p-0 text-center">
-                <button type="button" (click)="shippingRates()" class="btn-get">Get Shipping Rates</button>
-                <button type="button" *ngIf="businessCls" (click)="shippingRatesFreight()" class="ml-3 btn-get">Buy Shipping
+                <button type="button" (click)="shippingRates()" *ngIf="shipment?.HeaderInfo?.ShipmentType != 'Inter Branch'" class="btn-get">Get Shipping Rates</button>
+                <button type="button" *ngIf="businessCls && shipment?.HeaderInfo?.ShipmentType != 'Inter Branch'" (click)="shippingRatesFreight()" class="ml-3 btn-get">Buy Shipping
                     Label</button>
             </div>
             <div class="col p-0">

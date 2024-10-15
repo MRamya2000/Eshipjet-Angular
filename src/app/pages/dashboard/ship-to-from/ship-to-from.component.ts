@@ -48,8 +48,8 @@ export class ShipToFromComponent {
     { label: 'State 2', value: 'state2' },
   ];
   addressTypes: Array<any> = [
-    { label: 'Residential', value: 'residential' },
-    { label: 'Commercial', value: 'commercial' },
+    { label: 'Residential', value: 'Residential' },
+    { label: 'Commercial', value: 'Commercial' },
   ];
   // countries: Array<any> = [
   //   { label: 'Select', value: null },
