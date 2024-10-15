@@ -107,7 +107,7 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
     const inputGroupHeight =
       document.querySelector('.input-group-wrapper')?.clientHeight || 0;
 
-    const totalAvailableHeight = window.innerHeight - (200 + inputGroupHeight);
+    const totalAvailableHeight = window.innerHeight - (240 + inputGroupHeight);
 
     // const firstChildDiv = this.chatContainer.nativeElement.querySelector(
     //   '.messageCont-open'
