@@ -13,9 +13,9 @@
     <ng-template pTemplate="body" let-product let-i="rowIndex">
       <tr>
         <td>{{ i + 1 }}</td>
-        <td>{{ product.contentType === 'LABEL' ? 'Label' : 'Report'| titlecase }} </td>
+        <td>{{ product.contentType.toUpperCase() === 'LABEL'  ? 'Label' : 'Report'| titlecase }} </td>
         <td>{{ product.docType | uppercase  }}</td>
-        <td>{{ product.contentType | titlecase }}</td>
+        <td>{{ product.contentType.toUpperCase() === 'LABEL'  ? 'Carrier Label' : product.contentType| titlecase }}</td>
         <td>
           <span style="display: flex;align-items: center;justify-content: center;">
             <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="View"
@@ -40,7 +40,7 @@
 <p-dialog [(visible)]="isPdfDialogVisible" showHeader="false" [modal]="true"
 [style]="{'width': '45%','margin-top':'-5px !important'}" class="PackingSlipdialog" styleClass="p-fluid" (onHide)="onPdfDialogHide()">
 <div class="sidebar-header">
-  <h3 class="ml-3">{{contentType}}</h3>
+  <h3 class="ml-3">{{ contentType === 'Label' ? 'Carrier Label' : contentType}}</h3>
   <button type="button" pButton icon="pi pi-times" (click)="onPdfDialogHide()"
     class="ui-button-secondary ui-button-sm close-button mr-3"></button>
 </div>
