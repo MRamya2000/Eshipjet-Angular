@@ -153,17 +153,17 @@
                                         <div class="grid m-0 pt-3">
                                             <div class="col-6 pl-0 pt-0">
                                                 <div class="form-group">
-                                                    <label for="stateFrom" class="pt-2 pb-2">State / Province</label>
-                                                    <input pInputText maxlength="3" id="stateFrom"
-                                                        [(ngModel)]="shipment.ShipFrom.STATE" />
-                                                   
+                                                    <label for="city" class="pt-2 pb-2">City</label>
+                                                    <input pInputText maxlength="35" id="city"
+                                                        [(ngModel)]="shipment.ShipFrom.CITY" />
                                                 </div>
                                             </div>
                                             <div class="col-6 pr-0 pl-3 pt-0">
                                                 <div class="form-group">
-                                                    <label for="city" class="pt-2 pb-2">City</label>
-                                                    <input pInputText maxlength="35" id="city"
-                                                        [(ngModel)]="shipment.ShipFrom.CITY" />
+                                                    <label for="stateFrom" class="pt-2 pb-2">State / Province</label>
+                                                    <input pInputText maxlength="3" id="stateFrom"
+                                                        [(ngModel)]="shipment.ShipFrom.STATE" />
+                                                   
                                                 </div>
                                             </div>
                                         </div>
@@ -259,7 +259,14 @@
                                                 [(ngModel)]="shipment.ShipTo.ADDRESS_LINE1" />
                                         </div>
                                         <div class="grid m-0 pt-3">
-                                            <div class="col-6 pl-0 pt-0">
+                                            <div class="col-6 pl-0 pt-0 ">
+                                                <div class="form-group">
+                                                    <label class="shipto_labels pt-2 pb-2" for="city">City </label>
+                                                    <input pInputText maxlength="35" id="city"
+                                                        [(ngModel)]="shipment.ShipTo.CITY" />
+                                                </div>
+                                            </div>
+                                            <div class="col-6  pr-0 pt-0 pl-3">
                                                 <div class="form-group">
                                                     <label class="shipto_labels pt-2 pb-2" for="stateTo">State / Province </label>
                                                     <input pInputText maxlength="3" id="stateTo"
@@ -267,13 +274,7 @@
                                                    
                                                 </div>
                                             </div>
-                                            <div class="col-6 pr-0 pt-0 pl-3">
-                                                <div class="form-group">
-                                                    <label class="shipto_labels pt-2 pb-2" for="city">City </label>
-                                                    <input pInputText maxlength="35" id="city"
-                                                        [(ngModel)]="shipment.ShipTo.CITY" />
-                                                </div>
-                                            </div>
+                                            
                                         </div>
                                         <div class="grid m-0 pt-3">
                                             <div class="col-6 pl-0 pt-0">
