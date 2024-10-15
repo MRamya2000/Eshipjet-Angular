@@ -595,8 +595,8 @@
     <div class="footer-dialog-css">
         <div class="grid m-0 pt-8 pb-10" *ngIf="isFooterButtonEnable">
             <div class="col p-0">
-                <!-- <button type="button" class="btn-common-css btn-ship-cancel" (click)="closeShipScreen()"
-                    label="Cancel">Cancel</button> -->
+                <button type="button" class="ml-3 btn-get" (click)="clearShipScreen()"
+                label="Clear">Clear</button>
             </div>
             <div class="col p-0 text-center">
                 <button type="button" (click)="shippingRates()" *ngIf="shipment?.HeaderInfo?.ShipmentType != 'Inter Branch'" class="btn-get">Get Shipping Rates</button>
