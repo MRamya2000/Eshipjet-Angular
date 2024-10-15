@@ -399,12 +399,12 @@
   margin-left: 200px; /* Add left margin for spacing */
 }
 
-.siderbar-header-container {
+:host ::ng-deep .siderbar-header-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  padding: 20px;
+  padding: 20px !important;
 }
 
 .close-icon-container {
