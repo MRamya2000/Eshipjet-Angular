@@ -213,7 +213,7 @@
       </td>
 
       <!-- Published Rate Data (right-aligned) -->
-      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;">
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
         <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
           <i *ngIf="rowData['publishedFreight'] === minPublishedFreight" class="pi pi-star" style="color: red; margin-left: 5px;"></i>
           {{ rowData["publishedFreight"] | currency : rowData["currency"] }}
@@ -222,7 +222,7 @@
       </td>
 
       <!-- Discounted Rate Data (right-aligned) -->
-      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;">
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
           {{ rowData["Discounted Rate"] | currency : 'USD' }}
       </td>
 
