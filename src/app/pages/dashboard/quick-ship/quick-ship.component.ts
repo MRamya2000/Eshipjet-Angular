@@ -269,14 +269,14 @@ export class QuickShipComponent {
       visible: true,
       datatype: 'boolean',
     },
-    {
-      header: 'Notes',
-      fieldName: 'shippingCharges',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'boolean',
-    },
+    // {
+    //   header: 'Notes',
+    //   fieldName: 'shippingCharges',
+    //   fieldType: 'Textbox',
+    //   editable: false,
+    //   visible: true,
+    //   datatype: 'boolean',
+    // },
   ];
   progressDetails: any = {
     pageTitle: 'Batch Shipping',
