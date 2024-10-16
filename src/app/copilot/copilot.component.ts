@@ -280,11 +280,11 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
   //   const copilotMessage = this.messages.find(
   //     (msg) => msg.type === 'copilot-json-array'
   //   );
-  
+
   //   // Ensure the message and its content exist
   //   if (copilotMessage && Array.isArray(copilotMessage.content)) {
   //     const content = copilotMessage.content;
-  
+
   //     // Transform data to match the structure in the UI
   //     const transformedData = content.map((item) =>
   //       this.copilotColumns.reduce((acc, column) => {
@@ -292,22 +292,22 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
   //         return acc;
   //       }, {})
   //     );
-  
+
   //     // Generate Excel worksheet from the transformed data
   //     const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(transformedData);
-  
+
   //     // Create workbook and add the worksheet
   //     const workbook: XLSX.WorkBook = {
   //       Sheets: { Data: worksheet },
   //       SheetNames: ['Data'],
   //     };
-  
+
   //     // Generate Excel buffer
   //     const excelBuffer: any = XLSX.write(workbook, {
   //       bookType: 'xlsx',
   //       type: 'array',
   //     });
-  
+
   //     // Trigger file download
   //     this.saveAsExcelFile(excelBuffer, 'copilot-data');
   //   } else {
@@ -315,8 +315,8 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
   //   }
   // }
   downloadExcel(message): void {
-    const content = message.content.content;  // Extract the grid data
-  
+    const content = message.content.content; // Extract the grid data
+
     if (Array.isArray(content)) {
       const transformedData = content.map((item) =>
         this.copilotColumns.reduce((acc, column) => {
@@ -324,18 +324,19 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
           return acc;
         }, {})
       );
-  
-      const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(transformedData);
+
+      const worksheet: XLSX.WorkSheet =
+        XLSX.utils.json_to_sheet(transformedData);
       const workbook: XLSX.WorkBook = {
         Sheets: { Data: worksheet },
         SheetNames: ['Data'],
       };
-  
+
       const excelBuffer: any = XLSX.write(workbook, {
         bookType: 'xlsx',
         type: 'array',
       });
-  
+
       this.saveAsExcelFile(
         excelBuffer,
         `copilot-data-${message.content.copilotInputMsg.replace(/\s/g, '_')}`
@@ -408,10 +409,16 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
       this.messages = this.messages.concat(val);
 
       if (this.messages.length > 0) {
-        const shippingLabelMessage = this.messages.find(
-          (message) => message.type === 'shipping-label-array'
-        );
-
+        // const shippingLabelMessage = this.messages.find(
+        //   (message) => message.type === 'shipping-label-array'
+        // );
+        let shippingLabelMessage = null;
+        for (let i = this.messages.length - 1; i >= 0; i--) {
+          if (this.messages[i].type === 'shipping-label-array') {
+            shippingLabelMessage = this.messages[i];
+            break;
+          }
+        }
         if (shippingLabelMessage) {
           console.log('here');
 
@@ -426,10 +433,12 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
           console.log('Shipping Documents:', shippingDocuments);
 
           const filteredDocuments = shippingDocuments.filter(
-            (doc) => (doc.contentType === 'LABEL' || doc.contentType === 'Label') && doc.docType !== "PDF"
+            (doc) =>
+              (doc.contentType === 'LABEL' || doc.contentType === 'Label') &&
+              doc.docType !== 'PDF'
           );
           console.log('Filtered Documents:', filteredDocuments);
-          
+
           console.log('Filtered Documents:', filteredDocuments);
 
           const encodedLabels = filteredDocuments.flatMap(
@@ -477,9 +486,11 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
         const minValue = Math.min(...values);
 
         this.lowestValueIndex = values.indexOf(minValue);
-      }else if(this.messages[1]?.type === 'copilot-json-array' &&
-        this.messages[1]?.content.length > 0){
-          console.log("messages",this.messages[1]?.content);
+      } else if (
+        this.messages[1]?.type === 'copilot-json-array' &&
+        this.messages[1]?.content.length > 0
+      ) {
+        console.log('messages', this.messages[1]?.content);
       }
 
       // this.CopilotchatbotService.messages = this.messages;
@@ -858,16 +869,6 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
     this.gridData = [];
     const userInput = this.value.trim().toLowerCase();
     this.copilotInputMsg = this.value;
-    const exactQueries = [
-      'show all orders',
-      'show me business shipments',
-      'show me personal shipments',
-      'show me inter company shipments',
-      'show all orders with high priority',
-      'get me orders with open status',
-      'orders made today',
-      'show shipments sent to', // this might be dynamic, e.g., "show shipments sent to XYZ"
-    ];
     if (this.value.includes(' ')) {
       this.checkspc = true;
     }
