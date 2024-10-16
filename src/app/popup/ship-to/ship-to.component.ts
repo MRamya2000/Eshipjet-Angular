@@ -49,6 +49,7 @@ export class ShipToComponent implements OnInit, OnDestroy {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['shipment'] && this.shipment) {    
+      debugger
       this.addressBook={
         COMPANY: this.shipment.COMPANY,
       CONTACT: this.shipment.CONTACT,
@@ -61,7 +62,7 @@ export class ShipToComponent implements OnInit, OnDestroy {
       COUNTRY: this.shipment.COUNTRY,
       PHONE: this.shipment.PHONE,
       AddressType: this.shipment.AddressType,
-      // EMAIL: this.shipment.EMAIL,
+      EMAIL: this.shipment.EMAIL,
       IsActive:true
       }
     }
