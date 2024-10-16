@@ -214,7 +214,8 @@ export class EtradeDocumentComponent {
           }
           this.thumbnailDetails={
             Title:'Electronic Document Details',
-            buttonName:'Add Electronic Document Details',
+            buttonName:'Add EDD',
+            splitbuttonName: "EDD",
             documentCountList:documentCountList,
             totalCountLabel: 'Total Electronic Document Details'
           }

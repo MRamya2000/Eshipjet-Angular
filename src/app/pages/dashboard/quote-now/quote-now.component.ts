@@ -3405,7 +3405,7 @@ constructFinalData(shippingData, carrierRates) {
           "Ship To City": shippingData.ShipTo.CITY,
           "Ship To Zip": shippingData.ShipTo.ZIPCODE,
           "Ship To Country": shippingData.ShipTo.COUNTRY,
-          "Total Weight": totalWeight.toFixed(2) || 3.3, // Convert to 2 decimal places
+          "Total Weight": totalWeight || 3.3, // Convert to 2 decimal places
           "Package Count": shippingData.Packages.length || 1,
           "Carrier": rate.Carrier,
           "Service Name": rate.serviceName,
