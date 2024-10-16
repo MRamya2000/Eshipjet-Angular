@@ -113,6 +113,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
                 private sharedService : SharedService,
                 private erpService : ERPSHIPService, 
                 private dialogService: DialogService) { }
+
   ngOnChanges(changes: SimpleChanges): void {
     if(this.autopackFlag)
     {
@@ -720,7 +721,7 @@ deleteAllHU()
           // Add a new packed item if it doesn't exist
           this.packedItems.push({
             HU: response.HU,
-            Weight: response.Weight || '',
+            Weight: response.Weight || '11',
             WeightUnits: response.Weightunits,
             dimension: response.Dimension || '',
             dimensionUnits: response.DimensionUnits,
@@ -1194,7 +1195,7 @@ mapDataToProducts(data: any): void {
           // Add a new packed item if it doesn't exist
           this.packedItems.push({
             HU: response.HU,
-            Weight: response.Weight || '',
+            Weight: response.Weight || '11',
             WeightUnits: response.Weightunits,
             dimension: response.Dimension || '',
             dimensionUnits: response.DimensionUnits,
