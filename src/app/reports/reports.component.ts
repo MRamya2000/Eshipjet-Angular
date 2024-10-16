@@ -153,6 +153,7 @@ export class ReportsComponent implements AfterViewInit {
         this.appendshipmentsbyvolume(responsedata);
         this.appendshipmentsbyweight(responsedata);
         this.appendshipmentsbyfreight(responsedata);
+        this.appendshipmentbycountry(responsedata)
         this.transformResponse(responsedata.getShipmentsMatrix);
       });
   }
@@ -205,6 +206,7 @@ export class ReportsComponent implements AfterViewInit {
       return { name: carrier, value: totalValue };
     });
   }
+  
   barChartData = [];
   appendshipmentsbyfreight(responsedata: any) {
     const carriers = responsedata.getCountByShipmentbyFreight.carriers;
@@ -220,6 +222,22 @@ export class ReportsComponent implements AfterViewInit {
       return { name: carrier, value: totalValue };
     });
   }
+
+pieChartData3 =[]
+appendshipmentbycountry(responsedata: any){
+  const carriers = responsedata.getCountByShipmentbyFreight.carriers;
+    const datasets = responsedata.getCountByShipmentbyFreight.datasets;
+
+    this.pieChartData3 = carriers.map((carrier) => {
+      // Sum the dataset for the current carrier
+      const totalValue = datasets[carrier].reduce(
+        (acc, value) => acc + value,
+        0
+      );
+      return { name: carrier, value: totalValue };
+    });
+    
+}
 
   // pieChartData1 = [
   //   { name: 'Warehouse', value: 14 },
