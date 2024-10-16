@@ -82,10 +82,10 @@
 
                     <div class="col-3 pb-0 pt-0 header-item-width">
                         <div class="grid m-0">
-                            <div class="col-4 pb-0">
+                            <div class="col-5 pb-0">
                                 <label class="lbl-css" for="shipmenttype"> Shipment Type</label>
                             </div>
-                            <div class="col-8">
+                            <div class="col-7">
                                 <p-dropdown id="shipmenttype" [options]="ShipmentTypes" [filter]="true"
                                     [(ngModel)]="shipment.HeaderInfo.ShipmentType" (onChange)="onShipmentType()">
                                 </p-dropdown>
@@ -108,6 +108,17 @@
                     </div>
                     <div class="col-3 pb-0 pt-0 header-item-width">
                         <div class="grid m-0">
+                            <div class="col-5 pb-0">
+                                <label class="lbl-css" for="shipmenttype"> Shipment Date </label>
+                            </div>
+                            <div class="col-7">
+                                <p-calendar class="calendar-sec" [(ngModel)]="shipment.HeaderInfo.ShipDate"
+                                    showIcon="true" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-3 pb-0 pt-0 header-item-width">
+                        <div class="grid m-0">
                             <div class="col-4 pb-0">
                                 <label class="lbl-css" for="recipient">Requester</label>
                             </div>
@@ -118,17 +129,6 @@
                             </div>
                         </div>
 
-                    </div>
-                    <div class="col-3 pb-0 pt-0 header-item-width">
-                        <div class="grid m-0">
-                            <div class="col-4 pb-0">
-                                <label class="lbl-css" for="shipmenttype"> Shipment Date </label>
-                            </div>
-                            <div class="col-8">
-                                <p-calendar class="calendar-sec" [(ngModel)]="shipment.HeaderInfo.ShipDate"
-                                    showIcon="true" />
-                            </div>
-                        </div>
                     </div>
                     <div class="col-1">
 

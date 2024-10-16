@@ -606,3 +606,11 @@
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 1000;
 }
+
+::ng-deep .p-dropdown-panel {
+  width: 390px;
+}
+
+::ng-deep .p-dropdown {
+  width: 390px !important;
+}
