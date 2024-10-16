@@ -19,6 +19,9 @@ export class ShipToComponent implements OnInit, OnDestroy {
   @Input() addressTypes: any;
   @Input() countries: any;
   @Output() formError: EventEmitter<any> = new EventEmitter<any>();
+  @Input() headerTitle: any;
+  @Output() shipFromResponse: EventEmitter<any> = new EventEmitter<any>();
+
   addressBook:any;
   constructor(
     private dataService: GetAllDataService,
@@ -38,7 +41,7 @@ export class ShipToComponent implements OnInit, OnDestroy {
       COUNTRY: '',
       PHONE: '',
       EMAIL: '',
-      ADDRESS_TYPE:'',
+      AddressType:'',
       IsActive:true
   }
   console.log(this.addressTypes);
@@ -57,7 +60,7 @@ export class ShipToComponent implements OnInit, OnDestroy {
       ZIPCODE: this.shipment.ZIPCODE,
       COUNTRY: this.shipment.COUNTRY,
       PHONE: this.shipment.PHONE,
-      ADDRESS_TYPE: this.shipment.ADDRESS_TYPE,
+      AddressType: this.shipment.AddressType,
       // EMAIL: this.shipment.EMAIL,
       IsActive:true
       }
@@ -155,11 +158,20 @@ findMoreDetails(text: string, id: string) {
   
   
   saveShipTo(): void{
-    if (this.validform()){
-      this.service.updateShipToDetails(this.addressBook).subscribe((data) => {
-        this.showPopUp = false;
-      })
+    if(this.headerTitle=='Create Address'){
+      if (this.validform()){
+        this.service.updateShipToDetails(this.addressBook).subscribe((data) => {
+          this.showPopUp = false;
+          this.ngOnInit();
+
+        })
+      }
+    }else{
+      this.shipFromResponse.emit(this.addressBook);
+      this.showPopUp = false;
+      this.ngOnInit();
     }
+    
     
   }
 
@@ -224,7 +236,7 @@ validform(){
     this.formError.emit('Phone is required');
     return false
   }
-  else if(!this.addressBook.ADDRESS_TYPE){
+  else if(!this.addressBook.AddressType){
     this.formError.emit('Address Type is required');
     return false
   }

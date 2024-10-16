@@ -14,6 +14,7 @@ import {orderTypes} from '../masters-json-data/orderTypesMaster';
 import {erpMaster} from '../masters-json-data/erpMaster';
 import {productsMaster} from '../masters-json-data/productsMaster';
 import { shipmentStatusMaster } from '../masters-json-data/shipmentStatusMaster';
+import { thirdPartyMaster } from '../masters-json-data/thirdPartyConfigration';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 
 
@@ -35,7 +36,8 @@ export class CommonMasterComponent {
     orderTypes,
     erpMaster,
     shipmentStatusMaster,
-    productsMaster
+    productsMaster,
+    thirdPartyMaster
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;

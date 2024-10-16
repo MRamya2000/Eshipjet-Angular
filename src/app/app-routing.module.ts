@@ -262,6 +262,12 @@ const routes: Routes = [
         pathMatch: 'full',
         data:{masterName: 'productsMaster'}
       },
+      {
+        path: 'thirdparty',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'thirdPartyMaster'}
+      },
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,
