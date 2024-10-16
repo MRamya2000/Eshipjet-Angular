@@ -102,7 +102,6 @@ export class DashboardHeaderComponent implements OnInit {
     }
   ]
 
-  showSidebar: boolean = false;
   //filters
   history_filters: any = {};
   history_filter_xfields: any[] = [];
@@ -844,8 +843,7 @@ export class DashboardHeaderComponent implements OnInit {
         
       },
     });
-      
-    
+    this.overlayPanel.hide();
   }
 
   updateHeaderFormData(data) {
@@ -902,7 +900,6 @@ export class DashboardHeaderComponent implements OnInit {
 
   openTimelineSidebar(event)
   {  
-    this.showSidebar = true;
     this.getTimelineData();
     setTimeout(() => {
       this.showOverlaypopup(event);
