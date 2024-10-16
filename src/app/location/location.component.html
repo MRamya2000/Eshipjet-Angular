@@ -307,6 +307,83 @@
 </ng-template>
 </p-sidebar>
 
+<p-sidebar position="right" 
+  [dismissible]="false" 
+  [style]="{'width': '45%', 'height': '97.5vh', 'margin-top':'-5rem'}"  
+  [showCloseIcon]="false" 
+  [modal]="false" 
+  [(visible)]="costCenterImport">
+  <app-warning-popup></app-warning-popup>
+  <ng-template pTemplate="header">
+      <span style="padding: 11px" class="font-semibold text-xl">Import Location</span>
+      <button
+          type="button"
+          class="p-button p-component p-button-icon-only"
+          style="float: right; margin: 5px;"
+          (click)="closeSidebar()"
+          aria-label="Close">
+          <span class="p-button-icon p-c" aria-hidden="true">
+              <i class="pi pi-times" style="font-size: 1.5em;"></i>
+          </span>
+      </button>
+  </ng-template>
+  
+  <div style="padding: 20px;height: 62vh;">
+    <div class="row mb-3">
+      <div class="col-md-6 d-flex align-items-center">
+          <label for="batchId" class="p-d-block">Location ID</label>
+          <input id="batchId" type="text" pInputText  class="form-control" />
+      </div>
+      <div class="col-md-6 d-flex align-items-center">
+          <label for="description" class="p-d-block">Description</label>
+          <input id="description" type="text" pInputText  class="form-control" />
+      </div>
+      <!-- <div class="col-md-4 d-flex align-items-center">
+          <label for="batchSource" class="p-d-block">Batch Source</label>
+          <input id="batchSource" type="text" pInputText [(ngModel)]="batchSource" class="form-control" />
+      </div> -->
+  </div>
+  <div class="p-field file-upload mt-5">
+    <!-- <label>Upload File</label> -->
+    <p-fileUpload 
+        name="file" 
+        url="YOUR_UPLOAD_URL" 
+        accept=".xlsx" 
+        maxFileSize="1000000" 
+        class="mb-5 mt-5"
+        (onUpload)="onFileSelected($event)">
+        <ng-template pTemplate="content">
+            <div class="upload-area">
+                <span class="upload-instruction">Please drag and drop your CSV or Excel file here, and I'll take care of the rest!</span>
+                <button class="frieghtCancelBtn mt-4" (click)="fileUploadInput.click()">Select file</button>
+                <input type="file" accept=".xlsx" #fileUploadInput style="display: none;" (change)="onFileSelected($event)" />
+            </div>
+        </ng-template>
+    </p-fileUpload>
+    <button class="frieghtCancelBtn mt-5" (click)="downloadTemplate()">Download Sample</button>
+
+    <div *ngIf="costCenterDetails?.length > 0" class="row mt-4">
+      <span>Total {{costCenterDetails?.length}} orders will be imported</span>
+    </div>
+    <div *ngIf="ErrorfromExcel" class="row mt-4">
+      <span style="color: red;font-weight: 700;"> {{errorMessage}}  </span>
+    </div>
+</div>
+</div>
+
+
+<div class="flex justify-content-between flex-wrap" style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-15rem;margin-left:5px !important;margin-right:5px !important">
+  <div class="flex">
+      <!-- <button (click)="closeSidebar()" class="frieghtCancelBtn">Cancel
+      </button> -->
+  </div>
+  <div class="flex"></div>
+  <div class="flex">
+      <button (click)="finishImport()" class="frieghtReviewBtn">Finish Importing
+      </button>
+  </div>
+</div>
+</p-sidebar>
 
 
 <app-warning-popup></app-warning-popup>

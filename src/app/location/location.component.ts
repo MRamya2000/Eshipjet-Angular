@@ -11,6 +11,8 @@ import { ZIndexService } from '../services/zindex.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import { LoqateService } from '../loqate.service';
+import * as XLSX from 'xlsx';
+
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -254,12 +256,21 @@ export class LocationComponent {
     });
   }
 
-  locationSidebar(){
-    this.resetForm()
-    this.isEditLocation=false;
-    this.zIndexService.setZIndex(true);
-    this.addLocationFlag=true;
-    this.showSidebarOverlay = true;
+  locationSidebar(data){
+  
+    if(data === "Import")
+    {
+      this.zIndexService.setZIndex(true);
+      this.costCenterImport = true;
+    }
+    else{
+      this.resetForm()
+      this.isEditLocation=false;
+      this.zIndexService.setZIndex(true);
+      this.addLocationFlag=true;
+      this.showSidebarOverlay = true;
+      console.log(data);
+    }
   }
   handleSidebarHide(){
     this.showSidebarOverlay = false;
@@ -267,14 +278,14 @@ export class LocationComponent {
     this.addLocationFlag = false;
   }
   editLocationSidebar(data){
-    this.locationSidebar()
+    this.locationSidebar('Add')
     this.locationdata=data;
     this.isEditLocation=true;
   }
   downloadFile(): void {
     alert('DOWNLAOD STARTED');
   }
-
+  costCenterImport : boolean = false;
   saveLocation() {
     if (this.validform()) {
      
@@ -506,6 +517,154 @@ ConfirmPopup = (data) => {
 
     }
   )
+}
+closeSidebar()
+{
+  this.costCenterImport = false;
+  this.costCenterImport = false;
+  // this.zIndexService.setZIndex(false);
+  setTimeout(() => {
+    this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
+}, 1500); // 1500 milliseconds = 1.5 seconds
+
+}
+
+
+onFileSelected(event: any) {
+  const fileInput = event.target;
+  let file = fileInput.files[0];
+
+  if (file) {
+    this.readExcelFile(file);
+  }
+
+  // Reset the file input to allow the same file to be selected again
+  fileInput.value = ''; 
+}
+expectedHeaders = [
+  "REQUESTNO",
+  "SHIPDATE",
+  "SHIPTOCOMPANY",
+  "SHIPTOCONTACT",
+  "SHIPTOADDRESSLINE1",
+  "SHIPTOADDRESSLINE2",
+  "SHIPTOCITY",
+  "SHIPTOSTATE",
+  "SHIPTOCOUNTRY",
+  "SHIPTOZIPCODE",
+  "SHIPTOPHONE",
+  "SHIPTOEMAIL",
+  "CARRIER",
+  "SERVICE",
+  "TOTALWEIGHT",
+  "SHIPMENTTYPE",
+  "DIMENSIONS",
+  "MATERIALID",
+  "HTSCODE",
+  "DESCRIPTION",
+  "COUNTRYOFORIGIN",
+  "WEIGHT",
+  "LTLCLASS",
+  "NMFCNO",
+  "NOOFBOXES",
+  "WEIGHTUNIT",
+  "QTY",
+  "QTYUNIT",
+  "UNITVALUE",
+  "ECCN",
+  "ITNNUMBER",
+  "FREIGHTCURRENCY"
+];
+
+ErrorfromExcel : boolean = false;
+errorMessage : any;
+readExcelFile(file: File) {
+  const reader = new FileReader();
+  reader.onload = (e: any) => {
+    const binaryStr = e.target.result;
+    const workbook = XLSX.read(binaryStr, { type: 'binary' });
+
+    // Assuming you want to read the first sheet
+    const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+    const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+    // Map the data to a structured JSON format
+    if (jsonData.length > 0) {
+      const headers: any = jsonData[0]; // The first row contains the headers
+
+      // Compare headers with expected headers
+      const missingHeaders = this.expectedHeaders.filter(expected => !headers.includes(expected));
+      const extraHeaders = headers.filter(header => !this.expectedHeaders.includes(header));
+
+      if (missingHeaders.length > 0 || extraHeaders.length > 0) {
+        this.ErrorfromExcel = true;
+        console.error('Header mismatch found!');
+        if (missingHeaders.length > 0) {
+          console.error('Missing headers:', missingHeaders.join(', '));
+          this.ErrorfromExcel = true;
+        }
+        if (extraHeaders.length > 0) {
+          console.error('Unexpected headers:', extraHeaders.join(', '));
+        }
+         this.errorMessage = `Header mismatch found! \n\n Missing headers: ${missingHeaders.join(', ')} \n\n Unexpected headers: ${extraHeaders.join(', ')}`
+        throw new Error('Header mismatch found! Please make sure the Excel file contains the correct headers.');
+      }
+
+      const rows = jsonData.slice(1); // The rest are data rows
+      
+      const structuredData = rows.map(row => {
+        const rowData: { [key: string]: any } = {};
+        headers.forEach((header: string, index: number) => {
+          rowData[header] = row[index]; // Map header to row value
+        });
+        return rowData;
+      });
+
+      this.userDetails = this.userdata.getDecryptedCookie('details');
+      console.log(this.userDetails);
+      console.log('Structured JSON Data:', structuredData);
+      
+      let payload = structuredData.map(element => {
+        return this.formatJsonPayload(element); // Assuming formatJsonPayload returns a value
+      });
+      console.log(payload);
+      this.costCenterDetails = payload;
+      this.ErrorfromExcel = false;
+
+    } else {
+      console.error('No data found in the Excel file.');
+    }
+  };
+
+  reader.readAsBinaryString(file);
+}
+
+formatJsonPayload(sourceData: any): any {
+  const currentDate = new Date();
+  const formattedDate = currentDate.toISOString(); // Format to ISO string
+  const carrier = this.costCenterDetails?.carrieraccounts.find(service => service.CarrierName === sourceData.CARRIER);
+  console.log(carrier);
+
+  const payload = {
+  };
+
+  return payload;
+}
+
+
+downloadTemplate() {
+  const link = document.createElement('a');
+  link.href = 'assets/templates/BatchShipment.xlsx'; // Update the path to your template file
+  link.download = 'BatchShipment.xlsx';
+  link.click();
+}
+
+costCenterDetails:any;
+userDetails : any;
+
+finishImport()
+{
+  
 }
   
 }
