@@ -50,7 +50,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   @Input() shipment!: any;
   @Input() refreshFlag: boolean = false;
   @ViewChild('adddimension') dimensionOver: OverlayPanel;
-
+  @Input() Cartonization: boolean = false;
 
   dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
   dimensionNameFlag: boolean;
@@ -113,6 +113,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
                 private sharedService : SharedService,
                 private erpService : ERPSHIPService, 
                 private dialogService: DialogService) { }
+
   ngOnChanges(changes: SimpleChanges): void {
     if(this.autopackFlag)
     {
@@ -720,7 +721,7 @@ deleteAllHU()
           // Add a new packed item if it doesn't exist
           this.packedItems.push({
             HU: response.HU,
-            Weight: response.Weight || '',
+            Weight: response.Weight || '11',
             WeightUnits: response.Weightunits,
             dimension: response.Dimension || '',
             dimensionUnits: response.DimensionUnits,
@@ -1194,7 +1195,7 @@ mapDataToProducts(data: any): void {
           // Add a new packed item if it doesn't exist
           this.packedItems.push({
             HU: response.HU,
-            Weight: response.Weight || '',
+            Weight: response.Weight || '11',
             WeightUnits: response.Weightunits,
             dimension: response.Dimension || '',
             dimensionUnits: response.DimensionUnits,
@@ -1394,7 +1395,7 @@ mapDataToProducts(data: any): void {
       return;
     }
 
-   
+   if(this.Cartonization){
     let data = {
       Dimension: this.form.value.dimensions,
       UnitWeight: this.form.value.weight,
@@ -1428,6 +1429,15 @@ mapDataToProducts(data: any): void {
         }
       }
     });
+   }else{
+    if(packType=="Pack"){
+      this.packItem(); // Call packItem function after closing the dialog
+    }
+    else{
+      this.packAllItems(); // Call packItem function after closing the dialog
+    }
+   }
+    
   }
 
   onRowClick(rowIndex: number): void {

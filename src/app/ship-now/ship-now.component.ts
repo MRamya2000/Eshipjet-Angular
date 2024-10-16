@@ -99,6 +99,7 @@ export class ShipNowComponent {
   shipFromToForRouteAndBill:any = {};
   additionalOptPopupData:any={};
   additionalOptionsFormData: any;
+  cartonizationValue: any;
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -1698,6 +1699,10 @@ export class ShipNowComponent {
   }
   colConfigReceiveData(data){
     const response = JSON.parse(JSON.stringify(data));
+    const cartonizationItem = response.find(item => item.header === "Cartonization");
+    if (cartonizationItem) {
+      this.cartonizationValue = cartonizationItem.visible;
+    }
     this.checkForShipNowConfiguration(response);
   }
 

@@ -43,7 +43,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   @ViewChild('ot') overlayPanel: OverlayPanel;
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   @ViewChild(ConfirmPopupComponent) alertPopup: ConfirmPopupComponent;
-  @ViewChild(AddressBookPopupComponent) popup: AddressBookPopupComponent;
+  @ViewChild(AddressBookPopupComponent) addressBookpopup: AddressBookPopupComponent;
   @ViewChild('adddimension') dimensionOver: OverlayPanel;
   @ViewChild(ShipToComponent) shipToPopup:  ShipToComponent;
 
@@ -79,6 +79,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
   addressTypes: Array<any> = [
     { label: 'Residential', value: 'Residential' },
     { label: 'Commercial', value: 'Commercial' },
+  ];
+
+  requesterValues: Array<any> = [
+    { label: 'Myself', value: 'Myself' },
+    { label: 'On Behalf', value: 'On Behalf' },
   ];
 
   shipMethods = [
@@ -242,6 +247,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   refreshDataFlag: boolean;
   addressBookCountries: any;
   thirdPartyFlag: boolean;
+  addAddressBookTitle: string;
   receiveData(data: any) {
     this.finalColumns = data.map(col=> ({...col}));
     this.allColumns = data.map(col=> ({...col}));
@@ -355,6 +361,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         Location: this.locationId,
         ShipmentType: '',
         Status: 'Open',
+        requester:'',
       },
       CarrierDetails: {
         Carrier: '',
@@ -385,6 +392,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         COUNTRY: '',
         PHONE: '',
         EMAIL: '',
+        AddressType:'',
       },
       ShipTo: {
         COMPANY: '',
@@ -398,6 +406,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         COUNTRY: '',
         PHONE: '',
         EMAIL: '',
+        AddressType:'',
       },
       InternationalDetails: {},
       Items: this.products,
@@ -820,7 +829,7 @@ if (descriptionIndex !== -1) {
     //this.shipment.HeaderInfo.ShipDate = '';
     this.shipment.HeaderInfo.CreatedDate = new Date();
     this.shipment.HeaderInfo.category = 'P1';
-
+    this.shipment.HeaderInfo.Requester='Myself';
     this.cdr.detectChanges();
   }
   clear() {
@@ -1793,7 +1802,7 @@ if (descriptionIndex !== -1) {
                 if(this.saveButtontitle=='Update'){
                   this.closeShipScreen();
                 }
-                
+
               }else{
               this.warningPopup.showWarning('failed to save');
               }
@@ -2210,7 +2219,7 @@ if (descriptionIndex !== -1) {
 
   showPopup(type) {
     this.showOverlayPopup = true;
-    this.popup.display = true;
+    this.addressBookpopup.display = true;
     this.formType = type;
     this.refreshDataFlag=true
   }
@@ -3253,13 +3262,12 @@ showLabel() {
     this.FreightShop_dialog = true;
   }
 
-  showPopupShipTo(): void {
+  showPopupShipTo(formtype): void {
+    this.addAddressBookTitle = formtype === 'ShipTo' ? 'Create Address' : 'On Behalf Information';
     this.shipToPopup.showPopUp = true;
-    this.addressBook=this.shipment.ShipTo
+    this.addressBook=this.shipment[formtype]
     this.refreshDataFlag=false
-    this.isDisabled=false
-    
-
+    this.isDisabled=false 
   }
  
   
@@ -3410,5 +3418,14 @@ validateAddress(response: any): boolean {
    // console.error('Address is invalid:', response);
     return false; // Address is not valid
   }
+}
+
+requesterOnChange(value){
+  if(value==='On Behalf'){
+    this.showPopupShipTo('ShipFrom');
+  }
+}
+requesterAddress(value){
+this.shipment.ShipFrom=value
 }
 }

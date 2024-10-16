@@ -1253,7 +1253,7 @@ body {
   margin-right: 16rem !important;
   float: right;
   margin-top: 0rem;
-  height: 60vh;
+  height: 45vh;
 }
 
 .shipping-label-array-closed{
@@ -1291,6 +1291,10 @@ body {
     // margin-top:5rem;
   }
 }
+.copilotcontent .flex-item-header{
+  display:flex;
+  align-items: left;
+}
 
 
 /// Here Comes Shipping Label 
@@ -1306,7 +1310,7 @@ body {
   margin-right: 9rem;
   float: right;
   margin-top: 0rem;
-  height: 60vh;
+  height: 45vh;
 }
 
 .shipping-label-array-closed{

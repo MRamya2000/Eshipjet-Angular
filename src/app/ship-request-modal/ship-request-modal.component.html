@@ -58,7 +58,7 @@
             <div class="add-ship-request-header">
                 <div class="grid m-0">
                     <div class="col-2 pb-0 pt-0 pl-3 pr-0">
-                        <div class="col-12">
+                        <div class="col-10">
                             <div class="attachment-icon-css">
                                 <img src="../../assets/images/attchment-icon.png" class="attachmentimagecss" />
                                 <p-dropdown class="vertical-align-middle attachment-dropdown"
@@ -82,10 +82,10 @@
 
                     <div class="col-3 pb-0 pt-0 header-item-width">
                         <div class="grid m-0">
-                            <div class="col-4 pb-0">
+                            <div class="col-5 pb-0">
                                 <label class="lbl-css" for="shipmenttype"> Shipment Type</label>
                             </div>
-                            <div class="col-8">
+                            <div class="col-7">
                                 <p-dropdown id="shipmenttype" [options]="ShipmentTypes" [filter]="true"
                                     [(ngModel)]="shipment.HeaderInfo.ShipmentType" (onChange)="onShipmentType()">
                                 </p-dropdown>
@@ -108,14 +108,27 @@
                     </div>
                     <div class="col-3 pb-0 pt-0 header-item-width">
                         <div class="grid m-0">
-                            <div class="col-4 pb-0">
+                            <div class="col-5 pb-0">
                                 <label class="lbl-css" for="shipmenttype"> Shipment Date </label>
                             </div>
-                            <div class="col-8">
+                            <div class="col-7">
                                 <p-calendar class="calendar-sec" [(ngModel)]="shipment.HeaderInfo.ShipDate"
                                     showIcon="true" />
                             </div>
                         </div>
+                    </div>
+                    <div class="col-3 pb-0 pt-0 header-item-width">
+                        <div class="grid m-0">
+                            <div class="col-4 pb-0">
+                                <label class="lbl-css" for="recipient">Requester</label>
+                            </div>
+                            <div class="col-8">
+                                <p-dropdown id="requester" [options]="requesterValues"
+                                [(ngModel)]="shipment.HeaderInfo.Requester" (onChange)="requesterOnChange($event.value)">
+                            </p-dropdown>
+                            </div>
+                        </div>
+
                     </div>
                     <div class="col-1">
 
@@ -129,7 +142,7 @@
                     <div class="col-6 pt-0 pb-0 pl-0 pr-0">
                         <!-- Ship from  -->
                          <div class="tab-icon">
-                        <i (click)="showPopupShipTo()" class="fa-regular fa-plus" style="cursor: pointer; margin-left: 10px; font-size: 20px;"></i>
+                        <i (click)="showPopupShipTo('ShipTo')" class="fa-regular fa-plus" style="cursor: pointer; margin-left: 10px; font-size: 20px;"></i>
                          </div>
                         <p-tabView class="shipto-sec" [(activeIndex)]="activeTabIndex">
                             <p-tabPanel header="Ship From">
@@ -615,11 +628,11 @@
     </div>
 </div>
 
-<app-address-book-popup #popup [refreshFlag]="refreshDataFlag" (onSelect)="handleAddressSelect($event)" (onClose)="handlePopupClose()">
+<app-address-book-popup #addressBookpopup [refreshFlag]="refreshDataFlag" (onSelect)="handleAddressSelect($event)" (onClose)="handlePopupClose()">
 </app-address-book-popup>
 <app-ship-to *ngIf="loadAddressbook" #shipToPopup (formError)="AddAddressBookError($event)"
-[shipment]="addressBook" [addressTypes]="addressTypes" 
- [isDisabled]="isDisabled" [countries]="addressBookCountries"
+[shipment]="addressBook" [addressTypes]="addressTypes"  (shipFromResponse)="requesterAddress($event)"
+ [isDisabled]="isDisabled" [countries]="addressBookCountries" [headerTitle]="addAddressBookTitle"
  (onClose)="handlePopupClose()"></app-ship-to>
 
 <app-warning-popup></app-warning-popup>

@@ -141,6 +141,7 @@
                   <span>Address Book </span>
                 </a>
               </li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/etrade-documents')"><span>Electronic Trade Document</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/users')"><span>Users</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/roles')"><span>Roles</span></a></li>
               <li role="menuitem">
@@ -480,7 +481,10 @@
 
 <p-dialog [(visible)]="profileflag" [style]="{ width: '70%' }" [header]="'Profile : ' + udetails['user_id']  "
           [modal]="true" styleClass="p-fluid">
-
+        
+          <div class="form-section">
+            <div class="contact-info-card">
+                <p-card class="titleTypoh3 ">
   <div class="grid p-fluid">
     <div class="col-12 md:col-12 mt-3" hidden="true">
       <span class="p-float-label">
@@ -506,7 +510,6 @@
         <label>Address1</label>
       </span>
     </div>
-
     <div class="col-12 md:col-6 mt-3">
       <span class="p-float-label">
         <input type="text" pInputText [(ngModel)]="user['Address2']" />
@@ -551,12 +554,17 @@
     </div>
 
 
-    <p-image [src]="'data:image/png;base64,' + user['Image']" alt="Image" width="150" [preview]="true"></p-image>
+    <p-image [src]="'data:image/png;base64,' + user['Image']" alt="Image" width="50" [preview]="true"></p-image>
     <p-fileUpload name="myfile" [maxFileSize]="50000" accept="{{filetype}}" mode="basic" chooseLabel="Select Image"
                   (onSelect)="fileToBase64($event.files[0])"></p-fileUpload>
 
 
 
   </div>
-  <button pButton pRipple label="Save" icon="pi pi-check" class="p-button-sm" (click)="Save()"></button>
+  </p-card>
+  </div>
+  </div>
+  <div class="p-d-flex profileSave">
+    <button class="btn-default-css btnSave m-0" icon="pi pi-check" (click)="Save()">Save</button>
+    </div>
 </p-dialog>

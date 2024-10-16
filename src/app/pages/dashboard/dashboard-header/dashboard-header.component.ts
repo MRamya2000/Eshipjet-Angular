@@ -102,7 +102,6 @@ export class DashboardHeaderComponent implements OnInit {
     }
   ]
 
-  showSidebar: boolean = false;
   //filters
   history_filters: any = {};
   history_filter_xfields: any[] = [];
@@ -618,11 +617,15 @@ export class DashboardHeaderComponent implements OnInit {
       const currentDate = new Date();
       const nextWeekDate = new Date();
       nextWeekDate.setDate(currentDate.getDate() - 6);
+
+      const nextDayDate = new Date();
+      nextDayDate.setDate(nextDayDate.getDate() + 2);
   
       // Initialize filter form with default values
       this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
       this.filterForm.get('status').patchValue('Shipped');
       this.filterForm.get('fromdate').patchValue(nextWeekDate);
+      this.filterForm.get('todate').patchValue(nextDayDate);
       this.filterForm.get('carrier').patchValue('');
       this.filterForm.get('feedersystem').patchValue('');
   
@@ -844,8 +847,7 @@ export class DashboardHeaderComponent implements OnInit {
         
       },
     });
-      
-    
+    this.overlayPanel.hide();
   }
 
   updateHeaderFormData(data) {
@@ -902,7 +904,6 @@ export class DashboardHeaderComponent implements OnInit {
 
   openTimelineSidebar(event)
   {  
-    this.showSidebar = true;
     this.getTimelineData();
     setTimeout(() => {
       this.showOverlaypopup(event);

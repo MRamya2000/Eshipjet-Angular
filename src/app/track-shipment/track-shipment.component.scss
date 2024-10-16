@@ -8,13 +8,16 @@
 :host ::ng-deep .layout-topbar.ng-star-inserted {
   position: relative !important;
 }
-::ng-deep .p-sidebar-header {
-  display: flex !important;
-  justify-content: space-between !important;
-  background-color: white;
+  
+:host ::ng-deep .p-sidebar-header { 
   padding: 10px !important;
-  border-bottom: 1px solid #eee !important;
+ background-color: #F5F5F5 !important;
+  font-family: AvenirNextCyrMedium !important;
+  box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
+  margin-bottom: 10px;
+  height: 64px !important;
 }
+
 ::ng-deep .p-component-overlay{
   width: 45%;
 }
@@ -474,8 +477,7 @@ h3 {
 
 .tracking-container {
   width: 100%;
-  // max-width: 800px;
-  margin-top: 10px;
+  margin-top: 15px;
   padding: 20px;
   border-radius: 8px;
   padding-top: 10px;
@@ -599,6 +601,7 @@ td[rowspan] {
   display: grid;
   grid-template-columns: 1fr 2fr; 
   gap: 0;
+  font-family: AvenirNextCyrMedium !important;
 }
 
 .grid-row {
@@ -608,7 +611,7 @@ td[rowspan] {
 .grid-label, .grid-value {
   padding: 10px;
   background-color: #ffffff;
-  font-family: AvenirNextCyrMedium !important;
+  font-size: 12px !important;
 }
 
 .grid-row:nth-child(odd) .grid-label,
@@ -646,6 +649,7 @@ td[rowspan] {
   word-wrap: break-word; 
   overflow-wrap: break-word; 
   white-space: normal; 
+  font-size: 12px !important;
 }
 
 :host ::ng-deep .p-datatable-wrapper{

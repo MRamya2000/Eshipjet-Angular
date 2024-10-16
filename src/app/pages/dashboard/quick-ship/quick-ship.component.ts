@@ -1081,7 +1081,7 @@ export class QuickShipComponent {
   }
   batchShipDetailsDropdown : any;
   ngOnInit(): void {
-    this.loadStoredResponses();
+ 
     this.router.events.subscribe(event => {
       if (event instanceof NavigationStart) {
         // Update the loader text on route change start
@@ -1105,6 +1105,7 @@ export class QuickShipComponent {
       this.isProgressDataAvl = true;
       this.locationData = data;
       if (this.locationData != undefined) {
+        this.loadStoredResponses();
         this.xfservice
           .getxFormRecordsByFromName('ShipRequest')
           .subscribe((data: any) => {
@@ -2500,6 +2501,7 @@ async shipBatchNow() {
         alertSound.play().catch(error => {
             console.error("Error playing sound:", error);
         });
+ 
 
           if(getError.length > 0)
           {
@@ -2518,6 +2520,7 @@ async shipBatchNow() {
               summary: 'Quick Shipment',
               detail: 'Quick Shipment Processed Successfully',
           });
+          this.additionalInfo = "";
   
 
       }
@@ -3034,13 +3037,27 @@ filterShipRequests() {
   // Append the new filtered requests to the existing filteredShipRequests array
 
 }
-
+voidBtnEnable : boolean = false;
+shipbtnDisable : boolean = true;
 getOpenOrders()
 { 
   this.sendFilteredData = [];
  let payload = this.additionalInfo;
  this.xfservice.getOpenOrders(payload).subscribe((data) => {
-  console.log(data);
+  console.log(data?.[0]?.details.HeaderInfo.Status);
+  let status = data?.[0]?.details.HeaderInfo.Status;
+  if(status === "Shipped")
+  {
+    this.voidBtnEnable = true;
+    this.shipbtnDisable = true;
+    this.messageService.add({
+      key: 'tc',
+      severity: 'error',
+      summary: 'Quick Ship',
+      detail: 'Shippment is already processed for this order.',
+    });
+    return;  // Exit if already processing
+  }
   if(data.length > 0)
   {
 
@@ -3123,58 +3140,76 @@ this.shipBatchNow().finally(() => {
 
     // Compare dates; if they are the same, show the stored responses
     if (storedDate.getTime() === currentDate.getTime()) {
-      console.log(storedResponses);
+      console.log('Stored responses:', storedResponses);
       storedResponses.forEach((item: any) => {
         const details = item;
-
+        console.log('Processing details:', details);
+    
         // Handling Status and Open/Close logic
         if (details?.HeaderInfo?.Status === 'Open') {
           details.items = this.generateOpenItems(details);
           details.isOpenStatus = true;
+          console.log('Status is Open:', details);
         } else if (details?.HeaderInfo?.Status === 'Shipped') {
           details.items = this.generateItems(details);
           details.isOpenStatus = false;
+          console.log('Status is Shipped:', details);
         } else if (details?.HeaderInfo?.Status === 'Cancelled') {
           details.items = this.generateItems(details);
           details.isOpenStatus = false;
+          console.log('Status is Cancelled:', details);
         } else {
           details.items = this.generateItems(details);
           details.isOpenStatus = false;
+          console.log('Status is Other:', details);
         }
-
+    
         // Handling TrackingNumber
         if (details?.Packages && details.Packages.length > 0) {
           const trackingNumber = details.Packages.find(pkg => pkg.TrackingNumber)?.TrackingNumber;
           details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
+          console.log('Tracking number:', details.TrackingNumber);
         }
-
+    
         // Handling CarrierDetails and ServiceName
         if (details?.CarrierDetails) {
+          console.log('CarrierDetails found:', details.CarrierDetails);
           const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
+          console.log('ServiceName to match:', serviceCodeToMatch);
+          console.log('ServiceName to match:', this.locationData?.carrierservices);
           const matchedService = this.locationData?.carrierservices.find(service => service.ServiceCode === serviceCodeToMatch);
-
+          console.log('Matched service:', matchedService);
+    
           if (matchedService) {
             const serviceName = matchedService.ServiceName;
+            console.log('Service name found:', serviceName);
             this.shipRequests.push({
               ...details,
               TrackingNumber: details?.TrackingNumber,
               ServiceName: serviceName,
             });
           } else {
+            console.log('No matched service, using original ServiceName:', details?.CarrierDetails.ServiceName);
             this.shipRequests.push({
               ...details,
               TrackingNumber: details?.TrackingNumber,
               ServiceName: details?.CarrierDetails.ServiceName,
             });
           }
+        } else {
+          console.log('No CarrierDetails found for:', details);
         }
       });
+    
       this.filteredShipRequests = storedResponses;
+      console.log('Filtered Ship Requests:', this.filteredShipRequests);
     } else {
       // Clear old data if the stored date is not today
+      console.log('Stored date is not today, clearing old data');
       localStorage.removeItem('shipmentResponses');
       localStorage.removeItem('shipmentTimestamp');
     }
+    
   }
 }
 

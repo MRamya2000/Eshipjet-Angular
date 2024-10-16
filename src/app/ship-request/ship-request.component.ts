@@ -827,7 +827,7 @@ export class ShipRequestComponent implements OnInit {
               return '#000'; // Black color for the borders
             },
           },
-          margin: [0, 30, 0, 20], // Margin around the table
+          margin: [0, 20, 0, 20], // Margin around the table
         },
 
         {
@@ -914,6 +914,12 @@ export class ShipRequestComponent implements OnInit {
             },
           ],
         },
+         // Payment Information Section
+         {
+          text: shipRequest.HeaderInfo.Requester == "On Behalf" ? 'Shipment Booked by - ' + shipRequest.Shipper.CONTACT + '  (On behalf of ' + shipRequest.ShipFrom.CONTACT + ')' : 'Shipment Booked by - ' + shipRequest.Shipper.CONTACT ,
+          style: 'subheader',
+          margin: [0, 10, 0, 0],
+        },
 
         // Adding a red horizontal line below the header
         {
@@ -933,7 +939,7 @@ export class ShipRequestComponent implements OnInit {
         {
           text: 'Copyright ©2024 eshipjet.ai, Inc. All rights reserved.',
           alignment: 'center',
-          margin: [0, -5, 0, 0],
+          margin: [0, -10, 0, -12],
         },
       ],
       styles: {
