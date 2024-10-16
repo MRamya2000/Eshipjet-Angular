@@ -909,7 +909,7 @@ export class ShipRequestComponent implements OnInit {
               width: '*',
               stack: [
                 { text: 'Account Number:', margin: [0, 10, 0, 0] },
-                { text: 'Billing Information:', margin: [0, 10, 0, 0] },
+                { text: 'Billing Information:', margin: [0, 10, 0, 10] },
               ],
             },
           ],
@@ -918,7 +918,7 @@ export class ShipRequestComponent implements OnInit {
          {
           text: shipRequest.HeaderInfo.Requester == "On Behalf" ? 'Shipment Booked by - ' + shipRequest.Shipper.CONTACT + '  (On behalf of ' + shipRequest.ShipFrom.CONTACT + ')' : 'Shipment Booked by - ' + shipRequest.Shipper.CONTACT ,
           style: 'subheader',
-          margin: [0, 10, 0, 0],
+          margin: [0, 2, 0, 2],
         },
 
         // Adding a red horizontal line below the header
@@ -939,7 +939,7 @@ export class ShipRequestComponent implements OnInit {
         {
           text: 'Copyright ©2024 eshipjet.ai, Inc. All rights reserved.',
           alignment: 'center',
-          margin: [0, -10, 0, -12],
+          margin: [0, -5, 0, -5],
         },
       ],
       styles: {
