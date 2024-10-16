@@ -1,11 +1,12 @@
-import { Component,Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import fedExFields from "./additional-info-details-data/fedExFields";
-import upsFields from "./additional-info-details-data/upsFields";
+import { Component,EventEmitter,Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import fedExFields,{FedExPopupFieldActionItems,fedExPopUpOptionalFields} from "./additional-info-details-data/fedExFields";
+import upsFields,{UPSPopupFieldActionItems} from "./additional-info-details-data/upsFields";
 import uspsFields from "./additional-info-details-data/uspsFields";
 import ltlGeneric from "./additional-info-details-data/ltlGeneric";
 import { ERPSHIPService } from '../../../../app/erpship.service';
 import { GetAllDataService } from 'src/app/services/ship-now/get-all-data.service';
 import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
+import { WarningPopupComponent } from 'src/app/popup/warning-popup/warning-popup.component';
 
 @Component({
   selector: 'app-routing-billing-detail',
@@ -17,6 +18,10 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
   @Input() refreshFlag: boolean = false;
   @Input() returnLabel: any={}
   todayDate: Date = new Date();
+  @Input() shipFromData: any={}
+  @Output() additionalOptPopupData = new EventEmitter<any>();
+  @Output() additionalOptionsData = new EventEmitter<any>();
+ @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   Original_LocationMasterData: any;
   carrierData: any [] = [];
   allCarrierServicesData:any [] = [];
@@ -40,9 +45,13 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
   additionalOptionsFormData : any = {
     returnLabel:this?.returnLabel.visible ?? false
   };
+  additionalOptionPopupData:any = {};
   isConsLoaded:boolean=false;
   costCenter :any = [];
   thirdPartyFlag: boolean;
+  selectedCarrier: any;
+  returnLabelpopUpData:any={};
+  popupValidation:any={};
   constructor( private xfservice: ERPSHIPService,private dataService:GetAllDataService,private shipNowService:ShipNowService) {
     this.todayDate = new Date();
     this.detailsData = {
@@ -51,6 +60,18 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
       'USPS':uspsFields,
       'YRC':ltlGeneric
     };
+    this.popupValidation = {
+      FedEx:fedExPopUpOptionalFields,
+      UPS:fedExPopUpOptionalFields
+    }
+    this.additionalOptionPopupData = {
+      'UPS': {
+        ...UPSPopupFieldActionItems
+      },
+      'FedEx':{
+        ...FedExPopupFieldActionItems
+      },
+    }
     this.xfservice.getLocationMasterData().subscribe((data) => {
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
       this.carrierData = this.Original_LocationMasterData?.carriers.filter((x: any) => x.LocationId == data['xLocationId']);
@@ -74,7 +95,8 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
  
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['shipment'] && this.shipment && this.isConsLoaded) {
+    if ((changes['shipment'] && this.shipment && this.isConsLoaded) || changes['shipFromData']) {
+        if(changes['shipment'] && this.shipment){
       const data=JSON.parse(JSON.stringify(this.shipment));
       this.shipment=data;
       const carrierName = this.shipment['CarrierDetails']?.['Carrier'];
@@ -93,6 +115,15 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
     this.shipment.CarrierDetails.ShippingAccount=this.shipment['CarrierDetails']['ShippingAccount']
     this.shipment.CarrierDetails.Note=this.shipment['CarrierDetails']['Note']
     this.dataService.setRoutingAndBillingData(this.shipment);
+    }else{
+      this.additionalOptionPopupData = {
+        [this.selectedCarrier]:{
+          returnLabel:this.shipFromData
+        }
+      }
+      this.returnLabelpopUpData=this.shipFromData;
+    }
+    
   }
   if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
     this.shipment.CarrierDetails.Note='';
@@ -115,6 +146,7 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
     if(event != undefined)
     {
       const value = event?.value?.CarrierName || event.CarrierName;
+      this.selectedCarrier = value;
       this.selectedCarrierData = this.detailsData[value] || [];
       if(Object.keys(this.returnLabel).length && this.returnLabel && this.returnLabel?.name == "returnLabel"){
         this.additionalOptionsFormData.returnLabel = this.returnLabel?.visible;
@@ -157,7 +189,7 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
       }
     }
   }
-  onEditClick(event: any,fieldData: any){
+  onIconClick(event: any,fieldData: any){
     this.popupHeader = fieldData.popupTitle
     this.popupVisible = true;
     this.popupFields = fieldData.popupFields;
@@ -172,6 +204,16 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
     this.popupVisible = false;
     this.popupFields = [];
     this.popupCls = "";
+    this.additionalOptionPopupData = {
+      'UPS': {
+        ...UPSPopupFieldActionItems
+      },
+      'FedEx':{
+        ...FedExPopupFieldActionItems
+      },
+    }
+    this.returnLabelpopUpData={};
+
   }
   onAddDetailsDropdownChange(event,data:any){
   };
@@ -270,4 +312,48 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
       this.shipment.CarrierDetails.BillingCountry='';
     }
   }
+  onAdditionalServicePopSave(){
+    if(this.validatePopUpFields()){
+      this.additionalOptPopupData.emit(this.additionalOptionPopupData);
+      this.popupVisible = false;
+    }
+   
+  }
+  onAdditioanlOptPopupInput(evt,fieldData){
+    this.additionalOptionPopupData = {
+      ...this.additionalOptionPopupData,
+      [this.selectedCarrier]:{
+        ...this.additionalOptionPopupData[this.selectedCarrier],
+        [fieldData?.parentName]:{
+          ...this.additionalOptionPopupData[this.selectedCarrier][fieldData?.parentName],
+          [fieldData?.name]:evt
+        }
+      }
+    }
+  }
+  onAdditionalInfoCheckbox(evt,field){
+    this.additionalOptionsData.emit(this.additionalOptionsFormData);
+  }
+  validatePopUpFields(){
+    let Optfields =this.popupValidation[this.selectedCarrier],
+     validFlag = true,
+     warning = "";
+    for(let field in this.shipFromData){
+      if(!this.returnLabelpopUpData.hasOwnProperty(field)){
+        validFlag = false;
+        warning = field+ " is Required";
+        break;
+
+      }
+
+      if((!Optfields.hasOwnProperty(field)) && !this.returnLabelpopUpData[field] ){
+        validFlag = false;
+        warning = field+ " is Required";
+        break;
+      }
+    }
+    !validFlag && warning && this.warningPopup?.showWarning(warning);
+    return validFlag;
+  }
+  
 }
