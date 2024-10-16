@@ -28,7 +28,7 @@
             </div>
             <div class="col-9">
               <p-dropdown  [(ngModel)]="selectedBatchID"   (onChange)="onBatchSelect($event)"
-              placeholder="Select Batch ID" id="ordertype" [filter]="true" [options]="batchShipDetailsDropdown" maxlength="35"></p-dropdown>
+              placeholder="Select Batch ID" id="ordertype" [filter]="true" [options]="batchShipDetailsDropdown"></p-dropdown>
             </div>
           </div>
         </div>
@@ -303,7 +303,7 @@
       </div>
       <div class="col-md-6 d-flex align-items-center">
           <label for="description" class="p-d-block">Description</label>
-          <input id="description" type="text" pInputText [(ngModel)]="description" class="form-control" />
+          <input id="description" type="text" pInputText [(ngModel)]="description" maxlength="35" class="form-control" />
       </div>
       <!-- <div class="col-md-4 d-flex align-items-center">
           <label for="batchSource" class="p-d-block">Batch Source</label>
