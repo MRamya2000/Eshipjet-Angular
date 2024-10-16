@@ -88,6 +88,40 @@
               <img src="../../assets/images/download-png.png" alt="excel download">
             </div>
           </div>
+           <!-- copilot Simple JSON Array Grid -->
+           <div *ngIf="message.type === 'copilot-simple-json-array'" class="copilot-flex-container">
+            <!-- Header Section -->
+            <div class="bot-response-title">
+              <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
+              <span>Details found for - {{ message.content.copilotInputMsg }}</span>
+            </div>
+          
+            <div class="copilotcontent">
+              <!-- Header Row -->
+              <div class="flex-row header-row" *ngIf="message.content.keys.length > 0">
+                <div *ngFor="let key of message.content.keys" class="flex-item-header">
+                  {{ key | titlecase }}
+                </div>
+              </div>
+          
+              <!-- Data Rows -->
+              <ng-container *ngIf="message.content.content?.length > 0; else noDataMessage">
+                <div *ngFor="let item of message.content.content; let i = index" class="flex-row">
+                  <div *ngFor="let key of message.content.keys" class="flex-item">
+                    {{ item[key] || 'N/A' }}
+                  </div>
+                </div>
+              </ng-container>
+              
+              <ng-template #noDataMessage>
+                <div class="no-data-message">No data available</div>
+              </ng-template>
+            </div>
+          
+            <div class="download" (click)="downloadExcel(message)">
+              <img src="../../assets/images/download-png.png" alt="excel download">
+            </div>
+          </div>
 
           <!-- JSON Array Weight -->
           <div *ngIf="message.type === 'json-array-Weight'" [innerHTML]="message.content"
@@ -189,8 +223,8 @@
               [ngClass]="{'shipping-label-array-closed': isSidebarOpen, 'shipping-label-array-open': !isSidebarOpen}">
 
               <!-- <gallery gallerize   [items]="galleryImages" ></gallery> -->
-              <gallery gallerize thumbPosition="left" [items]="galleryImages">
-              </gallery>
+             <!-- Gallery Section -->
+    <gallery gallerize thumbPosition="left" [items]="message.content.galleryImages"></gallery>
               <!-- Feedback and Download All section -->
               <div *ngIf="shippingLabelDetails.successLabel.length > 0" class="action-icons" style="margin-top: 20px;">
                 <i style="font-size: 22px; margin-right: 20px;" class="pi pi-download" (click)="downloadAll()"></i>
