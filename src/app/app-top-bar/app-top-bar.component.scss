@@ -449,3 +449,62 @@
   background-color: #ccc; /* Border color */
   height: calc(100% + 20px); /* Make sure it covers the entire height with extensions */
 }
+
+::ng-deep .p-card.p-component {
+  background: #fff;
+  padding: 1rem;
+  box-shadow: none !important;
+}
+
+::ng-deep  .contact-info-card .p-card .p-card-body {
+  background: #fff !important;
+  border-radius: 4px !important;
+  height: 415px;
+  padding-left: 15px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+ }
+
+ ::ng-deep p-image.p-element {
+  padding-top: 10px !important;
+ }
+
+::ng-deep .label {
+  color: #8d8d8d !important;
+  font-size: 14px !important;
+  font-weight: 400;
+  line-height: 17.15px;
+  text-align: left;
+  font-family: AvenirNextCyrMedium !important;
+}
+
+::ng-deep .p-card .p-card-content {
+  padding: 0rem !important;
+}
+
+::ng-deep .p-inputtext {
+  color: #514f4f !important;
+  border: 1px solid #8e9096 !important;
+}
+
+.btnSave{
+  background-color: #4ea732 !important;
+  border: 1px solid #4ea732 !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  height: 30px !important;
+  padding: 2px 16px !important;
+}
+
+.btnSave:hover {
+  background-color: #258f1d !important;
+  border: 1px solid #258f1d !important;
+}
+
+.profileSave {
+  display: flex;
+  justify-content: center !important;
+}
+
+::ng-deep .p-float-label > label {
+  left: 0px;
+}
