@@ -61,7 +61,7 @@ export class ShipToComponent implements OnInit, OnDestroy {
       COUNTRY: this.shipment.COUNTRY,
       PHONE: this.shipment.PHONE,
       AddressType: this.shipment.AddressType,
-      // EMAIL: this.shipment.EMAIL,
+      EMAIL: this.shipment.EMAIL,
       IsActive:true
       }
     }

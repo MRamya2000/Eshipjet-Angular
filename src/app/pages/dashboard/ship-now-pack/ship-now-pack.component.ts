@@ -50,7 +50,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   @Input() shipment!: any;
   @Input() refreshFlag: boolean = false;
   @ViewChild('adddimension') dimensionOver: OverlayPanel;
-
+  @Input() Cartonization: boolean = false;
 
   dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
   dimensionNameFlag: boolean;
@@ -1395,7 +1395,7 @@ mapDataToProducts(data: any): void {
       return;
     }
 
-   
+   if(this.Cartonization){
     let data = {
       Dimension: this.form.value.dimensions,
       UnitWeight: this.form.value.weight,
@@ -1429,6 +1429,15 @@ mapDataToProducts(data: any): void {
         }
       }
     });
+   }else{
+    if(packType=="Pack"){
+      this.packItem(); // Call packItem function after closing the dialog
+    }
+    else{
+      this.packAllItems(); // Call packItem function after closing the dialog
+    }
+   }
+    
   }
 
   onRowClick(rowIndex: number): void {
