@@ -19,10 +19,10 @@ export class MasterThumbnailComponent {
 
   ngOnInit(): void {
     console.log(this.parentResponse)
-    let {splitBtnOptions = [],buttonName} = this.parentResponse;
+    let {splitBtnOptions = [],splitbuttonName} = this.parentResponse;
     console.log(splitBtnOptions);
     splitBtnOptions = !splitBtnOptions.length 
-    ? [{ name: 'Import' + buttonName.replace('Add ', ''), label: 'Import ' + buttonName.replace('Add ', '') }] 
+    ? [{ name: 'Import' + splitbuttonName.replace('Add ', ''), label: 'Import ' + splitbuttonName.replace('Add ', '') }] 
     : splitBtnOptions;
       this.splitBtnOptions = splitBtnOptions.map(rec=>{
       return  {

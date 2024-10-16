@@ -203,6 +203,7 @@ export class CostCenterComponent {
           this.thumbnailDetails={
             Title:'Cost Centers',
             buttonName:'Add Cost Center',
+            splitbuttonName: "Cost Centers",
             documentCountList:documentCountList,
             totalCountLabel: 'Total Cost Centers'
           }

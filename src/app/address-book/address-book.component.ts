@@ -328,6 +328,7 @@ export class AddressBookComponent {
           this.thumbnailDetails={
             Title:'Address Book',
             buttonName:'Add Address',
+            splitbuttonName: "Add Addresses",
             documentCountList:documentCountList,
             totalCountLabel: 'Total Addresses'
 

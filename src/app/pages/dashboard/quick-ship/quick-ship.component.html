@@ -26,8 +26,8 @@
                        (ngModelChange)="additionalInfo = additionalInfo.trim()"
                        (keyup.enter)="getOpenOrders()">       
                 <button
-                [ngClass]="{'disabled-btn': !isInputValid()}" 
-                [disabled]="!isInputValid()"
+                [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
+                [disabled]="!isInputValid() && shipbtnDisable"
                     class="frieghtReviewBtn" 
                     (click)="getOpenOrders()"
                    >
@@ -40,6 +40,8 @@
 
         <!-- Void Batch Now button on the right -->
         <button 
+        [ngClass]="{'disabled-btn': !voidBtnEnable}" 
+        [disabled]="!voidBtnEnable"
             class="frieghtReviewBtn" 
             (click)="cancelShipment()">
             Void Now

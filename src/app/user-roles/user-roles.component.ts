@@ -149,6 +149,7 @@ export class UserRolesComponent implements OnInit {
           this.thumbnailDetails={
             Title:'Roles',
             buttonName:'Add Role',
+            splitbuttonName: "Roles",
             documentCountList:documentCountList,
             totalCountLabel: 'Role'
           }

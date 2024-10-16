@@ -246,6 +246,7 @@ export class LocationComponent {
           this.thumbnailDetails={
             Title:'Locations',
             buttonName:'Add Location',
+            splitbuttonName: "Add Locations",
             documentCountList:documentCountList,
             totalCountLabel: 'Total Locations'
 
