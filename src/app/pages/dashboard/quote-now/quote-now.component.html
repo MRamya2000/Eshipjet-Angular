@@ -22,15 +22,14 @@
                 style="margin-left: -1rem;"
                        class="form-control inputField mr-4" 
                        [(ngModel)]="additionalInfo" 
-                       (input)="filterShipRequests()" 
                        placeholder="Scan or Enter Shipment Order" 
                        aria-label="Additional Info"
-                       (keyup.enter)="onEnter()">       
+                       (keyup.enter)="getOpenOrders()">       
                 <button 
-                    [ngClass]="{'disabled-btn': !disableShipBtn}" 
-                    [disabled]="!disableShipBtn" 
+                    [ngClass]="{'disabled-btn': !isInputValid()}" 
+                    [disabled]="!isInputValid()"
                     class="frieghtReviewBtn" 
-                    (click)="shippingRatesFreight()"
+                    (click)="getOpenOrders()"
                     >
                     Quote Now
                 </button>
@@ -215,7 +214,7 @@
       <!-- Published Rate Data (right-aligned) -->
       <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
         <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
-          <i *ngIf="rowData['publishedFreight'] === minPublishedFreight" class="pi pi-star" style="color: red; margin-left: 5px;"></i>
+          <i *ngIf="rowData['publishedFreight'].toString() === minPublishedFreight" class="pi pi-star" style="color: red; margin-left: 5px;"></i>
           {{ rowData["publishedFreight"] | currency : rowData["currency"] }}
       </span>
           <!-- {{ rowData["Published Rate"] | currency : 'USD' }} -->

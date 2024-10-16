@@ -282,14 +282,14 @@ export class QuoteNowComponent   {
       visible: true,
       datatype: 'boolean',
     },
-    {
-      header: 'Notes',
-      fieldName: 'shippingCharges',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'boolean',
-    },
+    // {
+    //   header: 'Notes',
+    //   fieldName: 'shippingCharges',
+    //   fieldType: 'Textbox',
+    //   editable: false,
+    //   visible: true,
+    //   datatype: 'boolean',
+    // },
   ];
   progressDetails: any = {
     pageTitle: 'Batch Shipping',
@@ -2998,6 +2998,47 @@ filterShipRequests() {
   }
 }
 
+
+getOpenOrders()
+{ 
+  this.shipment = [];
+  this.FreightShopResult = [];
+ let payload = this.additionalInfo;
+ this.xfservice.getOpenOrders(payload).subscribe((data) => {
+  console.log(data);
+  if(data.length > 0)
+  {
+    this.shipment= data?.[0]?.details  ;
+    console.log(this.shipment);
+  
+    if (this.isProcessing) {
+      // console.log('Already processing, ignoring this Enter key press.');
+       this.messageService.add({
+         key: 'tc',
+         severity: 'error',
+         summary: 'Quote Now',
+         detail: 'Already processing, ignoring this Enter key press.',
+       });
+       return;  // Exit if already processing
+     }
+    this.isProcessing = true;
+    // Check if there are any filtered requests
+    this.shippingRatesFreight();
+  }
+  else
+  {
+    this.messageService.add({
+      key: 'tc',
+      severity: 'error',
+      summary: 'Quick Ship',
+      detail: 'Invalid document number.Please enter a valid document number.',
+    });
+    return;  // Exit if al 
+  }
+ });
+}
+
+
 FreightShopResult: any[] = [];
 loading : boolean = false;
 minPublishedFreight
@@ -3067,10 +3108,10 @@ shippingRatesFreight(): Promise<void> {
   this.loaderService.updateLoaderText(
     'Getting Shipping rates.\nWe’re finding the best rates based on your requirements'
   );
-  console.log(this.filteredShipRequests[0]);
+  console.log(this.shipment);
 
   // Call packAllItems and return the Promise it returns
-  return this.packAllItems(this.filteredShipRequests[0]).then(() => {
+  return this.packAllItems(this.shipment).then(() => {
     // Optionally, call filterShipRequests if needed
     this.filterShipRequests();
   }).catch((error) => {
@@ -3260,6 +3301,27 @@ makeFreightShopAPICall(shipmentdata) {
     },
   };
   console.log(freightShopPayload);
+
+  
+  const sendRateRequestPromise = (payload: any, carrier: string) => {
+    return new Promise((resolve, reject) => {
+      this.shipNowService.sendRateRequest(payload, carrier).subscribe({
+        next: (response) => {
+          if (response.status === 'Error') {
+            reject('Error occurred in response.');
+          } else {
+            resolve(response);
+          }
+        },
+        error: (err) => {
+          reject(`Error in API call: ${err}`);
+        }
+      });
+    });
+  };
+  
+  const promises = []; // Create an array to hold the promises
+  
   for (let i = 0; i < CarrierDetails.length; i++) {
     let ShipFrom = {
         COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
@@ -3288,59 +3350,47 @@ makeFreightShopAPICall(shipmentdata) {
       ShipFrom,
     };
   
-    const sendRateRequestPromise = (payload: any, carrier: string) => {
-      return new Promise((resolve, reject) => {
-        this.shipNowService.sendRateRequest(payload, carrier).subscribe({
-          next: (response) => {
-            if (response.status === 'Error') {
-              reject('Error occurred in response.');
-            } else {
-              resolve(response);
-            }
-          },
-          error: (err) => {
-            reject(`Error in API call: ${err}`);
-          }
-        });
-      });
-    };
-  
     if (this.shipment) {
-      sendRateRequestPromise(freightShopPayload, carrierName)
-        .then((response: any) => {
-          response.forEach((rec) => this.FreightShopResult.push(rec));
-          console.log(response);
-  
-          if (this.FreightShopResult.length && !this.FreightShop_dialog) {
-            this.FreightShop_dialog = true;
-          }
-          console.log(this.FreightShopResult);
-          const finalData = this.constructFinalData(this.shipment, this.FreightShopResult);
-          console.log(finalData);
-          this.FreightShopResult = finalData;
-          console.log("finalData", this.FreightShopResult);
-          this.isProcessing = false;  
-          this.updateMinFreight(); // Update minimum freight after successful response
-        })
-        .catch((err) => {
-          setTimeout(() => {
-            console.log("inside settime",this.FreightShopResult);
-            this.updateMinFreight();; // Reset to 999 and fixed position
-        }, 2500);
-          // Handle error and still attempt to update minimum freight
-          if (this.FreightShopResult.length > 0) {
-            
-            setTimeout(() => {
-              this.updateMinFreight();; // Reset to 999 and fixed position
-          }, 2500);
-          } else {
-            this.selectedFreightProduct = null;
-            console.log('No valid freight data available to select.');
-          }
-        });
+      // Push the promise to the array
+      promises.push(sendRateRequestPromise(freightShopPayload, carrierName));
     }
-  }  
+  }
+  
+  // Wait for all API calls to complete (successful or failed)
+  Promise.allSettled(promises)
+    .then((results) => {
+      const successfulResponses = []; // Array to hold successful responses
+  
+      results.forEach((result) => {
+        if (result.status === 'fulfilled') {
+          // If promise was fulfilled, process the response
+          successfulResponses.push(result.value);
+          result.value.forEach((rec) => this.FreightShopResult.push(rec));
+        } else {
+          // Handle the error case
+          console.error("Error occurred during API call:", result.reason);
+        }
+      });
+  
+      console.log(this.FreightShopResult);
+      
+      if (this.FreightShopResult.length && !this.FreightShop_dialog) {
+        this.FreightShop_dialog = true;
+      }
+  
+      this.isProcessing = false;  
+      this.updateMinFreight(); // Update minimum freight after successful response
+  
+      // Now you can call the final data processing using successful responses
+      const finalData = this.constructFinalData(this.shipment, this.FreightShopResult);
+      console.log(finalData);
+      this.FreightShopResult = finalData;
+      console.log("finalData", this.FreightShopResult);
+    });
+  
 }
+
+
 
 constructFinalData(shippingData, carrierRates) {
   const finalData = carrierRates.map(rate => {
@@ -3355,8 +3405,8 @@ constructFinalData(shippingData, carrierRates) {
           "Ship To City": shippingData.ShipTo.CITY,
           "Ship To Zip": shippingData.ShipTo.ZIPCODE,
           "Ship To Country": shippingData.ShipTo.COUNTRY,
-          "Total Weight": totalWeight.toFixed(2), // Convert to 2 decimal places
-          "Package Count": shippingData.Packages.length,
+          "Total Weight": totalWeight.toFixed(2) || 3.3, // Convert to 2 decimal places
+          "Package Count": shippingData.Packages.length || 1,
           "Carrier": rate.Carrier,
           "Service Name": rate.serviceName,
           "publishedFreight": rate.publishedFreight,
@@ -3369,7 +3419,9 @@ constructFinalData(shippingData, carrierRates) {
 
   return finalData;
 }
-
+isInputValid(): boolean {
+  return this.additionalInfo.length >= 5;  // Set minimum character length (e.g., 3)
+}
 
 selectedFreightDataShop
 private updateMinFreight() {

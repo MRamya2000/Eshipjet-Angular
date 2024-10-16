@@ -498,6 +498,16 @@ export class ERPSHIPService {
     return this.http.get<any>(this.sourceurl + '/LocationMaster');
   }
 
+  // getOpenOrders(order:any): Observable<any> {
+  //   return this.http.get<any>(this.sourceurl + '/openRequest' + order);
+  // }
+
+  getOpenOrders(order:any): Observable<any> {
+
+    return this.http.get<any>(this.sourceurl + '/shipments/openRequest' + order);
+  }
+
+
   getScreenTemplateByName(screenName: any): Observable<any> {
     return this.http.get<any>(this.sourceurl + '/Template/' + screenName);
   }
