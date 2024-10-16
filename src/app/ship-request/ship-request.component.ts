@@ -1038,7 +1038,7 @@ export class ShipRequestComponent implements OnInit {
 
   generateItems = (shipRequest) => {
     // this.cdr.detectChanges();
-    return [
+    let actionItems = [
       {
         label: 'Copy',
         command: () => {
@@ -1050,14 +1050,21 @@ export class ShipRequestComponent implements OnInit {
         command: () => {
           this.print(shipRequest);
         },
-      },
-      {
-        label: 'Return Label',
-        command: () => {
-          this.returnLabel(shipRequest);
-        },
       }
     ];
+    if(shipRequest){
+      let shipFromCountry = shipRequest?.ShipFrom?.COUNTRY,
+          shipToCountry = shipRequest?.ShipTo?.COUNTRY;
+      if(shipFromCountry == shipToCountry){
+        actionItems.push({
+          label: 'Return Label',
+          command: () => {
+            this.returnLabel(shipRequest);
+          },
+        });
+      }
+    }
+    return actionItems;
   };
   columnConfig: any;
   userId: string;
