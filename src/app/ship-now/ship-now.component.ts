@@ -96,6 +96,9 @@ export class ShipNowComponent {
   dataFromShipRequest: any = {};
   VoidShipmentPayload: {};
   returnLabel:any={};
+  shipFromToForRouteAndBill:any = {};
+  additionalOptPopupData:any={};
+  additionalOptionsFormData: any;
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -154,6 +157,15 @@ export class ShipNowComponent {
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
       this.carrierAccounts = this.Original_LocationMasterData?.carrieraccounts;
       this.carrierServices = this.Original_LocationMasterData?.carrierservices;
+      setTimeout(()=>{
+        console.log(this.shipToFromComponent?.getFormValues());
+        if(this.shipToFromComponent && this.shipToFromComponent?.getFormValues()){
+          let {ShipFrom} = this.shipToFromComponent.getFormValues();
+            if(ShipFrom){
+                this.shipFromToForRouteAndBill = ShipFrom;
+            }
+        }
+      },5000);
     });
     const savedTabIndex: any = this.storageService.getItem('selectedTabIndex');
     this.selectedTabIndex = savedTabIndex ? parseInt(savedTabIndex, 10) : 0;
@@ -525,30 +537,34 @@ export class ShipNowComponent {
     const internationalData=this.internationalDetailsComponent.getFormValues();
     const todayDate = new Date().toISOString();
     let billingAcc = '',
-      shipAcc = '';
+      shipAcc = '',
+      routingBillCarrierName = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName;
     // (this.Userid = 'l70c717f3eaf284dc9af42169e93874b6e'),
     //   (this.Password = '7f271bf486084e8f8073945bb7e6a020');
    
       this.carrierAccounts.forEach((xitem) => {
-        if(xitem.CarrierName == 'FedEx' && routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'FedEx Freight'){
+        if(xitem.CarrierName == 'FedEx' && routingBillCarrierName == 'FedEx Freight'){
           shipAcc = xitem.Account;
         }
-        if(xitem.CarrierName == routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName){
+        if(xitem.CarrierName == routingBillCarrierName){
           this.Userid = xitem.UserId;
           this.Password = xitem.Password;
           accessKey = (xitem.CarrierName  == 'RL') ? xitem.AccessKey :'';
           billingAcc = (xitem.CarrierName == 'FedEx Freight' ) ? xitem.Account : "";
         }
       });
-    if (routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'ABF' || routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName == 'RL') {
+    if (routingBillCarrierName == 'ABF' || routingBillCarrierName == 'RL') {
       packageClass = '50';
     }
-    let carName = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName;
     let ShipmentSpecialServiceTypes = [],
-    ShipmentLevelSpecialServices = {};
-    if((carName == "FedEx" || carName == 'UPS') && Object.keys(this.returnLabel).length ){
+    ShipmentLevelSpecialServices = {},
+     payload: any = {},
+     addOptCarData = this?.additionalOptPopupData[routingBillCarrierName] || {},
+     returnLabelPopupData = addOptCarData?.returnLabel || {},
+     returnLableFlag = (this.additionalOptionsFormData?.returnLabel && Object.keys(returnLabelPopupData).length) ? true :false;
+    if((routingBillCarrierName == "FedEx" || routingBillCarrierName == 'UPS') && Object.keys(this.returnLabel).length ){
 
-      if(this.returnLabel.visible){
+      if(this.additionalOptionsFormData?.returnLabel){
         ShipmentSpecialServiceTypes = ['RETURN'];
         ShipmentLevelSpecialServices = {
           "RETURN_SHIPMENT_merchantPhoneNumber": "9999999999",
@@ -563,7 +579,6 @@ export class ShipNowComponent {
         ShipmentLevelSpecialServices = {}
       }
     }
-    let payload: any = {};
 
     payload = {
       HeaderInfo: {
@@ -603,19 +618,6 @@ export class ShipNowComponent {
         PHONE: shipToFromData?.ShipTo?.PHONE ?? null,
         EMAIL: shipToFromData?.ShipTo?.EMAIL ?? null,
         TAXID: shipToFromData?.ShipTo?.TAXID ?? null,
-      },
-      ShipFrom: {
-        COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
-        CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
-        ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
-        ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
-        CITY: shipToFromData?.ShipFrom?.CITY ?? null,
-        STATE: shipToFromData?.ShipFrom?.STATE ?? null,
-        ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
-        COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
-        PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
-        EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
       },
       SoldTo: {
         COMPANY: '',
@@ -772,7 +774,20 @@ export class ShipNowComponent {
       Password: this.Password, //"7f271bf486084e8f8073945bb7e6a020",
       AccessKey: routingAndBillingData?.CarrierDetails?.AccessKey || accessKey,
     };
-    payload = { ...payload, CarrierDetails };
+    let ShipFrom= returnLableFlag ? returnLabelPopupData : {
+      COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
+      CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
+      ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
+      ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
+      ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
+      CITY: shipToFromData?.ShipFrom?.CITY ?? null,
+      STATE: shipToFromData?.ShipFrom?.STATE ?? null,
+      ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
+      COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
+      PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
+      EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+    }
+    payload = { ...payload, CarrierDetails,ShipFrom };
     if (this.autoPackEnabled) {
       if (dataFromShipRequest.Packages.length === 0) {
         this.packAllItems(dataFromShipRequest);
@@ -1702,6 +1717,14 @@ export class ShipNowComponent {
 selectFreightshop(data: any) {
   this.selectedFreightProduct=data
   this.selectedFreightDataShop = data;
+
+}
+routeBillAddOptPopData(data){
+  this.additionalOptPopupData = data;
+  console.log(this.dataService.getAllData(),data);
+}
+additionalOptionsFormDataEvt(data){
+  this.additionalOptionsFormData = data;
 
 }
 

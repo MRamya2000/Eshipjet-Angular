@@ -186,5 +186,109 @@ let upsFields = [
     type: "checkbox",
     cls: "check-container",
   },
+  {
+    name: "returnLabel",
+    label: "Return Label",
+    type: "checkbox",
+    cls: "check-container",
+    action: true,
+    actionCls: "icon-cls",
+    popupTitle: "Return Address Information",
+    popupCls: "returnLablePopUp",
+    popupFields: [
+      [{
+        label: "Company Name",
+        name: "COMPANY",
+        type: "text",
+        value: "",
+        cls: "px-2",
+        parentName:"returnLabel"
+      },
+      {
+        label: "Contact Name",
+        type: "text",
+        value: "",
+        name: "CONTACT",
+        cls: "pr-2",
+        parentName:"returnLabel"
+      },
+      {
+        label: "Address Line 1",
+        type: "text",
+        value: "",
+        name: "ADDRESS_LINE1",
+        cls: "px-2",
+        parentName:"returnLabel"
+      },
+      {
+        label: "Address Line 2",
+        type: "text",
+        value: "",
+        name: "ADDRESS_LINE2",
+        cls: "pr-2",
+        parentName:"returnLabel"
+      },
+      {
+        label: "Address Line 3",
+        type: "text",
+        value: "",
+        name: "ADDRESS_LINE3",
+        cls: "px-2",
+        parentName:"returnLabel" 
+      },
+      {
+        label: "Country",
+        type: "text",
+        value: "",
+        name: "COUNTRY",
+        cls: "equalTwo",
+        parentName:"returnLabel"
+      },
+      {
+        label: "State / Province",
+        type: "text",
+        value: "",
+        name: "STATE",
+        cls: "equalTwo pr-2",
+        parentName:"returnLabel"
+      },
+      {
+        label: "City",
+        type: "text",
+        value: "",
+        name: "CITY",
+        cls: "px-2",
+        parentName:"returnLabel"
+      },
+      {
+        label: "Zip / Postal Code",
+        type: "text",
+        value: "",
+        name: "ZIPCODE",
+        cls: "pr-2",
+        parentName:"returnLabel"
+      },
+      {
+        label: "Phone No",
+        type: "text",
+        value: "",
+        name: "PHONE",
+        cls: "px-2",
+        parentName:"returnLabel"
+      },
+    
+      {
+        label: "Email",
+        type: "text",
+        value: "",
+        name: "EMAIL",
+        cls: "pr-2",
+        parentName:"returnLabel"
+      }]
+    ],
+  },
 ];
+export const UPSPopupFieldActionItems={
+  returnLabel:{}
+}
  export default upsFields;

@@ -526,81 +526,92 @@ let fedExFields = [
     popupFields: [
       [{
         label: "Company Name",
-        name: "companyName",
+        name: "COMPANY",
         type: "text",
         value: "",
         cls: "px-2",
+        parentName:"returnLabel"
       },
       {
         label: "Contact Name",
         type: "text",
         value: "",
-        name: "contactName",
+        name: "CONTACT",
         cls: "pr-2",
+        parentName:"returnLabel"
       },
       {
         label: "Address Line 1",
         type: "text",
         value: "",
-        name: "addressLineOne",
+        name: "ADDRESS_LINE1",
         cls: "px-2",
+        parentName:"returnLabel"
       },
       {
         label: "Address Line 2",
         type: "text",
         value: "",
-        name: "addressLineTwo",
+        name: "ADDRESS_LINE2",
         cls: "pr-2",
+        parentName:"returnLabel"
       },
       {
         label: "Address Line 3",
         type: "text",
         value: "",
-        name: "addressLineThree",
+        name: "ADDRESS_LINE3",
         cls: "px-2",
+        parentName:"returnLabel" 
       },
       {
         label: "Country",
         type: "text",
         value: "",
-        name: "country",
+        name: "COUNTRY",
         cls: "equalTwo",
+        parentName:"returnLabel"
       },
       {
         label: "State / Province",
         type: "text",
         value: "",
-        name: "state",
+        name: "STATE",
         cls: "equalTwo pr-2",
+        parentName:"returnLabel"
       },
       {
         label: "City",
         type: "text",
         value: "",
-        name: "city",
+        name: "CITY",
         cls: "px-2",
+        parentName:"returnLabel"
       },
       {
         label: "Zip / Postal Code",
         type: "text",
         value: "",
-        name: "zipCode",
+        name: "ZIPCODE",
         cls: "pr-2",
+        parentName:"returnLabel"
       },
       {
         label: "Phone No",
         type: "text",
         value: "",
-        name: "phoneNo",
+        name: "PHONE",
         cls: "px-2",
+        parentName:"returnLabel"
       },
     
       {
         label: "Email",
         type: "text",
         value: "",
-        name: "email",
+        name: "EMAIL",
         cls: "pr-2",
+        parentName:"returnLabel"
       }]
     ],
   },
@@ -641,5 +652,18 @@ let fedExFields = [
     cls: "check-container",
   },
 ];
-
+export const FedExPopupFieldActionItems={
+  returnLabel:{},
+  holdAtLocation:{},
+  brokerSelect:{},
+  cod:{}
+}
+export const fedExPopUpOptionalFields = {
+  EMAIL:' Email',
+  ADDRESS_LINE2:'Address Line 2',
+  ADDRESS_LINE3: "Address Line 3",
+  LOCATIONID:"",
+  LOCATIONNAME:""
+}
 export default fedExFields;
+// addressLineOne,addressLineTwo,addressLineThree,country,state,city,zipCode,phoneNo
