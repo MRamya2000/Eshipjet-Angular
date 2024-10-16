@@ -49,7 +49,6 @@ export class ShipToComponent implements OnInit, OnDestroy {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['shipment'] && this.shipment) {    
-      debugger
       this.addressBook={
         COMPANY: this.shipment.COMPANY,
       CONTACT: this.shipment.CONTACT,
