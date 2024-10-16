@@ -6,7 +6,7 @@ import { Component, ElementRef, Input, SimpleChanges, ViewChild } from '@angular
   styleUrl: './master-thumbnail.component.scss'
 })
 export class MasterThumbnailComponent {
-  @Input() sharedViewFunction!: () => void;
+  @Input() sharedViewFunction!: (data) => void;
   @Input() sharedThumbnailFunction!: (value) => void;
 
   @Input() parentResponse!: any;
@@ -20,8 +20,11 @@ export class MasterThumbnailComponent {
   ngOnInit(): void {
     console.log(this.parentResponse)
     let {splitBtnOptions = [],buttonName} = this.parentResponse;
-    splitBtnOptions = !splitBtnOptions.length ? [{name:'import'+buttonName,label:'import '+buttonName}] : splitBtnOptions;
-    this.splitBtnOptions = splitBtnOptions.map(rec=>{
+    console.log(splitBtnOptions);
+    splitBtnOptions = !splitBtnOptions.length 
+    ? [{ name: 'Import' + buttonName.replace('Add ', ''), label: 'Import ' + buttonName.replace('Add ', '') }] 
+    : splitBtnOptions;
+      this.splitBtnOptions = splitBtnOptions.map(rec=>{
       return  {
         label: rec.label,
         command: () => {
@@ -36,12 +39,14 @@ export class MasterThumbnailComponent {
     }
   }
   splitBtnOptionClick(clickedBtnName){
-  console.log(clickedBtnName);
+    if (this.sharedViewFunction) {
+      this.sharedViewFunction('Import'); 
+    }
   }   
 
   callParentView(): void {
     if (this.sharedViewFunction) {
-      this.sharedViewFunction(); 
+      this.sharedViewFunction('Add'); 
     }
   }
 

@@ -195,6 +195,7 @@ import { EmailInputDirective } from './directive/email-input.directive';
 import { QuickShipComponent } from './pages/dashboard/quick-ship/quick-ship.component';
 import { QuoteNowComponent } from './pages/dashboard/quote-now/quote-now.component';
 import { MatTooltip, MatTooltipModule } from '@angular/material/tooltip';
+import { EtradeDocumentComponent } from './masterdata/etrade-document/etrade-document.component';
 
 @NgModule({ 
   declarations: [
@@ -274,7 +275,8 @@ import { MatTooltip, MatTooltipModule } from '@angular/material/tooltip';
         PhoneInputDirective,
         EmailInputDirective,
         QuickShipComponent,
-        QuoteNowComponent
+        QuoteNowComponent,
+        EtradeDocumentComponent
     ],
     bootstrap: [AppComponent], 
     imports: [

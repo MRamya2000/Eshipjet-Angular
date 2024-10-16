@@ -23,6 +23,7 @@
                        [(ngModel)]="additionalInfo"  
                        placeholder="Scan or Enter Shipment Order" 
                        aria-label="Additional Info"
+                       (ngModelChange)="additionalInfo = additionalInfo.trim()"
                        (keyup.enter)="getOpenOrders()">       
                 <button
                 [ngClass]="{'disabled-btn': !isInputValid()}" 

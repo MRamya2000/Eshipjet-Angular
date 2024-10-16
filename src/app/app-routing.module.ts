@@ -42,6 +42,7 @@ import { UserRolesComponent } from './user-roles/user-roles.component';
 import { BatchShippingComponent } from './batch-shipping/batch-shipping.component';
 import { QuickShipComponent } from './pages/dashboard/quick-ship/quick-ship.component';
 import { QuoteNowComponent } from './pages/dashboard/quote-now/quote-now.component';
+import { EtradeDocumentComponent } from './masterdata/etrade-document/etrade-document.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
@@ -128,6 +129,11 @@ const routes: Routes = [
       {
         path: 'location',
         component: LocationComponent,
+        pathMatch: 'full',
+      },
+      {
+        path: 'etrade-documents',
+        component: EtradeDocumentComponent,
         pathMatch: 'full',
       },
       {

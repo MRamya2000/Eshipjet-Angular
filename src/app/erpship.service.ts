@@ -504,7 +504,7 @@ export class ERPSHIPService {
 
   getOpenOrders(order:any): Observable<any> {
 
-    return this.http.get<any>(this.sourceurl + '/shipments/openRequest' + order);
+    return this.http.get<any>(this.sourceurl + '/shipments/openRequest/' + order);
   }
 
 
@@ -850,7 +850,7 @@ export class ERPSHIPService {
       'X-CSRF-Token': 'Fetch',
     };
     return this.http.post<any>(
-      this.sourceurl + '/masterOperations/insertmasterdata/' + formName,
+      "http://localhost:3000" + '/masterOperations/insertmasterdata/' + formName,
       data,
       { headers }
     );
