@@ -617,11 +617,15 @@ export class DashboardHeaderComponent implements OnInit {
       const currentDate = new Date();
       const nextWeekDate = new Date();
       nextWeekDate.setDate(currentDate.getDate() - 6);
+
+      const nextDayDate = new Date();
+      nextDayDate.setDate(nextDayDate.getDate() + 2);
   
       // Initialize filter form with default values
       this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
       this.filterForm.get('status').patchValue('Shipped');
       this.filterForm.get('fromdate').patchValue(nextWeekDate);
+      this.filterForm.get('todate').patchValue(nextDayDate);
       this.filterForm.get('carrier').patchValue('');
       this.filterForm.get('feedersystem').patchValue('');
   
