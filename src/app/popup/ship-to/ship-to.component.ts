@@ -19,7 +19,7 @@ export class ShipToComponent implements OnInit, OnDestroy {
   @Input() addressTypes: any;
   @Input() countries: any;
   @Output() formError: EventEmitter<any> = new EventEmitter<any>();
-  @Input() headerTitle: any;
+  @Input() headerTitle: any='Create Address';
   @Output() shipFromResponse: EventEmitter<any> = new EventEmitter<any>();
 
   addressBook:any;
