@@ -259,6 +259,7 @@ export class EtradeDocumentComponent {
     alert('DOWNLAOD STARTED');
   }
   save() {
+    this.showSidebarOverlay = false;
     // Get checked electronic and paper documents
     const electronicDocuments: any = this.electronicDocuments
       .filter(doc => doc.isChecked);
