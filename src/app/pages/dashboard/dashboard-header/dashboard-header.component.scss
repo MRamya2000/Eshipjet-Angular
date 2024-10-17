@@ -12,6 +12,9 @@
   justify-content: space-between;
   flex-wrap: wrap;
 }
+.table-row-overlay {
+  border-bottom: 1px solid #ededed; /* Change color as needed */
+}
 
 .right-content {
   display: flex;
