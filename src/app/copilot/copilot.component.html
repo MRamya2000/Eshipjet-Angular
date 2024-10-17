@@ -1,7 +1,7 @@
 <div class="chatbot-wrapper">
   <div class="chatbot-content">
     <!-- Quick Actions (inside scrollable area) -->
-    <div class="chat-container">
+    <div class="chat-container" #chatmaincontainer>
       <!-- Logo at the center -->
       <div class="">
         <ng-container *ngIf="showLogo">
@@ -10,7 +10,7 @@
           </div>
 
           <div class="quick-actions mb-3">
-            <div class="action-card" *ngFor="let action of actions">
+            <div class="action-card" *ngFor="let action of actions" (click)="action.listener()">
               <img [src]="action.image" alt="{{ action.label }}" class="action-image" />
               <span>{{ action.label }}</span>
             </div>
@@ -89,7 +89,7 @@
             </div>
           </div>
            <!-- copilot Simple JSON Array Grid -->
-           <div *ngIf="message.type === 'copilot-simple-json-array'" class="copilot-flex-container">
+           <div *ngIf="message.type === 'copilot-simple-json-array'" class="copilot-flex-container copilot-simple-json-array">
             <!-- Header Section -->
             <div class="bot-response-title">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
@@ -107,7 +107,7 @@
               <!-- Data Rows -->
               <ng-container *ngIf="message.content.content?.length > 0; else noDataMessage">
                 <div *ngFor="let item of message.content.content; let i = index" class="flex-row">
-                  <div *ngFor="let key of message.content.keys" class="flex-item">
+                  <div *ngFor="let key of message.content.keys" class="flex-item" [ngClass]="{'align-right': isNumber(item[key])}">
                     {{ item[key] || 'N/A' }}
                   </div>
                 </div>

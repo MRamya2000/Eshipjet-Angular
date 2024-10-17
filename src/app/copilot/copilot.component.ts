@@ -116,6 +116,7 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
     if (chatContainerHeight) {
       (chatContainer as HTMLElement).style.height = `${totalAvailableHeight}px`; // Apply calculated height to the first child div
     }
+    this.scrollToBottom();
   }
   showConnect: boolean = false;
   popupPosition: any;
@@ -164,21 +165,41 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
   newChat() {}
   actions = [
     {
-      label: 'Delayed Shipments',
+      label: 'Show all Shipments',
       image: '../../assets/images/delayedshipment.png',
+      listener: () => {
+        this.value= "show all shipments"
+        this.sendMessage();
+        this.cdr.detectChanges();
+      }
     },
     {
-      label: 'High Priority Shipments',
+      label: 'Country Wise Shipments',
       image: '../../assets/images/highpriorityshipment.png',
+      listener: () => {
+        this.value= "show me country wise shipments"
+        this.sendMessage();
+        this.cdr.detectChanges();
+      }
     },
     {
-      label: 'Total Shipments processed today',
+      label: 'Orders with Open Status',
       image: '../../assets/images/lucide_truck.png',
+      listener: () => {
+        this.value= "show orders with open status"
+        this.sendMessage();
+        this.cdr.detectChanges();
+      }
     },
-    {
-      label: 'High Value Shipments',
-      image: '../../assets/images/solar_box-outline.png',
-    },
+    // {
+    //   label: 'High Value Shipments',
+    //   image: '../../assets/images/solar_box-outline.png',
+    //   listener: () => {
+    //     this.value= "show me delayed shipments"
+    //     this.sendMessage();
+    //     this.cdr.detectChanges();
+    //   }
+    // },
   ];
 
   connectList = [
@@ -722,7 +743,10 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
   getNestedValue(item: any, path: string): any {
     return path.split('.').reduce((acc, part) => acc && acc[part], item);
   }
-
+  isNumber(value: any): boolean {
+    const identifyDataType=  !isNaN(parseFloat(value)) && isFinite(value);
+    return identifyDataType;
+  }
   onImageClick(event: any): void {
     this.currentIndex = event.index;
   }
@@ -1962,8 +1986,9 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
     this.value = '';
     this.timeOfDay = "I'm ready for the task";
     // Scroll after the message is added
-    setTimeout(() => this.scrollToBottom(), 0); // Scroll after view has updated
+    // setTimeout(() => this.scrollToBottom(), 0); // Scroll after view has updated
     this.adjustChatContainerHeight();
+    setTimeout(() => this.scrollToBottom(), 0);
   }
 
   isDynamicQuery(input: string): boolean {
@@ -1976,8 +2001,13 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
   // Scroll to the bottom of the chat container
   private scrollToBottom(): void {
     try {
-      const container = this.chatContainer.nativeElement;
-      container.scrollTop = container.scrollHeight;
+      setTimeout(() => {
+        const container = this.chatContainer.nativeElement;
+        console.log('Offset Height:', container.offsetHeight);
+        console.log('Scroll Height:', container.scrollHeight);
+        container.scrollTop = container.scrollHeight;
+        this.cdr.detectChanges();
+      }, 0); 
     } catch (err) {
       console.error('Error scrolling to bottom:', err);
     }

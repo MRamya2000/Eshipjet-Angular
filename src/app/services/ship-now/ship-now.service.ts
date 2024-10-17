@@ -9,7 +9,6 @@ import { environment } from 'src/environments/environment';
 export class ShipNowService {
   private mainUrl = environment.shipapiurl +'/';
   private fedExUrl = environment.shipapiurl +'/FedEx';
-  // private fedExUrl = `http://localhost:3000/FedEx`;
   private UPSUrl = environment.shipapiurl +'/UPS';
   private rateAll = environment.shipapiurl +'/rateall';
   private AbfUrl = environment.shipapiurl +'/ABF';
@@ -609,6 +608,6 @@ export class ShipNowService {
   }
 
   getLastBatchNumber(): Observable<any> {
-    return this.http.get<any>(`http://localhost:3000/batchshipment/getLastID`,);
+    return this.http.get<any>(`${this.baseUrl}/batchshipment/getLastID`,);
   }
 }
