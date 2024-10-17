@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
-import { Subject, takeUntil } from 'rxjs';
+import { debounceTime, Subject, takeUntil } from 'rxjs';
 import { ERPSHIPService } from 'src/app/erpship.service';
 import { GetAllDataService } from 'src/app/services/ship-now/get-all-data.service';
 import { WarningPopupComponent } from '../warning-popup/warning-popup.component';
@@ -29,6 +29,18 @@ export class ShipToComponent implements OnInit, OnDestroy {
   ){}
 
   ngOnInit(): void {
+    this.addressInputSubject.pipe(
+      debounceTime(500) // Debounce for 300ms
+    ).subscribe((inputValue: string) => {
+      if (inputValue.length > 2) {
+        this.loqateService.lookupAddress(this.addressBook.ADDRESS_LINE1).subscribe((response) => {
+          this.searchResults = response.Items; // Adjust based on actual API response structure
+        });        // Call your Loqate service
+        // this.loqateService.lookupAddress(inputValue).subscribe((response) => {
+        //   this.searchResults = response.Items; // Adjust based on actual API response structure
+        // });
+      }
+    });
     this.addressBook={
       COMPANY: '',
       CONTACT: '',
@@ -177,12 +189,18 @@ findMoreDetails(text: string, id: string) {
 
   query: string = '';
 searchResults: any[] = [];
+// onCompanyNameInput() {
+//   if (this.addressBook.ADDRESS_LINE1.length > 2) {
+//     this.loqateService.lookupAddress(this.addressBook.ADDRESS_LINE1).subscribe((response) => {
+//       this.searchResults = response.Items; // Adjust based on actual API response structure
+//     });
+//   }
+// }
+addressInputSubject: Subject<string> = new Subject<string>();
+
 onCompanyNameInput() {
-  if (this.addressBook.ADDRESS_LINE1.length > 2) {
-    this.loqateService.lookupAddress(this.addressBook.ADDRESS_LINE1).subscribe((response) => {
-      this.searchResults = response.Items; // Adjust based on actual API response structure
-    });
-  }
+  // Emit the current value of ADDRESS_LINE1
+  this.addressInputSubject.next(this.addressBook.ADDRESS_LINE1);
 }
 
   cancelShipTo(): void {
