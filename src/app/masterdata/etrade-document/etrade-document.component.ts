@@ -423,6 +423,7 @@ closeSidebar()
 {
   this.costCenterImport = false;
   this.costCenterImport = false;
+  this.showSidebarOverlay = false;
   // this.zIndexService.setZIndex(false);
   setTimeout(() => {
     this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
