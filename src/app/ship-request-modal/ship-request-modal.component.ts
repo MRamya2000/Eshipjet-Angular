@@ -248,6 +248,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   addressBookCountries: any;
   thirdPartyFlag: boolean;
   addAddressBookTitle: string;
+  shipRequests: any;
   receiveData(data: any) {
     this.finalColumns = data.map(col=> ({...col}));
     this.allColumns = data.map(col=> ({...col}));
@@ -287,7 +288,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { label: 'P3 - 3 Day Service', value: 'P3' },
     { label: 'P4 - Ground (4-5 Days)', value: 'P4' }
   ];
-  selectedShipmentType: string = 'Shipped';
+  selectedShipmentType: string = "Open";
   shipments: any[] = [];
   userDetails : any;
   serviceNames : any;
@@ -297,8 +298,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
       .filter(
         (shipment) =>
           shipment &&
-          shipment.details
-      )
+          shipment.details && 
+          shipment.details.HeaderInfo.Status == this.selectedShipmentType
+      ) 
       .sort(
         (a, b) =>
           new Date(b.details.HeaderInfo.ShipDate).getTime() -
@@ -650,6 +652,7 @@ if (descriptionIndex !== -1) {
       });
     });
     this.loadAddressbook=true
+    this.getShipRequests();
 
     // this.shipment.HeaderInfo.FeederSystem = this.ErpList[0].value;
     // this.shipment.HeaderInfo.DocumentType = this.OrderTypes[0].value;
@@ -3434,7 +3437,49 @@ requesterOnChange(value){
     this.showPopupShipTo('ShipFrom');
   }
 }
+
 requesterAddress(value){
 this.shipment.ShipFrom=value
 }
+
+filterShipment(search) {
+
+  this.xfservice.getShipmentByDocumentNo(search).subscribe({
+    next: (response:any) => {
+      if(response && response.length>0){
+        this.shipment = response[0].details;
+        if (this.shipment?.Items) {
+          this.products = this.shipment.Items;
+      }
+      }
+      else{
+        var filterData = this.shipRequests.filter(
+          (item) => item.details?.HeaderInfo?.DocumentNumber === search.toString()
+        );  
+        this.shipment = filterData[0].details;
+        if (this.shipment?.Items) {
+          this.products = this.shipment.Items;
+      }
+      }
+    },
+    error: (err) => {
+      
+    },
+  });
+  this.overlayPanel.hide();
+}
+
+getShipRequests(){
+  this.xfservice
+          .getxFormRecordsByFromName('ShipRequest')
+          .subscribe((data: any) => {
+            data.sort((a, b) => b.id - a.id);
+            const validData = data.filter((item: any) => {
+              const details = item.details;
+              return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
+            });
+            this.shipRequests=validData
+          })
+}
+
 }

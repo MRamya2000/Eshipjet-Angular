@@ -790,7 +790,7 @@ export class ShipNowComponent {
     }
     payload = { ...payload, CarrierDetails,ShipFrom };
     if (this.autoPackEnabled) {
-      if (dataFromShipRequest.Packages.length === 0) {
+      if (dataFromShipRequest?.Packages.length === 0) {
         this.packAllItems(dataFromShipRequest);
 
         return;
@@ -1670,11 +1670,15 @@ export class ShipNowComponent {
 //               'Cancelled'
 //             );
 //           }
-          this.shipNowService.sendVoidShipment(this.VoidShipmentPayload).subscribe((data) => {
+          this.shipNowService.sendVoidShipment(this.VoidShipmentPayload).subscribe({
+            next: (data) => {
             this.triggerRefresh()
-          })
-          this.voidPopUpVisible = false;
-
+            if(response?.HeaderInfo?.ERP.startsWith('SAP')){
+              this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber, '').subscribe(
+                (data) => {});
+            } 
+          }})
+          this.voidPopUpVisible = false; 
           // If no error, proceed to update the status and make the second API call
         },
         error: (err) => {
