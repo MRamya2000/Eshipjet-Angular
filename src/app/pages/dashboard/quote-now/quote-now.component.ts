@@ -3440,30 +3440,31 @@ private updateMinFreight() {
       // Sort the FreightShopResult array by publishedFreight
       this.FreightShopResult.sort((a, b) => a.publishedFreight - b.publishedFreight);
       this.selectedFreightProduct = this.FreightShopResult[0];
+      
       const alertSound = new Audio('../../../../assets/sounds/shippingdone.mp3'); // Path to your sound file
       alertSound.play().catch(error => {
           console.error("Error playing sound:", error);
       });
+    //  this.selectMinFreightRow();
     }
   }
 }
 selectMinFreightRow() {
-  // Find the row with the minimum publishedFreight
-  const minFreightRowIndex = this.FreightShopResult.findIndex(item => item.publishedFreight === this.minPublishedFreight);
-
-  // Check if a valid row is found
-  if (minFreightRowIndex !== -1) {
-    // Select the row with the minimum publishedFreight
-    this.selectedFreightProduct = this.FreightShopResult[minFreightRowIndex];
+  console.log("in Select Index");
+  
+  // Always select the first row in FreightShopResult
+  if (this.FreightShopResult.length > 0) {
+    this.selectedFreightProduct = this.FreightShopResult[0]; // Select the first item
 
     // Force Angular to check for changes after setting the default
     this.cdr.detectChanges();
 
     console.log('Default selected freight product:', this.selectedFreightProduct);
+  } else {
+    console.warn('No freight products available to select.');
   }
-
-
 }
+
 
 
 createCarrierDetailsObject(xitem, data) {
