@@ -1096,7 +1096,7 @@ private resolveField(obj: any, path: string) {
   }
 
   mapShipment(data){
-    this.shipment=[]
+    // this.shipment=[]
       // Map ShipTo Address
       const shipTo = data.addresses.find(address => address.addressType === "ShipTo");
       if (shipTo) {
@@ -1152,11 +1152,17 @@ private resolveField(obj: any, path: string) {
           AccessKey: ""
       };
       if(this.isFromShipNow){
-        if (!this.shipment.HeaderInfo) {
-          this.shipment.HeaderInfo = {};
-        }
+        
+        this.shipment.HeaderInfo = {};
         this.shipment.HeaderInfo.ShipmentType="Business";
         this.shipment.HeaderInfo.DocumentNumber=data.deliveryNo;
+        this.shipment.shippingDocuments=[];
+        this.shipment.SoldTo={};
+        this.shipment.Packages=[];
+        this.shipment.InternationalDetails={};
+        this.shipment.shippingCharges=[];
+        this.shipment.Shipper={};
+        this.shipment.TrackingStatus='';
         }
       this.dataEmitter.emit(this.shipment);
   }
