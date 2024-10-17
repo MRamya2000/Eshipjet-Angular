@@ -513,7 +513,7 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
       ) {
         console.log('messages', this.messages[1]?.content);
       }
-
+      this.scrollToBottom();
       // this.CopilotchatbotService.messages = this.messages;
     });
     this.copilotColumns = [
@@ -1998,25 +1998,25 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
     }
     return false;
   }
+  @ViewChild('chatmaincontainer') private chatmaincontainer!: ElementRef;
+
   // Scroll to the bottom of the chat container
   private scrollToBottom(): void {
     try {
+      // Delay the scroll to ensure the view has been updated
       setTimeout(() => {
-        const container = this.chatContainer.nativeElement;
-        console.log('Offset Height:', container.offsetHeight);
-        console.log('Scroll Height:', container.scrollHeight);
-        container.scrollTop = container.scrollHeight;
-        this.cdr.detectChanges();
-      }, 0); 
+        this.chatmaincontainer.nativeElement.scrollTop = this.chatmaincontainer.nativeElement.scrollHeight;
+      }, 0);
     } catch (err) {
-      console.error('Error scrolling to bottom:', err);
+      console.error('Scroll error:', err);
     }
   }
+  
 
   // Lifecycle hook to scroll after every view check
   ngAfterViewChecked() {
     // Ensure we scroll to bottom after the view has been updated
-    this.scrollToBottom();
+   // this.scrollToBottom();
   }
 
   getScaleweight() {
