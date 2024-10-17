@@ -548,7 +548,12 @@ h5 {
 .chart-legend.legend-labels{
   background-color: #FFFFFF !important;
 }
-
+::ng-deep .ngx-charts-outer{
+  position: relative;
+  height: fit-content !important;
+  display: flex;
+  width: 100% !important;
+}
 ::ng-deep .legend-title{
   display: none !important;
 }
@@ -560,8 +565,9 @@ h5 {
   margin-right: 5vw;
   width: 5vw !important;
 }
-::ng-deep ul .legend-labels{
-  background-color: red;
+
+::ng-deep .chart-legend .legend-labels{
+  background: #FFFFFF !important;
 }
 /* Optionally hide legend labels for specific chart types */
 // ::ng-deep .charts-dashboard-parent ngx-charts-legend .legend-label {
