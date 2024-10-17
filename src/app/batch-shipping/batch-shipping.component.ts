@@ -2065,6 +2065,7 @@ SaveBatchShipment(type:any,data:any){
               if (response) {
                 this.batchShipDetails = [];
                 this.batchShipment = false;
+                this.description = '';
                 this.selectedBatchID = this.batchId;
                 this.updateDataonSave();
                 // this.activeTabIndex = 1;

@@ -90,7 +90,7 @@
                   <li *ngFor="let result of searchResults" 
                       (click)="onSelectAddress(result.Id, result.Type)" 
                       class="suggestion-item">
-                    {{ result.Text }}
+                    {{ result.Text  }}{{result.Description}}
                   </li>
                 </ul>
                 

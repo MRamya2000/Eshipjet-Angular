@@ -1794,6 +1794,11 @@ if (descriptionIndex !== -1) {
             next: (response) => {
               this.triggerMail(response.DocumentNumber);
               if (response.id) {
+                console.log("Here");
+                const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
+                alertSound.play().catch(error => {
+                    console.error("Error playing sound:", error);
+                });
                 this.products = [{}];
                 this.router.navigate(['/home/shiprequestmodal']);
                 this.ngOnInit();
@@ -2175,7 +2180,11 @@ if (descriptionIndex !== -1) {
         //   summary: 'Ship Request',
         //   detail: 'ShipRequest Successfully saved',
         // });
-
+        console.log("Here");
+        const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
+        alertSound.play().catch(error => {
+            console.error("Error playing sound:", error);
+        });
         // this.warningPopup.showWarning(`Saved Successfully ${data[0].id}`);
       });
       this.products = [{}];

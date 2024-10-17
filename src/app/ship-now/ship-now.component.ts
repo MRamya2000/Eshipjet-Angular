@@ -851,6 +851,11 @@ export class ShipNowComponent {
       next: (shipRequestResponse:any) => {
         this.zone.run(() => {
           console.log(shipRequestResponse);
+          console.log("Here");
+          const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
+          alertSound.play().catch(error => {
+              console.error("Error playing sound:", error);
+          });
           this.loading$.next(false);
           this.loaderService.hide(); // End loading inside NgZone to trigger change detection
           this.loaderService.updateLoaderText('Please wait....');

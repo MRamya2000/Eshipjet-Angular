@@ -6,6 +6,8 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class LoqateService {
+
+//  private apiKey: string = 'UH54-WF14-CG11-HW19';
   private apiKey: string = 'WA26-UD72-EE89-GY67';
   private baseUrl: string = 'https://api.addressy.com';
 

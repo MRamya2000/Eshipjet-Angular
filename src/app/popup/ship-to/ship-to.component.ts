@@ -30,15 +30,16 @@ export class ShipToComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.addressInputSubject.pipe(
-      debounceTime(500) // Debounce for 300ms
+      debounceTime(500) // Debounce for 500ms
     ).subscribe((inputValue: string) => {
       if (inputValue.length > 2) {
         this.loqateService.lookupAddress(this.addressBook.ADDRESS_LINE1).subscribe((response) => {
-          this.searchResults = response.Items; // Adjust based on actual API response structure
-        });        // Call your Loqate service
-        // this.loqateService.lookupAddress(inputValue).subscribe((response) => {
-        //   this.searchResults = response.Items; // Adjust based on actual API response structure
-        // });
+          // Clean the description for each item
+          this.searchResults = response.Items.map(item => ({
+            ...item,
+            Description: this.cleanDescription(item.Description)
+          }));
+        });
       }
     });
     this.addressBook={
@@ -59,6 +60,29 @@ export class ShipToComponent implements OnInit, OnDestroy {
   console.log(this.addressTypes);
   }
 
+  resetData()
+  { this.addressBook={
+    COMPANY: '',
+    CONTACT: '',
+    ADDRESS_LINE1: '',
+    ADDRESS_LINE2: '',
+    ADDRESS_LINE3: '',
+    CITY: '',
+    STATE: '',
+    ZIPCODE: '',
+    COUNTRY: '',
+    PHONE: '',
+    EMAIL: '',
+    AddressType:'',
+    IsActive:true
+}
+  }
+
+  // Utility function to clean the description
+cleanDescription(description: string): string {
+  // Remove unwanted substrings; adjust the regex or condition as needed
+  return description.replace(/ - \d+ Addresses$/, '').trim();
+}
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['shipment'] && this.shipment) {    
       this.addressBook={
@@ -79,93 +103,130 @@ export class ShipToComponent implements OnInit, OnDestroy {
     }
   }
   onSelectAddress(id: string, type: string) {
-    if (type === 'Address') {
-      // If it's an address, call the Retrieve API
-      this.retrieveAddressDetails(id);
-    } else if (type === 'Postcode') {
-      const postcode = this.extractPostcodeFromId(id); // Extract postcode from ID
-      this.findMoreDetails(postcode, id); // Pass both postcode and ID
-    } else {
-      // Handle other types appropriately
-      this.findMoreDetails(id, id); // Provide appropriate text and id
-    }
-  }
+    // Reset any previous selections
+    this.resetData(); 
 
-  // Utility function to extract postcode from the ID string
-extractPostcodeFromId(id: string): string {
-  // Here you may need to implement logic to parse out the postcode from the ID
-  // Assuming the ID is something like "us-lp|U2MPGZIB1H6m_iwEKgmx"
-  // You'll need to replace this logic with whatever parsing is necessary.
-  const parts = id.split('|');
-  return parts.length > 1 ? parts[1] : id; // Adjust based on your actual ID format
+    if (type === 'Address') {
+        this.retrieveAddressDetails(id);
+    } else if (type === 'Postcode') {
+        const postcode = this.extractPostcodeFromId(id);
+        this.findMoreDetails(postcode, id);
+    } else {
+        // General case for other types
+        this.findMoreDetails(id, id);
+    }
 }
 
-findMoreDetails(text: string, id: string) {
-  // Ensure that the required parameters are not undefined
-  if (!text || !id) {
-    console.error('Missing parameters for Find API:', { text, id });
-    return; // Exit if parameters are not available
+  
+  // Utility function to extract postcode from the ID string
+  extractPostcodeFromId(id: string): string {
+    // Assuming the format is "us-lp|XXXXXX", adjust parsing logic accordingly
+    const parts = id.split('|');
+    return parts.length > 1 ? parts[1] : id;
   }
-
-  // Prepare the request payload with required parameters
-  const params = {
-    Key: "WA26-UD72-EE89-GY67",  // Your API key
-    Text: text,        // Address or postcode
-    Id: id,            // The ID from the selected item
-  };
-
-  this.loqateService.findMoreDetails(params).subscribe({
-    next: (response) => {
-      const newResults = response.Items || [];  // Ensure Items exists
-      console.log('New Results:', newResults);
-
-      // Filter the results to include only addresses
-      const addressResults = newResults.filter(item => item.Type === 'Address');
-      console.log('Filtered Address Results:', addressResults);
-
-      if (addressResults.length > 0) {
-        // If we find addresses, let the user select one
-        this.searchResults = addressResults;
-      } else {
-        // Continue drilling down if no addresses found
-        if (newResults.length > 0) {
-          const firstResult = newResults[0];
-          console.log('Drilling down to:', firstResult);
-          this.onSelectAddress(firstResult.Id, firstResult.Type);
-        } else {
-          console.log('No further results to drill down.');
-        }
-      }
-    },
-    error: (error) => {
-      console.error('Error fetching more details:', error);
+  
+  findMoreDetails(text: string, id: string) {
+    if (!text || !id) {
+        console.error('Missing parameters for Find API:', { text, id });
+        return; // Exit if parameters are not available
     }
+
+    const params = {
+        Key: "UH54-WF14-CG11-HW19",
+        Text: text,
+        Id: id,
+        Countries: "USA" // Ensure it's scoped to the USA
+    };
+
+    this.loqateService.findMoreDetails(params).subscribe({
+        next: (response) => {
+            const newResults = response.Items || [];
+            console.log('New Results:', newResults);
+
+            // Filter the results for addresses relevant to JP Morgan
+            const jpMorganAddresses = newResults.filter(item => 
+                item.Type === 'Address' && 
+                this.isJPMorganAddress(item.Text)
+            );
+            console.log('JP Morgan Address Results:', jpMorganAddresses);
+
+            if (jpMorganAddresses.length > 0) {
+                this.searchResults = jpMorganAddresses; // Show found addresses to the user
+            } else {
+                // Drilling down logic if no JP Morgan addresses found
+                if (newResults.length > 0) {
+                    const firstResult = newResults[0];
+                    console.log('Drilling down to:', firstResult);
+                    this.onSelectAddress(firstResult.Id, firstResult.Type); // Recursive call for more details
+                } else {
+                    console.log('No further results to drill down.');
+                }
+            }
+        },
+        error: (error) => {
+            console.error('Error fetching more details:', error);
+        }
+    });
+}
+
+retrieveAddressDetails(id: string) {
+  this.loqateService.retrieveAddress(id).subscribe({
+      next: (response) => {
+          const addressDetails = response.Items?.[0];
+          
+          if (addressDetails) {
+              // Update addressBook fields accordingly
+              this.addressBook.ADDRESS_LINE1 = addressDetails.Line1 || '';
+              this.addressBook.ADDRESS_LINE2 = addressDetails.Line2 || '';
+              this.addressBook.CITY = addressDetails.City || '';
+              this.addressBook.STATE = addressDetails.Province || '';
+              this.addressBook.ZIPCODE = addressDetails.PostalCode ? addressDetails.PostalCode.split('-')[0] : '';
+              this.addressBook.COUNTRY = addressDetails.CountryIso2 || '';
+
+              // Update AddressType mapping if necessary
+              const typeMapping = {
+                  'Residential': 'Residential',
+                  'Commercial': 'Commercial',
+              };
+              this.addressBook.AddressType = typeMapping[addressDetails.Type] || ''; // Ensure it matches dropdown values
+          }
+          // Clear search results after selection
+          this.searchResults = [];
+      },
+      error: (error) => {
+          console.error('Error retrieving address details:', error);
+      }
   });
 }
-  retrieveAddressDetails(id: string) {
-    this.loqateService.retrieveAddress(id).subscribe((response) => {
-      const addressDetails = response.Items?.[0];
-      
-      if (addressDetails) {
-        this.addressBook.ADDRESS_LINE1 = addressDetails.Line1 || '';
-        this.addressBook.ADDRESS_LINE2 = addressDetails.Line2 || '';
-        this.addressBook.CITY = addressDetails.City || '';
-        this.addressBook.STATE = addressDetails.Province || '';
-        this.addressBook.ZIPCODE = addressDetails.PostalCode ? addressDetails.PostalCode.split('-')[0] : '';
-        this.addressBook.COUNTRY = addressDetails.CountryIso2 || '';
-        const typeMapping = {
-          'Residential': 'residential',
-          'Commercial': 'commercial',
-        };
-    
-        this.addressBook.ADDRESS_TYPE = typeMapping[addressDetails.Type] || ''; // Ensure it matches dropdown values
-        // Update any other fields as necessary
-      }
-  
-      // Clear search results after selection
-      this.searchResults = [];
-    });
-  }
+
+  isJPMorganAddress(address: string): boolean {
+    const jpMorganAddressList = [
+        "383 Madison Avenue",
+        "10 South Dearborn Street",
+        "560 Mission Street",
+        "707 Wilshire Boulevard",
+        "712 Main Street",
+        "25 Bank Street, Canary Wharf",
+        "200 Capital Dock",
+        "14 Place Vendôme",
+        "Taunustor 1, TaunusTurm",
+        "Via Catena 4",
+        "Paseo de la Castellana 31",
+        "European Convention Center",
+        "Avenue des Arts 3-4-5",
+        "Herengracht 466",
+        "28th Floor, Chater House, 8 Connaught Road Central",
+        "168 Robinson Road, #15-01 Capital Tower",
+        "1-9-2 Otemachi, Chiyoda-ku",
+        "Level 46, Shanghai Tower",
+        "Building 1, Financial Street",
+        "Level 18, 85 Castlereagh Street",
+        "J.P. Morgan Tower, Off CST Road, Kalina, Santacruz East"
+    ];
+
+    return jpMorganAddressList.some(jpAddress => address.includes(jpAddress));
+}
+
   
   
   
