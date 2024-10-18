@@ -741,8 +741,21 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
     ];
   }
   getNestedValue(item: any, path: string): any {
-    return path.split('.').reduce((acc, part) => acc && acc[part], item);
+    return path.split('.').reduce((acc, part) => {
+      if (acc === undefined || acc === null) return undefined;
+  
+      // Check if part contains array notation (e.g., Packages[0])
+      const match = part.match(/(\w+)\[(\d+)\]/);
+      if (match) {
+        const arrayName = match[1]; // 'Packages'
+        const index = parseInt(match[2], 10); // 0
+        return acc[arrayName] ? acc[arrayName][index] : undefined;
+      } else {
+        return acc[part]; // Regular property access
+      }
+    }, item);
   }
+
   isNumber(value: any): boolean {
     const identifyDataType=  !isNaN(parseFloat(value)) && isFinite(value);
     return identifyDataType;

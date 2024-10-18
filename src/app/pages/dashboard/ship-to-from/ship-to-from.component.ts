@@ -220,7 +220,7 @@ export class ShipToFromComponent {
   ngOnChanges(changes: SimpleChanges) {
     // Check for changes in shipment or specifically the country
     if (changes['shipment'] && changes['shipment'].currentValue) {
-      const data=JSON.parse(JSON.stringify(this.shipment));
+      const data=structuredClone(this.shipment);
       this.shipment=data;
       if(!('ShipFrom' in this.shipment)){
         this.shipment.ShipFrom=this.shipFromLocationBackup

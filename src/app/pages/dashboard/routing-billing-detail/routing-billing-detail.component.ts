@@ -97,7 +97,7 @@ export class RoutingBillingDetailComponent implements OnChanges,OnInit {
   ngOnChanges(changes: SimpleChanges): void {
     if ((changes['shipment'] && this.shipment && this.isConsLoaded) || changes['shipFromData']) {
         if(changes['shipment'] && this.shipment){
-      const data=JSON.parse(JSON.stringify(this.shipment));
+      const data=structuredClone(this.shipment);
       this.shipment=data;
       const carrierName = this.shipment['CarrierDetails']?.['Carrier'];
       const selectedCarrier = this.carrierData.find(item => item.CarrierName === carrierName);
