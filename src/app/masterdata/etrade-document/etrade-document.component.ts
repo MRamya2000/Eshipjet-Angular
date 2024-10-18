@@ -259,6 +259,7 @@ export class EtradeDocumentComponent {
     alert('DOWNLAOD STARTED');
   }
   save() {
+    this.showSidebarOverlay = false;
     // Get checked electronic and paper documents
     const electronicDocuments: any = this.electronicDocuments
       .filter(doc => doc.isChecked);
@@ -423,6 +424,7 @@ closeSidebar()
 {
   this.costCenterImport = false;
   this.costCenterImport = false;
+  this.showSidebarOverlay = false;
   // this.zIndexService.setZIndex(false);
   setTimeout(() => {
     this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
