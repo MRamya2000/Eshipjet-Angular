@@ -3461,6 +3461,7 @@ filterShipment(search) {
           this.products = this.shipment.Items;
       }
       }
+      this.processChange('CarrierDetails', 'Carrier', this.shipment.CarrierDetails['Carrier'], '', '');
     },
     error: (err) => {
       
