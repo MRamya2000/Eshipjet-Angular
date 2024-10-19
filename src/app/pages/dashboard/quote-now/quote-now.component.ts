@@ -2421,7 +2421,7 @@ validateProducts(): boolean {
       'Please wait....'
     );
     this.showError(
-      'At least one row must have all required fields (ProductNo, Quantity, Unit Weight).'
+      'At least one row must have all required fields (Product Code,Product Description, Quantity, Unit Weight).'
     );
     return false;
   }

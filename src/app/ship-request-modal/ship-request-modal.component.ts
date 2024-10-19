@@ -1432,7 +1432,7 @@ if (descriptionIndex !== -1) {
       // If there is partial data but the row isn't fully complete, return an error
       if (hasPartialData && !isRowComplete) {
         if (!product.ProductNo) {
-          this.showError(`ProductNo is required at row ${index + 1}.`);
+          this.showError(`Product Code is required at row ${index + 1}.`);
           return false;
         }
         if (!product.Quantity) {
@@ -1452,7 +1452,7 @@ if (descriptionIndex !== -1) {
         'Please wait....'
       );
       this.showError(
-        'At least one row must have all required fields (ProductNo, Quantity, Unit Weight).'
+        'At least one row must have all required fields (Product Code,Product Description, Quantity, Unit Weight).'
       );
       return false;
     }
