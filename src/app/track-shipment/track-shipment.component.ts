@@ -23,33 +23,27 @@ export class TrackShipmentComponent implements OnInit {
 
   @ViewChild('dt') dt: any;
   @ViewChild('ot') overlayPanel: OverlayPanel;
-
+  @ViewChild('filterOverlay') filterOverlay: OverlayPanel;
 
   template: any;
   start: number = 0;
   end: number = 50;
-  first = 0;
-  rows = 50;
 
-  filters:any={};
-  
+  filters: any = {};
+
   isDataLoaded: boolean = false;
-  passingid: any = '';
   shipRequests: any[] = [];
-  Org_shipRequests:any[]=[];
-  selectedShipRequest: any[] = [];
+  Org_shipRequests: any[] = [];
   totalRecordsPaginator = 0;
   tableProperties_dialog: boolean = false;
 
   xfields: any[] = [];
   xcolumns: any[] = [];
-  Carrier='';
-  shipDateFrom: Date= new Date();
-  shipDateTo: Date=new Date();
-  documentType='';
-  conditions:any ={}
-  filterdialogFlag=false;
-  filterFields:any=[];
+  Carrier = '';
+  shipDateFrom: Date = new Date();
+  shipDateTo: Date = new Date();
+  documentType = '';
+  conditions: any = {}
 
   //Added fields
   filterForm: FormGroup | undefined;
@@ -68,20 +62,18 @@ export class TrackShipmentComponent implements OnInit {
 
   locationMasterData;
   selectedLocation: any;
-  selectedSupplierLocation: any;
   selectedCarrier: any;
-  selectedRegion: any;
   selectedStatus: any;
   selectedPaymentType: any;
   selectedShipper: any;
   selectedCostCenter: any;
   selectedCountry: any;
   selectedFeederSystem: any;
-  selectedShipToCompany:any;
+  selectedShipToCompany: any;
   selectedDeliverNo: any;
   selectedTrackNo: any;
   selectedPuchaseOrderNo: any;
-  selectedUserId:any;
+  selectedUserId: any;
   items: MenuItem[];
   Track: any;
 
@@ -93,9 +85,9 @@ export class TrackShipmentComponent implements OnInit {
   selectedShippingStatusData: any;
   selectedCarrierType: string;
 
-lastDate: string | null = null;
-useAlternateColor: boolean = false;
-colorCache: { [key: string]: string } = {};
+  lastDate: string | null = null;
+  useAlternateColor: boolean = false;
+  colorCache: { [key: string]: string } = {};
 
   columns = [
     {
@@ -162,7 +154,7 @@ colorCache: { [key: string]: string } = {};
       visible: true,
       datatype: 'string',
     },
-    
+
     {
       header: 'Ship To Company',
       fieldName: 'ShipTo.COMPANY',
@@ -194,7 +186,7 @@ colorCache: { [key: string]: string } = {};
       editable: false,
       visible: false,
       datatype: 'string',
-    }, 
+    },
     {
       header: 'Ship To Address Line 1',
       fieldName: 'ShipTo.ADDRESS_LINE1',
@@ -301,73 +293,16 @@ colorCache: { [key: string]: string } = {};
   totalRecordsTile: any;
   loadAllDataFlag: boolean;
   defaultLocationId: any;
+  shipToDateHeader: any;
+  shipFromDateHeader: any;
 
-
-
-  getTravelHistory() {
-    return [
-    {
-      data:{dateTime: 'Wed 3/24/2016'},
-      children: [
-        {
-          data:{ dateTime: 'Thu 3/24/2016 9:55 am', activity: 'Delivered', location: 'Idaho Falls, ID US' },
-        },
-        {
-          data:{ dateTime: 'Thu 3/24/2016 9:04 am', activity: 'On FedEx vehicle for delivery', location: 'Idaho Falls, ID US' },
-        },
-        {
-          data:{ dateTime: 'Thu 3/24/2016 9:03 am', activity: 'At local FedEx facility', location: 'Idaho Falls, ID US' },
-        },
-        { 
-          data:{ dateTime: 'Thu 3/24/2016 6:28 am', activity: 'At destination sort facility', location: 'Salt Lake City, UT' },
-        },
-        {
-          data:{ dateTime: 'Thu 3/24/2016 4:31 am', activity: 'Departed FedEx location', location: 'Memphis, TN' },
-        },
-        { 
-          data:{ dateTime: 'Thu 3/24/2016 12:38 am', activity: 'Arrived at FedEx location', location: 'Memphis, TN' },
-        }
-      ]
-    },
-    {
-      data:{dateTime: 'Wed 3/23/2016'},
-      children:[
-        { data:{dateTime: 'Wed 3/23/2016 11:05 pm', activity: 'Departed FedEx location', location: 'Newark, NJ' }},
-        { data:{dateTime: 'Wed 3/23/2016 9:40 pm', activity: 'Arrived at FedEx location', location: 'Newark, NJ' }},
-        { data:{dateTime: 'Wed 3/23/2016 9:08 pm', activity: 'Left FedEx origin facility', location: 'New York, NY' }},
-        { data:{dateTime: 'Wed 3/23/2016 4:36 pm', activity: 'Picked up', location: 'New York, NY' }},
-        { data:{dateTime: 'Wed 3/23/2016 4:28 pm', activity: 'Picked up', location: 'New York, NY' }},
-        { data:{dateTime: 'Wed 3/23/2016 3:33 pm', activity: 'Shipment information sent to FedEx', location: ''}}
-      ]
-    }
-    ];
-  }
   popupVisible: boolean = false;
-  popupFields : any = [];
-  popupHeader : string = "";
-  popupCls : string="";
-  popupSubcontainer : any = {};
+  popupFields: any = [];
+  popupHeader: string = "";
+  popupCls: string = "";
+  popupSubcontainer: any = {};
   files: TreeNode<any>[];
-  ConfigKey='track'
-
-  onPopUpHide(event:any){
-    this.popupHeader = "";
-    this.popupVisible = false;
-    this.popupFields = [];
-    this.popupCls = "";
-  }
-
-  OnStatusValueClick(event: any,fieldData: any){
-    // console.log(event,fieldData);
-    this.popupHeader = fieldData.popupTitle
-    this.popupVisible = true;
-    this.popupFields = fieldData.popupFields;
-    this.popupCls = fieldData.popupCls;
-    this.popupSubcontainer = fieldData.formContainerRequirements || {
-      cls:"",
-      containerNames:[]
-    };
-  }
+  ConfigKey = 'track'
 
   actions = [
     { label: 'Edit', icon: 'pi pi-pencil', command: () => this.edit() },
@@ -375,6 +310,187 @@ colorCache: { [key: string]: string } = {};
   ];
   checked: any;
   checkShippingStatus: boolean = true;
+
+  displayedArray: any[] = []; // Data to display in the table
+  page: number = 0; // Current page index
+
+  trackingSteps = [
+    { status: 'Cancelled', image: 'assets/images/statusProgress.png' },  // Arrow images for each status
+    { status: 'Delivered', image: 'assets/images/statusProgress.png' },
+    { status: 'In-Transit', image: 'assets/images/statusProgress.png' },
+    { status: 'Shipped', image: 'assets/images/statusProgress.png' }
+  ];
+
+  constructor(private router: Router, public messageService: MessageService, private cdr: ChangeDetectorRef, private zIndexService: ZIndexService,
+    private columnConfigService: ColumnConfigService
+    , private xfservice: ERPSHIPService,
+    private fb: FormBuilder,
+    private cd: ChangeDetectorRef,
+    private cookieService: CookieService,
+  ) {
+    this.xfservice.processAuth().subscribe((data) => { }, error => {
+      console.log("No token found")
+      this.router.navigate(['']);
+    });
+
+    // this.shippingStatusData = shippingStatus;
+    this.moreItems = [
+      {
+        label: 'Copy',
+        command: () => {
+          this.Copy();
+        }
+      },
+      {
+        label: 'View',
+        command: () => {
+          this.View();
+        }
+      },
+    ]
+    this.items = [
+      {
+        label: 'Copy',
+        command: () => {
+          this.Copy();
+        }
+      },
+      {
+        label: 'View',
+        command: () => {
+          this.View();
+        }
+      },
+
+    ];
+  }
+
+  ngOnInit(): void {
+    // console.log(this.shippingStatusData);
+    //Added
+    this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    this.filterForm = this.fb.group({
+      location: [null, Validators.required],
+      supplierLocation: [null, Validators.required],
+      fromDate: [null, Validators.required],
+      toDate: [null, Validators.required],
+      deliveryNumber: [null],
+      status: [null],
+      carrier: [null],
+      region: [null],
+      trackingNumber: [null],
+      userName: [null, Validators.required],
+      paymentType: [null],
+      shipperName: [null],
+      costCenter: [null],
+      supplier: [null],
+      poNumber: [null],
+      shipToCompany: [null],
+      feederSystem: [null],
+      country: [null]
+    });
+
+    const payload = {
+      "locationid": this.defaultLocationId,
+      "defaultmodules": [
+        "location",
+        "carriers",
+        "erp",
+        "countrylist",
+        "shipmentstatuses"
+      ]
+    }
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+      this.locationMasterData = data;
+      this.countryOptions = [{ id: null, name: 'Select' }, ...data.countrylist.sort((a, b) => a.name.localeCompare(b.name))];
+      this.feederSystemOptions = [{ id: null, Name: "Select" }, ...data.erp.filter((item) => item.LocationId === data.xLocationId)]
+      this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
+      const requiredStatuses = [
+        "Shipped",
+        "In-Transit",
+        "Delivered",
+        "Cancelled"
+      ];
+      this.thumbnailStatusOptions = [{ id: null, description: 'Select' }, ...this.thumbnailStatusOptions.filter(status =>
+        requiredStatuses.includes(status.description)
+      )];
+
+      // console.log(data)
+      this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carriers];
+      this.locationOptions = [{ LocationId: null, LocationName: 'Select' }, ...data?.location];
+      this.selectedLocation = data?.xLocationId;
+      // Set the default date to be one week back from today
+      this.resetFilter();
+      this.applyFilters();
+
+    });
+
+    // Load options for dropdowns
+    this.loadOptions();
+
+    this.shipDateFrom = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6);
+  }
+
+  getTravelHistory() {
+    return [
+      {
+        data: { dateTime: 'Wed 3/24/2016' },
+        children: [
+          {
+            data: { dateTime: 'Thu 3/24/2016 9:55 am', activity: 'Delivered', location: 'Idaho Falls, ID US' },
+          },
+          {
+            data: { dateTime: 'Thu 3/24/2016 9:04 am', activity: 'On FedEx vehicle for delivery', location: 'Idaho Falls, ID US' },
+          },
+          {
+            data: { dateTime: 'Thu 3/24/2016 9:03 am', activity: 'At local FedEx facility', location: 'Idaho Falls, ID US' },
+          },
+          {
+            data: { dateTime: 'Thu 3/24/2016 6:28 am', activity: 'At destination sort facility', location: 'Salt Lake City, UT' },
+          },
+          {
+            data: { dateTime: 'Thu 3/24/2016 4:31 am', activity: 'Departed FedEx location', location: 'Memphis, TN' },
+          },
+          {
+            data: { dateTime: 'Thu 3/24/2016 12:38 am', activity: 'Arrived at FedEx location', location: 'Memphis, TN' },
+          }
+        ]
+      },
+      {
+        data: { dateTime: 'Wed 3/23/2016' },
+        children: [
+          { data: { dateTime: 'Wed 3/23/2016 11:05 pm', activity: 'Departed FedEx location', location: 'Newark, NJ' } },
+          { data: { dateTime: 'Wed 3/23/2016 9:40 pm', activity: 'Arrived at FedEx location', location: 'Newark, NJ' } },
+          { data: { dateTime: 'Wed 3/23/2016 9:08 pm', activity: 'Left FedEx origin facility', location: 'New York, NY' } },
+          { data: { dateTime: 'Wed 3/23/2016 4:36 pm', activity: 'Picked up', location: 'New York, NY' } },
+          { data: { dateTime: 'Wed 3/23/2016 4:28 pm', activity: 'Picked up', location: 'New York, NY' } },
+          { data: { dateTime: 'Wed 3/23/2016 3:33 pm', activity: 'Shipment information sent to FedEx', location: '' } }
+        ]
+      }
+    ];
+  }
+
+
+  onPopUpHide(event: any) {
+    this.popupHeader = "";
+    this.popupVisible = false;
+    this.popupFields = [];
+    this.popupCls = "";
+  }
+
+  OnStatusValueClick(event: any, fieldData: any) {
+    // console.log(event,fieldData);
+    this.popupHeader = fieldData.popupTitle
+    this.popupVisible = true;
+    this.popupFields = fieldData.popupFields;
+    this.popupCls = fieldData.popupCls;
+    this.popupSubcontainer = fieldData.formContainerRequirements || {
+      cls: "",
+      containerNames: []
+    };
+  }
+
+
 
   edit() {
     console.log('Edit action');
@@ -402,202 +518,77 @@ colorCache: { [key: string]: string } = {};
     throw new Error('Method not implemented.');
   }
 
-  onAddDetailsDropdownChange(event: any,data:any){
+  onAddDetailsDropdownChange(event: any, data: any) {
     // console.log(data);
   };
 
-  displayedArray: any[] = []; // Data to display in the table
-  page: number = 0; // Current page index
+
 
   searchTrackData(action: string) {
     // Implement your search logic here
   }
 
   changeStatus(status) {
-    if(status){
-      this.thumbnailStatusOptions.forEach(item=>{
+    if (status) {
+      this.thumbnailStatusOptions.forEach(item => {
         item.active = '';
       })
       status.active = 'active'
-        // Implement your change status logic here
-        this.selectedStatus=status.description;
-        this.applyFilters();
-        this.loadAllDataFlag=true
-    }
-    else if(!status && this.loadAllDataFlag){
-      this.selectedStatus=null;
+      // Implement your change status logic here
+      this.selectedStatus = status.description;
       this.applyFilters();
-      this.loadAllDataFlag=false
+      this.loadAllDataFlag = true
+    }
+    else if (!status && this.loadAllDataFlag) {
+      this.selectedStatus = null;
+      this.applyFilters();
+      this.loadAllDataFlag = false
 
     }
-   
+
   }
 
-    constructor(private router: Router, public messageService: MessageService,  private cdr: ChangeDetectorRef,private zIndexService : ZIndexService,
-    private columnConfigService: ColumnConfigService
-    ,private xfservice: ERPSHIPService, 
-    private fb: FormBuilder, 
-    private cd: ChangeDetectorRef, 
-    private cookieService: CookieService,
-  ) {
-    this.xfservice.processAuth().subscribe((data) => { }, error => {
-      console.log("No token found")
-      this.router.navigate(['']);
-    });
 
-    // this.shippingStatusData = shippingStatus;
-    this.moreItems = [
-      {
-        label:'Copy',
-        command: () => {
-          this.Copy();
-        }
-      },
-      {
-        label:'View',
-        command: () => {
-          this.View();
-        }
-      },
-    ]
-    this.items = [
-      {
-          label: 'Copy',
-          command: () => {
-              this.Copy();
-          }
-      },
-      {
-          label: 'View',
-          command: () => {
-              this.View();
-          }
-      },
-      // {
-      //     label: 'Update Status',
-      //     command: () => {
-      //         this.Status();
-      //     }
-      // }
-    ];
+  //Action from Table
+  View() {
+    throw new Error('Method not implemented.');
   }
-  openRecordsCount
-  cancelledRecordsCount
-  shippedRecordsCount
-    //Action from Table
-    View() {
-      throw new Error('Method not implemented.');
-    }
-    Status() {
-      throw new Error('Method not implemented.');
-    }
-    Copy() {
-      throw new Error('Method not implemented.');
-    }
-    serviceNames :any;
-  ngOnInit(): void {
-    // console.log(this.shippingStatusData);
-    //Added
-    this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
-    this.filterForm = this.fb.group({
-      location: [null, Validators.required],
-      supplierLocation: [null, Validators.required], 
-      fromDate: [null, Validators.required],
-      toDate: [null, Validators.required],
-      deliveryNumber: [null],
-      status: [null],
-      carrier: [null],
-      region: [null],
-      trackingNumber: [null],
-      userName: [null, Validators.required],
-      paymentType: [null],
-      shipperName: [null],
-      costCenter: [null],
-      supplier: [null],
-      poNumber: [null],
-      shipToCompany: [null],
-      feederSystem: [null],
-      country: [null]
-    });
-    
-    const payload={
-      "locationid": this.defaultLocationId,
-      "defaultmodules": [
-          "location",
-          "carriers",
-          "erp",
-          "countrylist",
-          "shipmentstatuses"
-      ]
+  Status() {
+    throw new Error('Method not implemented.');
   }
-    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
-      this.locationMasterData = data;
-      this.countryOptions = [{ id: null, name: 'Select' }, ...data.countrylist.sort((a, b) => a.name.localeCompare(b.name))];
-      this.feederSystemOptions = [{id:null , Name:"Select"}, ...data.erp.filter((item)=> item.LocationId === data.xLocationId )]
-      this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
-      const requiredStatuses = [
-        "Shipped",
-        "In-Transit",
-        "Delivered",
-        "Cancelled"
-      ];
-      this.thumbnailStatusOptions = [{ id: null, description: 'Select' },...this.thumbnailStatusOptions.filter(status => 
-        requiredStatuses.includes(status.description)
-      )];
-     
-      // console.log(data)
-      this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carriers];
-      this.locationOptions = [{ LocationId: null, LocationName: 'Select' }, ...data?.location];
-      this.selectedLocation = data?.xLocationId;
-      // Set the default date to be one week back from today
-    const currentDate = new Date();
-    const oneWeekBack = new Date();
-    oneWeekBack.setDate(currentDate.getDate() - 7);
-
-    this.filters['shipDateFrom'] = oneWeekBack;
-    this.filters['shipDateTo'] = currentDate;
-    this.selectedStatus = 'Select';
-    this.selectedCountry=null;
-    this.selectedFeederSystem="Select";
-    this.selectedCarrier = 'Select';
-    this.selectedPaymentType = null;
-    this.applyFilters();
-
-    });
-    
-    // Load options for dropdowns
-    this.loadOptions();
-
-    this.shipDateFrom = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6);
+  Copy() {
+    throw new Error('Method not implemented.');
   }
+
   updateCarrierOptions(locationId: number): void {
     // Filter the carrier options based on the selected location
     this.carrierOptions = [
       { id: null, CarrierName: 'Select' },
       ...this.locationMasterData?.carriers.filter((item) => item.LocationId === locationId)
     ];
-    this.feederSystemOptions =  this.feederSystemOptions = [{LocationId:null , Name:"Select"}, ...this.locationMasterData.erp.filter((item)=> item.LocationId === locationId )]
+    this.feederSystemOptions = this.feederSystemOptions = [{ LocationId: null, Name: "Select" }, ...this.locationMasterData.erp.filter((item) => item.LocationId === locationId)]
     // Clear the selected carrier
     this.selectedCarrier = 'Select';
     this.selectedFeederSystem = 'Select';
-    if(locationId === null){
+    if (locationId === null) {
       this.selectedLocation = null;
     }
   }
+
   onLocationChange(event: any): void {
     const selectedLocationId = event.value;
     this.updateCarrierOptions(selectedLocationId);
   }
-  //
-  closeSidebar()
-  {
+
+  closeSidebar() {
     this.displaySidebar = false;
     // this.zIndexService.setZIndex(false);
     setTimeout(() => {
       this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
-  }, 1500); // 1500 milliseconds = 1.5 seconds
+    }, 1500); // 1500 milliseconds = 1.5 seconds
 
   }
+
   OpenStatusbar = (shipRequest: any) => {
     this.zIndexService.setZIndex(true);
     // console.log(shipRequest);
@@ -605,20 +596,20 @@ colorCache: { [key: string]: string } = {};
     this.selectedCarrierType = shipRequest.CarrierDetails['Carrier']?.toLocaleLowerCase();
     //
     const payload = GetStatusPayload(this.selectedCarrierType);
-   this.filterShipment = {
+    this.filterShipment = {
       carrierName: shipRequest.CarrierDetails.Carrier,
       trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
       service: shipRequest.CarrierDetails.ServiceName,
       deliveredTo: shipRequest.ShipTo.COMPANY,
-      shipDate: shipRequest.HeaderInfo.ShipDate ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate): '',
-      standardTransit: shipRequest.HeaderInfo.ShipDate ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate)+ ' before '+ this.TableformatTime(shipRequest.HeaderInfo.ShipDate): '',
-      delivered: shipRequest.HeaderInfo.ShipDate ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate)+ ' at '+this.TableformatTime(shipRequest.HeaderInfo.ShipDate): '',
+      shipDate: shipRequest.HeaderInfo.ShipDate ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate) : '',
+      standardTransit: shipRequest.HeaderInfo.ShipDate ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate) + ' before ' + this.TableformatTime(shipRequest.HeaderInfo.ShipDate) : '',
+      delivered: shipRequest.HeaderInfo.ShipDate ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate) + ' at ' + this.TableformatTime(shipRequest.HeaderInfo.ShipDate) : '',
       signedBy: shipRequest.ShipTo.CONTACT,
       status: 'Delivered'
     };
     this.xfservice.getTrackShippingStatus(payload, this.selectedCarrierType).subscribe({
       next: (data: any) => {
-        const dataResult = data[0].length > 0 ? data[0]: data;
+        const dataResult = data[0].length > 0 ? data[0] : data;
         this.selectedShippingStatusData = dataResult && dataResult.length > 0 && dataResult.map((record: any) => ({
           ...record,
           documentNumber: shipRequest?.HeaderInfo?.DocumentNumber,
@@ -633,9 +624,9 @@ colorCache: { [key: string]: string } = {};
         }));
         // this.selectedShippingStatusData = data[0];
         this.shippingStatusData = shippingStatus;
-        this.filterEventData=this.transformDataList(this.selectedShippingStatusData)
-        this.displayTrackStatusArray=this.loadTableData('minus');
-        if(this.selectedShippingStatusData.length > 0){
+        this.filterEventData = this.transformDataList(this.selectedShippingStatusData)
+        this.displayTrackStatusArray = this.loadTableData('minus');
+        if (this.selectedShippingStatusData.length > 0) {
           //
           Promise.resolve(formatTrackingData(this.selectedShippingStatusData)).then((x) => {
             this.travelHistory = x;
@@ -662,17 +653,17 @@ colorCache: { [key: string]: string } = {};
   addSpacesToTitles(text: string): string {
     return text.replace(/([a-z])([A-Z])/g, '$1 $2');
   }
-  
+
   loadOptions() {
     // Fetch or initialize dropdown options here
     this.locationOptions = [{ label: 'Elemica', value: 'elemica' }]; // Example data
     this.supplierLocationOptions = [{ label: 'Supplier Location 1', value: 'supplier1' }];
     this.regionOptions = [{ label: 'Region 1', value: 'region1' }];
     this.statusOptions = [{ label: 'Status 1', value: 'status1' }];
-    this.paymentTypeOptions = [  { value: null, label: 'Select' },  { label: 'Sender', value: 'Sender' },
-      { label: 'Receipient', value: 'Receipient' },
-      { label: 'Third Party', value: 'Third Party' },
-      { label: 'Collect', value: 'Collect' }];
+    this.paymentTypeOptions = [{ value: null, label: 'Select' }, { label: 'Sender', value: 'Sender' },
+    { label: 'Receipient', value: 'Receipient' },
+    { label: 'Third Party', value: 'Third Party' },
+    { label: 'Collect', value: 'Collect' }];
     this.shipperOptions = [{ label: 'Shipper 1', value: 'shipper1' }];
     this.costCenterOptions = [{ label: 'Cost Center 1', value: 'costcenter1' }];
     this.countryOptions = [{ label: 'Country 1', value: 'country1' }];
@@ -690,37 +681,11 @@ colorCache: { [key: string]: string } = {};
   onDropdownChange(event: any) {
     // Handle dropdown changes
   }
+
   //Open Table properties
   openTableProperties() {
     this.tableProperties_dialog = true;
   }
-
-  //Save Manifest Table properties
-  // Save/Update TemplateChanges
-  SaveTemplate(templatename: any): void {
-    this.xfields.forEach((item)=>{
-      if (item.visible==true)
-      {
-        if(item.IncludeHeader ==undefined)
-           item["IncludeHeader"]=""
-      }
-    })
-
-    this.xfservice
-      .saveScreenTemplateByName(templatename, this.xfields)
-      .subscribe((data) => {
-        this.tableProperties_dialog = false
-        // this.messageService.add({
-        //   key: 'tc',
-        //   severity: 'success',
-        //   summary: 'Template',
-        //   detail: templatename + ' Properties are successfully saved.',
-        // });
-      });
-
-  }
-
-  selectedDateRange: string = '';
 
   formatDate(date: Date): string {
     const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: '2-digit', day: '2-digit' };
@@ -735,7 +700,7 @@ colorCache: { [key: string]: string } = {};
     }
   }
 
-   filterNestedArray(jsonArray: any[], searchTerm: string): any[] {
+  filterNestedArray(jsonArray: any[], searchTerm: string): any[] {
     return jsonArray.filter(item => {
       if (typeof item === 'object' && item !== null) {
         return Object.values(item).some(value => this.filterNestedArray([value], searchTerm).length > 0);
@@ -744,137 +709,83 @@ colorCache: { [key: string]: string } = {};
     });
   }
 
-  getShipRequest(){
-    if(this.Carrier != '')
-      this.conditions["Carrier"]="details->'CarrierDetails'->>'Carrier'='" + this.Carrier +"'"
+  getShipRequest() {
+    if (this.Carrier != '')
+      this.conditions["Carrier"] = "details->'CarrierDetails'->>'Carrier'='" + this.Carrier + "'"
 
-    if(this.documentType !='')
-      this.conditions["DocumentType"]="details->'HeaderInfo'->>'DocumentType'='" + this.documentType +"'";
-    
-    // console.log(JSON.stringify(this.conditions))
+    if (this.documentType != '')
+      this.conditions["DocumentType"] = "details->'HeaderInfo'->>'DocumentType'='" + this.documentType + "'";
+
   }
-  
-  // applyFilters(){
-  //   var fromdate=''
-  //   var toDate=''
-  //   // console.log(this.filters['shipDateFrom'])
-  //   if(this.filters['shipDateFrom']!='' && this.filters['shipDateto']!=''){
-    
-  //     this.shipDateFrom=this.filters['shipDateFrom'];
-  //     this.shipDateTo=this.filters['shipDateTo']
-  //     // console.log(this.shipDateFrom)
-    
-  //     fromdate += this.shipDateFrom.getFullYear();
-  //     if((this.shipDateFrom.getMonth() + 1) < 10){
-  //      fromdate += '-0' +  (this.shipDateFrom.getMonth()+1) 
-  //     }
-  //     else
-  //      fromdate += '-' + (this.shipDateFrom.getMonth()+1)
-  //     if(this.shipDateFrom.getDate()<10)
-  //      fromdate += '-0' +this.shipDateFrom.getDate();
-  //     else
-  //      fromdate += '-' + this.shipDateFrom.getDate();
-  //     toDate += this.shipDateTo.getFullYear() ;
-  //     if((this.shipDateTo.getMonth() + 1) < 10){
-  //      toDate += '-0' +  (this.shipDateTo.getMonth()+1) 
-  //     }
-  //     else
-  //      toDate += '-' + (this.shipDateTo.getMonth()+1)
-  //     if(this.shipDateTo.getDate()<10)
-  //      toDate += '-0' +this.shipDateTo.getDate();
-  //     else
-  //      toDate += '-' + this.shipDateTo.getDate();  
-   
-  //     this.conditions['shipdate']="details->'HeaderInfo'->>'ShipDate' between '" + fromdate +"' and '" + toDate +"'"
-  //   }
 
-  //   var keys=Object.keys(this.filters);
-  //   // console.log(keys)
-  //   keys.forEach((item,index)=>{
-  //     var condition='';
-  //     var fields: any =[];
-  //     if(item !="shipDateFrom" && item !="shipDateTo"){
-  //       if(this.filters[item]!=''){
-  //         fields=item.split('.')
-  //         condition += "details->'" + fields[0] + "'->>'" + fields[1] +"'='" + this.filters[item] +"'";
-  //         // console.log(condition)
-  //         this.conditions["condition" + index]=condition
-  //       }
-  //     }
-  //   })
-  //   // console.log(JSON.stringify(this.conditions))
-  //   this.xfservice.getShipRequestByFilters(JSON.stringify(this.conditions)).subscribe((data:any)=>{ 
-  //     this.shipRequests=data
-  //     this.totalRecords = data.length;
-  //     this.isDataLoaded = true;
-
-  //   });
-
-  // }
-  handlePageRangeChange(event:{start: number, end: number}) {
+  handlePageRangeChange(event: { start: number, end: number }) {
     this.start = event.start;
     this.end = event.end;
     this.applyFilters();
   }
 
-  applyFilters(){
+  applyFilters() {
     this.conditions = {
-      "user_id": this.selectedUserId? this.selectedUserId : null,
+      "user_id": this.selectedUserId ? this.selectedUserId : null,
       "filters": {
-          "locationid": this.selectedLocation !== 'Select'? this.selectedLocation : null,
-          "fromdate": this.filters['shipDateFrom']? this.filters['shipDateFrom'] : null,
-          "todate": this.filters['shipDateTo']? this.filters['shipDateTo'] : null,
-          "carrier": this.selectedCarrier !== 'Select'? this.selectedCarrier : null,
-          "paymentype": this.selectedPaymentType? this.selectedPaymentType : null,
-          "status": this.selectedStatus !== 'Select'?  this.selectedStatus : null,
-          "feedersystem": this.selectedFeederSystem !== 'Select'? this.selectedFeederSystem : null,
-          "country": this.selectedCountry? this.selectedCountry : null,
-          "shippername": this.selectedShipper? this.selectedShipper : null,
-          "shiptocompany": this.selectedShipToCompany? this.selectedShipToCompany : null,
-          "costcenter": this.selectedCostCenter? this.selectedCostCenter : null,
-          "deliveryno": this.selectedDeliverNo? this.selectedDeliverNo : null,
-          "trackingno": this.selectedTrackNo? this.selectedTrackNo : null,
-          "po": this.selectedPuchaseOrderNo? this.selectedPuchaseOrderNo : null,
-          "rowstart": this.start == 0? this.start : this.start-1,
-          "rowend": this.end
+        "locationid": this.selectedLocation !== 'Select' ? this.selectedLocation : null,
+        "fromdate": this.filters['shipDateFrom'] ? this.filters['shipDateFrom'] : null,
+        "todate": this.filters['shipDateTo'] ? this.filters['shipDateTo'] : null,
+        "carrier": this.selectedCarrier !== 'Select' ? this.selectedCarrier : null,
+        "paymentype": this.selectedPaymentType ? this.selectedPaymentType : null,
+        "status": this.selectedStatus !== 'Select' ? this.selectedStatus : null,
+        "feedersystem": this.selectedFeederSystem !== 'Select' ? this.selectedFeederSystem : null,
+        "country": this.selectedCountry ? this.selectedCountry : null,
+        "shippername": this.selectedShipper ? this.selectedShipper : null,
+        "shiptocompany": this.selectedShipToCompany ? this.selectedShipToCompany : null,
+        "costcenter": this.selectedCostCenter ? this.selectedCostCenter : null,
+        "deliveryno": this.selectedDeliverNo ? this.selectedDeliverNo : null,
+        "trackingno": this.selectedTrackNo ? this.selectedTrackNo : null,
+        "po": this.selectedPuchaseOrderNo ? this.selectedPuchaseOrderNo : null,
+        "rowstart": this.start == 0 ? this.start : this.start - 1,
+        "rowend": this.end
       }
-      
+
     }
-    this.xfservice.getTrackByFilters(JSON.stringify(this.conditions)).subscribe((response:any)=>{ 
-      const shipdata= response.data.map(item => item.details);
-      shipdata.forEach((ship)=>{
-        ship.buttonItem=this.items
-        ship.HeaderInfo.LocationName=this.locationMasterData.location.find(item=>item.LocationId==ship?.HeaderInfo?.Location)?.LocationName
+
+    this.shipToDateHeader = this.filters['shipDateTo'];
+    this.shipFromDateHeader = this.filters['shipDateFrom'];
+    const diffTime = Math.abs(this.filters['shipDateTo'].getTime() - this.filters['shipDateFrom'].getTime());
+    this.filterDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    this.xfservice.getTrackByFilters(JSON.stringify(this.conditions)).subscribe((response: any) => {
+      const shipdata = response.data.map(item => item.details);
+      shipdata.forEach((ship) => {
+        ship.buttonItem = this.items
+        ship.HeaderInfo.LocationName = this.locationMasterData.location.find(item => item.LocationId == ship?.HeaderInfo?.Location)?.LocationName
       })
-      const diffTime = Math.abs(this.filters['shipDateTo'].getTime() -  this.filters['shipDateFrom'].getTime());
-      this.filterDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-      const Shipped=response.thumbnailcount.find(item=> item.StatusDesc==='Shipped')
-      const Cancelled=response.thumbnailcount.find(item=> item.StatusDesc==='Cancelled')
-      const InTransit=response.thumbnailcount.find(item=> item.StatusDesc==='In-Transit')
-      const Delivered=response.thumbnailcount.find(item=> item.StatusDesc==='Delivered')
-      if(!this.conditions.filters.status){
-       
-        if (Cancelled){
-          const borderColor=this.darkenColor(Cancelled?.StatusColor,30)
+      const Shipped = response.thumbnailcount.find(item => item.StatusDesc === 'Shipped')
+      const Cancelled = response.thumbnailcount.find(item => item.StatusDesc === 'Cancelled')
+      const InTransit = response.thumbnailcount.find(item => item.StatusDesc === 'In-Transit')
+      const Delivered = response.thumbnailcount.find(item => item.StatusDesc === 'Delivered')
+      if (!this.conditions.filters.status) {
+
+        if (Cancelled) {
+          const borderColor = this.darkenColor(Cancelled?.StatusColor, 30)
           document.documentElement.style.setProperty('--cancelProgress-border-color', borderColor);
         }
-        if (Shipped){
-          const borderColor=this.darkenColor(Shipped?.StatusColor,30)
+        if (Shipped) {
+          const borderColor = this.darkenColor(Shipped?.StatusColor, 30)
           document.documentElement.style.setProperty('--shippedProgress-border-color', borderColor);
         }
-        if (InTransit){
-          const borderColor=this.darkenColor(InTransit?.StatusColor,30)
+        if (InTransit) {
+          const borderColor = this.darkenColor(InTransit?.StatusColor, 30)
           document.documentElement.style.setProperty('--inTransit-border-color', borderColor);
         }
-        if (Delivered){
-          const borderColor=this.darkenColor(Delivered?.StatusColor,30)
+        if (Delivered) {
+          const borderColor = this.darkenColor(Delivered?.StatusColor, 30)
           document.documentElement.style.setProperty('--deliveredProgress-border-color', borderColor);
         }
-  
-        this.totalRecordsPaginator = Delivered.Count+Cancelled.Count+InTransit.Count+Shipped.Count;
-        this.totalRecordsTile=this.totalRecordsPaginator;
+
+        this.totalRecordsPaginator = Delivered.Count + Cancelled.Count + InTransit.Count + Shipped.Count;
+        this.totalRecordsTile = this.totalRecordsPaginator;
         const countsMap = {
-          "Delivered":  Delivered.Count,
+          "Delivered": Delivered.Count,
           "Cancelled": Cancelled.Count,
           "In-Transit": InTransit.Count,
           "Shipped": Shipped.Count,
@@ -885,228 +796,243 @@ colorCache: { [key: string]: string } = {};
             count: countsMap[status.description] || 0 // Add count if available, otherwise default to 0
           };
         });
-        this.thumbnailStatusOptions.forEach(item=>{
+        this.thumbnailStatusOptions.forEach(item => {
           item.active = '';
         });
-      }else{
-        this.totalRecordsPaginator = Delivered.Count+Cancelled.Count+InTransit.Count+Shipped.Count;
+      } else {
+        this.totalRecordsPaginator = Delivered.Count + Cancelled.Count + InTransit.Count + Shipped.Count;
       }
-      this.shipRequests=shipdata;
+      this.shipRequests = shipdata;
       this.Org_shipRequests = Array.from(this.shipRequests);
       this.isDataLoaded = true;
     });
 
+    this.resetFilter();
+    this.filterOverlay.hide();
+
   }
-trackingSteps = [
-  { status: 'Cancelled', image: 'assets/images/statusProgress.png' },  // Arrow images for each status
-  { status: 'Delivered', image: 'assets/images/statusProgress.png' },
-  { status: 'In-Transit', image: 'assets/images/statusProgress.png' },
-  { status: 'Shipped', image: 'assets/images/statusProgress.png' }
-];
 
-getCurrentStepImage(status): string {
-  const currentStep = this.trackingSteps.find(step => step.status === status);
-  return currentStep ? currentStep.image : '';
-}
+  getCurrentStepImage(status): string {
+    const currentStep = this.trackingSteps.find(step => step.status === status);
+    return currentStep ? currentStep.image : '';
+  }
 
-// Function to transform and sort data
-transformDataList(inputList: any[]): any[] {
-  const filteredInputList = inputList.filter(item => item.DateTime !== undefined);
-  const groupedData = this.groupByDate(filteredInputList);
+  // Function to transform and sort data
+  transformDataList(inputList: any[]): any[] {
+    const filteredInputList = inputList.filter(item => item.DateTime !== undefined);
+    const groupedData = this.groupByDate(filteredInputList);
 
-  return Object.keys(groupedData)
-    .sort((a, b) => new Date(a).getTime() - new Date(b).getTime()) // Sort by date
-    .map(date => ({
-      date: this.formatDate(new Date(date)),
-      details: this.sortByTime(groupedData[date].map(entry => ({
-        time: this.formatTime(new Date(entry.DateTime)),
-        location: entry.Location || '', // Handle optional location
-        status: entry.status
-      })))
-    }));
-}
+    return Object.keys(groupedData)
+      .sort((a, b) => new Date(a).getTime() - new Date(b).getTime()) // Sort by date
+      .map(date => ({
+        date: this.formatDate(new Date(date)),
+        details: this.sortByTime(groupedData[date].map(entry => ({
+          time: this.formatTime(new Date(entry.DateTime)),
+          location: entry.Location || '', // Handle optional location
+          status: entry.status
+        })))
+      }));
+  }
 
-groupByDate(inputList: any[]): { [key: string]: any[] } {
-  return inputList.reduce((acc, item) => {
-    if (!this.isISO8601Format(item.DateTime)){
-      item.DateTime=this.convertToISO8601(item.DateTime)
+  groupByDate(inputList: any[]): { [key: string]: any[] } {
+    return inputList.reduce((acc, item) => {
+      if (!this.isISO8601Format(item.DateTime)) {
+        item.DateTime = this.convertToISO8601(item.DateTime)
+      }
+      const dateKey = new Date(item.DateTime).toISOString().split('T')[0]; // Group by date in YYYY-MM-DD format
+      if (!acc[dateKey]) {
+        acc[dateKey] = [];
+      }
+      acc[dateKey].push(item);
+      return acc;
+    }, {} as { [key: string]: any[] });
+  }
+
+  convertTo24HourTime(time: string): Date {
+    const [timePart, period] = time.split(' ');
+    let [hours, minutes] = timePart.split(':').map(Number);
+
+    if (period === 'PM' && hours !== 12) {
+      hours += 12;
     }
-    const dateKey = new Date(item.DateTime).toISOString().split('T')[0]; // Group by date in YYYY-MM-DD format
-    if (!acc[dateKey]) {
-      acc[dateKey] = [];
+    if (period === 'AM' && hours === 12) {
+      hours = 0;
     }
-    acc[dateKey].push(item);
-    return acc;
-  }, {} as { [key: string]: any[] });
-}
 
-convertTo24HourTime(time: string): Date {
-  const [timePart, period] = time.split(' ');
-  let [hours, minutes] = timePart.split(':').map(Number);
-
-  if (period === 'PM' && hours !== 12) {
-    hours += 12;
-  }
-  if (period === 'AM' && hours === 12) {
-    hours = 0;
+    return new Date(1970, 0, 1, hours, minutes);
   }
 
-  return new Date(1970, 0, 1, hours, minutes);
-}
+  sortByTime(details: any[]): any[] {
+    return details.sort((a, b) => {
+      const timeA = this.convertTo24HourTime(a.time);
+      const timeB = this.convertTo24HourTime(b.time);
+      return timeA.getTime() - timeB.getTime();
+    });
+  }
 
-sortByTime(details: any[]): any[] {
-  return details.sort((a, b) => {
-    const timeA = this.convertTo24HourTime(a.time);
-    const timeB = this.convertTo24HourTime(b.time);
-    return timeA.getTime() - timeB.getTime();
-  });
-}
+  formatTime(date: Date): string {
+    return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+  }
 
-formatTime(date: Date): string {
-  return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-}
-
-
-getRowBackgroundColor(date: string): string {
-  if (!this.colorCache[date]) {
-    if (this.lastDate !== date) {
-      this.useAlternateColor = !this.useAlternateColor;
-      this.lastDate = date;
+  getRowBackgroundColor(date: string): string {
+    if (!this.colorCache[date]) {
+      if (this.lastDate !== date) {
+        this.useAlternateColor = !this.useAlternateColor;
+        this.lastDate = date;
+      }
+      this.colorCache[date] = this.useAlternateColor ? '#f0f0f0' : '#ffffff';
     }
-    this.colorCache[date] = this.useAlternateColor ? '#f0f0f0' : '#ffffff';
+    return this.colorCache[date];
   }
-  return this.colorCache[date];
-}
 
-isISO8601Format(dateStr) {
-  // Regular expression to check for ISO 8601 format
-  const iso8601Pattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+\-]\d{2}:\d{2})$/;
-  return iso8601Pattern.test(dateStr);
-}
+  isISO8601Format(dateStr) {
+    // Regular expression to check for ISO 8601 format
+    const iso8601Pattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+\-]\d{2}:\d{2})$/;
+    return iso8601Pattern.test(dateStr);
+  }
 
-convertToISO8601(dateStr) {
-  // Parse the date and time string
-  const [datePart, timePart, period] = dateStr.split(/[\s:]+/);
-  const [month, day, year] = datePart.split('/').map(Number);
-  const [hours, minutes] = [parseInt(timePart, 10), parseInt(timePart, 10)];
+  convertToISO8601(dateStr) {
+    // Parse the date and time string
+    const [datePart, timePart, period] = dateStr.split(/[\s:]+/);
+    const [month, day, year] = datePart.split('/').map(Number);
+    const [hours, minutes] = [parseInt(timePart, 10), parseInt(timePart, 10)];
 
-  // Adjust hours for AM/PM
-  let hour24 = hours;
-  if (period === 'PM' && hour24 !== 12) {
+    // Adjust hours for AM/PM
+    let hour24 = hours;
+    if (period === 'PM' && hour24 !== 12) {
       hour24 += 12;
-  } else if (period === 'AM' && hour24 === 12) {
+    } else if (period === 'AM' && hour24 === 12) {
       hour24 = 0;
+    }
+
+    // Create a Date object
+    const date = new Date(year, month - 1, day, hour24, minutes);
+
+    // Convert to ISO string
+    let isoString = date.toISOString();
+
+    // Adjust to local time zone offset (replace with actual timezone if known)
+    const offset = new Date().getTimezoneOffset() * -1;
+    const offsetHours = String(Math.floor(offset / 60)).padStart(2, '0');
+    const offsetMinutes = String(offset % 60).padStart(2, '0');
+    const offsetSign = offset >= 0 ? '+' : '-';
+
+    // Format ISO 8601 with timezone offset
+    isoString = isoString.replace('Z', `${offsetSign}${offsetHours}:${offsetMinutes}`);
+
+    return isoString;
   }
 
-  // Create a Date object
-  const date = new Date(year, month - 1, day, hour24, minutes);
-
-  // Convert to ISO string
-  let isoString = date.toISOString();
-
-  // Adjust to local time zone offset (replace with actual timezone if known)
-  const offset = new Date().getTimezoneOffset() * -1;
-  const offsetHours = String(Math.floor(offset / 60)).padStart(2, '0');
-  const offsetMinutes = String(offset % 60).padStart(2, '0');
-  const offsetSign = offset >= 0 ? '+' : '-';
-
-  // Format ISO 8601 with timezone offset
-  isoString = isoString.replace('Z', `${offsetSign}${offsetHours}:${offsetMinutes}`);
-
-  return isoString;
-}
-
-TableformatDate(input: string): string {
-  const date = new Date(input);
-  const options: Intl.DateTimeFormatOptions = { year: '2-digit', month: '2-digit', day: '2-digit' };
-  return date.toLocaleDateString('en-US', options).replace(/\//g, '/');
-}
-
-TableformatTime(input: string): string {
-  const date = new Date(input);
-  const options: Intl.DateTimeFormatOptions = { hour: 'numeric', minute: 'numeric', hour12: true };
-  return date.toLocaleTimeString('en-US', options);
-}
-
-
-receiveData(data:any) {
-  this.finalColumns = data;
-}
-
-loadTableData(value){
-  if(value=='plus'){
-    this.loadAllTackStatusFlag=true;
-    this.displayTrackStatusArray=this.filterEventData;
-  }
-  else{
-    this.loadAllTackStatusFlag=false;
-    this.displayTrackStatusArray=this.getLatestRecords(this.filterEventData);
+  TableformatDate(input: string): string {
+    const date = new Date(input);
+    const options: Intl.DateTimeFormatOptions = { year: '2-digit', month: '2-digit', day: '2-digit' };
+    return date.toLocaleDateString('en-US', options).replace(/\//g, '/');
   }
 
-  return this.displayTrackStatusArray;
-}
+  TableformatTime(input: string): string {
+    const date = new Date(input);
+    const options: Intl.DateTimeFormatOptions = { hour: 'numeric', minute: 'numeric', hour12: true };
+    return date.toLocaleTimeString('en-US', options);
+  }
 
-getLatestRecords(data) {
-  return data.map(function(entry) {
-      const allSameTime = entry.details.every(function(detail) {
-          return detail.time === entry.details[0].time;
+  receiveData(data: any) {
+    this.finalColumns = data;
+  }
+
+  loadTableData(value) {
+    if (value == 'plus') {
+      this.loadAllTackStatusFlag = true;
+      this.displayTrackStatusArray = this.filterEventData;
+    }
+    else {
+      this.loadAllTackStatusFlag = false;
+      this.displayTrackStatusArray = this.getLatestRecords(this.filterEventData);
+    }
+
+    return this.displayTrackStatusArray;
+  }
+
+  getLatestRecords(data) {
+    return data.map(function (entry) {
+      const allSameTime = entry.details.every(function (detail) {
+        return detail.time === entry.details[0].time;
       });
 
       if (allSameTime) {
-          // If all records have the same time, return the first one
-          return {
-              date: entry.date,
-              details: [entry.details[0]]
-          };
+        // If all records have the same time, return the first one
+        return {
+          date: entry.date,
+          details: [entry.details[0]]
+        };
       } else {
-          // Otherwise, find the latest detail
-          const latestDetail = entry.details.reduce(function(latest, current) {
-              const latestTime = new Date(`1970-01-01T${latest.time}`);
-              const currentTime = new Date(`1970-01-01T${current.time}`);
-              return currentTime > latestTime ? current : latest;
-          });
-          return {
-              date: entry.date,
-              details: [latestDetail]
-          };
+        // Otherwise, find the latest detail
+        const latestDetail = entry.details.reduce(function (latest, current) {
+          const latestTime = new Date(`1970-01-01T${latest.time}`);
+          const currentTime = new Date(`1970-01-01T${current.time}`);
+          return currentTime > latestTime ? current : latest;
+        });
+        return {
+          date: entry.date,
+          details: [latestDetail]
+        };
       }
-  });
-}
-
-darkenColor(color: string, percentage: number): string {
-  let r: number, g: number, b: number;
-
-  // Check if the color is a hex code
-  if (color.startsWith('#')) {
-    const hex = color.slice(1);
-    r = parseInt(hex.slice(0, 2), 16);
-    g = parseInt(hex.slice(2, 4), 16);
-    b = parseInt(hex.slice(4, 6), 16);
-  } else {
-    // Assume it's an RGB string
-    const match = color.match(/rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)/);
-    if (!match) {
-      throw new Error("Invalid color format");
-    }
-    r = parseInt(match[1], 10);
-    g = parseInt(match[2], 10);
-    b = parseInt(match[3], 10);
+    });
   }
 
-  const darken = (value: number): number => {
-    return Math.max(0, Math.min(255, Math.round(value * (1 - percentage / 100))));
-  };
+  darkenColor(color: string, percentage: number): string {
+    let r: number, g: number, b: number;
 
-  const darkenedR = darken(r);
-  const darkenedG = darken(g);
-  const darkenedB = darken(b);
+    // Check if the color is a hex code
+    if (color.startsWith('#')) {
+      const hex = color.slice(1);
+      r = parseInt(hex.slice(0, 2), 16);
+      g = parseInt(hex.slice(2, 4), 16);
+      b = parseInt(hex.slice(4, 6), 16);
+    } else {
+      // Assume it's an RGB string
+      const match = color.match(/rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)/);
+      if (!match) {
+        throw new Error("Invalid color format");
+      }
+      r = parseInt(match[1], 10);
+      g = parseInt(match[2], 10);
+      b = parseInt(match[3], 10);
+    }
 
-  // Convert back to hex
-  return `#${((1 << 24) + (darkenedR << 16) + (darkenedG << 8) + darkenedB).toString(16).slice(1)}`;
+    const darken = (value: number): number => {
+      return Math.max(0, Math.min(255, Math.round(value * (1 - percentage / 100))));
+    };
+
+    const darkenedR = darken(r);
+    const darkenedG = darken(g);
+    const darkenedB = darken(b);
+
+    // Convert back to hex
+    return `#${((1 << 24) + (darkenedR << 16) + (darkenedG << 8) + darkenedB).toString(16).slice(1)}`;
+  }
+
+  resetFilter() {
+    this.selectedLocation = this.defaultLocationId;
+    const currentDate = new Date();
+    const oneWeekBack = new Date();
+    oneWeekBack.setDate(currentDate.getDate() - 7);
+
+    this.filters['shipDateFrom'] = oneWeekBack;
+    this.filters['shipDateTo'] = currentDate;
+    this.selectedStatus = 'Select';
+    this.selectedCountry = null;
+    this.selectedFeederSystem = "Select";
+    this.selectedCarrier = 'Select';
+    this.selectedPaymentType = null;
+    this.selectedShipper = null;
+    this.selectedShipToCompany = null;
+    this.selectedCostCenter = null;
+    this.selectedDeliverNo = null;
+    this.selectedTrackNo = null;
+    this.selectedPuchaseOrderNo = null;
+  }
 }
 
-}
-  
 function subscribe(arg0: (data: any) => void) {
   throw new Error('Function not implemented.');
 }
