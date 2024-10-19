@@ -9,6 +9,7 @@ import { OverlayPanel } from 'primeng/overlaypanel';
 import { ColumnConfigService } from '../services/column-config-service';
 import { filter } from 'rxjs';
 import { ZIndexService } from '../services/zindex.service';
+import { CookieService } from 'ngx-cookie-service';
 
 interface ModuleConfig {
   [key: string]: string[];
@@ -299,6 +300,7 @@ colorCache: { [key: string]: string } = {};
   filterDays: number;
   totalRecordsTile: any;
   loadAllDataFlag: boolean;
+  defaultLocationId: any;
 
 
 
@@ -436,6 +438,7 @@ colorCache: { [key: string]: string } = {};
     ,private xfservice: ERPSHIPService, 
     private fb: FormBuilder, 
     private cd: ChangeDetectorRef, 
+    private cookieService: CookieService,
   ) {
     this.xfservice.processAuth().subscribe((data) => { }, error => {
       console.log("No token found")
@@ -495,6 +498,7 @@ colorCache: { [key: string]: string } = {};
   ngOnInit(): void {
     // console.log(this.shippingStatusData);
     //Added
+    this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.filterForm = this.fb.group({
       location: [null, Validators.required],
       supplierLocation: [null, Validators.required], 
@@ -516,10 +520,20 @@ colorCache: { [key: string]: string } = {};
       country: [null]
     });
     
-    this.xfservice.getLocationMasterData().subscribe((data) => {
+    const payload={
+      "locationid": this.defaultLocationId,
+      "defaultmodules": [
+          "location",
+          "carriers",
+          "erp",
+          "countrylist",
+          "shipmentstatuses"
+      ]
+  }
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
       this.locationMasterData = data;
       this.countryOptions = [{ id: null, name: 'Select' }, ...data.countrylist.sort((a, b) => a.name.localeCompare(b.name))];
-      this.feederSystemOptions = [{id:null , Name:"Select"}, ...this.locationMasterData.erp.filter((item)=> item.LocationId === data.xLocationId )]
+      this.feederSystemOptions = [{id:null , Name:"Select"}, ...data.erp.filter((item)=> item.LocationId === data.xLocationId )]
       this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
       const requiredStatuses = [
         "Shipped",
@@ -534,7 +548,6 @@ colorCache: { [key: string]: string } = {};
       // console.log(data)
       this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carriers];
       this.locationOptions = [{ LocationId: null, LocationName: 'Select' }, ...data?.location];
-      this.serviceNames = [{ id: null, name: 'Select' }, ...data?.carrierservices];
       this.selectedLocation = data?.xLocationId;
       // Set the default date to be one week back from today
     const currentDate = new Date();
@@ -871,7 +884,10 @@ colorCache: { [key: string]: string } = {};
             ...status,
             count: countsMap[status.description] || 0 // Add count if available, otherwise default to 0
           };
-        })
+        });
+        this.thumbnailStatusOptions.forEach(item=>{
+          item.active = '';
+        });
       }else{
         this.totalRecordsPaginator = Delivered.Count+Cancelled.Count+InTransit.Count+Shipped.Count;
       }
