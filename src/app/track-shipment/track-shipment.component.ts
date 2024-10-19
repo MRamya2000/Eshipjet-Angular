@@ -516,10 +516,20 @@ colorCache: { [key: string]: string } = {};
       country: [null]
     });
     
-    this.xfservice.getLocationMasterData().subscribe((data) => {
+    const payload={
+      "locationid": "1001",
+      "defaultmodules": [
+          "location",
+          "carriers",
+          "erp",
+          "countrylist",
+          "shipmentstatuses"
+      ]
+  }
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
       this.locationMasterData = data;
       this.countryOptions = [{ id: null, name: 'Select' }, ...data.countrylist.sort((a, b) => a.name.localeCompare(b.name))];
-      this.feederSystemOptions = [{id:null , Name:"Select"}, ...this.locationMasterData.erp.filter((item)=> item.LocationId === data.xLocationId )]
+      this.feederSystemOptions = [{id:null , Name:"Select"}, ...data.erp.filter((item)=> item.LocationId === data.xLocationId )]
       this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
       const requiredStatuses = [
         "Shipped",
@@ -534,7 +544,6 @@ colorCache: { [key: string]: string } = {};
       // console.log(data)
       this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carriers];
       this.locationOptions = [{ LocationId: null, LocationName: 'Select' }, ...data?.location];
-      this.serviceNames = [{ id: null, name: 'Select' }, ...data?.carrierservices];
       this.selectedLocation = data?.xLocationId;
       // Set the default date to be one week back from today
     const currentDate = new Date();
@@ -871,7 +880,10 @@ colorCache: { [key: string]: string } = {};
             ...status,
             count: countsMap[status.description] || 0 // Add count if available, otherwise default to 0
           };
-        })
+        });
+        this.thumbnailStatusOptions.forEach(item=>{
+          item.active = '';
+        });
       }else{
         this.totalRecordsPaginator = Delivered.Count+Cancelled.Count+InTransit.Count+Shipped.Count;
       }

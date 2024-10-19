@@ -498,6 +498,10 @@ export class ERPSHIPService {
     return this.http.get<any>(this.sourceurl + '/LocationMaster');
   }
 
+  getLocationMasterDefaultData(payload): Observable<any> {
+    return this.http.post<any>(this.sourceurl + '/LocationMaster/defaultdata',payload);
+  }
+
   // getOpenOrders(order:any): Observable<any> {
   //   return this.http.get<any>(this.sourceurl + '/openRequest' + order);
   // }
