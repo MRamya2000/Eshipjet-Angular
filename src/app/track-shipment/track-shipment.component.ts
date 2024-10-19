@@ -9,6 +9,7 @@ import { OverlayPanel } from 'primeng/overlaypanel';
 import { ColumnConfigService } from '../services/column-config-service';
 import { filter } from 'rxjs';
 import { ZIndexService } from '../services/zindex.service';
+import { CookieService } from 'ngx-cookie-service';
 
 interface ModuleConfig {
   [key: string]: string[];
@@ -299,6 +300,7 @@ colorCache: { [key: string]: string } = {};
   filterDays: number;
   totalRecordsTile: any;
   loadAllDataFlag: boolean;
+  defaultLocationId: any;
 
 
 
@@ -436,6 +438,7 @@ colorCache: { [key: string]: string } = {};
     ,private xfservice: ERPSHIPService, 
     private fb: FormBuilder, 
     private cd: ChangeDetectorRef, 
+    private cookieService: CookieService,
   ) {
     this.xfservice.processAuth().subscribe((data) => { }, error => {
       console.log("No token found")
@@ -495,6 +498,7 @@ colorCache: { [key: string]: string } = {};
   ngOnInit(): void {
     // console.log(this.shippingStatusData);
     //Added
+    this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.filterForm = this.fb.group({
       location: [null, Validators.required],
       supplierLocation: [null, Validators.required], 
@@ -517,7 +521,7 @@ colorCache: { [key: string]: string } = {};
     });
     
     const payload={
-      "locationid": "1001",
+      "locationid": this.defaultLocationId,
       "defaultmodules": [
           "location",
           "carriers",
