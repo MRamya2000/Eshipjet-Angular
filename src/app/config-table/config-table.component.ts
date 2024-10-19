@@ -18,6 +18,7 @@ throw new Error('Method not implemented.');
   @Input() columns: any[] = [];
   @Input() shipmentState:any;
   @Input() ConfigKey:any;
+  @Input() totalRecordsFilter:any;
   
   @Input() sharedViewFunction!: (data: any) => void;
   @Input() OpenStatusbar!:(shipRequest: any)=> void;
@@ -34,16 +35,14 @@ throw new Error('Method not implemented.');
 
  ngOnInit(){
  //this.setScrollHeight();
-  console.log(this.displayedArray);
+  // console.log(this.displayedArray);
   this.loadHistoryNotes();
  }
 
  ngOnChanges(changes: SimpleChanges): void {
   if (changes['displayedData'] && this.displayedData) {
     this.updateDisplayedData()
-    console.log(this.displayedData)
-
-  
+    // console.log(this.displayedData)
   }
   
 }
@@ -51,7 +50,7 @@ throw new Error('Method not implemented.');
 viewNotes(rowData)
 {
 this.zIndexService.setZIndex(true);
- console.log(rowData);
+//  console.log(rowData);
  this.displaySidebarNotes = true;
 
 }
@@ -79,7 +78,7 @@ this.zIndexService.setZIndex(true);
   }
   
   getValueFromPathShipping(data: any) {
-    console.log(data);
+    // console.log(data);
     
     // Check if the data is an array
     if (Array.isArray(data)) {
@@ -95,10 +94,15 @@ this.zIndexService.setZIndex(true);
 
   // Update the displayed data based on the current page
   updateDisplayedData() {
-    const start = this.page * this.rows;
-    const end = Math.min(this.displayedData.length, start + this.rows);
-    this.displayedArray = this.displayedData.slice(start, end);
-    this.totalRecords=this.displayedData.length;
+    if(this.totalRecordsFilter){
+      this.totalRecords=this.totalRecordsFilter;
+      this.displayedArray=this.displayedData;
+    }else{
+      const start = this.page * this.rows;
+      const end = Math.min(this.displayedData.length, start + this.rows);
+      this.displayedArray = this.displayedData.slice(start, end);
+      this.totalRecords=this.displayedData.length;
+    }
 
   }
 

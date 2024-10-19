@@ -37,7 +37,7 @@ export class TrackShipmentComponent implements OnInit {
   shipRequests: any[] = [];
   Org_shipRequests:any[]=[];
   selectedShipRequest: any[] = [];
-  totalRecords = 0;
+  totalRecordsPaginator = 0;
   tableProperties_dialog: boolean = false;
 
   xfields: any[] = [];
@@ -296,6 +296,9 @@ colorCache: { [key: string]: string } = {};
   loadAllTackStatusFlag: boolean;
   displayTrackStatusArray: any;
   thumbnailStatusOptions: any;
+  filterDays: number;
+  totalRecordsTile: any;
+  loadAllDataFlag: boolean;
 
 
 
@@ -409,11 +412,23 @@ colorCache: { [key: string]: string } = {};
   }
 
   changeStatus(status) {
-    this.thumbnailStatusOptions.forEach(item=>{
-      item.active = '';
-    })
-    status.active = 'active'
-      // Implement your change status logic here
+    if(status){
+      this.thumbnailStatusOptions.forEach(item=>{
+        item.active = '';
+      })
+      status.active = 'active'
+        // Implement your change status logic here
+        this.selectedStatus=status.description;
+        this.applyFilters();
+        this.loadAllDataFlag=true
+    }
+    else if(!status && this.loadAllDataFlag){
+      this.selectedStatus=null;
+      this.applyFilters();
+      this.loadAllDataFlag=false
+
+    }
+   
   }
 
     constructor(private router: Router, public messageService: MessageService,  private cdr: ChangeDetectorRef,private zIndexService : ZIndexService,
@@ -533,152 +548,14 @@ colorCache: { [key: string]: string } = {};
     this.selectedFeederSystem="Select";
     this.selectedCarrier = 'Select';
     this.selectedPaymentType = null;
+    this.applyFilters();
+
     });
     
     // Load options for dropdowns
     this.loadOptions();
 
     this.shipDateFrom = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6);
-    //Old Code
-    this.xfields=[];
-    // this.xfservice.getTrackByFilters().subscribe((data) => {
-    //   this.shipRequests = data;
-    // })
-    this.xfservice.getScreenTemplateByName('ManifestTable')
-    .subscribe((mdata:any)=>{
-      if (mdata.length >0)
-      {
-        // this.xfields=mdata[0].details;
-        // Update each object's 'title' property by adding spaces before capital letters
-        this.xfields = mdata[0].details.map((detail: { IncludeHeader: string; fields: any[]; }) => ({
-          ...detail,
-          IncludeHeader: this.addSpacesToTitles(detail.IncludeHeader),
-          fields: detail.fields.map((field: { title: string; }) => ({
-            ...field,
-            title: this.addSpacesToTitles(field.title)
-          }))
-        }));
-      }
-     //console.log(JSON.stringify(this.xfields))
-      
-      this.xfields.forEach((item)=>{
-        // console.log(JSON.stringify(item))
-        item.fields.forEach((field:any)=>{
-          this.xcolumns.push(item.fieldHeader +'.' +field.fieldName)
-          if(field['filterField']==true && field['fieldName']!= "ShipDate") 
-          {
-            this.filters[item.fieldHeader +'.' +field.fieldName]='';
-          }
-          else if(field['fieldName']=="ShipDate"){
-            this.filters['shipDateFrom']='';
-            this.filters['shipDateTo']='';
-          }
-        })
-      })
-      // console.log(this.filters)
-   
-      //this.xcolumns=["HeaderInfo.ERP","HeaderInfo.DocumentType"]
-      //'----------------------------------------'
-      this.xfservice.getScreenTemplateByName('ShipScreen')
-      .subscribe((tdata: any) => {
-        this.template = tdata[0].details;
-        if( this.xfields.length < 1)
-        {
-          Object.keys(this.template).forEach((key: string) => { 
-            if(key != 'FOOTER_LEFT' && key != 'FOOTER_RIGHT' && key!='MasterData'  && key!='Items'  && key!='Packages'  && key!='InternationalDetails' ){
-              this.xfields.push({ visible: true, fieldHeader: key, fields: this.template[key].fields }) 
-            }
-          })
-        }
-        
-        //ShipRequest //shipments
-        console.log(' Adding from shiprequest fields')
-        this.xfservice
-        .getxFormRecordsByFromName('shipments')
-        .subscribe((data: any) => {
-          let intransistCount = 0;
-          let shippedCount = 0;
-          let cancelledCount = 0;
-          let deleiverRecordsCount = 0;
-          let openRecordsCount = 0;
-          const filteredData = data?.filter((x:any)=>x.details?.HeaderInfo?.Status?.toLocaleLowerCase() !='open');
-          filteredData?.map((item: any) => {
-            //  this.shipRequests.push(item.details)
-            if (item?.details?.CarrierDetails) {
-              // Assuming details contains a ServiceCode you want to match dynamically
-              const serviceCodeToMatch = item.details.CarrierDetails.ServiceName; // dynamically set ServiceCode            
-              // Find the matching service based on ServiceCode
-              const matchedService = this.serviceNames.find(service => service.ServiceCode === serviceCodeToMatch);
-            
-              if (matchedService) {
-                // Display the dynamically matched ServiceName            
-                const serviceName = matchedService.ServiceName;            
-                // Push the details with the matched service name
-                this.shipRequests.push({
-                  ...item.details, // Spread the existing details object
-                  CarrierDetails: {
-                    ...item.details.CarrierDetails, // Spread the existing CarrierDetails
-                    ServiceName: serviceName // Use the updated ServiceName
-                  }
-                });
-                } else  {
-                  this.shipRequests.push({
-                  ...item.details, // Spread the existing details object
-                  CarrierDetails: {
-                    ...item.details.CarrierDetails, // Spread the existing CarrierDetails
-                    ServiceName: item.details?.CarrierDetails.ServiceName  // Use the updated ServiceName
-                  }
-                }           
-                );
-                }
-                this.shipRequests.forEach((item)=>{
-                  const locationDetails= this.locationMasterData.location.find(location => location.LocationId === item.HeaderInfo.Location);
-                  item.HeaderInfo.LocationName=locationDetails?.LocationName||null;
-                })
-            }
-
-            if (item?.details?.HeaderInfo?.Status === 'In-Transit') {
-              intransistCount++; // Increment openCount if status is 'Open'
-            } else if (item?.details?.HeaderInfo?.Status === 'Shipped') {
-              shippedCount++; // Increment shippedCount if status is 'Shipped'
-            } 
-            else if(item?.details?.HeaderInfo?.Status === 'Cancelled'){
-              cancelledCount++; // Increment shippedCount if
-            }
-            else if(item?.details?.HeaderInfo?.Status === 'Delivered'){
-              deleiverRecordsCount++; // Increment shippedCount if
-            }
-            else if(item?.details?.HeaderInfo?.Status === 'Open'){
-              openRecordsCount++; // Increment shippedCount if
-            }
-          });
-         
-          // this.openRecordsCount = openCount; // Add this property to track open count
-          // this.shippedRecordsCount = shippedCount; 
-          // this.cancelledRecordsCount = cancelledCount
-          this.shipRequests.forEach((items)=>{
-            items.buttonItem=this.items
-          })
-          this.Org_shipRequests = Array.from(this.shipRequests)
-          this.totalRecords = filteredData.length;
-          this.isDataLoaded = true;
-          const countsMap = {
-            "Delivered": deleiverRecordsCount,
-            "Cancelled": cancelledCount,
-            "In-Transit": intransistCount,
-            "Shipped": shippedCount,
-          };
-          this.thumbnailStatusOptions = this.thumbnailStatusOptions.map(status => {
-            return {
-              ...status,
-              count: countsMap[status.description] || 0 // Add count if available, otherwise default to 0
-            };
-          });
-          console.log(this.thumbnailStatusOptions);
-        });
-      })
-      //--------------------------------------------
-    })
   }
   updateCarrierOptions(locationId: number): void {
     // Filter the carrier options based on the selected location
@@ -924,7 +801,9 @@ colorCache: { [key: string]: string } = {};
   handlePageRangeChange(event:{start: number, end: number}) {
     this.start = event.start;
     this.end = event.end;
+    this.applyFilters();
   }
+
   applyFilters(){
     this.conditions = {
       "user_id": this.selectedUserId? this.selectedUserId : null,
@@ -934,7 +813,7 @@ colorCache: { [key: string]: string } = {};
           "todate": this.filters['shipDateTo']? this.filters['shipDateTo'] : null,
           "carrier": this.selectedCarrier !== 'Select'? this.selectedCarrier : null,
           "paymentype": this.selectedPaymentType? this.selectedPaymentType : null,
-          "status": this.selectedStatus? this.selectedStatus : null,
+          "status": this.selectedStatus !== 'Select'?  this.selectedStatus : null,
           "feedersystem": this.selectedFeederSystem !== 'Select'? this.selectedFeederSystem : null,
           "country": this.selectedCountry? this.selectedCountry : null,
           "shippername": this.selectedShipper? this.selectedShipper : null,
@@ -943,16 +822,62 @@ colorCache: { [key: string]: string } = {};
           "deliveryno": this.selectedDeliverNo? this.selectedDeliverNo : null,
           "trackingno": this.selectedTrackNo? this.selectedTrackNo : null,
           "po": this.selectedPuchaseOrderNo? this.selectedPuchaseOrderNo : null,
-          "rowstart": this.start,
+          "rowstart": this.start == 0? this.start : this.start-1,
           "rowend": this.end
       }
+      
     }
-    
-    this.xfservice.getTrackByFilters(JSON.stringify(this.conditions)).subscribe((data:any)=>{ 
-      this.shipRequests=data
-      this.totalRecords = data.length;
+    this.xfservice.getTrackByFilters(JSON.stringify(this.conditions)).subscribe((response:any)=>{ 
+      const shipdata= response.data.map(item => item.details);
+      shipdata.forEach((ship)=>{
+        ship.buttonItem=this.items
+        ship.HeaderInfo.LocationName=this.locationMasterData.location.find(item=>item.LocationId==ship?.HeaderInfo?.Location)?.LocationName
+      })
+      const diffTime = Math.abs(this.filters['shipDateTo'].getTime() -  this.filters['shipDateFrom'].getTime());
+      this.filterDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      const Shipped=response.thumbnailcount.find(item=> item.StatusDesc==='Shipped')
+      const Cancelled=response.thumbnailcount.find(item=> item.StatusDesc==='Cancelled')
+      const InTransit=response.thumbnailcount.find(item=> item.StatusDesc==='In-Transit')
+      const Delivered=response.thumbnailcount.find(item=> item.StatusDesc==='Delivered')
+      if(!this.conditions.filters.status){
+       
+        if (Cancelled){
+          const borderColor=this.darkenColor(Cancelled?.StatusColor,30)
+          document.documentElement.style.setProperty('--cancelProgress-border-color', borderColor);
+        }
+        if (Shipped){
+          const borderColor=this.darkenColor(Shipped?.StatusColor,30)
+          document.documentElement.style.setProperty('--shippedProgress-border-color', borderColor);
+        }
+        if (InTransit){
+          const borderColor=this.darkenColor(InTransit?.StatusColor,30)
+          document.documentElement.style.setProperty('--inTransit-border-color', borderColor);
+        }
+        if (Delivered){
+          const borderColor=this.darkenColor(Delivered?.StatusColor,30)
+          document.documentElement.style.setProperty('--deliveredProgress-border-color', borderColor);
+        }
+  
+        this.totalRecordsPaginator = Delivered.Count+Cancelled.Count+InTransit.Count+Shipped.Count;
+        this.totalRecordsTile=this.totalRecordsPaginator;
+        const countsMap = {
+          "Delivered":  Delivered.Count,
+          "Cancelled": Cancelled.Count,
+          "In-Transit": InTransit.Count,
+          "Shipped": Shipped.Count,
+        };
+        this.thumbnailStatusOptions = this.thumbnailStatusOptions.map(status => {
+          return {
+            ...status,
+            count: countsMap[status.description] || 0 // Add count if available, otherwise default to 0
+          };
+        })
+      }else{
+        this.totalRecordsPaginator = Delivered.Count+Cancelled.Count+InTransit.Count+Shipped.Count;
+      }
+      this.shipRequests=shipdata;
+      this.Org_shipRequests = Array.from(this.shipRequests);
       this.isDataLoaded = true;
-
     });
 
   }
@@ -1130,6 +1055,38 @@ getLatestRecords(data) {
           };
       }
   });
+}
+
+darkenColor(color: string, percentage: number): string {
+  let r: number, g: number, b: number;
+
+  // Check if the color is a hex code
+  if (color.startsWith('#')) {
+    const hex = color.slice(1);
+    r = parseInt(hex.slice(0, 2), 16);
+    g = parseInt(hex.slice(2, 4), 16);
+    b = parseInt(hex.slice(4, 6), 16);
+  } else {
+    // Assume it's an RGB string
+    const match = color.match(/rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)/);
+    if (!match) {
+      throw new Error("Invalid color format");
+    }
+    r = parseInt(match[1], 10);
+    g = parseInt(match[2], 10);
+    b = parseInt(match[3], 10);
+  }
+
+  const darken = (value: number): number => {
+    return Math.max(0, Math.min(255, Math.round(value * (1 - percentage / 100))));
+  };
+
+  const darkenedR = darken(r);
+  const darkenedG = darken(g);
+  const darkenedB = darken(b);
+
+  // Convert back to hex
+  return `#${((1 << 24) + (darkenedR << 16) + (darkenedG << 8) + darkenedB).toString(16).slice(1)}`;
 }
 
 }

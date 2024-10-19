@@ -223,31 +223,25 @@ h3 {
   // opacity: 0.7;
 }
 .shipped:hover,.shipped.active{
-  border-bottom: 10px solid rgb(22, 106, 155) !important;
+  border-bottom: 10px solid  var(--shippedProgress-border-color) !important;
   translate: 0 -6px;
   transition: 0.3s;
   height:32px;
 }
 .tracking:hover,.tracking.active{
-  border-bottom: 10px solid rgb(162, 108, 8) !important;
+  border-bottom: 10px solid  var(--inTransit-border-color) !important;
   translate: 0 -6px;
   transition: 0.3s;
   height:32px;
 }
 .delivered:hover,.delivered.active{
-  border-bottom: 10px solid rgb(7 83 11) !important;
+  border-bottom: 10px solid  var(--deliveredProgress-border-color) !important;
   translate: 0 -6px;
   transition: 0.3s;
   height:32px;
 }
 .cancelled:hover,.cancelled.active{
-  border-bottom: 10px solid rgb(97 25 7) !important;
-  translate: 0 -6px;
-  transition: 0.3s;
-  height:32px;
-}
-.delivered:hover,.delivered.active{
-  border-bottom: 10px solid rgb(14 107 28) !important;
+  border-bottom: 10px solid  var(--cancelProgress-border-color) !important;
   translate: 0 -6px;
   transition: 0.3s;
   height:32px;
