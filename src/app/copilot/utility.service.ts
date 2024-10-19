@@ -1,0 +1,274 @@
+import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class UtilityService {
+  constructor() {}
+  
+  getCopilotColumns() {
+    return [
+      {
+        header: 'Request ID',
+        fieldName: 'details.HeaderInfo.DocumentNumber',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'Created Date',
+        fieldName: 'details.HeaderInfo.CreatedDate',
+        fieldType: 'Date',
+        editable: false,
+        visible: true,
+        datatype: 'date',
+      },
+      {
+        header: 'Ship Date',
+        fieldName: 'details.HeaderInfo.ShipDate',
+        fieldType: 'Date',
+        editable: false,
+        visible: true,
+        datatype: 'date',
+      },
+      {
+        header: 'Shipment Type',
+        fieldName: 'details.HeaderInfo.ShipmentType',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'Carrier Name',
+        fieldName: 'details.CarrierDetails.Carrier',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'Service Level',
+        fieldName: 'details.ServiceName',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'Tracking Number',
+        fieldName: 'details.Packages[0].TrackingNumber',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'Status',
+        fieldName: 'details.HeaderInfo.Status',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To Company',
+        fieldName: 'details.ShipTo.COMPANY',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To Contact',
+        fieldName: 'details.ShipTo.CONTACT',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+
+      {
+        header: 'Ship To Address Line 1',
+        fieldName: 'details.ShipTo.ADDRESS_LINE1',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To City',
+        fieldName: 'details.ShipTo.CITY',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To State',
+        fieldName: 'details.ShipTo.STATE',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To Country',
+        fieldName: 'details.ShipTo.COUNTRY',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To Zipcode',
+        fieldName: 'details.ShipTo.ZIPCODE',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To Phone',
+        fieldName: 'details.ShipTo.PHONE',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Ship To Email',
+        fieldName: 'details.ShipTo.EMAIL',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Requester Name',
+        fieldName: 'details.HeaderInfo.CreatedUser',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Connected To',
+        fieldName: 'details.HeaderInfo.FeederSystem',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Order Type',
+        fieldName: 'details.HeaderInfo.DocumentType',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+      {
+        header: 'Priority Level',
+        fieldName: 'details.HeaderInfo.PriorityLevel',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'RF ID',
+        fieldName: 'details.HeaderInfo.Rfid',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
+      },
+      {
+        header: 'Updated',
+        fieldName: 'details.HeaderInfo.updated',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'boolean',
+      },
+    ];
+  }
+  calculateColumnWidths(data: any[]): { [key: string]: number } {
+    
+    const columnWidths: { [key: string]: number } = {};
+    const keys = data.length > 0 ? Object.keys(data[0]) : [];
+
+    keys.forEach((key) => {
+      // Get the width of the header
+      let maxWidth = this.getTextWidth(key);
+
+      // Compare against each value in the column
+      data.forEach((item) => {
+        const value = item[key] ? item[key].toString() : '';
+        maxWidth = Math.max(maxWidth, this.getTextWidth(value));
+      });
+
+      // Apply a minimum width (e.g., 50px for numeric columns like age)
+      columnWidths[key] = Math.max(maxWidth + 20, 50); // Add padding of 20px
+    });
+     // Step 2: Adjust the first 5 columns to distribute equally within the container width
+     if (keys.length > 0) {
+      const firstFiveKeys = keys.slice(0, 5);
+      // const remainingWidth = containerWidth; // use this 
+      const remainingWidth = 100; // remove this 
+      const equalWidth = remainingWidth / firstFiveKeys.length;
+
+      firstFiveKeys.forEach((key) => {
+          columnWidths[key] = equalWidth;
+      });
+  }
+
+    return columnWidths;
+  }
+//   calculateColumnWidths(transformedData: any[], columns: any[]): { [key: string]: number } {
+//     const columnWidths: { [key: string]: number } = {};
+
+//     columns.forEach((column) => {
+//         const header = column.header;
+//         let maxWidth = this.getTextWidth(header) + 50; // Start with the header width + padding
+
+//         transformedData.forEach((row) => {
+//             const value = row[header] ? row[header].toString() : ''; // Access value using header key
+//             const valueWidth = this.getTextWidth(value) + 50; // Add padding
+//             maxWidth = Math.max(maxWidth, valueWidth);
+//         });
+
+//         columnWidths[header] = Math.max(maxWidth, 100); // Ensure a minimum width of 50px
+//     });
+
+//     return columnWidths;
+// }
+
+  private getTextWidth(text: string, fontSizeRem: number = 1, fontFamily: string = 'Inter'): number {
+    const fontSizePx = fontSizeRem * 16;
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    if (context) {
+      context.font = `${fontSizePx}px ${fontFamily}`;
+      const metrics = context.measureText(text);
+      return metrics.width;
+    }
+    return 0;
+  }
+
+  public getNestedValue(item: any, path: string): any {
+    return path.split('.').reduce((acc, part) => {
+      if (acc === undefined || acc === null) return undefined;
+      const match = part.match(/(\w+)\[(\d+)\]/);
+      if (match) {
+        const arrayName = match[1];
+        const index = parseInt(match[2], 10);
+        return acc[arrayName] ? acc[arrayName][index] : undefined;
+      } else {
+        return acc[part];
+      }
+    }, item);
+  }
+}

@@ -9,6 +9,7 @@ import {
   Input,
   NgZone,
   ChangeDetectorRef,
+  AfterViewInit,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Message, CopilotchatbotService } from './copilotchatbot.service';
@@ -44,7 +45,11 @@ import { GalleriaModule } from 'primeng/galleria';
 import { QueryService } from '../services/query.service';
 import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
+<<<<<<< Updated upstream
 import { ThemeService } from '../theme.service';
+=======
+import { UtilityService } from './utility.service';
+>>>>>>> Stashed changes
 
 @Component({
   selector: 'app-copilot',
@@ -91,14 +96,14 @@ import { ThemeService } from '../theme.service';
     ]),
   ],
 })
-export class CopilotComponent implements OnInit, AfterViewChecked {
+export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit {
   @ViewChild('chatContainer') private chatContainer: ElementRef;
   @ViewChild('chainIcon', { static: false }) chainIcon!: ElementRef;
   @ViewChild('connectPopupRef', { static: false }) connectPopupRef!: ElementRef;
   // @ViewChild('chatContainer') chatContainer!: ElementRef;
   @ViewChild('headerRef') headerRef!: ElementRef;
   @ViewChild('footerRef') footerRef!: ElementRef;
-
+  
   adjustChatContainerHeight(): void {
     const headerHeight = this.headerRef?.nativeElement.offsetHeight || 0;
     const footerHeight = this.footerRef?.nativeElement.offsetHeight || 0;
@@ -342,7 +347,7 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
     if (Array.isArray(content)) {
       const transformedData = content.map((item) =>
         this.copilotColumns.reduce((acc, column) => {
-          acc[column.header] = this.getNestedValue(item, column.fieldName);
+          acc[column.header] = this.utilityService.getNestedValue(item, column.fieldName);
           return acc;
         }, {})
       );
@@ -398,7 +403,11 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
     private lightbox: Lightbox,
     private queryService: QueryService,
     private cdr: ChangeDetectorRef,
+<<<<<<< Updated upstream
     private themeService: ThemeService
+=======
+    private utilityService:UtilityService
+>>>>>>> Stashed changes
   ) {
     this.userData = this.userContext.getDecryptedCookie('usercontext');
   }
@@ -406,7 +415,27 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
   get logoState() {
     return this.showLogo ? 'visible' : 'hidden';
   }
+  columnWidths: { [key: string]: number } = {};
+  columnKeys: string[] = [];
+  totalMinWidth: number = 0;
+  @ViewChild('copilotTableContainer') copilotTableContainer: ElementRef;
+  adjustColumnWidths(): void {
+    console.log("copilotTableContainer", this.copilotTableContainer);
+    const containerWidth = this.copilotTableContainer.nativeElement.offsetWidth;
+    const extraSpace = containerWidth - this.totalMinWidth;
 
+    // Distribute the extra space proportionally based on the column's initial width
+    if (extraSpace > 0) {
+      const totalInitialWidth = Object.values(this.columnWidths).reduce((sum, width) => sum + width, 0);
+
+      // Adjust each column's width proportionally
+      Object.keys(this.columnWidths).forEach((key) => {
+        const initialWidth = this.columnWidths[key];
+        const extraWidth = (initialWidth / totalInitialWidth) * extraSpace;
+        this.columnWidths[key] = initialWidth + extraWidth;
+      });
+    }
+  }
   ngOnInit(): void {
     // this.sendMessage();
     this.sidebarService.sidebarState$.subscribe((state: boolean) => {
@@ -519,6 +548,7 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
       this.scrollToBottom();
       // this.CopilotchatbotService.messages = this.messages;
     });
+<<<<<<< Updated upstream
     this.copilotColumns = [
       {
         header: 'Request ID / Label ID',
@@ -707,6 +737,9 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
         datatype: 'boolean',
       },
     ];
+=======
+    this.copilotColumns = this.utilityService.getCopilotColumns();
+>>>>>>> Stashed changes
     this.columns = [
       { header: 'Carrier', alias: 'Carrier', align: 'left' },
       { header: 'serviceName', alias: 'Service Name', align: 'left' },
@@ -743,6 +776,7 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
         height: '37px',
       },
     ];
+<<<<<<< Updated upstream
 
     this.themeService.currentTheme$.subscribe(theme => {
       this.currentTheme = theme;
@@ -757,19 +791,42 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
   getNestedValue(item: any, path: string): any {
     return path.split('.').reduce((acc, part) => {
       if (acc === undefined || acc === null) return undefined;
-  
-      // Check if part contains array notation (e.g., Packages[0])
-      const match = part.match(/(\w+)\[(\d+)\]/);
-      if (match) {
-        const arrayName = match[1]; // 'Packages'
-        const index = parseInt(match[2], 10); // 0
-        return acc[arrayName] ? acc[arrayName][index] : undefined;
-      } else {
-        return acc[part]; // Regular property access
-      }
-    }, item);
+=======
+    // this.CopilotchatbotService.columnWidths$.subscribe((widths) => {
+    //   this.columnWidths = widths;
+    //   console.log('Column Widths:', this.columnWidths);
+    // });
+    this.CopilotchatbotService.columnWidths$.subscribe((widths) => {
+      this.columnWidths = widths;
+      this.totalMinWidth = Object.values(widths).reduce((sum, width) => sum + width, 0);
+      this.adjustColumnWidths(); // Adjust widths after they are set
+      console.log('Column Widths:', this.columnWidths);
+    });
   }
-
+>>>>>>> Stashed changes
+  
+  ngAfterViewInit(): void {
+    // Ensure columns are adjusted after view initializes
+    this.adjustColumnWidths();
+  }
+  // getNestedValue(item: any, path: string): any {
+  //   return path.split('.').reduce((acc, part) => {
+  //     if (acc === undefined || acc === null) return undefined;
+  
+  //     // Check if part contains array notation (e.g., Packages[0])
+  //     const match = part.match(/(\w+)\[(\d+)\]/);
+  //     if (match) {
+  //       const arrayName = match[1]; // 'Packages'
+  //       const index = parseInt(match[2], 10); // 0
+  //       return acc[arrayName] ? acc[arrayName][index] : undefined;
+  //     } else {
+  //       return acc[part]; // Regular property access
+  //     }
+  //   }, item);
+  // }
+  getValue(item: any, fieldName: string): any {
+    return this.utilityService.getNestedValue(item, fieldName);
+  }
   isNumber(value: any): boolean {
     const identifyDataType=  !isNaN(parseFloat(value)) && isFinite(value);
     return identifyDataType;
