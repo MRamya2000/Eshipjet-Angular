@@ -402,7 +402,7 @@ export class TrackShipmentComponent implements OnInit {
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
       this.locationMasterData = data;
-      this.countryOptions = [{ id: null, name: 'Select' }, ...data.countrylist.sort((a, b) => a.name.localeCompare(b.name))];
+      this.countryOptions = [{ id: null, name: 'Select',code:"Select" }, ...data.countrylist.sort((a, b) => a.name.localeCompare(b.name))];
       this.feederSystemOptions = [{ id: null, Name: "Select" }, ...data.erp.filter((item) => item.LocationId === data.xLocationId)]
       this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
       const requiredStatuses = [
@@ -735,7 +735,7 @@ export class TrackShipmentComponent implements OnInit {
         "paymentype": this.selectedPaymentType ? this.selectedPaymentType : null,
         "status": this.selectedStatus !== 'Select' ? this.selectedStatus : null,
         "feedersystem": this.selectedFeederSystem !== 'Select' ? this.selectedFeederSystem : null,
-        "country": this.selectedCountry ? this.selectedCountry : null,
+        "country": this.selectedCountry !== 'Select' ? this.selectedCountry : null,
         "shippername": this.selectedShipper ? this.selectedShipper : null,
         "shiptocompany": this.selectedShipToCompany ? this.selectedShipToCompany : null,
         "costcenter": this.selectedCostCenter ? this.selectedCostCenter : null,
@@ -1024,7 +1024,7 @@ export class TrackShipmentComponent implements OnInit {
     this.filters['shipDateFrom'] = oneWeekBack;
     this.filters['shipDateTo'] = currentDate;
     this.selectedStatus = 'Select';
-    this.selectedCountry = null;
+    this.selectedCountry = "Select";
     this.selectedFeederSystem = "Select";
     this.selectedCarrier = 'Select';
     this.selectedPaymentType = null;
