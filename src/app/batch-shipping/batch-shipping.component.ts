@@ -171,14 +171,6 @@ export class BatchShippingComponent {
       datatype: 'string',
     },
     {
-      header: 'Ship To Company',
-      fieldName: 'ShipTo.COMPANY',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: false,
-      datatype: 'string',
-    },
-    {
       header: 'Ship To Contact',
       fieldName: 'ShipTo.CONTACT',
       fieldType: 'Textbox',
@@ -186,6 +178,15 @@ export class BatchShippingComponent {
       visible: false,
       datatype: 'string',
     },
+    {
+      header: 'Ship To Company',
+      fieldName: 'ShipTo.COMPANY',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+   
 
     {
       header: 'Ship To Address Line 1',
@@ -318,8 +319,9 @@ export class BatchShippingComponent {
     'Service Name',
     'Tracking Number',
     'Status',
-    'Ship To Company',
     'Ship To Contact',
+    'Ship To Company',
+   
   ];
   finalColumns: any;
   ConfigKey = 'batchship';
@@ -2162,13 +2164,6 @@ validateForm(data) {
     );
     return false;
   }
-  if (!data.ShipTo.COMPANY) {
-    this.showError('Ship To Company Name is required.');
-    this.loaderService.updateLoaderText(
-      'Please wait....'
-    );
-    return false;
-  }
   if (!data.ShipTo.CONTACT) {
     this.showError('Ship To Contact Name is required.');
     this.loaderService.updateLoaderText(
@@ -2176,6 +2171,14 @@ validateForm(data) {
     );
     return false;
   }
+  if (!data.ShipTo.COMPANY) {
+    this.showError('Ship To Company Name is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  
   if (!data.ShipTo.ADDRESS_LINE1) {
     this.showError('Ship To Address Line 1 is required.');
     this.loaderService.updateLoaderText(

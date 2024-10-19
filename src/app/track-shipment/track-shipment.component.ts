@@ -154,18 +154,17 @@ export class TrackShipmentComponent implements OnInit {
       visible: true,
       datatype: 'string',
     },
-
     {
-      header: 'Ship To Company',
-      fieldName: 'ShipTo.COMPANY',
+      header: 'Ship To Contact',
+      fieldName: 'ShipTo.CONTACT',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
     },
     {
-      header: 'Ship To Contact',
-      fieldName: 'ShipTo.CONTACT',
+      header: 'Ship To Company',
+      fieldName: 'ShipTo.COMPANY',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
@@ -277,8 +276,9 @@ export class TrackShipmentComponent implements OnInit {
     'Service Name',
     'Status',
     'Tracking Number',
+    'Ship To Contact',
     'Ship To Company',
-    'Ship To Contact'
+    
   ];
   backupColumns: any[] = [];
   searchQuery: string = '';

@@ -76,13 +76,14 @@ export class DashboardHeaderComponent implements OnInit {
       fieldName: 'details.Packages[0].ItemsInfo[0].Class',
     },
     {
-      header: 'Ship To Company',
-      fieldName: 'details.ShipTo.COMPANY',
-    },
-    {
       header: 'Ship To Contact',
       fieldName: 'details.ShipTo.CONTACT',
     },
+    {
+      header: 'Ship To Company',
+      fieldName: 'details.ShipTo.COMPANY',
+    },
+    
     {
       header: 'Ship To Zip / Postal Code',
       fieldName: 'details.ShipTo.ZIPCODE',
