@@ -1034,7 +1034,7 @@ export class ShipRequestComponent implements OnInit {
         },
       },
       {
-        label: 'Print',
+        label: 'Ship Request',
         command: () => {
           this.print(shipRequest);
         },
@@ -1052,16 +1052,31 @@ export class ShipRequestComponent implements OnInit {
         },
       },
       {
-        label: 'Print',
+        label: 'Ship Request',
         command: () => {
           this.print(shipRequest);
+        },
+      },
+      {
+        label: 'Carrier Label',
+        command: () => {
+         // this.print(shipRequest);
         },
       }
     ];
     if(shipRequest){
       let shipFromCountry = shipRequest?.ShipFrom?.COUNTRY,
-          shipToCountry = shipRequest?.ShipTo?.COUNTRY;
-      if(shipFromCountry == shipToCountry){
+          shipToCountry = shipRequest?.ShipTo?.COUNTRY,
+          Status = shipRequest?.HeaderInfo.Status;
+      if(Status=="Shipped"){
+        actionItems.push({
+          label: 'Void',
+          command: () => {
+           // this.returnLabel(shipRequest);
+          },
+        });
+      }
+      if(shipFromCountry == shipToCountry && Status=="Shipped"){
         actionItems.push({
           label: 'Return Label',
           command: () => {
@@ -1069,6 +1084,7 @@ export class ShipRequestComponent implements OnInit {
           },
         });
       }
+
     }
     return actionItems;
   };
