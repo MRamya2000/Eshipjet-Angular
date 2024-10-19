@@ -827,7 +827,6 @@ colorCache: { [key: string]: string } = {};
       }
       
     }
-    
     this.xfservice.getTrackByFilters(JSON.stringify(this.conditions)).subscribe((response:any)=>{ 
       const shipdata= response.data.map(item => item.details);
       shipdata.forEach((ship)=>{
@@ -840,7 +839,7 @@ colorCache: { [key: string]: string } = {};
       const Cancelled=response.thumbnailcount.find(item=> item.StatusDesc==='Cancelled')
       const InTransit=response.thumbnailcount.find(item=> item.StatusDesc==='In-Transit')
       const Delivered=response.thumbnailcount.find(item=> item.StatusDesc==='Delivered')
-      if(!this.isDataLoaded){
+      if(!this.conditions.filters.status){
        
         if (Cancelled){
           const borderColor=this.darkenColor(Cancelled?.StatusColor,30)
