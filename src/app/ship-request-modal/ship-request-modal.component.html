@@ -46,7 +46,7 @@
                 <img src="../../assets/images/timeline-icon.png" (click)="showOverlay($event)" class="timeline-img" />
             </span>
             <span class="main-tittle-css vertical-align-middle">
-                Ship Request/Label
+                Ship Request / Label
                 <span *ngIf="docNoDisplayFlag" class="header-tile-docno">{{'-
                     '+shipment.HeaderInfo.DocumentNumber}}</span>
             </span>
@@ -389,12 +389,48 @@
 
                                         </div>
                                         
+                                        <div class="form-group pt-3">
+                                            <label for="accountNumber" class="pt-2 pb-2">Account No</label>
+                                            <input id="accountNumber" type="text" pInputText maxlength="30"
+                                                [(ngModel)]="shipment.CarrierDetails.ShippingAccount" />
+
+                                           
+                                        </div>
+                                        <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
+                                            <label for="costCenter" class="pt-2 pb-2">Cost Center</label>
+                                            <p-dropdown id="costCenter" [options]="costCenters"
+                                                optionValue="description" optionLabel="description"
+                                                [(ngModel)]="shipment.CarrierDetails.CostCenter"></p-dropdown>
+                                        </div>
+                                       
+                                        <div *ngIf="thirdPartyFlag" class="pt-2 pb-2" style="display: ruby;">
+                                            <div class="pt-3 px-1" style="width: 50%;">
+                                                <label for="costCenter" class="pt-2 pb-2">Cost Center</label>
+                                                <p-dropdown id="costCenter" [options]="costCenters"
+                                                    optionValue="description" optionLabel="description"
+                                                    [(ngModel)]="shipment.CarrierDetails.CostCenter"></p-dropdown>
+                                            </div>
+                                            <div class="pt-3 px-1" style="width: 50%;">
+                                                <label for="poNo" class="pt-2 pb-2">PO No</label>
+                                                <input id="poNo" type="text" pInputText maxlength="50"
+                                                    [(ngModel)]="shipment.CarrierDetails.PoNo" />
+                                            </div>
+                                                
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-6 pt-0 pr-0 pb-2 pl-3">
+                                        <div class="form-group">
+                                            <label for="serviceType" class="pt-2 pb-2">Service Name</label>
+                                            <p-dropdown id="serviceType" [options]="ServiceList"  optionLabel="label" optionValue="value" [filter]="true"
+                                                [(ngModel)]="shipment.CarrierDetails.ServiceName"
+                                                placeholder="Select"></p-dropdown>
+                                        </div>
                                         <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
                                             <label for="paymentType" class="pt-2 pb-2">Payment Type</label>
                                             <p-dropdown id="paymentType" [options]="paymentTypes" [filter]="true"
                                                 [(ngModel)]="shipment.CarrierDetails.PaymentType" (onChange)=paymentTypeOnChange($event.value)></p-dropdown>
                                         </div>
-
+                                        
                                         <div *ngIf="thirdPartyFlag" class="form-group pt-3" style="display: ruby;">
                                             <div class="pt-3 px-1" style="width: 50%;">
                                                 <label for="paymentType" class="pt-2 pb-2">Payment Type</label>
@@ -408,30 +444,25 @@
                                             </div>
                                                 
                                         </div>
-                                        <div class="form-group pt-3">
-                                            <label for="costCenter" class="pt-2 pb-2">Cost Center</label>
-                                            <p-dropdown id="costCenter" [options]="costCenters"
-                                                optionValue="description" optionLabel="description"
-                                                [(ngModel)]="shipment.CarrierDetails.CostCenter"></p-dropdown>
-                                        </div>
-
-                                    </div>
-                                    <div class="col-6 col-6 pt-0 pr-0 pb-2 pl-3">
-                                        <div class="form-group">
-                                            <label for="serviceType" class="pt-2 pb-2">Service Name</label>
-                                            <p-dropdown id="serviceType" [options]="ServiceList"  optionLabel="label" optionValue="value" [filter]="true"
-                                                [(ngModel)]="shipment.CarrierDetails.ServiceName"
-                                                placeholder="Select"></p-dropdown>
-                                        </div>
-                                        <div class="form-group pt-3">
-                                            <label for="accountNumber" class="pt-2 pb-2">Account No</label>
-                                            <input id="accountNumber" type="text" pInputText maxlength="30"
-                                                [(ngModel)]="shipment.CarrierDetails.ShippingAccount" />
-                                        </div>
-                                        <div class="form-group pt-3">
+                                        <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
                                             <label for="poNo" class="pt-2 pb-2">PO No</label>
                                             <input id="poNo" type="text" pInputText maxlength="50"
                                                 [(ngModel)]="shipment.CarrierDetails.PoNo" />
+                                        </div>
+                                        <div *ngIf="thirdPartyFlag" class="form-group pt-3" style="display: ruby;">
+                                            <div class="pt-3 px-1" style="width: 50%;">
+                                                <label class="shipto_labels pt-2 pb-2" for="Zipcode">Zip / Postal Code
+                                                </label>
+                                                <input pInputText id="Zipcode" maxlength="15"
+                                                    [(ngModel)]="shipment.CarrierDetails.ZIPCODE" />
+                                            </div>
+                                       
+                                            <div class="pt-3 px-1" style="width: 50%;">
+                                                <label class="shipto_labels pt-2 pb-2" for="countryTo">Country
+                                                </label>
+                                                <p-dropdown [options]="countries"
+                                                    [(ngModel)]="shipment.CarrierDetails.COUNTRY"></p-dropdown>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
