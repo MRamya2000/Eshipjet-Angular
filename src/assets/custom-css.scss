@@ -314,7 +314,7 @@ td {
   background-color: rgb(244 244 244) !important;
   font-family: AvenirNextCyrMedium !important;
 }
-.dialog-close{
+.close-icon{
   cursor: pointer !important;
 }
 
@@ -521,7 +521,7 @@ td {
   display: inline-block !important;
 }
 
-.close-icon-img {
+.close-icon {
   padding: 4px;
   border-radius: 22px;
   display: inline-block;
@@ -540,7 +540,7 @@ td {
   background-color: #e9ecef !important;
 }
 
-.close-icon-img:hover {
+.close-icon:hover {
   background-color: #e9ecef !important;
 }
 svg.p-dialog-header-close-icon.p-icon:hover {
