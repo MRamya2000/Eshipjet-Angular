@@ -186,18 +186,17 @@ export class UserRolesComponent implements OnInit {
   };
 
   RoleSidebar(data){
-    console.log(data);
     if(data === "Import")
     {
       this.zIndexService.setZIndex(true);
       this.costCenterImport = true;
     }
     else{
-      this.isEditFlag=true
+      this.isEditFlag=false
       this.zIndexService.setZIndex(true);
+      this.resetForm()
       this.addRoleFlag=true;
       this.showSidebarOverlay = true;
-      this.roleFormData=data;
     }
 
 
