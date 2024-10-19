@@ -10,6 +10,7 @@ import { ShipNowService } from '../services/ship-now/ship-now.service';
 import { CopilotAuthService } from '../services/copilot-auth.service';
 import { environment } from 'src/environments/environment';
 import { ImageItem } from '@ngx-gallery/core';
+
 export class Message {
   constructor(
     public author: string,

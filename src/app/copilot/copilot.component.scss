@@ -933,6 +933,15 @@ body {
   width: 100%;
 }
 
+.dark-theme {
+  background-color: #212121;
+  color: #ffffff;
+
+  .copilotinput {
+    background-color: #2F2F2F !important;
+  }
+}
+
 .chatbot-content {
   display: flex;
   flex-direction: column;
@@ -954,7 +963,7 @@ body {
   // left: 50%;
   // transform: translateX(-50%);
   width: 63.4722222222vw;
-  background-color: white;
+  // background-color: white;
   padding: 10px;
   z-index: 1000;
   margin-bottom: 2.08333333333vw;

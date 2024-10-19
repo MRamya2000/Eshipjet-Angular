@@ -508,3 +508,19 @@
 ::ng-deep .p-float-label > label {
   left: 0px;
 }
+
+
+//theme
+.theme-container {
+  border-radius: 8px;
+  max-width: 300px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.theme-label {
+  font-size: 18px;
+}

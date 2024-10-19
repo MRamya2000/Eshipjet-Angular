@@ -14,6 +14,8 @@ import { filter } from 'rxjs/operators'; // Import filter operator
 import { ZIndexService } from '../services/zindex.service';
 import { LayoutService } from '../services/layout.service';
 import { SidenavService } from '../services/sidenav.service';
+import { ThemeService } from '../theme.service';
+import { DropdownChangeEvent } from 'primeng/dropdown'; 
 
 @Component({
   selector: 'app-topbar',
@@ -44,6 +46,7 @@ export class AppTopBarComponent {
   @ViewChild('headerRef') headerRef!: ElementRef;
   @ViewChild('footerRef') footerRef!: ElementRef;
   locationpopup_flag: boolean = false;
+  selectedTheme: string = 'light';
 
   items = [
     {
@@ -62,6 +65,12 @@ export class AppTopBarComponent {
       items: [],
     },
   ];
+
+  themes = [
+    { label: 'Dark', value: 'dark' },
+    { label: 'Light', value: 'light' }
+  ];
+
   menuitems: any[] = [];
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -116,6 +125,14 @@ export class AppTopBarComponent {
         routerLink: ['/home/Manifest'],
       },
     ];
+    this.themeService.setTheme('light');
+
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        // Set theme to light if the URL is not dark-theme-component
+        this.themeService.setTheme(event.url === 'home/copilot' ? this.selectedTheme : 'light');
+      }
+    });
   }
   private updateLayout() {
     // Get elements for content and topbar
@@ -144,7 +161,8 @@ export class AppTopBarComponent {
     private userData : UserDataService,
     private zIndexService : ZIndexService,
     private layoutService: LayoutService,
-    private sidenavService: SidenavService
+    private sidenavService: SidenavService,
+    private themeService: ThemeService
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext')
     this.user['Image'] =
@@ -152,6 +170,10 @@ export class AppTopBarComponent {
     // let cookies = document.cookie;
     // let cparts = cookies.split('=');
     this.udetails = data.body;
+
+    this.themeService.currentTheme$.subscribe(theme => {
+      this.selectedTheme = theme ?? 'light';  // Use 'light' if theme is undefined
+    });
 
     this.xfservice
       .getUserProfile(this.udetails['user_id'])
@@ -211,6 +233,15 @@ export class AppTopBarComponent {
          }
        });
      });*/
+  }
+
+  onThemeChange(event: any): void {
+    const theme = event.value; // Access event.value directly
+    this.themeService.setTheme(theme); // Update the theme in the service
+  }
+
+  isDarkTheme(): boolean {
+    return this.selectedTheme === 'dark';
   }
 
   processchat() {
