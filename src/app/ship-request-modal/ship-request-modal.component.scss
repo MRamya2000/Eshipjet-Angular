@@ -1404,3 +1404,13 @@ hr {
   margin-bottom: 10px;
   margin-top: -15px;
 }
+
+/* Apply 150% zoom for screens with a width of 2560px or more */
+@media screen and (min-width: 2560px) {
+  .transfromNew {
+    zoom: 132% !important; /* Zoom in by 150% */
+  }
+
+  /* Optional: Adjust the viewport width so the layout remains centered */
+ 
+}

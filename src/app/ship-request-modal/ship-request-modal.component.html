@@ -1,3 +1,6 @@
+
+<div class="transfromNew">
+
 <p-toast></p-toast>
 <p-toast position="top-left" key="tl"></p-toast>
 <p-toast position="top-center" key="tc"></p-toast>
@@ -618,7 +621,8 @@
                     Label</button>
             </div>
             <div class="col p-0">
-                <!-- <button type="button" class="btn-save" (click)="Save()">Save</button> -->
+                <p-splitButton label="Ship now" class="btnSave" (onClick)="SaveAndShip()"
+                    [model]="saveOptions" />Ship now
 
                 <p-splitButton label="{{saveButtontitle}}" class="btnSave" (onClick)="Save('save')"
                     [model]="saveOptions" />{{saveButtontitle}}
@@ -1210,3 +1214,6 @@
     </div>
 
 </p-dialog>
+
+    
+</div>

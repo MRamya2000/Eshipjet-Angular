@@ -1653,7 +1653,7 @@ if (descriptionIndex !== -1) {
         (product) => product.ProductNo
       );
       console.log(this.shipment);
-      this.packAllItems(this.shipment);
+      this.packAllItems(this.shipment,"shippingRates");
     }
   }
   shippingRatesFreight()
@@ -1667,11 +1667,12 @@ if (descriptionIndex !== -1) {
         (product) => product.ProductNo
       );
       console.log(this.shipment);
-      this.packAllItems(this.shipment);
+      this.packAllItems(this.shipment,"shippingRates");
     }
   }
   idforHU :any;
-  packAllItems(shipmentData): void {
+  packAllItems(shipmentData,type:any) {
+    console.log(type);
       const validProducts = this.products
       .filter(product => 
         product.product &&
@@ -1762,11 +1763,20 @@ if (descriptionIndex !== -1) {
         delete shipmentData.Items;
     
         console.log('Updated Shipment Data:', this.shipment);
-        this.makeFreightShopAPICall();
            // Call BookShipment as before
        //  this.makeAPIcallFeight(this.shipment)
   
        console.log(this.shipment);
+       if(type === "SaveAndShip"){
+        this.makeDirectAPICall(this.shipment,this.shipment.HeaderInfo.DocumentNumber);
+       }
+       else if(type === "shippingRates")
+       {
+        this.makeFreightShopAPICall();
+       }
+       else{
+        this.makeAPICall(this.shipment,this.shipment.HeaderInfo.DocumentNumber);
+       }
       }
       return;
       // Show success toast
@@ -1898,7 +1908,7 @@ if (descriptionIndex !== -1) {
   allProducts: any[] = [];
   // All available columns
   allColumns: any[] = [];
-  dimensionOptions: DropdownOption[] = [];
+  dimensionOptions: any[] = [];
   mandatoryColumns = [
     'Product Code',
     'EPC-RFID No',
@@ -2886,6 +2896,8 @@ Password : any;
 shipFromAddr :any;
 shipAcc = '';
 makeAPICall(data: any, DocumentNumber: any) {
+  console.log(data);
+  console.log(DocumentNumber);
   let payload: any = this.shipment;
   let shipAcc = '';
   let accessKey = '';
@@ -2926,6 +2938,92 @@ makeAPICall(data: any, DocumentNumber: any) {
     this.shipment.CarrierDetails.Password = this.Password;
     this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
     this.shipment.CarrierDetails.ServiceName = data.serviceCode;
+    this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
+    this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.CreatedDate;
+    
+    // Set the billing account in the shipment object if it is for FedEx Freight
+    if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
+      this.shipment.CarrierDetails.ShippingAccount = billingAcc; // Set the account number
+    }
+  
+    // Check for specific carriers
+    if (this.shipment?.CarrierDetails?.Carrier === 'ABF' || this.shipment?.CarrierDetails?.Carrier === 'RL') {
+      packageClass = '50';
+    }
+  }
+
+  console.log(payload);
+
+  this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
+    next: (response) => {
+      console.log(response);
+      if (response.status === 'Error') {
+        const errorMessage = response.Errors
+          ? response.Errors.join(', ')
+          : 'Unknown error occurred.';
+          
+        this.ngZone.run(() => {
+          this.warningPopup.showWarning(errorMessage);
+        });
+        return;
+      }
+      
+      this.prepareAndSendShipRequest(response);
+    },
+    error: (err) => {
+      console.error('Error in API call:', err);
+      this.ngZone.run(() => {
+        this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
+      });
+    },
+  });
+}
+
+
+
+makeDirectAPICall(data: any, DocumentNumber: any) {
+  console.log(data);
+  console.log(DocumentNumber);
+  let payload: any = this.shipment;
+  let shipAcc = '';
+  let accessKey = '';
+  let billingAcc = '';
+  let packageClass = '';
+  let carrierName = payload.CarrierDetails.Carrier;
+  
+  // Validate the data
+  if (this.validateData(payload)) {
+    
+    // Set ShipFrom address
+    this.shipFromAddr = {
+      CITY: 'Harrison',
+      STATE: 'AR',
+      ZIPCODE: '72601',
+    };
+
+    let isUserAssigned = false; // flag to prevent overwriting
+    
+    // Iterate over carrier accounts and match based on CarrierName
+    this.carrierAccounts.forEach((xitem) => {
+      if (xitem.CarrierName === 'FedEx' && this.shipment?.CarrierDetails?.Carrier === 'FedEx Freight') {
+        shipAcc = xitem.Account;
+      }
+      
+      if (!isUserAssigned && xitem.CarrierName === this.shipment?.CarrierDetails?.Carrier) {
+        this.Userid = xitem.UserId;
+        this.Password = xitem.Password;
+        accessKey = (xitem.CarrierName === 'RL') ? xitem.AccessKey : '';
+        billingAcc = (xitem.CarrierName === 'FedEx Freight') ? xitem.Account : '';
+        
+        isUserAssigned = true; // stop further overwrites
+      }
+    });
+
+    // Set the UserId and Password in the shipment object
+    this.shipment.CarrierDetails.UserId = this.Userid;
+    this.shipment.CarrierDetails.Password = this.Password;
+    // this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
+    // this.shipment.CarrierDetails.ServiceName = data.serviceCode;
     this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
     this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.CreatedDate;
     
@@ -3446,6 +3544,7 @@ filterShipment(search) {
 
   this.xfservice.getShipmentByDocumentNo(search).subscribe({
     next: (response:any) => {
+
       if(response && response.length>0){
         this.shipment = response[0].details;
         if (this.shipment?.Items) {
@@ -3481,6 +3580,57 @@ getShipRequests(){
             });
             this.shipRequests=validData
           })
+}
+
+// onSubmit() {
+//   console.log(this.shipment);
+//   this.packAllItems(this.shipment);
+// }
+
+SaveAndShip(): void {
+  // const isValid = this.validateProducts();
+  if (this.validateForm()) {
+    this.shipment.Items = this.products.filter(
+      (product) => product.ProductNo
+    );
+    this.shipment.HeaderInfo.Status = 'Open';
+    this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
+ 
+      // Check if there are any packages
+  if (this.shipment.Packages && this.shipment.Packages.length > 0) {
+    // Clear the Items if there are any Packages
+    this.shipment.Items = [];
+}
+      this.xfservice.saveShipRequest(this.shipment).subscribe(
+        {
+          next: (response) => {
+            this.triggerMail(response.DocumentNumber);
+            if (response) {
+              this.shipment.HeaderInfo.DocumentNumber = response.DocumentNumber;
+              console.log("Here");
+              // const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
+              // alertSound.play().catch(error => {
+              //     console.error("Error playing sound:", error);
+              // });
+              console.log(this.shipment);
+             this.packAllItems(this.shipment,"SaveAndShip")
+
+            }else{
+            this.warningPopup.showWarning('failed to save');
+            }
+            
+            
+          },
+          error: (err) => {
+            this.warningPopup.showWarning('failed to save');
+          
+          },
+          });
+      
+    
+
+
+  }
 }
 
 }
