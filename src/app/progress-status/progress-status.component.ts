@@ -28,8 +28,8 @@ export class ProgressStatusComponent implements OnInit {
 
   isButtonAvl:boolean;
 
-  pageTitle: string = 'Ship Request';
-  buttonTitle: string = 'Create Ship Request';
+  pageTitle: string = 'Ship Request / Label';
+  buttonTitle: string = 'Create Ship Request / Label';
   total: number = 100; // Example total records
   active: number = 80; // Example active records
   inActive: number = 20;

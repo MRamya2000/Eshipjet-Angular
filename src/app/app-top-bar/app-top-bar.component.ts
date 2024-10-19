@@ -96,7 +96,7 @@ export class AppTopBarComponent {
         routerLink: ['/home/shipnow'],
       },
       {
-        label: 'Ship Requests',
+        label: 'Ship Requests / Labels',
         icon: 'pi pi-bookmark',
         routerLink: ['/home/shiprequest'],
       },

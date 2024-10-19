@@ -93,7 +93,7 @@ export class ShipRequestComponent implements OnInit {
       datatype: 'string',
     },
     {
-      header: 'Request ID',
+      header: 'Request ID / Label ID',
       fieldName: 'HeaderInfo.DocumentNumber',
       fieldType: 'Textbox',
       editable: false,
@@ -271,8 +271,8 @@ export class ShipRequestComponent implements OnInit {
     },
   ];
   progressDetails: any = {
-    pageTitle: 'Ship Requests',
-    buttonTitle: 'Create Ship Request',
+    pageTitle: 'Ship Requests / Labels',
+    buttonTitle: 'Create Ship Request / Label',
     isButtonAvl: true,
   };
   isProgressDataAvl: boolean = false;
@@ -280,7 +280,7 @@ export class ShipRequestComponent implements OnInit {
   postColumns: any[] = [];
   mandatoryColumns = [
     'Location Name',
-    'Request ID',
+    'Request ID/Label ID',
     'Created Date',
     'Ship Date',
     'Ship Method',

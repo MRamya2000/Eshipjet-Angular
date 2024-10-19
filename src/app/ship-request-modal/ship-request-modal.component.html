@@ -9,7 +9,7 @@
 <p-overlayPanel #ot header="Configure Fields" [showCloseIcon]="true" [style]="{ 'min-width': '300px' }"  [dismissable]="true">            
                 <div class="p-2">
                     <div class="sidebar-header">
-                        <h5>Recent Ship Requests</h5>
+                        <h5>Recent Ship Requests / Labels</h5>
                     </div>
                 </div>
             
@@ -46,7 +46,7 @@
                 <img src="../../assets/images/timeline-icon.png" (click)="showOverlay($event)" class="timeline-img" />
             </span>
             <span class="main-tittle-css vertical-align-middle">
-                Ship Request
+                Ship Request/Label
                 <span *ngIf="docNoDisplayFlag" class="header-tile-docno">{{'-
                     '+shipment.HeaderInfo.DocumentNumber}}</span>
             </span>

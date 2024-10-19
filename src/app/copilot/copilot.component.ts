@@ -518,7 +518,7 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
     });
     this.copilotColumns = [
       {
-        header: 'Request ID',
+        header: 'Request ID / Label ID',
         fieldName: 'details.HeaderInfo.DocumentNumber',
         fieldType: 'Textbox',
         editable: false,

@@ -824,7 +824,7 @@ if (descriptionIndex !== -1) {
 
     // this.shipment.HeaderInfo.ShipDate = new Date();
     this.shipment.HeaderInfo.ShipmentType = 'Business';
-    this.shipment.HeaderInfo.FeederSystem = 'Ship Request';
+    this.shipment.HeaderInfo.FeederSystem = 'Ship Request / Label';
     this.shipment.HeaderInfo.DocumentType = 'Delivery Order';
     this.shipment.CarrierDetails.PaymentType = 'Sender';
     this.shipment.ShipFrom.COUNTRY = 'US';

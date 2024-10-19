@@ -60,7 +60,7 @@ export class DashboardHeaderComponent implements OnInit {
 
   columns = [
     {
-      header: 'Request ID',
+      header: 'Request ID / Label ID',
       fieldName: 'details.HeaderInfo.DocumentNumber',
     },
     {

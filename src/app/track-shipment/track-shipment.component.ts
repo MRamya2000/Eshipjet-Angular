@@ -106,7 +106,7 @@ colorCache: { [key: string]: string } = {};
       datatype: 'string',
     },
     {
-      header: 'Request ID',
+      header: 'Request ID / Label ID',
       fieldName: 'HeaderInfo.DocumentNumber',
       fieldType: 'Textbox',
       editable: false,

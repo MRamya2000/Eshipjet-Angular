@@ -2387,7 +2387,6 @@ validateProducts(): boolean {
      cancelledRecords: this.cancelledRecordsCount || 0,
    };
     // Log the filtered data to verify
-    console.log('Filtered Ship Requests:', this.filteredShipRequests);
   }
 
   // Call this method when your component loads data (already in your code)

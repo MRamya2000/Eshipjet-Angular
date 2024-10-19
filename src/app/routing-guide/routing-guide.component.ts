@@ -53,7 +53,7 @@ export class RoutingGuideComponent {
 
   columns = [
     {
-      header: 'Request ID',
+      header: 'Request ID / Label ID',
       fieldName: 'HeaderInfo.DocumentNumber',
       fieldType: 'Textbox',
       editable: false,
@@ -231,7 +231,7 @@ export class RoutingGuideComponent {
 
   postColumns: any[] = [];
   mandatoryColumns = [
-    'Request ID',
+    'Request ID/Label ID',
     'Created Date',
     'Ship Date',
     'Ship Method',

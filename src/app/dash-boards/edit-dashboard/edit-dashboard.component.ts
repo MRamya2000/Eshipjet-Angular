@@ -45,7 +45,7 @@ export class EditDashboardComponent implements OnInit {
         value: false,
       },
       {
-        label: 'Ship Request',
+        label: 'Ship Request / Label',
         value: false,
       },
       {

@@ -85,7 +85,7 @@ export class QuickShipComponent {
   pdfserviceName: any = '';
   columns = [
     {
-      header: 'Request ID',
+      header: 'Request ID / Label ID',
       fieldName: 'HeaderInfo.DocumentNumber',
       fieldType: 'Textbox',
       editable: false,
@@ -287,7 +287,7 @@ export class QuickShipComponent {
 
   postColumns: any[] = [];
   mandatoryColumns = [
-    'Request ID',
+    'Request ID/Label ID',
     'Created Date',
     'Ship Date',
     'Ship Method',
@@ -2322,7 +2322,6 @@ additionalInfo: string = ''; // For storing the input value
      cancelledRecords: this.cancelledRecordsCount || 0,
    };
     // Log the filtered data to verify
-    console.log('Filtered Ship Requests:', this.filteredShipRequests);
   }
 
   // Call this method when your component loads data (already in your code)
@@ -3202,7 +3201,6 @@ this.shipBatchNow().finally(() => {
       });
     
       this.filteredShipRequests = storedResponses;
-      console.log('Filtered Ship Requests:', this.filteredShipRequests);
     } else {
       // Clear old data if the stored date is not today
       console.log('Stored date is not today, clearing old data');

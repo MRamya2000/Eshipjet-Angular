@@ -11,7 +11,7 @@ import { FormGroup } from '@angular/forms';
 export class ManifestComponent implements OnInit {
   columns = [
     {
-      header: 'Request ID',
+      header: 'Request ID / Label ID',
       fieldName: 'HeaderInfo.DocumentNumber',
       fieldType: 'Textbox',
       editable: false,
@@ -181,7 +181,7 @@ export class ManifestComponent implements OnInit {
     }
   ];
   mandatoryColumns = [
-    'Request ID',
+    'Request ID/Label ID',
     'Created Date',
     'Ship Date',
     'Ship Method',

@@ -24,7 +24,7 @@ export const masterList: any = [
 
 export const moduleList: any =[
     {name: 'Orders', key: 'Orders'},
-    {name: 'Ship Request', key: 'ShipRequest'},
+    {name: 'Ship Request / Label', key: 'ShipRequest'},
     {name: 'Track Now', key: 'TrackNow'},
     {name: 'Ship Now', key: 'ShipNow'},
     {name: 'Quote Now', key: 'QuoteNow'},
