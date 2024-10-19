@@ -6,7 +6,9 @@
 
     <div class="main-container pagedetails-header">
         <div class="titleContainer flex text-dark justify-content-left p-3">
-            <div class="pageTitle" title="TrackShipment"><b>Track Shipments</b></div>
+            <div class="pageTitle" title="TrackShipment"><b>Track Shipments: {{this.totalRecords}} in Last {{filterDays}} Days</b>
+                <b>{{ this.filters['shipDateFrom'] |  date:'MM/dd/yyyy'}} to {{ this.filters['shipDateTo'] |  date:'MM/dd/yyyy'}}</b>
+            </div>
         </div>
         <div class="main-container1 p-grid p-align-center p-justify-between xcarr-filters__wrapper">
             <!-- Dashboard Filters Section -->
@@ -309,13 +311,14 @@
             <!-- Track Shipment TABLE-->
             <app-config-table *ngIf="isDataLoaded" [displayedData]="shipRequests" [columns]="finalColumns"
                 [OpenStatusbar]="OpenStatusbar.bind(this)" [ConfigKey]="ConfigKey"
-                (pageRangeChangeToParent)="handlePageRangeChange($event)"></app-config-table>
+                (pageRangeChangeToParent)="handlePageRangeChange($event)" [totalRecordsFilter]="totalRecords"></app-config-table>
+
         </div>
     </div>
 
 
     <!-- TABLE PROPERTIES  DIALOG START-->
-    <p-dialog [(visible)]="tableProperties_dialog" [style]="{ width: '70%' }" [modal]="true" styleClass="p-fluid">
+    <!-- <p-dialog [(visible)]="tableProperties_dialog" [style]="{ width: '70%' }" [modal]="true" styleClass="p-fluid">
         <p-header>{{ "Properties"}}</p-header>
         <div class="card" [style]="{padding: '0px',height: '70vh',width: '99%',float: 'left',overflow: 'scroll'}">
             <p-table [value]="xfields" styleClass="p-datatable-sm p-datatable-gridlines p-datatable-striped "
@@ -383,7 +386,7 @@
         <button type="button" pButton pRipple label="Save Changes" icon="pi pi-check" class="p-button-sm"
             (click)="SaveTemplate('ManifestTable')">
         </button>
-    </p-dialog>
+    </p-dialog> -->
     <p-overlayPanel #op [showCloseIcon]="true" [dismissable]="true" [style]="{width: '60%'}">
 
         <div class="grid m-0 p-fluid pt-0">
@@ -452,7 +455,7 @@
                     </div>
                     <div class="pt-2">
                         <p-calendar inputId="from" [(ngModel)]="filters['shipDateFrom']" class="calendarCss"
-                            dateFormat="yy-mm-dd"></p-calendar>
+                        dateFormat="mm/dd/yy"></p-calendar>
                     </div>
                 </div>
             </div>
@@ -464,7 +467,7 @@
                     </div>
                     <div class="pt-2">
                         <p-calendar inputId="to" [(ngModel)]="filters['shipDateTo']" class="calendarCss"
-                            dateFormat="yy-mm-dd"></p-calendar>
+                        dateFormat="mm/dd/yy"></p-calendar>
                     </div>
                 </div>
             </div>

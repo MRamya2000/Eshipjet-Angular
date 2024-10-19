@@ -18,6 +18,7 @@ throw new Error('Method not implemented.');
   @Input() columns: any[] = [];
   @Input() shipmentState:any;
   @Input() ConfigKey:any;
+  @Input() totalRecordsFilter:any;
   
   @Input() sharedViewFunction!: (data: any) => void;
   @Input() OpenStatusbar!:(shipRequest: any)=> void;
@@ -95,10 +96,15 @@ this.zIndexService.setZIndex(true);
 
   // Update the displayed data based on the current page
   updateDisplayedData() {
-    const start = this.page * this.rows;
-    const end = Math.min(this.displayedData.length, start + this.rows);
-    this.displayedArray = this.displayedData.slice(start, end);
-    this.totalRecords=this.displayedData.length;
+    if(this.totalRecordsFilter){
+      this.totalRecords=this.totalRecordsFilter;
+      this.displayedArray=this.displayedData;
+    }else{
+      const start = this.page * this.rows;
+      const end = Math.min(this.displayedData.length, start + this.rows);
+      this.displayedArray = this.displayedData.slice(start, end);
+      this.totalRecords=this.displayedData.length;
+    }
 
   }
 
