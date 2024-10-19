@@ -582,14 +582,6 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
         datatype: 'string',
       },
       {
-        header: 'Ship To Company',
-        fieldName: 'details.ShipTo.COMPANY',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
         header: 'Ship To Contact',
         fieldName: 'details.ShipTo.CONTACT',
         fieldType: 'Textbox',
@@ -597,6 +589,15 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
         visible: false,
         datatype: 'string',
       },
+      {
+        header: 'Ship To Company',
+        fieldName: 'details.ShipTo.COMPANY',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: false,
+        datatype: 'string',
+      },
+     
 
       {
         header: 'Ship To Address Line 1',

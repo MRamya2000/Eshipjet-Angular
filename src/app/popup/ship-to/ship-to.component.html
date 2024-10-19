@@ -26,17 +26,18 @@
             </div>
             <div class="row col-12 pt-0 pb-0 pr-0">     
               <div class="form-group col-6 px-2">
-                  <label for="locationFrom" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Company Name</label>
-                             <div class="p-inputgroup p-input-icon-right">
-                                 <input  pInputText id="companyNameTo" maxlength="35" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;"
-                                      [(ngModel)]="addressBook.COMPANY" [disabled]="isDisabled" />
-                              </div>
+                  
+                              <label for="locationName" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Contact Name</label>
+                              <input pInputText id="displayName" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;" maxlength="35" [(ngModel)]="addressBook.CONTACT"
+                                   [disabled]="isDisabled" />
                
               </div>         
               <div class="form-group col-6 pr-0">
-                  <label for="locationName" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Contact Name</label>
-                  <input pInputText id="displayName" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;" maxlength="35" [(ngModel)]="addressBook.CONTACT"
-                       [disabled]="isDisabled" />
+                <label for="locationFrom" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Company Name</label>
+                <div class="p-inputgroup p-input-icon-right">
+                    <input  pInputText id="companyNameTo" maxlength="35" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;"
+                         [(ngModel)]="addressBook.COMPANY" [disabled]="isDisabled" />
+                 </div>
               </div>
             </div>
             <div class="row col-12 pt-0 pb-0 pr-0">  

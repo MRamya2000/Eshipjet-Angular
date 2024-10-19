@@ -157,16 +157,16 @@ export class ShipRequestComponent implements OnInit {
       datatype: 'string',
     },
     {
-      header: 'Ship To Company',
-      fieldName: 'ShipTo.COMPANY',
+      header: 'Ship To Contact',
+      fieldName: 'ShipTo.CONTACT',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
     },
     {
-      header: 'Ship To Contact',
-      fieldName: 'ShipTo.CONTACT',
+      header: 'Ship To Company',
+      fieldName: 'ShipTo.COMPANY',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
@@ -287,8 +287,8 @@ export class ShipRequestComponent implements OnInit {
     'Service Name',
     'Tracking Number',
     'Status',
-    'Ship To Company',
     'Ship To Contact',
+    'Ship To Company',
   ];
   finalColumns: any;
   ConfigKey = 'shiprequest';
@@ -680,15 +680,6 @@ export class ShipRequestComponent implements OnInit {
                 {
                   stack: [
                     {
-                      text: 'Company Name: ',
-                      margin: [0, 5, 0, 0],
-                    },
-                    {
-                      text: shipRequest.Shipper.COMPANY,
-                      margin: [75, -10, 0, 0],
-                      bold: true,
-                    },
-                    {
                       text: 'Contact Name: ',
                       margin: [0, 5, 0, 0],
                     },
@@ -697,6 +688,16 @@ export class ShipRequestComponent implements OnInit {
                       margin: [75, -10, 0, 0],
                       bold: true,
                     },
+                    {
+                      text: 'Company Name: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.Shipper.COMPANY,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    
                     {
                       text: 'Address1: ',
                       margin: [0, 5, 0, 0],
@@ -750,15 +751,6 @@ export class ShipRequestComponent implements OnInit {
                 {
                   stack: [
                     {
-                      text: 'Company Name: ',
-                      margin: [0, 5, 0, 0],
-                    },
-                    {
-                      text: shipRequest.ShipTo.COMPANY,
-                      margin: [75, -10, 0, 0],
-                      bold: true,
-                    },
-                    {
                       text: 'Contact Name: ',
                       margin: [0, 5, 0, 0],
                     },
@@ -767,6 +759,16 @@ export class ShipRequestComponent implements OnInit {
                       margin: [75, -10, 0, 0],
                       bold: true,
                     },
+                    {
+                      text: 'Company Name: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.ShipTo.COMPANY,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    
                     {
                       text: 'Address1: ',
                       margin: [0, 5, 0, 0],
@@ -1034,7 +1036,7 @@ export class ShipRequestComponent implements OnInit {
         },
       },
       {
-        label: 'Print',
+        label: 'Ship Request',
         command: () => {
           this.print(shipRequest);
         },
@@ -1052,16 +1054,31 @@ export class ShipRequestComponent implements OnInit {
         },
       },
       {
-        label: 'Print',
+        label: 'Ship Request',
         command: () => {
           this.print(shipRequest);
+        },
+      },
+      {
+        label: 'Carrier Label',
+        command: () => {
+         // this.print(shipRequest);
         },
       }
     ];
     if(shipRequest){
       let shipFromCountry = shipRequest?.ShipFrom?.COUNTRY,
-          shipToCountry = shipRequest?.ShipTo?.COUNTRY;
-      if(shipFromCountry == shipToCountry){
+          shipToCountry = shipRequest?.ShipTo?.COUNTRY,
+          Status = shipRequest?.HeaderInfo.Status;
+      if(Status=="Shipped"){
+        actionItems.push({
+          label: 'Void',
+          command: () => {
+           // this.returnLabel(shipRequest);
+          },
+        });
+      }
+      if(shipFromCountry == shipToCountry && Status=="Shipped"){
         actionItems.push({
           label: 'Return Label',
           command: () => {
@@ -1069,6 +1086,7 @@ export class ShipRequestComponent implements OnInit {
           },
         });
       }
+
     }
     return actionItems;
   };

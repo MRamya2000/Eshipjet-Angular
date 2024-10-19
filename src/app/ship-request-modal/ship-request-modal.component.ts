@@ -1082,13 +1082,6 @@ if (descriptionIndex !== -1) {
       );
       return false;
     }
-    if (!this.shipment.ShipFrom.COMPANY) {
-      this.showError('Ship From Company Name is required.');
-      this.loaderService.updateLoaderText(
-        'Please wait....'
-      );
-      return false;
-    }
     if (!this.shipment.ShipFrom.CONTACT) {
       this.showError('Ship From Contact Name is required.');
       this.loaderService.updateLoaderText(
@@ -1096,6 +1089,14 @@ if (descriptionIndex !== -1) {
       );
       return false;
     }
+    if (!this.shipment.ShipFrom.COMPANY) {
+      this.showError('Ship From Company Name is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
+      return false;
+    }
+   
     if (!this.shipment.ShipFrom.ADDRESS_LINE1) {
       this.showError('Ship From Address Line 1 is required.');
       this.loaderService.updateLoaderText(
@@ -1152,13 +1153,6 @@ if (descriptionIndex !== -1) {
       );
       return false;
     }
-    if (!this.shipment.ShipTo.COMPANY) {
-      this.showError('Ship To Company Name is required.');
-      this.loaderService.updateLoaderText(
-        'Please wait....'
-      );
-      return false;
-    }
     if (!this.shipment.ShipTo.CONTACT) {
       this.showError('Ship To Contact Name is required.');
       this.loaderService.updateLoaderText(
@@ -1166,6 +1160,14 @@ if (descriptionIndex !== -1) {
       );
       return false;
     }
+    if (!this.shipment.ShipTo.COMPANY) {
+      this.showError('Ship To Company Name is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
+      return false;
+    }
+    
     if (!this.shipment.ShipTo.ADDRESS_LINE1) {
       this.showError('Ship To Address Line 1 is required.');
       this.loaderService.updateLoaderText(
@@ -1250,13 +1252,6 @@ if (descriptionIndex !== -1) {
       );
       return false;
     }
-    if (!this.shipment.ShipFrom.COMPANY) {
-      this.showError('Ship From Company Name is required.');
-      this.loaderService.updateLoaderText(
-        'Please wait....'
-      );
-      return false;
-    }
     if (!this.shipment.ShipFrom.CONTACT) {
       this.showError('Ship From Contact Name is required.');
       this.loaderService.updateLoaderText(
@@ -1264,6 +1259,14 @@ if (descriptionIndex !== -1) {
       );
       return false;
     }
+    if (!this.shipment.ShipFrom.COMPANY) {
+      this.showError('Ship From Company Name is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
+      return false;
+    }
+    
     if (!this.shipment.ShipFrom.ADDRESS_LINE1) {
       this.showError('Ship From Address Line 1 is required.');
       this.loaderService.updateLoaderText(
@@ -1320,13 +1323,6 @@ if (descriptionIndex !== -1) {
       );
       return false;
     }
-    if (!this.shipment.ShipTo.COMPANY) {
-      this.showError('Ship To Company Name is required.');
-      this.loaderService.updateLoaderText(
-        'Please wait....'
-      );
-      return false;
-    }
     if (!this.shipment.ShipTo.CONTACT) {
       this.showError('Ship To Contact Name is required.');
       this.loaderService.updateLoaderText(
@@ -1334,6 +1330,14 @@ if (descriptionIndex !== -1) {
       );
       return false;
     }
+    if (!this.shipment.ShipTo.COMPANY) {
+      this.showError('Ship To Company Name is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
+      return false;
+    }
+   
     if (!this.shipment.ShipTo.ADDRESS_LINE1) {
       this.showError('Ship To Address Line 1 is required.');
       this.loaderService.updateLoaderText(
@@ -1432,7 +1436,7 @@ if (descriptionIndex !== -1) {
       // If there is partial data but the row isn't fully complete, return an error
       if (hasPartialData && !isRowComplete) {
         if (!product.ProductNo) {
-          this.showError(`ProductNo is required at row ${index + 1}.`);
+          this.showError(`Product Code is required at row ${index + 1}.`);
           return false;
         }
         if (!product.Quantity) {
@@ -1452,7 +1456,7 @@ if (descriptionIndex !== -1) {
         'Please wait....'
       );
       this.showError(
-        'At least one row must have all required fields (ProductNo, Quantity, Unit Weight).'
+        'At least one row must have all required fields (Product Code,Product Description, Quantity, Unit Weight).'
       );
       return false;
     }

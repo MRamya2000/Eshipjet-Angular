@@ -117,14 +117,6 @@ export class RoutingGuideComponent {
       datatype: 'string',
     },
     {
-      header: 'Ship To Company',
-      fieldName: 'ShipTo.COMPANY',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: false,
-      datatype: 'string',
-    },
-    {
       header: 'Ship To Contact',
       fieldName: 'ShipTo.CONTACT',
       fieldType: 'Textbox',
@@ -132,6 +124,15 @@ export class RoutingGuideComponent {
       visible: false,
       datatype: 'string',
     },
+    {
+      header: 'Ship To Company',
+      fieldName: 'ShipTo.COMPANY',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    
    
     {
       header: 'Ship To Address Line 1',
@@ -238,8 +239,9 @@ export class RoutingGuideComponent {
     'Service Name',
     'Tracking Number',
     'Status',
+    'Ship To Contact',
     'Ship To Company',
-    'Ship To Contact'
+    
   ];
   finalColumns: any;
   ConfigKey='shiprequest';

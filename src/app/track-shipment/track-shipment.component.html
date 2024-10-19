@@ -6,8 +6,8 @@
 
     <div class="main-container pagedetails-header">
         <div class="titleContainer flex text-dark justify-content-left p-3">
-            <div class="pageTitle" title="TrackShipment"><b (click)="changeStatus('')" style='cursor: pointer;'>Track Shipments: {{totalRecordsTile}} in Last {{filterDays}} Days</b>
-                <b>{{ this.filters['shipDateFrom'] |  date:'MM/dd/yyyy'}} to {{ this.filters['shipDateTo'] |  date:'MM/dd/yyyy'}}</b>
+            <div *ngIf="isDataLoaded" class="pageTitle" title="TrackShipment"><b (click)="changeStatus('')" style='cursor: pointer;'>Track Shipments: {{totalRecordsTile}} in Last {{filterDays}} Days</b>
+                <b>{{ shipFromDateHeader |  date:'MM/dd/yyyy'}} to {{ shipToDateHeader |  date:'MM/dd/yyyy'}}</b>
             </div>
         </div>
         <div class="main-container1 p-grid p-align-center p-justify-between xcarr-filters__wrapper">
@@ -285,7 +285,7 @@
                 <!-- Filter icon on the left -->
                 <div>
                     <img class="filter-icon" src="assets/icon/filter.png" alt="Filter"
-                        style="font-size: 18px; vertical-align: middle;" (click)="op.toggle($event)" />
+                        style="font-size: 18px; vertical-align: middle;" (click)="filterOverlay.toggle($event)" />
                 </div>
 
                 <!-- Share and settings icons on the right -->
@@ -387,7 +387,7 @@
             (click)="SaveTemplate('ManifestTable')">
         </button>
     </p-dialog> -->
-    <p-overlayPanel #op [showCloseIcon]="true" [dismissable]="true" [style]="{width: '60%'}">
+    <p-overlayPanel #filterOverlay [showCloseIcon]="true" [dismissable]="true" [style]="{width: '60%'}">
 
         <div class="grid m-0 p-fluid pt-0">
 
@@ -576,7 +576,7 @@
                         <label for="status">Status</label>
                     </div>
                     <div class="pt-2">
-                        <p-dropdown id="ddlStatus" [options]="statusOptions" [(ngModel)]="selectedStatus"
+                        <p-dropdown id="ddlStatus" [options]="thumbnailStatusOptions" [(ngModel)]="selectedStatus"
                             class="dropDownCss" optionLabel="description" optionValue="description">
                         </p-dropdown>
                     </div>
@@ -601,7 +601,7 @@
 
         <div class="p-d-flex apply-div pr-3 pt-2">
             <div class="footer-reset">
-                <p-button class="p-d-flex footer-cancel pr-4" label="Reset"></p-button>
+                <p-button class="p-d-flex footer-cancel pr-4" (click)="resetFilter()" label="Reset"></p-button>
             </div>
             <div class="footer-apply">
                 <p-button label="Apply" (click)="applyFilters()"></p-button>
