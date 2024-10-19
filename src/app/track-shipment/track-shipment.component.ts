@@ -537,7 +537,7 @@ export class TrackShipmentComponent implements OnInit {
       // Implement your change status logic here
       this.selectedStatus = status.description;
       this.applyFilters();
-      this.loadAllDataFlag = true
+      this.loadAllDataFlag = true;
     }
     else if (!status && this.loadAllDataFlag) {
       this.selectedStatus = null;
@@ -801,13 +801,17 @@ export class TrackShipmentComponent implements OnInit {
         });
       } else {
         this.totalRecordsPaginator = Delivered.Count + Cancelled.Count + InTransit.Count + Shipped.Count;
+        this.thumbnailStatusOptions.forEach(item => {
+          item.active = item.description === this.selectedStatus ? 'active' : '';
+        });
+        this.loadAllDataFlag = true;
       }
       this.shipRequests = shipdata;
       this.Org_shipRequests = Array.from(this.shipRequests);
+      this.thumbnailStatusOptions=this.thumbnailStatusOptions.sort((a, b) => (b.count ?? 0) - (a.count ?? 0));
       this.isDataLoaded = true;
     });
 
-    this.resetFilter();
     this.filterOverlay.hide();
 
   }

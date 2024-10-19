@@ -4,9 +4,9 @@
     <p-toast position="top-center" key="tc"></p-toast>
     <p-toast position="bottom-center" key="bc"></p-toast> -->
 
-    <div class="main-container pagedetails-header">
+    <div *ngIf="isDataLoaded" class="main-container pagedetails-header">
         <div class="titleContainer flex text-dark justify-content-left p-3">
-            <div *ngIf="isDataLoaded" class="pageTitle" title="TrackShipment"><b (click)="changeStatus('')" style='cursor: pointer;'>Track Shipments: {{totalRecordsTile}} in Last {{filterDays}} Days</b>
+            <div  class="pageTitle" title="TrackShipment"><b (click)="changeStatus('')" style='cursor: pointer;'>Track Shipments: {{totalRecordsTile}} in Last {{filterDays}} Days</b>
                 <b>{{ shipFromDateHeader |  date:'MM/dd/yyyy'}} to {{ shipToDateHeader |  date:'MM/dd/yyyy'}}</b>
             </div>
         </div>
