@@ -1671,7 +1671,7 @@ if (descriptionIndex !== -1) {
     }
   }
   idforHU :any;
-  packAllItems(shipmentData): void {
+  packAllItems(shipmentData, shipnow=false) {
       const validProducts = this.products
       .filter(product => 
         product.product &&
@@ -1762,11 +1762,15 @@ if (descriptionIndex !== -1) {
         delete shipmentData.Items;
     
         console.log('Updated Shipment Data:', this.shipment);
-        this.makeFreightShopAPICall();
            // Call BookShipment as before
        //  this.makeAPIcallFeight(this.shipment)
   
        console.log(this.shipment);
+       if(shipnow){
+        this.makeAPICall(this.shipment,'123456');
+       }else{
+        this.makeFreightShopAPICall();
+       }
       }
       return;
       // Show success toast
@@ -1898,7 +1902,7 @@ if (descriptionIndex !== -1) {
   allProducts: any[] = [];
   // All available columns
   allColumns: any[] = [];
-  dimensionOptions: DropdownOption[] = [];
+  dimensionOptions: any[] = [];
   mandatoryColumns = [
     'Product Code',
     'EPC-RFID No',
@@ -3446,6 +3450,7 @@ filterShipment(search) {
 
   this.xfservice.getShipmentByDocumentNo(search).subscribe({
     next: (response:any) => {
+
       if(response && response.length>0){
         this.shipment = response[0].details;
         if (this.shipment?.Items) {
@@ -3481,6 +3486,10 @@ getShipRequests(){
             });
             this.shipRequests=validData
           })
+}
+
+onSubmit() {
+  this.packAllItems(this.shipment,true);
 }
 
 }

@@ -618,7 +618,8 @@
                     Label</button>
             </div>
             <div class="col p-0">
-                <!-- <button type="button" class="btn-save" (click)="Save()">Save</button> -->
+                <p-splitButton label="Ship now" class="btnSave" (onClick)="onSubmit()"
+                    [model]="saveOptions" />Ship now
 
                 <p-splitButton label="{{saveButtontitle}}" class="btnSave" (onClick)="Save('save')"
                     [model]="saveOptions" />{{saveButtontitle}}
