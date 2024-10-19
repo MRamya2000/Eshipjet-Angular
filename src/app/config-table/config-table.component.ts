@@ -35,16 +35,14 @@ throw new Error('Method not implemented.');
 
  ngOnInit(){
  //this.setScrollHeight();
-  console.log(this.displayedArray);
+  // console.log(this.displayedArray);
   this.loadHistoryNotes();
  }
 
  ngOnChanges(changes: SimpleChanges): void {
   if (changes['displayedData'] && this.displayedData) {
     this.updateDisplayedData()
-    console.log(this.displayedData)
-
-  
+    // console.log(this.displayedData)
   }
   
 }
@@ -52,7 +50,7 @@ throw new Error('Method not implemented.');
 viewNotes(rowData)
 {
 this.zIndexService.setZIndex(true);
- console.log(rowData);
+//  console.log(rowData);
  this.displaySidebarNotes = true;
 
 }
@@ -80,7 +78,7 @@ this.zIndexService.setZIndex(true);
   }
   
   getValueFromPathShipping(data: any) {
-    console.log(data);
+    // console.log(data);
     
     // Check if the data is an array
     if (Array.isArray(data)) {

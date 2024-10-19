@@ -6,7 +6,7 @@
 
     <div class="main-container pagedetails-header">
         <div class="titleContainer flex text-dark justify-content-left p-3">
-            <div class="pageTitle" title="TrackShipment"><b>Track Shipments: {{this.totalRecords}} in Last {{filterDays}} Days</b>
+            <div class="pageTitle" title="TrackShipment"><b (click)="changeStatus('')" style='cursor: pointer;'>Track Shipments: {{totalRecordsTile}} in Last {{filterDays}} Days</b>
                 <b>{{ this.filters['shipDateFrom'] |  date:'MM/dd/yyyy'}} to {{ this.filters['shipDateTo'] |  date:'MM/dd/yyyy'}}</b>
             </div>
         </div>
@@ -311,7 +311,7 @@
             <!-- Track Shipment TABLE-->
             <app-config-table *ngIf="isDataLoaded" [displayedData]="shipRequests" [columns]="finalColumns"
                 [OpenStatusbar]="OpenStatusbar.bind(this)" [ConfigKey]="ConfigKey"
-                (pageRangeChangeToParent)="handlePageRangeChange($event)" [totalRecordsFilter]="totalRecords"></app-config-table>
+                (pageRangeChangeToParent)="handlePageRangeChange($event)" [totalRecordsFilter]="totalRecordsPaginator"></app-config-table>
 
         </div>
     </div>

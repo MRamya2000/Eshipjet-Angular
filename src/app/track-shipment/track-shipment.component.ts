@@ -37,7 +37,7 @@ export class TrackShipmentComponent implements OnInit {
   shipRequests: any[] = [];
   Org_shipRequests:any[]=[];
   selectedShipRequest: any[] = [];
-  totalRecords = 0;
+  totalRecordsPaginator = 0;
   tableProperties_dialog: boolean = false;
 
   xfields: any[] = [];
@@ -297,6 +297,8 @@ colorCache: { [key: string]: string } = {};
   displayTrackStatusArray: any;
   thumbnailStatusOptions: any;
   filterDays: number;
+  totalRecordsTile: any;
+  loadAllDataFlag: boolean;
 
 
 
@@ -410,13 +412,23 @@ colorCache: { [key: string]: string } = {};
   }
 
   changeStatus(status) {
-    this.thumbnailStatusOptions.forEach(item=>{
-      item.active = '';
-    })
-    status.active = 'active'
-      // Implement your change status logic here
-      this.selectedStatus=status.description;
+    if(status){
+      this.thumbnailStatusOptions.forEach(item=>{
+        item.active = '';
+      })
+      status.active = 'active'
+        // Implement your change status logic here
+        this.selectedStatus=status.description;
+        this.applyFilters();
+        this.loadAllDataFlag=true
+    }
+    else if(!status && this.loadAllDataFlag){
+      this.selectedStatus=null;
       this.applyFilters();
+      this.loadAllDataFlag=false
+
+    }
+   
   }
 
     constructor(private router: Router, public messageService: MessageService,  private cdr: ChangeDetectorRef,private zIndexService : ZIndexService,
@@ -817,56 +829,56 @@ colorCache: { [key: string]: string } = {};
     }
     
     this.xfservice.getTrackByFilters(JSON.stringify(this.conditions)).subscribe((response:any)=>{ 
-      this.shipRequests = response.data.map(item => item.details);
-      this.shipRequests.forEach((items)=>{
-        items.buttonItem=this.items
-        items.HeaderInfo.LocationName=this.locationMasterData.location.find(item=>item.LocationId==items?.HeaderInfo?.Location)?.LocationName
+      const shipdata= response.data.map(item => item.details);
+      shipdata.forEach((ship)=>{
+        ship.buttonItem=this.items
+        ship.HeaderInfo.LocationName=this.locationMasterData.location.find(item=>item.LocationId==ship?.HeaderInfo?.Location)?.LocationName
       })
-      this.Org_shipRequests = Array.from(this.shipRequests)
+      const diffTime = Math.abs(this.filters['shipDateTo'].getTime() -  this.filters['shipDateFrom'].getTime());
+      this.filterDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
       const Shipped=response.thumbnailcount.find(item=> item.StatusDesc==='Shipped')
       const Cancelled=response.thumbnailcount.find(item=> item.StatusDesc==='Cancelled')
       const InTransit=response.thumbnailcount.find(item=> item.StatusDesc==='In-Transit')
       const Delivered=response.thumbnailcount.find(item=> item.StatusDesc==='Delivered')
-
-      if (Cancelled){
-        const borderColor=this.darkenColor(Cancelled?.StatusColor,30)
-        document.documentElement.style.setProperty('--cancelProgress-border-color', borderColor);
-      }
-      if (Shipped){
-        const borderColor=this.darkenColor(Shipped?.StatusColor,30)
-        document.documentElement.style.setProperty('--shippedProgress-border-color', borderColor);
-      }
-      if (InTransit){
-        const borderColor=this.darkenColor(InTransit?.StatusColor,30)
-        document.documentElement.style.setProperty('--inTransit-border-color', borderColor);
-      }
-      if (Delivered){
-        const borderColor=this.darkenColor(Delivered?.StatusColor,30)
-        document.documentElement.style.setProperty('--deliveredProgress-border-color', borderColor);
-      }
-
-
-      this.totalRecords = Delivered.Count+Cancelled.Count+InTransit.Count+Shipped.Count;
-      const countsMap = {
-        "Delivered":  Delivered.Count,
-        "Cancelled": Cancelled.Count,
-        "In-Transit": InTransit.Count,
-        "Shipped": Shipped.Count,
-      };
-      this.thumbnailStatusOptions = this.thumbnailStatusOptions.map(status => {
-        return {
-          ...status,
-          count: countsMap[status.description] || 0 // Add count if available, otherwise default to 0
+      if(!this.isDataLoaded){
+       
+        if (Cancelled){
+          const borderColor=this.darkenColor(Cancelled?.StatusColor,30)
+          document.documentElement.style.setProperty('--cancelProgress-border-color', borderColor);
+        }
+        if (Shipped){
+          const borderColor=this.darkenColor(Shipped?.StatusColor,30)
+          document.documentElement.style.setProperty('--shippedProgress-border-color', borderColor);
+        }
+        if (InTransit){
+          const borderColor=this.darkenColor(InTransit?.StatusColor,30)
+          document.documentElement.style.setProperty('--inTransit-border-color', borderColor);
+        }
+        if (Delivered){
+          const borderColor=this.darkenColor(Delivered?.StatusColor,30)
+          document.documentElement.style.setProperty('--deliveredProgress-border-color', borderColor);
+        }
+  
+        this.totalRecordsPaginator = Delivered.Count+Cancelled.Count+InTransit.Count+Shipped.Count;
+        this.totalRecordsTile=this.totalRecordsPaginator;
+        const countsMap = {
+          "Delivered":  Delivered.Count,
+          "Cancelled": Cancelled.Count,
+          "In-Transit": InTransit.Count,
+          "Shipped": Shipped.Count,
         };
-      })
+        this.thumbnailStatusOptions = this.thumbnailStatusOptions.map(status => {
+          return {
+            ...status,
+            count: countsMap[status.description] || 0 // Add count if available, otherwise default to 0
+          };
+        })
+      }else{
+        this.totalRecordsPaginator = Delivered.Count+Cancelled.Count+InTransit.Count+Shipped.Count;
+      }
+      this.shipRequests=shipdata;
+      this.Org_shipRequests = Array.from(this.shipRequests);
       this.isDataLoaded = true;
-      this.filters['shipDateTo']
-      this.filters['shipDateFrom']
-
-      const diffTime = Math.abs(this.filters['shipDateTo'].getTime() -  this.filters['shipDateFrom'].getTime());
-
-      this.filterDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
     });
 
   }
