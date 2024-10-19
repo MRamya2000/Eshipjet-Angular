@@ -680,15 +680,6 @@ export class ShipRequestComponent implements OnInit {
                 {
                   stack: [
                     {
-                      text: 'Company Name: ',
-                      margin: [0, 5, 0, 0],
-                    },
-                    {
-                      text: shipRequest.Shipper.COMPANY,
-                      margin: [75, -10, 0, 0],
-                      bold: true,
-                    },
-                    {
                       text: 'Contact Name: ',
                       margin: [0, 5, 0, 0],
                     },
@@ -697,6 +688,16 @@ export class ShipRequestComponent implements OnInit {
                       margin: [75, -10, 0, 0],
                       bold: true,
                     },
+                    {
+                      text: 'Company Name: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.Shipper.COMPANY,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    
                     {
                       text: 'Address1: ',
                       margin: [0, 5, 0, 0],
@@ -750,15 +751,6 @@ export class ShipRequestComponent implements OnInit {
                 {
                   stack: [
                     {
-                      text: 'Company Name: ',
-                      margin: [0, 5, 0, 0],
-                    },
-                    {
-                      text: shipRequest.ShipTo.COMPANY,
-                      margin: [75, -10, 0, 0],
-                      bold: true,
-                    },
-                    {
                       text: 'Contact Name: ',
                       margin: [0, 5, 0, 0],
                     },
@@ -767,6 +759,16 @@ export class ShipRequestComponent implements OnInit {
                       margin: [75, -10, 0, 0],
                       bold: true,
                     },
+                    {
+                      text: 'Company Name: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.ShipTo.COMPANY,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    
                     {
                       text: 'Address1: ',
                       margin: [0, 5, 0, 0],

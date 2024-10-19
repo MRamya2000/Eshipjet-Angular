@@ -196,7 +196,16 @@ let upsFields = [
     popupTitle: "Return Address Information",
     popupCls: "returnLablePopUp",
     popupFields: [
-      [{
+      [
+        {
+          label: "Contact Name",
+          type: "text",
+          value: "",
+          name: "CONTACT",
+          cls: "pr-2",
+          parentName:"returnLabel"
+        },
+        {
         label: "Company Name",
         name: "COMPANY",
         type: "text",
@@ -204,14 +213,7 @@ let upsFields = [
         cls: "px-2",
         parentName:"returnLabel"
       },
-      {
-        label: "Contact Name",
-        type: "text",
-        value: "",
-        name: "CONTACT",
-        cls: "pr-2",
-        parentName:"returnLabel"
-      },
+      
       {
         label: "Address Line 1",
         type: "text",

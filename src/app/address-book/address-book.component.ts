@@ -76,14 +76,6 @@ export class AddressBookComponent {
 
   columns = [
     {
-      header: 'Company Name',
-      fieldName: 'COMPANY',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
       header: 'Contact Name',
       fieldName: 'CONTACT',
       fieldType: 'Textbox',
@@ -91,6 +83,15 @@ export class AddressBookComponent {
       visible: true,
       datatype: 'string',
     },
+    {
+      header: 'Company Name',
+      fieldName: 'COMPANY',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    
     {
       header: 'Phone No',
       fieldName: 'PHONE',
@@ -248,8 +249,8 @@ export class AddressBookComponent {
   
   postColumns: any[] = [];
   mandatoryColumns = [
-    "Company Name",
     "Contact Name",
+    "Company Name",
     "Phone No",
     "Email",
     "Address Line 1",
@@ -528,12 +529,12 @@ resetForm(){
 }
 
 validform(){
-  if(!this.formData.COMPANY){
-    this.warningPopup.showWarning('Company Name is required');
+  if(!this.formData.CONTACT){
+    this.warningPopup.showWarning('Contact Name is required');
     return false
   }
-  else if(!this.formData.CONTACT){
-    this.warningPopup.showWarning('Contact Name is required');
+  else if(!this.formData.COMPANY){
+    this.warningPopup.showWarning('Company Name is required');
     return false
   }
   else if(!this.formData.PHONE){

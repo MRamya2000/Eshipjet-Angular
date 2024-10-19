@@ -16,14 +16,6 @@ export const userMaster = {
       "datatype": "string",
     },
     {
-      "header": "Company Name",
-      "fieldName": "CompanyName",
-      "fieldType": "Textbox",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
       "header": "Contact Name",
       "fieldName": "ContactName",
       "fieldType": "Textbox",
@@ -31,6 +23,15 @@ export const userMaster = {
       "visible": true,
       "datatype": "string"
     },
+    {
+      "header": "Company Name",
+      "fieldName": "CompanyName",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    
     {
       "header": "Phone No",
       "fieldName": "Phone",
@@ -123,8 +124,8 @@ export const userMaster = {
   
   mandatoryColumns: [
     'Location Name',
-    'Company Name',
     'Contact Name',
+    'Company Name',
     'Phone No',
     'Email',
     'Address Line 1',
@@ -140,8 +141,8 @@ export const userMaster = {
   },
   requiredMasterFormData: {
     LocationId: "Location Name",
-    CompanyName: "Company Name",
     ContactName: "Contact Name",
+    CompanyName: "Company Name",
     Phone: "Phone No",
     Email: "Email",
     AddressLine1: "Address Line 1",
@@ -170,15 +171,16 @@ export const userMaster = {
           isOptionLabelMapToPayLoad:false
         },
         {
-          name: "CompanyName",
-          label: 'Company Name',
-          type: 'text',
-        },
-        {
           name: "ContactName",
           label: 'Contact Name',
           type: 'text',
         },
+        {
+          name: "CompanyName",
+          label: 'Company Name',
+          type: 'text',
+        },
+        
         {
           name: "AddressLine1",
           label: 'Address Line 1',

@@ -210,17 +210,20 @@ let fedExFields = [
     ],
       [
         {
-          label: "Company Name",
-          name: "CompanyName",
-          type: "text",
-          value: "",
-        },{
           label: "Contact Name",
           name: "ContactName",
           type: "text",
           value: "",
           mandatory:true
-        },{
+        },
+        {
+          label: "Company Name",
+          name: "CompanyName",
+          type: "text",
+          value: "",
+        },
+        
+        {
           label: "Address Line 1",
           name: "AddressLine1",
           type: "text",
@@ -303,19 +306,20 @@ let fedExFields = [
         cls: "brokerInfo-item-cls",
       },
       {
-        label: "Company Name",
-        name: "CompanyName",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
         label: "Contact Name",
         name: "ContactName",
         type: "text",
         value: "",
         cls: "brokerInfo-item-cls",
       },
+      {
+        label: "Company Name",
+        name: "CompanyName",
+        type: "text",
+        value: "",
+        cls: "brokerInfo-item-cls",
+      },
+      
       {
         label: "Address Line 1",
         name: "AddressLine1",
@@ -454,18 +458,19 @@ let fedExFields = [
     popupCls: "holdlocPopUp",
     popupFields: [
       [
+        {
+          label: "Contact Name",
+          type: "text",
+          value: "",
+          name: "contactName",
+        },
       {
         label: "Company Name",
         name: "companyName",
         type: "text",
         value: "",
       },
-      {
-        label: "Contact Name",
-        type: "text",
-        value: "",
-        name: "contactName",
-      },
+      
       {
         label: "Address Line 1",
         type: "text",
@@ -525,14 +530,6 @@ let fedExFields = [
     popupCls: "returnLablePopUp",
     popupFields: [
       [{
-        label: "Company Name",
-        name: "COMPANY",
-        type: "text",
-        value: "",
-        cls: "px-2",
-        parentName:"returnLabel"
-      },
-      {
         label: "Contact Name",
         type: "text",
         value: "",
@@ -540,6 +537,15 @@ let fedExFields = [
         cls: "pr-2",
         parentName:"returnLabel"
       },
+        {
+        label: "Company Name",
+        name: "COMPANY",
+        type: "text",
+        value: "",
+        cls: "px-2",
+        parentName:"returnLabel"
+      },
+      
       {
         label: "Address Line 1",
         type: "text",

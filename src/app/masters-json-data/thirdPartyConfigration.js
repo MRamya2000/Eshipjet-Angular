@@ -24,14 +24,6 @@ export const thirdPartyMaster = {
       "datatype": "string"
     },
     {
-      "header": "Company Name",
-      "fieldName": "CompanyName",
-      "fieldType": "Textbox",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
       "header": "Contact Name",
       "fieldName": "ContactName",
       "fieldType": "Textbox",
@@ -39,6 +31,15 @@ export const thirdPartyMaster = {
       "visible": true,
       "datatype": "string"
     },
+    {
+      "header": "Company Name",
+      "fieldName": "CompanyName",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+   
     {
       "header": "Account",
       "fieldName": "Account",
@@ -131,8 +132,8 @@ export const thirdPartyMaster = {
   
   mandatoryColumns: [
     'Location Name',
-    'Company Name',
     'Contact Name',
+    'Company Name',
     'Phone No',
     'Email',
     'Address Line 1',
@@ -148,8 +149,8 @@ export const thirdPartyMaster = {
   },
   requiredMasterFormData: {
     LocationId: "Location Name",
-    CompanyName: "Company Name",
     ContactName: "Contact Name",
+    CompanyName: "Company Name",
     Phone: "Phone No",
     Email: "Email",
     AddressLine1: "Address Line 1",
@@ -184,13 +185,15 @@ export const thirdPartyMaster = {
         optionValue: 'CarrierName',
         isActionable:true,
         bindData:false
-      },{
-        name: "CompanyName",
-        label: 'Company Name',
-        type: 'text',
-      },{
+      },
+      {
         name: "ContactName",
         label: 'Contact Name',
+        type: 'text',
+      },
+      {
+        name: "CompanyName",
+        label: 'Company Name',
         type: 'text',
       },{
         name: "Account",

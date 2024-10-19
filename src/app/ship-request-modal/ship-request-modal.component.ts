@@ -1082,13 +1082,6 @@ if (descriptionIndex !== -1) {
       );
       return false;
     }
-    if (!this.shipment.ShipFrom.COMPANY) {
-      this.showError('Ship From Company Name is required.');
-      this.loaderService.updateLoaderText(
-        'Please wait....'
-      );
-      return false;
-    }
     if (!this.shipment.ShipFrom.CONTACT) {
       this.showError('Ship From Contact Name is required.');
       this.loaderService.updateLoaderText(
@@ -1096,6 +1089,14 @@ if (descriptionIndex !== -1) {
       );
       return false;
     }
+    if (!this.shipment.ShipFrom.COMPANY) {
+      this.showError('Ship From Company Name is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
+      return false;
+    }
+   
     if (!this.shipment.ShipFrom.ADDRESS_LINE1) {
       this.showError('Ship From Address Line 1 is required.');
       this.loaderService.updateLoaderText(
@@ -1251,13 +1252,6 @@ if (descriptionIndex !== -1) {
       );
       return false;
     }
-    if (!this.shipment.ShipFrom.COMPANY) {
-      this.showError('Ship From Company Name is required.');
-      this.loaderService.updateLoaderText(
-        'Please wait....'
-      );
-      return false;
-    }
     if (!this.shipment.ShipFrom.CONTACT) {
       this.showError('Ship From Contact Name is required.');
       this.loaderService.updateLoaderText(
@@ -1265,6 +1259,14 @@ if (descriptionIndex !== -1) {
       );
       return false;
     }
+    if (!this.shipment.ShipFrom.COMPANY) {
+      this.showError('Ship From Company Name is required.');
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
+      return false;
+    }
+    
     if (!this.shipment.ShipFrom.ADDRESS_LINE1) {
       this.showError('Ship From Address Line 1 is required.');
       this.loaderService.updateLoaderText(
