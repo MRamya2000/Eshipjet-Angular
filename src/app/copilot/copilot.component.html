@@ -1,4 +1,4 @@
-<div class="chatbot-wrapper">
+<div class="chatbot-wrapper" [ngClass]="{ 'dark-theme': isDarkTheme(), 'light-theme': !isDarkTheme() }">
   <div class="chatbot-content">
     <!-- Quick Actions (inside scrollable area) -->
     <div class="chat-container" #chatmaincontainer>

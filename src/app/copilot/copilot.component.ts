@@ -44,6 +44,7 @@ import { GalleriaModule } from 'primeng/galleria';
 import { QueryService } from '../services/query.service';
 import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
+import { ThemeService } from '../theme.service';
 
 @Component({
   selector: 'app-copilot',
@@ -381,6 +382,7 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
   //   });
   //   saveAs(data, `${fileName}.xlsx`);
   // }
+  currentTheme: string = 'light';  // Default theme
   constructor(
     public CopilotchatbotService: CopilotchatbotService,
     private xfservice: ERPSHIPService,
@@ -395,7 +397,8 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
     public gallery: Gallery,
     private lightbox: Lightbox,
     private queryService: QueryService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private themeService: ThemeService
   ) {
     this.userData = this.userContext.getDecryptedCookie('usercontext');
   }
@@ -740,7 +743,17 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
         height: '37px',
       },
     ];
+
+    this.themeService.currentTheme$.subscribe(theme => {
+      this.currentTheme = theme;
+    });
+
   }
+
+  isDarkTheme(): boolean {
+    return this.currentTheme === 'dark';
+  }
+  
   getNestedValue(item: any, path: string): any {
     return path.split('.').reduce((acc, part) => {
       if (acc === undefined || acc === null) return undefined;
