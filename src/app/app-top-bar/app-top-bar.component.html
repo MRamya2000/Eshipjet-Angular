@@ -6,7 +6,7 @@
       <img src="assets/images/nav-icon.png" alt="Menu Icon">
     </div>
     <!-- Title -->
-    <div routerLink="/home/DashBoards" class="title">ShipperCopilot 6.4</div>
+    <div routerLink="/home/DashBoards" class="title" [ngStyle]="isDarkTheme() ? { 'color': '#b4b4b4' } : { 'color': '#727272' }">ShipperCopilot 6.4</div>
   </div>
   <ul class="topbar-menu fadeInDown" [ngClass]="{'topbar-menu-visible': appMain.topbarMenuActive}">
 
