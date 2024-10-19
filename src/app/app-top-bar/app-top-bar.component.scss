@@ -510,7 +510,7 @@
 }
 
 
-//theme
+//theme 
 .theme-container {
   border-radius: 8px;
   max-width: 300px;
@@ -523,4 +523,76 @@
 
 .theme-label {
   font-size: 18px;
+}
+
+
+p-dialog {
+  .p-fluid {
+    .p-field {
+      margin-bottom: 1.5rem; 
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #303030;
+      font-size: 1rem;
+    }
+
+    p-dropdown {
+      min-width: 250px;
+      .p-dropdown-label {
+        padding: 0.75rem; 
+      }
+    }
+
+    p-checkbox {
+      .p-checkbox-box {
+        border-radius: 4px; 
+        border-color: #007ad9; 
+      }
+      .p-checkbox-label {
+        font-size: 1rem;
+        margin-left: 0.5rem;
+        color: #303030;
+      }
+    }
+  }
+
+  .select-container {
+    display: flex;
+    align-items: center; 
+    gap: 20px; 
+  }
+  
+  .theme-section {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .checkbox-section {
+    display: flex;
+    align-items: center;
+    margin-top: 25px; 
+    margin-left: 80px;
+  }
+
+  .theme-action-container {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 0.5rem; 
+    width: 100%;
+    margin-top: 25px;
+
+    ::ng-deep .p-button-label {
+      font-size: 14px !important;
+    }
+
+    button {
+      border: 1px solid #e8e8e8 !important;
+      border-radius: 25px;
+      padding: 10px 15px;
+    }
+  }
 }

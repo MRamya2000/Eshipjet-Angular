@@ -30,6 +30,12 @@
           </a>
         </li>
         <li role="menuitem">
+          <a href="#" (click)="appMain.onTopbarSubItemClick($event)" (click)="openSettings()">
+            <i class="pi pi-sliders-v"></i>
+            <span>Customize ShipperCopilot</span>
+          </a>
+        </li>
+        <li role="menuitem">
           <a href="#" (click)="appMain.onTopbarSubItemClick($event)" (click)="processLogout()">
             <i class="pi pi-sign-out"></i>
             <span>Sign out</span>
@@ -552,10 +558,67 @@
     <p-image [src]="'data:image/png;base64,' + user['Image']" alt="Image" width="150" [preview]="true"></p-image>
     <p-fileUpload name="myfile" [maxFileSize]="50000" accept="{{filetype}}" mode="basic" chooseLabel="Select Image"
                   (onSelect)="fileToBase64($event.files[0])"></p-fileUpload>
-        <div class="theme-container">
-          <div class="theme-label">Theme</div>
-          <p-dropdown [options]="themes" [(ngModel)]="selectedTheme" (onChange)="onThemeChange($event)"></p-dropdown>
-        </div>
   </div>
   <button pButton pRipple label="Save" icon="pi pi-check" class="p-button-sm" (click)="Save()"></button>
 </p-dialog>
+
+<p-dialog [(visible)]="settingsFlag" [style]="{ width: '40%' }" [header]="'Customize ShipperCopilot'" [modal]="true" styleClass="p-fluid">    
+          <div class="p-fluid p-formgrid p-grid p-3">
+             <div class="select-container">
+                <div class="theme-section">
+                  <label for="theme">Theme</label>
+                  <p-dropdown 
+                    id="theme" 
+                    [options]="themes" 
+                    [(ngModel)]="selectedTheme" 
+                    (onChange)="onThemeChange($event)"
+                    placeholder="System Default"></p-dropdown>
+                </div>
+                <div class="checkbox-section">
+                  <p-checkbox 
+                    [(ngModel)]="autoPrint" 
+                    binary="true" 
+                    label="Auto Print"></p-checkbox>
+                </div>
+             </div>
+          
+             <div class="select-container mt-2">
+                <div class="theme-section">
+                  <label for="labelType">Label Type</label>
+                  <p-dropdown 
+                    id="labelType" 
+                    [options]="labelTypes" 
+                    [(ngModel)]="selectedLabelType"></p-dropdown>
+                </div>
+                <div class="theme-section">
+                  <label for="language">Language</label>
+                  <p-dropdown 
+                    id="language" 
+                    [options]="languages" 
+                    [(ngModel)]="selectedLanguage"></p-dropdown>
+                </div>
+            </div>
+
+            <div class="select-container mt-2">
+              <div class="theme-section">
+                <label for="dateFormat">Date Format</label>
+                <p-dropdown 
+                  id="dateFormat" 
+                  [options]="dateFormats" 
+                  [(ngModel)]="selectedDateFormat"></p-dropdown>
+              </div>
+              <div class="theme-section">
+                <label for="timeZone">Time Zone</label>
+                <p-dropdown 
+                  id="timeZone" 
+                  [options]="timeZones" 
+                  [(ngModel)]="selectedTimeZone"></p-dropdown>
+              </div>
+            </div>
+          </div>
+          <div class="theme-action-container">
+            <button pButton type="button" label="Cancel" class="cancel-action"></button>
+            <button pButton type="button" label="Save" class="save-action"></button>
+          </div>
+</p-dialog>
+

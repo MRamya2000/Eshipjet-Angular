@@ -46,7 +46,13 @@ export class AppTopBarComponent {
   @ViewChild('headerRef') headerRef!: ElementRef;
   @ViewChild('footerRef') footerRef!: ElementRef;
   locationpopup_flag: boolean = false;
-  selectedTheme: string = 'light';
+  selectedTheme: string = 'system';
+  autoPrint: boolean = false;
+  selectedLabelType: string = 'thermal';
+  selectedLanguage: string = 'auto';
+  selectedDateFormat: string = 'dd/mm/yyyy';
+  selectedTimeZone: string = 'ist';
+  settingsFlag: boolean = false;
 
   items = [
     {
@@ -67,9 +73,33 @@ export class AppTopBarComponent {
   ];
 
   themes = [
+    { label: 'System Default', value: 'system' },
     { label: 'Dark', value: 'dark' },
     { label: 'Light', value: 'light' }
   ];
+
+  labelTypes = [
+    { label: 'Thermal', value: 'thermal' },
+    { label: 'Inkjet', value: 'inkjet' }
+  ];
+
+  languages = [
+    { label: 'Auto-Detect', value: 'auto' },
+    { label: 'English', value: 'en' },
+    { label: 'Spanish', value: 'es' }
+  ];
+
+  dateFormats = [
+    { label: 'DD/MM/YYYY', value: 'dd/mm/yyyy' },
+    { label: 'MM/DD/YYYY', value: 'mm/dd/yyyy' }
+  ];
+
+  timeZones = [
+    { label: 'IST', value: 'ist' },
+    { label: 'GMT', value: 'gmt' },
+    { label: 'PST', value: 'pst' }
+  ];
+
 
   menuitems: any[] = [];
   ngAfterViewInit(): void {
@@ -304,6 +334,10 @@ export class AppTopBarComponent {
     // this.udetails = JSON.parse(cparts[1])
 
     this.profileflag = true;
+  }
+
+  openSettings(): void {
+    this.settingsFlag = true;
   }
 
   fileToBase64(file: File) {
