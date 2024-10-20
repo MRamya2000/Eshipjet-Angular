@@ -14,6 +14,8 @@ import { filter } from 'rxjs/operators'; // Import filter operator
 import { ZIndexService } from '../services/zindex.service';
 import { LayoutService } from '../services/layout.service';
 import { SidenavService } from '../services/sidenav.service';
+import { ThemeService } from '../theme.service';
+import { DropdownChangeEvent } from 'primeng/dropdown'; 
 
 @Component({
   selector: 'app-topbar',
@@ -44,6 +46,13 @@ export class AppTopBarComponent {
   @ViewChild('headerRef') headerRef!: ElementRef;
   @ViewChild('footerRef') footerRef!: ElementRef;
   locationpopup_flag: boolean = false;
+  selectedTheme: string = 'system';
+  autoPrint: boolean = false;
+  selectedLabelType: string = 'thermal';
+  selectedLanguage: string = 'auto';
+  selectedDateFormat: string = 'dd/mm/yyyy';
+  selectedTimeZone: string = 'ist';
+  settingsFlag: boolean = false;
 
   items = [
     {
@@ -62,6 +71,36 @@ export class AppTopBarComponent {
       items: [],
     },
   ];
+
+  themes = [
+    { label: 'System Default', value: 'system' },
+    { label: 'Dark', value: 'dark' },
+    { label: 'Light', value: 'light' }
+  ];
+
+  labelTypes = [
+    { label: 'Thermal', value: 'thermal' },
+    { label: 'Inkjet', value: 'inkjet' }
+  ];
+
+  languages = [
+    { label: 'Auto-Detect', value: 'auto' },
+    { label: 'English', value: 'en' },
+    { label: 'Spanish', value: 'es' }
+  ];
+
+  dateFormats = [
+    { label: 'DD/MM/YYYY', value: 'dd/mm/yyyy' },
+    { label: 'MM/DD/YYYY', value: 'mm/dd/yyyy' }
+  ];
+
+  timeZones = [
+    { label: 'IST', value: 'ist' },
+    { label: 'GMT', value: 'gmt' },
+    { label: 'PST', value: 'pst' }
+  ];
+
+
   menuitems: any[] = [];
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -116,6 +155,14 @@ export class AppTopBarComponent {
         routerLink: ['/home/Manifest'],
       },
     ];
+    this.themeService.setTheme('light');
+
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        // Set theme to light if the URL is not dark-theme-component
+        this.themeService.setTheme(event.url === 'home/copilot' ? this.selectedTheme : 'light');
+      }
+    });
   }
   private updateLayout() {
     // Get elements for content and topbar
@@ -144,7 +191,8 @@ export class AppTopBarComponent {
     private userData : UserDataService,
     private zIndexService : ZIndexService,
     private layoutService: LayoutService,
-    private sidenavService: SidenavService
+    private sidenavService: SidenavService,
+    private themeService: ThemeService
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext')
     this.user['Image'] =
@@ -152,6 +200,10 @@ export class AppTopBarComponent {
     // let cookies = document.cookie;
     // let cparts = cookies.split('=');
     this.udetails = data.body;
+
+    this.themeService.currentTheme$.subscribe(theme => {
+      this.selectedTheme = theme ?? 'light';  // Use 'light' if theme is undefined
+    });
 
     this.xfservice
       .getUserProfile(this.udetails['user_id'])
@@ -211,6 +263,15 @@ export class AppTopBarComponent {
          }
        });
      });*/
+  }
+
+  onThemeChange(event: any): void {
+    const theme = event.value; // Access event.value directly
+    this.themeService.setTheme(theme); // Update the theme in the service
+  }
+
+  isDarkTheme(): boolean {
+    return this.selectedTheme === 'dark';
   }
 
   processchat() {
@@ -273,6 +334,10 @@ export class AppTopBarComponent {
     // this.udetails = JSON.parse(cparts[1])
 
     this.profileflag = true;
+  }
+
+  openSettings(): void {
+    this.settingsFlag = true;
   }
 
   fileToBase64(file: File) {

@@ -9,6 +9,7 @@ import {
   Input,
   NgZone,
   ChangeDetectorRef,
+  AfterViewInit,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Message, CopilotchatbotService } from './copilotchatbot.service';
@@ -44,6 +45,8 @@ import { GalleriaModule } from 'primeng/galleria';
 import { QueryService } from '../services/query.service';
 import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
+import { ThemeService } from '../theme.service';
+import { UtilityService } from './utility.service';
 
 @Component({
   selector: 'app-copilot',
@@ -90,14 +93,14 @@ import { saveAs } from 'file-saver';
     ]),
   ],
 })
-export class CopilotComponent implements OnInit, AfterViewChecked {
+export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit {
   @ViewChild('chatContainer') private chatContainer: ElementRef;
   @ViewChild('chainIcon', { static: false }) chainIcon!: ElementRef;
   @ViewChild('connectPopupRef', { static: false }) connectPopupRef!: ElementRef;
   // @ViewChild('chatContainer') chatContainer!: ElementRef;
   @ViewChild('headerRef') headerRef!: ElementRef;
   @ViewChild('footerRef') footerRef!: ElementRef;
-
+  
   adjustChatContainerHeight(): void {
     const headerHeight = this.headerRef?.nativeElement.offsetHeight || 0;
     const footerHeight = this.footerRef?.nativeElement.offsetHeight || 0;
@@ -341,7 +344,7 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
     if (Array.isArray(content)) {
       const transformedData = content.map((item) =>
         this.copilotColumns.reduce((acc, column) => {
-          acc[column.header] = this.getNestedValue(item, column.fieldName);
+          acc[column.header] = this.utilityService.getNestedValue(item, column.fieldName);
           return acc;
         }, {})
       );
@@ -381,6 +384,7 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
   //   });
   //   saveAs(data, `${fileName}.xlsx`);
   // }
+  currentTheme: string = 'light';  // Default theme
   constructor(
     public CopilotchatbotService: CopilotchatbotService,
     private xfservice: ERPSHIPService,
@@ -395,7 +399,9 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
     public gallery: Gallery,
     private lightbox: Lightbox,
     private queryService: QueryService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private themeService: ThemeService,
+    private utilityService:UtilityService
   ) {
     this.userData = this.userContext.getDecryptedCookie('usercontext');
   }
@@ -403,7 +409,27 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
   get logoState() {
     return this.showLogo ? 'visible' : 'hidden';
   }
+  columnWidths: { [key: string]: number } = {};
+  columnKeys: string[] = [];
+  totalMinWidth: number = 0;
+  @ViewChild('copilotTableContainer') copilotTableContainer: ElementRef;
+  adjustColumnWidths(): void {
+    console.log("copilotTableContainer", this.copilotTableContainer);
+    const containerWidth = this.copilotTableContainer.nativeElement.offsetWidth;
+    const extraSpace = containerWidth - this.totalMinWidth;
 
+    // Distribute the extra space proportionally based on the column's initial width
+    if (extraSpace > 0) {
+      const totalInitialWidth = Object.values(this.columnWidths).reduce((sum, width) => sum + width, 0);
+
+      // Adjust each column's width proportionally
+      Object.keys(this.columnWidths).forEach((key) => {
+        const initialWidth = this.columnWidths[key];
+        const extraWidth = (initialWidth / totalInitialWidth) * extraSpace;
+        this.columnWidths[key] = initialWidth + extraWidth;
+      });
+    }
+  }
   ngOnInit(): void {
     // this.sendMessage();
     this.sidebarService.sidebarState$.subscribe((state: boolean) => {
@@ -423,7 +449,9 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
       this.respusername = objdata[0].details?.FirstName;
       this.timeOfDay = this.getTimeOfDay();
     });
-
+    // this.CopilotchatbotService.data$.subscribe((transformedData) => {
+    //   this.processResponseData(transformedData);
+    // });
     this.CopilotchatbotService.conversation.subscribe((val) => {
       console.log(val);
       this.startTypingEffect(1, val[0].content);
@@ -516,193 +544,7 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
       this.scrollToBottom();
       // this.CopilotchatbotService.messages = this.messages;
     });
-    this.copilotColumns = [
-      {
-        header: 'Request ID / Label ID',
-        fieldName: 'details.HeaderInfo.DocumentNumber',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'Created Date',
-        fieldName: 'details.HeaderInfo.CreatedDate',
-        fieldType: 'Date',
-        editable: false,
-        visible: true,
-        datatype: 'date',
-      },
-      {
-        header: 'Ship Date',
-        fieldName: 'details.HeaderInfo.ShipDate',
-        fieldType: 'Date',
-        editable: false,
-        visible: true,
-        datatype: 'date',
-      },
-      {
-        header: 'Shipment Type',
-        fieldName: 'details.HeaderInfo.ShipmentType',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'Carrier Name',
-        fieldName: 'details.CarrierDetails.Carrier',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'Service Level',
-        fieldName: 'details.ServiceName',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'Tracking Number',
-        fieldName: 'details.Packages[0].TrackingNumber',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'Status',
-        fieldName: 'details.HeaderInfo.Status',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To Company',
-        fieldName: 'details.ShipTo.COMPANY',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To Contact',
-        fieldName: 'details.ShipTo.CONTACT',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-
-      {
-        header: 'Ship To Address Line 1',
-        fieldName: 'details.ShipTo.ADDRESS_LINE1',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To City',
-        fieldName: 'details.ShipTo.CITY',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To State',
-        fieldName: 'details.ShipTo.STATE',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To Country',
-        fieldName: 'details.ShipTo.COUNTRY',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To Zipcode',
-        fieldName: 'details.ShipTo.ZIPCODE',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To Phone',
-        fieldName: 'details.ShipTo.PHONE',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To Email',
-        fieldName: 'details.ShipTo.EMAIL',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Requester Name',
-        fieldName: 'details.HeaderInfo.CreatedUser',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Connected To',
-        fieldName: 'details.HeaderInfo.FeederSystem',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Order Type',
-        fieldName: 'details.HeaderInfo.DocumentType',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Priority Level',
-        fieldName: 'details.HeaderInfo.PriorityLevel',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'RF ID',
-        fieldName: 'details.HeaderInfo.Rfid',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'Updated',
-        fieldName: 'details.HeaderInfo.updated',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'boolean',
-      },
-    ];
+    this.copilotColumns = this.utilityService.getCopilotColumns();
     this.columns = [
       { header: 'Carrier', alias: 'Carrier', align: 'left' },
       { header: 'serviceName', alias: 'Service Name', align: 'left' },
@@ -739,23 +581,58 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
         height: '37px',
       },
     ];
-  }
-  getNestedValue(item: any, path: string): any {
-    return path.split('.').reduce((acc, part) => {
-      if (acc === undefined || acc === null) return undefined;
-  
-      // Check if part contains array notation (e.g., Packages[0])
-      const match = part.match(/(\w+)\[(\d+)\]/);
-      if (match) {
-        const arrayName = match[1]; // 'Packages'
-        const index = parseInt(match[2], 10); // 0
-        return acc[arrayName] ? acc[arrayName][index] : undefined;
-      } else {
-        return acc[part]; // Regular property access
-      }
-    }, item);
+
+    this.themeService.currentTheme$.subscribe(theme => {
+      this.currentTheme = theme;
+    });
+    this.CopilotchatbotService.columnWidths$.subscribe((widths) => {
+      this.columnWidths = widths;
+      this.totalMinWidth = Object.values(widths).reduce((sum, width) => sum + width, 0);
+      this.adjustColumnWidths(); // Adjust widths after they are set
+      console.log('Column Widths:', this.columnWidths);
+    });
   }
 
+  isDarkTheme(): boolean {
+    return this.currentTheme === 'dark';
+  }
+  // copilot.component.ts
+// private processResponseData(transformedData: any[]) {
+//   // Check if container width is available, set it if not
+//   if (!this.utilityService.containerWidth && this.copilotTableContainer) {
+//       setTimeout(() => {
+//           const width = this.copilotTableContainer.nativeElement.offsetWidth;
+//           this.utilityService.setContainerWidth(width);
+
+//           // Process the data after the width is set
+//           this.processDataAndCalculateWidths(transformedData);
+//       }, 0);
+//   } else {
+//       // If width is already set, proceed with data processing directly
+//       this.processDataAndCalculateWidths(transformedData);
+//   }
+// }
+
+// private processDataAndCalculateWidths(transformedData: any[]) {
+//   // Logic to process data
+//   this.gridData = transformedData;
+
+//   // Calculate widths using available container width
+//   this.columnWidths = this.utilityService.calculateColumnWidths(this.gridData);
+
+//   // Emit the processed data to the service
+//   this.copilotChatbotService.updateConversation(this.gridData, this.lastUserInput);
+// }
+  
+  
+  ngAfterViewInit(): void {
+    // Ensure columns are adjusted after view initializes
+    this.adjustColumnWidths();
+  }
+  
+  getValue(item: any, fieldName: string): any {
+    return this.utilityService.getNestedValue(item, fieldName);
+  }
   isNumber(value: any): boolean {
     const identifyDataType=  !isNaN(parseFloat(value)) && isFinite(value);
     return identifyDataType;
@@ -2028,9 +1905,10 @@ export class CopilotComponent implements OnInit, AfterViewChecked {
 
   // Lifecycle hook to scroll after every view check
   ngAfterViewChecked() {
-    // Ensure we scroll to bottom after the view has been updated
-   // this.scrollToBottom();
+   
   }
+ 
+
 
   getScaleweight() {
     this.messages.push({ author: 'user', content: this.value, type: 'text' });

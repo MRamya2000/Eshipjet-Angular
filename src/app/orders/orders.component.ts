@@ -123,14 +123,6 @@ export class OrdersComponent {
       datatype: 'string',
     },
     {
-      header: 'Ship To Company',
-      fieldName: 'ShipTo.COMPANY',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: false,
-      datatype: 'string',
-    },
-    {
       header: 'Ship To Contact',
       fieldName: 'ShipTo.CONTACT',
       fieldType: 'Textbox',
@@ -139,6 +131,15 @@ export class OrdersComponent {
       datatype: 'string',
     },
    
+    {
+      header: 'Ship To Company',
+      fieldName: 'ShipTo.COMPANY',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    
     {
       header: 'Ship To Address Line 1',
       fieldName: 'ShipTo.ADDRESS_LINE1',
@@ -236,8 +237,9 @@ export class OrdersComponent {
     'Service Name',
     'Tracking Number',
     'Status',
+    'Ship To Contact',
     'Ship To Company',
-    'Ship To Contact'
+    
   ];
   postColumns: any[] = [];
   locationStatusOptions: any;

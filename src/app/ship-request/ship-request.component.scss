@@ -488,7 +488,7 @@ td[rowspan] {
   background-color: #ffffff; 
 }
 
-.close-icon-img {
+.close-icon {
   padding: 4px;
   border-radius: 22px;
   display: inline-block;
@@ -617,11 +617,11 @@ td[rowspan] {
   margin-top: -11px;
 }
 
-.close-icon-img:hover {
+.close-icon:hover {
     background-color: transparent !important;
 }
 
-::ng-deep .close-icon-container:hover .close-icon-img {
+::ng-deep .close-icon-container:hover .close-icon {
   filter: brightness(0) invert(1);
 }
 

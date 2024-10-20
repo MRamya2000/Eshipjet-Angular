@@ -197,6 +197,7 @@ import { QuoteNowComponent } from './pages/dashboard/quote-now/quote-now.compone
 import { MatTooltip, MatTooltipModule } from '@angular/material/tooltip';
 import { EtradeDocumentComponent } from './masterdata/etrade-document/etrade-document.component';
 
+
 @NgModule({ 
   declarations: [
         AppComponent,

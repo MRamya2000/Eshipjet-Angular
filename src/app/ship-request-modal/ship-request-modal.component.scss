@@ -706,11 +706,10 @@
   color: #444444;
   font-weight: bold;
 }
-.close-icon-img {
+.close-icon {
   float: right;
   cursor: pointer;
   padding-top: 5px;
-  margin-right: 10px;
 }
 
 .btn-get {
@@ -1300,7 +1299,7 @@ hr {
   color: green;
 }
 .header-item-width {
-  width: 16% !important;
+  width: 14% !important;
 }
 .hideElement {
   display: none;
@@ -1403,6 +1402,15 @@ hr {
   border-bottom: 1px solid #ddd;
   margin-bottom: 10px;
   margin-top: -15px;
+}
+
+.shipmentdatecls {
+  width: 45%;
+}
+
+.shipmentdatediv {
+  width: 55%;
+  padding-right: 0px;
 }
 
 /* Apply 150% zoom for screens with a width of 2560px or more */

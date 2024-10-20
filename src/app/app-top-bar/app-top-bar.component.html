@@ -1,18 +1,17 @@
 <!-- Topbar -->
-<div class="layout-topbar p-1 mb-3" style="background-color: #f0f1f8 !important;border-bottom:4px solid #ffffff; z-index: {{ zIndexValue }};" *ngIf="isDataLoaded && shouldShowSidenav()" #headerRef>
+<div class="layout-topbar" *ngIf="isDataLoaded && shouldShowSidenav()" #headerRef [ngStyle]="isDarkTheme() ? { 'background-color': '#2F2F2F' } : { 'background-color': '#f0f1f8' }">
   <div class="topbar-content">
     <!-- Sidebar toggle button (icon) -->
     <div class="nav-icon" (click)="toggle()" [ngClass]="{'close': !isOpen}">
       <img src="assets/images/nav-icon.png" alt="Menu Icon">
     </div>
     <!-- Title -->
-    <div routerLink="/home/DashBoards" class="title">ShipperCopilot 6.4</div>
+    <div routerLink="/home/DashBoards" class="title" [ngStyle]="isDarkTheme() ? { 'color': '#b4b4b4' } : { 'color': '#727272' }">ShipperCopilot 6.4</div>
   </div>
   <ul class="topbar-menu fadeInDown" [ngClass]="{'topbar-menu-visible': appMain.topbarMenuActive}">
 
 
-    
-    <li class="user-profile" #profile  *ngIf="app.profileMode==='popup'||appMain.isHorizontal()"
+    <li #profile class="user-profile" *ngIf="app.profileMode==='popup'||appMain.isHorizontal()"
         [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === profile}">
 
       <a href="#" (click)="appMain.onTopbarItemClick($event,profile)">
@@ -30,7 +29,12 @@
             <span>Profile</span>
           </a>
         </li>
-
+        <li role="menuitem">
+          <a href="#" (click)="appMain.onTopbarSubItemClick($event)" (click)="openSettings()">
+            <i class="pi pi-sliders-v"></i>
+            <span>Customize ShipperCopilot</span>
+          </a>
+        </li>
         <li role="menuitem">
           <a href="#" (click)="appMain.onTopbarSubItemClick($event)" (click)="processLogout()">
             <i class="pi pi-sign-out"></i>
@@ -141,7 +145,6 @@
                   <span>Address Book </span>
                 </a>
               </li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/etrade-documents')"><span>Electronic Trade Document</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/users')"><span>Users</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/roles')"><span>Roles</span></a></li>
               <li role="menuitem">
@@ -150,11 +153,11 @@
                 </a>
               </li>
               <li role="menuitem"><a><span>Carrier Accounts </span></a></li>
-              <li role="menuitem"><a><span>Service Names</span></a></li>
+              <li role="menuitem"><a><span>Service Types</span></a></li>
               <li role="menuitem"><a><span>Payment Types</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/costcenter')"><span>Cost Centers</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/shipmentstatus')"><span>Statuses</span></a></li>
-              
+             
              
             </ul>
           </div>
@@ -267,7 +270,7 @@
         </div>
         <i class="pi pi-bookmark"></i>
       </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quoteNow')" routerLink='/home/quoteNow'>
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quotenow')" routerLink='/home/quotenow'>
         <div class="d-flex">
           <div class="field-icon">
             <img src="assets/images/quotenow.png" alt="Edit">
@@ -337,7 +340,9 @@
 
 
 
+
       <div class="sidenav-field" style="display: none;" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quickShip')" routerLink='/home/quickShip'>
+
         <div class="d-flex">
           <div class="field-icon">
             <img src="assets/images/quickship_icon.png" alt="Edit">
@@ -457,7 +462,7 @@
 </div>
 
 
-<div *ngIf="isDataLoaded && shouldShowSidenav()" class="footer-Section" style="color:#b4afaf;position: {{ positionValue }} !important;bottom: 0 !important;width: 100% !important;background: #292929 !important;height: 40px !important;line-height: 25px;" #footerRef >
+<div *ngIf="isDataLoaded && shouldShowSidenav()" class="footer-Section" style="color:#b4afaf;position: {{ positionValue }} !important;bottom: 0 !important;width: 100% !important;background: #292929 !important;height: 40px !important;line-height: 25px;z-index:999;" #footerRef >
   <div class="grid m-0">
     <div class="col text-center">
       <div class="m-0 d-flex align-items-center" style="justify-content: center;">
@@ -481,10 +486,7 @@
 
 <p-dialog [(visible)]="profileflag" [style]="{ width: '70%' }" [header]="'Profile : ' + udetails['user_id']  "
           [modal]="true" styleClass="p-fluid">
-        
-          <div class="form-section">
-            <div class="contact-info-card">
-                <p-card class="titleTypoh3 ">
+
   <div class="grid p-fluid">
     <div class="col-12 md:col-12 mt-3" hidden="true">
       <span class="p-float-label">
@@ -510,6 +512,7 @@
         <label>Address1</label>
       </span>
     </div>
+
     <div class="col-12 md:col-6 mt-3">
       <span class="p-float-label">
         <input type="text" pInputText [(ngModel)]="user['Address2']" />
@@ -554,17 +557,70 @@
     </div>
 
 
-    <p-image [src]="'data:image/png;base64,' + user['Image']" alt="Image" width="50" [preview]="true"></p-image>
+    <p-image [src]="'data:image/png;base64,' + user['Image']" alt="Image" width="150" [preview]="true"></p-image>
     <p-fileUpload name="myfile" [maxFileSize]="50000" accept="{{filetype}}" mode="basic" chooseLabel="Select Image"
                   (onSelect)="fileToBase64($event.files[0])"></p-fileUpload>
-
-
-
   </div>
-  </p-card>
-  </div>
-  </div>
-  <div class="p-d-flex profileSave">
-    <button class="btn-default-css btnSave m-0" icon="pi pi-check" (click)="Save()">Save</button>
-    </div>
+  <button pButton pRipple label="Save" icon="pi pi-check" class="p-button-sm" (click)="Save()"></button>
 </p-dialog>
+
+<p-dialog [(visible)]="settingsFlag" [style]="{ width: '40%' }" [header]="'Customize ShipperCopilot'" [modal]="true" styleClass="p-fluid">    
+          <div class="p-fluid p-formgrid p-grid p-3">
+             <div class="select-container">
+                <div class="theme-section">
+                  <label for="theme">Theme</label>
+                  <p-dropdown 
+                    id="theme" 
+                    [options]="themes" 
+                    [(ngModel)]="selectedTheme" 
+                    (onChange)="onThemeChange($event)"
+                    placeholder="System Default"></p-dropdown>
+                </div>
+                <div class="checkbox-section">
+                  <p-checkbox 
+                    [(ngModel)]="autoPrint" 
+                    binary="true" 
+                    label="Auto Print"></p-checkbox>
+                </div>
+             </div>
+          
+             <div class="select-container mt-2">
+                <div class="theme-section">
+                  <label for="labelType">Label Type</label>
+                  <p-dropdown 
+                    id="labelType" 
+                    [options]="labelTypes" 
+                    [(ngModel)]="selectedLabelType"></p-dropdown>
+                </div>
+                <div class="theme-section">
+                  <label for="language">Language</label>
+                  <p-dropdown 
+                    id="language" 
+                    [options]="languages" 
+                    [(ngModel)]="selectedLanguage"></p-dropdown>
+                </div>
+            </div>
+
+            <div class="select-container mt-2">
+              <div class="theme-section">
+                <label for="dateFormat">Date Format</label>
+                <p-dropdown 
+                  id="dateFormat" 
+                  [options]="dateFormats" 
+                  [(ngModel)]="selectedDateFormat"></p-dropdown>
+              </div>
+              <div class="theme-section">
+                <label for="timeZone">Time Zone</label>
+                <p-dropdown 
+                  id="timeZone" 
+                  [options]="timeZones" 
+                  [(ngModel)]="selectedTimeZone"></p-dropdown>
+              </div>
+            </div>
+          </div>
+          <div class="theme-action-container">
+            <button pButton type="button" label="Cancel" class="cancel-action"></button>
+            <button pButton type="button" label="Save" class="save-action"></button>
+          </div>
+</p-dialog>
+

@@ -30,12 +30,13 @@
           </div>  
             </div>       
             <div class="form-group">
-              <label for="company">Company Name</label>
-              <input pInputText id="company" maxlength="35" [(ngModel)]="shipment.ShipFrom.COMPANY" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
-            </div>         
-            <div class="form-group">
               <label for="contact">Contact Name</label>
               <input pInputText id="contact" maxlength="35" [(ngModel)]="shipment.ShipFrom.CONTACT" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+             
+            </div>         
+            <div class="form-group">
+              <label for="company">Company Name</label>
+              <input pInputText id="company" maxlength="35" [(ngModel)]="shipment.ShipFrom.COMPANY" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
             </div>
             <div class="form-group">
               <label for="company">Address Line 1</label>
@@ -117,15 +118,17 @@
            </div>
            <div class="form-grid">
              <div class="form-group">
-               <label for="locationFrom">Company Name</label>
-               <div class="p-inputgroup p-input-icon-right">
-                <!-- <i class="pi pi-search" (click)="openAddressBook('ShipTo')"></i> -->  
-                 <input (ngModelChange)="onInputChange()" pInputText id="companyNameTo" maxlength="35" [(ngModel)]="shipment.ShipTo.COMPANY" [disabled]="isDisabled"/>
-               </div>
+              <label for="locationName">Contact Name</label>
+              <input  pInputText id="displayName" maxlength="35" [(ngModel)]="shipment.ShipTo.CONTACT" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+              
              </div>
              <div class="form-group">
-               <label for="locationName">Contact Name</label>
-               <input  pInputText id="displayName" maxlength="35" [(ngModel)]="shipment.ShipTo.CONTACT" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+              
+              <label for="locationFrom">Company Name</label>
+              <div class="p-inputgroup p-input-icon-right">
+               <!-- <i class="pi pi-search" (click)="openAddressBook('ShipTo')"></i> -->  
+                <input (ngModelChange)="onInputChange()" pInputText id="companyNameTo" maxlength="35" [(ngModel)]="shipment.ShipTo.COMPANY" [disabled]="isDisabled"/>
+              </div>
              </div>            
              <div class="form-group">
                <label for="company">Address Line 1</label>

@@ -17,20 +17,22 @@ export class AddressBookPopupComponent implements OnInit {
   value: any; // This is the value to be returned
 
   AddressBook_dialog: boolean = false;
-  addressbookcols: any = [{
+  addressbookcols: any = [
+    {
+      "fieldName": "CONTACT",
+      "header": "CONTACT NAME",
+      "visible": true,
+      "fieldType": "Textbox",
+      "datatype": "text"
+    },
+    {
     "fieldName": "COMPANY",
     "header": "COMPANY NAME",
     "visible": true,
     "fieldType": "Textbox",
     "datatype": "text"
   },
-  {
-    "fieldName": "CONTACT",
-    "header": "CONTACT NAME",
-    "visible": true,
-    "fieldType": "Textbox",
-    "datatype": "text"
-  },
+  
   {
     "fieldName": "ADDRESS_LINE1",
     "header": "ADDRESS LINE1",

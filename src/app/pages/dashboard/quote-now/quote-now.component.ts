@@ -162,14 +162,6 @@ export class QuoteNowComponent   {
       datatype: 'string',
     },
     {
-      header: 'Ship To Company',
-      fieldName: 'ShipTo.COMPANY',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: false,
-      datatype: 'string',
-    },
-    {
       header: 'Ship To Contact',
       fieldName: 'ShipTo.CONTACT',
       fieldType: 'Textbox',
@@ -177,6 +169,15 @@ export class QuoteNowComponent   {
       visible: false,
       datatype: 'string',
     },
+    {
+      header: 'Ship To Company',
+      fieldName: 'ShipTo.COMPANY',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+   
 
     {
       header: 'Ship To Address Line 1',
@@ -309,8 +310,9 @@ export class QuoteNowComponent   {
     'Service Name',
     'Tracking Number',
     'Status',
-    'Ship To Company',
     'Ship To Contact',
+    'Ship To Company',
+    
   ];
   finalColumns: any;
   ConfigKey = 'batchship';
@@ -625,15 +627,6 @@ export class QuoteNowComponent   {
                 {
                   stack: [
                     {
-                      text: 'Company Name: ',
-                      margin: [0, 5, 0, 0],
-                    },
-                    {
-                      text: shipRequest.Shipper.COMPANY,
-                      margin: [75, -10, 0, 0],
-                      bold: true,
-                    },
-                    {
                       text: 'Contact Name: ',
                       margin: [0, 5, 0, 0],
                     },
@@ -642,6 +635,16 @@ export class QuoteNowComponent   {
                       margin: [75, -10, 0, 0],
                       bold: true,
                     },
+                    {
+                      text: 'Company Name: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.Shipper.COMPANY,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    
                     {
                       text: 'Address1: ',
                       margin: [0, 5, 0, 0],
@@ -695,15 +698,6 @@ export class QuoteNowComponent   {
                 {
                   stack: [
                     {
-                      text: 'Company Name: ',
-                      margin: [0, 5, 0, 0],
-                    },
-                    {
-                      text: shipRequest.ShipTo.COMPANY,
-                      margin: [75, -10, 0, 0],
-                      bold: true,
-                    },
-                    {
                       text: 'Contact Name: ',
                       margin: [0, 5, 0, 0],
                     },
@@ -712,6 +706,16 @@ export class QuoteNowComponent   {
                       margin: [75, -10, 0, 0],
                       bold: true,
                     },
+                    {
+                      text: 'Company Name: ',
+                      margin: [0, 5, 0, 0],
+                    },
+                    {
+                      text: shipRequest.ShipTo.COMPANY,
+                      margin: [75, -10, 0, 0],
+                      bold: true,
+                    },
+                    
                     {
                       text: 'Address1: ',
                       margin: [0, 5, 0, 0],
@@ -2177,13 +2181,6 @@ validateForm(data) {
     );
     return false;
   }
-  if (!data.ShipFrom.COMPANY) {
-    this.showError('Ship From Company Name is required.');
-    this.loaderService.updateLoaderText(
-      'Please wait....'
-    );
-    return false;
-  }
   if (!data.ShipFrom.CONTACT) {
     this.showError('Ship From Contact Name is required.');
     this.loaderService.updateLoaderText(
@@ -2191,6 +2188,14 @@ validateForm(data) {
     );
     return false;
   }
+  if (!data.ShipFrom.COMPANY) {
+    this.showError('Ship From Company Name is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+ 
   if (!data.ShipFrom.ADDRESS_LINE1) {
     this.showError('Ship From Address Line 1 is required.');
     this.loaderService.updateLoaderText(
@@ -2247,13 +2252,6 @@ validateForm(data) {
     );
     return false;
   }
-  if (!data.ShipTo.COMPANY) {
-    this.showError('Ship To Company Name is required.');
-    this.loaderService.updateLoaderText(
-      'Please wait....'
-    );
-    return false;
-  }
   if (!data.ShipTo.CONTACT) {
     this.showError('Ship To Contact Name is required.');
     this.loaderService.updateLoaderText(
@@ -2261,6 +2259,14 @@ validateForm(data) {
     );
     return false;
   }
+  if (!data.ShipTo.COMPANY) {
+    this.showError('Ship To Company Name is required.');
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    return false;
+  }
+  
   if (!data.ShipTo.ADDRESS_LINE1) {
     this.showError('Ship To Address Line 1 is required.');
     this.loaderService.updateLoaderText(

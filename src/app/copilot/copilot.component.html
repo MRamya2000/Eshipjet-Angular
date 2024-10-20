@@ -1,9 +1,9 @@
-<div class="chatbot-wrapper">
+<div class="chatbot-wrapper" [ngClass]="{ 'dark-theme': isDarkTheme(), 'light-theme': !isDarkTheme() }">
   <div class="chatbot-content">
     <!-- Quick Actions (inside scrollable area) -->
     <div class="chat-container" #chatmaincontainer>
       <!-- Logo at the center -->
-      <div class="">
+      <div class="cardsContainer">
         <ng-container *ngIf="showLogo">
           <div class="logo-center mt-2" style="text-align: center;">
             <img [@fadeOut]="logoState" src="../../assets/images/copilotlogo1.png" alt="Copilot Logo" />
@@ -57,37 +57,51 @@
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
               <span>Details found for - {{ message.content.copilotInputMsg }}</span>
             </div>
-           
-            <div class="copilotcontent">
+            <div class="copilotcontent copilotTableContainer" #copilotTableContainer>
               <!-- Header Row -->
               <div class="flex-row header-row">
-                <div *ngFor="let column of copilotColumns" class="flex-item-header">
-                  {{ column.header }}
+                <div 
+                  *ngFor="let column of copilotColumns" 
+                  class="flex-item-header"  
+                  [ngStyle]="{ 'min-width.px': columnWidths[column.header], 'flex': '1' }"
+                >
+                  {{ column.header | titlecase }}
                 </div>
               </div>
-
+            
               <!-- Data Rows -->
               <ng-container *ngIf="message.content.content?.length > 0; else noDataMessage">
-                <div *ngFor="let item of message.content.content; let i = index" class="flex-row">
-                  <div *ngFor="let column of copilotColumns" class="flex-item">
+                <div *ngFor="let item of message.content.content" class="flex-row">
+                  <div 
+                    *ngFor="let column of copilotColumns" 
+                    class="flex-item" 
+                    [ngStyle]="{ 
+                      'min-width.px': columnWidths[column.header], 
+                      'flex': '1',
+                      'text-align': isNumber(item[column.header]) ? 'right' : 'left' 
+                    }"
+                  >
                     <ng-container *ngIf="column.fieldType === 'Date'; else normalField">
-                      {{ getNestedValue(item, column.fieldName) | date: 'MM/dd/yyyy' }}
+                      {{ item[column.header] | date: 'MM/dd/yyyy' }}
                     </ng-container>
                     <ng-template #normalField>
-                      {{ getNestedValue(item, column.fieldName) }}
+                      {{ item[column.header] }}
                     </ng-template>
                   </div>
                 </div>
               </ng-container>
               
+              <!-- No Data Message -->
               <ng-template #noDataMessage>
                 <div class="no-data-message">No data available</div>
               </ng-template>
             </div>
+            
             <div class="download" (click)="downloadExcel(message)">
               <img src="../../assets/images/download-png.png" alt="excel download">
             </div>
           </div>
+
            <!-- copilot Simple JSON Array Grid -->
            <div *ngIf="message.type === 'copilot-simple-json-array'" class="copilot-flex-container copilot-simple-json-array">
             <!-- Header Section -->
@@ -108,10 +122,13 @@
               <ng-container *ngIf="message.content.content?.length > 0; else noDataMessage">
                 <div *ngFor="let item of message.content.content; let i = index" class="flex-row">
                   <div *ngFor="let key of message.content.keys" class="flex-item" [ngClass]="{'align-right': isNumber(item[key])}">
-                    {{ item[key] || 'N/A' }}
+                        {{ message.content.copilotInputMsg?.includes('cost') || message.content.copilotInputMsg?.includes('spent') || message.content.copilotInputMsg?.includes('value') || message.content.copilotInputMsg?.includes('amount') ? isNumber(item[key]) ? '$':'' : '' }}
+                        {{ item[key] || 'N/A' }}
+                        
                   </div>
                 </div>
               </ng-container>
+             
               
               <ng-template #noDataMessage>
                 <div class="no-data-message">No data available</div>
@@ -122,6 +139,7 @@
               <img src="../../assets/images/download-png.png" alt="excel download">
             </div>
           </div>
+          
 
           <!-- JSON Array Weight -->
           <div *ngIf="message.type === 'json-array-Weight'" [innerHTML]="message.content"
@@ -240,7 +258,7 @@
         </div>
       </div>
 
-      <div class="input-group-wrapper"
+      <div class="input-group-wrapper" [ngStyle]="showLogo ? { 'bottom': '31rem' } : {}"
         [ngClass]="{'margin-left-open': isSidebarOpen, 'margin-left-closed': !isSidebarOpen}">
         <div class="p-inputgroup input-group-wrapper-child p-input-icon-right">
           <img class="chain-link-icon" src="assets/images/chain-link.png" (click)="toggleConnectPopup()"  #chainIcon />

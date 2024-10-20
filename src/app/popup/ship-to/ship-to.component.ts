@@ -274,15 +274,16 @@ onCompanyNameInput() {
 }
 
 validform(){
-  if(!this.addressBook.COMPANY){
-    this.formError.emit('Company name is required');
-    return false
-  }
-  else if(!this.addressBook.CONTACT){
+  if(!this.addressBook.CONTACT){
     this.formError.emit('Contact name is required');
     return false
 
   }
+  else if(!this.addressBook.COMPANY){
+    this.formError.emit('Company name is required');
+    return false
+  }
+   
   else if(!this.addressBook.ADDRESS_LINE1){
     this.formError.emit('Address Line1 is required');
     return false
