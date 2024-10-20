@@ -409,7 +409,51 @@
 
                 <div class="p-field">
                     <div>
-                        <label for="carrier">Carrier</label>
+                        <label for="fromDate">From Date</label>
+                        
+                    </div>
+                    <div class="pt-2">
+                        <p-calendar inputId="from" [(ngModel)]="filters['shipDateFrom']" class="calendarCss"
+                        dateFormat="mm/dd/yy"></p-calendar>
+                       
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 md:col-3 pr-3">
+
+                <div class="p-field">
+                    <div>
+                       
+                        <label for="fromDate">To Date</label>
+                    </div>
+                    <div class="pt-2">
+                       
+                            <p-calendar inputId="to" [(ngModel)]="filters['shipDateTo']" class="calendarCss"
+                        dateFormat="mm/dd/yy"></p-calendar>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 md:col-3 pr-3">
+                <div>
+                   
+                    <label for="deliveryNumber">Request ID / Label ID</label>
+                </div>
+                <div class="pt-2">
+                    <div class="p-inputgroup p-input-icon-right">
+                        <input id="deliveryNumber" type="text" pInputText [(ngModel)]="selectedDeliverNo"
+                        class="inputTextCss" maxlength="30" />
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid m-0 p-fluid pt-1">
+
+            <div class="col-12 md:col-3 pr-3">
+
+                <div class="p-inputgroup p-input-icon-right">
+                    <div>
+                        <label for="carrier">Ship Method</label>
                     </div>
                     <div class="pt-2">
                         <p-dropdown id="ddlCarrier" [options]="carrierOptions" [(ngModel)]="selectedCarrier"
@@ -421,66 +465,26 @@
             </div>
             <div class="col-12 md:col-3 pr-3">
 
-                <div class="p-field">
+                <div class="p-inputgroup p-input-icon-right">
                     <div>
                         <label for="paymentType">Payment Type</label>
-
                     </div>
                     <div class="pt-2">
                         <p-dropdown id="ddlPaymentType" [options]="paymentTypeOptions" [(ngModel)]="selectedPaymentType"
-                            class="dropDownCss" optionLabel="label" optionValue="value"></p-dropdown>
-                    </div>
-                </div>
-            </div>
-            <div class="col-12 md:col-3 pr-3">
-                <div>
-                    <label for="poNumber">PO Number</label>
-                </div>
-                <div class="pt-2">
-                    <div class="p-inputgroup p-input-icon-right">
-                        <!-- <i class="serch-div pi pi-search"></i> -->
-                        <input id="poNumber" type="text" pInputText [(ngModel)]="selectedPuchaseOrderNo"
-                            class="inputTextCss" maxlength="30" />
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="grid m-0 p-fluid pt-1">
-
-            <div class="col-12 md:col-3 pr-3">
-
-                <div class="p-inputgroup p-input-icon-right">
-                    <div>
-                        <label for="fromDate">Ship From</label>
-                    </div>
-                    <div class="pt-2">
-                        <p-calendar inputId="from" [(ngModel)]="filters['shipDateFrom']" class="calendarCss"
-                        dateFormat="mm/dd/yy"></p-calendar>
-                    </div>
-                </div>
-            </div>
-            <div class="col-12 md:col-3 pr-3">
-
-                <div class="p-inputgroup p-input-icon-right">
-                    <div>
-                        <label for="fromDate">Ship To</label>
-                    </div>
-                    <div class="pt-2">
-                        <p-calendar inputId="to" [(ngModel)]="filters['shipDateTo']" class="calendarCss"
-                        dateFormat="mm/dd/yy"></p-calendar>
+                        class="dropDownCss" optionLabel="label" optionValue="value"></p-dropdown>
                     </div>
                 </div>
             </div>
             <div class="col-12 md:col-3 pr-3">
                 <div class="p-inputgroup p-input-icon-right">
                     <div>
-                        <label for="shipperName">Shipper Name</label>
+                        <label for="feederSystem">Connected To</label>
+                       
                     </div>
                     <div class="pt-2">
                         <div class="p-inputgroup p-input-icon-right">
-                            <!-- <i class="serch-div pi pi-search"></i> -->
-                            <input id="shipperName" [(ngModel)]="selectedShipper" type="text" class="inputTextCss"
-                                pInputText />
+                            <p-dropdown id="ddlFeederSystem" [options]="feederSystemOptions" [(ngModel)]="selectedFeederSystem"
+                            optionLabel="Name" optionValue="Name" class="dropDownCss"></p-dropdown>
                         </div>
                     </div>
                 </div>
@@ -489,13 +493,15 @@
 
                 <div class="p-inputgroup p-input-icon-right">
                     <div>
-                        <label for="shipToCompany">Ship To Company</label>
+                       
+                        <label for="status">Status</label>
                     </div>
                     <div class="pt-2">
                         <div class="p-inputgroup p-input-icon-right">
-                            <!-- <i class="serch-div pi pi-search"></i> -->
-                            <input id="shipToCompany" type="email" pInputText [(ngModel)]="selectedShipToCompany"
-                                class="inputTextCss" maxlength="30" />
+                            <p-dropdown id="ddlStatus" [options]="thumbnailStatusOptions" [(ngModel)]="selectedStatus"
+                            class="dropDownCss" optionLabel="description" optionValue="description">
+                        </p-dropdown>
+                            
                         </div>
                     </div>
                 </div>
@@ -522,22 +528,23 @@
 
                 <div class="p-field">
                     <div>
-                        <label for="feederSystem">Feeder System</label>
+                        <label for="shipperName">Shipper Name</label>
                     </div>
                     <div class="pt-2">
-                        <p-dropdown id="ddlFeederSystem" [options]="feederSystemOptions" [(ngModel)]="selectedFeederSystem"
-                            optionLabel="Name" optionValue="Name" class="dropDownCss"></p-dropdown>
+                        <input id="shipperName" [(ngModel)]="selectedShipper" type="text" class="inputTextCss"
+                        pInputText />
+                       
                     </div>
                 </div>
             </div>
             <div class="col-12 md:col-3 pr-3">
                 <div class="p-inputgroup p-input-icon-right">
                     <div>
-                        <label for="deliveryNumber">Delivery Number</label>
+                        <label for="shipToCompany">Ship To Company Name</label>
                     </div>
                     <div class="pt-2">
-                        <input id="deliveryNumber" type="text" pInputText [(ngModel)]="selectedDeliverNo"
-                            class="inputTextCss" maxlength="30" />
+                        <input id="shipToCompany" type="email" pInputText [(ngModel)]="selectedShipToCompany"
+                        class="inputTextCss" maxlength="30" />
                     </div>
                 </div>
             </div>
@@ -545,7 +552,7 @@
 
                 <div class="p-field">
                     <div>
-                        <label for="trackingNumber">Tracking/Pro/BOL#</label>
+                        <label for="trackingNumber">Tracking Number</label>
                     </div>
                     <div class="pt-2">
                         <input id="trackingNumber" type="text" pInputText [(ngModel)]="selectedTrackNo" class="inputTextCss"
@@ -556,7 +563,7 @@
         </div>
         <div class="grid m-0 p-fluid pt-1">
 
-            <div class="col-12 md:col-3 pr-3">
+            <div class="col-12 md:col-3 pr-3" style="display: none;">
 
                 <div class="p-field">
                     <div>
@@ -569,20 +576,8 @@
                     </div>
                 </div>
             </div>
-            <div class="col-12 md:col-3 pr-3">
-
-                <div class="p-field">
-                    <div>
-                        <label for="status">Status</label>
-                    </div>
-                    <div class="pt-2">
-                        <p-dropdown id="ddlStatus" [options]="thumbnailStatusOptions" [(ngModel)]="selectedStatus"
-                            class="dropDownCss" optionLabel="description" optionValue="description">
-                        </p-dropdown>
-                    </div>
-                </div>
-            </div>
-            <div class="col-12 md:col-3 pr-3">
+          
+            <div class="col-12 md:col-3 pr-3" style="display: none;">
 
                 <div class="p-inputgroup p-input-icon-right">
                     <div>
