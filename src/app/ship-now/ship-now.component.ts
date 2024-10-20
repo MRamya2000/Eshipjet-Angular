@@ -1,6 +1,6 @@
 import { animate, style, transition, trigger } from '@angular/animations';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
-import { ChangeDetectorRef, Component, ViewEncapsulation,ViewChild, SimpleChanges, NgZone } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewEncapsulation, ViewChild, SimpleChanges, NgZone } from '@angular/core';
 import { ShipToFromComponent } from '../pages/dashboard/ship-to-from/ship-to-from.component';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { GetAllDataService } from '../services/ship-now/get-all-data.service';
@@ -16,7 +16,7 @@ import { UserDataService } from '../services/user-data.service';
 import { ShipRequestToShipNowService } from '../services/ship-now/shiprequesttoshipnow.service';
 import { ColumnConfigService } from '../services/column-config-service';
 import { BehaviorSubject, retry } from 'rxjs';
-import {CookieService} from 'ngx-cookie-service';
+import { CookieService } from 'ngx-cookie-service';
 
 import { OverlayPanel } from 'primeng/overlaypanel';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
@@ -24,6 +24,7 @@ import { OrderService } from '../services/order/order.service';
 import { InternationalDetailsComponent } from '../pages/dashboard/international-details/international-details.component';
 import { LoadingService } from '../services/loading-service.service';
 import { Router } from '@angular/router';
+import { DefaultLocationService } from '../services/defaultLocation.service';
 
 @Component({
   selector: 'app-ship-now',
@@ -53,8 +54,8 @@ export class ShipNowComponent {
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
   @ViewChild('fsdt') freightdt: any;
-  
-  selectedFreightDataShop : any;
+
+  selectedFreightDataShop: any;
   showWarning: boolean = false;
   warningMessage: string = '';
   selectedOrder: any;
@@ -95,9 +96,9 @@ export class ShipNowComponent {
   voidPayload: any = {};
   dataFromShipRequest: any = {};
   VoidShipmentPayload: {};
-  returnLabel:any={};
-  shipFromToForRouteAndBill:any = {};
-  additionalOptPopupData:any={};
+  returnLabel: any = {};
+  shipFromToForRouteAndBill: any = {};
+  additionalOptPopupData: any = {};
   additionalOptionsFormData: any;
   cartonizationValue: any;
   constructor(
@@ -114,14 +115,15 @@ export class ShipNowComponent {
     private cookieService: CookieService,
     private orderService: OrderService,
     private zone: NgZone,
-    private loaderService : LoadingService,
-    private router: Router
+    private loaderService: LoadingService,
+    private router: Router,
+    private defaultLocationService: DefaultLocationService,
 
-  ) {}
+  ) { }
 
   ngOnInit() {
     const navigation = this.router.getCurrentNavigation();
-  
+
     // Try to get shipment from router state first
     if (navigation && navigation.extras.state && navigation.extras.state['shipment']) {
       this.shipment = navigation.extras.state['shipment'];
@@ -154,19 +156,37 @@ export class ShipNowComponent {
         }
       }
     });
-    this.xfservice.getLocationMasterData().subscribe((data) => {
+    const payload = {
+      "locationid": "1001",
+      "defaultmodules": [
+        "erp",
+        "carriers",
+        "location",
+        "ordertypes",
+        "dimensions",
+        "carrieraccounts",
+        "carrierservices",
+        "countrylist",
+        "shipmentstatuses",
+        "costcenter",
+        "products",
+        "addressbook"
+      ]
+    }
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+      this.defaultLocationService.setDefaultLocation(data);
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
       this.carrierAccounts = this.Original_LocationMasterData?.carrieraccounts;
       this.carrierServices = this.Original_LocationMasterData?.carrierservices;
-      setTimeout(()=>{
+      setTimeout(() => {
         console.log(this.shipToFromComponent?.getFormValues());
-        if(this.shipToFromComponent && this.shipToFromComponent?.getFormValues()){
-          let {ShipFrom} = this.shipToFromComponent.getFormValues();
-            if(ShipFrom){
-                this.shipFromToForRouteAndBill = ShipFrom;
-            }
+        if (this.shipToFromComponent && this.shipToFromComponent?.getFormValues()) {
+          let { ShipFrom } = this.shipToFromComponent.getFormValues();
+          if (ShipFrom) {
+            this.shipFromToForRouteAndBill = ShipFrom;
+          }
         }
-      },5000);
+      }, 5000);
     });
     const savedTabIndex: any = this.storageService.getItem('selectedTabIndex');
     this.selectedTabIndex = savedTabIndex ? parseInt(savedTabIndex, 10) : 0;
@@ -326,7 +346,7 @@ export class ShipNowComponent {
       },
       id: 86,
       ShipmentSpecialServiceTypes: [],
-      ShipmentLevelSpecialServices:{}
+      ShipmentLevelSpecialServices: {}
     };
     // this.triggerRefresh()
     let dataFromShipRequest = this.rowDataFromShipRequest.getShipFromData() || {},
@@ -342,15 +362,15 @@ export class ShipNowComponent {
       dataFromShipRequest?.isOpenStatus ?? dataFromShipRequest?.isFooterEnabled
     );
     this.isFooterEnabled = !this.isShippedRecord;
-    if (dataFromShipRequest){
+    if (dataFromShipRequest) {
       this.migrateTab("Pack");
     }
 
     this.voidPayload = this.isShippedRecord
       ? this.constructVoidPayload(
-          dataFromShipRequestCarrierDetails,
-          dataFromShipRequest
-        )
+        dataFromShipRequestCarrierDetails,
+        dataFromShipRequest
+      )
       : {};
     if (fromURL === 'shiprequest') {
       this.selectedTabIndex = 3;
@@ -362,9 +382,9 @@ export class ShipNowComponent {
     }
   }
   selectedTabIndex = 0;
-  ConfigKey='shipnow'
+  ConfigKey = 'shipnow'
 
-  mandatoryTabs=['Ship From / To','Routing & Billing Details','Pack','Additional Info','International Details','Charges','Documents','Track']
+  mandatoryTabs = ['Ship From / To', 'Routing & Billing Details', 'Pack', 'Additional Info', 'International Details', 'Charges', 'Documents', 'Track']
   tabs = [
     {
       header: 'Ship From / To',
@@ -387,7 +407,7 @@ export class ShipNowComponent {
       visible: true,
       default: true,
     },
-    { header: 'Pack', label: 'Pack', content: 'ship-now-pack',  visible: true, default: true },
+    { header: 'Pack', label: 'Pack', content: 'ship-now-pack', visible: true, default: true },
     {
       header: 'International Details',
       label: 'International Details',
@@ -395,10 +415,10 @@ export class ShipNowComponent {
       visible: true,
       default: true,
     },
-    { header: 'DG', label: 'DG', content: 'dg',  visible: true, default: false },
-    { header: 'Charges', label: 'Charges', content: 'charges',  visible: true, default: true },
-    { header: 'Documents', label: 'Documents', content: 'documents',  visible: true, default: true },
-    { header: 'Track', label: 'Track', content: 'track',  visible: true, default: false },
+    { header: 'DG', label: 'DG', content: 'dg', visible: true, default: false },
+    { header: 'Charges', label: 'Charges', content: 'charges', visible: true, default: true },
+    { header: 'Documents', label: 'Documents', content: 'documents', visible: true, default: true },
+    { header: 'Track', label: 'Track', content: 'track', visible: true, default: false },
     { header: 'AutoPack', label: 'AutoPack', content: 'AutoPack', visible: false, default: false },
     { header: 'AutoScan', label: 'AutoScan', content: 'AutoScan', visible: false, default: false },
     { header: 'Cartonization', label: 'Cartonization', content: 'Cartonization', visible: false, default: false },
@@ -417,9 +437,9 @@ export class ShipNowComponent {
   }
 
   // Method to handle the data received from the child component
-  receiveData(data:any) {
+  receiveData(data: any) {
     this.selectedOrder = data;
-    try{
+    try {
       let carrierDetails = data?.CarrierDetails || {},
         packages = data?.Packages,
         status = data?.HeaderInfo?.Status || data.TrackingStatus;
@@ -427,8 +447,8 @@ export class ShipNowComponent {
       this.isShippedRecord = (status == "Shipped");
       this.isFooterEnabled = !this.isShippedRecord;
       this.voidPayload = this.constructVoidPayload(carrierDetails, packages);
-      this.VoidShipmentPayload= {"DocumentNumber": data?.HeaderInfo?.DocumentNumber,"Status": "Cancelled"}
-    }catch(err){
+      this.VoidShipmentPayload = { "DocumentNumber": data?.HeaderInfo?.DocumentNumber, "Status": "Cancelled" }
+    } catch (err) {
       console.log(err);
     }
   }
@@ -535,37 +555,37 @@ export class ShipNowComponent {
       routingAndBillingData,
       packNowData,
     } = allData;
-    const internationalData=this.internationalDetailsComponent.getFormValues();
+    const internationalData = this.internationalDetailsComponent.getFormValues();
     const todayDate = new Date().toISOString();
     let billingAcc = '',
       shipAcc = '',
       routingBillCarrierName = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName;
     // (this.Userid = 'l70c717f3eaf284dc9af42169e93874b6e'),
     //   (this.Password = '7f271bf486084e8f8073945bb7e6a020');
-   
-      this.carrierAccounts.forEach((xitem) => {
-        if(xitem.CarrierName == 'FedEx' && routingBillCarrierName == 'FedEx Freight'){
-          shipAcc = xitem.Account;
-        }
-        if(xitem.CarrierName == routingBillCarrierName){
-          this.Userid = xitem.UserId;
-          this.Password = xitem.Password;
-          accessKey = (xitem.CarrierName  == 'RL') ? xitem.AccessKey :'';
-          billingAcc = (xitem.CarrierName == 'FedEx Freight' ) ? xitem.Account : "";
-        }
-      });
+
+    this.carrierAccounts.forEach((xitem) => {
+      if (xitem.CarrierName == 'FedEx' && routingBillCarrierName == 'FedEx Freight') {
+        shipAcc = xitem.Account;
+      }
+      if (xitem.CarrierName == routingBillCarrierName) {
+        this.Userid = xitem.UserId;
+        this.Password = xitem.Password;
+        accessKey = (xitem.CarrierName == 'RL') ? xitem.AccessKey : '';
+        billingAcc = (xitem.CarrierName == 'FedEx Freight') ? xitem.Account : "";
+      }
+    });
     if (routingBillCarrierName == 'ABF' || routingBillCarrierName == 'RL') {
       packageClass = '50';
     }
     let ShipmentSpecialServiceTypes = [],
-    ShipmentLevelSpecialServices = {},
-     payload: any = {},
-     addOptCarData = this?.additionalOptPopupData[routingBillCarrierName] || {},
-     returnLabelPopupData = addOptCarData?.returnLabel || {},
-     returnLableFlag = (this.additionalOptionsFormData?.returnLabel && Object.keys(returnLabelPopupData).length) ? true :false;
-    if((routingBillCarrierName == "FedEx" || routingBillCarrierName == 'UPS') && Object.keys(this.returnLabel).length ){
+      ShipmentLevelSpecialServices = {},
+      payload: any = {},
+      addOptCarData = this?.additionalOptPopupData[routingBillCarrierName] || {},
+      returnLabelPopupData = addOptCarData?.returnLabel || {},
+      returnLableFlag = (this.additionalOptionsFormData?.returnLabel && Object.keys(returnLabelPopupData).length) ? true : false;
+    if ((routingBillCarrierName == "FedEx" || routingBillCarrierName == 'UPS') && Object.keys(this.returnLabel).length) {
 
-      if(this.additionalOptionsFormData?.returnLabel){
+      if (this.additionalOptionsFormData?.returnLabel) {
         ShipmentSpecialServiceTypes = ['RETURN'];
         ShipmentLevelSpecialServices = {
           "RETURN_SHIPMENT_merchantPhoneNumber": "9999999999",
@@ -574,8 +594,8 @@ export class ShipNowComponent {
           "RETURN_SHIPMENT_shipDatestamp": "111",
           "RETURN_SHIPMENT_trackingNumber": "",
           "RETURN_SHIPMENT_returnType": "PRINT_RETURN_LABEL"
-      }
-      }else{
+        }
+      } else {
         ShipmentSpecialServiceTypes = [];
         ShipmentLevelSpecialServices = {}
       }
@@ -668,14 +688,14 @@ export class ShipNowComponent {
           Sno: pkg?.Sno ?? 1,
           HU: pkg?.HU ?? null,
           Weight: pkg?.Weight ?? '',
-          Dimension:  '',
+          Dimension: '',
           PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
         })) ?? [],
       ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
       id: packNowData?.id ?? 86,
       ShipmentSpecialServiceTypes:
         packNowData?.ShipmentSpecialServiceTyeps || ShipmentSpecialServiceTypes,
-        ShipmentLevelSpecialServices:packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
+      ShipmentLevelSpecialServices: packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
       InternationalDetails: {
         ItemInfo: internationalData?.map((item) => ({
           HU: item.HU,
@@ -707,7 +727,7 @@ export class ShipNowComponent {
           LicenseNo: item.licenseNo,
           CountryOfMFR: item.countryOfMFR,
           Currency: item.currency,
-        }))||[{
+        })) || [{
           HU: '',
           ItemNo: '',
           ProductNo: '',
@@ -775,7 +795,7 @@ export class ShipNowComponent {
       Password: this.Password, //"7f271bf486084e8f8073945bb7e6a020",
       AccessKey: routingAndBillingData?.CarrierDetails?.AccessKey || accessKey,
     };
-    let ShipFrom= returnLableFlag ? returnLabelPopupData : {
+    let ShipFrom = returnLableFlag ? returnLabelPopupData : {
       COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
       CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
       ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
@@ -788,7 +808,7 @@ export class ShipNowComponent {
       PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
       EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
     }
-    payload = { ...payload, CarrierDetails,ShipFrom };
+    payload = { ...payload, CarrierDetails, ShipFrom };
     if (this.autoPackEnabled) {
       if (dataFromShipRequest?.Packages.length === 0) {
         this.packAllItems(dataFromShipRequest);
@@ -805,11 +825,11 @@ export class ShipNowComponent {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         carrierName = 'FedExFreight';
       }
-      else if (payload.CarrierDetails?.Carrier === 'LTL' ||  payload.CarrierDetails?.Carrier === 'JPMorgan Chase Internal' ) {
+      else if (payload.CarrierDetails?.Carrier === 'LTL' || payload.CarrierDetails?.Carrier === 'JPMorgan Chase Internal') {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         carrierName = 'generic';
       }
-      this.shipNowService.sendCarrierRequest(payload,carrierName).subscribe({
+      this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
         next: (response) => {
           // Check if the status is 'Error'
           if (response.status === 'Error') {
@@ -832,7 +852,7 @@ export class ShipNowComponent {
   }
 
   loading$ = new BehaviorSubject<boolean>(false);
-  loading : boolean = false;
+  loading: boolean = false;
 
   // Helper function to prepare response and send the second API request
   prepareAndSendShipRequest(response: any, givenStatus = '') {
@@ -848,13 +868,13 @@ export class ShipNowComponent {
     }
 
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
-      next: (shipRequestResponse:any) => {
+      next: (shipRequestResponse: any) => {
         this.zone.run(() => {
           console.log(shipRequestResponse);
           console.log("Here");
           const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
           alertSound.play().catch(error => {
-              console.error("Error playing sound:", error);
+            console.error("Error playing sound:", error);
           });
           this.loading$.next(false);
           this.loaderService.hide(); // End loading inside NgZone to trigger change detection
@@ -862,12 +882,12 @@ export class ShipNowComponent {
           // Optionally show a success message or handle the response
           // this.warningPopup.showWarning('Shipment processed successfully!');
         });
-       // this.warningPopup.showWarning('Shipment processed successfully!');
+        // this.warningPopup.showWarning('Shipment processed successfully!');
         // window.location.reload(); // Refresh the component or reload the page
-        if(response?.HeaderInfo?.ERP.startsWith('SAP')){
+        if (response?.HeaderInfo?.ERP.startsWith('SAP')) {
           this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber, shipRequestResponse?.[0]?.id).subscribe(
-            (data) => {});
-        } 
+            (data) => { });
+        }
         this.triggerRefresh()
       },
       error: (err) => {
@@ -1030,29 +1050,29 @@ export class ShipNowComponent {
       if (payload.CarrierDetails?.Carrier?.CarrierName === 'FedEx Freight') {
         carrierName = 'FedExFreight';
       }
-        this.shipNowService.sendCarrierRequest(payload,carrierName).subscribe({
-          next: (response) => {
-            // Check if the status is 'Error'
-            if (response.status === 'Error') {
-              const errorMessage = response.Errors
-                ? response.Errors.join(', ')
-                : 'Unknown error occurred.';
-              this.warningPopup.showWarning(errorMessage);
-              return; // Exit the function without making the second API call
-            }
+      this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
+        next: (response) => {
+          // Check if the status is 'Error'
+          if (response.status === 'Error') {
+            const errorMessage = response.Errors
+              ? response.Errors.join(', ')
+              : 'Unknown error occurred.';
+            this.warningPopup.showWarning(errorMessage);
+            return; // Exit the function without making the second API call
+          }
 
-            // If no error, proceed to update the status and make the second API call
-            this.prepareAndSendShipRequest(response);
-          },
-          error: (err) => {
-            console.error('Error in FedEx API call:', err);
-            this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
-          },
-        });
+          // If no error, proceed to update the status and make the second API call
+          this.prepareAndSendShipRequest(response);
+        },
+        error: (err) => {
+          console.error('Error in FedEx API call:', err);
+          this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
+        },
+      });
     }
   }
 
-  validateData(data: any,checkServiceName = false): boolean {
+  validateData(data: any, checkServiceName = false): boolean {
     const errorMessages: string[] = [];
 
     // Validate ServiceName
@@ -1096,8 +1116,8 @@ export class ShipNowComponent {
 
   triggerRefresh() {
     this.refreshFlag = !this.refreshFlag; // Toggle to trigger change detection
-    this.isFooterEnabled=true;
-    this.isShippedRecord=false;
+    this.isFooterEnabled = true;
+    this.isShippedRecord = false;
     this.migrateTab("Ship From / To");
   }
   displayErrorsSequentially(messages: string[]): void {
@@ -1217,31 +1237,31 @@ export class ShipNowComponent {
     // } else {
     //   // Find the object containing 'shipnow' and map it directly to 'this.tabs'
     //   const shipNowConfig = data.find((item) => item.hasOwnProperty('shipnow'));
-      if (data) {
-        this.tabs = data;
-        this.tempTabs = JSON.parse(JSON.stringify(this.tabs)); // Temporary array for managing settings dialog changes
-        this.autoPackEnabled = this.isAutoPackEnabled(this.tabs);
-        this.autoScanEnabled = this.isAutoScanEnabled(this.tabs);
-        let dataFromShipRequest = this.rowDataFromShipRequest.getShipFromData();
-        
-        let returnLabel = (Array.isArray(data) && data.length) && data.find(rec=> rec.label == "ReturnLabel");
-        this.returnLabel = returnLabel ? {
-          name:'returnLabel',
-          ...returnLabel
-        }: {};
-        if (this.autoPackEnabled) {
-          this.sharedService.setAutopack(this.autoPackEnabled);
+    if (data) {
+      this.tabs = data;
+      this.tempTabs = JSON.parse(JSON.stringify(this.tabs)); // Temporary array for managing settings dialog changes
+      this.autoPackEnabled = this.isAutoPackEnabled(this.tabs);
+      this.autoScanEnabled = this.isAutoScanEnabled(this.tabs);
+      let dataFromShipRequest = this.rowDataFromShipRequest.getShipFromData();
 
-          if (dataFromShipRequest.Packages.length === 0) {
-            this.packAllItems(dataFromShipRequest);
+      let returnLabel = (Array.isArray(data) && data.length) && data.find(rec => rec.label == "ReturnLabel");
+      this.returnLabel = returnLabel ? {
+        name: 'returnLabel',
+        ...returnLabel
+      } : {};
+      if (this.autoPackEnabled) {
+        this.sharedService.setAutopack(this.autoPackEnabled);
 
-            return;
-          } else {
-            dataFromShipRequest.Packages.length && this.warningPopup.showWarning('Auto Pack cannot be done as Handling Units are already created');
-            return;
-          }
+        if (dataFromShipRequest.Packages.length === 0) {
+          this.packAllItems(dataFromShipRequest);
+
+          return;
+        } else {
+          dataFromShipRequest.Packages.length && this.warningPopup.showWarning('Auto Pack cannot be done as Handling Units are already created');
+          return;
         }
       }
+    }
   }
 
   isAutoPackEnabled(tabs: any[]): boolean {
@@ -1335,11 +1355,11 @@ export class ShipNowComponent {
         }
       }
     });
-   
+
     let ShipmentSpecialServiceTypes = [],
       ShipmentLevelSpecialServices = {};
     this.carrierAccounts.forEach((xitem) => {
-      if ( Object.keys(this.returnLabel).length) {
+      if (Object.keys(this.returnLabel).length) {
 
         if (this.returnLabel.visible) {
           ShipmentSpecialServiceTypes = ['RETURN'];
@@ -1449,7 +1469,7 @@ export class ShipNowComponent {
           PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
         })) ?? [],
       ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
-      ShipmentLevelSpecialServices:packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
+      ShipmentLevelSpecialServices: packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
       id: packNowData?.id ?? 86,
       items: [],
       ShipmentSpecialServiceTypes:
@@ -1499,18 +1519,18 @@ export class ShipNowComponent {
     };
     for (let i = 0; i < CarrierDetails.length; i++) {
       let ShipFrom = {
-          COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
-          CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
-          ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
-          ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
-          ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
-          CITY: shipToFromData?.ShipFrom?.CITY ?? null,
-          STATE: shipToFromData?.ShipFrom?.STATE ?? null,
-          ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
-          COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
-          PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
-          EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
-        },
+        COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
+        CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
+        ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
+        ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
+        ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
+        CITY: shipToFromData?.ShipFrom?.CITY ?? null,
+        STATE: shipToFromData?.ShipFrom?.STATE ?? null,
+        ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
+        COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
+        PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
+        EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+      },
         carrierName = CarrierDetails[i].Carrier;
       if (CarrierDetails[i].Carrier == 'FedEx Freight') {
         ShipFrom = { ...ShipFrom, ...shipFromAddr };
@@ -1522,34 +1542,34 @@ export class ShipNowComponent {
         CarrierDetails: CarrierDetails[i],
         ShipFrom,
       };
-      if (this.validateData(freightShopPayload,true) && this.validateRateShopCarrier(freightShopPayload.CarrierDetails,locationId)) {
-      this.shipNowService
-        .sendRateRequest(freightShopPayload, carrierName)
-        .subscribe({
-          next: (response) => {
-            // Check if the status is 'Error'
-            if (response.status === 'Error') {
-              // If there is an error, display the error messages
-              const errorMessage = response.Errors
-                ? response.Errors.join(', ')
-                : 'Unknown error occurred.';
+      if (this.validateData(freightShopPayload, true) && this.validateRateShopCarrier(freightShopPayload.CarrierDetails, locationId)) {
+        this.shipNowService
+          .sendRateRequest(freightShopPayload, carrierName)
+          .subscribe({
+            next: (response) => {
+              // Check if the status is 'Error'
+              if (response.status === 'Error') {
+                // If there is an error, display the error messages
+                const errorMessage = response.Errors
+                  ? response.Errors.join(', ')
+                  : 'Unknown error occurred.';
                 this.warningPopup.showWarning(errorMessage);
-              return; // Exit the function without making the second API call
-            } else {
-              response.forEach((rec) => this.FreightShopResult.push(rec));
-              console.log(response);
-              if (this.FreightShopResult.length && !this.FreightShop_dialog) {
-                this.FreightShop_dialog = true;
+                return; // Exit the function without making the second API call
+              } else {
+                response.forEach((rec) => this.FreightShopResult.push(rec));
+                console.log(response);
+                if (this.FreightShopResult.length && !this.FreightShop_dialog) {
+                  this.FreightShop_dialog = true;
+                }
               }
-            }
-          },
-          error: (err) => {
-            console.error('Error in UPS API call:', err);
-            this.warningPopup.showWarning('Error processing the request. Please try again.');
-          },
-        });
+            },
+            error: (err) => {
+              console.error('Error in UPS API call:', err);
+              this.warningPopup.showWarning('Error processing the request. Please try again.');
+            },
+          });
+      }
     }
-  }
   }
 
   postDefaultColumnConfiguration() {
@@ -1633,7 +1653,7 @@ export class ShipNowComponent {
       UserId: xitem.UserId || data.UserId,
       Password: xitem.Password || data.Password,
       AccessKey: xitem.AccessKey || data.AccessKey,
-      LocationId:xitem.LocationId,
+      LocationId: xitem.LocationId,
       Account: xitem.Account
     };
   }
@@ -1641,10 +1661,10 @@ export class ShipNowComponent {
   ConfirmPopup = () => {
     this.confirmPopup.showConfirm(
       'Are you sure. You want to cancel the Order ?',
-      ()=>{
+      () => {
         this.onVoidConfirm();
       },
-      ()=>{
+      () => {
 
       }
     )
@@ -1658,27 +1678,28 @@ export class ShipNowComponent {
       .subscribe({
         next: (response) => {
           // Check if the status is 'Error'
-//           if (response.status === 'Error') {
-//             const errorMessage = response.Errors
-//               ? response.Errors.join(', ')
-//               : 'Unknown error occurred.';
-// this.warningPopup.showWarning(errorMessage);
-//             return; // Exit the function without making the second API call
-//           } else {
-//             this.prepareAndSendShipRequest(
-//               this.dataFromShipRequest,
-//               'Cancelled'
-//             );
-//           }
+          //           if (response.status === 'Error') {
+          //             const errorMessage = response.Errors
+          //               ? response.Errors.join(', ')
+          //               : 'Unknown error occurred.';
+          // this.warningPopup.showWarning(errorMessage);
+          //             return; // Exit the function without making the second API call
+          //           } else {
+          //             this.prepareAndSendShipRequest(
+          //               this.dataFromShipRequest,
+          //               'Cancelled'
+          //             );
+          //           }
           this.shipNowService.sendVoidShipment(this.VoidShipmentPayload).subscribe({
             next: (data) => {
-            this.triggerRefresh()
-            if(response?.HeaderInfo?.ERP.startsWith('SAP')){
-              this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber, '').subscribe(
-                (data) => {});
-            } 
-          }})
-          this.voidPopUpVisible = false; 
+              this.triggerRefresh()
+              if (response?.HeaderInfo?.ERP.startsWith('SAP')) {
+                this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber, '').subscribe(
+                  (data) => { });
+              }
+            }
+          })
+          this.voidPopUpVisible = false;
           // If no error, proceed to update the status and make the second API call
         },
         error: (err) => {
@@ -1706,7 +1727,7 @@ export class ShipNowComponent {
       ],
     };
   }
-  colConfigReceiveData(data){
+  colConfigReceiveData(data) {
     const response = JSON.parse(JSON.stringify(data));
     const cartonizationItem = response.find(item => item.header === "Cartonization");
     if (cartonizationItem) {
@@ -1715,7 +1736,7 @@ export class ShipNowComponent {
     this.checkForShipNowConfiguration(response);
   }
 
-  migrateTab(tabName){
+  migrateTab(tabName) {
     const index = this.tabs.findIndex(item => item.header === tabName);
     this.onTabChange(index);
   }
@@ -1728,18 +1749,18 @@ export class ShipNowComponent {
     );
   }
 
-selectFreightshop(data: any) {
-  this.selectedFreightProduct=data
-  this.selectedFreightDataShop = data;
+  selectFreightshop(data: any) {
+    this.selectedFreightProduct = data
+    this.selectedFreightDataShop = data;
 
-}
-routeBillAddOptPopData(data){
-  this.additionalOptPopupData = data;
-  console.log(this.dataService.getAllData(),data);
-}
-additionalOptionsFormDataEvt(data){
-  this.additionalOptionsFormData = data;
+  }
+  routeBillAddOptPopData(data) {
+    this.additionalOptPopupData = data;
+    console.log(this.dataService.getAllData(), data);
+  }
+  additionalOptionsFormDataEvt(data) {
+    this.additionalOptionsFormData = data;
 
-}
+  }
 
 }

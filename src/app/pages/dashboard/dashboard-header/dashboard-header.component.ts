@@ -37,10 +37,11 @@ import { GetAllDataService } from 'src/app/services/ship-now/get-all-data.servic
 import { WarningPopupComponent } from 'src/app/popup/warning-popup/warning-popup.component';
 import { SharedService } from 'src/app/services/ship-now/shared.service';
 import { UserDataService } from 'src/app/services/user-data.service';
-import {CookieService} from 'ngx-cookie-service';
+import { CookieService } from 'ngx-cookie-service';
 import { OverlayPanel } from 'primeng/overlaypanel';
 import { OrderService } from 'src/app/services/order/order.service';
 import { NavigationService } from 'src/app/services/navigation.service';
+import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
 
 
 @Component({
@@ -83,7 +84,7 @@ export class DashboardHeaderComponent implements OnInit {
       header: 'Ship To Company',
       fieldName: 'details.ShipTo.COMPANY',
     },
-    
+
     {
       header: 'Ship To Zip / Postal Code',
       fieldName: 'details.ShipTo.ZIPCODE',
@@ -92,7 +93,7 @@ export class DashboardHeaderComponent implements OnInit {
       header: 'Country',
       fieldName: 'details.ShipTo.COUNTRY',
     },
-    
+
     {
       header: 'Tracking Number',
       fieldName: 'details.Packages[0].TrackingNumber',
@@ -113,21 +114,21 @@ export class DashboardHeaderComponent implements OnInit {
 
   // filters 
 
-   // Define the form group
-   filterForm: FormGroup;
-   rowStart = 0; // Starting row index, can be dynamically set
-   rowEnd = 50;  // Ending row index, can be dynamically set
-   filteredCarrierOptions: any[] = [];  // Filtered Carrier options based on selected location
-   filteredERPOptions : any;
+  // Define the form group
+  filterForm: FormGroup;
+  rowStart = 0; // Starting row index, can be dynamically set
+  rowEnd = 50;  // Ending row index, can be dynamically set
+  filteredCarrierOptions: any[] = [];  // Filtered Carrier options based on selected location
+  filteredERPOptions: any;
 
-   // Dropdown and other options
-   locationOptions = [
-     { label: 'Location 1', value: 'location1' },
-     { label: 'Location 2', value: 'location2' },
-     { label: 'Location 3', value: 'location3' }
-   ];
-   carrierOptions = [];
-   statusOptions = [];
+  // Dropdown and other options
+  locationOptions = [
+    { label: 'Location 1', value: 'location1' },
+    { label: 'Location 2', value: 'location2' },
+    { label: 'Location 3', value: 'location3' }
+  ];
+  carrierOptions = [];
+  statusOptions = [];
   //shipmentLevelSpecialServices
   shipmentLevelSpecialServices: any = {};
   packageLevelSpecialServices: any = {};
@@ -213,7 +214,7 @@ export class DashboardHeaderComponent implements OnInit {
   shippingCharges = [
     { SNo: '', ChargeDescription: '', Charge: '', Currency: '' },
   ];
-  userName : any;
+  userName: any;
   form: FormGroup;
   today: Date;
   connections: any = [
@@ -227,7 +228,7 @@ export class DashboardHeaderComponent implements OnInit {
   showOverlay: boolean = false;
   filterHistoryOrders: any;
   locationId: any;
-  isFromShipNow: boolean=false;
+  isFromShipNow: boolean = false;
   constructor(
     private router: Router,
     private xfservice: ERPSHIPService,
@@ -239,101 +240,126 @@ export class DashboardHeaderComponent implements OnInit {
     private rowDataFromShipRequest: ShipRequestToShipNowService,
     private sharedService: SharedService,
     private cdr: ChangeDetectorRef,
-    private userContext : UserDataService,
+    private userContext: UserDataService,
     private fb: FormBuilder,
     private cookieService: CookieService,
     private orderService: OrderService,
     private location: Location,
-    private navigationService: NavigationService
+    private navigationService: NavigationService,
+    private defaultLocationService: DefaultLocationService,
 
   ) {
-    this.xfservice.getLocationMasterData().subscribe((data) => {
-      this.xfservice.getPackShipDefaults().subscribe((defaultdata: any) => {
-        this.packShipDef = defaultdata;
-      });
+    this.defaultLocationService.defaultLocation$.subscribe((data) => {
+      if (Object.keys(data).length > 0) {
 
-      data['paymentTypes'] = this.paymentTypes;
-      this.LocationMasterData = data;
-      this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
+        data['paymentTypes'] = this.paymentTypes;
+        this.LocationMasterData = data;
+        this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
 
-      Object.keys(this.Original_LocationMasterData).forEach((keyName) => {
-        let keydata: any = {};
-        keydata['name'] = keyName;
-        this.dataSourceList.push(keydata);
-      });
-
-      this.xfields =
-        this.Original_LocationMasterData.LocationTemplate[0].details.fields;
-      this.xcolumns = [];
-      this.xfields.forEach((item) => {
-        this.xcolumns.push(item.fieldName);
-      });
-
-      //for historytemplates
-
-      this.history_xfields = this.LocationMasterData['HistoryTable'][0].details;
-
-      this.history_xfields.forEach((xitem) => {
-        xitem.fields.forEach((field: any) => {
-          this.history_xcolumns.push(xitem.fieldHeader + '.' + field.fieldName);
+        Object.keys(this.Original_LocationMasterData).forEach((keyName) => {
+          let keydata: any = {};
+          keydata['name'] = keyName;
+          this.dataSourceList.push(keydata);
         });
-      });
 
-      var cchip = JSON.stringify(this.shipment);
-      this.global_history_xcolumns = this.getKeys(this.shipment);
-      this.clearShip = JSON.parse(cchip);
-      this.currentSelctedField =
-        this.LocationMasterData['FieldModel'][0].details;
-      this.route.params.subscribe((params) => {
-        this.parameterId = -2;
-        this.parameterId = params['id'];
-        if (this.parameterId == -2 || this.parameterId == undefined) {
-          this.isDataLoaded = true;
-        } else if (this.parameterId.toString().startsWith('COPY')) {
-          this.saveButtontitle = 'Save';
-          var prm = this.parameterId.toString().split('-');
-          this.xfservice
-            .getxFormRecordsByFromName('ShipRequest/' + prm[1])
-            .subscribe((data) => {
-              data[0].details.id = -1;
-              this.shipment = data[0].details;
-              this.shipment.HeaderInfo.ShipDate = new Date();
-              var cchip = JSON.stringify(this.shipment);
-              this.clearShip = JSON.parse(cchip);
-              this.isDataLoaded = true;
-            });
+        this.xfields =
+          this.Original_LocationMasterData?.LocationTemplate?.[0]?.details.fields;
+        this.xcolumns = [];
+        this.xfields?.forEach((item) => {
+          this.xcolumns.push(item.fieldName);
+        });
 
-          this.isDataLoaded = true;
-        } else if (this.parameterId > -1) {
-          this.saveButtontitle = 'Update';
-          this.xfservice
-            .getxFormRecordsByFromName('ShipRequest/' + this.parameterId)
-            .subscribe((data) => {
-              this.shipment = data[0].details;
-              // this.shipment.HeaderInfo.ShipDate = new Date();
+        //for historytemplates
 
-              var cchip = JSON.stringify(this.shipment);
-              this.clearShip = JSON.parse(cchip);
-            });
-        }
-        this.history_filter_xfields =
-          this.LocationMasterData.HistoryTable[0].details;
+        this.history_xfields = this.LocationMasterData['HistoryTable']?.[0].details;
 
-        this.history_filter_xfields.forEach((item) => {
-          item.fields.forEach((field: any) => {
-            if (
-              field['filterField'] == true &&
-              field['fieldName'] != 'ShipDate'
-            ) {
-              this.history_filters[item.fieldHeader + '.' + field.fieldName] =
-                '';
-            } else if (field['fieldName'] == 'ShipDate') {
-              this.history_filters['shipDateFrom'] = '';
-              this.history_filters['shipDateTo'] = '';
-            }
+        this.history_xfields?.forEach((xitem) => {
+          xitem.fields.forEach((field: any) => {
+            this.history_xcolumns.push(xitem.fieldHeader + '.' + field.fieldName);
           });
         });
-      });
+
+        var cchip = JSON.stringify(this.shipment);
+        this.global_history_xcolumns = this.getKeys(this.shipment);
+        this.clearShip = JSON.parse(cchip);
+        this.currentSelctedField =
+          this.LocationMasterData['FieldModel']?.[0].details;
+        this.route.params.subscribe((params) => {
+          this.parameterId = -2;
+          this.parameterId = params['id'];
+          if (this.parameterId == -2 || this.parameterId == undefined) {
+            this.isDataLoaded = true;
+          } else if (this.parameterId.toString().startsWith('COPY')) {
+            this.saveButtontitle = 'Save';
+            var prm = this.parameterId.toString().split('-');
+            this.xfservice
+              .getxFormRecordsByFromName('ShipRequest/' + prm[1])
+              .subscribe((data) => {
+                data[0].details.id = -1;
+                this.shipment = data[0].details;
+                this.shipment.HeaderInfo.ShipDate = new Date();
+                var cchip = JSON.stringify(this.shipment);
+                this.clearShip = JSON.parse(cchip);
+                this.isDataLoaded = true;
+              });
+
+            this.isDataLoaded = true;
+          } else if (this.parameterId > -1) {
+            this.saveButtontitle = 'Update';
+            this.xfservice
+              .getxFormRecordsByFromName('ShipRequest/' + this.parameterId)
+              .subscribe((data) => {
+                this.shipment = data[0].details;
+                // this.shipment.HeaderInfo.ShipDate = new Date();
+
+                var cchip = JSON.stringify(this.shipment);
+                this.clearShip = JSON.parse(cchip);
+              });
+          }
+          this.history_filter_xfields =
+            this.LocationMasterData?.HistoryTable?.[0]?.details;
+
+          this.history_filter_xfields?.forEach((item) => {
+            item.fields.forEach((field: any) => {
+              if (
+                field['filterField'] == true &&
+                field['fieldName'] != 'ShipDate'
+              ) {
+                this.history_filters[item.fieldHeader + '.' + field.fieldName] =
+                  '';
+              } else if (field['fieldName'] == 'ShipDate') {
+                this.history_filters['shipDateFrom'] = '';
+                this.history_filters['shipDateTo'] = '';
+              }
+            });
+          });
+        });
+        this.connections = [
+          { LocationId: '1', Name: 'Manual', IsActive: true, id: 1 },
+        ];
+        this.connections = this.connections.concat(data.erp);
+        this.connections = this.sortByField(this.connections, 'Name')
+        this.filters = this.sortByField(data.ordertypes, 'Name');
+        this.carrierOptions = data.carriers;
+        this.filteredERPOptions = this.connections;
+        this.statusOptions = data.shipmentstatuses;
+        this.services = data.carrierservices;
+        this.statusOptions = [
+          { description: "Select", id: "" },
+          ...data.shipmentstatuses
+        ];
+        this.locationIdData = data.location;
+        // this.locationIdData = [
+        //   { LocationName: "Select", LocationId: "" },
+        //   ...data.location
+        // ];
+        this.xhistoryLocationId = data.xLocationId;
+        this.filterCarriersByLocation(this.xhistoryLocationId);
+        this.filterERPByLocation(this.xhistoryLocationId);
+        this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
+        this.filterForm.get('status').patchValue("Shipped");
+      }
+
     });
 
     this.form = new FormGroup({
@@ -347,14 +373,13 @@ export class DashboardHeaderComponent implements OnInit {
     });
     this.userName = this.userContext.getDecryptedCookie('usercontext');
   }
-  shipmentFromShip : any;
+  shipmentFromShip: any;
   searchId: number;
   async ngOnInit() {
-    this.locationId=JSON.parse(this.cookieService.get('role'))?.LocationId
+    this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId
     this.initializeForm();
-    await this.getShippingData();
-     // Listen to changes in the location dropdown
-     this.filterForm.get('locationid').valueChanges.subscribe((selectedLocationId) => {
+    // Listen to changes in the location dropdown
+    this.filterForm.get('locationid').valueChanges.subscribe((selectedLocationId) => {
       this.filterCarriersByLocation(selectedLocationId);
       this.filterERPByLocation(selectedLocationId);
     });
@@ -362,11 +387,11 @@ export class DashboardHeaderComponent implements OnInit {
     this.form.patchValue({
       pickupDate: this.today,
       shipDate: this.today,
-      searchTerm:''
+      searchTerm: ''
     });
     this.searchId = this.rowDataFromShipRequest.getData();
-    if(!this.searchId){
-      this.isFromShipNow=true
+    if (!this.searchId) {
+      this.isFromShipNow = true
     }
     this.rowDataFromShipRequest.setData('');
     this.searchTerm = this.searchId;
@@ -377,16 +402,15 @@ export class DashboardHeaderComponent implements OnInit {
       this.populateData();
     });
     let dataFromShipRequest = this.rowDataFromShipRequest.getShipFromData();
-    if(dataFromShipRequest)
-    {
+    if (dataFromShipRequest) {
       this.shipment = dataFromShipRequest;
-    } 
+    }
   }
   ngOnChanges(changes: SimpleChanges) {
     // Check for changes in shipment or specifically the country
-      if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
-        this.ngOnInit();
-      }
+    if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
+      this.ngOnInit();
+    }
   }
   applyFilter(): void {
     const payload = this.transformData(this.filterForm.value);
@@ -399,7 +423,7 @@ export class DashboardHeaderComponent implements OnInit {
       user_id: this.userName.body.user_id,
       filters: {
         fromdate: this.formatIsoDateToPostgres(data.fromdate || new Date().toISOString()),  // Direct assignment if the date is already in desired format
-        todate:  this.formatIsoDateToPostgres(data.todate || new Date().toISOString()),      // Direct assignment if the date is already in desired format
+        todate: this.formatIsoDateToPostgres(data.todate || new Date().toISOString()),      // Direct assignment if the date is already in desired format
         carrier: data.carrier === 'Select' ? '' : data.carrier || "",  // Extracting the id from nested object
         status: data.status === 'Select' ? '' : data.status || "",    // Extracting the id from nested object
         feedersystem: data.feedersystem === 'Select' ? '' : data.feedersystem || "",  // Extracting the id from nested object
@@ -410,21 +434,21 @@ export class DashboardHeaderComponent implements OnInit {
         rowend: this.rows
       }
     };
-  
+
     return transformedPayload;
   }
 
 
- formatIsoDateToPostgres(isoDateString: string): string {
-  const date = new Date(isoDateString);
+  formatIsoDateToPostgres(isoDateString: string): string {
+    const date = new Date(isoDateString);
 
-  // Get local time offset in minutes and adjust the date
-  const offsetMinutes = date.getTimezoneOffset();
-  date.setMinutes(date.getMinutes() - offsetMinutes);
+    // Get local time offset in minutes and adjust the date
+    const offsetMinutes = date.getTimezoneOffset();
+    date.setMinutes(date.getMinutes() - offsetMinutes);
 
-  // Format the date as YYYY-MM-DD HH:MM:SS
-  return date.toISOString().slice(0, 19).replace('T', ' ');
-}
+    // Format the date as YYYY-MM-DD HH:MM:SS
+    return date.toISOString().slice(0, 19).replace('T', ' ');
+  }
 
 
   removeFilter(): void {
@@ -454,50 +478,15 @@ export class DashboardHeaderComponent implements OnInit {
     // Focus the input field
     this.cursorFocus.nativeElement.focus();
   }
-  
-  handleSidebarHide(){
+
+  handleSidebarHide() {
     this.showOverlay = false;
     this.history_Dialog = false;
   }
-  locationIdData : any;
-  xhistoryLocationId : any;
-  services :any;
-  async getShippingData() {
-    try {
-      this.shipNowService
-        .getShippingData()
-        .toPromise()
-        .then((data) => {
-          this.connections = [
-            { LocationId: '1', Name: 'Manual', IsActive: true, id: 1 },
-          ];
-          this.connections = this.connections.concat(data.erp);
-          this.connections=this.sortByField(this.connections,'Name')
-          this.filters = this.sortByField(data.ordertypes,'Name');
-          this.carrierOptions = data.carriers;
-          this.filteredERPOptions = this.connections;
-          this.statusOptions = data.shipmentstatuses;
-          this.services = data.carrierservices;
-          this.statusOptions = [
-            { description: "Select", id: "" },
-            ...data.shipmentstatuses
-          ];
-          this.locationIdData = data.location;
-          // this.locationIdData = [
-          //   { LocationName: "Select", LocationId: "" },
-          //   ...data.location
-          // ];
-          this.xhistoryLocationId = data.xLocationId;
-          this.filterCarriersByLocation(this.xhistoryLocationId);
-          this.filterERPByLocation(this.xhistoryLocationId);
-          this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
-          this.filterForm.get('status').patchValue("Shipped");
-        })
-        .catch((error) => {
-        });
-    } catch (error) {
-    }
-  }
+  locationIdData: any;
+  xhistoryLocationId: any;
+  services: any;
+
 
   toggleList() {
     this.listVisible = !this.listVisible;
@@ -532,7 +521,7 @@ export class DashboardHeaderComponent implements OnInit {
 
     // Get the last visited URL from the navigation service
     const lastVisitedPage = this.navigationService.getLastVisitedUrl();
-    
+
     if (lastVisitedPage) {
       // Navigate back to the last visited page if available
       this.router.navigateByUrl(lastVisitedPage);
@@ -569,10 +558,10 @@ export class DashboardHeaderComponent implements OnInit {
     this.rowDataFromShipRequest.setFromURLData('shiprequest');
 
     this.shipment = ssd.details;
-    if(this.isFromShipNow){
+    if (this.isFromShipNow) {
 
-      this.shipment.HeaderInfo.ShipmentType="Business"
-      }
+      this.shipment.HeaderInfo.ShipmentType = "Business"
+    }
 
     this.shipment.HeaderInfo.ShipDate = new Date(
       this.shipment.HeaderInfo.ShipDate
@@ -599,18 +588,19 @@ export class DashboardHeaderComponent implements OnInit {
     // Check if carrier is an object and contains 'CarrierName'
     return carrier && typeof carrier === 'object' && carrier.CarrierName;
   }
-  
-  async getFilterData(){ 
+
+  async getFilterData() {
     this.xfservice.getxFormRecordsByFromName('shiprequest').subscribe((shiprequestdata) => {
       this.xfservice.getxFormRecordsByFromName('shipments').subscribe((shipmentsdata) => {
-      this.filterHistoryOrders=[...shiprequestdata,...shipmentsdata];
-      if (this.searchId) {
-        this.searchFilter();
-      }
-    });});  
+        this.filterHistoryOrders = [...shiprequestdata, ...shipmentsdata];
+        if (this.searchId) {
+          this.searchFilter();
+        }
+      });
+    });
   }
 
-  formattedPayload:any;
+  formattedPayload: any;
   private isInitialized = false;  // Track whether initialization has occurred
 
   getShipments(payload) {
@@ -621,7 +611,7 @@ export class DashboardHeaderComponent implements OnInit {
 
       const nextDayDate = new Date();
       nextDayDate.setDate(nextDayDate.getDate() + 2);
-  
+
       // Initialize filter form with default values
       this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
       this.filterForm.get('status').patchValue('Shipped');
@@ -629,10 +619,10 @@ export class DashboardHeaderComponent implements OnInit {
       this.filterForm.get('todate').patchValue(nextDayDate);
       this.filterForm.get('carrier').patchValue('');
       this.filterForm.get('feedersystem').patchValue('');
-  
+
       // Update the payload with the initial form values
       payload = this.filterForm.value;
-  
+
       // Construct the formatted payload
       this.formattedPayload = {
         user_id: this.userName.body.user_id,
@@ -649,13 +639,13 @@ export class DashboardHeaderComponent implements OnInit {
           rowend: 50
         }
       };
-  
+
       // Mark as initialized after the first payload setup
       this.isInitialized = true;
     } else {
       // If already initialized, use the updated payload from the form
       payload = this.filterForm.value;
-  
+
       // Construct the formatted payload based on updated form values
       this.formattedPayload = {
         user_id: this.userName.body.user_id,
@@ -673,13 +663,13 @@ export class DashboardHeaderComponent implements OnInit {
         }
       };
     }
-  
+
     // Check if the payload has changed before making the API request
     this.xfservice.getdatafromfilters(this.formattedPayload).subscribe(
       (data) => {
         this.historyOrders = data;
         this.Org_historyOrders = data;
-  
+
         // Update the displayed data
       },
       (error) => {
@@ -687,8 +677,8 @@ export class DashboardHeaderComponent implements OnInit {
       }
     );
   }
-  
-  
+
+
   openHistoryTableProperties() {
     this.HistorytableProperties_dialog = true;
   }
@@ -816,36 +806,36 @@ export class DashboardHeaderComponent implements OnInit {
   filterShipment(search) {
 
     this.xfservice.getShipmentByDocumentNo(search).subscribe({
-      next: (response:any) => {
-        if(response && response.length>0){
+      next: (response: any) => {
+        if (response && response.length > 0) {
           this.shipment = response[0].details;
         }
-        else{
+        else {
           var filterData = this.filterHistoryOrders.filter(
             (item) => item.details?.HeaderInfo?.DocumentNumber === search.toString()
-          );  
+          );
           if (filterData.length > 0) {
             this.shipment = filterData[0].details;
-            
+
           }
           else {
             // this.dataEmitter.emit(this.shipment);
             this.warningPopup.showWarning('Order record not found');
             return;
           }
-          
+
         }
-        if(this.isFromShipNow){
-          this.shipment.HeaderInfo.ShipmentType="Business"
-          }
-          const value = this.form.get('selectedFilter')?.value;
-          this.searchTerm = this.shipment.HeaderInfo.DocumentNumber;
-          this.dataEmitter.emit(this.shipment);
-          this.updateHeaderFormData(this.shipment);
-      
+        if (this.isFromShipNow) {
+          this.shipment.HeaderInfo.ShipmentType = "Business"
+        }
+        const value = this.form.get('selectedFilter')?.value;
+        this.searchTerm = this.shipment.HeaderInfo.DocumentNumber;
+        this.dataEmitter.emit(this.shipment);
+        this.updateHeaderFormData(this.shipment);
+
       },
       error: (err) => {
-        
+
       },
     });
     this.overlayPanel.hide();
@@ -867,27 +857,27 @@ export class DashboardHeaderComponent implements OnInit {
     if (!searchTerm) {
       this.showWarning = true;
       this.warningPopup.showWarning('Please Enter Document Number');
-    }else {
+    } else {
       const erp = this.form.get('selectedConnection').value
-      if(erp.startsWith('SAP')){
+      if (erp.startsWith('SAP')) {
         this.orderService.getOrderAcumaticaData(searchTerm).subscribe(
           (data) => {
-              if (data) {
-                this.mapShipment(data)
-              }
-              else{
-                this.warningPopup.showWarning('Order record not found');
-              }
+            if (data) {
+              this.mapShipment(data)
+            }
+            else {
+              this.warningPopup.showWarning('Order record not found');
+            }
           },
           (error) => {
-              this.warningPopup.showWarning(error.error.Message);
+            this.warningPopup.showWarning(error.error.Message);
           }
-      );
-      
-      }else{
+        );
+
+      } else {
         this.filterShipment(searchTerm);
       };
-      
+
     }
   }
 
@@ -901,10 +891,9 @@ export class DashboardHeaderComponent implements OnInit {
   ];
   selectedShipmentType: string = 'Shipped';
 
-  shipments:any[] = [];
+  shipments: any[] = [];
 
-  openTimelineSidebar(event)
-  {  
+  openTimelineSidebar(event) {
     this.getTimelineData();
     setTimeout(() => {
       this.showOverlaypopup(event);
@@ -917,22 +906,22 @@ export class DashboardHeaderComponent implements OnInit {
       console.error('Overlay panel is not available yet');
     }
   }
-  
+
 
   getTimelineData(): void {
     try {
       const payload = {
-       "user_id": this.userName.body.user_id,
-       "filters":
+        "user_id": this.userName.body.user_id,
+        "filters":
         {
-        "status": this.selectedShipmentType,
-        "locationid":this.xhistoryLocationId
+          "status": this.selectedShipmentType,
+          "locationid": this.xhistoryLocationId
         }
-        }
+      }
       this.shipNowService.getHistoryData(payload).toPromise()
         .then(data => {
           this.shipments = data;
-          
+
           // this.connections = data.erp;
           // this.filters = data.ordertypes;
         })
@@ -945,22 +934,22 @@ export class DashboardHeaderComponent implements OnInit {
     const service = this.services.find(s => s.ServiceCode === serviceCode);
     return service ? service.ServiceName : ''; // Return a default value if not found
   }
-// Filtered shipments based on selectedShipmentType, sorted by ShipDate, and limited to the top 20 recent
-get filteredShipments() {
-  return this.shipments
-    .filter(shipment => 
-      shipment && shipment.details && shipment.details.HeaderInfo.Status === this.selectedShipmentType
-    )
-    .sort((a, b) => new Date(b.details.HeaderInfo.ShipDate).getTime() - new Date(a.details.HeaderInfo.ShipDate).getTime())
-    .slice(0, 20);  // Get only the top 20 recent shipments
-}
-  
+  // Filtered shipments based on selectedShipmentType, sorted by ShipDate, and limited to the top 20 recent
+  get filteredShipments() {
+    return this.shipments
+      .filter(shipment =>
+        shipment && shipment.details && shipment.details.HeaderInfo.Status === this.selectedShipmentType
+      )
+      .sort((a, b) => new Date(b.details.HeaderInfo.ShipDate).getTime() - new Date(a.details.HeaderInfo.ShipDate).getTime())
+      .slice(0, 20);  // Get only the top 20 recent shipments
+  }
 
-onShipmentTypeChange(event: any): void {
-  console.log(event.value);  // Check the selected value
-  this.selectedShipmentType = event.value;  // Assign the selected value to your model
-  this.getTimelineData();  // Trigger API call
-}
+
+  onShipmentTypeChange(event: any): void {
+    console.log(event.value);  // Check the selected value
+    this.selectedShipmentType = event.value;  // Assign the selected value to your model
+    this.getTimelineData();  // Trigger API call
+  }
   searchTerm: any;
   selectHistory(shipment: any) {
     const shipDate = new Date(shipment.details.HeaderInfo.ShipDate);
@@ -996,7 +985,7 @@ onShipmentTypeChange(event: any): void {
     };
     this.dataService.setDashboardData(constructPayload);
   }
-  
+
   refreshForm() {
     this.triggerRefresh.emit(); // Emit event to parent
     this.ngOnInit()
@@ -1008,26 +997,30 @@ onShipmentTypeChange(event: any): void {
     const inputValue = (event.target as HTMLInputElement).value.toLowerCase();
 
     this.historyOrders = this.Org_historyOrders.filter(order => {
-        // Access the nested property using a helper function
-        const fieldValue = this.resolveField(order, field);
-        return fieldValue?.toString().toLowerCase().includes(inputValue);
+      // Access the nested property using a helper function
+      const fieldValue = this.resolveField(order, field);
+      return fieldValue?.toString().toLowerCase().includes(inputValue);
     });
 
     this.cdr.detectChanges();  // Ensure Angular updates the UI
-}
+  }
 
-// Helper method to safely access nested properties
-private resolveField(obj: any, path: string) {
+  // Helper method to safely access nested properties
+  private resolveField(obj: any, path: string) {
     return path.split('.').reduce((acc, part) => acc && acc[part], obj);
-}
+  }
 
   getFormValues() {
-    return {'HeaderInfo':{pickupDate: this.form.get('pickupDate')?.value
-      ,shipDate: this.form.get('shipDate')?.value,
-      connectTo: this.form.get('selectedConnection')?.value,
-      selectedFilter: this.form.get('selectedFilter')?.value,
-      documentNumber: this.form.get('searchTerm')?.value,
-      selectedDelivery: this.form.get('selectedDelivery')?.value}}
+    return {
+      'HeaderInfo': {
+        pickupDate: this.form.get('pickupDate')?.value
+        , shipDate: this.form.get('shipDate')?.value,
+        connectTo: this.form.get('selectedConnection')?.value,
+        selectedFilter: this.form.get('selectedFilter')?.value,
+        documentNumber: this.form.get('searchTerm')?.value,
+        selectedDelivery: this.form.get('selectedDelivery')?.value
+      }
+    }
   }
   initializeForm() {
     const currentDate = new Date();
@@ -1096,67 +1089,67 @@ private resolveField(obj: any, path: string) {
     });
   }
 
-  mapShipment(data){
-    this.shipment=[]
-      // Map ShipTo Address
-      const shipTo = data.addresses.find(address => address.addressType === "ShipTo");
-      if (shipTo) {
-          this.shipment.ShipTo = {
-              id: '',
-              CITY: shipTo.city,
-              EMAIL: shipTo.email,
-              PHONE: shipTo.phone,
-              STATE: shipTo.state,
-              COMPANY: shipTo.company,
-              CONTACT: shipTo.contact,
-              COUNTRY: shipTo.country,
-              ZIPCODE: shipTo.zipCode,
-              IsActive: true,
-              AddressLine3: shipTo.streetLine3,
-              ADDRESS_LINE1: shipTo.streetLine1,
-              ADDRESS_LINE2: shipTo.streetLine2
-          };
-      }
-
-      // Map Items
-      this.shipment.Items = data.items.map(item => ({
-          LocationId: '',
-          ItemNo: item.itemId,
-          ProductNo: item.itemId,
-          Description: item.itemDescription,
-          Quantity: item.totalQuantity,
-          UnitCost: item.unitPrice,
-          UnitWeight: item.unitWeight,
-          Dimension: '',
-          HTSCode: '',
-          epc: '',
-          IsActive: true,
-          id: ''
-      }));
-
-      // Map Carrier Details
-      this.shipment.CarrierDetails = {
-          Carrier: data.shipmentInformation.carrier,
-          ServiceName: data.shipmentInformation.service,
-          PaymentType: data.shipmentInformation.freightPayorType,
-          ShippingAccount: data.shipmentInformation.freightPayorAccountNumber,
-          BillingAccount: "",
-          BillingCountry: "",
-          BillingZipCode: "",
-          Reference1: data.shipmentInformation.carrierReference1,
-          Reference2: data.shipmentInformation.carrierReference2,
-          Reference3: "",
-          Reference4: "",
-          Note: data.shipmentInformation.shippingNotes,
-          UserId: "",
-          Password: "",
-          AccessKey: ""
+  mapShipment(data) {
+    this.shipment = []
+    // Map ShipTo Address
+    const shipTo = data.addresses.find(address => address.addressType === "ShipTo");
+    if (shipTo) {
+      this.shipment.ShipTo = {
+        id: '',
+        CITY: shipTo.city,
+        EMAIL: shipTo.email,
+        PHONE: shipTo.phone,
+        STATE: shipTo.state,
+        COMPANY: shipTo.company,
+        CONTACT: shipTo.contact,
+        COUNTRY: shipTo.country,
+        ZIPCODE: shipTo.zipCode,
+        IsActive: true,
+        AddressLine3: shipTo.streetLine3,
+        ADDRESS_LINE1: shipTo.streetLine1,
+        ADDRESS_LINE2: shipTo.streetLine2
       };
-      if(this.isFromShipNow){
-        this.shipment.HeaderInfo = {};
-        this.shipment.HeaderInfo.ShipmentType="Business";
-        this.shipment.HeaderInfo.DocumentNumber=data.deliveryNo;
-        }
-      this.dataEmitter.emit(this.shipment);
+    }
+
+    // Map Items
+    this.shipment.Items = data.items.map(item => ({
+      LocationId: '',
+      ItemNo: item.itemId,
+      ProductNo: item.itemId,
+      Description: item.itemDescription,
+      Quantity: item.totalQuantity,
+      UnitCost: item.unitPrice,
+      UnitWeight: item.unitWeight,
+      Dimension: '',
+      HTSCode: '',
+      epc: '',
+      IsActive: true,
+      id: ''
+    }));
+
+    // Map Carrier Details
+    this.shipment.CarrierDetails = {
+      Carrier: data.shipmentInformation.carrier,
+      ServiceName: data.shipmentInformation.service,
+      PaymentType: data.shipmentInformation.freightPayorType,
+      ShippingAccount: data.shipmentInformation.freightPayorAccountNumber,
+      BillingAccount: "",
+      BillingCountry: "",
+      BillingZipCode: "",
+      Reference1: data.shipmentInformation.carrierReference1,
+      Reference2: data.shipmentInformation.carrierReference2,
+      Reference3: "",
+      Reference4: "",
+      Note: data.shipmentInformation.shippingNotes,
+      UserId: "",
+      Password: "",
+      AccessKey: ""
+    };
+    if (this.isFromShipNow) {
+      this.shipment.HeaderInfo = {};
+      this.shipment.HeaderInfo.ShipmentType = "Business";
+      this.shipment.HeaderInfo.DocumentNumber = data.deliveryNo;
+    }
+    this.dataEmitter.emit(this.shipment);
   }
 }

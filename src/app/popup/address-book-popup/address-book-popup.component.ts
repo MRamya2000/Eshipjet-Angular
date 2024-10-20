@@ -1,5 +1,6 @@
 import { Component, ViewChild, EventEmitter, Output, Input, OnInit, SimpleChanges } from '@angular/core';
 import { ERPSHIPService } from 'src/app/erpship.service';
+import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
 
 @Component({
   selector: 'app-address-book-popup',
@@ -26,73 +27,73 @@ export class AddressBookPopupComponent implements OnInit {
       "datatype": "text"
     },
     {
-    "fieldName": "COMPANY",
-    "header": "COMPANY NAME",
-    "visible": true,
-    "fieldType": "Textbox",
-    "datatype": "text"
-  },
-  
-  {
-    "fieldName": "ADDRESS_LINE1",
-    "header": "ADDRESS LINE1",
-    "visible": true,
-    "fieldType": "Textbox",
-    "datatype": "text"
-  }, {
-    "fieldName": "ADDRESS_LINE2",
-    "header": "ADDRESS LINE2",
-    "visible": true,
-    "fieldType": "Textbox",
-    "datatype": "text"
-  }, {
-    "fieldName": "AddressLine3",
-    "header": "ADDRESS LINE3",
-    "visible": true,
-    "fieldType": "Textbox"
-  }, {
-    "fieldName": "CITY",
-    "header": "CITY",
-    "visible": true,
-    "fieldType": "Textbox",
-    "datatype": "text"
-  }, {
-    "fieldName": "STATE",
-    "header": "STATE",
-    "visible": true,
-    "fieldType": "Textbox",
-    "datatype": "text"
-  }, {
-    "fieldName": "ZIPCODE",
-    "header": "ZIPCODE",
-    "visible": true,
-    "fieldType": "Textbox",
-    "datatype": "text"
-  }, {
-    "fieldName": "COUNTRY",
-    "header": "COUNTRY",
-    "visible": true,
-    "fieldType": "Textbox",
-    "datatype": "text"
-  }, {
-    "fieldName": "PHONE",
-    "header": "PHONE",
-    "visible": true,
-    "fieldType": "Textbox",
-    "datatype": "text"
-  }, {
-    "fieldName": "EMAIL",
-    "header": "EMAIL",
-    "visible": true,
-    "fieldType": "Textbox",
-    "datatype": "text"
-  }, {
-    "fieldName": "AddressType",
-    "header": "Address Type",
-    "visible": true,
-    "fieldType": "Textbox",
-    "datatype": "text"
-  }];
+      "fieldName": "COMPANY",
+      "header": "COMPANY NAME",
+      "visible": true,
+      "fieldType": "Textbox",
+      "datatype": "text"
+    },
+
+    {
+      "fieldName": "ADDRESS_LINE1",
+      "header": "ADDRESS LINE1",
+      "visible": true,
+      "fieldType": "Textbox",
+      "datatype": "text"
+    }, {
+      "fieldName": "ADDRESS_LINE2",
+      "header": "ADDRESS LINE2",
+      "visible": true,
+      "fieldType": "Textbox",
+      "datatype": "text"
+    }, {
+      "fieldName": "AddressLine3",
+      "header": "ADDRESS LINE3",
+      "visible": true,
+      "fieldType": "Textbox"
+    }, {
+      "fieldName": "CITY",
+      "header": "CITY",
+      "visible": true,
+      "fieldType": "Textbox",
+      "datatype": "text"
+    }, {
+      "fieldName": "STATE",
+      "header": "STATE",
+      "visible": true,
+      "fieldType": "Textbox",
+      "datatype": "text"
+    }, {
+      "fieldName": "ZIPCODE",
+      "header": "ZIPCODE",
+      "visible": true,
+      "fieldType": "Textbox",
+      "datatype": "text"
+    }, {
+      "fieldName": "COUNTRY",
+      "header": "COUNTRY",
+      "visible": true,
+      "fieldType": "Textbox",
+      "datatype": "text"
+    }, {
+      "fieldName": "PHONE",
+      "header": "PHONE",
+      "visible": true,
+      "fieldType": "Textbox",
+      "datatype": "text"
+    }, {
+      "fieldName": "EMAIL",
+      "header": "EMAIL",
+      "visible": true,
+      "fieldType": "Textbox",
+      "datatype": "text"
+    }, {
+      "fieldName": "AddressType",
+      "header": "Address Type",
+      "visible": true,
+      "fieldType": "Textbox",
+      "datatype": "text"
+    }];
   Master_addressBook: any[] = [];
 
   displayedArray: any[] = []; // Data to display in the table
@@ -104,7 +105,9 @@ export class AddressBookPopupComponent implements OnInit {
 
 
   constructor(
-    private xfservice: ERPSHIPService
+    private xfservice: ERPSHIPService,
+    private defaultLocationService: DefaultLocationService,
+
   ) { }
 
 
@@ -145,13 +148,15 @@ export class AddressBookPopupComponent implements OnInit {
 
 
   openAddressBook(): void {
+    this.defaultLocationService.defaultLocation$.subscribe((data) => {
+      if (Object.keys(data).length > 0) {
+        this.Master_addressBook = data.addressbook;
+        // console.log('Address:' + data)
+        this.AddressBook_dialog = true;
+        this.totalRecords = data.length;
+        this.updateDisplayedData()
+      }
 
-    this.xfservice.getMasterDataByName('addressBook').subscribe((data) => {
-      this.Master_addressBook = data;
-      // console.log('Address:' + data)
-      this.AddressBook_dialog = true;
-      this.totalRecords = data.length;
-      this.updateDisplayedData()
     });
   };
   // Update the displayed data based on the current page
