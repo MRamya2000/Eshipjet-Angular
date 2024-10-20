@@ -1,5 +1,5 @@
 export const thirdPartyMaster = {
-  configKey: 'thirdparty',
+  configKey: 'thirdpartyconfig',
   documentCountList :{
     'total': "totalRecords",
     'active' : "totalActive",
@@ -16,8 +16,8 @@ export const thirdPartyMaster = {
       "datatype": "string",
     },
     {
-      "header": "Carrier",
-      "fieldName": "Carrier",
+      "header": "Account #",
+      "fieldName": "Account",
       "fieldType": "Textbox",
       "editable": false,
       "visible": true,
@@ -38,42 +38,9 @@ export const thirdPartyMaster = {
       "editable": false,
       "visible": true,
       "datatype": "string"
-    },
-   
+    }, 
     {
-      "header": "Account",
-      "fieldName": "Account",
-      "fieldType": "Textbox",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
-      "header": "Customer Id",
-      "fieldName": "CustomerId",
-      "fieldType": "Textbox",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
-      "header": "Phone No",
-      "fieldName": "Phone",
-      "fieldType": "Textbox",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
-      "header": "Email",
-      "fieldName": "Email",
-      "fieldType": "Textbox",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
-      "header": "AddressLine1",
+      "header": "Address Line 1",
       "fieldName": "AddressLine1",
       "fieldType": "Textbox",
       "editable": false,
@@ -81,24 +48,8 @@ export const thirdPartyMaster = {
       "datatype": "string"
     },
     {
-      "header": "AddressLine2",
+      "header": "Address Line 2",
       "fieldName": "AddressLine2",
-      "fieldType": "Textbox",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
-      "header": "Country",
-      "fieldName": "Country",
-      "fieldType": "Textbox",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
-      "header": "State",
-      "fieldName": "State",
       "fieldType": "Textbox",
       "editable": false,
       "visible": true,
@@ -113,8 +64,24 @@ export const thirdPartyMaster = {
       "datatype": "string"
     },
     {
-      "header": "ZipCode",
+      "header": "State / Province",
+      "fieldName": "State",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "Zip / Postal Code",
       "fieldName": "ZipCode",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "Country",
+      "fieldName": "Country",
       "fieldType": "Textbox",
       "editable": false,
       "visible": true,
@@ -132,13 +99,15 @@ export const thirdPartyMaster = {
   
   mandatoryColumns: [
     'Location Name',
+    'Account #',
     'Contact Name',
-    'Company Name',
-    'Phone No',
-    'Email',
+    'Company Name', 
     'Address Line 1',
-    'Carrier',
-    'Customer Id',
+    'Address Line 2',
+    'City',
+    'State / Province',
+    'Zip / Postal Code',
+    'Country',
     'Status',
   ],
   thumbnailDetails: {
@@ -148,117 +117,90 @@ export const thirdPartyMaster = {
     splitBtnOptions:[{name:"importThirdParty",label:'import Third Party'}]
   },
   requiredMasterFormData: {
-    LocationId: "Location Name",
+    LocationName: "Location Name",
+    Account: "Account #",
     ContactName: "Contact Name",
     CompanyName: "Company Name",
-    Phone: "Phone No",
-    Email: "Email",
     AddressLine1: "Address Line 1",
     AddressLine2: "Address Line 2",
-    State: "State / Province",
     City: "City",
+    State: "State / Province", 
     ZipCode: "Zip / Postal Code",
     Country: "Country",
-    UserId: "User ID",
-    Password: "Password",
     IsActive: "Status",
   },
   formFieldSections: [
     {
-      img: "assets/images/ship.png", label: 'Name and Contact', masterFormFields: [ {
-        name: "LocationId",
-        label: 'Location ID',
-        type: 'dropdown',
-        options: [],
-        mappedOptionList: 'location',
-        optionLabel: 'LocationName',
-        optionValue: 'LocationId',
-        isActionable:true,
-        bindData:false
-      },{
-        name: "Carrier",
-        label: 'Carrier',
-        type: 'dropdown',
-        options: [],
-        mappedOptionList: 'carriers',
-        optionLabel: 'CarrierName',
-        optionValue: 'CarrierName',
-        isActionable:true,
-        bindData:false
-      },
-      {
-        name: "ContactName",
-        label: 'Contact Name',
-        type: 'text',
-      },
-      {
-        name: "CompanyName",
-        label: 'Company Name',
-        type: 'text',
-      },{
-        name: "Account",
-        label: 'Account#',
-        type: 'text',
-      },{
-        name: "CustomerId",
-        label: 'Customer Id',
-        type: 'text',
-      },{
-        name: "Phone",
-        label: 'Phone',
-        type: 'text',
-      },{
-        name: "Email",
-        label: 'Email',
-        type: 'text',
-      }
-    ]
-
-    }
-    ,{
-      img: "assets/images/ship.png", label: 'Address Info', masterFormFields: [
-        
+       masterFormFields: [
         {
-          name: "AddressLine1",
-          label: 'Address Line1',
+          name: "LocationName",
+          label: 'Location Name ',
+          type: 'dropdown',
+          options: [],
+          mappedOptionList: 'location',
+          optionLabel: 'LocationName',
+          optionValue: 'LocationId',
+          isActionable:true,
+          bindData:false,
+          isOptionLabelMapToPayLoad:false
+        },
+        {
+          name: "Account",
+          label: 'Account #',
           type: 'text',
         },
         {
-          name: "AddressLine2",
-          label: 'Address Line2',
+          name: "ContactName",
+          label: 'Contact Name',
           type: 'text',
-        },{
+        },
+        {
+          name: "CompanyName",
+          label: 'Company Name',
+          type: 'text',
+        },
+        {
+          name: "AddressLine1",
+          label: 'Address Line 1',
+          type: 'text',
+        },
+		{
+          name: "AddressLine2",
+          label: 'Address Line 2',
+          type: 'text',
+        },
+		{
+          name: "City",
+          label: 'City',
+          type: 'text',
+        },
+		{
+          name: "State",
+          label: 'State / Province',
+          type: 'text',
+        },
+		{
+          name: "ZipCode",
+          label: 'Zip / Postal Code',
+          type: 'text',
+        },
+		{
           name: "Country",
           label: 'Country',
           type: 'dropdown',
           options: [],
           mappedOptionList: 'countrylist',
           optionLabel: 'name',
-          optionValue: 'code',
-          isActionable:true,
-          bindData:false
+          optionValue: 'code'
         },
         {
-          name: "State",
-          label: 'State',
-          type: 'text',
-        },
-        {
-          name: "City",
-          label: 'City',
-          type: 'text',
-        },
-        {
-          name: "ZipCode",
-          label: 'ZipCode',
-          type: 'text',
-        },{
           name: "IsActive",
           label: 'Status',
           type: 'inputSwitch',
           cls: 'switchCls',
           valueType:'boolean'
         }
+
       ]
     }],
   popupFormHeader: "Create Third Party",
