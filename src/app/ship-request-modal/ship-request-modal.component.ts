@@ -2983,21 +2983,41 @@ makeAPICall(data: any, DocumentNumber: any) {
   });
 }
 
-
-
 makeDirectAPICall(data: any, DocumentNumber: any) {
   console.log(data);
   console.log(DocumentNumber);
+
   let payload: any = this.shipment;
   let shipAcc = '';
   let accessKey = '';
   let billingAcc = '';
   let packageClass = '';
   let carrierName = payload.CarrierDetails.Carrier;
-  
+
   // Validate the data
   if (this.validateData(payload)) {
-    
+
+    // Determine if it's an international shipment
+    const isInternational = payload.ShipTo.COUNTRY !== 'US';
+
+    // Set the SoldTo address (if international or mandatory)
+    if (!payload.SoldTo || !payload.SoldTo.STATE || !payload.SoldTo.COUNTRY) {
+      if (isInternational) {
+        payload.SoldTo = {
+          COMPANY: payload.ShipTo.COMPANY,
+          CONTACT: payload.ShipTo.CONTACT,
+          ADDRESS_LINE1: payload.ShipTo.ADDRESS_LINE1,
+          ADDRESS_LINE2: payload.ShipTo.ADDRESS_LINE2,
+          CITY: payload.ShipTo.CITY,
+          STATE: payload.ShipTo.STATE, // Set a valid state/province
+          ZIPCODE: payload.ShipTo.ZIPCODE,
+          COUNTRY: payload.ShipTo.COUNTRY, // Canada in this case
+          PHONE: payload.ShipTo.PHONE,
+          EMAIL: payload.ShipTo.EMAIL
+        };
+      }
+    }
+
     // Set ShipFrom address
     this.shipFromAddr = {
       CITY: 'Harrison',
@@ -3006,68 +3026,109 @@ makeDirectAPICall(data: any, DocumentNumber: any) {
     };
 
     let isUserAssigned = false; // flag to prevent overwriting
-    
+
     // Iterate over carrier accounts and match based on CarrierName
     this.carrierAccounts.forEach((xitem) => {
-      if (xitem.CarrierName === 'FedEx' && this.shipment?.CarrierDetails?.Carrier === 'FedEx Freight') {
-        shipAcc = xitem.Account;
-      }
-      
       if (!isUserAssigned && xitem.CarrierName === this.shipment?.CarrierDetails?.Carrier) {
         this.Userid = xitem.UserId;
         this.Password = xitem.Password;
         accessKey = (xitem.CarrierName === 'RL') ? xitem.AccessKey : '';
         billingAcc = (xitem.CarrierName === 'FedEx Freight') ? xitem.Account : '';
-        
+
         isUserAssigned = true; // stop further overwrites
       }
     });
 
-    // Set the UserId and Password in the shipment object
+    // Assign UserId and Password to CarrierDetails
     this.shipment.CarrierDetails.UserId = this.Userid;
     this.shipment.CarrierDetails.Password = this.Password;
-    // this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
-    // this.shipment.CarrierDetails.ServiceName = data.serviceCode;
     this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
     this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.CreatedDate;
-    
-    // Set the billing account in the shipment object if it is for FedEx Freight
+
+    // If it's FedEx Freight, set billing account
     if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
       this.shipment.CarrierDetails.ShippingAccount = billingAcc; // Set the account number
     }
-  
-    // Check for specific carriers
+
+    // Set package class for specific carriers
     if (this.shipment?.CarrierDetails?.Carrier === 'ABF' || this.shipment?.CarrierDetails?.Carrier === 'RL') {
       packageClass = '50';
     }
-  }
 
-  console.log(payload);
+    // Check if ShipFrom and ShipTo countries are different for International shipment
+    const shipFromCountry = this.shipment.ShipFrom.COUNTRY;
+    const shipToCountry = this.shipment.ShipTo.COUNTRY;
 
-  this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
-    next: (response) => {
-      console.log(response);
-      if (response.status === 'Error') {
-        const errorMessage = response.Errors
-          ? response.Errors.join(', ')
-          : 'Unknown error occurred.';
+    if (shipFromCountry && shipToCountry && shipFromCountry !== shipToCountry) {
+      // International shipment - add InternationalDetails to the payload
+      this.shipment.InternationalDetails = {
+        ItemInfo: this.shipment.Packages.map((pkg) => ({
+          HU: pkg.HU,
+          ItemNo: pkg.ItemsInfo[0].ItemNo,
+          ProductNo: pkg.ItemsInfo[0].ProductNo,
+          Description: pkg.ItemsInfo[0].Description,
+          IsDG: pkg.ItemsInfo[0].IsDG,
+          UnitCost: pkg.ItemsInfo[0].UnitCost || "23.77", // Set to provided or default value
+          UnitWeight: pkg.ItemsInfo[0].UnitWeight,
+          HTSCode: pkg.ItemsInfo[0].HTSCode || "900400", // Example Harmonized Code
+          ECCN: pkg.ItemsInfo[0].ECCN,
+          UN: pkg.ItemsInfo[0].UN,
+          Class: pkg.ItemsInfo[0].Class || '50',
+          NMFC: pkg.ItemsInfo[0].NMFC,
+          Category: pkg.ItemsInfo[0].Category,
+          IsSerial: pkg.ItemsInfo[0].IsSerial,
+          IsBatch: pkg.ItemsInfo[0].IsBatch,
+          IsStackable: pkg.ItemsInfo[0].IsStackable,
+          IsActive: pkg.ItemsInfo[0].IsActive,
+          LocationId: pkg.ItemsInfo[0].LocationId,
+          id: pkg.ItemsInfo[0].id,
+          Sno: pkg.ItemsInfo[0].Sno,
+          Quantity: pkg.ItemsInfo[0].Quantity,
+          Partial: Number(pkg.ItemsInfo[0].Quantity),
+          Balance: pkg.ItemsInfo[0].Balance,
+          UOM: pkg.ItemsInfo[0].UOM || '',
+          Harmonized: pkg.ItemsInfo[0].Harmonized || "900400", // Example Harmonized Code
+          LicenseNo: "",
+          CountryOfMFR: shipFromCountry, // Optional manufacturing country
+          Currency: pkg.ItemsInfo[0].Currency || ""
+        })),
+        termsofShipment: "DDU", // Example value
+        reasonforExport: "SOLD", // Example value
+        customDecVal: payload.InternationalDetails.customDecVal || "", // Ensure valid customs value
+        iNTDutiesTaxes: "Recipient",
+      };
+    }
+
+    // Make the API call
+    this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
+      next: (response) => {
+        console.log(response);
+        if (response.status === 'Error') {
+          const errorMessage = response.Errors
+            ? response.Errors.join(', ')
+            : 'Unknown error occurred.';
           
+          this.ngZone.run(() => {
+            this.warningPopup.showWarning(errorMessage);
+          });
+          return;
+        }
+
+        this.prepareAndSendShipRequest(response);
+      },
+      error: (err) => {
+        console.error('Error in API call:', err);
         this.ngZone.run(() => {
-          this.warningPopup.showWarning(errorMessage);
+          this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
         });
-        return;
-      }
-      
-      this.prepareAndSendShipRequest(response);
-    },
-    error: (err) => {
-      console.error('Error in API call:', err);
-      this.ngZone.run(() => {
-        this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
-      });
-    },
-  });
+      },
+    });
+  } else {
+    console.log("Validation failed for the shipment data.");
+  }
 }
+
+
 
   shippingDocuments :any;
   displayLabel : boolean = false;
