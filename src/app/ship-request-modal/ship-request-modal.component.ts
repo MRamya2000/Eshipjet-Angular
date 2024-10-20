@@ -19,6 +19,7 @@ import { BehaviorSubject, retry } from 'rxjs';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import { ShipToComponent } from '../popup/ship-to/ship-to.component';
 import { LoqateService } from '../loqate.service';
+import { DefaultLocationService } from '../services/defaultLocation.service';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -323,7 +324,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private ngZone: NgZone,
     private loaderService : LoadingService,
     private zone: NgZone,
-    private loqateService:LoqateService
+    private loqateService:LoqateService,
+    private defaultLocationService: DefaultLocationService,
+
   ) {
 
     // Initialize with current date
@@ -456,12 +459,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       { label: 'Personal', value: 'Personal' },
       { label: 'Inter Branch', value: 'Inter Branch' },
     ];
-    this.xfservice.getLocationMasterData().subscribe((data) => {
-      this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
-      this.carrierAccounts = this.Original_LocationMasterData?.carrieraccounts;
-      this.carrierServices = this.Original_LocationMasterData?.carrierservices;
-      this.serviceNames = data.carrierservices
-    });
+
     this.xfservice
       .getScreenTemplateByName('ShipMasterProductDialog')
       .subscribe((data) => {
@@ -514,8 +512,31 @@ if (descriptionIndex !== -1) {
         // Ensure mandatory columns are always selected
         this.selectedColumns = [...this.mandatoryColumns];
       });
+      const payload = {
+        "locationid": this.locationId,
+        "defaultmodules": [
+          "erp",
+          "carriers",
+          "location",
+          "ordertypes",
+          "dimensions",
+          "carrieraccounts",
+          "carrierservices",
+          "countrylist",
+          "shipmentstatuses",
+          "costcenter",
+          "products",
+          "addressbook"
+        ]
+      }
+      this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+        this.defaultLocationService.setDefaultLocation(data);});
     this.xfservice.getLocationMasterData().subscribe((data) => {
       data['paymentTypes'] = this.paymentTypes;
+      this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
+      this.carrierAccounts = this.Original_LocationMasterData?.carrieraccounts;
+      this.carrierServices = this.Original_LocationMasterData?.carrierservices;
+      this.serviceNames = data.carrierservices
 
       this.LocationMasterData = data;
       this.costCenters = data.costcenter;
@@ -553,7 +574,7 @@ if (descriptionIndex !== -1) {
           this.parameterId = Number(this.parameterId.toString().split('-')[1]);
           this.isFooterButtonEnable = false;
           this.xfservice
-            .getxFormRecordsByFromName('ShipRequest/' + this.parameterId)
+            .getxFormRecordsByShipRequest( this.parameterId)
             .subscribe((data) => {
               this.shipment = data[0].details;
               this.docNoDisplayFlag=true
@@ -576,7 +597,7 @@ if (descriptionIndex !== -1) {
           this.saveButtontitle = 'Save & New';
           var prm = this.parameterId.toString().split('-');
           this.xfservice
-            .getxFormRecordsByFromName('ShipRequest/' + prm[1])
+            .getxFormRecordsByShipRequest( prm[1])
             .subscribe((data) => {
               data[0].details.id = -1;
               this.shipment = data[0].details;
@@ -601,7 +622,7 @@ if (descriptionIndex !== -1) {
         } else if (this.parameterId > -1) {
           this.saveButtontitle = 'Update';
           this.xfservice
-            .getxFormRecordsByFromName('ShipRequest/' + this.parameterId)
+            .getxFormRecordsByShipRequest( this.parameterId)
             .subscribe((data) => {
               this.shipment = data[0].details;
               this.docNoDisplayFlag=true
