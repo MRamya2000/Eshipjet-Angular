@@ -44,6 +44,7 @@ import { QuickShipComponent } from './pages/dashboard/quick-ship/quick-ship.comp
 import { QuoteNowComponent } from './pages/dashboard/quote-now/quote-now.component';
 import { EtradeDocumentComponent } from './masterdata/etrade-document/etrade-document.component';
 
+
 const routes: Routes = [
   { path: '', component: LoginComponent },
   { path: 'slogin', component: SloginComponent },

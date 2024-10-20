@@ -10,6 +10,7 @@ import { ShipNowService } from '../services/ship-now/ship-now.service';
 import { CopilotAuthService } from '../services/copilot-auth.service';
 import { environment } from 'src/environments/environment';
 import { ImageItem } from '@ngx-gallery/core';
+import { UtilityService } from './utility.service';
 
 export class Message {
   constructor(
@@ -38,6 +39,9 @@ export class CopilotchatbotService {
 
   private showratecard = new BehaviorSubject<any>([]);
   public showrate = this.showratecard.asObservable();
+
+  private columnWidthsSubject = new BehaviorSubject<{ [key: string]: number }>({});
+  columnWidths$ = this.columnWidthsSubject.asObservable();
   messages: Message[] = [];
 
   constructor(
@@ -48,8 +52,10 @@ export class CopilotchatbotService {
     private datePipe: DatePipe,
     private ShipNowService: ShipNowService,
     private copilotAuthService: CopilotAuthService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private utilityService: UtilityService
   ) {}
+
   conversation = new Subject<Message[]>();
   image = new Subject<any>();
   checkspc: Boolean;
@@ -654,9 +660,26 @@ export class CopilotchatbotService {
     );
     // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
   }
-
+  // copilotchatbot.service.ts
+updateConversation(gridData: any[], lastUserInput: string) {
+  this.conversation.next([
+      new Message(
+          'bot',
+          {
+              content: gridData,
+              copilotInputMsg: lastUserInput,
+          },
+          'copilot-json-array'
+      ),
+  ]);
+}
   gridData: any;
-
+  private calculateWidthsAndEmit(data: any[]) {
+    this.copilotColumns = this.utilityService.getCopilotColumns();
+    const widths = this.utilityService.calculateColumnWidths(data);
+    console.log("Calculated column widths:", widths);
+    this.columnWidthsSubject.next(widths); // Emit widths
+  }
   getBotAnswer(msg: string) {
     const msgwords: string[] = msg.split(' ');
     console.log('Received Message:', msg);
@@ -788,26 +811,54 @@ export class CopilotchatbotService {
       this.callInferenceAPI(msg);
     }
   }
-
+  copilotColumns;
+  // Step 1: Extract data based on columns
+  buildDataArray = (data: any[], utilityService: UtilityService) => {
+    const columns = utilityService.getCopilotColumns();
+  
+    // Array to store the final transformed data
+    const transformedData = data.map(item => {
+      // Build each row based on the defined columns
+      const row = {};
+      columns.forEach(column => {
+        let fieldValue = utilityService.getNestedValue(item, column.fieldName);
+  
+        // If the field type is 'Date', format the date to 'MM/dd/yyyy'
+        if (column.fieldType === 'Date' && fieldValue) {
+          const date = new Date(fieldValue);
+          fieldValue = isNaN(date.getTime()) ? fieldValue : date.toLocaleDateString('en-US');
+        }
+  
+        row[column.header] = fieldValue;
+      });
+  
+      return row;
+    });
+  
+    return transformedData;
+  };
   private callInferenceAPI(msg: string) {
     this.messages.push({ author: 'user', content: msg, type: 'text' });
 
     this.askQuestion(msg).subscribe({
       next: (data) => {
         // Verify 'details' key exists and is an object
-
         if (data && data.length > 0) {
+          
           if (
             data[0].hasOwnProperty('details') &&
             typeof data[0].details === 'object'
           ) {
             this.gridData = data;
-            // this.conversation.next([ new Message('bot', this.gridData , 'copilot-json-array'),]);
+            this.copilotColumns = this.utilityService.getCopilotColumns();
+            // const widths = this.utilityService.calculateColumnWidths(data, this.copilotColumns);
+            const transformedData = this.buildDataArray(data, this.utilityService);
+            this.calculateWidthsAndEmit(transformedData);
             this.conversation.next([
               new Message(
                 'bot',
                 {
-                  content: this.gridData,
+                  content: transformedData,
                   copilotInputMsg: msg,
                 },
                 'copilot-json-array'
