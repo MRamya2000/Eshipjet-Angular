@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, ViewChild, ɵsetAllowDuplicateNgModuleIdsForTest, ElementRef,SimpleChanges ,Input, ChangeDetectorRef, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ViewChild, ɵsetAllowDuplicateNgModuleIdsForTest, ElementRef, SimpleChanges, Input, ChangeDetectorRef, Output, EventEmitter } from '@angular/core';
 import { Table } from 'primeng/table'
 import { HttpClient, withJsonpSupport } from '@angular/common/http';
 
@@ -22,10 +22,11 @@ import { HistoryService } from 'src/app/services/ship-now/history.service';
 import { GetAllDataService } from 'src/app/services/ship-now/get-all-data.service';
 import { SharedService } from 'src/app/services/ship-now/shared.service';
 import { ShipRequestToShipNowService } from 'src/app/services/ship-now/shiprequesttoshipnow.service';
-import {CookieService} from 'ngx-cookie-service';
+import { CookieService } from 'ngx-cookie-service';
 import { ShipToComponent } from 'src/app/popup/ship-to/ship-to.component';
 import { WarningPopupComponent } from 'src/app/popup/warning-popup/warning-popup.component';
 import { LoqateService } from 'src/app/loqate.service';
+import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
 
 
 @Component({
@@ -37,7 +38,7 @@ export class ShipToFromComponent {
   @ViewChild('dt2') addrdt: any;
   @Input() shipment!: any;
   @ViewChild(AddressBookPopupComponent) popup: AddressBookPopupComponent;
-  @ViewChild(ShipToComponent) shipToPopup:  ShipToComponent;
+  @ViewChild(ShipToComponent) shipToPopup: ShipToComponent;
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
 
   @Input() refreshFlag: boolean = false;
@@ -56,7 +57,7 @@ export class ShipToFromComponent {
   //   { label: 'Country 1', value: 'country1' },
   //   { label: 'Country 2', value: 'country2' },
   // ];
-  countries :any;
+  countries: any;
   isDisabled: boolean = false;
 
   selectedValues: string[] = [];
@@ -87,44 +88,35 @@ export class ShipToFromComponent {
   xcolumns: any[] = [];
   allForms: any[] = [];
 
-  shipTo : any;
+  shipTo: any;
 
   //
   selectedProduct: any;
   selectedProductIndex: number | null = null;
   showOverlay: boolean = false;
-  formType:any;
+  formType: any;
   @Output() countryChanged = new EventEmitter<any>();
   addressBook: any;
   refreshDataFlag: boolean;
   shipFromLocationBackup: any;
   constructor(
     private router: Router,
-    private cdr : ChangeDetectorRef,
-    private dataService : GetAllDataService,
+    private cdr: ChangeDetectorRef,
+    private dataService: GetAllDataService,
     private historyService: HistoryService,
     private http: HttpClient,
     private sharedService: SharedService,
     private xfservice: ERPSHIPService, public messageService: MessageService,
-    private ShipRequestToShipNowService : ShipRequestToShipNowService,
+    private ShipRequestToShipNowService: ShipRequestToShipNowService,
     private cookieService: CookieService,
     private loqateService: LoqateService,
-    private primengConfig: PrimeNGConfig, private route: ActivatedRoute, private location: Location,private storageService: StorageService
-  ) {
+    private primengConfig: PrimeNGConfig, private route: ActivatedRoute, private location: Location, private storageService: StorageService,
+    private defaultLocationService: DefaultLocationService,
 
-        this.xfservice.getLocationMasterData().subscribe((data) => {   
-          this.LocationMasterData = data;
-          this.countries = this.LocationMasterData.countrylist.map((item: any) => ({
-            label: item.name,
-            value: item.code,
-            currency: item.currency
-          }));
-        }
-      )
-  }
+  ) { }
 
   ngOnInit() {
-    let Location= JSON.parse(this.cookieService.get('role'))?.LocationId
+    let Location = JSON.parse(this.cookieService.get('role'))?.LocationId
     this.historyService.selectedHistory$.subscribe((shipment) => {
       if (shipment) {
         this.shipment = shipment;
@@ -168,44 +160,46 @@ export class ShipToFromComponent {
         EMAIL: '',
       },
     };
-    
-    this.xfservice.getLocationMasterData().subscribe((data) => {
-    this.storageService.setItem('data', data);
-    this.countries = data.countrylist;
-    // const getLocationData = data.location;
-    // Extract the location data
-    // const shipFromLocation = getLocationData[0];
-    // const shipToLocation = getLocationData[1];
+    this.defaultLocationService.defaultLocation$.subscribe((data) => {
+      if (Object.keys(data).length > 0) {
+        this.storageService.setItem('data', data);
+        this.countries = data.countrylist;
+        // const getLocationData = data.location;
+        // Extract the location data
+        // const shipFromLocation = getLocationData[0];
+        // const shipToLocation = getLocationData[1];
 
-      this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
-      let rowdata = this.Original_LocationMasterData.location.filter((item: any) => 
-        item.LocationId == data['xLocationId'])
-    const shipFromLocation = rowdata[0];
-    this.shipFromLocationBackup={
-      LOCATIONID : shipFromLocation.LocationId,
-      LOCATIONNAME : shipFromLocation.LocationName,
-      COMPANY: shipFromLocation.LocationName,
-      CONTACT: shipFromLocation.Contact,
-      ADDRESS_LINE1: shipFromLocation.AddressLine1,
-      ADDRESS_LINE2: shipFromLocation.AddressLine2 || '',
-      CITY: shipFromLocation.City,
-      STATE: shipFromLocation.State,
-      ZIPCODE: shipFromLocation.ZipCode,
-      COUNTRY: shipFromLocation.Country,
-      PHONE: shipFromLocation.Phone,
-      EMAIL: shipFromLocation.Email
-    }
+        this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
+        let rowdata = this.Original_LocationMasterData?.location?.filter((item: any) =>
+          item.LocationId == data['xLocationId'])
+        const shipFromLocation = rowdata[0];
+        this.shipFromLocationBackup = {
+          LOCATIONID: shipFromLocation.LocationId,
+          LOCATIONNAME: shipFromLocation.LocationName,
+          COMPANY: shipFromLocation.LocationName,
+          CONTACT: shipFromLocation.Contact,
+          ADDRESS_LINE1: shipFromLocation.AddressLine1,
+          ADDRESS_LINE2: shipFromLocation.AddressLine2 || '',
+          CITY: shipFromLocation.City,
+          STATE: shipFromLocation.State,
+          ZIPCODE: shipFromLocation.ZipCode,
+          COUNTRY: shipFromLocation.Country,
+          PHONE: shipFromLocation.Phone,
+          EMAIL: shipFromLocation.Email
+        }
 
-     // Map the location data to your form fields
-     if (shipFromLocation) {
-      this.shipment = {
-        ...this.shipment,
-        ShipFrom: this.shipFromLocationBackup
-      };
-      this.onInputChange();
-    }
+        // Map the location data to your form fields
+        if (shipFromLocation) {
+          this.shipment = {
+            ...this.shipment,
+            ShipFrom: this.shipFromLocationBackup
+          };
+          this.onInputChange();
+        }
 
-    })
+      }
+
+    });
     // let data = this.ShipRequestToShipNowService.getShipFromData();
     // console.log(data);
     // if (data) {
@@ -220,18 +214,18 @@ export class ShipToFromComponent {
   ngOnChanges(changes: SimpleChanges) {
     // Check for changes in shipment or specifically the country
     if (changes['shipment'] && changes['shipment'].currentValue) {
-      const data=structuredClone(this.shipment);
-      this.shipment=data;
-      if(!('ShipFrom' in this.shipment)){
-        this.shipment.ShipFrom=this.shipFromLocationBackup
+      const data = structuredClone(this.shipment);
+      this.shipment = data;
+      if (!('ShipFrom' in this.shipment)) {
+        this.shipment.ShipFrom = this.shipFromLocationBackup
       }
       this.dataService.setShipToFromData(this.shipment);
     }
-    if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
+    if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.ngOnInit();
     }
   }
-    
+
   onInputChange() {
     this.dataService.setShipToFromData(this.shipment);
   }
@@ -307,7 +301,7 @@ export class ShipToFromComponent {
   //COUNTRY CHNAGE START
   // changeCountry(event: any): void {
   //   console.log(event.value);  // Log or handle the country change
-  
+
   //   // Update the shipment object to trigger ngOnChanges
   //   this.shipment = {
   //     ...this.shipment,  // Copy existing properties
@@ -332,7 +326,7 @@ export class ShipToFromComponent {
     // Notify other components about the update
     this.sharedService.updateShipment(this.shipment);
   }
-  
+
   changeCountryShipTo(event: any): void {
     this.shipment = {
       ...this.shipment,
@@ -391,26 +385,26 @@ export class ShipToFromComponent {
   showPopup(type) {
     this.popup.display = true;
     this.showOverlay = true;
-    this.formType=type
-    this.refreshDataFlag=true
+    this.formType = type
+    this.refreshDataFlag = true
   };
   showPopupShipTo(): void {
     this.shipToPopup.showPopUp = true;
     this.showOverlay = true;
-    this.addressBook=this.shipment.ShipTo
-    this.refreshDataFlag=false
+    this.addressBook = this.shipment.ShipTo
+    this.refreshDataFlag = false
   }
-  handlePopupClose(){
+  handlePopupClose() {
     this.showOverlay = false;
   }
 
   handleAddressSelect(address: any) {
-    if(this.formType=='ShipTo'){
+    if (this.formType == 'ShipTo') {
       this.shipment = {
         ...this.shipment,
         ShipTo: address
       };
-    }else if(this.formType=='ShipFrom'){
+    } else if (this.formType == 'ShipFrom') {
       this.shipment = {
         ...this.shipment,
         ShipFrom: address
@@ -418,20 +412,20 @@ export class ShipToFromComponent {
     }
     this.dataService.setShipToFromData(this.shipment);
     // this.showOverlay = false;
-    
+
   };
 
   getFormValues() {
     return this.shipment
   }
 
-  AddAddressBookError(mess){
+  AddAddressBookError(mess) {
     this.warningPopup.showWarning(mess);
   }
 
   onSelectAddress(id: string) {
     this.loqateService.retrieveAddress(id).subscribe((response) => {
-      const addressDetails = response.Items?.[0]    ; // Adjust based on actual response structure
+      const addressDetails = response.Items?.[0]; // Adjust based on actual response structure
       console.log(addressDetails)
       this.shipment.ShipTo.ADDRESS_LINE1 = addressDetails.Line1 || '';
       this.shipment.ShipTo.ADDRESS_LINE2 = addressDetails.Line2 || '';
@@ -443,12 +437,12 @@ export class ShipToFromComponent {
         'Residential': 'residential',
         'Commercial': 'commercial',
       };
-  
+
       this.shipment.ShipTo.ADDRESS_TYPE = typeMapping[addressDetails.Type] || ''; // Ensure it matches dropdown values
       this.searchResults = [];
     });
   }
-  
+
   query: string = '';
   searchResults: any[] = [];
   onCompanyNameInput() {
@@ -458,5 +452,5 @@ export class ShipToFromComponent {
       });
     }
   }
-  
+
 }

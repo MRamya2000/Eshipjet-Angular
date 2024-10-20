@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild,Input, OnChanges, SimpleChanges,ElementRef  } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, OnChanges, SimpleChanges, ElementRef } from '@angular/core';
 import { ShipNowService } from '../../../services/ship-now/ship-now.service';
 import { Table } from 'primeng/table';
 import { ConfirmationService, MessageService } from 'primeng/api';
@@ -13,6 +13,7 @@ import { ConfirmPopupComponent } from 'src/app/popup/confirm-popup/confirm-popup
 import { WarningPopupComponent } from 'src/app/popup/warning-popup/warning-popup.component';
 import { OverlayPanel } from 'primeng/overlaypanel';
 import { CookieService } from 'ngx-cookie-service';
+import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
 
 interface Product {
   product: string;
@@ -27,7 +28,7 @@ interface PackedItem {
   WeightUnits: string;
   dimension: string;
   dimensionUnits: string;
-  autopack : boolean;
+  autopack: boolean;
   tracking: string;
   ItemsInfo: Array<{
     product: string;
@@ -52,7 +53,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   @ViewChild('adddimension') dimensionOver: OverlayPanel;
   @Input() Cartonization: boolean = false;
 
-  dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
+  dimensionForm = { "LocationId": "", "Name": "", "Length": null, "Width": null, "Height": null, "Volume": null, "dimensionvalue": "", "IsActive": true, "id": null }
   dimensionNameFlag: boolean;
 
   dialogColumns = [
@@ -74,10 +75,10 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     }
   ]
 
-  selectedProductColumns=[
-    {header:'Product',fieldName: 'product'},
-    {header:'Description',fieldName: 'description'},
-    {header:'Quantity',fieldName: 'partialQuantity'}
+  selectedProductColumns = [
+    { header: 'Product', fieldName: 'product' },
+    { header: 'Description', fieldName: 'description' },
+    { header: 'Quantity', fieldName: 'partialQuantity' }
   ]
 
   package1: any; // or a default value
@@ -90,106 +91,107 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   packDetails: any[] = [];
   secondTableData: any[] = [];
   packedItems: any[] = [];
-  newPackedItems :any[] = [];
+  newPackedItems: any[] = [];
   displayProductDetails: boolean = false;
   selectedProduct: any = {};
   // showOverlay: boolean = false;
   @ViewChild('dt') dt: Table | undefined;
-  productSelectedIndex : any;
-  
+  productSelectedIndex: any;
+
   displayedArray: any[] = []; // Data to display in the table
   page: number = 0; // Current page index
   rows = 50;
   totalRecords = 0;
-  locationData :any;
+  locationData: any;
   locationId: any;
-  selectedProductRow=0;
-  selectedTableArray:any;
+  selectedProductRow = 0;
+  selectedTableArray: any;
   constructor(private ShipNowService: ShipNowService,
-                private cookieService: CookieService,
-                private storageService:StorageService,
-                private dataService:GetAllDataService,
-                private fb: FormBuilder,
-                private sharedService : SharedService,
-                private erpService : ERPSHIPService, 
-                private dialogService: DialogService) { }
+    private cookieService: CookieService,
+    private storageService: StorageService,
+    private dataService: GetAllDataService,
+    private fb: FormBuilder,
+    private sharedService: SharedService,
+    private erpService: ERPSHIPService,
+    private dialogService: DialogService,
+    private defaultLocationService: DefaultLocationService,
+  ) { }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if(this.autopackFlag)
-    {
+    if (this.autopackFlag) {
       return;
     }
     if (changes['shipment'] && this.shipment) {
-    // Clear existing data
-    this.products = [];
-    this.packedItems = [];
-    // Process shipment items
-    const productItem = this.shipment.Items || [];
-    for (let i = 0; i < productItem.length; i++) {
-      const newProduct = {
-        product: productItem[i]['ProductNo'] ?? '',
-        description: productItem[i]['Description'] ?? '',
-        epc: productItem[i]['epc'] ?? '',
-        dimension : productItem[i]['Dimension'],
-        totalQuantity: productItem[i]['Quantity'] ?? 0,
-        balanceQuantity: productItem[i]['Quantity'] ?? 0,
-        partialQuantity: productItem[i]['Partial'] ?? 0,
-        s: false,
-        isDG: productItem[i]['IsDG'] ?? false,
-        unitWeight: productItem[i]?.UnitWeight || '',
-        unitCost: productItem[i]?.UnitCost || '',
-        HTSCode: productItem[i]?.HTSCode || ''
-      };
-      this.products.push(newProduct);
-    }
-    this.addProductRow();
-
-    // Process shipment packages
-    const packItem = this.shipment.Packages || [];
-    for (let i = 0; i < packItem.length; i++) {
-      const packProduct = packItem[i].ItemsInfo || [];
-      const packProductList = [];
-
-      for (let j = 0; j < packProduct.length; j++) {
-        const newPack = {
-          product: packProduct[j]['ProductNo'] ?? '',
-          description: packProduct[j]['Description'] ?? '',
-          totalQuantity: packProduct[j]['Quantity'] ?? 0,
-          balanceQuantity: packProduct[j]['Balance'] ?? 0,
-          partialQuantity: packProduct[j]['Partial'] ?? 0,
-          isSerial: packProduct[j]['IsSerial'] ?? false,
-          isDG: packProduct[j]['IsDG'] ?? false,
+      // Clear existing data
+      this.products = [];
+      this.packedItems = [];
+      // Process shipment items
+      const productItem = this.shipment.Items || [];
+      for (let i = 0; i < productItem.length; i++) {
+        const newProduct = {
+          product: productItem[i]['ProductNo'] ?? '',
+          description: productItem[i]['Description'] ?? '',
+          epc: productItem[i]['epc'] ?? '',
+          dimension: productItem[i]['Dimension'],
+          totalQuantity: productItem[i]['Quantity'] ?? 0,
+          balanceQuantity: productItem[i]['Quantity'] ?? 0,
+          partialQuantity: productItem[i]['Partial'] ?? 0,
+          s: false,
+          isDG: productItem[i]['IsDG'] ?? false,
           unitWeight: productItem[i]?.UnitWeight || '',
           unitCost: productItem[i]?.UnitCost || '',
           HTSCode: productItem[i]?.HTSCode || ''
         };
-        packProductList.push(newPack);
+        this.products.push(newProduct);
       }
+      this.addProductRow();
 
-      const newPack = {
-        HU: packItem[i]['HU'] ?? '',
-        Weight: packItem[i]['Weight'] ?? 0,
-        WeightUnits: packItem[i]['Weightunits'] ?? 0,
-        dimension: packItem[i]['Dimension'] ?? 0,
-        dimensionUnits: packItem[i]['DimensionUnits'] ?? 0,
-        class: '',
-        tracking: packItem[i]['TrackingNumber']?? '',
-        ItemsInfo: packProductList,
-      };
-      this.packedItems.push(newPack);
+      // Process shipment packages
+      const packItem = this.shipment.Packages || [];
+      for (let i = 0; i < packItem.length; i++) {
+        const packProduct = packItem[i].ItemsInfo || [];
+        const packProductList = [];
+
+        for (let j = 0; j < packProduct.length; j++) {
+          const newPack = {
+            product: packProduct[j]['ProductNo'] ?? '',
+            description: packProduct[j]['Description'] ?? '',
+            totalQuantity: packProduct[j]['Quantity'] ?? 0,
+            balanceQuantity: packProduct[j]['Balance'] ?? 0,
+            partialQuantity: packProduct[j]['Partial'] ?? 0,
+            isSerial: packProduct[j]['IsSerial'] ?? false,
+            isDG: packProduct[j]['IsDG'] ?? false,
+            unitWeight: productItem[i]?.UnitWeight || '',
+            unitCost: productItem[i]?.UnitCost || '',
+            HTSCode: productItem[i]?.HTSCode || ''
+          };
+          packProductList.push(newPack);
+        }
+
+        const newPack = {
+          HU: packItem[i]['HU'] ?? '',
+          Weight: packItem[i]['Weight'] ?? 0,
+          WeightUnits: packItem[i]['Weightunits'] ?? 0,
+          dimension: packItem[i]['Dimension'] ?? 0,
+          dimensionUnits: packItem[i]['DimensionUnits'] ?? 0,
+          class: '',
+          tracking: packItem[i]['TrackingNumber'] ?? '',
+          ItemsInfo: packProductList,
+        };
+        this.packedItems.push(newPack);
+      }
+      this.dataService.setPackingInfoData(this.shipment.Packages);
     }
-    this.dataService.setPackingInfoData(this.shipment.Packages);
-  }
-    if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
-      this.products=[]
-      this.packedItems=[]
-      this.productDetails=[]
+    if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
+      this.products = []
+      this.packedItems = []
+      this.productDetails = []
       this.ngOnInit()
     }
-  
+
   }
-  autopackFlag : boolean = false;
-  autoscanFlag : boolean = false;
+  autopackFlag: boolean = false;
+  autoscanFlag: boolean = false;
   form: FormGroup;
   ngOnInit(): void {
     this.retrieveStoredItem();
@@ -200,10 +202,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         this.shipment = data;
         let response = this.shipment.Packages;
         for (let i = 0; i < response.length; i++) {
-           if(this.packedItems.length > 0)
-           {
+          if (this.packedItems.length > 0) {
             this.packedItems = [];
-           }
+          }
           // Calculate total weight for the current package
           const totalWeight = response[i].ItemsInfo.reduce((sum, item) => {
             const unitWeight = parseFloat(item.UnitWeight || '0');
@@ -221,18 +222,18 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             Id: response[i].id  // Store the ID for future reference
           });
         }
-        
+
         this.products = [];
         this.addProductRow();
       }
     });
     this.sharedService.getShipmentData().subscribe(data => {
       if (data) {
-       this.autopackFlag = data;
+        this.autopackFlag = data;
       }
     });
 
-      this.addProductRow(); // Automatically add one row on component initialization
+    this.addProductRow(); // Automatically add one row on component initialization
     this.form = this.fb.group({
       scanProduct: [''],
       quantity: [''],
@@ -244,24 +245,26 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       package: ['1'],
       weight: ['1']
     });
-    
+
   }
-  
-  retrieveStoredItem(value:any=null): void {
+
+  retrieveStoredItem(value: any = null): void {
     // const storedItem = this.storageService.getItem<any>('data');
     // if (storedItem) {
     //   this.Dimensions = storedItem.dimensions;
     // }
-    this.erpService.getLocationMasterData().subscribe((data) => {
-      this.locationData = data;
-      this.Dimensions = data.dimensions;
-      if(this.selectedProductRow==-1){
-        this.form.get('dimensions')?.setValue(value);
-      }
-      else if(this.selectedTableArray&&this.selectedTableArray=='products'){
-      this.products[this.selectedProductRow]['dimension']=value
-      }else if(this.selectedTableArray&&this.selectedTableArray=='packedItems'){
-      this.packedItems[this.selectedProductRow]['dimension']=value
+    this.defaultLocationService.defaultLocation$.subscribe((data) => {
+      if (Object.keys(data).length > 0) {
+        this.locationData = data;
+        this.Dimensions = data.dimensions;
+        if (this.selectedProductRow == -1) {
+          this.form.get('dimensions')?.setValue(value);
+        }
+        else if (this.selectedTableArray && this.selectedTableArray == 'products') {
+          this.products[this.selectedProductRow]['dimension'] = value
+        } else if (this.selectedTableArray && this.selectedTableArray == 'packedItems') {
+          this.packedItems[this.selectedProductRow]['dimension'] = value
+        }
       }
     });
   }
@@ -284,7 +287,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     { label: 'Box', value: 'box' },
     { label: 'Bag', value: 'bag' }
   ];
-  Dimensions:any = [];
+  Dimensions: any = [];
   dimensionsOptions = [
     { label: 'Small', value: 'small' },
     { label: 'Medium', value: 'medium' },
@@ -310,7 +313,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   deleteProduct(index: number) {
     if (this.products.length === 1) {
       const product = this.products[0];
-    
+
       // Check if the product has no data (all fields are empty or zero)
       if (!product.product && !product.description && product.totalQuantity === 0 && product.balanceQuantity === 0 && product.partialQuantity === 0) {
         // Show a warning message if there is no data
@@ -318,7 +321,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       } else {
         this.confirmPopup.showConfirm(
           'Are you sure you want to delete this product?',
-          ()=>{
+          () => {
             // Proceed with the deletion if confirmed
             product.product = '';
             product.description = '';
@@ -328,12 +331,12 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             product.isSerial = false;
             product.isDG = false;
           },
-          ()=>{
+          () => {
             //handle if neccessary
           },
         );
         // this.confirmationService.confirm({
-          
+
         //   icon: 'pi pi-info-circle',
         //   message: `
         //   <div>
@@ -372,12 +375,12 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     else {
       this.confirmPopup.showConfirm(
         'Are you sure you want to delete this product?',
-        ()=>{
+        () => {
           // Proceed with the deletion if confirmed
           this.products.splice(index, 1);
           //handle success message if neccessary
         },
-        ()=>{
+        () => {
           //handle if neccessary
         }
       );
@@ -410,189 +413,187 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       // });
     }
   }
-  
+
 
   deleteProductHU(i: number, hu: number | string) {
     if (!this.shipment || !this.shipment.Packages) {
-        return;
+      return;
     }
 
     // Find the package by HU
     const index = this.shipment.Packages.findIndex(pkg => pkg.HU == hu);
     if (index !== -1) {
-        // Extract ItemsInfo from the package before deletion
-        const itemsInfo = this.shipment.Packages[index].ItemsInfo || [];
-        // Remove from packedItems
-        const packedItemIndex = this.packedItems.findIndex(item => item.HU === hu);
-        if (packedItemIndex !== -1) {
-            this.packedItems.splice(packedItemIndex, 1);
-        } else {
-        }
+      // Extract ItemsInfo from the package before deletion
+      const itemsInfo = this.shipment.Packages[index].ItemsInfo || [];
+      // Remove from packedItems
+      const packedItemIndex = this.packedItems.findIndex(item => item.HU === hu);
+      if (packedItemIndex !== -1) {
+        this.packedItems.splice(packedItemIndex, 1);
+      } else {
+      }
 
-        // Remove the package from the array by creating a new array reference
-        this.shipment.Packages = [
-            ...this.shipment.Packages.slice(0, index),
-            ...this.shipment.Packages.slice(index + 1)
-        ];
+      // Remove the package from the array by creating a new array reference
+      this.shipment.Packages = [
+        ...this.shipment.Packages.slice(0, index),
+        ...this.shipment.Packages.slice(index + 1)
+      ];
 
-        // Bind ItemsInfo data to this.products
-        this.bindItemsInfoToProducts(itemsInfo);
+      // Bind ItemsInfo data to this.products
+      this.bindItemsInfoToProducts(itemsInfo);
 
-        this.onInputChange();
-        this.dataService.setPackingInfoData(this.shipment.Packages);
+      this.onInputChange();
+      this.dataService.setPackingInfoData(this.shipment.Packages);
     } else {
     }
-}
+  }
 
-// Method to bind ItemsInfo to this.products
-bindItemsInfoToProducts(itemsInfo: any[]): void {
+  // Method to bind ItemsInfo to this.products
+  bindItemsInfoToProducts(itemsInfo: any[]): void {
     itemsInfo.forEach(item => {
-        const newProduct = {
-            product: item.ProductNo || '',
-            description: item.Description || '',
-            totalQuantity: item.Quantity || 0,
-            balanceQuantity: item.Quantity || 0,
-            partialQuantity: item.Partial || 0,
-            s: item.s || false,
-            isDG: item.isDG || false,
-        };
-        this.products.push(newProduct);
+      const newProduct = {
+        product: item.ProductNo || '',
+        description: item.Description || '',
+        totalQuantity: item.Quantity || 0,
+        balanceQuantity: item.Quantity || 0,
+        partialQuantity: item.Partial || 0,
+        s: item.s || false,
+        isDG: item.isDG || false,
+      };
+      this.products.push(newProduct);
     });
 
-}
-
-
-deleteAll() {
-  if (this.products.length <= 1) {
-    // Show error message if trying to delete when there is only one row
-    this.warningPopup.showWarning('At least one item is required to proceed with the deletion.');
-  } else {
-    this.confirmPopup.showConfirm(
-      'Are you sure you want to delete all the product?',
-      ()=>{
-        this.products = [];
-        this.addProductRow();
-        //handle if required alert is neccessary.
-      }
-    )
-    // this.confirmationService.confirm({
-    //   icon: 'pi pi-info-circle',
-    //   message: `
-    //   <div>
-    //     <p>Are you sure you want to delete all the product?</p>
-    //     <hr />
-    //   </div>`,
-    //   header: 'Confirmation',
-    //   acceptButtonStyleClass: 'p-button-danger p-button-text',
-    //   rejectButtonStyleClass: 'p-button-text p-button-text',
-    //   acceptIcon: 'none',
-    //   rejectIcon: 'none',
-    //   accept: () => {
-    //     // Proceed with the deletion if confirmed
-    //     this.products = [];
-    //     this.addProductRow();
-    //     // this.messageService.add({
-    //     //   severity: 'success',
-    //     //   summary: 'Deleted',
-    //     //   detail: 'Product deleted successfully.',
-    //     //   life: 3000
-    //     // });
-    //   },
-    //   reject: () => {
-    //     // Handle rejection if necessary
-    //   },
-    //   key: 'positionDialog'
-    // });
-    // Clear all products and add one new row
-
   }
-}
 
-deleteAllHU()
-{
-  if (this.packedItems.length === 0) {
-    // Show error message if trying to delete when there is only one row
-    this.warningPopup.showWarning('At least one H.U. is required to proceed with the deletion.');
-  } else {
-    this.confirmPopup.showConfirm(
-      'Are you sure you want to delete this item?',
-      () => {
-        // Proceed with the deletion if confirmed
-        // this.packedItems = [];
-        let item:any = this.packedItems
-     ;
-        console.log(item);
-        const checkProducts = this.products.filter(x => x.product !== '' && x.description !== '');
-        const checkProductExistFlag = checkProducts.length === 0;
-        if(!item.autopack)
-        {
-          if (checkProductExistFlag) {
-            // If no valid products exist, map the new item to products
-            this.mapDataToProducts(this.packedItems);
-          } else {
-            // Process each item in ItemsInfo
-            item?.[0]?.ItemsInfo.forEach(info => {
-              const product = this.products.find(p => p.product === info.product);
-        
-              if (product) {
-                // Update quantities for an existing product
-                product.balanceQuantity += info.partialQuantity;
-                product.partialQuantity -= info.partialQuantity;
-                // Ensure balanceQuantity does not exceed totalQuantity
-                product.balanceQuantity = Math.min(product.balanceQuantity, product.totalQuantity);
-                // Ensure partialQuantity does not go below zero
-                product.partialQuantity = Math.max(product.partialQuantity, 0);
-                // Map the updated product data
-                this.mapDataToProducts(product);
-              } else {
-                // If the product is not found, map the new item to products
-                this.mapDataToProducts(item);
-              }
-            });
-          }
+
+  deleteAll() {
+    if (this.products.length <= 1) {
+      // Show error message if trying to delete when there is only one row
+      this.warningPopup.showWarning('At least one item is required to proceed with the deletion.');
+    } else {
+      this.confirmPopup.showConfirm(
+        'Are you sure you want to delete all the product?',
+        () => {
+          this.products = [];
+          this.addProductRow();
+          //handle if required alert is neccessary.
         }
-        // Remove the processed item from packedItems and update data service
-        this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
-        this.dataService.setPackingInfoData(this.packedItems);
-        this.packedItems = [];
-      },
-        // this.alertService.showInfo('Deleted', 'All items deleted successfully.');
-      () => {
-        // this.alertService.showInfo('Cancelled', 'Delete action cancelled.');
-      }
-    );
-    // this.confirmationService.confirm({
+      )
+      // this.confirmationService.confirm({
+      //   icon: 'pi pi-info-circle',
+      //   message: `
+      //   <div>
+      //     <p>Are you sure you want to delete all the product?</p>
+      //     <hr />
+      //   </div>`,
+      //   header: 'Confirmation',
+      //   acceptButtonStyleClass: 'p-button-danger p-button-text',
+      //   rejectButtonStyleClass: 'p-button-text p-button-text',
+      //   acceptIcon: 'none',
+      //   rejectIcon: 'none',
+      //   accept: () => {
+      //     // Proceed with the deletion if confirmed
+      //     this.products = [];
+      //     this.addProductRow();
+      //     // this.messageService.add({
+      //     //   severity: 'success',
+      //     //   summary: 'Deleted',
+      //     //   detail: 'Product deleted successfully.',
+      //     //   life: 3000
+      //     // });
+      //   },
+      //   reject: () => {
+      //     // Handle rejection if necessary
+      //   },
+      //   key: 'positionDialog'
+      // });
+      // Clear all products and add one new row
 
-    //   icon: 'pi pi-info-circle',
-    //   message: `
-    //   <div>
-    //     <p>Are you sure you want to delete all the handling units?</p>
-    //     <hr />
-    //   </div>`,
-    //   header: 'Confirmation',
-    //   acceptButtonStyleClass: 'p-button-danger p-button-text',
-    //   rejectButtonStyleClass: 'p-button-text p-button-text',
-    //   acceptIcon: 'none',
-    //   rejectIcon: 'none',
-    //   accept: () => {
-    //     // Proceed with the deletion if confirmed
-    //     this.packedItems = [];
-    //     // this.messageService.add({
-    //     //   severity: 'success',
-    //     //   summary: 'Deleted',
-    //     //   detail: 'Product deleted successfully.',
-    //     //   life: 3000
-    //     // });
-    //   },
-    //   reject: () => {
-    //     // Handle rejection if necessary
-    //   },
-    //   key: 'positionDialog'
-    // });
-    // Clear all products and add one new row
-
+    }
   }
-}
+
+  deleteAllHU() {
+    if (this.packedItems.length === 0) {
+      // Show error message if trying to delete when there is only one row
+      this.warningPopup.showWarning('At least one H.U. is required to proceed with the deletion.');
+    } else {
+      this.confirmPopup.showConfirm(
+        'Are you sure you want to delete this item?',
+        () => {
+          // Proceed with the deletion if confirmed
+          // this.packedItems = [];
+          let item: any = this.packedItems
+            ;
+          console.log(item);
+          const checkProducts = this.products.filter(x => x.product !== '' && x.description !== '');
+          const checkProductExistFlag = checkProducts.length === 0;
+          if (!item.autopack) {
+            if (checkProductExistFlag) {
+              // If no valid products exist, map the new item to products
+              this.mapDataToProducts(this.packedItems);
+            } else {
+              // Process each item in ItemsInfo
+              item?.[0]?.ItemsInfo.forEach(info => {
+                const product = this.products.find(p => p.product === info.product);
+
+                if (product) {
+                  // Update quantities for an existing product
+                  product.balanceQuantity += info.partialQuantity;
+                  product.partialQuantity -= info.partialQuantity;
+                  // Ensure balanceQuantity does not exceed totalQuantity
+                  product.balanceQuantity = Math.min(product.balanceQuantity, product.totalQuantity);
+                  // Ensure partialQuantity does not go below zero
+                  product.partialQuantity = Math.max(product.partialQuantity, 0);
+                  // Map the updated product data
+                  this.mapDataToProducts(product);
+                } else {
+                  // If the product is not found, map the new item to products
+                  this.mapDataToProducts(item);
+                }
+              });
+            }
+          }
+          // Remove the processed item from packedItems and update data service
+          this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
+          this.dataService.setPackingInfoData(this.packedItems);
+          this.packedItems = [];
+        },
+        // this.alertService.showInfo('Deleted', 'All items deleted successfully.');
+        () => {
+          // this.alertService.showInfo('Cancelled', 'Delete action cancelled.');
+        }
+      );
+      // this.confirmationService.confirm({
+
+      //   icon: 'pi pi-info-circle',
+      //   message: `
+      //   <div>
+      //     <p>Are you sure you want to delete all the handling units?</p>
+      //     <hr />
+      //   </div>`,
+      //   header: 'Confirmation',
+      //   acceptButtonStyleClass: 'p-button-danger p-button-text',
+      //   rejectButtonStyleClass: 'p-button-text p-button-text',
+      //   acceptIcon: 'none',
+      //   rejectIcon: 'none',
+      //   accept: () => {
+      //     // Proceed with the deletion if confirmed
+      //     this.packedItems = [];
+      //     // this.messageService.add({
+      //     //   severity: 'success',
+      //     //   summary: 'Deleted',
+      //     //   detail: 'Product deleted successfully.',
+      //     //   life: 3000
+      //     // });
+      //   },
+      //   reject: () => {
+      //     // Handle rejection if necessary
+      //   },
+      //   key: 'positionDialog'
+      // });
+      // Clear all products and add one new row
+
+    }
+  }
   selectedDimension: any;
 
 
@@ -616,8 +617,8 @@ deleteAllHU()
     this.productDetails = null;
     // this.showOverlay=false;
   }
-  
-  close(){
+
+  close() {
     this.displayDialogbox = false;
   }
 
@@ -626,13 +627,13 @@ deleteAllHU()
       this.dt.filterGlobal(event.target.value, 'contains');
     }
   }
-  
+
   onInputChange() {
     this.dataService.setPackingInfoData(this.packedItems);
     console.log(this.products)
   }
-    
-  
+
+
   packAllItems(): void {
     const dimensionMap = this.Dimensions.reduce((acc, dimension) => {
       acc[dimension.Name] = dimension.dimensionvalue;
@@ -640,7 +641,7 @@ deleteAllHU()
     }, {});
     // Prepare valid products by updating partialQuantity to balanceQuantity
     const validProducts = this.products
-      .filter(product => 
+      .filter(product =>
         product.product &&
         product.totalQuantity > 0 &&
         product.balanceQuantity >= 0 &&
@@ -655,7 +656,7 @@ deleteAllHU()
           dimensionvalue: dimensionvalue
         };
       });
-      console.log(validProducts);
+    console.log(validProducts);
     if (validProducts.length === 0) {
       this.warningPopup.showWarning('Please add partial quantity for at least one valid product.');
       // this.messageService.add({
@@ -667,7 +668,7 @@ deleteAllHU()
       return;
     }
 
-  
+
     // Prepare the payload
     const payload = {
       ItemsInfo: validProducts,
@@ -677,64 +678,64 @@ deleteAllHU()
       Sno: 1,
       IsInternal: true,
     };
-  
-    this.ShipNowService.packAllItems(payload).subscribe((response) => {
-        // Process each item in the response
-        response.ItemsInfo.forEach(item => {
-          const product = this.products.find(p => p.product === item.product);
-  
-          if (product) {
-            if (!product.deducted) {
-              product.deducted = true; // Mark as deducted for future saves
-            } else if (product.balanceQuantity >= item.partialQuantity) {
-              product.balanceQuantity -= item.partialQuantity;
-            } else {
-              this.warningPopup.showWarning('Balance quantity cannot be negative.');
-              // this.messageService.add({
-              //   severity: 'error',
-              //   summary: 'Error',
-              //   detail: 'Balance quantity cannot be negative.',
-              //   life: 3000
-              // });
-              return; // Stop further processing if any product is invalid
-            }
-          }
-        });
-  
-        // Check if there's already a packed item with the same ID
-        let existingPackedItem = this.packedItems.find(packedItem => packedItem.HU === response.HU);
-        this.products.forEach(product => {
-          product.balanceQuantity = 0; // Reset balance quantity after packing
-          product.partialQuantity = 0; // Reset partial quantity
-        });
-        let productFilter = this.products.filter(x => x.product != '' && x.totalQuantity != '0');
-        // Remove the filtered items from the original array
-        this.products = this.products.filter(x => !(
-          productFilter.some(filteredItem =>
-              filteredItem.product === x.product && filteredItem.totalQuantity === x.totalQuantity
-          )
-        ));
-        if (existingPackedItem) {
-          // Merge ItemsInfo for existing packed item
-          response.ItemsInfo.forEach(item => existingPackedItem.ItemsInfo.push(item));
-        } else {
-          // Add a new packed item if it doesn't exist
-          this.packedItems.push({
-            HU: response.HU,
-            Weight: response.Weight || '11',
-            WeightUnits: response.Weightunits,
-            dimension: response.Dimension || '',
-            dimensionUnits: response.DimensionUnits,
-            class: '', // You may need to adjust this field if needed
-            tracking: response.tracking || '',
-            ItemsInfo: response.ItemsInfo,
-            id: response.id,  // Store the ID for future reference,
-            orginalProductData:response
-          });
-          this.dataService.setPackingInfoData(this.packedItems);
-          this.sharedService.updateinternationalHU(this.packedItems);
 
+    this.ShipNowService.packAllItems(payload).subscribe((response) => {
+      // Process each item in the response
+      response.ItemsInfo.forEach(item => {
+        const product = this.products.find(p => p.product === item.product);
+
+        if (product) {
+          if (!product.deducted) {
+            product.deducted = true; // Mark as deducted for future saves
+          } else if (product.balanceQuantity >= item.partialQuantity) {
+            product.balanceQuantity -= item.partialQuantity;
+          } else {
+            this.warningPopup.showWarning('Balance quantity cannot be negative.');
+            // this.messageService.add({
+            //   severity: 'error',
+            //   summary: 'Error',
+            //   detail: 'Balance quantity cannot be negative.',
+            //   life: 3000
+            // });
+            return; // Stop further processing if any product is invalid
+          }
         }
+      });
+
+      // Check if there's already a packed item with the same ID
+      let existingPackedItem = this.packedItems.find(packedItem => packedItem.HU === response.HU);
+      this.products.forEach(product => {
+        product.balanceQuantity = 0; // Reset balance quantity after packing
+        product.partialQuantity = 0; // Reset partial quantity
+      });
+      let productFilter = this.products.filter(x => x.product != '' && x.totalQuantity != '0');
+      // Remove the filtered items from the original array
+      this.products = this.products.filter(x => !(
+        productFilter.some(filteredItem =>
+          filteredItem.product === x.product && filteredItem.totalQuantity === x.totalQuantity
+        )
+      ));
+      if (existingPackedItem) {
+        // Merge ItemsInfo for existing packed item
+        response.ItemsInfo.forEach(item => existingPackedItem.ItemsInfo.push(item));
+      } else {
+        // Add a new packed item if it doesn't exist
+        this.packedItems.push({
+          HU: response.HU,
+          Weight: response.Weight || '11',
+          WeightUnits: response.Weightunits,
+          dimension: response.Dimension || '',
+          dimensionUnits: response.DimensionUnits,
+          class: '', // You may need to adjust this field if needed
+          tracking: response.tracking || '',
+          ItemsInfo: response.ItemsInfo,
+          id: response.id,  // Store the ID for future reference,
+          orginalProductData: response
+        });
+        this.dataService.setPackingInfoData(this.packedItems);
+        this.sharedService.updateinternationalHU(this.packedItems);
+
+      }
       this.dataService.setPackingInfoData(this.packedItems);
       if (this.products.length === 0) {
         for (let i = 0; i < 1; i++) {
@@ -750,26 +751,26 @@ deleteAllHU()
         }
       }
       // Show success toast
-    //  this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Items packed successfully!', life: 3000 });
+      //  this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Items packed successfully!', life: 3000 });
     }, (error) => {
       // Show error toast
       this.warningPopup.showWarning('Failed to pack items. Please try again.');
       // this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Failed to pack items. Please try again.', life: 3000 });
     });
   }
-  
+
   updateArray(originalArray, itemToRemove, newItem) {
     // Remove item based on criteria (e.g., matching 'product' and 'description')
-    let updatedArray = originalArray.filter(item => 
-        !(item.product === itemToRemove.product && item.description === itemToRemove.description)
+    let updatedArray = originalArray.filter(item =>
+      !(item.product === itemToRemove.product && item.description === itemToRemove.description)
     );
-    
+
     // Add new item
     updatedArray.push(newItem);
-    
+
     return updatedArray;
-}
-  
+  }
+
 
   removeItem(index: number): void {
     this.secondTableData.splice(index, 1);
@@ -778,9 +779,8 @@ deleteAllHU()
   deletePackDetail(index: number): void {
     this.packDetails.splice(index, 1);
   }
-  setFocus(i)
-  {
-    
+  setFocus(i) {
+
   }
   // deleteItem(item: any): void {
   //   console.log(item);
@@ -829,7 +829,7 @@ deleteAllHU()
   selectProduct(product: any, i: number): void {
     console.log(product);
     // this.showOverlay = false;
-        // Extract relevant details from the selected product
+    // Extract relevant details from the selected product
     const mappedProduct = {
       product: product.ProductNo || '', // Map ProductNo
       description: product.Description || '', // Map Description
@@ -849,53 +849,52 @@ deleteAllHU()
     // Close the dialog
     this.displayDialog = false;
   }
-  
 
-  getProducts(item)
-  {
+
+  getProducts(item) {
     this.selectedProduct = item;
-    this.displayProductDetails = true; 
+    this.displayProductDetails = true;
     // this.showOverlay=true;
 
   }
-  getScaleweight(rowIndex: number){
+  getScaleweight(rowIndex: number) {
 
     this.ShipNowService.triggerMeasurement().subscribe(
       (response) => {
         // Step 1: Convert raw response to string if necessary
-      const responseStr = response.toString();
+        const responseStr = response.toString();
 
-      // Step 2: Remove special characters (STX, ETX, CR, LF)
-      const cleanedResponse = responseStr.replace(/<STX>|<ETX>|<CR>|<LF>/g, '');
+        // Step 2: Remove special characters (STX, ETX, CR, LF)
+        const cleanedResponse = responseStr.replace(/<STX>|<ETX>|<CR>|<LF>/g, '');
 
-      try {
-        // Step 3: Parse the cleaned response as JSON
-        const jsonResponse = JSON.parse(cleanedResponse);
+        try {
+          // Step 3: Parse the cleaned response as JSON
+          const jsonResponse = JSON.parse(cleanedResponse);
 
-        // Step 4: Extract the measurement data (weight, dimensions, etc.)
-        const measurement = jsonResponse.measurement;
+          // Step 4: Extract the measurement data (weight, dimensions, etc.)
+          const measurement = jsonResponse.measurement;
 
-        // Append the extracted data to the grid
-        const weight = measurement.weight;
-        const length = measurement.length;
-        const width = measurement.width;
-        const height = measurement.height;
-
-
-        // Update the specific row in the gridData array
-        this.packedItems[rowIndex].weight = weight;
-        this.packedItems[rowIndex].weight_units = measurement.weight_units;
-        this.packedItems[rowIndex].dimensions = length + "X" + width + "X" + height;
-        this.packedItems[rowIndex].dimension_units = measurement.dimensional_units;
+          // Append the extracted data to the grid
+          const weight = measurement.weight;
+          const length = measurement.length;
+          const width = measurement.width;
+          const height = measurement.height;
 
 
-        this.dataService.setPackingInfoData(this.packedItems);
+          // Update the specific row in the gridData array
+          this.packedItems[rowIndex].weight = weight;
+          this.packedItems[rowIndex].weight_units = measurement.weight_units;
+          this.packedItems[rowIndex].dimensions = length + "X" + width + "X" + height;
+          this.packedItems[rowIndex].dimension_units = measurement.dimensional_units;
 
-        // Step 5: Update the grid data array
-        //this.gridData.push({ weight, length, width, height });
-      } catch (error) {
-        console.error('Error parsing Cubiscan response:', error);
-      }
+
+          this.dataService.setPackingInfoData(this.packedItems);
+
+          // Step 5: Update the grid data array
+          //this.gridData.push({ weight, length, width, height });
+        } catch (error) {
+          console.error('Error parsing Cubiscan response:', error);
+        }
         console.log('Measurement triggered:', response);
       },
       (error) => {
@@ -903,7 +902,7 @@ deleteAllHU()
       }
     );
   }
-  productDetailsClose(){
+  productDetailsClose() {
     // this.showOverlay=false;
 
   }
@@ -911,7 +910,7 @@ deleteAllHU()
     const product = this.products[index]; // Access the product object
     const productName = product.product;  // Access the product name
     const description = product.description; // Access the description
-  
+
     // Check if the row is not empty
     if (productName || description || product.totalQuantity > 0) {
       // If the last row is being edited, add a new empty row
@@ -922,7 +921,7 @@ deleteAllHU()
       // Remove the row if it's empty and not the last one
       this.products.splice(index, 1);
     }
-  
+
     // Validate product name length
     // if (productName.length > 30) {
     //   this.messageService.add({
@@ -933,7 +932,7 @@ deleteAllHU()
     //   });
     //   this.products[index].product = productName.substring(0, 10); // Truncate to 10 characters
     // }
-  
+
     // // Validate description length
     // if (description.length > 200) {
     //   this.messageService.add({
@@ -945,76 +944,74 @@ deleteAllHU()
     //   this.products[index].description = description.substring(0, 30); // Truncate to 30 characters
     // }
   }
-  
 
-    // Method to calculate the total balance quantity
-    getTotalBalanceQuantity(): number {
-      return this.products.reduce((total, product) => {
-        return total + (product.balanceQuantity || 0);
-      }, 0);
+
+  // Method to calculate the total balance quantity
+  getTotalBalanceQuantity(): number {
+    return this.products.reduce((total, product) => {
+      return total + (product.balanceQuantity || 0);
+    }, 0);
+  }
+  autoPack() {
+
+    let weight: any = this.form.get('weight').value;
+    let packageData: any = this.form.get('package').value;
+    if (packageData === "" || packageData === undefined || packageData === null) {
+      this.warningPopup.showWarning('Please enter No of Packages.');
+      // this.messageService.add({
+      //   severity: 'error',
+      //   summary: 'Package Quantity Required',
+      //   detail: 'Please enter No of Packages.',
+      //   life: 3000
+      // });
+      return;
     }
-    autoPack() {
 
-        let weight:any = this.form.get('weight').value;
-        let packageData : any = this.form.get('package').value;
-        if(packageData === "" ||packageData === undefined || packageData === null )
-          {
-            this.warningPopup.showWarning('Please enter No of Packages.');
-            // this.messageService.add({
-            //   severity: 'error',
-            //   summary: 'Package Quantity Required',
-            //   detail: 'Please enter No of Packages.',
-            //   life: 3000
-            // });
-            return;
-          }
-          
-        if(weight === "" ||weight === undefined || weight === null )
-        {
-          this.warningPopup.showWarning('Please enter the weight.');
-          // this.messageService.add({
-          //   severity: 'error',
-          //   summary: 'Weight Required',
-          //   detail: 'Please enter the weight.',
-          //   life: 3000
-          // });
-          return;
-        }
-      // Get form values
-      const values = this.form.value;    
-      // Create an array of ItemsInfo based on the form values
-      const itemsInfo = [];
-      const numberOfPackages = Number(values.package) || 1; // Number of packages
-      const weightPerPackage = Number(values.weight) || 0; // Weight per package
-    
-      for (let i = 0; i < 1; i++) {
-        itemsInfo.push({
-          product: '',
-          description: '',
-          totalQuantity: 1, // Default values or calculated as needed
-          balanceQuantity: 1,
-          partialQuantity: 1,
-          dimension :values.dimensions.Name,
-          Weight : values.weight,
-          isDG: false,
-          sNo : 1
-        });
-      }
-    
-      // Construct the payload
-      const payload = {
-        ItemsInfo: itemsInfo,
-        SpecialServices: {}, // Assuming empty object for SpecialServices
-        Weightunits: values.weightUnits ?? '', // Set Weightunits from form or default to empty string
-        DimensionUnits: values.dimensionUnits ?? '', // Set DimensionUnits from form or default to empty string
-        Sno: values.Sno ?? 1, // Default to 1 if not provided
-        IsInternal: values.IsInternal ?? true, // Default to true if not provided
-        Weight: itemsInfo?.[0]?.Weight, // Total weight based on number of packages
-        Dimension: values.dimensions?.Name ?? '', // Dimension from dropdown or default
-        AutoPack: true, // Always set to true based on your requirement
-        NoofPackages: numberOfPackages // Number of packages
-      };
-      this.ShipNowService.autoPack(payload).subscribe((data) => {
+    if (weight === "" || weight === undefined || weight === null) {
+      this.warningPopup.showWarning('Please enter the weight.');
+      // this.messageService.add({
+      //   severity: 'error',
+      //   summary: 'Weight Required',
+      //   detail: 'Please enter the weight.',
+      //   life: 3000
+      // });
+      return;
+    }
+    // Get form values
+    const values = this.form.value;
+    // Create an array of ItemsInfo based on the form values
+    const itemsInfo = [];
+    const numberOfPackages = Number(values.package) || 1; // Number of packages
+    const weightPerPackage = Number(values.weight) || 0; // Weight per package
+
+    for (let i = 0; i < 1; i++) {
+      itemsInfo.push({
+        product: '',
+        description: '',
+        totalQuantity: 1, // Default values or calculated as needed
+        balanceQuantity: 1,
+        partialQuantity: 1,
+        dimension: values.dimensions.Name,
+        Weight: values.weight,
+        isDG: false,
+        sNo: 1
+      });
+    }
+
+    // Construct the payload
+    const payload = {
+      ItemsInfo: itemsInfo,
+      SpecialServices: {}, // Assuming empty object for SpecialServices
+      Weightunits: values.weightUnits ?? '', // Set Weightunits from form or default to empty string
+      DimensionUnits: values.dimensionUnits ?? '', // Set DimensionUnits from form or default to empty string
+      Sno: values.Sno ?? 1, // Default to 1 if not provided
+      IsInternal: values.IsInternal ?? true, // Default to true if not provided
+      Weight: itemsInfo?.[0]?.Weight, // Total weight based on number of packages
+      Dimension: values.dimensions?.Name ?? '', // Dimension from dropdown or default
+      AutoPack: true, // Always set to true based on your requirement
+      NoofPackages: numberOfPackages // Number of packages
+    };
+    this.ShipNowService.autoPack(payload).subscribe((data) => {
       data.forEach((item) => {
         const packedItem = {
           HU: item.HU, // Use HU from the response
@@ -1024,45 +1021,45 @@ deleteAllHU()
           dimensionUnits: item.DimensionUnits ?? '', // Use DimensionUnits from the response or default to empty
           class: '', // Add additional fields as needed
           tracking: '',
-          autopack : item.AutoPack,
+          autopack: item.AutoPack,
           ItemsInfo: item.ItemsInfo, // Use ItemsInfo directly from the response
         };
-    
+
         // Push the transformed item into the packedItems array
         this.packedItems.push(packedItem);
         this.shipment.Packages = [...this.packedItems];
         this.dataService.setPackingInfoData(this.packedItems);
 
       });
-          });
-      // Optionally, add new item to packedItems if needed
-      // for (let i = 0; i < numberOfPackages; i++) {
-      //   this.packedItems.push({
-      //     HU: values.Sno ?? 1,
-      //     Weight: weightPerPackage,
-      //     weightUnits: values.weightUnits ?? '', // Default or calculated as needed
-      //     dimension: values.dimensions?.Name,
-      //     dimensionUnits: values.dimensionUnits ?? '', // Default or calculated as needed
-      //     class: '',
-      //     tracking: '',
-      //     ItemsInfo: itemsInfo // Attach ItemsInfo to each packed item
-      //   });
-      // }
-      // console.log(this.packedItems);
-    }
-    
-    onPackageChange(value: string) {
-    }
-    
-    onWeightChange(value: string) {
-    }
-    
+    });
+    // Optionally, add new item to packedItems if needed
+    // for (let i = 0; i < numberOfPackages; i++) {
+    //   this.packedItems.push({
+    //     HU: values.Sno ?? 1,
+    //     Weight: weightPerPackage,
+    //     weightUnits: values.weightUnits ?? '', // Default or calculated as needed
+    //     dimension: values.dimensions?.Name,
+    //     dimensionUnits: values.dimensionUnits ?? '', // Default or calculated as needed
+    //     class: '',
+    //     tracking: '',
+    //     ItemsInfo: itemsInfo // Attach ItemsInfo to each packed item
+    //   });
+    // }
+    // console.log(this.packedItems);
+  }
+
+  onPackageChange(value: string) {
+  }
+
+  onWeightChange(value: string) {
+  }
+
   // Update the displayed data based on the current page
   updateDisplayedData() {
     const start = this.page * this.rows;
     const end = Math.min(this.productDetails.length, start + this.rows);
     this.displayedArray = this.productDetails.slice(start, end);
-    this.totalRecords=this.productDetails.length
+    this.totalRecords = this.productDetails.length
   }
 
   // Handle page change event from paginator
@@ -1072,37 +1069,37 @@ deleteAllHU()
   }
 
   // Function to map and add products to the first index of this.products array
-mapDataToProducts(data: any): void {
-  const itemsInfo = data?.[0]?.ItemsInfo || [];
+  mapDataToProducts(data: any): void {
+    const itemsInfo = data?.[0]?.ItemsInfo || [];
 
-  // Iterate over the items and add or update products
-  itemsInfo.forEach(item => {
+    // Iterate over the items and add or update products
+    itemsInfo.forEach(item => {
       // Check if the product already exists in the array
       const existingProductIndex = this.products.findIndex(p => p.product === item.product);
       if (existingProductIndex !== -1) {
-          // Update existing product
-          this.products[existingProductIndex] = {
-              ...this.products[existingProductIndex],
-              ...item
-          };
+        // Update existing product
+        this.products[existingProductIndex] = {
+          ...this.products[existingProductIndex],
+          ...item
+        };
       } else {
-          // Add new product at the first index
-          this.products.unshift({
-            product: item.product,
-            description: item.description,
-            epc : item.epc,
-            dimension : item.dimension,
-            totalQuantity: parseInt(item.totalQuantity, 10), // Ensure it's a number
-            balanceQuantity: item.partialQuantity,
-            partialQuantity: 0, // Ensure it's a number
-            s: item.s,
-            isDG: item.isDG
+        // Add new product at the first index
+        this.products.unshift({
+          product: item.product,
+          description: item.description,
+          epc: item.epc,
+          dimension: item.dimension,
+          totalQuantity: parseInt(item.totalQuantity, 10), // Ensure it's a number
+          balanceQuantity: item.partialQuantity,
+          partialQuantity: 0, // Ensure it's a number
+          s: item.s,
+          isDG: item.isDG
         });
       }
-  });
-}
+    });
+  }
   getFormValues() {
-  return this.shipment
+    return this.shipment
   }
 
   updateBalanceAfterPacking(product: Product, packedQuantity: number): void {
@@ -1120,29 +1117,29 @@ mapDataToProducts(data: any): void {
       // });
     }
   }
-  
+
   packItem(): void {
     const dimensionMap = this.Dimensions.reduce((acc, dimension) => {
       acc[dimension.Name] = dimension.dimensionvalue;
       return acc;
     }, {});
     const validProducts = this.products
-    .filter(product => 
-      product.product &&
-      product.totalQuantity > 0 &&
-      product.balanceQuantity >= 0 &&
-      product.partialQuantity > 0
-    )
-    .map(product => {
-      const dimensionvalue = dimensionMap[product.dimension] || 'Unknown';
-      // Update partialQuantity to balanceQuantity for payload
-      return {
-        ...product,
-        partialQuantity: product.balanceQuantity,
-        dimensionvalue: dimensionvalue
-      };
-    });
-  
+      .filter(product =>
+        product.product &&
+        product.totalQuantity > 0 &&
+        product.balanceQuantity >= 0 &&
+        product.partialQuantity > 0
+      )
+      .map(product => {
+        const dimensionvalue = dimensionMap[product.dimension] || 'Unknown';
+        // Update partialQuantity to balanceQuantity for payload
+        return {
+          ...product,
+          partialQuantity: product.balanceQuantity,
+          dimensionvalue: dimensionvalue
+        };
+      });
+
     if (validProducts.length === 0) {
       this.warningPopup.showWarning('Please add partial quantity for at least one valid product.');
       // this.messageService.add({
@@ -1153,7 +1150,7 @@ mapDataToProducts(data: any): void {
       // });
       return;
     }
-          // Check if any product has a negative balance quantity
+    // Check if any product has a negative balance quantity
     // Check if any product has a partial quantity greater than the balance quantity
     const hasInvalidPartialQuantity = this.products.some(product => product.partialQuantity > product.balanceQuantity);
     if (hasInvalidPartialQuantity) {
@@ -1174,7 +1171,7 @@ mapDataToProducts(data: any): void {
       Sno: 1,
       IsInternal: true,
     };
-  
+
     this.ShipNowService.packItem(payload).subscribe(
       (response) => {
         // Update the products table
@@ -1182,10 +1179,10 @@ mapDataToProducts(data: any): void {
           this.updateBalanceAfterPacking(product, product.partialQuantity);
           product.partialQuantity = 0; // Reset partial quantity
         });
-  
+
         // Remove products with zero balance from the list
         this.products = this.products.filter(product => product.balanceQuantity > 0);
-  
+
         // Check if there's already a packed item with the same HU
         const existingPackedItem = this.packedItems.find(packedItem => packedItem.HU === response.HU);
         if (existingPackedItem) {
@@ -1205,11 +1202,11 @@ mapDataToProducts(data: any): void {
             HTSCode: response?.HTSCode,
             unitCost: response?.unitCost,
             unitWeight: response?.unitWeight,
-            orginalProductData:response
+            orginalProductData: response
           });
         }
         this.sharedService.updateinternationalHU(this.packedItems);
-        
+
         this.dataService.setPackingInfoData(this.packedItems);
         // After all products are packed, create 3 empty rows if the products list is empty
         if (this.products.length === 0) {
@@ -1232,18 +1229,17 @@ mapDataToProducts(data: any): void {
       }
     );
   }
-  
+
   deleteItem(item: PackedItem): void {
     // Find the most recently added packed item (assuming the last item in packedItems is the most recent)
     // Proceed with deletion of the most recent packed item
     this.confirmPopup.showConfirm(
       'Are you sure you want to delete this packed item?',
-      ()=>{
+      () => {
         //Check if there are any existing products with valid product and description
         const checkProducts = this.products.filter(x => x.product !== '' && x.description !== '');
         const checkProductExistFlag = checkProducts.length === 0;
-        if(!item.autopack)
-        {
+        if (!item.autopack) {
           if (checkProductExistFlag) {
             // If no valid products exist, map the new item to products
             this.mapDataToProducts(item);
@@ -1251,7 +1247,7 @@ mapDataToProducts(data: any): void {
             // Process each item in ItemsInfo
             item.ItemsInfo.forEach(info => {
               const product = this.products.find(p => p.product === info.product);
-        
+
               if (product) {
                 // Update quantities for an existing product
                 product.balanceQuantity += info.partialQuantity;
@@ -1303,18 +1299,18 @@ mapDataToProducts(data: any): void {
     //         // Process each item in ItemsInfo
     //         item.ItemsInfo.forEach(info => {
     //           const product = this.products.find(p => p.product === info.product);
-        
+
     //           if (product) {
     //             // Update quantities for an existing product
     //             product.balanceQuantity += info.partialQuantity;
     //             product.partialQuantity -= info.partialQuantity;
-        
+
     //             // Ensure balanceQuantity does not exceed totalQuantity
     //             product.balanceQuantity = Math.min(product.balanceQuantity, product.totalQuantity);
-        
+
     //             // Ensure partialQuantity does not go below zero
     //             product.partialQuantity = Math.max(product.partialQuantity, 0);
-        
+
     //             // Map the updated product data
     //             this.mapDataToProducts(product);
     //           } else {
@@ -1324,9 +1320,9 @@ mapDataToProducts(data: any): void {
     //         });
     //       }
     //     }
-      
 
-      
+
+
     //     // Remove the processed item from packedItems and update data service
     //     this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
     //     this.dataService.setPackingInfoData(this.packedItems);
@@ -1336,7 +1332,7 @@ mapDataToProducts(data: any): void {
     //   },
     //   key: 'positionDialog'    });
   }
-  
+
   updateBalanceQuantity(product: any): void {
     const totalQuantity = product.totalQuantity || 0;
     const balanceQuantity = product.balanceQuantity || 0;
@@ -1368,7 +1364,7 @@ mapDataToProducts(data: any): void {
     }, {});
     // Prepare valid products by updating partialQuantity to balanceQuantity
     const validProducts = this.products
-      .filter(product => 
+      .filter(product =>
         product.product &&
         product.totalQuantity > 0 &&
         product.balanceQuantity >= 0 &&
@@ -1383,7 +1379,7 @@ mapDataToProducts(data: any): void {
           dimensionvalue: dimensionvalue
         };
       });
-      console.log(validProducts);
+    console.log(validProducts);
     if (validProducts.length === 0) {
       this.warningPopup.showWarning('Please add partial quantity for at least one valid product.');
       // this.messageService.add({
@@ -1395,49 +1391,49 @@ mapDataToProducts(data: any): void {
       return;
     }
 
-   if(this.Cartonization){
-    let data = {
-      Dimension: this.form.value.dimensions,
-      UnitWeight: this.form.value.weight,
-      //products: this.products.filter((item) => item.product && item.totalQuantity > 0 )
-      products: validProducts
-    }
-    const ref = this.dialogService.open(PackInfoComponent, {
-      header: "AI Cartonization & Auto Pack",
-      width: '90%',
-      height: '100%',
-      baseZIndex: 1,
-      closeOnEscape: false,
-      contentStyle: {height: 'calc(100% - 83px)'},
-      style: { 'min-width': '600px', 'min-height': '660px'},
-      data: data,
-    });
-    // ref.onClose.subscribe((data) => {
-    //   // if(data) {
-    //   //   this.packItem();
-    //   // }
-    // })
-
-    // When the dialog is closed, trigger the packItem() function
-    ref.onClose.subscribe((response: any) => {
-      if (response && response.pack) {
-        if(packType=="Pack"){
-          this.packItem(); // Call packItem function after closing the dialog
-        }
-        else{
-          this.packAllItems(); // Call packItem function after closing the dialog
-        }
+    if (this.Cartonization) {
+      let data = {
+        Dimension: this.form.value.dimensions,
+        UnitWeight: this.form.value.weight,
+        //products: this.products.filter((item) => item.product && item.totalQuantity > 0 )
+        products: validProducts
       }
-    });
-   }else{
-    if(packType=="Pack"){
-      this.packItem(); // Call packItem function after closing the dialog
+      const ref = this.dialogService.open(PackInfoComponent, {
+        header: "AI Cartonization & Auto Pack",
+        width: '90%',
+        height: '100%',
+        baseZIndex: 1,
+        closeOnEscape: false,
+        contentStyle: { height: 'calc(100% - 83px)' },
+        style: { 'min-width': '600px', 'min-height': '660px' },
+        data: data,
+      });
+      // ref.onClose.subscribe((data) => {
+      //   // if(data) {
+      //   //   this.packItem();
+      //   // }
+      // })
+
+      // When the dialog is closed, trigger the packItem() function
+      ref.onClose.subscribe((response: any) => {
+        if (response && response.pack) {
+          if (packType == "Pack") {
+            this.packItem(); // Call packItem function after closing the dialog
+          }
+          else {
+            this.packAllItems(); // Call packItem function after closing the dialog
+          }
+        }
+      });
+    } else {
+      if (packType == "Pack") {
+        this.packItem(); // Call packItem function after closing the dialog
+      }
+      else {
+        this.packAllItems(); // Call packItem function after closing the dialog
+      }
     }
-    else{
-      this.packAllItems(); // Call packItem function after closing the dialog
-    }
-   }
-    
+
   }
 
   onRowClick(rowIndex: number): void {
@@ -1452,8 +1448,8 @@ mapDataToProducts(data: any): void {
       product: '',
       description: '',
       totalQuantity: 0,
-      balanceQuantity:0,
-      partialQuantity:0
+      balanceQuantity: 0,
+      partialQuantity: 0
     };
     this.products.push(newRow);
   }
@@ -1463,55 +1459,55 @@ mapDataToProducts(data: any): void {
       event.preventDefault();
     }
   }
-  saveDimension(){
-    this.dimensionNameFlag=false
-    this.Dimensions.forEach((item)=>{
-      if(item.Name===this.dimensionForm.Name){
-        this.dimensionForm.Name=null
-        this.dimensionNameFlag=true
+  saveDimension() {
+    this.dimensionNameFlag = false
+    this.Dimensions.forEach((item) => {
+      if (item.Name === this.dimensionForm.Name) {
+        this.dimensionForm.Name = null
+        this.dimensionNameFlag = true
       }
     })
-    if(!this.dimensionNameFlag){
-      this.dimensionForm.LocationId=this.locationId
-    const dimesionValue=this.dimensionForm.Length+'x'+this.dimensionForm.Width+'x'+this.dimensionForm.Height
-    this.dimensionForm.dimensionvalue=dimesionValue
-    this.erpService.saveRecordData('dimensions',this.dimensionForm).subscribe(
-      (response) => {
-     this.retrieveStoredItem(this.dimensionForm.Name);
-      this.dimensionOver.hide();
-            })
+    if (!this.dimensionNameFlag) {
+      this.dimensionForm.LocationId = this.locationId
+      const dimesionValue = this.dimensionForm.Length + 'x' + this.dimensionForm.Width + 'x' + this.dimensionForm.Height
+      this.dimensionForm.dimensionvalue = dimesionValue
+      this.erpService.saveRecordData('dimensions', this.dimensionForm).subscribe(
+        (response) => {
+          this.retrieveStoredItem(this.dimensionForm.Name);
+          this.dimensionOver.hide();
+        })
 
     }
-      }
-  
-  cancelDimension(){
+  }
+
+  cancelDimension() {
     this.dimensionOver.hide()
   }
-  
+
 
   dimensionOnInputChange(field) {
     const value = this.dimensionForm[field];
-    if (value < 0 || value > 999 ) {
-      this.dimensionForm[field]=null
+    if (value < 0 || value > 999) {
+      this.dimensionForm[field] = null
     }
     this.isdimensionFormValid();
-   
-  }
-  restDimensionForm(){
-    this.dimensionForm={"LocationId":"","Name":"","Length": null,"Width": null,"Height":null,"Volume":null,"dimensionvalue":"","IsActive":true,"id":null}
 
   }
-isdimensionFormValid(): boolean {
-  return this.dimensionForm.Name && 
-         this.dimensionForm.Length !== null && 
-         this.dimensionForm.Width !== null && 
-         this.dimensionForm.Height !== null;
-}
-addDimensionOpen(event: Event,i,tableArray){
+  restDimensionForm() {
+    this.dimensionForm = { "LocationId": "", "Name": "", "Length": null, "Width": null, "Height": null, "Volume": null, "dimensionvalue": "", "IsActive": true, "id": null }
+
+  }
+  isdimensionFormValid(): boolean {
+    return this.dimensionForm.Name &&
+      this.dimensionForm.Length !== null &&
+      this.dimensionForm.Width !== null &&
+      this.dimensionForm.Height !== null;
+  }
+  addDimensionOpen(event: Event, i, tableArray) {
     if (this.dimensionOver) {
       this.dimensionOver.show(event);
-      this.selectedProductRow=i
-      this.selectedTableArray=tableArray
-}
-}
+      this.selectedProductRow = i
+      this.selectedTableArray = tableArray
+    }
+  }
 }
