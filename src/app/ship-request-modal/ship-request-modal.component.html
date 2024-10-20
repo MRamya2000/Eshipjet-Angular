@@ -52,7 +52,7 @@
             </span>
             <!-- <i class="pi pi-clock timeline-icon" (click)="showOverlay($event)" style="cursor: pointer; padding-left: 5px;"></i> -->
             <span>
-                <img src="../../assets/images/close-icon.png" class="close-icon-img vertical-align-middle"
+                <img src="../../assets/images/close-icon.png" class="close-icon vertical-align-middle"
                     (click)="closeShipScreen()" />
             </span>
         </div>
@@ -60,8 +60,8 @@
         <div class="shiprequestform-sec">
             <div class="add-ship-request-header">
                 <div class="grid m-0">
-                    <div class="col-2 pb-0 pt-0 pl-3 pr-0">
-                        <div class="col-10">
+                    <div class="col-1 pb-0 pt-0 pl-3 pr-0" style="width: 8%;">
+                        <div class="col-12">
                             <div class="attachment-icon-css">
                                 <img src="../../assets/images/attchment-icon.png" class="attachmentimagecss" />
                                 <p-dropdown class="vertical-align-middle attachment-dropdown"
@@ -70,9 +70,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-3 pb-0 pt-0 header-item-width">
+                    <div class="col-2 pb-0 pt-0 header-item-width">
                         <div class="grid m-0">
-                            <div class="col-4 pb-0">
+                            <div class="col-4 pb-0 pl-0 pr-0">
                                 <label class="lbl-css" for="ordertype"> Order Type</label>
                             </div>
                             <div class="col-8">
@@ -83,12 +83,12 @@
                         </div>
                     </div>
 
-                    <div class="col-3 pb-0 pt-0 header-item-width">
+                    <div class="col-2 pb-0 pt-0 header-item-width">
                         <div class="grid m-0">
-                            <div class="col-5 pb-0">
+                            <div class="col-5 pb-0 pl-0 pr-0">
                                 <label class="lbl-css" for="shipmenttype"> Shipment Type</label>
                             </div>
-                            <div class="col-7">
+                            <div class="col-7 pr-0">
                                 <p-dropdown id="shipmenttype" [options]="ShipmentTypes" [filter]="true"
                                     [(ngModel)]="shipment.HeaderInfo.ShipmentType" (onChange)="onShipmentType()">
                                 </p-dropdown>
@@ -96,12 +96,12 @@
                         </div>
 
                     </div>
-                    <div class="col-3 pb-0 pt-0 header-item-width">
+                    <div class="col-2 pb-0 pt-0 header-item-width">
                         <div class="grid m-0">
-                            <div class="col-4 pb-0">
+                            <div class="col-4 pb-0 pl-0">
                                 <label class="lbl-css" for="shipmenttype">Category</label>
                             </div>
-                            <div class="col-8">
+                            <div class="col-8 pl-0 pr-0">
                                 <p-dropdown id="shipmenttype" [options]="categoryOptions" [filter]="true"
                                     [(ngModel)]="shipment.HeaderInfo.category">
                                 </p-dropdown>
@@ -109,20 +109,20 @@
                         </div>
 
                     </div>
-                    <div class="col-3 pb-0 pt-0 header-item-width">
+                    <div class="col-2 pb-0 pt-0 header-item-width">
                         <div class="grid m-0">
-                            <div class="col-5 pb-0">
+                            <div class="col-6 shipmentdatecls pb-0 pl-0" >
                                 <label class="lbl-css" for="shipmenttype"> Shipment Date </label>
                             </div>
-                            <div class="col-7">
+                            <div class="col-6 pr-0 shipmentdatediv">
                                 <p-calendar class="calendar-sec" [(ngModel)]="shipment.HeaderInfo.ShipDate"
                                     showIcon="true" />
                             </div>
                         </div>
                     </div>
-                    <div class="col-3 pb-0 pt-0 header-item-width">
+                    <div class="col-2 pb-0 pt-0 header-item-width">
                         <div class="grid m-0">
-                            <div class="col-4 pb-0">
+                            <div class="col-4 pb-0 pl-0">
                                 <label class="lbl-css" for="recipient">Requester</label>
                             </div>
                             <div class="col-8">
@@ -133,6 +133,23 @@
                         </div>
 
                     </div>
+                    <div class="col-2 pb-0 pt-0 header-item-width">
+                        <div class="grid m-0">
+                            <div class="col-5 pb-0 pl-0">
+                            <div class="item details-item">
+                                <label class="lbl-css" for="returnlabel" style="float: left !important;">Return Label</label>           
+                            </div>
+                            </div>
+                            <div class="col-3" style="margin-top: 8px;"> 
+                                <p-checkbox></p-checkbox>                        
+                            <i class="fa fa-2x fa-pencil-square-o" style="font-size: 1.5rem; float: right !important;"></i>
+                            
+                        </div>
+                        </div>
+                   
+                    
+                        </div>
+
                     <div class="col-1">
 
                     </div>
@@ -152,15 +169,13 @@
                                 <div class="grid m-0">
                                     <div class="col-6 pl-0 pr-2 pt-0 pb-0">
                                         <div class="form-group">
-                                            <label for="contact" class="pt-2 pb-2">Contact Name</label>
-                                           
-                                                <div class="p-inputgroup p-input-icon-right">
-                                                    <i class="pi pi-search" style="cursor: pointer;"
-                                                        (click)="showPopup('ShipFrom')"></i>
-                                                        <input pInputText id="contact" maxlength="35"
-                                                        [(ngModel)]="shipment.ShipFrom.CONTACT" />
-                                                </div>
-
+                                            <label for="locationFrom" class="pt-2 pb-2">Company Name</label>
+                                            <div class="p-inputgroup p-input-icon-right">
+                                                <i class="pi pi-search" style="cursor: pointer;"
+                                                    (click)="showPopup('ShipFrom')"></i>
+                                                <input maxlength="35" pInputText id="locationFrom"
+                                                    [(ngModel)]="shipment.ShipFrom.COMPANY" />
+                                            </div>
                                         </div>
                                         <div class="form-group pt-3">
                                             <label for="addressLine1" class="pt-2 pb-2">Address Line 1</label>
@@ -206,13 +221,9 @@
                                     </div>
                                     <div class="col-6 pt-0 pr-0 pb-0 pl-3">
                                         <div class="form-group">
-                                            <label for="locationFrom" class="pt-2 pb-2">Company Name</label>
-                                            <div class="p-inputgroup p-input-icon-right">
-                                                <i class="pi pi-search" style="cursor: pointer;"
-                                                    (click)="showPopup('ShipFrom')"></i>
-                                                <input maxlength="35" pInputText id="locationFrom"
-                                                    [(ngModel)]="shipment.ShipFrom.COMPANY" />
-                                            </div>
+                                            <label for="contact" class="pt-2 pb-2">Contact Name</label>
+                                            <input pInputText id="contact" maxlength="35"
+                                                [(ngModel)]="shipment.ShipFrom.CONTACT" />
                                         </div>
                                        
                                         <div class="form-group pt-3">
@@ -264,16 +275,14 @@
                                 <div class="grid m-0">
                                     <div class="col-6 pl-0 pr-2 pt-0 pb-0">
                                         <div class="form-group">
-                                            <label class="shipto_labels pt-2 pb-2" for="displayName">Contact Name
+                                            <label class="shipto_labels pt-2 pb-2" for="companyNameTo">Company Name
                                             </label>
                                             <div class="p-inputgroup p-input-icon-right">
                                                 <i class="pi pi-search" style="cursor: pointer;"
-                                                (click)="showPopup('ShipTo')"></i>
-                                                    <input pInputText id="displayName" maxlength="35"
-                                                    [(ngModel)]="shipment.ShipTo.CONTACT" />
+                                                    (click)="showPopup('ShipTo')"></i>
+                                                <input pInputText maxlength="35" id="companyNameTo"
+                                                    [(ngModel)]="shipment.ShipTo.COMPANY" />
                                             </div>
-                                           
-                                           
                                         </div>
                                         <div class="form-group pt-3">
                                             <label class="shipto_labels pt-2 pb-2" for="addressLine1">Address Line 1
@@ -322,14 +331,10 @@
                                     </div>
                                     <div class="col-6 pt-0 pr-0 pb-0 pl-3">
                                         <div class="form-group">
-                                            <label class="shipto_labels pt-2 pb-2" for="companyNameTo">Company Name
+                                            <label class="shipto_labels pt-2 pb-2" for="displayName">Contact Name
                                             </label>
-                                            <div class="p-inputgroup p-input-icon-right">
-                                                <i class="pi pi-search" style="cursor: pointer;"
-                                                    (click)="showPopup('ShipTo')"></i>
-                                                <input pInputText maxlength="35" id="companyNameTo"
-                                                    [(ngModel)]="shipment.ShipTo.COMPANY" />
-                                            </div>
+                                            <input pInputText id="displayName" maxlength="35"
+                                                [(ngModel)]="shipment.ShipTo.CONTACT" />
                                         </div>
                                         
                                         <div class="form-group pt-3">
@@ -411,7 +416,7 @@
                                         <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
                                             <label for="costCenter" class="pt-2 pb-2">Cost Center</label>
                                             <p-dropdown id="costCenter" [options]="costCenters"
-                                                optionValue="name" optionLabel="name"
+                                                optionValue="description" optionLabel="description"
                                                 [(ngModel)]="shipment.CarrierDetails.CostCenter"></p-dropdown>
                                         </div>
                                        
@@ -419,7 +424,7 @@
                                             <div class="pt-3 px-1" style="width: 50%;">
                                                 <label for="costCenter" class="pt-2 pb-2">Cost Center</label>
                                                 <p-dropdown id="costCenter" [options]="costCenters"
-                                                    optionValue="name" optionLabel="name"
+                                                    optionValue="description" optionLabel="description"
                                                     [(ngModel)]="shipment.CarrierDetails.CostCenter"></p-dropdown>
                                             </div>
                                             <div class="pt-3 px-1" style="width: 50%;">
@@ -623,7 +628,7 @@
                                 <h4 class="mb-0">Products Information</h4>
                             </div>
                             <div class="col-2 py-0 text-right">
-                                <img src="../../../../assets/images/close-icon.png" class="dialog-close"  (click)="displayProductDialog = false"   />
+                                <img src="../../../../assets/images/close-icon.png" class="close-icon"  (click)="displayProductDialog = false"   />
                             </div>
                         </div>
                     </div>
