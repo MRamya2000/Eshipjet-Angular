@@ -102,10 +102,6 @@ export const thirdPartyMaster = {
     'Account #',
     'Contact Name',
     'Company Name', 
-    'Address Line 1',
-    'Address Line 2',
-    'City',
-    'State / Province',
     'Zip / Postal Code',
     'Country',
     'Status',
@@ -133,7 +129,7 @@ export const thirdPartyMaster = {
     {
        masterFormFields: [
         {
-          name: "LocationName",
+          name: "LocationId",
           label: 'Location Name ',
           type: 'dropdown',
           options: [],
