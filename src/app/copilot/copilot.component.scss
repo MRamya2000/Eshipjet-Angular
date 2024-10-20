@@ -584,9 +584,10 @@ body {
   position: relative;
   height: 52px;
   padding: 0.375rem;
+  padding-left: 0;
 }
 ::ng-deep .p-input-icon-right > i {
-  font-size: 1.6vw;
+  font-size: 200%;
   color: #060809 !important;
   position: absolute;
   right: 0.7rem;
@@ -962,6 +963,7 @@ body {
   align-items: center;
   flex-direction: column;
   width: 100%;
+  overflow-x: hidden;
   // border:1px solid red;
 }
 
@@ -970,7 +972,7 @@ body {
 }
 .input-group-wrapper {
   position: absolute;
-  bottom: 7rem;
+
   // left: 50%;
   // transform: translateX(-50%);
   width: 41vw;
@@ -981,7 +983,27 @@ body {
   // margin-right:2.2222222222vw;
   // transition: left 0.3s ease; /* Smooth transition when sidebar is opened/closed */
 }
+.not-show-logo {
+  bottom: 7rem;
+}
 
+.showlogchat {
+  width: 100% !important;
+  max-width: 625px !important;
+  padding: 0 !important;
+  margin-top: 24px;
+  
+  .chain-link-icon{
+    left: 1vw;
+    width: 5%;
+    height: 54%;
+  }
+  
+  .p-input-icon-right {
+    font-size: none !important;
+  }
+  
+}
 // .input-group-wrapper.shifted {
 //   left: calc(50% + 30%); /* Shift to the right by 30% when sidebar is open */
 //   transform: translateX(-50%);
