@@ -598,7 +598,7 @@ padding-bottom: 0px;
 
 ::ng-deep .p-card.p-component {
 background: #fff;
-padding: 1rem;
+padding: 1.5rem;
 padding-top: 0.5rem;
 padding-bottom: 0.5rem;
 box-shadow: none !important;
@@ -691,7 +691,8 @@ border-radius: 2px;
 
 .header-sec {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
+  padding-top: 22px;
 }
 
 .p-button-icon-only {
@@ -835,7 +836,6 @@ label{
   font-size: 16px !important;
   font-family: AvenirNextCyrMedium !important;
   color: #8d8d8d !important;
-  width: 170px;
 }
 ::ng-deep .p-inputtext {
   color: #514f4f !important;
@@ -1309,4 +1309,7 @@ width: 100%;
 height: 111vh;
 background-color: rgba(0, 0, 0, 0.5);
 z-index: 1000;
+}
+::ng-deep .desCriptionDev > .txtDescription{
+  height: 80px !important;
 }
