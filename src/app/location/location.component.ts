@@ -181,7 +181,7 @@ export class LocationComponent {
     'Country',
     'Status'
   ];
-  showSidebarOverlay: boolean = false;
+        showSidebarOverlay: boolean = false;
   finalColumns: any;
   thumbnailDetails: any;
   isEditLocation: boolean;
