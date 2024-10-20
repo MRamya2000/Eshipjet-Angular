@@ -10,11 +10,8 @@ import { ShipNowService } from '../services/ship-now/ship-now.service';
 import { CopilotAuthService } from '../services/copilot-auth.service';
 import { environment } from 'src/environments/environment';
 import { ImageItem } from '@ngx-gallery/core';
-<<<<<<< Updated upstream
-
-=======
 import { UtilityService } from './utility.service';
->>>>>>> Stashed changes
+
 export class Message {
   constructor(
     public author: string,
@@ -663,7 +660,19 @@ export class CopilotchatbotService {
     );
     // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
   }
-
+  // copilotchatbot.service.ts
+updateConversation(gridData: any[], lastUserInput: string) {
+  this.conversation.next([
+      new Message(
+          'bot',
+          {
+              content: gridData,
+              copilotInputMsg: lastUserInput,
+          },
+          'copilot-json-array'
+      ),
+  ]);
+}
   gridData: any;
   private calculateWidthsAndEmit(data: any[]) {
     this.copilotColumns = this.utilityService.getCopilotColumns();
@@ -828,7 +837,6 @@ export class CopilotchatbotService {
   
     return transformedData;
   };
-
   private callInferenceAPI(msg: string) {
     this.messages.push({ author: 'user', content: msg, type: 'text' });
 

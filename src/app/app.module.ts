@@ -196,8 +196,7 @@ import { QuickShipComponent } from './pages/dashboard/quick-ship/quick-ship.comp
 import { QuoteNowComponent } from './pages/dashboard/quote-now/quote-now.component';
 import { MatTooltip, MatTooltipModule } from '@angular/material/tooltip';
 import { EtradeDocumentComponent } from './masterdata/etrade-document/etrade-document.component';
-import { DynamicTableComponent } from './dynamic-table/dynamic-table.component';
-import { ChatComponent } from './chat/chat.component';
+
 
 @NgModule({ 
   declarations: [
@@ -237,8 +236,6 @@ import { ChatComponent } from './chat/chat.component';
         ShipNowComponent,
         RoutingBillingDetailsComponent,
         ShipNowPackComponent,
-        ChatComponent,
-        DynamicTableComponent,
         ShipRequestComponent,
         ShipRequestModalComponent,
         ProgressStatusComponent,

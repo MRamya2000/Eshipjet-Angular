@@ -43,7 +43,7 @@ import { BatchShippingComponent } from './batch-shipping/batch-shipping.componen
 import { QuickShipComponent } from './pages/dashboard/quick-ship/quick-ship.component';
 import { QuoteNowComponent } from './pages/dashboard/quote-now/quote-now.component';
 import { EtradeDocumentComponent } from './masterdata/etrade-document/etrade-document.component';
-import { ChatComponent } from './chat/chat.component';
+
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
@@ -201,11 +201,6 @@ const routes: Routes = [
       {
         path: 'copilot',
         component: CopilotComponent,
-        pathMatch: 'full',
-      },
-      {
-        path: 'chat',
-        component: ChatComponent,
         pathMatch: 'full',
       },
       {

@@ -1,3 +1,6 @@
+:host {
+  font-family: 'Inter', sans-serif;
+}
 .page-wrapper {
   display: flex;
   height: 100%;
@@ -970,13 +973,8 @@ body {
   bottom: 7rem;
   // left: 50%;
   // transform: translateX(-50%);
-<<<<<<< Updated upstream
-  width: 63.4722222222vw;
-  // background-color: white;
-=======
   width: 41vw;
   background-color: white;
->>>>>>> Stashed changes
   padding: 10px;
   z-index: 1000;
   margin-bottom: 2.08333333333vw;
@@ -1490,6 +1488,8 @@ body {
 .copilot-flex-container {
   display: flex;
   flex-direction: column;
+  // ***** note ******// 
+  // if you are changeing the width of the copilotcontent then you have to change the width of the utilityservice.ts ---> calculatecolumnwidth function
   width: 40vw;
   max-height: 33vw; /* Optional: Limit max width */
   margin: 0 auto; /* Center the container */

@@ -45,11 +45,8 @@ import { GalleriaModule } from 'primeng/galleria';
 import { QueryService } from '../services/query.service';
 import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
-<<<<<<< Updated upstream
 import { ThemeService } from '../theme.service';
-=======
 import { UtilityService } from './utility.service';
->>>>>>> Stashed changes
 
 @Component({
   selector: 'app-copilot',
@@ -403,11 +400,8 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
     private lightbox: Lightbox,
     private queryService: QueryService,
     private cdr: ChangeDetectorRef,
-<<<<<<< Updated upstream
-    private themeService: ThemeService
-=======
+    private themeService: ThemeService,
     private utilityService:UtilityService
->>>>>>> Stashed changes
   ) {
     this.userData = this.userContext.getDecryptedCookie('usercontext');
   }
@@ -455,7 +449,9 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
       this.respusername = objdata[0].details?.FirstName;
       this.timeOfDay = this.getTimeOfDay();
     });
-
+    // this.CopilotchatbotService.data$.subscribe((transformedData) => {
+    //   this.processResponseData(transformedData);
+    // });
     this.CopilotchatbotService.conversation.subscribe((val) => {
       console.log(val);
       this.startTypingEffect(1, val[0].content);
@@ -548,198 +544,7 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
       this.scrollToBottom();
       // this.CopilotchatbotService.messages = this.messages;
     });
-<<<<<<< Updated upstream
-    this.copilotColumns = [
-      {
-        header: 'Request ID / Label ID',
-        fieldName: 'details.HeaderInfo.DocumentNumber',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'Created Date',
-        fieldName: 'details.HeaderInfo.CreatedDate',
-        fieldType: 'Date',
-        editable: false,
-        visible: true,
-        datatype: 'date',
-      },
-      {
-        header: 'Ship Date',
-        fieldName: 'details.HeaderInfo.ShipDate',
-        fieldType: 'Date',
-        editable: false,
-        visible: true,
-        datatype: 'date',
-      },
-      {
-        header: 'Shipment Type',
-        fieldName: 'details.HeaderInfo.ShipmentType',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'Carrier Name',
-        fieldName: 'details.CarrierDetails.Carrier',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'Service Level',
-        fieldName: 'details.ServiceName',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'Tracking Number',
-        fieldName: 'details.Packages[0].TrackingNumber',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'Status',
-        fieldName: 'details.HeaderInfo.Status',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To Contact',
-        fieldName: 'details.ShipTo.CONTACT',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To Company',
-        fieldName: 'details.ShipTo.COMPANY',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-     
-
-      {
-        header: 'Ship To Address Line 1',
-        fieldName: 'details.ShipTo.ADDRESS_LINE1',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To City',
-        fieldName: 'details.ShipTo.CITY',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To State',
-        fieldName: 'details.ShipTo.STATE',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To Country',
-        fieldName: 'details.ShipTo.COUNTRY',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To Zipcode',
-        fieldName: 'details.ShipTo.ZIPCODE',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To Phone',
-        fieldName: 'details.ShipTo.PHONE',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Ship To Email',
-        fieldName: 'details.ShipTo.EMAIL',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Requester Name',
-        fieldName: 'details.HeaderInfo.CreatedUser',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Connected To',
-        fieldName: 'details.HeaderInfo.FeederSystem',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Order Type',
-        fieldName: 'details.HeaderInfo.DocumentType',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: false,
-        datatype: 'string',
-      },
-      {
-        header: 'Priority Level',
-        fieldName: 'details.HeaderInfo.PriorityLevel',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'RF ID',
-        fieldName: 'details.HeaderInfo.Rfid',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'string',
-      },
-      {
-        header: 'Updated',
-        fieldName: 'details.HeaderInfo.updated',
-        fieldType: 'Textbox',
-        editable: false,
-        visible: true,
-        datatype: 'boolean',
-      },
-    ];
-=======
     this.copilotColumns = this.utilityService.getCopilotColumns();
->>>>>>> Stashed changes
     this.columns = [
       { header: 'Carrier', alias: 'Carrier', align: 'left' },
       { header: 'serviceName', alias: 'Service Name', align: 'left' },
@@ -776,26 +581,10 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
         height: '37px',
       },
     ];
-<<<<<<< Updated upstream
 
     this.themeService.currentTheme$.subscribe(theme => {
       this.currentTheme = theme;
     });
-
-  }
-
-  isDarkTheme(): boolean {
-    return this.currentTheme === 'dark';
-  }
-  
-  getNestedValue(item: any, path: string): any {
-    return path.split('.').reduce((acc, part) => {
-      if (acc === undefined || acc === null) return undefined;
-=======
-    // this.CopilotchatbotService.columnWidths$.subscribe((widths) => {
-    //   this.columnWidths = widths;
-    //   console.log('Column Widths:', this.columnWidths);
-    // });
     this.CopilotchatbotService.columnWidths$.subscribe((widths) => {
       this.columnWidths = widths;
       this.totalMinWidth = Object.values(widths).reduce((sum, width) => sum + width, 0);
@@ -803,27 +592,44 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
       console.log('Column Widths:', this.columnWidths);
     });
   }
->>>>>>> Stashed changes
+
+  isDarkTheme(): boolean {
+    return this.currentTheme === 'dark';
+  }
+  // copilot.component.ts
+// private processResponseData(transformedData: any[]) {
+//   // Check if container width is available, set it if not
+//   if (!this.utilityService.containerWidth && this.copilotTableContainer) {
+//       setTimeout(() => {
+//           const width = this.copilotTableContainer.nativeElement.offsetWidth;
+//           this.utilityService.setContainerWidth(width);
+
+//           // Process the data after the width is set
+//           this.processDataAndCalculateWidths(transformedData);
+//       }, 0);
+//   } else {
+//       // If width is already set, proceed with data processing directly
+//       this.processDataAndCalculateWidths(transformedData);
+//   }
+// }
+
+// private processDataAndCalculateWidths(transformedData: any[]) {
+//   // Logic to process data
+//   this.gridData = transformedData;
+
+//   // Calculate widths using available container width
+//   this.columnWidths = this.utilityService.calculateColumnWidths(this.gridData);
+
+//   // Emit the processed data to the service
+//   this.copilotChatbotService.updateConversation(this.gridData, this.lastUserInput);
+// }
+  
   
   ngAfterViewInit(): void {
     // Ensure columns are adjusted after view initializes
     this.adjustColumnWidths();
   }
-  // getNestedValue(item: any, path: string): any {
-  //   return path.split('.').reduce((acc, part) => {
-  //     if (acc === undefined || acc === null) return undefined;
   
-  //     // Check if part contains array notation (e.g., Packages[0])
-  //     const match = part.match(/(\w+)\[(\d+)\]/);
-  //     if (match) {
-  //       const arrayName = match[1]; // 'Packages'
-  //       const index = parseInt(match[2], 10); // 0
-  //       return acc[arrayName] ? acc[arrayName][index] : undefined;
-  //     } else {
-  //       return acc[part]; // Regular property access
-  //     }
-  //   }, item);
-  // }
   getValue(item: any, fieldName: string): any {
     return this.utilityService.getNestedValue(item, fieldName);
   }
@@ -2099,9 +1905,10 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
 
   // Lifecycle hook to scroll after every view check
   ngAfterViewChecked() {
-    // Ensure we scroll to bottom after the view has been updated
-   // this.scrollToBottom();
+   
   }
+ 
+
 
   getScaleweight() {
     this.messages.push({ author: 'user', content: this.value, type: 'text' });

@@ -5,6 +5,10 @@ import { Injectable } from '@angular/core';
 })
 export class UtilityService {
   constructor() {}
+  public containerWidth: number = 0; 
+  setContainerWidth(width: number): void {
+    this.containerWidth = width;
+  }
   
   getCopilotColumns() {
     return [
@@ -213,16 +217,25 @@ export class UtilityService {
       // Apply a minimum width (e.g., 50px for numeric columns like age)
       columnWidths[key] = Math.max(maxWidth + 20, 50); // Add padding of 20px
     });
-     // Step 2: Adjust the first 5 columns to distribute equally within the container width
-     if (keys.length > 0) {
-      const firstFiveKeys = keys.slice(0, 5);
-      // const remainingWidth = containerWidth; // use this 
-      const remainingWidth = 100; // remove this 
-      const equalWidth = remainingWidth / firstFiveKeys.length;
+    // Step 2: Adjust the first 4 columns to set their widths
+    if (keys.length > 0) {
+      const firstFourKeys = keys.slice(0, 4);
+      this.containerWidth = this.containerWidth || (window.innerWidth * 0.40);
 
-      firstFiveKeys.forEach((key) => {
-          columnWidths[key] = equalWidth;
+      // Calculate total width occupied by the first four columns based on their content
+      let occupiedWidth = 0;
+      firstFourKeys.forEach((key) => {
+          occupiedWidth += columnWidths[key];
       });
+
+      // Calculate the remaining width for the fifth column
+      const remainingWidth = Math.max(this.containerWidth - occupiedWidth, 50);
+
+      // Ensure the fifth column takes up the remaining width or maintains a minimum width
+      if (keys.length > 4) {
+          const fifthKey = keys[4];
+          columnWidths[fifthKey] = remainingWidth;
+      }
   }
 
     return columnWidths;
@@ -271,4 +284,28 @@ export class UtilityService {
       }
     }, item);
   }
+  public buildDataArray = (data: any[], utilityService: UtilityService) => {
+    const columns = utilityService.getCopilotColumns();
+  
+    // Array to store the final transformed data
+    const transformedData = data.map(item => {
+      // Build each row based on the defined columns
+      const row = {};
+      columns.forEach(column => {
+        let fieldValue = utilityService.getNestedValue(item, column.fieldName);
+  
+        // If the field type is 'Date', format the date to 'MM/dd/yyyy'
+        if (column.fieldType === 'Date' && fieldValue) {
+          const date = new Date(fieldValue);
+          fieldValue = isNaN(date.getTime()) ? fieldValue : date.toLocaleDateString('en-US');
+        }
+  
+        row[column.header] = fieldValue;
+      });
+  
+      return row;
+    });
+  
+    return transformedData;
+  };
 }
