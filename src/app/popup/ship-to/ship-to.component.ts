@@ -4,6 +4,8 @@ import { ERPSHIPService } from 'src/app/erpship.service';
 import { GetAllDataService } from 'src/app/services/ship-now/get-all-data.service';
 import { WarningPopupComponent } from '../warning-popup/warning-popup.component';
 import { LoqateService } from 'src/app/loqate.service';
+import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-ship-to',
@@ -23,12 +25,17 @@ export class ShipToComponent implements OnInit, OnDestroy {
   @Output() shipFromResponse: EventEmitter<any> = new EventEmitter<any>();
 
   addressBook:any;
+  locationId: any;
   constructor(
     private dataService: GetAllDataService,
-    private service: ERPSHIPService,private loqateService:LoqateService
+    private service: ERPSHIPService,private loqateService:LoqateService,
+    private defaultLocationService: DefaultLocationService,
+    private cookieService: CookieService,
+
   ){}
 
   ngOnInit(): void {
+    this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.addressInputSubject.pipe(
       debounceTime(500) // Debounce for 500ms
     ).subscribe((inputValue: string) => {
@@ -236,6 +243,7 @@ retrieveAddressDetails(id: string) {
         this.service.updateShipToDetails(this.addressBook).subscribe((data) => {
           this.showPopUp = false;
           this.ngOnInit();
+          this.defaultLocationService.refreshDefaultLocation(this.locationId);
 
         })
       }
@@ -322,4 +330,5 @@ validform(){
   }
   return true
 }
+
 }

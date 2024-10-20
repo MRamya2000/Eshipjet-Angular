@@ -605,13 +605,15 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
   searchProducts(): void {
     // this.productSelectedIndex = i;
-    this.ShipNowService.getProducts().subscribe((data) => {
-      this.productDetails = data;
-      this.displayDialog = true;
-      // this.showOverlay=true;
-      this.updateDisplayedData()
-    });
+    this.defaultLocationService.defaultLocation$.subscribe((data) => {
+      if (Object.keys(data).length > 0) {
+        this.productDetails = data.products;
+        this.displayDialog = true;
+        // this.showOverlay=true;
+        this.updateDisplayedData()
+      }});
   }
+
   closeDialog(): void {
     this.displayDialog = false;
     this.productDetails = null;
@@ -1475,6 +1477,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         (response) => {
           this.retrieveStoredItem(this.dimensionForm.Name);
           this.dimensionOver.hide();
+          this.defaultLocationService.refreshDefaultLocation(this.locationId);
         })
 
     }

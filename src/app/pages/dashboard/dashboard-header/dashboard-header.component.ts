@@ -395,7 +395,7 @@ export class DashboardHeaderComponent implements OnInit {
     }
     this.rowDataFromShipRequest.setData('');
     this.searchTerm = this.searchId;
-    this.getFilterData()
+    this.searchFilter();
     this.form.controls['selectedFilter'].setValue('Delivery Order');
     this.form.controls['selectedConnection'].setValue('Manual');
     this.form.valueChanges.subscribe((value) => {
@@ -589,16 +589,6 @@ export class DashboardHeaderComponent implements OnInit {
     return carrier && typeof carrier === 'object' && carrier.CarrierName;
   }
 
-  async getFilterData() {
-    this.xfservice.getxFormRecordsByFromName('shiprequest').subscribe((shiprequestdata) => {
-      this.xfservice.getxFormRecordsByFromName('shipments').subscribe((shipmentsdata) => {
-        this.filterHistoryOrders = [...shiprequestdata, ...shipmentsdata];
-        if (this.searchId) {
-          this.searchFilter();
-        }
-      });
-    });
-  }
 
   formattedPayload: any;
   private isInitialized = false;  // Track whether initialization has occurred
@@ -805,25 +795,23 @@ export class DashboardHeaderComponent implements OnInit {
 
   filterShipment(search) {
 
-    this.xfservice.getShipmentByDocumentNo(search).subscribe({
+    this.xfservice.getShippedShipmentByDocumentNo(search).subscribe({
       next: (response: any) => {
         if (response && response.length > 0) {
           this.shipment = response[0].details;
         }
         else {
-          var filterData = this.filterHistoryOrders.filter(
-            (item) => item.details?.HeaderInfo?.DocumentNumber === search.toString()
-          );
-          if (filterData.length > 0) {
-            this.shipment = filterData[0].details;
-
-          }
-          else {
-            // this.dataEmitter.emit(this.shipment);
-            this.warningPopup.showWarning('Order record not found');
-            return;
-          }
-
+          this.xfservice.getOpenShipmentByDocumentNo(search).subscribe({
+            next: (response: any) => {
+              if (response.length > 0) {
+                this.shipment = response[0].details;
+              }
+              else {
+                // this.dataEmitter.emit(this.shipment);
+                this.warningPopup.showWarning('Order record not found');
+                return;
+              }
+            }});
         }
         if (this.isFromShipNow) {
           this.shipment.HeaderInfo.ShipmentType = "Business"
