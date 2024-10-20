@@ -107,67 +107,93 @@
       </div>
 
       <div class="row col-12 pt-0 pb-0 pr-0">
-      <div class="form-group col-6 px-2 pr-0">   
-        <div>
-          <label for="locationName">Location Name</label>
-        </div>     
-        <div class="pt-0">            
-        <p-dropdown [options]="locations" optionLabel="LocationName"
-        optionValue="LocationId" [autoDisplayFirst]="false" [(ngModel)]="costCenterFormData.LocationId"
-        id="location" [filter]="true" placeholder="Select Location">
-    </p-dropdown>       
-    </div>
-    
-    </div>
-    <div class="form-group col-6 pr-0">        
-      <label for="managername">Code</label>
-      <input pInputText maxlength="35" id="costcentercode" type="text" [(ngModel)]="costCenterFormData.code">        
-  </div>
+          <div class="form-group col-12 ps-2 pe-0">   
+            <div>
+              <label for="locationName">Location Name</label>
+            </div>     
+            <div class="pt-2 pr-0">            
+              <p-dropdown [options]="locations" optionLabel="LocationName"
+              optionValue="LocationId" [autoDisplayFirst]="false" [(ngModel)]="costCenterFormData.LocationId"
+              id="location" [filter]="true" placeholder="Select Location">
+            </p-dropdown>       
+          </div>
+        </div>
+      </div>
+      <div class="row col-12 pr-0">
+        <div class="form-group col-6">        
+          <label for="managername">Cost Center Code</label>
+          <div class="pt-2">
+            <input pInputText maxlength="35" id="costcentercode" type="text" [(ngModel)]="costCenterFormData.code">        
+          </div>
+        </div>
+          <div class="form-group col-6 pr-0">
+              <label for="">Cost Center Name</label>
+              <div class="pt-2">
+                <input pInputText maxlength="35" id="costcenterName" type="text">        
+              </div>
+          </div>
       </div>
       <div class="row col-12 pt-0 pb-0 pr-0">
-       
-      <div class="form-group col-6 px-2 pr-0">
-        <label for="locationName">Description</label>
-        <input pInputText maxlength="35" id="description" type="text" [(ngModel)]="costCenterFormData.description">
+        <div class="form-group pl-2 pr-0">
+          <label for="locationName">Description</label>
+          <div class="desCriptionDev pt-2">
+            <input pInputText maxlength="35" id="description" class="txtDescription" [style]="{'height': '80px'}" type="text"  [(ngModel)]="costCenterFormData.description">
+          </div>
+        </div>
       </div>
-      
-      <div class="form-group col-6 pr-0">
-        <label for="locationName">Name</label>
-        <input pInputText maxlength="35" id="costcentername" type="text" [(ngModel)]="costCenterFormData.name">
+      <div class="row col-12 pt-0 pb-0 pr-0" style="display: none;">
+        <div class="form-group col-6 pr-0">
+          <label for="locationName">Name</label>
+          <div class="pt-2">
+            <input pInputText maxlength="35" id="costcentername" type="text" [(ngModel)]="costCenterFormData.name">
+          </div>
+        </div>
       </div>
+ 
 
+        <div class="row col-12 pb-0 pr-0"> 
+        <div class="form-group col-6 pl-2">        
+          <label for="managername">Manager Name</label>
+          <div class="pt-2">
+            <input pInputText maxlength="35" id="managername" type="text" [(ngModel)]="costCenterFormData.managername">        
+          </div>
+      </div>
+      <div class="form-group col-6 pr-0">         
+        <label for="phoneNo">Manager Phone</label>
+        <div class="pt-2">
+          <input pInputText phoneInput maxlength="15" id="code" type="text" [(ngModel)]="costCenterFormData.Phone">
+        </div>
     </div>
 
-        <div class="row col-12 pt-0 pb-0 pr-0"> 
-        <div class="form-group col-6 px-2 pr-0">        
-          <label for="managername">Approval Manager Name</label>
-          <input pInputText maxlength="35" id="managername" type="text" [(ngModel)]="costCenterFormData.managername">        
-      </div>
-      <div class="form-group col-6 pr-0">        
-        <label for="managerEmail">Approval Manager Email</label>
-        <input pInputText maxlength="35" id="managerEmail" type="mail" [(ngModel)]="costCenterFormData.manageremail">        
-      </div>
 
       </div>
 
-      <div class="row col-12 pt-0 pb-0 pr-0">
-        <div class="form-group col-6 px-2">         
-            <label for="phoneNo">Phone No</label>
-            <input pInputText phoneInput maxlength="15" id="code" type="text" [(ngModel)]="costCenterFormData.Phone">
+      <div class="row col-12 pb-0 pr-0">
+        <div class="form-group col-6">        
+          <label for="managerEmail">Manager Email</label>
+          <div class="pt-2">
+            <input pInputText maxlength="35" id="managerEmail" type="mail" [(ngModel)]="costCenterFormData.manageremail">        
+          </div>
         </div>
         <div class="form-group col-6 pr-0">         
-          <label for="accountNo">Account No</label>
-          <input pInputText maxlength="35" id="code" type="text" [(ngModel)]="costCenterFormData.AccountNo">
+          <label for="accountNo">Email Notification</label>
+          <div class="pt-2">
+            <p-dropdown [options]="locations" optionLabel="Email Notification"
+            optionValue="emailNotification" [autoDisplayFirst]="false" placeholder="Select"
+            id="Notification" [filter]="true">
+          </p-dropdown> 
+          </div>
       </div>
       </div>
 
-        <div class="row col-12 pt-0 pb-0 pr-0"> 
+        <div class="row col-12 pb-0 pr-0"> 
           <div class="switch-container col-2 pr-1" style="padding-top: 0.9rem !important;">
             <label class="p-0 pr-1 mb-2 ml-1" for="status">Status</label>
-            <p-inputSwitch id="status" [(ngModel)]="costCenterFormData.IsActive"></p-inputSwitch>
+            <div class="pt-1 ms-3">
+              <p-inputSwitch id="status" [(ngModel)]="costCenterFormData.IsActive"></p-inputSwitch>
+            </div>
           </div>
-         
-          </div>
+        </div>
 
           
       </p-card>
@@ -178,7 +204,7 @@
   </div>
   <ng-template pTemplate="footer">
     <div class="row p-fluid pt-0">
-        <div class="d-flex">
+        <div class="d-flex pr-2">
        
             <div class="p-d-flex footer-save">
               <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="save()">Save</button>
