@@ -16,6 +16,7 @@ import { LayoutService } from '../services/layout.service';
 import { SidenavService } from '../services/sidenav.service';
 import { ThemeService } from '../theme.service';
 import { DropdownChangeEvent } from 'primeng/dropdown'; 
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-topbar',
@@ -53,6 +54,8 @@ export class AppTopBarComponent {
   selectedDateFormat: string = 'dd/mm/yyyy';
   selectedTimeZone: string = 'ist';
   settingsFlag: boolean = false;
+  showCustomizeMenu: boolean = false;
+  routerSubscription: Subscription;
 
   items = [
     {
@@ -163,7 +166,22 @@ export class AppTopBarComponent {
         this.themeService.setTheme(event.url === 'home/copilot' ? this.selectedTheme : 'light');
       }
     });
+
+    this.routerSubscription = this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        // Check if the current route matches '/customize-shipper-copilot'
+        this.showCustomizeMenu = this.router.url === '/home/copilot';
+      }
+    });
   }
+
+  ngOnDestroy(): void {
+    // Unsubscribe when component is destroyed to prevent memory leaks
+    if (this.routerSubscription) {
+      this.routerSubscription.unsubscribe();
+    }
+  }
+  
   private updateLayout() {
     // Get elements for content and topbar
     const contentWrapper = document.querySelector('.content-wrapper');
