@@ -15,6 +15,16 @@
               <span>{{ action.label }}</span>
             </div>
           </div>
+          <div class="input-group-wrapper showlogchat" 
+          [ngClass]="{'margin-left-open': isSidebarOpen, 'margin-left-closed': !isSidebarOpen}">
+          <div class="p-inputgroup input-group-wrapper-child p-input-icon-right">
+            <img class="chain-link-icon" src="assets/images/chain-link.png" (click)="toggleConnectPopup()"  #chainIcon />
+            <input class="copilotinput" [(ngModel)]="value" placeholder="Message ShipperCopilot" (keyup.enter)="sendMessage()"
+              type="text" aria-label="Recipient's username" aria-describedby="button-addon2" />
+            <i class="fa-solid fa-circle-arrow-up" (click)="sendMessage()"></i>
+            <!-- Triggers API call when icon is clicked -->
+          </div>
+        </div>
         </ng-container>
       </div>
 
@@ -258,11 +268,11 @@
         </div>
       </div>
 
-      <div class="input-group-wrapper" [ngStyle]="showLogo ? { 'bottom': '31rem' } : {}"
-        [ngClass]="{'margin-left-open': isSidebarOpen, 'margin-left-closed': !isSidebarOpen}">
+      <div class="input-group-wrapper"  *ngIf="!showLogo"
+        [ngClass]="{'margin-left-open': isSidebarOpen, 'margin-left-closed': !isSidebarOpen, 'not-show-logo': !showLogo}">
         <div class="p-inputgroup input-group-wrapper-child p-input-icon-right">
           <img class="chain-link-icon" src="assets/images/chain-link.png" (click)="toggleConnectPopup()"  #chainIcon />
-          <input class="copilotinput" [(ngModel)]="value" [placeholder]="timeOfDay" (keyup.enter)="sendMessage()"
+          <input class="copilotinput" [(ngModel)]="value" placeholder="Message ShipperCopilot" (keyup.enter)="sendMessage()"
             type="text" aria-label="Recipient's username" aria-describedby="button-addon2" />
           <i class="fa-solid fa-circle-arrow-up" (click)="sendMessage()"></i>
           <!-- Triggers API call when icon is clicked -->
