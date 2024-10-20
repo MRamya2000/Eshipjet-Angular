@@ -3546,7 +3546,7 @@ this.shipment.ShipFrom=value
 
 filterShipment(search) {
 
-  this.xfservice.getShipmentByDocumentNo(search).subscribe({
+  this.xfservice.getShippedShipmentByDocumentNo(search).subscribe({
     next: (response:any) => {
 
       if(response && response.length>0){

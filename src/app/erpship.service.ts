@@ -552,8 +552,13 @@ export class ERPSHIPService {
   getxFormRecordsByFromName(formName: any): Observable<any> {
     return this.http.get<any>(this.sourceurl + '/formOperations/' + formName);
   }
-  getShipmentByDocumentNo(documentNo: any): Observable<any> {
+
+  getShippedShipmentByDocumentNo(documentNo: any): Observable<any> {
     return this.http.get<any>(this.sourceurl + '/shipments/' + documentNo);
+  }
+
+  getOpenShipmentByDocumentNo(documentNo: any): Observable<any> {
+    return this.http.get<any>(this.sourceurl + '/shipments/openRequest/' + documentNo);
   }
 
   getdatafromfilters(payload: any): Observable<any> {

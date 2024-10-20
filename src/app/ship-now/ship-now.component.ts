@@ -157,7 +157,7 @@ export class ShipNowComponent {
       }
     });
     const payload = {
-      "locationid": "1001",
+      "locationid": this.locationId,
       "defaultmodules": [
         "erp",
         "carriers",
