@@ -229,12 +229,16 @@ export class UtilityService {
       });
 
       // Calculate the remaining width for the fifth column
-      const remainingWidth = Math.max(this.containerWidth - occupiedWidth, 50);
+      // const remainingWidth = Math.max(this.containerWidth - occupiedWidth, 150);
 
       // Ensure the fifth column takes up the remaining width or maintains a minimum width
       if (keys.length > 4) {
           const fifthKey = keys[4];
+          const contentBasedWidth = columnWidths[fifthKey];
+          const remainingWidth = Math.max(this.containerWidth - occupiedWidth, 150);
           columnWidths[fifthKey] = remainingWidth;
+          // Ensure the fifth column uses the maximum of its content width or remaining width
+          columnWidths[fifthKey] = Math.max(contentBasedWidth, remainingWidth);
       }
   }
 
