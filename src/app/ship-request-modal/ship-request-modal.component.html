@@ -399,7 +399,7 @@
                                         <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
                                             <label for="costCenter" class="pt-2 pb-2">Cost Center</label>
                                             <p-dropdown id="costCenter" [options]="costCenters"
-                                                optionValue="description" optionLabel="description"
+                                                optionValue="name" optionLabel="name"
                                                 [(ngModel)]="shipment.CarrierDetails.CostCenter"></p-dropdown>
                                         </div>
                                        
@@ -407,7 +407,7 @@
                                             <div class="pt-3 px-1" style="width: 50%;">
                                                 <label for="costCenter" class="pt-2 pb-2">Cost Center</label>
                                                 <p-dropdown id="costCenter" [options]="costCenters"
-                                                    optionValue="description" optionLabel="description"
+                                                    optionValue="name" optionLabel="name"
                                                     [(ngModel)]="shipment.CarrierDetails.CostCenter"></p-dropdown>
                                             </div>
                                             <div class="pt-3 px-1" style="width: 50%;">
