@@ -382,6 +382,11 @@ export class DashboardHeaderComponent implements OnInit {
     this.filterForm.get('locationid').valueChanges.subscribe((selectedLocationId) => {
       this.filterCarriersByLocation(selectedLocationId);
       this.filterERPByLocation(selectedLocationId);
+      this.form.controls['selectedFilter'].setValue('Delivery Order');
+      this.form.controls['selectedConnection'].setValue('Manual');
+      this.searchId = this.rowDataFromShipRequest.getData();
+      this.form.get('searchTerm')?.setValue(this.rowDataFromShipRequest.getData());
+      this.populateData();
     });
     this.today = new Date();
     this.form.patchValue({
@@ -389,26 +394,27 @@ export class DashboardHeaderComponent implements OnInit {
       shipDate: this.today,
       searchTerm: ''
     });
-    this.searchId = this.rowDataFromShipRequest.getData();
     if (!this.searchId) {
       this.isFromShipNow = true
     }
-    this.rowDataFromShipRequest.setData('');
+    // this.rowDataFromShipRequest.setData('');
     this.searchTerm = this.searchId;
-    this.form.get('searchTerm')?.setValue(this.searchId);
-
+    console.log(this.searchTerm);
+    
+  
     this.searchFilter();
-    this.form.controls['selectedFilter'].setValue('Delivery Order');
-    this.form.controls['selectedConnection'].setValue('Manual');
-    this.form.valueChanges.subscribe((value) => {
-      this.populateData();
-    });
+
     let dataFromShipRequest = this.rowDataFromShipRequest.getShipFromData();
     if (dataFromShipRequest) {
       this.shipment = dataFromShipRequest;
     }
   }
   ngOnChanges(changes: SimpleChanges) {
+    if(this.shipments)
+    {
+      console.log("Changes Called",this.shipments);
+    }
+
     // Check for changes in shipment or specifically the country
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.ngOnInit();
@@ -418,6 +424,11 @@ export class DashboardHeaderComponent implements OnInit {
     const payload = this.transformData(this.filterForm.value);
     this.getShipments(payload)
   }
+
+  onFilterChange(event: any) {
+    this.populateData();
+  }
+  
 
   transformData(data: any): any {
     // Extract the IDs from nested objects and construct the payload
@@ -835,7 +846,7 @@ export class DashboardHeaderComponent implements OnInit {
     //   ? this.searchId.toString()
     //   : this.form.get('searchTerm')?.value;
 
-    let searchTerm = this.form.get('searchTerm')?.value;
+    let searchTerm = this.form.get('searchTerm')?.value || this.rowDataFromShipRequest.getData();
     searchTerm = typeof searchTerm == 'string' ? searchTerm.trim() : searchTerm;
     if (!searchTerm) {
       this.showWarning = true;
@@ -953,19 +964,21 @@ export class DashboardHeaderComponent implements OnInit {
   }
 
   populateData() {
+    console.log("called");
     let erp = this.form.get('selectedConnection').value;
     let documentid: any = this.form.get('selectedFilter').value;
 
     const constructPayload = {
       FeederSystem: erp,
-      DocumentNumber: this.form.get('searchTerm').value,
+      DocumentNumber: this.searchTerm || this.rowDataFromShipRequest.getData(),
       DocumentType: documentid,
-      ShipDate: this.history_filters?.shipDateFrom,
+      ShipDate: this.today.toISOString(),
       ShipmentType: erp || '', // If there's a form control for ShipmentType
       Location: this.locationId, // If there's a form control for Location
       ERP: erp,
       TotalWeight: '020', // Default to "020" if not set
     };
+    console.log(constructPayload);
     this.dataService.setDashboardData(constructPayload);
   }
 

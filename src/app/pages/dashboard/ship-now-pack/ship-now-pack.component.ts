@@ -650,12 +650,12 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         product.partialQuantity >= 0
       )
       .map(product => {
-        const dimensionvalue = dimensionMap[product.dimension] || 'Unknown';
+        // const dimensionvalue = dimensionMap[product.dimension] || 'Unknown';
         // Update partialQuantity to balanceQuantity for payload
         return {
           ...product,
           partialQuantity: product.balanceQuantity,
-          dimensionvalue: dimensionvalue
+          dimensionvalue: product.Dimension
         };
       });
     console.log(validProducts);
@@ -726,7 +726,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           HU: response.HU,
           Weight: response.Weight || '11',
           WeightUnits: response.Weightunits,
-          dimension: response.Dimension || '',
+          dimension: response.ItemsInfo?.[0]?.dimension || '',
           dimensionUnits: response.DimensionUnits,
           class: '', // You may need to adjust this field if needed
           tracking: response.tracking || '',
@@ -736,7 +736,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         });
         this.dataService.setPackingInfoData(this.packedItems);
         this.sharedService.updateinternationalHU(this.packedItems);
-
+        console.log(this.packedItems);
       }
       this.dataService.setPackingInfoData(this.packedItems);
       if (this.products.length === 0) {
@@ -954,6 +954,41 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       return total + (product.balanceQuantity || 0);
     }, 0);
   }
+  autoPackSelectedDimension : any;
+  onDimensionChange(event: any) {
+    console.log(event);
+    // Get the selected dimension from the dropdown event value
+    const selectedDimension = event.value;
+  
+    // Log the selected dimension
+    console.log('Selected Dimension:', selectedDimension);
+  
+    // Check and log available dimensions
+    console.log('Available Dimensions:', this.Dimensions);
+  
+    // If additional logic is needed, you can add it here, for example:
+    // Find the selected dimension from the available dimensions array
+    const foundDimension = this.Dimensions.find((dim: any) => dim.id === selectedDimension);
+    
+    if (foundDimension) {
+      console.log('Found Dimension:', foundDimension);
+      this.autoPackSelectedDimension = foundDimension.dimensionvalue;
+      // Log or use the constructed dimension string
+      console.log('Constructed Dimension String:', this.autoPackSelectedDimension);
+  
+      // You can further use this dimensionString as needed in your application
+    } else {
+      console.log('Dimension not found in the list');
+    }
+  }
+  getNameFromDimension(dimensionValue: string): string {
+    // Find the dimension object that matches the given dimensionValue
+    const foundDimension = this.Dimensions.find((dim: any) => dim.dimensionvalue === dimensionValue);
+    
+    // If found, return the 'Name' of the dimension, otherwise return a default value
+    return foundDimension ? foundDimension.Name : '';
+  }
+  
   autoPack() {
 
     let weight: any = this.form.get('weight').value;
@@ -993,7 +1028,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         totalQuantity: 1, // Default values or calculated as needed
         balanceQuantity: 1,
         partialQuantity: 1,
-        dimension: values.dimensions.Name,
+        dimension: this.autoPackSelectedDimension,
         Weight: values.weight,
         isDG: false,
         sNo: 1
@@ -1009,10 +1044,11 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       Sno: values.Sno ?? 1, // Default to 1 if not provided
       IsInternal: values.IsInternal ?? true, // Default to true if not provided
       Weight: itemsInfo?.[0]?.Weight, // Total weight based on number of packages
-      Dimension: values.dimensions?.Name ?? '', // Dimension from dropdown or default
+      Dimension: this.autoPackSelectedDimension ?? '', // Dimension from dropdown or default
       AutoPack: true, // Always set to true based on your requirement
       NoofPackages: numberOfPackages // Number of packages
     };
+    console.log(payload);
     this.ShipNowService.autoPack(payload).subscribe((data) => {
       data.forEach((item) => {
         const packedItem = {

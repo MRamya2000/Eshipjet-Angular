@@ -116,11 +116,12 @@ this.zIndexService.setZIndex(true);
   onPageRangeChange(event: { start: number; end: number }) {
     this.pageRangeChangeToParent.emit(event);
   }
-  callParentView(data): void {
+  callParentView(shipRequest: any) {
     if (this.sharedViewFunction) {
-      this.sharedViewFunction(data); 
+      this.sharedViewFunction(shipRequest);
     }
   }
+  
   callParentOpenStatusbar(data){
     if(data?.HeaderInfo?.Status=='Open'){
       return;

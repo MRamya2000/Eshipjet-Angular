@@ -8,6 +8,8 @@ import { Component, Input, SimpleChanges, ViewEncapsulation } from '@angular/cor
 })
 export class DialogTableComponent {
   @Input() displayedData: any[] = [];
+  @Input() dimensions: any[] = [];
+
   @Input() columns: any[] = [];
   @Input() sharedViewFunction!: (data: any) => void;
   @Input() snoFlag: boolean;
@@ -18,7 +20,6 @@ export class DialogTableComponent {
   totalRecords = 0;
 
   ngOnInit(){
-  
    }
 
    ngOnChanges(changes: SimpleChanges): void {
@@ -57,8 +58,27 @@ export class DialogTableComponent {
     const end = Math.min(this.displayedData.length, start + this.rows);
     this.displayedArray = this.displayedData.slice(start, end);
     this.totalRecords=this.displayedArray.length
+    this.updateDimensionsWithNames();
 
   }
+
+  updateDimensionsWithNames(): void {
+    console.log(this.dimensions);
+    console.log(this.displayedArray);
+    this.displayedArray.forEach(item => {
+      // Find the corresponding dimension by the dimension value
+      console.log(item);
+      const foundDimension = this.dimensions.find((dim: any) => dim.dimensionvalue === item.Dimension);
+      
+      // If a matching dimension is found, update the Dimension to the dimension Name
+      if (foundDimension) {
+        item.Dimension = foundDimension.Name;
+      }
+    });
+  
+    console.log(this.displayedData);  // Check if the Dimension values are updated
+  }
+  
 
   
   // Handle page change event from paginator

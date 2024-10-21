@@ -31,9 +31,13 @@
         </div>
       </div>
     </div>
-    <app-config-table *ngIf="isDataLoaded" [displayedData]="carriercatalogDataBackup"
-                      [columns]="finalColumns" [sharedViewFunction]="editcarriercatalogSidebar.bind(this)"
-                      [ConfigKey]="ConfigKey"></app-config-table>
+    <app-config-table *ngIf="isDataLoaded" 
+    [displayedData]="carriercatalogDataBackup"
+    [columns]="finalColumns" 
+    [sharedViewFunction]="editcarriercatalogSidebar.bind(this)" 
+    [ConfigKey]="ConfigKey">
+</app-config-table>
+
   </div>
 </div>
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
@@ -94,12 +98,19 @@
           <th>Connection Type</th>
           <th class="text-center">Status</th>
           <th>Actions</th>
+          <th>
+            <span (click)="addNewRow()" 
+                  style="cursor: pointer; color: #8d8d8d;" 
+                  aria-label="Add Service">
+              <i class="pi pi-plus" style="font-size: 1.5em;"></i>
+            </span>
+          </th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-carrierService let-i="rowIndex">
         <tr [formGroup]="carrierService"> <!-- Correctly referencing each form group -->
           <td>{{ i + 1 }}</td>
-          <td><input pInputText formControlName="ServiceName" placeholder="Service Name"  (input)="manageRows(i)" 
+          <td><input pInputText formControlName="ServiceName" placeholder="Service Name"  
             maxlength="30"  style="width: 100%;" /></td>
           <td><input pInputText formControlName="ServiceCode" placeholder="Service Code" style="width: 100%;" /></td>
           <td>
