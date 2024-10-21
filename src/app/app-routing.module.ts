@@ -306,6 +306,12 @@ const routes: Routes = [
         pathMatch: 'full',
         data:{masterName: 'motMaster'}
       },
+      {
+        path: 'packagetypes',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'packageTypesMaster'}
+      },
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,

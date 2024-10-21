@@ -20,6 +20,8 @@ import * as XLSX from 'xlsx';
 import {ltlMaster} from '../masters-json-data/ltlMaster';
 import {nmfcMaster} from '../masters-json-data/nmfcMaster';
 import {motMaster} from '../masters-json-data/motMaster';
+import {packageTypesMaster} from '../masters-json-data/packageTypesMaster';
+
 
 
 
@@ -46,6 +48,7 @@ export class CommonMasterComponent {
     ltlMaster,
     nmfcMaster,
     motMaster,
+    packageTypesMaster,
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
