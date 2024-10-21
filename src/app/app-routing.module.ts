@@ -45,6 +45,7 @@ import { BatchShippingComponent } from './batch-shipping/batch-shipping.componen
 import { QuickShipComponent } from './pages/dashboard/quick-ship/quick-ship.component';
 import { QuoteNowComponent } from './pages/dashboard/quote-now/quote-now.component';
 import { EtradeDocumentComponent } from './masterdata/etrade-document/etrade-document.component';
+import { CarrierAccountConfigComponent } from './carrier-account-config/carrier-account-config.component';
 
 
 const routes: Routes = [
@@ -250,6 +251,11 @@ const routes: Routes = [
       {
         path: 'roles',
         component: UserRolesComponent,
+        pathMatch: 'full',
+      },
+      {
+        path: 'carrieraccounts',
+        component: CarrierAccountConfigComponent,
         pathMatch: 'full',
       },
       {
