@@ -288,6 +288,12 @@ const routes: Routes = [
         pathMatch: 'full',
         data:{masterName: 'orderTypesMaster'}
       },
+      {
+        path: 'ltlclass',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'ltlMaster'}
+      },
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,
