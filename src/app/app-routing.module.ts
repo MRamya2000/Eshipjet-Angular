@@ -294,6 +294,12 @@ const routes: Routes = [
         pathMatch: 'full',
         data:{masterName: 'ltlMaster'}
       },
+      {
+        path: 'nmfc',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'nmfcMaster'}
+      },
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,
