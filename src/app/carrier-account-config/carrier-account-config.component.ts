@@ -66,7 +66,7 @@ export class CarrierAccountConfigComponent {
     },
     {
       header: 'Cost Center Name',
-      fieldName: 'carrierAccountName',
+      fieldName: 'CostCenterName',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
