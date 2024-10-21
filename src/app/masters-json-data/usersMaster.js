@@ -260,49 +260,49 @@ export const userMaster = {
       masterFormFields:[
       
         {
-          name: "IsActive",
+          name: "emailActive",
           label: 'Email',
           type: 'inputSwitch',
           cls: 'btnSwitchCls',
           valueType:'boolean'
       },
       {
-        name: "IsActive",
+        name: "smsActive",
         label: 'SMS',
         type: 'inputSwitch',
         cls: 'btnSwitchCls',
         valueType:'boolean'
     },
     {
-      name: "IsActive",
+      name: "whatsappActive",
       label: 'Whatsapp',
       type: 'inputSwitch',
       cls: 'btnSwitchCls',
       valueType:'boolean'
   },
   {
-    name: "IsActive",
+    name: "receivedActive",
     label: 'Received',
     type: 'inputSwitch',
     cls: 'btnSwitchCls',
     valueType:'boolean'
 },
 {
-  name: "IsActive",
+  name: "deliveredActive",
   label: 'Delivered',
   type: 'inputSwitch',
   cls: 'btnSwitchCls',
   valueType:'boolean'
 },
 {
-  name: "IsActive",
+  name: "expActive",
   label: 'Exceptions',
   type: 'inputSwitch',
   cls: 'btnSwitchCls',
   valueType:'boolean'
 },
 {
-  name: "IsActive",
+  name: "allstatusActive",
   label: 'All Statues',
   type: 'inputSwitch',
   cls: 'btnSwitchCls',
