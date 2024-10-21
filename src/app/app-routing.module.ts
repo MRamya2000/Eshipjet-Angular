@@ -300,6 +300,12 @@ const routes: Routes = [
         pathMatch: 'full',
         data:{masterName: 'nmfcMaster'}
       },
+      {
+        path: 'mot',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'motMaster'}
+      },
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,

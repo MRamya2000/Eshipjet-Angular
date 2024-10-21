@@ -19,7 +19,7 @@ import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.comp
 import * as XLSX from 'xlsx';
 import {ltlMaster} from '../masters-json-data/ltlMaster';
 import {nmfcMaster} from '../masters-json-data/nmfcMaster';
-
+import {motMaster} from '../masters-json-data/motMaster';
 
 
 
@@ -44,7 +44,8 @@ export class CommonMasterComponent {
     productsMaster,
     thirdPartyMaster,
     ltlMaster,
-    nmfcMaster
+    nmfcMaster,
+    motMaster,
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
