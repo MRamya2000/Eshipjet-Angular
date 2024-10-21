@@ -1,0 +1,131 @@
+<p-toast></p-toast>
+<p-toast position="top-left" key="tl"></p-toast>
+<p-toast position="top-center" key="tc"></p-toast>
+<p-toast position="bottom-center" key="bc"></p-toast>
+
+<div class="main-container pagedetails-header">
+  <div class="titleContainer col-12 pt-0 pl-0">
+
+    <div class="col-4 pl-0 pt-0">
+      <div class="pageTitle">Carrier Catalog</div>
+    </div>
+    <div class="col-8 p-0 text-right">
+      <button type="button" (click)="addCarrierPopUp()" class="m-2 btn-addcarrier">Add Carrier</button>
+  </div>
+  </div>
+ 
+</div>
+
+<div class="grid-dev-sec">
+
+  <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
+    <div class="filterSec col-12 pl-0 pr-0 pt-0">
+      <div class="icon-container">
+        <div class="col text-right pr-0 pb-0">
+          <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
+
+          <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
+                          (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey">
+
+          </app-col-config>
+        </div>
+      </div>
+    </div>
+    <app-config-table *ngIf="isDataLoaded" [displayedData]="carriercatalogDataBackup"
+                      [columns]="finalColumns" [sharedViewFunction]="editcarriercatalogSidebar.bind(this)"
+                      [ConfigKey]="ConfigKey"></app-config-table>
+  </div>
+</div>
+<div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
+
+<p-dialog showHeader="false" [(visible)]="displayDialog" [modal]="true"  
+[style]="{'width': '75%','height':'65vh'}">
+<div class="dialog-header d-flex justify-content-between align-items-center">
+  <h4 class="mb-0">Carrier</h4>
+  <img src="../../../../assets/images/close-icon.png" class="close-icon" (click)="this.displayDialog = false" />
+</div>
+<ng-container>
+  <div class="py-1 px-3" [formGroup]="carriercatalogdata">
+    <div class="row">
+      <div class="col-12 d-flex flex-wrap align-items-center py-1 px-3">
+
+        <!-- Carrier ID -->
+        <div class="form-group mb-3 me-3" style="flex: 1;">
+          <label class="col-form-label" for="CarrierId">Carrier ID</label>
+          <input id="CarrierId" type="text" pInputText class="form-control" formControlName="CarrierId" />
+        </div>
+
+        <!-- Carrier Name -->
+        <div class="form-group mb-3 me-3" style="flex: 1;">
+          <label class="col-form-label" for="CarrierName">Carrier Name</label>
+          <input id="CarrierName" type="text" pInputText class="form-control" formControlName="CarrierName" />
+        </div>
+
+        <!-- Carrier Type -->
+        <div class="form-group mb-3 me-3" style="flex: 1;">
+          <label class="col-form-label" for="CarrierType">Carrier Type</label>
+          <p-dropdown id="CarrierType" formControlName="CarrierType" [options]="carriertypes"
+            optionLabel="label" optionValue="value" placeholder="Select" class="custom-dropdown"></p-dropdown>
+        </div>
+
+        <!-- Carrier Coverage -->
+        <div class="form-group mb-3 me-3" style="flex: 1;">
+          <label class="col-form-label" for="CarrierCoverage">Carrier Coverage</label>
+          <p-dropdown id="CarrierCoverage" formControlName="CarrierCoverage" [options]="carriercoverages"
+            optionLabel="label" optionValue="value" placeholder="Select" class="custom-dropdown"></p-dropdown>
+        </div>
+
+        <!-- Active Status -->
+        <div class="form-group mb-3 ml-5" style="flex: 1;">
+          <label class="col-form-label" for="IsActive">Active Status</label>
+          <br>
+          <p-inputSwitch id="IsActive" formControlName="IsActive"></p-inputSwitch>
+        </div>
+
+      </div>
+    </div>
+    <p-table [value]="carrierservices.controls" class="p-datatable-sm mt-3" [style]="{ 'border': 'none !important','height':'40vh !important'}" scrollable="true" [scrollHeight]="'400px'">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>#</th>
+          <th>Service Name</th>
+          <th>Service Code</th>
+          <th>Service Coverage</th>
+          <th>Connection Type</th>
+          <th class="text-center">Status</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-carrierService let-i="rowIndex">
+        <tr [formGroup]="carrierService"> <!-- Correctly referencing each form group -->
+          <td>{{ i + 1 }}</td>
+          <td><input pInputText formControlName="ServiceName" placeholder="Service Name"  (input)="manageRows(i)" 
+            maxlength="30"  style="width: 100%;" /></td>
+          <td><input pInputText formControlName="ServiceCode" placeholder="Service Code" style="width: 100%;" /></td>
+          <td>
+            <p-dropdown formControlName="ServiceCoverage" placeholder="Select" [options]="servicecoverages"  appendTo="body"></p-dropdown>
+          </td>
+          <td>
+            <p-dropdown formControlName="ConnectionType" placeholder="Select" [options]="connectiontypes"  appendTo="body"></p-dropdown>
+          </td>
+          <td class="text-center">
+            <p-inputSwitch formControlName="IsActive"></p-inputSwitch>
+          <td>
+            <!-- <button (click)="removeService(i)">Remove</button> -->
+            <img class="btn-img" (click)="removeService(i)" src="../../assets/icon/material-symbols_delete-outline.png">
+
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+      
+    <div class="text-end mt-3">
+      <button class="btnSave" (click)="saveCarrier()">Save</button>
+    </div>
+  </div>
+</ng-container>
+</p-dialog>
+
+<app-warning-popup></app-warning-popup>
+<app-confirm-popup></app-confirm-popup>
+
