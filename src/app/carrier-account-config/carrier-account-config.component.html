@@ -141,7 +141,7 @@
                             </label>
                             <div class="p-inputgroup p-input-icon-right">
                                 <i class="pi pi-search" style="cursor: pointer;" (click)="openSelectCarrierPopup()"></i>
-                                <input pInputText maxlength="35" id="CarrierName"
+                                <input [disabled]="isEditFlag" pInputText maxlength="35" id="CarrierName"
                                     [(ngModel)]="carrierAccountsFormData.CarrierName" />
                             </div>
                         </div>
@@ -248,7 +248,7 @@
                             <td>
 
                                 <div class="overflow-container">
-                                    <p-dropdown [options]="serviceCoverageOptions" optionLabel="label"
+                                    <p-dropdown [options]="serviceCoverageOptions" optionLabel="label" [disabled]="isEditFlag"
                                         optionValue="name" [autoDisplayFirst]="false"
                                         [(ngModel)]="carrier.ServiceCoverage" id="ServiceCoverage" [filter]="true"
                                         placeholder="Select">
