@@ -1,0 +1,391 @@
+<p-toast></p-toast>
+<p-toast position="top-left" key="tl"></p-toast>
+<p-toast position="top-center" key="tc"></p-toast>
+<p-toast position="bottom-center" key="bc"></p-toast>
+
+<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="locationSidebar.bind(this)"
+[parentResponse]="thumbnailDetails" [sharedThumbnailFunction]="filterByThumbnail.bind(this)"
+></app-master-thumbnail>
+
+<div class="grid-dev-sec">
+
+  <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
+    <div class="filterSec col-12 pl-0 pr-0 pt-0">
+      <div class="icon-container">
+        <div class="col text-right pr-0 pb-0">
+          <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
+
+          <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
+                          (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey">
+
+          </app-col-config>
+        </div>
+      </div>
+    </div>
+    <app-config-table *ngIf="isDataLoaded" [displayedData]="locationData"
+                      [columns]="finalColumns" [sharedViewFunction]="editLocationSidebar.bind(this)"
+                      [ConfigKey]="ConfigKey"></app-config-table>
+
+
+    <p-overlayPanel #op [showCloseIcon]="true" [dismissable]="true" [style]="{width: '50%'}">
+
+      <div class="grid p-fluid">
+        <div class="col-12 md:col-3">
+          <div class="p-field">
+            <label for="locationName">Location Name</label>
+            <p-dropdown id="locationName" [options]="feederSystemOptions" [(ngModel)]="locationName"
+                        optionLabel="Location Name" placeholder="Select Location Name"></p-dropdown>
+          </div>
+        </div>
+        <div class="col-12 md:col-3">
+          <div class="p-field">
+            <label for="Carrier">Carrier</label>
+            <p-dropdown id="Carrier" [options]="feederSystemOptions" [(ngModel)]="Carrier" optionLabel="Carrier"
+                        placeholder="Select"></p-dropdown>
+          </div>
+        </div>
+        <div class="col-12 md:col-3">
+          <div class="p-inputgroup p-input-icon-right">
+            <span class="delivery-title">Ship From Date</span>
+            <p-calendar [(ngModel)]="shipFromDate" [iconDisplay]="'input'" [showIcon]="true" placeholder="Select Date"
+                        [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
+
+          </div>
+        </div>
+        <div class="col-12 md:col-3">
+          <div class="p-inputgroup p-input-icon-right">
+            <span class="delivery-title">Ship To Date</span>
+            <p-calendar [(ngModel)]="shipToDate" [iconDisplay]="'input'" [showIcon]="true" placeholder="Select Date"
+                        [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
+          </div>
+        </div>
+
+      </div>
+      <div class="grid p-fluid">
+
+        <div class="col-12 md:col-3">
+          <div class="p-field">
+            <label for="costCenter">Cost Center</label>
+            <p-dropdown id="costCenter" [options]="feederSystemOptions" [(ngModel)]="costCenter"
+                        optionLabel="Cost Center" placeholder="Select Cost Center"></p-dropdown>
+          </div>
+        </div>
+        <div class="col-12 md:col-3">
+          <div class="p-inputgroup p-input-icon-right">
+            <label for="user">User</label>
+            <div class="search-container">
+              <input id="user" type="text" pInputText [(ngModel)]="user" maxlength="30" />
+              <i class="pi pi-search search-icon"></i>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 md:col-3">
+          <div class="p-field">
+            <label for="Status">Status</label>
+            <p-dropdown id="Status" [options]="feederSystemOptions" [(ngModel)]="Status" optionLabel="Status"
+                        placeholder="Select Status"></p-dropdown>
+          </div>
+        </div>
+      </div>
+
+    </p-overlayPanel>
+  </div>
+</div>
+<div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
+<p-sidebar [(visible)]="addLocationFlag" position="right"  [dismissible]="false" [style]="{'width': '39%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
+  <ng-template pTemplate="header">
+    <span class="font-semibold text-xl col-7 header-sec" *ngIf="!isEditLocation">Create Location</span>
+    <span class="font-semibold text-xl col-7 header-sec" *ngIf="isEditLocation">Update Location</span>
+
+    <div class="col-5 close-icon">
+    <button
+        type="button"
+        class="p-button p-component p-button-icon-only"
+        style="float: right;"
+        (click)="handleSidebarHide()"
+        aria-label="Close">
+        <span class="col-2 py-0 text-right pl-0">
+          <img src="../../../../assets/images/close-icon.png" class="close-icon"  />
+        </span>
+    </button>
+    </div>
+</ng-template>
+  <div class="p-fluid custom-form-container">
+    <div class="form-section py-0">
+      <div class="contact-info-card">
+    <p-card class="titleTypoh3 ">
+      <div class="header-container">
+        <div class="grid col-12 p-0 m-0">
+          <div class="col-8 p-0">  
+            <div class="p-card-title align-btm title-border">
+                <span><img src="assets/images/ph_address-book-bold.png" class="fa-icon"></span>  <span style="font-family: AvenirNextCyrMedium !important;font-size: 18px !important;">Name and Contact</span> 
+            </div>
+          </div>
+        </div>
+      </div>
+        <div class="row col-12 pt-0 pb-0 pr-0">
+          <div class="form-group col-6 px-2">
+            <label for="locationId" style="font-family: AvenirNextCyrMedium !important; font-size: 14px !important;">Location ID</label>
+            <input pInputText maxlength="35" id="locationId" style="font-family: AvenirNextCyrMedium !important; font-size: 14px !important;" type="text" [(ngModel)]="locationdata.LocationId">
+          </div>
+        
+        <div class="form-group col-6 pr-0">
+          <label for="locationName">Location Name</label>
+          <input pInputText maxlength="35" id="locationName" type="text" [(ngModel)]="locationdata.LocationName">
+        </div>
+
+      </div>
+
+      <div class="row col-12 pt-0 pb-0 pr-0">
+        <div class="form-group col-6 px-2 pr-0">        
+          <label for="phone">Contact Name</label>
+          <input pInputText maxlength="35" id="contact" type="text" [(ngModel)]="locationdata.Contact">       
+        </div>
+        <div class="form-group col-6 pr-0">    
+          <label for="phone">Phone No</label>
+          <input phoneInput pInputText maxlength="15" id="phone" type="text" [(ngModel)]="locationdata.Phone">       
+        </div>
+        </div>
+        <div class="row col-12 pt-0 pb-0 pr-0">
+          <div class="form-group col-6 px-2 pr-0">      
+            <label for="email">Email</label>
+            <input emailInput pInputText maxlength="50" id="email" type="email" [(ngModel)]="locationdata.Email">  
+          </div>
+        </div>
+      </p-card>
+      </div>
+
+      <div class="address-info-card">
+      <p-card class="titleTypoh3">
+        <div class="header-container">
+          <div class="grid col-12 p-0 m-0">
+            <div class="col-8 p-0">  
+              <div class="p-card-title align-btm title-border">
+                <span><img src="assets/images/ph_address-book-bold.png" class="fa-icon"></span> <span class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 18px !important;">Address Info </span>
+              </div>
+            </div>
+          </div>
+        </div>
+          <div class="row col-12 pt-0 pb-0 pr-0">
+            <div class="form-group col-6 px-2">
+              <label for="addressLine1">Address Line 1</label>
+            <input pInputText maxlength="35" id="addressLine1" type="text" [(ngModel)]="locationdata.AddressLine1">
+            </div>
+          
+          <div class="form-group col-6 pr-0">
+            <label for="addressLine2">Address Line 2</label>
+            <input pInputText maxlength="35" id="addressLine2" type="text" [(ngModel)]="locationdata.AddressLine2">
+          </div>
+  
+        </div>
+  
+        <div class="row col-12 pt-0 pb-0 pr-0">
+          <div class="form-group col-6  px-2">        
+            <label for="city">City</label>
+            <input pInputText maxlength="35" id="city" type="text" [(ngModel)]="locationdata.City">   
+          </div>
+          <div class="form-group col-6 pr-0">   
+            <label for="state">State / Province</label>
+            <input pInputText maxlength="3" id="state" type="text" [(ngModel)]="locationdata.State">      
+           
+          </div>
+         
+        </div>
+        <div class="row col-12 pt-0 pb-0 pr-0">
+          <div class="form-group col-6 px-2">        
+            <label for="zip">Zip / Postal Code</label>
+            <input pInputText maxlength="10" id="zip" type="text" [(ngModel)]="locationdata.ZipCode">
+          </div>
+          <div class="form-group col-6 pr-0">        
+            <label for="country">Country</label>
+            <p-dropdown [options]="countries"  optionLabel="name"   optionValue="code" [(ngModel)]="locationdata.Country" filter="true"></p-dropdown>   
+          </div>
+        </div>
+        <div class="row col-12 pt-0 pb-0 pr-0">
+          <div class="form-group col-6 px-2">        
+            <label for="shipfromtax">Ship From Tax</label>
+            <input pInputText maxlength="35" id="shipfromtax" type="text"  [(ngModel)]="locationdata.shipFromTax">    
+          </div>
+          </div>
+        </p-card>
+        </div>
+        <div class="mailroom-info-card">
+          <p-card class="titleTypoh3">
+            <div class="header-container">
+              <div class="grid col-12 p-0 m-0">
+                <div class="col-8 p-0">  
+                  <div class="p-card-title align-btm title-border">
+                    <span><img src="assets/images/ph_address-book-bold.png" class="fa-icon"></span> <span class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 18px !important;">Mailroom Contact</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row col-12 pt-0 pb-0 pr-0">
+              <div class="form-group col-6 px-2 pr-0">        
+                <label for="phone">Contact Name</label>
+                <input pInputText maxlength="35" id="phone" type="text" [(ngModel)]="locationdata.mailRoomContact">        
+            </div>
+              <div class="form-group col-6 pr-0">         
+                  <label for="phone">Phone No</label>
+                  <input phoneInput pInputText maxlength="15" id="phone" type="text" [(ngModel)]="locationdata.mailRoomPhone">  
+              </div>
+              </div>
+              <div class="row col-12 pt-0 pb-0 pr-0">
+                <div class="form-group col-6 px-2 pr-0">        
+                  <label for="email">Email</label>
+                  <input emailInput pInputText  maxlength="50" id="email" type="email" [(ngModel)]="locationdata.mailRoomEmail">
+              </div>
+                </div>
+            </p-card>
+            </div>
+            <div class="additional-info-card">
+              <p-card class="titleTypoh3">
+                <div class="header-container">
+                  <div class="grid col-12 p-0 m-0">
+                    <div class="col-8 p-0">  
+                      <div class="p-card-title align-btm title-border">
+                        <span><img src="assets/images/ph_address-book-bold.png" class="fa-icon"></span> <span class="fontStyles" style="font-family: AvenirNextCyrMedium !important;font-size: 18px !important;">Additional Info </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row col-12 pt-0 pb-0 pr-0">
+                  <div class="form-group col-6 px-2 pr-0">        
+                    <label for="weightUnit">Weight Units</label>
+                    <p-dropdown id="weightUnit" [options]="weightUnits" [(ngModel)]="locationdata.weightunit"></p-dropdown>        
+                  </div>
+                  <div class="form-group col-6 pr-0">         
+                    <label for="currency">Currency</label>
+                    <input pInputText maxlength="35" id="currency" type="text" [(ngModel)]="locationdata.Currency">
+                  </div>
+                  </div>
+                  <div class="row col-12 pt-0 pb-0 pr-0">
+                    <div class="form-group col-6 px-2 pr-0">        
+                      <label for="dimensionUnits">Dimension Units</label>
+                      <p-dropdown [options]="dimensionUnits" [(ngModel)]="locationdata.dimensionunit"></p-dropdown>        
+                    </div>
+                    <div class="form-group col-6 pr-0">         
+                      <label for="timezone">Time Zone</label>
+                      <input pInputText maxlength="35" id="" type="text">
+                    </div>
+                    </div>
+                    <div class="row col-12 pt-1 pb-0">
+                        <div class="switch-container col-2 pr-1">
+                          <label class="p-0 pr-1 mb-2" for="status">Status</label>
+                          <p-inputSwitch id="status" [(ngModel)]="locationdata.IsActive"></p-inputSwitch>
+                        </div>
+                      
+                      <div class="switch-container col-4 pr-0">
+                        <label class="p-0 pr-1 mb-2 RGCss" for="routingGuide">Routing Guide</label>
+                        <p-inputSwitch id="routingGuide" [(ngModel)]="locationdata.routingGuide"></p-inputSwitch>
+                      </div>
+                      <div class="switch-container col-4 pr-0">
+                        <label class="p-0 pr-1 mb-2" for="addressValidation">Address Validation</label>
+                        <p-inputSwitch id="addressValidation" [(ngModel)]="locationdata.addressValidation"></p-inputSwitch>
+                      </div>
+                      <div class="switch-container col-2 pr-0">
+                        <label class="p-0 pr-1 mb-2" for="bps">BPS</label>
+                        <p-inputSwitch id="BPS" [(ngModel)]="locationdata.BPS"></p-inputSwitch>
+                      </div>
+                    
+                  </div>
+                </p-card>
+                </div>
+        </div>
+  
+  </div>
+  <ng-template pTemplate="footer">
+    <div class="row p-fluid pt-0">
+        <div class="d-flex">
+       
+            <div class="p-d-flex footer-save">
+              <button *ngIf="!isEditLocation" class="btn-default-css btnSave" (click)="saveLocation()">Save</button>
+              <button *ngIf="isEditLocation" class="btn-default-css btnSave" (click)="editLocation()">Update</button>
+            </div>
+            </div>
+        </div>
+</ng-template>
+</p-sidebar>
+
+<p-sidebar position="right" 
+  [dismissible]="false" 
+  [style]="{'width': '45%', 'height': '97.5vh', 'margin-top':'-5rem'}"  
+  [showCloseIcon]="false" 
+  [modal]="false" 
+  [(visible)]="costCenterImport">
+  <app-warning-popup></app-warning-popup>
+  <ng-template pTemplate="header">
+      <span style="padding: 11px" class="font-semibold text-xl">Import Location</span>
+      <button
+          type="button"
+          class="p-button p-component p-button-icon-only"
+          style="float: right; margin: 5px;"
+          (click)="closeSidebar()"
+          aria-label="Close">
+          <span class="p-button-icon p-c" aria-hidden="true">
+              <i class="pi pi-times" style="font-size: 1.5em;"></i>
+          </span>
+      </button>
+  </ng-template>
+  
+  <div style="padding: 20px;height: 62vh;">
+    <div class="row mb-3">
+      <div class="col-md-6 d-flex align-items-center">
+          <label for="batchId" class="p-d-block">Location ID</label>
+          <input id="batchId" type="text" pInputText  class="form-control" />
+      </div>
+      <div class="col-md-6 d-flex align-items-center">
+          <label for="description" class="p-d-block">Description</label>
+          <input id="description" type="text" pInputText  class="form-control" />
+      </div>
+      <!-- <div class="col-md-4 d-flex align-items-center">
+          <label for="batchSource" class="p-d-block">Batch Source</label>
+          <input id="batchSource" type="text" pInputText [(ngModel)]="batchSource" class="form-control" />
+      </div> -->
+  </div>
+  <div class="p-field file-upload mt-5">
+    <!-- <label>Upload File</label> -->
+    <p-fileUpload 
+        name="file" 
+        url="YOUR_UPLOAD_URL" 
+        accept=".xlsx" 
+        maxFileSize="1000000" 
+        class="mb-5 mt-5"
+        (onUpload)="onFileSelected($event)">
+        <ng-template pTemplate="content">
+            <div class="upload-area">
+                <span class="upload-instruction">Please drag and drop your CSV or Excel file here, and I'll take care of the rest!</span>
+                <button class="frieghtCancelBtn mt-4" (click)="fileUploadInput.click()">Select file</button>
+                <input type="file" accept=".xlsx" #fileUploadInput style="display: none;" (change)="onFileSelected($event)" />
+            </div>
+        </ng-template>
+    </p-fileUpload>
+    <button class="frieghtCancelBtn mt-5" (click)="downloadTemplate()">Download Sample</button>
+
+    <div *ngIf="costCenterDetails?.length > 0" class="row mt-4">
+      <span>Total {{costCenterDetails?.length}} orders will be imported</span>
+    </div>
+    <div *ngIf="ErrorfromExcel" class="row mt-4">
+      <span style="color: red;font-weight: 700;"> {{errorMessage}}  </span>
+    </div>
+</div>
+</div>
+
+
+<div class="flex justify-content-between flex-wrap" style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-15rem;margin-left:5px !important;margin-right:5px !important">
+  <div class="flex">
+      <!-- <button (click)="closeSidebar()" class="frieghtCancelBtn">Cancel
+      </button> -->
+  </div>
+  <div class="flex"></div>
+  <div class="flex">
+      <button (click)="finishImport()" class="frieghtReviewBtn">Finish Importing
+      </button>
+  </div>
+</div>
+</p-sidebar>
+
+
+<app-warning-popup></app-warning-popup>
+<app-confirm-popup></app-confirm-popup>
+

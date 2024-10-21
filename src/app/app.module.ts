@@ -172,6 +172,8 @@ import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.com
 import { EditDashboardComponent } from './dash-boards/edit-dashboard/edit-dashboard.component';
 import { OrdersComponent } from './orders/orders.component';
 import { LocationComponent } from './location/location.component';
+import { CarrierCatalogComponent } from './carriercatalog/carriercatalog.component';
+
 import { RouterModule } from '@angular/router';
 import { ConfigTableComponent } from './config-table/config-table.component';
 import { ColConfigComponent } from './col-config/col-config.component';
@@ -257,6 +259,7 @@ import { EtradeDocumentComponent } from './masterdata/etrade-document/etrade-doc
         EditDashboardComponent,
         OrdersComponent,
         LocationComponent,
+        CarrierCatalogComponent,
         ConfigTableComponent,
         ColConfigComponent,
         ConfirmPopupComponent,
