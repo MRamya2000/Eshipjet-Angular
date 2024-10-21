@@ -140,6 +140,7 @@ export const userMaster = {
     splitBtnOptions:[{name:"importUsers",label:'import users'}]
   },
   requiredMasterFormData: {
+    UserId : "User ID",
     LocationId: "Location Name",
     ContactName: "Contact Name",
     CompanyName: "Company Name",
@@ -151,13 +152,17 @@ export const userMaster = {
     City: "City",
     ZipCode: "Zip / Postal Code",
     Country: "Country",
-    UserId: "User ID",
     Password: "Password",
     IsActive: "Status",
   },
   formFieldSections: [
     {
        masterFormFields: [
+        {
+          name: "UserId",
+          label: 'User ID',
+          type: 'text',
+        },
         {
           name: "LocationId",
           label: 'Location Name',
@@ -225,10 +230,14 @@ export const userMaster = {
           label: 'Email',
           type: 'text',
         },
-        
         {
-          name: "Role",
-          label: 'Role Name',
+          name: "Password",
+          label: 'Password',
+          type: 'text',
+        },
+        {
+          name: "RoleAssignment",
+          label: 'Role Assignment',
           type: 'dropdown',
           options: [],
           mappedOptionList: '',
@@ -236,25 +245,73 @@ export const userMaster = {
           optionValue: 'code'
         },
         {
-          name: "UserId",
-          label: 'User ID',
-          type: 'text',
-        },
-        {
-          name: "Password",
-          label: 'Password',
-          type: 'text',
-        },
-        {
           name: "IsActive",
           label: 'Status',
           type: 'inputSwitch',
-          cls: 'switchCls',
+          cls: 'btnSwitchCls',
           valueType:'boolean'
-        }
+      },
 
       ]
-    }],
+       
+    },
+    {
+      label: 'Notification Type',
+      masterFormFields:[
+      
+        {
+          name: "IsActive",
+          label: 'Email',
+          type: 'inputSwitch',
+          cls: 'btnSwitchCls',
+          valueType:'boolean'
+      },
+      {
+        name: "IsActive",
+        label: 'SMS',
+        type: 'inputSwitch',
+        cls: 'btnSwitchCls',
+        valueType:'boolean'
+    },
+    {
+      name: "IsActive",
+      label: 'Whatsapp',
+      type: 'inputSwitch',
+      cls: 'btnSwitchCls',
+      valueType:'boolean'
+  },
+  {
+    name: "IsActive",
+    label: 'Received',
+    type: 'inputSwitch',
+    cls: 'btnSwitchCls',
+    valueType:'boolean'
+},
+{
+  name: "IsActive",
+  label: 'Delivered',
+  type: 'inputSwitch',
+  cls: 'btnSwitchCls',
+  valueType:'boolean'
+},
+{
+  name: "IsActive",
+  label: 'Exceptions',
+  type: 'inputSwitch',
+  cls: 'btnSwitchCls',
+  valueType:'boolean'
+},
+{
+  name: "IsActive",
+  label: 'All Statues',
+  type: 'inputSwitch',
+  cls: 'btnSwitchCls',
+  valueType:'boolean'
+},
+      ]
+    }
+  ],
+
   popupFormHeader: "Create User",
   pageTitle: 'Users',
 }

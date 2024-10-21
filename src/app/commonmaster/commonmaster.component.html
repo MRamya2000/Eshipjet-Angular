@@ -116,10 +116,10 @@
         <p-card class="titleTypoh3 ">
             <div class="grid col-12 p-0 m-0">
               <div class="col-8 p-0">
-                <!-- <div class="p-card-title align-btm title-border">
-                  <span><img src={{rec.img}} class="fa-icon"/></span> <span
-                    style="font-family: AvenirNextCyrMedium !important;font-size: 18px !important;">{{rec.label}}</span>
-                </div> -->
+                <div class="p-card-title align-btm title-border" *ngIf="rec.label">
+                  <span *ngIf="rec.img"><img src={{rec.img}} class="fa-icon"/></span> <span *ngIf="rec.label"
+                    style="font-family: AvenirNextCyr !important;font-size: 18px !important;">{{rec.label}}</span>
+                </div>
               </div>
             </div>
           <div class = "fields-container" >
