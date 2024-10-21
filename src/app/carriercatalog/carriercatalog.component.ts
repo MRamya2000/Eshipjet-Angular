@@ -26,6 +26,32 @@ export class CarrierCatalogComponent {
   carriercatalogdata:any;
   ConfigKey='carriercatalog'
   carriercatalogName: string = '';
+  displayDialog: boolean = false;
+  displayDialogbox: boolean = false;
+  carrierservices: any[] = [];
+  carriertypes = [
+    { label: 'Parcel', value: 'Parcel' }
+    , { label: 'LTL', value: 'LTL' }
+    , { label: 'TL', value: 'TL' }
+    , { label: 'FTL', value: 'FTL' }
+
+  ];
+  carriercoverages = [
+    { label: 'Domestic', value: 'Domestic' }
+    , { label: 'International', value: 'International' }
+    , { label: 'Both', value: 'Both' }
+  ];
+  connectiontypes = [ 
+    { label: 'API', value: 'API' }
+    , { label: 'EDI', value: 'EDI' }
+    , { label: 'FTP', value: 'FTP' }
+    , { label: 'File', value: 'File' }
+
+  ];
+  servicecoverages = [ 
+    { label: 'Domestic', value: 'Domestic' }
+    , { label: 'International', value: 'International' }
+  ];
 
  @ViewChild('ot') overlayPanel: OverlayPanel;
  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
@@ -106,14 +132,17 @@ export class CarrierCatalogComponent {
 
   }
   
-  
+  addCarrierPopUp(): void {
+    this.displayDialog = true;
+    this.addNewRow();
+  }
+
   delete(data) {
     this.xfservice.deleteMasters(this.ConfigKey,data.id).subscribe((data) => {
       this.ngOnInit()
     });
   }
   
-
   generateItems = (record) => {
     // this.cdr.detectChanges();
     return [
@@ -245,7 +274,7 @@ this.carriercatalogdata={
   "CarrierType": null,
   "CarrierCoverage": null,
   "IsActive": true,
-  "carrierservices": [],
+  "carrierservices":this.carrierservices,
   "CreatedUser":  this.userContext.body.user_id,
   "UpdatedUser":  this.userContext.body.user_id,
   "CreatedDate":new Date(),
@@ -256,6 +285,53 @@ this.carriercatalogdata={
 validform(){
  
    return true
+}
+onRowClick(rowIndex: number): void {
+  if (rowIndex === this.carrierservices.length - 1 && this.carrierservices[rowIndex].product) {
+    // If it's the last row, add a new row
+    this.addNewRow();
+  }
+}
+addNewRow(): void {
+  const newRow = {
+    sno: this.carrierservices.length + 1, // Automatically increment S.No
+    ServiceName: '',
+    ServiceCode: '',
+    ServiceCoverage: '',
+    ConnectionType: '',
+    IsActive: false
+  };
+  this.carrierservices.push(newRow);
+}
+manageRows(index: number): void {
+  const product = this.carrierservices[index]; // Access the product object
+  const ServiceName = product.ServiceName;  // Access the product name
+  const ServiceCode = product.ServiceCode; // Access the description
+
+  // Check if the row is not empty
+  if (ServiceName || ServiceCode) {
+    // If the last row is being edited, add a new empty row
+    if (index === this.carrierservices.length - 1) {
+      this.addServiceRow();
+    }
+  } else if (index < this.carrierservices.length - 1) {
+    // Remove the row if it's empty and not the last one
+    this.carrierservices.splice(index, 1);
+  }
+
+}
+setFocus(i) {
+
+}
+addServiceRow(): void {
+  const newService = {
+    ServiceName: '',
+    ServiceCode: '',
+    ServiceCoverage: '',
+    ConnectionType: '',
+    isDG: false,
+  };
+  this.carrierservices.push(newService);
 }
 
 filterByThumbnail(value){

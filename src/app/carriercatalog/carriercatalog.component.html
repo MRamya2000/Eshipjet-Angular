@@ -3,9 +3,18 @@
 <p-toast position="top-center" key="tc"></p-toast>
 <p-toast position="bottom-center" key="bc"></p-toast>
 
-<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="carriercatalogSidebar.bind(this)"
-[parentResponse]="thumbnailDetails" [sharedThumbnailFunction]="filterByThumbnail.bind(this)"
-></app-master-thumbnail>
+<div class="main-container pagedetails-header">
+  <div class="titleContainer col-12 pt-0 pl-0">
+
+    <div class="col-4 pl-0 pt-0">
+      <div class="pageTitle">Carrier Catalog</div>
+    </div>
+    <div class="col-8 p-0 text-right">
+      <button type="button" (click)="addCarrierPopUp()" class="m-2 btn-addcarrier">Add Carrier</button>
+  </div>
+  </div>
+ 
+</div>
 
 <div class="grid-dev-sec">
 
@@ -25,47 +34,181 @@
     <app-config-table *ngIf="isDataLoaded" [displayedData]="carriercatalogData"
                       [columns]="finalColumns" [sharedViewFunction]="editcarriercatalogSidebar.bind(this)"
                       [ConfigKey]="ConfigKey"></app-config-table>
-
-
   </div>
 </div>
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
-<p-sidebar [(visible)]="addcarriercatalogFlag" position="right"  [dismissible]="false" [style]="{'width': '39%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
-  <ng-template pTemplate="header">
-    <span class="font-semibold text-xl col-7 header-sec" *ngIf="!isEditcarriercatalog">Create Carrier</span>
-    <span class="font-semibold text-xl col-7 header-sec" *ngIf="isEditcarriercatalog">Update Carrier</span>
 
-    <div class="col-5 close-icon">
-    <button
-        type="button"
-        class="p-button p-component p-button-icon-only"
-        style="float: right;"
-        (click)="handleSidebarHide()"
-        aria-label="Close">
-        <span class="col-2 py-0 text-right pl-0">
-          <img src="../../../../assets/images/close-icon.png" class="close-icon"  />
-        </span>
-    </button>
-    </div>
-</ng-template>
-  <div class="p-fluid custom-form-container">
-    <div class="form-section py-0">
-     
-    </div>
-  
+<p-dialog showHeader="false" [(visible)]="displayDialog" [modal]="true"  
+[style]="{'width': '75%'}">
+<div class="dialog-header">
+  <div class="grid m-0">
+      <div class="col-10 py-0">
+          <h4 class="mb-0">Carrier</h4>
+      </div>
+      <div class="col-2 py-0 text-right">
+          <img src="../../../../assets/images/close-icon.png" class="close-icon" (click)="this.displayDialog = false" />
+      </div>
   </div>
-  <ng-template pTemplate="footer">
-    <div class="row p-fluid pt-0">
-        <div class="d-flex">
-       
-            <div class="p-d-flex footer-save">
-              <button *ngIf="!isEditcarriercatalog" class="btn-default-css btnSave" (click)="savecarriercatalog()">Save</button>
-              <button *ngIf="isEditcarriercatalog" class="btn-default-css btnSave" (click)="editcarriercatalog()">Update</button>
+</div>
+<ng-container >
+<div class="py-1 px-3">
+  <div class="col-4" style="text-align: right">
+    
+    <div [formGroup]="carriercatalogdata" >
+      <!-- <p-button icon="pi pi-filter" (click)="historyop.toggle($event)"></p-button> -->
+    
+      <div class="left d-flex py-1 px-3">
+
+       <div class="flex flex-column col-2 pl-3 pr-2" >
+        <label class="d-block" for="CarrierId">Carrier ID</label>
+        <input
+          id="CarrierId"
+          type="text"
+          pInputText
+          formControlName="CarrierId"
+        />
+      </div>
+     
+      <div class="flex flex-column col-2 pl-3 pr-2" >
+        <label class="d-block" for="CarrierName">Carrier Name</label>
+        <input
+          id="CarrierName"
+          type="text"
+          pInputText
+          formControlName="CarrierName"
+        />
+      </div>
+     
+      <div class="flex flex-column col-2 px-2">
+        <label for="location">Carrier Type</label>
+        
+      <p-dropdown
+      id="CarrierType"
+      formControlName="CarrierType"
+      [options]="carriertypes"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Select"></p-dropdown>
+      </div>
+    
+      <div class="flex flex-column col-2 px-3">
+        <label for="carrier">Carrier Coverage</label>
+        <p-dropdown
+          id="CarrierCoverage"
+          formControlName="CarrierCoverage"
+          [options]="carriercoverages"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Select"
+        ></p-dropdown>
+      </div>
+    
+      </div>
+     
+      </div>
+
+  </div>
+
+  <p-table [value]="carrierservices" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'400px'"  [style]="{'height':'25vh','overflow':'auto'}">
+    <ng-template pTemplate="header">
+      <tr>
+      <th style="width: 5% !important">#</th>
+      <th style="width: 250px !important">Service Name</th>
+      <th style="width: 310px !important">Service Code</th>
+      <th  class="align-center" style="width: 150px !important">Service Coverage</th>
+      <th  class="align-center" style="width: 150px !important">Connection Type</th>
+      <th  style="width: 120px !important;text-align: center;">Status</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-carrierservices let-i="rowIndex">
+      <tr>
+        <td>{{ i + 1 }}</td>
+        <td (click)="onRowClick(i)" pEditableColumn>
+          <p-cellEditor>
+              <ng-template pTemplate="input">
+                  <div class="overflow-container">
+                    <input 
+                    pInputText 
+                    (focus)="setFocus(i)" 
+                    [(ngModel)]="carrierservices.ServiceName" 
+                    name="ServiceName{{ i }}" 
+                    (input)="manageRows(i)" 
+                    maxlength="30" 
+                    ngClass=""
+                    #ServiceNameInput="ngModel"
+                    required
+                    placeholder="Service Name" />
+                  </div>
+              </ng-template>
+              <ng-template pTemplate="output">
+                  {{ carrierservices.ServiceName }}
+              </ng-template>
+          </p-cellEditor>
+        </td>
+        <td  (click)="onRowClick(i)" pEditableColumn>
+          <p-cellEditor>
+              <ng-template pTemplate="input">
+                  <div class="overflow-container">
+                    <input 
+                    pInputText 
+                    [(ngModel)]="carrierservices.ServiceCode" 
+                    name="ServiceCode{{ i }}" 
+                    (input)="manageRows(i)" 
+                    maxlength="200" 
+                    #ServiceCodeInput="ngModel"
+                    required
+                    placeholder="ServiceCode" />
+                  </div>
+              </ng-template>
+              <ng-template pTemplate="output">
+                  {{ carrierservices.ServiceCode }}
+              </ng-template>
+          </p-cellEditor>
+        </td>
+        <td  (click)="onRowClick(i)" pEditableColumn>
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <div class="overflow-container">
+                <div class="servicecovDropdown">
+                  <p-dropdown
+                  optionLabel="label" placeholder="select" [options]="servicecoverages" optionValue="value" [(ngModel)]="carrierservices.ServiceCoverage"  appendTo="body">
+              </p-dropdown>
             </div>
+              </div>
+          </ng-template>
+          <ng-template pTemplate="output">
+              {{ carrierservices.ServiceCoverage }}
+          </ng-template>
+          </p-cellEditor>
+        </td>
+        <td  (click)="onRowClick(i)" pEditableColumn>
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <div class="overflow-container">
+                <div class="servicecovDropdown">
+                  <p-dropdown
+                  optionLabel="label" placeholder="select" [options]="connectiontypes" optionValue="value" [(ngModel)]="carrierservices.ConnectionType"  appendTo="body">
+              </p-dropdown>
             </div>
-        </div>
-</ng-template>
-</p-sidebar>
+              </div>
+          </ng-template>
+          <ng-template pTemplate="output">
+              {{ carrierservices.ConnectionType }}
+          </ng-template>
+          </p-cellEditor>
+        </td>
+        <td  style="text-align: center;"><p-inputSwitch [(ngModel)]="carrierservices.IsActive"></p-inputSwitch>
+        </td>
+        <td style="text-align: center;">
+            <img class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+</ng-container>
+</p-dialog>
 
 <app-warning-popup></app-warning-popup>
 <app-confirm-popup></app-confirm-popup>

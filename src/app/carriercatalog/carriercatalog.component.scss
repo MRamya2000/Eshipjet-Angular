@@ -46,10 +46,28 @@
       padding-right: 2rem; // Adjust this value to make space for the icon
     }
   }
-  
-  
-  
-  
+ 
+  .btn-addcarrier{
+  border: 1px solid #8d8d8d;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: left;
+  background-color: #4ea732 !important;
+  border:1px solid #4ea732 !important;
+  color: #fff !important;
+  height: 40px;
+  border-radius: 4px;
+  margin-left: 0px;
+  margin-top: 0px;
+  font-family: AvenirNextCyrMedium !important;
+  padding: 8px 12px 8px 12px !important;
+  }
+  .servicecovDropdown{
+    display: flex;
+    justify-content: space-between;
+  }
   :host ::ng-deep .p-button .p-button-label {
     font-size: 12px !important;
   }
