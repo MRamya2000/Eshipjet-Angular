@@ -8,24 +8,24 @@ export const orderTypes = {
     thumbNailFilter:'IsActive',
     columns: [
       {
-        "header": "Location ID",
-        "fieldName": "LocationId",
+        "header": "Location Name",
+        "fieldName": "LocationName",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
         "datatype": "string",
       },
       {
-        "header": "Document Type",
-        "fieldName": "Name",
+        "header": "Order Code",
+        "fieldName": "code",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
         "datatype": "string"
       },
       {
-        "header": "Code",
-        "fieldName": "code",
+        "header": "Order Type",
+        "fieldName": "Name",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -42,21 +42,20 @@ export const orderTypes = {
     ],
     
     mandatoryColumns: [
-      'LocationId',
-      'Name',
-      'code',
-      'IsActive',
+      'Location Name',
+      'Order Type',
+      'Status',
     ],
     thumbnailDetails: {
       Title: 'Order Types',
-      buttonName: 'Add Order Types',
+      buttonName: 'Add Order Type',
       totalCountLabel: 'Total Order Types',
       splitBtnOptions:[{name:"importOrderTypes",label:'import Order Types'}]
     },
     requiredMasterFormData: {
-        LocationId: "Location ID",
-        Name: "Document Type",
-        code: "Code",
+        LocationId: "Location Name",
+        Name: "Order Type",
+        code: "Order Code",
         IsActive: "Status"
     },
     formFieldSections: [
@@ -64,7 +63,7 @@ export const orderTypes = {
         img: "assets/images/ph_address-book-bold.png", label: 'Order Type', masterFormFields: [
           {
             name: "LocationId",
-            label: 'Location ID',
+            label: 'Location Name',
             type: 'dropdown',
             options: [],
             mappedOptionList: 'location',
@@ -74,13 +73,13 @@ export const orderTypes = {
             bindData:false
           },
           {
-            name: "Name",
-            label: 'Document Type',
+            name: "code",
+            label: 'Order Code',
             type: 'text',
           },
           {
-            name: "code",
-            label: 'Code',
+            name: "Name",
+            label: 'Order Type',
             type: 'text',
           },
           {
@@ -92,6 +91,6 @@ export const orderTypes = {
           }
         ]
       }],
-    popupFormHeader: "Create a Order Type",
+    popupFormHeader: "Create Order Type",
     pageTitle: 'Order Types',
   }
