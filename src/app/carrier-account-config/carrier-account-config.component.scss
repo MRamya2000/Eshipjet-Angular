@@ -1,0 +1,1315 @@
+:host :ng-deep .p-datatable-sm {
+    position: relative;
+    height: 64vh !important;
+    overflow: auto !important;
+  }
+  
+  
+  
+  ::ng-deep .p-datatable-thead>tr>th {
+    padding: 7px 7px !important;
+    background-color: #030e4c !important;
+  }
+  
+  ::ng-deep .p-datatable-tbody>tr>td {
+    padding: 6px 6px !important;
+    border-width: 1px 0px 1px 0px !important;
+  }
+  
+  
+  
+  :host::ng-deep .action-body {
+    text-align: center !important;
+  }
+  
+  :host::ng-deep .action-head {
+    text-align: center !important;
+  }
+  
+  :host::ng-deep .p-button .p-button-label {
+    font-size: 14px !important;
+  }
+  
+  .search-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+  
+    .search-icon {
+      position: absolute;
+      right: 0.5rem; // Adjust this value as needed
+      cursor: pointer;
+      z-index: 1;
+    }
+  
+    input {
+      padding-right: 2rem; // Adjust this value to make space for the icon
+    }
+  }
+  
+  
+  
+  
+  :host ::ng-deep .p-button .p-button-label {
+    font-size: 12px !important;
+  }
+  
+  :host ::ng-deep .p-ripple .footer-apply {
+    color: #ffffff !important;
+    display: block;
+  }
+  
+  ::ng-deep .footer-apply .p-button .p-button-label {
+    float: right;
+    background: #030E4C;
+    border-radius: 4px;
+    color: #ffffff !important;
+    width: 70px;
+    height: 30px;
+    padding: 6px;
+    outline-color: transparent;
+    box-shadow: none !important;
+    font-size: 12px !important;
+  
+  }
+  
+  ::ng-deep .footer-apply .p-button .p-button-label:active {
+    float: right;
+    background: #030E4C;
+    border-radius: 4px;
+    color: #ffffff !important;
+    width: 70px;
+    height: 30px;
+    padding: 6px;
+    outline-color: transparent;
+    box-shadow: none !important;
+  }
+  
+  ::ng-deep .p-button {
+    padding: 0px;
+    outline: 0;
+    border: none;
+  }
+  
+  ::ng-deep .serch-div {
+    color: #030E4C !important;
+  }
+  
+  .apply-div {
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  ::ng-deep .p-button-label:active {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  
+  ::ng-deep .footer-apply .p-button .p-button-label:active {
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  
+  ::ng-deep .p-ink {
+    box-shadow: none !important;
+  
+  }
+  
+  *:focus {
+    outline: none !important;
+    border: 0 !important;
+  }
+  
+  ::ng-deep .p-datatable>.p-datatable-wrapper {
+    margin-top: 6px;
+  }
+  
+  ::ng-deep .action-head {
+    background-color: green !important;
+  }
+  
+  ::ng-deep .ui-paginator-bottom {
+    position: fixed;
+    bottom: 0;
+  }
+  .button-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%; /* Adjust as needed */
+    padding-top: 15px;
+    height:10%;
+    flex-direction: row;
+  }
+  
+  .overlay-cancel,
+  .overlay-apply {
+    flex: 0 0 auto; 
+  }
+  .column-config-cls {
+    display: none;
+    width: 300px;
+    border: 1px solid lightgrey;
+    position: fixed;
+    background-color: #fff;
+    padding: 1%;
+    height: 50%;
+    top: 20%;
+    right: 10%;
+  }
+   .col-con-header{
+    height: 20%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+  }
+  .col-con-content{
+    height:70%;
+    overflow-y: scroll;
+  }
+  .actions-column{
+    padding-right: 10px;
+  }
+  
+  .icon-container {
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center;
+   }
+  
+   .main-container {
+    margin-left: 15px;
+    border-radius: 4px 4px 4px 4px;
+    margin-right: 17px !important;
+    background: #ffffff !important;
+  }
+  
+  /* Ensure the table header is sticky */
+  .sticky-action {
+    position: sticky;
+    right: 0;
+    background-color: white; /* Prevent overlapping text */
+    z-index: 100; /* Ensure it stays on top */
+    text-align: right;
+  }
+  
+  /* Ensure the parent table allows scrolling */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  /* For the table body cells (if needed) */
+  td.sticky-action {
+    position: sticky;
+    right: 0;
+    background-color: white;
+    z-index: 1;
+    text-align: right;
+  }
+  
+  /* Ensure the table container allows overflow scrolling */
+  .table-container {
+    overflow-x: auto;
+    width: 100%;
+    display: block;
+  }
+  
+  :host ::ng-deep .p-datatable-wrapper{
+  height: 55.3vh !important;
+  padding-left: 0px !important;
+  padding-top: 0px !important;
+  }
+  ::ng-deep .custom-paginator {
+  padding-bottom: 0px !important;
+  }
+  ::ng-deep .p-datatable .p-datatable-thead > tr > th {
+  padding-right: 12px !important;
+  }
+  .pagedetails-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    // height: 23%;
+    padding-top: 0px !important;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-bottom: 7px !important;
+    margin-top: 0px;
+    background-color: #f1f1f1;
+  }
+  .buttonTitle {
+    justify-content: space-between;
+    border-radius: 4px 4px 4px 4px !important;
+    border: none !important;
+    background-color: #4EA732ff !important;
+    color: #fff !important;
+    font-size: 18px !important;
+    height: 44px !important;
+    font-family: AvenirNextCyrMedium !important;
+    padding: 12px;
+    text-align: center;
+    line-height: 0px !important;
+  }
+  .thumbtitle {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 21.86px;
+    text-align: left;
+    color: #030927;
+    margin-bottom: 1rem;
+  }
+  .pageTitle {
+    font-size: 22px;
+    line-height: 32.78px;
+    font-weight: bold;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0px;
+    width: 100%;
+    color: #030927;
+  }
+  .titleContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+    width: 100%;
+    padding-bottom: 0px;
+    padding-right: 2px !important;
+  }
+  
+  .buttonTitle .p-button {
+    border-radius: 4px 4px 4px 4px !important;
+    border: none !important;
+    background-color: #4ea732 !important;
+    height: 44px !important;
+    padding: 12px;
+    margin-right: 18px !important;
+  }
+  
+  .pageStatus {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+  }
+  .pageStatus {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  .open-container,
+  .totalRec-container,
+  .shipped-container,
+  .cancelled-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    padding-right: 2px;
+    flex-direction: column;
+  }
+  .count {
+    font-size: 25px;
+    font-weight: 700;
+    color: #000;
+    padding: 0.25rem;
+  }
+  .openProgressbar-cls,
+  .totalProgressbar-cls,
+  .shippedProgressbar-cls,
+  .cancelledprogressbar-cls {
+    height: 25px;
+    width: 100%;
+    padding: 0px;
+    border-radius: 4px 4px 4px 4px;
+    background-color: rgba(32, 172, 246, 1);
+  }
+  .openProgressbar-cls {
+    background-color: #ff8001;
+  }
+  .shippedProgressbar-cls {
+    background-color: #18cd1f;
+  }
+  .cancelledprogressbar-cls {
+    background-color: rgb(224, 98, 97);
+    height: 25px;
+  }
+  ::ng-deep .p-toolbar {
+      padding-top: 0px !important;
+      padding-bottom: 0px !important;
+      background: none !important;
+      border: none !important;
+      float: right !important;
+  }
+  ::ng-deep .gridCommonCss{
+  border-radius: 4px !important;
+  margin-top: 6px !important;
+  padding-top: 0px !important;
+  margin-left: 10px !important;
+  margin-right: 10px !important;
+  }
+  
+  ::ng-deep .actionbtn > .p-button-text > .p-button{
+    margin-left: 0px !important;
+    border-radius: 0 !important;
+    color: #3276cb !important;
+    font-weight: bold !important;
+    padding-right: 0px !important;
+    padding-left: 0px !important;
+  }
+  ::ng-deep .actionbtn > .p-button-text > .p-button:hover{
+    background-color: none !important;
+    color: #3276cb !important;
+    border-right: 1px solid #3276cb !important;
+    cursor: pointer;
+  }
+  ::ng-deep .actionbtn>.p-splitbutton> .p-button{
+      border-right: 1px solid #3276cb !important;
+      border-left: none !important;
+      border-top: none !important;
+      border-bottom: none !important;
+      border-radius: 0 !important;
+      padding-right: 8px !important;
+      height: 40px;
+  }
+  :host ::ng-deep .buttonTitle > .p-button-label {
+    font-size: 18px !important;
+    color: #fff !important;
+  }
+  ::ng-deep .p-button .p-button-label{
+    font-size: 14px !important;
+  }
+  ::ng-deep .footer-sec{
+    background: #F1F1F1;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    color: #637467;
+    vertical-align: middle !important;
+    height: 40px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+  .version-css{
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 17.15px !important;
+  }
+  ::ng-deep .main-menu-sec{
+    display: none !important;
+  }
+  
+  .main-container {
+    margin-left: 14px !important;
+    border-radius: 4px 4px 4px 4px;
+    margin-right: 14px !important;
+    background: #ffffff !important;
+    
+  }
+  
+  
+  
+  ::ng-deep .p-datatable.p-datatable-gridlines .p-datatable-header {
+    margin-top: 0px;
+    padding-bottom: 0px !important;
+    padding-top: 0px !important;
+  }
+  ::ng-deep .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
+  background: green !important;
+  }
+  ::ng-deep .p-inputswitch .p-inputswitch-slider {
+  background: #B1B1B1 !important;
+  }
+  @media (resolution: 120dpi) {
+    .pagedetails-header {
+        zoom: 80%;
+    }
+    ::ng-deep .gridCommonCss {
+      zoom: 92% !important;
+      margin-top: 6px !important;
+    }
+  }
+  
+  .custom-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 125%;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+  z-index: 1000; /* Ensure it’s on top of other content */
+  }
+  
+  
+  
+  .shipment-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: space-around;
+  font-size: 16px;
+  }
+  
+  .shipment-card h4 {
+  margin: 0;
+  color: #2F5597;
+  }
+  
+  .shipment-card p {
+  margin: 4px 0;
+  padding: 0px 25px 0px 25px;
+  }
+  
+  .shipment-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+  }
+  
+  // .custom-form-container {
+  //   padding: 1rem;
+  //   background: #fff;
+  //   box-shadow: none;
+  // }
+  
+  .custom-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  }
+  
+  .custom-col {
+  flex: 1 1 20%;
+  min-width: 150px; 
+  }
+  
+  .custom-col input {
+  width: 100%;
+  }
+  
+  .ui-sidebar-lg {
+  width: 600px; 
+  }
+  
+  .p-card {
+  margin-bottom: 20px;
+  }
+  
+  /* Align buttons on the bottom */
+  .p-mt-3 {
+  display: flex;
+  justify-content: space-between;
+  }
+  
+  .switch-container {
+  display: flex;
+  align-items: center;
+  }
+  
+  // .switch-container label {
+  //   margin-right: 10px;
+  // }
+  
+  ::ng-deep .p-sidebar-header {
+  background-color: white;
+  padding: 10px !important;
+  border-bottom: 1px solid #eee !important;
+  }
+  
+  :host ::ng-deep .p-sidebar-header { 
+  padding: 0.9rem !important;
+  padding-top: 1.1rem !important;
+  padding-bottom: 0.9rem !important;
+  background-color: white !important;
+  font-family: AvenirNextCyrMedium !important;
+  box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
+  padding-bottom: 3px !important;
+  padding-top: 11px !important;
+  }
+  
+  ::ng-deep .p-sidebar .p-sidebar-header + .p-sidebar-content {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 0px;
+  padding-right: 0px;
+  }
+  
+  ::ng-deep .costcenter-info-card .p-card .p-card-body {
+  background: #fff !important;
+  border-radius: 4px !important;
+  height: auto;
+  padding: 0.5rem !important;
+  padding-left: 15px !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  ::ng-deep .address-info-card .p-card .p-card-body {
+  background: #fff !important;
+  border-radius: 4px !important;
+  height: 368px;
+  padding: 0.5rem !important;
+  padding-left: 15px !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  ::ng-deep .mailroom-info-card .p-card .p-card-body {
+  background: #fff !important;
+  border-radius: 4px !important;
+  height: 220px;
+  padding: 0.5rem !important;
+  padding-left: 15px !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  ::ng-deep .additional-info-card .p-card .p-card-body {
+  background: #fff !important;
+  border-radius: 4px !important;
+  height: 260px;
+  padding: 0.5rem !important;
+  padding-left: 15px !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  ::ng-deep .p-inputtext {
+  color: #514f4f !important;
+  font-size: 16px !important;
+  height: 40px !important;
+  border: 1px solid #8e9096 !important;
+  border-radius: 4px !important;
+  font-weight: 400 !important;
+  line-height: 25px !important;
+  text-align: left !important;
+  font-family: AvenirNextCyrMedium !important;
+  }
+  
+  ::ng-deep .p-card .p-card-content {
+  padding-top: 0px;
+  padding-bottom: 0px;
+  }
+  
+  ::ng-deep .p-card.p-component {
+  background: #fff;
+  padding: 1.5rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  box-shadow: none !important;
+  }
+  
+  ::ng-deep .p-dropdown {
+  height: 40px !important;
+  border: 1px solid #8e9096 !important;
+  padding-left: 5px;
+  font-family: AvenirNextCyrMedium !important;
+  color: #514f4f !important;
+  }
+  
+  ::ng-deep .p-sidebar-footer {
+  border-top: 1px solid #ccc !important;
+  display: flex;
+  justify-content: end;
+  padding: 0.5rem 1.5rem 1rem 2rem !important;
+  margin: 0px !important;
+  }
+  
+  ::ng-deep .p-fluid {
+  height: 35px !important;
+  margin-bottom: 0px !important;
+  }
+  
+  ::ng-deep .btnSave{
+    background-color: #4ea732 !important;
+    border: 1px solid #4ea732 !important;
+    float: right !important;
+    color: #fff !important;
+    font-size: 16px !important;
+    margin-right: 0px !important;
+    border-radius: 4px !important;
+    height: 40px !important;
+  }
+  
+  .btnColumnCancel {
+  border: 1px solid #8d8d8d;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 400;
+  background-color: #fff !important;
+  height: 40px;
+  border-radius: 4px;
+  font-family: AvenirNextCyrMedium !important;
+  padding: 8px 12px 8px 12px !important;
+  transition: 0.4s;
+  }
+  ::ng-deep .p-dialog .p-dialog-footer {
+  padding-right: 0.5rem !important;
+  padding-bottom: 1rem !important;
+  display: flex;
+  justify-content: end;
+  padding: 0.5rem 1.5rem 1rem 2rem !important;
+  margin: 0px !important;
+  }
+  
+  .footer-save .p-button .p-button-label {
+  float: right;
+  background-color: #4ea732 !important;
+  border: 1px solid #4ea732 !important;
+  color: #ffffff !important;
+  width: 75px !important;
+  height: 30px !important;
+  padding: 5px !important;
+  outline-color: transparent;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  border-radius: 2px !important;
+  }
+  .footer-reset .p-button .p-button-label {
+  float: right;
+  background: #ffffff;
+  color: #000 !important;
+  width: 75px;
+  height: 30px;
+  padding: 5px;
+  outline-color: transparent;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  border: 2px solid #ccc !important;
+  border-radius: 2px;
+  
+  }
+  .close-icon {
+    display: flex;
+    justify-content: flex-end;
+  } 
+  
+  .header-sec {
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 22px;
+  }
+  
+  .p-button-icon-only {
+    padding-right: 17px !important;
+  }
+  
+  .btnSave:hover {
+    background-color: #258f1d !important;
+    border: 1px solid #258f1d !important;
+  }
+  :host :ng-deep .p-datatable-sm {
+    position: relative;
+    height: 64vh !important;
+    overflow: auto !important;
+  }
+  ::ng-deep .p-sortable-column:not(.p-highlight):hover {
+    background: none !important;
+    color: #fff !important;
+  }
+  
+  ::ng-deep .p-datatable-thead>tr>th {
+    padding: 7px 7px !important;
+    background-color: #030e4c !important;
+  }
+  
+  ::ng-deep .p-datatable-tbody>tr>td {
+    padding: 6px 6px !important;
+    border-width: 1px 0px 1px 0px !important;
+  }
+  ::ng-deep .p-focus {
+    outline: 0 none !important;
+    outline-offset: 0 !important;
+    // border-color: #030e4c !important;
+  }
+  :host::ng-deep .action-body {
+    text-align: center !important;
+  }
+  :host::ng-deep .action-head {
+    text-align: center !important;
+  }
+  :host::ng-deep .p-button .p-button-label {
+    font-size: 14px !important;
+  }
+  .search-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    .search-icon {
+      position: absolute;
+      right: 0.5rem; // Adjust this value as needed
+      cursor: pointer;
+      z-index: 1;
+    }
+  
+    input {
+      padding-right: 2rem; // Adjust this value to make space for the icon
+    }
+  }
+  
+  :host ::ng-deep .p-button .p-button-label {
+    font-size: 12px !important;
+  }
+  
+  :host ::ng-deep .p-ripple .footer-apply {
+    color: #ffffff !important;
+    display: block;
+  }
+  
+  // Filter Popup Css Start
+  
+  ::ng-deep .footer-apply .p-button .p-button-label {
+    float: right;
+    background: #4ea732;
+    border-radius: 20px;
+    color: #ffffff !important;
+    width: 90px;
+    height: 35px !important;
+    line-height: 25px !important;
+    padding: 6px;
+    outline-color: transparent;
+    box-shadow: none !important;
+    font-size: 14px !important;
+    font-family: AvenirNextCyrMedium !important;
+  
+  
+  }
+  ::ng-deep .p-icon{
+    width: 1.3rem !important;
+    height: 1.3rem !important;
+  }
+  ::ng-deep .footer-apply .p-button .p-button-label:hover{
+    background-color: #258f1d !important;
+    color: #fff !important;
+    border-color: 1px solid #258f1d !important;
+  }
+  ::ng-deep .footer-reset .p-button .p-button-label {
+    float: right;
+    background: #ffffff;
+    border-radius: 20px;
+    color: #8d8d8d !important;
+    width: 90px;
+    height: 35px !important;
+    line-height: 20px !important;
+    padding: 6px;
+    outline-color: transparent;
+    box-shadow: none !important;
+    font-size: 14px !important;
+    border: 2px solid #ccc;
+    font-family: AvenirNextCyrMedium !important;
+  }
+  ::ng-deep .footer-reset .p-button .p-button-label:hover{
+    background-color: #258f1d !important;
+    color: #fff !important;
+    border: 2px solid #258f1d !important;
+  
+  }
+  ::ng-deep .p-overlaypanel .p-overlaypanel-close {
+    right: 5px !important;
+    top: 5px !important;
+    color: #79788A !important;
+    font-weight: 700 !important;
+  }
+  
+  ::ng-deep .dropDownCss > .p-dropdown{
+    height: 40px !important;
+    line-height: 28px !important;
+    border: 1px solid #8e9096 !important;
+  
+  }
+  ::ng-deep .calendarCss .p-inputtext{
+    height: 40px !important;
+    line-height: 28px !important;
+    color: #514f4f !important;
+    border: 1px solid #8e9096 !important;
+  }
+  ::ng-deep .inputTextCss {
+    height: 40px !important;
+    line-height: 28px !important;
+  }
+  label{
+    font-size: 16px !important;
+    font-family: AvenirNextCyrMedium !important;
+    color: #8d8d8d !important;
+  }
+  ::ng-deep .p-inputtext {
+    color: #514f4f !important;
+    font-size: 15px !important;
+    height: 40px !important;
+    border: 1px solid #8e9096 !important;
+    border-radius: 4px !important;
+    font-weight: 400 !important;
+    line-height: 25px !important;
+    text-align: left !important;
+    font-family: AvenirNextCyrMedium !important;
+  }
+  
+  // Filter Popup Css End
+  
+  ::ng-deep .p-button {
+    padding: 0px;
+    outline: 0;
+    border: none;
+  }
+  
+  ::ng-deep .serch-div {
+    color: #030E4C !important;
+  }
+  
+  .apply-div {
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  ::ng-deep .p-button-label:active {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  
+  ::ng-deep .footer-apply .p-button .p-button-label:active {
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  
+  ::ng-deep .p-ink {
+    box-shadow: none !important;
+  
+  }
+  
+  ::ng-deep .p-datatable>.p-datatable-wrapper {
+    margin-top: 6px;
+  }
+  
+  ::ng-deep .action-head {
+    background-color: green !important;
+  }
+  
+  ::ng-deep .ui-paginator-bottom {
+    position: fixed;
+    bottom: 0;
+  }
+  .button-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%; /* Adjust as needed */
+    padding-top: 15px;
+    height:10%;
+    flex-direction: row;
+  }
+  
+  .overlay-cancel,
+  .overlay-apply {
+    flex: 0 0 auto; 
+  }
+  .column-config-cls {
+    display: none;
+    width: 300px;
+    border: 1px solid lightgrey;
+    position: fixed;
+    background-color: #fff;
+    padding: 1%;
+    height: 50%;
+    top: 20%;
+    right: 10%;
+  }
+   .col-con-header{
+    height: 20%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+  }
+  .col-con-content{
+    height:70%;
+    overflow-y: scroll;
+  }
+  .actions-column{
+    padding-right: 10px;
+  }
+  
+  .icon-container {
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center;
+   }
+  
+   .main-container {
+    margin-left: 15px;
+    border-radius: 4px 4px 4px 4px;
+    margin-right: 17px !important;
+    background: #ffffff !important;
+  }
+  
+  
+  /* Ensure the table header is sticky */
+  .sticky-action {
+    position: sticky;
+    right: 0;
+    background-color: white; /* Prevent overlapping text */
+    z-index: 100; /* Ensure it stays on top */
+    text-align: right;
+  }
+  
+  /* Ensure the parent table allows scrolling */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  /* For the table body cells (if needed) */
+  td.sticky-action {
+    position: sticky;
+    right: 0;
+    background-color: white;
+    z-index: 1;
+    text-align: right;
+  }
+  
+  /* Ensure the table container allows overflow scrolling */
+  .table-container {
+    overflow-x: auto;
+    width: 100%;
+    display: block;
+  }
+  
+  :host ::ng-deep .p-datatable-wrapper{
+    height: 58vh;
+  }
+  
+  :host ::ng-deep .p-overlaypanel .p-overlaypanel-content {
+    padding-top: 0.75rem !important;
+  }
+  
+  ::ng-deep .gridCommonCss {
+    border-radius: 4px !important;
+    margin-top: 6px !important;
+    padding-top: 0px !important;
+    height: 69vh !important;
+    margin-left: 13px !important;
+    margin-right: 13px !important;
+  }
+  
+  ::ng-deep .card {
+    border-radius: 4px !important;
+  }
+  @media screen and (min-width: 1200px) and (max-height: 800px) {
+    // .transform {
+    //   transform: scale(0.8);
+    //   transform-origin: top left;
+    //   width: 125%;
+    //   height: 100vh;
+    // }
+    :host ::ng-deep .p-datatable-wrapper{
+      height: 51vh;
+    }
+    ::ng-deep .gridCommonCss {
+      border-radius: 4px !important;
+      margin-top: 6px !important;
+      padding-top: 0px !important;
+      height: 64.5vh !important;
+    }
+    // ::ng-deep .p-component-overlay{
+    //   width: 55%;
+    //   height: 97vh;
+    // }
+    :host ::ng-deep .p-sidebar{
+      width: 45vw !important;
+    }
+  }
+  
+  :host ::ng-deep  .table>:not(caption)>*>* {
+     padding: 0 !important; 
+  }
+  
+  ::ng-deep .p-sidebar-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    background-color: white;
+    padding: 8px !important;
+    border-bottom: 1px solid #eee !important;
+  }
+  // ::ng-deep .p-component-overlay{
+  //   width: 55%;
+  //   height: 97vh;
+  // }
+  :host ::ng-deep .p-sidebar{
+    width: 45vw !important;
+  }
+  
+  .tracking-container {
+    width: 100%;
+    margin-top: 15px;
+    padding: 20px;
+    border-radius: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .shipmentDetailsDev{
+    background: #fff !important;
+    border-radius: 4px !important;
+    padding-left: 15px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding-top: 10px;
+    padding-bottom: 0px;
+  }
+  .load-track-table-data{
+      float: right;
+      margin-right: 10px;
+      cursor: pointer;
+  }
+  
+  .shipmentTravelHistroyDev{
+    background: #fff !important;
+    border-radius: 4px !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    height: 400px;
+    overflow-y: auto;
+  }
+  
+  
+  
+  .timeline-bar {
+    position: relative;
+    width: 40px;
+    text-align: center !important;
+  }
+  .timeline-icon {
+    font-size: 10px;
+    // padding-left: 2px;
+    background-color: black;
+    border-radius: 10px;
+    color: black;
+  }
+  
+  .timeline-check-circle {
+    font-size: 13px;
+    color: black;
+  }
+  .timeline-check-circle {
+    font-size: 13px;
+    color: black;
+    text-align: center !important;
+  }
+  .timeline-line {
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background-color:black;
+    top: 0;
+    left: 48%;
+  }
+  
+  .timeline-line-top {
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background-color:black;
+    left: 48%;
+    top: 20px;
+  }
+  .timeline-line-bottom {
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background-color:black;
+    left: 48%;
+    bottom: 16px;
+  }
+  .timeline-line-bottom-check-circle {
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background-color:black;
+    left: 48%;
+    bottom: 27px;
+  }
+  
+  .tracking-progress {
+    text-align: center; 
+  }
+  
+  .tracking-progress img {
+    display: block; 
+    margin: 0 auto; 
+  }
+  
+  .tracking-progress span {
+    display: block; 
+    margin: 5px 20px 10px 0px;
+    font-weight: bolder;
+    color: #008300;  
+    font-family: AvenirNextCyrMedium !important;
+  }
+  
+  .track-table th, .track-table td {
+    padding: 8px; 
+    text-align: left;
+    word-wrap: break-word; 
+    overflow-wrap: break-word; 
+    white-space: normal; 
+  }
+  
+  td[rowspan] {
+    vertical-align: top;
+    padding-top: 10px;
+  }
+  
+  .tracking-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-family: AvenirNextCyrMedium !important;
+  }
+  
+  .tracking-table thead th {
+    background-color: black;
+    color: white;
+    // border: none;
+  }
+  
+  .tracking-table tbody td {
+    border: none;
+  }
+  
+  
+  .shipment-details {
+    display: grid;
+    grid-template-columns: 1fr 2fr; 
+    gap: 0;
+    font-family: AvenirNextCyrMedium !important;
+  }
+  .grid-row {
+    display: contents; 
+  }
+  
+  .grid-label, .grid-value {
+    padding: 10px;
+    background-color: #ffffff;
+  }
+  
+  .grid-row:nth-child(odd) .grid-label,
+  .grid-row:nth-child(odd) .grid-value {
+    background-color: #f9f9f9; 
+  }
+  
+  .grid-row:nth-child(even) .grid-label,
+  .grid-row:nth-child(even) .grid-value {
+    background-color: #ffffff; 
+  }
+  
+  ::ng-deep .frieghtCancelBtn {
+    color: #007ad9 !important;
+    background-color: #fff !important;
+    font-family: AvenirNextCyrMedium !important;
+    border-radius: 4px !important;
+    border: 1px solid #007ad9 !important;
+    font-size: 16px !important;
+    padding: 7px 30px !important;
+  }
+   ::ng-deep .frieghtReviewBtn {
+    font-family: AvenirNextCyrMedium !important;
+    background: #4E9C2D !important;
+    color:#fff !important;
+    border-radius: 4px !important;
+    border: 1px solid #4E9C2D !important;
+    font-size: 16px !important;
+    padding: 7px 30px !important;
+  }
+  ::ng-deep .frieghtReviewBtn:hover{
+    background-color: #258f1d !important;
+    border:1px solid #258f1d !important;
+  }
+  .sidebar-header-history {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0 !important;
+    border-bottom: 1px solid #E0E0E0;
+    margin-bottom: 5px;
+    margin-top: 0px;
+    width: 53vw;
+  }
+  
+  .file-upload {
+    margin-top: 1rem;
+  }
+  
+  .upload-area {
+    border: 2px dashed #007ad9; /* Dashed border color */
+    padding: 2rem; /* Padding for the upload area */
+    text-align: center; /* Center align text */
+    border-radius: 8px; /* Rounded corners */
+    background-color: #f9f9f9; /* Light background color */
+    position: relative; /* Relative positioning for child elements */
+    height: 150px; /* Set a fixed height */
+  }
+  
+  .upload-instruction {
+    display: block; /* Block display for text */
+    color: #007ad9; /* Text color */
+    margin-top: 20px; /* Spacing above text */
+    font-weight: bold; /* Bold text */
+  }
+  
+  .select-file-button {
+    border: none; /* No border */
+    background-color: transparent; /* Transparent background */
+    color: #007ad9; /* Text color */
+    cursor: pointer; /* Pointer cursor on hover */
+    font-size: 1rem; /* Font size */
+    margin-top: 10px; /* Spacing above the button */
+    text-decoration: underline; /* Underlined text */
+  }
+  
+  :host ::ng-deep .p-fileupload-buttonbar{
+  display: none !important;
+  }
+  
+  .sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 20px;
+  }
+  
+  .sidebar-header h3 {
+  margin: 15px;
+  font-size: 22px;
+  color: #444444;
+  font-weight:  700;
+  }
+  .disabled-btn {
+  background-color: gray !important; /* Disabled button color */
+  color: #ccc; /* Text color when disabled */
+  cursor: not-allowed; /* Indicate disabled state */
+  }
+  
+  
+  ::ng-deep .labeldialog .p-dialog {
+  height: 90vh !important;
+  margin-top: -5rem !important;
+  }
+  
+  
+  ::ng-deep .p-component-overlay {
+  position: fixed;
+  top: -6rem;
+  left: 0;
+  width: 100%;
+  height: 111vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  }
+  ::ng-deep .desCriptionDev > .txtDescription{
+    height: 80px !important;
+  }

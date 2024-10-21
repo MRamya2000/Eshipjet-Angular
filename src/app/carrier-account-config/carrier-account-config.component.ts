@@ -1,0 +1,590 @@
+import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ChangeDetectorRef } from '@angular/core';
+import { OverlayPanel } from 'primeng/overlaypanel';
+import { ColumnConfigService } from '../services/column-config-service';
+import { MessageService } from 'primeng/api';
+import { StorageService } from '../services/storage.service';
+import { UserDataService } from '../services/user-data.service';
+import { ERPSHIPService } from '../erpship.service';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
+import { ZIndexService } from '../services/zindex.service';
+import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
+import * as XLSX from 'xlsx';
+import { CookieService } from 'ngx-cookie-service';
+
+@Component({
+  selector: 'app-carrier-account-config',
+  templateUrl: './carrier-account-config.component.html',
+  styleUrl: './carrier-account-config.component.scss'
+})
+export class CarrierAccountConfigComponent {
+
+  carrierAccountsFormData: any;
+  ConfigKey = 'carrieraccounts'
+  carrierAccountCode: string = '';
+
+  @ViewChild('ot') overlayPanel: OverlayPanel;
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+  @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
+  carrierAccountImport: boolean = false;
+
+  isDataLoaded: boolean = false;
+  shipToDate: any;
+  shipFromDate: any;
+
+  Carrier: any;
+  carrierAccount: any;
+  user: any;
+  Status: any;
+  feederSystemOptions = [];
+  page: number = 0; // Current page index
+  displayDialog: boolean = false;
+  selectCarrierFlag: boolean = false;
+  searchQuery: string = '';
+  selectedColumns: any[] = [];
+  scrollHeight = '400px';
+
+
+  carrierService:any;
+
+  displayColumnPopup: boolean = false;
+  addcarrierAccountFlag: boolean = false;
+  locationOptions: any = [];
+  environmentOptions=[{label:'Test', name:'Test'},{label:'Production', name:'Production'}]
+  serviceCoverageOptions=[{label:'Domestic', name:'Domestic'},{label:'International', name:'International'}]
+
+
+  columns = [
+    {
+      header: 'Location Name',
+      fieldName: 'LocationName',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Cost Center Name',
+      fieldName: 'carrierAccountName',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Ship from Country',
+      fieldName: 'ShipfromCountry',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Ship To Country',
+      fieldName: 'ShipfromCountry',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Carrier Name',
+      fieldName: 'CarrierName',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Ship URL',
+      fieldName: 'ShipURL',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    }, {
+      header: 'Void URL',
+      fieldName: 'VoidURL',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    }, {
+      header: 'Rate URL',
+      fieldName: 'RateURL',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    }, {
+      header: 'Track URL',
+      fieldName: 'TrackURL',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    }, {
+      header: 'Environment',
+      fieldName: 'Environment',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Status',
+      fieldName: 'status',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    }
+  ];
+
+  postColumns: any[] = [];
+  mandatoryColumns = [
+    'Location Name',
+    'Cost Center Name',
+    'Ship from Country',
+    'Ship To Country',
+    'Carrier Name',
+    'Ship URL',
+    'Void URL',
+    'Rate URL',
+    'Track URL',
+    'Environment',
+    'Status'
+  ];
+
+  showSidebarOverlay: boolean = false;
+  finalColumns: any;
+  userContext: any;
+  carrierAccountDataBackup: any;
+  thumbnailDetails: any;
+  carrierAccountData: any;
+  isEditFlag: boolean;
+  locationMasterData: any;
+  xLocationId: any;
+  xLocationName: any;
+  countryOptions: any;
+  carrierAccountOptions: any;
+  carriersOptions: any;
+  carrierCatalogOptions: any;
+  costCenterOptions: any;
+  costCenter:any;
+  costCenterCode:any;
+
+  constructor(
+    private xfservice: ERPSHIPService,
+    private userdata: UserDataService,
+    private zIndexService: ZIndexService,
+    private cookieService: CookieService,
+
+  ) {
+  }
+
+
+  delete(data) {
+    this.xfservice.deleteMasters(this.ConfigKey, data.id).subscribe((data) => {
+      this.ngOnInit()
+    });
+  }
+
+
+  generateItems = (record) => {
+    // this.cdr.detectChanges();
+    return [
+      {
+        label: 'Delete',
+        command: () => {
+          this.ConfirmPopup(record);
+        },
+      }
+    ];
+  };
+
+  ngOnInit(): void {
+    this.userContext = this.userdata.getDecryptedCookie('usercontext');
+    this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    this.resetForm();
+    // this.locationData = this.storageService.getItem('data');
+
+    const payload = {
+      "locationid": this.xLocationId,
+      "defaultmodules": [
+        "carriercatalog",
+        "location",
+        "countrylist",
+        "costcenter",
+        'carriers'
+        
+      ]
+    }
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+      this.locationMasterData = data;
+      this.xLocationId = this.locationMasterData.xLocationId
+      this.locationOptions= Object.assign(this.locationMasterData['location']);
+      this.countryOptions = Object.assign(this.locationMasterData['countrylist']);
+      this.costCenterOptions = Object.assign(this.locationMasterData['costcenter']);
+      this.carriersOptions = Object.assign(this.locationMasterData['carriers']);
+      this.carrierCatalogOptions = Object.assign(this.locationMasterData['carriercatalog']);
+
+      this.loadcarrierAccount();
+    });
+
+
+  }
+
+  loadcarrierAccount() {
+    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+      this.carrierAccountDataBackup = data.map(item => item.details)
+      if (this.carrierAccountDataBackup != undefined) {
+        this.carrierAccountDataBackup.forEach((item: any) => {
+          item.buttonItem = this.generateItems(item);
+          const locationDetails = this.locationOptions.find(location => location.LocationId === item.LocationId);
+          item.LocationName = locationDetails?.LocationName || null;
+        });
+        const totalCount = this.carrierAccountDataBackup.length;
+        const activeCount = this.carrierAccountDataBackup.filter(item => item.status).length;
+        const inactiveCount = this.carrierAccountDataBackup.filter(item => !item.status).length;
+
+        const documentCountList = {
+          'totalRecords': totalCount || 0,
+          'totalActive': activeCount || 0,
+          'totalInactive': inactiveCount || 0,
+        }
+        this.thumbnailDetails = {
+          Title: 'Carrier Accounts',
+          buttonName: 'Add Carrier Accounts',
+          splitbuttonName: "Carrier Accounts",
+          documentCountList: documentCountList,
+          totalCountLabel: 'Total Carrier Accounts'
+        }
+        this.isDataLoaded = true;
+        this.carrierAccountData = this.carrierAccountDataBackup
+      }
+    });
+
+  }
+  carrierAccountSidebar(data) {
+    console.log(data);
+    if (data === "Import") {
+      this.zIndexService.setZIndex(true);
+      this.carrierAccountImport = true;
+    }
+    else {
+      this.isEditFlag = false
+      this.zIndexService.setZIndex(true);
+      this.resetForm()
+      this.addcarrierAccountFlag = true;
+      this.showSidebarOverlay = true;
+    }
+
+  }
+  handleSidebarHide() {
+    this.showSidebarOverlay = false;
+    this.addcarrierAccountFlag = false;
+    this.zIndexService.setZIndex(false);
+
+  }
+  editcarrierAccount(data) {
+    this.isEditFlag = true
+    this.zIndexService.setZIndex(true);
+    this.addcarrierAccountFlag = true;
+    this.showSidebarOverlay = true;
+    this.carrierAccountsFormData = data;
+  }
+  downloadFile(): void {
+    alert('DOWNLAOD STARTED');
+  }
+
+  save() {
+    if (this.validform()) {
+      this.xfservice.postMasters(this.ConfigKey, this.carrierAccountsFormData).subscribe(
+        (response) => {
+
+          this.ngOnInit()
+          this.handleSidebarHide()
+        },
+        (error) => {
+
+        }
+      );
+    }
+
+  }
+
+
+  edit() {
+    if (this.validform()) {
+      this.carrierAccountsFormData.UpdatedDate = new Date();
+      this.carrierAccountsFormData.UpdatedUser = this.userContext.body.user_id;
+      delete this.carrierAccountsFormData?.buttonItem;
+      this.xfservice.putMasters(this.ConfigKey, this.carrierAccountsFormData).subscribe(
+        (response) => {
+
+          this.ngOnInit()
+          this.handleSidebarHide()
+        },
+        (error) => {
+
+        }
+      );
+    }
+
+  }
+  cancelSidebar() {
+    this.handleSidebarHide()
+
+  }
+
+  receiveData(data: any) {
+    this.finalColumns = data;
+  }
+
+  resetForm() {
+
+    this.carrierAccountsFormData = {
+      "LocationId": this.xLocationId,
+      'CostCenterName': '',
+      'ShipfromCountry': '',
+      'ShipToCountry': '',
+      'CarrierName': '',
+      'ShipURL': '',
+      'VoidURL': '',
+      'RateURL': '',
+      'TracURL': '',
+      'Environment': 'Test',
+      "carrierService":  [{
+        'ServiceName':'',
+        'ServiceCode':'',
+        'ServiceCoverage':'Domestic',
+        'Account':'',
+        'UserId':'',
+        'Password':'',
+        'MeterId':'',
+        'HubId':'',
+        'EOOC':'',
+        'FuelChanges':'',
+        'LabelType':'',
+        'Status':'',
+      }],
+      "status": true,
+      "CreatedUser": this.userContext.body.user_id,
+      "UpdatedUser": this.userContext.body.user_id,
+      "CreatedDate": new Date(),
+      "UpdatedDate": new Date(),
+
+    }
+  }
+
+  validform() {
+    if (!this.carrierAccountsFormData.LocationId) {
+      this.warningPopup.showWarning('LocationId is required');
+      return false
+    }
+    else if (!this.carrierAccountsFormData.CostCenterName) {
+      this.warningPopup.showWarning('CostCenterName is required');
+      return false
+    }
+    else if (!this.carrierAccountsFormData.ShipfromCountry) {
+      this.warningPopup.showWarning('ShipfromCountry is required');
+      return false
+    }
+    else if (!this.carrierAccountsFormData.ShipToCountry) {
+      this.warningPopup.showWarning('ShipToCountry is required');
+      return false
+    }
+    else if (!this.carrierAccountsFormData.CarrierName) {
+      this.warningPopup.showWarning('CarrierName is required');
+      return false
+    }
+    return true
+  }
+
+  filterByThumbnail(value) {
+    if (value == 'totalRecords') {
+      this.carrierAccountData = this.carrierAccountDataBackup;
+
+    } else if (value == "totalActive") {
+      this.carrierAccountData = this.carrierAccountDataBackup.filter(item => item.status);
+
+    } else if (value == "totalInactive") {
+      this.carrierAccountData = this.carrierAccountDataBackup.filter(item => !item.status);
+    }
+  }
+
+  ConfirmPopup = (data) => {
+    this.confirmPopup.showConfirm(
+      'Are you sure you want to delete this record?',
+      () => {
+        this.delete(data);
+      },
+      () => {
+
+      }
+    )
+  }
+
+  closeSidebar() {
+    this.carrierAccountImport = false;
+    this.carrierAccountImport = false;
+    // this.zIndexService.setZIndex(false);
+    setTimeout(() => {
+      this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
+    }, 1500); // 1500 milliseconds = 1.5 seconds
+
+  }
+
+  onFileSelected(event: any) {
+    const fileInput = event.target;
+    let file = fileInput.files[0];
+
+    if (file) {
+      this.readExcelFile(file);
+    }
+
+    // Reset the file input to allow the same file to be selected again
+    fileInput.value = '';
+  }
+  expectedHeaders = [
+    "REQUESTNO",
+    "SHIPDATE",
+    "SHIPTOCOMPANY",
+    "SHIPTOCONTACT",
+    "SHIPTOADDRESSLINE1",
+    "SHIPTOADDRESSLINE2",
+    "SHIPTOCITY",
+    "SHIPTOSTATE",
+    "SHIPTOCOUNTRY",
+    "SHIPTOZIPCODE",
+    "SHIPTOPHONE",
+    "SHIPTOEMAIL",
+    "CARRIER",
+    "SERVICE",
+    "TOTALWEIGHT",
+    "SHIPMENTTYPE",
+    "DIMENSIONS",
+    "MATERIALID",
+    "HTSCODE",
+    "DESCRIPTION",
+    "COUNTRYOFORIGIN",
+    "WEIGHT",
+    "LTLCLASS",
+    "NMFCNO",
+    "NOOFBOXES",
+    "WEIGHTUNIT",
+    "QTY",
+    "QTYUNIT",
+    "UNITVALUE",
+    "ECCN",
+    "ITNNUMBER",
+    "FREIGHTCURRENCY"
+  ];
+
+  ErrorfromExcel: boolean = false;
+  errorMessage: any;
+  readExcelFile(file: File) {
+    const reader = new FileReader();
+    reader.onload = (e: any) => {
+      const binaryStr = e.target.result;
+      const workbook = XLSX.read(binaryStr, { type: 'binary' });
+
+      // Assuming you want to read the first sheet
+      const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+      const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+      // Map the data to a structured JSON format
+      if (jsonData.length > 0) {
+        const headers: any = jsonData[0]; // The first row contains the headers
+
+        // Compare headers with expected headers
+        const missingHeaders = this.expectedHeaders.filter(expected => !headers.includes(expected));
+        const extraHeaders = headers.filter(header => !this.expectedHeaders.includes(header));
+
+        if (missingHeaders.length > 0 || extraHeaders.length > 0) {
+          this.ErrorfromExcel = true;
+          console.error('Header mismatch found!');
+          if (missingHeaders.length > 0) {
+            console.error('Missing headers:', missingHeaders.join(', '));
+            this.ErrorfromExcel = true;
+          }
+          if (extraHeaders.length > 0) {
+            console.error('Unexpected headers:', extraHeaders.join(', '));
+          }
+          this.errorMessage = `Header mismatch found! \n\n Missing headers: ${missingHeaders.join(', ')} \n\n Unexpected headers: ${extraHeaders.join(', ')}`
+          throw new Error('Header mismatch found! Please make sure the Excel file contains the correct headers.');
+        }
+
+        const rows = jsonData.slice(1); // The rest are data rows
+
+        const structuredData = rows.map(row => {
+          const rowData: { [key: string]: any } = {};
+          headers.forEach((header: string, index: number) => {
+            rowData[header] = row[index]; // Map header to row value
+          });
+          return rowData;
+        });
+
+        this.userDetails = this.userdata.getDecryptedCookie('details');
+        console.log(this.userDetails);
+        console.log('Structured JSON Data:', structuredData);
+
+        let payload = structuredData.map(element => {
+          return this.formatJsonPayload(element); // Assuming formatJsonPayload returns a value
+        });
+        console.log(payload);
+        this.carrierAccountDetails = payload;
+        this.ErrorfromExcel = false;
+
+      } else {
+        console.error('No data found in the Excel file.');
+      }
+    };
+
+    reader.readAsBinaryString(file);
+  }
+
+  formatJsonPayload(sourceData: any): any {
+    const currentDate = new Date();
+    const formattedDate = currentDate.toISOString(); // Format to ISO string
+    const carrier = this.carrierAccountDetails?.carrieraccounts.find(service => service.CarrierName === sourceData.CARRIER);
+    console.log(carrier);
+
+    const payload = {
+    };
+
+    return payload;
+  }
+
+
+  downloadTemplate() {
+    const link = document.createElement('a');
+    link.href = 'assets/templates/BatchShipment.xlsx'; // Update the path to your template file
+    link.download = 'BatchShipment.xlsx';
+    link.click();
+  }
+
+  carrierAccountDetails: any;
+  userDetails: any;
+
+  finishImport() {
+
+  }
+
+  openSelectCarrierPopup(){
+    this.selectCarrierFlag=true;
+  }
+
+  CloseSelectCarrierPopup(){
+    this.selectCarrierFlag=false;
+
+  }
+
+  selectCarrierCatalog(data){
+    this.carrierAccountsFormData.carrierService=data.carrierservices;
+    this.carrierAccountsFormData.CarrierName=data.CarrierName;
+    this.CloseSelectCarrierPopup();
+  }
+}
