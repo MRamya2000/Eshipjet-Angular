@@ -17,6 +17,8 @@ import { shipmentStatusMaster } from '../masters-json-data/shipmentStatusMaster'
 import { thirdPartyMaster } from '../masters-json-data/thirdPartyConfigration';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import * as XLSX from 'xlsx';
+import {ltlMaster} from '../masters-json-data/ltlMaster';
+
 
 
 interface ModuleConfig {
@@ -38,7 +40,8 @@ export class CommonMasterComponent {
     erpMaster,
     shipmentStatusMaster,
     productsMaster,
-    thirdPartyMaster
+    thirdPartyMaster,
+    ltlMaster
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
