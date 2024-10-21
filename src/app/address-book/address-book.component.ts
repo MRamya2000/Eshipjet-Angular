@@ -231,7 +231,7 @@ export class AddressBookComponent {
     },
     {
       header: 'Status',
-      fieldName: 'Status',
+      fieldName: 'IsActive',
       fieldType: 'inputSwitch',
       editable: false,
       visible: false,
@@ -520,7 +520,6 @@ resetForm(){
 			"FloorNumber": null,
 			"MailStop": null,
 			"RFIDTag": null,
-      "Status": true,
       "CreatedUser":  this.userContext.body.user_id,
       "UpdatedUser":  this.userContext.body.user_id,
       "CreatedDate":new Date(),
