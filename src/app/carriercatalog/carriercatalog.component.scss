@@ -233,7 +233,7 @@
   }
 
 :host ::ng-deep .p-datatable-wrapper{
-  height: 55.3vh !important;
+  height: 69.3vh !important;
   padding-left: 0px !important;
   padding-top: 0px !important;
 }
@@ -1015,7 +1015,7 @@ td.sticky-action {
   border-radius: 4px !important;
   margin-top: 6px !important;
   padding-top: 0px !important;
-  height: 69vh !important;
+  height: 81vh !important;
   margin-left: 13px !important;
   margin-right: 13px !important;
 }
@@ -1337,3 +1337,23 @@ height: 111vh;
 background-color: rgba(0, 0, 0, 0.5);
 z-index: 1000;
 }
+
+.custom-dropdown {
+  border: none !important; /* Remove border */
+  box-shadow: none; /* Remove any shadow */
+  background-color: transparent; /* Optional: match your background */
+}
+
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Center the items vertically */
+  padding: 0; /* Ensure no padding */
+}
+
+.close-icon {
+  cursor: pointer; /* Ensure the close icon shows it's clickable */
+}
+
+

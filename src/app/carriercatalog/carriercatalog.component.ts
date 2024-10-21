@@ -12,6 +12,7 @@ import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.comp
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import { LoqateService } from '../loqate.service';
 import * as XLSX from 'xlsx';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 
 interface ModuleConfig {
   [key: string]: string[];
@@ -23,12 +24,10 @@ interface ModuleConfig {
   styleUrl: './carriercatalog.component.scss'
 })
 export class CarrierCatalogComponent {
-  carriercatalogdata:any;
   ConfigKey='carriercatalog'
   carriercatalogName: string = '';
   displayDialog: boolean = false;
   displayDialogbox: boolean = false;
-  carrierservices: any[] = [];
   carriertypes = [
     { label: 'Parcel', value: 'Parcel' }
     , { label: 'LTL', value: 'LTL' }
@@ -64,8 +63,7 @@ export class CarrierCatalogComponent {
   scrollHeight = '400px';
 
   addcarriercatalogFlag:boolean=false;
-  carriercatalogData : any;
-
+  carriercatalogdata: FormGroup; // A single FormGroup for a carrier catalog
   columns = [
     {
       header: 'Carrier ID',
@@ -122,19 +120,26 @@ export class CarrierCatalogComponent {
   thumbnailDetails: any;
   isEditcarriercatalog: boolean;
   userContext: any;
-  carriercatalogDataBackup: any;
+  carriercatalogDataBackup: any[] = []; // Holds the fetched carrier data
   constructor(
     private xfservice: ERPSHIPService,
     private zIndexService : ZIndexService,
     private userdata: UserDataService,
+    private fb: FormBuilder
   ) {
-    
-
+    this.carriercatalogdata = this.fb.group({
+      CarrierId: [''],
+      CarrierName: [''],
+      CarrierType: [''],
+      CarrierCoverage: [''],
+      IsActive: [false],
+      carrierservices: this.fb.array([]) // Initialize carrierservices here
+    });
   }
   
   addCarrierPopUp(): void {
     this.displayDialog = true;
-    this.addNewRow();
+   // this.addNewRow();
   }
 
   delete(data) {
@@ -158,42 +163,39 @@ export class CarrierCatalogComponent {
  
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
-    this.resetForm()
-   // this.carriercatalogData = this.storageService.getItem('data');
-
-    // Call the service method to post the column conf
     this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
-      this.carriercatalogDataBackup = data.map(item=> item.details)
-      if(this.carriercatalogDataBackup != undefined)
-        {
-      
-          this.carriercatalogDataBackup.forEach((item: any) => {
-              item.buttonItem=this.generateItems(item)
+      this.carriercatalogDataBackup = data.map((item) => item.details);
+      if (this.carriercatalogDataBackup) {
+        this.carrierservices.clear(); // Clear the FormArray before populating
+        this.carriercatalogDataBackup.forEach((item) => {
+          const group = this.fb.group({
+            ServiceName: [item.ServiceName],
+            ServiceCode: [item.ServiceCode],
+            ServiceCoverage: [item.ServiceCoverage],
+            ConnectionType: [item.ConnectionType],
+            IsActive: [item.IsActive],
           });
-          const totalCount=this.carriercatalogDataBackup.length;
-          const activeCount = this.carriercatalogDataBackup.filter(item => item.IsActive).length;
-          const inactiveCount = this.carriercatalogDataBackup.filter(item => !item.IsActive).length;
-
-          const documentCountList = {
-            'totalRecords': totalCount|| 0,
-            'totalActive' : activeCount|| 0,
-            'totalInactive' : inactiveCount|| 0,
-          }
-          this.thumbnailDetails={
-            Title:'Carrier Catalogs',
-            buttonName:'Add Carrier',
-            splitbuttonName: "Add Carrier",
-            documentCountList:documentCountList,
-            totalCountLabel: 'Total Carrier Catalogs'
-
-          }
-          this.isDataLoaded = true;
-          this.carriercatalogData=this.carriercatalogDataBackup
-        }
+          this.carrierservices.push(group); // Push the new group to the FormArray
+        });
+        this.isDataLoaded = true; // Data has been loaded
+      }
     });
   }
 
+  // Getter to access carrierservices FormArray
+  get carrierservices(): FormArray {
+    const services = this.carriercatalogdata.get('carrierservices');
+    if (!services) {
+      console.error('carrierservices is undefined');
+      return this.fb.array([]); // Return an empty FormArray if not found
+    }
+    return services as FormArray;
+  }
+  
+  
+
   carriercatalogSidebar(data){
+    console.log(data);
   
     if(data === "Import")
     {
@@ -239,9 +241,9 @@ export class CarrierCatalogComponent {
 
   editcarriercatalog(){
     if(this.validform()){
-      this.carriercatalogdata.UpdatedDate=new Date();
-      this.carriercatalogdata.UpdatedUser=this.userContext.body.user_id;
-      delete this.carriercatalogdata?.buttonItem;
+      // this.carriercatalogdata.UpdatedDate=new Date();
+      // this.carriercatalogdata.UpdatedUser=this.userContext.body.user_id;
+      // delete this.carriercatalogdata?.buttonItem;
       this.xfservice.putMasters(this.ConfigKey,this.carriercatalogdata).subscribe(
         (response) => {
           
@@ -266,21 +268,6 @@ receiveData(data:any) {
   this.finalColumns = data;
 }
 
-resetForm(){
-this.carriercatalogdata={
-  "id": "",
-  "CarrierId": null,
-  "CarrierName": null,
-  "CarrierType": null,
-  "CarrierCoverage": null,
-  "IsActive": true,
-  "carrierservices":this.carrierservices,
-  "CreatedUser":  this.userContext.body.user_id,
-  "UpdatedUser":  this.userContext.body.user_id,
-  "CreatedDate":new Date(),
-  "UpdatedDate":new Date(),
-}
-}
 
 validform(){
  
@@ -293,20 +280,19 @@ onRowClick(rowIndex: number): void {
   }
 }
 addNewRow(): void {
-  const newRow = {
-    sno: this.carrierservices.length + 1, // Automatically increment S.No
-    ServiceName: '',
-    ServiceCode: '',
-    ServiceCoverage: '',
-    ConnectionType: '',
-    IsActive: false
-  };
-  this.carrierservices.push(newRow);
+  const serviceGroup = this.fb.group({
+    ServiceName: [''],
+    ServiceCode: [''],
+    ServiceCoverage: [''],
+    ConnectionType: [''],
+    IsActive: [false]
+  });
+  this.carrierservices.push(serviceGroup);
 }
 manageRows(index: number): void {
-  const product = this.carrierservices[index]; // Access the product object
-  const ServiceName = product.ServiceName;  // Access the product name
-  const ServiceCode = product.ServiceCode; // Access the description
+  const product = this.carrierservices.at(index) as FormGroup; // Ensure correct type here
+  const ServiceName = product.get('ServiceName')?.value; // Access the product name
+  const ServiceCode = product.get('ServiceCode')?.value; // Access the description
 
   // Check if the row is not empty
   if (ServiceName || ServiceCode) {
@@ -316,34 +302,34 @@ manageRows(index: number): void {
     }
   } else if (index < this.carrierservices.length - 1) {
     // Remove the row if it's empty and not the last one
-    this.carrierservices.splice(index, 1);
+    this.carrierservices.removeAt(index);
   }
-
 }
+
 setFocus(i) {
 
 }
 addServiceRow(): void {
-  const newService = {
-    ServiceName: '',
-    ServiceCode: '',
-    ServiceCoverage: '',
-    ConnectionType: '',
-    isDG: false,
-  };
-  this.carrierservices.push(newService);
+  const serviceGroup = this.fb.group({
+    ServiceName: ['', Validators.required],
+    ServiceCode: ['', Validators.required],
+    ServiceCoverage: ['', Validators.required],
+    ConnectionType: ['', Validators.required],
+    IsActive: [true]
+  });
+  this.carrierservices.push(serviceGroup);
 }
 
 filterByThumbnail(value){
-  if(value=='totalRecords'){
-    this.carriercatalogData=this.carriercatalogDataBackup;
+  // if(value=='totalRecords'){
+  //   this.carriercatalogData=this.carriercatalogDataBackup;
 
-  }else if(value=="totalActive"){
-    this.carriercatalogData=this.carriercatalogDataBackup.filter(item => item.IsActive);
+  // }else if(value=="totalActive"){
+  //   this.carriercatalogData=this.carriercatalogDataBackup.filter(item => item.IsActive);
 
-  }else if(value=="totalInactive"){
-    this.carriercatalogData=this.carriercatalogDataBackup.filter(item => !item.IsActive);
-  }
+  // }else if(value=="totalInactive"){
+  //   this.carriercatalogData=this.carriercatalogDataBackup.filter(item => !item.IsActive);
+  // }
 }
 
 ConfirmPopup = (data) => {
@@ -372,5 +358,70 @@ finishImport()
 {
   
 }
+
+deleteCarrier(carrierService: any): void {
+  // Confirm before deleting (optional)
+
+}
+showSavedData : any;
+
+
+saveCarrier() {
+  const formData = this.carriercatalogdata.value;
+
+  // Filter out services where all fields are empty
+  const filteredServices = formData.carrierservices.filter(service => {
+    return !(
+      !service.ServiceName &&
+      !service.ServiceCode &&
+      !service.ServiceCoverage &&
+      !service.ConnectionType
+    );
+  });
+
+  // Validate each service - if any field is filled, all other fields must be filled
+  const invalidServices = filteredServices.some(service => {
+    const hasPartialData =
+      (service.ServiceName && (!service.ServiceCode || !service.ServiceCoverage || !service.ConnectionType)) ||
+      (service.ServiceCode && (!service.ServiceName || !service.ServiceCoverage || !service.ConnectionType)) ||
+      (service.ServiceCoverage && (!service.ServiceName || !service.ServiceCode || !service.ConnectionType)) ||
+      (service.ConnectionType && (!service.ServiceName || !service.ServiceCode || !service.ServiceCoverage));
+
+    return hasPartialData;
+  });
+
+  if (invalidServices) {
+    console.error('All fields must be filled for each service');
+    // Show error toast or popup here
+    return;
+  }
+
+  // Now you can log or save the valid form data
+  const carrierDataToSave = {
+    ...formData,
+    carrierservices: filteredServices // Only save filtered valid services
+  };
+
+  this.xfservice.postMasters(this.ConfigKey, carrierDataToSave).subscribe(
+    (saveResponse) => {
+      console.log('Carrier Saved Successfully:', saveResponse);
+      this.handleSidebarHide();  // Close the sidebar without reinitializing the component
+      this.displayDialog = false;  // Close the dialog
+      this.resetForm();  // Reset the form fields manually if needed
+      this.ngOnInit();
+    },
+    (error) => {
+      console.error('Error saving carrier:', error);
+    }
+  );
+}
+
+removeService(index: number): void {
+  this.carrierservices.removeAt(index);
+}
   
+resetForm() {
+  this.carriercatalogdata.reset();  // This resets the form fields without reinitializing the component
+  this.carrierservices.clear();  // Clear any FormArray if you are using it
+}
 }
