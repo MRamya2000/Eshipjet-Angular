@@ -303,7 +303,7 @@ export const userMaster = {
 },
 {
   name: "allstatusActive",
-  label: 'All Statues',
+  label: 'All Statuses',
   type: 'inputSwitch',
   cls: 'btnSwitchCls',
   valueType:'boolean'

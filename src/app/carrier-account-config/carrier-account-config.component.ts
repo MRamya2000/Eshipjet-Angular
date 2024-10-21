@@ -65,7 +65,7 @@ export class CarrierAccountConfigComponent {
       datatype: 'string',
     },
     {
-      header: 'Cost Center Name',
+      header: 'Cost Center',
       fieldName: 'CostCenterName',
       fieldType: 'Textbox',
       editable: false,
@@ -73,7 +73,7 @@ export class CarrierAccountConfigComponent {
       datatype: 'string',
     },
     {
-      header: 'Ship from Country',
+      header: 'Ship From Country',
       fieldName: 'ShipfromCountry',
       fieldType: 'Textbox',
       editable: false,
@@ -89,7 +89,7 @@ export class CarrierAccountConfigComponent {
       datatype: 'string',
     },
     {
-      header: 'Carrier Name',
+      header: 'Ship Method',
       fieldName: 'CarrierName',
       fieldType: 'Textbox',
       editable: false,
@@ -145,10 +145,10 @@ export class CarrierAccountConfigComponent {
   postColumns: any[] = [];
   mandatoryColumns = [
     'Location Name',
-    'Cost Center Name',
-    'Ship from Country',
+    'Cost Center',
+    'Ship From Country',
     'Ship To Country',
-    'Carrier Name',
+    'Ship Method',
     'Ship URL',
     'Void URL',
     'Rate URL',
@@ -365,7 +365,7 @@ export class CarrierAccountConfigComponent {
         'Password':'',
         'MeterId':'',
         'HubId':'',
-        'EOOC':'',
+        'EDOC':'',
         'FuelChanges':'',
         'LabelType':'',
         'Status':'',
@@ -381,23 +381,11 @@ export class CarrierAccountConfigComponent {
 
   validform() {
     if (!this.carrierAccountsFormData.LocationId) {
-      this.warningPopup.showWarning('LocationId is required');
-      return false
-    }
-    else if (!this.carrierAccountsFormData.CostCenterName) {
-      this.warningPopup.showWarning('CostCenterName is required');
-      return false
-    }
-    else if (!this.carrierAccountsFormData.ShipfromCountry) {
-      this.warningPopup.showWarning('ShipfromCountry is required');
-      return false
-    }
-    else if (!this.carrierAccountsFormData.ShipToCountry) {
-      this.warningPopup.showWarning('ShipToCountry is required');
+      this.warningPopup.showWarning('Location Name is required');
       return false
     }
     else if (!this.carrierAccountsFormData.CarrierName) {
-      this.warningPopup.showWarning('CarrierName is required');
+      this.warningPopup.showWarning('Ship Method is required');
       return false
     }
     return true

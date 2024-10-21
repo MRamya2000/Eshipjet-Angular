@@ -110,7 +110,7 @@
                             </div>
                         </div>
                         <div class="form-group col-2 ps-2 pe-0">
-                            <label for="CostCenterName">Cost Center Name</label>
+                            <label for="CostCenterName">Cost Center</label>
                             <div class="pt-2 pr-0">
                                 <p-dropdown [options]="costCenterOptions" optionLabel="name" optionValue="name"
                                     [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.CostCenterName"
@@ -119,7 +119,7 @@
                             </div>
                         </div>
                         <div class="form-group col-2 ps-2 pe-0">
-                            <label for="ShipfromCountry">Ship from Country</label>
+                            <label for="ShipfromCountry">Ship From Country</label>
                             <div class="pt-2 pr-0">
                                 <p-dropdown [options]="countryOptions" optionLabel="name" optionValue="code"
                                     [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.ShipfromCountry"
@@ -137,7 +137,7 @@
                             </div>
                         </div>
                         <div class="form-group col-2 ps-2 pe-0">
-                            <label class="shipto_labels pt-2 pb-2" for="CarrierName">Carrier Name
+                            <label class="shipto_labels pt-2 pb-2" for="CarrierName">Ship Method
                             </label>
                             <div class="p-inputgroup p-input-icon-right">
                                 <i class="pi pi-search" style="cursor: pointer;" (click)="openSelectCarrierPopup()"></i>
@@ -215,13 +215,13 @@
                             <th>Service Name</th>
                             <th>Service Code</th>
                             <th>Service Coverage</th>
-                            <th>Account#</th>
-                            <th>User Id</th>
+                            <th>Account #</th>
+                            <th>User ID</th>
                             <th>Password</th>
                             <th>Meter Id</th>
                             <th>Hub Id</th>
-                            <th>EOOC</th>
-                            <th>Fuel Changes</th>
+                            <th>EDOC</th>
+                            <th>Fuel ChaRges</th>
                             <th>Label Type</th>
                             <th>Status</th>
 
@@ -294,7 +294,7 @@
                             <td>
 
                                 <div class="overflow-container">
-                                    <input pInputText [(ngModel)]="carrier.EOOC" class="textfieldstyling" />
+                                    <input pInputText [(ngModel)]="carrier.EDOC" class="textfieldstyling" />
                                 </div>
 
                             </td>
