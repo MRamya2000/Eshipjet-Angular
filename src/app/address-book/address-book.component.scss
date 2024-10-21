@@ -24,7 +24,7 @@
   
    ::ng-deep .p-fluid {
     height: 35px !important;
-    margin-bottom: 0px !important;
+    margin-bottom: 3px !important;
   }
   
   .search-container {
@@ -177,11 +177,20 @@
   
   :host ::ng-deep .p-sidebar-header { 
     padding: 0.9rem !important;
-    padding-top: 0.8rem !important;
+    padding-top: 0.9rem !important;
     padding-bottom: 0.1rem !important;
     background-color: white !important;
     font-family: AvenirNextCyrMedium !important;
     box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
+    padding-bottom: 3px !important;
+  }
+  .closeImg{
+    padding: 10px;
+  }
+  .closeImg:hover{
+     background-color: #e9ecef !important;
+     padding: 10px;
+     border-radius: 4px;   
   }
   
   ::ng-deep .p-sidebar .p-sidebar-header + .p-sidebar-content {

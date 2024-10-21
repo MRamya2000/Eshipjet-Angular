@@ -524,16 +524,23 @@ background-color: white;
 padding: 10px !important;
 border-bottom: 1px solid #eee !important;
 }
+.closeImg{
+  padding: 10px;
+}
+.closeImg:hover{
+   background-color: #e9ecef !important;
+   padding: 10px;
+   border-radius: 4px;   
+}
 
 :host ::ng-deep .p-sidebar-header { 
 padding: 0.9rem !important;
-padding-top: 1.1rem !important;
+padding-top: 0.9rem !important;
 padding-bottom: 0.9rem !important;
 background-color: white !important;
 font-family: AvenirNextCyrMedium !important;
 box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
 padding-bottom: 3px !important;
-padding-top: 11px !important;
 }
 
 ::ng-deep .p-sidebar .p-sidebar-header + .p-sidebar-content {
@@ -622,7 +629,7 @@ margin: 0px !important;
 
 ::ng-deep .p-fluid {
 height: 35px !important;
-margin-bottom: 0px !important;
+margin-bottom: 3px !important;
 }
 
 ::ng-deep .btnSave{
@@ -692,7 +699,6 @@ border-radius: 2px;
 .header-sec {
   display: flex;
   justify-content: flex-start;
-  padding-top: 22px;
 }
 
 .p-button-icon-only {
