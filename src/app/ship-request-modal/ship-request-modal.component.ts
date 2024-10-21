@@ -3003,7 +3003,6 @@ makeAPICall(data: any, DocumentNumber: any) {
     },
   });
 }
-
 makeDirectAPICall(data: any, DocumentNumber: any) {
   console.log(data);
   console.log(DocumentNumber);
@@ -3030,9 +3029,9 @@ makeDirectAPICall(data: any, DocumentNumber: any) {
           ADDRESS_LINE1: payload.ShipTo.ADDRESS_LINE1,
           ADDRESS_LINE2: payload.ShipTo.ADDRESS_LINE2,
           CITY: payload.ShipTo.CITY,
-          STATE: payload.ShipTo.STATE, // Set a valid state/province
+          STATE: payload.ShipTo.STATE,
           ZIPCODE: payload.ShipTo.ZIPCODE,
-          COUNTRY: payload.ShipTo.COUNTRY, // Canada in this case
+          COUNTRY: payload.ShipTo.COUNTRY,
           PHONE: payload.ShipTo.PHONE,
           EMAIL: payload.ShipTo.EMAIL
         };
@@ -3046,7 +3045,7 @@ makeDirectAPICall(data: any, DocumentNumber: any) {
       ZIPCODE: '72601',
     };
 
-    let isUserAssigned = false; // flag to prevent overwriting
+    let isUserAssigned = false;
 
     // Iterate over carrier accounts and match based on CarrierName
     this.carrierAccounts.forEach((xitem) => {
@@ -3056,7 +3055,7 @@ makeDirectAPICall(data: any, DocumentNumber: any) {
         accessKey = (xitem.CarrierName === 'RL') ? xitem.AccessKey : '';
         billingAcc = (xitem.CarrierName === 'FedEx Freight') ? xitem.Account : '';
 
-        isUserAssigned = true; // stop further overwrites
+        isUserAssigned = true;
       }
     });
 
@@ -3068,7 +3067,7 @@ makeDirectAPICall(data: any, DocumentNumber: any) {
 
     // If it's FedEx Freight, set billing account
     if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
-      this.shipment.CarrierDetails.ShippingAccount = billingAcc; // Set the account number
+      this.shipment.CarrierDetails.ShippingAccount = billingAcc;
     }
 
     // Set package class for specific carriers
@@ -3089,9 +3088,9 @@ makeDirectAPICall(data: any, DocumentNumber: any) {
           ProductNo: pkg.ItemsInfo[0].ProductNo,
           Description: pkg.ItemsInfo[0].Description,
           IsDG: pkg.ItemsInfo[0].IsDG,
-          UnitCost: pkg.ItemsInfo[0].UnitCost || "23.77", // Set to provided or default value
+          UnitCost: pkg.ItemsInfo[0].UnitCost || "23.77",
           UnitWeight: pkg.ItemsInfo[0].UnitWeight,
-          HTSCode: pkg.ItemsInfo[0].HTSCode || "900400", // Example Harmonized Code
+          HTSCode: pkg.ItemsInfo[0].HTSCode || "900400",
           ECCN: pkg.ItemsInfo[0].ECCN,
           UN: pkg.ItemsInfo[0].UN,
           Class: pkg.ItemsInfo[0].Class || '50',
@@ -3108,17 +3107,69 @@ makeDirectAPICall(data: any, DocumentNumber: any) {
           Partial: Number(pkg.ItemsInfo[0].Quantity),
           Balance: pkg.ItemsInfo[0].Balance,
           UOM: pkg.ItemsInfo[0].UOM || '',
-          Harmonized: pkg.ItemsInfo[0].Harmonized || "900400", // Example Harmonized Code
+          Harmonized: pkg.ItemsInfo[0].Harmonized || "900400",
           LicenseNo: "",
-          CountryOfMFR: shipFromCountry, // Optional manufacturing country
+          CountryOfMFR: shipFromCountry,
           Currency: pkg.ItemsInfo[0].Currency || ""
         })),
-        termsofShipment: "DDU", // Example value
-        reasonforExport: "SOLD", // Example value
-        customDecVal: payload.InternationalDetails.customDecVal || "", // Ensure valid customs value
+        termsofShipment: "DDU",
+        reasonforExport: "SOLD",
+        customDecVal: payload.InternationalDetails.customDecVal || "",
         iNTDutiesTaxes: "Recipient",
       };
     }
+
+    // Ensure dimensions are provided in Packages
+    this.shipment.Packages = this.shipment.Packages.map(pkg => {
+      if (!pkg.Dimension || pkg.Dimension === "") {
+        // Set default dimensions if missing (replace with actual default values)
+        pkg.Dimension = "10x10x10";
+      }
+      return pkg;
+    });
+ // Handle DHL specific cases
+ if (payload.CarrierDetails.Carrier === "DHL") {
+  carrierName = "mydhl";
+
+  // Parse and validate ShipDate
+  const shipDate = new Date(payload.HeaderInfo.ShipDate); // Use existing ShipDate
+  const currentDate = new Date();
+
+  // Check if ShipDate is in the past
+  if (shipDate < currentDate) {
+      console.error("Error: ShipDate is in the past.");
+      this.ngZone.run(() => {
+          this.warningPopup.showWarning("Please provide a future ShipDate.");
+      });
+      return;
+  }
+
+  // Check if ShipDate is more than 10 days in the future
+  const tenDaysFromNow = new Date();
+  tenDaysFromNow.setDate(currentDate.getDate() + 10);
+  if (shipDate > tenDaysFromNow) {
+      console.error("Error: ShipDate is more than 10 days in the future.");
+      this.ngZone.run(() => {
+          this.warningPopup.showWarning("ShipDate must not be more than 10 days in the future.");
+      });
+      return;
+  }
+
+  // Format the ShipDate for DHL
+  // Use toISOString() for UTC format or toLocaleString() for local time
+  const formattedShipDate = shipDate.toISOString(); // Formats to 'YYYY-MM-DDTHH:MM:SSZ'
+  payload.HeaderInfo.ShipDate = formattedShipDate; // Assign the formatted date
+
+  // Check for any DHL-specific fields that are required
+  if (!payload.Packages[0].Dimension) {
+      console.error("Error: Missing dimensions for DHL shipment.");
+      this.ngZone.run(() => {
+          this.warningPopup.showWarning("Please provide dimensions for DHL shipment.");
+      });
+      return;
+  }
+}
+
 
     // Make the API call
     this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
@@ -3128,10 +3179,17 @@ makeDirectAPICall(data: any, DocumentNumber: any) {
           const errorMessage = response.Errors
             ? response.Errors.join(', ')
             : 'Unknown error occurred.';
-          
-          this.ngZone.run(() => {
-            this.warningPopup.showWarning(errorMessage);
-          });
+
+          // Special handling for shipment date errors
+          if (errorMessage.includes("The shipment date cannot be in the past or more than 10 days in future")) {
+            this.ngZone.run(() => {
+              this.warningPopup.showWarning("Invalid shipment date. Ensure the date is within the allowed range (not in the past or more than 10 days in the future).");
+            });
+          } else {
+            this.ngZone.run(() => {
+              this.warningPopup.showWarning(errorMessage);
+            });
+          }
           return;
         }
 
@@ -3148,8 +3206,6 @@ makeDirectAPICall(data: any, DocumentNumber: any) {
     console.log("Validation failed for the shipment data.");
   }
 }
-
-
 
   shippingDocuments :any;
   displayLabel : boolean = false;
