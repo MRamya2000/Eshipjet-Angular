@@ -118,6 +118,7 @@ export class ShipNowComponent {
     private loaderService: LoadingService,
     private router: Router,
     private defaultLocationService: DefaultLocationService,
+    private ngZone :NgZone
 
   ) { }
 
@@ -540,6 +541,7 @@ export class ShipNowComponent {
       return;
     }
     const allData = this.dataService.getAllData();
+    console.log(allData);
     let dataFromShipRequest = this.rowDataFromShipRequest.getShipFromData();
     let packageClass = '',
       accessKey = '',
@@ -688,7 +690,7 @@ export class ShipNowComponent {
           Sno: pkg?.Sno ?? 1,
           HU: pkg?.HU ?? null,
           Weight: pkg?.Weight ?? '',
-          Dimension: '',
+          Dimension: pkg?.dimension,
           PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
         })) ?? [],
       ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
@@ -829,6 +831,73 @@ export class ShipNowComponent {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         carrierName = 'generic';
       }
+
+       // Handle DHL specific cases
+ if (payload.CarrierDetails.Carrier === "DHL") {
+  carrierName = "mydhl";
+
+  // Parse and validate ShipDate
+  const shipDate = new Date(payload.HeaderInfo.ShipDate); // Use existing ShipDate
+  const currentDate = new Date();
+
+  // Check if ShipDate is in the past
+  if (shipDate < currentDate) {
+      console.error("Error: ShipDate is in the past.");
+      this.ngZone.run(() => {
+          this.warningPopup.showWarning("Please provide a future ShipDate.");
+      });
+      return;
+  }
+
+  // Check if ShipDate is more than 10 days in the future
+  const tenDaysFromNow = new Date();
+  tenDaysFromNow.setDate(currentDate.getDate() + 10);
+  if (shipDate > tenDaysFromNow) {
+      console.error("Error: ShipDate is more than 10 days in the future.");
+      this.ngZone.run(() => {
+          this.warningPopup.showWarning("ShipDate must not be more than 10 days in the future.");
+      });
+      return;
+  }
+
+  // Format the ShipDate for DHL
+  // Use toISOString() for UTC format or toLocaleString() for local time
+  const formattedShipDate = shipDate.toISOString(); // Formats to 'YYYY-MM-DDTHH:MM:SSZ'
+  payload.HeaderInfo.ShipDate = formattedShipDate; // Assign the formatted date
+
+  // Update CarrierDetails for DHL
+  payload.CarrierDetails = {
+    Carrier: "DHL",
+    ServiceName: "P", // or any other service name you want
+    PaymentType: "Sender",
+    ShippingAccount: "965278629",
+    BillingAccount: "",
+    BillingCountry: "",
+    BillingZipCode: "",
+    Reference1: "EWM17-CU02",
+    Reference2: "test",
+    Reference3: "",
+    Reference4: "",
+    Note: "",
+    UserId: "apT2vB7mV1qR1b",
+    Password: "U#3mO^1vY!5mT@0j",
+    AccessKey: "",
+    RefreshKey: ""
+};
+
+
+  // Check for any DHL-specific fields that are required
+  if (!payload.Packages[0].Dimension) {
+      console.error("Error: Missing dimensions for DHL shipment.");
+      this.ngZone.run(() => {
+          this.warningPopup.showWarning("Please provide dimensions for DHL shipment.");
+      });
+      return;
+  }
+}
+
+
+
       this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
         next: (response) => {
           // Check if the status is 'Error'

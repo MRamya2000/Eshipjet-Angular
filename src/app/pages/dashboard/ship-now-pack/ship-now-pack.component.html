@@ -34,7 +34,7 @@
                       <label>Dimensions</label>
                     </div>
                     <div class="col-3 pr-0">
-                      <p-dropdown formControlName="dimensions" optionLabel="Name" optionValue="Name" placeholder="Select"  [options]="Dimensions"></p-dropdown>
+                      <p-dropdown formControlName="dimensions"  (onChange)="onDimensionChange($event)" optionValue="id" optionLabel="Name"  placeholder="Select"  [options]="Dimensions"></p-dropdown>
                     </div>
                     </div>
                     </div>
@@ -183,7 +183,7 @@
                     <div class="overflow-container">
                       <div class="dimensionDropdown">
                         <p-dropdown
-                        optionLabel="Name" placeholder="select" [options]="Dimensions" optionValue="Name" [(ngModel)]="product.dimension" (onChange)="onInputChange()" appendTo="body">
+                        optionLabel="Name" placeholder="select" [options]="Dimensions" optionValue="dimensionvalue" [(ngModel)]="product.dimension" (onChange)="onInputChange()" appendTo="body">
                     </p-dropdown>
                     <i class="pi pi-plus" (click)="addDimensionOpen($event,i,'products')"
                         style="cursor: pointer; color:gray; padding-top: 12px;"></i>
@@ -191,7 +191,9 @@
                     </div>
                 </ng-template>
                 <ng-template pTemplate="output">
-                    {{ product.dimension }}
+                    <!-- {{ product.dimension }} -->
+                    {{ getNameFromDimension(product.dimension) }}
+
                 </ng-template>
                 </p-cellEditor>
               </td>
@@ -336,7 +338,7 @@
              <ng-template pTemplate="input">
               <div class="dimensionDropdown">
                 <p-dropdown
-                optionLabel="Name" editable="true" [options]="Dimensions" optionValue="Name" [(ngModel)]="item.dimension" (onChange)="onInputChange()" appendTo="body">
+                optionLabel="Name" editable="true" [options]="Dimensions" optionValue="dimensionvalue" [(ngModel)]="item.dimension" (onChange)="onInputChange()" appendTo="body">
             </p-dropdown>
             <i class="pi pi-plus" (click)="addDimensionOpen($event,i,'packedItems')"
                 style="cursor: pointer; color:gray; padding-top: 12px;"></i>
@@ -344,8 +346,8 @@
                  
              </ng-template>
              <ng-template pTemplate="output">
-                 {{ item.dimension }}
-             </ng-template>
+              {{ getNameFromDimension(item.dimension) }}
+            </ng-template>
          </p-cellEditor>
        </td>
        <td pEditableColumn>

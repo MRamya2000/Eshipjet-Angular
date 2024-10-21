@@ -125,7 +125,8 @@ export class CarrierCatalogComponent {
     private xfservice: ERPSHIPService,
     private zIndexService : ZIndexService,
     private userdata: UserDataService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private cdr: ChangeDetectorRef
   ) {
     this.carriercatalogdata = this.fb.group({
       CarrierId: [''],
@@ -139,8 +140,9 @@ export class CarrierCatalogComponent {
   
   addCarrierPopUp(): void {
     this.displayDialog = true;
-   // this.addNewRow();
+    this.addEmptyServiceRow(); // Ensure there's always one empty row when the dialog is opened
   }
+  
 
   delete(data) {
     this.xfservice.deleteMasters(this.ConfigKey,data.id).subscribe((data) => {
@@ -178,10 +180,13 @@ export class CarrierCatalogComponent {
           this.carrierservices.push(group); // Push the new group to the FormArray
         });
         this.isDataLoaded = true; // Data has been loaded
+
+        // Mark for check after setting isDataLoaded
+        this.cdr.detectChanges(); // Manually trigger change detection
       }
     });
   }
-
+  
   // Getter to access carrierservices FormArray
   get carrierservices(): FormArray {
     const services = this.carriercatalogdata.get('carrierservices');
@@ -215,11 +220,37 @@ export class CarrierCatalogComponent {
     this.zIndexService.setZIndex(false);
     this.addcarriercatalogFlag = false;
   }
-  editcarriercatalogSidebar(data){
-    this.carriercatalogSidebar('Add')
-    this.carriercatalogdata=data;
-    this.isEditcarriercatalog=true;
+  editcarriercatalogSidebar(shipRequest: any) {
+    console.log('Edit requested for:', shipRequest);
+     this.carrierId = shipRequest.id;
+     console.log(this.carrierId);
+    // Populate the form with the shipRequest data
+    this.carriercatalogdata.patchValue({
+      CarrierId: shipRequest.CarrierId,
+      CarrierName: shipRequest.CarrierName,
+      CarrierType: shipRequest.CarrierType,
+      CarrierCoverage: shipRequest.CarrierCoverage,
+      IsActive: shipRequest.IsActive,
+    });
+
+    // Clear the current services and set the new ones
+    const servicesArray = this.carriercatalogdata.get('carrierservices') as FormArray;
+    servicesArray.clear();
+
+    shipRequest.carrierservices.forEach(service => {
+      servicesArray.push(this.fb.group({
+        ServiceName: [service.ServiceName],
+        ServiceCode: [service.ServiceCode],
+        ServiceCoverage: [service.ServiceCoverage],
+        ConnectionType: [service.ConnectionType],
+        IsActive: [service.IsActive],
+      }));
+    });
+
+    // Open the dialog
+    this.displayDialog = true;
   }
+  
   downloadFile(): void {
     alert('DOWNLAOD STARTED');
   }
@@ -365,63 +396,192 @@ deleteCarrier(carrierService: any): void {
 }
 showSavedData : any;
 
-
+carrierId:number;
 saveCarrier() {
   const formData = this.carriercatalogdata.value;
+  console.log(this.carriercatalogdata.value);
 
-  // Filter out services where all fields are empty
-  const filteredServices = formData.carrierservices.filter(service => {
-    return !(
-      !service.ServiceName &&
-      !service.ServiceCode &&
-      !service.ServiceCoverage &&
-      !service.ConnectionType
-    );
-  });
+// Filter out services where all fields are empty
+const filteredServices = formData.carrierservices.filter(service => {
+  return !(
+    !service.ServiceName &&
+    !service.ServiceCode &&
+    !service.ServiceCoverage &&
+    !service.ConnectionType
+  );
+});
 
-  // Validate each service - if any field is filled, all other fields must be filled
-  const invalidServices = filteredServices.some(service => {
-    const hasPartialData =
-      (service.ServiceName && (!service.ServiceCode || !service.ServiceCoverage || !service.ConnectionType)) ||
-      (service.ServiceCode && (!service.ServiceName || !service.ServiceCoverage || !service.ConnectionType)) ||
-      (service.ServiceCoverage && (!service.ServiceName || !service.ServiceCode || !service.ConnectionType)) ||
-      (service.ConnectionType && (!service.ServiceName || !service.ServiceCode || !service.ServiceCoverage));
+console.log('Filtered Services:', filteredServices);
 
-    return hasPartialData;
-  });
+// Check if any services are filtered out
+if (filteredServices.length === 0) {
+  console.error('Validation Error: No valid services found.'); 
+  this.warningPopup.showWarning('Please fill the details');
+  return;
+ //  throw new Error('Validation Error: No valid services found.'); // Throwing an error if no valid services exist
+}
 
-  if (invalidServices) {
-    console.error('All fields must be filled for each service');
-    // Show error toast or popup here
-    return;
+// Initialize an array to hold invalid services
+const invalidServices = [];
+
+// Check each filtered service
+filteredServices.forEach(service => {
+  console.log('Checking service:', service);
+  
+  // Check if the service is completely empty
+  const isCompletelyEmpty = 
+      (!service.ServiceName || service.ServiceName.trim() === "") &&
+      (!service.ServiceCode || service.ServiceCode.trim() === "") &&
+      (service.ServiceCoverage === null || service.ServiceCoverage === "") && 
+      (service.ConnectionType === null || service.ConnectionType === "");
+
+  // Check for partial data where at least one required field is filled but not all required fields are filled
+  const hasPartialData = 
+      (service.ServiceName && service.ServiceName.trim() !== "" && 
+        (!service.ServiceCode || service.ServiceCode.trim() === "") || 
+        !service.ServiceCoverage || 
+        !service.ConnectionType) ||
+      
+      (service.ServiceCode && service.ServiceCode.trim() !== "" && 
+        (!service.ServiceName || 
+        !service.ServiceCoverage || 
+        !service.ConnectionType)) ||
+      
+      (service.ServiceCoverage && 
+        (!service.ServiceName || !service.ServiceCode || 
+        !service.ConnectionType)) ||
+      
+      (service.ConnectionType && 
+        (!service.ServiceName || !service.ServiceCode || 
+        !service.ServiceCoverage));
+
+  console.log('Is service completely empty?', isCompletelyEmpty);
+  console.log('Does service have partial data?', hasPartialData);
+
+  // If the service is either completely empty or has partial data, add it to the invalid services list
+  if (isCompletelyEmpty || hasPartialData) {
+      invalidServices.push(service);
   }
+});
 
-  // Now you can log or save the valid form data
+// Determine if there are any invalid services
+const hasInvalidServices = invalidServices.length > 0;
+
+// Log the result
+console.log('Invalid services found:', hasInvalidServices);
+console.log('List of invalid services:', invalidServices);
+
+// Combine results
+if (invalidServices.length > 0 || hasInvalidServices) {
+  this.warningPopup.showWarning('Please fill the details');
+  return;
+  console.error('Validation Error: Invalid data found.', {
+   
+  });
+}
+  // Prepare the data to save, appending the id for updates
   const carrierDataToSave = {
     ...formData,
-    carrierservices: filteredServices // Only save filtered valid services
+    carrierservices: filteredServices, // Only save filtered valid services
+    ...(formData.CarrierId && { id: this.carrierId }) // Add the id only if CarrierId exists
   };
 
-  this.xfservice.postMasters(this.ConfigKey, carrierDataToSave).subscribe(
-    (saveResponse) => {
-      console.log('Carrier Saved Successfully:', saveResponse);
+  // Log the payload to check if it is correct
+  console.log('Payload to save:', carrierDataToSave);
+
+  // Determine whether to use POST or PUT based on the existence of CarrierId
+  const apiCall = formData.CarrierId ? this.xfservice.putMasters(this.ConfigKey, carrierDataToSave) : this.xfservice.postMasters(this.ConfigKey, carrierDataToSave);
+
+  // Post the data to the appropriate service
+  apiCall.subscribe(
+    (response) => {
+      console.log('Carrier Saved Successfully:', response);
       this.handleSidebarHide();  // Close the sidebar without reinitializing the component
       this.displayDialog = false;  // Close the dialog
       this.resetForm();  // Reset the form fields manually if needed
-      this.ngOnInit();
+      this.ngOnInit();  // Reinitialize data if needed
+      this.carrierId = null;
+      this.carrierservices.clear();
+    
     },
     (error) => {
       console.error('Error saving carrier:', error);
+      // Handle error, e.g., show a toast or popup
     }
   );
 }
 
+
 removeService(index: number): void {
-  this.carrierservices.removeAt(index);
+  // Ensure there is at least one empty row remaining
+  if (this.carrierservices.length > 1) {
+    this.carrierservices.removeAt(index);
+  } else {
+    // If the last service is being removed, clear the fields to keep an empty row
+    const emptyGroup = this.fb.group({
+      ServiceName: [''],
+      ServiceCode: [''],
+      ServiceCoverage: [null],
+      ConnectionType: [null],
+      IsActive: [false],
+    });
+    this.carrierservices.setControl(index, emptyGroup); // Replace with empty group
+  }
 }
+
+
   
 resetForm() {
   this.carriercatalogdata.reset();  // This resets the form fields without reinitializing the component
   this.carrierservices.clear();  // Clear any FormArray if you are using it
 }
+
+addEmptyServiceRow(): void {
+  console.log("In Empty Row:", this.carriercatalogDataBackup);
+
+  // Check if any row is empty
+  const emptyRowExists = this.carrierservices.controls.some((control) => {
+    const service = control.value;
+    return !service.ServiceName && !service.ServiceCode && !service.ServiceCoverage && !service.ConnectionType;
+  });
+
+  console.log('Does an empty row exist?', emptyRowExists); // Log result of the check
+
+  // Only add an empty row if none exist
+  if (!emptyRowExists) {
+    console.log('Adding empty service row');
+    const emptyGroup = this.fb.group({
+      ServiceName: [''],
+      ServiceCode: [''],
+      ServiceCoverage: [null],
+      ConnectionType: [null],
+      IsActive: [false],
+    });
+    
+    // Add the empty group to the FormArray
+    this.carrierservices.push(emptyGroup);
+
+    // Filter the FormArray controls directly if needed
+    const filterData = this.carrierservices.controls.filter(control => {
+      const service = control.value;
+      return service.ServiceName === ""; // Adjust based on your requirement
+    });
+
+    // Clear the FormArray if you need to keep only the filtered services
+    this.carrierservices.clear(); // Clear existing controls
+    filterData.forEach(control => this.carrierservices.push(control)); // Add filtered controls back if needed
+  } else {
+    // Filter the FormArray controls directly if needed
+    const filterData = this.carrierservices.controls.filter(control => {
+      const service = control.value;
+      return service.ServiceName === ""; // Adjust based on your requirement
+    });
+
+    // Clear the FormArray if you need to keep only the filtered services
+    this.carrierservices.clear(); // Clear existing controls
+    filterData.forEach(control => this.carrierservices.push(control)); // Add filtered controls back if needed
+  }
+}
+
+
 }

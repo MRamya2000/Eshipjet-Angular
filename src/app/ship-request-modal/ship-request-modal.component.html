@@ -650,8 +650,8 @@
                     </div>
 
 
-                    <app-dialog-table [displayedData]="allProducts" [sharedViewFunction]="selectProduct.bind(this)"
-                        [snoFlag]="false" [columns]="finalColumns"></app-dialog-table>
+                    <app-dialog-table *ngIf="dimensionOptionsTable.length > 0" [displayedData]="allProducts" [sharedViewFunction]="selectProduct.bind(this)"
+                        [snoFlag]="false" [dimensions]="dimensionOptionsTable" [columns]="finalColumns"></app-dialog-table>
 
                 </p-dialog>
 

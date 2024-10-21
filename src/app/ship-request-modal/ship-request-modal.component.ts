@@ -405,6 +405,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   shipments: any[] = [];
   userDetails : any;
   serviceNames : any;
+  dimensionOptionsTable : any = [];
   // Filtered shipments based on selectedShipmentType, sorted by ShipDate, and limited to the top 20 recent
   get filteredShipments() {
     return this.shipments
@@ -652,6 +653,7 @@ if (descriptionIndex !== -1) {
 
       this.LocationMasterData = data;
       this.costCenters = data.costcenter;
+      this.dimensionOptionsTable = data.dimensions;
       this.initializeLocationMasterData(data);
       this.cdr.detectChanges();
 
@@ -1939,11 +1941,32 @@ if (descriptionIndex !== -1) {
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
       if(type === 'save')
       {
+        console.log(this.shipment);
+        if (this.shipment && this.shipment.Items && this.shipment.Items.length > 0) {
+          // Iterate over each item in the shipment
+          this.shipment.Items.forEach(item => {
+              if (item.Dimension) {
+                  // Check if the dimensionvalue exists in dimensionOptionsTable
+                  const matchingDimension = this.dimensionOptionsTable.find(option => 
+                      option.Name === item.Dimension
+                  );
+      
+                  // If a matching dimension is found, update the dimension
+                  if (matchingDimension) {
+                      item.Dimension = matchingDimension.dimensionvalue; // Update dimension to matching dimensionvalue
+                  } else {
+                      item.dimension = null; // or set to a default value if no match is found
+                  }
+              }
+          });
+      }
+      
         // Check if there are any packages
     if (this.shipment.Packages && this.shipment.Packages.length > 0) {
       // Clear the Items if there are any Packages
       this.shipment.Items = [];
   }
+  
         this.xfservice.saveShipRequest(this.shipment).subscribe(
           {
             next: (response) => {
@@ -3959,6 +3982,22 @@ validatePopUpFields() {
   }
   !validFlag && warning && this.warningPopup?.showWarning(warning);
   return validFlag;
+}
+
+getNameFromDimension(dimensionValue: string): string {
+  // Find the dimension object that matches the given dimensionValue
+  const foundDimension = this.dimensionOptions.find((dim: any) => dim.dimensionvalue === dimensionValue);
+  
+  // If found, return the 'Name' of the dimension, otherwise return a default value
+  return foundDimension ? foundDimension.Name : 'Unknown Dimension';
+}
+
+getNameFromDimensionValue(dimensionValue: string): string {
+  // Find the dimension object that matches the given dimensionValue
+  const foundDimension = this.dimensionOptions.find((dim: any) => dim.dimensionvalue === dimensionValue);
+  
+  // If found, return the 'Name' of the dimension, otherwise return a default value
+  return foundDimension ? foundDimension.Name : 'Unknown Dimension';
 }
 
 }
