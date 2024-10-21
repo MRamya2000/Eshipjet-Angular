@@ -255,8 +255,8 @@ export class CarrierAccountConfigComponent {
           'totalInactive': inactiveCount || 0,
         }
         this.thumbnailDetails = {
-          Title: 'Carrier Accounts',
-          buttonName: 'Add Carrier Accounts',
+          Title: 'Carrier Account Configuration',
+          buttonName: 'Add Carrier Account',
           splitbuttonName: "Carrier Accounts",
           documentCountList: documentCountList,
           totalCountLabel: 'Total Carrier Accounts'
