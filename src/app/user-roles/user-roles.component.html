@@ -151,24 +151,15 @@
 </div>
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
 
-<p-sidebar [(visible)]="addRoleFlag" position="right"  [dismissible]="false" [style]="{'width': '70%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
+<p-sidebar [(visible)]="addRoleFlag" position="right"  [dismissible]="false" [style]="{'width': '70%', 'height': '100vh','margin-top':'-4rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
   <ng-template pTemplate="header">
-    <div class="col-7 py-0 header-title text-right">      
+    <div class="col-7 py-0 header-title">      
     <span class="font-semibold text-xl col-7 header-sec" *ngIf="!isEditFlag">Create Role</span>
     <span class="font-semibold text-xl col-7 header-sec" *ngIf="isEditFlag">Update Role</span>
   </div>
 
-    <div class="col-5  pr-0">
-    <button
-        type="button"
-        class="p-button p-component p-button-icon-only"
-        style="float: right;"
-        (click)="handleSidebarHide()"
-        aria-label="Close">
-        <span class="col-2 py-0 text-right pl-0">
-          <img src="../../../../assets/images/close-icon.png" class="close-icon"  />
-        </span>
-    </button>
+  <div class="col-5 px-0">
+    <img src="../../../../assets/images/close-icon.png" (click)="handleSidebarHide()" class="closeImg" style="float: right;"  />
   </div>
 </ng-template>
   <div class="p-fluid custom-form-container">
@@ -193,7 +184,7 @@
       </p-dropdown>       
           </div>
       </div>
-      <div class="form-group col-3 px-2 pt-0 pr-0">
+      <div class="form-group col-2 px-2 pt-0 pr-0">
         <div>
           <label for="code">Code</label>
         </div>
@@ -212,7 +203,7 @@
         </div>
       </div>
 
-      <div class="form-group col-1 ps-0 pt-0">
+      <div class="form-group col-2 ps-0 pt-0">
         <div class="switch-container">
           <label for="status">Status</label> 
           <p-inputSwitch id="status" class="statusRadioBtn" [(ngModel)]="roleFormData.IsActive"></p-inputSwitch>

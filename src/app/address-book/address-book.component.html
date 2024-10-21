@@ -97,22 +97,13 @@
   </div>
 
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
-<p-sidebar [(visible)]="addFlag" position="right"  [dismissible]="false" [style]="{'width': '39%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
+<p-sidebar [(visible)]="addFlag" position="right"  [dismissible]="false" [style]="{'width': '39%', 'height': '100vh','margin-top':'-4rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
   <ng-template pTemplate="header">
     <span class="font-semibold text-xl col-7 header-sec" *ngIf="!isEditFlag">Create Address</span>
     <span class="font-semibold text-xl col-7 header-sec" *ngIf="isEditFlag">Update Address</span>
 
-    <div class="col-5 close-icon">
-    <button
-        type="button"
-        class="p-button p-component p-button-icon pl-0 pr-0"
-        style="float: right;"
-        (click)="handleSidebarHide()"
-        aria-label="Close">
-        <span class="col-2 py-0 text-right pl-0">
-          <img src="../../../../assets/images/close-icon.png" class="dialog-close"  />
-        </span>
-    </button>
+    <div class="col-5 px-0">
+      <img src="../../../../assets/images/close-icon.png" (click)="handleSidebarHide()" class="closeImg" style="float: right;"  />
     </div>
 </ng-template>
   <div class="p-fluid custom-form-container">
@@ -259,12 +250,12 @@
         </div>
 
         <div class="row col-12 pt-0 pb-0 pr-0">
-          <div class="switch-container col-2 pr-1" style="padding-top: 2rem !important;">       
+          <div class="switch-container col-2 pr-1" style="padding-top: 1rem !important;">       
             <label class="p-0 pr-1 mb-2 ml-1" for="Status" style="padding-left: 10px !important;">Status</label>
             <p-inputSwitch id="Status" [(ngModel)]="formData.IsActive"></p-inputSwitch> 
           </div>
-          <div class="switch-container col-2 pr-1" style="padding-top: 2rem !important;">      
-            <label class="col-7 p-0 pr-1 mb-2 ml-1" for="RFIDTag">RFID</label>
+          <div class="switch-container col-2 pr-1" style="padding-top: 1rem !important;">      
+            <label class="col-7 p-0 pr-1 mb-2 ml-1" for="RFIDTag" style="text-align: right;margin-right: 10px;">RFID</label>
             <p-inputSwitch id="RFIDTag" [(ngModel)]="formData.RFIDTag"></p-inputSwitch> 
           </div>
          
