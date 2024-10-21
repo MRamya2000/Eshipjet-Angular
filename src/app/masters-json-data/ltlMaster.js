@@ -16,7 +16,7 @@ export const ltlMaster = {
         "datatype": "string",
       },
       {
-        "header": "LTL Class Code",
+        "header": "LTL Class",
         "fieldName": "code",
         "fieldType": "Textbox",
         "editable": false,
@@ -24,7 +24,7 @@ export const ltlMaster = {
         "datatype": "string"
       },
       {
-        "header": "Carrier",
+        "header": "Ship Method",
         "fieldName": "carrierName",
         "fieldType": "Textbox",
         "editable": false,
@@ -43,19 +43,20 @@ export const ltlMaster = {
     
     mandatoryColumns: [
       'Location Name',
-      'LTL Class Code',
+      'LTL Class',
+      'Ship Method',
       'Status',
     ],
     thumbnailDetails: {
       Title: 'LTL Class',
-      buttonName: 'Add Ltl Class',
-      totalCountLabel: 'Total Ltl',
-      splitBtnOptions:[{name:"importLtlClass",label:'import Ltl class'}]
+      buttonName: 'Add LTL Class',
+      totalCountLabel: 'Total LTL Classes',
+      splitBtnOptions:[{name:"importLtlClass",label:'Import LTL class'}]
     },
     requiredMasterFormData: {
         LocationId: "Location Name",
-        code: "LTL Class Code",
-        carrierName: "Carrier",
+        code: "LTL Class",
+        carrierName: "Ship Method",
         IsActive: "Status"
     },
     formFieldSections: [
@@ -79,7 +80,7 @@ export const ltlMaster = {
           },
           {
             name: "carrierName",
-            label: 'Carrier',
+            label: 'Ship Method',
             type: 'dropdown',
             options: [],
             mappedOptionList: 'carriers',

@@ -32,7 +32,7 @@ export const nmfcMaster = {
         "datatype": "string"
       },
       {
-        "header": "Carrier",
+        "header": "Ship Method",
         "fieldName": "carrierName",
         "fieldType": "Textbox",
         "editable": false,
@@ -52,12 +52,13 @@ export const nmfcMaster = {
     mandatoryColumns: [
       'Location Name',
       'NMFC Code',
-      'Status',
+      'Ship Method',
+      'Status'
     ],
     thumbnailDetails: {
       Title: 'NMFC Class',
-      buttonName: 'Add Nmfc Class',
-      totalCountLabel: 'Total Nmfc',
+      buttonName: 'Add NMFC',
+      totalCountLabel: 'Total NMFC Classes',
       splitBtnOptions:[{name:"importNmfcClass",label:'import Nmfc class'}]
     },
     requiredMasterFormData: {
@@ -93,7 +94,7 @@ export const nmfcMaster = {
           },
           {
             name: "carrierName",
-            label: 'Carrier',
+            label: 'Ship Method',
             type: 'dropdown',
             options: [],
             mappedOptionList: 'carriers',

@@ -32,8 +32,8 @@ export const packageTypesMaster = {
         "datatype": "string"
       },
       {
-        "header": "Carrier Description",
-        "fieldName": "carrierDescription",
+        "header": "Ship Method",
+        "fieldName": "CarrierName",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -66,14 +66,14 @@ export const packageTypesMaster = {
     thumbnailDetails: {
       Title: 'Package Type', 
       buttonName: 'Add Package Type',
-      totalCountLabel: 'Total Package Type',
-      splitBtnOptions:[{name:"importPackageTypeClass",label:'import Package Type'}]
+      totalCountLabel: 'Total Package Types',
+      splitBtnOptions:[{name:"importPackageTypeClass",label:'Import Package Type'}]
     },
     requiredMasterFormData: {
         LocationId: "Location Name",
         code: "Package Code",
         packageType: "Package Type",
-        carrierDescription: "Carrier Description",
+        CarrierName: "Ship Method",
         dimensionUnits: "Dimension Units",
         IsActive: "Status"
     },
@@ -102,8 +102,8 @@ export const packageTypesMaster = {
             type: 'text',
           },
           {
-            name: "carrierDescription",
-            label: 'Carrier Description',
+            name: "CarrierName",
+            label: 'Ship Method',
             type: 'dropdown',
             options: [],
             mappedOptionList: 'carriers',
