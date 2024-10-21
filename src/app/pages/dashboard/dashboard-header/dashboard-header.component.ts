@@ -375,7 +375,7 @@ export class DashboardHeaderComponent implements OnInit {
   }
   shipmentFromShip: any;
   searchId: number;
-  async ngOnInit() {
+  ngOnInit() {
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId
     this.initializeForm();
     // Listen to changes in the location dropdown
@@ -395,6 +395,8 @@ export class DashboardHeaderComponent implements OnInit {
     }
     this.rowDataFromShipRequest.setData('');
     this.searchTerm = this.searchId;
+    this.form.get('searchTerm')?.setValue(this.searchId);
+
     this.searchFilter();
     this.form.controls['selectedFilter'].setValue('Delivery Order');
     this.form.controls['selectedConnection'].setValue('Manual');
@@ -801,18 +803,11 @@ export class DashboardHeaderComponent implements OnInit {
           this.shipment = response[0].details;
         }
         else {
-          this.xfservice.getOpenShipmentByDocumentNo(search).subscribe({
-            next: (response: any) => {
-              if (response.length > 0) {
-                this.shipment = response[0].details;
-              }
-              else {
-                // this.dataEmitter.emit(this.shipment);
-                this.warningPopup.showWarning('Order record not found');
-                return;
-              }
-            }});
+          // this.dataEmitter.emit(this.shipment);
+          this.warningPopup.showWarning('Order record not found');
+          return;
         }
+
         if (this.isFromShipNow) {
           this.shipment.HeaderInfo.ShipmentType = "Business"
         }
