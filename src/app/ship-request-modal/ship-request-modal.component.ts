@@ -250,6 +250,113 @@ export class ShipRequestModalComponent implements AfterContentInit {
   thirdPartyFlag: boolean;
   addAddressBookTitle: string;
   shipRequests: any;
+  returnLabelActionCls:string="returnLable_icon_disable";
+  returnLabelChecked:boolean;
+  returnLabelPopup: boolean;
+  returnLabelpopUpData:any={}
+  returnLabelPopupFields =  [[
+    {
+      label: "Contact Name",
+      type: "text",
+      value: "",
+      name: "CONTACT",
+      cls: "pr-2",
+      parentName:"returnLabel"
+    },
+      {
+      label: "Company Name",
+      name: "COMPANY",
+      type: "text",
+      value: "",
+      cls: "px-2",
+      parentName:"returnLabel"
+    },
+    
+    {
+      label: "Address Line 1",
+      type: "text",
+      value: "",
+      name: "ADDRESS_LINE1",
+      cls: "px-2",
+      parentName:"returnLabel"
+    },
+    {
+      label: "Address Line 2",
+      type: "text",
+      value: "",
+      name: "ADDRESS_LINE2",
+      cls: "pr-2",
+      parentName:"returnLabel"
+    },
+    {
+      label: "Address Line 3",
+      type: "text",
+      value: "",
+      name: "ADDRESS_LINE3",
+      cls: "px-2",
+      parentName:"returnLabel" 
+    },
+    {
+      label: "Country",
+      type: "text",
+      value: "",
+      name: "COUNTRY",
+      cls: "equalTwo",
+      parentName:"returnLabel"
+    },
+    {
+      label: "State / Province",
+      type: "text",
+      value: "",
+      name: "STATE",
+      cls: "equalTwo pr-2",
+      parentName:"returnLabel"
+    },
+    {
+      label: "City",
+      type: "text",
+      value: "",
+      name: "CITY",
+      cls: "px-2",
+      parentName:"returnLabel"
+    },
+    {
+      label: "Zip / Postal Code",
+      type: "text",
+      value: "",
+      name: "ZIPCODE",
+      cls: "pr-2",
+      parentName:"returnLabel"
+    },
+    {
+      label: "Phone No",
+      type: "text",
+      value: "",
+      name: "PHONE",
+      cls: "px-2",
+      parentName:"returnLabel"
+    },
+  
+    {
+      label: "Email",
+      type: "text",
+      value: "",
+      name: "EMAIL",
+      cls: "pr-2",
+      parentName:"returnLabel"
+    }
+  ]];
+  returnLabelReqFields: any = {
+    CONTACT:'Contact',
+    PHONE:'Phone No',
+    ZIPCODE:'Zip code',
+    CITY:'City',
+    STATE:'State / Province',
+    COUNTRY:'Country',
+    ADDRESS_LINE1:'Address Line 1',
+    COMPANY:'Company'
+  };
+  returnLabelpopUpSavedData: any = {};
   receiveData(data: any) {
     this.finalColumns = data.map(col=> ({...col}));
     this.allColumns = data.map(col=> ({...col}));
@@ -271,7 +378,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
       'Please wait....'
     );
     // this.location.back();
-    this.ngOnInit()
+    this.ngOnInit();
+    this.returnLabelpopUpSavedData = {};
+    this.returnLabelpopUpData={}
+    this.returnLabelChecked= false;
+    this.returnLabelPopup = false;
+    this.returnLabelActionCls="returnLable_icon_disable";
   }
   activeTabIndex: number;
 
@@ -1814,6 +1926,10 @@ if (descriptionIndex !== -1) {
   }
   Save(type:any): void {
     // const isValid = this.validateProducts();
+    if(Object.keys(this.returnLabelpopUpSavedData).length && this.returnLabelChecked){
+      this.shipment.ShipFrom = {...this.returnLabelpopUpSavedData};
+      this.shipment.ShipmentSpecialServiceTyeps= ["RETURN"];
+    }
     if (this.validateForm()) {
       this.shipment.Items = this.products.filter(
         (product) => product.ProductNo
@@ -3731,6 +3847,10 @@ getShipRequests(){
 
 SaveAndShip(): void {
   // const isValid = this.validateProducts();
+  if(Object.keys(this.returnLabelpopUpSavedData).length && this.returnLabelChecked){
+    this.shipment.ShipFrom = {...this.returnLabelpopUpSavedData};
+    this.shipment.ShipmentSpecialServiceTyeps= ["RETURN"];
+  }
   if (this.validateForm()) {
     this.shipment.Items = this.products.filter(
       (product) => product.ProductNo
@@ -3773,6 +3893,70 @@ SaveAndShip(): void {
 
 
   }
+}
+returnLabelCheckbox(evt){
+  this.returnLabelActionCls = this.returnLabelChecked ? "returnLable_icon" : "returnLable_icon_disable";
+  if(Object.keys(this.returnLabelpopUpSavedData).length == 0){
+    this.returnLabelpopUpSavedData = this.shipment?.ShipFrom;
+  }
+}
+onReturnLblIconClick(evt){
+  console.log(this.returnLabelChecked);
+  this.returnLabelPopup = this.returnLabelChecked ? true : false;
+  if(this.returnLabelPopup){
+    this.returnLabelpopUpData = {...this.returnLabelpopUpSavedData};
+  }
+  
+
+}
+onReturnLblPopupHide(evt){
+  this.returnLabelPopup = false;
+  this.returnLabelpopUpData={};
+}
+onReturnLabelPopupInput(evt,fieldData){
+  // returnLabelpopUpData
+  
+  // this.additionalOptionPopupData = {
+  //   ...this.additionalOptionPopupData,
+  //   [this.selectedCarrier]: {
+  //     ...this.additionalOptionPopupData[this.selectedCarrier],
+  //     [fieldData?.parentName]: {
+  //       ...this.additionalOptionPopupData[this.selectedCarrier][fieldData?.parentName],
+  //       [fieldData?.name]: evt
+  //     }
+  //   }
+  // }
+}
+onReturnLblPopUpSave(){
+  console.log(this.returnLabelpopUpData);
+  if(this.validatePopUpFields()){
+    this.returnLabelpopUpSavedData = this.returnLabelpopUpData;
+    this.returnLabelPopup = false;
+  }
+  
+  // if (this.validatePopUpFields()) {
+  //   this.additionalOptPopupData.emit(this.additionalOptionPopupData);
+  //   this.popupVisible = false;
+  // }
+}
+validatePopUpFields() {
+  let validFlag = true,
+    warning = "";
+  for (let field in this.returnLabelReqFields) {
+    if (!this.returnLabelpopUpData.hasOwnProperty(field)) {
+      validFlag = false;
+      warning = field + " is Required";
+      break;
+    }
+
+    if (!this.returnLabelpopUpData[field]) {
+      validFlag = false;
+      warning = field + " is Required";
+      break;
+    }
+  }
+  !validFlag && warning && this.warningPopup?.showWarning(warning);
+  return validFlag;
 }
 
 }

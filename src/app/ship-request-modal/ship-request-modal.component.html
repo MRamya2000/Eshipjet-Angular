@@ -149,8 +149,9 @@
                             </div>
                             </div>
                             <div class="col-4 pr-0 pl-0" style="margin-top: 8px;"> 
-                                <p-checkbox></p-checkbox>                        
-                            <i class="fa fa-2x fa-pencil-square-o" style="font-size: 1.5rem; float: right !important;"></i>
+                                <p-checkbox name="RETURN" [(ngModel)]="returnLabelChecked" [binary]="true" id = "returnlabel" [value]="returnLabelChecked" 
+                                    (onChange)="returnLabelCheckbox($event)" ></p-checkbox>                   
+                                <i class="fa fa-2x fa-pencil-square-o" [ngClass]="returnLabelActionCls" (click)="onReturnLblIconClick($event)"></i>
                             
                         </div>
                         </div>
@@ -1042,3 +1043,36 @@
 
     
 </div>
+<p-sidebar [(visible)]="returnLabelPopup" styleClass="popupCls" position="right" [baseZIndex]="10000" [modal]="false"
+    [style]="{width:'39%',height:'100vh'}" (onHide)="onReturnLblPopupHide($event)">
+    <ng-template pTemplate="header">
+        <span class="font-semibold text-xl">
+            Return Label
+        </span>
+    </ng-template>
+    <ng-template pTemplate="content">
+        <div style="display:flex;flex-direction: column; justify-content: space-between;">
+            <div class="popupcontainer">
+                <div class="poup-content" *ngFor="let fieldArr of returnLabelPopupFields; index as i">
+                    <div class="subTitle"> Return Label
+                    </div>
+                    <div class="routeBill">
+                        <div class="popupitem" [ngClass]="field?.cls" *ngFor="let field of fieldArr">
+                            <label *ngIf="field.type !== 'checkbox'" for={{field.name}}>{{field.label}} </label>
+                            <input *ngIf="field.type == 'text'" type={{field.type}} name={{field.name}} pInputText
+                                [(ngModel)]="returnLabelpopUpData[field.name]"
+                                (ngModelChange)="onReturnLabelPopupInput($event,field)" />
+                            <span> </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+    <ng-template pTemplate="footer">
+        <div style="height:38px;" class="popup-footer">
+            <button class="footerBtn btncancel" (click)="onReturnLblPopupHide($event)">Cancel</button>
+            <button class="btn-default-css btnSave" (click)="onReturnLblPopUpSave()">Save</button>
+        </div>
+    </ng-template>
+</p-sidebar>
