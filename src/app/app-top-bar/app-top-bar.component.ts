@@ -159,11 +159,12 @@ export class AppTopBarComponent {
       },
     ];
     this.themeService.setTheme('light');
+    this.checkCurrentRoute();
 
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         // Set theme to light if the URL is not dark-theme-component
-        this.themeService.setTheme(event.url === 'home/copilot' ? this.selectedTheme : 'light');
+        this.themeService.setTheme(event.url === '/home/copilot' ? this.selectedTheme : 'light');
       }
     });
 
@@ -173,6 +174,10 @@ export class AppTopBarComponent {
         this.showCustomizeMenu = this.router.url === '/home/copilot';
       }
     });
+  }
+
+  checkCurrentRoute(): void {
+    this.showCustomizeMenu = this.router.url === '/home/copilot';
   }
 
   ngOnDestroy(): void {
