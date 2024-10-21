@@ -1424,3 +1424,54 @@ hr {
   /* Optional: Adjust the viewport width so the layout remains centered */
  
 }
+.returnLable_icon,.returnLable_icon_disable {
+  font-size: 1.5rem; 
+  float: right !important;
+  cursor: pointer;
+}
+.returnLable_icon_disable{
+  opacity:0.6;
+  cursor: not-allowed;
+}
+::ng-deep .popupcontainer{
+  padding-top: 1.5rem;
+  padding-bottom: 0.5rem;
+  box-shadow: none !important;
+}
+.poup-content {
+  background: #fff !important;
+  border-radius: 4px !important;
+  height: auto;
+  padding: 0.5rem !important;
+  padding-left: 15px !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.subTitle{
+  width: fit-content;
+  position: relative;
+  top: 12px;
+  left: 20px;
+  font-size: 16px;
+  font-weight: 700;
+  background: #fff;
+  text-align: center;
+  padding: 0 10px;
+}
+.routeBill{
+  display:flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  padding:10px;
+  gap:1%;
+  padding-left: 0px;
+  padding-right: 0px;
+  padding-top: 0px;
+  // height: 385px;
+  overflow: auto;
+}
+.popupitem{
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+  width:49%;
+}
