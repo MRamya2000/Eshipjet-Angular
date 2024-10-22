@@ -38,7 +38,7 @@ export class CostCenterComponent {
   Carrier: any;
   costCenter: any;
   user: any;
-  Status: any;
+  IsActive: any;
   feederSystemOptions = [];
   page: number = 0; // Current page index
   displayDialog: boolean = false;
@@ -109,7 +109,7 @@ export class CostCenterComponent {
     },
     {
       header: 'Status',
-      fieldName: 'status',
+      fieldName: 'IsActive',
       fieldType: 'inputSwitch',
       editable: false,
       visible: false,
@@ -192,8 +192,8 @@ export class CostCenterComponent {
               item.LocationName=locationDetails?.LocationName||null;
           });
           const totalCount=this.costCenterDataBackup.length;
-          const activeCount = this.costCenterDataBackup.filter(item => item.status).length;
-          const inactiveCount = this.costCenterDataBackup.filter(item => !item.status).length;
+          const activeCount = this.costCenterDataBackup.filter(item => item.IsActive).length;
+          const inactiveCount = this.costCenterDataBackup.filter(item => !item.IsActive).length;
 
           const documentCountList = {
             'totalRecords': totalCount|| 0,
@@ -302,7 +302,7 @@ this.costCenterFormData={
   "name":"",
   "Phone":"",
   "AccountNo":"",
-  "status": true,
+  "IsActive": true,
   "CreatedUser":  this.userContext.body.user_id,
   "UpdatedUser":  this.userContext.body.user_id,
   "CreatedDate":new Date(),
@@ -331,10 +331,10 @@ filterByThumbnail(value){
     this.costCenterData=this.costCenterDataBackup;
 
   }else if(value=="totalActive"){
-    this.costCenterData=this.costCenterDataBackup.filter(item => item.status);
+    this.costCenterData=this.costCenterDataBackup.filter(item => item.IsActive);
 
   }else if(value=="totalInactive"){
-    this.costCenterData=this.costCenterDataBackup.filter(item => !item.status);
+    this.costCenterData=this.costCenterDataBackup.filter(item => !item.IsActive);
   }
 }
 
