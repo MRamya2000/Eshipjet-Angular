@@ -36,7 +36,7 @@ export class CarrierAccountConfigComponent {
   Carrier: any;
   carrierAccount: any;
   user: any;
-  Status: any;
+  IsActive: any;
   feederSystemOptions = [];
   page: number = 0; // Current page index
   displayDialog: boolean = false;
@@ -46,19 +46,29 @@ export class CarrierAccountConfigComponent {
   scrollHeight = '400px';
 
 
-  carrierService:any;
+  carrierServices:any;
 
   displayColumnPopup: boolean = false;
   addcarrierAccountFlag: boolean = false;
   locationOptions: any = [];
   environmentOptions=[{label:'Test', name:'Test'},{label:'Production', name:'Production'}]
-  serviceCoverageOptions=[{label:'Domestic', name:'Domestic'},{label:'International', name:'International'}]
+  serviceCoverageOptions=[{label:'Domestic', name:'Domestic'},{label:'International', name:'International'}
+    ,{label:'Both', name:'Both'}
+  ]
 
 
   columns = [
     {
       header: 'Location Name',
       fieldName: 'LocationName',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Ship Method',
+      fieldName: 'CarrierName',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -88,14 +98,7 @@ export class CarrierAccountConfigComponent {
       visible: true,
       datatype: 'string',
     },
-    {
-      header: 'Ship Method',
-      fieldName: 'CarrierName',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
+   
     {
       header: 'Ship URL',
       fieldName: 'ShipURL',
@@ -134,7 +137,7 @@ export class CarrierAccountConfigComponent {
     },
     {
       header: 'Status',
-      fieldName: 'status',
+      fieldName: 'IsActive',
       fieldType: 'inputSwitch',
       editable: false,
       visible: false,
@@ -145,14 +148,10 @@ export class CarrierAccountConfigComponent {
   postColumns: any[] = [];
   mandatoryColumns = [
     'Location Name',
+    'Ship Method',
     'Cost Center',
     'Ship From Country',
     'Ship To Country',
-    'Ship Method',
-    'Ship URL',
-    'Void URL',
-    'Rate URL',
-    'Track URL',
     'Environment',
     'Status'
   ];
@@ -246,8 +245,8 @@ export class CarrierAccountConfigComponent {
           item.LocationName = locationDetails?.LocationName || null;
         });
         const totalCount = this.carrierAccountDataBackup.length;
-        const activeCount = this.carrierAccountDataBackup.filter(item => item.status).length;
-        const inactiveCount = this.carrierAccountDataBackup.filter(item => !item.status).length;
+        const activeCount = this.carrierAccountDataBackup.filter(item => item.IsActive).length;
+        const inactiveCount = this.carrierAccountDataBackup.filter(item => !item.IsActive).length;
 
         const documentCountList = {
           'totalRecords': totalCount || 0,
@@ -354,23 +353,24 @@ export class CarrierAccountConfigComponent {
       'ShipURL': '',
       'VoidURL': '',
       'RateURL': '',
-      'TracURL': '',
+      'TrackURL': '',
       'Environment': 'Test',
-      "carrierService":  [{
+      "carrierServices":  [{
         'ServiceName':'',
         'ServiceCode':'',
         'ServiceCoverage':'Domestic',
         'Account':'',
         'UserId':'',
         'Password':'',
+        'AccessKey':'',
         'MeterId':'',
         'HubId':'',
         'EDOC':'',
         'FuelChanges':'',
         'LabelType':'',
-        'Status':'',
+        'IsActive':true,
       }],
-      "status": true,
+      "IsActive": true,
       "CreatedUser": this.userContext.body.user_id,
       "UpdatedUser": this.userContext.body.user_id,
       "CreatedDate": new Date(),
@@ -396,10 +396,10 @@ export class CarrierAccountConfigComponent {
       this.carrierAccountData = this.carrierAccountDataBackup;
 
     } else if (value == "totalActive") {
-      this.carrierAccountData = this.carrierAccountDataBackup.filter(item => item.status);
+      this.carrierAccountData = this.carrierAccountDataBackup.filter(item => item.IsActive);
 
     } else if (value == "totalInactive") {
-      this.carrierAccountData = this.carrierAccountDataBackup.filter(item => !item.status);
+      this.carrierAccountData = this.carrierAccountDataBackup.filter(item => !item.IsActive);
     }
   }
 
@@ -571,7 +571,7 @@ export class CarrierAccountConfigComponent {
   }
 
   selectCarrierCatalog(data){
-    this.carrierAccountsFormData.carrierService=data.carrierservices;
+    this.carrierAccountsFormData.carrierServices=data.carrierservices;
     this.carrierAccountsFormData.CarrierName=data.CarrierName;
     this.CloseSelectCarrierPopup();
   }

@@ -176,7 +176,7 @@
                             <label for="managername">Track URL</label>
                             <div class="pt-2">
                                 <input pInputText maxlength="35" id="costcentercode" type="text"
-                                    [(ngModel)]="carrierAccountsFormData.TracURL">
+                                    [(ngModel)]="carrierAccountsFormData.TrackURL">
                             </div>
 
                         </div>
@@ -195,7 +195,7 @@
                                     <label class="p-0 pr-1 mb-2 ml-1" for="status">Status</label>
                                     <div class="pt-1 ms-3">
                                         <p-inputSwitch id="status"
-                                            [(ngModel)]="carrierAccountsFormData.status"></p-inputSwitch>
+                                            [(ngModel)]="carrierAccountsFormData.IsActive"></p-inputSwitch>
                                     </div>
                                 </div>
                             </div>
@@ -207,7 +207,7 @@
                 </p-card>
             </div>
             <p-card class="titleTypoh3 ">
-                <p-table [value]="carrierAccountsFormData.carrierService" class="" [scrollable]="true" [scrollHeight]="scrollHeight"
+                <p-table [value]="carrierAccountsFormData.carrierServices" class="" [scrollable]="true" [scrollHeight]="scrollHeight"
                     responsiveLayout="stack" [style]="{'backgroundColor':'#fff'}">
                     <ng-template pTemplate="header">
                         <tr>
@@ -218,6 +218,7 @@
                             <th>Account #</th>
                             <th>User ID</th>
                             <th>Password</th>
+                            <th>AccessKey</th>
                             <th>Meter Id</th>
                             <th>Hub Id</th>
                             <th>EDOC</th>
@@ -280,6 +281,13 @@
                             <td>
 
                                 <div class="overflow-container">
+                                    <input pInputText [(ngModel)]="carrier.AccessKey" class="textfieldstyling" />
+                                </div>
+
+                            </td>
+                            <td>
+
+                                <div class="overflow-container">
                                     <input pInputText [(ngModel)]="carrier.MeterId" class="textfieldstyling" />
                                 </div>
 
@@ -317,7 +325,7 @@
                                 <div class="overflow-container">
                                     <div class="switch-container col-2 pr-1" style="padding-top: 0.9rem !important;">
                                         <div class="pt-1 ms-3">
-                                            <p-inputSwitch id="status" [(ngModel)]="carrier.Status"></p-inputSwitch>
+                                            <p-inputSwitch id="status" [(ngModel)]="carrier.IsActive"></p-inputSwitch>
                                         </div>
                                     </div>
                                 </div>
