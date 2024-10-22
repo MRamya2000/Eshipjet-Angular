@@ -55,10 +55,10 @@ export const shipmentStatusMaster = {
       'description',
     ],
     thumbnailDetails: {
-      Title: 'Shipments Status',
-      buttonName: 'Add Shipment Status',
-      totalCountLabel: 'Total Shipments Status',
-      splitBtnOptions:[{name:"shipmentstatus",label:'import shipment status'}]
+      Title: 'Statuses',
+      buttonName: 'Add Status',
+      totalCountLabel: 'Total Statuses',
+      splitBtnOptions:[{name:"shipmentstatus",label:'Import Statuses'}]
     },
     requiredMasterFormData: {
         'code':"Code",
@@ -67,7 +67,7 @@ export const shipmentStatusMaster = {
       },
     formFieldSections: [
       {
-        img: "", label: 'Shipment Status', 
+       // img: "", label: 'Shipment Status', 
         masterFormFields: [
           {
             name: "LocationId",
@@ -104,6 +104,6 @@ export const shipmentStatusMaster = {
           // }
         ]
       }],
-    popupFormHeader: "Create Shipment Status",
-    pageTitle: 'Shipments Status',
+    popupFormHeader: "Add Status",
+    pageTitle: 'Statuses',
   }

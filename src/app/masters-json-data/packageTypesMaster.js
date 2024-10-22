@@ -64,10 +64,10 @@ export const packageTypesMaster = {
       'Status',
     ],
     thumbnailDetails: {
-      Title: 'Package Type', 
+      Title: 'Package Types', 
       buttonName: 'Add Package Type',
       totalCountLabel: 'Total Package Types',
-      splitBtnOptions:[{name:"importPackageTypeClass",label:'Import Package Type'}]
+      splitBtnOptions:[{name:"importPackageTypeClass",label:'Import Package Types'}]
     },
     requiredMasterFormData: {
         LocationId: "Location Name",
@@ -132,6 +132,6 @@ export const packageTypesMaster = {
           }
         ]
       }],
-    popupFormHeader: "Create NMFC Class",
-    pageTitle: 'NMFC Class',
+    popupFormHeader: "Add Package Type",
+    pageTitle: 'Package Types',
   }

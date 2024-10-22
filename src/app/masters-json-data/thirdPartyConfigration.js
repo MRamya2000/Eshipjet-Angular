@@ -107,10 +107,10 @@ export const thirdPartyMaster = {
     'Status',
   ],
   thumbnailDetails: {
-    Title: 'Third Party',
+    Title: 'Third Parties',
     buttonName: 'Add Third Party',
-    totalCountLabel: 'Total Third Party',
-    splitBtnOptions:[{name:"importThirdParty",label:'import Third Party'}]
+    totalCountLabel: 'Total Third Parties',
+    splitBtnOptions:[{name:"importThirdParty",label:'Import Third Parties'}]
   },
   requiredMasterFormData: {
     LocationName: "Location Name",
@@ -199,6 +199,6 @@ export const thirdPartyMaster = {
 
       ]
     }],
-  popupFormHeader: "Create Third Party",
-  pageTitle: 'Third Party',
+  popupFormHeader: "Add Third Party",
+  pageTitle: 'Third Parties',
 }

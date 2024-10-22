@@ -99,7 +99,7 @@
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
 <p-sidebar [(visible)]="addFlag" position="right"  [dismissible]="false" [style]="{'width': '39%', 'height': '100vh','margin-top':'-4rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
   <ng-template pTemplate="header">
-    <span class="font-semibold text-xl col-7 header-sec" *ngIf="!isEditFlag">Create Address</span>
+    <span class="font-semibold text-xl col-7 header-sec" *ngIf="!isEditFlag">Add Address</span>
     <span class="font-semibold text-xl col-7 header-sec" *ngIf="isEditFlag">Update Address</span>
 
     <div class="col-5 px-0">

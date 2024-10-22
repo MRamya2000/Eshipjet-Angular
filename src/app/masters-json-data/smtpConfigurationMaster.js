@@ -101,10 +101,10 @@ export const smtpConfigurationMaster = {
       'Status',
     ],
     thumbnailDetails: {
-      Title: 'SMTP Config', 
-      buttonName: 'Add SMTP Information',
-      totalCountLabel: 'Total SMTP Count',
-      splitBtnOptions:[{name:"importSMTPClass",label:'Import SMTP'}]
+      Title: 'SMTP Configs', 
+      buttonName: 'Add SMTP Config',
+      totalCountLabel: 'Total SMTP Configs',
+      splitBtnOptions:[{name:"importSMTPClass",label:'Import SMTP Configs'}]
     },
     requiredMasterFormData: {
         LocationId: "Location Name",
@@ -189,6 +189,6 @@ export const smtpConfigurationMaster = {
           }
         ]
       }],
-    popupFormHeader: "Create SMTP Information",
+    popupFormHeader: "Add SMTP Config",
     pageTitle: 'SMTP Config',
   }

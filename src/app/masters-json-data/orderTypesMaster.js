@@ -16,7 +16,7 @@ export const orderTypes = {
         "datatype": "string",
       },
       {
-        "header": "Order Code",
+        "header": "Order Type Code",
         "fieldName": "code",
         "fieldType": "Textbox",
         "editable": false,
@@ -24,7 +24,7 @@ export const orderTypes = {
         "datatype": "string"
       },
       {
-        "header": "Order Type",
+        "header": "Order Type Description",
         "fieldName": "Name",
         "fieldType": "Textbox",
         "editable": false,
@@ -43,7 +43,8 @@ export const orderTypes = {
     
     mandatoryColumns: [
       'Location Name',
-      'Order Type',
+      'Order Type Code',
+      'Order Type Description',
       'Status',
     ],
     thumbnailDetails: {
@@ -54,13 +55,14 @@ export const orderTypes = {
     },
     requiredMasterFormData: {
         LocationId: "Location Name",
-        Name: "Order Type",
-        code: "Order Code",
+        Name: "Order Type Description",
+        code: "Order Type Code",
         IsActive: "Status"
     },
     formFieldSections: [
       {
-        img: "assets/images/ph_address-book-bold.png", label: 'Order Type', masterFormFields: [
+        // img: "assets/images/ph_address-book-bold.png", label: 'Order Type', 
+        masterFormFields: [
           {
             name: "LocationId",
             label: 'Location Name',
@@ -74,12 +76,12 @@ export const orderTypes = {
           },
           {
             name: "code",
-            label: 'Order Code',
+            label: 'Order Type Code',
             type: 'text',
           },
           {
             name: "Name",
-            label: 'Order Type',
+            label: 'Order Type Description',
             type: 'text',
           },
           {
@@ -91,6 +93,6 @@ export const orderTypes = {
           }
         ]
       }],
-    popupFormHeader: "Create Order Type",
+    popupFormHeader: "Add Order Type",
     pageTitle: 'Order Types',
   }

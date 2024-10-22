@@ -56,10 +56,10 @@ export const nmfcMaster = {
       'Status'
     ],
     thumbnailDetails: {
-      Title: 'NMFC Class',
+      Title: 'NMFC Classes',
       buttonName: 'Add NMFC',
       totalCountLabel: 'Total NMFC Classes',
-      splitBtnOptions:[{name:"importNmfcClass",label:'import Nmfc class'}]
+      splitBtnOptions:[{name:"importNmfcClass",label:'Import NMFC Classes'}]
     },
     requiredMasterFormData: {
         LocationId: "Location Name",
@@ -112,6 +112,6 @@ export const nmfcMaster = {
           }
         ]
       }],
-    popupFormHeader: "Create NMFC Class",
-    pageTitle: 'NMFC Class',
+    popupFormHeader: "Add NMFC Class",
+    pageTitle: 'NMFC Classes',
   }

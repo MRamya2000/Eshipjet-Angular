@@ -48,10 +48,10 @@ export const ltlMaster = {
       'Status',
     ],
     thumbnailDetails: {
-      Title: 'LTL Class',
+      Title: 'LTL Classes',
       buttonName: 'Add LTL Class',
       totalCountLabel: 'Total LTL Classes',
-      splitBtnOptions:[{name:"importLtlClass",label:'Import LTL class'}]
+      splitBtnOptions:[{name:"importLtlClass",label:'Import LTL Classes'}]
     },
     requiredMasterFormData: {
         LocationId: "Location Name",
@@ -98,6 +98,6 @@ export const ltlMaster = {
           }
         ]
       }],
-    popupFormHeader: "Create LTL Class",
-    pageTitle: 'LTL Class',
+    popupFormHeader: "Add LTL Class",
+    pageTitle: 'LTL Classes',
   }

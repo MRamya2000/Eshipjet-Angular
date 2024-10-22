@@ -235,7 +235,7 @@ export const productsMaster = {
       Title: 'Products',
       buttonName: 'Add Product',
       totalCountLabel: 'Total Products',
-      splitBtnOptions:[{name:"importProducts",label:'import Products'}]
+      splitBtnOptions:[{name:"importProducts",label:'Import Products'}]
     },
     requiredMasterFormData: {
         'LocationId':"Location ID",
@@ -244,7 +244,8 @@ export const productsMaster = {
       },
     formFieldSections: [
       {
-        img: "assets/images/ship.png", label: 'Product', masterFormFields: [
+        // img: "assets/images/ship.png", label: 'Product', 
+        masterFormFields: [
           {
             name: "LocationId",
             label: 'Location ID',
@@ -383,6 +384,6 @@ export const productsMaster = {
           }
         ]
       }],
-    popupFormHeader: "Create Product",
+    popupFormHeader: "Add Product",
     pageTitle: 'Products',
   }

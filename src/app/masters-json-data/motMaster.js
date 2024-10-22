@@ -39,10 +39,10 @@ export const motMaster = {
       'Status',
     ],
     thumbnailDetails: {
-      Title: 'Mode of Transport',
-      buttonName: 'Add Mode of transport',
-      totalCountLabel: 'Total MOT',
-      splitBtnOptions:[{name:"importMotClass",label:'import Mot class'}]
+      Title: 'Mode Of Transports',
+      buttonName: 'Add Mode Of Transport',
+      totalCountLabel: 'Total Mode Of Transports',
+      splitBtnOptions:[{name:"importMotClass",label:'Import Mode Of Transports'}]
     },
     requiredMasterFormData: {
         LocationId: "Location Name",
@@ -77,6 +77,6 @@ export const motMaster = {
           }
         ]
       }],
-    popupFormHeader: "Create Mode of Transport",
-    pageTitle: 'Mode of Transport',
+    popupFormHeader: "Add Mode Of Transport",
+    pageTitle: 'Mode Of Transports',
   }
