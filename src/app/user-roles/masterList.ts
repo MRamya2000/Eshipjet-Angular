@@ -6,7 +6,6 @@ export const masterList: any = [
     { name: 'Carriers', key: 'Carriers' },
     { name: 'Carrier Accounts', key: 'CarrierAccounts' },
     { name: 'Service Names', key: 'ServiceNames' },
-    { name: 'Payment Types', key: 'PaymentTypes' },
     { name: 'Cost Centers', key: 'CostCenter' },
     { name: 'Statuses', key: 'ShipmentStatus' },
     { name: 'Products', key: 'Products' },
