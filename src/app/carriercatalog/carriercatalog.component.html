@@ -43,44 +43,45 @@
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
 
 <p-dialog showHeader="false" [(visible)]="displayDialog" [modal]="true"  
-[style]="{'width': '75%','height':'65vh'}">
-<div class="dialog-header d-flex justify-content-between align-items-center">
-  <h4 class="mb-0">Carrier</h4>
-  <img src="../../../../assets/images/close-icon.png" class="close-icon" (click)="this.displayDialog = false" />
-</div>
+[style]="{'width': '75%','height':'67vh'}">
+  <div class="dialog-header d-flex justify-content-between align-items-center">
+    <h4 class="mb-0" *ngIf="!isEditFlag">Add Carrier</h4>
+    <h4 class="mb-0" *ngIf="isEditFlag">Update Carrier</h4>
+    <img src="../../../../assets/images/close-icon.png" class="close-icon" (click)="this.displayDialog = false" />
+  </div>
 <ng-container>
   <div class="py-1 px-3" [formGroup]="carriercatalogdata">
     <div class="row">
       <div class="col-12 d-flex flex-wrap align-items-center py-1 px-3">
 
         <!-- Carrier ID -->
-        <div class="form-group mb-3 me-3" style="flex: 1;">
+        <div class="form-group mb-3 me-4" style="flex: 1.2;">
           <label class="col-form-label" for="CarrierId">Ship Method ID</label>
           <input id="CarrierId" type="text" pInputText class="form-control" formControlName="CarrierId" />
         </div>
 
         <!-- Carrier Name -->
-        <div class="form-group mb-3 me-3" style="flex: 1;">
+        <div class="form-group mb-3 me-4" style="flex: 1.2;">
           <label class="col-form-label" for="CarrierName">Ship Method</label>
           <input id="CarrierName" type="text" pInputText class="form-control" formControlName="CarrierName" />
         </div>
 
         <!-- Carrier Type -->
-        <div class="form-group mb-3 me-3" style="flex: 1;">
+        <div class="form-group mb-3 me-4" style="flex: 1.2;">
           <label class="col-form-label" for="CarrierType">Ship Method Type</label>
           <p-dropdown id="CarrierType" formControlName="CarrierType" [options]="carriertypes"
             optionLabel="label" optionValue="value" placeholder="Select" class="custom-dropdown"></p-dropdown>
         </div>
 
         <!-- Carrier Coverage -->
-        <div class="form-group mb-3 me-3" style="flex: 1;">
+        <div class="form-group mb-3 me-0" style="flex: 1.2;">
           <label class="col-form-label" for="CarrierCoverage">Ship Method Coverage</label>
           <p-dropdown id="CarrierCoverage" formControlName="CarrierCoverage" [options]="carriercoverages"
             optionLabel="label" optionValue="value" placeholder="Select" class="custom-dropdown"></p-dropdown>
         </div>
 
         <!-- Active Status -->
-        <div class="form-group mb-3 ml-5" style="flex: 1;">
+        <div class="form-group mb-3 ml-4">
           <label class="col-form-label" for="IsActive">Status</label>
           <br>
           <p-inputSwitch id="IsActive" formControlName="IsActive"></p-inputSwitch>
@@ -97,14 +98,12 @@
           <th>Service Coverage</th>
           <th>Connection Type</th>
           <th class="text-center">Status</th>
-          <th>Actions</th>
-          <th>
-            <span (click)="addNewRow()" 
-                  style="cursor: pointer; color: #8d8d8d;" 
-                  aria-label="Add Service">
-              <i class="pi pi-plus" style="font-size: 1.5em;"></i>
-            </span>
-          </th>
+          <th>Actions   <span (click)="addNewRow()" 
+            style="cursor: pointer; color: #000; margin-left: 20px; font-size: 10px; border: 1px solid #ddd; padding: 4px; padding-top: 10px;" 
+            aria-label="Add Service">
+        <i class="pi pi-plus" style="font-size: 1.5em;"></i>
+
+      </span></th>  
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-carrierService let-i="rowIndex">
@@ -131,7 +130,8 @@
     </p-table>
       
     <div class="text-end mt-3">
-      <button class="btnSave" (click)="saveCarrier()">Save</button>
+      <button class="btn-default-css btnSave mb-5" (click)="saveCarrier()">Save</button>
+      
     </div>
   </div>
 </ng-container>

@@ -63,6 +63,7 @@
   margin-top: 0px;
   font-family: AvenirNextCyrMedium !important;
   padding: 8px 12px 8px 12px !important;
+  margin-right: 0px !important;
   }
   .servicecovDropdown{
     display: flex;
@@ -649,9 +650,10 @@ font-family: AvenirNextCyrMedium !important;
   float: right !important;
   color: #fff !important;
   font-size: 16px !important;
-  margin-right: 0px !important;
+  margin-right: 10px !important;
   border-radius: 4px !important;
   height: 40px !important;
+  padding: 7px 30px !important;
 }
 
 .btnColumnCancel {
@@ -862,7 +864,6 @@ label{
   font-size: 16px !important;
   font-family: AvenirNextCyrMedium !important;
   color: #8d8d8d !important;
-  width: 170px;
 }
 ::ng-deep .p-inputtext {
   color: #514f4f !important;
@@ -1354,6 +1355,8 @@ z-index: 1000;
 
 .close-icon {
   cursor: pointer; /* Ensure the close icon shows it's clickable */
+  height: 30px !important;
+  width: 30px !important;
 }
 
 

@@ -122,6 +122,7 @@ export class CarrierCatalogComponent {
   thumbnailDetails: any;
   isEditcarriercatalog: boolean;
   userContext: any;
+  isEditFlag: boolean;
   carriercatalogDataBackup: any[] = []; // Holds the fetched carrier data
   constructor(
     private xfservice: ERPSHIPService,
@@ -210,6 +211,7 @@ export class CarrierCatalogComponent {
     }
     else{
       this.resetForm()
+      this.isEditFlag = false
       this.isEditcarriercatalog=false;
       this.zIndexService.setZIndex(true);
       this.addcarriercatalogFlag=true;
@@ -224,6 +226,7 @@ export class CarrierCatalogComponent {
   }
   editcarriercatalogSidebar(shipRequest: any) {
     console.log('Edit requested for:', shipRequest);
+    this.isEditFlag = true
      this.carrierId = shipRequest.id;
      console.log(this.carrierId);
     // Populate the form with the shipRequest data

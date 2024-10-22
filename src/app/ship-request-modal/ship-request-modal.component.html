@@ -175,13 +175,14 @@
                                 <div class="grid m-0">
                                     <div class="col-6 pl-0 pr-2 pt-0 pb-0">
                                         <div class="form-group">
-                                            <label for="locationFrom" class="pt-2 pb-2">Company Name</label>
+                                            <label for="contact" class="pt-2 pb-2">Contact Name</label>
                                             <div class="p-inputgroup p-input-icon-right">
                                                 <i class="pi pi-search" style="cursor: pointer;"
                                                     (click)="showPopup('ShipFrom')"></i>
-                                                <input maxlength="35" pInputText id="locationFrom"
-                                                    [(ngModel)]="shipment.ShipFrom.COMPANY" />
+                                                    <input pInputText id="contact" maxlength="35"
+                                                    [(ngModel)]="shipment.ShipFrom.CONTACT" />
                                             </div>
+                                            
                                         </div>
                                         <div class="form-group pt-3">
                                             <label for="addressLine1" class="pt-2 pb-2">Address Line 1</label>
@@ -227,9 +228,14 @@
                                     </div>
                                     <div class="col-6 pt-0 pr-0 pb-0 pl-3">
                                         <div class="form-group">
-                                            <label for="contact" class="pt-2 pb-2">Contact Name</label>
-                                            <input pInputText id="contact" maxlength="35"
-                                                [(ngModel)]="shipment.ShipFrom.CONTACT" />
+                                            <label for="locationFrom" class="pt-2 pb-2">Company Name</label>
+                                            <div class="p-inputgroup p-input-icon-right">
+                                                <i class="pi pi-search" style="cursor: pointer;"
+                                                    (click)="showPopup('ShipFrom')"></i>
+                                                <input maxlength="35" pInputText id="locationFrom"
+                                                    [(ngModel)]="shipment.ShipFrom.COMPANY" />
+                                            </div>
+                                            
                                         </div>
                                        
                                         <div class="form-group pt-3">
@@ -281,14 +287,14 @@
                                 <div class="grid m-0">
                                     <div class="col-6 pl-0 pr-2 pt-0 pb-0">
                                         <div class="form-group">
-                                            <label class="shipto_labels pt-2 pb-2" for="companyNameTo">Company Name
+                                            <label class="shipto_labels pt-2 pb-2" for="displayName">Contact Name
                                             </label>
-                                            <div class="p-inputgroup p-input-icon-right">
-                                                <i class="pi pi-search" style="cursor: pointer;"
-                                                    (click)="showPopup('ShipTo')"></i>
-                                                <input pInputText maxlength="35" id="companyNameTo"
-                                                    [(ngModel)]="shipment.ShipTo.COMPANY" />
-                                            </div>
+                                                <div class="p-inputgroup p-input-icon-right">
+                                                    <i class="pi pi-search" style="cursor: pointer;"
+                                                        (click)="showPopup('ShipTo')"></i>
+                                                        <input pInputText id="displayName" maxlength="35"
+                                                        [(ngModel)]="shipment.ShipTo.CONTACT" />
+                                                </div>
                                         </div>
                                         <div class="form-group pt-3">
                                             <label class="shipto_labels pt-2 pb-2" for="addressLine1">Address Line 1
@@ -337,10 +343,14 @@
                                     </div>
                                     <div class="col-6 pt-0 pr-0 pb-0 pl-3">
                                         <div class="form-group">
-                                            <label class="shipto_labels pt-2 pb-2" for="displayName">Contact Name
+                                            <label class="shipto_labels pt-2 pb-2" for="companyNameTo">Company Name
                                             </label>
-                                            <input pInputText id="displayName" maxlength="35"
-                                                [(ngModel)]="shipment.ShipTo.CONTACT" />
+                                            <div class="p-inputgroup p-input-icon-right">
+                                                <i class="pi pi-search" style="cursor: pointer;"
+                                                    (click)="showPopup('ShipTo')"></i>
+                                                <input pInputText maxlength="35" id="companyNameTo"
+                                                    [(ngModel)]="shipment.ShipTo.COMPANY" />
+                                            </div>
                                         </div>
                                         
                                         <div class="form-group pt-3">

@@ -16,8 +16,23 @@
     border-width: 1px 0px 1px 0px !important;
   }
   
-  
-  
+  .close-icon {
+    cursor: pointer; /* Ensure the close icon shows it's clickable */
+    height: 30px !important;
+    width: 30px !important;
+  }
+  ::ng-deep .carrierAccount-info-card .p-card-body{
+    padding: 0px !important;
+  }
+  ::ng-deep .carrierAccount-info-card .p-component{
+    padding-bottom: 0px !important;
+  }
+  ::ng-deep .CarrierConfGrid .p-card-body{
+    padding: 0px !important;
+  }
+  ::ng-deep .CarrierConfGrid .p-component{
+    padding-top: 0px !important;
+  }
   :host::ng-deep .action-body {
     text-align: center !important;
   }
