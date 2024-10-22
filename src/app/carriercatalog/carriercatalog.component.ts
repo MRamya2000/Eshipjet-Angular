@@ -50,6 +50,8 @@ export class CarrierCatalogComponent {
   servicecoverages = [ 
     { label: 'Domestic', value: 'Domestic' }
     , { label: 'International', value: 'International' }
+    , { label: 'Both', value: 'Both' }
+
   ];
 
  @ViewChild('ot') overlayPanel: OverlayPanel;
@@ -490,8 +492,8 @@ if (invalidServices.length > 0 || hasInvalidServices) {
   console.log('Payload to save:', carrierDataToSave);
 
   // Determine whether to use POST or PUT based on the existence of CarrierId
-  const apiCall = formData.CarrierId ? this.xfservice.putMasters(this.ConfigKey, carrierDataToSave) : this.xfservice.postMasters(this.ConfigKey, carrierDataToSave);
-
+ // const apiCall = formData.CarrierId ? this.xfservice.putMasters(this.ConfigKey, carrierDataToSave) : this.xfservice.postMasters(this.ConfigKey, carrierDataToSave);
+ const apiCall = this.carrierId ? this.xfservice.putMasters(this.ConfigKey, carrierDataToSave) : this.xfservice.postMasters(this.ConfigKey, carrierDataToSave);
   // Post the data to the appropriate service
   apiCall.subscribe(
     (response) => {

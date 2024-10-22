@@ -21,7 +21,7 @@ import { CookieService } from 'ngx-cookie-service';
 export class CarrierAccountConfigComponent {
 
   carrierAccountsFormData: any;
-  ConfigKey = 'carrieraccounts'
+  ConfigKey = 'carrierconfiguration'
   carrierAccountCode: string = '';
 
   @ViewChild('ot') overlayPanel: OverlayPanel;

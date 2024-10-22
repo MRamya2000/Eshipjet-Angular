@@ -254,7 +254,7 @@ const routes: Routes = [
         pathMatch: 'full',
       },
       {
-        path: 'carrieraccounts',
+        path: 'carrierconfiguration',
         component: CarrierAccountConfigComponent,
         pathMatch: 'full',
       },
