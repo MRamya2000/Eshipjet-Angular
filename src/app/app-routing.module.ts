@@ -318,6 +318,12 @@ const routes: Routes = [
         pathMatch: 'full',
         data:{masterName: 'packageTypesMaster'}
       },
+      {
+        path: 'smtpconfiguration',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'smtpConfigurationMaster'}
+      },
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,

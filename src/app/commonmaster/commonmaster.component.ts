@@ -21,6 +21,7 @@ import {ltlMaster} from '../masters-json-data/ltlMaster';
 import {nmfcMaster} from '../masters-json-data/nmfcMaster';
 import {motMaster} from '../masters-json-data/motMaster';
 import {packageTypesMaster} from '../masters-json-data/packageTypesMaster';
+import {smtpConfigurationMaster} from '../masters-json-data/smtpConfigurationMaster';
 
 
 
@@ -49,6 +50,7 @@ export class CommonMasterComponent {
     nmfcMaster,
     motMaster,
     packageTypesMaster,
+    smtpConfigurationMaster,
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
@@ -302,6 +304,7 @@ this.masterFormData={
   "UpdatedUser":  this.userContext.body.user_id,
   "CreatedDate":new Date(),
   "UpdatedDate":new Date(),
+  "emailPriority": "Low"
 }
 }
 

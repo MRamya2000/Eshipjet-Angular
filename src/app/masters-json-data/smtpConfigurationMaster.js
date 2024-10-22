@@ -1,0 +1,194 @@
+export const smtpConfigurationMaster = {
+    configKey: 'smtpconfiguration',
+    documentCountList :{
+      'total': "totalRecords",
+      'active' : "totalActive",
+      'inActive' : "totalInactive"
+    },
+    thumbNailFilter:'IsActive',
+    columns: [
+      {
+        "header": "Location Name",
+        "fieldName": "LocationName",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": true,
+        "datatype": "string",
+      },
+      {
+        "header": "SMTP Server Name",
+        "fieldName": "serverName",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": true,
+        "datatype": "string"
+      },
+      {
+        "header": "Port No",
+        "fieldName": "portNumber",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": true,
+        "datatype": "string"
+      },
+      {
+        "header": "Email",
+        "fieldName": "email",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": true,
+        "datatype": "string"
+      },
+      {
+        "header": "User ID",
+        "fieldName": "userId",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": true,
+        "datatype": "string"
+      },
+      {
+        "header": "Password",
+        "fieldName": "password",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": true,
+        "datatype": "string"
+      },
+      {
+        "header": "Email Priority",
+        "fieldName": "emailPriority",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": true,
+        "datatype": "string"
+      },
+      {
+        "header": "User Email",
+        "fieldName": "userEmail",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": true,
+        "datatype": "string"
+      },
+      {
+        "header": "SSL",
+        "fieldName": "IsSSL",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": true,
+        "datatype": "string"
+      },
+      {
+        "header": "Status",
+        "fieldName": "IsActive",
+        "fieldType": "inputSwitch",
+        "editable": false,
+        "visible": true,
+        "datatype": "string"
+      }
+    ],
+    
+    mandatoryColumns: [
+      'Location Name',
+      'SMTP Server Name',
+      'Port No',
+      'Email',
+      'User ID',
+      'Password',
+      'User Email',
+      'SSL',
+      'Status',
+    ],
+    thumbnailDetails: {
+      Title: 'SMTP Config', 
+      buttonName: 'Add SMTP Information',
+      totalCountLabel: 'Total SMTP Count',
+      splitBtnOptions:[{name:"importSMTPClass",label:'Import SMTP'}]
+    },
+    requiredMasterFormData: {
+        LocationId: "Location Name",
+        serverName: "SMTP Server Name",
+        portNumber: "Port No",
+        email: "Email",
+        userId: "User ID",
+        password: "Password",
+        emailPriority: "Email Priority",
+        userEmail: "User Email",
+        IsSSL: "SSL",
+        IsActive: "Status"
+    },
+    formFieldSections: [
+      {
+        masterFormFields: [
+          {
+            name: "LocationId",
+            label: 'Location Name',
+            type: 'dropdown',
+            options: [],
+            mappedOptionList: 'location',
+            optionLabel: 'LocationName',
+            optionValue: 'LocationId',
+            isActionable:true,
+            bindData:false
+          },
+          {
+            name: "serverName",
+            label: 'SMTP Server Name',
+            type: 'text',
+          },
+          {
+            name: "portNumber",
+            label: 'Port No',
+            type: 'text',
+          },
+          {
+            name: "email",
+            label: 'Email',
+            type: 'text',
+          },
+          {
+            name: "userId",
+            label: 'User ID',
+            type: 'text',
+          },
+          {
+            name: "password",
+            label: 'Password',
+            type: 'text',
+          },
+          {
+            name: "emailPriority",
+            label: 'Email Priority',
+            type: 'dropdown',
+            options: [{ label: 'High', value: 'High' }, { label: 'Low', value: 'Low' }],
+            mappedOptionList: '',
+            optionLabel: 'label',
+            optionValue: 'value',
+            isActionable:true,
+            bindData:false,
+          },
+          {
+            name: "userEmail",
+            label: 'User Email',
+            type: 'text',
+          },
+          {
+            name: "IsSSL",
+            label: 'SSL',
+            type: 'checkbox',
+            cls: 'switchCls',
+            valueType:'boolean'
+          },
+          {
+            name: "IsActive",
+            label: 'Status',
+            type: 'inputSwitch',
+            cls: 'switchCls',
+            valueType:'boolean',
+          }
+        ]
+      }],
+    popupFormHeader: "Create SMTP Information",
+    pageTitle: 'SMTP Config',
+  }
