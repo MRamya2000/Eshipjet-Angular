@@ -10,6 +10,8 @@ import {
   NgZone,
   ChangeDetectorRef,
   AfterViewInit,
+  ViewContainerRef,
+  ComponentFactoryResolver,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Message, CopilotchatbotService } from './copilotchatbot.service';
@@ -93,14 +95,16 @@ import { UtilityService } from './utility.service';
     ]),
   ],
 })
-export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit {
+export class CopilotComponent
+  implements OnInit, AfterViewChecked, AfterViewInit
+{
   @ViewChild('chatContainer') private chatContainer: ElementRef;
   @ViewChild('chainIcon', { static: false }) chainIcon!: ElementRef;
   @ViewChild('connectPopupRef', { static: false }) connectPopupRef!: ElementRef;
   // @ViewChild('chatContainer') chatContainer!: ElementRef;
   @ViewChild('headerRef') headerRef!: ElementRef;
   @ViewChild('footerRef') footerRef!: ElementRef;
-  
+
   adjustChatContainerHeight(): void {
     const headerHeight = this.headerRef?.nativeElement.offsetHeight || 0;
     const footerHeight = this.footerRef?.nativeElement.offsetHeight || 0;
@@ -124,6 +128,22 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
   showConnect: boolean = false;
   popupPosition: any;
 
+  isColumnNumeric(key: string): boolean {
+    if (!this.messages || this.messages.length === 0) return false;
+
+    // Find the first message that has content and check if the key is numeric
+    const messageWithContent = this.messages.find(
+      (msg) => msg.content && msg.content.content
+    );
+
+    if (messageWithContent) {
+      return messageWithContent.content.content.some((item) =>
+        this.isNumber(item[key])
+      );
+    }
+
+    return false;
+  }
   toggleConnectPopup(): void {
     this.showConnect = !this.showConnect;
     if (this.showConnect) {
@@ -171,28 +191,28 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
       label: 'Show all Shipments',
       image: '../../assets/images/delayedshipment.png',
       listener: () => {
-        this.value= "show all shipments"
+        this.value = 'show all shipments';
         this.sendMessage();
         this.cdr.detectChanges();
-      }
+      },
     },
     {
       label: 'Country Wise Shipments',
       image: '../../assets/images/highpriorityshipment.png',
       listener: () => {
-        this.value= "show me country wise shipments"
+        this.value = 'show me country wise shipments';
         this.sendMessage();
         this.cdr.detectChanges();
-      }
+      },
     },
     {
       label: 'Orders with Open Status',
       image: '../../assets/images/lucide_truck.png',
       listener: () => {
-        this.value= "show orders with open status"
+        this.value = 'show orders with open status';
         this.sendMessage();
         this.cdr.detectChanges();
-      }
+      },
     },
     // {
     //   label: 'High Value Shipments',
@@ -344,7 +364,10 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
     if (Array.isArray(content)) {
       const transformedData = content.map((item) =>
         this.copilotColumns.reduce((acc, column) => {
-          acc[column.header] = this.utilityService.getNestedValue(item, column.fieldName);
+          acc[column.header] = this.utilityService.getNestedValue(
+            item,
+            column.fieldName
+          );
           return acc;
         }, {})
       );
@@ -384,7 +407,7 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
   //   });
   //   saveAs(data, `${fileName}.xlsx`);
   // }
-  currentTheme: string = 'light';  // Default theme
+  currentTheme: string = 'light'; // Default theme
   constructor(
     public CopilotchatbotService: CopilotchatbotService,
     private xfservice: ERPSHIPService,
@@ -401,7 +424,8 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
     private queryService: QueryService,
     private cdr: ChangeDetectorRef,
     private themeService: ThemeService,
-    private utilityService:UtilityService
+    private utilityService: UtilityService,
+    private resolver: ComponentFactoryResolver
   ) {
     this.userData = this.userContext.getDecryptedCookie('usercontext');
   }
@@ -409,27 +433,36 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
   get logoState() {
     return this.showLogo ? 'visible' : 'hidden';
   }
+  loadDataType;
   columnWidths: { [key: string]: number } = {};
   columnKeys: string[] = [];
   totalMinWidth: number = 0;
+  
   @ViewChild('copilotTableContainer') copilotTableContainer: ElementRef;
-  adjustColumnWidths(): void {
-    console.log("copilotTableContainer", this.copilotTableContainer);
-    const containerWidth = this.copilotTableContainer.nativeElement.offsetWidth;
-    const extraSpace = containerWidth - this.totalMinWidth;
+  @ViewChild('copilotSimpleTableContainer') copilotSimpleTableContainer: ElementRef;
+  firstFiveColumnWidth: number = 0;
+  adjustColumnWidths(elementType): void {
+    this.loadDataType = elementType;
+    this.firstFiveColumnWidth =
+      this.columnWidths['Request ID'] +
+      this.columnWidths['Created Date'] +
+      this.columnWidths['Ship Date'] +
+      this.columnWidths['Shipment Type'] +
+      this.columnWidths['Carrier Name'];
 
-    // Distribute the extra space proportionally based on the column's initial width
-    if (extraSpace > 0) {
-      const totalInitialWidth = Object.values(this.columnWidths).reduce((sum, width) => sum + width, 0);
+    Object.keys(this.columnWidths).forEach((key) => {
+      const initialWidth = this.columnWidths[key];
+      this.columnWidths[key] = initialWidth; // Keep original width, no adjustments
+    });
+    const columns = this.utilityService.getCopilotColumns();
+    
 
-      // Adjust each column's width proportionally
-      Object.keys(this.columnWidths).forEach((key) => {
-        const initialWidth = this.columnWidths[key];
-        const extraWidth = (initialWidth / totalInitialWidth) * extraSpace;
-        this.columnWidths[key] = initialWidth + extraWidth;
-      });
-    }
+    this.cdr.detectChanges();
   }
+  public formatKey(key: string): string {
+    return key.replace(/_/g, ' ');
+  }
+  transformedData: any;
   ngOnInit(): void {
     // this.sendMessage();
     this.sidebarService.sidebarState$.subscribe((state: boolean) => {
@@ -461,10 +494,19 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
         // const shippingLabelMessage = this.messages.find(
         //   (message) => message.type === 'shipping-label-array'
         // );
+
         let shippingLabelMessage = null;
+        let copilotJsonArrayMessage = null;
+
         for (let i = this.messages.length - 1; i >= 0; i--) {
           if (this.messages[i].type === 'shipping-label-array') {
             shippingLabelMessage = this.messages[i];
+            break;
+          }
+        }
+        for (let i = this.messages.length - 1; i >= 0; i--) {
+          if (this.messages[i].type === 'copilot-json-array') {
+            copilotJsonArrayMessage = this.messages[i];
             break;
           }
         }
@@ -525,6 +567,9 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
           const galleryRef = this.gallery.ref(this.galleryId);
           galleryRef.load(this.galleryImages);
         }
+        if (copilotJsonArrayMessage) {
+          this.transformedData = copilotJsonArrayMessage.content.content;
+        }
       } else if (
         this.messages[1]?.type === 'json-array' &&
         this.messages[1]?.content.length > 0
@@ -582,13 +627,17 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
       },
     ];
 
-    this.themeService.currentTheme$.subscribe(theme => {
+    this.themeService.currentTheme$.subscribe((theme) => {
       this.currentTheme = theme;
     });
-    this.CopilotchatbotService.columnWidths$.subscribe((widths) => {
-      this.columnWidths = widths;
-      this.totalMinWidth = Object.values(widths).reduce((sum, width) => sum + width, 0);
-      this.adjustColumnWidths(); // Adjust widths after they are set
+    this.CopilotchatbotService.columnWidths$.subscribe((data) => {
+      this.columnWidths = data[0];
+      this.totalMinWidth = Object.values(data[0]).reduce(
+        (sum, width) => sum + width,
+        0
+      );
+
+      this.adjustColumnWidths(data[1]); // Adjust widths after they are set
       console.log('Column Widths:', this.columnWidths);
     });
   }
@@ -597,44 +646,45 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
     return this.currentTheme === 'dark';
   }
   // copilot.component.ts
-// private processResponseData(transformedData: any[]) {
-//   // Check if container width is available, set it if not
-//   if (!this.utilityService.containerWidth && this.copilotTableContainer) {
-//       setTimeout(() => {
-//           const width = this.copilotTableContainer.nativeElement.offsetWidth;
-//           this.utilityService.setContainerWidth(width);
+  // private processResponseData(transformedData: any[]) {
+  //   // Check if container width is available, set it if not
+  //   if (!this.utilityService.containerWidth && this.copilotTableContainer) {
+  //       setTimeout(() => {
+  //           const width = this.copilotTableContainer.nativeElement.offsetWidth;
+  //           this.utilityService.setContainerWidth(width);
 
-//           // Process the data after the width is set
-//           this.processDataAndCalculateWidths(transformedData);
-//       }, 0);
-//   } else {
-//       // If width is already set, proceed with data processing directly
-//       this.processDataAndCalculateWidths(transformedData);
-//   }
-// }
+  //           // Process the data after the width is set
+  //           this.processDataAndCalculateWidths(transformedData);
+  //       }, 0);
+  //   } else {
+  //       // If width is already set, proceed with data processing directly
+  //       this.processDataAndCalculateWidths(transformedData);
+  //   }
+  // }
 
-// private processDataAndCalculateWidths(transformedData: any[]) {
-//   // Logic to process data
-//   this.gridData = transformedData;
+  // private processDataAndCalculateWidths(transformedData: any[]) {
+  //   // Logic to process data
+  //   this.gridData = transformedData;
 
-//   // Calculate widths using available container width
-//   this.columnWidths = this.utilityService.calculateColumnWidths(this.gridData);
+  //   // Calculate widths using available container width
+  //   this.columnWidths = this.utilityService.calculateColumnWidths(this.gridData);
 
-//   // Emit the processed data to the service
-//   this.copilotChatbotService.updateConversation(this.gridData, this.lastUserInput);
-// }
-  
-  
+  //   // Emit the processed data to the service
+  //   this.copilotChatbotService.updateConversation(this.gridData, this.lastUserInput);
+  // }
+
   ngAfterViewInit(): void {
     // Ensure columns are adjusted after view initializes
-    this.adjustColumnWidths();
+    setTimeout(() => {
+      this.adjustColumnWidths(this.loadDataType);
+    }, 0);
   }
-  
+
   getValue(item: any, fieldName: string): any {
     return this.utilityService.getNestedValue(item, fieldName);
   }
   isNumber(value: any): boolean {
-    const identifyDataType=  !isNaN(parseFloat(value)) && isFinite(value);
+    const identifyDataType = !isNaN(parseFloat(value)) && isFinite(value);
     return identifyDataType;
   }
   onImageClick(event: any): void {
@@ -1895,20 +1945,16 @@ export class CopilotComponent implements OnInit, AfterViewChecked, AfterViewInit
     try {
       // Delay the scroll to ensure the view has been updated
       setTimeout(() => {
-        this.chatmaincontainer.nativeElement.scrollTop = this.chatmaincontainer.nativeElement.scrollHeight;
+        this.chatmaincontainer.nativeElement.scrollTop =
+          this.chatmaincontainer.nativeElement.scrollHeight;
       }, 0);
     } catch (err) {
       console.error('Scroll error:', err);
     }
   }
-  
 
   // Lifecycle hook to scroll after every view check
-  ngAfterViewChecked() {
-   
-  }
- 
-
+  ngAfterViewChecked() {}
 
   getScaleweight() {
     this.messages.push({ author: 'user', content: this.value, type: 'text' });
