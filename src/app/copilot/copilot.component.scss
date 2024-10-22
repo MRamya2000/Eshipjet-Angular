@@ -1,5 +1,5 @@
 :host {
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
 }
 .page-wrapper {
   display: flex;
@@ -45,7 +45,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-weight: 600;
+  font-weight: 500;
   // margin-top: 70px;
   color: #727272;
 }
@@ -123,7 +123,7 @@
 
 .action-card span {
   margin-top: 10px;
-  font-family: AvenirNextCyrMedium;
+  font-family: Inter;
   font-size: 16px;
   font-weight: 500;
   line-height: 22.4px;
@@ -298,7 +298,7 @@ body {
   display: flex;
   // position: relative;
   justify-content: flex-start;
-  font-family: AvenirNextCyrMedium;
+  font-family: Inter;
   font-size: 1rem;
   font-weight: 500;
   line-height: 28px;
@@ -317,7 +317,7 @@ body {
 
   float: left;
   clear: both;
-  font-family: AvenirNextCyrMedium;
+  font-family: Inter;
   font-size: 1rem;
   font-weight: 500;
   line-height: 28px;
@@ -327,13 +327,13 @@ body {
 }
 
 .copilotinput {
-  padding: 1.04166666667vw 4.5138888889vw 1.04166666667vw 3.4722222222vw !important;
+  padding: 1.04166666667vw 4.5138888889vw 1.04166666667vw 2.75vw !important;
   background: #f1f1f1 !important;
   width: 100%;
   border-radius: 35px !important;
   outline: none;
   border: none;
-  // font-family: "AvenirNextCyrMedium";
+  // font-family: "Inter";
   font-size: 18px;
   height: 52px;
 }
@@ -782,7 +782,7 @@ body {
     height: 32px;
   }
   span {
-    font-family: AvenirNextCyrMedium;
+    font-family: Inter;
     font-size: 14px;
     font-weight: 500;
     line-height: 16.94px;
@@ -805,7 +805,8 @@ body {
 .detail-message-open {
   clear: both;
   margin-bottom: 20px;
-  width: 63.4722222222vw;
+  // width: 63.4722222222vw;
+  width: 100%;
   display: flex;
   .logo-icon {
     margin-right: 15px;
@@ -817,7 +818,7 @@ body {
   .detail-text {
     font-size: 16px;
     font-weight: 500;
-    font-family: AvenirNextCyrMedium;
+    font-family: inter;
     width: 75%;
     white-space: pre-line;
   }
@@ -826,7 +827,7 @@ body {
 .detail-message-closed {
   clear: both;
   margin-bottom: 20px;
-  width: 63.4722222222vw;
+  width: 100%;
   .logo-icon {
     margin-right: 15px;
     img {
@@ -837,8 +838,8 @@ body {
   .detail-text {
     font-size: 16px;
     font-weight: 500;
-    font-family: AvenirNextCyrMedium;
-    width: 75%;
+    font-family: Inter;
+    width: 100%;
     white-space: pre-line;
   }
 }
@@ -945,7 +946,7 @@ body {
   color: #ffffff;
 
   .copilotinput {
-    background-color: #2F2F2F !important;
+    background-color: #2f2f2f !important;
     color: #ffffff !important;
   }
 }
@@ -964,6 +965,7 @@ body {
   flex-direction: column;
   width: 100%;
   overflow-x: hidden;
+  margin-bottom: 35px;
   // border:1px solid red;
 }
 
@@ -975,9 +977,9 @@ body {
 
   // left: 50%;
   // transform: translateX(-50%);
-  width: 41vw;
+  width: 50vw;
   background-color: white;
-  padding: 10px;
+  padding: 10px 0px;
   z-index: 1000;
   margin-bottom: 2.08333333333vw;
   // margin-right:2.2222222222vw;
@@ -992,17 +994,16 @@ body {
   max-width: 625px !important;
   padding: 0 !important;
   margin-top: 24px;
-  
-  .chain-link-icon{
+
+  .chain-link-icon {
     left: 1vw;
     width: 5%;
     height: 54%;
   }
-  
+
   .p-input-icon-right {
     font-size: none !important;
   }
-  
 }
 // .input-group-wrapper.shifted {
 //   left: calc(50% + 30%); /* Shift to the right by 30% when sidebar is open */
@@ -1026,7 +1027,7 @@ body {
 //   float: right;
 // }
 .message-container-open {
-  width: 40vw;
+  width: 50vw;
   padding-top: 10px;
   .svg-viewer {
     margin-bottom: 40px;
@@ -1041,7 +1042,7 @@ body {
 }
 
 .message-container-closed {
-  width: 40vw;
+  width: 50vw;
   margin: auto;
   .svg-viewer {
     margin-bottom: 40px;
@@ -1072,13 +1073,13 @@ body {
     display: flex;
     clear: both;
     margin-bottom: 20px;
-    width: 63.4722222222vw;
+    width: 100%;
   }
   .detail-message-closed {
     clear: both;
 
     margin-bottom: 20px;
-    width: 63.4722222222vw;
+    width: 100%;
   }
   .message-container-closed {
     margin-bottom: 10px; /* Adds some space between messages */
@@ -1099,7 +1100,7 @@ body {
 
     float: left;
     clear: both;
-    font-family: AvenirNextCyrMedium;
+    font-family: Inter;
     font-size: 1rem;
     font-weight: 500;
     line-height: 28px;
@@ -1121,7 +1122,7 @@ body {
     display: flex;
     // position: relative;
     justify-content: flex-start;
-    font-family: AvenirNextCyrMedium;
+    font-family: Inter;
     font-size: 1rem;
     font-weight: 500;
     line-height: 28px;
@@ -1151,9 +1152,8 @@ body {
     // left: 12%;
   }
   .messageCont-open {
-    width: 40vw !important;
+    width: 50vw !important;
     height: 73vh !important;
-    overflow: auto !important;
     margin: auto;
   }
   .messageCont-closed {
@@ -1172,7 +1172,7 @@ body {
     clear: both;
     display: flex;
     justify-content: flex-start;
-    font-family: AvenirNextCyrMedium;
+    font-family: Inter;
     font-size: 1rem;
     font-weight: 500;
     line-height: 28px;
@@ -1188,7 +1188,7 @@ body {
     margin-bottom: 40px;
     float: left;
     clear: both;
-    font-family: AvenirNextCyrMedium;
+    font-family: Inter;
     font-size: 1rem;
     font-weight: 500;
     line-height: 28px;
@@ -1207,8 +1207,8 @@ body {
     clear: both;
     display: flex;
     justify-content: flex-start;
-    font-family: AvenirNextCyrMedium;
-    font-size: 1rem;
+    font-family: Inter;
+    font-size: 16px;
     font-weight: 500;
     line-height: 28px;
     color: #515151;
@@ -1226,11 +1226,11 @@ body {
     clear: both;
     display: flex;
     align-items: flex-end;
-    font-family: AvenirNextCyrMedium;
+    font-family: Inter;
     font-weight: 500;
     line-height: 28px;
     color: #333333;
-    font-size: 1rem;
+    font-size: 16px;
   }
 
   .image-message-open img {
@@ -1435,7 +1435,7 @@ body {
   clear: both;
   display: flex;
   justify-content: flex-start;
-  font-family: AvenirNextCyrMedium;
+  font-family: Inter;
   font-size: 1rem;
   font-weight: 500;
   line-height: 28px;
@@ -1452,8 +1452,8 @@ body {
   float: left;
   clear: both;
 
-  font-family: AvenirNextCyrMedium;
-  font-size: 1rem;
+  font-family: Inter;
+  font-size: 16px;
   font-weight: 500;
   line-height: 28px;
   color: #333333;
@@ -1470,8 +1470,8 @@ body {
   float: right;
   display: flex;
   justify-content: flex-start;
-  font-family: AvenirNextCyrMedium;
-  font-size: 1rem;
+  font-family: Inter;
+  font-size: 16px;
   font-weight: 500;
   line-height: 28px;
   color: #515151;
@@ -1489,8 +1489,8 @@ body {
   clear: both;
   display: flex;
   justify-content: flex-start;
-  font-family: AvenirNextCyrMedium;
-  font-size: 1rem;
+  font-family: Inter;
+  font-size: 16px;
   font-weight: 500;
   line-height: 28px;
   color: #333333;
@@ -1509,26 +1509,19 @@ body {
 
 .copilot-flex-container {
   display: flex;
-  flex-direction: column;
-  // ***** note ******// 
+  flex-direction: row;
+  // ***** note ******//
   // if you are changeing the width of the copilotcontent then you have to change the width of the utilityservice.ts ---> calculatecolumnwidth function
-  width: 40vw;
-  max-height: 33vw; /* Optional: Limit max width */
+  width: 50vw;
   margin: 0 auto; /* Center the container */
   border-radius: 8px;
   // padding: 1.1111111111vw;
   background-color: #fff;
   box-sizing: border-box;
-
-  .copilotcontent {
-    .flex-row {
-      width: 400%;
-    }
-  }
 }
 
 .copilotcontent {
-  width: 100%;
+  width: 99%;
   overflow-x: auto; /* Enable horizontal scroll if content exceeds width */
   margin-top: 12px;
   border-radius: 5px;
@@ -1538,7 +1531,7 @@ body {
 .flex-row {
   display: flex;
   width: 100%;
-  border-bottom: 1px solid #ddd;
+  // border-bottom: 1px solid #ddd;
 }
 
 .flex-item-header,
@@ -1550,7 +1543,7 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  border: 0.5px solid #ddd; /* Apply borders */
+  border: 0.5px solid #e3e3e3; /* Apply borders */
   box-sizing: border-box; /* Include padding and border in width */
 }
 
@@ -1558,9 +1551,9 @@ body {
   position: sticky;
   top: 0;
   z-index: q;
-  font-weight: bold;
-  background-color: #f7f7f7;
-  border-bottom: 1px solid #ccc; /* Slightly thicker bottom border for headers */
+  // font-weight: bold;
+  background-color: #f7f7f8;
+  // border-bottom: 1px solid #ccc; /* Slightly thicker bottom border for headers */
 }
 
 .header-row {
@@ -1573,11 +1566,11 @@ body {
   position: sticky !important;
   left: 0;
   z-index: 1;
+  background-color: #fff;
 }
 .flex-row .flex-item:first-child,
 .header-row .flex-item-header:first-child {
-  background-color: #f7f7f7; /* Match header background */
-  border-right: 0.5px solid #ddd; /* Border to distinguish fixed column */
+  // border-right: 0.5px solid #ddd; /* Border to distinguish fixed column */
 }
 /* Optional: Add responsive behavior */
 @media (max-width: 768px) {
@@ -1592,8 +1585,8 @@ body {
   }
 }
 .download img {
-  width: 1.5vw;
-  height: 1.5vw;
+  width: 1.25vw;
+  height: 1.25vw;
   margin-top: 10px;
 }
 .bot-response-title {
@@ -1604,8 +1597,8 @@ body {
   margin-right: 10px;
 }
 .bot-response-title span {
-  font-size: 1rem;
-  font-weight: bold;
+  font-size: 16px;
+  font-weight: 500;
 }
 .chat-container {
   overflow-y: auto;
@@ -1623,7 +1616,7 @@ body {
 .chat-container::-webkit-scrollbar-thumb {
   background-color: #888; /* Thumb color */
   border-radius: 10px;
-  border: 2px solid #f1f1f1; /* Adds space around the thumb */
+  border: 2px solid #e3e3e3; /* Adds space around the thumb */
 }
 
 .chat-container::-webkit-scrollbar-thumb:hover {
@@ -1673,88 +1666,141 @@ body {
   margin: 20px auto;
   border-collapse: collapse;
   clear: both;
+  // max-height: 324px;
 
   .copilotcontent {
-    border-radius: 5px;
+    width: fit-content;
+    border-radius: 10px;
+    border: none;
+    border: 0.1vw solid #e3e3e3;
+    max-height: 222px;
+  }
+  .copilot-simple-json-array-single {
+    // border: none !important;
+    width: fit-content !important;
     border: none;
   }
-  .flex-row .flex-item,
-  .header-row .flex-item-header {
+  .copilot-simple-json-array-single .single-object-display .key-value-pair {
+    font-weight: 500;
+    font-size: 16px;
+    padding: 8px;
+    padding-left: 0px;
+  }
+  .copilot-simple-json-array-single-download {
+    display: none;
+  }
+
+  .copilot-simple-json-array-single .flex-row:last-child {
+    // border: none !important;
+  }
+  .copilot-simple-json-array-single .flex-item:last-child {
+    // border-bottom:0.1vw solid #ddd !important;
+  }
+  .flex-row .flex-item {
     background-color: #fff;
   }
   .header-row .flex-item-header {
-    background-color: hwb(0 84% 15%);
+    background-color: #f7f7f8;
   }
   .flex-row,
   .header-row {
-    width: fit-content !important;
+    // width: fit-content !important;
   }
-
+  .flex-row:last-child {
+    // border-bottom: 0.1vw solid #ddd;
+  }
   .flex-item-header,
   .flex-item {
-    // flex: 1; /* Flex-grow to evenly distribute width */
-    flex: 0 0 300px !important;
     padding: 10px;
-    border: 1px solid #ddd;
-    // flex-basis: 300px;
-    max-width: 400px !important;
-    overflow: hidden; /* Ensures long content is hidden */
-    text-overflow: ellipsis; /* Adds ellipsis for long content */
+    // border: 0.5px solid #ddd;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
-
+  .flex-item {
+    padding-right: 12px !important;
+  }
   .flex-item-header {
-    background-color: #f2f2f2;
+    background-color: #f7f7f8;
+    font-weight: 500;
+    font-size: 14px;
     // border-right: 0.2vw solid #ddd;
     // border-top:0.2vw solid #ddd;
   }
+  .flex-item {
+    font-size: 13px;
+  }
 
   .flex-row:nth-child(even) {
-    background-color: #f9f9f9; /* Alternating row background */
+    // background-color: #f9f9f9; /* Alternating row background */
   }
 
   .flex-row:hover {
-    background-color: #f1f1f1; /* Hover effect on rows */
+    // background-color: #f1f1f1; /* Hover effect on rows */
   }
 }
-.copilot-flex-container{
-  .copilotTableContainer {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
+.copilot-logo{
+  margin-right: 1.35vw;
+}
+.copilot-flex-container {
+  .copilot-main-container {
+    // margin-left: 1.35vw;
+    width: 46.9vw;
+    height: fit-content;
+    .copilotTableContainer {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-height: 314px;
+    }
+
+    .flex-row {
+      display: flex;
+      width: 100%;
+      // border-bottom: 1px solid #ddd;
+      // padding: 8px 0;
+    }
+
+    .flex-item-header {
+      font-weight: 500;
+      background-color: #f7f7f8;
+      padding: 8px;
+      text-align: left;
+      // border-right: 1px solid #ddd;
+    }
+
+    .flex-item {
+      padding: 8px;
+      // border-right: 1px solid #ddd;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .no-data-message {
+      text-align: center;
+      padding: 16px;
+      font-size: 14px;
+      color: #777;
+    }
+
+    .flex-row:last-child .flex-item {
+      border-bottom: none; /* Remove bottom border for last row */
+    }
   }
-  
-  .flex-row {
-    display: flex;
-    width: 100%;
-    border-bottom: 1px solid #ddd;
-    // padding: 8px 0;
-  }
-  
-  .flex-item-header {
-    font-weight: bold;
-    background-color: #f1f1f1;
-    padding: 8px;
-    text-align: left;
-    border-right: 1px solid #ddd;
-  }
-  
-  .flex-item {
-    padding: 8px;
-    border-right: 1px solid #ddd;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-  
-  .no-data-message {
-    text-align: center;
-    padding: 16px;
-    font-size: 14px;
-    color: #777;
-  }
-  
-  .flex-row:last-child .flex-item {
-    border-bottom: none; /* Remove bottom border for last row */
+}
+.shipping-label-array-container{
+  display: flex;
+  flex-direction: row;
+}
+@media screen and (min-width: 1440px) {
+  .copilot-flex-container {
+    .copilot-main-container {
+      // margin-left: 1.35vw;
+
+      .copilotTableContainer {
+        max-height: 306px;
+      }
+    }
   }
 }
