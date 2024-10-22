@@ -262,49 +262,49 @@ export const userMaster = {
         {
           name: "emailActive",
           label: 'Email',
-          type: 'inputSwitch',
+          type: 'checkbox',
           cls: 'btnSwitchCls',
           valueType:'boolean'
       },
       {
         name: "smsActive",
         label: 'SMS',
-        type: 'inputSwitch',
+        type: 'checkbox',
         cls: 'btnSwitchCls',
         valueType:'boolean'
     },
     {
       name: "whatsappActive",
       label: 'Whatsapp',
-      type: 'inputSwitch',
+      type: 'checkbox',
       cls: 'btnSwitchCls',
       valueType:'boolean'
   },
   {
     name: "receivedActive",
     label: 'Received',
-    type: 'inputSwitch',
+    type: 'checkbox',
     cls: 'btnSwitchCls',
     valueType:'boolean'
 },
 {
   name: "deliveredActive",
   label: 'Delivered',
-  type: 'inputSwitch',
+  type: 'checkbox',
   cls: 'btnSwitchCls',
   valueType:'boolean'
 },
 {
   name: "expActive",
   label: 'Exceptions',
-  type: 'inputSwitch',
+  type: 'checkbox',
   cls: 'btnSwitchCls',
   valueType:'boolean'
 },
 {
   name: "allstatusActive",
   label: 'All Statuses',
-  type: 'inputSwitch',
+  type: 'checkbox',
   cls: 'btnSwitchCls',
   valueType:'boolean'
 },
