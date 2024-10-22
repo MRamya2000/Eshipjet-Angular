@@ -107,7 +107,8 @@
   [style]="{'width': '39%', 'height': '100vh','margin-top':'-4rem'}" [showCloseIcon]="false" showheader="false"
   [modal]="false" (onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
   <ng-template pTemplate="header">
-    <span class="font-semibold text-xl">{{popupFormHeader}}</span>
+    <span class="font-semibold text-xl" *ngIf="!isEditFlag">{{popupAddFormHeader}}</span>
+    <span class="font-semibold text-xl" *ngIf="isEditFlag">{{popupEditFormHeader}}</span>
     <img src="../../assets/images/close-icon.png" (click)="handleSidebarHide()" class="closeImg" style="float: right;" />
   </ng-template>
   <div class="p-fluid custom-form-container" *ngFor = "let rec of formFieldSections">

@@ -93,6 +93,7 @@ export const orderTypes = {
           }
         ]
       }],
-    popupFormHeader: "Add Order Type",
+    popupAddFormHeader: "Add Order Type",
+    popupEditFormHeader: "Edit Order Type",
     pageTitle: 'Order Types',
   }
