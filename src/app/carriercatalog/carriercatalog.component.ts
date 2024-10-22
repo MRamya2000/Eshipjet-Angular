@@ -66,7 +66,7 @@ export class CarrierCatalogComponent {
   carriercatalogdata: FormGroup; // A single FormGroup for a carrier catalog
   columns = [
     {
-      header: 'Carrier ID',
+      header: 'Ship Method ID',
       fieldName: 'CarrierId',
       fieldType: 'Textbox',
       editable: false,
@@ -74,7 +74,7 @@ export class CarrierCatalogComponent {
       datatype: 'string',
     },
     {
-      header: 'Carrier Name',
+      header: 'Ship Method',
       fieldName: 'CarrierName',
       fieldType: 'Textbox',
       editable: false,
@@ -82,7 +82,7 @@ export class CarrierCatalogComponent {
       datatype: 'string',
     },
     {
-      header: 'Carrier Type',
+      header: 'Ship Method Type',
       fieldName: 'CarrierType',
       fieldType: 'Textbox',
       editable: false,
@@ -90,7 +90,7 @@ export class CarrierCatalogComponent {
       datatype: 'string',
     },
     {
-      header: 'Carrier Coverage',
+      header: 'Ship Method Coverage',
       fieldName: 'CarrierCoverage',
       fieldType: 'Textbox',
       editable: false,
@@ -109,10 +109,10 @@ export class CarrierCatalogComponent {
   
   postColumns: any[] = [];
   mandatoryColumns = [
-    'Carrier ID',
-    'Carrier Name',
-    'Carrier Type',
-    'Carrier Coverage',
+    'Ship Method ID',
+    'Ship Method',
+    'Ship Method Type',
+    'Ship Method Coverage',
     'Status'
   ];
   showSidebarOverlay: boolean = false;

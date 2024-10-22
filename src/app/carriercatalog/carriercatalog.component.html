@@ -55,33 +55,33 @@
 
         <!-- Carrier ID -->
         <div class="form-group mb-3 me-3" style="flex: 1;">
-          <label class="col-form-label" for="CarrierId">Carrier ID</label>
+          <label class="col-form-label" for="CarrierId">Ship Method ID</label>
           <input id="CarrierId" type="text" pInputText class="form-control" formControlName="CarrierId" />
         </div>
 
         <!-- Carrier Name -->
         <div class="form-group mb-3 me-3" style="flex: 1;">
-          <label class="col-form-label" for="CarrierName">Carrier Name</label>
+          <label class="col-form-label" for="CarrierName">Ship Method</label>
           <input id="CarrierName" type="text" pInputText class="form-control" formControlName="CarrierName" />
         </div>
 
         <!-- Carrier Type -->
         <div class="form-group mb-3 me-3" style="flex: 1;">
-          <label class="col-form-label" for="CarrierType">Carrier Type</label>
+          <label class="col-form-label" for="CarrierType">Ship Method Type</label>
           <p-dropdown id="CarrierType" formControlName="CarrierType" [options]="carriertypes"
             optionLabel="label" optionValue="value" placeholder="Select" class="custom-dropdown"></p-dropdown>
         </div>
 
         <!-- Carrier Coverage -->
         <div class="form-group mb-3 me-3" style="flex: 1;">
-          <label class="col-form-label" for="CarrierCoverage">Carrier Coverage</label>
+          <label class="col-form-label" for="CarrierCoverage">Ship Method Coverage</label>
           <p-dropdown id="CarrierCoverage" formControlName="CarrierCoverage" [options]="carriercoverages"
             optionLabel="label" optionValue="value" placeholder="Select" class="custom-dropdown"></p-dropdown>
         </div>
 
         <!-- Active Status -->
         <div class="form-group mb-3 ml-5" style="flex: 1;">
-          <label class="col-form-label" for="IsActive">Active Status</label>
+          <label class="col-form-label" for="IsActive">Status</label>
           <br>
           <p-inputSwitch id="IsActive" formControlName="IsActive"></p-inputSwitch>
         </div>
