@@ -1015,6 +1015,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         console.log(this.Master_countries);
       });
   }
+
   //COUNTRY CHANGE END
 
   processChange(
@@ -1033,10 +1034,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
       (item: any) => item.fieldName == sourcefield
     )[0];
 
-    if (cfield) {
-      if (cfield['Before_event']) {
-        Before_userExist_code = atob(cfield['Before_event']);
-      }
+    // if (cfield) {
+    //   if (cfield['Before_event']) {
+    //     Before_userExist_code = atob(cfield['Before_event']);
+    //   }
 
       // Field based logic -> carrier field
       //-------------------------------------------------
@@ -1108,7 +1109,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       //  })
       //}
       //-------------------------------------------------------------------
-    }
+    // }
 
     //Get Special Servises for selected carrier
 
