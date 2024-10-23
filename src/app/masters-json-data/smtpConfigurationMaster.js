@@ -189,6 +189,7 @@ export const smtpConfigurationMaster = {
           }
         ]
       }],
-    popupFormHeader: "Add SMTP Config",
+    popupAddFormHeader: "Add SMTP Config",
+    popupEditFormHeader: "Edit SMTP Config",
     pageTitle: 'SMTP Config',
   }

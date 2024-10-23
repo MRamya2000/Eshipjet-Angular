@@ -77,6 +77,7 @@ export const erpMaster = {
           }
         ]
       }],
-    popupFormHeader: "Create ERP",
+    popupAddFormHeader: "Add ERP",
+    popupEditFormHeader: "Edit ERP",
     pageTitle: 'ERP',
   }

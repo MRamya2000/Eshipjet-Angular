@@ -77,6 +77,7 @@ export const motMaster = {
           }
         ]
       }],
-    popupFormHeader: "Add Mode Of Transport",
+    popupAddFormHeader: "Add Mode Of Transport",
+    popupEditFormHeader: "Edit Mode Of Transport",
     pageTitle: 'Mode Of Transports',
   }

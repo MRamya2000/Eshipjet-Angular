@@ -199,6 +199,7 @@ export const thirdPartyMaster = {
 
       ]
     }],
-  popupFormHeader: "Add Third Party",
+  popupAddFormHeader: "Add Third Party",
+  popupEditFormHeader: "Edit Third Party",
   pageTitle: 'Third Parties',
 }

@@ -183,11 +183,14 @@ export class CarrierCatalogComponent {
           this.carrierservices.push(group); // Push the new group to the FormArray
         });
         this.isDataLoaded = true; // Data has been loaded
+        this.addNewRow();
+
 
         // Mark for check after setting isDataLoaded
         this.cdr.detectChanges(); // Manually trigger change detection
       }
     });
+
   }
   
   // Getter to access carrierservices FormArray
@@ -588,5 +591,10 @@ addEmptyServiceRow(): void {
   }
 }
 
+closeDialog(){
+  this.displayDialog = false;
+  this.carrierservices.controls=[];
+  this.addNewRow();
+}
 
 }

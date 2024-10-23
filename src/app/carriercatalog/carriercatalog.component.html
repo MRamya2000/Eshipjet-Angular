@@ -47,7 +47,7 @@
   <div class="dialog-header d-flex justify-content-between align-items-center">
     <h4 class="mb-0" *ngIf="!isEditFlag">Add Carrier</h4>
     <h4 class="mb-0" *ngIf="isEditFlag">Update Carrier</h4>
-    <img src="../../../../assets/images/close-icon.png" class="close-icon" (click)="this.displayDialog = false" />
+    <img src="../../../../assets/images/close-icon.png" class="close-icon" (click)="closeDialog()" />
   </div>
 <ng-container>
   <div class="py-1 px-3" [formGroup]="carriercatalogdata">
