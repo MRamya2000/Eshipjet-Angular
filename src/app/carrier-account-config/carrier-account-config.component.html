@@ -148,10 +148,22 @@
 
                                 <label for="locationName">Environment</label>
                                 <div class="pt-2 pr-0">
-                                    <p-dropdown [options]="environmentOptions" optionLabel="name" optionValue="name"
+                                    <p-dropdown [options]="environmentOptions" optionLabel="label" optionValue="value"
                                         [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.Environment"
                                         id="location" [filter]="true" placeholder="Select">
                                     </p-dropdown>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-3 me-4" style="flex: 1.2;">
+
+                                <label for="locationName">Ship Method Type</label>
+                                <div class="pt-2 pr-0">
+                                    <p-dropdown [options]="carriertypes" optionLabel="label" optionValue="value"
+                                    [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.CarrierType"
+                                        id="CarrierType" [filter]="true" placeholder="Select">
+                                    </p-dropdown>
+
                                 </div>
                             </div>
 
@@ -233,6 +245,7 @@
                             <th style="width: 20%;">Service Name</th>
   <th style="width: 20%;">Service Code</th>
   <th style="width: 10%;">Service Coverage</th>
+  <th style="width: 10%;">Connection Type</th>
   <th style="width: 10%;">Account #</th>
   <th style="width: 20%;">User ID</th>
   <th style="width: 20%;">Password</th>
@@ -257,8 +270,15 @@
                             </td>
                             <td>
                                 <p-dropdown [options]="serviceCoverageOptions" optionLabel="label"
-                                    [disabled]="isEditFlag" optionValue="name" [(ngModel)]="carrier.ServiceCoverage"
+                                   optionValue="value" [(ngModel)]="carrier.ServiceCoverage"
                                     id="ServiceCoverage" placeholder="Select" appendTo="body">
+                                </p-dropdown>
+
+                            </td>
+                            <td>
+                                <p-dropdown [options]="connectiontypes" optionLabel="label"
+                                    optionValue="value" [(ngModel)]="carrier.ConnectionType"
+                                    id="ConnectionType" placeholder="Select" appendTo="body">
                                 </p-dropdown>
 
                             </td>
