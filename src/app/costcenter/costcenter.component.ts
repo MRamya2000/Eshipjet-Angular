@@ -25,6 +25,8 @@ export class CostCenterComponent {
   costCenterFormData:any;
   ConfigKey='costcenter'
   costCenterCode: string = '';
+  
+  emailNotificationOptions = [{ label: 'Yes', value: 'Yes'}, { label: 'No', value: 'No'}];
 
  @ViewChild('ot') overlayPanel: OverlayPanel;
  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
@@ -86,6 +88,14 @@ export class CostCenterComponent {
     {
       header: 'Manager Email',
       fieldName: 'manageremail',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Email Notification',
+      fieldName: 'emailNotification',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -299,6 +309,7 @@ this.costCenterFormData={
   "managername": "",
   "code": "",
   "manageremail": "",
+  "emailNotification": 'No',
   "name":"",
   "Phone":"",
   "AccountNo":"",
