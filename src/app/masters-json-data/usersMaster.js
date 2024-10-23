@@ -370,6 +370,6 @@ export const userMaster = {
   ],
 
   popupAddFormHeader: "Add User",
-  popupEditFormHeader: "Edit User",
+  popupEditFormHeader: "Update User",
   pageTitle: 'Users',
 }

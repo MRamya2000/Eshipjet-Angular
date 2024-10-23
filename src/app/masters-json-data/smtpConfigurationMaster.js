@@ -190,6 +190,6 @@ export const smtpConfigurationMaster = {
         ]
       }],
     popupAddFormHeader: "Add SMTP Config",
-    popupEditFormHeader: "Edit SMTP Config",
+    popupEditFormHeader: "Update SMTP Config",
     pageTitle: 'SMTP Config',
   }

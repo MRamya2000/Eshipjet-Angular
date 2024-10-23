@@ -99,6 +99,6 @@ export const ltlMaster = {
         ]
       }],
     popupAddFormHeader: "Add LTL Class",
-    popupEditFormHeader: "Edit LTL Class",
+    popupEditFormHeader: "Update LTL Class",
     pageTitle: 'LTL Classes',
   }

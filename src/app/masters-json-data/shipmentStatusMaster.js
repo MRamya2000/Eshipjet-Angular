@@ -109,6 +109,6 @@ export const shipmentStatusMaster = {
         ]
       }],
     popupAddFormHeader: "Add Status",
-    popupEditFormHeader: "Edit Status",
+    popupEditFormHeader: "Update Status",
     pageTitle: 'Statuses',
   }

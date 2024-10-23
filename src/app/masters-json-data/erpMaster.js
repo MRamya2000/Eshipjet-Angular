@@ -78,6 +78,6 @@ export const erpMaster = {
         ]
       }],
     popupAddFormHeader: "Add ERP",
-    popupEditFormHeader: "Edit ERP",
+    popupEditFormHeader: "Update ERP",
     pageTitle: 'ERP',
   }
