@@ -1,5 +1,6 @@
 <!-- Topbar -->
-<div class="layout-topbar" *ngIf="isDataLoaded && shouldShowSidenav()" #headerRef [ngStyle]="isDarkTheme() ? { 'background-color': '#2F2F2F', 'z-index': zIndexValue} : { 'background-color': '#f0f1f8', 'z-index': zIndexValue  }">
+<div class="layout-topbar" *ngIf="isDataLoaded && shouldShowSidenav()" #headerRef [ngStyle]="isDarkTheme() ? { 'background-color': '#2F2F2F', 'z-index': zIndexValue} : { 'background-color': '#f0f1f8', 'z-index': zIndexValue  }"
+[ngClass]="{'darkActiveted': isDarkTheme()}" >
   <div class="topbar-content">
     <!-- Sidebar toggle button (icon) -->
     <div class="nav-icon" (click)="toggle()" [ngClass]="{'close': !isOpen}">
@@ -31,7 +32,8 @@
         </li>
         <li role="menuitem" *ngIf="showCustomizeMenu">
           <a href="#" (click)="appMain.onTopbarSubItemClick($event)" (click)="openSettings()">
-            <i class="pi pi-sliders-v"></i>
+            <img style="width: 14px;" *ngIf="!isDarkTheme" src="assets/images/custome.png" alt="Menu Icon">
+            <img style="width: 14px;"  *ngIf="isDarkTheme" src="assets/images/darkcustomize.png" alt="dark Menu Icon">
             <span>Customize ShipperCopilot</span>
           </a>
         </li>
@@ -45,13 +47,13 @@
     </li>
     <li>
       <a>
-        <i class="fa-regular fa-bell" style="font-size: 22px;margin-top: 9px;"></i>
+       <i class="fa-regular fa-bell" style="font-size: 22px;margin-top: 9px;" [ngStyle]="isDarkTheme() ? { 'color': 'rgb(180 180 180)'}:{}"  ></i>
       </a>
     </li>
 
     <li #settings [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === settings}">
       <a href="#" (click)="appMain.onTopbarItemClick($event,settings)">
-        <i class="topbar-icon pi pi-cog" style="font-size: 20px !important"
+        <i class="topbar-icon pi pi-cog" style="font-size: 20px !important" [ngClass]="isDarkTheme() ? 'pi-cogDark': ''"
            styleClass="p-button-rounded p-button-text"></i>
         <span class="topbar-item-name">Settings</span>
 
@@ -67,13 +69,13 @@
         </li>
         <li role="menuitem">
           <a routerLink='/home/SpecialService' (click)="appMain.onTopbarSubItemClick($event)">
-            <i class=" pi pi-cog"></i>
+            <i class=" pi pi-cog" [ngStyle]="isDarkTheme() ? { 'color': 'rgb(180 180 180)'}:{}"></i>
             <span>Special Services</span>
           </a>
         </li>
         <li role="menuitem">
           <a routerLink='/home/consolidationTemplate' (click)="appMain.onTopbarSubItemClick($event)">
-            <i class=" pi pi-cog"></i>
+            <i class=" pi pi-cog" [ngStyle]="isDarkTheme() ? { 'color': 'rgb(180 180 180)'}:{}"></i>
             <span>Consolidation Template</span>
           </a>
         </li>
@@ -119,7 +121,7 @@
       <!-- {{'V 1.x'}} -->
       <a href="#" (click)="appMain.onTopbarItemClick($event,masterConfig2)" (click)="locop.show($event)"
          (click)="getForms()">
-        <i class="topbar-icon pi pi-list" style="font-size: 20px !important"></i>
+        <i class="topbar-icon pi pi-list" style="font-size: 20px !important" [ngStyle]="isDarkTheme() ? { 'color': 'rgb(180 180 180)'}:{}"></i>
         <span class="topbar-item-name">Settings</span>
       </a>
 
@@ -128,7 +130,7 @@
 
     <li #masters [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === masters}">
       <a href="#" (click)="appMain.onTopbarItemClick($event,masters)">
-        <i class="topbar-icon pi pi-plus" style="font-size: 20px !important" styleClass="p-button-rounded p-button-text"></i>
+        <i class="topbar-icon pi pi-plus" style="font-size: 20px !important" styleClass="p-button-rounded p-button-text" [ngStyle]="isDarkTheme() ? { 'color': 'rgb(180 180 180)'}:{}"></i>
         <span class="topbar-item-name"></span>
       </a>
       <ul class="fadeInDown mastersScreensCss">
@@ -413,7 +415,22 @@
 </div>
 
 
-<div *ngIf="isDataLoaded && shouldShowSidenav()" class="footer-Section" style="color:#b4afaf;position: {{ positionValue }} !important;bottom: 0 !important;width: 100% !important;background: #292929 !important;height: 40px !important;line-height: 25px;z-index:999;" #footerRef >
+<!-- <div *ngIf="isDataLoaded && shouldShowSidenav()" class="footer-Section" style="color:#b4afaf;position: {{ positionValue }} !important;bottom: 0 !important;width: 100% !important;background: #292929 !important;height: 40px !important;line-height: 25px;z-index:999;" #footerRef > -->
+  <div
+  *ngIf="isDataLoaded && shouldShowSidenav()"
+  class="footer-Section"
+  [ngStyle]="{
+    position: positionValue,
+    bottom: '0',
+    width: '100%',
+    background: '#292929',
+    color: '#b4afaf',
+    height: '40px',
+    lineHeight: '25px',
+    zIndex: 999
+  }"
+  #footerRef
+>
   <div class="grid m-0">
     <div class="col text-center">
       <div class="m-0 d-flex align-items-center" style="justify-content: center;">
@@ -515,63 +532,82 @@
   <button pButton pRipple label="Save" icon="pi pi-check" class="p-button-sm" (click)="Save()"></button>
 </p-dialog>
 
-<p-dialog [(visible)]="settingsFlag" [style]="{ width: '40%' }" [header]="'Customize ShipperCopilot'" [modal]="true" styleClass="p-fluid">    
-          <div class="p-fluid p-formgrid p-grid p-3">
+<p-dialog [(visible)]="settingsFlag" id="cp-mainDialog" [style]="{ width: '460px',height:'405px' }" [header]="'Customize ShipperCopilot'" [modal]="true" styleClass="p-fluid" [ngClass]="{'dark-p-mainDialog': isDarkTheme(),'light-p-mainDialog': !isDarkTheme() }">  
+  <div class="tophorizonalLine"></div>    
+ <div class="p-fluid p-formgrid p-grid px-4">
+   <div class="select-container ">
+     <div class="theme-section">
+        <label for="theme">Theme</label>
+       </div>
+     <div class="theme-section right">
+       <p-dropdown 
+         id="theme" 
+         [options]="themes" 
+         [(ngModel)]="selectedTheme" 
+         (onChange)="onThemeChange($event)"
+         placeholder="System Default"></p-dropdown>
+     </div>
+     </div>
+           <div class="horizonalLine"></div>  
              <div class="select-container">
-                <div class="theme-section">
-                  <label for="theme">Theme</label>
-                  <p-dropdown 
-                    id="theme" 
-                    [options]="themes" 
-                    [(ngModel)]="selectedTheme" 
-                    (onChange)="onThemeChange($event)"
-                    placeholder="System Default"></p-dropdown>
-                </div>
-                <div class="checkbox-section">
-                  <p-checkbox 
-                    [(ngModel)]="autoPrint" 
-                    binary="true" 
-                    label="Auto Print"></p-checkbox>
-                </div>
+                 <div class="theme-section">
+                   <label for="labelType">Auto Print</label>
+                 </div>
+                 <div class="theme-section right">
+                   <p-dropdown 
+                   id="labelType" 
+                   [options]="labelTypes" 
+                   [(ngModel)]="selectedLabelType"></p-dropdown>
+                 </div>
              </div>
-          
-             <div class="select-container mt-2">
-                <div class="theme-section">
-                  <label for="labelType">Label Type</label>
-                  <p-dropdown 
-                    id="labelType" 
-                    [options]="labelTypes" 
-                    [(ngModel)]="selectedLabelType"></p-dropdown>
-                </div>
-                <div class="theme-section">
-                  <label for="language">Language</label>
-                  <p-dropdown 
-                    id="language" 
-                    [options]="languages" 
-                    [(ngModel)]="selectedLanguage"></p-dropdown>
-                </div>
-            </div>
+            <div class="horizonalLine"></div>    
+            <div class="select-container ">
+               <div class="theme-section">
+                 <label for="labelType">Label Type</label>
+                 </div>
+               <div class="theme-section right">
+                 <p-dropdown 
+                   id="labelType" 
+                   [options]="labelTypes" 
+                   [(ngModel)]="selectedLabelType"></p-dropdown>
+               </div>
+             </div>
+             <div class="horizonalLine"></div> 
+             <div class="select-container ">
+               <div class="theme-section">
+                 <label for="language">Language</label>
+               </div>
+                <div class="theme-section right">
+                 <p-dropdown 
+                   id="language" 
+                   [options]="languages" 
+                   [(ngModel)]="selectedLanguage"></p-dropdown>
+                </div> </div>
+                <div class="horizonalLine"></div> 
+           
+           <div class="select-container ">
+             <div class="theme-section">
+               <label for="dateFormat">Date Format</label>
+             </div>
+              <div class="theme-section right">
+               <p-dropdown 
+                 id="dateFormat" 
+                 [options]="dateFormats" 
+                 [(ngModel)]="selectedDateFormat"></p-dropdown>
+             </div>
+           </div>
 
-            <div class="select-container mt-2">
-              <div class="theme-section">
-                <label for="dateFormat">Date Format</label>
-                <p-dropdown 
-                  id="dateFormat" 
-                  [options]="dateFormats" 
-                  [(ngModel)]="selectedDateFormat"></p-dropdown>
-              </div>
-              <div class="theme-section">
-                <label for="timeZone">Time Zone</label>
-                <p-dropdown 
-                  id="timeZone" 
-                  [options]="timeZones" 
-                  [(ngModel)]="selectedTimeZone"></p-dropdown>
-              </div>
-            </div>
-          </div>
-          <div class="theme-action-container">
-            <button pButton type="button" label="Cancel" class="cancel-action"></button>
-            <button pButton type="button" label="Save" class="save-action"></button>
-          </div>
-</p-dialog>
-
+           <div class="horizonalLine"></div> 
+           <div class="select-container ">
+             <div class="theme-section">
+               <label for="timeZone">Time Zone</label>
+             </div>
+              <div class="theme-section right">
+               <p-dropdown 
+                 id="timeZone" 
+                 [options]="timeZones" 
+                 [(ngModel)]="selectedTimeZone"></p-dropdown>
+             </div>
+           </div>  
+           </div>
+          </p-dialog>
