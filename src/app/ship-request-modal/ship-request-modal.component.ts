@@ -3874,7 +3874,6 @@ SaveAndShip(): void {
   if(Object.keys(this.returnLabelpopUpSavedData).length && this.returnLabelChecked){
     this.shipment.ShipFrom = {...this.returnLabelpopUpSavedData};
     this.shipment.ShipmentSpecialServiceTyeps= ["RETURN"];
-    this.shipment.Shipper = {...this.returnLabelpopUpSavedData};
   }
   if (this.validateForm()) {
     this.shipment.Items = this.products.filter(

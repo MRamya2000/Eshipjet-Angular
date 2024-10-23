@@ -144,7 +144,7 @@
                       <label *ngIf="field.type !== 'checkbox'" for={{field.name}}>{{field.label}} <span *ngIf="field.mandatory"
                           style="color:red;font-weight: 700;">*</span></label>
                       <input *ngIf="field.type == 'text'" name="something" type={{field.type}} name={{field.name}} pInputText
-                      [(ngModel)]="returnLabelpopUpData[field.name]"
+                      [(ngModel)]="returnLabelpopUpData?.[field.parentName][field.name]"
                       (ngModelChange)="onAdditioanlOptPopupInput($event,field)"
                          />
                       <p-dropdown [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'" name={{field.name}}
@@ -171,7 +171,7 @@
             <textarea  *ngIf = "field.type == 'textarea'" name="something" rows="5"cols="30" pInputTextarea [(ngModel)]="additionalOptionsFormData[field.name]"></textarea>
             <div class = "checkbox-action">
               <p-checkbox *ngIf = "field.type == 'checkbox'" [binary]="true" name="{{field.name}}" [(ngModel)]="additionalOptionsFormData[field.name]" label={{field.label}} [value]="additionalOptionsFormData[field.name]" 
-              (onChange)="onAdditionalInfoCheckbox($event,field)" ></p-checkbox>
+              (onChange)="onAdditionalInfoCheckbox(field)" ></p-checkbox>
               <i [ngClass]="field.actionCls" *ngIf = "field.action" (click)="onIconClick($event,field)" class="fa fa-2x fa-pencil-square-o" style="font-size: 1.5rem"></i>
             </div>
             <p-calendar *ngIf = "field.type == 'date'" name={{field.name}} [(ngModel)]="additionalOptionsFormData[field.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay" [minDate]="todayDate" ></p-calendar>

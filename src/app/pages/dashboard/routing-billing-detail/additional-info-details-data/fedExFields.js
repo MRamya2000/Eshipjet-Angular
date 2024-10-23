@@ -658,18 +658,32 @@ let fedExFields = [
     cls: "check-container",
   },
 ];
+export const fedExRequirePopupfields = {
+  returnLabel: {
+  CONTACT:'Contact',
+  PHONE:'Phone No',
+  ZIPCODE:'Zip code',
+  CITY:'City',
+  STATE:'State / Province',
+  COUNTRY:'Country',
+  ADDRESS_LINE1:'Address Line 1',
+  COMPANY:'Company'
+}
+}
 export const FedExPopupFieldActionItems={
-  returnLabel:{},
+  returnLabel:{
+    // CONTACT:'',
+    // COMPANY:'',
+    // ADDRESS_LINE1:'',
+    // COUNTRY:"",
+    // STATE:"",
+    // CITY:"",
+    // ZIPCODE:'',
+    // PHONE:"",
+  },
   holdAtLocation:{},
   brokerSelect:{},
   cod:{}
-}
-export const fedExPopUpOptionalFields = {
-  EMAIL:' Email',
-  ADDRESS_LINE2:'Address Line 2',
-  ADDRESS_LINE3: "Address Line 3",
-  LOCATIONID:"",
-  LOCATIONNAME:""
 }
 export default fedExFields;
 // addressLineOne,addressLineTwo,addressLineThree,country,state,city,zipCode,phoneNo
