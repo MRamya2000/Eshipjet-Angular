@@ -82,11 +82,13 @@ export const orderTypes = {
           {
             name: "Name",
             label: 'Order Type Description',
+            labelClass: 'otdcss',            
             type: 'text',
           },
           {
             name: "IsActive",
             label: 'Status',
+            labelClass:'statusCss',
             type: 'inputSwitch',
             cls: 'switchCls',
             valueType:'boolean',

@@ -3646,6 +3646,14 @@ showLabel() {
     );
   }
 
+  closeReturnLable() {
+    this.returnLabelPopup = false;
+    this.returnLabelpopUpData = [];
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+  }
+
   closeDisplayBuyPopup()
   {
     this.displaybuyPopup = false;
