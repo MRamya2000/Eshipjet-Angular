@@ -3852,20 +3852,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   onReturnLblIconClick(evt) {
-    this.showSidebarOverlay = true;
-    console.log(this.returnLabelChecked);
     this.returnLabelPopup = this.returnLabelChecked ? true : false;
+    this.showSidebarOverlay = this.returnLabelPopup;
     if (this.returnLabelPopup) {
       this.returnLabelpopUpData = { ...this.returnLabelpopUpSavedData };
     }
-
-
   }
 
-  onReturnLblPopupHide(evt) {
+  onReturnLblPopupHide() {
     this.showSidebarOverlay = false;
     this.returnLabelPopup = false;
     this.returnLabelpopUpData = {};
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
   }
 
   onReturnLabelPopupInput(evt, fieldData) {
