@@ -12,6 +12,7 @@ import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.comp
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import { LoqateService } from '../loqate.service';
 import * as XLSX from 'xlsx';
+import { CookieService } from 'ngx-cookie-service';
 
 interface ModuleConfig {
   [key: string]: string[];
@@ -187,16 +188,15 @@ export class LocationComponent {
   isEditLocation: boolean;
   userContext: any;
   locationDataBackup: any;
+  xLocationId: any;
   constructor(
     private xfservice: ERPSHIPService,
     private zIndexService : ZIndexService,
     private userdata: UserDataService,
-    private loqateService: LoqateService
+    private loqateService: LoqateService,
+    private cookieService: CookieService,
+
   ) {
-    this.xfservice.getLocationMasterData().subscribe((data) => {
-
-      this.countries = data.countrylist;});
-
   }
   
   
@@ -222,10 +222,26 @@ export class LocationComponent {
  
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
+    this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.resetForm()
-   // this.locationData = this.storageService.getItem('data');
 
-    // Call the service method to post the column conf
+
+    const payload = {
+      "locationid": this.xLocationId,
+      "defaultmodules": [
+        "countrylist"
+      ]
+    }
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+
+      this.countries = data.countrylist;
+      this.loadMaster();
+    
+    });
+   // this.locationData = this.storageService.getItem('data');
+  }
+
+  loadMaster(){
     this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
       this.locationDataBackup = data.map(item=> item.details)
       if(this.locationDataBackup != undefined)
@@ -469,12 +485,12 @@ validform(){
     this.warningPopup.showWarning('Address Line1 is required');
     return false
   }
-  else if(!this.locationdata.State){
-    this.warningPopup.showWarning('State / Province is required');
-    return false
-  }
   else if(!this.locationdata.City){
     this.warningPopup.showWarning('City is required');
+    return false
+  }
+  else if(!this.locationdata.State){
+    this.warningPopup.showWarning('State / Province is required');
     return false
   }
   else if(!this.locationdata.ZipCode){
@@ -662,7 +678,6 @@ downloadTemplate() {
 
 costCenterDetails:any;
 userDetails : any;
-
 finishImport()
 {
   

@@ -29,10 +29,11 @@ export class CarrierCatalogComponent {
   displayDialog: boolean = false;
   displayDialogbox: boolean = false;
   carriertypes = [
-    { label: 'Parcel', value: 'Parcel' }
+      { label: 'FTL', value: 'FTL' }
+    , { label: 'Generic', value: 'Generic' }
     , { label: 'LTL', value: 'LTL' }
+    , { label: 'Parcel', value: 'Parcel' }
     , { label: 'TL', value: 'TL' }
-    , { label: 'FTL', value: 'FTL' }
 
   ];
   carriercoverages = [
@@ -41,17 +42,15 @@ export class CarrierCatalogComponent {
     , { label: 'Both', value: 'Both' }
   ];
   connectiontypes = [ 
-    { label: 'API', value: 'API' }
+      { label: 'API', value: 'API' }
     , { label: 'EDI', value: 'EDI' }
     , { label: 'FTP', value: 'FTP' }
     , { label: 'File', value: 'File' }
-
   ];
   servicecoverages = [ 
     { label: 'Domestic', value: 'Domestic' }
     , { label: 'International', value: 'International' }
     , { label: 'Both', value: 'Both' }
-
   ];
 
  @ViewChild('ot') overlayPanel: OverlayPanel;
@@ -183,11 +182,14 @@ export class CarrierCatalogComponent {
           this.carrierservices.push(group); // Push the new group to the FormArray
         });
         this.isDataLoaded = true; // Data has been loaded
+        this.addNewRow();
+
 
         // Mark for check after setting isDataLoaded
         this.cdr.detectChanges(); // Manually trigger change detection
       }
     });
+
   }
   
   // Getter to access carrierservices FormArray
@@ -588,5 +590,10 @@ addEmptyServiceRow(): void {
   }
 }
 
+closeDialog(){
+  this.displayDialog = false;
+  this.carrierservices.controls=[];
+  this.addNewRow();
+}
 
 }

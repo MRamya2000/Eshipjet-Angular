@@ -120,7 +120,7 @@
           <div class="form-group col-6 pr-0">
               <label for="">Cost Center Name</label>
               <div class="pt-2">
-                <input pInputText maxlength="35" id="costcenterName" type="text">        
+                <input pInputText maxlength="35" id="costcentername" type="text" [(ngModel)]="costCenterFormData.name">
               </div>
           </div>
       </div>
@@ -132,15 +132,6 @@
           </div>
         </div>
       </div>
-      <div class="row col-12 pt-0 pb-0 pr-0" style="display: none;">
-        <div class="form-group col-6 pr-0">
-          <label for="locationName">Name</label>
-          <div class="pt-2">
-            <input pInputText maxlength="35" id="costcentername" type="text" [(ngModel)]="costCenterFormData.name">
-          </div>
-        </div>
-      </div>
- 
 
         <div class="row col-12 pb-0 pr-0"> 
         <div class="form-group col-6 pl-2">        
@@ -167,11 +158,11 @@
           </div>
         </div>
         <div class="form-group col-6 pr-0">         
-          <label for="accountNo">Email Notification</label>
+          <label for="emailNotification">Email Notification</label>
           <div class="pt-2">
-            <p-dropdown [options]="locations" optionLabel="Email Notification"
-            optionValue="emailNotification" [autoDisplayFirst]="false" placeholder="Select"
-            id="Notification" [filter]="true">
+            <p-dropdown [options]="emailNotificationOptions" optionLabel="label"
+            optionValue="value" [autoDisplayFirst]="false" placeholder="Select"
+            id="emailNotification" [(ngModel)]="costCenterFormData.emailNotification" [filter]="true">
           </p-dropdown> 
           </div>
       </div>
@@ -204,6 +195,7 @@
             </div>
         </div>
 </ng-template>
+<app-warning-popup></app-warning-popup>
 </p-sidebar>
 
 <p-sidebar position="right" 

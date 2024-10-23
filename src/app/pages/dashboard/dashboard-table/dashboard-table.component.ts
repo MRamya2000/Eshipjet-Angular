@@ -15,7 +15,7 @@ export class DashboardTableComponent implements OnChanges {
   @Input() refreshFlag: boolean = false;
   selectedProduct: any;
   selectedProductIndex: number | null = null;
-  // showOverlay: boolean = false;
+  showOverlay: boolean = false;
   constructor(private productService: ProductService) {}
 
   ngOnInit() {
@@ -50,13 +50,16 @@ export class DashboardTableComponent implements OnChanges {
   showPopup( index: number) {
     this.selectedProductIndex = index; // Store the index of the product
     this.popup.display = true;
-    // this.showOverlay=true;
+    this.showOverlay=true;
   };
 
   handleAddressSelect(address: any) {
     this.updateProductDate(address,this.selectedProductIndex)
-    // this.showOverlay=false;
   };
+  
+  handlePopupClose() {
+    this.showOverlay = false;
+  }
 
   updateProductDate(data, index) {
     // Check if `this.products` is initialized and is an array

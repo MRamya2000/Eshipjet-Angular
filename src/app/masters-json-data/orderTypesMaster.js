@@ -82,17 +82,20 @@ export const orderTypes = {
           {
             name: "Name",
             label: 'Order Type Description',
+            labelClass: 'otdcss',            
             type: 'text',
           },
           {
             name: "IsActive",
             label: 'Status',
+            labelClass:'statusCss',
             type: 'inputSwitch',
             cls: 'switchCls',
             valueType:'boolean',
           }
         ]
       }],
-    popupFormHeader: "Add Order Type",
+    popupAddFormHeader: "Add Order Type",
+    popupEditFormHeader: "Update Order Type",
     pageTitle: 'Order Types',
   }

@@ -240,9 +240,10 @@ export const userMaster = {
           label: 'Role Assignment',
           type: 'dropdown',
           options: [],
-          mappedOptionList: '',
+          mappedOptionList: 'roles',
           optionLabel: 'name',
-          optionValue: 'code'
+          optionValue: 'code',
+          cls:'user-role-assignment-cls'
         },
         {
           name: "IsActive",
@@ -262,49 +263,49 @@ export const userMaster = {
         {
           name: "emailActive",
           label: 'Email',
-          type: 'inputSwitch',
+          type: 'checkbox',
           cls: 'btnSwitchCls',
           valueType:'boolean'
       },
       {
         name: "smsActive",
         label: 'SMS',
-        type: 'inputSwitch',
+        type: 'checkbox',
         cls: 'btnSwitchCls',
         valueType:'boolean'
     },
     {
       name: "whatsappActive",
       label: 'Whatsapp',
-      type: 'inputSwitch',
+      type: 'checkbox',
       cls: 'btnSwitchCls',
       valueType:'boolean'
   },
   {
     name: "receivedActive",
     label: 'Received',
-    type: 'inputSwitch',
+    type: 'checkbox',
     cls: 'btnSwitchCls',
     valueType:'boolean'
 },
 {
   name: "deliveredActive",
   label: 'Delivered',
-  type: 'inputSwitch',
+  type: 'checkbox',
   cls: 'btnSwitchCls',
   valueType:'boolean'
 },
 {
   name: "expActive",
   label: 'Exceptions',
-  type: 'inputSwitch',
+  type: 'checkbox',
   cls: 'btnSwitchCls',
   valueType:'boolean'
 },
 {
   name: "allstatusActive",
   label: 'All Statuses',
-  type: 'inputSwitch',
+  type: 'checkbox',
   cls: 'btnSwitchCls',
   valueType:'boolean'
 },
@@ -312,6 +313,7 @@ export const userMaster = {
     }
   ],
 
-  popupFormHeader: "Add User",
+  popupAddFormHeader: "Add User",
+  popupEditFormHeader: "Update User",
   pageTitle: 'Users',
 }

@@ -1053,12 +1053,17 @@
 
     
 </div>
-<p-sidebar [(visible)]="returnLabelPopup" styleClass="popupCls" position="right" [baseZIndex]="10000" [modal]="false"
+<p-sidebar [(visible)]="returnLabelPopup" styleClass="popupCls" showCloseIcon="false" position="right" [baseZIndex]="10000" [modal]="false"
     [style]="{width:'39%',height:'100vh'}" (onHide)="onReturnLblPopupHide($event)">
     <ng-template pTemplate="header">
-        <span class="font-semibold text-xl">
-            Return Label
-        </span>
+        <div #sidebarContent>
+            <div class="siderbar-header-container">
+                <div class="font-semibold text-xl">Return Label</div>
+                <div class="close-icon-container" (click)="closeReturnLable()">
+                    <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+                </div> 
+            </div>
+        </div>
     </ng-template>
     <ng-template pTemplate="content">
         <div style="display:flex;flex-direction: column; justify-content: space-between;">
@@ -1080,9 +1085,11 @@
         </div>
     </ng-template>
     <ng-template pTemplate="footer">
-        <div style="height:38px;" class="popup-footer">
-            <button class="footerBtn btncancel" (click)="onReturnLblPopupHide($event)">Cancel</button>
-            <button class="btn-default-css btnSave" (click)="onReturnLblPopUpSave()">Save</button>
+        <div class="footer-section-container">
+            <button (click)="closeReturnLable()" class="frieghtCancelBtn">Cancel</button>
+            <button (click)="onReturnLblPopUpSave()" class="frieghtReviewBtn">Buy and Print</button>
         </div>
     </ng-template>
 </p-sidebar>
+
+<div *ngIf="showSidebarOverlay" class="custom-overlay"></div>

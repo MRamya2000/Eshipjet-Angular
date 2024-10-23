@@ -132,6 +132,7 @@ export const packageTypesMaster = {
           }
         ]
       }],
-    popupFormHeader: "Add Package Type",
+    popupAddFormHeader: "Add Package Type",
+    popupEditFormHeader: "Update Package Type",
     pageTitle: 'Package Types',
   }

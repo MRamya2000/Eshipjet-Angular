@@ -107,7 +107,8 @@
   [style]="{'width': '39%', 'height': '100vh','margin-top':'-4rem'}" [showCloseIcon]="false" showheader="false"
   [modal]="false" (onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
   <ng-template pTemplate="header">
-    <span class="font-semibold text-xl">{{popupFormHeader}}</span>
+    <span class="font-semibold text-xl" *ngIf="!isEditFlag">{{popupAddFormHeader}}</span>
+    <span class="font-semibold text-xl" *ngIf="isEditFlag">{{popupEditFormHeader}}</span>
     <img src="../../assets/images/close-icon.png" (click)="handleSidebarHide()" class="closeImg" style="float: right;" />
   </ng-template>
   <div class="p-fluid custom-form-container" *ngFor = "let rec of formFieldSections">
@@ -124,7 +125,7 @@
             </div>
           <div class = "fields-container" >
             <div class="fieldItem" [ngClass]='field.cls' *ngFor = "let field of rec.masterFormFields">
-              <label for={{field.name}}>{{field.label}}</label>
+              <label [ngClass]='field.labelClass' for={{field.name}}>{{field.label}}</label>
               <input *ngIf = "field.type == 'text'" type = {{field.type}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]"/>
               <input *ngIf = "field.type == 'number'" type = {{field.type}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]"/>
               <textarea  *ngIf = "field.type == 'textarea'" name={{field.name}} rows="5"cols="30" pInputTextarea [(ngModel)]="masterFormData[field.name]"></textarea>
@@ -134,6 +135,7 @@
               <p-calendar *ngIf = "field.type == 'date'" name={{field.name}}  [(ngModel)]="masterFormData[field.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay"  ></p-calendar>
               <p-dropdown [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'" name={{field.name}} [options]="field.options" optionValue = {{field.optionValue}} optionLabel = {{field.optionLabel}} [(ngModel)]="masterFormData[field.name]" (onChange)="onDropdownChange($event,field)"></p-dropdown>
             </div>
+
           </div>
         </p-card>
       </div>
@@ -149,6 +151,7 @@
       </div>
     </div>
   </ng-template>
+  <app-warning-popup></app-warning-popup>
 </p-sidebar>
 
 <p-sidebar position="right" 

@@ -385,12 +385,12 @@ export class ShipToFromComponent {
   showPopup(type) {
     this.popup.display = true;
     this.showOverlay = true;
-    this.formType = type
-    this.refreshDataFlag = true
+    this.formType = type;
+    this.refreshDataFlag = true;
   };
   showPopupShipTo(): void {
     this.shipToPopup.showPopUp = true;
-    this.showOverlay = true;
+    // this.showOverlay = true;
     this.addressBook = this.shipment.ShipTo
     this.refreshDataFlag = false
   }
@@ -412,7 +412,6 @@ export class ShipToFromComponent {
     }
     this.dataService.setShipToFromData(this.shipment);
     // this.showOverlay = false;
-
   };
 
   getFormValues() {

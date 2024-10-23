@@ -14,7 +14,7 @@ export class AddressBookPopupComponent implements OnInit {
   @Input() display: boolean = false;
   @Output() onSelect: EventEmitter<any> = new EventEmitter<any>();
   @Input() refreshFlag: boolean = false;
-  // @Output() onClose = new EventEmitter<any>();
+  @Output() onClose = new EventEmitter<any>();
   value: any; // This is the value to be returned
 
   AddressBook_dialog: boolean = false;
@@ -135,17 +135,12 @@ export class AddressBookPopupComponent implements OnInit {
 
   close() {
     this.display = false;
-  }
-  closeDialog() {
-    this.display = false;
+    this.onClose.emit();
   }
 
-
-  // handleSidebarHide(){
-  //   this.onClose.emit();
-  // }
-
-
+  handleSidebarHide(){
+    this.onClose.emit();
+  }
 
   openAddressBook(): void {
     this.defaultLocationService.defaultLocation$.subscribe((data) => {

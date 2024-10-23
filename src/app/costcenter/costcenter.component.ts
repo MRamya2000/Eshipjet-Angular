@@ -11,6 +11,7 @@ import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.comp
 import { ZIndexService } from '../services/zindex.service';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import * as XLSX from 'xlsx';
+import { CookieService } from 'ngx-cookie-service';
 
 interface ModuleConfig {
   [key: string]: string[];
@@ -25,6 +26,8 @@ export class CostCenterComponent {
   costCenterFormData:any;
   ConfigKey='costcenter'
   costCenterCode: string = '';
+  
+  emailNotificationOptions = [{ label: 'Yes', value: 'Yes'}, { label: 'No', value: 'No'}];
 
  @ViewChild('ot') overlayPanel: OverlayPanel;
  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
@@ -38,7 +41,7 @@ export class CostCenterComponent {
   Carrier: any;
   costCenter: any;
   user: any;
-  Status: any;
+  IsActive: any;
   feederSystemOptions = [];
   page: number = 0; // Current page index
   displayDialog: boolean = false;
@@ -92,6 +95,14 @@ export class CostCenterComponent {
       datatype: 'string',
     },
     {
+      header: 'Email Notification',
+      fieldName: 'emailNotification',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
       header: 'Phone No',
       fieldName: 'Phone',
       fieldType: 'Textbox',
@@ -109,7 +120,7 @@ export class CostCenterComponent {
     },
     {
       header: 'Status',
-      fieldName: 'status',
+      fieldName: 'IsActive',
       fieldType: 'inputSwitch',
       editable: false,
       visible: false,
@@ -144,6 +155,7 @@ export class CostCenterComponent {
     private xfservice: ERPSHIPService,
     private userdata: UserDataService,
     private zIndexService : ZIndexService,
+    private cookieService: CookieService,
   ) {
   }
   
@@ -169,10 +181,18 @@ export class CostCenterComponent {
 
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
+    this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+
     this.resetForm()
    // this.locationData = this.storageService.getItem('data');
 
-   this.xfservice.getLocationMasterData().subscribe((data) => {
+   const payload = {
+    "locationid": this.xLocationId,
+    "defaultmodules": [
+      "location",
+    ]
+  }
+  this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
     this.locationMasterData = data;
     this.xLocationId=this.locationMasterData.xLocationId
     this.locations = Object.assign(this.locationMasterData['location']);
@@ -192,8 +212,8 @@ export class CostCenterComponent {
               item.LocationName=locationDetails?.LocationName||null;
           });
           const totalCount=this.costCenterDataBackup.length;
-          const activeCount = this.costCenterDataBackup.filter(item => item.status).length;
-          const inactiveCount = this.costCenterDataBackup.filter(item => !item.status).length;
+          const activeCount = this.costCenterDataBackup.filter(item => item.IsActive).length;
+          const inactiveCount = this.costCenterDataBackup.filter(item => !item.IsActive).length;
 
           const documentCountList = {
             'totalRecords': totalCount|| 0,
@@ -299,10 +319,11 @@ this.costCenterFormData={
   "managername": "",
   "code": "",
   "manageremail": "",
+  "emailNotification": 'No',
   "name":"",
   "Phone":"",
   "AccountNo":"",
-  "status": true,
+  "IsActive": true,
   "CreatedUser":  this.userContext.body.user_id,
   "UpdatedUser":  this.userContext.body.user_id,
   "CreatedDate":new Date(),
@@ -312,7 +333,7 @@ this.costCenterFormData={
 
 validform(){
   if(!this.costCenterFormData.code){
-    this.warningPopup.showWarning('Code is required');
+    this.warningPopup.showWarning('Cost Center Code is required');
     return false
   }
   else if(!this.costCenterFormData.description){
@@ -331,10 +352,10 @@ filterByThumbnail(value){
     this.costCenterData=this.costCenterDataBackup;
 
   }else if(value=="totalActive"){
-    this.costCenterData=this.costCenterDataBackup.filter(item => item.status);
+    this.costCenterData=this.costCenterDataBackup.filter(item => item.IsActive);
 
   }else if(value=="totalInactive"){
-    this.costCenterData=this.costCenterDataBackup.filter(item => !item.status);
+    this.costCenterData=this.costCenterDataBackup.filter(item => !item.IsActive);
   }
 }
 

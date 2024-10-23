@@ -126,12 +126,15 @@
           <!-- <h5>Additional options</h5> -->
           <!-- Add any additional form elements here -->
         </div>
-        <p-sidebar [(visible)]="popupVisible" styleClass="popupCls" position="right" [baseZIndex]="10000" [modal]="false"
+        <p-sidebar [(visible)]="popupVisible" styleClass="popupCls" showCloseIcon="false" position="right" [baseZIndex]="10000" [modal]="false"
           [style]="{width:'39%',height:'100vh'}" (onHide)="onPopUpHide($event)">
           <ng-template pTemplate="header">
-            <span class="font-semibold text-xl">
-              {{popupHeader}}
-            </span>
+            <div class="siderbar-header-container">
+              <div class="font-semibold text-xl">{{popupHeader}}</div>
+              <div class="close-icon-container" (click)="onPopUpHide($event)">
+                  <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+              </div> 
+            </div>
           </ng-template>
           <ng-template pTemplate="content">
             <div style="display:flex;flex-direction: column; justify-content: space-between;">
@@ -185,5 +188,7 @@
   </form>
 
 </div>
+<div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
+
 <!-- [(ngModel)]="[this.selectedCarrier+'ActionData'][field?.parentName][field?.name]" -->
 <!-- [(ngModel)]="additionalOptionPopupData?.[this.selectedCarrier][field?.parentName][field?.name]" -->

@@ -217,10 +217,11 @@ export class UtilityService {
       // Apply a minimum width (e.g., 50px for numeric columns like age)
       columnWidths[key] = Math.max(maxWidth + 20, 50); // Add padding of 20px
     });
+    
     // Step 2: Adjust the first 4 columns to set their widths
     if (keys.length > 0) {
       const firstFourKeys = keys.slice(0, 4);
-      this.containerWidth = this.containerWidth || (window.innerWidth * 0.40);
+      this.containerWidth = this.containerWidth || (window.innerWidth * 0.47);
 
       // Calculate total width occupied by the first four columns based on their content
       let occupiedWidth = 0;
@@ -231,17 +232,17 @@ export class UtilityService {
       // Calculate the remaining width for the fifth column
       // const remainingWidth = Math.max(this.containerWidth - occupiedWidth, 150);
 
-      // Ensure the fifth column takes up the remaining width or maintains a minimum width
-      if (keys.length > 4) {
-          const fifthKey = keys[4];
-          const contentBasedWidth = columnWidths[fifthKey];
-          const remainingWidth = Math.max(this.containerWidth - occupiedWidth, 150);
-          columnWidths[fifthKey] = remainingWidth;
-          // Ensure the fifth column uses the maximum of its content width or remaining width
-          columnWidths[fifthKey] = Math.max(contentBasedWidth, remainingWidth);
-      }
-  }
-
+      // // Ensure the fifth column takes up the remaining width or maintains a minimum width
+      // if (keys.length > 4) {
+      //     const fifthKey = keys[4];
+      //     const contentBasedWidth = columnWidths[fifthKey];
+      //     const remainingWidth = Math.max(this.containerWidth - occupiedWidth, 50);
+      //     columnWidths[fifthKey] = remainingWidth;
+      //     // Ensure the fifth column uses the maximum of its content width or remaining width
+      //     columnWidths[fifthKey] = Math.max(contentBasedWidth, remainingWidth);
+      // }
+    }
+    
     return columnWidths;
   }
 //   calculateColumnWidths(transformedData: any[], columns: any[]): { [key: string]: number } {

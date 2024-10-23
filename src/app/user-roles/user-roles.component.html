@@ -151,7 +151,7 @@
 </div>
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
 
-<p-sidebar [(visible)]="addRoleFlag" position="right"  [dismissible]="false" [style]="{'width': '70%', 'height': '100vh','margin-top':'-4rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
+<p-sidebar *ngIf="isDataLoaded" [(visible)]="addRoleFlag" position="right"  [dismissible]="false" [style]="{'width': '70%', 'height': '100vh','margin-top':'-4rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
   <ng-template pTemplate="header">
     <div class="col-7 py-0 header-title">      
     <span class="font-semibold text-xl col-7 header-sec" *ngIf="!isEditFlag">Create Role</span>
@@ -173,7 +173,7 @@
         </div>
       </div>
       <div class="row col-12 pt-0 pb-0 pr-0">
-        <div class="form-group col-4 px-2 pt-0 pr-0">   
+        <div class="form-group col-6 px-2 pt-0 pr-0">   
           <div>
             <label for="locationName">Location Name</label>
           </div>     
@@ -184,18 +184,21 @@
       </p-dropdown>       
           </div>
       </div>
-      <div class="form-group col-2 px-2 pt-0 pr-0">
+      <div class="form-group col-6 pt-0 ps-3 pr-1">
         <div>
-          <label for="code">Code</label>
+          <label for="code">Role ID</label>
         </div>
         <div class="pt-2">            
 
           <input pInputText id="code" type="text" [(ngModel)]="roleFormData.code">
         </div>
       </div>
-      <div class="form-group col-4 px-2 pt-0 pr-0">
+    </div>
+    <div class="row col-12 pt-2 pb-0 pr-0">
+      
+      <div class="form-group col-6 px-2 pt-0 pr-0">
         <div>
-          <label for="name">Code Description</label>
+          <label for="name">Role Name</label>
         </div>
         <div class="pt-2">            
 
@@ -203,10 +206,16 @@
         </div>
       </div>
 
-      <div class="form-group col-2 ps-0 pt-0">
+      <div class="form-group col-6  pt-0 ps-3 pr-1">
         <div class="switch-container">
-          <label for="status">Status</label> 
-          <p-inputSwitch id="status" class="statusRadioBtn" [(ngModel)]="roleFormData.IsActive"></p-inputSwitch>
+          <div class="row m-0">
+             <div class="col-2 ps-0">
+              <label for="status">Status</label> 
+             </div>
+             <div class="col-10">
+              <p-inputSwitch id="status" class="statusRadioBtn" [(ngModel)]="roleFormData.IsActive"></p-inputSwitch>
+             </div>
+          </div>
         </div>  
       </div>
     </div>

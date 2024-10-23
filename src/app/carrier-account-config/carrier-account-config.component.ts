@@ -51,12 +51,30 @@ export class CarrierAccountConfigComponent {
   displayColumnPopup: boolean = false;
   addcarrierAccountFlag: boolean = false;
   locationOptions: any = [];
-  environmentOptions=[{label:'Test', name:'Test'},{label:'Production', name:'Production'}]
-  serviceCoverageOptions=[{label:'Domestic', name:'Domestic'},{label:'International', name:'International'}
-    ,{label:'Both', name:'Both'}
+
+  environmentOptions=[
+    {label:'Test', value:'Test'},
+    {label:'Production', value:'Production'}
   ]
+  serviceCoverageOptions=[
+    {label:'Domestic', value:'Domestic'},
+    {label:'International', value:'International'}
+    ,{label:'Both', value:'Both'}
+  ]
+  connectiontypes = [ 
+      { label: 'API', value: 'API' }
+    , { label: 'EDI', value: 'EDI' }
+    , { label: 'FTP', value: 'FTP' }
+    , { label: 'File', value: 'File' }
+  ];
+  carriertypes = [
+    { label: 'FTL', value: 'FTL' }
+  , { label: 'Generic', value: 'Generic' }
+  , { label: 'LTL', value: 'LTL' }
+  , { label: 'Parcel', value: 'Parcel' }
+  , { label: 'TL', value: 'TL' }
 
-
+];
   columns = [
     {
       header: 'Location Name',
@@ -127,9 +145,18 @@ export class CarrierAccountConfigComponent {
       editable: false,
       visible: true,
       datatype: 'string',
-    }, {
+    }, 
+    {
       header: 'Environment',
       fieldName: 'Environment',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Carrier Type',
+      fieldName: 'CarrierType',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -153,6 +180,7 @@ export class CarrierAccountConfigComponent {
     'Ship From Country',
     'Ship To Country',
     'Environment',
+    'Carrier Type',
     'Status'
   ];
 
@@ -355,6 +383,7 @@ export class CarrierAccountConfigComponent {
       'RateURL': '',
       'TrackURL': '',
       'Environment': 'Test',
+      'CarrierType':'',
       "carrierServices":  [{
         'ServiceName':'',
         'ServiceCode':'',
@@ -366,7 +395,7 @@ export class CarrierAccountConfigComponent {
         'MeterId':'',
         'HubId':'',
         'EDOC':'',
-        'FuelChanges':'',
+        'FuelCharges':'',
         'LabelType':'',
         'IsActive':true,
       }],
@@ -573,6 +602,8 @@ export class CarrierAccountConfigComponent {
   selectCarrierCatalog(data){
     this.carrierAccountsFormData.carrierServices=data.carrierservices;
     this.carrierAccountsFormData.CarrierName=data.CarrierName;
+    this.carrierAccountsFormData.CarrierType=data.CarrierType;
+
     this.CloseSelectCarrierPopup();
   }
 }

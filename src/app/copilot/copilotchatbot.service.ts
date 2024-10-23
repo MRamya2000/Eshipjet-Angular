@@ -40,7 +40,7 @@ export class CopilotchatbotService {
   private showratecard = new BehaviorSubject<any>([]);
   public showrate = this.showratecard.asObservable();
 
-  private columnWidthsSubject = new BehaviorSubject<{ [key: string]: number }>({});
+  private columnWidthsSubject = new BehaviorSubject<[{ [key: string]: number }, string]>([{}, '']);
   columnWidths$ = this.columnWidthsSubject.asObservable();
   messages: Message[] = [];
 
@@ -651,10 +651,12 @@ export class CopilotchatbotService {
     });
 
     const body = { question };
+    const url = `${environment.apiUrl}/shippercopilotai/execute-query`;
+    // const url = `http://localhost:3000/shippercopilotai/execute-query`;
 
     // Call the Node.js API (localhost) without a token
     return this.http.post<any>(
-      `${environment.apiUrl}/shippercopilotai/execute-query`,
+      url,
       body,
       { headers }
     );
@@ -674,11 +676,11 @@ updateConversation(gridData: any[], lastUserInput: string) {
   ]);
 }
   gridData: any;
-  private calculateWidthsAndEmit(data: any[]) {
+  private calculateWidthsAndEmit(data: any[],elementType: string) {
     this.copilotColumns = this.utilityService.getCopilotColumns();
     const widths = this.utilityService.calculateColumnWidths(data);
     console.log("Calculated column widths:", widths);
-    this.columnWidthsSubject.next(widths); // Emit widths
+    this.columnWidthsSubject.next([widths, elementType]); // Emit widths
   }
   getBotAnswer(msg: string) {
     const msgwords: string[] = msg.split(' ');
@@ -853,13 +855,17 @@ updateConversation(gridData: any[], lastUserInput: string) {
             this.copilotColumns = this.utilityService.getCopilotColumns();
             // const widths = this.utilityService.calculateColumnWidths(data, this.copilotColumns);
             const transformedData = this.buildDataArray(data, this.utilityService);
-            this.calculateWidthsAndEmit(transformedData);
+            this.calculateWidthsAndEmit(transformedData,'copilot-json-array');
+            const columnWidth = this.utilityService.calculateColumnWidths(transformedData);
+            const firstFiveColumnWidth =columnWidth['Request ID'] +columnWidth['Created Date'] +columnWidth['Ship Date'] +columnWidth['Shipment Type'] +columnWidth['Carrier Name'];
             this.conversation.next([
               new Message(
                 'bot',
                 {
                   content: transformedData,
                   copilotInputMsg: msg,
+                  columnWidths: columnWidth,
+                  firstFiveColumnWidth: firstFiveColumnWidth,
                 },
                 'copilot-json-array'
               ),
@@ -869,6 +875,7 @@ updateConversation(gridData: any[], lastUserInput: string) {
           } else {
             const keys = Object.keys(data[0]);
             this.gridData = data;
+            this.calculateWidthsAndEmit(this.gridData,'copilot-simple-json-array')
             this.conversation.next([
               new Message(
                 'bot',
@@ -896,7 +903,7 @@ updateConversation(gridData: any[], lastUserInput: string) {
     const hasSpaces = msg.includes(' ');
     if (hasSpaces) {
       const words = msg.split(' ');
-      this.conversation.next([new Message('user', msg, 'text')]);
+      this.conversation.next([new Message('user', msg, 'custom-text')]);
 
       setTimeout(() => {
         this.conversation.next([new Message('bot', '', 'svg-content')]);
@@ -911,7 +918,7 @@ updateConversation(gridData: any[], lastUserInput: string) {
   }
 
   private sendBotResponse(content: string, delay: number = 2000) {
-    const botMessage = new Message('bot', content, 'text');
+    const botMessage = new Message('bot', content, 'custom-text');
     setTimeout(() => this.conversation.next([botMessage]), delay);
   }
 
@@ -1124,7 +1131,7 @@ updateConversation(gridData: any[], lastUserInput: string) {
         }
       } catch (e) {
         messagereturn = 'Invalid Doc Number';
-        const userMessage = new Message('bot', messagereturn, 'text');
+        const userMessage = new Message('bot', messagereturn, 'custom-text');
         this.conversation.next([userMessage]);
       }
     });
@@ -1416,7 +1423,7 @@ updateConversation(gridData: any[], lastUserInput: string) {
                     const userMessage = new Message(
                       'bot',
                       messagereturn,
-                      'text'
+                      'custom-text'
                     );
                     this.conversation.next([userMessage]);
                     return error;
@@ -1460,7 +1467,7 @@ updateConversation(gridData: any[], lastUserInput: string) {
                       const botMessage = new Message(
                         'bot',
                         messagereturn,
-                        'text'
+                        'custom-text'
                       );
                       setTimeout(() => {
                         this.conversation.next([botMessage]);
@@ -1808,7 +1815,7 @@ updateConversation(gridData: any[], lastUserInput: string) {
                         const botMessage = new Message(
                           'bot',
                           updatedjsonarr,
-                          'json-array'
+                          'custom-text'
                         );
                         setTimeout(() => {
                           this.conversation.next([botMessage]);
@@ -1913,7 +1920,7 @@ updateConversation(gridData: any[], lastUserInput: string) {
               const jsonarr: Array<{}> = this.handleMissingTransitDays(
                 this.FreightShopResult
               );
-              const botMessage = new Message('bot', jsonarr, 'json-array');
+              const botMessage = new Message('bot', jsonarr, 'custom-text');
               setTimeout(() => {
                 this.conversation.next([botMessage]);
               }, 1000);
