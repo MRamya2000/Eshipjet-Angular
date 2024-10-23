@@ -669,6 +669,18 @@ td[rowspan] {
   transition: 0.3s;
   height:32px;
 }
+.open:hover,.open.active{
+  border-bottom: 10px solid  var(--openProgress-border-color) !important;
+  translate: 0 -6px;
+  transition: 0.3s;
+  height:32px;
+}
+.total:hover,.total.active{
+  border-bottom: 10px solid  var(--totalProgress-border-color) !important;
+  translate: 0 -6px;
+  transition: 0.3s;
+  height:32px;
+}
 
 .pagedetails-header {
   background-color: #f1f1f1;
@@ -720,4 +732,26 @@ td[rowspan] {
   padding: 0px;
   border-radius: 4px 4px 4px 4px;
   // opacity: 0.7;
+}
+
+.buttonTitle {
+  justify-content: space-between;
+  border-radius: 4px 4px 4px 4px !important;
+  border: 1px solid #4EA732ff !important;
+  background-color: #4EA732ff !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  height: 40px !important;
+  font-family: AvenirNextCyrMedium !important;
+  padding: 10px;
+  text-align: center;
+  line-height: 0px !important;
+  margin-top: 10px !important;
+  cursor: pointer !important;
+  width: 275px;
+}
+.buttonTitle:hover{
+  background-color: #258f1d !important;
+  color:  #fff !important;
+  border-color:1px solid #258f1d !important;
 }

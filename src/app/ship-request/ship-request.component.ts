@@ -415,8 +415,7 @@ export class ShipRequestComponent implements OnInit {
     const requiredStatuses = [
       "Shipped",
       "Open",
-      "Delivered",
-      "Cancelled"
+      "Cancelled",
     ];
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
       this.updateFilterOptions(data);
@@ -424,6 +423,15 @@ export class ShipRequestComponent implements OnInit {
       this.thumbnailStatusOptions = [{ id: null, description: 'Select' }, ...this.thumbnailStatusOptions.filter(status =>
         requiredStatuses.includes(status.description)
       )];
+
+      this.thumbnailStatusOptions.push({
+        "id": 23,
+        "IsActive": true,
+        "LocationId": "1001",
+        "code": "TOL",
+        "description": "Total",
+        "colorpicker": "#1F98DE"
+          })
       this.isProgressDataAvl = true;
       this.locationData = data;
       if (this.locationData != undefined) {
@@ -1171,9 +1179,8 @@ export class ShipRequestComponent implements OnInit {
     this.statusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
     const requiredStatuses = [
       "Shipped",
-      "In-Transit",
-      "Delivered",
-      "Cancelled"
+      "Open",
+      "Cancelled",
     ];
     this.statusOptions = [{ id: null, description: 'Select' }, ...this.statusOptions.filter(status =>
       requiredStatuses.includes(status.description)
@@ -1564,7 +1571,7 @@ export class ShipRequestComponent implements OnInit {
         "fromdate": this.filters['shipDateFrom'],
         "todate": this.filters['shipDateTo'],
         "carrier": this.selectedCarrier !== 'Select' ? this.selectedCarrier : null,
-        "status": this.selectedStatus !== 'Select' ? this.selectedStatus : null,
+        "status": this.selectedStatus !== 'Select' && this.selectedStatus !== 'Total' ? this.selectedStatus : null,
         "costcenter": null,
         "deliveryno": "",
         "rowstart": this.start == 0 ? this.start : this.start - 1,
@@ -1634,8 +1641,7 @@ export class ShipRequestComponent implements OnInit {
         this.filterDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
         const Shipped = data.thumbnailcount.find(item => item.StatusDesc === 'Shipped')
         const Cancelled = data.thumbnailcount.find(item => item.StatusDesc === 'Cancelled')
-        const InTransit = data.thumbnailcount.find(item => item.StatusDesc === 'In-Transit')
-        const Delivered = data.thumbnailcount.find(item => item.StatusDesc === 'Delivered')
+        const Open = data.thumbnailcount.find(item => item.StatusDesc === 'Open')
         if (!payload.filters.status) {
 
           if (Cancelled) {
@@ -1646,21 +1652,19 @@ export class ShipRequestComponent implements OnInit {
             const borderColor = this.darkenColor(Shipped?.StatusColor, 30)
             document.documentElement.style.setProperty('--shippedProgress-border-color', borderColor);
           }
-          if (InTransit) {
-            const borderColor = this.darkenColor(InTransit?.StatusColor, 30)
-            document.documentElement.style.setProperty('--inTransit-border-color', borderColor);
+          if (Open) {
+            const borderColor = this.darkenColor(Open?.StatusColor, 30)
+            document.documentElement.style.setProperty('--openProgress-border-color', borderColor);
           }
-          if (Delivered) {
-            const borderColor = this.darkenColor(Delivered?.StatusColor, 30)
-            document.documentElement.style.setProperty('--deliveredProgress-border-color', borderColor);
-          }
-
-          this.totalRecordsPaginator = Delivered.Count + Cancelled.Count + InTransit.Count + Shipped.Count;
+          const borderColor = this.darkenColor(this.thumbnailStatusOptions.find(item=>item.description=='Total').colorpicker, 30)
+          document.documentElement.style.setProperty('--totalProgress-border-color', borderColor);
+          
+          this.totalRecordsPaginator = Open.Count + Cancelled.Count + Shipped.Count;
           this.totalRecordsTile = this.totalRecordsPaginator;
           const countsMap = {
-            "Delivered": Delivered.Count,
+            "Total": this.totalRecordsPaginator,
             "Cancelled": Cancelled.Count,
-            "In-Transit": InTransit.Count,
+            "Open": Open.Count,
             "Shipped": Shipped.Count,
           };
           this.thumbnailStatusOptions = this.thumbnailStatusOptions.map(status => {
@@ -1673,7 +1677,7 @@ export class ShipRequestComponent implements OnInit {
             item.active = '';
           });
         } else {
-          this.totalRecordsPaginator = Delivered.Count + Cancelled.Count + InTransit.Count + Shipped.Count;
+          this.totalRecordsPaginator = Open.Count + Cancelled.Count + Shipped.Count;
           this.thumbnailStatusOptions.forEach(item => {
             item.active = item.description === this.selectedStatus ? 'active' : '';
           });
