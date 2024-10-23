@@ -56,7 +56,7 @@ export class ShipRequestComponent implements OnInit {
   shipFromDate: any;
   shipToDate: any;
   costCenter: any;
-  user: any;
+  deliveryno: any;
   Status: any;
   feederSystemOptions = [];
   displayedShipRequests: any[] = []; // Data to display in the table
@@ -1194,7 +1194,7 @@ export class ShipRequestComponent implements OnInit {
     // Set the default date to be one week back from today
     const currentDate = new Date();
     const oneWeekBack = new Date();
-    oneWeekBack.setDate(currentDate.getDate() - 7);
+    oneWeekBack.setDate(currentDate.getDate() - 6);
 
     this.filters['shipDateFrom'] = oneWeekBack;
     this.filters['shipDateTo'] = currentDate;
@@ -1573,7 +1573,7 @@ export class ShipRequestComponent implements OnInit {
         "carrier": this.selectedCarrier !== 'Select' ? this.selectedCarrier : null,
         "status": this.selectedStatus !== 'Select' && this.selectedStatus !== 'Total' ? this.selectedStatus : null,
         "costcenter": null,
-        "deliveryno": "",
+        "deliveryno": this.deliveryno,
         "rowstart": this.start == 0 ? this.start : this.start - 1,
         "rowend": this.end
       }
@@ -1638,7 +1638,7 @@ export class ShipRequestComponent implements OnInit {
         this.shipToDateHeader = this.filters['shipDateTo'];
         this.shipFromDateHeader = this.filters['shipDateFrom'];
         const diffTime = Math.abs(this.filters['shipDateTo'].getTime() - this.filters['shipDateFrom'].getTime());
-        this.filterDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        this.filterDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
         const Shipped = data.thumbnailcount.find(item => item.StatusDesc === 'Shipped')
         const Cancelled = data.thumbnailcount.find(item => item.StatusDesc === 'Cancelled')
         const Open = data.thumbnailcount.find(item => item.StatusDesc === 'Open')
@@ -1752,13 +1752,13 @@ export class ShipRequestComponent implements OnInit {
     this.selectedLocation = this.defaultLocationId;
     const currentDate = new Date();
     const oneWeekBack = new Date();
-    oneWeekBack.setDate(currentDate.getDate() - 7);
+    oneWeekBack.setDate(currentDate.getDate() - 6);
 
     this.filters['shipDateFrom'] = oneWeekBack;
     this.filters['shipDateTo'] = currentDate;
     this.selectedStatus = 'Select';
     this.selectedCarrier = 'Select';
-
+    this.deliveryno=null;
   }
 
 }
