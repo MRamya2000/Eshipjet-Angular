@@ -323,7 +323,7 @@ this.costCenterFormData={
 
 validform(){
   if(!this.costCenterFormData.code){
-    this.warningPopup.showWarning('Code is required');
+    this.warningPopup.showWarning('Cost Center Code is required');
     return false
   }
   else if(!this.costCenterFormData.description){
