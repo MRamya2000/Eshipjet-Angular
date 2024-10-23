@@ -330,6 +330,12 @@ const routes: Routes = [
         pathMatch: 'full',
         data:{masterName: 'incotermsMaster'}
       },
+      {
+        path: 'dimensions',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'dimensionsMaster'}
+      },
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,

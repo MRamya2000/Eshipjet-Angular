@@ -24,11 +24,12 @@ import {packageTypesMaster} from '../masters-json-data/packageTypesMaster';
 import {smtpConfigurationMaster} from '../masters-json-data/smtpConfigurationMaster';
 import { CookieService } from 'ngx-cookie-service';
 import { incotermsMaster } from '../masters-json-data/incotermsMaster';
+import { dimensionsMaster } from '../masters-json-data/dimensionMaster';
 
 
 
 
-interface ModuleConfig {
+interface ModuleConfig {  
   [key: string]: string[];
 }
 
@@ -54,6 +55,7 @@ export class CommonMasterComponent {
     packageTypesMaster,
     smtpConfigurationMaster,
     incotermsMaster,
+    dimensionsMaster,
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
@@ -321,7 +323,7 @@ this.masterFormData={
   "UpdatedUser":  this.userContext.body.user_id,
   "CreatedDate":new Date(),
   "UpdatedDate":new Date(),
-  "emailPriority": "Low"
+  "emailPriority": "Low",
 }
 }
 
