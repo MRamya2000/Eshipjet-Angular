@@ -29,10 +29,11 @@ export class CarrierCatalogComponent {
   displayDialog: boolean = false;
   displayDialogbox: boolean = false;
   carriertypes = [
-    { label: 'Parcel', value: 'Parcel' }
+      { label: 'FTL', value: 'FTL' }
+    , { label: 'Generic', value: 'Generic' }
     , { label: 'LTL', value: 'LTL' }
+    , { label: 'Parcel', value: 'Parcel' }
     , { label: 'TL', value: 'TL' }
-    , { label: 'FTL', value: 'FTL' }
 
   ];
   carriercoverages = [
@@ -41,7 +42,7 @@ export class CarrierCatalogComponent {
     , { label: 'Both', value: 'Both' }
   ];
   connectiontypes = [ 
-    { label: 'API', value: 'API' }
+      { label: 'API', value: 'API' }
     , { label: 'EDI', value: 'EDI' }
     , { label: 'FTP', value: 'FTP' }
     , { label: 'File', value: 'File' }
@@ -51,7 +52,6 @@ export class CarrierCatalogComponent {
     { label: 'Domestic', value: 'Domestic' }
     , { label: 'International', value: 'International' }
     , { label: 'Both', value: 'Both' }
-
   ];
 
  @ViewChild('ot') overlayPanel: OverlayPanel;
