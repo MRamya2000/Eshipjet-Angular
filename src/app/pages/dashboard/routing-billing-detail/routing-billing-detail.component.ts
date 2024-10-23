@@ -168,8 +168,6 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         item.CarrierName == value && item.LocationId == this.shipment?.CarrierDetails?.Carrier?.LocationId)
       if (locationDetails.length > 0) {
         this.shipment.CarrierDetails.ShippingAccount = locationDetails[0].Account
-        this.shipment.CarrierDetails.Carrier.UserId = locationDetails[0].UserId
-        this.shipment.CarrierDetails.Carrier.Password = locationDetails[0].Password
       }
       if (this.shipment.CarrierDetails.PaymentType?.value === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType?.value === "Receipient") {
         this.thirdPartyFlag = true;
