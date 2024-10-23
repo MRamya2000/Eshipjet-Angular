@@ -173,7 +173,8 @@
             </tr>
         </ng-template>
     </p-table>
-    <app-address-book-popup #popup (onSelect)="handleAddressSelect($event)">
+    <app-address-book-popup #popup (onSelect)="handleAddressSelect($event)" (onClose)="handlePopupClose()">
    
     </app-address-book-popup>
    </div>
+   <div *ngIf="showOverlay" class="custom-overlay"></div>
