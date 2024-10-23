@@ -296,7 +296,7 @@ export const userMaster = {
           label: 'Role Assignment',
           type: 'dropdown',
           options: [],
-          mappedOptionList: '',
+          mappedOptionList: 'roles',
           optionLabel: 'name',
           optionValue: 'code',
           cls:'user-role-assignment-cls'

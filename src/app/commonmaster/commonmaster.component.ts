@@ -167,7 +167,8 @@ export class CommonMasterComponent {
       "defaultmodules": [
         "location",
         "countrylist",
-        "carriers"
+        "carriers",
+        "roles"
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {

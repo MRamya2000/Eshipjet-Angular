@@ -122,7 +122,6 @@ export class UserRolesComponent implements OnInit {
     ]
   }
   this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
-    debugger
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
       this.locationMasterData = data;
       this.xLocationId=this.locationMasterData.xLocationId
