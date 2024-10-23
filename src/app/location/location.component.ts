@@ -469,12 +469,12 @@ validform(){
     this.warningPopup.showWarning('Address Line1 is required');
     return false
   }
-  else if(!this.locationdata.State){
-    this.warningPopup.showWarning('State / Province is required');
-    return false
-  }
   else if(!this.locationdata.City){
     this.warningPopup.showWarning('City is required');
+    return false
+  }
+  else if(!this.locationdata.State){
+    this.warningPopup.showWarning('State / Province is required');
     return false
   }
   else if(!this.locationdata.ZipCode){
