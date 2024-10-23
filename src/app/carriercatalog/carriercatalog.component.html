@@ -92,7 +92,7 @@
     <p-table [value]="carrierservices.controls" class="p-datatable-sm mt-3" [style]="{ 'border': 'none !important','height':'40vh !important'}" scrollable="true" [scrollHeight]="'400px'">
       <ng-template pTemplate="header">
         <tr>
-          <th>#</th>
+          <th style="display: none;">#</th>
           <th>Service Name</th>
           <th>Service Code</th>
           <th>Service Coverage</th>
@@ -108,7 +108,7 @@
       </ng-template>
       <ng-template pTemplate="body" let-carrierService let-i="rowIndex">
         <tr [formGroup]="carrierService"> <!-- Correctly referencing each form group -->
-          <td>{{ i + 1 }}</td>
+          <td style="display: none;">{{ i + 1 }}</td>
           <td><input pInputText formControlName="ServiceName" placeholder="Service Name"  
             maxlength="30"  style="width: 100%;" /></td>
           <td><input pInputText formControlName="ServiceCode" placeholder="Service Code" style="width: 100%;" /></td>

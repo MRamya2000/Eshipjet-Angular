@@ -46,7 +46,6 @@ export class CarrierCatalogComponent {
     , { label: 'EDI', value: 'EDI' }
     , { label: 'FTP', value: 'FTP' }
     , { label: 'File', value: 'File' }
-
   ];
   servicecoverages = [ 
     { label: 'Domestic', value: 'Domestic' }

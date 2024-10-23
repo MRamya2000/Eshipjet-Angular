@@ -318,34 +318,6 @@ export const productsMaster = {
             type: 'text',
           },
           {
-            name: "IsSerial",
-            label: 'Is Serial',
-            type: 'checkbox',
-            cls: 'switchCls',
-            valueType:'boolean'
-          },
-          {
-            name: "IsDG",
-            label: 'Is DG',
-            type: 'checkbox',
-            cls: 'switchCls',
-            valueType:'boolean'
-          },
-          {
-            name: "IsBatch",
-            label: 'Is Batch',
-            type: 'checkbox',
-            cls: 'switchCls',
-            valueType:'boolean'
-          },
-          {
-            name: "IsStackable",
-            label: 'Is Stackable',
-            type: 'checkbox',
-            cls: 'switchCls',
-            valueType:'boolean'
-          },
-          {
             name: "Category",
             label: 'Category',
             type: 'text',
@@ -379,7 +351,35 @@ export const productsMaster = {
             name: "IsActive",
             label: 'Status',
             type: 'inputSwitch',
-            cls: 'switchCls',
+            cls: 'switchCls switchlabel',
+            valueType:'boolean'
+          },
+          {
+            name: "IsSerial",
+            label: 'Is Serial',
+            type: 'checkbox',
+            cls: 'switchCls col pl-0',
+            valueType:'boolean'
+          },
+          {
+            name: "IsDG",
+            label: 'Is DG',
+            type: 'checkbox',
+            cls: 'switchCls col pr-0',
+            valueType:'boolean'
+          },
+          {
+            name: "IsBatch",
+            label: 'Is Batch',
+            type: 'checkbox',
+            cls: 'switchCls col pl-0',
+            valueType:'boolean'
+          },
+          {
+            name: "IsStackable",
+            label: 'Is Stackable',
+            type: 'checkbox',
+            cls: 'switchCls col',
             valueType:'boolean'
           }
         ]
