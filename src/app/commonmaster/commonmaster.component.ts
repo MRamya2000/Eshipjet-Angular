@@ -266,7 +266,7 @@ export class CommonMasterComponent {
   editMasterPageData(data){
     this.isEditFlag=true
     this.masterSidebar('Add')
-    this.masterFormData=data;
+    this.masterFormData=JSON.parse(JSON.stringify(data));
   }
   downloadFile(): void {
     alert('DOWNLAOD STARTED');

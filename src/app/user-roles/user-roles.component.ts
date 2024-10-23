@@ -221,7 +221,7 @@ export class UserRolesComponent implements OnInit {
     this.zIndexService.setZIndex(true);
     this.addRoleFlag=true;
     this.showSidebarOverlay = true;
-    this.roleFormData=data;
+    this.roleFormData=JSON.parse(JSON.stringify(data));
   }
   
   save(){

@@ -260,7 +260,7 @@ export class CostCenterComponent {
     this.zIndexService.setZIndex(true);
     this.addCostCenterFlag=true;
     this.showSidebarOverlay = true;
-    this.costCenterFormData=data;
+    this.costCenterFormData=JSON.parse(JSON.stringify(data));
   }
   downloadFile(): void {
     alert('DOWNLAOD STARTED');
