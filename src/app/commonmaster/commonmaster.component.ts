@@ -23,6 +23,7 @@ import {motMaster} from '../masters-json-data/motMaster';
 import {packageTypesMaster} from '../masters-json-data/packageTypesMaster';
 import {smtpConfigurationMaster} from '../masters-json-data/smtpConfigurationMaster';
 import { CookieService } from 'ngx-cookie-service';
+import { incotermsMaster } from '../masters-json-data/incotermsMaster';
 
 
 
@@ -52,6 +53,7 @@ export class CommonMasterComponent {
     motMaster,
     packageTypesMaster,
     smtpConfigurationMaster,
+    incotermsMaster,
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;

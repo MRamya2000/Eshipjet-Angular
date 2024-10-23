@@ -324,6 +324,12 @@ const routes: Routes = [
         pathMatch: 'full',
         data:{masterName: 'smtpConfigurationMaster'}
       },
+      {
+        path: 'incoterms',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'incotermsMaster'}
+      },
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,
