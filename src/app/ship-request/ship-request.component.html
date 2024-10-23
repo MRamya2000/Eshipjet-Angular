@@ -101,17 +101,7 @@
             </div>
           </div>
         </div>
-        <div class="col-12 md:col-3 pr-3">
-          <div class="p-field">
-            <div>
-              <label for="Carrier">Ship Method</label>
-            </div>
-            <div class="pt-2">
-              <p-dropdown id="Carrier" [options]="carrierOptions" class="dropDownCss" [(ngModel)]="selectedCarrier" optionLabel="CarrierName" optionValue="CarrierName"
-              ></p-dropdown>
-            </div>
-          </div>
-        </div>
+       
         <div class="col-12 md:col-3 pr-3">
           <div class="p-inputgroup p-input-icon-right">
             <div>
@@ -134,7 +124,19 @@
             </div>
           </div>
         </div>
-    
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-field">
+            <div>
+              <label for="user">Request ID / Label ID</label>
+             
+            </div>
+            <div class="pt-2">
+              <input id="user" type="text" pInputText class="inputTextCss" [(ngModel)]="deliveryno" maxlength="30" />
+             
+            </div>
+          </div>
+        </div>
+
       </div>
       <div class="grid m-0 p-fluid pt-1">
     
@@ -152,11 +154,11 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-inputgroup p-input-icon-right">
             <div>
-              <label for="user">User</label>
+              <label for="Carrier">Ship Method</label>
             </div>
             <div class="search-container pt-2">
-                <input id="user" type="text" pInputText class="inputTextCss" [(ngModel)]="user" maxlength="30" />
-                <i class="pi pi-search search-icon"></i>
+              <p-dropdown id="Carrier" [options]="carrierOptions" class="dropDownCss" [(ngModel)]="selectedCarrier" optionLabel="CarrierName" optionValue="CarrierName"
+              ></p-dropdown>
             </div>
           </div>
         </div>
