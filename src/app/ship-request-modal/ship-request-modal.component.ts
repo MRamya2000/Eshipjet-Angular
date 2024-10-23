@@ -650,11 +650,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
         "erp",
         "carriers",
         "location",
-        'carrieraccounts'
+        'carrieraccounts',
+        'addressbook',
+        "products",
 
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+      this.defaultLocationService.setDefaultLocation(data);
+      this.selectedColumns = [...this.mandatoryColumns];
+      this.allProducts = data.products;
+      var i = 1;
+      this.allProducts.forEach((p: any) => {
+        p['Sno'] = i++;
+      });
       data['paymentTypes'] = this.paymentTypes;
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
       this.carrierAccounts = this.Original_LocationMasterData?.carrieraccounts;
