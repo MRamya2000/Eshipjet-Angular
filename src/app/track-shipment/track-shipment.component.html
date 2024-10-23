@@ -6,7 +6,7 @@
 
     <div *ngIf="isDataLoaded" class="main-container pagedetails-header">
         <div class="titleContainer flex text-dark justify-content-left p-3">
-            <div  class="pageTitle" title="TrackShipment"><b (click)="changeStatus('')" style='cursor: pointer;'>Track Shipments: <span class="filtercolor">{{totalRecordsTile}}</span> in Last <span class="filtercolor">{{filterDays}}</span> Days</b>
+            <div  class="pageTitle" title="TrackShipment" (click)="changeStatus('')"><b  style='cursor: pointer;'>Track Shipments: <span class="filtercolor">{{totalRecordsTile}}</span> in Last <span class="filtercolor">{{filterDays}}</span> Days</b>
                 <b class="filtercolor">{{ shipFromDateHeader |  date:'MM/dd/yyyy'}} - {{ shipToDateHeader |  date:'MM/dd/yyyy'}}</b>
             </div>
         </div>
