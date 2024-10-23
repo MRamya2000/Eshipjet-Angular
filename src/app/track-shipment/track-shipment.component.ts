@@ -751,7 +751,7 @@ export class TrackShipmentComponent implements OnInit {
     this.shipToDateHeader = this.filters['shipDateTo'];
     this.shipFromDateHeader = this.filters['shipDateFrom'];
     const diffTime = Math.abs(this.filters['shipDateTo'].getTime() - this.filters['shipDateFrom'].getTime());
-    this.filterDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    this.filterDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
 
     this.xfservice.getTrackByFilters(JSON.stringify(this.conditions)).subscribe((response: any) => {
       const shipdata = response.data.map(item => item.details);
@@ -1019,7 +1019,7 @@ export class TrackShipmentComponent implements OnInit {
     this.selectedLocation = this.defaultLocationId;
     const currentDate = new Date();
     const oneWeekBack = new Date();
-    oneWeekBack.setDate(currentDate.getDate() - 7);
+    oneWeekBack.setDate(currentDate.getDate() - 6);
 
     this.filters['shipDateFrom'] = oneWeekBack;
     this.filters['shipDateTo'] = currentDate;
