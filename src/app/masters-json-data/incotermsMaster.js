@@ -48,7 +48,7 @@ export const incotermsMaster = {
     ],
     thumbnailDetails: {
       Title: 'Incoterms',
-      buttonName: 'Add Incoterms',
+      buttonName: 'Add Incoterm',
       totalCountLabel: 'Total Incoterms',
       splitBtnOptions:[{name:"importIncotermsClass",label:'Import Incoterms'}]
     },
@@ -91,7 +91,7 @@ export const incotermsMaster = {
           }
         ]
       }],
-    popupAddFormHeader: "Add Incoterms",
-    popupEditFormHeader: "Update Incoterms",
+    popupAddFormHeader: "Add Incoterm",
+    popupEditFormHeader: "Update Incoterm",
     pageTitle: 'Incoterms',
   }
