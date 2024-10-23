@@ -24,7 +24,7 @@ export const dimensionsMaster = {
         "datatype": "string"
       },
       {
-        "header": "Length (inch/cm)",
+        "header": "Length",
         "fieldName": "Length",
         "fieldType": "Textbox",
         "editable": false,
@@ -32,7 +32,7 @@ export const dimensionsMaster = {
         "datatype": "string"
       },
       {
-        "header": "Width (inch/cm)",
+        "header": "Width",
         "fieldName": "Width",
         "fieldType": "Textbox",
         "editable": false,
@@ -40,7 +40,7 @@ export const dimensionsMaster = {
         "datatype": "string"
       },
       {
-        "header": "Height (inch/cm)",
+        "header": "Height",
         "fieldName": "Height",
         "fieldType": "Textbox",
         "editable": false,
