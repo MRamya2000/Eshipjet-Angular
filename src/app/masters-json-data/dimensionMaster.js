@@ -17,7 +17,7 @@ export const dimensionsMaster = {
       },
       {
         "header": "Dimension Code",
-        "fieldName": "code",
+        "fieldName": "Name",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -25,7 +25,7 @@ export const dimensionsMaster = {
       },
       {
         "header": "Length (inch/cm)",
-        "fieldName": "length",
+        "fieldName": "Length",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -33,7 +33,7 @@ export const dimensionsMaster = {
       },
       {
         "header": "Width (inch/cm)",
-        "fieldName": "width",
+        "fieldName": "Width",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -41,7 +41,7 @@ export const dimensionsMaster = {
       },
       {
         "header": "Height (inch/cm)",
-        "fieldName": "height",
+        "fieldName": "Height",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -91,12 +91,10 @@ export const dimensionsMaster = {
     },
     requiredMasterFormData: {
         LocationId: "Location Name",
-        code: "Dimension Code",
-        length: "Length (inch/cm)",
-        width: "Width (inch/cm)",
-        height: "Height (inch/cm)",
-        maxweight: "Maximum Weight",
-        materialweight: "Material Weight",
+        Name: "Dimension Code",
+        Length: "Length (inch/cm)",
+        Width: "Width (inch/cm)",
+        Height: "Height (inch/cm)",
         IsActive: "Status",
         // Name: `{${formFieldSections.masterFormFields.name.length} x ${formFieldSections.masterFormFields.name.width} x ${formFieldSections.masterFormFields.name.height}}`,
     },
@@ -115,22 +113,22 @@ export const dimensionsMaster = {
             bindData:false
           },
           {
-            name: "code",
+            name: "Name",
             label: 'Dimension Code',
             type: 'text',
           }, 
           {
-            name: "length",
+            name: "Length",
             label: 'Length (inch/cm)',
             type: 'text',
           },
           {
-            name: "width",
+            name: "Width",
             label: 'Width (inch/cm)',
             type: 'text',
           },
           {
-            name: "height",
+            name: "Height",
             label: 'Height (inch/cm)',
             type: 'text',
           },
