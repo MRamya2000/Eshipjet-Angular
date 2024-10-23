@@ -2338,14 +2338,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   showPopup(type) {
-    this.showOverlayPopup = true;
+    this.showSidebarOverlay = true;
     this.addressBookpopup.display = true;
     this.formType = type;
     this.refreshDataFlag = true
   }
 
   handlePopupClose() {
-    this.showOverlayPopup = false;
+    this.showSidebarOverlay = false;
   }
 
   checkAddressIsValid(address: any) {
