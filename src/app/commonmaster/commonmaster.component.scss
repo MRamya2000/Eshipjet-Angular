@@ -1349,6 +1349,18 @@ background-color: rgba(0, 0, 0, 0.5);
 z-index: 1000;
 }
 
+.user-role-assignment-cls{
+width: 30% !important;
+}
+.statuse-colorPicker-cls{
+  width: auto;
+  margin-top: 18px;
+}
+.statuse-status-cls{
+  width: auto;
+
+}
+
 ::ng-deep .p-checkbox .p-checkbox-box {
   margin-top: -6px !important;
 }

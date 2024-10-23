@@ -39,14 +39,14 @@ export const shipmentStatusMaster = {
         "visible": true,
         "datatype": "string"
       },
-      // {
-          // "header": "Status",
-          // "fieldName": "IsActive",
-          // "fieldType": "inputSwitch",
-          // "editable": false,
-          // "visible": true,
-          // "datatype": "string"
-      // }
+      {
+          "header": "Status",
+          "fieldName": "IsActive",
+          "fieldType": "inputSwitch",
+          "editable": false,
+          "visible": true,
+          "datatype": "string"
+      }
     ],
     
     mandatoryColumns: [
@@ -94,16 +94,21 @@ export const shipmentStatusMaster = {
             name: "colorpicker",
             label: 'Color Picker',
             type: 'colorPicker',
+            labelClass:'statuse-colorPicker-cls',
+            cls: 'statuse-colorPicker-cls',
           },
-          // {
-          //   name: "IsActive",
-          //   label: 'Status',
-          //   type: 'inputSwitch',
-          //   cls: 'switchCls',
-          //   valueType:'boolean'
-          // }
+          {
+            name: "IsActive",
+            label: 'Status',
+            type: 'inputSwitch',
+            cls: 'statuse-status-cls switchCls',
+            valueType:'boolean',
+            labelClass:'statuse-status-cls'
+
+          }
         ]
       }],
-    popupFormHeader: "Add Status",
+    popupAddFormHeader: "Add Status",
+    popupEditFormHeader: "Update Status",
     pageTitle: 'Statuses',
   }

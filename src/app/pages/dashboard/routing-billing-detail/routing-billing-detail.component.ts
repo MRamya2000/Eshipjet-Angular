@@ -53,6 +53,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   selectedCarrier: any;
   returnLabelpopUpData: any = {};
   popupValidation: any = {};
+  showSidebarOverlay: boolean;
   constructor(private xfservice: ERPSHIPService, private dataService: GetAllDataService, private shipNowService: ShipNowService,
     private defaultLocationService: DefaultLocationService,
 
@@ -197,6 +198,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
     }
   }
   onIconClick(event: any, fieldData: any) {
+    this.showSidebarOverlay = true;
     this.popupHeader = fieldData.popupTitle
     this.popupVisible = true;
     this.popupFields = fieldData.popupFields;
@@ -207,6 +209,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
     };
   };
   onPopUpHide(event: any) {
+    this.showSidebarOverlay = false;
     this.popupHeader = "";
     this.popupVisible = false;
     this.popupFields = [];

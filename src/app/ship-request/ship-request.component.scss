@@ -645,3 +645,113 @@ td[rowspan] {
   }
 }
   
+.shipped:hover,.shipped.active{
+  border-bottom: 10px solid  var(--shippedProgress-border-color) !important;
+  translate: 0 -6px;
+  transition: 0.3s;
+  height:32px;
+}
+.tracking:hover,.tracking.active{
+  border-bottom: 10px solid  var(--inTransit-border-color) !important;
+  translate: 0 -6px;
+  transition: 0.3s;
+  height:32px;
+}
+.delivered:hover,.delivered.active{
+  border-bottom: 10px solid  var(--deliveredProgress-border-color) !important;
+  translate: 0 -6px;
+  transition: 0.3s;
+  height:32px;
+}
+.cancelled:hover,.cancelled.active{
+  border-bottom: 10px solid  var(--cancelProgress-border-color) !important;
+  translate: 0 -6px;
+  transition: 0.3s;
+  height:32px;
+}
+.open:hover,.open.active{
+  border-bottom: 10px solid  var(--openProgress-border-color) !important;
+  translate: 0 -6px;
+  transition: 0.3s;
+  height:32px;
+}
+.total:hover,.total.active{
+  border-bottom: 10px solid  var(--totalProgress-border-color) !important;
+  translate: 0 -6px;
+  transition: 0.3s;
+  height:32px;
+}
+
+.pagedetails-header {
+  background-color: #f1f1f1;
+  padding-top: 0px !important;
+}
+
+.titleContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row;
+  width: 100%;
+  margin-top: 0px;
+  padding-left: 18px !important;
+}
+
+.pageTitle {
+  font-size: 22px;
+  line-height: 32.78px;
+  font-weight: bold;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  padding-right: 10px;
+  padding-top: 0px;
+  width: 100%;
+  color: #030927;
+}
+
+.count {
+
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  color: #000 !important;
+}
+
+.thumbtitle {
+  font-size: 17px;
+  font-weight: 400 !important;
+  line-height: 21.86px;
+  text-align: left !important;
+  color: #030927;
+  margin-bottom: 1rem;
+}
+
+.totalProgressbar {
+  height: 25px;
+  width: 100%;
+  padding: 0px;
+  border-radius: 4px 4px 4px 4px;
+  // opacity: 0.7;
+}
+
+.buttonTitle {
+  justify-content: space-between;
+  border-radius: 4px 4px 4px 4px !important;
+  border: 1px solid #4EA732ff !important;
+  background-color: #4EA732ff !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  height: 40px !important;
+  font-family: AvenirNextCyrMedium !important;
+  padding: 10px;
+  text-align: center;
+  line-height: 0px !important;
+  margin-top: 10px !important;
+  cursor: pointer !important;
+  width: 275px;
+}
+.buttonTitle:hover{
+  background-color: #258f1d !important;
+  color:  #fff !important;
+  border-color:1px solid #258f1d !important;
+}

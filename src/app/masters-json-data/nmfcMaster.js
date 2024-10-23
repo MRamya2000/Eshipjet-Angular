@@ -112,6 +112,7 @@ export const nmfcMaster = {
           }
         ]
       }],
-    popupFormHeader: "Add NMFC Class",
+    popupAddFormHeader: "Add NMFC Class",
+    popupEditFormHeader: "Update NMFC Class",
     pageTitle: 'NMFC Classes',
   }

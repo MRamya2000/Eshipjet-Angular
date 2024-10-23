@@ -6,7 +6,7 @@
 
 
 
-<p-sidebar [(visible)]="display" [showCloseIcon]="false" showheader="false" [modal]="false"
+<p-sidebar [(visible)]="display" [showCloseIcon]="false" showheader="false" [modal]="false" (onHide)="handleSidebarHide()"
     [baseZIndex]="1000" position="right" [style]="{'width': '55%','overflow':'hidden !important', 'height': '100vh'}" styleClass="shipHistoryPopup">
 
     <ng-template pTemplate="header">  

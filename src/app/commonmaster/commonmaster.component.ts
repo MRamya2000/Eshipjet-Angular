@@ -22,6 +22,7 @@ import {nmfcMaster} from '../masters-json-data/nmfcMaster';
 import {motMaster} from '../masters-json-data/motMaster';
 import {packageTypesMaster} from '../masters-json-data/packageTypesMaster';
 import {smtpConfigurationMaster} from '../masters-json-data/smtpConfigurationMaster';
+import { CookieService } from 'ngx-cookie-service';
 
 
 
@@ -62,7 +63,6 @@ export class CommonMasterComponent {
 
  columns:any;
  mandatoryColumns:any;
- popupFormHeader:any;
  pageTitle:any;
  formFieldSections:any;
 
@@ -103,12 +103,16 @@ export class CommonMasterComponent {
   locationMasterData:any = {};
   actionableDropdowns: any;
   booleanTypeFields:any = [];
+  xLocationId: any;
+  popupAddFormHeader: any;
+  popupEditFormHeader: any;
 
   constructor(
     private xfservice: ERPSHIPService,
     private userdata: UserDataService,
     private zIndexService : ZIndexService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private cookieService: CookieService,
 
   ) {
   }
@@ -138,6 +142,8 @@ export class CommonMasterComponent {
   }
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
+    this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+
     this.resetForm()
    // this.locationData = this.storageService.getItem('data');
    
@@ -146,14 +152,23 @@ export class CommonMasterComponent {
       this.ConfigKey = this.currentMaster?.configKey;
       this.columns = this.currentMaster?.columns;
       this.mandatoryColumns = this.currentMaster?.mandatoryColumns;
-      this.popupFormHeader = this.currentMaster?.popupFormHeader;
+      this.popupAddFormHeader = this.currentMaster?.popupAddFormHeader;
+      this.popupEditFormHeader = this.currentMaster?.popupEditFormHeader;
       this.pageTitle = this.currentMaster?.pageTitle;
       this.formFieldSections = this.currentMaster?.formFieldSections;
     });
     
     // Call the service method to post the column conf   masterPageData
     let actionableDropdowns = [];
-    this.xfservice.getLocationMasterData().subscribe((data) => {
+    const payload = {
+      "locationid": this.xLocationId,
+      "defaultmodules": [
+        "location",
+        "countrylist",
+        "carriers"
+      ]
+    }
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
       this.locationMasterData = data;
       this.formFieldSections.forEach((section)=>{
         section?.masterFormFields?.forEach((field)=>{

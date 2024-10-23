@@ -1078,7 +1078,7 @@ export class BatchShippingComponent {
       // Set the default date to be one week back from today
     const currentDate = new Date();
     const oneWeekBack = new Date();
-    oneWeekBack.setDate(currentDate.getDate() - 7);
+    oneWeekBack.setDate(currentDate.getDate() - 6);
 
     this.filters['shipDateFrom'] = oneWeekBack;
     this.filters['shipDateTo'] = currentDate;

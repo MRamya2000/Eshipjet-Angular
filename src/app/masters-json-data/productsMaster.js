@@ -384,6 +384,7 @@ export const productsMaster = {
           }
         ]
       }],
-    popupFormHeader: "Add Product",
+    popupAddFormHeader: "Add Product",
+    popupEditFormHeader: "Update Product",
     pageTitle: 'Products',
   }

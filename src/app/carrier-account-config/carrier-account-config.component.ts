@@ -366,7 +366,7 @@ export class CarrierAccountConfigComponent {
         'MeterId':'',
         'HubId':'',
         'EDOC':'',
-        'FuelChanges':'',
+        'FuelCharges':'',
         'LabelType':'',
         'IsActive':true,
       }],

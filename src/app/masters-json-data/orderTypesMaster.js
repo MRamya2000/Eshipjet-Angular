@@ -95,6 +95,7 @@ export const orderTypes = {
           }
         ]
       }],
-    popupFormHeader: "Add Order Type",
+    popupAddFormHeader: "Add Order Type",
+    popupEditFormHeader: "Update Order Type",
     pageTitle: 'Order Types',
   }

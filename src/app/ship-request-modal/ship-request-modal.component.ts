@@ -357,6 +357,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     COMPANY:'Company'
   };
   returnLabelpopUpSavedData: any = {};
+  showSidebarOverlay: boolean;
   receiveData(data: any) {
     this.finalColumns = data.map(col=> ({...col}));
     this.allColumns = data.map(col=> ({...col}));
@@ -3934,6 +3935,7 @@ returnLabelCheckbox(evt){
   }
 }
 onReturnLblIconClick(evt){
+  this.showSidebarOverlay = true;
   console.log(this.returnLabelChecked);
   this.returnLabelPopup = this.returnLabelChecked ? true : false;
   if(this.returnLabelPopup){
@@ -3943,6 +3945,7 @@ onReturnLblIconClick(evt){
 
 }
 onReturnLblPopupHide(evt){
+  this.showSidebarOverlay = false;
   this.returnLabelPopup = false;
   this.returnLabelpopUpData={};
 }
