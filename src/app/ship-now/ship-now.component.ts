@@ -483,10 +483,14 @@ export class ShipNowComponent {
       this.warningPopup.showWarning('Please Enter Company Name');
       return false;
     }
-    // if (!formValues?.CarrierDetails?.Carrier) {
-    //   this.warningPopup.showWarning('Please select Ship Method');
-    //   return false;
-    // }
+    if (!formValues?.CarrierDetails?.Carrier) {
+      this.warningPopup.showWarning('Please select Ship Method');
+      return false;
+    }
+    if (!formValues?.CarrierDetails?.ServiceName) {
+      this.warningPopup.showWarning('Please select Service Name');
+      return false;
+    }
     if (!formValues?.HeaderInfo?.documentNumber) {
       this.warningPopup.showWarning('Enter Delivery/Shipment #');
       return false;
