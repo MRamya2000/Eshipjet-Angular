@@ -151,7 +151,7 @@
 </div>
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
 
-<p-sidebar [(visible)]="addRoleFlag" position="right"  [dismissible]="false" [style]="{'width': '70%', 'height': '100vh','margin-top':'-4rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
+<p-sidebar *ngIf="isDataLoaded" [(visible)]="addRoleFlag" position="right"  [dismissible]="false" [style]="{'width': '70%', 'height': '100vh','margin-top':'-4rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
   <ng-template pTemplate="header">
     <div class="col-7 py-0 header-title">      
     <span class="font-semibold text-xl col-7 header-sec" *ngIf="!isEditFlag">Create Role</span>
