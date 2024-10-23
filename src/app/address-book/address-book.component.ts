@@ -390,7 +390,7 @@ export class AddressBookComponent {
   
   editSidebar(data){
     this.AddSidebar('Add')
-    this.formData=data;
+    this.formData= JSON.parse(JSON.stringify(data));
     this.isEditFlag=true;
   }
   downloadFile(): void {

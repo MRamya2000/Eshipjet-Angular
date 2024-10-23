@@ -296,7 +296,7 @@ export class LocationComponent {
   }
   editLocationSidebar(data){
     this.locationSidebar('Add')
-    this.locationdata=data;
+    this.locationdata=JSON.parse(JSON.stringify(data));
     this.isEditLocation=true;
   }
   downloadFile(): void {

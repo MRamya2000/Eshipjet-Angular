@@ -320,7 +320,7 @@ export class CarrierAccountConfigComponent {
     this.zIndexService.setZIndex(true);
     this.addcarrierAccountFlag = true;
     this.showSidebarOverlay = true;
-    this.carrierAccountsFormData = data;
+    this.carrierAccountsFormData = JSON.parse(JSON.stringify(data));
   }
   downloadFile(): void {
     alert('DOWNLAOD STARTED');
