@@ -1,12 +1,11 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
-import fedExFields, { FedExPopupFieldActionItems, fedExPopUpOptionalFields } from "./additional-info-details-data/fedExFields";
+import fedExFields, { FedExPopupFieldActionItems,fedExRequirePopupfields } from "./additional-info-details-data/fedExFields";
 import upsFields, { UPSPopupFieldActionItems } from "./additional-info-details-data/upsFields";
 import uspsFields from "./additional-info-details-data/uspsFields";
 import ltlGeneric from "./additional-info-details-data/ltlGeneric";
 import { ERPSHIPService } from '../../../../app/erpship.service';
 import { GetAllDataService } from 'src/app/services/ship-now/get-all-data.service';
 import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
-import { WarningPopupComponent } from 'src/app/popup/warning-popup/warning-popup.component';
 import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
 
 @Component({
@@ -19,10 +18,11 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   @Input() refreshFlag: boolean = false;
   @Input() returnLabel: any = {}
   todayDate: Date = new Date();
-  @Input() shipFromData: any = {}
+  @Input() shipFromData: any = {};
   @Output() additionalOptPopupData = new EventEmitter<any>();
   @Output() additionalOptionsData = new EventEmitter<any>();
-  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+  @Input() shpReqSpecialServiceType: any = []
+  @Output() showWarning = new EventEmitter<any>();
   Original_LocationMasterData: any;
   carrierData: any[] = [];
   allCarrierServicesData: any[] = [];
@@ -53,6 +53,11 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   selectedCarrier: any;
   returnLabelpopUpData: any = {};
   popupValidation: any = {};
+  openedPopUp:string="";
+  popupFieldActionItems :any= {
+    'UPS':UPSPopupFieldActionItems,
+    'FedEx':FedExPopupFieldActionItems
+  }
   showSidebarOverlay: boolean;
   constructor(private xfservice: ERPSHIPService, private dataService: GetAllDataService, private shipNowService: ShipNowService,
     private defaultLocationService: DefaultLocationService,
@@ -66,16 +71,8 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
       'YRC': ltlGeneric
     };
     this.popupValidation = {
-      FedEx: fedExPopUpOptionalFields,
-      UPS: fedExPopUpOptionalFields
-    }
-    this.additionalOptionPopupData = {
-      'UPS': {
-        ...UPSPopupFieldActionItems
-      },
-      'FedEx': {
-        ...FedExPopupFieldActionItems
-      },
+      FedEx: fedExRequirePopupfields,
+      UPS: fedExRequirePopupfields
     }
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
@@ -124,12 +121,11 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         this.shipment.CarrierDetails.ShippingAccount = this.shipment['CarrierDetails']['ShippingAccount']
         this.shipment.CarrierDetails.Note = this.shipment['CarrierDetails']['Note']
         this.dataService.setRoutingAndBillingData(this.shipment);
-      } else {
+      } else if(changes['shipFromData']){
         this.additionalOptionPopupData = {
-          [this.selectedCarrier]: {
-            returnLabel: this.shipFromData
-          }
+          returnLabel: this.shipFromData
         }
+      this.additionalOptPopupData.emit(this.additionalOptionPopupData);
         this.returnLabelpopUpData = this.shipFromData;
       }
 
@@ -150,14 +146,20 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
       this.thirdPartyFlag = false;
       this.shipment.CarrierDetails.PaymentType = this.paymentTypes[0];
     }
+    if(this.shpReqSpecialServiceType.includes('RETURN')){
+      this.additionalOptionsFormData.returnLabel = true;
+      this.onAdditionalInfoCheckbox({name:'returnLabel'},'',true)
+    }
   }
   onCarrierChange(event) {
     if (event != undefined) {
       const value = event?.value?.CarrierName || event.CarrierName;
       this.selectedCarrier = value;
       this.selectedCarrierData = this.detailsData[value] || [];
+      this.additionalOptionPopupData = {...this.popupFieldActionItems[value]};
       if (Object.keys(this.returnLabel).length && this.returnLabel && this.returnLabel?.name == "returnLabel") {
-        this.additionalOptionsFormData.returnLabel = this.returnLabel?.visible;
+        // this.additionalOptionsFormData.returnLabel = this.returnLabel?.visible;
+        this.onAdditionalInfoCheckbox({name:"returnLabel"})
       }
       this.carrierServiceData = this.allCarrierServicesData.filter((rec) => {
         return rec.CarrierName == value;
@@ -205,23 +207,31 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
       cls: "",
       containerNames: []
     };
+    this.returnLabelpopUpData = this.getDefaultPopupFieldsData(this.additionalOptionPopupData,true);
+    this.openedPopUp = fieldData.name;
   };
+  getDefaultPopupFieldsData(mainFields = {},isIconClick = false){
+    let defaultObj = {};
+    if(mainFields && Object.keys(mainFields).length){
+      for(let mainField in mainFields ){
+        defaultObj[mainField]={};
+        if(Object.keys(mainField).length){
+          for(let field in mainFields[mainField]){
+            defaultObj[mainField][field] = isIconClick ? mainFields[mainField][field] : '';
+          }
+        }
+      }
+    }
+    return defaultObj;
+  }
   onPopUpHide(event: any) {
     this.showSidebarOverlay = false;
     this.popupHeader = "";
     this.popupVisible = false;
     this.popupFields = [];
     this.popupCls = "";
-    this.additionalOptionPopupData = {
-      'UPS': {
-        ...UPSPopupFieldActionItems
-      },
-      'FedEx': {
-        ...FedExPopupFieldActionItems
-      },
-    }
-    this.returnLabelpopUpData = {};
-
+    this.openedPopUp = "";
+    this.returnLabelpopUpData = this.getDefaultPopupFieldsData(this.popupFieldActionItems[this.selectedCarrier]);
   }
   onAddDetailsDropdownChange(event, data: any) {
   };
@@ -322,45 +332,31 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   }
   onAdditionalServicePopSave() {
     if (this.validatePopUpFields()) {
+      this.additionalOptionPopupData = this.getDefaultPopupFieldsData(this.returnLabelpopUpData,true);
       this.additionalOptPopupData.emit(this.additionalOptionPopupData);
       this.popupVisible = false;
     }
-
   }
   onAdditioanlOptPopupInput(evt, fieldData) {
-    this.additionalOptionPopupData = {
-      ...this.additionalOptionPopupData,
-      [this.selectedCarrier]: {
-        ...this.additionalOptionPopupData[this.selectedCarrier],
-        [fieldData?.parentName]: {
-          ...this.additionalOptionPopupData[this.selectedCarrier][fieldData?.parentName],
-          [fieldData?.name]: evt
-        }
-      }
-    }
   }
-  onAdditionalInfoCheckbox(evt, field) {
+  onAdditionalInfoCheckbox(field,val?,flag?) {
     this.additionalOptionsData.emit(this.additionalOptionsFormData);
+    if(field?.name == 'returnLabel' && flag && Object.keys(this.returnLabelpopUpData).length == 0 ){
+      this.returnLabelpopUpData = this.shipFromData;
+    }
   }
   validatePopUpFields() {
-    let Optfields = this.popupValidation[this.selectedCarrier],
+    let checkBoxActions = this.popupValidation?.[this.selectedCarrier]?.[this.openedPopUp],
       validFlag = true,
       warning = "";
-    for (let field in this.shipFromData) {
-      if (!this.returnLabelpopUpData.hasOwnProperty(field)) {
+    for (let field in checkBoxActions) {
+      if(!this.returnLabelpopUpData[this.openedPopUp]?.[field]){
         validFlag = false;
-        warning = field + " is Required";
-        break;
-
-      }
-
-      if ((!Optfields.hasOwnProperty(field)) && !this.returnLabelpopUpData[field]) {
-        validFlag = false;
-        warning = field + " is Required";
+        warning = checkBoxActions[field] + " is Required";
         break;
       }
     }
-    !validFlag && warning && this.warningPopup?.showWarning(warning);
+    !validFlag && warning && this.showWarning.emit(warning);
     return validFlag;
   }
 
