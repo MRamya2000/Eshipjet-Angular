@@ -12,6 +12,7 @@ import { ZIndexService } from '../services/zindex.service';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import * as XLSX from 'xlsx';
+import { CookieService } from 'ngx-cookie-service';
 
 interface ModuleConfig {
   [key: string]: string[];
@@ -105,6 +106,7 @@ export class UserRolesComponent implements OnInit {
   constructor(private xfservice: ERPSHIPService,
     private userdata: UserDataService,
     private zIndexService : ZIndexService,
+    private cookieService: CookieService,
 
   ) {
   }
@@ -112,7 +114,14 @@ export class UserRolesComponent implements OnInit {
   ngOnInit(): void {
     this.masterList= masterList;
     this.moduleList= moduleList;
-    this.xfservice.getLocationMasterData().subscribe((data) => {
+    this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    const payload = {
+    "locationid": this.xLocationId,
+    "defaultmodules": [
+      "location",
+    ]
+  }
+  this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
       this.locationMasterData = data;
       this.xLocationId=this.locationMasterData.xLocationId
@@ -212,7 +221,7 @@ export class UserRolesComponent implements OnInit {
     this.zIndexService.setZIndex(true);
     this.addRoleFlag=true;
     this.showSidebarOverlay = true;
-    this.roleFormData=data;
+    this.roleFormData=JSON.parse(JSON.stringify(data));
   }
   
   save(){

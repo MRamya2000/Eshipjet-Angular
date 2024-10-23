@@ -11,6 +11,7 @@ import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.comp
 import { ZIndexService } from '../services/zindex.service';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import * as XLSX from 'xlsx';
+import { CookieService } from 'ngx-cookie-service';
 
 interface ModuleConfig {
   [key: string]: string[];
@@ -154,6 +155,7 @@ export class CostCenterComponent {
     private xfservice: ERPSHIPService,
     private userdata: UserDataService,
     private zIndexService : ZIndexService,
+    private cookieService: CookieService,
   ) {
   }
   
@@ -179,10 +181,18 @@ export class CostCenterComponent {
 
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
+    this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+
     this.resetForm()
    // this.locationData = this.storageService.getItem('data');
 
-   this.xfservice.getLocationMasterData().subscribe((data) => {
+   const payload = {
+    "locationid": this.xLocationId,
+    "defaultmodules": [
+      "location",
+    ]
+  }
+  this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
     this.locationMasterData = data;
     this.xLocationId=this.locationMasterData.xLocationId
     this.locations = Object.assign(this.locationMasterData['location']);
@@ -250,7 +260,7 @@ export class CostCenterComponent {
     this.zIndexService.setZIndex(true);
     this.addCostCenterFlag=true;
     this.showSidebarOverlay = true;
-    this.costCenterFormData=data;
+    this.costCenterFormData=JSON.parse(JSON.stringify(data));
   }
   downloadFile(): void {
     alert('DOWNLAOD STARTED');

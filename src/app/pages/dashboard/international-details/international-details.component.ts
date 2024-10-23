@@ -140,7 +140,7 @@ export class InternationalDetailsComponent implements OnInit {
     { label: 'Ship Method 1', value: 'Ship Method 1' },
     { label: 'Ship Method 2', value: 'Ship Method 2' }
   ];
-  TermsOfShipment = [{ value: '', label: 'select' },
+  TermsOfShipment = [{ value: '', label: 'Select' },
     { value: 'CFR', label: 'Cost and Freight' },
     { value: 'CIF', label: 'Cost Insurance and Freight' },
     { value: 'CIP', label: 'Carraige Insurance Paid' },
@@ -155,13 +155,13 @@ export class InternationalDetailsComponent implements OnInit {
     { value: 'FCA', label: 'Free Carrier' }
   ];
 
-  DocumentsContentType = [{ value: '', label: 'select' },
+  DocumentsContentType = [{ value: '', label: 'Select' },
     { value: 'DERIVED', label: 'Derived' },
     { value: 'DOCUMENTS_ONLY', label: 'Documents_Only' },
     { value: 'NON_DOCUMENTS', label: 'Non_Documents' }
   ];
 
-  ReasonForExport = [{ value: '', label: 'select' },
+  ReasonForExport = [{ value: '', label: 'Select' },
     { value: 'SOLD', label: 'Sold' },
     { value: 'SAMPLE', label: 'Sample' },
     { value: 'NOT_SOLD', label: 'Not_Sold' },
@@ -170,13 +170,13 @@ export class InternationalDetailsComponent implements OnInit {
     { value: 'REPAIR_AND_RETURN', label: 'Repair_And_Return' },
     { value: 'MERCHANDISE', label: 'Merchandise' }
   ];
-  INTDutiesTaxes = [{ value: '', label: 'select' },
+  INTDutiesTaxes = [{ value: '', label: 'Select' },
     { value: 'RECIPIENT', label: 'Recipient' },
     { value: 'SENDER', label: 'Sender' },
     { value: 'THIRDPARTY', label: 'ThirdParty' },
     { value: 'COLLECT', label: 'Collect' }
   ];
-  B13AFilingOption = [{ value: '', label: 'select' },
+  B13AFilingOption = [{ value: '', label: 'Select' },
     { value: 'NOT_REQUIRED', label: 'Not_Required' },
     { value: 'FEDEX_TO_STAMP', label: 'Fedex_To_Stamp' },
     { value: 'FILED_ELECTRONICALLY', label: 'Filed_ElectronicallY' },

@@ -101,6 +101,7 @@ export class ShipNowComponent {
   additionalOptPopupData: any = {};
   additionalOptionsFormData: any;
   cartonizationValue: any;
+  ShipmentSpecialServiceType:any=[];
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -366,7 +367,7 @@ export class ShipNowComponent {
     if (dataFromShipRequest) {
       this.migrateTab("Pack");
     }
-
+    this.ShipmentSpecialServiceType = dataFromShipRequest?.ShipmentSpecialServiceTyeps || [];
     this.voidPayload = this.isShippedRecord
       ? this.constructVoidPayload(
         dataFromShipRequestCarrierDetails,
@@ -586,8 +587,7 @@ export class ShipNowComponent {
     let ShipmentSpecialServiceTypes = [],
       ShipmentLevelSpecialServices = {},
       payload: any = {},
-      addOptCarData = this?.additionalOptPopupData[routingBillCarrierName] || {},
-      returnLabelPopupData = addOptCarData?.returnLabel || {},
+      returnLabelPopupData = this?.additionalOptPopupData?.returnLabel || {},
       returnLableFlag = (this.additionalOptionsFormData?.returnLabel && Object.keys(returnLabelPopupData).length) ? true : false;
     if ((routingBillCarrierName == "FedEx" || routingBillCarrierName == 'UPS') && Object.keys(this.returnLabel).length) {
 
@@ -618,19 +618,6 @@ export class ShipNowComponent {
         Location: dashboardData?.Location ?? '',
         ERP: dashboardData?.ERP ?? '',
         TotalWeight: dashboardData?.TotalWeight ?? '',
-      },
-      Shipper: {
-        COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
-        CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
-        ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? null,
-        ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
-        CITY: shipToFromData?.ShipFrom?.CITY ?? null,
-        STATE: shipToFromData?.ShipFrom?.STATE ?? null,
-        ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
-        COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
-        PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
-        EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
       },
       ShipTo: {
         COMPANY: shipToFromData?.ShipTo?.COMPANY ?? null,
@@ -814,7 +801,20 @@ export class ShipNowComponent {
       PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
       EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
     }
-    payload = { ...payload, CarrierDetails, ShipFrom };
+    let Shipper = {
+      COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
+      CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
+      ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
+      ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? null,
+      ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
+      CITY: shipToFromData?.ShipFrom?.CITY ?? null,
+      STATE: shipToFromData?.ShipFrom?.STATE ?? null,
+      ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
+      COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
+      PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
+      EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+    }
+    payload = { ...payload, CarrierDetails, ShipFrom,Shipper };
     if (this.autoPackEnabled) {
       if (dataFromShipRequest?.Packages.length === 0) {
         this.packAllItems(dataFromShipRequest);
@@ -1325,7 +1325,7 @@ export class ShipNowComponent {
       if (this.autoPackEnabled) {
         this.sharedService.setAutopack(this.autoPackEnabled);
 
-        if (dataFromShipRequest.Packages.length === 0) {
+        if ((dataFromShipRequest?.Packages || []).length === 0) {
           this.packAllItems(dataFromShipRequest);
 
           return;
@@ -1834,6 +1834,9 @@ export class ShipNowComponent {
   additionalOptionsFormDataEvt(data) {
     this.additionalOptionsFormData = data;
 
+  }
+  showRouteBillWarning(warn = ""){
+    this.warningPopup.showWarning(warn);
   }
 
 }

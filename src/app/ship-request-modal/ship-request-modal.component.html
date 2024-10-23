@@ -1054,12 +1054,12 @@
     
 </div>
 <p-sidebar [(visible)]="returnLabelPopup" styleClass="popupCls" showCloseIcon="false" position="right" [baseZIndex]="10000" [modal]="false"
-    [style]="{width:'39%',height:'100vh'}" (onHide)="onReturnLblPopupHide($event)">
+    [style]="{width:'39%',height:'100vh'}" (onHide)="onReturnLblPopupHide()">
     <ng-template pTemplate="header">
         <div #sidebarContent>
             <div class="siderbar-header-container">
                 <div class="font-semibold text-xl">Return Label</div>
-                <div class="close-icon-container" (click)="closeReturnLable()">
+                <div class="close-icon-container" (click)="onReturnLblPopupHide()">
                     <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
                 </div> 
             </div>
@@ -1086,7 +1086,7 @@
     </ng-template>
     <ng-template pTemplate="footer">
         <div class="footer-section-container">
-            <button (click)="closeReturnLable()" class="frieghtCancelBtn">Cancel</button>
+            <button (click)="onReturnLblPopupHide()" class="frieghtCancelBtn">Cancel</button>
             <button (click)="onReturnLblPopUpSave()" class="frieghtReviewBtn">Buy and Print</button>
         </div>
     </ng-template>

@@ -24,11 +24,12 @@ import {packageTypesMaster} from '../masters-json-data/packageTypesMaster';
 import {smtpConfigurationMaster} from '../masters-json-data/smtpConfigurationMaster';
 import { CookieService } from 'ngx-cookie-service';
 import { incotermsMaster } from '../masters-json-data/incotermsMaster';
+import { dimensionsMaster } from '../masters-json-data/dimensionMaster';
 
 
 
 
-interface ModuleConfig {
+interface ModuleConfig {  
   [key: string]: string[];
 }
 
@@ -54,6 +55,7 @@ export class CommonMasterComponent {
     packageTypesMaster,
     smtpConfigurationMaster,
     incotermsMaster,
+    dimensionsMaster,
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
@@ -167,7 +169,8 @@ export class CommonMasterComponent {
       "defaultmodules": [
         "location",
         "countrylist",
-        "carriers"
+        "carriers",
+        "roles"
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
@@ -263,7 +266,7 @@ export class CommonMasterComponent {
   editMasterPageData(data){
     this.isEditFlag=true
     this.masterSidebar('Add')
-    this.masterFormData=data;
+    this.masterFormData=JSON.parse(JSON.stringify(data));
   }
   downloadFile(): void {
     alert('DOWNLAOD STARTED');
@@ -321,7 +324,7 @@ this.masterFormData={
   "UpdatedUser":  this.userContext.body.user_id,
   "CreatedDate":new Date(),
   "UpdatedDate":new Date(),
-  "emailPriority": "Low"
+  "emailPriority": "Low",
 }
 }
 

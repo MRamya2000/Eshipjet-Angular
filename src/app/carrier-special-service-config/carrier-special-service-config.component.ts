@@ -148,8 +148,8 @@ export class CarrierSpecialServiceConfigComponent implements OnInit {
   //Edit Special Service
   editSpecialService(ssdata: any) {
     this.saveButtonTitle = 'Update'
-    this.currentSelectedCarrier = ssdata.carrier;
-    this.specialServiceData = ssdata.details;
+    this.currentSelectedCarrier = JSON.parse(JSON.stringify(ssdata.carrier));
+    this.specialServiceData = JSON.parse(JSON.stringify(ssdata.details));
     this.specialServiceDialog_flag = true;
   }
 

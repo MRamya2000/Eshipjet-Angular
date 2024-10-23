@@ -12,6 +12,7 @@ import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.comp
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import { LoqateService } from '../loqate.service';
 import * as XLSX from 'xlsx';
+import { CookieService } from 'ngx-cookie-service';
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -268,19 +269,15 @@ export class AddressBookComponent {
   userContext: any;
   dataBackup: any;
   costCenterOptions: any;
+  xLocationId: any;
   constructor(
     private xfservice: ERPSHIPService,
     private zIndexService : ZIndexService,
     private userdata: UserDataService,
-    private loqateService:LoqateService
+    private loqateService:LoqateService,
+    private cookieService: CookieService,
 
   ) {
-    this.xfservice.getLocationMasterData().subscribe((data) => {
-      this.countries = data.countrylist;
-      this.costCenterOptions=data.costcenter;
-    
-    });
-
   }
   
   
@@ -305,10 +302,31 @@ export class AddressBookComponent {
 
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
+    this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.resetForm()
    // this.arrayData = this.storageService.getItem('data');
 
+
+   const payload = {
+    "locationid": this.xLocationId,
+    "defaultmodules": [
+      "location",
+      "countrylist",
+      "costcenter"
+    ]
+  }
+  this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+    this.countries = data.countrylist;
+    this.costCenterOptions=data.costcenter;
+    this.loadMaster();
+  
+  });
+
     // Call the service method to post the column conf
+  
+  }
+
+  loadMaster(){
     this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
       this.dataBackup = data.map(item=> item.details)
       if(this.dataBackup != undefined)
@@ -339,7 +357,6 @@ export class AddressBookComponent {
         }
     });
   }
-
   // AddSidebar(){
   //   this.resetForm()
   //   this.isEditFlag=false;
@@ -373,7 +390,7 @@ export class AddressBookComponent {
   
   editSidebar(data){
     this.AddSidebar('Add')
-    this.formData=data;
+    this.formData= JSON.parse(JSON.stringify(data));
     this.isEditFlag=true;
   }
   downloadFile(): void {

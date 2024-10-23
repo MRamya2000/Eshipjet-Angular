@@ -119,62 +119,6 @@ export const userMaster = {
       "editable": false,
       "visible": true,
       "datatype": "string"
-    },
-    {
-      "header": "Email Active",
-      "fieldName": "emailActive",
-      "fieldType": "inputSwitch",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
-      "header": "SMS Active",
-      "fieldName": "smsActive",
-      "fieldType": "inputSwitch",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
-      "header": "Whatsapp Active",
-      "fieldName": "whatsappActive",
-      "fieldType": "inputSwitch",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
-      "header": "Received Active",
-      "fieldName": "receivedActive",
-      "fieldType": "inputSwitch",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
-      "header": "Delivered Active",
-      "fieldName": "deliveredActive",
-      "fieldType": "inputSwitch",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
-      "header": "Exp Active",
-      "fieldName": "expActive",
-      "fieldType": "inputSwitch",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
-      "header": "All Status Active",
-      "fieldName": "allstatusActive",
-      "fieldType": "inputSwitch",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
     }
   ],
   
@@ -296,7 +240,7 @@ export const userMaster = {
           label: 'Role Assignment',
           type: 'dropdown',
           options: [],
-          mappedOptionList: '',
+          mappedOptionList: 'roles',
           optionLabel: 'name',
           optionValue: 'code',
           cls:'user-role-assignment-cls'
