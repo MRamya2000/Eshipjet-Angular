@@ -256,7 +256,7 @@
           </div>
           <div class="switch-container col-2 pr-1" style="padding-top: 1rem !important;">      
             <label class="col-7 p-0 pr-1 mb-2 ml-1" for="RFIDTag" style="text-align: right;margin-right: 10px;">RFID</label>
-            <p-checkbox class="pb-3 pt-2" id="RFIDTag" [(ngModel)]="formData.RFIDTag" ></p-checkbox>
+            <p-checkbox class="pb-3 pt-2" id="RFIDTag" [binary]="true" [(ngModel)]="formData.RFIDTag" ></p-checkbox>
           </div>
          
         </div> 
