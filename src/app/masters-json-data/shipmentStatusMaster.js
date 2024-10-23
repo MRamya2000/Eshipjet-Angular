@@ -94,13 +94,17 @@ export const shipmentStatusMaster = {
             name: "colorpicker",
             label: 'Color Picker',
             type: 'colorPicker',
+            labelClass:'statuse-colorPicker-cls',
+            cls: 'statuse-colorPicker-cls',
           },
           {
             name: "IsActive",
             label: 'Status',
             type: 'inputSwitch',
-            cls: 'switchCls',
-            valueType:'boolean'
+            cls: 'statuse-status-cls switchCls',
+            valueType:'boolean',
+            labelClass:'statuse-status-cls'
+
           }
         ]
       }],
