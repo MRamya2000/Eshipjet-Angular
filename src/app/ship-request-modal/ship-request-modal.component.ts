@@ -268,7 +268,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       name: "COMPANY",
       type: "text",
       value: "",
-      cls: "px-2",
       parentName: "returnLabel"
     },
 
@@ -277,7 +276,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       type: "text",
       value: "",
       name: "ADDRESS_LINE1",
-      cls: "px-2",
+      cls: "pr-2",
       parentName: "returnLabel"
     },
     {
@@ -285,7 +284,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       type: "text",
       value: "",
       name: "ADDRESS_LINE2",
-      cls: "pr-2",
       parentName: "returnLabel"
     },
     {
@@ -293,7 +291,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       type: "text",
       value: "",
       name: "ADDRESS_LINE3",
-      cls: "px-2",
+      cls: "pr-2",
       parentName: "returnLabel"
     },
     {
@@ -301,7 +299,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       type: "text",
       value: "",
       name: "COUNTRY",
-      cls: "equalTwo",
       parentName: "returnLabel"
     },
     {
@@ -309,7 +306,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       type: "text",
       value: "",
       name: "STATE",
-      cls: "equalTwo pr-2",
+      cls: "pr-2",
       parentName: "returnLabel"
     },
     {
@@ -317,7 +314,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       type: "text",
       value: "",
       name: "CITY",
-      cls: "px-2",
       parentName: "returnLabel"
     },
     {
@@ -333,7 +329,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       type: "text",
       value: "",
       name: "PHONE",
-      cls: "px-2",
       parentName: "returnLabel"
     },
 

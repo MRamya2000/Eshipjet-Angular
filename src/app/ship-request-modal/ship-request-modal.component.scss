@@ -404,6 +404,7 @@
   align-items: center;
   width: 100%;
   padding: 20px !important;
+  padding-left: 4px !important;
 }
 
 .close-icon-container {
@@ -749,12 +750,11 @@
   border: 1px solid #8e9096;
 }
 label {
-  color: #8d8d8d !important;
-  font-size: 14px !important;
-  font-weight: 400;
-  line-height: 17.15px;
-  text-align: left;
+  font-size: 16px !important;
   font-family: AvenirNextCyrMedium !important;
+  color: #8d8d8d !important;
+  margin-right: 1rem;
+  padding-bottom: 0.5rem;
 }
 ::ng-deep .addressline-txtbox {
   height: 40px !important;
@@ -1113,6 +1113,7 @@ label {
 ::ng-deep .p-sidebar .p-sidebar-header {
   padding-top: 0px !important;
   padding-bottom: 0px !important;
+  height: 70px !important;
 }
 .summary-card {
   width: 75%;
@@ -1170,13 +1171,13 @@ hr {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 0.6rem;
+  padding-top: 1rem;
   margin: 0px !important;
-  padding-bottom: 0.6rem;
+  padding-bottom: 1rem;
   padding-left: 0px !important;
   padding-right: 0px !important;
   position: relative;
-  bottom:-36%;
+  bottom: -32.5%;
 }
 // ::ng-deep .p-dialog {
 //   height: 120rem !important;
@@ -1443,7 +1444,8 @@ hr {
   border-radius: 4px !important;
   height: auto;
   padding: 0.5rem !important;
-  padding-left: 15px !important;
+  padding-bottom: 1rem !important;
+  padding-left: 17px !important;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 .subTitle{
@@ -1467,12 +1469,13 @@ hr {
   padding-right: 0px;
   padding-top: 0px;
   // height: 385px;
+  margin-top: 0.5rem !important;
   overflow: auto;
 }
 .popupitem{
   display: flex;
   flex-direction: column;
-  margin-top: 12px;
+  margin-top: 14px;
   width:49%;
 }
 .custom-overlay {
