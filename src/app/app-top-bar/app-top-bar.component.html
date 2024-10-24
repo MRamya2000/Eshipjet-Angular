@@ -137,129 +137,36 @@
         <div class="grid m-0">
           <div class="col pl-0">
             <ul class="menu-items-css" style="list-style-type: none;padding-left: 0px;">
-              <li role="menuitem">
-                <a>
-                  <span>Locations </span>
-                </a>
-              </li>
-              <li role="menuitem">
-                <a>
-                  <span>Carriers</span>
-                </a>
-              </li>
-
-              <li role="menuitem">
-                <a>
-                  <span>Tracking Range</span>
-                </a>
-              </li>
-
-              <li role="menuitem">
-                <a><span>Dimensions</span></a>
-              </li>
-              <li role="menuitem"><a><span>Payment Types</span></a></li>
-              <li role="menuitem"><a><span>Cost Center</span></a></li>
-              <li role="menuitem"><a><span>Shipment Status</span></a></li>
-              <li role="menuitem"><a><span>Return Addresses</span></a></li>
-              <li role="menuitem"><a><span>Incoterms</span></a></li>
-              <li role="menuitem"><a><span>Order Types</span></a></li>
-              <li role="menuitem"><a><span>Advanced Routing Guide</span></a></li>
-              <li role="menuitem"><a><span>Handling Charges</span></a></li>
-              <li role="menuitem"><a><span>Reasons Codes</span></a></li>
-              <li role="menuitem"><a><span>LTL Classes</span></a></li>
-              <li role="menuitem"><a><span>NMFC</span></a></li>
-              <li role="menuitem"><a><span>Tracking URLS</span></a></li>
-              <li role="menuitem"><a><span>Commodity Description</span></a></li>
-              <li role="menuitem"><a><span>Embargo</span></a></li>
-              <li role="menuitem"><a><span>MOT</span></a></li>
-              <li role="menuitem"><a><span>Surcharges</span></a></li>
-              <li role="menuitem"><a><span>Dimension Factor</span></a></li>
-              <br>
-              <li role="menuitem"><a><span>ACE AESDirect</span></a></li>
-              <li role="menuitem"><a><span>DG License Configuration</span></a></li>
-              <li role="menuitem"><a><span>Suppliers</span></a></li>
-              <li role="menuitem"><a><span>Supplier Location</span></a></li>
-              <li role="menuitem"><a><span>Supplier User Registration </span></a></li>
-              <li role="menuitem"><a><span>Supplier Advanced Routing Guide</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/location')"><span>Locations </span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/addressbook')"><span>Address Book </span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/users')"><span>Users</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/roles')"><span>Roles</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/carriercatalog')"><span>Carrier Catalog</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/carrierconfiguration')"><span>Carrier Accounts </span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/costcenter')"><span>Cost Centers</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/shipmentstatus')"><span>Statuses</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/products')"><span>Products</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/packagetypes')"><span>Package Types</span></a></li>
             </ul>
           </div>
           <div class="col">
             <ul class="menu-items-css" style="list-style-type: none;padding-left: 0px;">
-              <li role="menuitem">
-                <a>
-                  <span>Company Settings</span>
-                </a>
-              </li>
-              <li role="menuitem">
-                <a>
-                  <span>Prefix Format</span>
-                </a>
-              </li>
-
-              <li role="menuitem">
-                <a>
-                  <span>Products</span>
-                </a>
-              </li>
-
-              <li role="menuitem">
-                <a><span>Regions</span></a>
-              </li>
-              <li role="menuitem"><a><span>Trailor</span></a></li>
-              <li role="menuitem"><a><span>DG Template</span></a></li>
-              <li role="menuitem"><a><span>DG MOT Configuration</span></a></li>
-              <li role="menuitem"><a><span>Forms and Labels</span></a></li>
-              <br>
-              <li role="menuitem"><a><span>Users</span></a></li>
-              <li role="menuitem"><a><span>Roles</span></a></li>
-              <li role="menuitem"><a><span>Packing Material</span></a></li>
-              <li role="menuitem"><a><span>Cartonization Rules</span></a></li>
-              <br>
-              <li role="menuitem"><a><span>Messages</span></a></li>
-              <li role="menuitem"><a><span>Package Types</span></a></li>
-              <li role="menuitem"><a><span>Container </span></a></li>
-              <li role="menuitem"><a><span>Container Type</span></a></li>
-              <li role="menuitem"><a><span>Freight Forwarder</span></a></li>
-              <li role="menuitem"><a><span>Carrier Communication</span></a></li>
-              <li role="menuitem"><a><span>Third Party Configuration</span></a></li>
-              <li role="menuitem"><a><span>LTL Class NMFC</span></a></li>
-              <li role="menuitem"><a><span>Carrier Rates</span></a></li>
-              <li role="menuitem"><a><span>Ports</span></a></li>
-              <br>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/thirdparty')"><span>Third Party</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/ltlclass')"><span>LTL Classes</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/nmfc')"><span>NMFC</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/mot')"><span>MOT</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/orderTypes')"><span>Order Types</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/incoterms')"><span>Incoterms</span></a></li>
+              <li role="menuitem"><a><span>Tracking Range</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/dimensions')"><span>Dimensions</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/paymenttypes')"><span>Payment Types</span></a></li>
             </ul>
           </div>
           <div class="col">
             <ul class="menu-items-css" style="list-style-type: none;padding-left: 0px;">
-              <li role="menuitem">
-                <a>
-                  <span>Import Data</span>
-                </a>
-              </li>
-              <li role="menuitem">
-                <a>
-                  <span>EFA Tolerance Levels</span>
-                </a>
-              </li>
-
-              <li role="menuitem">
-                <a>
-                  <span>Integration Manager</span>
-                </a>
-              </li>
-
-              <li role="menuitem">
-                <a><span>EDI Configuration</span></a>
-              </li>
-              <li role="menuitem"><a><span>SMTP Configuration</span></a></li>
-              <li role="menuitem"><a><span>Generic Email API Configuration</span></a></li>
-              <li role="menuitem"><a><span>System Configuration</span></a></li>
-              <li role="menuitem"><a><span>ERP Configuration</span></a></li>
-              <br>
-              <li role="menuitem"><a><span>E-mail Templates</span></a></li>
-              <li role="menuitem"><a><span>Registration API</span></a></li>
-              <li role="menuitem"><a><span>Access License API</span></a></li>
-              <li role="menuitem"><a><span>Printer Configuration</span></a></li>
-              <li role="menuitem"><a><span>Field Permissions</span></a></li>
+              <li role="menuitem"><a><span>Company Settings</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/smtpconfiguration')"><span>SMTP Configuration</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/erp')"><span>ERP Configuration</span></a></li>
             </ul>
           </div>
         </div>
@@ -270,17 +177,8 @@
 
 <!-- Sidebar -->
 <div *ngIf="isDataLoaded && shouldShowSidenav()" class="sidebar" [ngClass]="{'open': isOpen}">
-  <!-- <div class="sidenav-header">
-      <div class="header-icon" (click)="toggle()">
-          <img src="assets/images/nav-icon.png" alt="Edit">
-      </div>
-      <div class="header-icon">
-          <img src="assets/images/create-new.png" alt="Edit">
-      </div>
-  </div> -->
+ 
   <div class="sidenav-content mt-3">
-    <!-- <div style="border-top: 2px solid #d9d9d9;border-bottom: 1px;height: 12px;"></div>
-    <div style="background-color: #fff;  height: 12px;border-top: 2px solid #d9d9d9;"></div> -->
 
     <div class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/home/copilot')" routerLinkActive="active-link" routerLink='/home/copilot'>
       <div class="copilot-icon">
@@ -310,7 +208,7 @@
           <div class="field-icon">
             <img src="assets/images/shiprequest_icon.png" alt="Edit">
           </div>
-          <div class="sidenav-title">Ship Request</div>
+          <div class="sidenav-title">Ship Request / Label</div>
         </div>
         <i class="pi pi-bookmark"></i>
       </div>
@@ -323,13 +221,7 @@
           <div class="dot"></div>
         </div>
       </div>
-      <!-- <div class="wrap">
-          <div class="links">
-            <div class="dot"></div>
-            <div class="dot"></div>
-            <div class="dot"></div>
-          </div>
-        </div> -->
+     
 
       <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/shipnow')" routerLink='/home/shipnow'>
         <div class="d-flex">
@@ -340,7 +232,7 @@
         </div>
         <i class="pi pi-bookmark"></i>
       </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quoteNow')" routerLink='/home/quoteNow'>
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quotenow')" routerLink='/home/quotenow'>
         <div class="d-flex">
           <div class="field-icon">
             <img src="assets/images/quotenow.png" alt="Edit">
@@ -359,14 +251,6 @@
         <i class="pi pi-bookmark"></i>
       </div>
 
-
-      <!-- <div class="wrap">
-          <div class="links">
-            <div class="dot"></div>
-            <div class="dot"></div>
-            <div class="dot"></div>
-          </div>
-        </div> -->
       <div class="wrap">
         <div class="links">
           <div class="dot"></div>
@@ -410,16 +294,18 @@
 
 
 
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quick')" routerLink='/home/quick'>
+
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quickShip')" routerLink='/home/quickShip'>
+
         <div class="d-flex">
           <div class="field-icon">
             <img src="assets/images/quickship_icon.png" alt="Edit">
           </div>
-          <div class="sidenav-title">Quickship</div>
+          <div class="sidenav-title">Quick Ship</div>
         </div>
         <i class="pi pi-bookmark"></i>
       </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/batchship')" routerLink='/home/batchship'>
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/BatchShip')" routerLink='/home/BatchShip'>
         <div class="d-flex">
           <div class="field-icon">
             <img src="assets/images/batchship_icon.png" alt="Edit">
@@ -482,7 +368,6 @@
         <div class="d-flex">
           <div class="field-icon">
             <img src="assets/images/dashboard_icon.png" alt="Edit">
-            
           </div>
           <div class="sidenav-title">Reports</div>
         </div>
@@ -512,7 +397,7 @@
         </div>
         <i class="pi pi-bookmark"></i>
       </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/routingguide')" routerLink='/home/routingguide'>
+      <div class="sidenav-field" style="display: none;" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/routingguide')" routerLink='/home/routingguide'>
         <div class="d-flex">
           <div class="field-icon">
             <img src="assets/images/returns_icon.png" alt="Edit">
@@ -629,7 +514,7 @@
     </div>
     <div class="col-12 md:col-6 mt-3">
       <span class="p-float-label">
-        <input type="text" pInputText [(ngModel)]="user['Phone']" />
+        <input type="text" phoneInput pInputText [(ngModel)]="user['Phone']" />
         <label>Phone</label>
       </span>
     </div>
@@ -644,89 +529,86 @@
     <p-image [src]="'data:image/png;base64,' + user['Image']" alt="Image" width="150" [preview]="true"></p-image>
     <p-fileUpload name="myfile" [maxFileSize]="50000" accept="{{filetype}}" mode="basic" chooseLabel="Select Image"
                   (onSelect)="fileToBase64($event.files[0])"></p-fileUpload>
-
-
-
   </div>
   <button pButton pRipple label="Save" icon="pi pi-check" class="p-button-sm" (click)="Save()"></button>
 </p-dialog>
 
-  <p-dialog [(visible)]="settingsFlag" [dismissableMask]="true" id="cp-mainDialog" [style]="{ width: '460px',height:'405px' }" [header]="'Customize ShipperCopilot'" [modal]="true" styleClass="p-fluid" [ngClass]="{'dark-p-mainDialog': isDarkTheme(),'light-p-mainDialog': !isDarkTheme() }">  
-    <div class="tophorizonalLine"></div>    
-  <div class="p-fluid p-formgrid p-grid px-4">
-    <div class="select-container ">
-      <div class="theme-section">
-          <label for="theme">Theme</label>
-        </div>
-      <div class="theme-section right">
-        <p-dropdown 
-          id="theme" 
-          [options]="themes" 
-          [(ngModel)]="selectedTheme" 
-          (onChange)="onThemeChange($event)"
-          placeholder="System Default"></p-dropdown>
-      </div>
-      </div>
-            <div class="horizonalLine"></div>  
-              <div class="select-container">
-                  <div class="theme-section">
-                    <label for="labelType">Auto Print</label>
-                  </div>
-                  <div class="theme-section right">
-                    <p-dropdown 
-                    id="labelType" 
-                    [options]="labelTypes" 
-                    [(ngModel)]="selectedLabelType"></p-dropdown>
-                  </div>
-              </div>
-              <div class="horizonalLine"></div>    
-              <div class="select-container ">
-                <div class="theme-section">
-                  <label for="labelType">Label Type</label>
-                  </div>
-                <div class="theme-section right">
-                  <p-dropdown 
-                    id="labelType" 
-                    [options]="labelTypes" 
-                    [(ngModel)]="selectedLabelType"></p-dropdown>
-                </div>
-              </div>
-              <div class="horizonalLine"></div> 
-              <div class="select-container ">
-                <div class="theme-section">
-                  <label for="language">Language</label>
-                </div>
-                  <div class="theme-section right">
-                  <p-dropdown 
-                    id="language" 
-                    [options]="languages" 
-                    [(ngModel)]="selectedLanguage"></p-dropdown>
-                  </div> </div>
-                  <div class="horizonalLine"></div> 
-            
+<p-dialog [(visible)]="settingsFlag" id="cp-mainDialog" [style]="{ width: '460px',height:'405px' }" [header]="'Customize ShipperCopilot'" [modal]="true" styleClass="p-fluid" [ngClass]="{'dark-p-mainDialog': isDarkTheme(),'light-p-mainDialog': !isDarkTheme() }">  
+  <div class="tophorizonalLine"></div>    
+ <div class="p-fluid p-formgrid p-grid px-4">
+   <div class="select-container ">
+     <div class="theme-section">
+        <label for="theme">Theme</label>
+       </div>
+     <div class="theme-section right">
+       <p-dropdown 
+         id="theme" 
+         [options]="themes" 
+         [(ngModel)]="selectedTheme" 
+         (onChange)="onThemeChange($event)"
+         placeholder="System Default"></p-dropdown>
+     </div>
+     </div>
+           <div class="horizonalLine"></div>  
+             <div class="select-container">
+                 <div class="theme-section">
+                   <label for="labelType">Auto Print</label>
+                 </div>
+                 <div class="theme-section right">
+                   <p-dropdown 
+                   id="labelType" 
+                   [options]="labelTypes" 
+                   [(ngModel)]="selectedLabelType"></p-dropdown>
+                 </div>
+             </div>
+            <div class="horizonalLine"></div>    
             <div class="select-container ">
-              <div class="theme-section">
-                <label for="dateFormat">Date Format</label>
-              </div>
+               <div class="theme-section">
+                 <label for="labelType">Label Type</label>
+                 </div>
+               <div class="theme-section right">
+                 <p-dropdown 
+                   id="labelType" 
+                   [options]="labelTypes" 
+                   [(ngModel)]="selectedLabelType"></p-dropdown>
+               </div>
+             </div>
+             <div class="horizonalLine"></div> 
+             <div class="select-container ">
+               <div class="theme-section">
+                 <label for="language">Language</label>
+               </div>
                 <div class="theme-section right">
-                <p-dropdown 
-                  id="dateFormat" 
-                  [options]="dateFormats" 
-                  [(ngModel)]="selectedDateFormat"></p-dropdown>
-              </div>
-            </div>
+                 <p-dropdown 
+                   id="language" 
+                   [options]="languages" 
+                   [(ngModel)]="selectedLanguage"></p-dropdown>
+                </div> </div>
+                <div class="horizonalLine"></div> 
+           
+           <div class="select-container ">
+             <div class="theme-section">
+               <label for="dateFormat">Date Format</label>
+             </div>
+              <div class="theme-section right">
+               <p-dropdown 
+                 id="dateFormat" 
+                 [options]="dateFormats" 
+                 [(ngModel)]="selectedDateFormat"></p-dropdown>
+             </div>
+           </div>
 
-            <div class="horizonalLine"></div> 
-            <div class="select-container ">
-              <div class="theme-section">
-                <label for="timeZone">Time Zone</label>
-              </div>
-                <div class="theme-section right">
-                <p-dropdown 
-                  id="timeZone" 
-                  [options]="timeZones" 
-                  [(ngModel)]="selectedTimeZone"></p-dropdown>
-              </div>
-            </div>  
-            </div>
-            </p-dialog>
+           <div class="horizonalLine"></div> 
+           <div class="select-container ">
+             <div class="theme-section">
+               <label for="timeZone">Time Zone</label>
+             </div>
+              <div class="theme-section right">
+               <p-dropdown 
+                 id="timeZone" 
+                 [options]="timeZones" 
+                 [(ngModel)]="selectedTimeZone"></p-dropdown>
+             </div>
+           </div>  
+           </div>
+          </p-dialog>
