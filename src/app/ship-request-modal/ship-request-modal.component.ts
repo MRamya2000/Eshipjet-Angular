@@ -730,7 +730,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
               this.shipment = data[0].details;
               //this.shipment.HeaderInfo.ShipDate = '';
               this.shipment.HeaderInfo.CreatedDate = new Date();
-              if (this.shipment.Packages.length > 0) {
+              if (this.shipment.Items.length==0) {
                 const items = this.shipment.Packages.flatMap(pkg => pkg.ItemsInfo || []);
                 this.shipment.Items = [...this.shipment.Items, ...items];
               }
