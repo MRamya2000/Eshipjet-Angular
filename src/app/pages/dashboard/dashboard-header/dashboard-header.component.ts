@@ -382,11 +382,11 @@ export class DashboardHeaderComponent implements OnInit {
     this.filterForm.get('locationid').valueChanges.subscribe((selectedLocationId) => {
       this.filterCarriersByLocation(selectedLocationId);
       this.filterERPByLocation(selectedLocationId);
-      this.form.controls['selectedFilter'].setValue('Delivery Order');
-      this.form.controls['selectedConnection'].setValue('Manual');
       this.populateData();
 
     });
+    this.form.controls['selectedFilter'].setValue('Delivery Order');
+    this.form.controls['selectedConnection'].setValue('Manual');
     this.searchId = this.rowDataFromShipRequest.getData();
     this.form.get('searchTerm')?.setValue(this.rowDataFromShipRequest.getData());
     if(this.searchId){
@@ -842,6 +842,8 @@ export class DashboardHeaderComponent implements OnInit {
     this.form.get('selectedFilter')?.setValue(data['HeaderInfo']['DocumentType']);
     this.form.get('searchTerm')?.setValue(data['HeaderInfo']['DocumentNumber']);
     this.form.get('selectedConnection')?.setValue(data['HeaderInfo']['FeederSystem']);
+    this.form.get('pickupDate')?.setValue(data['HeaderInfo']['ShipDate']);
+    this.form.get('shipDate')?.setValue(new Date());
   }
 
   searchFilter() {
@@ -977,7 +979,7 @@ export class DashboardHeaderComponent implements OnInit {
       FeederSystem: erp,
       DocumentNumber: this.searchTerm || this.rowDataFromShipRequest.getData(),
       DocumentType: documentid,
-      ShipDate: date.toISOString(),
+      ShipDate: date?.toISOString(),
       ShipmentType: erp || '', // If there's a form control for ShipmentType
       Location: this.locationId, // If there's a form control for Location
       ERP: erp,
@@ -1013,16 +1015,22 @@ export class DashboardHeaderComponent implements OnInit {
   }
 
   getFormValues() {
-    return {
-      'HeaderInfo': {
-        pickupDate: this.form.get('pickupDate')?.value
-        , shipDate: this.form.get('shipDate')?.value,
-        connectTo: this.form.get('selectedConnection')?.value,
-        selectedFilter: this.form.get('selectedFilter')?.value,
-        documentNumber: this.form.get('searchTerm')?.value,
-        selectedDelivery: this.form.get('selectedDelivery')?.value
-      }
-    }
+    let erp = this.form.get('selectedConnection').value;
+    let documentid: any = this.form.get('selectedFilter').value;
+    let shipdate = this.form.get('shipDate').value;
+    const date = new Date(shipdate);
+    
+    const constructPayload = {
+      FeederSystem: erp,
+      DocumentNumber: this.searchTerm || this.rowDataFromShipRequest.getData(),
+      DocumentType: documentid,
+      ShipDate: date?.toISOString(),
+      ShipmentType: erp || '', // If there's a form control for ShipmentType
+      Location: this.locationId, // If there's a form control for Location
+      ERP: erp,
+      TotalWeight: '020', // Default to "020" if not set
+    };
+    return constructPayload
   }
   initializeForm() {
     const currentDate = new Date();
