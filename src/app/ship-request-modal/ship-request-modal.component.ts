@@ -1103,68 +1103,68 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
       //-------------------------------------------------------------
 
-      if (cfield['After_event']) {
-        After_userExist_code = atob(cfield['After_event']);
-      }
+    //   if (cfield?.['After_event']) {
+    //     After_userExist_code = atob(cfield['After_event']);
+    //   }
 
-      // need to move on inital call @ location master data
-      //-------------------------------------------------------------------
-      //if (sourcefield == 'Carrier') {
-      //  this.xfservice.getSpecialServicesByCarrier(value).subscribe((data: any) => {
-      //    this.specialServiceData = data;
-      //    this.isSSLoded = true;
-      //    // console.log(this.specialServiceData)
-      //  })
-      //}
-      //-------------------------------------------------------------------
+    //   // need to move on inital call @ location master data
+    //   //-------------------------------------------------------------------
+    //   //if (sourcefield == 'Carrier') {
+    //   //  this.xfservice.getSpecialServicesByCarrier(value).subscribe((data: any) => {
+    //   //    this.specialServiceData = data;
+    //   //    this.isSSLoded = true;
+    //   //    // console.log(this.specialServiceData)
+    //   //  })
+    //   //}
+    //   //-------------------------------------------------------------------
+    // // }
+
+    // //Get Special Servises for selected carrier
+
+    // //Default code condition to run standard functionality
+    // //var func = new Function("return " + "function ('template','org_masterdata','masterdata') { " + userExist_code + " }")();
+    // var func = new Function(
+    //   'return ' +
+    //   'function (messageProcess,template,value,model) { ' +
+    //   Before_userExist_code +
+    //   ' }'
+    // )();
+    // if (func(this.messageService, this.ShipScreen, value, this.shipment)) {
+    //   // alert('After call: ' + JSON.stringify(this.ShipScreen['CarrierDetails'].fields))
+
+    //   if (effectedfields) {
+    //     var ef_fields = [];
+    //     if (effectedfields.indexOf(',') > 0) {
+    //       ef_fields = effectedfields.split(',');
+    //     } else {
+    //       ef_fields.push(effectedfields);
+    //     }
+
+    //     ef_fields.forEach((item) => {
+    //       this.LocationMasterData[item] = this.Original_LocationMasterData[
+    //         item
+    //       ].filter((mf: any) => mf[mappingfield] === value);
+    //     });
+    //   }
     // }
 
-    //Get Special Servises for selected carrier
-
-    //Default code condition to run standard functionality
-    //var func = new Function("return " + "function ('template','org_masterdata','masterdata') { " + userExist_code + " }")();
-    var func = new Function(
-      'return ' +
-      'function (messageProcess,template,value,model) { ' +
-      Before_userExist_code +
-      ' }'
-    )();
-    if (func(this.messageService, this.ShipScreen, value, this.shipment)) {
-      // alert('After call: ' + JSON.stringify(this.ShipScreen['CarrierDetails'].fields))
-
-      if (effectedfields) {
-        var ef_fields = [];
-        if (effectedfields.indexOf(',') > 0) {
-          ef_fields = effectedfields.split(',');
-        } else {
-          ef_fields.push(effectedfields);
-        }
-
-        ef_fields.forEach((item) => {
-          this.LocationMasterData[item] = this.Original_LocationMasterData[
-            item
-          ].filter((mf: any) => mf[mappingfield] === value);
-        });
-      }
-    }
-
-    //after User Exist
-    if (After_userExist_code) {
-      var after_func = new Function(
-        'return ' +
-        'function (messageProcess,template,value,model,orgMasterData,currentMasterData) { ' +
-        After_userExist_code +
-        ' }'
-      )();
-      after_func(
-        this.messageService,
-        this.ShipScreen,
-        value,
-        this.shipment,
-        this.Original_LocationMasterData,
-        this.LocationMasterData
-      );
-    }
+    // //after User Exist
+    // if (After_userExist_code) {
+    //   var after_func = new Function(
+    //     'return ' +
+    //     'function (messageProcess,template,value,model,orgMasterData,currentMasterData) { ' +
+    //     After_userExist_code +
+    //     ' }'
+    //   )();
+    //   after_func(
+    //     this.messageService,
+    //     this.ShipScreen,
+    //     value,
+    //     this.shipment,
+    //     this.Original_LocationMasterData,
+    //     this.LocationMasterData
+    //   );
+    // }
   }
 
   //clear() {
