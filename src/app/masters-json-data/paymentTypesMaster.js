@@ -40,14 +40,6 @@ export const paymentTypesMaster = {
         "datatype": "string"
       },
       {
-        "header": "Global",
-        "fieldName": "IsGlobal",
-        "fieldType": "Textbox",
-        "editable": false,
-        "visible": true,
-        "datatype": "string"
-      },
-      {
         "header": "Status",
         "fieldName": "IsActive",
         "fieldType": "inputSwitch",
@@ -75,7 +67,6 @@ export const paymentTypesMaster = {
         paymentType: "Payment Type",
         code: "Payment Code",
         Name: "Description",
-        IsGlobal: "Global",
         IsActive: "Status"
     },
     formFieldSections: [
@@ -95,7 +86,13 @@ export const paymentTypesMaster = {
           {
             name: "paymentType",
             label: 'Payment Type',
-            type: 'text',
+            type: 'dropdown',
+            options: [{ label: 'Sender', value: 'Sender' }, { label: 'Receipt', value: 'Receipt' }, { label: 'Third Party', value: 'Third Party' }, { label: 'Collect', value: 'Collect' }],
+            mappedOptionList: '',
+            optionLabel: 'label',
+            optionValue: 'value',
+            isActionable:true,
+            bindData:false,
           },
           {
             name: "code",
@@ -106,13 +103,6 @@ export const paymentTypesMaster = {
             name: "Name",
             label: 'Description',
             type: 'text',
-          },
-          {
-            name: "IsGlobal",
-            label: 'Global',
-            type: 'checkbox',
-            cls: 'switchCls',
-            valueType:'boolean'
           },
           {
             name: "IsActive",
