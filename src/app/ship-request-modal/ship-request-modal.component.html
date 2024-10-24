@@ -680,8 +680,8 @@
                 label="Clear">Clear</button>
             </div>
             <div class="col p-0 text-center">
-                <button type="button" (click)="shippingRates()" *ngIf="shipment?.HeaderInfo?.ShipmentType != 'Inter Branch'" class="btn-get">Get Shipping Rates</button>
-                <button type="button" *ngIf="businessCls && shipment?.HeaderInfo?.ShipmentType != 'Inter Branch'" (click)="shippingRatesFreight()" class="ml-3 btn-get">Buy Shipping
+                <button type="button" (click)="shippingRates()" *ngIf="shipment?.HeaderInfo?.ShipmentType != 'Inter Branch' && !( shipment?.HeaderInfo?.ShipmentType == 'Personal' && thirdPartyFlag)" class="btn-get">Get Shipping Rates</button>
+                <button type="button" *ngIf="businessCls && shipment?.HeaderInfo?.ShipmentType != 'Inter Branch' && !( shipment?.HeaderInfo?.ShipmentType == 'Personal' && thirdPartyFlag)" (click)="shippingRatesFreight()" class="ml-3 btn-get">Buy Shipping
                     Label</button>
             </div>
             <div class="col p-0">
