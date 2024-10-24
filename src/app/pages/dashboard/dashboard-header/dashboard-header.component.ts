@@ -384,10 +384,15 @@ export class DashboardHeaderComponent implements OnInit {
       this.filterERPByLocation(selectedLocationId);
       this.form.controls['selectedFilter'].setValue('Delivery Order');
       this.form.controls['selectedConnection'].setValue('Manual');
-      this.searchId = this.rowDataFromShipRequest.getData();
-      this.form.get('searchTerm')?.setValue(this.rowDataFromShipRequest.getData());
       this.populateData();
+
     });
+    this.searchId = this.rowDataFromShipRequest.getData();
+    this.form.get('searchTerm')?.setValue(this.rowDataFromShipRequest.getData());
+    if(this.searchId){
+      this.searchFilter();
+      this.rowDataFromShipRequest.setData('')
+      }
     this.today = new Date();
     this.form.patchValue({
       pickupDate: this.today,
@@ -402,7 +407,6 @@ export class DashboardHeaderComponent implements OnInit {
     console.log(this.searchTerm);
     
   
-    this.searchFilter();
 
     let dataFromShipRequest = this.rowDataFromShipRequest.getShipFromData();
     if (dataFromShipRequest) {
@@ -986,7 +990,8 @@ export class DashboardHeaderComponent implements OnInit {
 
   refreshForm() {
     this.triggerRefresh.emit(); // Emit event to parent
-    this.ngOnInit()
+    this.rowDataFromShipRequest.setData('');
+    this.ngOnInit();
     // window.location.reload();
   }
 
