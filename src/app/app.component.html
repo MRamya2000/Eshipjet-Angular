@@ -1,5 +1,5 @@
 <p-toast position="top-center"></p-toast>
-<div class="loader-overlay" *ngIf="isLoading$ | async">
+<div class="loader-overlay" [ngClass]="currentTheme" *ngIf="isLoading$ | async">
   <div class="loader-container" [ngClass]="currentTheme"> <!-- Bind theme as a class -->
     <img [ngClass]="currentTheme" class="loader-logo" src="../assets/images/copilotlogo1.png" alt="loader">
     <p class="loading-text" [innerHTML]="formattedLoaderText"></p>
