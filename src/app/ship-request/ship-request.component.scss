@@ -3,10 +3,10 @@
   height: 64vh !important;
   overflow: auto !important;
 }
-::ng-deep .p-sortable-column:not(.p-highlight):hover {
-  background: none !important;
-  color: #fff !important;
-}
+// ::ng-deep .p-sortable-column:not(.p-highlight):hover {
+//   background: none !important;
+//   color: #fff !important;
+// }
 
 ::ng-deep .p-datatable-thead>tr>th {
   padding: 7px 7px !important;
