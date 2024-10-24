@@ -612,7 +612,7 @@ export class ShipNowComponent {
         FeederSystem: dashboardData?.FeederSystem ?? '',
         DocumentNumber: dashboardData?.DocumentNumber ?? '',
         DocumentType: dashboardData?.DocumentType ?? '',
-        ShipDate: todayDate,
+        ShipDate: dashboardData?.ShipDate ?? '',
         CreatedDate: todayDate,
         ShipmentType: dashboardData?.ShipmentType ?? '',
         Location: dashboardData?.Location ?? '',

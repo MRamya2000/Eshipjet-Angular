@@ -967,12 +967,14 @@ export class DashboardHeaderComponent implements OnInit {
     console.log("called");
     let erp = this.form.get('selectedConnection').value;
     let documentid: any = this.form.get('selectedFilter').value;
-
+    let shipdate = this.form.get('shipDate').value;
+    const date = new Date(shipdate);
+    
     const constructPayload = {
       FeederSystem: erp,
       DocumentNumber: this.searchTerm || this.rowDataFromShipRequest.getData(),
       DocumentType: documentid,
-      ShipDate: this.today.toISOString(),
+      ShipDate: date.toISOString(),
       ShipmentType: erp || '', // If there's a form control for ShipmentType
       Location: this.locationId, // If there's a form control for Location
       ERP: erp,
