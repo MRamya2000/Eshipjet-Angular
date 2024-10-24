@@ -111,6 +111,7 @@ export class CommonMasterComponent {
   xLocationId: any;
   popupAddFormHeader: any;
   popupEditFormHeader: any;
+  formValueLimitations: any;
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -161,6 +162,7 @@ export class CommonMasterComponent {
       this.popupEditFormHeader = this.currentMaster?.popupEditFormHeader;
       this.pageTitle = this.currentMaster?.pageTitle;
       this.formFieldSections = this.currentMaster?.formFieldSections;
+      this.formValueLimitations = this.currentMaster?.limitValues;
     });
     
     // Call the service method to post the column conf   masterPageData
@@ -547,4 +549,15 @@ finishImport()
 {
   
 }
+
+valueLimitOnInputChange(field) {
+  if(this.formValueLimitations.includes(field)){
+    const value = this.masterFormData[field];
+    if (value < 0 || value > 999) {
+      this.masterFormData[field] = null
+    }
+  }
+  
 }
+}
+

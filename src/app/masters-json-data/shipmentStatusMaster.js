@@ -84,11 +84,13 @@ export const shipmentStatusMaster = {
             name: "code",
             label: 'Code',
             type: 'text',
+            maxLength: '10'
           },
           {
             name: "description",
             label: 'Description',
             type: 'text',
+            maxLength: '15'
           },
           {
             name: "colorpicker",

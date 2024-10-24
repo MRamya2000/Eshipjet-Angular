@@ -116,26 +116,30 @@ export const dimensionsMaster = {
             name: "Name",
             label: 'Dimension Code',
             type: 'text',
+            maxLength: '10'
           }, 
           {
             name: "Length",
             label: 'Length (inch/cm)',
-            type: 'text',
+            type: 'number',
+                      
           },
           {
             name: "Width",
             label: 'Width (inch/cm)',
-            type: 'text',
+            type: "number",
+            
           },
           {
             name: "Height",
             label: 'Height (inch/cm)',
-            type: 'text',
+            type: 'number',
+           
           },
           {
             name: "maxweight",
             label: 'Maximum Weight',
-            type: 'text',
+            type: 'number',
           },
           {
             name: "materialweight",
@@ -154,4 +158,8 @@ export const dimensionsMaster = {
     popupAddFormHeader: "Add Dimensions",
     popupEditFormHeader: "Update Dimensions",
     pageTitle: 'Dimensions',
+
+    limitValues: [
+      "Length", "Width", "Height"
+    ]
   }

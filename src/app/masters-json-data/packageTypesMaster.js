@@ -95,6 +95,7 @@ export const packageTypesMaster = {
             name: "code",
             label: 'Package Code',
             type: 'text',
+            maxLength: '10'
           },
           {
             name: "packageType",

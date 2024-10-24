@@ -271,6 +271,7 @@ export const productsMaster = {
             name: "Description",
             label: 'Description',
             type: 'text',
+            maxLength: '15'
           },
           {
             name: "Quantity",

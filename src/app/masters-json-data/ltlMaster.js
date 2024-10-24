@@ -77,6 +77,7 @@ export const ltlMaster = {
             name: "code",
             label: 'LTL Class Code',
             type: 'text',
+            maxLength: '10'
           },
           {
             name: "carrierName",
