@@ -1898,7 +1898,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     if (Object.keys(this.returnLabelpopUpSavedData).length && this.returnLabelChecked) {
       this.shipment.ShipFrom = { ...this.returnLabelpopUpSavedData };
       this.shipment.ShipmentSpecialServiceTyeps = ["RETURN"];
-      this.shipment.Shipper = { ...this.returnLabelpopUpSavedData };
     }
     if (this.validateForm()) {
       this.shipment.Items = this.products.filter(
@@ -3831,7 +3830,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     if (Object.keys(this.returnLabelpopUpSavedData).length && this.returnLabelChecked) {
       this.shipment.ShipFrom = { ...this.returnLabelpopUpSavedData };
       this.shipment.ShipmentSpecialServiceTyeps = ["RETURN"];
-      this.shipment.Shipper = { ...this.returnLabelpopUpSavedData };
     }
     if (this.validateForm()) {
       this.shipment.Items = this.products.filter(
@@ -3904,6 +3902,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     if (this.validatePopUpFields()) {
       this.returnLabelpopUpSavedData = this.returnLabelpopUpData;
       this.returnLabelPopup = false;
+      this.showSidebarOverlay = false;
     }
 
     // if (this.validatePopUpFields()) {

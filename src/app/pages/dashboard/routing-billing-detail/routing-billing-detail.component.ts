@@ -352,6 +352,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
       this.additionalOptionPopupData = this.getDefaultPopupFieldsData(this.returnLabelpopUpData,true);
       this.additionalOptPopupData.emit(this.additionalOptionPopupData);
       this.popupVisible = false;
+      this.showSidebarOverlay = false;
     }
   }
   onAdditioanlOptPopupInput(evt, fieldData) {
