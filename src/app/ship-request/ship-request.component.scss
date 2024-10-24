@@ -758,3 +758,24 @@ td[rowspan] {
 .main-container1 {
   padding-left: 18px !important;
   }
+
+  ::ng-deep .labeldialog {
+    height: 100vh !important;
+    margin-top: -5rem !important;
+  }
+
+  .sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 20px;
+  }
+  
+  .sidebar-header h3 {
+    margin: 15px;
+    font-size: 22px;
+    color: #444444;
+    font-weight:  700;
+  }
