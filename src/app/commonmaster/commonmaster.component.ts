@@ -25,7 +25,7 @@ import {smtpConfigurationMaster} from '../masters-json-data/smtpConfigurationMas
 import { CookieService } from 'ngx-cookie-service';
 import { incotermsMaster } from '../masters-json-data/incotermsMaster';
 import { dimensionsMaster } from '../masters-json-data/dimensionMaster';
-
+import { paymentTypesMaster } from '../masters-json-data/paymentTypesMaster';
 
 
 
@@ -56,6 +56,7 @@ export class CommonMasterComponent {
     smtpConfigurationMaster,
     incotermsMaster,
     dimensionsMaster,
+    paymentTypesMaster,
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
@@ -110,6 +111,7 @@ export class CommonMasterComponent {
   xLocationId: any;
   popupAddFormHeader: any;
   popupEditFormHeader: any;
+  formValueLimitations: any;
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -160,6 +162,7 @@ export class CommonMasterComponent {
       this.popupEditFormHeader = this.currentMaster?.popupEditFormHeader;
       this.pageTitle = this.currentMaster?.pageTitle;
       this.formFieldSections = this.currentMaster?.formFieldSections;
+      this.formValueLimitations = this.currentMaster?.limitValues;
     });
     
     // Call the service method to post the column conf   masterPageData
@@ -546,4 +549,15 @@ finishImport()
 {
   
 }
+
+valueLimitOnInputChange(field) {
+  if(this.formValueLimitations.includes(field)){
+    const value = this.masterFormData[field];
+    if (value < 0 || value > 999) {
+      this.masterFormData[field] = null
+    }
+  }
+  
 }
+}
+

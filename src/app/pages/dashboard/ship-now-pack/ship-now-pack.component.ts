@@ -1108,7 +1108,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
   // Function to map and add products to the first index of this.products array
   mapDataToProducts(data: any): void {
-    const itemsInfo = data?.[0]?.ItemsInfo || [];
+    console.log(data);
+    const itemsInfo = (data?.[0]?.ItemsInfo || data?.ItemsInfo || []);
 
     // Iterate over the items and add or update products
     itemsInfo.forEach(item => {

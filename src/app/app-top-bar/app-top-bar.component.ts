@@ -289,12 +289,14 @@ export class AppTopBarComponent {
   }
 
   onThemeChange(event: any): void {
+    console.log( event.value);
     const theme = event.value; // Access event.value directly
     this.themeService.setTheme(theme); // Update the theme in the service
   }
 
   isDarkTheme(): boolean {
     return this.selectedTheme === 'dark';
+
   }
 
   processchat() {

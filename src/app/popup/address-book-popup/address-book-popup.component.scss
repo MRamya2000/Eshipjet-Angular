@@ -91,7 +91,7 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    padding: 6.5px;
+    padding: 8.3px;
   }
 
   .close-icon-container {
@@ -101,7 +101,7 @@
     display: flex;
     align-items: center;
     cursor: pointer; 
-    padding: 25px;
+    padding: 27px;
     border-left: 1px solid gray; 
     background-color: transparent; 
     transition: background-color 0.3s; 
@@ -109,7 +109,7 @@
   
   
   .close-icon-container:hover {
-    background-color: #2f4169; 
+    background-color: #DA4345; 
   }
   
   .close-icon-container:hover .close-icon-tag {
@@ -155,9 +155,9 @@
   width: 135px;
 }
 
-::ng-deep .freight-main-table tr:nth-child(odd) {
-  background-color: #eeedf3 !important; /* White for odd rows */
-}
+// ::ng-deep .freight-main-table tr:nth-child(odd) {
+//   background-color: #eeedf3 !important; /* White for odd rows */
+// }
 
 /* Optional: Add padding for better readability */
 ::ng-deep .freight-main-table th,
@@ -171,7 +171,7 @@
 
 ::ng-deep .p-sidebar-header {
   // padding: 0px !important;
-  background-color: #f5f5f5 !important;
+  // background-color: #f5f5f5 !important;
   font-family: AvenirNextCyrMedium !important;
   box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
 }

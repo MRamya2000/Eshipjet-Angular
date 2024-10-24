@@ -179,6 +179,9 @@ export class CarrierCatalogComponent {
             ConnectionType: [item.ConnectionType],
             IsActive: [item.IsActive],
           });
+          this.carriercatalogDataBackup.forEach((item: any) => {
+            item.buttonItem=this.generateItems(item);
+        });
           this.carrierservices.push(group); // Push the new group to the FormArray
         });
         this.isDataLoaded = true; // Data has been loaded

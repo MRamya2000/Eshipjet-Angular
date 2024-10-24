@@ -1,4 +1,4 @@
-import { AfterContentInit, Component, ElementRef, NgZone, ViewChild } from '@angular/core';
+import { AfterContentInit, Component, ElementRef, Input, NgZone, ViewChild } from '@angular/core';
 import { Table } from 'primeng/table';
 import { HttpClient } from '@angular/common/http';
 import { ERPSHIPService } from '../erpship.service';
@@ -372,8 +372,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { label: 'P4 - Ground (4-5 Days)', value: 'P4' }
   ];
   selectedShipmentType: string = "Open";
-  shipments: any[] = [];
-  userDetails: any;
+  @Input() shipments: any[] = [];  userDetails: any;
   serviceNames: any;
   dimensionOptionsTable: any = [];
   specialServiceData: any = {};
@@ -1746,6 +1745,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   // }
   // this.displaybuyPopup = true;
   // }
+  private carrierFailed: boolean = false;
 
   shippingRates() {
     this.isFreightShippingCharges = true;
@@ -3205,36 +3205,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       // Handle DHL specific cases
       if (payload.CarrierDetails.Carrier === "DHL") {
         carrierName = "mydhl";
-
-        // Parse and validate ShipDate
-        const shipDate = new Date(payload.HeaderInfo.ShipDate); // Use existing ShipDate
-        const currentDate = new Date();
-
-        // Check if ShipDate is in the past
-        if (shipDate < currentDate) {
-          console.error("Error: ShipDate is in the past.");
-          this.ngZone.run(() => {
-            this.warningPopup.showWarning("Please provide a future ShipDate.");
-          });
-          return;
-        }
-
-        // Check if ShipDate is more than 10 days in the future
-        const tenDaysFromNow = new Date();
-        tenDaysFromNow.setDate(currentDate.getDate() + 10);
-        if (shipDate > tenDaysFromNow) {
-          console.error("Error: ShipDate is more than 10 days in the future.");
-          this.ngZone.run(() => {
-            this.warningPopup.showWarning("ShipDate must not be more than 10 days in the future.");
-          });
-          return;
-        }
-
-        // Format the ShipDate for DHL
-        // Use toISOString() for UTC format or toLocaleString() for local time
-        const formattedShipDate = shipDate.toISOString(); // Formats to 'YYYY-MM-DDTHH:MM:SSZ'
-        payload.HeaderInfo.ShipDate = formattedShipDate; // Assign the formatted date
-
         // Check for any DHL-specific fields that are required
         if (!payload.Packages[0].Dimension) {
           console.error("Error: Missing dimensions for DHL shipment.");
@@ -3251,6 +3221,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         next: (response) => {
           console.log(response);
           if (response.status === 'Error') {
+            this.carrierFailed = true;
             const errorMessage = response.Errors
               ? response.Errors.join(', ')
               : 'Unknown error occurred.';
@@ -3796,8 +3767,67 @@ export class ShipRequestModalComponent implements AfterContentInit {
   //   this.packAllItems(this.shipment);
   // }
 
+
+  // SaveAndShip(): void {
+  //   // const isValid = this.validateProducts();
+  //   if (Object.keys(this.returnLabelpopUpSavedData).length && this.returnLabelChecked) {
+  //     this.shipment.ShipFrom = { ...this.returnLabelpopUpSavedData };
+  //     this.shipment.ShipmentSpecialServiceTyeps = ["RETURN"];
+  //     this.shipment.Shipper = { ...this.returnLabelpopUpSavedData };
+  //   }
+  //   if (this.validateForm()) {
+  //     this.shipment.Items = this.products.filter(
+  //       (product) => product.ProductNo
+  //     );
+  //     this.shipment.HeaderInfo.Status = 'Open';
+  //     this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
+
+  //     // Check if there are any packages
+  //     if (this.shipment.Packages && this.shipment.Packages.length > 0) {
+  //       // Clear the Items if there are any Packages
+  //       this.shipment.Items = [];
+  //     }
+  //     this.xfservice.saveShipRequest(this.shipment).subscribe(
+  //       {
+  //         next: (response) => {
+  //           this.triggerMail(response.DocumentNumber);
+  //           if (response) {
+  //             this.shipment.HeaderInfo.DocumentNumber = response.DocumentNumber;
+  //             console.log("Here");
+  //             // const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
+  //             // alertSound.play().catch(error => {
+  //             //     console.error("Error playing sound:", error);
+  //             // });
+  //             console.log(this.shipment);
+  //             this.packAllItems(this.shipment, "SaveAndShip")
+
+  //           } else {
+  //             this.warningPopup.showWarning('failed to save');
+  //           }
+
+
+  //         },
+  //         error: (err) => {
+  //           this.warningPopup.showWarning('failed to save');
+
+  //         },
+  //       });
+
+
+
+
+  //   }
+  // }
   SaveAndShip(): void {
-    // const isValid = this.validateProducts();
+    // Check if the carrier shipment failed previously
+    if (this.carrierFailed) {
+      console.log('Retrying carrier shipment...');
+      // Directly retry carrier shipment (skip packing and new ship request creation)
+      this.packAllItems(this.shipment, "SaveAndShip");
+      return;  // Exit the function to prevent re-running other logic
+    }
+  
+    // Existing logic for creating shipments
     if (Object.keys(this.returnLabelpopUpSavedData).length && this.returnLabelChecked) {
       this.shipment.ShipFrom = { ...this.returnLabelpopUpSavedData };
       this.shipment.ShipmentSpecialServiceTyeps = ["RETURN"];
@@ -3809,44 +3839,27 @@ export class ShipRequestModalComponent implements AfterContentInit {
       );
       this.shipment.HeaderInfo.Status = 'Open';
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
-
-      // Check if there are any packages
+  
       if (this.shipment.Packages && this.shipment.Packages.length > 0) {
-        // Clear the Items if there are any Packages
         this.shipment.Items = [];
       }
-      this.xfservice.saveShipRequest(this.shipment).subscribe(
-        {
-          next: (response) => {
-            this.triggerMail(response.DocumentNumber);
-            if (response) {
-              this.shipment.HeaderInfo.DocumentNumber = response.DocumentNumber;
-              console.log("Here");
-              // const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
-              // alertSound.play().catch(error => {
-              //     console.error("Error playing sound:", error);
-              // });
-              console.log(this.shipment);
-              this.packAllItems(this.shipment, "SaveAndShip")
-
-            } else {
-              this.warningPopup.showWarning('failed to save');
-            }
-
-
-          },
-          error: (err) => {
-            this.warningPopup.showWarning('failed to save');
-
-          },
-        });
-
-
-
-
+      this.xfservice.saveShipRequest(this.shipment).subscribe({
+        next: (response) => {
+          this.triggerMail(response.DocumentNumber);
+          if (response) {
+            this.shipment.HeaderInfo.DocumentNumber = response.DocumentNumber;
+            console.log("Here");
+            this.packAllItems(this.shipment, "SaveAndShip");
+          } else {
+            this.warningPopup.showWarning('Failed to save');
+          }
+        },
+        error: (err) => {
+          this.warningPopup.showWarning('Failed to save');
+        },
+      });
     }
   }
-
   returnLabelCheckbox(evt) {
     this.returnLabelActionCls = this.returnLabelChecked ? "returnLable_icon" : "returnLable_icon_disable";
     if (Object.keys(this.returnLabelpopUpSavedData).length == 0) {
@@ -3934,5 +3947,15 @@ export class ShipRequestModalComponent implements AfterContentInit {
     // If found, return the 'Name' of the dimension, otherwise return a default value
     return foundDimension ? foundDimension.Name : 'Unknown Dimension';
   }
+
+  onFieldChange(event:any)
+  {
+    console.log(event);
+    if(this.carrierFailed)
+    {
+      this.carrierFailed = false;
+    }
+  }
+  
 
 }

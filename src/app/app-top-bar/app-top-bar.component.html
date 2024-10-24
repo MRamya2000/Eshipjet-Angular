@@ -159,6 +159,7 @@
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/incoterms')"><span>Incoterms</span></a></li>
               <li role="menuitem"><a><span>Tracking Range</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/dimensions')"><span>Dimensions</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/paymenttypes')"><span>Payment Types</span></a></li>
             </ul>
           </div>
           <div class="col">
@@ -231,7 +232,7 @@
         </div>
         <i class="pi pi-bookmark"></i>
       </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quotenow')" routerLink='/home/quotenow'>
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quoteNow')" routerLink='/home/quoteNow'>
         <div class="d-flex">
           <div class="field-icon">
             <img src="assets/images/quotenow.png" alt="Edit">
@@ -294,13 +295,13 @@
 
 
 
-      <div class="sidenav-field" style="display: none;" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quickShip')" routerLink='/home/quickShip'>
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quickShip')" routerLink='/home/quickShip'>
 
         <div class="d-flex">
           <div class="field-icon">
             <img src="assets/images/quickship_icon.png" alt="Edit">
           </div>
-          <div class="sidenav-title">Quickship</div>
+          <div class="sidenav-title">Quick Ship</div>
         </div>
         <i class="pi pi-bookmark"></i>
       </div>
@@ -532,7 +533,7 @@
   <button pButton pRipple label="Save" icon="pi pi-check" class="p-button-sm" (click)="Save()"></button>
 </p-dialog>
 
-<p-dialog [(visible)]="settingsFlag" id="cp-mainDialog" [style]="{ width: '460px',height:'405px' }" [header]="'Customize ShipperCopilot'" [modal]="true" styleClass="p-fluid" [ngClass]="{'dark-p-mainDialog': isDarkTheme(),'light-p-mainDialog': !isDarkTheme() }">  
+<p-dialog [(visible)]="settingsFlag" id="cp-mainDialog" [dismissableMask]="true"  [style]="{ width: '460px',height:'405px' }" [header]="'Customize ShipperCopilot'" [modal]="true" styleClass="p-fluid" [ngClass]="{'dark-p-mainDialog': isDarkTheme(),'light-p-mainDialog': !isDarkTheme() }">  
   <div class="tophorizonalLine"></div>    
  <div class="p-fluid p-formgrid p-grid px-4">
    <div class="select-container ">

@@ -674,8 +674,8 @@ export class DashboardHeaderComponent implements OnInit {
     // Check if the payload has changed before making the API request
     this.xfservice.getdatafromfilters(this.formattedPayload).subscribe(
       (data) => {
-        this.historyOrders = data;
-        this.Org_historyOrders = data;
+        this.historyOrders = data.shipmentsdata;
+        this.Org_historyOrders = data.shipmentsdata;
 
         // Update the displayed data
       },
@@ -684,7 +684,6 @@ export class DashboardHeaderComponent implements OnInit {
       }
     );
   }
-
 
   openHistoryTableProperties() {
     this.HistorytableProperties_dialog = true;
@@ -757,8 +756,8 @@ export class DashboardHeaderComponent implements OnInit {
     this.xfservice
       .getShipmentstByFilters(JSON.stringify(conditions))
       .subscribe((data: any) => {
-        this.Org_historyOrders = data;
-        this.historyOrders = data;
+        this.Org_historyOrders = data.shipmentsdata;
+        this.historyOrders = data.shipmentsdata;
         element.hide(event);
 
         this.isDataLoaded = true;
