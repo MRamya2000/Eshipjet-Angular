@@ -336,6 +336,12 @@ const routes: Routes = [
         pathMatch: 'full',
         data:{masterName: 'dimensionsMaster'}
       },
+      {
+        path: 'paymenttypes',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'paymentTypesMaster'}
+      },
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,

@@ -25,7 +25,7 @@ import {smtpConfigurationMaster} from '../masters-json-data/smtpConfigurationMas
 import { CookieService } from 'ngx-cookie-service';
 import { incotermsMaster } from '../masters-json-data/incotermsMaster';
 import { dimensionsMaster } from '../masters-json-data/dimensionMaster';
-
+import { paymentTypesMaster } from '../masters-json-data/paymentTypesMaster';
 
 
 
@@ -56,6 +56,7 @@ export class CommonMasterComponent {
     smtpConfigurationMaster,
     incotermsMaster,
     dimensionsMaster,
+    paymentTypesMaster,
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
