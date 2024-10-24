@@ -17,7 +17,7 @@ export class Message {
     public author: string,
     public content: any,
     public type: string
-  ) {}
+  ) { }
 }
 @Injectable({ providedIn: 'root' })
 export class CopilotchatbotService {
@@ -54,7 +54,7 @@ export class CopilotchatbotService {
     private copilotAuthService: CopilotAuthService,
     private cdr: ChangeDetectorRef,
     private utilityService: UtilityService
-  ) {}
+  ) { }
 
   conversation = new Subject<Message[]>();
   image = new Subject<any>();
@@ -336,10 +336,10 @@ export class CopilotchatbotService {
                 weight: element.weight,
                 dimensions: element.dimensions
                   ? [
-                      element.dimensions.x,
-                      element.dimensions.y,
-                      element.dimensions.z,
-                    ]
+                    element.dimensions.x,
+                    element.dimensions.y,
+                    element.dimensions.z,
+                  ]
                   : [1, 1, 1],
                 boxItems: [
                   {
@@ -366,11 +366,11 @@ export class CopilotchatbotService {
               <td>
                 <ul style="list-style-type:none; margin:0; padding:0;" class="legend">
                   ${box.boxItems
-                    .map(
-                      (item) =>
-                        `<li data-box-index="${index}" data-volume-index="${item.index}" style="width:20px; height:20px; margin:0 5px 5px 0; float:left; background-color:${item.color}"></li>`
-                    )
-                    .join('')}
+              .map(
+                (item) =>
+                  `<li data-box-index="${index}" data-volume-index="${item.index}" style="width:20px; height:20px; margin:0 5px 5px 0; float:left; background-color:${item.color}"></li>`
+              )
+              .join('')}
                 </ul>
               </td>
               <td>${box.name || box.refId}</td>
@@ -539,7 +539,7 @@ export class CopilotchatbotService {
           });
           try {
             target.classList.add('svg-viewer');
-          } catch {}
+          } catch { }
 
           hideBoxes();
 
@@ -646,11 +646,22 @@ export class CopilotchatbotService {
   }
   ////////////////////////////End Paccurate Changes///////////////////////////////////
   askQuestion(question: string): Observable<any> {
+
+    // Set headers
     const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
     });
 
-    const body = { question };
+    const nodeEndpoint: string = `${environment.apiUrl}/`;
+    const carrierEndpoint: string = `${environment.shipapiurl}/`;
+    const token: any = window.sessionStorage.getItem('X-Token');
+
+    const body = {
+      question,
+      node_endpoint: nodeEndpoint,      // Node endpoint
+      carrier_endpoint: carrierEndpoint, // Carrier endpoint
+      'X-Token': token                  // Token passed as part of the request body if needed
+    };
     const url = `${environment.apiUrl}/shippercopilotai/execute-query`;
     // const url = `http://localhost:3000/shippercopilotai/execute-query`;
 
@@ -662,21 +673,22 @@ export class CopilotchatbotService {
     );
     // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
   }
+
   // copilotchatbot.service.ts
-updateConversation(gridData: any[], lastUserInput: string) {
-  this.conversation.next([
+  updateConversation(gridData: any[], lastUserInput: string) {
+    this.conversation.next([
       new Message(
-          'bot',
-          {
-              content: gridData,
-              copilotInputMsg: lastUserInput,
-          },
-          'copilot-json-array'
+        'bot',
+        {
+          content: gridData,
+          copilotInputMsg: lastUserInput,
+        },
+        'copilot-json-array'
       ),
-  ]);
-}
+    ]);
+  }
   gridData: any;
-  private calculateWidthsAndEmit(data: any[],elementType: string) {
+  private calculateWidthsAndEmit(data: any[], elementType: string) {
     this.copilotColumns = this.utilityService.getCopilotColumns();
     const widths = this.utilityService.calculateColumnWidths(data);
     console.log("Calculated column widths:", widths);
@@ -817,28 +829,32 @@ updateConversation(gridData: any[], lastUserInput: string) {
   // Step 1: Extract data based on columns
   buildDataArray = (data: any[], utilityService: UtilityService) => {
     const columns = utilityService.getCopilotColumns();
-  
+
     // Array to store the final transformed data
     const transformedData = data.map(item => {
       // Build each row based on the defined columns
       const row = {};
       columns.forEach(column => {
         let fieldValue = utilityService.getNestedValue(item, column.fieldName);
-  
+
         // If the field type is 'Date', format the date to 'MM/dd/yyyy'
         if (column.fieldType === 'Date' && fieldValue) {
           const date = new Date(fieldValue);
           fieldValue = isNaN(date.getTime()) ? fieldValue : date.toLocaleDateString('en-US');
         }
-  
+
         row[column.header] = fieldValue;
       });
-  
+
       return row;
     });
-  
+
     return transformedData;
   };
+  isNumber(value: any): boolean {
+    const identifyDataType = !isNaN(parseFloat(value)) && isFinite(value);
+    return identifyDataType;
+  }
   private callInferenceAPI(msg: string) {
     this.messages.push({ author: 'user', content: msg, type: 'text' });
 
@@ -846,7 +862,7 @@ updateConversation(gridData: any[], lastUserInput: string) {
       next: (data) => {
         // Verify 'details' key exists and is an object
         if (data && data.length > 0) {
-          
+
           if (
             data[0].hasOwnProperty('details') &&
             typeof data[0].details === 'object'
@@ -855,9 +871,9 @@ updateConversation(gridData: any[], lastUserInput: string) {
             this.copilotColumns = this.utilityService.getCopilotColumns();
             // const widths = this.utilityService.calculateColumnWidths(data, this.copilotColumns);
             const transformedData = this.buildDataArray(data, this.utilityService);
-            this.calculateWidthsAndEmit(transformedData,'copilot-json-array');
+            this.calculateWidthsAndEmit(transformedData, 'copilot-json-array');
             const columnWidth = this.utilityService.calculateColumnWidths(transformedData);
-            const firstFiveColumnWidth =columnWidth['Request ID'] +columnWidth['Created Date'] +columnWidth['Ship Date'] +columnWidth['Shipment Type'] +columnWidth['Carrier Name'];
+            const firstFiveColumnWidth = columnWidth['Request ID'] + columnWidth['Created Date'] + columnWidth['Ship Date'] + columnWidth['Shipment Type'] + columnWidth['Carrier Name'];
             this.conversation.next([
               new Message(
                 'bot',
@@ -875,7 +891,18 @@ updateConversation(gridData: any[], lastUserInput: string) {
           } else {
             const keys = Object.keys(data[0]);
             this.gridData = data;
-            this.calculateWidthsAndEmit(this.gridData,'copilot-simple-json-array')
+            const alignmentKeys = keys.reduce((acc, key) => {
+              // Check if all values for this key are numeric
+              const isNumeric = data.every(item => this.isNumber(item[key]));
+              if (isNumeric) {
+                acc[key] = true; // Store alignment as 'right' for numeric keys
+              } else {
+                acc[key] = false; // Default to 'left' alignment for non-numeric keys
+              }
+              return acc;
+            }, {});
+            this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
+            const columnWidth = this.utilityService.calculateColumnWidths(data);
             this.conversation.next([
               new Message(
                 'bot',
@@ -883,11 +910,50 @@ updateConversation(gridData: any[], lastUserInput: string) {
                   keys: keys,
                   content: this.gridData,
                   copilotInputMsg: msg,
+                  columnWidths: columnWidth,
+                  alignmentKeys: alignmentKeys,
                 },
                 'copilot-simple-json-array'
               ),
             ]);
           }
+        }
+        else if (data.hasOwnProperty('type') && data.type === 'LABEL_MULTIPLE') {
+          this.conversation.next([
+            new Message(
+              'bot',
+              {
+                successLabel: [
+                  {
+                    shippingDocuments: [
+                      {
+                        contentType: data.type, // The type is already 'LABEL'
+                        docType: 'PNG', // Assuming the docType is PNG, adjust as needed
+                        encodedLabel: data.label, // Use the base64-encoded string from the API
+                      },
+                    ],
+                  },
+                ],
+                copilotInputMsg: msg,
+              },
+              'shipping-label-array'
+            ),
+          ]);
+        }
+        else if (data.hasOwnProperty('type') && data.type === 'LABEL') {
+          this.conversation.next([
+            new Message(
+              'bot',
+              {
+                contentType: data.type, // The type is already 'LABEL'
+                status: data.status,
+                docType: 'PNG', // Assuming the docType is PNG, adjust as needed
+                encodedLabel: data.label, // Use the base64-encoded string from the API
+                copilotInputMsg: msg,
+              },
+              'shipping-label'
+            ),
+          ]);
         } else {
           this.sendBotResponse('Sorry, I could not understand your query.');
         }
@@ -1061,7 +1127,7 @@ updateConversation(gridData: any[], lastUserInput: string) {
               this.conversation.next([botMessage]);
             }, 1000);
             this.getpaccurateinfo(incomingItemsInfo).subscribe(
-              (paccurresponse) => {}
+              (paccurresponse) => { }
             );
           } else if (type == 'PACKSHIP') {
             let custommsg: any =
@@ -1081,7 +1147,7 @@ updateConversation(gridData: any[], lastUserInput: string) {
               this.conversation.next([botMessage]);
             }, 1000);
             this.getpaccurateinfo(incomingItemsInfo).subscribe(
-              (paccurresponse) => {}
+              (paccurresponse) => { }
             );
             incomingItemsInfo.forEach((item) => {
               this.products.push({
@@ -2023,41 +2089,41 @@ updateConversation(gridData: any[], lastUserInput: string) {
             const shippingDocuments = res.successLabel.flatMap(
               (detail) => detail.shippingDocuments || []
             );
-        
+
             // Revoke old Blob URLs before processing new images
             revokeOldBlobUrls();
-        
+
             const newBlobUrls = [];
             const filteredDocuments = shippingDocuments.filter(
               (doc) =>
                 (doc.contentType === 'LABEL' || doc.contentType === 'Label') &&
                 doc.docType !== 'PDF'
             );
-        
+
             const newGalleryImages = filteredDocuments.map((doc) => {
               const image = doc.encodedLabel;
               const byteCharacters = atob(image); // Decode base64 string
               const byteNumbers = new Array(byteCharacters.length);
-        
+
               // Convert to byte array
               for (let i = 0; i < byteCharacters.length; i++) {
                 byteNumbers[i] = byteCharacters.charCodeAt(i);
               }
-        
+
               const byteArray = new Uint8Array(byteNumbers);
               const blob = new Blob([byteArray], { type: 'image/png' }); // Create a Blob
               const blobUrl = URL.createObjectURL(blob); // Create a Blob URL
-        
+
               // Add the new Blob URL to newBlobUrls for future revocation
               newBlobUrls.push(blobUrl);
-        
+
               // Return a new ImageItem for the gallery
               return new ImageItem({
                 src: blobUrl,
                 thumb: blobUrl,
               });
             });
-        
+
             // Push the new gallery images to the global array
             galleryImagesArray.push(newGalleryImages);
             console.log(galleryImagesArray);
@@ -2065,7 +2131,7 @@ updateConversation(gridData: any[], lastUserInput: string) {
             const latestGalleryImages = galleryImagesArray[galleryImagesArray.length - 1];
             // Now that the new Blob URLs are generated, set oldBlobUrls to the current newBlobUrls for future revocation
             oldBlobUrls = newBlobUrls;
-        
+
             // Include the latest gallery images in the response message
             const responseMessage = new Message(
               'response',
@@ -2075,11 +2141,11 @@ updateConversation(gridData: any[], lastUserInput: string) {
               },
               'shipping-label-array'
             );
-        
+
             setTimeout(() => {
               this.conversation.next([responseMessage]);
             }, 200);
-          
+
 
             //**************************************** */
             // const responseMessage = new Message(

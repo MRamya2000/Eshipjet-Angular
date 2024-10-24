@@ -130,20 +130,34 @@ export class CopilotComponent
 
   isColumnNumeric(key: string): boolean {
     if (!this.messages || this.messages.length === 0) return false;
-
-    // Find the first message that has content and check if the key is numeric
-    const messageWithContent = this.messages.find(
-      (msg) => msg.content && msg.content.content
-    );
-
-    if (messageWithContent) {
-      return messageWithContent.content.content.some((item) =>
+  
+    // Get the latest message
+    const latestMessage = this.messages[this.messages.length - 1];
+  
+    if (latestMessage && latestMessage.content && latestMessage.content.content) {
+      return latestMessage.content.content.some((item) =>
         this.isNumber(item[key])
       );
     }
-
+  
     return false;
   }
+  // isColumnNumeric(key: string): boolean {
+  //   if (!this.messages || this.messages.length === 0) return false;
+
+  //   // Find the first message that has content and check if the key is numeric
+  //   const messageWithContent = this.messages.find(
+  //     (msg) => msg.content && msg.content.content
+  //   );
+
+  //   if (messageWithContent) {
+  //     return messageWithContent.content.content.some((item) =>
+  //       this.isNumber(item[key])
+  //     );
+  //   }
+
+  //   return false;
+  // }
   toggleConnectPopup(): void {
     this.showConnect = !this.showConnect;
     if (this.showConnect) {
@@ -392,6 +406,45 @@ export class CopilotComponent
       console.error('No valid message content found.');
     }
   }
+
+
+downloadSimpleExcel(data): void {
+    const content = data.content.content;
+    if (Array.isArray(content) && content.length > 0) {
+      const keys = Object.keys(content[0]);
+        // Prepare data for Excel sheet
+        const transformedData = content.map((item) =>
+          keys.reduce((acc, key) => {
+              acc[key] = item[key] || 'N/A'; // Replace null or undefined values with 'N/A'
+              return acc;
+          }, {})
+      );
+
+
+        // Create a new worksheet
+        const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(transformedData);
+
+        // Create a new workbook
+        const workbook: XLSX.WorkBook = {
+            Sheets: { Data: worksheet },
+            SheetNames: ['Data'],
+        };
+
+        // Convert the workbook to a buffer
+        const excelBuffer: any = XLSX.write(workbook, {
+            bookType: 'xlsx',
+            type: 'array',
+        });
+
+        // Call helper function to save as Excel file
+        this.saveAsExcelFile(excelBuffer, 'city-shipments');
+    } else {
+        console.error('No valid data available to download.');
+    }
+}
+
+
+
   // Helper method to save the Excel file
   private saveAsExcelFile(buffer: any, fileName: string): void {
     const data: Blob = new Blob([buffer], {
@@ -496,11 +549,18 @@ export class CopilotComponent
         // );
 
         let shippingLabelMessage = null;
+        let singleShippingLabelMessage = null;
         let copilotJsonArrayMessage = null;
 
         for (let i = this.messages.length - 1; i >= 0; i--) {
           if (this.messages[i].type === 'shipping-label-array') {
             shippingLabelMessage = this.messages[i];
+            break;
+          }
+        }
+        for (let i = this.messages.length - 1; i >= 0; i--) {
+          if (this.messages[i].type === 'shipping-label') {
+            singleShippingLabelMessage = this.messages[i];
             break;
           }
         }
@@ -521,21 +581,15 @@ export class CopilotComponent
               (detail) => detail.shippingDocuments || []
             ); // Flatten the array of shippingDocuments
 
-          console.log('Shipping Documents:', shippingDocuments);
-
           const filteredDocuments = shippingDocuments.filter(
             (doc) =>
               (doc.contentType === 'LABEL' || doc.contentType === 'Label') &&
               doc.docType !== 'PDF'
           );
-          console.log('Filtered Documents:', filteredDocuments);
-
-          console.log('Filtered Documents:', filteredDocuments);
 
           const encodedLabels = filteredDocuments.flatMap(
             (doc) => doc.encodedLabel || []
           );
-          console.log('Encoded Labels:', encodedLabels);
 
           // Create gallery images from encoded labels as Blob URLs
           this.galleryImages = filteredDocuments.map((doc, index) => {
@@ -551,7 +605,7 @@ export class CopilotComponent
 
             const byteArray = new Uint8Array(byteNumbers);
             const blob = new Blob([byteArray], { type: 'image/png' }); // Create a Blob
-            const blobUrl = URL.createObjectURL(blob); // Create a Blob URL
+            const blobUrl = URL.createObjectURL(blob); // Create a Blob URL 
 
             // Get the tracking number for the current document
             //const trackingNumber = this.shippingLabelDetails[index]?.Packages[0]?.TrackingNumber || 'No Tracking Number'; // Use the current index to get the right tracking number
@@ -563,7 +617,38 @@ export class CopilotComponent
             });
           });
 
-          console.log('Gallery Images:', this.galleryImages);
+          shippingLabelMessage.content.galleryImages = this.galleryImages;
+          const galleryRef = this.gallery.ref(this.galleryId);
+          galleryRef.load(this.galleryImages);
+        }
+        if (singleShippingLabelMessage) {
+
+          // this.shippingLabelDetails = singleShippingLabelMessage.content;
+          const base64Code = singleShippingLabelMessage.content.encodedLabel;
+          const byteCharacters = atob(base64Code); // Decode base64 string
+          const byteNumbers = new Array(byteCharacters.length);
+
+          // Convert to byte array
+          for (let i = 0; i < byteCharacters.length; i++) {
+            byteNumbers[i] = byteCharacters.charCodeAt(i);
+          }
+
+          const byteArray = new Uint8Array(byteNumbers);
+          const blob = new Blob([byteArray], { type: 'image/png' }); // Create a Blob
+          const blobUrl = URL.createObjectURL(blob); // Create a Blob URL 
+
+          const galleryItem = new ImageItem({
+            src: blobUrl,
+            thumb: blobUrl,
+            // alt: `Tracking Number: ${trackingNumber} | Carrier: ${this.shippingLabelDetails[index].CarrierDetails.Carrier}`, // Constructing alt text
+          });
+        
+          this.galleryImages = [galleryItem];
+
+          singleShippingLabelMessage.content.galleryImages = this.galleryImages;
+          /*console.log('Gallery Images:', this.galleryImages);
+          console.log('Gallery Image for a message ', singleShippingLabelMessage);
+          console.log('Total Image for a message ', this.messages);*/
           const galleryRef = this.gallery.ref(this.galleryId);
           galleryRef.load(this.galleryImages);
         }

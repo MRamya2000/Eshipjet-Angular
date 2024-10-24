@@ -55,8 +55,8 @@ export class AppTopBarComponent {
   selectedTimeZone: string = 'ist';
   settingsFlag: boolean = false;
   showCustomizeMenu: boolean = false;
-  routerSubscription: Subscription;
-
+  routerSubscription: Subscription; 
+  checked:boolean=false;
   items = [
     {
       label: 'Master Data',
