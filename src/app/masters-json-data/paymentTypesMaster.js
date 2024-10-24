@@ -98,11 +98,13 @@ export const paymentTypesMaster = {
             name: "code",
             label: 'Payment Code',
             type: 'text',
+            maxLength: '10',
           },
           {
             name: "Name",
             label: 'Description',
             type: 'text',
+            maxLength: '15',
           },
           {
             name: "IsActive",
