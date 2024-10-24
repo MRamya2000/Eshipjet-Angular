@@ -102,13 +102,18 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
 
   ngOnChanges(changes: SimpleChanges): void {
     if ((changes['shipment'] && this.shipment && this.isConsLoaded) || changes['shipFromData']) {
-      if (changes['shipment'] && this.shipment) {
+      if (changes['shipment'] && this.shipment.CarrierDetails.Carrier) {
         const data = structuredClone(this.shipment);
         this.shipment = data;
         const carrierName = this.shipment['CarrierDetails']?.['Carrier'];
-        const selectedCarrier = this.carrierData.find(item => item.CarrierName === carrierName);
+        const selectedCarrier = this.carrierData.find(item => 
+          item.CarrierName === (typeof carrierName === 'object' ? carrierName.CarrierName : carrierName)
+      );
+      
         const paymentTypeValue = this.shipment['CarrierDetails']?.['PaymentType'];
-        const selectedPayment = this.paymentTypes.find(item => item.value === paymentTypeValue);
+        const selectedPayment = this.paymentTypes.find(item => 
+          item.value === (typeof paymentTypeValue === 'object' ? paymentTypeValue.value : paymentTypeValue)
+      );
 
         this.shipment.CarrierDetails.Carrier = selectedCarrier;
         this.shipment.CarrierDetails.PaymentType = selectedPayment || this.paymentTypes[0];
@@ -120,6 +125,18 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         this.shipment.CarrierDetails.ServiceName = carrierServiceName?.[0]?.ServiceCode;
         this.shipment.CarrierDetails.ShippingAccount = this.shipment['CarrierDetails']['ShippingAccount']
         this.shipment.CarrierDetails.Note = this.shipment['CarrierDetails']['Note']
+        if (this.shipment.CarrierDetails.PaymentType.value === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType.vlaue === "Receipient") {
+          this.thirdPartyFlag = true;
+        }
+        else {
+          this.thirdPartyFlag = false;
+        }
+        if(this.shipment.CarrierDetails?.Carrier.CarrierName === 'UPS' && this.thirdPartyFlag ){
+          if(!this.shipment.CarrierDetails.BillingAccount){
+            this.shipment.CarrierDetails.BillingAccount='563260';
+          }
+
+        }
         this.dataService.setRoutingAndBillingData(this.shipment);
       } else if(changes['shipFromData']){
         this.additionalOptionPopupData = {

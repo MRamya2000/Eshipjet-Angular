@@ -1086,6 +1086,19 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.ServiceList.sort((a, b) => a.label.localeCompare(b.label));
         this.ServiceList.unshift(defaultcarrierservices);
         console.log(this.ServiceList);
+        if (this.shipment.CarrierDetails.PaymentType === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType === "Receipient") {
+          this.thirdPartyFlag = true;
+        }
+        else {
+          this.thirdPartyFlag = false;
+        }
+        if (this.thirdPartyFlag && this.shipment.CarrierDetails?.Carrier === 'UPS') {
+          if(!this.shipment.CarrierDetails.BillingAccount){
+            this.shipment.CarrierDetails.BillingAccount='563260';
+          }
+        } else {
+          this.shipment.CarrierDetails.BillingAccount = '';
+        }
       }
 
       //-------------------------------------------------------------
@@ -1151,17 +1164,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.Original_LocationMasterData,
         this.LocationMasterData
       );
-    }
-    if (this.shipment.CarrierDetails.PaymentType === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType === "Receipient") {
-      this.thirdPartyFlag = true;
-    }
-    else {
-      this.thirdPartyFlag = false;
-    }
-    if (this.thirdPartyFlag) {
-      this.shipment.CarrierDetails.BillingAccount = this.shipment.CarrierDetails?.Carrier === 'UPS' ? '563260' : '';
-    } else {
-      this.shipment.CarrierDetails.BillingAccount = '';
     }
   }
 
