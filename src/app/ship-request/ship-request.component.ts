@@ -30,6 +30,7 @@ import { ZIndexService } from '../services/zindex.service';
 import { ShipNowService } from '../services/ship-now/ship-now.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { CookieService } from 'ngx-cookie-service';
+import { DomSanitizer } from '@angular/platform-browser';
 (pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
 interface ModuleConfig {
   [key: string]: string[];
@@ -82,6 +83,8 @@ export class ShipRequestComponent implements OnInit {
   footerlenght: any = '';
   pdfserviceName: any = '';
   returnLableSidebar: boolean = false;
+  isImageDialogVisible : boolean = false;
+  previewUrl :any;
   columns = [
     {
       header: 'Location Name',
@@ -337,6 +340,7 @@ export class ShipRequestComponent implements OnInit {
     private zIndexService: ZIndexService,
     private shipNowService: ShipNowService,
     private cookieService: CookieService,
+    private sanitizer:DomSanitizer,
 
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
@@ -1145,7 +1149,7 @@ export class ShipRequestComponent implements OnInit {
       {
         label: 'Carrier Label',
         command: () => {
-          // this.print(shipRequest);
+          this.showLabel(shipRequest);
         },
       }
     ];
@@ -1173,6 +1177,22 @@ export class ShipRequestComponent implements OnInit {
     }
     return actionItems;
   };
+
+  showLabel(shipRequest)
+  {
+   console.log(shipRequest.shippingDocuments);
+   this.zIndexService.setZIndex(true);
+   let getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
+   console.log(getLabel);
+   this.isImageDialogVisible = true;
+   this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${getLabel.encodedLabel}`); // Assuming base64 encoding
+
+  }
+
+  onImageDialogHide()
+  {
+    this.isImageDialogVisible = false;
+  }
 
   updateFilterOptions = (data) => {
     this.locationMasterData = data;
