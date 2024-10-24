@@ -531,19 +531,22 @@
 </div>
 
 
-<div *ngIf="isDataLoaded && shouldShowSidenav()" 
-     class="footer-Section" 
-     #footerRef 
-     [ngStyle]="{
-       'color': '#b4afaf',
-       'position': positionValue + ' !important',
-       'bottom': '0 !important',
-       'width': '100% !important',
-       'background': '#292929 !important',
-       'height': '40px !important',
-       'line-height': '25px',
-       'z-index': zIndexValue
-     }">
+<!-- <div *ngIf="isDataLoaded && shouldShowSidenav()" class="footer-Section" style="color:#b4afaf;position: {{ positionValue }} !important;bottom: 0 !important;width: 100% !important;background: #292929 !important;height: 40px !important;line-height: 25px;z-index:999;" #footerRef > -->
+  <div
+  *ngIf="isDataLoaded && shouldShowSidenav()"
+  class="footer-Section"
+  [ngStyle]="{
+    position: positionValue,
+    bottom: '0',
+    width: '100%',
+    background: '#292929',
+    color: '#b4afaf',
+    height: '40px',
+    lineHeight: '25px',
+    zIndex: 999
+  }"
+  #footerRef
+>
   <div class="grid m-0">
     <div class="col text-center">
       <div class="m-0 d-flex align-items-center" style="justify-content: center;">
