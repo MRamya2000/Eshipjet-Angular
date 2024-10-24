@@ -1601,37 +1601,60 @@ body {
 }
 /* Webkit-based browsers (Chrome, Safari, Edge) */
 .chat-container::-webkit-scrollbar {
-  width: 8px; /* Adjust the width */
+  width: 6px; /* Adjust the width */
 }
 
 .chat-container::-webkit-scrollbar-track {
-  background: #f1f1f1; /* Track background color */
-  border-radius: 10px;
+  background: transparent;
 }
 
 .chat-container::-webkit-scrollbar-thumb {
-  background-color: #888; /* Thumb color */
-  border-radius: 10px;
-  border: 2px solid #e3e3e3; /* Adds space around the thumb */
+  background-color: transparent; /* Thumb color */
+  border-radius: 6px;
+  border: none; /* Adds space around the thumb */
 }
 
 .chat-container::-webkit-scrollbar-thumb:hover {
-  background-color: #555; /* Change thumb color on hover */
+  background-color: rgba(0, 0, 0, 0.7); /* Change thumb color on hover */
 }
 
 /* Firefox */
 .chat-container {
-  scrollbar-width: thin; /* Makes the scrollbar thin */
-  scrollbar-color: #888 #f1f1f1; /* Thumb color and track color */
+  // scrollbar-width: thin; /* Makes the scrollbar thin */
+  // scrollbar-color: #888 #f1f1f1; /* Thumb color and track color */
+  scrollbar-color: transparent;
 }
 
+.copilotcontent::-webkit-scrollbar {
+  width: 6px; /* Adjust the width */
+  background-color: transparent;
+}
+
+.copilotcontent::-webkit-scrollbar-track {
+  background: transparent; /* Track background color */
+}
+
+.copilotcontent::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.5); /* Thumb color */
+  border-radius: 6px;
+  border: none; /* Adds space around the thumb */
+}
+
+.copilotcontent::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.7); /* Slightly change thumb color on hover */
+}
+
+/* Firefox */
+.copilotcontent {
+  scrollbar-width: thin; /* Makes the scrollbar thin */
+  scrollbar-color: rgba(0, 0, 0, 0.5); /* Thumb color and track color */
+}
 /* Optional: Make scrollbar hidden for mobile */
 @media (max-width: 768px) {
   .chat-container {
     scrollbar-width: none; /* Hides the scrollbar */
     -ms-overflow-style: none; /* Hides scrollbar for IE and Edge */
   }
-
   .chat-container::-webkit-scrollbar {
     display: none; /* Hides scrollbar for Webkit browsers */
   }
@@ -1642,10 +1665,9 @@ body {
   font-size: 1.2rem;
   color: #888;
 }
-
 .flex-item {
-  padding: 8px;
-}
+  padding: 8px;}
+
 
 .align-left {
   text-align: left;
