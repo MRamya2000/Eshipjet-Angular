@@ -14,8 +14,7 @@
  background-color: #F5F5F5 !important;
   font-family: AvenirNextCyrMedium !important;
   box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
-  margin-bottom: 10px;
-  height: 64px !important;
+  height: 70px !important;
 }
 
 ::ng-deep .p-component-overlay{
@@ -501,7 +500,7 @@ h3 {
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   padding-top: 10px;
   padding-bottom: 10px;
-  height: 400px;
+  height: 350px;
   overflow-y: auto;
 }
 
@@ -797,4 +796,8 @@ label{
 
 :host ::ng-deep  .table>:not(caption)>*>* {
   padding: 0 !important; 
+}
+
+.close-icon {
+  margin-top: -5px;
 }

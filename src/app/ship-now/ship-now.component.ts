@@ -842,7 +842,6 @@ export class ShipNowComponent {
 
   // Parse and validate ShipDate
   const shipDate = new Date(payload.HeaderInfo.ShipDate); // Use existing ShipDate
-  shipDate.setHours(shipDate.getHours() + 2);
   const currentDate = new Date();
 
   // Check if ShipDate is in the past
@@ -869,6 +868,27 @@ export class ShipNowComponent {
   // Use toISOString() for UTC format or toLocaleString() for local time
   const formattedShipDate = shipDate.toISOString(); // Formats to 'YYYY-MM-DDTHH:MM:SSZ'
   payload.HeaderInfo.ShipDate = formattedShipDate; // Assign the formatted date
+
+  // Update CarrierDetails for DHL
+  payload.CarrierDetails = {
+    Carrier: "DHL",
+    ServiceName: "P", // or any other service name you want
+    PaymentType: "Sender",
+    ShippingAccount: "965278629",
+    BillingAccount: "",
+    BillingCountry: "",
+    BillingZipCode: "",
+    Reference1: "EWM17-CU02",
+    Reference2: "test",
+    Reference3: "",
+    Reference4: "",
+    Note: "",
+    UserId: "apT2vB7mV1qR1b",
+    Password: "U#3mO^1vY!5mT@0j",
+    AccessKey: "",
+    RefreshKey: ""
+};
+
 
   // Check for any DHL-specific fields that are required
   if (!payload.Packages[0].Dimension) {

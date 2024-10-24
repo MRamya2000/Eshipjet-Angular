@@ -121,7 +121,7 @@
                             <div class="col-5 pb-0 pt-0 pl-0">
                         <div class="grid m-0">
                             <div class="col-6 shipmentdatecls pb-0 pl-0" >
-                                <label class="lbl-css" for="shipmenttype"> Shipment Date </label>
+                                <label class="lbl-css mr-0 pb-0" for="shipmenttype"> Shipment Date </label>
                             </div>
                             <div class="col-6 pl-0 pr-0 shipmentdatediv">
                                 <p-calendar class="calendar-sec" [(ngModel)]="shipment.HeaderInfo.ShipDate"
@@ -145,7 +145,7 @@
                                 <div class="grid m-0">
                             <div class="col-8 pb-0 pl-0">
                             <div class="item details-item">
-                                <label class="lbl-css" for="returnlabel" style="float: right !important;">Return Label</label>           
+                                <label class="lbl-css mr-0 pb-0" for="returnlabel" style="float: right !important;">Return Label</label>           
                             </div>
                             </div>
                             <div class="col-4 pr-0 pl-0" style="margin-top: 8px;"> 
@@ -1069,8 +1069,7 @@
         <div style="display:flex;flex-direction: column; justify-content: space-between;">
             <div class="popupcontainer">
                 <div class="poup-content" *ngFor="let fieldArr of returnLabelPopupFields; index as i">
-                    <div class="subTitle"> Return Label
-                    </div>
+                   
                     <div class="routeBill">
                         <div class="popupitem" [ngClass]="field?.cls" *ngFor="let field of fieldArr">
                             <label *ngIf="field.type !== 'checkbox'" for={{field.name}}>{{field.label}} </label>
