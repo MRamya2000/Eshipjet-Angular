@@ -2643,8 +2643,8 @@ async packAllItems(shipmentData) {
                           id: item.id || 1,
                           Sno: 1,
                           Quantity: item.Quantity,
-                          Partial: item.partialQuantity,
-                          Balance: item.balanceQuantity
+                          Partial: item.Quantity,
+                          Balance: 0
                       }],
                       SpecialServices: {},
                       Weightunits: res.Weightunits || '',
@@ -2745,6 +2745,67 @@ haveOpenOrders : boolean = false;
 // //   });
 // }
 async makeAPICall(payload) {
+        // Check if ShipFrom and ShipTo countries are different for International shipment
+        const shipFromCountry = payload.ShipFrom.COUNTRY;
+        const shipToCountry = payload.ShipTo.COUNTRY;
+  
+        if (shipFromCountry && shipToCountry && shipFromCountry !== shipToCountry) {
+          // International shipment - add InternationalDetails to the payload
+          payload.InternationalDetails = {
+            ItemInfo: payload.Packages.map((pkg) => ({
+              HU: pkg.HU,
+              ItemNo: pkg.ItemsInfo[0].ItemNo,
+              ProductNo: pkg.ItemsInfo[0].ProductNo,
+              Description: pkg.ItemsInfo[0].Description,
+              IsDG: pkg.ItemsInfo[0].IsDG,
+              UnitCost: pkg.ItemsInfo[0].UnitCost || "23.77",
+              UnitWeight: pkg.ItemsInfo[0].UnitWeight,
+              HTSCode: pkg.ItemsInfo[0].HTSCode || "900400",
+              ECCN: pkg.ItemsInfo[0].ECCN,
+              UN: pkg.ItemsInfo[0].UN,
+              Class: pkg.ItemsInfo[0].Class || '50',
+              NMFC: pkg.ItemsInfo[0].NMFC,
+              Category: pkg.ItemsInfo[0].Category,
+              IsSerial: pkg.ItemsInfo[0].IsSerial,
+              IsBatch: pkg.ItemsInfo[0].IsBatch,
+              IsStackable: pkg.ItemsInfo[0].IsStackable,
+              IsActive: pkg.ItemsInfo[0].IsActive,
+              LocationId: pkg.ItemsInfo[0].LocationId,
+              id: pkg.ItemsInfo[0].id,
+              Sno: pkg.ItemsInfo[0].Sno,
+              Quantity: pkg.ItemsInfo[0].Quantity,
+              Partial: Number(pkg.ItemsInfo[0].Quantity),
+              Balance: pkg.ItemsInfo[0].Balance,
+              UOM: pkg.ItemsInfo[0].UOM || '',
+              Harmonized: pkg.ItemsInfo[0].Harmonized || "900400",
+              LicenseNo: "",
+              CountryOfMFR: shipFromCountry,
+              Currency: pkg.ItemsInfo[0].Currency || ""
+            })),
+            termsofShipment: "DDU",
+            reasonforExport: "SOLD",
+            customDecVal: payload.InternationalDetails.customDecVal || "",
+            iNTDutiesTaxes: "Recipient",
+          };
+        }
+  
+        // Ensure dimensions are provided in Packages
+        payload.Packages = payload.Packages.map(pkg => {
+          if (!pkg.Dimension || pkg.Dimension === "") {
+            // Set default dimensions if missing (replace with actual default values)
+            pkg.Dimension = "10x10x10";
+          }
+          return pkg;
+        });
+        // Handle DHL specific cases
+        if (payload.CarrierDetails.Carrier === "DHL") {
+          payload.CarrierDetails.Carrier = "mydhl";
+          if (!payload.Packages[0].Dimension) {
+            console.error("Error: Missing dimensions for DHL shipment.");
+          }
+        }
+        console.log("final Payload", payload)
+  
   return new Promise((resolve, reject) => {
       this.xfservice.BookShipment(payload, payload.CarrierDetails.Carrier).subscribe(
           (shipresponse) => {
