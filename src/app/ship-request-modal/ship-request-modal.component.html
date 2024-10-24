@@ -293,13 +293,13 @@
                                                     <i class="pi pi-search" style="cursor: pointer;"
                                                         (click)="showPopup('ShipTo')"></i>
                                                         <input pInputText id="displayName" maxlength="35"
-                                                        [(ngModel)]="shipment.ShipTo.CONTACT" />
+                                                        [(ngModel)]="shipment.ShipTo.CONTACT" (ngModelChange)="onFieldChange($event)" />
                                                 </div>
                                         </div>
                                         <div class="form-group pt-3">
                                             <label class="shipto_labels pt-2 pb-2" for="addressLine1">Address Line 1
                                             </label>
-                                            <input pInputText maxlength="35" id="addressLine1"
+                                            <input pInputText maxlength="35" (ngModelChange)="onFieldChange($event)"  id="addressLine1"
                                                 class="addressline-txtbox"
                                                 [(ngModel)]="shipment.ShipTo.ADDRESS_LINE1" />
                                         </div>
@@ -307,14 +307,14 @@
                                             <div class="col-6 pl-0 pt-0 ">
                                                 <div class="form-group">
                                                     <label class="shipto_labels pt-2 pb-2" for="city">City </label>
-                                                    <input pInputText maxlength="35" id="city"
+                                                    <input pInputText maxlength="35" id="city" (ngModelChange)="onFieldChange($event)" 
                                                         [(ngModel)]="shipment.ShipTo.CITY" />
                                                 </div>
                                             </div>
                                             <div class="col-6  pr-0 pt-0 pl-3">
                                                 <div class="form-group">
                                                     <label class="shipto_labels pt-2 pb-2" for="stateTo">State / Province </label>
-                                                    <input pInputText maxlength="3" id="stateTo"
+                                                    <input pInputText maxlength="3" id="stateTo" (ngModelChange)="onFieldChange($event)" 
                                                         [(ngModel)]="shipment.ShipTo.STATE" />
                                                    
                                                 </div>
@@ -325,14 +325,14 @@
                                             <div class="col-6 pl-0 pt-0">
                                                 <div class="form-group">
                                                     <label class="shipto_labels pt-2 pb-2" for="phone">Phone No </label>
-                                                    <input phoneInput pInputText id="phone" maxlength="20"
+                                                    <input phoneInput pInputText id="phone" maxlength="20" (ngModelChange)="onFieldChange($event)" 
                                                         [(ngModel)]="shipment.ShipTo.PHONE" />
                                                 </div>
                                             </div>
                                             <div class="col-6 pr-0 pt-0 pl-3">
                                                 <div class="form-group">
                                                     <label class="shipto_labels pt-2 pb-2" for="email">Email </label>
-                                                    <input emailInput pInputText id="email" maxlength="50"
+                                                    <input emailInput pInputText id="email" maxlength="50" (ngModelChange)="onFieldChange($event)" 
                                                         [(ngModel)]="shipment.ShipTo.EMAIL" />
                                                   
                                                 </div>
@@ -348,7 +348,7 @@
                                             <div class="p-inputgroup p-input-icon-right">
                                                 <i class="pi pi-search" style="cursor: pointer;"
                                                     (click)="showPopup('ShipTo')"></i>
-                                                <input pInputText maxlength="35" id="companyNameTo"
+                                                <input pInputText maxlength="35" id="companyNameTo" (ngModelChange)="onFieldChange($event)" 
                                                     [(ngModel)]="shipment.ShipTo.COMPANY" />
                                             </div>
                                         </div>
@@ -356,7 +356,7 @@
                                         <div class="form-group pt-3">
                                             <label class="shipto_labels pt-2 pb-2" for="addressLine2">Address Line 2
                                             </label>
-                                            <input pInputText id="addressLine2" maxlength="35"
+                                            <input pInputText id="addressLine2" maxlength="35" (ngModelChange)="onFieldChange($event)" 
                                                 class="addressline-txtbox"
                                                 [(ngModel)]="shipment.ShipTo.ADDRESS_LINE2" />
                                         </div>
@@ -366,7 +366,7 @@
                                                 <div class="form-group">
                                                     <label class="shipto_labels pt-2 pb-2" for="Zipcode">Zip / Postal Code
                                                     </label>
-                                                    <input pInputText id="Zipcode" maxlength="15"
+                                                    <input pInputText id="Zipcode" maxlength="15" (ngModelChange)="onFieldChange($event)" 
                                                         [(ngModel)]="shipment.ShipTo.ZIPCODE" />
                                                 </div>
 
@@ -375,7 +375,7 @@
                                                 <div class="form-group">
                                                     <label class="shipto_labels pt-2 pb-2" for="countryTo">Country
                                                     </label>
-                                                    <p-dropdown [options]="countries"
+                                                    <p-dropdown [options]="countries" (ngModelChange)="onFieldChange($event)" 
                                                         [(ngModel)]="shipment.ShipTo.COUNTRY"></p-dropdown>
                                                 </div>
                                             </div>
@@ -385,7 +385,7 @@
                                             <div class="col-9 pt-0 pl-0">
                                                 <div class="form-group">
                                                     <label class="shipto_labels pt-2 pb-2" for="addressTypeFrom">Address Type</label>
-                                                    <p-dropdown [options]="addressTypes" optionLabel="label"
+                                                    <p-dropdown [options]="addressTypes" optionLabel="label" (ngModelChange)="onFieldChange($event)" 
                                                         optionValue="value"
                                                         [(ngModel)]="shipment.ShipTo.AddressType"></p-dropdown>
                                                 </div>
@@ -394,7 +394,7 @@
                                                 <div class="form-group">
                                                     <label for="RFID Tag" class="pt-2 pb-2">RFID</label>
                                                     <label class="rfidcheckbox">
-                                                        <input type="checkbox" [(ngModel)]="rfIdShipTO">
+                                                        <input type="checkbox" [(ngModel)]="rfIdShipTO" (ngModelChange)="onFieldChange($event)" >
                                                         <span class="checkmark"></span>
                                                     </label>
                                                 </div>
@@ -416,7 +416,7 @@
                                     <div class="col-6 pl-0 pr-2 pt-0 pb-2">
                                         <div class="form-group">
                                             <label for="shipMethod" class="pt-2 pb-2">Ship Method</label>
-                                            <p-dropdown id="shipMethod" [options]="carriers"
+                                            <p-dropdown id="shipMethod" [options]="carriers" (ngModelChange)="onFieldChange($event)" 
                                                 [(ngModel)]="shipment.CarrierDetails.Carrier" [filter]="true"
                                                 (onChange)="processChange('CarrierDetails', 'Carrier', this.shipment.CarrierDetails['Carrier'], '', '')"></p-dropdown>
 
@@ -424,7 +424,7 @@
                                         
                                         <div class="form-group pt-3">
                                             <label for="accountNumber" class="pt-2 pb-2">Account No</label>
-                                            <input id="accountNumber" type="text" pInputText maxlength="30"
+                                            <input id="accountNumber" type="text" pInputText maxlength="30" (ngModelChange)="onFieldChange($event)" 
                                                 [(ngModel)]="shipment.CarrierDetails.ShippingAccount" />
 
                                            
