@@ -310,7 +310,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
     this.shipment.CarrierDetails.PaymentType = this.paymentTypes[0];
   }
   getFormValues() {
-    return this.shipment
+    return this.shipment;
   }
 
   sortByField<T>(array: T[], fieldName: keyof T, ascending: boolean = true): T[] {

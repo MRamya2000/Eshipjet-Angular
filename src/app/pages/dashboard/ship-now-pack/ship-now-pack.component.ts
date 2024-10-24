@@ -1138,7 +1138,11 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     });
   }
   getFormValues() {
-    return this.shipment
+    if (this.shipment?.Packages && this.shipment.Packages.length > 0) {
+      return this.shipment.Packages;
+  } else {
+      return this.packedItems;
+  }
   }
 
   updateBalanceAfterPacking(product: Product, packedQuantity: number): void {

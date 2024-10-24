@@ -492,7 +492,7 @@ export class ShipNowComponent {
       this.warningPopup.showWarning('Please select Service Name');
       return false;
     }
-    if (!formValues?.HeaderInfo?.documentNumber) {
+    if (!formValues?.HeaderInfo?.DocumentNumber) {
       this.warningPopup.showWarning('Enter Delivery/Shipment #');
       return false;
     }
@@ -506,21 +506,20 @@ export class ShipNowComponent {
   }
 
   onSubmit() {
-    const formValues1 = this.dashboardHeaderComponent.getFormValues();
-    const formValues2 = this.shipToFromComponent.getFormValues();
-    const formValues3 = this.RoutingBillingComponent.getFormValues();
-    const formValues4 = this.shipNowPackComponent.getFormValues();
+    const dashboardData = this.dashboardHeaderComponent.getFormValues();
+    const shipToFromData = this.shipToFromComponent.getFormValues();
+    const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
+    const packNowData = this.shipNowPackComponent.getFormValues();
+    const internationalData = this.internationalDetailsComponent.getFormValues();
+
     var res = {
-      HeaderInfo: formValues1?.HeaderInfo,
-      ShipTo: formValues2?.ShipTo,
-      ShipFrom: formValues2?.ShipFrom,
-      CarrierDetails: formValues3?.CarrierDetails,
-      Items: formValues4?.Items,
-      Packages: formValues4?.Packages,
-      InternationalDetails:
-        formValues2?.InternationalDetails ||
-        formValues3?.InternationalDetails ||
-        formValues4?.InternationalDetails,
+      HeaderInfo: dashboardData,
+      ShipTo: shipToFromData?.ShipTo,
+      ShipFrom: shipToFromData?.ShipFrom,
+      CarrierDetails: routingAndBillingData?.CarrierDetails,
+      Items: packNowData?.Items,
+      Packages: packNowData,
+      InternationalDetails:internationalData
     };
     if (res) {
       this.showWarning = true;
@@ -556,12 +555,16 @@ export class ShipNowComponent {
         ZIPCODE: '72601',
       };
     // Extract data from the service
-    const {
-      dashboardData,
-      shipToFromData,
-      routingAndBillingData,
-      packNowData,
-    } = allData;
+    // const {
+    //   dashboardData,
+    //   shipToFromData,
+    //   routingAndBillingData,
+    //   packNowData,
+    // } = allData;
+    const dashboardData = this.dashboardHeaderComponent.getFormValues();
+    const shipToFromData = this.shipToFromComponent.getFormValues();
+    const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
+    const packNowData = this.shipNowPackComponent.getFormValues();
     const internationalData = this.internationalDetailsComponent.getFormValues();
     const todayDate = new Date().toISOString();
     let billingAcc = '',
@@ -1348,21 +1351,20 @@ export class ShipNowComponent {
   }
 
   onFreightShopClick() {
-    const formValues1 = this.dashboardHeaderComponent.getFormValues();
-    const formValues2 = this.shipToFromComponent.getFormValues();
-    const formValues3 = this.RoutingBillingComponent.getFormValues();
-    const formValues4 = this.shipNowPackComponent.getFormValues();
+    const dashboardData = this.dashboardHeaderComponent.getFormValues();
+    const shipToFromData = this.shipToFromComponent.getFormValues();
+    const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
+    const packNowData = this.shipNowPackComponent.getFormValues();
+    const internationalData = this.internationalDetailsComponent.getFormValues();
+
     var res = {
-      HeaderInfo: formValues1?.HeaderInfo,
-      ShipTo: formValues2?.ShipTo,
-      ShipFrom: formValues2?.ShipFrom,
-      CarrierDetails: formValues3?.CarrierDetails,
-      Items: formValues4?.Items,
-      Packages: formValues4?.Packages,
-      InternationalDetails:
-        formValues2?.InternationalDetails ||
-        formValues3?.InternationalDetails ||
-        formValues4?.InternationalDetails,
+      HeaderInfo: dashboardData,
+      ShipTo: shipToFromData?.ShipTo,
+      ShipFrom: shipToFromData?.ShipFrom,
+      CarrierDetails: routingAndBillingData?.CarrierDetails,
+      Items: packNowData?.Items,
+      Packages: packNowData,
+      InternationalDetails:internationalData
     };
     if (res) {
       this.showWarning = true;

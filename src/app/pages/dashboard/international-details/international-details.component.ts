@@ -360,7 +360,7 @@ ngOnChanges(changes: SimpleChanges): void {
   }
 }
 getFormValues() {
-  return this.packedItems
+  return this.packedItems;
   }
 
 
