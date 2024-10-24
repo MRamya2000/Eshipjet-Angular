@@ -6,6 +6,7 @@ import { BehaviorSubject } from 'rxjs';
 })
 export class ThemeService {
   private themeSubject = new BehaviorSubject<string>('light'); // Default to light theme
+  public theme$ = this.themeSubject.asObservable();
 
   // Observable to watch theme changes
   currentTheme$ = this.themeSubject.asObservable();
