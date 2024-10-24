@@ -78,12 +78,14 @@ export const orderTypes = {
             name: "code",
             label: 'Order Type Code',
             type: 'text',
+            maxLength: '10'
           },
           {
             name: "Name",
             label: 'Order Type Description',
             labelClass: 'otdcss',            
             type: 'text',
+            maxLength: '15'
           },
           {
             name: "IsActive",

@@ -86,11 +86,13 @@ export const nmfcMaster = {
             name: "code",
             label: 'NMFC Code',
             type: 'text',
+            maxLength: '10'
           },
           {
             name: "description",
             label: 'NMFC Description',
             type: 'text',
+            maxLength: '15'
           },
           {
             name: "carrierName",
