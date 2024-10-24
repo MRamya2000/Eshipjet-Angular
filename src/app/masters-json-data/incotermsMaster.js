@@ -17,7 +17,7 @@ export const incotermsMaster = {
       },
       {
         "header": "Incoterm",
-        "fieldName": "incoterm",
+        "fieldName": "code",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -25,7 +25,7 @@ export const incotermsMaster = {
       },
       {
         "header": "Description",
-        "fieldName": "description",
+        "fieldName": "Name",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -54,8 +54,8 @@ export const incotermsMaster = {
     },
     requiredMasterFormData: {
         LocationId: "Location Name",
-        incoterm: "Incoterm",
-        description: "Description",
+        code: "Incoterm",
+        Name: "Description",
         IsActive: "Status"
     },
     formFieldSections: [
@@ -73,14 +73,16 @@ export const incotermsMaster = {
             bindData:false
           },
           {
-            name: "incoterm",
+            name: "code",
             label: 'Incoterm',
             type: 'text',
+            maxLength: '5'
           }, 
           {
-            name: "description",
+            name: "Name",
             label: 'Description',
             type: 'text',
+            maxLength: '15'
           },
           {
             name: "IsActive",
