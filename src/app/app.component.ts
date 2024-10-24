@@ -3,6 +3,7 @@ import { PrimeNGConfig } from 'primeng/api';
 import { LoadingService } from './services/loading-service.service';
 import { Observable } from 'rxjs';
 import { CopilotAuthService } from './services/copilot-auth.service';
+import { ThemeService } from './theme.service';
 
 @Component({
   selector: 'app-root',
@@ -21,7 +22,8 @@ export class AppComponent implements OnInit {
   constructor(
     private primengConfig: PrimeNGConfig,
     private loadingService: LoadingService,
-    private copilotAuthService: CopilotAuthService
+    private copilotAuthService: CopilotAuthService,
+    private themeService : ThemeService
   ) {
     this.isLoading$ = this.loadingService.loading$;
     this.loadingService.updateLoaderText(
@@ -39,12 +41,17 @@ export class AppComponent implements OnInit {
       this.ripple = configSettings['ripple'];
     } catch (e) {}
   }
+  currentTheme: string;
 
   ngOnInit() {
     this.primengConfig.ripple = true;
     this.loadingService.loaderText$.subscribe((text: string) => {
       this.loaderText = text;
     });
+    this.themeService.theme$.subscribe((theme) => {
+      this.currentTheme = theme;
+    });
+  
   }
   get formattedLoaderText(): string {
     return this.loaderText.replace(/\n/g, '<br>');

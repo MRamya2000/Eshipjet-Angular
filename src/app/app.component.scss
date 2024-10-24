@@ -44,4 +44,22 @@
   }
   
 
-  
+  /* Light Theme Loader */
+.loader-container.light {
+  background-color: white;
+  color: black;
+}
+
+/* Dark Theme Loader */
+.loader-container.dark {
+  background-color: #333; /* Dark background */
+  color: white;
+}
+
+.loader-logo.light {
+  filter: none; /* Normal logo */
+}
+
+.loader-logo.dark {
+  filter: invert(1); /* Inverted logo for dark theme */
+}
