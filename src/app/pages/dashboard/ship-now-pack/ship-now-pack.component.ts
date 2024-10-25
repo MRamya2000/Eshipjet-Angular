@@ -257,6 +257,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       if (Object.keys(data).length > 0) {
         this.locationData = data;
         this.Dimensions = data.dimensions;
+        this.Dimensions.forEach(item => {
+          item.diaplayValue = `${item.Name} (${item.dimensionvalue})`;
+        });
         this.packagetypes = data.packagetypes;
 
         if (this.selectedProductRow == -1) {
@@ -963,21 +966,21 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   
     // Check and log available dimensions
     console.log('Available Dimensions:', this.Dimensions);
-  
+    this.autoPackSelectedDimension=selectedDimension?.match(/\(([^)]+)\)/)[1];
+
     // If additional logic is needed, you can add it here, for example:
     // Find the selected dimension from the available dimensions array
-    const foundDimension = this.Dimensions.find((dim: any) => dim.id === selectedDimension);
-    
-    if (foundDimension) {
-      console.log('Found Dimension:', foundDimension);
-      this.autoPackSelectedDimension = foundDimension.dimensionvalue;
-      // Log or use the constructed dimension string
-      console.log('Constructed Dimension String:', this.autoPackSelectedDimension);
+    // const foundDimension = this.Dimensions.find((dim: any) => dim.id === selectedDimension);
+    // if (foundDimension) {
+    //   console.log('Found Dimension:', foundDimension);
+    //   this.autoPackSelectedDimension = foundDimension.dimensionvalue;
+    //   // Log or use the constructed dimension string
+    //   console.log('Constructed Dimension String:', this.autoPackSelectedDimension);
   
-      // You can further use this dimensionString as needed in your application
-    } else {
-      console.log('Dimension not found in the list');
-    }
+    //   // You can further use this dimensionString as needed in your application
+    // } else {
+    //   console.log('Dimension not found in the list');
+    // }
   }
   getNameFromDimension(dimensionValue: string): string {
     // Find the dimension object that matches the given dimensionValue
@@ -1137,9 +1140,17 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   }
   getFormValues() {
     if (this.shipment?.Packages && this.shipment.Packages.length > 0) {
-      return this.shipment.Packages;
+      const response= structuredClone(this.shipment.Packages)
+      response.forEach(item=>{
+        item.ItemInfo.dimension=item.ItemInfo.dimension.match(/\(([^)]+)\)/)[1];
+      })
+      return response;
   } else {
-      return this.packedItems;
+    const response= structuredClone(this.packedItems)
+    response.forEach(item=>{
+      item.dimension=item.dimension.match(/\(([^)]+)\)/)[1];
+    })
+      return response;
   }
   }
 
@@ -1180,7 +1191,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           dimensionvalue: dimensionvalue
         };
       });
-
     if (validProducts.length === 0) {
       this.warningPopup.showWarning('Please add partial quantity for at least one valid product.');
       // this.messageService.add({
@@ -1212,7 +1222,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       Sno: 1,
       IsInternal: true,
     };
-
     this.ShipNowService.packItem(payload).subscribe(
       (response) => {
         // Update the products table
@@ -1434,7 +1443,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
     if (this.Cartonization) {
       let data = {
-        Dimension: this.form.value.dimensions,
+        Dimension: this.form.value.dimensions?.match(/\(([^)]+)\)/)[1],
         UnitWeight: this.form.value.weight,
         //products: this.products.filter((item) => item.product && item.totalQuantity > 0 )
         products: validProducts
@@ -1514,7 +1523,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       this.dimensionForm.dimensionvalue = dimesionValue
       this.erpService.saveRecordData('dimensions', this.dimensionForm).subscribe(
         (response) => {
-          this.retrieveStoredItem(this.dimensionForm.Name);
+          this.retrieveStoredItem(`${this.dimensionForm.Name} (${this.dimensionForm.dimensionvalue})`);
           this.dimensionOver.hide();
           this.defaultLocationService.refreshDefaultLocation(this.locationId);
         })
