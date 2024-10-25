@@ -1845,7 +1845,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
             IsDG: false,
             UnitCost: '',  // Map UnitCost if needed
             UnitWeight: item.UnitWeight,
-            Dimension: '',  // Map Dimension if available
+            Dimension: item.Dimension?.match(/\(([^)]+)\)/)[1],  // Map Dimension if available
             HTSCode: '',
             ECCN: '',
             UN: '',
@@ -1869,7 +1869,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
           Sno: 1,  // This can be adjusted as needed
           HU: res.HU,  // Use the HU from the response
           Weight: res.Weight ? res.Weight.toString() : '0',  // Ensure weight is converted to string if exists
-          Dimension: '',  // Map dimension from item if available
+          Dimension: res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)[1],  // Map dimension from item if available
           PackageSpecialServiceTyeps: []  // Can be updated as needed
         }));
         // Copying current shipment data
@@ -1920,9 +1920,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       if (type === 'save') {
         console.log(this.shipment);
         if (this.shipment && this.shipment.Items && this.shipment.Items.length > 0) {
-          this.shipment.Items.forEach(item=>{
-            item.Dimension=item.Dimension.match(/\(([^)]+)\)/)[1];
-          });
           // Iterate over each item in the shipment
           // this.shipment.Items.forEach(item => {
           //   if (item.Dimension) {
@@ -3067,12 +3064,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
 
     console.log(payload);
-    payload?.Items?.forEach(item=>{
-      item.Dimension=item.Dimension.match(/\(([^)]+)\)/)[1];
-    });
-    payload?.Packages?.ItemInfo?.forEach(item=>{
-      item.Dimension=item.Dimension.match(/\(([^)]+)\)/)[1];
-    });
 
     this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
       next: (response) => {
@@ -3216,13 +3207,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
       }
 
       // Ensure dimensions are provided in Packages
-      this.shipment.Packages = this.shipment.Packages.map(pkg => {
-        if (!pkg.Dimension || pkg.Dimension === "") {
-          // Set default dimensions if missing (replace with actual default values)
-          pkg.Dimension = "10x10x10";
-        }
-        return pkg;
-      });
+      // this.shipment.Packages = this.shipment.Packages.map(pkg => {
+      //   if (!pkg.Dimension || pkg.Dimension === "") {
+      //     // Set default dimensions if missing (replace with actual default values)
+      //     pkg.Dimension = "10x10x10";
+      //   }
+      //   return pkg;
+      // });
       // Handle DHL specific cases
       if (payload.CarrierDetails.Carrier === "DHL") {
         carrierName = "mydhl";
@@ -3235,12 +3226,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
         //   return;
         // }
       }
-      payload?.Items?.forEach(item=>{
-        item.Dimension=item.Dimension.match(/\(([^)]+)\)/)[1];
-      });
-      payload?.Packages?.ItemInfo?.forEach(item=>{
-        item.Dimension=item.Dimension.match(/\(([^)]+)\)/)[1];
-      });
 
       // Make the API call
       this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
