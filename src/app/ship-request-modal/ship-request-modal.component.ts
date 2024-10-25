@@ -675,12 +675,18 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.costCenters = data.costcenter;
       this.dimensionOptionsTable = data.dimensions;
       this.dimensionOptionsTable.forEach(item => {
+        if(item.Name && item.dimensionvalue){
         item.diaplayValue = `${item.Name} (${item.dimensionvalue})`;
+        }
       });
      const defaultDimension= {
       diaplayValue:'Select'
     }
-    this.dimensionOptionsTable.unshift(defaultDimension);
+    const exists = this.dimensionOptionsTable.some(dimension => dimension.diaplayValue === 'Select');
+    if (!exists) {
+      this.dimensionOptionsTable.unshift(defaultDimension);
+    }
+    
       this.initializeLocationMasterData(data);
       this.cdr.detectChanges();
 
