@@ -883,10 +883,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
       .filter(
         (item: any) => this.LocationMasterData.xLocationId === item.LocationId
       )
-      .map((item: any) => ({
-        label: item.Name,
-        value: item.Name,
-      }));
+      // .map((item: any) => ({
+      //   label: item.Name,
+      //   value: item.Name,
+      // }));
+      this.dimensionOptions.forEach(item => {
+        item.diaplayValue = `${item.Name} (${item.dimensionvalue})`;
+      });
     this.cdr.detectChanges();
     // console.log("Received Local Master Data & Location id is : " + this.currentSelectedLocationid)
     this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
@@ -1908,22 +1911,25 @@ export class ShipRequestModalComponent implements AfterContentInit {
       if (type === 'save') {
         console.log(this.shipment);
         if (this.shipment && this.shipment.Items && this.shipment.Items.length > 0) {
-          // Iterate over each item in the shipment
-          this.shipment.Items.forEach(item => {
-            if (item.Dimension) {
-              // Check if the dimensionvalue exists in dimensionOptionsTable
-              const matchingDimension = this.dimensionOptionsTable.find(option =>
-                option.Name === item.Dimension
-              );
-
-              // If a matching dimension is found, update the dimension
-              if (matchingDimension) {
-                item.Dimension = matchingDimension.dimensionvalue; // Update dimension to matching dimensionvalue
-              } else {
-                item.dimension = null; // or set to a default value if no match is found
-              }
-            }
+          this.shipment.Items.forEach(item=>{
+            item.Dimension=item.Dimension.match(/\(([^)]+)\)/)[1];
           });
+          // Iterate over each item in the shipment
+          // this.shipment.Items.forEach(item => {
+          //   if (item.Dimension) {
+          //     // Check if the dimensionvalue exists in dimensionOptionsTable
+          //     const matchingDimension = this.dimensionOptionsTable.find(option =>
+          //       option.Name === item.Dimension
+          //     );
+
+          //     // If a matching dimension is found, update the dimension
+          //     if (matchingDimension) {
+          //       item.Dimension = matchingDimension.dimensionvalue; // Update dimension to matching dimensionvalue
+          //     } else {
+          //       item.dimension = null; // or set to a default value if no match is found
+          //     }
+          //   }
+          // });
         }
 
         // Check if there are any packages
@@ -2434,7 +2440,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         (response) => {
           this.refreshDimensionOptions();
           this.dimensionOver.hide();
-          this.products[this.selectedProductRow]['Dimension'] = this.dimensionForm.Name;
+          this.products[this.selectedProductRow]['Dimension'] =  `${this.dimensionForm.Name} (${this.dimensionForm.dimensionvalue})`;
 
         })
 
@@ -2473,15 +2479,16 @@ export class ShipRequestModalComponent implements AfterContentInit {
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
-      this.dimensionOptions = data.dimensions
-
-        .filter(
+      data.dimensions.forEach(item => {
+        item.diaplayValue = `${item.Name} (${item.dimensionvalue})`;
+      });      
+      this.dimensionOptions = data.dimensions.filter(
           (item: any) => data.xLocationId === item.LocationId
         )
-        .map((item: any) => ({
-          label: item.Name,
-          value: item.Name,
-        }));
+        // .map((item: any) => ({
+        //   label: item.Name,
+        //   value: item.Name,
+        // }));
 
     })
   }
@@ -3051,6 +3058,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
 
     console.log(payload);
+    payload?.Items?.forEach(item=>{
+      item.Dimension=item.Dimension.match(/\(([^)]+)\)/)[1];
+    });
+    payload?.Packages?.ItemInfo?.forEach(item=>{
+      item.Dimension=item.Dimension.match(/\(([^)]+)\)/)[1];
+    });
 
     this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
       next: (response) => {
@@ -3213,7 +3226,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
           return;
         }
       }
-
+      payload?.Items?.forEach(item=>{
+        item.Dimension=item.Dimension.match(/\(([^)]+)\)/)[1];
+      });
+      payload?.Packages?.ItemInfo?.forEach(item=>{
+        item.Dimension=item.Dimension.match(/\(([^)]+)\)/)[1];
+      });
 
       // Make the API call
       this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
