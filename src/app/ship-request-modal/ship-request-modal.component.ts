@@ -1845,7 +1845,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
             IsDG: false,
             UnitCost: '',  // Map UnitCost if needed
             UnitWeight: item.UnitWeight,
-            Dimension: item.Dimension?.match(/\(([^)]+)\)/)[1],  // Map Dimension if available
+            Dimension: item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension,  // Map Dimension if available
             HTSCode: '',
             ECCN: '',
             UN: '',
@@ -1869,7 +1869,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
           Sno: 1,  // This can be adjusted as needed
           HU: res.HU,  // Use the HU from the response
           Weight: res.Weight ? res.Weight.toString() : '0',  // Ensure weight is converted to string if exists
-          Dimension: res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)[1],  // Map dimension from item if available
+          Dimension: res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1]|| res.ItemsInfo?.[0]?.Dimension,  // Map dimension from item if available
           PackageSpecialServiceTyeps: []  // Can be updated as needed
         }));
         // Copying current shipment data
