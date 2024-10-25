@@ -499,9 +499,9 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-12 p-0 pt-2">
+                                <div class="col-12 p-0 pt-0">
                                     <div class="form-group">
-                                        <label for="notes" class="pt-2 pb-2">Special Instructions</label>
+                                        <label for="notes" class="pt-0 pb-2">Special Instructions</label>
                                         <textarea maxlength="200" id="notes" rows="4" class="special-txtbox"
                                             pInputTextarea [(ngModel)]="shipment.CarrierDetails.Note"></textarea>
                                     </div>
@@ -581,7 +581,7 @@
                                                                     [(ngModel)]="product[col.fieldName]"
                                                                     [options]="dimensionOptionsTable" [editable]="true"
                                                                     appendTo="body"
-                                                                    placeholder="Select / Add Dimensions" optionLabel="diaplayValue" optionValue="diaplayValue">
+                                                                    placeholder="Select / Add Dimensions" optionLabel="Name" optionValue="dimensionvalue">
                                                                 </p-dropdown>
                                                                 <i class="pi pi-plus"
                                                                     (click)="addDimensionOpen($event,rowIndex)"
@@ -974,25 +974,12 @@
     </ng-template>
 
     <div class="row p-4 dynamicHeightLabel text-center" style="overflow:hidden !important;border-bottom: 1px solid #E0E0E0;  ">
- 
- 
-        <div class="row p-4 dynamicHeightLabel text-center" style="overflow:hidden !important; border-bottom: 1px solid #E0E0E0;">
-  <div *ngIf="shippingDocuments">
-    <!-- Display image if the document is a label in PNG format -->
-    <img *ngIf="shippingDocuments.docType === 'PNG' && shippingDocuments.encodedLabel"
-         [src]="'data:image/png;base64,' + shippingDocuments.encodedLabel" alt="Label"
-         style="max-width: 22vw; height: auto;" />
+        <div>
+            <img *ngIf="this.shippingDocuments?.encodedLabel"
+                [src]="'data:image/png;base64,' + this.shippingDocuments?.encodedLabel" alt="Label"
+                style="max-width: 22vw; height: auto;" />
 
-    <!-- Display PDF if the document type is PDF, using safe URL -->
-    <iframe *ngIf="shippingDocuments.docType === 'PDF' && safePdfUrl"
-            [src]="safePdfUrl" type="application/pdf"
-            width="100%" height="750px"></iframe>
-
-  
-  </div>
-</div>
-
-
+        </div>
     </div>
 
     <div class="label-footer">

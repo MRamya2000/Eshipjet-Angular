@@ -202,7 +202,7 @@ let upsFields = [
           type: "text",
           value: "",
           name: "CONTACT",
-          cls: "pr-2",
+          cls: "px-2",
           parentName:"returnLabel"
         },
         {
@@ -210,7 +210,7 @@ let upsFields = [
         name: "COMPANY",
         type: "text",
         value: "",
-        cls: "px-2",
+        cls:"ps-0 pe-2",
         parentName:"returnLabel"
       },
       

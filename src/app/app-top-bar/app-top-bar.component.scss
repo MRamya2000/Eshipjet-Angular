@@ -383,30 +383,17 @@
 
 .menu-items-css > li {
   cursor: pointer;
-  border-bottom: 1px solid #D9D9D9;
-  width: 90%;
-  display: inline-block;
 }
 
 .menu-items-css > li:active {
   background-color: #E5E7F0;
 }
 
-.rightline {
-  padding-left: 0px;
-  border-right: 1px solid #D9D9D9;
-  height: 376px;
-}
-
 .mastersScreensCss {
-  min-width: 650px !important;
-  border-radius: 8px !important;
+  min-width: 670px !important;
+  border-radius: 12px !important;
   height: 402px;
   overflow: auto;
-}
-
-::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a {
-  padding: 8px 8px !important;
 }
 
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a:hover {
@@ -420,7 +407,6 @@
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul {
   top: 42px !important;
   right: -21px !important;
-  padding: 3px 12px !important;
 }
 
 .active-link {
@@ -783,4 +769,44 @@ p-dialog {
 
 ::ng-deep .pi-cogDark {
   color: #D7D7D7 !important;
+}
+
+// added css
+::ng-deep .picon_img{
+  max-width: 100% !important;
+  height: auto !important;
+  padding: 3px !important;
+}
+::ng-deep .lock_img{
+  max-width: 100% !important;
+  height: auto !important;
+  padding: 4px !important;
+}
+::ng-deep .customiseIcon{
+  max-width: 100% !important;
+  height: auto !important;
+  padding: 4px !important;
+ }
+::ng-deep .underLineCss{
+  border-top: 2px solid #156082 !important;
+  margin-bottom: 15px !important;
+  margin-top: 10px !important;
+ }
+::ng-deep .textFont{
+  font-family: AvenirNextCyrMedium !important;
+  color: #767272 !important;
+}
+ ::ng-deep .signOutSec{
+  padding-left: 18px !important;
+  padding-right: 18px !important;
+ }
+::ng-deep .btnSignOut{
+  color: #303030 !important;
+  background-color: #E5E5E5 !important;
+padding: 10px 20px !important;
+font-size: 15px;
+font-weight: 500;
+line-height: 21px;
+text-align: center !important;
+font-family: AvenirNextCyrMedium !important;
 }
