@@ -1245,9 +1245,9 @@ hr {
   background-color: #f9f9f9; /* Light gray for even rows */
 }
 
-::ng-deep .freight-main-table tr:nth-child(odd) {
-  background-color: #eeedf3 !important; /* White for odd rows */
-}
+// ::ng-deep .freight-main-table tr:nth-child(odd) {
+//   background-color: #eeedf3 !important; /* White for odd rows */
+// }
 
 /* Optional: Add padding for better readability */
 ::ng-deep .freight-main-table th,

@@ -28,7 +28,7 @@
     [metaKeySelection]="false" class="freight-main-table" scrollable="true" [scrollHeight]="'85%'">
 
     <ng-template pTemplate="header" let-columns>
-      <tr>
+      <tr  class="header-border">
         <th style="width: 40px;"></th>
       <!-- <th alignFrozen="left" pFrozenColumn [frozen]="true">Select</th> -->
       <ng-template ngFor let-col [ngForOf]="columns">
@@ -40,7 +40,7 @@
       </ng-template>
 
       <ng-template pTemplate="body" let-rowData let-columns="columns">
-        <tr (click)="selectAddress(rowData)">
+        <tr (click)="selectAddress(rowData)" class="table-row-border">
           <td>
             <p-radioButton [value]="rowData" [(ngModel)]="selectedAddress" name="address" >
             </p-radioButton>
