@@ -34,7 +34,7 @@
                       <label>Dimensions</label>
                     </div>
                     <div class="col-3 pr-0">
-                      <p-dropdown formControlName="dimensions"  (onChange)="onDimensionChange($event)" optionValue="diaplayValue" optionLabel="diaplayValue"  placeholder="Select"  [options]="Dimensions"></p-dropdown>
+                      <p-dropdown formControlName="dimensions" placeholder="Select"  (onChange)="onDimensionChange($event)" optionValue="diaplayValue" optionLabel="diaplayValue"  placeholder="Select"  [options]="Dimensions"></p-dropdown>
                     </div>
                     </div>
                     </div>
@@ -183,7 +183,7 @@
                     <div class="overflow-container">
                       <div class="dimensionDropdown">
                         <p-dropdown
-                        optionLabel="diaplayValue" placeholder="select" [options]="Dimensions" optionValue="diaplayValue" [(ngModel)]="product.dimension" (onChange)="onInputChange()" appendTo="body">
+                        optionLabel="diaplayValue" placeholder="Select" [options]="Dimensions" optionValue="diaplayValue" [(ngModel)]="product.dimension" (onChange)="onInputChange()" appendTo="body">
                     </p-dropdown>
                     <i class="pi pi-plus" (click)="addDimensionOpen($event,i,'products')"
                         style="cursor: pointer; color:gray; padding-top: 12px;"></i>
@@ -338,7 +338,7 @@
              <ng-template pTemplate="input">
               <div class="dimensionDropdown">
                 <p-dropdown
-                optionLabel="diaplayValue" editable="true" [options]="Dimensions" optionValue="diaplayValue" [(ngModel)]="item.dimension" (onChange)="onInputChange()" appendTo="body">
+                optionLabel="diaplayValue" placeholder="Select" editable="true" [options]="Dimensions" optionValue="diaplayValue" [(ngModel)]="item.dimension" (onChange)="onInputChange()" appendTo="body">
             </p-dropdown>
             <i class="pi pi-plus" (click)="addDimensionOpen($event,i,'packedItems')"
                 style="cursor: pointer; color:gray; padding-top: 12px;"></i>
