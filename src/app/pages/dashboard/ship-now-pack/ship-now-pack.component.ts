@@ -258,8 +258,19 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         this.locationData = data;
         this.Dimensions = data.dimensions;
         this.Dimensions.forEach(item => {
+          if(item.Name && item.dimensionvalue){
           item.diaplayValue = `${item.Name} (${item.dimensionvalue})`;
+          }
         });
+        const defaultDimension = {
+          "diaplayValue": "Select"
+        };
+        
+        const exists = this.Dimensions.some(dimension => dimension.diaplayValue === 'Select');
+        if (!exists) {
+          this.Dimensions.unshift(defaultDimension);
+        }
+        
         this.packagetypes = data.packagetypes;
 
         if (this.selectedProductRow == -1) {

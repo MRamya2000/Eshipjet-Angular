@@ -677,6 +677,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.dimensionOptionsTable.forEach(item => {
         item.diaplayValue = `${item.Name} (${item.dimensionvalue})`;
       });
+     const defaultDimension= {
+      diaplayValue:'Select'
+    }
+    this.dimensionOptionsTable.unshift(defaultDimension);
       this.initializeLocationMasterData(data);
       this.cdr.detectChanges();
 
