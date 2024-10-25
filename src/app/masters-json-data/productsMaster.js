@@ -176,8 +176,8 @@ export const productsMaster = {
         "datatype": "string"
       },
       {
-        "header": "Volume UoM",
-        "fieldName": "VolumeUoM",
+        "header": "Volume UOM",
+        "fieldName": "VolumeUOM",
         "fieldType": "Textbox",
         "editable": false,
         "visible": false,
@@ -219,16 +219,6 @@ export const productsMaster = {
       'UnitWeight',
       'Dimension',
       'HTSCode',
-      'ECCN',
-      'UN',
-      'Class',
-      'NMFC',
-      'Category',
-      'IsSerial',
-      'IsDG',
-      'IsBatch',
-      'IsStackable',
-      'epc',
       'IsActive',
     ],
     thumbnailDetails: {
@@ -318,34 +308,34 @@ export const productsMaster = {
             label: 'NMFC',
             type: 'text',
           },
-          {
-            name: "Category",
-            label: 'Category',
-            type: 'text',
-          },
+          // {
+          //   name: "Category",
+          //   label: 'Category',
+          //   type: 'text',
+          // },
           {
             name: "epc",
             label: 'EPC-RFID No',
             type: 'text'
           },
-          {
-            name: "StockItemUUID",
-            label: 'Stock UUID',
-            type: 'text'
-          },
-          {
-            name: "Volume",
-            label: 'Volume',
-            type: 'text'
-          },
-          {
-            name: "VolumeUoM",
-            label: 'Volume UoM',
-            type: 'text'
-          },
+          // {
+          //   name: "StockItemUUID",
+          //   label: 'Stock UUID',
+          //   type: 'text'
+          // },
+          // {
+          //   name: "Volume",
+          //   label: 'Volume',
+          //   type: 'text'
+          // },
+          // {
+          //   name: "VolumeUOM",
+          //   label: 'Volume UOM',
+          //   type: 'text'
+          // },
           {
             name: "UOM",
-            label: 'UoM',
+            label: 'UOM',
             type: 'text'
           },
           {
@@ -355,34 +345,7 @@ export const productsMaster = {
             cls: 'switchCls switchlabel',
             valueType:'boolean'
           },
-          {
-            name: "IsSerial",
-            label: 'Is Serial',
-            type: 'checkbox',
-            cls: 'switchCls col pl-0',
-            valueType:'boolean'
-          },
-          {
-            name: "IsDG",
-            label: 'Is DG',
-            type: 'checkbox',
-            cls: 'switchCls col pr-0',
-            valueType:'boolean'
-          },
-          {
-            name: "IsBatch",
-            label: 'Is Batch',
-            type: 'checkbox',
-            cls: 'switchCls col pl-0',
-            valueType:'boolean'
-          },
-          {
-            name: "IsStackable",
-            label: 'Is Stackable',
-            type: 'checkbox',
-            cls: 'switchCls col',
-            valueType:'boolean'
-          }
+          
         ]
       }],
     popupAddFormHeader: "Add Product",
