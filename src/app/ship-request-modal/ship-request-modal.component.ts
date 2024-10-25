@@ -454,18 +454,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   clearShipScreen(): void {
-    this.loaderService.updateLoaderText(
-      'Please wait....'
-    );
-    // this.location.back();
+    this.loaderService.updateLoaderText('Please wait....');
+
+    // Clear data
     this.ngOnInit();
     this.returnLabelpopUpSavedData = {};
-    this.returnLabelpopUpData = {}
+    this.returnLabelpopUpData = {};
     this.returnLabelChecked = false;
     this.returnLabelPopup = false;
     this.returnLabelActionCls = "returnLable_icon_disable";
     this.products = [{}];
-  }
+    this.router.navigate(['/home/shiprequestmodal'], {
+        replaceUrl: true
+    });
+}
 
   // Filtered shipments based on selectedShipmentType, sorted by ShipDate, and limited to the top 20 recent
   get filteredShipments() {
@@ -3205,13 +3207,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
       if (payload.CarrierDetails.Carrier === "DHL") {
         carrierName = "mydhl";
         // Check for any DHL-specific fields that are required
-        if (!payload.Packages[0].Dimension) {
-          console.error("Error: Missing dimensions for DHL shipment.");
-          this.ngZone.run(() => {
-            this.warningPopup.showWarning("Please provide dimensions for DHL shipment.");
-          });
-          return;
-        }
+        // if (!payload.Packages[0].Dimension) {
+        //   console.error("Error: Missing dimensions for DHL shipment.");
+        //   this.ngZone.run(() => {
+        //     this.warningPopup.showWarning("Please provide dimensions for DHL shipment.");
+        //   });
+        //   return;
+        // }
       }
 
 
