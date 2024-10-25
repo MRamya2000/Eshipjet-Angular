@@ -288,15 +288,13 @@
   
   </div>
   <ng-template pTemplate="footer">
-    <div class="row p-fluid pt-0">
-        <div class="d-flex">
-       
-            <div class="p-d-flex footer-save">
-              <button *ngIf="!isEditLocation" class="btn-default-css btnSave" (click)="saveLocation()">Save</button>
-              <button *ngIf="isEditLocation" class="btn-default-css btnSave" (click)="editLocation()">Update</button>
-            </div>
-            </div>
-        </div>
+    <div class="p-d-flex footer-save">
+      <button (click)="handleSidebarHide()" class="frieghtCancelBtn">Cancel</button>
+    </div>
+    <div class="p-d-flex footer-save">
+      <button *ngIf="!isEditLocation" class="btn-default-css btnSave" (click)="saveLocation()">Save</button>
+      <button *ngIf="isEditLocation" class="btn-default-css btnSave" (click)="editLocation()">Update</button>
+    </div>
 </ng-template>
 <app-warning-popup></app-warning-popup>
 </p-sidebar>
