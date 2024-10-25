@@ -1,0 +1,253 @@
+// :host ::ng-deep .p-datatable .p-datatable-table {
+//     table-layout: auto !important; /* Ensure the style is applied */
+//   }
+//   :host ::ng-deep .p-datatable .p-datatable-tbody > tr:hover {
+//     background-color: #f1f1f1 !important; /* Light gray background for hover */
+//     cursor: pointer; /* Change cursor to pointer */
+//   }
+  
+//   :host ::ng-deep .p-datatable .p-datatable-tbody > tr {
+//     transition: background-color 0.3s; /* Smooth transition for hover effect */
+//   }
+ 
+//   .custom-paginator {
+//     display: flex;
+//     justify-content: flex-end;
+//     align-items: center;
+//     padding: 10px;
+//     // border: 1px solid gray;
+//   }
+  
+//   .custom-paginator button {
+//     margin: 0 5px;
+//   }
+  
+//   .custom-paginator .p-element
+//   {
+//     padding-left: 25px;
+//     padding-right: 25px;
+//   }
+//   :host ::ng-deep .addressBookPopupgridCss > .p-datatable-wrapper {
+//     overflow: auto !important;
+//     height: 220px !important;
+// }
+// :host ::ng-deep .p-datatable .p-datatable-thead>tr>th {
+//   border-width: 0px 0px 3px 0 !important;
+// }
+// :host ::ng-deep .p-datatable .p-datatable-thead>tr>th:hover {
+//   border-width: 0px 0px 3px 0 !important;
+// }
+// :host ::ng-deep .p-datatable-tbody>tr>td {
+//   border-width: 0px 0px 1px 0px !important;
+// }
+// :host ::ng-deep .p-datatable-tbody>tr>td:hover {
+//   border-width: 0px 0px 1px 0 !important;
+// }
+// ::ng-deep .p-datatable .p-datatable-header {
+//   padding-left: 0px !important;
+//   padding-right: 0px !important;
+// }
+// :host ::ng-deep .p-datatable.p-datatable-gridlines .p-datatable-header{
+//   justify-content: flex-start !important;
+//   padding-left: 0px !important;
+// }
+
+// :host ::ng-deep .p-dialog {
+//   height: 450px !important;
+// }
+
+
+.p-inputgroup {
+    position: relative; /* Allow positioning of the icon */
+    display: flex;
+    align-items: center;
+  }
+  
+  .p-inputgroup .p-inputtext {
+    padding-right: 2rem; /* Space for the icon */
+  }
+  
+  .p-inputgroup .pi {
+    position: absolute;
+    right: 0.5rem; /* Adjust the position */
+    font-size: 1.2rem; /* Adjust icon size */
+    color: #6c757d; /* Adjust icon color if needed */
+  }
+  
+  :host ::ng-deep .p-dialog{
+    height: 475px !important;
+  }
+
+  :host ::ng-deep .p-button {
+    font-family: "AvenirNextCyrMedium" !important;
+    height: 40px !important;
+    padding: 8px 12px;
+    color:gray !important;
+    font-weight: 400 !important;
+  }
+
+  .siderbar-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 8.3px;
+  }
+
+  .close-icon-container {
+    position: absolute; 
+    top: 0; 
+    right: 0;
+    display: flex;
+    align-items: center;
+    cursor: pointer; 
+    padding: 27px;
+    border-left: 1px solid gray; 
+    background-color: transparent; 
+    transition: background-color 0.3s; 
+  }
+  
+  
+  .close-icon-container:hover {
+    background-color: #DA4345; 
+  }
+  
+  .close-icon-container:hover .close-icon-tag {
+    filter: brightness(0) invert(1); 
+  }
+
+  .close-icon-tag:hover {
+    background-color: transparent !important;
+}
+
+.dynamicHeightLabel{
+  height: 83.4vh !important; 
+  overflow: auto;
+}
+
+// .dynamicHeight{
+//   height: 84.7vh; 
+//   overflow: auto;
+// }
+.dynamicHeightLabel{
+  height: 84.6vh; 
+  overflow: auto;
+}
+
+ .freight-main-table {
+  background: #fff !important;
+    border-radius: 4px !important;
+    height: auto;
+    padding: 1rem !important;
+    padding-right: 7px !important;
+    padding-left: 15px !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+::ng-deep .p-datatable-scrollable>.p-datatable-wrapper {     
+  height: 77.1vh !important;
+  overflow: auto !important; 
+}
+
+.freight-main-table th,
+.freight-main-table td {
+  border: none !important;
+  width: 135px;
+}
+
+// ::ng-deep .freight-main-table tr:nth-child(odd) {
+//   background-color: #eeedf3 !important; /* White for odd rows */
+// }
+
+/* Optional: Add padding for better readability */
+::ng-deep .freight-main-table th,
+.freight-main-table td {
+  padding: 10px;
+}
+
+::ng-deep .freight-main-table .alt-row {
+  background-color: grey !important;
+}
+
+::ng-deep .p-sidebar-header {
+  // padding: 0px !important;
+  // background-color: #f5f5f5 !important;
+  font-family: AvenirNextCyrMedium !important;
+  box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
+}
+
+::ng-deep .custom-paginator {
+  padding: 2px !important;
+}
+
+::ng-deep .p-fluid {
+  height: 0px !important;
+  overflow: auto !important;
+  margin-bottom: 0px !important; 
+  border-radius: 10px;
+}
+.footer-sec {
+  background-color: #fbfbfb !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.6rem;
+  margin: 0px !important;
+  padding-bottom: 0.6rem;
+  padding-left: 0px !important;
+  padding-right: 0px !important;
+}
+
+:host :ng-deep .p-sidebar .p-sidebar-header + .p-sidebar-content  {
+  padding-bottom: 0px !important;
+}
+
+::ng-deep .p-sidebar-content {
+  overflow: hidden;
+}
+
+:host ::ng-deep .p-datatable-wrapper {
+  height: 77.1vh !important;
+  overflow: auto !important; 
+}
+
+.cancelReviewBtn {
+  color: #030e4c !important;
+  background-color: #fff !important;
+  font-family: AvenirNextCyrMedium !important;
+  border-radius: 4px !important;
+  border: 1px solid #030E4C !important;
+  font-size: 16px !important;
+  padding: 7px 30px;
+}
+::ng-deep .cancelReviewBtn:hover{
+  color: #fff !important;
+  background-color:#4E9C2D !important;
+  border: 1px solid #4E9C2D !important;
+}
+
+.frieghtReviewBtn {
+  background-color: #258f1d !important;
+  border: 1px solid #258f1d !important;
+  font-size: 16px !important;
+  justify-content: space-between;
+  border-radius: 4px 4px 4px 4px !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  padding: 7px 30px;
+}
+ 
+.header-border {
+  border-bottom: 3px solid #E0E0E0; 
+  background-color: #f9f9f9; 
+  padding: 10px; 
+}
+  
+
+.table-row-border {
+  border-bottom: 1px solid #E0E0E0;
+}
+
+.table-row-border:last-child {
+  border-bottom: none;
+}

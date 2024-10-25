@@ -413,9 +413,15 @@
   border-radius: 4px !important;
   height: 40px !important;
   padding: 7px 30px !important;
-  border: 1.06px solid #6D6E73;
+  border: 1px solid #030E4C;
   background-color: transparent !important;
-  color: #6D6E73;
+  color: #030e4c !important;
+  font-family: AvenirNextCyrMedium !important;
+}
+.btncancel:hover{
+  color: #fff !important;
+  background-color: #4ea732 !important;
+  border: 1px solid #4ea732 !important;
 }
 .custom-overlay {
   position: fixed;

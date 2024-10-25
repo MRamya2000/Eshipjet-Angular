@@ -279,7 +279,7 @@
 
 .footer-dialog-css {
   position: relative;
-  bottom: 25px !important;
+  bottom: 20px !important;
   width: 100% !important;
   background: #292929;
   height: 60px;
@@ -414,7 +414,7 @@
   display: flex;
   align-items: center;
   cursor: pointer; 
-  padding: 25px;
+  padding: 26px;
   border-left: 1px solid gray; 
   background-color: transparent; 
   transition: background-color 0.3s; 
@@ -422,7 +422,7 @@
 
 
 .close-icon-container:hover {
-  background-color: #2f4169; 
+  background-color: #DA4345; 
 }
 
 .close-icon-container:hover .close-icon-tag {
@@ -1280,6 +1280,14 @@ hr {
   border: 1px solid #030E4C !important;
   font-size: 16px !important;
   padding: 7px 30px;
+}
+::ng-deep .frieghtCancelBtn:focus{
+  border:1px solid #030E4C !important;
+}
+::ng-deep .frieghtCancelBtn:hover{
+  color: #fff !important;
+  background-color:#4E9C2D !important;
+  border: 1px solid #4E9C2D !important;
 }
 ::ng-deep .frieghtReviewBtn {
   font-family: AvenirNextCyrMedium !important;
