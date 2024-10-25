@@ -102,7 +102,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
 
   ngOnChanges(changes: SimpleChanges): void {
     if ((changes['shipment'] && this.shipment && this.isConsLoaded) || changes['shipFromData']) {
-      if (changes['shipment'] && this.shipment.CarrierDetails.Carrier) {
+      if (changes['shipment'] && this.shipment?.CarrierDetails?.Carrier) {
         const data = structuredClone(this.shipment);
         this.shipment = data;
         const carrierName = this.shipment['CarrierDetails']?.['Carrier'];
