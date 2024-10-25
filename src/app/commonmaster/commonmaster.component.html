@@ -104,12 +104,18 @@
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
 
 <p-sidebar [(visible)]="addCostCenterFlag" position="right" [dismissible]="false"
-  [style]="{'width': '39%', 'height': '100vh','margin-top':'-4rem'}" [showCloseIcon]="false" showheader="false"
+  [style]="{'width': '39%', 'height': '100vh','margin-top':'-4.9rem'}" [showCloseIcon]="false" showheader="false"
   [modal]="false" (onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
   <ng-template pTemplate="header">
-    <span class="font-semibold text-xl" *ngIf="!isEditFlag">{{popupAddFormHeader}}</span>
-    <span class="font-semibold text-xl" *ngIf="isEditFlag">{{popupEditFormHeader}}</span>
-    <img src="../../assets/images/close-icon.png" (click)="handleSidebarHide()" class="closeImg" style="float: right;" />
+    <div #sidebarContent>
+      <div class="siderbar-header-container">
+        <div class="font-semibold text-xl header-sec" *ngIf="!isEditFlag">{{popupAddFormHeader}}</div>
+        <div class="font-semibold text-xl header-sec" *ngIf="isEditFlag">{{popupEditFormHeader}}</div>
+        <div class="close-icon-container" (click)="handleSidebarHide()">
+          <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+        </div> 
+      </div>
+    </div>
   </ng-template>
   <div class="p-fluid custom-form-container" *ngFor = "let rec of formFieldSections">
     <div class="form-section py-0">
@@ -143,14 +149,13 @@
     </div>
   </div>
   <ng-template pTemplate="footer">
-    <div class="row p-fluid pt-0">
-      <div class="d-flex">
+    <div class="p-d-flex footer-save">
+      <button (click)="handleSidebarHide()" class="frieghtCancelBtn">Cancel</button>
+    </div>
         <div class="p-d-flex footer-save">
           <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="save()">Save</button>
           <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="edit()">Update</button>
         </div>
-      </div>
-    </div>
   </ng-template>
   <app-warning-popup></app-warning-popup>
 </p-sidebar>

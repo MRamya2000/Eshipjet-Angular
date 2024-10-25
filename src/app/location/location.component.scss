@@ -15,6 +15,41 @@
     padding: 6px 6px !important;
     border-width: 1px 0px 1px 0px !important;
   }
+
+  .siderbar-header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 6.5px;
+  }
+  
+  .close-icon-container {
+    position: absolute; 
+    top: 0; 
+    right: 0;
+    display: flex;
+    align-items: center;
+    cursor: pointer; 
+    padding: 26px;
+    border-left: 1px solid gray; 
+    background-color: transparent; 
+    transition: background-color 0.3s; 
+  }
+  
+  
+  .close-icon-container:hover {
+    background-color: #DA4345; 
+  }
+  
+  .close-icon-container:hover .close-icon-tag {
+    filter: brightness(0) invert(1); 
+  }
+  
+  .close-icon-tag:hover {
+    background-color: transparent !important;
+  }
+  
   
   
   
@@ -621,7 +656,7 @@ font-family: AvenirNextCyrMedium !important;
 ::ng-deep .p-sidebar-footer {
   border-top: 1px solid #ccc !important;
   display: flex;
-  justify-content: end;
+  justify-content: space-between;
   padding: 0.5rem 1.5rem 1rem 2rem !important;
   margin: 0px !important;
 }
