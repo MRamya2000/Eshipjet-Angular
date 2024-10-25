@@ -20,6 +20,7 @@ import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.comp
 import { ShipToComponent } from '../popup/ship-to/ship-to.component';
 import { LoqateService } from '../loqate.service';
 import { DefaultLocationService } from '../services/defaultLocation.service';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -454,18 +455,22 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   clearShipScreen(): void {
-    this.loaderService.updateLoaderText(
-      'Please wait....'
-    );
-    // this.location.back();
-    this.ngOnInit();
+    this.loaderService.updateLoaderText('Please wait....');
+
+    // Clear data
     this.returnLabelpopUpSavedData = {};
-    this.returnLabelpopUpData = {}
+    this.returnLabelpopUpData = {};
     this.returnLabelChecked = false;
     this.returnLabelPopup = false;
     this.returnLabelActionCls = "returnLable_icon_disable";
     this.products = [{}];
-  }
+
+    // Remove "COPY-638" from the URL without reloading
+    const currentUrl = window.location.href;
+    const updatedUrl = currentUrl.replace(/\/COPY-\d+/, ''); // Adjust regex if the pattern changes
+    window.history.replaceState({}, '', updatedUrl);
+}
+
 
   // Filtered shipments based on selectedShipmentType, sorted by ShipDate, and limited to the top 20 recent
   get filteredShipments() {
@@ -500,6 +505,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private zone: NgZone,
     private loqateService: LoqateService,
     private defaultLocationService: DefaultLocationService,
+    private sanitizer : DomSanitizer
 
   ) {
 
@@ -668,6 +674,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.LocationMasterData = data;
       this.costCenters = data.costcenter;
       this.dimensionOptionsTable = data.dimensions;
+      this.dimensionOptionsTable.forEach(item => {
+        item.diaplayValue = `${item.Name} (${item.dimensionvalue})`;
+      });
       this.initializeLocationMasterData(data);
       this.cdr.detectChanges();
 
@@ -3218,13 +3227,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
       if (payload.CarrierDetails.Carrier === "DHL") {
         carrierName = "mydhl";
         // Check for any DHL-specific fields that are required
-        if (!payload.Packages[0].Dimension) {
-          console.error("Error: Missing dimensions for DHL shipment.");
-          this.ngZone.run(() => {
-            this.warningPopup.showWarning("Please provide dimensions for DHL shipment.");
-          });
-          return;
-        }
+        // if (!payload.Packages[0].Dimension) {
+        //   console.error("Error: Missing dimensions for DHL shipment.");
+        //   this.ngZone.run(() => {
+        //     this.warningPopup.showWarning("Please provide dimensions for DHL shipment.");
+        //   });
+        //   return;
+        // }
       }
       payload?.Items?.forEach(item=>{
         item.Dimension=item.Dimension.match(/\(([^)]+)\)/)[1];
@@ -3269,6 +3278,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       console.log("Validation failed for the shipment data.");
     }
   }
+  safePdfUrl: SafeResourceUrl | null = null;
 
   // Helper function to prepare response and send the second API request
   prepareAndSendShipRequest(response: any, givenStatus = '') {
@@ -3286,6 +3296,21 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     // Filter shipping documents
     this.shippingDocuments = response.shippingDocuments.filter(x => x.contentType === "LABEL" || x.contentType === "Label")[0];
+    this.shippingDocuments = response.shippingDocuments.find(
+      doc => doc.contentType.toLowerCase() === 'label'
+    );
+
+    // Create a safe URL if the document is a PDF
+    if (this.shippingDocuments?.docType === 'PDF' && this.shippingDocuments.encodedLabel) {
+      this.safePdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+        'data:application/pdf;base64,' + this.shippingDocuments.encodedLabel
+      );
+    }
+
+    this.ngZone.run(() => {
+      this.displaybuyPopup = false;
+      this.displayLabel = true;
+    });
 
 
     console.log(this.shippingDocuments);
