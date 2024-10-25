@@ -358,8 +358,8 @@ export class DashboardHeaderComponent implements OnInit {
         this.xhistoryLocationId = data.xLocationId;
         this.filterCarriersByLocation(this.xhistoryLocationId);
         this.filterERPByLocation(this.xhistoryLocationId);
-        this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
-        this.filterForm.get('status').patchValue("Shipped");
+        this.filterForm?.get('locationid').patchValue(this.xhistoryLocationId);
+        this.filterForm?.get('status').patchValue("Shipped");
       }
 
     });
@@ -385,7 +385,6 @@ export class DashboardHeaderComponent implements OnInit {
       this.filterCarriersByLocation(selectedLocationId);
       this.filterERPByLocation(selectedLocationId);
       this.populateData();
-
     });
     this.form.controls['selectedFilter'].setValue('Delivery Order');
     this.form.controls['selectedConnection'].setValue('Manual');
@@ -838,7 +837,9 @@ export class DashboardHeaderComponent implements OnInit {
 
       },
     });
+    if(this.overlayPanel){
     this.overlayPanel.hide();
+    }
   }
 
   updateHeaderFormData(data) {
@@ -1067,7 +1068,7 @@ export class DashboardHeaderComponent implements OnInit {
       ...this.filteredCarrierOptions
     ];
     // Reset carrier selection when the location changes
-    this.filterForm.get('carrier').patchValue(null);
+    this.filterForm?.get('carrier').patchValue(null);
   }
   filterERPByLocation(locationId: number) {
     this.filteredERPOptions = this.connections.filter(carrier => carrier.LocationId == locationId);
@@ -1076,7 +1077,7 @@ export class DashboardHeaderComponent implements OnInit {
       ...this.filteredERPOptions
     ];
     // Reset carrier selection when the location changes
-    this.filterForm.get('feedersystem').patchValue(null);
+    this.filterForm?.get('feedersystem').patchValue(null);
   }
   minShipToDate: Date | null = null;
 

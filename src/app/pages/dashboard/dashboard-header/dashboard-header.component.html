@@ -20,7 +20,7 @@
                     <div class="col-4 p-0">
                       <div class="menu-dropdown-sec">                          
                       <span><img src="../../assets/images/attchment-icon.png" class="attachmentimagecss" /></span>  
-                      <p-dropdown formControlName="selectedConnection" class="custom-dropdown mr-2 attachment-dropdown"  (ngModelChange)="onFilterChange($event)" [options]="connections" filter="true"
+                      <p-dropdown formControlName="selectedConnection" class="custom-dropdown mr-2 attachment-dropdown"  [options]="connections" filter="true"
                       placeholder="Select" optionLabel="Name" optionValue="Name">
                     </p-dropdown>
                       </div>
@@ -35,7 +35,6 @@
                           optionLabel="Name"
                           optionValue="Name"
                           placeholder="Select an option"
-                          (ngModelChange)="onFilterChange($event)"
                           ></p-dropdown>
                          <!-- <div class="custom-dropdown-container">
                            <label (click)="toggleList()" class="lbl-css custom-dropdown-label">
@@ -258,6 +257,10 @@
                                 <app-dialog-table [displayedData]="historyOrders" [totalRecordsFilter]="totalRecordsPaginator"
                                  [sharedViewFunction]="selectOrderorShipment.bind(this)" [snoFlag]="false" (pageRangeChangeToParent)="handlePageRangeChange($event)"
                                  [columns]="columns"></app-dialog-table>
+
+                                 <div class="total-page-count" *ngIf="totalRecordsPaginator">
+                                  <span> Total Shipments: {{totalRecordsPaginator}}</span>
+                                 </div>
                               
                            </div>  
                        </p-dialog>                                       
@@ -292,7 +295,7 @@
                                 <span class="delivery-title lbl-css">Pickup Date</span>
                               </div>
                               <div class="col-8 p-0">
-                                <p-calendar  (ngModelChange)="onFilterChange($event)"  formControlName="pickupDate" [iconDisplay]="'input'" [showIcon]="true" [dateFormat]="'mm/dd/yy'"
+                                <p-calendar   formControlName="pickupDate" [iconDisplay]="'input'" [showIcon]="true" [dateFormat]="'mm/dd/yy'"
                                 inputId="icondisplay" />
                               </div>
                           </div>
@@ -303,7 +306,7 @@
                             <span class="delivery-title lbl-css">Ship Date</span>
                           </div>
                           <div class="col-8 p-0">
-                            <p-calendar formControlName="shipDate" (ngModelChange)="onFilterChange($event)" [iconDisplay]="'input'" [showIcon]="true" [minDate]="today"
+                            <p-calendar formControlName="shipDate"  [iconDisplay]="'input'" [showIcon]="true" [minDate]="today"
                             [dateFormat]="'mm/dd/yy'" inputId="icondisplay" />
                           </div>
                       </div>
