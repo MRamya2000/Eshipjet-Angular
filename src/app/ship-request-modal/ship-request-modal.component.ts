@@ -3216,24 +3216,19 @@ export class ShipRequestModalComponent implements AfterContentInit {
       }
 
       // Ensure dimensions are provided in Packages
-      this.shipment.Packages = this.shipment.Packages.map(pkg => {
-        if (!pkg.Dimension || pkg.Dimension === "") {
-          // Set default dimensions if missing (replace with actual default values)
-          pkg.Dimension = "10x10x10";
-        }
-        return pkg;
-      });
+      // this.shipment.Packages = this.shipment.Packages.map(pkg => {
+      //   if (!pkg.Dimension || pkg.Dimension === "") {
+      //     // Set default dimensions if missing (replace with actual default values)
+      //     pkg.Dimension = "10x10x10";
+      //   }
+      //   return pkg;
+      // });
       // Handle DHL specific cases
       if (payload.CarrierDetails.Carrier === "DHL") {
         carrierName = "mydhl";
-        // Check for any DHL-specific fields that are required
-        // if (!payload.Packages[0].Dimension) {
-        //   console.error("Error: Missing dimensions for DHL shipment.");
-        //   this.ngZone.run(() => {
-        //     this.warningPopup.showWarning("Please provide dimensions for DHL shipment.");
-        //   });
-        //   return;
-        // }
+      }
+      else if (payload.CarrierDetails?.Carrier === 'LTL' || payload.CarrierDetails?.Carrier === 'JPMorgan Chase Internal') {
+        carrierName = 'generic';
       }
       payload?.Items?.forEach(item=>{
         item.Dimension=item.Dimension.match(/\(([^)]+)\)/)[1];
