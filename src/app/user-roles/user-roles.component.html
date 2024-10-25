@@ -284,15 +284,14 @@
   
   </div>
   <ng-template pTemplate="footer">
-    <div class="row p-fluid pt-0">
-        <div class="d-flex">
+    <div class="p-d-flex footer-save">
+      <button (click)="handleSidebarHide()" class="frieghtCancelBtn">Cancel</button>
+    </div>
        
             <div class="p-d-flex footer-save">
               <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="save()">Save</button>
               <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="edit()">Update</button>
             </div>
-            </div>
-        </div>
 </ng-template>
 </p-sidebar>
 
