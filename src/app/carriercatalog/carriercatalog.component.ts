@@ -124,8 +124,7 @@ export class CarrierCatalogComponent {
   userContext: any;
   isEditFlag: boolean;
   carriercatalogDataBackup: any[] = []; // Holds the fetched carrier data
-  addressImport: boolean = false;
-  carrierImport: boolean;
+  carrierImport: boolean = false;
   costCenterDetails: any[];
   constructor(
     private xfservice: ERPSHIPService,
@@ -199,7 +198,7 @@ export class CarrierCatalogComponent {
           this.thumbnailDetails={
             Title:'Carrier Catalog',
             buttonName:'Add Carrier',
-            splitbuttonName: "Add Carriers",
+            splitbuttonName: "Import Carriers",
             documentCountList:documentCountList,
             totalCountLabel: 'Total Carriers'
 
@@ -228,6 +227,7 @@ export class CarrierCatalogComponent {
   
   
   carrierDetails : any;
+  
   carriercatalogSidebar(data){
     console.log(data);
   
@@ -250,7 +250,6 @@ export class CarrierCatalogComponent {
     this.showSidebarOverlay = false;
     this.zIndexService.setZIndex(false);
     this.addcarriercatalogFlag = false;
-    this.carrierImport=false;
   }
   editcarriercatalogSidebar(shipRequest: any) {
     console.log('Edit requested for:', shipRequest);
