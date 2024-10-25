@@ -770,3 +770,43 @@ p-dialog {
 ::ng-deep .pi-cogDark {
   color: #D7D7D7 !important;
 }
+
+// added css
+::ng-deep .picon_img{
+  max-width: 100% !important;
+  height: auto !important;
+  padding: 3px !important;
+}
+::ng-deep .lock_img{
+  max-width: 100% !important;
+  height: auto !important;
+  padding: 4px !important;
+}
+::ng-deep .customiseIcon{
+  max-width: 100% !important;
+  height: auto !important;
+  padding: 4px !important;
+ }
+::ng-deep .underLineCss{
+  border-top: 2px solid #156082 !important;
+  margin-bottom: 15px !important;
+  margin-top: 10px !important;
+ }
+::ng-deep .textFont{
+  font-family: AvenirNextCyrMedium !important;
+  color: #767272 !important;
+}
+ ::ng-deep .signOutSec{
+  padding-left: 18px !important;
+  padding-right: 18px !important;
+ }
+::ng-deep .btnSignOut{
+  color: #303030 !important;
+  background-color: #E5E5E5 !important;
+padding: 10px 20px !important;
+font-size: 15px;
+font-weight: 500;
+line-height: 21px;
+text-align: center !important;
+font-family: AvenirNextCyrMedium !important;
+}

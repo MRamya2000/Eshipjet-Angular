@@ -20,6 +20,7 @@ import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.comp
 import { ShipToComponent } from '../popup/ship-to/ship-to.component';
 import { LoqateService } from '../loqate.service';
 import { DefaultLocationService } from '../services/defaultLocation.service';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -454,18 +455,22 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   clearShipScreen(): void {
-    this.loaderService.updateLoaderText(
-      'Please wait....'
-    );
-    // this.location.back();
-    this.ngOnInit();
+    this.loaderService.updateLoaderText('Please wait....');
+
+    // Clear data
     this.returnLabelpopUpSavedData = {};
-    this.returnLabelpopUpData = {}
+    this.returnLabelpopUpData = {};
     this.returnLabelChecked = false;
     this.returnLabelPopup = false;
     this.returnLabelActionCls = "returnLable_icon_disable";
     this.products = [{}];
-  }
+
+    // Remove "COPY-638" from the URL without reloading
+    const currentUrl = window.location.href;
+    const updatedUrl = currentUrl.replace(/\/COPY-\d+/, ''); // Adjust regex if the pattern changes
+    window.history.replaceState({}, '', updatedUrl);
+}
+
 
   // Filtered shipments based on selectedShipmentType, sorted by ShipDate, and limited to the top 20 recent
   get filteredShipments() {
@@ -500,6 +505,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private zone: NgZone,
     private loqateService: LoqateService,
     private defaultLocationService: DefaultLocationService,
+    private sanitizer : DomSanitizer
 
   ) {
 
@@ -668,6 +674,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.LocationMasterData = data;
       this.costCenters = data.costcenter;
       this.dimensionOptionsTable = data.dimensions;
+      this.dimensionOptionsTable.forEach(item => {
+        item.diaplayValue = `${item.Name} (${item.dimensionvalue})`;
+      });
+     const defaultDimension= {
+      diaplayValue:'Select'
+    }
+    this.dimensionOptionsTable.unshift(defaultDimension);
       this.initializeLocationMasterData(data);
       this.cdr.detectChanges();
 
@@ -883,10 +896,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
       .filter(
         (item: any) => this.LocationMasterData.xLocationId === item.LocationId
       )
-      .map((item: any) => ({
-        label: item.Name,
-        value: item.Name,
-      }));
+      // .map((item: any) => ({
+      //   label: item.Name,
+      //   value: item.Name,
+      // }));
+      this.dimensionOptions.forEach(item => {
+        item.diaplayValue = `${item.Name} (${item.dimensionvalue})`;
+      });
     this.cdr.detectChanges();
     // console.log("Received Local Master Data & Location id is : " + this.currentSelectedLocationid)
     this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
@@ -1833,7 +1849,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
             IsDG: false,
             UnitCost: '',  // Map UnitCost if needed
             UnitWeight: item.UnitWeight,
-            Dimension: '',  // Map Dimension if available
+            Dimension: item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension,  // Map Dimension if available
             HTSCode: '',
             ECCN: '',
             UN: '',
@@ -1857,7 +1873,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
           Sno: 1,  // This can be adjusted as needed
           HU: res.HU,  // Use the HU from the response
           Weight: res.Weight ? res.Weight.toString() : '0',  // Ensure weight is converted to string if exists
-          Dimension: '',  // Map dimension from item if available
+          Dimension: res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1]|| res.ItemsInfo?.[0]?.Dimension,  // Map dimension from item if available
           PackageSpecialServiceTyeps: []  // Can be updated as needed
         }));
         // Copying current shipment data
@@ -1909,21 +1925,21 @@ export class ShipRequestModalComponent implements AfterContentInit {
         console.log(this.shipment);
         if (this.shipment && this.shipment.Items && this.shipment.Items.length > 0) {
           // Iterate over each item in the shipment
-          this.shipment.Items.forEach(item => {
-            if (item.Dimension) {
-              // Check if the dimensionvalue exists in dimensionOptionsTable
-              const matchingDimension = this.dimensionOptionsTable.find(option =>
-                option.Name === item.Dimension
-              );
+          // this.shipment.Items.forEach(item => {
+          //   if (item.Dimension) {
+          //     // Check if the dimensionvalue exists in dimensionOptionsTable
+          //     const matchingDimension = this.dimensionOptionsTable.find(option =>
+          //       option.Name === item.Dimension
+          //     );
 
-              // If a matching dimension is found, update the dimension
-              if (matchingDimension) {
-                item.Dimension = matchingDimension.dimensionvalue; // Update dimension to matching dimensionvalue
-              } else {
-                item.dimension = null; // or set to a default value if no match is found
-              }
-            }
-          });
+          //     // If a matching dimension is found, update the dimension
+          //     if (matchingDimension) {
+          //       item.Dimension = matchingDimension.dimensionvalue; // Update dimension to matching dimensionvalue
+          //     } else {
+          //       item.dimension = null; // or set to a default value if no match is found
+          //     }
+          //   }
+          // });
         }
 
         // Check if there are any packages
@@ -2434,7 +2450,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         (response) => {
           this.refreshDimensionOptions();
           this.dimensionOver.hide();
-          this.products[this.selectedProductRow]['Dimension'] = this.dimensionForm.Name;
+          this.products[this.selectedProductRow]['Dimension'] =  `${this.dimensionForm.Name} (${this.dimensionForm.dimensionvalue})`;
 
         })
 
@@ -2473,15 +2489,16 @@ export class ShipRequestModalComponent implements AfterContentInit {
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
-      this.dimensionOptions = data.dimensions
-
-        .filter(
+      data.dimensions.forEach(item => {
+        item.diaplayValue = `${item.Name} (${item.dimensionvalue})`;
+      });      
+      this.dimensionOptions = data.dimensions.filter(
           (item: any) => data.xLocationId === item.LocationId
         )
-        .map((item: any) => ({
-          label: item.Name,
-          value: item.Name,
-        }));
+        // .map((item: any) => ({
+        //   label: item.Name,
+        //   value: item.Name,
+        // }));
 
     })
   }
@@ -3194,26 +3211,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
       }
 
       // Ensure dimensions are provided in Packages
-      this.shipment.Packages = this.shipment.Packages.map(pkg => {
-        if (!pkg.Dimension || pkg.Dimension === "") {
-          // Set default dimensions if missing (replace with actual default values)
-          pkg.Dimension = "10x10x10";
-        }
-        return pkg;
-      });
+      // this.shipment.Packages = this.shipment.Packages.map(pkg => {
+      //   if (!pkg.Dimension || pkg.Dimension === "") {
+      //     // Set default dimensions if missing (replace with actual default values)
+      //     pkg.Dimension = "10x10x10";
+      //   }
+      //   return pkg;
+      // });
       // Handle DHL specific cases
       if (payload.CarrierDetails.Carrier === "DHL") {
         carrierName = "mydhl";
-        // Check for any DHL-specific fields that are required
-        if (!payload.Packages[0].Dimension) {
-          console.error("Error: Missing dimensions for DHL shipment.");
-          this.ngZone.run(() => {
-            this.warningPopup.showWarning("Please provide dimensions for DHL shipment.");
-          });
-          return;
-        }
       }
-
+      else if (payload.CarrierDetails?.Carrier === 'LTL' || payload.CarrierDetails?.Carrier === 'JPMorgan Chase Internal') {
+        carrierName = 'generic';
+      }
 
       // Make the API call
       this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
@@ -3251,6 +3262,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       console.log("Validation failed for the shipment data.");
     }
   }
+  safePdfUrl: SafeResourceUrl | null = null;
 
   // Helper function to prepare response and send the second API request
   prepareAndSendShipRequest(response: any, givenStatus = '') {
@@ -3268,6 +3280,21 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     // Filter shipping documents
     this.shippingDocuments = response.shippingDocuments.filter(x => x.contentType === "LABEL" || x.contentType === "Label")[0];
+    this.shippingDocuments = response.shippingDocuments.find(
+      doc => doc.contentType.toLowerCase() === 'label'
+    );
+
+    // Create a safe URL if the document is a PDF
+    if (this.shippingDocuments?.docType === 'PDF' && this.shippingDocuments.encodedLabel) {
+      this.safePdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+        'data:application/pdf;base64,' + this.shippingDocuments.encodedLabel
+      );
+    }
+
+    this.ngZone.run(() => {
+      this.displaybuyPopup = false;
+      this.displayLabel = true;
+    });
 
 
     console.log(this.shippingDocuments);

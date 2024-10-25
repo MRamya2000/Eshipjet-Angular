@@ -23,24 +23,34 @@
 
       </a>
 
-      <ul class="fadeInDown">
-        <li role="menuitem">
-          <a href="#" (click)="appMain.onTopbarSubItemClick($event)" (click)="openProfile()">
-            <i class="pi pi-user"></i>
-            <span>Profile</span>
+      <ul class="fadeInDown px-0">
+        <li role="menuitem" class="px-3">
+          <a href="#" class="ps-0" (click)="appMain.onTopbarSubItemClick($event)" (click)="openProfile()">
+            <span><img src="../../assets/icon/Profile_Icon.png" class="picon_img"/></span>
+            <span class="textFont">Profile</span>
           </a>
         </li>
-        <li role="menuitem" *ngIf="showCustomizeMenu">
-          <a href="#" (click)="appMain.onTopbarSubItemClick($event)" (click)="openSettings()">
-            <img style="width: 14px;" *ngIf="!isDarkTheme" src="assets/images/custome.png" alt="Menu Icon">
-            <img style="width: 14px;"  *ngIf="isDarkTheme" src="assets/images/darkcustomize.png" alt="dark Menu Icon">
-            <span>Customize ShipperCopilot</span>
+        <li role="menuitem" *ngIf="showCustomizeMenu" class="px-3">
+          <a href="#" class="ps-0" (click)="appMain.onTopbarSubItemClick($event)" (click)="openSettings()">
+            <span>
+              <img style="width: 14px;" class="textFont" *ngIf="!isDarkTheme" src="assets/images/custome.png" alt="Menu Icon">
+            </span>
+            <span>
+              <img *ngIf="isDarkTheme" src="../../assets/icon/Customise_Icon.png" class="customiseIcon" alt="dark Menu Icon"/>
+            </span>
+            <span class="textFont">Customize ShipperCopilot</span>
           </a>
         </li>
-        <li role="menuitem">
-          <a href="#" (click)="appMain.onTopbarSubItemClick($event)" (click)="processLogout()">
-            <i class="pi pi-sign-out"></i>
-            <span>Sign out</span>
+        <li role="menuitem" class="px-3">
+          <a class="ps-0" href="#">
+            <span><img src="../../assets/icon/Lock_Icon.png" class="lock_img"/></span>
+            <span class="textFont">Change Password</span>
+          </a>
+        </li>
+        <div class="underLineCss"></div>
+        <li role="menuitem" class="signOutSec">
+          <a href="#" class="btnSignOut" (click)="appMain.onTopbarSubItemClick($event)" (click)="processLogout()">
+            Sign Out
           </a>
         </li>
       </ul>

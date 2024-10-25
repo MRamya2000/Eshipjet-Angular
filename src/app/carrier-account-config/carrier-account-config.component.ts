@@ -321,7 +321,7 @@ export class CarrierAccountConfigComponent {
 
   }
   handleSidebarHide() {
-    if(this.carrierAccountsFormData.IsupdatedFlag){
+    if(this.carrierAccountsFormData?.IsupdatedFlag){
       this.warningPopup.showWarning('Carrier catatlog service has been updated, please update the carrier account to reflect the changes');
     }else{
       this.showSidebarOverlay = false;

@@ -290,7 +290,7 @@ ngOnChanges(changes: SimpleChanges): void {
     const shipFromCountry = this.shipment?.ShipFrom?.COUNTRY ?? "";
     const shipToCountry = this.shipment?.ShipTo?.COUNTRY ?? "";
     const internationalHU  = this.shipment?.InternationalDetails;
-    for (let i = 0; i < internationalHU.ItemInfo.length; i++) {
+    for (let i = 0; i < internationalHU?.ItemInfo?.length; i++) {
       const newPackItem = {
         HU: internationalHU?.HU ?? '',
         licenseNo: internationalHU?.LicenseNo ?? '', // Example property, replace with correct data if needed

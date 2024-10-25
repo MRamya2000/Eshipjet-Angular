@@ -499,9 +499,9 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-12 p-0 pt-2">
+                                <div class="col-12 p-0 pt-0">
                                     <div class="form-group">
-                                        <label for="notes" class="pt-2 pb-2">Special Instructions</label>
+                                        <label for="notes" class="pt-0 pb-2">Special Instructions</label>
                                         <textarea maxlength="200" id="notes" rows="4" class="special-txtbox"
                                             pInputTextarea [(ngModel)]="shipment.CarrierDetails.Note"></textarea>
                                     </div>
@@ -579,9 +579,9 @@
 
                                                             <div class="dimensionDropdown"><p-dropdown
                                                                     [(ngModel)]="product[col.fieldName]"
-                                                                    [options]="dimensionOptions" [editable]="true"
+                                                                    [options]="dimensionOptionsTable" [editable]="true"
                                                                     appendTo="body"
-                                                                    placeholder="Select or Add Dimensions">
+                                                                    placeholder="Select / Add Dimensions" optionLabel="Name" optionValue="dimensionvalue">
                                                                 </p-dropdown>
                                                                 <i class="pi pi-plus"
                                                                     (click)="addDimensionOpen($event,rowIndex)"
