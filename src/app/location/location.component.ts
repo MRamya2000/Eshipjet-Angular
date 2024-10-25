@@ -28,9 +28,6 @@ export class LocationComponent {
   ConfigKey='location'
   locationName: string = '';
   
-  routingGuide: boolean = false;
-  addressValidation: boolean = false;
-
   states = [{ label: 'CA', value: 'CA' }, { label: 'NY', value: 'NY' }];
   countries = [{ label: 'USA', value: 'USA' }, { label: 'Canada', value: 'Canada' }];
   weightUnits = [{ label: 'KGS', value: 'KGS' }, { label: 'LBS', value: 'LBS' }];
@@ -449,9 +446,6 @@ this.locationdata={
   "mailRoomPhone":null,
   "mailRoomEmail":null,
   "mailRoomContact":null,
-  "routingGuide":false,
-  "addressValidation":false,
-  "BPS":false,
   "CreatedUser":  this.userContext.body.user_id,
   "UpdatedUser":  this.userContext.body.user_id,
   "CreatedDate":new Date(),
@@ -501,14 +495,7 @@ validform(){
     this.warningPopup.showWarning('Country is required');
     return false
   }
-  else if(!this.locationdata.weightunit){
-    this.warningPopup.showWarning('Weight Units is required');
-    return false
-  }
-  else if(!this.locationdata.dimensionunit){
-    this.warningPopup.showWarning('Dimension Units is required');
-    return false
-  }
+ 
    return true
 }
 

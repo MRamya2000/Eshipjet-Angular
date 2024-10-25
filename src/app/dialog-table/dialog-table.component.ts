@@ -1,4 +1,4 @@
-import { Component, Input, SimpleChanges, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, Input, Output, SimpleChanges, ViewEncapsulation } from '@angular/core';
 
 @Component({
   selector: 'app-dialog-table',
@@ -13,6 +13,9 @@ export class DialogTableComponent {
   @Input() columns: any[] = [];
   @Input() sharedViewFunction!: (data: any) => void;
   @Input() snoFlag: boolean;
+  @Output() pageRangeChangeToParent = new EventEmitter<{ start: number; end: number }>();
+  @Input() totalRecordsFilter:any;
+
 
   page: number = 0; // Current page index
   rows = 50;
@@ -54,12 +57,18 @@ export class DialogTableComponent {
   
   // Update the displayed data based on the current page
   updateDisplayedData() {
-    const start = this.page * this.rows;
-    const end = Math.min(this.displayedData.length, start + this.rows);
-    this.displayedArray = this.displayedData.slice(start, end);
-    this.totalRecords=this.displayedArray.length
-    this.updateDimensionsWithNames();
-
+    if(this.totalRecordsFilter){
+      this.totalRecords=this.totalRecordsFilter;
+      this.displayedArray=this.displayedData;
+    }else{
+      const start = this.page * this.rows;
+      const end = Math.min(this.displayedData.length, start + this.rows);
+      this.displayedArray = this.displayedData.slice(start, end);
+      this.totalRecords=this.displayedArray.length
+      this.updateDimensionsWithNames();
+  
+    }
+    
   }
 
   updateDimensionsWithNames(): void {
@@ -110,5 +119,9 @@ export class DialogTableComponent {
     if (this.sharedViewFunction) {
       this.sharedViewFunction(data); 
     }
+  }
+
+  onPageRangeChange(event: { start: number; end: number }) {
+    this.pageRangeChangeToParent.emit(event);
   }
 }

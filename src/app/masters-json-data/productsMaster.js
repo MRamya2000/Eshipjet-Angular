@@ -112,78 +112,6 @@ export const productsMaster = {
         "datatype": "string"
       },
       {
-        "header": "Category",
-        "fieldName": "Category",
-        "fieldType": "Textbox",
-        "editable": false,
-        "visible": true,
-        "datatype": "string"
-      },
-      {
-        "header": "Is Serial",
-        "fieldName": "IsSerial",
-        "fieldType": "Textbox",
-        "editable": false,
-        "visible": true,
-        "datatype": "string"
-      },
-      {
-        "header": "Is DG",
-        "fieldName": "IsDG",
-        "fieldType": "Textbox",
-        "editable": false,
-        "visible": true,
-        "datatype": "string"
-      },
-      {
-        "header": "Is Batch",
-        "fieldName": "IsBatch",
-        "fieldType": "Textbox",
-        "editable": false,
-        "visible": true,
-        "datatype": "string"
-      },
-      {
-        "header": "Is Stackable",
-        "fieldName": "IsStackable",
-        "fieldType": "Textbox",
-        "editable": false,
-        "visible": true,
-        "datatype": "string"
-      },
-      {
-        "header": "Batch ID",
-        "fieldName": "BatchNo",
-        "fieldType": "Textbox",
-        "editable": false,
-        "visible": false,
-        "datatype": "string"
-      },
-      {
-        "header": "Stock UUID",
-        "fieldName": "StockItemUUID",
-        "fieldType": "Textbox",
-        "editable": false,
-        "visible": false,
-        "datatype": "string"
-      },
-      {
-        "header": "Volume",
-        "fieldName": "Volume",
-        "fieldType": "Textbox",
-        "editable": false,
-        "visible": false,
-        "datatype": "string"
-      },
-      {
-        "header": "Volume UoM",
-        "fieldName": "VolumeUoM",
-        "fieldType": "Textbox",
-        "editable": false,
-        "visible": false,
-        "datatype": "string"
-      },
-      {
         "header": "UOM",
         "fieldName": "UOM",
         "fieldType": "Textbox",
@@ -219,16 +147,6 @@ export const productsMaster = {
       'UnitWeight',
       'Dimension',
       'HTSCode',
-      'ECCN',
-      'UN',
-      'Class',
-      'NMFC',
-      'Category',
-      'IsSerial',
-      'IsDG',
-      'IsBatch',
-      'IsStackable',
-      'epc',
       'IsActive',
     ],
     thumbnailDetails: {
@@ -318,34 +236,34 @@ export const productsMaster = {
             label: 'NMFC',
             type: 'text',
           },
-          {
-            name: "Category",
-            label: 'Category',
-            type: 'text',
-          },
+          // {
+          //   name: "Category",
+          //   label: 'Category',
+          //   type: 'text',
+          // },
           {
             name: "epc",
             label: 'EPC-RFID No',
             type: 'text'
           },
-          {
-            name: "StockItemUUID",
-            label: 'Stock UUID',
-            type: 'text'
-          },
-          {
-            name: "Volume",
-            label: 'Volume',
-            type: 'text'
-          },
-          {
-            name: "VolumeUoM",
-            label: 'Volume UoM',
-            type: 'text'
-          },
+          // {
+          //   name: "StockItemUUID",
+          //   label: 'Stock UUID',
+          //   type: 'text'
+          // },
+          // {
+          //   name: "Volume",
+          //   label: 'Volume',
+          //   type: 'text'
+          // },
+          // {
+          //   name: "VolumeUOM",
+          //   label: 'Volume UOM',
+          //   type: 'text'
+          // },
           {
             name: "UOM",
-            label: 'UoM',
+            label: 'UOM',
             type: 'text'
           },
           {
@@ -355,34 +273,7 @@ export const productsMaster = {
             cls: 'switchCls switchlabel',
             valueType:'boolean'
           },
-          {
-            name: "IsSerial",
-            label: 'Is Serial',
-            type: 'checkbox',
-            cls: 'switchCls col pl-0',
-            valueType:'boolean'
-          },
-          {
-            name: "IsDG",
-            label: 'Is DG',
-            type: 'checkbox',
-            cls: 'switchCls col pr-0',
-            valueType:'boolean'
-          },
-          {
-            name: "IsBatch",
-            label: 'Is Batch',
-            type: 'checkbox',
-            cls: 'switchCls col pl-0',
-            valueType:'boolean'
-          },
-          {
-            name: "IsStackable",
-            label: 'Is Stackable',
-            type: 'checkbox',
-            cls: 'switchCls col',
-            valueType:'boolean'
-          }
+          
         ]
       }],
     popupAddFormHeader: "Add Product",

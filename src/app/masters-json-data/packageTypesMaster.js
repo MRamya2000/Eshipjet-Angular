@@ -25,7 +25,7 @@ export const packageTypesMaster = {
       },
       {
         "header": "Package Type",
-        "fieldName": "packageType",
+        "fieldName": "Name",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -72,9 +72,7 @@ export const packageTypesMaster = {
     requiredMasterFormData: {
         LocationId: "Location Name",
         code: "Package Code",
-        packageType: "Package Type",
-        CarrierName: "Ship Method",
-        dimensionUnits: "Dimension Units",
+        Name: "Package Type",
         IsActive: "Status"
     },
     formFieldSections: [
@@ -98,7 +96,7 @@ export const packageTypesMaster = {
             maxLength: '10'
           },
           {
-            name: "packageType",
+            name: "Name",
             label: 'Package Type',
             type: 'text',
           },

@@ -17,7 +17,7 @@ export const ltlMaster = {
       },
       {
         "header": "LTL Class",
-        "fieldName": "code",
+        "fieldName": "Name",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -55,7 +55,7 @@ export const ltlMaster = {
     },
     requiredMasterFormData: {
         LocationId: "Location Name",
-        code: "LTL Class",
+        Name: "LTL Class",
         carrierName: "Ship Method",
         IsActive: "Status"
     },
@@ -74,7 +74,7 @@ export const ltlMaster = {
             bindData:false
           },
           {
-            name: "code",
+            name: "Name",
             label: 'LTL Class Code',
             type: 'text',
             maxLength: '10'

@@ -58,7 +58,8 @@ export class DashboardHeaderComponent implements OnInit {
   showWarning: boolean = false;
   @ViewChild('ot') overlayPanel: OverlayPanel;
   @Input() refreshFlag: boolean = false;
-
+  startRowCount=0;
+  endRowCount=50;
   columns = [
     {
       header: 'Request ID / Label ID',
@@ -229,6 +230,7 @@ export class DashboardHeaderComponent implements OnInit {
   filterHistoryOrders: any;
   locationId: any;
   isFromShipNow: boolean = false;
+  totalRecordsPaginator: any;
   constructor(
     private router: Router,
     private xfservice: ERPSHIPService,
@@ -665,8 +667,8 @@ export class DashboardHeaderComponent implements OnInit {
           locationid: this.filterForm.get('locationid').value,
           deliveryno: this.filterForm.get('deliveryno').value,
           shiptocompany: this.filterForm.get('shiptocompany').value,
-          rowstart: 0,
-          rowend: 50
+          rowstart: this.startRowCount == 0 ? this.startRowCount : this.startRowCount - 1,
+          rowend: this.endRowCount
         }
       };
     }
@@ -676,6 +678,7 @@ export class DashboardHeaderComponent implements OnInit {
       (data) => {
         this.historyOrders = data.shipmentsdata;
         this.Org_historyOrders = data.shipmentsdata;
+        this.totalRecordsPaginator=data.totalcount;
 
         // Update the displayed data
       },
@@ -1161,5 +1164,11 @@ export class DashboardHeaderComponent implements OnInit {
       this.shipment.HeaderInfo.DocumentNumber = data.deliveryNo;
     }
     this.dataEmitter.emit(this.shipment);
+  }
+
+  handlePageRangeChange(event: { start: number, end: number }) {
+    this.startRowCount = event.start;
+    this.endRowCount = event.end;
+    this.getShipments('');
   }
 }

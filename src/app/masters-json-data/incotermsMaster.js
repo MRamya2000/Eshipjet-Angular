@@ -82,7 +82,7 @@ export const incotermsMaster = {
             name: "Name",
             label: 'Description',
             type: 'text',
-            maxLength: '15'
+            maxLength: '50'
           },
           {
             name: "IsActive",

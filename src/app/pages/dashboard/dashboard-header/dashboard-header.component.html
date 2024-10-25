@@ -255,8 +255,8 @@
                                
                                 </div>
 
-                                <app-dialog-table [displayedData]="historyOrders"
-                                 [sharedViewFunction]="selectOrderorShipment.bind(this)" [snoFlag]="false"
+                                <app-dialog-table [displayedData]="historyOrders" [totalRecordsFilter]="totalRecordsPaginator"
+                                 [sharedViewFunction]="selectOrderorShipment.bind(this)" [snoFlag]="false" (pageRangeChangeToParent)="handlePageRangeChange($event)"
                                  [columns]="columns"></app-dialog-table>
                               
                            </div>  

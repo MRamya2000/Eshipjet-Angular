@@ -12,6 +12,7 @@ import { ZIndexService } from '../services/zindex.service';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import * as XLSX from 'xlsx';
 import { CookieService } from 'ngx-cookie-service';
+import _ from 'lodash';
 
 @Component({
   selector: 'app-carrier-account-config',
@@ -265,12 +266,19 @@ export class CarrierAccountConfigComponent {
 
   loadcarrierAccount() {
     this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
-      this.carrierAccountDataBackup = data.map(item => item.details)
+      this.xfservice.getMasters('carriercatalog').subscribe((carriercatalogResponse) => {
+        const carriercatalogdata =carriercatalogResponse.map(item => item.details)
+        this.carrierAccountDataBackup = data.map(item => item.details)
       if (this.carrierAccountDataBackup != undefined) {
         this.carrierAccountDataBackup.forEach((item: any) => {
           item.buttonItem = this.generateItems(item);
           const locationDetails = this.locationOptions.find(location => location.LocationId === item.LocationId);
           item.LocationName = locationDetails?.LocationName || null;
+          const catalog_service=carriercatalogdata.find(catalog=>catalog.CarrierName==item.CarrierName).carrierservices
+          item.IsupdatedFlag=!_.isEqual(catalog_service, item.carrierServices)
+          if(item.IsupdatedFlag){
+            item.carrierServices=catalog_service;
+          }
         });
         const totalCount = this.carrierAccountDataBackup.length;
         const activeCount = this.carrierAccountDataBackup.filter(item => item.IsActive).length;
@@ -291,6 +299,9 @@ export class CarrierAccountConfigComponent {
         this.isDataLoaded = true;
         this.carrierAccountData = this.carrierAccountDataBackup
       }
+
+      });
+      
     });
 
   }
@@ -310,10 +321,15 @@ export class CarrierAccountConfigComponent {
 
   }
   handleSidebarHide() {
-    this.showSidebarOverlay = false;
-    this.addcarrierAccountFlag = false;
-    this.zIndexService.setZIndex(false);
-
+    if(this.carrierAccountsFormData.IsupdatedFlag){
+      this.warningPopup.showWarning('Carrier catatlog service has been updated, please update the carrier account to reflect the changes');
+    }else{
+      this.showSidebarOverlay = false;
+      this.addcarrierAccountFlag = false;
+      this.zIndexService.setZIndex(false);
+  
+    }
+   
   }
   editcarrierAccount(data) {
     this.isEditFlag = true
@@ -348,6 +364,7 @@ export class CarrierAccountConfigComponent {
       this.carrierAccountsFormData.UpdatedDate = new Date();
       this.carrierAccountsFormData.UpdatedUser = this.userContext.body.user_id;
       delete this.carrierAccountsFormData?.buttonItem;
+      delete this.carrierAccountsFormData?.IsupdatedFlag;
       this.xfservice.putMasters(this.ConfigKey, this.carrierAccountsFormData).subscribe(
         (response) => {
 
