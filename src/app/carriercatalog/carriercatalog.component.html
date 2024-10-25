@@ -3,7 +3,7 @@
 <p-toast position="top-center" key="tc"></p-toast>
 <p-toast position="bottom-center" key="bc"></p-toast>
 
-<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="addCarrierPopUp.bind(this)"
+<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="carriercatalogSidebar.bind(this)"
 [parentResponse]="thumbnailDetails"  [sharedThumbnailFunction]="filterByThumbnail.bind(this)"
 ></app-master-thumbnail>
 
@@ -46,7 +46,7 @@
 </div>
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
 
-<p-dialog showHeader="false" [(visible)]="displayDialog" [modal]="true"  
+<p-dialog showHeader="false" [(visible)]="addcarriercatalogFlag" [modal]="true"  
 [style]="{'width': '75%','height':'67vh'}">
   <div class="dialog-header d-flex justify-content-between align-items-center">
     <h4 class="mb-0" *ngIf="!isEditFlag">Add Carrier</h4>

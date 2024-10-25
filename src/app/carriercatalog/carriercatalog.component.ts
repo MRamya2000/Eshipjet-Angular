@@ -125,7 +125,7 @@ export class CarrierCatalogComponent {
   isEditFlag: boolean;
   carriercatalogDataBackup: any[] = []; // Holds the fetched carrier data
   carrierImport: boolean = false;
-  costCenterDetails: any[];
+  costCenterDetails: any;
   constructor(
     private xfservice: ERPSHIPService,
     private zIndexService : ZIndexService,
@@ -200,9 +200,15 @@ export class CarrierCatalogComponent {
             buttonName:'Add Carrier',
             splitbuttonName: "Import Carriers",
             documentCountList:documentCountList,
-            totalCountLabel: 'Total Carriers'
-
+            totalCountLabel: 'Total Carriers',
+            splitBtnOptions: [{
+              label: 'Import Carrier',
+              command: () => {
+                this.displayDialog;
+              },
+            }]
           }
+          
         });
         this.isDataLoaded = true; // Data has been loaded
         this.addNewRow();
@@ -227,6 +233,8 @@ export class CarrierCatalogComponent {
   
   
   carrierDetails : any;
+
+
   
   carriercatalogSidebar(data){
     console.log(data);
@@ -508,8 +516,8 @@ readExcelFile(file: File) {
 formatJsonPayload(sourceData: any): any {
   const currentDate = new Date();
   const formattedDate = currentDate.toISOString(); // Format to ISO string
-  // const carrier = this.costCenterDetails?.carrieraccounts.find(service => service.CarrierName === sourceData.CARRIER);
-  // console.log(carrier);
+  const carrier = this.costCenterDetails?.carrieraccounts.find(service => service.CarrierName === sourceData.CARRIER);
+  console.log(carrier);
 
   const payload = {
   };
@@ -746,7 +754,8 @@ addEmptyServiceRow(): void {
 }
 
 closeDialog(){
-  this.displayDialog = false;
+  this.addcarriercatalogFlag = false;
+  this.showSidebarOverlay = false;
   this.carrierservices.controls=[];
   this.addNewRow();
 }
