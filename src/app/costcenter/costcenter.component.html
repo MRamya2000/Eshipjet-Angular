@@ -74,15 +74,24 @@
 </div>
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
 
-<p-sidebar [(visible)]="addCostCenterFlag" position="right"  [dismissible]="false" [style]="{'width': '39%', 'height': '100vh','margin-top':'-4rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
+<p-sidebar [(visible)]="addCostCenterFlag" position="right"  [dismissible]="false" [style]="{'width': '39%', 'height': '100vh','margin-top':'-4.9rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
   <ng-template pTemplate="header">
-    <span class="font-semibold text-xl col-7 header-sec" *ngIf="!isEditFlag">Add Cost Center</span>
+    <!-- <span class="font-semibold text-xl col-7 header-sec" *ngIf="!isEditFlag">Add Cost Center</span>
     <span class="font-semibold text-xl col-7 header-sec" *ngIf="isEditFlag">Update Cost Center</span>
 
     <div class="col-5 px-0">
       <img src="../../../../assets/images/close-icon.png" (click)="handleSidebarHide()" class="closeImg" style="float: right;"  />
+    </div> -->
+    <div #sidebarContent>
+      <div class="siderbar-header-container">
+        <div class="font-semibold text-xl header-sec" *ngIf="!isEditFlag">Add Cost Center</div>
+        <div class="font-semibold text-xl header-sec" *ngIf="isEditFlag">Update Cost Center</div>
+        <div class="close-icon-container" (click)="handleSidebarHide()">
+          <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+        </div> 
+      </div>
     </div>
-</ng-template>
+  </ng-template>
   <div class="p-fluid custom-form-container">
     <div class="form-section py-0">
       <div class="costcenter-info-card">
