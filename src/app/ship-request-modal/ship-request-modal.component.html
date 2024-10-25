@@ -1070,9 +1070,11 @@
         </div>
     </ng-template>
     <ng-template pTemplate="footer">
-        <div class="footer-section-container">
-            <button (click)="onReturnLblPopupHide()" class="frieghtCancelBtn">Cancel</button>
-            <button (click)="onReturnLblPopUpSave()" class="frieghtReviewBtn">Save</button>
+        <div class="p-d-flex footer-save">
+          <button (click)="onReturnLblPopupHide()" class="frieghtCancelBtn">Cancel</button>
+        </div>
+        <div class="p-d-flex footer-save">
+          <button class="frieghtReviewBtn" (click)="onReturnLblPopUpSave()">Submit</button>
         </div>
     </ng-template>
 </p-sidebar>

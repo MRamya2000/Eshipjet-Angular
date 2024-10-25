@@ -1,69 +1,103 @@
 <!-- ADDRESSBOOK  DIALOG START-->
- 
-
 
 <!-- ADDRESSBOOK DIALOG  END-->
 
-
-
-<p-sidebar [(visible)]="display" [showCloseIcon]="false" showheader="false" [modal]="false" (onHide)="handleSidebarHide()"
-    [baseZIndex]="1000" position="right" [style]="{'width': '55%','overflow':'hidden !important', 'height': '100vh'}" styleClass="shipHistoryPopup">
-
-    <ng-template pTemplate="header">  
-      <div class="siderbar-header-container">
-        <div class="font-semibold text-xl">Pick an Address</div>
-        <div class="close-icon-container" (click)="close()">
-          <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
-        </div> 
+<p-sidebar
+  [(visible)]="display"
+  [showCloseIcon]="false"
+  showheader="false"
+  [modal]="false"
+  (onHide)="handleSidebarHide()"
+  [baseZIndex]="1000"
+  position="right"
+  [style]="{ width: '55%', overflow: 'hidden !important', height: '100vh' }"
+  styleClass="shipHistoryPopup"
+>
+  <ng-template pTemplate="header">
+    <div class="siderbar-header-container">
+      <div class="font-semibold text-xl">Pick an Address</div>
+      <div class="close-icon-container" (click)="close()">
+        <img
+          src="../../../../assets/images/close-icon.png"
+          class="close-icon-tag"
+        />
       </div>
-    </ng-template>
-    
+    </div>
+  </ng-template>
 
-    <div class="row p-3 pb-0">
-        <!-- Loader and message -->
+  <div class="row p-3 pb-0">
+    <!-- Loader and message -->
 
-        <!-- Display table only if data is available -->
-        <p-table  [value]="displayedArray" [columns]="addressbookcols" 
-    [style]="{ width: '100%' }" [scrollable]="true" responsiveLayout="stack" selectionMode="single" dataKey="serviceCode" [paginator]="false"
-    [metaKeySelection]="false" class="freight-main-table" scrollable="true" [scrollHeight]="'85%'">
-
-    <ng-template pTemplate="header" let-columns>
-      <tr  class="header-border">
-        <th style="width: 40px;"></th>
-      <!-- <th alignFrozen="left" pFrozenColumn [frozen]="true">Select</th> -->
-      <ng-template ngFor let-col [ngForOf]="columns">
-        <th pSortableColumn="{{ col.fieldName }}">
-          {{ col.header | titlecase }}<p-sortIcon field="{{ col.fieldName }}"></p-sortIcon>
-        </th>
-      </ng-template>
-      </tr>
+    <!-- Display table only if data is available -->
+    <p-table
+      [value]="displayedArray"
+      [columns]="addressbookcols"
+      [style]="{ width: '100%' }"
+      [scrollable]="true"
+      responsiveLayout="stack"
+      selectionMode="single"
+      dataKey="serviceCode"
+      [paginator]="false"
+      [metaKeySelection]="false"
+      class="freight-main-table"
+      scrollable="true"
+      [scrollHeight]="'85%'"
+    >
+      <ng-template pTemplate="header" let-columns>
+        <tr class="header-border">
+          <th style="width: 40px"></th>
+          <!-- <th alignFrozen="left" pFrozenColumn [frozen]="true">Select</th> -->
+          <ng-template ngFor let-col [ngForOf]="columns">
+            <th pSortableColumn="{{ col.fieldName }}">
+              {{ col.header | titlecase
+              }}<p-sortIcon field="{{ col.fieldName }}"></p-sortIcon>
+            </th>
+          </ng-template>
+        </tr>
       </ng-template>
 
       <ng-template pTemplate="body" let-rowData let-columns="columns">
         <tr (click)="selectAddress(rowData)" class="table-row-border">
           <td>
-            <p-radioButton [value]="rowData" [(ngModel)]="selectedAddress" name="address" >
+            <p-radioButton
+              [value]="rowData"
+              [(ngModel)]="selectedAddress"
+              name="address"
+            >
             </p-radioButton>
-        </td>
-        <!-- <td alignFrozen="left" pFrozenColumn [frozen]="true">
+          </td>
+          <!-- <td alignFrozen="left" pFrozenColumn [frozen]="true">
           <button pButton type="button" icon="pi pi-check" iconPos="left" class="p-button-rounded p-button-sm"
                   (click)="selectAddress(rowData)"></button>
         </td> -->
-        <ng-template ngFor let-col [ngForOf]="columns" let-i="index">
-          <td>{{ rowData[col.fieldName] }}</td>
-        </ng-template>
+          <ng-template ngFor let-col [ngForOf]="columns" let-i="index">
+            <td>{{ rowData[col.fieldName] }}</td>
+          </ng-template>
         </tr>
-        </ng-template>
-      
-</p-table>
+      </ng-template>
+    </p-table>
 
-<app-paginator *ngIf="display" [page]="page" [rows]="rows" [totalRecords]="totalRecords" (pageChange)="onPageChange($event)">
-</app-paginator>
-</div>
-    
-    <div class="footer-sec">
+    <app-paginator
+      *ngIf="display"
+      [page]="page"
+      [rows]="rows"
+      [totalRecords]="totalRecords"
+      (pageChange)="onPageChange($event)"
+    >
+    </app-paginator>
+  </div>
+
+  <!-- <div class="footer-sec">
       <button   class="cancelReviewBtn" (click)="close()">Cancel</button>
       <button   class="frieghtReviewBtn" (click)="emitResponse()">Submit</button>
-    </div>
+    </div> -->
 
+  <ng-template pTemplate="footer">
+    <div class="p-d-flex footer-save">
+      <button (click)="close()" class="frieghtCancelBtn">Cancel</button>
+    </div>
+    <div class="p-d-flex footer-save">
+      <button class="frieghtReviewBtn" (click)="emitResponse()">Submit</button>
+    </div>
+  </ng-template>
 </p-sidebar>

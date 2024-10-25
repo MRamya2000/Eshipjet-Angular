@@ -1166,6 +1166,14 @@ hr {
   border-bottom: 1px solid #ededed; /* Change color as needed */
 }
 
+::ng-deep .p-sidebar-footer {
+  border-top: 1px solid #ccc !important;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 1.5rem 1rem 2rem !important;
+  margin: 0px !important;
+  }
+
 .footer-section-container {
   background-color: #fbfbfb !important;
   display: flex;
