@@ -65,7 +65,7 @@ export class UserRolesComponent implements OnInit {
     },
     {
       header: 'Description',
-      fieldName: 'name',
+      fieldName: 'Name',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -273,7 +273,7 @@ export class UserRolesComponent implements OnInit {
     this.roleFormData={
       "LocationId": this.xLocationId,
       "code": "",
-      "name": "",
+      "Name": "",
       "IsActive": true,
       "masters":{
         'Locations': "",
@@ -340,7 +340,7 @@ validform(){
   else if(!this.roleFormData.code){
     this.warningPopup.showWarning('Role Code is required');
     return false
-  } else if(!this.roleFormData.name){
+  } else if(!this.roleFormData.Name){
     this.warningPopup.showWarning('Role Description is required');
     return false
 
