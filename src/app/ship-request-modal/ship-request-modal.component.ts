@@ -20,6 +20,7 @@ import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.comp
 import { ShipToComponent } from '../popup/ship-to/ship-to.component';
 import { LoqateService } from '../loqate.service';
 import { DefaultLocationService } from '../services/defaultLocation.service';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -457,17 +458,19 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.loaderService.updateLoaderText('Please wait....');
 
     // Clear data
-    this.ngOnInit();
     this.returnLabelpopUpSavedData = {};
     this.returnLabelpopUpData = {};
     this.returnLabelChecked = false;
     this.returnLabelPopup = false;
     this.returnLabelActionCls = "returnLable_icon_disable";
     this.products = [{}];
-    this.router.navigate(['/home/shiprequestmodal'], {
-        replaceUrl: true
-    });
+
+    // Remove "COPY-638" from the URL without reloading
+    const currentUrl = window.location.href;
+    const updatedUrl = currentUrl.replace(/\/COPY-\d+/, ''); // Adjust regex if the pattern changes
+    window.history.replaceState({}, '', updatedUrl);
 }
+
 
   // Filtered shipments based on selectedShipmentType, sorted by ShipDate, and limited to the top 20 recent
   get filteredShipments() {
@@ -502,6 +505,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private zone: NgZone,
     private loqateService: LoqateService,
     private defaultLocationService: DefaultLocationService,
+    private sanitizer : DomSanitizer
 
   ) {
 
@@ -3253,6 +3257,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       console.log("Validation failed for the shipment data.");
     }
   }
+  safePdfUrl: SafeResourceUrl | null = null;
 
   // Helper function to prepare response and send the second API request
   prepareAndSendShipRequest(response: any, givenStatus = '') {
@@ -3270,6 +3275,21 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     // Filter shipping documents
     this.shippingDocuments = response.shippingDocuments.filter(x => x.contentType === "LABEL" || x.contentType === "Label")[0];
+    this.shippingDocuments = response.shippingDocuments.find(
+      doc => doc.contentType.toLowerCase() === 'label'
+    );
+
+    // Create a safe URL if the document is a PDF
+    if (this.shippingDocuments?.docType === 'PDF' && this.shippingDocuments.encodedLabel) {
+      this.safePdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+        'data:application/pdf;base64,' + this.shippingDocuments.encodedLabel
+      );
+    }
+
+    this.ngZone.run(() => {
+      this.displaybuyPopup = false;
+      this.displayLabel = true;
+    });
 
 
     console.log(this.shippingDocuments);
