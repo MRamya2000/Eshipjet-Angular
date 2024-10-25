@@ -237,7 +237,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     this.form = this.fb.group({
       scanProduct: [''],
       quantity: [''],
-      packingOptions: [''],
+      packagetypes: [''],
       dimensions: [''],
       length: [''],
       width: [''],
@@ -257,6 +257,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       if (Object.keys(data).length > 0) {
         this.locationData = data;
         this.Dimensions = data.dimensions;
+        this.packagetypes = data.packagetypes;
+
         if (this.selectedProductRow == -1) {
           this.form.get('dimensions')?.setValue(value);
         }
@@ -282,11 +284,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     };
     this.products.push(newProduct);
   }
-  packingOptions = [
-    { label: 'Packing', value: 'Packing' },
-    { label: 'Box', value: 'box' },
-    { label: 'Bag', value: 'bag' }
-  ];
+  packagetypes : any = [];
   Dimensions: any = [];
   dimensionsOptions = [
     { label: 'Small', value: 'small' },

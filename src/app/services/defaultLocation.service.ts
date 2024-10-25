@@ -35,7 +35,8 @@ export class DefaultLocationService {
         "shipmentstatuses",
         "costcenter",
         "products",
-        "addressbook"
+        "addressbook",
+        "packagetypes"
       ]
     }
    const  response= await this.http.post<any>(`${this.baseUrl}/LocationMaster/defaultdata`,payload).toPromise();

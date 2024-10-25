@@ -28,13 +28,13 @@
                         <label>Package Type</label>
                     </div>
                     <div class="col-3 pr-0">
-                      <p-dropdown formControlName="packingOptions" [options]="packingOptions"></p-dropdown>
+                      <p-dropdown formControlName="packingOptions" [options]="packagetypes" optionValue="code" optionLabel="Name"  placeholder="Select" ></p-dropdown>
                     </div>
                     <div class="col-3 text-right">
                       <label>Dimensions</label>
                     </div>
                     <div class="col-3 pr-0">
-                      <p-dropdown formControlName="dimensions"  (onChange)="onDimensionChange($event)" optionValue="id" optionLabel="Name"  placeholder="Select"  [options]="Dimensions"></p-dropdown>
+                      <p-dropdown formControlName="dimensions"  (onChange)="onDimensionChange($event)" optionValue="dimensionvalue" optionLabel="Name"  placeholder="Select"  [options]="Dimensions"></p-dropdown>
                     </div>
                     </div>
                     </div>
@@ -183,7 +183,7 @@
                     <div class="overflow-container">
                       <div class="dimensionDropdown">
                         <p-dropdown
-                        optionLabel="Name" placeholder="select" [options]="Dimensions" optionValue="dimensionvalue" [(ngModel)]="product.dimension" (onChange)="onInputChange()" appendTo="body">
+                        optionLabel="Name" placeholder="Select" [options]="Dimensions" optionValue="dimensionvalue" [(ngModel)]="product.dimension" (onChange)="onInputChange()" appendTo="body">
                     </p-dropdown>
                     <i class="pi pi-plus" (click)="addDimensionOpen($event,i,'products')"
                         style="cursor: pointer; color:gray; padding-top: 12px;"></i>
