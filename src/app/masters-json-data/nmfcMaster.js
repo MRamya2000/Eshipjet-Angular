@@ -25,7 +25,7 @@ export const nmfcMaster = {
       },
       {
         "header": "NMFC Description",
-        "fieldName": "description",
+        "fieldName": "Name",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -64,7 +64,7 @@ export const nmfcMaster = {
     requiredMasterFormData: {
         LocationId: "Location Name",
         code: "NMFC Code",
-        description: "NMFC Description",
+        Name: "NMFC Description",
         carrierName: "Carrier",
         IsActive: "Status"
     },
@@ -89,10 +89,10 @@ export const nmfcMaster = {
             maxLength: '10'
           },
           {
-            name: "description",
+            name: "Name",
             label: 'NMFC Description',
             type: 'text',
-            maxLength: '15'
+            maxLength: '50'
           },
           {
             name: "carrierName",

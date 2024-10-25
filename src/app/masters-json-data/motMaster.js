@@ -17,7 +17,7 @@ export const motMaster = {
       },
       {
         "header": "Mode",
-        "fieldName": "mode",
+        "fieldName": "Name",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -46,7 +46,7 @@ export const motMaster = {
     },
     requiredMasterFormData: {
         LocationId: "Location Name",
-        mode: "Mode",
+        Name: "Mode",
         IsActive: "Status"
     },
     formFieldSections: [
@@ -64,7 +64,7 @@ export const motMaster = {
             bindData:false
           },
           {
-            name: "mode",
+            name: "Name",
             label: 'Mode',
             type: 'text',
           }, 
