@@ -609,10 +609,11 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
         this.productDetails = data.products;
-        this.displayDialog = true;
         // this.showOverlay=true;
         this.updateDisplayedData()
       }});
+      this.displayDialog = true;
+
   }
 
   closeDialog(): void {
