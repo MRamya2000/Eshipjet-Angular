@@ -56,6 +56,14 @@
 //   height: 450px !important;
 // }
 
+::ng-deep .p-sidebar-footer {
+  border-top: 1px solid #ccc !important;
+  display: flex;
+  justify-content: space-between !important;
+  padding: 0.5rem 1.5rem 1rem 2rem !important;
+  margin: 0px !important;
+  }
+
 
 .p-inputgroup {
     position: relative; /* Allow positioning of the icon */

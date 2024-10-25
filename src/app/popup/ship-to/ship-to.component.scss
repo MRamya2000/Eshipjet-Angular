@@ -67,12 +67,15 @@
       
       }
       .dialog-header{
-        padding: 0.9rem !important;
-        padding-top: 0.9rem !important;
-        padding-bottom: 0.9rem !important;
+        // padding: 0.9rem !important;
+        // padding-top: 0.9rem !important;
+        // padding-bottom: 0.9rem !important;
         background-color: white !important;
         font-family: AvenirNextCyrMedium !important;
         box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
+        height: 70px;
+        display: flex;
+        align-items: center;
 
       }
    }
