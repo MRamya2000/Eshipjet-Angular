@@ -978,7 +978,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   
     // Check and log available dimensions
     console.log('Available Dimensions:', this.Dimensions);
-    this.autoPackSelectedDimension=selectedDimension?.match(/\(([^)]+)\)/)[1];
+    this.autoPackSelectedDimension=selectedDimension === 'Select' ? '' : selectedDimension?.match(/\(([^)]+)\)/)?.[1] || selectedDimension;
 
     // If additional logic is needed, you can add it here, for example:
     // Find the selected dimension from the available dimensions array
@@ -1154,13 +1154,13 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     if (this.shipment?.Packages && this.shipment.Packages.length > 0) {
       const response= structuredClone(this.shipment.Packages)
       response.forEach(item=>{
-        item.ItemInfo.dimension=item.ItemInfo.dimension.match(/\(([^)]+)\)/)[1];
+        item.ItemInfo.dimension= item?.ItemInfo?.dimension === 'Select' ? '' : item?.ItemInfo?.dimension?.match(/\(([^)]+)\)/)?.[1] || item?.ItemInfo?.dimension
       })
       return response;
   } else {
     const response= structuredClone(this.packedItems)
     response.forEach(item=>{
-      item.dimension=item.dimension.match(/\(([^)]+)\)/)[1];
+      item.dimension= item?.dimension === 'Select' ? '' : item?.dimension?.match(/\(([^)]+)\)/)?.[1] || item?.dimension
     })
       return response;
   }
@@ -1455,7 +1455,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
     if (this.Cartonization) {
       let data = {
-        Dimension: this.form.value.dimensions?.match(/\(([^)]+)\)/)[1],
+        Dimension: this.form.value?.dimensions === 'Select' ? '' : this.form.value?.dimensions?.match(/\(([^)]+)\)/)?.[1] || this.form.value?.dimensions,
         UnitWeight: this.form.value.weight,
         //products: this.products.filter((item) => item.product && item.totalQuantity > 0 )
         products: validProducts
