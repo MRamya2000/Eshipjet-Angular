@@ -8,10 +8,13 @@
               Ship Now
           </span>
           <!-- <i class="pi pi-clock timeline-icon" (click)="showOverlay($event)" style="cursor: pointer; padding-left: 5px;"></i> -->
-          <span>
+          <!-- <span>
               <img src="../../assets/images/close-icon.png" class="close-icon vertical-align-middle"
               (click)="navigateToDashboard()" />
-          </span>
+          </span> -->
+          <div class="close-icon-container" (click)="navigateToDashboard()">
+            <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+          </div> 
       </div>
       <div class="add-ship-request-header">
           <div class="grid m-0">
