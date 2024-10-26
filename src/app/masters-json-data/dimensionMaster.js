@@ -24,6 +24,14 @@ export const dimensionsMaster = {
         "datatype": "string"
       },
       {
+        "header": "Dimension Value",
+        "fieldName": "dimensionvalue",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": true,
+        "datatype": "string"
+      },
+      {
         "header": "Length",
         "fieldName": "Length",
         "fieldType": "Textbox",
@@ -76,11 +84,10 @@ export const dimensionsMaster = {
     mandatoryColumns: [
       'Location Name',
       'Dimension Code',
-      'Length (inch/cm)',
-      'Width (inch/cm)',
-      'Height (inch/cm)',
-      'Maximum Allowed Weight',
-      'Material Weight',
+      'Dimension Value',
+      'Length',
+      'Width',
+      'Height',
       'Status',
     ],
     thumbnailDetails: {
