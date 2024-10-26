@@ -1467,3 +1467,99 @@ height: 111vh;
 background-color: rgba(0, 0, 0, 0.5);
 z-index: 1000;
 }
+
+/* Container styling */
+.role-access-container {
+  width: 100%;
+}
+
+/* Table styling */
+.access-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.access-table th, .access-table td {
+  padding: 8px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.access-table th {
+  background-color: #f9f9f9;
+}
+
+/* Accordion styling to make it look like a part of the table */
+.p-accordion .p-accordion-header {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.p-accordion .p-accordion-header .p-accordion-header-link {
+  font-weight: bold;
+  color: #000;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.p-accordion .p-accordion-content {
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* Styling for nested accordion table rows */
+.accordion-table .item-name {
+  padding-left: 20px;
+}
+
+.sub-parent .p-accordion-header {
+  padding: 0;
+  background: none;
+}
+
+.sub-parent .p-accordion-content {
+  padding: 0;
+}
+
+/* Reduce padding and background for sub-parent accordion */
+.sub-parent-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sub-parent-table td {
+  padding-left: 40px; /* Indentation for sub-items */
+  border: 1px solid #ddd;
+}
+
+
+::ng-deep .p-icon {
+  width: 10px !important;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-content span {
+  flex: 1;
+}
+
+.header-content p-checkbox {
+  margin-right: 10px; /* Adjust based on alignment needs */
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center; /* Centers the checkbox vertically */
+}
+
+.checkbox-container p-checkbox {
+  margin-right: 10px; /* Adjust margin as necessary */
+}
