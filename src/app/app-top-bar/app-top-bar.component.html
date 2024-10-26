@@ -143,8 +143,8 @@
         <i class="topbar-icon pi pi-plus" style="font-size: 20px !important" styleClass="p-button-rounded p-button-text" [ngStyle]="isDarkTheme() ? { 'color': 'rgb(180 180 180)'}:{}"></i>
         <span class="topbar-item-name"></span>
       </a>
-      <ul class="fadeInDown mastersScreensCss">
-        <div class="grid m-0">
+      <ul class="fadeInDown mastersScreensCss menu-pannel">
+        <div class="grid m-0" style="overflow: auto;">
           <div class="col pl-0">
             <ul class="menu-items-css" style="list-style-type: none;padding-left: 0px;">
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/location')"><span>Locations </span></a></li>

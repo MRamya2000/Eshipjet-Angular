@@ -393,7 +393,6 @@
   min-width: 670px !important;
   border-radius: 12px !important;
   height: 402px;
-  overflow: auto;
 }
 
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a:hover {
@@ -810,3 +809,12 @@ line-height: 21px;
 text-align: center !important;
 font-family: AvenirNextCyrMedium !important;
 }
+
+::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul::before, .layout-wrapper .layout-topbar .topbar-menu > li .menu-pannel::after {
+  left: 629px !important;
+  }
+  
+  
+  ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li .menu-pannel:after {
+    left: 629px !important;
+  }
