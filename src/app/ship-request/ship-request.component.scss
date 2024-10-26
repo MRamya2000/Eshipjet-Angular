@@ -85,6 +85,10 @@
   width: 1.3rem !important;
   height: 1.3rem !important;
 }
+::ng-deep .close-icon-container { 
+  padding: 26px !important;
+}
+
 ::ng-deep .footer-reset .p-button .p-button-label {
   float: right;
   background: #ffffff;

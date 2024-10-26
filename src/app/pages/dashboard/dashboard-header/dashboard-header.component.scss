@@ -613,6 +613,9 @@
   padding-top: 20px;
   padding-bottom: 20px;
 }
+::ng-deep .add-ship-request-title > .close-icon-container {
+  padding: 26px !important;
+}
 .add-ship-request-header {
   padding-bottom: 10px;
   margin-bottom: 0px;
