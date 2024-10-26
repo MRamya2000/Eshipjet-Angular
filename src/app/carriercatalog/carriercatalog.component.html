@@ -2,7 +2,7 @@
 <p-toast position="top-left" key="tl"></p-toast>
 <p-toast position="top-center" key="tc"></p-toast>
 <p-toast position="bottom-center" key="bc"></p-toast>
-
+<app-warning-popup></app-warning-popup>
 <app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="carriercatalogSidebar.bind(this)"
 [parentResponse]="thumbnailDetails"  [sharedThumbnailFunction]="filterByThumbnail.bind(this)"
 ></app-master-thumbnail>
@@ -220,6 +220,6 @@
 </div>
 </p-sidebar>
 
-<app-warning-popup></app-warning-popup>
+
 <app-confirm-popup></app-confirm-popup>
 
