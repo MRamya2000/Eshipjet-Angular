@@ -3135,13 +3135,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
         }
       }
 
-      // Set ShipFrom address
-      this.shipFromAddr = {
-        CITY: 'Harrison',
-        STATE: 'AR',
-        ZIPCODE: '72601',
-      };
-
       let isUserAssigned = false;
 
       // Iterate over carrier accounts and match based on CarrierName
@@ -3227,6 +3220,46 @@ export class ShipRequestModalComponent implements AfterContentInit {
       // Handle DHL specific cases
       if (payload.CarrierDetails.Carrier === "DHL") {
         carrierName = "mydhl";
+
+        // Parse and validate ShipDate
+        const shipDate = new Date(payload.HeaderInfo.ShipDate); // Use existing ShipDate
+        const currentDate = new Date();
+        shipDate.setHours(shipDate.getHours() + 2);
+
+        // Check if ShipDate is in the past
+        if (shipDate < currentDate) {
+            console.error("Error: ShipDate is in the past.");
+            this.ngZone.run(() => {
+                this.warningPopup.showWarning("Please provide a future ShipDate.");
+            });
+            return;
+        }
+
+        // Check if ShipDate is more than 10 days in the future
+        const tenDaysFromNow = new Date();
+        tenDaysFromNow.setDate(currentDate.getDate() + 10);
+        if (shipDate > tenDaysFromNow) {
+            console.error("Error: ShipDate is more than 10 days in the future.");
+            this.ngZone.run(() => {
+                this.warningPopup.showWarning("ShipDate must not be more than 10 days in the future.");
+            });
+            return;
+        }
+
+        // Format the ShipDate for DHL
+        // Use toISOString() for UTC format or toLocaleString() for local time
+        const formattedShipDate = shipDate.toISOString(); // Formats to 'YYYY-MM-DDTHH:MM:SSZ'
+        payload.HeaderInfo.ShipDate = formattedShipDate; // Assign the formatted date
+
+        // Check for any DHL-specific fields that are required
+        if (!payload.Packages[0].Dimension) {
+            console.error("Error: Missing dimensions for DHL shipment.");
+            this.ngZone.run(() => {
+                this.warningPopup.showWarning("Please provide dimensions for DHL shipment.");
+            });
+            return;
+        }
+
       }
       else if (payload.CarrierDetails?.Carrier === 'LTL' || payload.CarrierDetails?.Carrier === 'JPMorgan Chase Internal') {
         carrierName = 'generic';

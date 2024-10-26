@@ -847,6 +847,7 @@ export class ShipNowComponent {
   // Parse and validate ShipDate
   const shipDate = new Date(payload.HeaderInfo.ShipDate); // Use existing ShipDate
   const currentDate = new Date();
+  shipDate.setHours(shipDate.getHours() + 2);
 
   // Check if ShipDate is in the past
   if (shipDate < currentDate) {
@@ -873,27 +874,6 @@ export class ShipNowComponent {
   const formattedShipDate = shipDate.toISOString(); // Formats to 'YYYY-MM-DDTHH:MM:SSZ'
   payload.HeaderInfo.ShipDate = formattedShipDate; // Assign the formatted date
 
-  // Update CarrierDetails for DHL
-  payload.CarrierDetails = {
-    Carrier: "DHL",
-    ServiceName: "P", // or any other service name you want
-    PaymentType: "Sender",
-    ShippingAccount: "965278629",
-    BillingAccount: "",
-    BillingCountry: "",
-    BillingZipCode: "",
-    Reference1: "EWM17-CU02",
-    Reference2: "test",
-    Reference3: "",
-    Reference4: "",
-    Note: "",
-    UserId: "apT2vB7mV1qR1b",
-    Password: "U#3mO^1vY!5mT@0j",
-    AccessKey: "",
-    RefreshKey: ""
-};
-
-
   // Check for any DHL-specific fields that are required
   if (!payload.Packages[0].Dimension) {
       console.error("Error: Missing dimensions for DHL shipment.");
@@ -903,8 +883,6 @@ export class ShipNowComponent {
       return;
   }
 }
-
-
 
       this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
         next: (response) => {
