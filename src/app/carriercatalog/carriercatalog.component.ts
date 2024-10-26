@@ -836,6 +836,7 @@ addEmptyServiceRow(): void {
 }
 
 closeDialog(){
+  this.zIndexService.setZIndex(false);
   this.addcarriercatalogFlag = false;
   this.showSidebarOverlay = false;
   this.carrierservices.controls=[];
