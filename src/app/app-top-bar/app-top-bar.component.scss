@@ -383,6 +383,9 @@
 
 .menu-items-css > li {
   cursor: pointer;
+  border-bottom: 1px solid #D9D9D9;
+  width: 90%;
+  display: inline-block;
 }
 
 .menu-items-css > li:active {
@@ -390,8 +393,8 @@
 }
 
 .mastersScreensCss {
-  min-width: 670px !important;
-  border-radius: 12px !important;
+  min-width: 650px !important;
+  border-radius: 8px !important;
   height: 402px;
 }
 
@@ -406,6 +409,7 @@
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul {
   top: 42px !important;
   right: -21px !important;
+  padding: 3px 12px !important;
 }
 
 .active-link {
@@ -811,10 +815,19 @@ font-family: AvenirNextCyrMedium !important;
 }
 
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul::before, .layout-wrapper .layout-topbar .topbar-menu > li .menu-pannel::after {
-  left: 629px !important;
+  left: 609px !important;
   }
   
-  
   ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li .menu-pannel:after {
-    left: 629px !important;
+    left: 609px !important;
+  }
+
+  .rightline {
+    padding-left: 0px;
+    border-right: 1px solid #D9D9D9;
+    height: 376px;
+  }
+
+  ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a {
+    padding: 8px 8px !important;
   }
