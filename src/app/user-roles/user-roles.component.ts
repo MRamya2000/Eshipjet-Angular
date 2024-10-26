@@ -72,7 +72,7 @@ throw new Error('Method not implemented.');
       datatype: 'string',
     },
     {
-      header: 'Code',
+      header: 'Role ID',
       fieldName: 'code',
       fieldType: 'Textbox',
       editable: false,
@@ -80,7 +80,7 @@ throw new Error('Method not implemented.');
       datatype: 'string',
     },
     {
-      header: 'Description',
+      header: 'Role Name',
       fieldName: 'Name',
       fieldType: 'Textbox',
       editable: false,
@@ -99,8 +99,8 @@ throw new Error('Method not implemented.');
   
   mandatoryColumns = [
     'Location Name',
-    'Code',
-    'Description',
+    'Role ID',
+    'Role Name',
     'Status'
   ];
   showSidebarOverlay: boolean = false;
@@ -544,6 +544,18 @@ finishImport()
 
  // Updated modules list with nested structure for sub-parents
  modulesList: AccessControlItem[] = [
+  { name: 'Orders', selected: false, viewAccess: false, fullAccess: false, orderFlow: 1 },
+  {
+    name: 'Ship Request',
+    selected: false,
+    viewAccess: false,
+    fullAccess: false,
+    orderFlow: 2,
+    children: [
+        { name: 'International Shipments', selected: false, viewAccess: false, fullAccess: false, orderFlow: null },
+        { name: 'Get Ship Method', selected: false, viewAccess: false, fullAccess: false, orderFlow: null }
+    ]
+},
   {
       name: 'Ship',
       selected: false,
@@ -556,47 +568,36 @@ finishImport()
           { name: 'Get Ship Method', selected: false, viewAccess: false, fullAccess: false, orderFlow: null }
       ]
   },
-  {
-      name: 'Ship Request',
-      selected: false,
-      viewAccess: false,
-      fullAccess: false,
-      orderFlow: 2,
-      children: [
-          { name: 'International Shipments', selected: false, viewAccess: false, fullAccess: false, orderFlow: null },
-          { name: 'Get Ship Method', selected: false, viewAccess: false, fullAccess: false, orderFlow: null }
-      ]
-  },
-  { name: 'Orders', selected: false, viewAccess: false, fullAccess: false, orderFlow: 1 },
+  
   { name: 'Quote Now', selected: false, viewAccess: false, fullAccess: false, orderFlow: 4 },
+  { name: 'AES', selected: false, viewAccess: false, fullAccess: false, orderFlow: 5 },
   { name: 'Batch Ship', selected: false, viewAccess: false, fullAccess: false, orderFlow: 6 },
-  { name: 'AES', selected: false, viewAccess: false, fullAccess: false, orderFlow: 5 }
 ];
 
 // Parent checkbox tracking
 allModulesSelected = false;
 // Masters list with all fields
 mastersList: AccessControlItem[] = [
-  { name: 'Users', selected: false, viewAccess: false, fullAccess: false, orderFlow: 3 },
-  { name: 'Statuses', selected: false, viewAccess: false, fullAccess: false, orderFlow: 9 },
-  { name: 'Products', selected: false, viewAccess: false, fullAccess: false, orderFlow: 6 },
-  { name: 'Carrier Accounts', selected: false, viewAccess: false, fullAccess: false, orderFlow: 5 },
-  { name: 'Address Book', selected: false, viewAccess: false, fullAccess: false, orderFlow: 4 },
-  { name: 'Roles', selected: false, viewAccess: false, fullAccess: false, orderFlow: 2 },
   { name: 'Locations', selected: false, viewAccess: false, fullAccess: false, orderFlow: 1 },
-  { name: 'Cost Center', selected: false, viewAccess: false, fullAccess: false, orderFlow: 11 },
+  { name: 'Roles', selected: false, viewAccess: false, fullAccess: false, orderFlow: 2 },
+  { name: 'Users', selected: false, viewAccess: false, fullAccess: false, orderFlow: 3 },
+  { name: 'Address Book', selected: false, viewAccess: false, fullAccess: false, orderFlow: 4 },
+  { name: 'Carrier Accounts', selected: false, viewAccess: false, fullAccess: false, orderFlow: 5 },
+  { name: 'Products', selected: false, viewAccess: false, fullAccess: false, orderFlow: 6 },
+  { name: 'Dimensions', selected: false, viewAccess: false, fullAccess: false, orderFlow: 7 },
   { name: 'Package Types', selected: false, viewAccess: false, fullAccess: false, orderFlow: 8 },
+  { name: 'Statuses', selected: false, viewAccess: false, fullAccess: false, orderFlow: 9 },
+  { name: 'Default Config', selected: false, viewAccess: false, fullAccess: false, orderFlow: 10 },
+  { name: 'Cost Center', selected: false, viewAccess: false, fullAccess: false, orderFlow: 11 },
   { name: 'Third Party', selected: false, viewAccess: false, fullAccess: false, orderFlow: 12 },
   { name: 'LTL Classes', selected: false, viewAccess: false, fullAccess: false, orderFlow: 13 },
   { name: 'NMFC', selected: false, viewAccess: false, fullAccess: false, orderFlow: 14 },
   { name: 'MOT', selected: false, viewAccess: false, fullAccess: false, orderFlow: 15 },
   { name: 'Order Types', selected: false, viewAccess: false, fullAccess: false, orderFlow: 16 },
-  { name: 'Dimensions', selected: false, viewAccess: false, fullAccess: false, orderFlow: 7 },
   { name: 'SMTP Config', selected: false, viewAccess: false, fullAccess: false, orderFlow: 17 },
   { name: 'ERP Config', selected: false, viewAccess: false, fullAccess: false, orderFlow: 18 },
   { name: 'Routing Guide', selected: false, viewAccess: false, fullAccess: false, orderFlow: 19 },
   { name: 'AES Config', selected: false, viewAccess: false, fullAccess: false, orderFlow: 20 },
-  { name: 'Default Config', selected: false, viewAccess: false, fullAccess: false, orderFlow: 10 }
 ];
 
 // Reports list with all fields

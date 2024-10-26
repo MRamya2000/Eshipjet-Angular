@@ -559,3 +559,10 @@ svg.p-dialog-header-close-icon.p-icon:hover {
 font-size: 12px !important;
 padding: 8px !important;
 }
+
+.p-accordion .p-accordion-header:not(.p-disabled) .p-accordion-header-link:focus{
+  box-shadow:  none !important;
+}
+.p-inputswitch.p-focus .p-inputswitch-slider{
+  box-shadow: none !important;
+}
