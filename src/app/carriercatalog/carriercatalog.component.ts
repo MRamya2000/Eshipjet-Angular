@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
+import { Component, HostListener, NgZone, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 import { OverlayPanel } from 'primeng/overlaypanel';
@@ -131,7 +131,8 @@ export class CarrierCatalogComponent {
     private zIndexService : ZIndexService,
     private userdata: UserDataService,
     private fb: FormBuilder,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private ngZone: NgZone
   ) {
     this.carriercatalogdata = this.fb.group({
       CarrierId: [''],
@@ -252,6 +253,7 @@ export class CarrierCatalogComponent {
       this.addcarriercatalogFlag=true;
       this.showSidebarOverlay = true;
       console.log(data);
+      this.addEmptyServiceRow(); 
     }
   }
   handleSidebarHide(){
@@ -288,7 +290,7 @@ export class CarrierCatalogComponent {
     });
 
     // Open the dialog
-    this.displayDialog = true;
+    this.addcarriercatalogFlag = true;
   }
   
   downloadFile(): void {
@@ -585,10 +587,46 @@ console.log('Filtered Services:', filteredServices);
 
 // Check if any services are filtered out
 if (filteredServices.length === 0) {
-  console.error('Validation Error: No valid services found.'); 
-  this.warningPopup.showWarning('Please fill the details');
+  // this.ngZone.run(() => {
+  //   this.warningPopup.showWarning('Please enter the Ship Method ID');
+  // });
+  if (filteredServices.CarrierId === null) {
+    this.ngZone.run(() => {
+      this.warningPopup.showWarning('Please enter the Carrier ID.');
+    });
+    return;
+  }
+  
+  if (!filteredServices.CarrierName) {
+    this.ngZone.run(() => {
+      this.warningPopup.showWarning('Please enter the Carrier Name.');
+    });
+    return;
+  }
+  
+  if (!filteredServices.CarrierType) {
+    this.ngZone.run(() => {
+      this.warningPopup.showWarning('Please select the Carrier Type.');
+    });
+    return;
+  }
+  
+  if (!filteredServices.CarrierCoverage) {
+    this.ngZone.run(() => {
+      this.warningPopup.showWarning('Please select the Carrier Coverage.');
+    });
+    return;
+  }
+  
+  if (filteredServices.carrierservices.length === 0 || 
+      !filteredServices.carrierservices.some(service => service.IsActive)) {
+    this.ngZone.run(() => {
+      this.warningPopup.showWarning('Please add at least one active Carrier Service.');
+    });
+    return;
+  }
+  
   return;
- //  throw new Error('Validation Error: No valid services found.'); // Throwing an error if no valid services exist
 }
 
 // Initialize an array to hold invalid services
@@ -681,6 +719,50 @@ if (invalidServices.length > 0 || hasInvalidServices) {
   );
 }
 
+validateAndShowWarnings(filteredServices: any[]) {
+  // Define required fields for the main object
+  const mainObjectFields = [
+    { field: 'CarrierId', label: 'Carrier ID' },
+    { field: 'CarrierName', label: 'Carrier Name' },
+    { field: 'CarrierType', label: 'Carrier Type' },
+    { field: 'CarrierCoverage', label: 'Carrier Coverage' },
+    { field: 'IsActive', label: 'Active Status' }
+  ];
+
+  // Validate main object fields
+  // for (const { field, label } of mainObjectFields) {
+  //   if (!this.mainObject[field]) { // assuming 'mainObject' is the object being validated
+  //     this.showWarning(`${label} is required`);
+  //     return;
+  //   }
+  // }
+
+  // Validate each service in filteredServices array
+  for (const service of filteredServices) {
+    if (!service.ServiceName) {
+      this.showWarning('Service Name is required');
+      return;
+    }
+    if (!service.ServiceCode) {
+      this.showWarning('Service Code is required');
+      return;
+    }
+    if (service.ServiceCoverage === null) {
+      this.showWarning('Service Coverage is required');
+      return;
+    }
+    if (service.ConnectionType === null) {
+      this.showWarning('Connection Type is required');
+      return;
+    }
+  }
+}
+
+showWarning(message: string) {
+  this.ngZone.run(() => {
+    this.warningPopup.showWarning(message);
+  });
+}
 
 removeService(index: number): void {
   // Ensure there is at least one empty row remaining
@@ -754,6 +836,7 @@ addEmptyServiceRow(): void {
 }
 
 closeDialog(){
+  this.zIndexService.setZIndex(false);
   this.addcarriercatalogFlag = false;
   this.showSidebarOverlay = false;
   this.carrierservices.controls=[];
