@@ -1849,7 +1849,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         // Mapping ItemsInfo from response to package structure
         const newPackages = res.ItemsInfo.map(item => ({
           ItemsInfo: [{
-            ItemNo: '',  // Update with your logic
+            ItemNo: item.ItemNo,  // Update with your logic
             ProductNo: item.ProductNo,  // Ensure the casing matches the response
             Description: item.Description || '',  // Map Description if available
             IsDG: false,
@@ -1870,8 +1870,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
             id: item.id || 1,  // You can use item.id if available, else default to 1
             Sno: 1,
             Quantity: item.Quantity,
-            Partial: item.partialQuantity,
-            Balance: item.balanceQuantity
+            Partial: item.Quantity,
+            Balance: 0
           }],
           SpecialServices: {},  // Retain special services if needed
           Weightunits: res.Weightunits || '',  // Use the weight unit from the response
@@ -1884,8 +1884,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
         }));
         // Copying current shipment data
         console.log(shipmentData);
+        console.log("newPackages",newPackages);
+
         // Append the new packages to the existing Packages
-        shipmentData.Packages = [...newPackages.slice(0, 1)]; // Keep only the first package
+        shipmentData.Packages = newPackages; // Keep only the first package
 
         // Ensure Items (products) stay the same unless specifically updated
         delete shipmentData.Items;
@@ -2540,6 +2542,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         STATE: 'AR',
         ZIPCODE: '72601',
       };
+      console.log("this.carrierAccounts",this.carrierAccounts);
     this.carrierAccounts.forEach((xitem) => {
       if (xitem.CarrierName == 'FedEx Freight') {
         fedExAcc = xitem.Account;

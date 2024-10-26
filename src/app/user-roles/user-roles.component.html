@@ -222,7 +222,7 @@
     </div>
       </p-card>
       <div class="card mt-3 TabsCardSec">
-        <p-tabView>
+        <!-- <p-tabView>
             <p-tabPanel>
                 <ng-template pTemplate="header">
                     <span class="mr-2">Masters</span>
@@ -276,7 +276,130 @@
                 </div>
 
             </p-tabPanel>
-        </p-tabView>
+        </p-tabView> -->
+        <div class="role-access-container">
+          <table class="access-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>View Access</th>
+                <th>Full Access</th>
+                <th>Order Flow</th>
+              </tr>
+            </thead>
+          </table>
+        
+          <p-accordion>
+            <p-accordionTab header="">
+              <ng-template pTemplate="header">
+                <!-- <div class="header-content">
+                  <span style="width: 13.5vw;">Modules</span>
+                  <p-checkbox [style]="{'width': '9.4vw'}" [(ngModel)]="modulesViewSelected" (onChange)="toggleSection('modulesList', 'viewAccess', modulesViewSelected)" binary="true"></p-checkbox>
+                  <p-checkbox [(ngModel)]="modulesFullSelected" (onChange)="toggleSection('modulesList', 'fullAccess', modulesFullSelected)" binary="true"></p-checkbox>
+                </div> -->
+                <div class="header-content">
+                  <span style="width: 13.5vw;">Modules</span>
+                  <p-checkbox
+                    [style]="{'width': '9.4vw'}"
+                    [(ngModel)]="modulesViewSelected"
+                    (click)="$event.stopPropagation()"
+                    (onChange)="toggleSection('modulesList', 'viewAccess', modulesViewSelected)"
+                    binary="true">
+                  </p-checkbox>
+                  <p-checkbox
+                    [(ngModel)]="modulesFullSelected"
+                    (click)="$event.stopPropagation()"
+                    (onChange)="toggleSection('modulesList', 'fullAccess', modulesFullSelected)"
+                    binary="true">
+                  </p-checkbox>
+                </div>
+                
+              </ng-template>
+              <table class="access-table accordion-table">
+                <tbody>
+                  <tr *ngFor="let module of modulesList">
+                    <td>{{ module.name }}</td>
+                    <td><p-checkbox [(ngModel)]="module.viewAccess" binary="true"></p-checkbox></td>
+                    <td><p-checkbox [(ngModel)]="module.fullAccess" binary="true"></p-checkbox></td>
+                    <td>{{ module.orderFlow }}</td>
+                  </tr>
+                  <ng-container *ngFor="let module of modulesList">
+                    <tr *ngIf="module.children">
+                      <td colspan="4">
+                        <p-accordion>
+                          <p-accordionTab [header]="module.name">
+                            <table class="access-table accordion-table">
+                              <tbody>
+                                <tr *ngFor="let child of module.children">
+                                  <td>{{ child.name }}</td>
+                                  <td><p-checkbox [(ngModel)]="child.viewAccess" binary="true"></p-checkbox></td>
+                                  <td><p-checkbox [(ngModel)]="child.fullAccess" binary="true"></p-checkbox></td>
+                                  <td>{{ child.orderFlow }}</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </p-accordionTab>
+                        </p-accordion>
+                      </td>
+                    </tr>
+                  </ng-container>
+                </tbody>
+              </table>
+            </p-accordionTab>
+        
+            <!-- Masters Section -->
+            <p-accordionTab header="">
+              <ng-template pTemplate="header">
+                <div class="header-content">
+                  <span style="width: 13.5vw;">Masters</span>
+                  <p-checkbox [style]="{'width': '9.4vw'}"  [(ngModel)]="mastersViewSelected"   (click)="$event.stopPropagation()" (onChange)="toggleSection('mastersList', 'viewAccess', mastersViewSelected)" binary="true"></p-checkbox>
+                  <p-checkbox [(ngModel)]="mastersFullSelected"   (click)="$event.stopPropagation()" (onChange)="toggleSection('mastersList', 'fullAccess', mastersFullSelected)" binary="true"></p-checkbox>
+                </div>
+              </ng-template>
+              <table class="access-table accordion-table">
+                <tbody>
+                  <tr *ngFor="let master of mastersList">
+                    <td>{{ master.name }}</td>
+                    <td >
+                      <span style="margin-right: -20px !important;">
+                        <p-checkbox [(ngModel)]="master.viewAccess" binary="true"></p-checkbox>
+                      </span>
+                    </td>
+                    <td >
+                      <span style="margin-right: -33px !important;">
+                        <p-checkbox [(ngModel)]="master.fullAccess" binary="true"></p-checkbox>
+                      </span>
+                    </td>
+                    <td>{{ master.orderFlow }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </p-accordionTab>
+        
+            <!-- Reports Section -->
+            <p-accordionTab header="">
+              <ng-template pTemplate="header">
+                <div class="header-content">
+                  <span  style="width: 13.5vw;">Reports</span>
+                  <p-checkbox   (click)="$event.stopPropagation()" [style]="{'width': '9.4vw'}" [(ngModel)]="reportsViewSelected" (onChange)="toggleSection('reportsList', 'viewAccess', reportsViewSelected)" binary="true"></p-checkbox>
+                  <p-checkbox   (click)="$event.stopPropagation()" [(ngModel)]="reportsFullSelected" (onChange)="toggleSection('reportsList', 'fullAccess', reportsFullSelected)" binary="true"></p-checkbox>
+                </div>
+              </ng-template>
+              <table class="access-table accordion-table">
+                <tbody>
+                  <tr *ngFor="let report of reportsList">
+                    <td>{{ report.name }}</td>
+                    <td><p-checkbox [(ngModel)]="report.viewAccess" binary="true"></p-checkbox></td>
+                    <td><p-checkbox [(ngModel)]="report.fullAccess" binary="true"></p-checkbox></td>
+                    <td>{{ report.orderFlow }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </p-accordionTab>
+          </p-accordion>
+        </div>
+        
+      
     </div>
       </div>
 
