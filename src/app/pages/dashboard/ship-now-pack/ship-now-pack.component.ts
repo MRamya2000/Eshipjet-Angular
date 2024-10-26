@@ -1151,20 +1151,38 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     });
   }
   getFormValues() {
+    const processPackages = (packages) => {
+      const response = structuredClone(packages);
+      
+      const extractDimension = (dimension) => {
+        if (dimension === 'Select') return '';
+        return dimension?.match(/\(([^)]+)\)/)?.[1] || dimension;
+      };
+  
+      for (let i = 0; i < response.length; i++) {
+        const currentResponse = response[i];
+        const mainDimenValue = extractDimension(currentResponse?.dimension);
+        currentResponse.dimension = mainDimenValue;
+  
+        const itemsInfo = currentResponse?.ItemsInfo;
+        if (itemsInfo) {
+          for (let j = 0; j < itemsInfo.length; j++) {
+            const dimenValue = extractDimension(itemsInfo[j]?.dimension);
+            itemsInfo[j].dimension = dimenValue || mainDimenValue; 
+          }
+        }
+      }
+  
+      return response;
+    };
+  
     if (this.shipment?.Packages && this.shipment.Packages.length > 0) {
-      const response= structuredClone(this.shipment.Packages)
-      response.forEach(item=>{
-        item.ItemInfo.dimension= item?.ItemInfo?.dimension === 'Select' ? '' : item?.ItemInfo?.dimension?.match(/\(([^)]+)\)/)?.[1] || item?.ItemInfo?.dimension
-      })
-      return response;
-  } else {
-    const response= structuredClone(this.packedItems)
-    response.forEach(item=>{
-      item.dimension= item?.dimension === 'Select' ? '' : item?.dimension?.match(/\(([^)]+)\)/)?.[1] || item?.dimension
-    })
-      return response;
+      return processPackages(this.shipment.Packages);
+    } else {
+      return processPackages(this.packedItems);
+    }
   }
-  }
+  
 
   updateBalanceAfterPacking(product: Product, packedQuantity: number): void {
     // Update the balance quantity after packing
