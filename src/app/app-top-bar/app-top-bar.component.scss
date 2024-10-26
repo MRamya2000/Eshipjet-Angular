@@ -792,8 +792,8 @@ p-dialog {
  }
 ::ng-deep .underLineCss{
   border-top: 2px solid #156082 !important;
-  margin-bottom: 15px !important;
-  margin-top: 10px !important;
+  margin-bottom: 13px !important;
+  margin-top: 5px !important;
  }
 ::ng-deep .textFont{
   font-family: AvenirNextCyrMedium !important;
@@ -802,6 +802,7 @@ p-dialog {
  ::ng-deep .signOutSec{
   padding-left: 18px !important;
   padding-right: 18px !important;
+  padding-bottom: 10px !important;
  }
 ::ng-deep .btnSignOut{
   color: #303030 !important;

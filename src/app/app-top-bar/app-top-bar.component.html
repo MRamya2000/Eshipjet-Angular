@@ -23,14 +23,14 @@
 
       </a>
 
-      <ul class="fadeInDown px-0">
-        <li role="menuitem" class="px-3">
+      <ul class="fadeInDown px-0" style="padding-left: 0px !important;padding-right: 0px !important;">
+        <li role="menuitem" class="px-1">
           <a href="#" class="ps-0" (click)="appMain.onTopbarSubItemClick($event)" (click)="openProfile()">
             <span><img src="../../assets/icon/Profile_Icon.png" class="picon_img"/></span>
             <span class="textFont">Profile</span>
           </a>
         </li>
-        <li role="menuitem" *ngIf="showCustomizeMenu" class="px-3">
+        <li role="menuitem" *ngIf="showCustomizeMenu" class="px-1">
           <a href="#" class="ps-0" (click)="appMain.onTopbarSubItemClick($event)" (click)="openSettings()">
             <span>
               <img style="width: 14px;" class="textFont" *ngIf="!isDarkTheme" src="assets/images/custome.png" alt="Menu Icon">
@@ -41,7 +41,7 @@
             <span class="textFont">Customize ShipperCopilot</span>
           </a>
         </li>
-        <li role="menuitem" class="px-3">
+        <li role="menuitem" class="px-1">
           <a class="ps-0" href="#">
             <span><img src="../../assets/icon/Lock_Icon.png" class="lock_img"/></span>
             <span class="textFont">Change Password</span>
