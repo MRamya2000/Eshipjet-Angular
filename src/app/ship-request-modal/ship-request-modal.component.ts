@@ -448,6 +448,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   shipAcc = '';
 
   searchResults: any[] = [];
+  isShippedRecord:boolean=false;
 
 
   receiveData(data: any) {
@@ -1943,7 +1944,15 @@ export class ShipRequestModalComponent implements AfterContentInit {
     // const isValid = this.validateProducts();
     if (Object.keys(this.returnLabelpopUpSavedData).length && this.returnLabelChecked) {
       this.shipment.ShipFrom = { ...this.returnLabelpopUpSavedData };
-      this.shipment.ShipmentSpecialServiceTyeps = ["RETURN"];
+      this.shipment.ShipmentSpecialServiceTypes = ["RETURN"];
+      this.shipment.ShipmentLevelSpecialServices= {
+        "RETURN_SHIPMENT_merchantPhoneNumber": "9999999999",
+        "RETURN_SHIPMENT_allowedSpecialService": "SATURDAY_DELIVERY",
+        "RETURN_SHIPMENT_reason": "111",
+        "RETURN_SHIPMENT_shipDatestamp": "111",
+        "RETURN_SHIPMENT_trackingNumber": "",
+        "RETURN_SHIPMENT_returnType": "PRINT_RETURN_LABEL"
+    };
     }
     if (this.validateForm()) {
       this.shipment.Items = this.products.filter(
@@ -3924,7 +3933,15 @@ export class ShipRequestModalComponent implements AfterContentInit {
     // Existing logic for creating shipments
     if (Object.keys(this.returnLabelpopUpSavedData).length && this.returnLabelChecked) {
       this.shipment.ShipFrom = { ...this.returnLabelpopUpSavedData };
-      this.shipment.ShipmentSpecialServiceTyeps = ["RETURN"];
+      this.shipment.ShipmentSpecialServiceTypes = ["RETURN"];
+      this.shipment.ShipmentLevelSpecialServices= {
+        "RETURN_SHIPMENT_merchantPhoneNumber": "9999999999",
+        "RETURN_SHIPMENT_allowedSpecialService": "SATURDAY_DELIVERY",
+        "RETURN_SHIPMENT_reason": "111",
+        "RETURN_SHIPMENT_shipDatestamp": "111",
+        "RETURN_SHIPMENT_trackingNumber": "",
+        "RETURN_SHIPMENT_returnType": "PRINT_RETURN_LABEL"
+    };
     }
     if (this.validateForm()) {
       this.shipment.Items = this.products.filter(
