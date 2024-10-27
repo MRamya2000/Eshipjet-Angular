@@ -19,7 +19,7 @@ interface AccessControlItem {
   name: string;
   selected: boolean;
   viewAccess: boolean;
-  fullAccess: boolean;
+  readaccess: boolean;
   orderFlow: number | null;
   children?: AccessControlItem[]; // Allow nested items
 }
@@ -246,7 +246,7 @@ throw new Error('Method not implemented.');
     console.log(rolesPayload);
     console.log(this.roleFormData)
     if(this.validform()){
-      this.xfservice.postMasters(this.ConfigKey,this.roleFormData).subscribe(
+      this.xfservice.postMasters(this.ConfigKey,rolesPayload).subscribe(
         (response) => {
           
           this.ngOnInit()
@@ -544,67 +544,67 @@ finishImport()
 
  // Updated modules list with nested structure for sub-parents
  modulesList: AccessControlItem[] = [
-  { name: 'Orders', selected: false, viewAccess: false, fullAccess: false, orderFlow: 1 },
+  { name: 'Orders', selected: false, viewAccess: false, readaccess: false, orderFlow: 1 },
   {
     name: 'Ship Request',
     selected: false,
     viewAccess: false,
-    fullAccess: false,
+    readaccess: false,
     orderFlow: 2,
     children: [
-        { name: 'International Shipments', selected: false, viewAccess: false, fullAccess: false, orderFlow: null },
-        { name: 'Get Ship Method', selected: false, viewAccess: false, fullAccess: false, orderFlow: null }
+        { name: 'International Shipments', selected: false, viewAccess: false, readaccess: false, orderFlow: null },
+        { name: 'Get Ship Method', selected: false, viewAccess: false, readaccess: false, orderFlow: null }
     ]
 },
   {
       name: 'Ship',
       selected: false,
       viewAccess: false,
-      fullAccess: false,
+      readaccess: false,
       orderFlow: 3,
       children: [
-          { name: 'Consolidation', selected: false, viewAccess: false, fullAccess: false, orderFlow: null },
-          { name: 'International Shipments', selected: false, viewAccess: false, fullAccess: false, orderFlow: null },
-          { name: 'Get Ship Method', selected: false, viewAccess: false, fullAccess: false, orderFlow: null }
+          { name: 'Consolidation', selected: false, viewAccess: false, readaccess: false, orderFlow: null },
+          { name: 'International Shipments', selected: false, viewAccess: false, readaccess: false, orderFlow: null },
+          { name: 'Get Ship Method', selected: false, viewAccess: false, readaccess: false, orderFlow: null }
       ]
   },
   
-  { name: 'Quote Now', selected: false, viewAccess: false, fullAccess: false, orderFlow: 4 },
-  { name: 'AES', selected: false, viewAccess: false, fullAccess: false, orderFlow: 5 },
-  { name: 'Batch Ship', selected: false, viewAccess: false, fullAccess: false, orderFlow: 6 },
+  { name: 'Quote Now', selected: false, viewAccess: false, readaccess: false, orderFlow: 4 },
+  { name: 'AES', selected: false, viewAccess: false, readaccess: false, orderFlow: 5 },
+  { name: 'Batch Ship', selected: false, viewAccess: false, readaccess: false, orderFlow: 6 },
 ];
 
 // Parent checkbox tracking
 allModulesSelected = false;
 // Masters list with all fields
 mastersList: AccessControlItem[] = [
-  { name: 'Locations', selected: false, viewAccess: false, fullAccess: false, orderFlow: 1 },
-  { name: 'Roles', selected: false, viewAccess: false, fullAccess: false, orderFlow: 2 },
-  { name: 'Users', selected: false, viewAccess: false, fullAccess: false, orderFlow: 3 },
-  { name: 'Address Book', selected: false, viewAccess: false, fullAccess: false, orderFlow: 4 },
-  { name: 'Carrier Accounts', selected: false, viewAccess: false, fullAccess: false, orderFlow: 5 },
-  { name: 'Products', selected: false, viewAccess: false, fullAccess: false, orderFlow: 6 },
-  { name: 'Dimensions', selected: false, viewAccess: false, fullAccess: false, orderFlow: 7 },
-  { name: 'Package Types', selected: false, viewAccess: false, fullAccess: false, orderFlow: 8 },
-  { name: 'Statuses', selected: false, viewAccess: false, fullAccess: false, orderFlow: 9 },
-  { name: 'Default Config', selected: false, viewAccess: false, fullAccess: false, orderFlow: 10 },
-  { name: 'Cost Center', selected: false, viewAccess: false, fullAccess: false, orderFlow: 11 },
-  { name: 'Third Party', selected: false, viewAccess: false, fullAccess: false, orderFlow: 12 },
-  { name: 'LTL Classes', selected: false, viewAccess: false, fullAccess: false, orderFlow: 13 },
-  { name: 'NMFC', selected: false, viewAccess: false, fullAccess: false, orderFlow: 14 },
-  { name: 'MOT', selected: false, viewAccess: false, fullAccess: false, orderFlow: 15 },
-  { name: 'Order Types', selected: false, viewAccess: false, fullAccess: false, orderFlow: 16 },
-  { name: 'SMTP Config', selected: false, viewAccess: false, fullAccess: false, orderFlow: 17 },
-  { name: 'ERP Config', selected: false, viewAccess: false, fullAccess: false, orderFlow: 18 },
-  { name: 'Routing Guide', selected: false, viewAccess: false, fullAccess: false, orderFlow: 19 },
-  { name: 'AES Config', selected: false, viewAccess: false, fullAccess: false, orderFlow: 20 },
+  { name: 'Locations', selected: false, viewAccess: false, readaccess: false, orderFlow: 1 },
+  { name: 'Roles', selected: false, viewAccess: false, readaccess: false, orderFlow: 2 },
+  { name: 'Users', selected: false, viewAccess: false, readaccess: false, orderFlow: 3 },
+  { name: 'Address Book', selected: false, viewAccess: false, readaccess: false, orderFlow: 4 },
+  { name: 'Carrier Accounts', selected: false, viewAccess: false, readaccess: false, orderFlow: 5 },
+  { name: 'Products', selected: false, viewAccess: false, readaccess: false, orderFlow: 6 },
+  { name: 'Dimensions', selected: false, viewAccess: false, readaccess: false, orderFlow: 7 },
+  { name: 'Package Types', selected: false, viewAccess: false, readaccess: false, orderFlow: 8 },
+  { name: 'Statuses', selected: false, viewAccess: false, readaccess: false, orderFlow: 9 },
+  { name: 'Default Config', selected: false, viewAccess: false, readaccess: false, orderFlow: 10 },
+  { name: 'Cost Center', selected: false, viewAccess: false, readaccess: false, orderFlow: 11 },
+  { name: 'Third Party', selected: false, viewAccess: false, readaccess: false, orderFlow: 12 },
+  { name: 'LTL Classes', selected: false, viewAccess: false, readaccess: false, orderFlow: 13 },
+  { name: 'NMFC', selected: false, viewAccess: false, readaccess: false, orderFlow: 14 },
+  { name: 'MOT', selected: false, viewAccess: false, readaccess: false, orderFlow: 15 },
+  { name: 'Order Types', selected: false, viewAccess: false, readaccess: false, orderFlow: 16 },
+  { name: 'SMTP Config', selected: false, viewAccess: false, readaccess: false, orderFlow: 17 },
+  { name: 'ERP Config', selected: false, viewAccess: false, readaccess: false, orderFlow: 18 },
+  { name: 'Routing Guide', selected: false, viewAccess: false, readaccess: false, orderFlow: 19 },
+  { name: 'AES Config', selected: false, viewAccess: false, readaccess: false, orderFlow: 20 },
 ];
 
 // Reports list with all fields
 reportsList: AccessControlItem[] = [
-  { name: 'Track Now', selected: false, viewAccess: false, fullAccess: false, orderFlow: 1 },
-  { name: 'Manifest', selected: false, viewAccess: false, fullAccess: false, orderFlow: 2 },
-  { name: 'Analytics', selected: false, viewAccess: false, fullAccess: false, orderFlow: 3 }
+  { name: 'Track Now', selected: false, viewAccess: false, readaccess: false, orderFlow: 1 },
+  { name: 'Manifest', selected: false, viewAccess: false, readaccess: false, orderFlow: 2 },
+  { name: 'Analytics', selected: false, viewAccess: false, readaccess: false, orderFlow: 3 }
 ];
 
 // Parent checkboxes for each section
@@ -621,7 +621,7 @@ toggleAll(section: string, isSelected: boolean) {
   list.forEach(item => {
       item.selected = isSelected;
       item.viewAccess = isSelected;
-      item.fullAccess = isSelected;
+      item.readaccess = isSelected;
   });
 }
 
@@ -633,18 +633,18 @@ toggleAll(section: string, isSelected: boolean) {
 checkParentSelection(section: string) {
   const list: AccessControlItem[] = this[`${section}List`];
   this[`all${section.charAt(0).toUpperCase() + section.slice(1)}Selected`] =
-      list.every(item => item.selected && item.viewAccess && item.fullAccess);
+      list.every(item => item.selected && item.viewAccess && item.readaccess);
 }
 
  // Checkbox states
  allModulesViewAccess = false;
- allModulesFullAccess = false;
+ allModulesreadaccess = false;
 
  allMastersViewAccess = false;
- allMastersFullAccess = false;
+ allMastersreadaccess = false;
 
  allReportsViewAccess = false;
- allReportsFullAccess = false;
+ allReportsreadaccess = false;
 
  toggleAllViewAccess(isChecked: boolean) {
    this.modulesList.forEach(module => {
@@ -657,12 +657,12 @@ checkParentSelection(section: string) {
    });
  }
 
- toggleAllFullAccess(isChecked: boolean) {
+ toggleAllreadaccess(isChecked: boolean) {
    this.modulesList.forEach(module => {
-     module.fullAccess = isChecked;
+     module.readaccess = isChecked;
      if (module.children) {
        module.children.forEach(child => {
-         child.fullAccess = isChecked;
+         child.readaccess = isChecked;
        });
      }
    });
@@ -674,9 +674,9 @@ checkParentSelection(section: string) {
    });
  }
 
- toggleAllMastersFullAccess(isChecked: boolean) {
+ toggleAllMastersreadaccess(isChecked: boolean) {
    this.mastersList.forEach(master => {
-     master.fullAccess = isChecked;
+     master.readaccess = isChecked;
    });
  }
 
@@ -686,9 +686,9 @@ checkParentSelection(section: string) {
    });
  }
 
- toggleAllReportsFullAccess(isChecked: boolean) {
+ toggleAllReportsreadaccess(isChecked: boolean) {
    this.reportsList.forEach(report => {
-     report.fullAccess = isChecked;
+     report.readaccess = isChecked;
    });
  }
  modulesViewSelected: boolean = false;
@@ -703,13 +703,13 @@ checkParentSelection(section: string) {
   if (list === 'modulesList') {
     this.modulesList.forEach(module => {
       module.viewAccess = accessType === 'viewAccess' ? isChecked : module.viewAccess;
-      module.fullAccess = accessType === 'fullAccess' ? isChecked : module.fullAccess;
+      module.readaccess = accessType === 'readaccess' ? isChecked : module.readaccess;
       
       // Check if the module has children
       if (module.children) {
         module.children.forEach(child => {
           child.viewAccess = accessType === 'viewAccess' ? isChecked : child.viewAccess;
-          child.fullAccess = accessType === 'fullAccess' ? isChecked : child.fullAccess;
+          child.readaccess = accessType === 'readaccess' ? isChecked : child.readaccess;
         });
       }
     });
@@ -717,35 +717,35 @@ checkParentSelection(section: string) {
     // Similar logic for masters
     this.mastersList.forEach(master => {
       master.viewAccess = accessType === 'viewAccess' ? isChecked : master.viewAccess;
-      master.fullAccess = accessType === 'fullAccess' ? isChecked : master.fullAccess;
+      master.readaccess = accessType === 'readaccess' ? isChecked : master.readaccess;
     });
   } else if (list === 'reportsList') {
     // Similar logic for reports
     this.reportsList.forEach(report => {
       report.viewAccess = accessType === 'viewAccess' ? isChecked : report.viewAccess;
-      report.fullAccess = accessType === 'fullAccess' ? isChecked : report.fullAccess;
+      report.readaccess = accessType === 'readaccess' ? isChecked : report.readaccess;
     });
   }
 }
 
 
- // Payload properties
- locationId = "1001"; // Example static value
- code = "ADM"; // Example static value
- name = "Admin"; // Example static value
- IsActive = true; // Example static value
- CreatedUser = "info@eshipjet.ai"; // Example static value
- UpdatedUser = "info@eshipjet.ai"; // Example static value
- CreatedDate = new Date().toISOString(); // Current date
- UpdatedDate = new Date().toISOString(); // Current date
- id = 1; // Example static value
+//  // Payload properties
+//  locationId = "1001"; // Example static value
+//  code = "ADM"; // Example static value
+//  name = "Admin"; // Example static value
+//  IsActive = true; // Example static value
+//  CreatedUser = "info@eshipjet.ai"; // Example static value
+//  UpdatedUser = "info@eshipjet.ai"; // Example static value
+//  CreatedDate = new Date().toISOString(); // Current date
+//  UpdatedDate = new Date().toISOString(); // Current date
+//  id = 1; // Example static value
 
  generatePayload() {
    // Create masters payload
    const masters = this.mastersList.reduce((acc, master) => {
      acc[master.name] = {
        viewaccess: master.viewAccess,
-       readaccess: master.fullAccess
+       readaccess: master.readaccess
      };
      return acc;
    }, {});
@@ -755,7 +755,7 @@ checkParentSelection(section: string) {
      const childrenAccess = module.children ? module.children.reduce((childAcc, child) => {
        childAcc[child.name] = {
          viewaccess: child.viewAccess,
-         readaccess: child.fullAccess
+         readaccess: child.readaccess
        };
        return childAcc;
      }, {}) : {};
@@ -763,7 +763,7 @@ checkParentSelection(section: string) {
      acc[module.name] = {
        ...childrenAccess,
        viewaccess: module.viewAccess,
-       readaccess: module.fullAccess
+       readaccess: module.readaccess
      };
      return acc;
    }, {});
@@ -772,25 +772,24 @@ checkParentSelection(section: string) {
    const reports = this.reportsList.reduce((acc, report) => {
      acc[report.name] = {
        viewaccess: report.viewAccess,
-       readaccess: report.fullAccess
+       readaccess: report.readaccess
      };
      return acc;
    }, {});
 
    // Construct the final payload
    const payload = {
-     LocationId: this.locationId,
-     code: this.code,
-     name: this.name,
-     IsActive: this.IsActive,
+     LocationId: this.xLocationId,
+     code: this.roleFormData.code,
+     Name:  this.roleFormData.Name,
+     IsActive: true,
      masters: { location: masters },
      modules,
      reports,
-     CreatedUser: this.CreatedUser,
-     UpdatedUser: this.UpdatedUser,
-     CreatedDate: this.CreatedDate,
-     UpdatedDate: this.UpdatedDate,
-     id: this.id
+     "CreatedUser":  this.userContext.body.user_id,
+     "UpdatedUser":  this.userContext.body.user_id,
+     "CreatedDate":new Date(),
+     "UpdatedDate":new Date(),
    };
 
    console.log(payload);
