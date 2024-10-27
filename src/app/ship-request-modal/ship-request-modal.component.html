@@ -605,10 +605,10 @@
                                                         <input *ngSwitchCase="'ProductNo'" pInputText maxlength="30"
                                                             [(ngModel)]="product[col.fieldName]"
                                                             style="text-align: left !important; width: 100%; box-sizing: border-box;" />
-                                                        <input *ngSwitchCase="'Description'" pInputText maxlength="200"
+                                                        <input *ngSwitchCase="'Description'" pInputText maxlength="100"
                                                             [(ngModel)]="product[col.fieldName]"
                                                             style="text-align: left !important; width: 100%; box-sizing: border-box;" />
-                                                        <input *ngSwitchCase="'HTSCode'" pInputText maxlength="200"
+                                                        <input *ngSwitchCase="'HTSCode'" pInputText maxlength="35"
                                                             [(ngModel)]="product[col.fieldName]"
                                                             style="text-align: left !important; width: 100%; box-sizing: border-box;" />
                                                         <div *ngSwitchDefault class="overflow-container">
@@ -717,13 +717,13 @@
             (input)="isdimensionFormValid()" />
         <p *ngIf="dimensionNameFlag" style="color: red;">Dimension name already exist</p>
         <div class="dimensionform py-4">
-            <input id="length" type="number" min="0" max="999" pInputText [(ngModel)]="dimensionForm.Length"
+            <input id="length" type="number" min="1" max="999" pInputText [(ngModel)]="dimensionForm.Length"
                 placeholder="L" (input)="onInputChange('Length')" (keypress)="validateInput($event)" />
 
-            <input id="width" type="number" min="0" max="999" pInputText [(ngModel)]="dimensionForm.Width"
+            <input id="width" type="number" min="1" max="999" pInputText [(ngModel)]="dimensionForm.Width"
                 placeholder="W" (input)="onInputChange('Width')" (keypress)="validateInput($event)" />
 
-            <input id="height" type="number" min="0" max="999" pInputText [(ngModel)]="dimensionForm.Height"
+            <input id="height" type="number" min="1" max="999" pInputText [(ngModel)]="dimensionForm.Height"
                 placeholder="H" (input)="onInputChange('Height')" (keypress)="validateInput($event)" />
         </div>
 
@@ -1032,7 +1032,7 @@
     
     <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
         <label for="email" class="w-6rem">Email</label>
-        <input emailInput pInputText name = "shipLableEmail" [(ngModel)] = "shipLabelConfirmFieldsData.email" class="flex-auto" autocomplete="autocompleteoff_str-ing" />
+        <input maxlength="100" emailInput pInputText name = "shipLableEmail" [(ngModel)] = "shipLabelConfirmFieldsData.email" class="flex-auto" autocomplete="autocompleteoff_str-ing" />
         <span class = "invalid-cls" *ngIf = "shipLabelInvalidEmail">Invalid Email. Please enter Valid email</span>
     </div>
     <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
@@ -1076,7 +1076,7 @@
                     <div class="routeBill">
                         <div class="popupitem" [ngClass]="field?.cls" *ngFor="let field of fieldArr">
                             <label *ngIf="field.type !== 'checkbox'" for={{field.name}}>{{field.label}} </label>
-                            <input *ngIf="field.type == 'text'" type={{field.type}} name={{field.name}} pInputText
+                            <input *ngIf="field.type == 'text'" type={{field.type}} name={{field.name}} pInputText maxlength={{field.maxlength}}
                                 [(ngModel)]="returnLabelpopUpData[field.name]"
                                 (ngModelChange)="onReturnLabelPopupInput($event,field)" />
                             <span> </span>

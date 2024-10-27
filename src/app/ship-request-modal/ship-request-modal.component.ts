@@ -262,14 +262,17 @@ export class ShipRequestModalComponent implements AfterContentInit {
       value: "",
       name: "CONTACT",
       cls: "pr-2",
-      parentName: "returnLabel"
+      parentName: "returnLabel",
+      maxlength:35,
+
     },
     {
       label: "Company Name",
       name: "COMPANY",
       type: "text",
       value: "",
-      parentName: "returnLabel"
+      parentName: "returnLabel",
+      maxlength:35,
     },
 
     {
@@ -278,14 +281,16 @@ export class ShipRequestModalComponent implements AfterContentInit {
       value: "",
       name: "ADDRESS_LINE1",
       cls: "pr-2",
-      parentName: "returnLabel"
+      parentName: "returnLabel",
+      maxlength:35,
     },
     {
       label: "Address Line 2",
       type: "text",
       value: "",
       name: "ADDRESS_LINE2",
-      parentName: "returnLabel"
+      parentName: "returnLabel",
+      maxlength:35,
     },
     {
       label: "Address Line 3",
@@ -293,14 +298,16 @@ export class ShipRequestModalComponent implements AfterContentInit {
       value: "",
       name: "ADDRESS_LINE3",
       cls: "pr-2",
-      parentName: "returnLabel"
+      parentName: "returnLabel",
+      maxlength:35,
     },
     {
       label: "Country",
       type: "text",
       value: "",
       name: "COUNTRY",
-      parentName: "returnLabel"
+      parentName: "returnLabel",
+      maxlength:20,
     },
     {
       label: "State / Province",
@@ -308,14 +315,17 @@ export class ShipRequestModalComponent implements AfterContentInit {
       value: "",
       name: "STATE",
       cls: "pr-2",
-      parentName: "returnLabel"
+      parentName: "returnLabel",
+      maxlength:3,
+
     },
     {
       label: "City",
       type: "text",
       value: "",
       name: "CITY",
-      parentName: "returnLabel"
+      parentName: "returnLabel",
+      maxlength:15,
     },
     {
       label: "Zip / Postal Code",
@@ -323,14 +333,16 @@ export class ShipRequestModalComponent implements AfterContentInit {
       value: "",
       name: "ZIPCODE",
       cls: "pr-2",
-      parentName: "returnLabel"
+      parentName: "returnLabel",
+      maxlength:15,
     },
     {
       label: "Phone No",
       type: "text",
       value: "",
       name: "PHONE",
-      parentName: "returnLabel"
+      parentName: "returnLabel",
+      maxlength:20,
     },
 
     {
@@ -339,7 +351,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
       value: "",
       name: "EMAIL",
       cls: "pr-2",
-      parentName: "returnLabel"
+      parentName: "returnLabel",
+      maxlength:50,
     }
   ]];
   returnLabelReqFields: any = {
