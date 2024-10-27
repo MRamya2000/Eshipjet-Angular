@@ -357,14 +357,21 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         this.shipment.CarrierDetails.BillingAccount = '563260';
         this.shipment.CarrierDetails.BillingZipCode = '55441';
         this.shipment.CarrierDetails.BillingCountry = 'US';
+      }else{
+        this.clearBillingDetails();
       }
     } else {
       this.thirdPartyFlag = false;
-      this.shipment.CarrierDetails.BillingAccount = '';
-      this.shipment.CarrierDetails.BillingZipCode = '';
-      this.shipment.CarrierDetails.BillingCountry = '';
+      this.clearBillingDetails();
     }
   }
+
+  clearBillingDetails() {
+    this.shipment.CarrierDetails.BillingAccount = '';
+    this.shipment.CarrierDetails.BillingZipCode = '';
+    this.shipment.CarrierDetails.BillingCountry = '';
+  }
+
   onAdditionalServicePopSave() {
     if (this.validatePopUpFields()) {
       this.additionalOptionPopupData = this.getDefaultPopupFieldsData(this.returnLabelpopUpData,true);
