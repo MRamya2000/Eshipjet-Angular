@@ -10,11 +10,7 @@
 <div class="grid-dev-sec">
 
   <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
-    <div class="filterSec">
-      <div class="grid m-0 pt-1 pb-0">
-        <div class="col pl-0 pb-0">
-          <img class="filter-icon" src="assets/icon/filter.png" alt="download"  style="font-size: 18px; vertical-align: middle; padding: 4px; border-radius: 22px; display: inline-block;" (click)="addressbookfilter.toggle($event)" />
-        </div>
+    <div class="filterSec col-12 pl-0 pr-0 pt-0">
       <div class="icon-container">
         <div class="col text-right pr-0 pb-0">
           <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
@@ -25,75 +21,13 @@
           </app-col-config>
         </div>
       </div>
-    </div>
     <app-config-table *ngIf="isDataLoaded" [displayedData]="arrayData"
                       [columns]="finalColumns" [sharedViewFunction]="editSidebar.bind(this)"
                       [ConfigKey]="ConfigKey"></app-config-table>
      </div>
   </div>
 
-    <p-overlayPanel #op [showCloseIcon]="true" [dismissable]="true" [style]="{width: '50%'}">
-
-      <div class="grid p-fluid">
-        <div class="col-12 md:col-3">
-          <div class="p-field">
-            <label for="locationName">Location Name</label>
-            <p-dropdown id="locationName" [options]="feederSystemOptions" [(ngModel)]="locationName"
-                        optionLabel="Location Name" placeholder="Select"></p-dropdown>
-          </div>
-        </div>
-        <div class="col-12 md:col-3">
-          <div class="p-field">
-            <label for="Carrier">Carrier</label>
-            <p-dropdown id="Carrier" [options]="feederSystemOptions" [(ngModel)]="Carrier" optionLabel="Carrier"
-                        placeholder="Select"></p-dropdown>
-          </div>
-        </div>
-        <div class="col-12 md:col-3">
-          <div class="p-inputgroup p-input-icon-right">
-            <span class="delivery-title">Ship From Date</span>
-            <p-calendar [(ngModel)]="shipFromDate" [iconDisplay]="'input'" [showIcon]="true" placeholder="From Date"
-                        [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
-
-          </div>
-        </div>
-        <div class="col-12 md:col-3">
-          <div class="p-inputgroup p-input-icon-right">
-            <span class="delivery-title">Ship To Date</span>
-            <p-calendar [(ngModel)]="shipToDate" [iconDisplay]="'input'" [showIcon]="true" placeholder="To Date"
-                        [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
-          </div>
-        </div>
-
-      </div>
-      <div class="grid p-fluid">
-
-        <div class="col-12 md:col-3">
-          <div class="p-field">
-            <label for="costCenter">Cost Center</label>
-            <p-dropdown id="costCenter" [options]="feederSystemOptions" [(ngModel)]="costCenter"
-                        optionLabel="Cost Center" placeholder="Select"></p-dropdown>
-          </div>
-        </div>
-        <div class="col-12 md:col-3">
-          <div class="p-inputgroup p-input-icon-right">
-            <label for="user">User</label>
-            <div class="search-container">
-              <input id="user" type="text" pInputText [(ngModel)]="user" maxlength="30" />
-              <i class="pi pi-search search-icon"></i>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 md:col-3">
-          <div class="p-field">
-            <label for="Status">Status</label>
-            <p-dropdown id="Status" [options]="feederSystemOptions" [(ngModel)]="Status" optionLabel="Status"
-                        placeholder="Select"></p-dropdown>
-          </div>
-        </div>
-      </div>
-
-    </p-overlayPanel>
+   
   </div>
 
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>

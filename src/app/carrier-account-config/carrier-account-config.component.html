@@ -13,10 +13,7 @@
         <div class="filterSec col-12 pl-0 pr-0">
 
             <div class="icon-container">
-                <div class="pl-0 pb-0">
-                    <img class="filter-icon" src="assets/icon/filter.png" alt="download"
-                        style="font-size: 18px; vertical-align: middle;" (click)="op.toggle($event)" />
-                </div>
+              
                 <div class="col text-right pr-0 pb-0">
                     <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()"
                         style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
@@ -29,47 +26,6 @@
             [sharedViewFunction]="editcarrierAccount.bind(this)" [ConfigKey]="ConfigKey"></app-config-table>
 
 
-        <p-overlayPanel #op [showCloseIcon]="true" [dismissable]="true" [style]="{width: '50%'}">
-
-            <div class="grid p-fluid">
-                <div class="col-12 md:col-3">
-                    <div class="p-field">
-                        <label for="costCenterCode"></label>
-                        <p-dropdown id="costCenterCode" [options]="feederSystemOptions" [(ngModel)]="costCenterCode"
-                            optionLabel="Location Name" placeholder="Select"></p-dropdown>
-                    </div>
-                </div>
-                <div class="col-12 md:col-3">
-                    <div class="p-field">
-                        <label for="Carrier">Carrier</label>
-                        <p-dropdown id="Carrier" [options]="feederSystemOptions" [(ngModel)]="Carrier"
-                            optionLabel="Carrier" placeholder="Select"></p-dropdown>
-                    </div>
-                </div>
-            </div>
-            <div class="grid p-fluid">
-
-                <div class="col-12 md:col-3">
-                    <div class="p-field">
-                        <label for="costCenter">Cost Center</label>
-                        <p-dropdown id="costCenter" [options]="feederSystemOptions" [(ngModel)]="costCenter"
-                            optionLabel="Cost Center" placeholder="Select"></p-dropdown>
-                    </div>
-                </div>
-
-
-            </div>
-
-            <div class="grid p-d-flex">
-                <div class="col-12 md:col-4">
-                </div>
-                <div class="col-12 md:col-4">
-                </div>
-                <div class="col-12 md:col-4 footer-apply apply-div">
-                    <p-button label="Apply"></p-button>
-                </div>
-            </div>
-        </p-overlayPanel>
     </div>
 </div>
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
