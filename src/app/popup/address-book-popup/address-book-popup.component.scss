@@ -62,6 +62,8 @@
   justify-content: space-between !important;
   padding: 0.5rem 1.5rem 1rem 2rem !important;
   margin: 0px !important;
+  padding-left: 18px !important;
+  padding-right: 18px !important;
   }
 
 
@@ -230,9 +232,9 @@
 }
 
 
-.frieghtReviewBtn {
-  background-color: #258f1d !important;
-  border: 1px solid #258f1d !important;
+::ng-deep .frieghtReviewBtn {
+  background-color: #4E9C2D !important;
+  border: 1px solid #4E9C2D !important;
   font-size: 16px !important;
   justify-content: space-between;
   border-radius: 4px 4px 4px 4px !important;
@@ -240,7 +242,10 @@
   font-size: 16px !important;
   padding: 7px 30px;
 }
- 
+::ng-deep .frieghtReviewBtn:hover{
+  background-color: #258f1d !important;
+  border: 1px solid #258f1d !important;
+ }
 .header-border {
   border-bottom: 3px solid #E0E0E0; 
   background-color: #f9f9f9; 

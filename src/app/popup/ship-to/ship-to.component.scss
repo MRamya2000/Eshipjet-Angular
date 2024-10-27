@@ -39,6 +39,10 @@
         padding: 7px 30px !important;
         // margin-right: 0px !important;
       }
+      .btnSave:hover {
+        background-color: #258f1d !important;
+        border: 1px solid #258f1d !important;
+      }
       .footer-save .p-button .p-button-label {
         float: right;
         background-color: #4ea732 !important;
@@ -76,7 +80,7 @@
         height: 70px;
         display: flex;
         align-items: center;
-
+        padding-left: 15px !important;
       }
    }
 
@@ -187,7 +191,17 @@
   display: flex;
   justify-content: end;
   padding: 0.5rem 1.5rem 1rem 2rem !important;
+  padding-top: 9px !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
   margin: 0px !important;
+}
+::ng-deep .shipToForm .p-card {
+  background: #fff;
+  padding: 1rem;
+  box-shadow: none !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
 }
 
 .p-sidebar {
@@ -218,5 +232,29 @@ justify-content: space-between;
   border: 1px solid #4E9C2D !important;
 }
 
+.close-icon-container {
+  position: absolute; 
+  top: 0; 
+  right: 0;
+  display: flex;
+  align-items: center;
+  cursor: pointer; 
+  padding: 26px;
+  border-left: 1px solid gray; 
+  background-color: transparent; 
+  transition: background-color 0.3s; 
+}
 
+
+.close-icon-container:hover {
+  background-color: #DA4345; 
+}
+
+.close-icon-container:hover .close-icon-tag {
+  filter: brightness(0) invert(1); 
+}
+
+.close-icon-tag:hover {
+  background-color: transparent !important;
+}
 

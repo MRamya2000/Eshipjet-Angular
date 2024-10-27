@@ -23,7 +23,9 @@
   align-self: flex-end;
   border-radius: 4px;
 }
-
+:host ::ng-deep .close-icon-container { 
+  padding: 26px !important;
+}
 .save-validate-container {
   display: flex;
   justify-content: space-between;
