@@ -1133,11 +1133,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
           this.thirdPartyFlag = false;
         }
         if (this.thirdPartyFlag && this.shipment.CarrierDetails?.Carrier === 'UPS') {
+            if(!this.shipment.CarrierDetails.BillingZipCode){
+              this.shipment.CarrierDetails.BillingZipCode = '55441';
+            }
+            if(!this.shipment.CarrierDetails.BillingCountry){
+              this.shipment.CarrierDetails.BillingCountry = 'US';
+            }
           if(!this.shipment.CarrierDetails.BillingAccount){
             this.shipment.CarrierDetails.BillingAccount='563260';
           }
         } else {
           this.shipment.CarrierDetails.BillingAccount = '';
+          this.shipment.CarrierDetails.BillingZipCode = '';
+          this.shipment.CarrierDetails.BillingCountry = '';
+
         }
       }
 
@@ -3749,6 +3758,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.thirdPartyFlag = true
       if (this.shipment.CarrierDetails?.Carrier === 'UPS') {
         this.shipment.CarrierDetails.BillingAccount = '563260'
+      }
+      if (this.shipment.CarrierDetails?.Carrier === 'UPS' && value === "THIRDPARTY") {
+        this.shipment.CarrierDetails.BillingZipCode = '55441';
+        this.shipment.CarrierDetails.BillingCountry = 'US';
       }
     } else {
       this.thirdPartyFlag = false;

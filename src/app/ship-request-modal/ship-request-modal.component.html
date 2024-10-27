@@ -490,14 +490,14 @@
                                                 <label class="shipto_labels pt-2 pb-2" for="Zipcode">Zip / Postal Code
                                                 </label>
                                                 <input pInputText id="Zipcode" maxlength="15"
-                                                    [(ngModel)]="shipment.CarrierDetails.ZIPCODE" />
+                                                    [(ngModel)]="shipment.CarrierDetails.BillingZipCode " />
                                             </div>
                                        
                                             <div class="pt-3 px-1" style="width: 50%;">
                                                 <label class="shipto_labels pt-2 pb-2" for="countryTo">Country
                                                 </label>
                                                 <p-dropdown [options]="countries"
-                                                    [(ngModel)]="shipment.CarrierDetails.COUNTRY"></p-dropdown>
+                                                    [(ngModel)]="shipment.CarrierDetails.BillingCountry"></p-dropdown>
                                             </div>
                                         </div>
                                     </div>
