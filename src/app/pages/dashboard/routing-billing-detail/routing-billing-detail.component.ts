@@ -59,6 +59,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
     'FedEx':FedExPopupFieldActionItems
   }
   showSidebarOverlay: boolean;
+  countryOptions: any;
   constructor(private xfservice: ERPSHIPService, private dataService: GetAllDataService, private shipNowService: ShipNowService,
     private defaultLocationService: DefaultLocationService,
 
@@ -77,6 +78,11 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
         this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
+        this.countryOptions = this.Original_LocationMasterData.countrylist.map((item: any) => ({
+          label: item.name,
+          value: item.code,
+          currency: item.currency,
+        }));
         this.carrierData = this.Original_LocationMasterData?.carriers?.filter((x: any) => x.LocationId == data['xLocationId']);
         this.carrierData = this.sortByField(this.carrierData, 'CarrierName')
         this.allCarrierServicesData = this.Original_LocationMasterData?.carrierservices?.filter((x: any) => x.LocationId == data['xLocationId']);
@@ -135,6 +141,18 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
           if(!this.shipment.CarrierDetails.BillingAccount){
             this.shipment.CarrierDetails.BillingAccount='563260';
           }
+          if(!this.shipment.CarrierDetails.BillingZipCode){
+            this.shipment.CarrierDetails.BillingZipCode = '55441';
+          }
+          if(!this.shipment.CarrierDetails.BillingCountry){
+            this.shipment.CarrierDetails.BillingCountry = 'US';
+          }
+
+        }
+        else {
+          this.shipment.CarrierDetails.BillingAccount = '';
+          this.shipment.CarrierDetails.BillingZipCode = '';
+          this.shipment.CarrierDetails.BillingCountry = '';
 
         }
         this.dataService.setRoutingAndBillingData(this.shipment);
