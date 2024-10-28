@@ -583,7 +583,7 @@
                                                             <div class="dimensionDropdown"><p-dropdown
                                                                     [(ngModel)]="product[col.fieldName]"
                                                                     [options]="dimensionOptionsTable" [editable]="true"
-                                                                    appendTo="body" (onChange)="dimensionValidateInput($event,rowIndex)"
+                                                                    appendTo="body" (input)="dimensionValidateInput($event,rowIndex)"
                                                                     placeholder="Select / Add Dimensions" optionLabel="diaplayValue" optionValue="diaplayValue">
                                                                 </p-dropdown>
                                                                 <i class="pi pi-plus"

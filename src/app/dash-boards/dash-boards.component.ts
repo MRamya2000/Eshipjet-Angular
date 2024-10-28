@@ -23,7 +23,7 @@ export class DashBoardsComponent {
   ngOnInit() {
     this.dashboardList = [
       {
-        icon: '/assets/images/quotenow.png',
+        icon: '/assets/images/ship-request.png',
         label: 'Ship Request / Label',
         routePath: '/home/shiprequest',
         active: false

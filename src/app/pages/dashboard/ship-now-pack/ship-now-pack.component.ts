@@ -1540,11 +1540,12 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     }
   }
 
-  dimensionValidateInput(event: any,rowIndex) {
-    const inputValue = event.value;
+  dimensionValidateInput(event: Event, rowIndex) {
+    const inputElement = event.target as HTMLInputElement;
+      const inputValue = inputElement.value;
       const pattern = /^[0-9Xx]*$/;
       const filteredValue = inputValue.split('').filter(char => pattern.test(char)).join('');
-      event.originalEvent.target.value = filteredValue.toUpperCase();
+      inputElement.value = filteredValue.toUpperCase();
       this.packedItems[rowIndex]['dimension']=filteredValue.toUpperCase();
      
   }

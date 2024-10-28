@@ -1991,6 +1991,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
           {
             next: (response) => {
               this.triggerMail(response.DocumentNumber);
+              if(typeof response === 'string'){
+                response= JSON.parse(response)
+              }
               if (response.id) {
                 console.log("Here");
                 const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
@@ -2507,14 +2510,16 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
   }
 
-  dimensionValidateInput(event: any,rowIndex) {
-    const inputValue = event.value;
+
+  dimensionValidateInput(event: Event, rowIndex) {
+    const inputElement = event.target as HTMLInputElement;
+    const inputValue = inputElement.value;
     const pattern = /^[0-9Xx]*$/;
     const filteredValue = inputValue.split('').filter(char => pattern.test(char)).join('');
-    event.originalEvent.target.value = filteredValue.toUpperCase();
-    this.products[rowIndex]['Dimension']=filteredValue.toUpperCase();
-
+    inputElement.value = filteredValue.toUpperCase(); 
+    this.products[rowIndex]['Dimension']=filteredValue.toUpperCase();   
   }
+  
 
   onInputChange(field) {
     const value = this.dimensionForm[field];

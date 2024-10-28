@@ -338,7 +338,7 @@
              <ng-template pTemplate="input">
               <div class="dimensionDropdown">
                 <p-dropdown
-                optionLabel="diaplayValue" placeholder="Select" (onChange)="dimensionValidateInput($event,i)"
+                optionLabel="diaplayValue" placeholder="Select" (input)="dimensionValidateInput($event,i)"
                  editable="true" [options]="Dimensions" optionValue="diaplayValue" [(ngModel)]="item.dimension" 
                  appendTo="body">
             </p-dropdown>
