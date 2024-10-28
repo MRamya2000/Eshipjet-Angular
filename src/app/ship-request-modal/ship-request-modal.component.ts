@@ -471,6 +471,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.returnLabelPopup = false;
     this.returnLabelActionCls = "returnLable_icon_disable";
     this.products = [{}];
+    this.ngOnInit();
 
     // Remove "COPY-638" from the URL without reloading
     const currentUrl = window.location.href;
@@ -543,94 +544,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     console.log(this.userDetails);
     this.activeTabIndex = 1;
     this.selectedFilter = this.filters[0];
-    this.shipment = {
-      HeaderInfo: {
-        FeederSystem: '',
-        DocumentType: '',
-        ShipDate: '',
-        CreatedDate: '',
-        DocumentNumber: '',
-        Location: this.locationId,
-        ShipmentType: '',
-        Status: 'Open',
-        requester: '',
-      },
-      CarrierDetails: {
-        Carrier: '',
-        ShippingAccount: '',
-        PaymentType: '',
-        BillingAccount: '',
-        BillingCountry: '',
-        BillingZipCode: '',
-        Note: '',
-        Reference1: '',
-        Reference2: '',
-        Reference3: '',
-        Reference4: '',
-        ServiceName: '',
-        costCenter: '',
-        PoNo: '',
-        InvoiceNo: '',
-      },
-      ShipFrom: {
-        COMPANY: '',
-        CONTACT: '',
-        ADDRESS_LINE1: '',
-        ADDRESS_LINE2: '',
-        ADDRESS_LINE3: '',
-        CITY: '',
-        STATE: '',
-        ZIPCODE: '',
-        COUNTRY: '',
-        PHONE: '',
-        EMAIL: '',
-        AddressType: '',
-      },
-      ShipTo: {
-        COMPANY: '',
-        CONTACT: '',
-        ADDRESS_LINE1: '',
-        ADDRESS_LINE2: '',
-        ADDRESS_LINE3: '',
-        CITY: '',
-        STATE: '',
-        ZIPCODE: '',
-        COUNTRY: '',
-        PHONE: '',
-        EMAIL: '',
-        AddressType: '',
-      },
-      InternationalDetails: {},
-      Items: this.products,
-      Packages: [],
-      Shipper: {
-        COMPANY: '',
-        CONTACT: '',
-        ADDRESS_LINE1: '',
-        ADDRESS_LINE2: '',
-        ADDRESS_LINE3: '',
-        CITY: '',
-        STATE: '',
-        ZIPCODE: '',
-        COUNTRY: '',
-        PHONE: '',
-        EMAIL: '',
-      },
-      SoldTo: {
-        COMPANY: '',
-        CONTACT: '',
-        ADDRESS_LINE1: '',
-        ADDRESS_LINE2: '',
-        ADDRESS_LINE3: '',
-        CITY: '',
-        STATE: '',
-        ZIPCODE: '',
-        COUNTRY: '',
-        PHONE: '',
-        EMAIL: '',
-      },
-      ShipmentLevelServices: {},
-    };
+    this.resetShipment();
 
     this.paymentTypes = [
       { label: 'Sender', value: 'Sender' },
@@ -1952,6 +1866,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.Items = this.products.filter(
         (product) => product.ProductNo
       );
+      this.shipment.Items.forEach(item=>{
+        item.Dimension=item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension)
+      });
       this.shipment.HeaderInfo.Status = 'Open';
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
       if (type === 'save') {
@@ -1984,7 +1901,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.xfservice.saveShipRequest(this.shipment).subscribe(
           {
             next: (response) => {
-              this.triggerMail(response.DocumentNumber);
+              if(typeof response === 'string'){
+              response= JSON.parse(response)
+              }
+              const documentNo= response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+              this.triggerMail(documentNo);
               if (response.id) {
                 console.log("Here");
                 const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
@@ -2479,7 +2400,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.dimensionForm.LocationId = this.locationId
       const dimesionValue = String(this.dimensionForm.Length).trim() + 'X' + String(this.dimensionForm.Width).trim() + 'X' + String(this.dimensionForm.Height).trim()
       this.dimensionForm.dimensionvalue = dimesionValue
-      this.xfservice.saveRecordData('dimensions', this.dimensionForm).subscribe(
+      this.xfservice.postMasters('dimensions', this.dimensionForm).subscribe(
         (response) => {
           this.refreshDimensionOptions();
           this.dimensionOver.hide();
@@ -2500,6 +2421,17 @@ export class ShipRequestModalComponent implements AfterContentInit {
       event.preventDefault();
     }
   }
+
+
+  dimensionValidateInput(event: Event, rowIndex) {
+    const inputElement = event.target as HTMLInputElement;
+    const inputValue = inputElement.value;
+    const pattern = /^[0-9Xx]*$/;
+    const filteredValue = inputValue.split('').filter(char => pattern.test(char)).join('');
+    inputElement.value = filteredValue.toUpperCase(); 
+    this.products[rowIndex]['Dimension']=filteredValue.toUpperCase();   
+  }
+  
 
   onInputChange(field) {
     const value = this.dimensionForm[field];
@@ -3949,6 +3881,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.Items = this.products.filter(
         (product) => product.ProductNo
       );
+      this.shipment.Items.forEach(item=>{
+        item.Dimension=item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension)
+      });
       this.shipment.HeaderInfo.Status = 'Open';
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
   
@@ -4070,5 +4005,95 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
   }
   
+  resetShipment(){
+    this.shipment = {
+      HeaderInfo: {
+        FeederSystem: '',
+        DocumentType: '',
+        ShipDate: '',
+        CreatedDate: '',
+        DocumentNumber: '',
+        Location: this.locationId,
+        ShipmentType: '',
+        Status: 'Open',
+        requester: '',
+      },
+      CarrierDetails: {
+        Carrier: '',
+        ShippingAccount: '',
+        PaymentType: '',
+        BillingAccount: '',
+        BillingCountry: '',
+        BillingZipCode: '',
+        Note: '',
+        Reference1: '',
+        Reference2: '',
+        Reference3: '',
+        Reference4: '',
+        ServiceName: '',
+        costCenter: '',
+        PoNo: '',
+        InvoiceNo: '',
+      },
+      ShipFrom: {
+        COMPANY: '',
+        CONTACT: '',
+        ADDRESS_LINE1: '',
+        ADDRESS_LINE2: '',
+        ADDRESS_LINE3: '',
+        CITY: '',
+        STATE: '',
+        ZIPCODE: '',
+        COUNTRY: '',
+        PHONE: '',
+        EMAIL: '',
+        AddressType: '',
+      },
+      ShipTo: {
+        COMPANY: '',
+        CONTACT: '',
+        ADDRESS_LINE1: '',
+        ADDRESS_LINE2: '',
+        ADDRESS_LINE3: '',
+        CITY: '',
+        STATE: '',
+        ZIPCODE: '',
+        COUNTRY: '',
+        PHONE: '',
+        EMAIL: '',
+        AddressType: '',
+      },
+      InternationalDetails: {},
+      Items: this.products,
+      Packages: [],
+      Shipper: {
+        COMPANY: '',
+        CONTACT: '',
+        ADDRESS_LINE1: '',
+        ADDRESS_LINE2: '',
+        ADDRESS_LINE3: '',
+        CITY: '',
+        STATE: '',
+        ZIPCODE: '',
+        COUNTRY: '',
+        PHONE: '',
+        EMAIL: '',
+      },
+      SoldTo: {
+        COMPANY: '',
+        CONTACT: '',
+        ADDRESS_LINE1: '',
+        ADDRESS_LINE2: '',
+        ADDRESS_LINE3: '',
+        CITY: '',
+        STATE: '',
+        ZIPCODE: '',
+        COUNTRY: '',
+        PHONE: '',
+        EMAIL: '',
+      },
+      ShipmentLevelServices: {},
+    };
+  }
 
 }

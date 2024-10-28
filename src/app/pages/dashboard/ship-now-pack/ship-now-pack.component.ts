@@ -1539,6 +1539,21 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       event.preventDefault();
     }
   }
+
+  dimensionValidateInput(event: Event, rowIndex, objectName) {
+    const inputElement = event.target as HTMLInputElement;
+      const inputValue = inputElement.value;
+      const pattern = /^[0-9Xx]*$/;
+      const filteredValue = inputValue.split('').filter(char => pattern.test(char)).join('');
+      inputElement.value = filteredValue.toUpperCase();
+      if(objectName=='packedItems'){
+      this.packedItems[rowIndex]['dimension']=filteredValue.toUpperCase();
+      }else if(objectName=='products'){
+      this.products[rowIndex]['dimension']=filteredValue.toUpperCase();
+      }
+     
+  }
+
   saveDimension() {
     this.dimensionNameFlag = false
     this.Dimensions.forEach((item) => {
@@ -1551,7 +1566,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       this.dimensionForm.LocationId = this.locationId
       const dimesionValue = String(this.dimensionForm.Length).trim() + 'X' + String(this.dimensionForm.Width).trim() + 'X' + String(this.dimensionForm.Height).trim()
       this.dimensionForm.dimensionvalue = dimesionValue
-      this.erpService.saveRecordData('dimensions', this.dimensionForm).subscribe(
+      this.erpService.postMasters('dimensions', this.dimensionForm).subscribe(
         (response) => {
           this.retrieveStoredItem(`${this.dimensionForm.Name} (${this.dimensionForm.dimensionvalue})`);
           this.dimensionOver.hide();

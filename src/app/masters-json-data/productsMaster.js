@@ -208,7 +208,7 @@ export const productsMaster = {
           },
           {
             name: "Dimension",
-            label: 'Dimension',
+            label: 'Dimension (Length X Width X Height)',
             type: 'text',
           },
           {
