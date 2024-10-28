@@ -255,7 +255,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   returnLabelChecked: boolean;
   returnLabelPopup: boolean;
   returnLabelpopUpData: any = {}
-  returnLabelPopupFields = [[
+  returnLabelContactFields = [[
     {
       label: "Contact Name",
       type: "text",
@@ -276,6 +276,26 @@ export class ShipRequestModalComponent implements AfterContentInit {
     },
 
     {
+      label: "Phone No",
+      type: "text",
+      value: "",
+      name: "PHONE",
+      parentName: "returnLabel",
+      maxlength:20,
+    },
+
+    {
+      label: "Email",
+      type: "text",
+      value: "",
+      name: "EMAIL",
+      cls: "pr-2",
+      parentName: "returnLabel",
+      maxlength:50,
+    }
+  ]];
+  returnlableAddressFields = [[
+    {
       label: "Address Line 1",
       type: "text",
       value: "",
@@ -289,15 +309,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       type: "text",
       value: "",
       name: "ADDRESS_LINE2",
-      parentName: "returnLabel",
-      maxlength:35,
-    },
-    {
-      label: "Address Line 3",
-      type: "text",
-      value: "",
-      name: "ADDRESS_LINE3",
-      cls: "pr-2",
       parentName: "returnLabel",
       maxlength:35,
     },
@@ -336,25 +347,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       parentName: "returnLabel",
       maxlength:15,
     },
-    {
-      label: "Phone No",
-      type: "text",
-      value: "",
-      name: "PHONE",
-      parentName: "returnLabel",
-      maxlength:20,
-    },
-
-    {
-      label: "Email",
-      type: "text",
-      value: "",
-      name: "EMAIL",
-      cls: "pr-2",
-      parentName: "returnLabel",
-      maxlength:50,
-    }
-  ]];
+  ]]
   returnLabelReqFields: any = {
     CONTACT: 'Contact',
     PHONE: 'Phone No',
