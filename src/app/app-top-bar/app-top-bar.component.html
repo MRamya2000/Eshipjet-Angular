@@ -1,5 +1,5 @@
 <!-- Topbar -->
-<div class="layout-topbar" *ngIf="isDataLoaded && shouldShowSidenav()" #headerRef [ngStyle]="isDarkTheme() ? { 'background-color': '#2F2F2F', 'z-index': zIndexValue} : { 'background-color': '#f0f1f8', 'z-index': zIndexValue  }"
+<div class="layout-topbar" style="border-bottom: 2px solid #ffffff !important;" *ngIf="isDataLoaded && shouldShowSidenav()" #headerRef [ngStyle]="isDarkTheme() ? { 'background-color': '#2F2F2F', 'z-index': zIndexValue} : { 'background-color': '#f0f1f8', 'z-index': zIndexValue  }"
 [ngClass]="{'darkActiveted': isDarkTheme()}" >
   <div class="topbar-content">
     <!-- Sidebar toggle button (icon) -->
