@@ -338,7 +338,9 @@
              <ng-template pTemplate="input">
               <div class="dimensionDropdown">
                 <p-dropdown
-                optionLabel="diaplayValue" placeholder="Select" editable="true" [options]="Dimensions" optionValue="diaplayValue" [(ngModel)]="item.dimension" (onChange)="onInputChange()" appendTo="body">
+                optionLabel="diaplayValue" placeholder="Select" (onChange)="dimensionValidateInput($event,i)"
+                 editable="true" [options]="Dimensions" optionValue="diaplayValue" [(ngModel)]="item.dimension" 
+                 appendTo="body">
             </p-dropdown>
             <i class="pi pi-plus" (click)="addDimensionOpen($event,i,'packedItems')"
                 style="cursor: pointer; color:gray; padding-top: 12px;"></i>

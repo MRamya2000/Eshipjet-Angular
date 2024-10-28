@@ -2485,7 +2485,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.dimensionForm.LocationId = this.locationId
       const dimesionValue = String(this.dimensionForm.Length).trim() + 'X' + String(this.dimensionForm.Width).trim() + 'X' + String(this.dimensionForm.Height).trim()
       this.dimensionForm.dimensionvalue = dimesionValue
-      this.xfservice.saveRecordData('dimensions', this.dimensionForm).subscribe(
+      this.xfservice.postMasters('dimensions', this.dimensionForm).subscribe(
         (response) => {
           this.refreshDimensionOptions();
           this.dimensionOver.hide();
@@ -2505,6 +2505,15 @@ export class ShipRequestModalComponent implements AfterContentInit {
     if (!/^[0-9]*$/.test(inputChar)) {
       event.preventDefault();
     }
+  }
+
+  dimensionValidateInput(event: any,rowIndex) {
+    const inputValue = event.value;
+    const pattern = /^[0-9Xx]*$/;
+    const filteredValue = inputValue.split('').filter(char => pattern.test(char)).join('');
+    event.originalEvent.target.value = filteredValue.toUpperCase();
+    this.products[rowIndex]['Dimension']=filteredValue.toUpperCase();
+
   }
 
   onInputChange(field) {
