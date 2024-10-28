@@ -1759,8 +1759,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     console.log(`Total Weight: ${totalWeight}`); // This will output the correct total weight
     // Prepare the payload
+    const filterProducts = this.products
+      .filter(product =>
+        (product?.ProductNo || product?.ItemNo)&&
+        product?.Description
+      )
     const payload = {
-      ItemsInfo: this.products.map(product => ({
+      ItemsInfo: filterProducts.map(product => ({
         ...product,
         partialQuantity: 0,
         balanceQuantity: 0
