@@ -30,7 +30,7 @@ import { ZIndexService } from '../services/zindex.service';
 import { ShipNowService } from '../services/ship-now/ship-now.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { CookieService } from 'ngx-cookie-service';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 (pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
 interface ModuleConfig {
   [key: string]: string[];
@@ -1169,15 +1169,16 @@ export class ShipRequestComponent implements OnInit {
     }
     return actionItems;
   };
-
+  getLabel:any;
   showLabel(shipRequest)
   {
    console.log(shipRequest.shippingDocuments);
    this.zIndexService.setZIndex(true);
-   let getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
-   console.log(getLabel);
+    this.getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
+   console.log(this.getLabel);
    this.isImageDialogVisible = true;
-   this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${getLabel.encodedLabel}`); // Assuming base64 encoding
+   this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${this.getLabel?.encodedLabel}`); // Assuming base64 encoding
+   console.log("shippingDocuments",this.getLabel);
 
   }
 
@@ -1573,8 +1574,7 @@ export class ShipRequestComponent implements OnInit {
     this.returnLableSidebar = false;
     this.zIndexService.setZIndex(false);
   }
-
-  applyFilter() {
+  safePdfUrl: SafeResourceUrl | null = null;  applyFilter() {
 
     const payload = {
       "user_id": this.userId,
