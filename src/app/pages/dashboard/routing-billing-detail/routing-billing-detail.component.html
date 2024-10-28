@@ -185,7 +185,7 @@
                   <div *ngIf="popupSubcontainer.containerNames[i]" class="subTitle"> {{popupSubcontainer.containerNames[i]}}
                   </div>
                   <div class="routeBill" [ngClass]="popupSubcontainer?.cls">
-                    <!-- <div class="popupitem" [ngClass]="field?.cls" *ngFor="let field of fieldArr">
+                    <div class="popupitem" [ngClass]="field?.cls" *ngFor="let field of fieldArr">
                       <label *ngIf="field.type !== 'checkbox'" for={{field.name}}>{{field.label}} <span *ngIf="field.mandatory"
                           style="color:red;font-weight: 700;">*</span></label>
                       <input *ngIf="field.type == 'text'" name="something" type={{field.type}} name={{field.name}} pInputText
@@ -196,7 +196,7 @@
                         [options]="field.options" (onChange)="onAddDetailsDropdownChange($event,field)"
                          ></p-dropdown>
                       <span> </span>
-                    </div> -->
+                    </div>
                   </div>
                 </div>
               </div>

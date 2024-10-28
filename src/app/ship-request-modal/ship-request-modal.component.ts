@@ -255,7 +255,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   returnLabelChecked: boolean;
   returnLabelPopup: boolean;
   returnLabelpopUpData: any = {}
-  returnLabelPopupFields = [[
+  returnLabelContactFields = [[
     {
       label: "Contact Name",
       type: "text",
@@ -276,6 +276,26 @@ export class ShipRequestModalComponent implements AfterContentInit {
     },
 
     {
+      label: "Phone No",
+      type: "text",
+      value: "",
+      name: "PHONE",
+      parentName: "returnLabel",
+      maxlength:20,
+    },
+
+    {
+      label: "Email",
+      type: "text",
+      value: "",
+      name: "EMAIL",
+      cls: "pr-2",
+      parentName: "returnLabel",
+      maxlength:50,
+    }
+  ]];
+  returnlableAddressFields = [[
+    {
       label: "Address Line 1",
       type: "text",
       value: "",
@@ -289,15 +309,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       type: "text",
       value: "",
       name: "ADDRESS_LINE2",
-      parentName: "returnLabel",
-      maxlength:35,
-    },
-    {
-      label: "Address Line 3",
-      type: "text",
-      value: "",
-      name: "ADDRESS_LINE3",
-      cls: "pr-2",
       parentName: "returnLabel",
       maxlength:35,
     },
@@ -336,25 +347,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       parentName: "returnLabel",
       maxlength:15,
     },
-    {
-      label: "Phone No",
-      type: "text",
-      value: "",
-      name: "PHONE",
-      parentName: "returnLabel",
-      maxlength:20,
-    },
-
-    {
-      label: "Email",
-      type: "text",
-      value: "",
-      name: "EMAIL",
-      cls: "pr-2",
-      parentName: "returnLabel",
-      maxlength:50,
-    }
-  ]];
+  ]]
   returnLabelReqFields: any = {
     CONTACT: 'Contact',
     PHONE: 'Phone No',
@@ -1870,15 +1863,15 @@ export class ShipRequestModalComponent implements AfterContentInit {
       let res = response;
       if (res && res.ItemsInfo) {
         // Mapping ItemsInfo from response to package structure
-        const newPackages = res.ItemsInfo.map(item => ({
-          ItemsInfo: [{
-            ItemNo: item.ItemNo,  // Update with your logic
-            ProductNo: item.ProductNo,  // Ensure the casing matches the response
-            Description: item.Description || '',  // Map Description if available
+        const newPackages = [{
+          ItemsInfo: res.ItemsInfo.map(item => ({
+            ItemNo: item.ItemNo,
+            ProductNo: item.ProductNo,
+            Description: item.Description || '',
             IsDG: false,
             UnitCost: '',  // Map UnitCost if needed
             UnitWeight: item.UnitWeight,
-            Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension),  // Map Dimension if available
+            Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension),
             HTSCode: '',
             ECCN: '',
             UN: '',
@@ -1890,21 +1883,22 @@ export class ShipRequestModalComponent implements AfterContentInit {
             IsStackable: null,
             IsActive: true,
             LocationId: '',
-            id: item.id || 1,  // You can use item.id if available, else default to 1
+            id: item.id || 1,
             Sno: 1,
             Quantity: item.Quantity,
             Partial: item.Quantity,
             Balance: 0
-          }],
+          })),
           SpecialServices: {},  // Retain special services if needed
-          Weightunits: res.Weightunits || '',  // Use the weight unit from the response
-          DimensionUnits: res.DimensionUnits || '',  // Ensure DimensionUnits are mapped if available
-          Sno: 1,  // This can be adjusted as needed
-          HU: res.HU,  // Use the HU from the response
-          Weight: res.Weight ? res.Weight.toString() : '0',  // Ensure weight is converted to string if exists
+          Weightunits: res.Weightunits || '',
+          DimensionUnits: res.DimensionUnits || '',
+          Sno: 1,  // Adjust as needed
+          HU: res.HU,
+          Weight: res.Weight ? res.Weight.toString() : '0',
           Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension,
-          PackageSpecialServiceTyeps: []  // Can be updated as needed
-        }));
+          PackageSpecialServiceTyeps: []
+        }];
+        
         // Copying current shipment data
         console.log(shipmentData);
         console.log("newPackages",newPackages);
