@@ -17,7 +17,10 @@
     border-radius: 4px;
     font-weight: normal;
 }
-
+::ng-deep .p-sortable-column:not(.p-highlight):hover {
+    background: #f8f9fa !important;
+    color: #767676 !important;
+  }
 ::ng-deep .footer-cancel .p-button .p-button-label {
     border-radius: 4px;
     color: #030E4C;
