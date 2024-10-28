@@ -4,6 +4,8 @@ import { LoadingService } from './services/loading-service.service';
 import { Observable } from 'rxjs';
 import { CopilotAuthService } from './services/copilot-auth.service';
 import { ThemeService } from './theme.service';
+import { NavigationStart, Router } from '@angular/router';
+import { ZIndexService } from './services/zindex.service';
 
 @Component({
   selector: 'app-root',
@@ -23,7 +25,9 @@ export class AppComponent implements OnInit {
     private primengConfig: PrimeNGConfig,
     private loadingService: LoadingService,
     private copilotAuthService: CopilotAuthService,
-    private themeService : ThemeService
+    private themeService : ThemeService,
+    private zIndexService: ZIndexService,
+    private router: Router,
   ) {
     this.isLoading$ = this.loadingService.loading$;
     this.loadingService.updateLoaderText(
@@ -44,6 +48,12 @@ export class AppComponent implements OnInit {
   currentTheme: string;
 
   ngOnInit() {
+       // Listen for route changes to update ZIndexService
+   this.router.events.subscribe(event => {
+    if (event instanceof NavigationStart) {
+      this.zIndexService.setZIndex(false);
+    }
+  });
     this.primengConfig.ripple = true;
     this.loadingService.loaderText$.subscribe((text: string) => {
       this.loaderText = text;
