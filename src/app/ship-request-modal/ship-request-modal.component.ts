@@ -3767,16 +3767,24 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.thirdPartyFlag = true
       if (this.shipment.CarrierDetails?.Carrier === 'UPS') {
         this.shipment.CarrierDetails.BillingAccount = '563260'
-      }
-      if (this.shipment.CarrierDetails?.Carrier === 'UPS' && value === "THIRDPARTY") {
         this.shipment.CarrierDetails.BillingZipCode = '55441';
         this.shipment.CarrierDetails.BillingCountry = 'US';
       }
+      else{
+      this.clearBillingDetails();
+      }
     } else {
       this.thirdPartyFlag = false;
+      this.clearBillingDetails();
     }
   }
 
+  clearBillingDetails() {
+    this.shipment.CarrierDetails.BillingAccount = '';
+    this.shipment.CarrierDetails.BillingZipCode = '';
+    this.shipment.CarrierDetails.BillingCountry = '';
+  }
+  
   onCompanyNameInput() {
     if (this.shipment.ShipTo.ADDRESS_LINE1.length > 2) {
       this.loqateService.lookupAddress(this.shipment.ShipTo.ADDRESS_LINE1).subscribe((response) => {
