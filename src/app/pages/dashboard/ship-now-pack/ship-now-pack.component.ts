@@ -1549,7 +1549,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     })
     if (!this.dimensionNameFlag) {
       this.dimensionForm.LocationId = this.locationId
-      const dimesionValue = this.dimensionForm.Length + 'x' + this.dimensionForm.Width + 'x' + this.dimensionForm.Height
+      const dimesionValue = String(this.dimensionForm.Length).trim() + 'X' + String(this.dimensionForm.Width).trim() + 'X' + String(this.dimensionForm.Height).trim()
       this.dimensionForm.dimensionvalue = dimesionValue
       this.erpService.saveRecordData('dimensions', this.dimensionForm).subscribe(
         (response) => {
