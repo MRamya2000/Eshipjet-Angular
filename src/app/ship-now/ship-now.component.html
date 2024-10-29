@@ -134,102 +134,116 @@
   </footer>
 
 <!-- FreightShop side bar start-->
-  <p-sidebar [(visible)]="FreightShop_dialog" [showCloseIcon]="false" showheader="false" [modal]="false"
-  [baseZIndex]="1000" position="right" [style]="{'width': '55%', 'height': '100vh','overflow':'hidden !important'}" styleClass="shipHistoryPopup">
+<p-sidebar [(visible)]="FreightShop_dialog" [showCloseIcon]="false" showheader="false" [modal]="false"
+    [baseZIndex]="1000" position="right" [style]="{'width': '55%', 'height': '100vh','overflow':'hidden !important'}" styleClass="shipHistoryPopup">
 
-  <ng-template pTemplate="header">
-      <div #sidebarContent>
-          <div class="siderbar-header-container">
-            <div class="font-semibold text-xl">Freight Shop</div>
-            <div class="close-icon-container" (click)="closeFreightModal()">
-              <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
-            </div> 
-          </div>
-      </div>
-  </ng-template>
+    <ng-template pTemplate="header">
+        <div #sidebarContent>
+            <div class="siderbar-header-container">
+                <button class="cancel-button text-xl"
+                style="cursor: pointer; background: none; border: none; color: #020101;"
+                (click)="closeFreightModal()">
+                <i class="pi pi-chevron-left" style="margin-right: 5px;"></i>
+                Back
+                </button>
+                <div style="position: relative;left: 200%;" class="font-semibold text-xl label-dialog">Pick a Carrier</div>
+                <div class="close-icon-container" (click)="closeFreightModal()">
+                    <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+                </div> 
+            </div>
+        </div>
+    </ng-template>
 
-  <div class="row p-3" style="border-bottom: 1px solid #E0E0E0;">
-      <!-- Loader and message -->
-      <!-- Loader and message -->
-      <div *ngIf="loading"  class="loading-container"
-          style="text-align: center; padding: 2rem; z-index: 11000; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 80vh;">
-          <p>Getting Shipping rates</p>
-          <p>We’re finding the best rates based on your requirements</p>
-          <img class="loader-logo" src="../assets/images/copilotlogo1.png" alt="loader"
-              style="animation: rotate 2s linear infinite; width: 50px; height: 50px;"> <!-- Adjust size here -->
-      </div>
+    <div class="row p-3 dynamicHeight">
+        <!-- Loader and message -->
+        <!-- Loader and message -->
+        <div *ngIf="loading" class="loading-container"
+            style="text-align: center; padding: 2rem; z-index: 11000; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 80vh;">
+            <p>Getting Shipping rates</p>
+            <p>We’re finding the best rates based on your requirements</p>
+            <img class="loader-logo" src="../assets/images/copilotlogo1.png" alt="loader"
+                style="animation: rotate 2s linear infinite; width: 50px; height: 50px;"> <!-- Adjust size here -->
+        </div>
 
 
-      <!-- Display table only if data is available -->
-      <p-table *ngIf="!loading && FreightShopResult.length" #fsdt [value]="FreightShopResult"
-  [style]="{ width: '100%' }" [scrollable]="true" responsiveLayout="stack" selectionMode="single"
-  [(selection)]="selectedFreightProduct" dataKey="serviceCode" [paginator]="false"
-  [metaKeySelection]="false" class="freight-main-table">
+        <!-- Display table only if data is available -->
+        <p-table *ngIf="!loading && FreightShopResult.length" #fsdt [value]="FreightShopResult"
+    [style]="{ width: '100%' }" [scrollable]="true" responsiveLayout="stack" selectionMode="single"
+    [(selection)]="selectedFreightProduct" dataKey="serviceCode" [paginator]="false"
+    [metaKeySelection]="false" class="freight-main-table">
 
-  <ng-template pTemplate="header" let-columns>
-      <tr>
-          <th style="width: 50px;"></th>
-          <th style="color: #030927 !important" pSortableColumn="Carrier">
-            Carrier<p-sortIcon field="Carrier"></p-sortIcon>
-          </th>
-          <th style=" color: #030927 !important" pSortableColumn="serviceName">
-            Service<p-sortIcon field="serviceName"></p-sortIcon>
-          </th>
-          <th style=" color: #030927 !important" > Description</th>
-          <th style=" color: #030927 !important; text-align: right;" pSortableColumn="publishedFreight">
-            Published Freight<p-sortIcon field="publishedFreight"></p-sortIcon>
-          </th>
-          <th style=" color: #030927 !important; text-align: right;" pSortableColumn="discountFreight">
-            Discount Freight<p-sortIcon field="discountFreight"></p-sortIcon>
-          </th>
-          <th style=" color: #030927 !important; text-align: right;padding-right:15px !important; width: 220px;" pSortableColumn="expectedDeliveryDate">
-            Estimateted Delivery Date<p-sortIcon field="expectedDeliveryDate"></p-sortIcon>
-          </th>
-      </tr>
-  </ng-template>
+    <ng-template pTemplate="header" let-columns>
+        <tr>
+            <th style="width: 5%;"></th>
+            <th style="color: #030927 !important" pSortableColumn="Carrier">
+                Carrier<p-sortIcon field="Carrier"></p-sortIcon>
+            </th>
+            <th style=" color: #030927 !important" pSortableColumn="serviceName">
+                Service Name<p-sortIcon field="serviceName"></p-sortIcon>
+            </th>
+            <th style="color: #030927 !important; text-align: right;" pSortableColumn="publishedFreight">
+                Published Rate $<p-sortIcon field="publishedFreight"></p-sortIcon>
+            </th>
+            <th style=" color: #030927 !important; text-align: right;" pSortableColumn="discountFreight">
+                Discount Rate $<p-sortIcon field="discountFreight"></p-sortIcon>
+            </th>
+            <th style=" color: #030927 !important; text-align: right;" pSortableColumn="expectedDeliveryDate">
+                Estimated Arrival<p-sortIcon field="expectedDeliveryDate"></p-sortIcon>
+            </th>
+            <th style=" color: #030927 !important; text-align: right;padding-right:15px !important;" pSortableColumn="transitDay">
+                In-Days<p-sortIcon field="transitDay"></p-sortIcon>
+            </th>
+        </tr>
+    </ng-template>
 
-  <ng-template pTemplate="body" let-rowData let-i="rowIndex">
-      <tr 
-          style="height:60px !important" (click)="selectFreightshop(rowData)" >
-          <td>
-              <p-radioButton [value]="rowData" name="freightOptions" [(ngModel)]="selectedFreightProduct">
-              </p-radioButton>
-          </td>
-          <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["Carrier"] }}</td>
-          <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["serviceCode"] }}</td>
-          <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
-            {{ rowData["serviceName"] }}
-          </td>
-          <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
-            {{ rowData["publishedFreight"] | currency : rowData["currency"] }}
-          </td>
-          <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;">
-            {{ rowData["discountFreight"] | currency : rowData["currency"] }}
-          </td>
-          <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;padding-right:15px !important;">
-            {{ rowData["expectedDeliveryDate"] }}
-          </td>
-      </tr>
-  </ng-template>
+    <ng-template pTemplate="body" let-rowData let-i="rowIndex">
+        <tr [ngClass]="{'alt-row': i % 2 === 0, 'highlight-row': rowData['publishedFreight'] === minPublishedFreight}"
+            style="height:60px !important">
+            <td>
+                <p-radioButton [value]="rowData" name="freightOptions" [(ngModel)]="selectedFreightProduct"
+                    (onClick)="assigneServiceFromFreightshop(rowData)">
+                </p-radioButton>
+            </td>
+            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["Carrier"] }}</td>
+            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["serviceName"] || rowData["serviceCode"] }}</td>
+            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
+                <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
+                    <i *ngIf="rowData['publishedFreight'].toString() === minPublishedFreight" class="pi pi-star" style="color: red; margin-left: 5px;"></i>
+                    {{ rowData["publishedFreight"] | currency : rowData["currency"] }}
+                </span>
+            </td>
+            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
+                <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
+                    {{ (rowData["discountFreight"] * 0.7) | currency : rowData["currency"] }}
+                </span>
+            </td>
+            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;">
+                {{ rowData["expectedDeliveryDate"] | date: 'M/d/yy (EEE)' }}
+            </td>
+            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;padding-right:15px !important;">
+                {{ getTransitDays(rowData["expectedDeliveryDate"]) }}
+            </td>
+        </tr>
+    </ng-template>
 </p-table>
 
 
-      <div *ngIf="!loading && !FreightShopResult.length" style="text-align: center; padding: 2rem;">
-          <p>No shipping rates available.</p>
-      </div>
+        <div *ngIf="!loading && !FreightShopResult.length" style="text-align: center; padding: 2rem;">
+            <p>No shipping rates available.</p>
+        </div>
 
-  </div>
-  
-  <!-- <div style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-9px;margin-left:5px !important;margin-right:5px !important">
-      <button  class="frieghtCancelBtn" (click)="closeFreightModal()">Cancel
-      </button>
-      <button (click)="assigneServiceFromFreightshop()"  class="frieghtReviewBtn">Submit
-      </button>
-  </div> -->
-  <div class="footer-section-freight">
-    <button (click)="closeFreightModal()" class="frieghtCancelBtn">Cancel</button>
-    <button (click)="assigneServiceFromFreightshop()" class="frieghtReviewBtn">Submit</button>
-  </div>
+    </div>
+    
+    <div style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-7rem; padding: 10px; background-color: #fbfbfb !important;">
+        <!-- Left aligned button -->
+        <button (click)="closeFreightModal()" class="frieghtCancelBtn">Cancel
+        </button>
+        <!-- Right aligned button -->
+        <button *ngIf="shipment?.HeaderInfo?.ShipmentType === 'Business'" (click)="bindCarrierfromFreightShop()" class="frieghtReviewBtn">Submit
+        </button>
+        <button *ngIf="shipment?.HeaderInfo?.ShipmentType !== 'Business'" (click)="openSummaryPopup()" class="frieghtReviewBtn">Cancel
+        </button>
+    </div>
 
 </p-sidebar>
 

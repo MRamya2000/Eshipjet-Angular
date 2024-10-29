@@ -34,6 +34,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import { OrderService } from '../services/order/order.service';
 
+import { ShippingChargesService } from '../services/shipping-charges.service';
 (pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
 interface ModuleConfig {
   [key: string]: string[];
@@ -339,6 +340,7 @@ export class ShipRequestComponent implements OnInit {
     private shipNowService: ShipNowService,
     private cookieService: CookieService,
     private sanitizer:DomSanitizer,
+    private freightService : ShippingChargesService,
     private orderService: OrderService,
 
 
@@ -1108,6 +1110,7 @@ export class ShipRequestComponent implements OnInit {
     this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
     this.rowDataService.setFromURLData('shiprequest');
     this.rowDataService.setShipFromData(shipRequest);
+    this.freightService.setShippingChargesData(shipRequest);
     this.router.navigate(['/home/shipnow'], {
       state: { data: JSON.stringify(shipRequest) },
     });
