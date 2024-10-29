@@ -302,6 +302,10 @@
     
   </div>
 </p-sidebar>
+
+<app-warning-popup></app-warning-popup>
+<app-confirm-popup></app-confirm-popup>
+
 <p-sidebar [(visible)]="returnLableSidebar" position="right" [dismissible]="false" [modal]="false"
   [style]="{'width': '39%', 'height': '99vh','margin-top':'-4.5rem'}" [showCloseIcon]="false" showheader="false"
   [modal]="false" (onHide)="handleReturnLableSidebar()" styleClass="ui-sidebar-lg">

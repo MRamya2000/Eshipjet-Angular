@@ -31,6 +31,9 @@ import { ShipNowService } from '../services/ship-now/ship-now.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { CookieService } from 'ngx-cookie-service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
+import { OrderService } from '../services/order/order.service';
+
 (pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
 interface ModuleConfig {
   [key: string]: string[];
@@ -45,6 +48,8 @@ export class ShipRequestComponent implements OnInit {
   @ViewChild('ot') overlayPanel: OverlayPanel;
   @ViewChild('filterOverlay') filterOverlay: OverlayPanel;
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+  @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
+
   isDataLoaded: boolean = false;
   passingid: any = '';
   shipRequests: any[] = [];
@@ -85,6 +90,7 @@ export class ShipRequestComponent implements OnInit {
   returnLableSidebar: boolean = false;
   isImageDialogVisible : boolean = false;
   previewUrl :any;
+  refreshFlag = false;
   columns = [
     {
       header: 'Location Name',
@@ -333,6 +339,8 @@ export class ShipRequestComponent implements OnInit {
     private shipNowService: ShipNowService,
     private cookieService: CookieService,
     private sanitizer:DomSanitizer,
+    private orderService: OrderService,
+
 
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
@@ -435,6 +443,24 @@ export class ShipRequestComponent implements OnInit {
         this.applyFilter();
       }
     });
+
+    // let dataFromColumn = this.rowDataService.getShipFromData() || {},
+    //   dataFromShipRequestCarrierDetails = dataFromColumn?.CarrierDetails ?? {};
+    // this.dataFromColumn = dataFromColumn;
+  
+    // this.rowDataService.setShipFromData(null);
+    // // let fromURL = this.rowDataService.getFromURLData();
+    // this.isShippedRecord = !(
+    //   dataFromColumn?.isOpenStatus 
+    // )
+    
+
+    // this.voidPayload = this.isShippedRecord
+    // ? this.constructVoidPayload(
+    //   dataFromShipRequestCarrierDetails,
+    //   dataFromColumn
+    // )
+    // : {};
   }
 
   returnLabel(shipRequest) {
@@ -1153,7 +1179,7 @@ export class ShipRequestComponent implements OnInit {
         actionItems.push({
           label: 'Void',
           command: () => {
-            // this.returnLabel(shipRequest);
+            this.ConfirmPopup(shipRequest);
           },
         });
       }
@@ -1186,6 +1212,62 @@ export class ShipRequestComponent implements OnInit {
   {
     this.isImageDialogVisible = false;
   }
+
+  ConfirmPopup = (shipRequest) =>{
+      this.confirmPopup?.showConfirm(
+        'Are you sure. You want to cancel the Order ?',
+      () => {
+        this.onVoidConfirm(shipRequest);
+      },
+      () => {
+
+      }
+      )
+  }
+
+  onVoidConfirm(shipRequest) {
+    this.shipNowService
+      .sendVoidRequest(
+        shipRequest,
+        shipRequest?.CarrierDetails?.Carrier
+      )
+      .subscribe({
+        next: (response) => {
+            const voidShipmentPayL = { "DocumentNumber": shipRequest?.HeaderInfo?.DocumentNumber, "Status": "Cancelled" }
+
+          this.shipNowService.sendVoidShipment(voidShipmentPayL).subscribe({
+            next: (data) => {
+              // this.triggerRefresh()
+              this.applyFilter();
+              if (data?.HeaderInfo?.Status == 'Shipped') {
+                shipRequest.updateAcumaticaData(data.HeaderInfo.Status, 'Cancelled').subscribe(
+                  (data) => {
+                          
+                   });
+                  
+              }
+            }
+          })
+          
+          // this.voidPopUpVisible = false;
+          // If no error, proceed to update the status and make the second API call
+        },
+        error: (err) => {
+          console.error('Error in API call:', err);
+          this.warningPopup.showWarning('Error processing request. Please try again.');
+          // this.voidPopUpVisible = false;
+        },
+      });
+  }
+
+  
+  // triggerRefresh() {
+  //   this.refreshFlag = !this.refreshFlag; // Toggle to trigger change detection
+  //   // this.isFooterEnabled = true;
+  //   // this.isShippedRecord = false;
+  //   // this.migrateTab("Ship From / To");
+  // }
+  
 
   updateFilterOptions = (data) => {
     this.locationMasterData = data;
@@ -1574,8 +1656,10 @@ export class ShipRequestComponent implements OnInit {
     this.returnLableSidebar = false;
     this.zIndexService.setZIndex(false);
   }
-  safePdfUrl: SafeResourceUrl | null = null;  applyFilter() {
-
+  safePdfUrl: SafeResourceUrl | null = null; 
+  
+  applyFilter() {
+      
     const payload = {
       "user_id": this.userId,
       "filters": {
