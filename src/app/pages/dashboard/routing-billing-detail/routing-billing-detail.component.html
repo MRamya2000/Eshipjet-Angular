@@ -180,12 +180,29 @@
           </ng-template>
           <ng-template pTemplate="content">
             <div style="display:flex;flex-direction: column; justify-content: space-between;">
-              <div class="popupcontainer">
-                <div class="poup-content" *ngFor="let fieldArr of popupFields; index as i">
+              <div class="popupcontainer" *ngFor="let fieldArr of popupFields; index as i">
+                <div class="poup-content" >
                   <div *ngIf="popupSubcontainer.containerNames[i]" class="subTitle"> {{popupSubcontainer.containerNames[i]}}
                   </div>
+
+                  <div  *ngIf="fieldArr.label || fieldArr.labelIcon" class="card-title">
+                    <span *ngIf="fieldArr.labelIcon"
+                      ><img
+                        src={{fieldArr.labelIcon}}
+                        class="fa-icon"
+                    /></span>
+                    <span *ngIf="fieldArr.label"
+                      style="
+                        font-family: AvenirNextCyrMedium !important;
+                        font-size: 18px !important;
+                      "
+                      >{{fieldArr.label}}
+                    </span>
+                  </div>
+                 
                   <div class="routeBill" [ngClass]="popupSubcontainer?.cls">
-                    <div class="popupitem" [ngClass]="field?.cls" *ngFor="let field of fieldArr">
+                    
+                    <div class="popupitem" [ngClass]="field?.cls" *ngFor="let field of (fieldArr?.fields || fieldArr)">
                       <label *ngIf="field.type !== 'checkbox'" for={{field.name}}>{{field.label}} <span *ngIf="field.mandatory"
                           style="color:red;font-weight: 700;">*</span></label>
                       <input *ngIf="field.type == 'text'" name="something" type={{field.type}} name={{field.name}} pInputText
