@@ -585,6 +585,10 @@ body {
   height: 52px;
   padding: 0.375rem;
   padding-left: 0;
+  padding-right:0;
+}
+.issingleobject{
+  border:none !important;
 }
 ::ng-deep .p-input-icon-right > i {
   font-size: 200%;
@@ -744,17 +748,12 @@ body {
   background: #ffffff !important;
 }
 
-// .track-grid-grid-header, .track-grid-grid-item {
-//   padding: 10px;
-// }
-
-/* End chatbot styles */
 
 .chain-link-icon {
   position: absolute;
   top: 62%;
   transform: translateY(-50%);
-  left: 18px;
+  left: 1.25vw;
   cursor: pointer;
   width: 1.6vw;
   height: 1.6vw;
@@ -966,6 +965,7 @@ body {
   width: 100%;
   overflow-x: hidden;
   margin-bottom: 35px;
+  justify-content: start;
   // border:1px solid red;
 }
 
@@ -974,16 +974,11 @@ body {
 }
 .input-group-wrapper {
   position: absolute;
-
-  // left: 50%;
-  // transform: translateX(-50%);
   width: 50vw;
   background-color: white;
   padding: 10px 0px;
   z-index: 1000;
   margin-bottom: 2.08333333333vw;
-  // margin-right:2.2222222222vw;
-  // transition: left 0.3s ease; /* Smooth transition when sidebar is opened/closed */
 }
 .not-show-logo {
   bottom: 7rem;
@@ -1005,10 +1000,7 @@ body {
     font-size: none !important;
   }
 }
-// .input-group-wrapper.shifted {
-//   left: calc(50% + 30%); /* Shift to the right by 30% when sidebar is open */
-//   transform: translateX(-50%);
-// }
+
 
 /* Ensure the input field size matches the space we reserve for it */
 .input-group {
@@ -1040,7 +1032,11 @@ body {
     width: 83%;
   }
 }
-
+.chatboxcontainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 .message-container-closed {
   width: 50vw;
   margin: auto;
@@ -1288,7 +1284,7 @@ body {
     clear: both;
     display: flex;
     flex-direction: column;
-    
+
     margin-bottom: 10px;
     width: 72% !important;
     margin-right: 16rem !important;
@@ -1346,7 +1342,7 @@ body {
   clear: both;
   display: flex;
   flex-direction: column;
-  
+
   margin-bottom: 10px;
   width: 100%;
   margin-right: 9rem;
@@ -1544,9 +1540,9 @@ body {
 }
 
 .flex-item-header {
-  position: sticky;
-  top: 0;
-  z-index: q;
+  // position: sticky;
+  // top: 0;
+  // z-index: q;
   // font-weight: bold;
   background-color: #f7f7f8;
   // border-bottom: 1px solid #ccc; /* Slightly thicker bottom border for headers */
@@ -1555,7 +1551,7 @@ body {
 .header-row {
   position: sticky !important;
   top: 0;
-  z-index: 10;
+  z-index: 2;
 }
 .flex-item-header:first-child,
 .flex-item:first-child {
@@ -1600,65 +1596,7 @@ body {
   overflow-y: auto;
 }
 /* Webkit-based browsers (Chrome, Safari, Edge) */
-.chat-container::-webkit-scrollbar {
-  width: 6px; /* Adjust the width */
-}
 
-.chat-container::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.chat-container::-webkit-scrollbar-thumb {
-  background-color: transparent; /* Thumb color */
-  border-radius: 6px;
-  border: none; /* Adds space around the thumb */
-}
-
-.chat-container::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(0, 0, 0, 0.7); /* Change thumb color on hover */
-}
-
-/* Firefox */
-.chat-container {
-  // scrollbar-width: thin; /* Makes the scrollbar thin */
-  // scrollbar-color: #888 #f1f1f1; /* Thumb color and track color */
-  scrollbar-color: transparent;
-}
-
-.copilotcontent::-webkit-scrollbar {
-  width: 6px; /* Adjust the width */
-  background-color: transparent;
-}
-
-.copilotcontent::-webkit-scrollbar-track {
-  background: transparent; /* Track background color */
-}
-
-.copilotcontent::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.5); /* Thumb color */
-  border-radius: 6px;
-  border: none; /* Adds space around the thumb */
-}
-
-.copilotcontent::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(0, 0, 0, 0.7); /* Slightly change thumb color on hover */
-}
-
-/* Firefox */
-.copilotcontent {
-  scrollbar-width: thin; /* Makes the scrollbar thin */
-  scrollbar-color: rgba(0, 0, 0, 0.5); /* Thumb color and track color */
-}
-/* Optional: Make scrollbar hidden for mobile */
-@media (max-width: 768px) {
-  .chat-container {
-    scrollbar-width: none; /* Hides the scrollbar */
-    -ms-overflow-style: none; /* Hides scrollbar for IE and Edge */
-  }
-  .chat-container::-webkit-scrollbar {
-    display: none; /* Hides scrollbar for Webkit browsers */
-  }
-}
 .no-data-message {
   text-align: center;
   margin-top: 20px;
@@ -1666,8 +1604,8 @@ body {
   color: #888;
 }
 .flex-item {
-  padding: 8px;}
-
+  padding: 8px;
+}
 
 .align-left {
   text-align: left;
@@ -1810,7 +1748,7 @@ body {
 .shipping-label-array-container {
   display: flex;
   flex-direction: row;
-  clear:both;
+  clear: both;
 }
 @media screen and (min-width: 1440px) {
   .copilot-flex-container {
@@ -1831,10 +1769,10 @@ body {
   }
 }
 
-//unique classname added 
+//unique classname added
 
 .flex-item-header.tableHeaderDark {
-  background-color: #302e30 !important;   
+  background-color: #302e30 !important;
 }
 
 //parent added
@@ -1851,7 +1789,7 @@ body {
   }
 }
 
-// unique call name added 
+// unique call name added
 .copilot-flex-container {
   .copilotcontent {
     border: 2px solid #e3e3e3;
@@ -1895,24 +1833,24 @@ body {
   .flex-item {
     border: 0.5px solid hsla(0, 0%, 100%, 0.1);
   }
-  .copilot-simple-json-array-single{
-    border:none !important;
+  .copilot-simple-json-array-single {
+    border: none !important;
   }
 }
-// separate calssName 
+// separate calssName
 .largeJsonArray {
   .flex-row {
     width: 500% !important;
   }
 }
-.custom-text-message{
-  display:flex;
-  .copilot-logo{
+.custom-text-message {
+  display: flex;
+  .copilot-logo {
     display: flex;
     align-items: center;
   }
-  .detail-text{
-    padding:5px 0px;
+  .detail-text {
+    padding: 5px 0px;
   }
 }
 @media screen and (max-width: 1350px) {
@@ -1920,3 +1858,108 @@ body {
     padding-left: 3.75vw !important;
   }
 }
+
+//********************************************
+
+// .copilotcontent {
+//   padding: 0 0 0 0;
+//   overflow-y: scroll;
+
+//   /* Separate mask gradients for top and left */
+//   mask-image: linear-gradient(to top, transparent, black 0px), /* Vertical gradient */
+//               linear-gradient(to left, transparent 5px, black 0px); /* Horizontal gradient */
+  
+//   mask-size: 100% 100%; /* Fit the mask to the content */
+//   mask-position: left bottom;
+  
+//   -webkit-mask-image: linear-gradient(to top, transparent, black 0px),
+//                       linear-gradient(to left, transparent 5px, black 0px);
+//   -webkit-mask-size: 100% 100%;
+//   -webkit-mask-position: left bottom;
+
+//   /* Smooth transition on hover */
+//   transition: mask-position 0.3s, -webkit-mask-position 0.3s;
+
+
+// }
+
+// .copilotcontent:hover{
+//   padding: 0 2px 2px 0;
+//   mask-position: left top;
+//   -webkit-mask-position: left top;
+// }
+
+// // .copilot-main-container {
+// //   // float: left;
+// //   animation: background 5s infinite alternate;
+// // }
+
+
+.copilotcontent {
+  padding: 0;
+  overflow-y: scroll;
+
+  /* Fixed mask-position */
+  box-shadow: inset 0 10px 10px -10px rgba(0, 0, 0, 0.3),  /* Top shadow */
+  inset 10px 0 10px -10px rgba(0, 0, 0, 0.3);
+}
+.copilotcontent:hover{
+  padding: 0 2px 2px 0;
+  // mask-position: left top;
+  // -webkit-mask-position: left top;
+}
+.copilotcontent,.chat-container {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color .3s;
+
+  &:hover {
+    scrollbar-color: black transparent;
+  }
+
+  &:not(:hover)::-webkit-scrollbar-thumb {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    transition: background 0.3s;
+    background: rgba(0, 0, 0, .75);
+  }
+}
+.dark-theme .copilotcontent,.dark-theme .chat-container {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color .3s;
+
+  &:hover {
+    scrollbar-color: rgba(255, 255, 255, 0.8) transparent;
+  }
+  &:not(:hover)::-webkit-scrollbar-thumb {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    
+    background: rgba(255, 255, 255, 0.8);
+  }
+  
+}
+// /* Default (light theme) styling for scrollbar corner */
+.copilotlighttheme::-webkit-scrollbar-corner, .chat-container:not(.dark-theme)::-webkit-scrollbar-corner {
+  background-color: rgba(255, 255, 255, 0.1); /* Light color */
+}
+
+.copilotdarktheme::-webkit-scrollbar-corner, .dark-theme .chat-container::-webkit-scrollbar-corner {
+  background-color: rgba(46,46,46,0.8); /* Dark color for corner in dark theme */
+}
+.copilotcontent{
+  position: relative;
+  z-index: 3; /* Higher to bring the scrollbar above sticky elements */
+}
+

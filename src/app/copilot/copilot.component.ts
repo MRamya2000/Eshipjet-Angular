@@ -515,9 +515,12 @@ downloadSimpleExcel(data): void {
   public formatKey(key: string): string {
     return key.replace(/_/g, ' ');
   }
+  isInputGroupWrapper:boolean;
   transformedData: any;
+  
   ngOnInit(): void {
     // this.sendMessage();
+    this.isInputGroupWrapper = true;
     this.sidebarService.sidebarState$.subscribe((state: boolean) => {
       this.isSidebarOpen = state;
       console.log('Sidebar state changed:', state); // Check if state change is triggered
@@ -730,33 +733,7 @@ downloadSimpleExcel(data): void {
   isDarkTheme(): boolean {
     return this.currentTheme === 'dark';
   }
-  // copilot.component.ts
-  // private processResponseData(transformedData: any[]) {
-  //   // Check if container width is available, set it if not
-  //   if (!this.utilityService.containerWidth && this.copilotTableContainer) {
-  //       setTimeout(() => {
-  //           const width = this.copilotTableContainer.nativeElement.offsetWidth;
-  //           this.utilityService.setContainerWidth(width);
-
-  //           // Process the data after the width is set
-  //           this.processDataAndCalculateWidths(transformedData);
-  //       }, 0);
-  //   } else {
-  //       // If width is already set, proceed with data processing directly
-  //       this.processDataAndCalculateWidths(transformedData);
-  //   }
-  // }
-
-  // private processDataAndCalculateWidths(transformedData: any[]) {
-  //   // Logic to process data
-  //   this.gridData = transformedData;
-
-  //   // Calculate widths using available container width
-  //   this.columnWidths = this.utilityService.calculateColumnWidths(this.gridData);
-
-  //   // Emit the processed data to the service
-  //   this.copilotChatbotService.updateConversation(this.gridData, this.lastUserInput);
-  // }
+  
 
   ngAfterViewInit(): void {
     // Ensure columns are adjusted after view initializes
@@ -914,7 +891,9 @@ downloadSimpleExcel(data): void {
   }
   sendMessage() {
     // this.value = "show me personal shipments";
-    this.showLogo = this.value === '';
+    if(this.value.trim() !== ""){
+    this.isInputGroupWrapper = false;
+    this.showLogo = false;
     this.gridData = [];
     const userInput = this.value.trim().toLowerCase();
     this.copilotInputMsg = this.value;
@@ -2012,8 +1991,9 @@ downloadSimpleExcel(data): void {
     this.timeOfDay = "I'm ready for the task";
     // Scroll after the message is added
     // setTimeout(() => this.scrollToBottom(), 0); // Scroll after view has updated
-    this.adjustChatContainerHeight();
+    // this.adjustChatContainerHeight();
     setTimeout(() => this.scrollToBottom(), 0);
+  }
   }
 
   isDynamicQuery(input: string): boolean {
