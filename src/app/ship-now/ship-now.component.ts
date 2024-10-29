@@ -1373,9 +1373,12 @@ export class ShipNowComponent {
     //   });
     //   return;
     // }
-    const allData = this.dataService.getAllData();
+    // const allData = this.dataService.getAllData();
     // Extract data from the service
-    const { dashboardData, shipToFromData, packNowData } = allData;
+    // const { dashboardData, shipToFromData, packNowData } = allData;
+    const dashboardData = this.dashboardHeaderComponent.getFormValues();
+    const shipToFromData = this.shipToFromComponent.getFormValues();
+    const packNowData = this.shipNowPackComponent.getFormValues();
     const todayDate = new Date().toISOString();
     let location = this.Original_LocationMasterData,
       locationId = location?.xLocationId,
