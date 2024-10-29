@@ -368,7 +368,7 @@ export class ShipNowComponent {
     if (dataFromShipRequest) {
       this.migrateTab("Pack");
     }
-    this.ShipmentSpecialServiceType = dataFromShipRequest?.ShipmentSpecialServiceTyeps || [];
+    this.ShipmentSpecialServiceType = dataFromShipRequest?.ShipmentSpecialServiceTypes || [];
     this.voidPayload = this.isShippedRecord
       ? this.constructVoidPayload(
         dataFromShipRequestCarrierDetails,

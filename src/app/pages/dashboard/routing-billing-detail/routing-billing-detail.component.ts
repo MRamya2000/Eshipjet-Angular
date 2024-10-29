@@ -161,6 +161,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
       
       else if(changes['shipFromData'] && changes['shipFromData'].previousValue != null ){
         this.additionalOptionPopupData = {
+          ...this.additionalOptionPopupData,
           returnLabel: structuredClone(this.shipFromData)
         }
       this.additionalOptPopupData.emit(this.additionalOptionPopupData);
@@ -194,10 +195,10 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
       const value = event?.value?.CarrierName || event.CarrierName;
       this.selectedCarrier = value;
       this.selectedCarrierData = this.detailsData[value] || [];
-      // this.additionalOptionPopupData = {...this.additionalOptionPopupData,...this.popupFieldActionItems[value]};
+      this.additionalOptionPopupData = {...this.popupFieldActionItems[value],...this.additionalOptionPopupData,};
       if (Object.keys(this.returnLabel).length && this.returnLabel && this.returnLabel?.name == "returnLabel") {
         // this.additionalOptionsFormData.returnLabel = this.returnLabel?.visible;
-        this.onAdditionalInfoCheckbox({name:"returnLabel"})
+        // this.onAdditionalInfoCheckbox({name:"returnLabel"})
       }
       this.carrierServiceData = this.allCarrierServicesData.filter((rec) => {
         return rec.CarrierName == value;
@@ -388,7 +389,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   onAdditionalInfoCheckbox(field,val?,flag?) {
     this.additionalOptionsData.emit(this.additionalOptionsFormData);
     if(field?.name == 'returnLabel' && flag && Object.keys(this.returnLabelpopUpData).length == 0 ){
-      this.returnLabelpopUpData = this.shipFromData;
+      this.returnLabelpopUpData = {...this.returnLabelpopUpData,returnLabel:this.shipFromData};
     }
   }
   validatePopUpFields() {
