@@ -2826,7 +2826,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   validateRateShopCarrier(xitem: any, locationId?) {
     if (
-      ((xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS') || (xitem.Carrier == 'FedEx' || xitem.Carrier == 'UPS')) &&
+      ((xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS' || xitem.CarrierName == 'DHL' || xitem.CarrierName == 'USPS') || (xitem.Carrier == 'FedEx' || xitem.Carrier == 'UPS' || xitem.Carrier == 'DHL' || xitem.Carrier == 'USPS')) &&
       xitem.Password &&
       xitem.UserId &&
       xitem.Account &&
@@ -3184,7 +3184,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       // });
       // Handle DHL specific cases
       if (payload.CarrierDetails.Carrier === "DHL") {
-        carrierName = "mydhl";
+        //carrierName = "mydhl";
 
         // Parse and validate ShipDate
         const shipDate = new Date(payload.HeaderInfo.ShipDate); // Use existing ShipDate
