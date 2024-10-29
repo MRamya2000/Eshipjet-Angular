@@ -408,42 +408,44 @@ export class CopilotComponent
   }
 
 
-downloadSimpleExcel(data): void {
-    const content = data.content.content;
+  downloadSimpleExcel(data): void {
+    const content = data?.content?.content;
+
     if (Array.isArray(content) && content.length > 0) {
-      const keys = Object.keys(content[0]);
-        // Prepare data for Excel sheet
-        const transformedData = content.map((item) =>
-          keys.reduce((acc, key) => {
-              acc[key] = item[key] || 'N/A'; // Replace null or undefined values with 'N/A'
-              return acc;
-          }, {})
-      );
+        // Step 1: Get all unique keys from all objects in the array
+        const keys = Array.from(
+            new Set(content.flatMap(item => Object.keys(item)))
+        );
 
+        // Step 2: Transform data to ensure each row has all keys
+        const transformedData = content.map(item =>
+            keys.reduce((acc, key) => {
+                acc[key] = item[key] !== undefined && item[key] !== null ? item[key] : 'N/A'; // Handle null/undefined
+                return acc;
+            }, {})
+        );
 
-        // Create a new worksheet
+        // Step 3: Create a new worksheet
         const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(transformedData);
 
-        // Create a new workbook
+        // Step 4: Create a new workbook
         const workbook: XLSX.WorkBook = {
             Sheets: { Data: worksheet },
             SheetNames: ['Data'],
         };
 
-        // Convert the workbook to a buffer
+        // Step 5: Convert the workbook to a buffer
         const excelBuffer: any = XLSX.write(workbook, {
             bookType: 'xlsx',
             type: 'array',
         });
 
-        // Call helper function to save as Excel file
+        // Step 6: Save the Excel file
         this.saveAsExcelFile(excelBuffer, 'city-shipments');
     } else {
         console.error('No valid data available to download.');
     }
 }
-
-
 
   // Helper method to save the Excel file
   private saveAsExcelFile(buffer: any, fileName: string): void {
