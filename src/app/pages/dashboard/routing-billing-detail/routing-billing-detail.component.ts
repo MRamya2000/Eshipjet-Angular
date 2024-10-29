@@ -156,12 +156,15 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
 
         }
         this.dataService.setRoutingAndBillingData(this.shipment);
-      } else if(changes['shipFromData']){
+
+      }
+      
+      else if(changes['shipFromData'] && changes['shipFromData'].previousValue != null ){
         this.additionalOptionPopupData = {
-          returnLabel: this.shipFromData
+          returnLabel: structuredClone(this.shipFromData)
         }
       this.additionalOptPopupData.emit(this.additionalOptionPopupData);
-        this.returnLabelpopUpData = this.shipFromData;
+        this.returnLabelpopUpData = structuredClone(this.shipFromData);
       }
 
     }
@@ -191,7 +194,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
       const value = event?.value?.CarrierName || event.CarrierName;
       this.selectedCarrier = value;
       this.selectedCarrierData = this.detailsData[value] || [];
-      this.additionalOptionPopupData = {...this.popupFieldActionItems[value]};
+      // this.additionalOptionPopupData = {...this.additionalOptionPopupData,...this.popupFieldActionItems[value]};
       if (Object.keys(this.returnLabel).length && this.returnLabel && this.returnLabel?.name == "returnLabel") {
         // this.additionalOptionsFormData.returnLabel = this.returnLabel?.visible;
         this.onAdditionalInfoCheckbox({name:"returnLabel"})
@@ -266,7 +269,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
     this.popupFields = [];
     this.popupCls = "";
     this.openedPopUp = "";
-    this.returnLabelpopUpData = this.getDefaultPopupFieldsData(this.popupFieldActionItems[this.selectedCarrier]);
+    // this.returnLabelpopUpData = this.getDefaultPopupFieldsData(this.popupFieldActionItems[this.selectedCarrier]);
   }
   onAddDetailsDropdownChange(event, data: any) {
   };
