@@ -167,125 +167,154 @@ let fedExFields = [
     cls: "check-container",
     action: true,
     actionCls: "icon-cls",
-    formContainerRequirements :{
-      containerNames:["COD","COD Address"],
-      cls:"nestedContainer-cls"
-    },
+    // formContainerRequirements: {
+    //   containerNames: ["COD", "COD Address"],
+    //   cls: "nestedContainer-cls",
+    // },
     popupTitle: "COD Information",
     popupCls: "codPopUp",
-    popupFields:[[
+    popupFields: [
       {
-        label: "Amount",
-        name: "Amount",
-        type: "text",
-        value: "",
-        mandatory:true
-      },{
-        label: "Add Freight Charges",
-        name: "AddFreightCharges",
-        type: "text",
-        value: "",
-      },{
-        label: "Transportation Charges",
-        name: "TransportationCharges",
-        type: "dropdown",
-        value: "",
-        options:[
-          {label:"Cold SubCharge",value:"ColdSubCharge"},
-          {label:"Net Charge",value:"NetCharge"},
-          {label:"Net Frieght",value:"Net Frieght"},
-          {label:"Total Customer Charge",value:"Total Customer Charge"}
-        ]
-      },{
-        label: "Collection Type",
-        name: "Collection Type",
-        type: "dropdown",
-        value: "",
-        options:[
-          {label:"Any",value:"Any"},
-          {label:"Guarenteed Funds",value:"GuarenteedFunds"},
-          {label:"Cash",value:"Cash"}
-        ]
-      }
+        label: "Contact Info",
+        labelIcon: "assets/images/ph_address-book-bold.png",
+        fields: [
+          {
+            label: "Amount",
+            name: "Amount",
+            type: "text",
+            value: "",
+            mandatory: true,
+            parentName: "cod",
+          },
+          {
+            label: "Add Freight Charges",
+            name: "AddFreightCharges",
+            type: "text",
+            value: "",
+            parentName: "cod",
+          },
+          {
+            label: "Transportation Charges",
+            name: "TransportationCharges",
+            type: "dropdown",
+            value: "",
+            options: [
+              { label: "Cold SubCharge", value: "ColdSubCharge" },
+              { label: "Net Charge", value: "NetCharge" },
+              { label: "Net Frieght", value: "Net Frieght" },
+              {
+                label: "Total Customer Charge",
+                value: "Total Customer Charge",
+              },
+            ],
+            parentName: "cod",
+          },
+          {
+            label: "Collection Type",
+            name: "CollectionType",
+            type: "dropdown",
+            value: "",
+            options: [
+              { label: "Any", value: "Any" },
+              { label: "Guarenteed Funds", value: "GuarenteedFunds" },
+              { label: "Cash", value: "Cash" },
+            ],
+            parentName: "cod",
+          },
+        ],
+      },
+      {
+        label: "Contact Info",
+        labelIcon: "assets/images/ph_address-book-bold.png",
+        fields: [
+          {
+            label: "Contact Name",
+            name: "ContactName",
+            type: "text",
+            value: "",
+            mandatory: true,
+            parentName: "cod",
+          },
+          {
+            label: "Company Name",
+            name: "CompanyName",
+            type: "text",
+            value: "",
+            parentName: "cod",
+          },
+
+          {
+            label: "Address Line 1",
+            name: "AddressLine1",
+            type: "text",
+            value: "",
+            mandatory: true,
+            parentName: "cod",
+          },
+          {
+            label: "Address Line 2",
+            name: "AddressLine2",
+            type: "text",
+            value: "",
+            parentName: "cod",
+          },
+          {
+            label: "Country",
+            name: "Country",
+            type: "dropdown",
+            value: "",
+            options: countries,
+            mandatory: true,
+            parentName: "cod",
+            cls: "equalTwo",
+
+          },
+          {
+            label: "State / Province",
+            name: "State",
+            type: "dropdown",
+            value: "",
+            cls: "equalTwo",
+            mandatory: true,
+            options: [],
+            parentName: "cod",
+          },
+          {
+            label: "City",
+            name: "City",
+            type: "text",
+            value: "",
+            cls: "equalTwo",
+            mandatory: true,
+            parentName: "cod",
+          },
+          {
+            label: "Zip / Postal Code",
+            name: "PostalCode",
+            type: "text",
+            value: "",
+            cls: "equalTwo",
+            mandatory: true,
+            parentName: "cod",
+          },
+          {
+            label: "Phone No",
+            name: "PhoneNo",
+            type: "text",
+            value: "",
+            parentName: "cod",
+          },
+          {
+            label: "Currency",
+            name: "Currency",
+            type: "dropdown",
+            value: "",
+            options: currency,
+            parentName: "cod",
+          },
+        ],
+      },
     ],
-      [
-        {
-          label: "Contact Name",
-          name: "ContactName",
-          type: "text",
-          value: "",
-          mandatory:true
-        },
-        {
-          label: "Company Name",
-          name: "CompanyName",
-          type: "text",
-          value: "",
-        },
-        
-        {
-          label: "Address Line 1",
-          name: "AddressLine1",
-          type: "text",
-          value: "",
-          mandatory:true
-        },{
-          label: "Address Line 2",
-          name: "AddressLine2",
-          type: "text",
-          value: "",
-        },
-        {
-          label: "State / Province",
-          name: "State",
-          type: "dropdown",
-          value: "",
-          cls: "equalTwo",
-          mandatory:true,
-          options:[],
-        },
-        {
-          label: "City",
-          name: "City",
-          type: "text",
-          value: "",
-          cls: "equalTwo",
-          mandatory:true
-        },
-        {
-          label: "Zip / Postal Code",
-          name: "PostalCode",
-          type: "text",
-          value: "",
-          cls: "equalTwo",
-          mandatory:true
-        },
-        {
-          label: "Country",
-          name: "Country",
-          type: "dropdown",
-          value: "",
-          options:countries,
-          mandatory:true
-        },
-        {
-          label: "Phone No",
-          name: "PhoneNo",
-          type: "text",
-          value: "",
-        },
-        {
-          label: "Currency",
-          name: "Currency",
-          type: "dropdown",
-          value: "",
-          options:currency,
-          cls: "equalTwo",
-        }
-        
-        
-      ]
-    ]
   },
   {
     name: "brokerSelect",
@@ -297,155 +326,184 @@ let fedExFields = [
     popupTitle: "Broker Information",
     popupCls: "brokerPopUp",
     itemCls: "brokerInfo-item-cls",
-    popupFields: [[
-      {
-        label: "ID",
-        name: "ID",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
-        label: "Contact Name",
-        name: "ContactName",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
-        label: "Company Name",
-        name: "CompanyName",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      
-      {
-        label: "Address Line 1",
-        name: "AddressLine1",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
-        label: "Address Line 2",
-        name: "AddressLine2",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
-        label: "State / ZIP Code",
-        name: "State",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-doubleitem-cls",
-      },
-      {
-        label: "City",
-        name: "City",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
-        label: "Zip / Postal Code",
-        name: "ZIPCode",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-doubleitem-cls",
-      },
-      {
-        label: "Country",
-        name: "CountryCode",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
-        label: "Phone No",
-        name: "PhoneNo",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
-        label: "Email",
-        name: "EmailAddress",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
-        label: "Fax No",
-        name: "FaxNumber",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
-        label: "Tin Number",
-        name: "TinNumber",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
-        label: "Account No",
-        name: "AccountNumber",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      {
-        label: "Pager No",
-        name: "PagerNumber",
-        type: "text",
-        value: "",
-        cls: "brokerInfo-item-cls",
-      },
-      
-      
-      {
-        label: "Broker Type",
-        name: "BrokerType",
-        type: "dropdown",
-        value: "",
-        cls: "brokerInfo-item-cls",
-        options: [
-          {label:"Import",value:"import"},
-          {label:"Export",value:"export"}
-        ],
-      },
+    popupFields: [{
+        label: "Contact Info",
+        labelIcon: "assets/images/ph_address-book-bold.png",
+        fields: [{
+            label: "ID",
+            name: "ID",
+            type: "text",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            parentName: "brokerSelect",
+          },
+          {
+            label: "Contact Name",
+            name: "ContactName",
+            type: "text",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            parentName: "brokerSelect",
+          },
+          {
+            label: "Company Name",
+            name: "CompanyName",
+            type: "text",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            parentName: "brokerSelect",
+          },
 
-      {
-        label: "Clearence Brokerage",
-        name: "ClearenceBrokerage",
-        type: "dropdown",
-        value: "",
-        cls: "brokerInfo-item-cls",
-        options: [
-          {label:"Broker Inclusive",value:"BrokerInclusive"},
-          {label:"Broker_Inclusive_Non_Resident",value:"Broker_Inclusive_Non_Resident"},
-          {label:"Broker_Select",value:"Broker_Select"},
-          {label:"Broker_Select_Non_Resident",value:"Broker_Select_Non_Resident"},
-          {label:"Broker_Unassigned",value:"Broker_Unassigned"}
+          {
+            label: "Address Line 1",
+            name: "AddressLine1",
+            type: "text",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            parentName: "brokerSelect",
+          },
+          {
+            label: "Address Line 2",
+            name: "AddressLine2",
+            type: "text",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            parentName: "brokerSelect",
+          },
+          {
+            label: "State",
+            name: "State",
+            type: "text",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            parentName: "brokerSelect",
+          },
+          {
+            label: "City",
+            name: "City",
+            type: "text",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            parentName: "brokerSelect",
+          },
+          {
+            label: "Zip / Postal Code",
+            name: "ZIPCode",
+            type: "text",
+            value: "",
+            // cls: "brokerInfo-doubleitem-cls",
+            cls: "brokerInfo-item-cls",
+            parentName: "brokerSelect",
+          },
+          {
+            label: "Country",
+            name: "CountryCode",
+            type: "text",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            parentName: "brokerSelect",
+          },
+          {
+            label: "Phone No",
+            name: "PhoneNo",
+            type: "text",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            parentName: "brokerSelect",
+          },
+          {
+            label: "Email",
+            name: "EmailAddress",
+            type: "text",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            parentName: "brokerSelect",
+          },
+          {
+            label: "Fax No",
+            name: "FaxNumber",
+            type: "text",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            parentName: "brokerSelect",
+          },
+          {
+            label: "Tin Number",
+            name: "TinNumber",
+            type: "text",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            parentName: "brokerSelect",
+          },
+          {
+            label: "Account No",
+            name: "AccountNumber",
+            type: "text",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            parentName: "brokerSelect",
+          },
+          {
+            label: "Pager No",
+            name: "PagerNumber",
+            type: "text",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            parentName: "brokerSelect",
+          },
+
+          {
+            label: "Broker Type",
+            name: "BrokerType",
+            type: "dropdown",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            options: [
+              { label: "Import", value: "import" },
+              { label: "Export", value: "export" },
+            ],
+            parentName: "brokerSelect",
+          },
+
+          {
+            label: "Clearence Brokerage",
+            name: "ClearenceBrokerage",
+            type: "dropdown",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            options: [
+              { label: "Broker Inclusive", value: "BrokerInclusive" },
+              {
+                label: "Broker_Inclusive_Non_Resident",
+                value: "Broker_Inclusive_Non_Resident",
+              },
+              { label: "Broker_Select", value: "Broker_Select" },
+              {
+                label: "Broker_Select_Non_Resident",
+                value: "Broker_Select_Non_Resident",
+              },
+              { label: "Broker_Unassigned", value: "Broker_Unassigned" },
+            ],
+            parentName: "brokerSelect",
+          },
+          {
+            label: " Tin Type",
+            name: "TinType",
+            type: "dropdown",
+            value: "",
+            cls: "brokerInfo-item-cls",
+            options: [
+              { label: "Personal_State", value: "Personal_State" },
+              { label: "Personal_National", value: "Personal_National" },
+              { label: "Business_Union", value: "Business_Union" },
+              { label: "Business_State", value: "Business_State" },
+            ],
+            parentName: "brokerSelect",
+          },
+          {},
         ],
       },
-      {
-        label: " Tin Type",
-        name: "TinType",
-        type: "dropdown",
-        value: "",
-        cls: "brokerInfo-item-cls",
-        options: [
-          {label:"Personal_State",value:"Personal_State"},
-          {label:"Personal_National",value:"Personal_National"},
-          {label:"Business_Union",value:"Business_Union"},
-          {label:"Business_State",value:"Business_State"}
-        ],
-      },{}
-    ]],
+    ],
   },
   {
     name: "holdAtLocation",
@@ -457,66 +515,78 @@ let fedExFields = [
     popupTitle: "Hold Location Information",
     popupCls: "holdlocPopUp",
     popupFields: [
-      [
-        {
-          label: "Contact Name",
-          type: "text",
-          value: "",
-          name: "contactName",
-        },
       {
-        label: "Company Name",
-        name: "companyName",
-        type: "text",
-        value: "",
-      },
-      
-      {
-        label: "Address Line 1",
-        type: "text",
-        value: "",
-        name: "addressLineOne",
-      },
-      {
-        label: "Address Line 2",
-        type: "text",
-        value: "",
-        name: "addressLineTwo",
-      },
-      {
-        label: "State / Province",
-        type: "text",
-        value: "",
-        name: "state",
-        cls: "equalTwo",
-      },
-      {
-        label: "City",
-        type: "text",
-        value: "",
-        name: "city",
-      },
-      {
-        label: "Zip / Postal Code",
-        type: "text",
-        value: "",
-        name: "zipCode",
-      },
-      {
-        label: "Country",
-        type: "text",
-        value: "",
-        name: "country",
-        cls: "equalTwo",
-      },
-      {
-        label: "Phone No",
-        type: "text",
-        value: "",
-        name: "phoneNo",
-      }
-    ]
+        label: "Contact Info",
+        labelIcon: "assets/images/ph_address-book-bold.png",
+        fields: [
+          {
+            label: "Contact Name",
+            type: "text",
+            value: "",
+            name: "contactName",
+            parentName: "holdAtLocation",
+          },
+          {
+            label: "Company Name",
+            name: "companyName",
+            type: "text",
+            value: "",
+            parentName: "holdAtLocation",
+          },
 
+          {
+            label: "Address Line 1",
+            type: "text",
+            value: "",
+            name: "addressLineOne",
+            parentName: "holdAtLocation",
+          },
+          {
+            label: "Address Line 2",
+            type: "text",
+            value: "",
+            name: "addressLineTwo",
+            parentName: "holdAtLocation",
+          },
+          {
+            label: "State / Province",
+            type: "text",
+            value: "",
+            name: "state",
+            // cls: "equalTwo",
+            parentName: "holdAtLocation",
+          },
+          {
+            label: "City",
+            type: "text",
+            value: "",
+            name: "city",
+            parentName: "holdAtLocation",
+          },
+          {
+            label: "Zip / Postal Code",
+            type: "text",
+            value: "",
+            name: "zipCode",
+            parentName: "holdAtLocation",
+          },
+          {
+            label: "Country",
+            type: "text",
+            value: "",
+            name: "country",
+            // cls: "equalTwo",
+            parentName: "holdAtLocation",
+          },
+          {
+            label: "Phone No",
+            type: "text",
+            value: "",
+            name: "phoneNo",
+            parentName: "holdAtLocation",
+          },
+        ],
+      },
     ],
   },
   {
@@ -529,24 +599,25 @@ let fedExFields = [
     popupTitle: "Return Address Information",
     popupCls: "returnLablePopUp",
     popupFields: [
-      {label: "Contact Info",
-        labelIcon:"assets/images/ph_address-book-bold.png",
-        fields:[
+      {
+        label: "Contact Info",
+        labelIcon: "assets/images/ph_address-book-bold.png",
+        fields: [
           {
             label: "Contact Name",
             type: "text",
             value: "",
             name: "CONTACT",
             cls: "px-2",
-            parentName:"returnLabel"
+            parentName: "returnLabel",
           },
-            {
+          {
             label: "Company Name",
             name: "COMPANY",
             type: "text",
             value: "",
-            cls:"ps-0 pe-2",
-            parentName:"returnLabel"
+            cls: "ps-0 pe-2",
+            parentName: "returnLabel",
           },
           {
             label: "Email",
@@ -554,29 +625,29 @@ let fedExFields = [
             value: "",
             name: "EMAIL",
             cls: "pr-2",
-            parentName:"returnLabel"
-          },{
+            parentName: "returnLabel",
+          },
+          {
             label: "Phone No",
             type: "text",
             value: "",
             name: "PHONE",
             cls: "px-2",
-            parentName:"returnLabel"
-          }
-
-        ]
+            parentName: "returnLabel",
+          },
+        ],
       },
       {
         label: "Address Info",
-        labelIcon:"assets/images/ph_address-book-bold.png",
-        fields:[
+        labelIcon: "assets/images/ph_address-book-bold.png",
+        fields: [
           {
             label: "Address Line 1",
             type: "text",
             value: "",
             name: "ADDRESS_LINE1",
             cls: "px-2",
-            parentName:"returnLabel"
+            parentName: "returnLabel",
           },
           {
             label: "Address Line 2",
@@ -584,7 +655,7 @@ let fedExFields = [
             value: "",
             name: "ADDRESS_LINE2",
             cls: "pr-2",
-            parentName:"returnLabel"
+            parentName: "returnLabel",
           },
           {
             label: "Country",
@@ -592,7 +663,7 @@ let fedExFields = [
             value: "",
             name: "COUNTRY",
             cls: "px-2",
-            parentName:"returnLabel"
+            parentName: "returnLabel",
           },
           {
             label: "State / Province",
@@ -600,7 +671,7 @@ let fedExFields = [
             value: "",
             name: "STATE",
             cls: "pr-2",
-            parentName:"returnLabel"
+            parentName: "returnLabel",
           },
           {
             label: "City",
@@ -608,7 +679,7 @@ let fedExFields = [
             value: "",
             name: "CITY",
             cls: "px-2",
-            parentName:"returnLabel"
+            parentName: "returnLabel",
           },
           {
             label: "Zip / Postal Code",
@@ -616,11 +687,10 @@ let fedExFields = [
             value: "",
             name: "ZIPCODE",
             cls: "pr-2",
-            parentName:"returnLabel"
-          }
-
-        ]
-      }
+            parentName: "returnLabel",
+          },
+        ],
+      },
     ],
   },
   {
@@ -662,30 +732,67 @@ let fedExFields = [
 ];
 export const fedExRequirePopupfields = {
   returnLabel: {
-  CONTACT:'Contact',
-  PHONE:'Phone No',
-  ZIPCODE:'Zip code',
-  CITY:'City',
-  STATE:'State / Province',
-  COUNTRY:'Country',
-  ADDRESS_LINE1:'Address Line 1',
-  COMPANY:'Company'
-}
-}
-export const FedExPopupFieldActionItems={
-  returnLabel:{
-    // CONTACT:'',
-    // COMPANY:'',
-    // ADDRESS_LINE1:'',
-    // COUNTRY:"",
-    // STATE:"",
-    // CITY:"",
-    // ZIPCODE:'',
-    // PHONE:"",
+    CONTACT: "Contact",
+    PHONE: "Phone No",
+    ZIPCODE: "Zip code",
+    CITY: "City",
+    STATE: "State / Province",
+    COUNTRY: "Country",
+    ADDRESS_LINE1: "Address Line 1",
+    COMPANY: "Company",
   },
+  cod: {
+    Amount: "Amount",
+    AddFreightCharges: "Freight Charges",
+    TransportationCharges: "Transportation Charges",
+    CollectionType: "Collection Type",
+    ContactName: "Contact Name",
+    CompanyName: "Company Name",
+    AddressLine1: "Address Line 1",
+    AddressLine2: "Address Line 2",
+    State: "State / Province",
+    City: "City",
+    PostalCode: "Zip / Postal Code",
+    Country: "Country",
+    PhoneNo: "Phone No",
+    Currency: "Currency",
+  },
+  brokerSelect: {
+    ID: "ID",
+    ContactName: "Contact Name",
+    CompanyName: "Company Name",
+    AddressLine1: "Address Line 1",
+    AddressLine2: "Address Line 2",
+    State: "State / ZIP Code",
+    City: "City",
+    ZIPCode: "Zip / Postal Code",
+    CountryCode: "Country",
+    PhoneNo: "Phone No",
+    EmailAddress: "Email",
+    FaxNumber: "Fax No",
+    TinNumber: "Tin Number",
+    AccountNumber: "Account No",
+    PagerNumber: "Pager No",
+    BrokerType: "Broker Type",
+    ClearenceBrokerage: "Clearence Brokerage",
+    TinType: " Tin Type",
+  },
+  holdAtLocation: {
+    contactName: "Contact Name",
+    companyName: "Company Name",
+    addressLineOne: "Address Line 1",
+    addressLineTwo: "Address Line 2",
+    state: "State / Province",
+    city: "City",
+    zipCode: "Zip / Postal Code",
+    country: "Country",
+    phoneNo: "Phone No",
+  },
+};
+export const FedExPopupFieldActionItems={
+  returnLabel:{},
   holdAtLocation:{},
   brokerSelect:{},
   cod:{}
 }
 export default fedExFields;
-// addressLineOne,addressLineTwo,addressLineThree,country,state,city,zipCode,phoneNo
