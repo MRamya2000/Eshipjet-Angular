@@ -685,6 +685,10 @@ td[rowspan] {
 
 
 }
+::ng-deep .p-sortable-column:not(.p-highlight):hover {
+  background: #f8f9fa !important;
+  color: #767676 !important;
+}
 ::ng-deep .p-icon{
   width: 1.3rem !important;
   height: 1.3rem !important;

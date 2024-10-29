@@ -4,13 +4,14 @@
     <div class="chat-container" #chatmaincontainer>
       <!-- Logo at the center -->
       <div class="cardsContainer">
-        <ng-container *ngIf="showLogo">
+        <ng-container *ngIf="showLogo && isInputGroupWrapper">
           <div class="logo-center mt-2" style="text-align: center;">
             <img [@fadeOut]="logoState" src="../../assets/images/copilotlogo1.png" alt="Copilot Logo" />
           </div>
 
           <div class="quick-actions mb-3">
-            <div class="action-card" *ngFor="let action of actions" (click)="action.listener()" [ngStyle]="isDarkTheme() ? { 'background-color': '#212121'}:{}">
+            <div class="action-card" *ngFor="let action of actions" (click)="action.listener()"
+              [ngStyle]="isDarkTheme() ? { 'background-color': '#212121'}:{}">
               <img [src]="action.image" alt="{{ action.label }}" class="action-image" />
               <span>{{ action.label }}</span>
             </div>
@@ -18,12 +19,13 @@
           <div class="input-group-wrapper showlogchat" [ngStyle]="isDarkTheme() ? { 'background-color': '#212121'}:{}"
             [ngClass]="{'margin-left-open': isSidebarOpen, 'margin-left-closed': !isSidebarOpen}">
             <div class="p-inputgroup input-group-wrapper-child p-input-icon-right">
-              <img class="chain-link-icon" src="assets/images/chain-link.png" (click)="toggleConnectPopup()" *ngIf="!isDarkTheme()"
-                #chainIcon />
-              <img class="chain-link-icon" *ngIf="isDarkTheme()" src="assets/images/chainLinkDark.png" (click)="toggleConnectPopup()"  />
+              <img class="chain-link-icon" src="assets/images/chain-link.png" (click)="toggleConnectPopup()"
+                *ngIf="!isDarkTheme()" #chainIcon />
+              <img class="chain-link-icon" *ngIf="isDarkTheme()" src="assets/images/chainLinkDark.png"
+                (click)="toggleConnectPopup()" />
               <input class="copilotinput" [(ngModel)]="value"
-              placeholder="Good Afternoon Robert, I'm ready for the task" (keyup.enter)="sendMessage()"
-              type="text" aria-label="Recipient's username" aria-describedby="button-addon2" />
+                placeholder="Good Afternoon Robert, I'm ready for the task" (keyup.enter)="sendMessage()" type="text"
+                aria-label="Recipient's username" aria-describedby="button-addon2" />
               <i class="fa-solid fa-circle-arrow-up" (click)="sendMessage()"></i>
               <!-- Triggers API call when icon is clicked -->
             </div>
@@ -31,8 +33,8 @@
         </ng-container>
       </div>
 
-      <div class="chatcontainer" [ngClass]="{'messageCont-closed': isSidebarOpen, 'messageCont-open': !isSidebarOpen}"
-        #chatContainer>
+      <div class="chatboxcontainer"
+        [ngClass]="{'messageCont-closed': isSidebarOpen, 'messageCont-open': !isSidebarOpen}" #chatContainer>
 
         <!-- Chat Messages -->
         <div *ngFor="let message of messages; let i = index"
@@ -44,7 +46,7 @@
             'to-open': message.author === 'user' && isSidebarOpen,
             'to-closed': message.author === 'user' && !isSidebarOpen
           }" *ngIf="message.type === 'text'"
-          [ngStyle]="isDarkTheme() ? { 'background-color': 'rgb(47 47 47)' , 'color': 'rgb(236 236 236)'}:{}">
+            [ngStyle]="isDarkTheme() ? { 'background-color': 'rgb(47 47 47)' , 'color': 'rgb(236 236 236)'}:{}">
             <!-- <div class="copilot-logo">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div> -->
@@ -53,7 +55,7 @@
 
 
           <!-- Custom Text Message -->
-          <div *ngIf="message.type === 'custom-text'"  class="custom-text-message"
+          <div *ngIf="message.type === 'custom-text'" class="custom-text-message"
             [ngClass]="{'detail-message-closed': isSidebarOpen, 'detail-message-open': !isSidebarOpen}">
             <div class="copilot-logo">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Copilot Logo" />
@@ -70,7 +72,9 @@
             </div>
             <img [src]="message.content" alt="Chatbot Image" />
           </div>
-          <div *ngIf="message.type === 'copilot-json-array'" class="copilot-flex-container largeJsonArray" [ngStyle]="isDarkTheme() ? { 'background-color': 'transparent'}:{}" [ngClass]="{'darkCopilotJsonArray': isDarkTheme()}">
+          <div *ngIf="message.type === 'copilot-json-array'" class="copilot-flex-container largeJsonArray"
+            [ngStyle]="isDarkTheme() ? { 'background-color': 'transparent'}:{}"
+            [ngClass]="{'darkCopilotJsonArray': isDarkTheme()}">
             <div class="copilot-logo">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
@@ -116,9 +120,9 @@
                   </ng-template>
                 </div>
               </ng-template>
-              <div class="download" (click)="downloadExcel(message)">
-                <img  *ngIf="!isDarkTheme()" src="../../assets/images/iconoir_download.png" alt="excel download">
-                <img  *ngIf="isDarkTheme()" src="../../assets/images/backdarkDownload.png" alt="excel download">
+              <div class="download" (click)="downloadSimpleExcel(message)">
+                <img *ngIf="!isDarkTheme()" src="../../assets/images/iconoir_download.png" alt="excel download">
+                <img *ngIf="isDarkTheme()" src="../../assets/images/backdarkDownload.png" alt="excel download">
               </div>
             </div>
 
@@ -144,8 +148,10 @@
 
           <!-- copilot Simple JSON Array Grid -->
 
-          <div *ngIf="message.type === 'copilot-simple-json-array'"  [ngClass]="{'darkcopilot-simple-json-array': isDarkTheme()}" [ngStyle]="isDarkTheme() ? { 'background-color': 'transparent'}:{}"
-            class="copilot-flex-container copilot-simple-json-array" >
+          <div *ngIf="message.type === 'copilot-simple-json-array'"
+            [ngClass]="{'darkcopilot-simple-json-array': isDarkTheme()}"
+            [ngStyle]="isDarkTheme() ? { 'background-color': 'transparent'}:{}"
+            class="copilot-flex-container copilot-simple-json-array">
             <div class="copilot-logo">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
@@ -156,12 +162,18 @@
                 <span>Details found for - {{ message.content.copilotInputMsg }}</span>
               </div>
 
-              <div class="copilotcontent" #copilotSimpleTableContainer
-                [ngClass]="message.content.content?.length > 1 ? 'copilot-simple-json-array-multiple' : 'copilot-simple-json-array-single'">
+              <div class="copilotcontent" #copilotSimpleTableContainer [ngClass]="{
+                'copilot-simple-json-array-multiple': message.content.content?.length > 1,
+                'copilot-simple-json-array-single': message.content.content?.length !< 1,
+                'copilotlighttheme': !isDarkTheme(),
+                'copilotdarktheme': isDarkTheme(),
+                'issingleobject': message.content.content?.length === 1,
+              }">
                 <!-- Display Single Object as Key-Value Pairs -->
                 <ng-container *ngIf="message.content.content?.length === 1; else tableDisplay">
                   <div class="single-object-display">
-                    <div *ngFor="let key of message.content.keys" class="key-value-pair" [ngClass]="isDarkTheme() ? 'tableHeaderDark' : ''">
+                    <div *ngFor="let key of message.content.keys" class="key-value-pair"
+                      [ngClass]="isDarkTheme() ? 'tableHeaderDark' : ''">
                       <span class="key">{{ formatKey(key) | titlecase }}: </span>
                       <!-- Prefix $ if conditions match and the value is a number -->
                       <span *ngIf="message.content.copilotInputMsg && (message.content.copilotInputMsg.includes('cost') || 
@@ -196,9 +208,9 @@
                            
                         }">
                         {{ message.content.copilotInputMsg?.includes('cost') ||
-                        message.content.copilotInputMsg.includes('spent') || 
-                        message.content.copilotInputMsg.includes('spend') || 
-                        message.content.copilotInputMsg.includes('value') || 
+                        message.content.copilotInputMsg.includes('spent') ||
+                        message.content.copilotInputMsg.includes('spend') ||
+                        message.content.copilotInputMsg.includes('value') ||
                         message.content.copilotInputMsg.includes('price') ||
                         message.content.copilotInputMsg?.includes('amount') ? isNumber(item[key]) ? '$':'' : '' }}
                         {{ item[key] || 'N/A' }}
@@ -214,7 +226,7 @@
               <div class="download" (click)="downloadSimpleExcel(message)"
                 [ngClass]="message.content.content?.length > 1 ? 'copilot-simple-json-array-multiple-download' : 'copilot-simple-json-array-single-download'">
                 <img *ngIf="!isDarkTheme()" src="../../assets/images/iconoir_download.png" alt="excel download">
-                <img  *ngIf="isDarkTheme()" src="../../assets/images/backdarkDownload.png" alt="excel download">
+                <img *ngIf="isDarkTheme()" src="../../assets/images/backdarkDownload.png" alt="excel download">
               </div>
             </div>
           </div>
@@ -337,8 +349,10 @@
                 <!-- Feedback and Download All section -->
                 <div *ngIf="shippingLabelDetails.successLabel.length > 0" class="action-icons"
                   style="margin-top: 20px;">
-                  <i style="font-size: 1.1111111111vw; margin-right: 20px;" class="pi pi-download" (click)="downloadAll()"></i>
-                  <i style="font-size: 1.1111111111vw; margin-right: 20px;" class="pi pi-print" (click)="printAll()"></i>
+                  <i style="font-size: 1.1111111111vw; margin-right: 20px;" class="pi pi-download"
+                    (click)="downloadAll()"></i>
+                  <i style="font-size: 1.1111111111vw; margin-right: 20px;" class="pi pi-print"
+                    (click)="printAll()"></i>
 
                 </div>
               </div>
@@ -373,7 +387,7 @@
           </div>
         </div>
 
-        <div class="input-group-wrapper" *ngIf="!showLogo" [ngStyle]="isDarkTheme() ? { 'background-color': '#212121'}:{}"
+        <!-- <div class="input-group-wrapper" 
           [ngClass]="{'margin-left-open': isSidebarOpen, 'margin-left-closed': !isSidebarOpen, 'not-show-logo': !showLogo}">
           <div class="p-inputgroup input-group-wrapper-child p-input-icon-right">
             <img class="chain-link-icon"  *ngIf="!isDarkTheme()" src="assets/images/chain-link.png" (click)="toggleConnectPopup()"  #chainIcon />
@@ -382,9 +396,9 @@
             <input class="copilotinput" [(ngModel)]="value" placeholder="Good Afternoon Robert, I'm ready for the task" (keyup.enter)="sendMessage()"
             type="text" aria-label="Recipient's username" aria-describedby="button-addon2" />
           <i class="fa-solid fa-circle-arrow-up" (click)="sendMessage()"></i>
-            <!-- Triggers API call when icon is clicked -->
           </div>
-        </div>
+        </div> -->
+
 
         <div class="connect-container" *ngIf="showConnect" [ngStyle]="popupPosition">
           <div class="connect-card" *ngFor="let item of connectList">
@@ -395,6 +409,20 @@
             <img src="assets/images/file-upload.png" alt="file upload" />
             <span>Upload from Computer</span>
           </div>
+        </div>
+      </div>
+      <div class="input-group-wrapper" *ngIf="!showLogo && !isInputGroupWrapper" [ngStyle]="isDarkTheme() ? { 'background-color': '#212121'}:{}"
+        [ngClass]="{'margin-left-open': isSidebarOpen, 'margin-left-closed': !isSidebarOpen, 'not-show-logo': !showLogo}">
+        <div class="p-inputgroup input-group-wrapper-child p-input-icon-right">
+          <img class="chain-link-icon" *ngIf="!isDarkTheme()" src="assets/images/chain-link.png"
+            (click)="toggleConnectPopup()" #chainIcon />
+          <img class="chain-link-icon" *ngIf="isDarkTheme()" src="assets/images/chainLinkDark.png"
+            (click)="toggleConnectPopup()" />
+
+          <input class="copilotinput" [(ngModel)]="value" placeholder="Good Afternoon Robert, I'm ready for the task"
+            (keyup.enter)="sendMessage()" type="text" aria-label="Recipient's username"
+            aria-describedby="button-addon2" />
+          <i class="fa-solid fa-circle-arrow-up" (click)="sendMessage()"></i>
         </div>
       </div>
     </div>

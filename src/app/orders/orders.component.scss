@@ -2,7 +2,7 @@
 
 // Filter Popup Css Start
 ::ng-deep .p-icon{
-  width: 12px !important;
+  width: 1.3rem !important;
   height: 1.3rem !important;
 }
 ::ng-deep .footer-apply .p-button .p-button-label {
@@ -87,8 +87,8 @@ label{
 
 
 ::ng-deep .p-sortable-column:not(.p-highlight):hover {
-    background: none !important;
-    color: #fff !important;
+  background: #f8f9fa !important;
+  color: #767676 !important;
   }
   
  

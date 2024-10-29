@@ -529,96 +529,98 @@ let fedExFields = [
     popupTitle: "Return Address Information",
     popupCls: "returnLablePopUp",
     popupFields: [
-      [{
-        label: "Contact Name",
-        type: "text",
-        value: "",
-        name: "CONTACT",
-        cls: "px-2",
-        parentName:"returnLabel"
-      },
-        {
-        label: "Company Name",
-        name: "COMPANY",
-        type: "text",
-        value: "",
-        cls:"ps-0 pe-2",
-        parentName:"returnLabel"
-      },
-      
-      {
-        label: "Address Line 1",
-        type: "text",
-        value: "",
-        name: "ADDRESS_LINE1",
-        cls: "px-2",
-        parentName:"returnLabel"
-      },
-      {
-        label: "Address Line 2",
-        type: "text",
-        value: "",
-        name: "ADDRESS_LINE2",
-        cls: "pr-2",
-        parentName:"returnLabel"
-      },
-      {
-        label: "Address Line 3",
-        type: "text",
-        value: "",
-        name: "ADDRESS_LINE3",
-        cls: "px-2",
-        parentName:"returnLabel" 
+      {label: "Contact Info",
+        labelIcon:"assets/images/ph_address-book-bold.png",
+        fields:[
+          {
+            label: "Contact Name",
+            type: "text",
+            value: "",
+            name: "CONTACT",
+            cls: "px-2",
+            parentName:"returnLabel"
+          },
+            {
+            label: "Company Name",
+            name: "COMPANY",
+            type: "text",
+            value: "",
+            cls:"ps-0 pe-2",
+            parentName:"returnLabel"
+          },
+          {
+            label: "Email",
+            type: "text",
+            value: "",
+            name: "EMAIL",
+            cls: "pr-2",
+            parentName:"returnLabel"
+          },{
+            label: "Phone No",
+            type: "text",
+            value: "",
+            name: "PHONE",
+            cls: "px-2",
+            parentName:"returnLabel"
+          }
+
+        ]
       },
       {
-        label: "Country",
-        type: "text",
-        value: "",
-        name: "COUNTRY",
-        cls: "equalTwo",
-        parentName:"returnLabel"
-      },
-      {
-        label: "State / Province",
-        type: "text",
-        value: "",
-        name: "STATE",
-        cls: "equalTwo pr-2",
-        parentName:"returnLabel"
-      },
-      {
-        label: "City",
-        type: "text",
-        value: "",
-        name: "CITY",
-        cls: "px-2",
-        parentName:"returnLabel"
-      },
-      {
-        label: "Zip / Postal Code",
-        type: "text",
-        value: "",
-        name: "ZIPCODE",
-        cls: "pr-2",
-        parentName:"returnLabel"
-      },
-      {
-        label: "Phone No",
-        type: "text",
-        value: "",
-        name: "PHONE",
-        cls: "px-2",
-        parentName:"returnLabel"
-      },
-    
-      {
-        label: "Email",
-        type: "text",
-        value: "",
-        name: "EMAIL",
-        cls: "pr-2",
-        parentName:"returnLabel"
-      }]
+        label: "Address Info",
+        labelIcon:"assets/images/ph_address-book-bold.png",
+        fields:[
+          {
+            label: "Address Line 1",
+            type: "text",
+            value: "",
+            name: "ADDRESS_LINE1",
+            cls: "px-2",
+            parentName:"returnLabel"
+          },
+          {
+            label: "Address Line 2",
+            type: "text",
+            value: "",
+            name: "ADDRESS_LINE2",
+            cls: "pr-2",
+            parentName:"returnLabel"
+          },
+          {
+            label: "Country",
+            type: "text",
+            value: "",
+            name: "COUNTRY",
+            cls: "px-2",
+            parentName:"returnLabel"
+          },
+          {
+            label: "State / Province",
+            type: "text",
+            value: "",
+            name: "STATE",
+            cls: "pr-2",
+            parentName:"returnLabel"
+          },
+          {
+            label: "City",
+            type: "text",
+            value: "",
+            name: "CITY",
+            cls: "px-2",
+            parentName:"returnLabel"
+          },
+          {
+            label: "Zip / Postal Code",
+            type: "text",
+            value: "",
+            name: "ZIPCODE",
+            cls: "pr-2",
+            parentName:"returnLabel"
+          }
+
+        ]
+      }
     ],
   },
   {

@@ -334,116 +334,47 @@ export class CopilotComponent
   getKeys(obj: any): string[] {
     return Object.keys(obj);
   }
-  // downloadExcel(): void {
-  //   const copilotMessage = this.messages.find(
-  //     (msg) => msg.type === 'copilot-json-array'
-  //   );
-
-  //   // Ensure the message and its content exist
-  //   if (copilotMessage && Array.isArray(copilotMessage.content)) {
-  //     const content = copilotMessage.content;
-
-  //     // Transform data to match the structure in the UI
-  //     const transformedData = content.map((item) =>
-  //       this.copilotColumns.reduce((acc, column) => {
-  //         acc[column.header] = this.getNestedValue(item, column.fieldName);
-  //         return acc;
-  //       }, {})
-  //     );
-
-  //     // Generate Excel worksheet from the transformed data
-  //     const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(transformedData);
-
-  //     // Create workbook and add the worksheet
-  //     const workbook: XLSX.WorkBook = {
-  //       Sheets: { Data: worksheet },
-  //       SheetNames: ['Data'],
-  //     };
-
-  //     // Generate Excel buffer
-  //     const excelBuffer: any = XLSX.write(workbook, {
-  //       bookType: 'xlsx',
-  //       type: 'array',
-  //     });
-
-  //     // Trigger file download
-  //     this.saveAsExcelFile(excelBuffer, 'copilot-data');
-  //   } else {
-  //     console.error('No valid message content found.');
-  //   }
-  // }
-  downloadExcel(message): void {
-    const content = message.content.content; // Extract the grid data
-
-    if (Array.isArray(content)) {
-      const transformedData = content.map((item) =>
-        this.copilotColumns.reduce((acc, column) => {
-          acc[column.header] = this.utilityService.getNestedValue(
-            item,
-            column.fieldName
-          );
-          return acc;
-        }, {})
-      );
-
-      const worksheet: XLSX.WorkSheet =
-        XLSX.utils.json_to_sheet(transformedData);
-      const workbook: XLSX.WorkBook = {
-        Sheets: { Data: worksheet },
-        SheetNames: ['Data'],
-      };
-
-      const excelBuffer: any = XLSX.write(workbook, {
-        bookType: 'xlsx',
-        type: 'array',
-      });
-
-      this.saveAsExcelFile(
-        excelBuffer,
-        `copilot-data-${message.content.copilotInputMsg.replace(/\s/g, '_')}`
-      );
-    } else {
-      console.error('No valid message content found.');
-    }
-  }
+  
 
 
-downloadSimpleExcel(data): void {
-    const content = data.content.content;
+  downloadSimpleExcel(data): void {
+    const content = data?.content?.content;
+
     if (Array.isArray(content) && content.length > 0) {
-      const keys = Object.keys(content[0]);
-        // Prepare data for Excel sheet
-        const transformedData = content.map((item) =>
-          keys.reduce((acc, key) => {
-              acc[key] = item[key] || 'N/A'; // Replace null or undefined values with 'N/A'
-              return acc;
-          }, {})
-      );
+        // Step 1: Get all unique keys from all objects in the array
+        const keys = Array.from(
+            new Set(content.flatMap(item => Object.keys(item)))
+        );
 
+        // Step 2: Transform data to ensure each row has all keys
+        const transformedData = content.map(item =>
+            keys.reduce((acc, key) => {
+                acc[key] = item[key] !== undefined && item[key] !== null ? item[key] : 'N/A'; // Handle null/undefined
+                return acc;
+            }, {})
+        );
 
-        // Create a new worksheet
+        // Step 3: Create a new worksheet
         const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(transformedData);
 
-        // Create a new workbook
+        // Step 4: Create a new workbook
         const workbook: XLSX.WorkBook = {
             Sheets: { Data: worksheet },
             SheetNames: ['Data'],
         };
 
-        // Convert the workbook to a buffer
+        // Step 5: Convert the workbook to a buffer
         const excelBuffer: any = XLSX.write(workbook, {
             bookType: 'xlsx',
             type: 'array',
         });
 
-        // Call helper function to save as Excel file
-        this.saveAsExcelFile(excelBuffer, 'city-shipments');
+        // Step 6: Save the Excel file
+        this.saveAsExcelFile(excelBuffer, `copilot-data-${data.content.copilotInputMsg.replace(/\s/g, '_')}`);
     } else {
         console.error('No valid data available to download.');
     }
 }
-
-
 
   // Helper method to save the Excel file
   private saveAsExcelFile(buffer: any, fileName: string): void {
@@ -515,9 +446,12 @@ downloadSimpleExcel(data): void {
   public formatKey(key: string): string {
     return key.replace(/_/g, ' ');
   }
+  isInputGroupWrapper:boolean;
   transformedData: any;
+  
   ngOnInit(): void {
     // this.sendMessage();
+    this.isInputGroupWrapper = true;
     this.sidebarService.sidebarState$.subscribe((state: boolean) => {
       this.isSidebarOpen = state;
       console.log('Sidebar state changed:', state); // Check if state change is triggered
@@ -730,33 +664,7 @@ downloadSimpleExcel(data): void {
   isDarkTheme(): boolean {
     return this.currentTheme === 'dark';
   }
-  // copilot.component.ts
-  // private processResponseData(transformedData: any[]) {
-  //   // Check if container width is available, set it if not
-  //   if (!this.utilityService.containerWidth && this.copilotTableContainer) {
-  //       setTimeout(() => {
-  //           const width = this.copilotTableContainer.nativeElement.offsetWidth;
-  //           this.utilityService.setContainerWidth(width);
-
-  //           // Process the data after the width is set
-  //           this.processDataAndCalculateWidths(transformedData);
-  //       }, 0);
-  //   } else {
-  //       // If width is already set, proceed with data processing directly
-  //       this.processDataAndCalculateWidths(transformedData);
-  //   }
-  // }
-
-  // private processDataAndCalculateWidths(transformedData: any[]) {
-  //   // Logic to process data
-  //   this.gridData = transformedData;
-
-  //   // Calculate widths using available container width
-  //   this.columnWidths = this.utilityService.calculateColumnWidths(this.gridData);
-
-  //   // Emit the processed data to the service
-  //   this.copilotChatbotService.updateConversation(this.gridData, this.lastUserInput);
-  // }
+  
 
   ngAfterViewInit(): void {
     // Ensure columns are adjusted after view initializes
@@ -914,7 +822,9 @@ downloadSimpleExcel(data): void {
   }
   sendMessage() {
     // this.value = "show me personal shipments";
-    this.showLogo = this.value === '';
+    if(this.value.trim() !== ""){
+    this.isInputGroupWrapper = false;
+    this.showLogo = false;
     this.gridData = [];
     const userInput = this.value.trim().toLowerCase();
     this.copilotInputMsg = this.value;
@@ -2012,8 +1922,9 @@ downloadSimpleExcel(data): void {
     this.timeOfDay = "I'm ready for the task";
     // Scroll after the message is added
     // setTimeout(() => this.scrollToBottom(), 0); // Scroll after view has updated
-    this.adjustChatContainerHeight();
+    // this.adjustChatContainerHeight();
     setTimeout(() => this.scrollToBottom(), 0);
+  }
   }
 
   isDynamicQuery(input: string): boolean {

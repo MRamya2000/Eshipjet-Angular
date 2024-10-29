@@ -85,10 +85,16 @@
   width: 1.3rem !important;
   height: 1.3rem !important;
 }
-::ng-deep .close-icon-container { 
-  padding: 26px !important;
+// ::ng-deep .close-icon-container { 
+//   padding: 26px !important;
+// }
+::ng-deep .p-sortable-column:not(.p-highlight):hover {
+  background: #f8f9fa !important;
+  color: #767676 !important;
 }
-
+:host ::ng-deep .custom-paginator > .p-button {
+  color: #030927 !important;
+}
 ::ng-deep .footer-reset .p-button .p-button-label {
   float: right;
   background: #ffffff;
@@ -509,10 +515,10 @@ td[rowspan] {
   
   :host ::ng-deep .p-sidebar-header { 
     padding: 10px !important;
-   background-color: #F5F5F5 !important;
+  //  background-color: #F5F5F5 !important;
     font-family: AvenirNextCyrMedium !important;
     box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
-    height: 70px !important;
+    height: 68px !important;
   }
 
   ::ng-deep .return-info-card .p-card .p-card-body {
@@ -576,25 +582,55 @@ td[rowspan] {
   margin: 0px !important;
 }
 
-.close-icon-container[_ngcontent-ng-c1804088513] {
+.close-icon-container {
   position: absolute;
   top: 0;
   right: 0;
   display: flex;
   align-items: center;
+  justify-content: center;
   cursor: pointer;
-  padding: 20px;
+  padding: 22px;
   border-left: 1px solid gray;
   background-color: transparent;
   transition: background-color 0.3s;
 }
 
 .close-icon-container:hover {
-  background-color: #2f4169;
+  background-color: #DA4345;
+}
+
+.close-icon-container:hover .close-icon-tag {
+  filter: brightness(0) invert(1);
+}
+
+.close-icon-tag {
+  background-color: transparent !important;
+  display: inline-block;
+  height: 24px; 
+  width: 24px;
+}
+
+::ng-deep .frieghtCancelBtn {
+  color: #030e4c !important;
+  background-color: #fff !important;
+  font-family: AvenirNextCyrMedium !important;
+  border-radius: 4px !important;
+  border: 1px solid #030E4C !important;
+  font-size: 16px !important;
+  padding: 7px 30px;
+}
+::ng-deep .frieghtCancelBtn:focus{
+  border:1px solid #DA4345 !important;
+}
+::ng-deep .frieghtCancelBtn:hover{
+  color: #fff !important;
+  background-color:#DA4345 !important;
+  border: 1px solid #DA4345!important;
 }
 
 ::ng-deep .p-sidebar-header {
-  background-color: #f5f5f5 !important;
+  // background-color: #f5f5f5 !important;
   font-family: AvenirNextCyrMedium !important;
   box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
 }
@@ -605,28 +641,6 @@ td[rowspan] {
   align-items: center;
   width: 100%;
   padding: 6.5px;
-}
-
-.close-icon-container {
-  position: absolute;
-  top: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  padding: 16px;
-  border-left: 1px solid gray;
-  background-color: transparent;
-  transition: background-color 0.3s;
-  margin-top: -11px;
-}
-
-.close-icon:hover {
-    background-color: transparent !important;
-}
-
-::ng-deep .close-icon-container:hover .close-icon {
-  filter: brightness(0) invert(1);
 }
 
 ::ng-deep .returnlabel-img {

@@ -250,6 +250,7 @@
   flex-direction: column;
   margin-top: 12px;
   width:49%;
+  padding-left: 0 !important;
 }
 .equalTwo{
   width:24%;
@@ -376,7 +377,7 @@
 .poup-content {
     background: #fff !important;
     border-radius: 4px !important;
-    height: 417px;
+    height: auto;
     padding: 0.5rem !important;
     padding-left: 15px !important;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -431,4 +432,12 @@
   height: 125%;
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 1000;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 19.6px;
+  text-align: left;
+  color: #393A3D;
 }

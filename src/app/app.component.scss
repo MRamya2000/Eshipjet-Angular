@@ -54,10 +54,11 @@ color: black;
 .loader-overlay.dark{
 background-color: #333;
 opacity: 0.9;
+color: white;
 }
 .loader-container.dark {
-background-color: #333; /* Dark background */
-color: white;
+// background-color: #333; /* Dark background */
+// color: white;
 }
 
 .loader-logo.light {

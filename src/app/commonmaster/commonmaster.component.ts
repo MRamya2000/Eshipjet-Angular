@@ -559,5 +559,16 @@ valueLimitOnInputChange(field) {
   }
   
 }
+
+dimensionValidateInput(event: Event, fieldName) {
+  const inputElement = event.target as HTMLInputElement;
+  const inputValue = inputElement.value;
+  const pattern = /^[0-9Xx]*$/;
+  const filteredValue = inputValue.split('').filter(char => pattern.test(char)).join('');
+  inputElement.value = filteredValue.toUpperCase(); 
+  this.masterFormData[fieldName]=filteredValue.toUpperCase(); 
+ 
+}
+
 }
 

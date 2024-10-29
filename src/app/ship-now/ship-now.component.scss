@@ -48,7 +48,12 @@
 .close-icon-container:hover .close-icon-tag {
   filter: brightness(0) invert(1); 
 }
-
+:host ::ng-deep .custom-paginator > .p-button {
+  color: #030927 !important;
+}
+::ng-deep .p-button{
+  color:rgba(142, 144, 150, 1)  !important;
+}
 .close-icon-tag:hover {
   background-color: transparent !important;
 }

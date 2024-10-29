@@ -255,7 +255,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   returnLabelChecked: boolean;
   returnLabelPopup: boolean;
   returnLabelpopUpData: any = {}
-  returnLabelPopupFields = [[
+  returnLabelContactFields = [[
     {
       label: "Contact Name",
       type: "text",
@@ -276,6 +276,26 @@ export class ShipRequestModalComponent implements AfterContentInit {
     },
 
     {
+      label: "Phone No",
+      type: "text",
+      value: "",
+      name: "PHONE",
+      parentName: "returnLabel",
+      maxlength:20,
+    },
+
+    {
+      label: "Email",
+      type: "text",
+      value: "",
+      name: "EMAIL",
+      cls: "pr-2",
+      parentName: "returnLabel",
+      maxlength:50,
+    }
+  ]];
+  returnlableAddressFields = [[
+    {
       label: "Address Line 1",
       type: "text",
       value: "",
@@ -289,15 +309,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       type: "text",
       value: "",
       name: "ADDRESS_LINE2",
-      parentName: "returnLabel",
-      maxlength:35,
-    },
-    {
-      label: "Address Line 3",
-      type: "text",
-      value: "",
-      name: "ADDRESS_LINE3",
-      cls: "pr-2",
       parentName: "returnLabel",
       maxlength:35,
     },
@@ -336,25 +347,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       parentName: "returnLabel",
       maxlength:15,
     },
-    {
-      label: "Phone No",
-      type: "text",
-      value: "",
-      name: "PHONE",
-      parentName: "returnLabel",
-      maxlength:20,
-    },
-
-    {
-      label: "Email",
-      type: "text",
-      value: "",
-      name: "EMAIL",
-      cls: "pr-2",
-      parentName: "returnLabel",
-      maxlength:50,
-    }
-  ]];
+  ]]
   returnLabelReqFields: any = {
     CONTACT: 'Contact',
     PHONE: 'Phone No',
@@ -478,6 +471,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.returnLabelPopup = false;
     this.returnLabelActionCls = "returnLable_icon_disable";
     this.products = [{}];
+    this.ngOnInit();
 
     // Remove "COPY-638" from the URL without reloading
     const currentUrl = window.location.href;
@@ -550,94 +544,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     console.log(this.userDetails);
     this.activeTabIndex = 1;
     this.selectedFilter = this.filters[0];
-    this.shipment = {
-      HeaderInfo: {
-        FeederSystem: '',
-        DocumentType: '',
-        ShipDate: '',
-        CreatedDate: '',
-        DocumentNumber: '',
-        Location: this.locationId,
-        ShipmentType: '',
-        Status: 'Open',
-        requester: '',
-      },
-      CarrierDetails: {
-        Carrier: '',
-        ShippingAccount: '',
-        PaymentType: '',
-        BillingAccount: '',
-        BillingCountry: '',
-        BillingZipCode: '',
-        Note: '',
-        Reference1: '',
-        Reference2: '',
-        Reference3: '',
-        Reference4: '',
-        ServiceName: '',
-        costCenter: '',
-        PoNo: '',
-        InvoiceNo: '',
-      },
-      ShipFrom: {
-        COMPANY: '',
-        CONTACT: '',
-        ADDRESS_LINE1: '',
-        ADDRESS_LINE2: '',
-        ADDRESS_LINE3: '',
-        CITY: '',
-        STATE: '',
-        ZIPCODE: '',
-        COUNTRY: '',
-        PHONE: '',
-        EMAIL: '',
-        AddressType: '',
-      },
-      ShipTo: {
-        COMPANY: '',
-        CONTACT: '',
-        ADDRESS_LINE1: '',
-        ADDRESS_LINE2: '',
-        ADDRESS_LINE3: '',
-        CITY: '',
-        STATE: '',
-        ZIPCODE: '',
-        COUNTRY: '',
-        PHONE: '',
-        EMAIL: '',
-        AddressType: '',
-      },
-      InternationalDetails: {},
-      Items: this.products,
-      Packages: [],
-      Shipper: {
-        COMPANY: '',
-        CONTACT: '',
-        ADDRESS_LINE1: '',
-        ADDRESS_LINE2: '',
-        ADDRESS_LINE3: '',
-        CITY: '',
-        STATE: '',
-        ZIPCODE: '',
-        COUNTRY: '',
-        PHONE: '',
-        EMAIL: '',
-      },
-      SoldTo: {
-        COMPANY: '',
-        CONTACT: '',
-        ADDRESS_LINE1: '',
-        ADDRESS_LINE2: '',
-        ADDRESS_LINE3: '',
-        CITY: '',
-        STATE: '',
-        ZIPCODE: '',
-        COUNTRY: '',
-        PHONE: '',
-        EMAIL: '',
-      },
-      ShipmentLevelServices: {},
-    };
+    this.resetShipment();
 
     this.paymentTypes = [
       { label: 'Sender', value: 'Sender' },
@@ -1852,8 +1759,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     console.log(`Total Weight: ${totalWeight}`); // This will output the correct total weight
     // Prepare the payload
+    const filterProducts = this.products
+      .filter(product =>
+        (product?.ProductNo || product?.ItemNo)&&
+        product?.Description
+      )
     const payload = {
-      ItemsInfo: this.products.map(product => ({
+      ItemsInfo: filterProducts.map(product => ({
         ...product,
         partialQuantity: 0,
         balanceQuantity: 0
@@ -1870,15 +1782,15 @@ export class ShipRequestModalComponent implements AfterContentInit {
       let res = response;
       if (res && res.ItemsInfo) {
         // Mapping ItemsInfo from response to package structure
-        const newPackages = res.ItemsInfo.map(item => ({
-          ItemsInfo: [{
-            ItemNo: item.ItemNo,  // Update with your logic
-            ProductNo: item.ProductNo,  // Ensure the casing matches the response
-            Description: item.Description || '',  // Map Description if available
+        const newPackages = [{
+          ItemsInfo: res.ItemsInfo.map(item => ({
+            ItemNo: item.ItemNo,
+            ProductNo: item.ProductNo,
+            Description: item.Description || '',
             IsDG: false,
             UnitCost: '',  // Map UnitCost if needed
             UnitWeight: item.UnitWeight,
-            Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension),  // Map Dimension if available
+            Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension),
             HTSCode: '',
             ECCN: '',
             UN: '',
@@ -1890,21 +1802,22 @@ export class ShipRequestModalComponent implements AfterContentInit {
             IsStackable: null,
             IsActive: true,
             LocationId: '',
-            id: item.id || 1,  // You can use item.id if available, else default to 1
+            id: item.id || 1,
             Sno: 1,
             Quantity: item.Quantity,
             Partial: item.Quantity,
             Balance: 0
-          }],
+          })),
           SpecialServices: {},  // Retain special services if needed
-          Weightunits: res.Weightunits || '',  // Use the weight unit from the response
-          DimensionUnits: res.DimensionUnits || '',  // Ensure DimensionUnits are mapped if available
-          Sno: 1,  // This can be adjusted as needed
-          HU: res.HU,  // Use the HU from the response
-          Weight: res.Weight ? res.Weight.toString() : '0',  // Ensure weight is converted to string if exists
+          Weightunits: res.Weightunits || '',
+          DimensionUnits: res.DimensionUnits || '',
+          Sno: 1,  // Adjust as needed
+          HU: res.HU,
+          Weight: res.Weight ? res.Weight.toString() : '0',
           Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension,
-          PackageSpecialServiceTyeps: []  // Can be updated as needed
-        }));
+          PackageSpecialServiceTyeps: []
+        }];
+        
         // Copying current shipment data
         console.log(shipmentData);
         console.log("newPackages",newPackages);
@@ -1958,6 +1871,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.Items = this.products.filter(
         (product) => product.ProductNo
       );
+      this.shipment.Items.forEach(item=>{
+        item.Dimension=item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension)
+      });
       this.shipment.HeaderInfo.Status = 'Open';
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
       if (type === 'save') {
@@ -1990,7 +1906,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.xfservice.saveShipRequest(this.shipment).subscribe(
           {
             next: (response) => {
-              this.triggerMail(response.DocumentNumber);
+              if(typeof response === 'string'){
+              response= JSON.parse(response)
+              }
+              const documentNo= response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+              this.triggerMail(documentNo);
               if (response.id) {
                 console.log("Here");
                 const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
@@ -2485,7 +2405,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.dimensionForm.LocationId = this.locationId
       const dimesionValue = String(this.dimensionForm.Length).trim() + 'X' + String(this.dimensionForm.Width).trim() + 'X' + String(this.dimensionForm.Height).trim()
       this.dimensionForm.dimensionvalue = dimesionValue
-      this.xfservice.saveRecordData('dimensions', this.dimensionForm).subscribe(
+      this.xfservice.postMasters('dimensions', this.dimensionForm).subscribe(
         (response) => {
           this.refreshDimensionOptions();
           this.dimensionOver.hide();
@@ -2506,6 +2426,17 @@ export class ShipRequestModalComponent implements AfterContentInit {
       event.preventDefault();
     }
   }
+
+
+  dimensionValidateInput(event: Event, rowIndex) {
+    const inputElement = event.target as HTMLInputElement;
+    const inputValue = inputElement.value;
+    const pattern = /^[0-9Xx]*$/;
+    const filteredValue = inputValue.split('').filter(char => pattern.test(char)).join('');
+    inputElement.value = filteredValue.toUpperCase(); 
+    this.products[rowIndex]['Dimension']=filteredValue.toUpperCase();   
+  }
+  
 
   onInputChange(field) {
     const value = this.dimensionForm[field];
@@ -2895,7 +2826,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   validateRateShopCarrier(xitem: any, locationId?) {
     if (
-      ((xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS') || (xitem.Carrier == 'FedEx' || xitem.Carrier == 'UPS')) &&
+      ((xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS' || xitem.CarrierName == 'DHL' || xitem.CarrierName == 'USPS') || (xitem.Carrier == 'FedEx' || xitem.Carrier == 'UPS' || xitem.Carrier == 'DHL' || xitem.Carrier == 'USPS')) &&
       xitem.Password &&
       xitem.UserId &&
       xitem.Account &&
@@ -3253,7 +3184,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       // });
       // Handle DHL specific cases
       if (payload.CarrierDetails.Carrier === "DHL") {
-        carrierName = "mydhl";
+        //carrierName = "mydhl";
 
         // Parse and validate ShipDate
         const shipDate = new Date(payload.HeaderInfo.ShipDate); // Use existing ShipDate
@@ -3955,6 +3886,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.Items = this.products.filter(
         (product) => product.ProductNo
       );
+      this.shipment.Items.forEach(item=>{
+        item.Dimension=item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension)
+      });
       this.shipment.HeaderInfo.Status = 'Open';
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
   
@@ -4076,5 +4010,95 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
   }
   
+  resetShipment(){
+    this.shipment = {
+      HeaderInfo: {
+        FeederSystem: '',
+        DocumentType: '',
+        ShipDate: '',
+        CreatedDate: '',
+        DocumentNumber: '',
+        Location: this.locationId,
+        ShipmentType: '',
+        Status: 'Open',
+        requester: '',
+      },
+      CarrierDetails: {
+        Carrier: '',
+        ShippingAccount: '',
+        PaymentType: '',
+        BillingAccount: '',
+        BillingCountry: '',
+        BillingZipCode: '',
+        Note: '',
+        Reference1: '',
+        Reference2: '',
+        Reference3: '',
+        Reference4: '',
+        ServiceName: '',
+        costCenter: '',
+        PoNo: '',
+        InvoiceNo: '',
+      },
+      ShipFrom: {
+        COMPANY: '',
+        CONTACT: '',
+        ADDRESS_LINE1: '',
+        ADDRESS_LINE2: '',
+        ADDRESS_LINE3: '',
+        CITY: '',
+        STATE: '',
+        ZIPCODE: '',
+        COUNTRY: '',
+        PHONE: '',
+        EMAIL: '',
+        AddressType: '',
+      },
+      ShipTo: {
+        COMPANY: '',
+        CONTACT: '',
+        ADDRESS_LINE1: '',
+        ADDRESS_LINE2: '',
+        ADDRESS_LINE3: '',
+        CITY: '',
+        STATE: '',
+        ZIPCODE: '',
+        COUNTRY: '',
+        PHONE: '',
+        EMAIL: '',
+        AddressType: '',
+      },
+      InternationalDetails: {},
+      Items: this.products,
+      Packages: [],
+      Shipper: {
+        COMPANY: '',
+        CONTACT: '',
+        ADDRESS_LINE1: '',
+        ADDRESS_LINE2: '',
+        ADDRESS_LINE3: '',
+        CITY: '',
+        STATE: '',
+        ZIPCODE: '',
+        COUNTRY: '',
+        PHONE: '',
+        EMAIL: '',
+      },
+      SoldTo: {
+        COMPANY: '',
+        CONTACT: '',
+        ADDRESS_LINE1: '',
+        ADDRESS_LINE2: '',
+        ADDRESS_LINE3: '',
+        CITY: '',
+        STATE: '',
+        ZIPCODE: '',
+        COUNTRY: '',
+        PHONE: '',
+        EMAIL: '',
+      },
+      ShipmentLevelServices: {},
+    };
+  }
 
 }
