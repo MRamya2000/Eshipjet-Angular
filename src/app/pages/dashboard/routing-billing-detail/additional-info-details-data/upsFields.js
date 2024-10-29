@@ -300,6 +300,15 @@ let upsFields = [
   },
 ];
 export const UPSPopupFieldActionItems={
-  returnLabel:{}
+  returnLabel: {
+    CONTACT: "Contact",
+    PHONE: "Phone No",
+    ZIPCODE: "Zip code",
+    CITY: "City",
+    STATE: "State / Province",
+    COUNTRY: "Country",
+    ADDRESS_LINE1: "Address Line 1",
+    COMPANY: "Company",
+  }
 }
  export default upsFields;
