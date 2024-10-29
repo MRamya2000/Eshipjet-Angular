@@ -168,7 +168,9 @@
                 'copilotlighttheme': !isDarkTheme(),
                 'copilotdarktheme': isDarkTheme(),
                 'issingleobject': message.content.content?.length === 1,
-              }">
+              }"
+              
+              >
                 <!-- Display Single Object as Key-Value Pairs -->
                 <ng-container *ngIf="message.content.content?.length === 1; else tableDisplay">
                   <div class="single-object-display">
@@ -231,6 +233,71 @@
             </div>
           </div>
 
+           <!-- copilot general JSON Array Grid -->
+
+           <div *ngIf="message.type === 'copilot-general-json-array'"
+            [ngClass]="{'darkcopilot-simple-json-array': isDarkTheme()}"
+            [ngStyle]="isDarkTheme() ? { 'background-color': 'transparent'}:{}"
+            class="copilot-flex-container copilot-simple-json-array">
+            <div class="copilot-logo">
+              <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
+            </div>
+            <div class="copilot-main-container">
+              <!-- Header Section -->
+              <div class="bot-response-title">
+
+                <span>Details found for - {{ message.content.copilotInputMsg }}</span>
+              </div>
+
+              <div class="copilotcontent" #copilotSimpleTableContainer [ngClass]="{
+                'copilot-simple-json-array-multiple': message.content.content?.length > 1,
+                'copilot-simple-json-array-single': message.content.content?.length !< 1,
+                'copilotlighttheme': !isDarkTheme(),
+                'copilotdarktheme': isDarkTheme(),
+                'issingleobject': message.content.content?.length === 1,
+              }">
+                
+
+                <ng-template>
+                  <div class="flex-row header-row" *ngIf="message.content.keys.length > 0">
+                    <div *ngFor="let key of message.content.keys" class="flex-item-header"
+                      [ngClass]="{ 'align-right': message.content.alignmentKeys[key] }"
+                      [ngStyle]="{ 'max-width.px': message.content.columnWidths[key], 'flex': '1' }">
+                      {{ formatKey(key) | titlecase }}
+                    </div>
+                  </div>
+
+                  <ng-container *ngIf="message.content.content?.length > 0; else noDataMessage">
+                    <div *ngFor="let item of message.content.content; let i = index" class="flex-row">
+                      <div *ngFor="let key of message.content.keys" class="flex-item"
+                        [ngClass]="{'align-right': isNumber(item[key])}" [ngStyle]="{ 
+                          'max-width.px': message.content.columnWidths[key], 
+                          'flex': '1',
+                            
+                        }">
+                        {{ message.content.copilotInputMsg?.includes('cost') ||
+                        message.content.copilotInputMsg.includes('spent') ||
+                        message.content.copilotInputMsg.includes('spend') ||
+                        message.content.copilotInputMsg.includes('value') ||
+                        message.content.copilotInputMsg.includes('price') ||
+                        message.content.copilotInputMsg?.includes('amount') ? isNumber(item[key]) ? '$':'' : '' }}
+                        {{ item[key] || 'N/A' }}
+                      </div>
+                    </div>
+                  </ng-container>
+                </ng-template>
+                <ng-template #noDataMessage>
+                  <div class="no-data-message">No data available</div>
+                </ng-template>
+              </div>
+
+              <div class="download" (click)="downloadSimpleExcel(message)"
+                [ngClass]="message.content.content?.length > 1 ? 'copilot-simple-json-array-multiple-download' : 'copilot-simple-json-array-single-download'">
+                <img *ngIf="!isDarkTheme()" src="../../assets/images/iconoir_download.png" alt="excel download">
+                <img *ngIf="isDarkTheme()" src="../../assets/images/backdarkDownload.png" alt="excel download">
+              </div>
+            </div>
+         </div>
 
           <!-- JSON Array Weight -->
           <div *ngIf="message.type === 'json-array-Weight'" [innerHTML]="message.content"
