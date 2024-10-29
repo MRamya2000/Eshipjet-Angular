@@ -334,78 +334,7 @@ export class CopilotComponent
   getKeys(obj: any): string[] {
     return Object.keys(obj);
   }
-  // downloadExcel(): void {
-  //   const copilotMessage = this.messages.find(
-  //     (msg) => msg.type === 'copilot-json-array'
-  //   );
-
-  //   // Ensure the message and its content exist
-  //   if (copilotMessage && Array.isArray(copilotMessage.content)) {
-  //     const content = copilotMessage.content;
-
-  //     // Transform data to match the structure in the UI
-  //     const transformedData = content.map((item) =>
-  //       this.copilotColumns.reduce((acc, column) => {
-  //         acc[column.header] = this.getNestedValue(item, column.fieldName);
-  //         return acc;
-  //       }, {})
-  //     );
-
-  //     // Generate Excel worksheet from the transformed data
-  //     const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(transformedData);
-
-  //     // Create workbook and add the worksheet
-  //     const workbook: XLSX.WorkBook = {
-  //       Sheets: { Data: worksheet },
-  //       SheetNames: ['Data'],
-  //     };
-
-  //     // Generate Excel buffer
-  //     const excelBuffer: any = XLSX.write(workbook, {
-  //       bookType: 'xlsx',
-  //       type: 'array',
-  //     });
-
-  //     // Trigger file download
-  //     this.saveAsExcelFile(excelBuffer, 'copilot-data');
-  //   } else {
-  //     console.error('No valid message content found.');
-  //   }
-  // }
-  downloadExcel(message): void {
-    const content = message.content.content; // Extract the grid data
-
-    if (Array.isArray(content)) {
-      const transformedData = content.map((item) =>
-        this.copilotColumns.reduce((acc, column) => {
-          acc[column.header] = this.utilityService.getNestedValue(
-            item,
-            column.fieldName
-          );
-          return acc;
-        }, {})
-      );
-
-      const worksheet: XLSX.WorkSheet =
-        XLSX.utils.json_to_sheet(transformedData);
-      const workbook: XLSX.WorkBook = {
-        Sheets: { Data: worksheet },
-        SheetNames: ['Data'],
-      };
-
-      const excelBuffer: any = XLSX.write(workbook, {
-        bookType: 'xlsx',
-        type: 'array',
-      });
-
-      this.saveAsExcelFile(
-        excelBuffer,
-        `copilot-data-${message.content.copilotInputMsg.replace(/\s/g, '_')}`
-      );
-    } else {
-      console.error('No valid message content found.');
-    }
-  }
+  
 
 
   downloadSimpleExcel(data): void {
@@ -441,7 +370,7 @@ export class CopilotComponent
         });
 
         // Step 6: Save the Excel file
-        this.saveAsExcelFile(excelBuffer, 'city-shipments');
+        this.saveAsExcelFile(excelBuffer, `copilot-data-${data.content.copilotInputMsg.replace(/\s/g, '_')}`);
     } else {
         console.error('No valid data available to download.');
     }
