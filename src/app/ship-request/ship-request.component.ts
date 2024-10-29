@@ -1259,14 +1259,6 @@ export class ShipRequestComponent implements OnInit {
         },
       });
   }
-
-  
-  // triggerRefresh() {
-  //   this.refreshFlag = !this.refreshFlag; // Toggle to trigger change detection
-  //   // this.isFooterEnabled = true;
-  //   // this.isShippedRecord = false;
-  //   // this.migrateTab("Ship From / To");
-  // }
   
 
   updateFilterOptions = (data) => {
