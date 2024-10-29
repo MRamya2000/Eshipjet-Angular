@@ -1905,8 +1905,8 @@ body {
 }
 .copilotcontent:hover{
   padding: 0 2px 2px 0;
-  mask-position: left top;
-  -webkit-mask-position: left top;
+  // mask-position: left top;
+  // -webkit-mask-position: left top;
 }
 .copilotcontent,.chat-container {
   scrollbar-width: thin;
