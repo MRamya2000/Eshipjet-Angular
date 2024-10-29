@@ -842,7 +842,7 @@ export class ShipNowComponent {
 
        // Handle DHL specific cases
  if (payload.CarrierDetails.Carrier === "DHL") {
-  carrierName = "mydhl";
+  //carrierName = "mydhl";
 
   // Parse and validate ShipDate
   const shipDate = new Date(payload.HeaderInfo.ShipDate); // Use existing ShipDate

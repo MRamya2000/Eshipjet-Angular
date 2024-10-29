@@ -587,19 +587,11 @@ let fedExFields = [
             parentName:"returnLabel"
           },
           {
-            label: "Address Line 3",
-            type: "text",
-            value: "",
-            name: "ADDRESS_LINE3",
-            cls: "px-2",
-            parentName:"returnLabel" 
-          },
-          {
             label: "Country",
             type: "text",
             value: "",
             name: "COUNTRY",
-            cls: "equalTwo",
+            cls: "px-2",
             parentName:"returnLabel"
           },
           {
@@ -607,7 +599,7 @@ let fedExFields = [
             type: "text",
             value: "",
             name: "STATE",
-            cls: "equalTwo pr-2",
+            cls: "pr-2",
             parentName:"returnLabel"
           },
           {
