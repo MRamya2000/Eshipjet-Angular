@@ -1857,11 +1857,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
                 alertSound.play().catch(error => {
                   console.error("Error playing sound:", error);
                 });
-                this.products = [{}];
-                this.router.navigate(['/home/shiprequestmodal']);
                 this.clearShipScreen();
                 this.activeTabIndex = 1;
-                this.thirdPartyFlag = false;
                 if (this.saveButtontitle == 'Update') {
                   this.closeShipScreen();
                 }
