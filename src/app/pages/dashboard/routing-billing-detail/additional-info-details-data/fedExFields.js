@@ -259,15 +259,13 @@ let fedExFields = [
             parentName: "cod",
           },
           {
-            label: "Country",
-            name: "Country",
-            type: "dropdown",
+            label: "City",
+            name: "City",
+            type: "text",
             value: "",
-            options: countries,
+            cls: "equalTwo",
             mandatory: true,
             parentName: "cod",
-            cls: "equalTwo",
-
           },
           {
             label: "State / Province",
@@ -279,15 +277,7 @@ let fedExFields = [
             options: [],
             parentName: "cod",
           },
-          {
-            label: "City",
-            name: "City",
-            type: "text",
-            value: "",
-            cls: "equalTwo",
-            mandatory: true,
-            parentName: "cod",
-          },
+          
           {
             label: "Zip / Postal Code",
             name: "PostalCode",
@@ -296,6 +286,17 @@ let fedExFields = [
             cls: "equalTwo",
             mandatory: true,
             parentName: "cod",
+          },
+          {
+            label: "Country",
+            name: "Country",
+            type: "dropdown",
+            value: "",
+            options: countries,
+            mandatory: true,
+            parentName: "cod",
+            cls: "equalTwo",
+
           },
           {
             label: "Phone No",
@@ -658,10 +659,10 @@ let fedExFields = [
             parentName: "returnLabel",
           },
           {
-            label: "Country",
+            label: "City",
             type: "text",
             value: "",
-            name: "COUNTRY",
+            name: "CITY",
             cls: "px-2",
             parentName: "returnLabel",
           },
@@ -674,14 +675,6 @@ let fedExFields = [
             parentName: "returnLabel",
           },
           {
-            label: "City",
-            type: "text",
-            value: "",
-            name: "CITY",
-            cls: "px-2",
-            parentName: "returnLabel",
-          },
-          {
             label: "Zip / Postal Code",
             type: "text",
             value: "",
@@ -689,6 +682,14 @@ let fedExFields = [
             cls: "pr-2",
             parentName: "returnLabel",
           },
+          {
+            label: "Country",
+            type: "text",
+            value: "",
+            name: "COUNTRY",
+            cls: "px-2",
+            parentName: "returnLabel",
+          }
         ],
       },
     ],

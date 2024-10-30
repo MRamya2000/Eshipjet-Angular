@@ -4077,7 +4077,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
               console.error("Error playing sound:", error);
             });
             this.activeTabIndex = 1;
+            if(this.saveButtontitle=='Update'){
             this.closeShipScreen();
+            }else{
+              this.clearShipScreen();
+            }
 
           } else {
             this.warningPopup.showWarning('failed to save');
