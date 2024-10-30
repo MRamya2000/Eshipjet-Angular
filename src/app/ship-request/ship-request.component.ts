@@ -375,7 +375,6 @@ export class ShipRequestComponent implements OnInit {
   edit(shipRequest) {
     this.ShipRequestDataConfigService.setData(shipRequest.id);
     this.router.navigate(['/home/shiprequestmodal']);
-    throw new Error('Method not implemented.');
   }
 
   status(shipRequest) {

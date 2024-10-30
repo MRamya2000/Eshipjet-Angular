@@ -688,14 +688,10 @@
                     Label</button>
             </div>
             <div class="col p-0">
-                <p-splitButton label="Ship now" class="btnSave" (onClick)="SaveAndShip()"
-                    [model]="saveOptions" />Ship now
+                <p-button class="btnSave" (onClick)="SaveAndShip()">Ship now</p-button>
 
-                <p-splitButton *ngIf="!IsUpdateFlag" label="{{saveButtontitle}}" class="btnSave" (onClick)="Save('save')"
+                <p-splitButton  label="{{saveButtontitle}}" class="btnSave" (onClick)="Save('save')"
                     [model]="saveOptions" />{{saveButtontitle}}
-                
-                <p-splitButton *ngIf="IsUpdateFlag" label="Update" class="btnSave" (onClick)="UpdateShipRequest()" />
-
 
             </div>
         </div>

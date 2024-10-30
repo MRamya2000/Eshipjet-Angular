@@ -446,7 +446,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
   defaultLocationId: any;
   private carrierFailed: boolean = false;
   safePdfUrl: SafeResourceUrl | null = null;
-  IsUpdateFlag: boolean;
 
 
   constructor(
@@ -622,7 +621,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.thirdPartyFlag = false;
     this.businessCls = false;
     this.docNoDisplayFlag = false;
-    this.IsUpdateFlag=false;
     this.saveButtontitle = 'Save';
     this.shipment.HeaderInfo.ShipmentType = 'Business';
     this.shipment.HeaderInfo.FeederSystem = 'Ship Request / Label';
@@ -1779,6 +1777,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
         else if (type === "shippingRates") {
           this.makeFreightShopAPICall();
         }
+        else if (type==='packall'){
+          this.makeShipRequestUpdateCall();
+        }
         else {
           this.makeAPICall(this.shipment, this.shipment.HeaderInfo.DocumentNumber);
         }
@@ -1817,63 +1818,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.HeaderInfo.Status = 'Open';
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
       if (type === 'save') {
-        console.log(this.shipment);
-        if (this.shipment && this.shipment.Items && this.shipment.Items.length > 0) {
-          // Iterate over each item in the shipment
-          // this.shipment.Items.forEach(item => {
-          //   if (item.Dimension) {
-          //     // Check if the dimensionvalue exists in dimensionOptionsTable
-          //     const matchingDimension = this.dimensionOptionsTable.find(option =>
-          //       option.Name === item.Dimension
-          //     );
-
-          //     // If a matching dimension is found, update the dimension
-          //     if (matchingDimension) {
-          //       item.Dimension = matchingDimension.dimensionvalue; // Update dimension to matching dimensionvalue
-          //     } else {
-          //       item.dimension = null; // or set to a default value if no match is found
-          //     }
-          //   }
-          // });
-        }
-
-        // Check if there are any packages
         if (this.shipment.Packages && this.shipment.Packages.length > 0) {
-          // Clear the Items if there are any Packages
+          this.shipment.Packages = [];
+          this.packAllItems(this.shipment,'packall');
           this.shipment.Items = [];
+        }else{
+          this.makeShipRequestUpdateCall();
         }
-
-        this.xfservice.saveShipRequest(this.shipment).subscribe(
-          {
-            next: (response) => {
-              if (typeof response === 'string') {
-                response = JSON.parse(response)
-              }
-              const documentNo = response?.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
-              this.triggerMail(documentNo);
-              if (response.id) {
-                console.log("Here");
-                const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
-                alertSound.play().catch(error => {
-                  console.error("Error playing sound:", error);
-                });
-                this.clearShipScreen();
-                this.activeTabIndex = 1;
-                if (this.saveButtontitle == 'Update') {
-                  this.closeShipScreen();
-                }
-
-              } else {
-                this.warningPopup.showWarning('failed to save');
-              }
-
-
-            },
-            error: (err) => {
-              this.warningPopup.showWarning('failed to save');
-
-            },
-          });
 
       }
       else {
@@ -4013,10 +3964,17 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   mapItemFromPackage() {
-    if (this.shipment.Items.length == 0) {
-      const items = this.shipment.Packages.flatMap(pkg => pkg.ItemsInfo || []);
-      this.shipment.Items = [...this.shipment.Items, ...items];
+
+
+    if(!(this.shipment?.Items)){
+      this.shipment.Items=[]
+   }
+
+    if( (this.shipment?.Items.length == 0)){
+        const items = this.shipment.Packages.flatMap(pkg => pkg.ItemsInfo || []);
+        this.shipment.Items = [...this.shipment?.Items, ...items];   
     }
+   
   }
 
   loadShipRequest() {
@@ -4054,74 +4012,46 @@ export class ShipRequestModalComponent implements AfterContentInit {
           this.saveButtontitle = 'Save & New';
           this.shipment.HeaderInfo.CreatedDate = new Date();
           this.shipment.Packages = [];
+          delete this.shipment.id;
+          delete this.shipment.HeaderInfo.DocumentNumber; 
+
         }
         else if (this.parameterId > -1) {
-          this.IsUpdateFlag=true;
+          this.saveButtontitle='Update'
           this.docNoDisplayFlag = true;
         }
         this.isDataLoaded = true;
       });
   }
 
-  UpdateShipRequest(): void {
-    if (Object.keys(this.returnLabelpopUpSavedData).length && this.returnLabelChecked) {
-      this.shipment.ShipFrom = { ...this.returnLabelpopUpSavedData };
-      this.shipment.ShipmentSpecialServiceTypes = ["RETURN"];
-      this.shipment.ShipmentLevelSpecialServices = {
-        "RETURN_SHIPMENT_merchantPhoneNumber": "9999999999",
-        "RETURN_SHIPMENT_allowedSpecialService": "SATURDAY_DELIVERY",
-        "RETURN_SHIPMENT_reason": "111",
-        "RETURN_SHIPMENT_shipDatestamp": "111",
-        "RETURN_SHIPMENT_trackingNumber": "",
-        "RETURN_SHIPMENT_returnType": "PRINT_RETURN_LABEL"
-      };
-    }
-    if (this.validateForm()) {
-      if (this.shipment.Packages && this.shipment.Packages.length > 0) {
-        this.shipment.Packages = [];
-      }
-      this.shipment.Items = this.products.filter(
-        (product) => product.ProductNo
-      );
-      this.shipment.Items.forEach(item => {
-        item.Dimension = item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension)
+ 
+  makeShipRequestUpdateCall(){
+    this.xfservice.saveShipRequest(this.shipment).subscribe(
+      {
+        next: (response) => {
+          if (typeof response === 'string') {
+            response = JSON.parse(response)
+          }
+          const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+          this.triggerMail(documentNo);
+          if (response.id) {
+            const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
+            alertSound.play().catch(error => {
+              console.error("Error playing sound:", error);
+            });
+            this.activeTabIndex = 1;
+            this.closeShipScreen();
+
+          } else {
+            this.warningPopup.showWarning('failed to save');
+          }
+
+
+        },
+        error: (err) => {
+          this.warningPopup.showWarning('failed to save');
+
+        },
       });
-      this.shipment.HeaderInfo.Status = 'Open';
-      this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
-
-        this.xfservice.saveShipRequest(this.shipment).subscribe(
-          {
-            next: (response) => {
-              if (typeof response === 'string') {
-                response = JSON.parse(response)
-              }
-              const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
-              this.triggerMail(documentNo);
-              if (response.id) {
-                const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
-                alertSound.play().catch(error => {
-                  console.error("Error playing sound:", error);
-                });
-                this.activeTabIndex = 1;
-                this.closeShipScreen();
-
-              } else {
-                this.warningPopup.showWarning('failed to save');
-              }
-
-
-            },
-            error: (err) => {
-              this.warningPopup.showWarning('failed to save');
-
-            },
-          });
-
-      }
-      else {
-        console.log(this.shipment);
-        this.displaybuyPopup = true;
-      }
-
-    }
+  }
   }
