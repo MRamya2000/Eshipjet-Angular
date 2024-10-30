@@ -1878,10 +1878,40 @@ export class CopilotchatbotService {
                           isLowestlowestDiscountFreight:
                             item.discountFreight === lowestDiscountFreight,
                         }));
+                        // const botMessage = new Message(
+                        //   'bot',
+                        //   updatedjsonarr,
+                        //   'custom-text'
+                        // );
+                        const keys = Object.keys(updatedjsonarr[1]);
+                        
+                        const alignmentKeys = keys.reduce((acc, key) => {
+                          // Check if all values for this key are numeric
+                          const isNumeric = updatedjsonarr.every(item => this.isNumber(item[key]));
+                          if (isNumeric) {
+                            acc[key] = true; // Store alignment as 'right' for numeric keys
+                          } else {
+                            acc[key] = false; // Default to 'left' alignment for non-numeric keys
+                          }
+                          return acc;
+                        }, {});
+                        this.calculateWidthsAndEmit(updatedjsonarr, 'copilot-simple-json-array')
+                        const columnWidth = this.utilityService.calculateColumnWidths(updatedjsonarr);
+                        // Calculate the width of the first five columns, or fewer if not available
+                        const firstFiveColumnWidth = keys.slice(0, 5).reduce((totalWidth, key) => {
+                          return totalWidth + (columnWidth[key] || 0); // Only add width if it exists
+                        }, 0);
                         const botMessage = new Message(
                           'bot',
-                          updatedjsonarr,
-                          'custom-text'
+                          {
+                            keys: keys,
+                            content: updatedjsonarr,
+                            copilotInputMsg: "Rate Response",
+                            columnWidths: columnWidth,
+                            alignmentKeys: alignmentKeys,
+                            firstFiveColumnWidth: firstFiveColumnWidth
+                          },
+                          'copilot-simple-json-array'
                         );
                         setTimeout(() => {
                           this.conversation.next([botMessage]);

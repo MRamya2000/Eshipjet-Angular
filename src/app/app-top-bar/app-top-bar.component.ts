@@ -158,13 +158,20 @@ export class AppTopBarComponent {
         routerLink: ['/home/Manifest'],
       },
     ];
-    this.themeService.setTheme('light');
+    // this.themeService.setTheme('light');
     this.checkCurrentRoute();
 
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         // Set theme to light if the URL is not dark-theme-component
-        this.themeService.setTheme(event.url === '/home/copilot' ? this.selectedTheme : 'light');
+        // this.themeService.setTheme(event.url === '/home/copilot' ? this.selectedTheme : 'light');
+        if (event.url === '/home/copilot') {
+          const selectedTheme = window.sessionStorage.getItem('copilot-theme') || 'light';
+          this.themeService.setTheme(selectedTheme);
+        } else {
+          this.themeService.setTheme('light');
+        }
+
       }
     });
 
@@ -292,6 +299,7 @@ export class AppTopBarComponent {
     console.log( event.value);
     const theme = event.value; // Access event.value directly
     this.themeService.setTheme(theme); // Update the theme in the service
+    window.sessionStorage.setItem('copilot-theme', theme);
   }
 
   isDarkTheme(): boolean {
