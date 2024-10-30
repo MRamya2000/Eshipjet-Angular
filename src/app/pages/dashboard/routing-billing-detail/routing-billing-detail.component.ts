@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, NgZone, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import fedExFields, { FedExPopupFieldActionItems,fedExRequirePopupfields } from "./additional-info-details-data/fedExFields";
 import upsFields, { UPSPopupFieldActionItems } from "./additional-info-details-data/upsFields";
 import uspsFields from "./additional-info-details-data/uspsFields";
@@ -64,7 +64,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   showSidebarOverlay: boolean;
   countryOptions: any;
   constructor(private xfservice: ERPSHIPService, private dataService: GetAllDataService, private shipNowService: ShipNowService,private cdr: ChangeDetectorRef,
-    private defaultLocationService: DefaultLocationService,private freightService : ShippingChargesService
+    private defaultLocationService: DefaultLocationService,private freightService : ShippingChargesService,private zone: NgZone,private cd: ChangeDetectorRef
 
   ) {
     this.todayDate = new Date();
@@ -189,34 +189,36 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         this.cdr.detectChanges(); // Ensure view updates
     }
 }
-  onCarrierChange(event) {
-    console.log(event);
+onCarrierChange(event) {
+  console.log(event);
+
+  this.zone.run(() => {
     if (event != undefined) {
       const value = event?.value?.CarrierName || event.CarrierName;
       this.selectedCarrier = value;
       this.selectedCarrierData = this.detailsData[value] || [];
-      this.additionalOptionPopupData = {...this.popupFieldActionItems[value],...this.additionalOptionPopupData,};
+      this.additionalOptionPopupData = { ...this.popupFieldActionItems[value], ...this.additionalOptionPopupData };
+
       if (Object.keys(this.returnLabel).length && this.returnLabel && this.returnLabel?.name == "returnLabel") {
         // this.additionalOptionsFormData.returnLabel = this.returnLabel?.visible;
-        // this.onAdditionalInfoCheckbox({name:"returnLabel"})
+        // this.onAdditionalInfoCheckbox({ name: "returnLabel" });
       }
-      this.carrierServiceData = this.allCarrierServicesData.filter((rec) => {
-        return rec.CarrierName == value;
-      });
-      this.carrierServiceData = this.sortByField(this.carrierServiceData, 'ServiceName')
-      console.log(this.carrierServiceData)
+
+      this.carrierServiceData = this.allCarrierServicesData.filter((rec) => rec.CarrierName == value);
+      this.carrierServiceData = this.sortByField(this.carrierServiceData, 'ServiceName');
+      console.log(this.carrierServiceData);
+
       const locationDetails = this.Original_LocationMasterData.carrieraccounts.filter(item =>
-        item.CarrierName == value && item.LocationId == this.shipment?.CarrierDetails?.Carrier?.LocationId)
+        item.CarrierName == value && item.LocationId == this.shipment?.CarrierDetails?.Carrier?.LocationId
+      );
+
       if (locationDetails.length > 0) {
         this.shipment.CarrierDetails.ShippingAccount = locationDetails[0].Account;
-        console.log(locationDetails[0].Account)
+        console.log(locationDetails[0].Account);
       }
-      if (this.shipment.CarrierDetails.PaymentType?.value === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType?.value === "Receipient") {
-        this.thirdPartyFlag = true;
-      }
-      else {
-        this.thirdPartyFlag = false;
-      }
+
+      this.thirdPartyFlag = this.shipment.CarrierDetails.PaymentType?.value === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType?.value === "Receipient";
+
       if (this.thirdPartyFlag) {
         if (this.shipment.CarrierDetails.Carrier?.CarrierName === 'UPS') {
           if (!this.shipment.CarrierDetails.BillingAccount) {
@@ -224,8 +226,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
           }
           this.shipment.CarrierDetails.BillingZipCode = '55441';
           this.shipment.CarrierDetails.BillingCountry = 'US';
-        }
-        else {
+        } else {
           this.shipment.CarrierDetails.BillingAccount = '';
           this.shipment.CarrierDetails.BillingZipCode = '';
           this.shipment.CarrierDetails.BillingCountry = '';
@@ -235,8 +236,13 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         this.shipment.CarrierDetails.BillingZipCode = '';
         this.shipment.CarrierDetails.BillingCountry = '';
       }
+
+      // Manually trigger change detection to update the UI
+      this.cd.detectChanges();
     }
-  }
+  });
+}
+
   onIconClick(event: any, fieldData: any) {
     this.showSidebarOverlay = true;
     this.popupHeader = fieldData.popupTitle
@@ -304,34 +310,33 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
     this.carrierSubscription = this.freightService.getShippingCarrierData().subscribe(
       (data) => {
         if (data) {
-          console.log('Received shipping carrier data:', data);
+          this.zone.run(() => {
+            console.log('Received shipping carrier data:', data);
     
-          this.shipment = data;
-          this.shipment.CarrierDetails.Carrier = data.CarrierDetails.Carrier; // Ensure these properties exist
-          this.onCarrierChange({ CarrierName: data.CarrierDetails.Carrier});
-          const selectedCarrier = this.carrierData.find(item => item.CarrierName === data.CarrierDetails.Carrier);
-          this.shipment.CarrierDetails.Carrier = selectedCarrier;
-          // Check if ServiceName is already defined or set it from the carrier service data
-          console.log(this.carrierServiceData);
-          const newServiceName = this.carrierServiceData.find(item => item.ServiceCode === data.CarrierDetails.serviceCode)?.serviceName;
+            this.shipment = data;
+            this.shipment.CarrierDetails.Carrier = data.CarrierDetails.Carrier;
+            this.onCarrierChange({ CarrierName: data.CarrierDetails.Carrier });
     
-          // Only update ServiceName if it’s not already set
-          if (!this.shipment.CarrierDetails.ServiceName && newServiceName) {
-            this.shipment.CarrierDetails.ServiceName = newServiceName;
-          } else {
-            // Log a warning if ServiceName is not set from the service data
-            console.warn('ServiceName not found, retaining existing value or setting to default:', this.shipment.CarrierDetails.ServiceName);
-          }
-          
-          this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
+            const selectedCarrier = this.carrierData.find(item => item.CarrierName === data.CarrierDetails.Carrier);
+            this.shipment.CarrierDetails.Carrier = selectedCarrier;
     
-          console.log('Shipment after subscription:', this.shipment);
+            const newServiceName = this.carrierServiceData.find(item => item.ServiceCode === data.CarrierDetails.ServiceCode)?.ServiceName;
+    
+            if (!this.shipment.CarrierDetails.ServiceName && newServiceName) {
+              this.shipment.CarrierDetails.ServiceName = newServiceName;
+            } else {
+              console.warn('ServiceName not found, retaining existing value or setting to default:', this.shipment.CarrierDetails.ServiceName);
+            }
+    
+            this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
+    
+            console.log('Shipment after subscription:', this.shipment);
+          });
         } else {
           console.warn('Received data is undefined or null.');
         }
       }
-    );
-    
+    );    
     this.shipment = {
       CarrierDetails: {
         Carrier: "",

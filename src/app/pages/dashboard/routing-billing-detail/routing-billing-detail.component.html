@@ -7,7 +7,7 @@
       <div class="col-md-3">
         <div class="form-group">
           <label for="shipMethod">Ship Method</label>
-          <p-dropdown id="shipMethod" [options]="carrierData" optionLabel="CarrierName" value="CarrierName" [(ngModel)]="shipment.CarrierDetails.Carrier"  name='selectedCarrier' [filter]="true"
+          <p-dropdown id="shipMethod" [options]="carrierData" optionLabel="CarrierName"  [(ngModel)]="shipment.CarrierDetails.Carrier"  name='selectedCarrier' [filter]="true"
           filterBy="CarrierName" placeholder="Carrier" (onChange)="onCarrierChange($event)" ></p-dropdown>
         </div>
       </div>

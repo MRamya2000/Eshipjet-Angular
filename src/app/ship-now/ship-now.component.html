@@ -105,7 +105,7 @@
 
   <footer class="footer pt-1 pb-1">
       <ng-container>
-        <div class="button-wrapper" *ngIf="isFooterEnabled">
+        <div class="button-wrapper" *ngIf="isFooterEnabled && checkStatus != 'Cancelled'">
           <div class="grid col-12 m-0 p-2 pr-3">
               <div class="col p-0"> 
                 <button class="validate-button" style="display: none;">Save Profile</button>
@@ -123,7 +123,7 @@
 
           </div>
         </div>
-        <div class="button-wrapper" *ngIf="isShippedRecord">
+        <div class="button-wrapper" *ngIf="isShippedRecord && checkStatus != 'Cancelled'">
           <div class="grid col-12 m-0 p-2 pr-3">
             <div class="col p-0" >
               <button (click)="ConfirmPopup()" class="btn-default-css btnshpnow">Void</button>
