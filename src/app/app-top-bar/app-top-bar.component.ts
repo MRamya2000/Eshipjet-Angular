@@ -158,7 +158,7 @@ export class AppTopBarComponent {
         routerLink: ['/home/Manifest'],
       },
     ];
-    this.themeService.setTheme('light');
+    // this.themeService.setTheme('light');
     this.checkCurrentRoute();
 
     this.router.events.subscribe(event => {
