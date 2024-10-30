@@ -266,18 +266,36 @@ export class CarrierAccountConfigComponent {
 
   loadcarrierAccount() {
     this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
-      this.xfservice.getMasters('carriercatalog').subscribe((carriercatalogResponse) => {
-        const carriercatalogdata =carriercatalogResponse.map(item => item.details)
-        this.carrierAccountDataBackup = data.map(item => item.details)
+      this.carrierAccountDataBackup = data.map(item => item.details)
       if (this.carrierAccountDataBackup != undefined) {
         this.carrierAccountDataBackup.forEach((item: any) => {
           item.buttonItem = this.generateItems(item);
           const locationDetails = this.locationOptions.find(location => location.LocationId === item.LocationId);
           item.LocationName = locationDetails?.LocationName || null;
-          const catalog_service=carriercatalogdata.find(catalog=>catalog.CarrierName==item.CarrierName).carrierservices
-          item.IsupdatedFlag=!_.isEqual(catalog_service, item.carrierServices)
-          if(item.IsupdatedFlag){
-            item.carrierServices=catalog_service;
+          const catalog_service=this.carrierCatalogOptions.find(catalog=>catalog.CarrierName==item.CarrierName).carrierservices
+          for(let i=0; i < catalog_service.length; i++){
+            const filter= item.carrierServices.find(service=>
+              service.ServiceName==catalog_service[i].ServiceName)
+            if(!filter){
+              item.carrierServices.push(catalog_service[i].ServiceName)
+              item.IsupdatedFlag=true;
+            }
+            if(filter.ServiceName!=catalog_service[i].ServiceName){
+              filter.ServiceName=catalog_service[i].ServiceName;
+              item.IsupdatedFlag=true;
+            }
+            if(filter.ServiceCoverage!=catalog_service[i].ServiceCoverage){
+              filter.ServiceCoverage=catalog_service[i].ServiceCoverage;
+              item.IsupdatedFlag=true;
+            }
+            if(filter.ServiceCode!=catalog_service[i].ServiceCode){
+              filter.ServiceCode=catalog_service[i].ServiceCode;
+              item.IsupdatedFlag=true;
+            }if(filter.ConnectionType!=catalog_service[i].ConnectionType){
+              filter.ConnectionType=catalog_service[i].ConnectionType;
+              item.IsupdatedFlag=true;
+            }
+
           }
         });
         const totalCount = this.carrierAccountDataBackup.length;
@@ -300,7 +318,7 @@ export class CarrierAccountConfigComponent {
         this.carrierAccountData = this.carrierAccountDataBackup
       }
 
-      });
+      
       
     });
 
