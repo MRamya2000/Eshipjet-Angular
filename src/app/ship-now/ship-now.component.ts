@@ -105,6 +105,7 @@ export class ShipNowComponent {
   ShipmentSpecialServiceType:any=[];
   makefreightDatafromShipReq : any = [];
   rowDataService: any;
+  checkStatus : any;
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -186,17 +187,19 @@ export class ShipNowComponent {
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
       this.carrierAccounts = this.Original_LocationMasterData?.carrieraccounts;
       this.carrierServices = this.Original_LocationMasterData?.carrierservices;
-      setTimeout(() => {
-        this.makefreightDatafromShipReq = this.shipToFromComponent?.getFormValues();
-        console.log(this.makefreightDatafromShipReq);
+      this.makefreightDatafromShipReq = this.shipToFromComponent?.getFormValues();
+      this.checkStatus = this.makefreightDatafromShipReq.HeaderInfo.Status;
+      console.log(this.checkStatus);
 
-        if (this.shipToFromComponent && this.shipToFromComponent?.getFormValues()) {
-          let { ShipFrom } = this.shipToFromComponent.getFormValues();
-          if (ShipFrom) {
-            this.shipFromToForRouteAndBill = ShipFrom;
-          }
+      if (this.shipToFromComponent && this.shipToFromComponent?.getFormValues()) {
+        let { ShipFrom } = this.shipToFromComponent.getFormValues();
+        if (ShipFrom) {
+          this.shipFromToForRouteAndBill = ShipFrom;
         }
-      }, 5000);
+      }
+      // setTimeout(() => {
+       
+      // }, 1000);
     });
     const savedTabIndex: any = this.storageService.getItem('selectedTabIndex');
     this.selectedTabIndex = savedTabIndex ? parseInt(savedTabIndex, 10) : 0;
@@ -1235,15 +1238,35 @@ export class ShipNowComponent {
     const data = this.selectedCarrierandService;
     console.log('Selected carrier and service:', data.serviceCode);
 
+    // Set basic carrier details
     this.shipment.CarrierDetails.Carrier = data.Carrier; // Ensure data.Carrier exists
     this.shipment.CarrierDetails.ServiceName = data.serviceCode; // Ensure data.serviceCode exists
 
-    console.log('Shipment after update:', this.shipment);
+    // Find the matching carrier account from the carrier accounts list
+    const carrierAccount = this.Original_LocationMasterData.carrieraccounts.find(
+        (item) => item.CarrierName === data.Carrier && item.LocationId === this.shipment.LocationId
+    );
 
+    if (carrierAccount) {
+        // Append additional details from the carrier account
+        this.shipment.CarrierDetails.UserId = carrierAccount.UserId;
+        this.shipment.CarrierDetails.Password = carrierAccount.Password;
+        this.shipment.CarrierDetails.AccessKey = carrierAccount.AccessKey;
+        this.shipment.CarrierDetails.ShippingAccount = carrierAccount.Account || this.shipment.CarrierDetails.ShippingAccount;
+        
+        console.log('Updated shipment with carrier account details:', this.shipment);
+    } else {
+        console.warn('Carrier account not found for the selected carrier and location');
+    }
+
+    // Send updated carrier data to the service
     this.freightService.setShippingCarrierData(this.shipment);
-    this.FreightShop_dialog = false; // Close the dialog
-    this.FreightShopResult = []; // Reset results
+
+    // Close the dialog and reset the FreightShopResult
+    this.FreightShop_dialog = false;
+    this.FreightShopResult = [];
 }
+
 
 
   toggleSettingsMenu() {
@@ -1525,43 +1548,40 @@ export class ShipNowComponent {
         PHONE: '',
         EMAIL: '',
       },
-      Packages:
-        this.shipment.Packages?.map((pkg) => ({
-          ItemsInfo:
-            pkg?.ItemsInfo?.map((item) => ({
-              ItemNo: item?.ItemNo || item?.product || '',
-              ProductNo: item?.product ?? '',
-              Description: item?.description ?? '',
-              IsDG: item?.isDG ?? null,
-              UnitCost: item?.unitCost ?? '',
-              UnitWeight: item?.unitWeight || pkg?.Weight || '',
-              Dimension: pkg?.dimension ?? '',
-              HTSCode: item?.HTSCode ?? '',
-              ECCN: item?.ECCN ?? '',
-              UN: item?.UN ?? '',
-              Class: item?.class || 50,
-              NMFC: item?.NMFC ?? '',
-              Category: item?.Category ?? '',
-              IsSerial: item?.IsSerial ?? null,
-              IsBatch: item?.IsBatch ?? null,
-              IsStackable: item?.IsStackable ?? null,
-              IsActive: item?.IsActive ?? true,
-              LocationId: item?.LocationId ?? '',
-              id: item?.id ?? 1,
-              Sno: item?.Sno ?? 1,
-              Quantity: item?.totalQuantity ?? '',
-              Partial: item?.partialQuantity ?? '',
-              Balance: item?.balanceQuantity ?? '',
-            })) ?? [],
-          SpecialServices: pkg?.SpecialServices ?? {},
-          Weightunits: pkg?.Weightunits || 'LBS' || '',
-          DimensionUnits: pkg?.DimensionUnits || 'IN' || '',
-          Sno: pkg?.Sno ?? 1,
-          HU: pkg?.HU ?? null,
-          Weight: pkg?.Weight ?? '',
-          Dimension: pkg?.dimension ?? '12X12X12',
-          PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
+      Packages: this.shipment.Packages?.map((pkg) => ({
+        ItemsInfo: pkg.ItemsInfo?.map((item) => ({
+          ItemNo: item?.ItemNo ?? '',
+          ProductNo: item?.ProductNo ?? '',
+          Description: item?.Description ?? '',
+          IsDG: item?.IsDG ?? false,
+          UnitCost: item?.UnitCost ?? '',
+          UnitWeight: pkg?.Weight ?? '',
+          Dimension: pkg.Dimension ?? '12X12X12',
+          HTSCode: item?.HTSCode ?? '',
+          ECCN: item?.ECCN ?? '',
+          UN: item?.UN ?? '',
+          Class: item?.Class ?? '50',
+          NMFC: item?.NMFC ?? '',
+          Category: item?.Category ?? '',
+          IsSerial: item?.IsSerial ?? null,
+          IsBatch: item?.IsBatch ?? null,
+          IsStackable: item?.IsStackable ?? null,
+          IsActive: item?.IsActive ?? true,
+          LocationId: item?.LocationId ?? '',
+          id: item?.id ?? 1,
+          Sno: item?.Sno ?? 1,
+          Quantity: item?.Quantity ?? '',
+          Partial: item?.Partial ?? '',
+          Balance: item?.Balance ?? ''
         })) ?? [],
+        SpecialServices: pkg.SpecialServices ?? {},
+        Weightunits: pkg.Weightunits || 'LBS',
+        DimensionUnits: pkg.DimensionUnits || 'IN',
+        Sno: pkg.Sno ?? 1,
+        HU: pkg.HU ?? null,
+        Weight: pkg.Weight ?? '',
+        PackageSpecialServiceTyeps: pkg.PackageSpecialServiceTyeps ?? []
+      })) ?? [],
       ShipmentLevelServices: this.shipment.Packages?.ShipmentLevelServices ?? {},
       id: this.shipment.Packages?.id ?? 86,
       items: [],
@@ -1664,12 +1684,27 @@ export class ShipNowComponent {
 
             if (this.FreightShopResult.length && !this.FreightShop_dialog) {
               this.FreightShop_dialog = true;
-              this.FreightShopResult.forEach((item) => {
+              // this.FreightShopResult.forEach((item) => {
+              //   if (item.Carrier === "FedEx" && item.serviceCode) {
+              //     // Replace underscores with spaces in the serviceCode
+              //     item.serviceCode = item.serviceCode.replace(/_/g, " ");
+              //   }
+              // });
+              // Filter the FreightShopResult items based on supported carriers
+              this.FreightShopResult = this.FreightShopResult.filter((item) => {
                 if (item.Carrier === "FedEx" && item.serviceCode) {
-                  // Replace underscores with spaces in the serviceCode
+                  // Replace underscores with spaces in the serviceCode for FedEx
                   item.serviceCode = item.serviceCode.replace(/_/g, " ");
                 }
+
+                // Check if the item matches any supported carrier and serviceCode
+                return this.carrierServices.some(
+                  (carrier) =>
+                    carrier.CarrierName === item.Carrier &&
+                    carrier.ServiceCode === item.serviceCode
+                );
               });
+              console.log("final data", this.FreightShopResult);
             }
 
             this.updateMinFreight(); // Update minimum freight after successful response
@@ -1678,14 +1713,26 @@ export class ShipNowComponent {
             setTimeout(() => {
               console.log("inside settime", this.FreightShopResult);
               // Assuming FreightShopResult is your data array
-              this.FreightShopResult.forEach((item) => {
+              // this.FreightShopResult.forEach((item) => {
+              //   if (item.Carrier === "FedEx" && item.serviceCode) {
+              //     // Replace underscores with spaces in the serviceCode
+              //     item.serviceCode = item.serviceCode.replace(/_/g, " ");
+              //   }
+              // });
+              console.log("supported Carriers", this.carrierServices);
+              this.FreightShopResult = this.FreightShopResult.filter((item) => {
                 if (item.Carrier === "FedEx" && item.serviceCode) {
-                  // Replace underscores with spaces in the serviceCode
+                  // Replace underscores with spaces in the serviceCode for FedEx
                   item.serviceCode = item.serviceCode.replace(/_/g, " ");
                 }
-              });
 
-              console.log("inside settime", this.FreightShopResult);
+                // Check if the item matches any supported carrier and serviceCode
+                return this.carrierServices.some(
+                  (carrier) =>
+                    carrier.CarrierName === item.Carrier &&
+                    carrier.ServiceCode === item.serviceCode
+                );
+              });
 
               this.updateMinFreight();; // Reset to 999 and fixed position
             }, 2500);
