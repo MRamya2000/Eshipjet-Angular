@@ -1782,6 +1782,7 @@ export class ShipRequestComponent implements OnInit {
         }
         this.thumbnailStatusOptions = this.thumbnailStatusOptions.sort((a, b) => (b.count ?? 0) - (a.count ?? 0));
         this.isDataLoaded = true;
+        this.cdr.detectChanges();
       });
 
     this.filterOverlay.hide();
