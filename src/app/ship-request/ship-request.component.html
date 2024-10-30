@@ -190,7 +190,7 @@
 
 
 <!-- <p-sidebar position="right" [modal]="true" [(visible)]="displaySidebar"> -->
-  <p-sidebar position="right"  [dismissible]="false" [style]="{'width': '55%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="true" [(visible)]="displaySidebar">
+  <p-sidebar position="right"  [dismissible]="false" [style]="{'width': '55%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false" [(visible)]="displaySidebar">
   <ng-template pTemplate="header">
     <div class="siderbar-header-container">
       <div class="font-semibold text-xl">ShipperCopilot™ Tracking ID - {{ filterShipment?.trackingNumber }}</div>
@@ -298,6 +298,10 @@
     
   </div>
 </p-sidebar>
+
+<app-warning-popup></app-warning-popup>
+<app-confirm-popup></app-confirm-popup>
+
 <p-sidebar [(visible)]="returnLableSidebar" position="right" [dismissible]="false" [modal]="false"
   [style]="{'width': '39%', 'height': '99vh','margin-top':'-4.5rem'}" [showCloseIcon]="false" showheader="false"
   [modal]="false" (onHide)="handleReturnLableSidebar()" styleClass="ui-sidebar-lg">
@@ -350,3 +354,5 @@
 
   
 </p-dialog>
+
+<div *ngIf="showSidebarOverlay" class="custom-overlay"></div>

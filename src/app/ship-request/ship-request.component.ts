@@ -31,6 +31,10 @@ import { ShipNowService } from '../services/ship-now/ship-now.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { CookieService } from 'ngx-cookie-service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
+import { OrderService } from '../services/order/order.service';
+
+import { ShipRequestToShipRequestModalService } from '../services/ship-now/shipRequestToShipRequestModal.service';
 (pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
 interface ModuleConfig {
   [key: string]: string[];
@@ -45,6 +49,8 @@ export class ShipRequestComponent implements OnInit {
   @ViewChild('ot') overlayPanel: OverlayPanel;
   @ViewChild('filterOverlay') filterOverlay: OverlayPanel;
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+  @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
+
   isDataLoaded: boolean = false;
   passingid: any = '';
   shipRequests: any[] = [];
@@ -85,6 +91,7 @@ export class ShipRequestComponent implements OnInit {
   returnLableSidebar: boolean = false;
   isImageDialogVisible : boolean = false;
   previewUrl :any;
+  refreshFlag = false;
   columns = [
     {
       header: 'Location Name',
@@ -310,6 +317,7 @@ export class ShipRequestComponent implements OnInit {
   filters: any = {};
   selectedCostCenter: any;
   costCenterOptions: any;
+  showSidebarOverlay: boolean;
 
   trackingSteps = [
     { status: 'Cancelled', image: 'assets/images/statusProgress.png' }, // Arrow images for each status
@@ -323,6 +331,7 @@ export class ShipRequestComponent implements OnInit {
     private xfservice: ERPSHIPService,
     private cdr: ChangeDetectorRef,
     private rowDataService: ShipRequestToShipNowService,
+    private ShipRequestDataConfigService: ShipRequestToShipRequestModalService,
     private columnConfigService: ColumnConfigService,
     private messageService: MessageService,
     private storageService: StorageService,
@@ -333,6 +342,8 @@ export class ShipRequestComponent implements OnInit {
     private shipNowService: ShipNowService,
     private cookieService: CookieService,
     private sanitizer:DomSanitizer,
+    private orderService: OrderService,
+
 
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
@@ -347,7 +358,8 @@ export class ShipRequestComponent implements OnInit {
   }
 
   viewShipRequest(shipRequest) {
-    this.router.navigate(['/home/shiprequestmodal', 'View-' + shipRequest.id]);
+    this.ShipRequestDataConfigService.setData('View-' + shipRequest.id);
+    this.router.navigate(['/home/shiprequestmodal']);
   }
 
   viewShipNow(shipRequest) {
@@ -361,7 +373,8 @@ export class ShipRequestComponent implements OnInit {
 
   //Action from Table
   edit(shipRequest) {
-    this.router.navigate(['/home/shiprequestmodal', shipRequest.id]);
+    this.ShipRequestDataConfigService.setData(shipRequest.id);
+    this.router.navigate(['/home/shiprequestmodal']);
     throw new Error('Method not implemented.');
   }
 
@@ -370,7 +383,9 @@ export class ShipRequestComponent implements OnInit {
   }
 
   copy(shipRequest) {
-    this.router.navigate(['/home/shiprequestmodal', 'COPY-' + shipRequest.id]);
+    this.ShipRequestDataConfigService.setData('COPY-' + shipRequest.id);
+
+    this.router.navigate(['/home/shiprequestmodal']);
   }
 
   delete(shipRequest) {
@@ -435,6 +450,24 @@ export class ShipRequestComponent implements OnInit {
         this.applyFilter();
       }
     });
+
+    // let dataFromColumn = this.rowDataService.getShipFromData() || {},
+    //   dataFromShipRequestCarrierDetails = dataFromColumn?.CarrierDetails ?? {};
+    // this.dataFromColumn = dataFromColumn;
+  
+    // this.rowDataService.setShipFromData(null);
+    // // let fromURL = this.rowDataService.getFromURLData();
+    // this.isShippedRecord = !(
+    //   dataFromColumn?.isOpenStatus 
+    // )
+    
+
+    // this.voidPayload = this.isShippedRecord
+    // ? this.constructVoidPayload(
+    //   dataFromShipRequestCarrierDetails,
+    //   dataFromColumn
+    // )
+    // : {};
   }
 
   returnLabel(shipRequest) {
@@ -1153,7 +1186,7 @@ export class ShipRequestComponent implements OnInit {
         actionItems.push({
           label: 'Void',
           command: () => {
-            // this.returnLabel(shipRequest);
+            this.ConfirmPopup(shipRequest);
           },
         });
       }
@@ -1186,6 +1219,54 @@ export class ShipRequestComponent implements OnInit {
   {
     this.isImageDialogVisible = false;
   }
+
+  ConfirmPopup = (shipRequest) =>{
+      this.confirmPopup?.showConfirm(
+        'Are you sure. You want to cancel the Order ?',
+      () => {
+        this.onVoidConfirm(shipRequest);
+      },
+      () => {
+
+      }
+      )
+  }
+
+  onVoidConfirm(shipRequest) {
+    this.shipNowService
+      .sendVoidRequest(
+        shipRequest,
+        shipRequest?.CarrierDetails?.Carrier
+      )
+      .subscribe({
+        next: (response) => {
+            const voidShipmentPayL = { "DocumentNumber": shipRequest?.HeaderInfo?.DocumentNumber, "Status": "Cancelled" }
+
+          this.shipNowService.sendVoidShipment(voidShipmentPayL).subscribe({
+            next: (data) => {
+              // this.triggerRefresh()
+              this.applyFilter();
+              if (data?.HeaderInfo?.Status == 'Shipped') {
+                shipRequest.updateAcumaticaData(data.HeaderInfo.Status, 'Cancelled').subscribe(
+                  (data) => {
+                          
+                   });
+                  
+              }
+            }
+          })
+          
+          // this.voidPopUpVisible = false;
+          // If no error, proceed to update the status and make the second API call
+        },
+        error: (err) => {
+          console.error('Error in API call:', err);
+          this.warningPopup.showWarning('Error processing request. Please try again.');
+          // this.voidPopUpVisible = false;
+        },
+      });
+  }
+  
 
   updateFilterOptions = (data) => {
     this.locationMasterData = data;
@@ -1377,6 +1458,7 @@ export class ShipRequestComponent implements OnInit {
               this.cd.markForCheck();
             });
           }
+          this.showSidebarOverlay=true;
           this.displaySidebar = true;
         },
         error: (err) => {
@@ -1523,6 +1605,7 @@ export class ShipRequestComponent implements OnInit {
 
   closeSidebar() {
     this.displaySidebar = false;
+    this.showSidebarOverlay=false;
     // this.zIndexService.setZIndex(false);
     setTimeout(() => {
       this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
@@ -1574,8 +1657,10 @@ export class ShipRequestComponent implements OnInit {
     this.returnLableSidebar = false;
     this.zIndexService.setZIndex(false);
   }
-  safePdfUrl: SafeResourceUrl | null = null;  applyFilter() {
-
+  safePdfUrl: SafeResourceUrl | null = null; 
+  
+  applyFilter() {
+      
     const payload = {
       "user_id": this.userId,
       "filters": {
@@ -1697,6 +1782,7 @@ export class ShipRequestComponent implements OnInit {
         }
         this.thumbnailStatusOptions = this.thumbnailStatusOptions.sort((a, b) => (b.count ?? 0) - (a.count ?? 0));
         this.isDataLoaded = true;
+        this.cdr.detectChanges();
       });
 
     this.filterOverlay.hide();

@@ -589,6 +589,7 @@ body {
 }
 .issingleobject{
   border:none !important;
+  box-shadow: none !important;
 }
 ::ng-deep .p-input-icon-right > i {
   font-size: 200%;
@@ -1152,7 +1153,6 @@ body {
     height: 73vh !important;
     margin: auto;
   }
-  
 
   /* When the message is from the bot and sidebar is open */
   .message.from-open {
@@ -1407,8 +1407,6 @@ body {
 .download-all-button i {
   margin-right: 5px; /* Space between icon and text */
 }
-
-
 
 /* When the message is from the bot and sidebar is open */
 .message.from-open {
