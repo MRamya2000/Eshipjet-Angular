@@ -622,6 +622,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.thirdPartyFlag = false;
     this.businessCls = false;
     this.docNoDisplayFlag = false;
+    this.IsUpdateFlag=false;
+    this.saveButtontitle = 'Save';
     this.shipment.HeaderInfo.ShipmentType = 'Business';
     this.shipment.HeaderInfo.FeederSystem = 'Ship Request / Label';
     this.shipment.HeaderInfo.DocumentType = 'Delivery Order';
@@ -1847,7 +1849,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
               if (typeof response === 'string') {
                 response = JSON.parse(response)
               }
-              const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+              const documentNo = response?.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
               this.triggerMail(documentNo);
               if (response.id) {
                 console.log("Here");
@@ -3812,6 +3814,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
           this.triggerMail(response.DocumentNumber);
           if (response) {
             this.shipment.HeaderInfo.DocumentNumber = response.DocumentNumber;
+            this.shipment.id = response.id;
             console.log("Here");
             this.packAllItems(this.shipment, "SaveAndShip");
           } else {

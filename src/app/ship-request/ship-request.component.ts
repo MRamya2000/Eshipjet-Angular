@@ -317,6 +317,7 @@ export class ShipRequestComponent implements OnInit {
   filters: any = {};
   selectedCostCenter: any;
   costCenterOptions: any;
+  showSidebarOverlay: boolean;
 
   trackingSteps = [
     { status: 'Cancelled', image: 'assets/images/statusProgress.png' }, // Arrow images for each status
@@ -1457,6 +1458,7 @@ export class ShipRequestComponent implements OnInit {
               this.cd.markForCheck();
             });
           }
+          this.showSidebarOverlay=true;
           this.displaySidebar = true;
         },
         error: (err) => {
@@ -1603,6 +1605,7 @@ export class ShipRequestComponent implements OnInit {
 
   closeSidebar() {
     this.displaySidebar = false;
+    this.showSidebarOverlay=false;
     // this.zIndexService.setZIndex(false);
     setTimeout(() => {
       this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
