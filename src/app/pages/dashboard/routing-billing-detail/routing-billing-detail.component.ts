@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import fedExFields, { FedExPopupFieldActionItems,fedExRequirePopupfields } from "./additional-info-details-data/fedExFields";
 import upsFields, { UPSPopupFieldActionItems } from "./additional-info-details-data/upsFields";
 import uspsFields from "./additional-info-details-data/uspsFields";
@@ -7,11 +7,14 @@ import { ERPSHIPService } from '../../../../app/erpship.service';
 import { GetAllDataService } from 'src/app/services/ship-now/get-all-data.service';
 import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
 import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
+import { ShippingChargesService } from 'src/app/services/shipping-charges.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-routing-billing-detail',
   templateUrl: './routing-billing-detail.component.html',
-  styleUrl: './routing-billing-detail.component.scss'
+  styleUrl: './routing-billing-detail.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   @Input() shipment!: any;
@@ -60,8 +63,8 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   }
   showSidebarOverlay: boolean;
   countryOptions: any;
-  constructor(private xfservice: ERPSHIPService, private dataService: GetAllDataService, private shipNowService: ShipNowService,
-    private defaultLocationService: DefaultLocationService,
+  constructor(private xfservice: ERPSHIPService, private dataService: GetAllDataService, private shipNowService: ShipNowService,private cdr: ChangeDetectorRef,
+    private defaultLocationService: DefaultLocationService,private freightService : ShippingChargesService
 
   ) {
     this.todayDate = new Date();
@@ -104,93 +107,90 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
 
     });
   }
-
-
   ngOnChanges(changes: SimpleChanges): void {
     if ((changes['shipment'] && this.shipment && this.isConsLoaded) || changes['shipFromData']) {
-      if (changes['shipment'] && this.shipment?.CarrierDetails?.Carrier) {
-        const data = structuredClone(this.shipment);
-        this.shipment = data;
-        const carrierName = this.shipment['CarrierDetails']?.['Carrier'];
-        const selectedCarrier = this.carrierData.find(item => 
-          item.CarrierName === (typeof carrierName === 'object' ? carrierName.CarrierName : carrierName)
-      );
-      
-        const paymentTypeValue = this.shipment['CarrierDetails']?.['PaymentType'];
-        const selectedPayment = this.paymentTypes.find(item => 
-          item.value === (typeof paymentTypeValue === 'object' ? paymentTypeValue.value : paymentTypeValue)
-      );
+        if (changes['shipment'] && this.shipment?.CarrierDetails?.Carrier) {
+            // Clone to update the reference
+            this.shipment = structuredClone(this.shipment);
 
-        this.shipment.CarrierDetails.Carrier = selectedCarrier;
-        this.shipment.CarrierDetails.PaymentType = selectedPayment || this.paymentTypes[0];
+            // Process selected carrier details
+            const carrierName = this.shipment['CarrierDetails']?.['Carrier'];
+            const selectedCarrier = this.carrierData.find(item =>
+                item.CarrierName === (typeof carrierName === 'object' ? carrierName.CarrierName : carrierName)
+            );
 
-        this.shipment.CarrierDetails.CostCenter = this.shipment.CarrierDetails.CostCenter
-        this.onCarrierChange(selectedCarrier)
-        const ServiceCode = this.shipment['CarrierDetails']?.['ServiceName']
-        let carrierServiceName = this.carrierServiceData.filter(item => item.ServiceCode === ServiceCode);
-        this.shipment.CarrierDetails.ServiceName = carrierServiceName?.[0]?.ServiceCode;
-        this.shipment.CarrierDetails.ShippingAccount = this.shipment['CarrierDetails']['ShippingAccount']
-        this.shipment.CarrierDetails.Note = this.shipment['CarrierDetails']['Note']
-        if (this.shipment.CarrierDetails.PaymentType.value === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType.vlaue === "Receipient") {
-          this.thirdPartyFlag = true;
+            const paymentTypeValue = this.shipment['CarrierDetails']?.['PaymentType'];
+            const selectedPayment = this.paymentTypes.find(item =>
+                item.value === (typeof paymentTypeValue === 'object' ? paymentTypeValue.value : paymentTypeValue)
+            );
+
+            this.shipment.CarrierDetails.Carrier = selectedCarrier;
+            this.shipment.CarrierDetails.PaymentType = selectedPayment || this.paymentTypes[0];
+
+            // Call additional functions
+            this.onCarrierChange(selectedCarrier);
+
+            // Update other fields
+            this.shipment.CarrierDetails.ServiceName = this.carrierServiceData
+                .find(item => item.ServiceCode === this.shipment.CarrierDetails.ServiceName)?.ServiceCode;
+            
+            // Handle additional fields for UPS carrier
+            if (selectedCarrier?.CarrierName === 'UPS' && this.thirdPartyFlag) {
+                this.shipment.CarrierDetails.BillingAccount ??= '563260';
+                this.shipment.CarrierDetails.BillingZipCode ??= '55441';
+                this.shipment.CarrierDetails.BillingCountry ??= 'US';
+            } else {
+                this.shipment.CarrierDetails.BillingAccount = '';
+                this.shipment.CarrierDetails.BillingZipCode = '';
+                this.shipment.CarrierDetails.BillingCountry = '';
+            }
+
+            // Set data for additional options
+            this.dataService.setRoutingAndBillingData(this.shipment);
+            this.cdr.detectChanges(); // Ensure view updates
         }
-        else {
-          this.thirdPartyFlag = false;
-        }
-        if(this.shipment.CarrierDetails?.Carrier.CarrierName === 'UPS' && this.thirdPartyFlag ){
-          if(!this.shipment.CarrierDetails.BillingAccount){
-            this.shipment.CarrierDetails.BillingAccount='563260';
-          }
-          if(!this.shipment.CarrierDetails.BillingZipCode){
-            this.shipment.CarrierDetails.BillingZipCode = '55441';
-          }
-          if(!this.shipment.CarrierDetails.BillingCountry){
-            this.shipment.CarrierDetails.BillingCountry = 'US';
-          }
 
+        if (changes['shipFromData'] && changes['shipFromData'].previousValue != null) {
+            this.additionalOptionPopupData = {
+                returnLabel: structuredClone(this.shipFromData)
+            };
+            this.additionalOptPopupData.emit(this.additionalOptionPopupData);
+            this.returnLabelpopUpData = structuredClone(this.shipFromData);
+            this.cdr.detectChanges(); // Trigger view update
         }
-        else {
-          this.shipment.CarrierDetails.BillingAccount = '';
-          this.shipment.CarrierDetails.BillingZipCode = '';
-          this.shipment.CarrierDetails.BillingCountry = '';
-
-        }
-        this.dataService.setRoutingAndBillingData(this.shipment);
-
-      }
-      
-      else if(changes['shipFromData'] && changes['shipFromData'].previousValue != null ){
-        this.additionalOptionPopupData = {
-          ...this.additionalOptionPopupData,
-          returnLabel: structuredClone(this.shipFromData)
-        }
-      this.additionalOptPopupData.emit(this.additionalOptionPopupData);
-        this.returnLabelpopUpData = structuredClone(this.shipFromData);
-      }
-
     }
+
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
-      this.shipment.CarrierDetails.Note = '';
-      this.shipment.CarrierDetails.Reference2 = '';
-      this.shipment.CarrierDetails.Reference1 = '';
-      this.shipment.CarrierDetails.PaymentType = '';
-      this.shipment.CarrierDetails.ShippingAccount = '';
-      this.shipment.CarrierDetails.ServiceName = '';
-      this.shipment.CarrierDetails.Carrier = '';
-      this.shipment.CarrierDetails.BillingAccount = '';
-      this.shipment.CarrierDetails.BillingZipCode = '';
-      this.shipment.CarrierDetails.BillingCountry = '';
-      this.selectedCarrierData = [];
-      this.carrierServiceData = [];
-      this.thirdPartyFlag = false;
-      this.shipment.CarrierDetails.PaymentType = this.paymentTypes[0];
+        // Reset CarrierDetails fields on refresh
+        this.shipment.CarrierDetails = {
+            Note: '',
+            Reference2: '',
+            Reference1: '',
+            PaymentType: this.paymentTypes[0],
+            ShippingAccount: '',
+            ServiceName: '',
+            Carrier: '',
+            BillingAccount: '',
+            BillingZipCode: '',
+            BillingCountry: ''
+        };
+
+        // Reset other component-specific data
+        this.selectedCarrierData = [];
+        this.carrierServiceData = [];
+        this.thirdPartyFlag = false;
+        this.cdr.detectChanges(); // Update view
     }
-    if(this.shpReqSpecialServiceType.includes('RETURN')){
-      this.additionalOptionsFormData.returnLabel = true;
-      this.onAdditionalInfoCheckbox({name:'returnLabel'},'',true)
+
+    // Handle additional options for special service types
+    if (this.shpReqSpecialServiceType.includes('RETURN')) {
+        this.additionalOptionsFormData.returnLabel = true;
+        this.onAdditionalInfoCheckbox({ name: 'returnLabel' }, '', true);
+        this.cdr.detectChanges(); // Ensure view updates
     }
-  }
+}
   onCarrierChange(event) {
+    console.log(event);
     if (event != undefined) {
       const value = event?.value?.CarrierName || event.CarrierName;
       this.selectedCarrier = value;
@@ -208,7 +208,8 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
       const locationDetails = this.Original_LocationMasterData.carrieraccounts.filter(item =>
         item.CarrierName == value && item.LocationId == this.shipment?.CarrierDetails?.Carrier?.LocationId)
       if (locationDetails.length > 0) {
-        this.shipment.CarrierDetails.ShippingAccount = locationDetails[0].Account
+        this.shipment.CarrierDetails.ShippingAccount = locationDetails[0].Account;
+        console.log(locationDetails[0].Account)
       }
       if (this.shipment.CarrierDetails.PaymentType?.value === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType?.value === "Receipient") {
         this.thirdPartyFlag = true;
@@ -297,8 +298,40 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
     { label: 'Cost Centre 1', value: 'Cost Centre 1' },
     { label: 'Cost Centre 2', value: 'Cost Centre 2' }
   ];
+  private carrierSubscription: Subscription;
 
   ngOnInit() {
+    this.carrierSubscription = this.freightService.getShippingCarrierData().subscribe(
+      (data) => {
+        if (data) {
+          console.log('Received shipping carrier data:', data);
+    
+          this.shipment = data;
+          this.shipment.CarrierDetails.Carrier = data.CarrierDetails.Carrier; // Ensure these properties exist
+          this.onCarrierChange({ CarrierName: data.CarrierDetails.Carrier});
+          const selectedCarrier = this.carrierData.find(item => item.CarrierName === data.CarrierDetails.Carrier);
+          this.shipment.CarrierDetails.Carrier = selectedCarrier;
+          // Check if ServiceName is already defined or set it from the carrier service data
+          console.log(this.carrierServiceData);
+          const newServiceName = this.carrierServiceData.find(item => item.ServiceCode === data.CarrierDetails.serviceCode)?.serviceName;
+    
+          // Only update ServiceName if it’s not already set
+          if (!this.shipment.CarrierDetails.ServiceName && newServiceName) {
+            this.shipment.CarrierDetails.ServiceName = newServiceName;
+          } else {
+            // Log a warning if ServiceName is not set from the service data
+            console.warn('ServiceName not found, retaining existing value or setting to default:', this.shipment.CarrierDetails.ServiceName);
+          }
+          
+          this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
+    
+          console.log('Shipment after subscription:', this.shipment);
+        } else {
+          console.warn('Received data is undefined or null.');
+        }
+      }
+    );
+    
     this.shipment = {
       CarrierDetails: {
         Carrier: "",
@@ -330,10 +363,16 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
     });
     this.thirdPartyFlag = false;
     this.shipment.CarrierDetails.PaymentType = this.paymentTypes[0];
+
   }
   getFormValues() {
     return this.shipment;
   }
+  ngOnDestroy() {
+    if (this.carrierSubscription) {
+        this.carrierSubscription.unsubscribe();
+    }
+}
 
   sortByField<T>(array: T[], fieldName: keyof T, ascending: boolean = true): T[] {
     return array?.sort((a, b) => {

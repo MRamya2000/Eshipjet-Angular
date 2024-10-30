@@ -25,6 +25,7 @@ import { InternationalDetailsComponent } from '../pages/dashboard/international-
 import { LoadingService } from '../services/loading-service.service';
 import { Router } from '@angular/router';
 import { DefaultLocationService } from '../services/defaultLocation.service';
+import { ShippingChargesService } from '../services/shipping-charges.service';
 
 @Component({
   selector: 'app-ship-now',
@@ -102,6 +103,8 @@ export class ShipNowComponent {
   additionalOptionsFormData: any;
   cartonizationValue: any;
   ShipmentSpecialServiceType:any=[];
+  makefreightDatafromShipReq : any = [];
+  rowDataService: any;
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -119,7 +122,9 @@ export class ShipNowComponent {
     private loaderService: LoadingService,
     private router: Router,
     private defaultLocationService: DefaultLocationService,
-    private ngZone :NgZone
+    private ngZone :NgZone,
+    private freightService : ShippingChargesService
+
 
   ) { }
 
@@ -182,7 +187,9 @@ export class ShipNowComponent {
       this.carrierAccounts = this.Original_LocationMasterData?.carrieraccounts;
       this.carrierServices = this.Original_LocationMasterData?.carrierservices;
       setTimeout(() => {
-        console.log(this.shipToFromComponent?.getFormValues());
+        this.makefreightDatafromShipReq = this.shipToFromComponent?.getFormValues();
+        console.log(this.makefreightDatafromShipReq);
+
         if (this.shipToFromComponent && this.shipToFromComponent?.getFormValues()) {
           let { ShipFrom } = this.shipToFromComponent.getFormValues();
           if (ShipFrom) {
@@ -1081,6 +1088,7 @@ export class ShipNowComponent {
           delete shipmentData.Items;
           this.shipmentData = shipmentData;
           this.sharedService.setShipmentData(shipmentData);
+          console.log(this,this.shipment);
           if (this.autoScanEnabled) {
             payload;
             this.autoScanItems(this.shipmentData);
@@ -1197,11 +1205,46 @@ export class ShipNowComponent {
       stringVal
     );
   }
-  assigneServiceFromFreightshop() {
-    this.shipNowService.freightShopRowData.next(this.selectedFreightDataShop);
-    this.FreightShop_dialog = false;
+  selectedCarrierandService : any;
+  assigneServiceFromFreightshop(data: any) {
+    console.log(data);
+    this.selectedCarrierandService = data;
+    if (this.shipment.HeaderInfo.ShipmentType === "Business") {
+      if (this.minPublishedFreight != data.publishedFreight) {
+        // this.shipLabelConfirmPopUpVisible = true;
+        // this.shipLabelInvalidEmail = false;
+        console.log(this.shipment);
+      
+       
+      }
+    }
+    else {
+      this.selectedFreightDataShop = data;
+    }
   }
   showSettingsMenu = false;
+  openSummaryPopup()
+  {
+    this.FreightShop_dialog = false;
+  }
+
+  bindCarrierfromFreightShop() {
+    this.loaderService.updateLoaderText('Please wait....');
+
+    // Update carrier and service details
+    const data = this.selectedCarrierandService;
+    console.log('Selected carrier and service:', data.serviceCode);
+
+    this.shipment.CarrierDetails.Carrier = data.Carrier; // Ensure data.Carrier exists
+    this.shipment.CarrierDetails.ServiceName = data.serviceCode; // Ensure data.serviceCode exists
+
+    console.log('Shipment after update:', this.shipment);
+
+    this.freightService.setShippingCarrierData(this.shipment);
+    this.FreightShop_dialog = false; // Close the dialog
+    this.FreightShopResult = []; // Reset results
+}
+
 
   toggleSettingsMenu() {
     this.showSettingsMenu = !this.showSettingsMenu;
@@ -1212,6 +1255,8 @@ export class ShipNowComponent {
   closeSettingsDialog() {
     this.showSettingsDialog = false;
   }
+
+  
 
   // Toggle all tabs' visibility based on "Select All" checkbox
   toggleSelectAllTabs() {
@@ -1362,24 +1407,37 @@ export class ShipNowComponent {
   }
 
   // collect ALl Data from Tabs
+  addDays(date: Date, days: number): Date {
+    // Ensure the input is a Date object
+    if (!(date instanceof Date) || isNaN(date.getTime())) {
+        throw new TypeError('The provided date is not a valid Date object.');
+    }
+
+    const newDate = new Date(date); // Create a new Date object
+    newDate.setDate(newDate.getDate() + days); // Add the specified number of days
+    return newDate; // Return the new Date object
+}
+
 
   makeFreightShopAPICall() {
-    // if (this.trackingStatusFlag) {
-    //   this.messageService.add({
-    //     severity: 'error',
-    //     summary: 'Error',
-    //     detail: 'Shipment is already proccessed for this order!!!',
-    //     life: 3000,
-    //   });
-    //   return;
-    // }
-    // const allData = this.dataService.getAllData();
+    const retrievedData = this.freightService.getShippingChargesData();
+    console.log('Retrieved Ship From Data:', retrievedData);
+    this.shipment = retrievedData;
+    //const allData = this.dataService.getAllData();
     // Extract data from the service
-    // const { dashboardData, shipToFromData, packNowData } = allData;
-    const dashboardData = this.dashboardHeaderComponent.getFormValues();
-    const shipToFromData = this.shipToFromComponent.getFormValues();
-    const packNowData = this.shipNowPackComponent.getFormValues();
+    // this.shipment = this.makefreightDatafromShipReq;
+
+    if(this.shipment.Packages.length === 0)
+    {
+      this.warningPopup.showWarning('Please craate package');
+      return;
+    }
     const todayDate = new Date().toISOString();
+    const todayDate2 = new Date(); 
+    const newDate = this.addDays(todayDate2, 2);
+
+// Convert the updated date to ISO string format
+    const shipDate2: string = newDate.toISOString(); // Convert to string when needed
     let location = this.Original_LocationMasterData,
       locationId = location?.xLocationId,
       fedExAcc = '',
@@ -1390,90 +1448,69 @@ export class ShipNowComponent {
         STATE: 'AR',
         ZIPCODE: '72601',
       };
-    this.carrierAccounts.forEach((xitem) => {
-      if (xitem.CarrierName == 'FedEx Freight') {
-        fedExAcc = xitem.Account;
-      }
-      if (xitem.CarrierName == 'FedEx') {
-        fedExCarrierData = { ...xitem };
-      }
-    });
-    this.carrierAccounts.forEach((xitem) => {
-      if (
-        xitem.CarrierName == 'FedEx Freight' &&
-        fedExCarrierData.CarrierName == 'FedEx'
-      ) {
-        CarrierDetails.push(
-          this.createCarrierDetailsObject(xitem, fedExCarrierData)
-        );
-      } else {
-        if (this.validateRateShopCarrier(xitem, locationId)) {
-          CarrierDetails.push(this.createCarrierDetailsObject(xitem, {}));
+      console.log("this.carrierAccounts",this.carrierAccounts);
+      this.carrierAccounts.forEach((xitem) => {
+        if (xitem.CarrierName == 'FedEx Freight') {
+          fedExAcc = xitem.Account;
         }
-      }
-    });
-
-    let ShipmentSpecialServiceTypes = [],
-      ShipmentLevelSpecialServices = {};
-    this.carrierAccounts.forEach((xitem) => {
-      if (Object.keys(this.returnLabel).length) {
-
-        if (this.returnLabel.visible) {
-          ShipmentSpecialServiceTypes = ['RETURN'];
-          ShipmentLevelSpecialServices = {
-            "RETURN_SHIPMENT_merchantPhoneNumber": "9999999999",
-            "RETURN_SHIPMENT_allowedSpecialService": "SATURDAY_DELIVERY",
-            "RETURN_SHIPMENT_reason": "111",
-            "RETURN_SHIPMENT_shipDatestamp": "111",
-            "RETURN_SHIPMENT_trackingNumber": "",
-            "RETURN_SHIPMENT_returnType": "PRINT_RETURN_LABEL"
-          }
+        if (xitem.CarrierName == 'FedEx') {
+          fedExCarrierData = { ...xitem };
+        }
+      });
+      this.carrierAccounts.forEach((xitem) => {
+        if (
+          xitem.CarrierName == 'FedEx Freight' &&
+          fedExCarrierData.CarrierName == 'FedEx'
+        ) {
+          CarrierDetails.push(
+            this.createCarrierDetailsObject(xitem, fedExCarrierData)
+          );
         } else {
-          ShipmentSpecialServiceTypes = [];
-          ShipmentLevelSpecialServices = {}
+          if (this.validateRateShopCarrier(xitem, locationId)) {
+            CarrierDetails.push(this.createCarrierDetailsObject(xitem, {}));
+          }
         }
-      }
-    });
+      });
     let freightShopPayload: any = {};
 
     freightShopPayload = {
       HeaderInfo: {
-        FeederSystem: dashboardData?.FeederSystem ?? '',
-        DocumentNumber: dashboardData?.DocumentNumber ?? '',
-        DocumentType: dashboardData?.DocumentType ?? '',
-        ShipDate: todayDate,
+        FeederSystem: this.shipment.CarrierDetails?.FeederSystem ?? '',
+        DocumentNumber: this.shipment.CarrierDetails?.DocumentNumber ?? '',
+        DocumentType: this.shipment.CarrierDetails?.DocumentType ?? '',
+        ShipDate: shipDate2,
         CreatedDate: todayDate,
-        ShipmentType: dashboardData?.ShipmentType ?? '',
-        Location: dashboardData?.Location ?? '',
-        ERP: dashboardData?.ERP ?? '',
-        TotalWeight: dashboardData?.TotalWeight ?? '',
+        ShipmentType: this.shipment.CarrierDetails?.ShipmentType ?? '',
+        Location: this.shipment.CarrierDetails?.Location ?? '',
+        ERP: this.shipment.CarrierDetails?.ERP ?? '',
+        TotalWeight: this.shipment.CarrierDetails?.TotalWeight ?? '',
       },
       Shipper: {
-        COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
-        CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
-        ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? null,
-        ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
-        CITY: shipToFromData?.ShipFrom?.CITY ?? null,
-        STATE: shipToFromData?.ShipFrom?.STATE ?? null,
-        ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
-        COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
-        PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
-        EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+        COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
+        CONTACT: this.shipment?.ShipFrom?.CONTACT ?? null,
+        ADDRESS_LINE1: this.shipment?.ShipFrom?.ADDRESS_LINE1 ?? null,
+        ADDRESS_LINE2: this.shipment?.ShipFrom?.ADDRESS_LINE2 ?? null,
+        ADDRESS_LINE3: this.shipment?.ShipFrom?.ADDRESS_LINE3 ?? null,
+        CITY: this.shipment?.ShipFrom?.CITY ?? null,
+        STATE: this.shipment?.ShipFrom?.STATE ?? null,
+        ZIPCODE: this.shipment?.ShipFrom?.ZIPCODE ?? null,
+        COUNTRY: this.shipment?.ShipFrom?.COUNTRY ?? null,
+        PHONE: this.shipment?.ShipFrom?.PHONE ?? null,
+        EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
       },
       ShipTo: {
-        COMPANY: shipToFromData?.ShipTo?.COMPANY ?? null,
-        CONTACT: shipToFromData?.ShipTo?.CONTACT ?? null,
-        ADDRESS_LINE1: shipToFromData?.ShipTo?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: shipToFromData?.ShipTo?.ADDRESS_LINE2 ?? 'test',
-        ADDRESS_LINE3: shipToFromData?.ShipTo?.ADDRESS_LINE3 ?? null,
-        CITY: shipToFromData?.ShipTo?.CITY ?? null,
-        STATE: shipToFromData?.ShipTo?.STATE ?? null,
-        ZIPCODE: shipToFromData?.ShipTo?.ZIPCODE ?? null,
-        COUNTRY: shipToFromData?.ShipTo?.COUNTRY ?? null,
-        PHONE: shipToFromData?.ShipTo?.PHONE ?? null,
-        EMAIL: shipToFromData?.ShipTo?.EMAIL ?? null,
-        TAXID: shipToFromData?.ShipTo?.TAXID ?? null,
+        COMPANY: this.shipment?.ShipTo?.COMPANY ?? null,
+        CONTACT: this.shipment?.ShipTo?.CONTACT ?? null,
+        ADDRESS_LINE1: this.shipment?.ShipTo?.ADDRESS_LINE1 ?? null,
+        ADDRESS_LINE2: this.shipment?.ShipTo?.ADDRESS_LINE2 ?? 'test',
+        ADDRESS_LINE3: this.shipment?.ShipTo?.ADDRESS_LINE3 ?? null,
+        CITY: this.shipment?.ShipTo?.CITY ?? null,
+        STATE: this.shipment?.ShipTo?.STATE ?? null,
+        ZIPCODE: this.shipment?.ShipTo?.ZIPCODE ?? null,
+        COUNTRY: this.shipment?.ShipTo?.COUNTRY ?? null,
+        PHONE: this.shipment?.ShipTo?.PHONE ?? null,
+        EMAIL: this.shipment?.ShipTo?.EMAIL ?? null,
+        TAXID: this.shipment?.ShipTo?.TAXID ?? null,
       },
       SoldTo: {
         COMPANY: '',
@@ -1489,7 +1526,7 @@ export class ShipNowComponent {
         EMAIL: '',
       },
       Packages:
-        packNowData?.map((pkg) => ({
+        this.shipment.Packages?.map((pkg) => ({
           ItemsInfo:
             pkg?.ItemsInfo?.map((item) => ({
               ItemNo: item?.ItemNo || item?.product || '',
@@ -1498,7 +1535,7 @@ export class ShipNowComponent {
               IsDG: item?.isDG ?? null,
               UnitCost: item?.unitCost ?? '',
               UnitWeight: item?.unitWeight || pkg?.Weight || '',
-              Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
+              Dimension: pkg?.dimension ?? '',
               HTSCode: item?.HTSCode ?? '',
               ECCN: item?.ECCN ?? '',
               UN: item?.UN ?? '',
@@ -1522,15 +1559,14 @@ export class ShipNowComponent {
           Sno: pkg?.Sno ?? 1,
           HU: pkg?.HU ?? null,
           Weight: pkg?.Weight ?? '',
-          Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
+          Dimension: pkg?.dimension ?? '12X12X12',
           PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
         })) ?? [],
-      ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
-      ShipmentLevelSpecialServices: packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
-      id: packNowData?.id ?? 86,
+      ShipmentLevelServices: this.shipment.Packages?.ShipmentLevelServices ?? {},
+      id: this.shipment.Packages?.id ?? 86,
       items: [],
-      ShipmentSpecialServiceTypes:
-        packNowData?.ShipmentSpecialServiceTyeps ?? [],
+      ShipmentSpecialServiceTyeps:
+        this.shipment.Packages?.ShipmentSpecialServiceTyeps ?? [],
       InternationalDetails: {
         ItemInfo: [
           {
@@ -1574,58 +1610,147 @@ export class ShipNowComponent {
         payorCountryCode: '',
       },
     };
+    console.log(freightShopPayload);
     for (let i = 0; i < CarrierDetails.length; i++) {
       let ShipFrom = {
-        COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
-        CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
-        ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
-        ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
-        CITY: shipToFromData?.ShipFrom?.CITY ?? null,
-        STATE: shipToFromData?.ShipFrom?.STATE ?? null,
-        ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
-        COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
-        PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
-        EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+        COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
+        CONTACT: this.shipment?.ShipFrom?.CONTACT ?? null,
+        ADDRESS_LINE1: this.shipment?.ShipFrom?.ADDRESS_LINE1 ?? null,
+        ADDRESS_LINE2: this.shipment?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
+        ADDRESS_LINE3: this.shipment?.ShipFrom?.ADDRESS_LINE3 ?? null,
+        CITY: this.shipment?.ShipFrom?.CITY ?? null,
+        STATE: this.shipment?.ShipFrom?.STATE ?? null,
+        ZIPCODE: this.shipment?.ShipFrom?.ZIPCODE ?? null,
+        COUNTRY: this.shipment?.ShipFrom?.COUNTRY ?? null,
+        PHONE: this.shipment?.ShipFrom?.PHONE ?? null,
+        EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
       },
         carrierName = CarrierDetails[i].Carrier;
+
       if (CarrierDetails[i].Carrier == 'FedEx Freight') {
         ShipFrom = { ...ShipFrom, ...shipFromAddr };
         carrierName = 'FedExFreight';
         CarrierDetails[i].BillingAccount = fedExAcc;
       }
+
       freightShopPayload = {
         ...freightShopPayload,
         CarrierDetails: CarrierDetails[i],
         ShipFrom,
       };
-      if (this.validateData(freightShopPayload, true) && this.validateRateShopCarrier(freightShopPayload.CarrierDetails, locationId)) {
-        this.shipNowService
-          .sendRateRequest(freightShopPayload, carrierName)
-          .subscribe({
+
+      const sendRateRequestPromise = (payload: any, carrier: string) => {
+        return new Promise((resolve, reject) => {
+          this.shipNowService.sendRateRequest(payload, carrier).subscribe({
             next: (response) => {
-              // Check if the status is 'Error'
               if (response.status === 'Error') {
-                // If there is an error, display the error messages
-                const errorMessage = response.Errors
-                  ? response.Errors.join(', ')
-                  : 'Unknown error occurred.';
-                this.warningPopup.showWarning(errorMessage);
-                return; // Exit the function without making the second API call
+                reject('Error occurred in response.');
               } else {
-                response.forEach((rec) => this.FreightShopResult.push(rec));
-                console.log(response);
-                if (this.FreightShopResult.length && !this.FreightShop_dialog) {
-                  this.FreightShop_dialog = true;
-                }
+                resolve(response);
               }
             },
             error: (err) => {
-              console.error('Error in UPS API call:', err);
-              this.warningPopup.showWarning('Error processing the request. Please try again.');
-            },
+              reject(`Error in API call: ${err}`);
+            }
+          });
+        });
+      };
+
+      if (this.shipment) {
+        sendRateRequestPromise(freightShopPayload, carrierName)
+          .then((response: any) => {
+            response.forEach((rec) => this.FreightShopResult.push(rec));
+            console.log(response);
+
+            if (this.FreightShopResult.length && !this.FreightShop_dialog) {
+              this.FreightShop_dialog = true;
+              this.FreightShopResult.forEach((item) => {
+                if (item.Carrier === "FedEx" && item.serviceCode) {
+                  // Replace underscores with spaces in the serviceCode
+                  item.serviceCode = item.serviceCode.replace(/_/g, " ");
+                }
+              });
+            }
+
+            this.updateMinFreight(); // Update minimum freight after successful response
+          })
+          .catch((err) => {
+            setTimeout(() => {
+              console.log("inside settime", this.FreightShopResult);
+              // Assuming FreightShopResult is your data array
+              this.FreightShopResult.forEach((item) => {
+                if (item.Carrier === "FedEx" && item.serviceCode) {
+                  // Replace underscores with spaces in the serviceCode
+                  item.serviceCode = item.serviceCode.replace(/_/g, " ");
+                }
+              });
+
+              console.log("inside settime", this.FreightShopResult);
+
+              this.updateMinFreight();; // Reset to 999 and fixed position
+            }, 2500);
+            // Handle error and still attempt to update minimum freight
+            if (this.FreightShopResult.length > 0) {
+
+              setTimeout(() => {
+                this.updateMinFreight();; // Reset to 999 and fixed position
+              }, 2500);
+            } else {
+              // this.selectedFreightProduct = null;
+              console.log('No valid freight data available to select.');
+            }
           });
       }
+    }
+  }
+  minPublishedFreight
+  private updateMinFreight() {
+    if (this.FreightShopResult.length > 0) {
+      this.minPublishedFreight = Math.min(...this.FreightShopResult.map(item => item.publishedFreight)).toString();
+      console.log(this.minPublishedFreight);
+      const minFreightRowIndex = this.FreightShopResult.findIndex(item => item.publishedFreight === this.minPublishedFreight);
+
+      // Check if a valid row is found
+      if (minFreightRowIndex) {
+        // Force Angular to check for changes after setting the default
+        this.cdr.detectChanges();
+        this.selectedFreightDataShop = this.selectedFreightProduct;
+
+        // Sort the FreightShopResult array by publishedFreight
+        this.FreightShopResult.sort((a, b) => a.publishedFreight - b.publishedFreight);
+        this.selectedFreightProduct = this.FreightShopResult[0];
+        this.selectedFreightDataShop = this.selectedFreightProduct;
+        console.log('Default selected freight product:', this.selectedFreightDataShop);
+
+      }
+    }
+  }
+
+  getTransitDays(expectedDeliveryDate: Date): number {
+    const today = new Date();
+    const expectedDate = new Date(expectedDeliveryDate);
+    const timeDiff = expectedDate.getTime() - today.getTime(); // difference in milliseconds
+    const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)); // convert to days
+    return dayDiff >= 0 ? dayDiff : 0; // return 0 if negative (past date)
+  }
+  ngAfterContentInit(): void {
+    this.selectMinFreightRow()
+  }
+
+
+  selectMinFreightRow() {
+    // Find the row with the minimum publishedFreight
+    const minFreightRowIndex = this.FreightShopResult.findIndex(item => item.publishedFreight === this.minPublishedFreight);
+
+    // Check if a valid row is found
+    if (minFreightRowIndex !== -1) {
+      // Select the row with the minimum publishedFreight
+      this.selectedFreightProduct = this.FreightShopResult[minFreightRowIndex];
+
+      // Force Angular to check for changes after setting the default
+      this.cdr.detectChanges();
+
+      console.log('Default selected freight product:', this.selectedFreightProduct);
     }
   }
 
@@ -1665,7 +1790,7 @@ export class ShipNowComponent {
   }
   validateRateShopCarrier(xitem: any, locationId?) {
     if (
-      ((xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS' || xitem.CarrierName == 'USPS') || (xitem.Carrier == 'FedEx' || xitem.Carrier == 'UPS' || xitem.Carrier == 'USPS')) &&
+      ((xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS' || xitem.CarrierName == 'DHL' || xitem.CarrierName == 'USPS') || (xitem.Carrier == 'FedEx' || xitem.Carrier == 'UPS' || xitem.Carrier == 'DHL' || xitem.Carrier == 'USPS')) &&
       xitem.Password &&
       xitem.UserId &&
       xitem.Account &&
@@ -1693,6 +1818,7 @@ export class ShipNowComponent {
     }
     return false;
   }
+
   createCarrierDetailsObject(xitem, data) {
     return {
       Carrier: xitem.CarrierName,

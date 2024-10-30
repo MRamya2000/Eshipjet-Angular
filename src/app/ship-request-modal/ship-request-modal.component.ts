@@ -2515,7 +2515,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
           ItemsInfo:
             pkg?.ItemsInfo?.map((item) => ({
               ItemNo: item?.ItemNo || item?.product || '',
-              ProductNo: item?.product ?? '',
+              ProductNo: item?.product ?? item?.ItemNo,
               Description: item?.description ?? '',
               IsDG: item?.isDG ?? null,
               UnitCost: item?.unitCost ?? '',
@@ -2649,6 +2649,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
             if (this.FreightShopResult.length && !this.FreightShop_dialog) {
               this.FreightShop_dialog = true;
+              this.FreightShopResult.forEach((item) => {
+                if (item.Carrier === "FedEx" && item.serviceCode) {
+                  // Replace underscores with spaces in the serviceCode
+                  item.serviceCode = item.serviceCode.replace(/_/g, " ");
+                }
+              });
             }
 
             this.updateMinFreight(); // Update minimum freight after successful response
@@ -2656,6 +2662,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
           .catch((err) => {
             setTimeout(() => {
               console.log("inside settime", this.FreightShopResult);
+              this.FreightShopResult.forEach((item) => {
+                if (item.Carrier === "FedEx" && item.serviceCode) {
+                  // Replace underscores with spaces in the serviceCode
+                  item.serviceCode = item.serviceCode.replace(/_/g, " ");
+                }
+              });
               this.updateMinFreight();; // Reset to 999 and fixed position
             }, 2500);
             // Handle error and still attempt to update minimum freight

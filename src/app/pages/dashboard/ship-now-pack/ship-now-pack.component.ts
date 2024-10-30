@@ -14,6 +14,7 @@ import { WarningPopupComponent } from 'src/app/popup/warning-popup/warning-popup
 import { OverlayPanel } from 'primeng/overlaypanel';
 import { CookieService } from 'ngx-cookie-service';
 import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
+import { ShippingChargesService } from 'src/app/services/shipping-charges.service';
 
 interface Product {
   product: string;
@@ -115,6 +116,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     private erpService: ERPSHIPService,
     private dialogService: DialogService,
     private defaultLocationService: DefaultLocationService,
+    private freightService : ShippingChargesService
+
   ) { }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -695,6 +698,60 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     };
 
     this.ShipNowService.packAllItems(payload).subscribe((response) => {
+      console.log(response);
+
+      // updating this field for shipping rates 
+      if (response && response.ItemsInfo) {
+        // Mapping ItemsInfo from response to package structure
+        const newPackages = [{
+          ItemsInfo: response.ItemsInfo.map(item => ({
+            ItemNo: item.product,
+            ProductNo: item.product,
+            Description: item.description || '',
+            IsDG: false,
+            UnitCost: '',  // Map UnitCost if needed
+            UnitWeight: item.unitWeight,
+            Dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
+            HTSCode: '',
+            ECCN: '',
+            UN: '',
+            Class: '50',
+            NMFC: '',
+            Category: '',
+            IsSerial: null,
+            IsBatch: null,
+            IsStackable: null,
+            IsActive: true,
+            LocationId: '',
+            id: item.id || 1,
+            Sno: 1,
+            Quantity: item.totalQuantity,
+            Partial: item.totalQuantity,
+            Balance: 0
+          })),
+          SpecialServices: {},  // Retain special services if needed
+          Weightunits: response.Weightunits || '',
+          DimensionUnits: response.DimensionUnits || '',
+          Sno: 1,  // Adjust as needed
+          HU: response.HU,
+          Weight: response.Weight ? response.Weight.toString() : 2,
+          Dimension: response.ItemsInfo?.[0]?.dimension,
+          PackageSpecialServiceTyeps: []
+        }];
+        
+        // Copying current shipment data
+        console.log(this.shipment);
+        console.log("newPackages",newPackages);
+
+        // Append the new packages to the existing Packages
+        this.shipment.Packages = newPackages; // Keep only the first package
+
+        // Ensure Items (products) stay the same unless specifically updated
+        delete this.shipment.Items;
+
+        console.log('Updated Shipment Data:', this.shipment);
+        this.freightService.setShippingChargesData(this.shipment);
+      }
       // Process each item in the response
       response.ItemsInfo.forEach(item => {
         const product = this.products.find(p => p.product === item.product);
@@ -750,6 +807,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         this.dataService.setPackingInfoData(this.packedItems);
         this.sharedService.updateinternationalHU(this.packedItems);
         console.log(this.packedItems);
+        console.log(this.shipment);
+
       }
       this.dataService.setPackingInfoData(this.packedItems);
       if (this.products.length === 0) {
