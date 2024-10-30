@@ -262,11 +262,11 @@ let upsFields = [
             parentName:"returnLabel" 
           },
           {
-            label: "Country",
+            label: "City",
             type: "text",
             value: "",
-            name: "COUNTRY",
-            cls: "equalTwo",
+            name: "CITY",
+            cls: "px-2",
             parentName:"returnLabel"
           },
           {
@@ -278,22 +278,21 @@ let upsFields = [
             parentName:"returnLabel"
           },
           {
-            label: "City",
-            type: "text",
-            value: "",
-            name: "CITY",
-            cls: "px-2",
-            parentName:"returnLabel"
-          },
-          {
             label: "Zip / Postal Code",
             type: "text",
             value: "",
             name: "ZIPCODE",
             cls: "pr-2",
             parentName:"returnLabel"
+          },
+          {
+            label: "Country",
+            type: "text",
+            value: "",
+            name: "COUNTRY",
+            cls: "equalTwo",
+            parentName:"returnLabel"
           }
-
         ]
       }
     ],
