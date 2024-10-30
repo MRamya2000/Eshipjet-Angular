@@ -34,6 +34,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import { OrderService } from '../services/order/order.service';
 
+import { ShipRequestToShipRequestModalService } from '../services/ship-now/shipRequestToShipRequestModal.service';
 (pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
 interface ModuleConfig {
   [key: string]: string[];
@@ -316,6 +317,7 @@ export class ShipRequestComponent implements OnInit {
   filters: any = {};
   selectedCostCenter: any;
   costCenterOptions: any;
+  showSidebarOverlay: boolean;
 
   trackingSteps = [
     { status: 'Cancelled', image: 'assets/images/statusProgress.png' }, // Arrow images for each status
@@ -329,6 +331,7 @@ export class ShipRequestComponent implements OnInit {
     private xfservice: ERPSHIPService,
     private cdr: ChangeDetectorRef,
     private rowDataService: ShipRequestToShipNowService,
+    private ShipRequestDataConfigService: ShipRequestToShipRequestModalService,
     private columnConfigService: ColumnConfigService,
     private messageService: MessageService,
     private storageService: StorageService,
@@ -355,7 +358,8 @@ export class ShipRequestComponent implements OnInit {
   }
 
   viewShipRequest(shipRequest) {
-    this.router.navigate(['/home/shiprequestmodal', 'View-' + shipRequest.id]);
+    this.ShipRequestDataConfigService.setData('View-' + shipRequest.id);
+    this.router.navigate(['/home/shiprequestmodal']);
   }
 
   viewShipNow(shipRequest) {
@@ -369,7 +373,8 @@ export class ShipRequestComponent implements OnInit {
 
   //Action from Table
   edit(shipRequest) {
-    this.router.navigate(['/home/shiprequestmodal', shipRequest.id]);
+    this.ShipRequestDataConfigService.setData(shipRequest.id);
+    this.router.navigate(['/home/shiprequestmodal']);
     throw new Error('Method not implemented.');
   }
 
@@ -378,7 +383,9 @@ export class ShipRequestComponent implements OnInit {
   }
 
   copy(shipRequest) {
-    this.router.navigate(['/home/shiprequestmodal', 'COPY-' + shipRequest.id]);
+    this.ShipRequestDataConfigService.setData('COPY-' + shipRequest.id);
+
+    this.router.navigate(['/home/shiprequestmodal']);
   }
 
   delete(shipRequest) {
@@ -1451,6 +1458,7 @@ export class ShipRequestComponent implements OnInit {
               this.cd.markForCheck();
             });
           }
+          this.showSidebarOverlay=true;
           this.displaySidebar = true;
         },
         error: (err) => {
@@ -1597,6 +1605,7 @@ export class ShipRequestComponent implements OnInit {
 
   closeSidebar() {
     this.displaySidebar = false;
+    this.showSidebarOverlay=false;
     // this.zIndexService.setZIndex(false);
     setTimeout(() => {
       this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
@@ -1773,6 +1782,7 @@ export class ShipRequestComponent implements OnInit {
         }
         this.thumbnailStatusOptions = this.thumbnailStatusOptions.sort((a, b) => (b.count ?? 0) - (a.count ?? 0));
         this.isDataLoaded = true;
+        this.cdr.detectChanges();
       });
 
     this.filterOverlay.hide();
