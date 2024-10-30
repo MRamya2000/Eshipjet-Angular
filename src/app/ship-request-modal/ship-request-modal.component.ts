@@ -315,12 +315,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
       maxlength: 35,
     },
     {
-      label: "Country",
+      label: "City",
       type: "text",
       value: "",
-      name: "COUNTRY",
+      name: "CITY",
       parentName: "returnLabel",
-      maxlength: 20,
+      maxlength: 15,
     },
     {
       label: "State / Province",
@@ -333,14 +333,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     },
     {
-      label: "City",
-      type: "text",
-      value: "",
-      name: "CITY",
-      parentName: "returnLabel",
-      maxlength: 15,
-    },
-    {
       label: "Zip / Postal Code",
       type: "text",
       value: "",
@@ -349,6 +341,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
       parentName: "returnLabel",
       maxlength: 15,
     },
+    {
+      label: "Country",
+      type: "text",
+      value: "",
+      name: "COUNTRY",
+      parentName: "returnLabel",
+      maxlength: 20,
+    }
   ]]
   returnLabelReqFields: any = {
     CONTACT: 'Contact',
