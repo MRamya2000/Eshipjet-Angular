@@ -517,18 +517,15 @@ export class ShipRequestModalComponent implements AfterContentInit {
     const payload = {
       "locationid": this.locationId,
       "defaultmodules": [
-        "carrierservices",
         "costcenter",
         "dimensions",
-        "carrierservices",
         "countrylist",
         "ordertypes",
         "erp",
-        "carriers",
         "location",
-        'carrieraccounts',
         'addressbook',
         "products",
+        'carrierconfiguration',
 
       ]
     }
@@ -542,10 +539,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       });
       data['paymentTypes'] = this.paymentTypes;
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
-      this.carrierAccounts = this.Original_LocationMasterData?.carrieraccounts;
-      this.carrierServices = this.Original_LocationMasterData?.carrierservices;
-      this.serviceNames = data.carrierservices
-
       this.LocationMasterData = data;
       this.costCenters = data.costcenter;
       this.dimensionOptionsTable = data.dimensions;
@@ -696,10 +689,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
       value: 'Select',
       currency: 'Select',
     };
-    // Add the default defaultCountry to the beginning of the list
     this.countries.unshift(defaultCountry);
     this.countries.sort((a, b) => a.label.localeCompare(b.label));
-    this.carriers = this.LocationMasterData.carriers
+    this.carriers = this.LocationMasterData.carrierconfiguration
       .filter(
         (item: any) => this.LocationMasterData.xLocationId === item.LocationId
       )
@@ -717,23 +709,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.carriers.sort((a, b) => a.label.localeCompare(b.label));
     this.carriers.unshift(defaultCarrier);
 
-    this.carrierservices = this.LocationMasterData.carrierservices.map(
-      (item: any) => ({
-        label: item.ServiceName,
-        value: item.ServiceCode,
-        CarrierName: item.CarrierName,
-        LocationId: item.LocationId,
-      })
-    );
-    const defaultcarrierservices = {
-      label: 'Select',
-      value: '',
-      currency: '',
-      CarrierName: '',
-      LocationId: '',
-    };
-    // Add the default defaultCountry to the beginning of the list
-    this.carrierservices.unshift(defaultcarrierservices);
     this.OrderTypes = this.LocationMasterData.ordertypes
       .filter(
         (item: any) => this.LocationMasterData.xLocationId === item.LocationId
@@ -769,7 +744,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.dimensionOptions.forEach(item => {
       item.diaplayValue = `${item.Name} (${item.dimensionvalue})`;
     });
-    this.cdr.detectChanges();
     // console.log("Received Local Master Data & Location id is : " + this.currentSelectedLocationid)
     this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
 
@@ -860,19 +834,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.shipment.Shipper.COUNTRY = rowdata[0].Country;
     this.shipment.Shipper.PHONE = rowdata[0].Phone;
     this.shipment.Shipper.EMAIL = rowdata[0].Email;
-
-    this.LocationMasterData.carriers =
-      this.Original_LocationMasterData.carriers.filter(
-        (item: any) => item.LocationId == this.shipment.HeaderInfo.Location
-      );
-    this.LocationMasterData.carrieraccounts =
-      this.Original_LocationMasterData.carrieraccounts?.filter(
-        (item: any) => item.LocationId == this.shipment.HeaderInfo.Location
-      );
-    this.LocationMasterData.carrierservices =
-      this.Original_LocationMasterData.carrierservices.filter(
-        (item: any) => item.LocationId == this.shipment.HeaderInfo.Location
-      );
     this.LocationMasterData.dimensions =
       this.Original_LocationMasterData.dimensions.filter(
         (item: any) => item.LocationId == this.shipment.HeaderInfo.Location
@@ -899,79 +860,31 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   //COUNTRY CHANGE END
-  processChange(
-    blockname: any,
-    sourcefield: any,
-    value: any,
-    effectedfields: string,
-    mappingfield: string
-  ) {
-    // code to get event releated to source field
-
-    //alert(sourcefield);
-    var Before_userExist_code = 'return true';
-    var After_userExist_code = 'return true';
-    var cfield = this.ShipScreen?.[blockname].fields.filter(
-      (item: any) => item.fieldName == sourcefield
-    )[0];
-
-    // if (cfield) {
-    //   if (cfield['Before_event']) {
-    //     Before_userExist_code = atob(cfield['Before_event']);
-    //   }
-
-    // Field based logic -> carrier field
-    //-------------------------------------------------
-    if (sourcefield == 'Carrier') {
-      //console.log( 'Current selectttd Location is : ' +  JSON.stringify(this.currentSelectedLocationid ))
+  processChange(value: any) {
+   
+    if (value) {
       if (!this.shipment.CarrierDetails.PaymentType) {
         this.shipment.CarrierDetails.PaymentType = 'Sender';
       }
-
-      this.LocationMasterData.carrieraccounts = [];
-      if (this.shipment.CarrierDetails.Carrier) {
-        this.LocationMasterData.carrieraccounts =
-          this.Original_LocationMasterData.carrieraccounts.filter(
-            (ca: any) =>
-              ca.CarrierName == value &&
-              ca.LocationId == this.currentSelectedLocationid['LocationId']
-          );
-        if (this.LocationMasterData.carrieraccounts.length > 0) {
-          this.shipment.CarrierDetails.ShippingAccount =
-            this.LocationMasterData.carrieraccounts[0].Account;
-          this.shipment.CarrierDetails.UserId =
-            this.LocationMasterData.carrieraccounts[0].UserId;
-          this.shipment.CarrierDetails.Password =
-            this.LocationMasterData.carrieraccounts[0].Password;
-          this.shipment.CarrierDetails['AccessKey'] =
-            this.LocationMasterData.carrieraccounts[0].AccessKey;
-        }
-      } else {
-        this.LocationMasterData.carrieraccounts =
-          this.Original_LocationMasterData.carrieraccounts.filter(
-            (ca: any) =>
-              ca.LocationId == this.currentSelectedLocationid['LocationId'] &&
-              ca.IsActive == true
-          );
-      }
-
-      this.ServiceList = this.carrierservices.filter(
-        (s: any) =>
-          s.CarrierName == value &&
-          s.LocationId == this.currentSelectedLocationid['LocationId']
-      );
-
-      const defaultcarrierservices = {
-        label: 'Select',
-        value: '',
-        currency: '',
-        CarrierName: '',
-        LocationId: '',
-      };
-      // Add the default defaultCountry to the beginning of the list
-      this.ServiceList.sort((a, b) => a.label.localeCompare(b.label));
-      this.ServiceList.unshift(defaultcarrierservices);
-      console.log(this.ServiceList);
+      const filterCarrierService =this.LocationMasterData.carrierconfiguration.find(item=>item.CarrierName==value
+        && item.LocationId == this.currentSelectedLocationid['LocationId']
+      )?.carrierServices
+      if(filterCarrierService){
+        this.ServiceList= filterCarrierService.filter(service=> service.IsActive);
+      
+        const defaultcarrierservices = {
+          ServiceName: 'Select',
+          ServiceCode: '',
+          ServiceCoverage: '',
+          ConnectionType: '',
+          Account: '',
+          Password: '',
+          UserId: '',
+        };
+        // Add the default defaultCountry to the beginning of the list
+        this.ServiceList.sort((a, b) => a.ServiceName.localeCompare(b.ServiceName));
+        this.ServiceList.unshift(defaultcarrierservices);
+      }   
       if (this.shipment.CarrierDetails.PaymentType === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType === "Receipient") {
         this.thirdPartyFlag = true;
       }
@@ -995,71 +908,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
       }
     }
-
-    //-------------------------------------------------------------
-
-    //   if (cfield?.['After_event']) {
-    //     After_userExist_code = atob(cfield['After_event']);
-    //   }
-
-    //   // need to move on inital call @ location master data
-    //   //-------------------------------------------------------------------
-    //   //if (sourcefield == 'Carrier') {
-    //   //  this.xfservice.getSpecialServicesByCarrier(value).subscribe((data: any) => {
-    //   //    this.specialServiceData = data;
-    //   //    this.isSSLoded = true;
-    //   //    // console.log(this.specialServiceData)
-    //   //  })
-    //   //}
-    //   //-------------------------------------------------------------------
-    // // }
-
-    // //Get Special Servises for selected carrier
-
-    // //Default code condition to run standard functionality
-    // //var func = new Function("return " + "function ('template','org_masterdata','masterdata') { " + userExist_code + " }")();
-    // var func = new Function(
-    //   'return ' +
-    //   'function (messageProcess,template,value,model) { ' +
-    //   Before_userExist_code +
-    //   ' }'
-    // )();
-    // if (func(this.messageService, this.ShipScreen, value, this.shipment)) {
-    //   // alert('After call: ' + JSON.stringify(this.ShipScreen['CarrierDetails'].fields))
-
-    //   if (effectedfields) {
-    //     var ef_fields = [];
-    //     if (effectedfields.indexOf(',') > 0) {
-    //       ef_fields = effectedfields.split(',');
-    //     } else {
-    //       ef_fields.push(effectedfields);
-    //     }
-
-    //     ef_fields.forEach((item) => {
-    //       this.LocationMasterData[item] = this.Original_LocationMasterData[
-    //         item
-    //       ].filter((mf: any) => mf[mappingfield] === value);
-    //     });
-    //   }
-    // }
-
-    // //after User Exist
-    // if (After_userExist_code) {
-    //   var after_func = new Function(
-    //     'return ' +
-    //     'function (messageProcess,template,value,model,orgMasterData,currentMasterData) { ' +
-    //     After_userExist_code +
-    //     ' }'
-    //   )();
-    //   after_func(
-    //     this.messageService,
-    //     this.ShipScreen,
-    //     value,
-    //     this.shipment,
-    //     this.Original_LocationMasterData,
-    //     this.LocationMasterData
-    //   );
-    // }
   }
 
   //clear() {
@@ -2114,17 +1962,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   selectHistory(shipment: any) {
     shipment.details.HeaderInfo.ShipDate = new Date(
-      shipment.details.HeaderInfo.ShipDate
+      shipment?.details?.HeaderInfo?.ShipDate
     );
-    this.shipment = shipment.details;
-    this.products = shipment.details.Items
-    this.processChange(
-      'CarrierDetails',
-      'Carrier',
-      this.shipment.CarrierDetails['Carrier'],
-      '',
-      ''
-    );
+    this.shipment = shipment?.details;
+    this.products = shipment?.details?.Items
+    this.processChange(this.shipment?.CarrierDetails['Carrier']);
     this.overlayPanel.hide();
   }
 
@@ -2881,36 +2723,36 @@ export class ShipRequestModalComponent implements AfterContentInit {
         ZIPCODE: '72601',
       };
 
-      let isUserAssigned = false; // flag to prevent overwriting
+      // let isUserAssigned = false; // flag to prevent overwriting
 
-      // Iterate over carrier accounts and match based on CarrierName
-      this.carrierAccounts.forEach((xitem) => {
-        if (xitem.CarrierName === 'FedEx' && this.shipment?.CarrierDetails?.Carrier === 'FedEx Freight') {
-          shipAcc = xitem.Account;
-        }
+      // // Iterate over carrier accounts and match based on CarrierName
+      // this.carrierAccounts.forEach((xitem) => {
+      //   if (xitem.CarrierName === 'FedEx' && this.shipment?.CarrierDetails?.Carrier === 'FedEx Freight') {
+      //     shipAcc = xitem.Account;
+      //   }
 
-        if (!isUserAssigned && xitem.CarrierName === this.shipment?.CarrierDetails?.Carrier) {
-          this.Userid = xitem.UserId;
-          this.Password = xitem.Password;
-          accessKey = (xitem.CarrierName === 'RL') ? xitem.AccessKey : '';
-          billingAcc = (xitem.CarrierName === 'FedEx Freight') ? xitem.Account : '';
+      //   if (!isUserAssigned && xitem.CarrierName === this.shipment?.CarrierDetails?.Carrier) {
+      //     this.Userid = xitem.UserId;
+      //     this.Password = xitem.Password;
+      //     accessKey = (xitem.CarrierName === 'RL') ? xitem.AccessKey : '';
+      //     billingAcc = (xitem.CarrierName === 'FedEx Freight') ? xitem.Account : '';
 
-          isUserAssigned = true; // stop further overwrites
-        }
-      });
+      //     isUserAssigned = true; // stop further overwrites
+      //   }
+      // });
 
       // Set the UserId and Password in the shipment object
-      this.shipment.CarrierDetails.UserId = this.Userid;
-      this.shipment.CarrierDetails.Password = this.Password;
-      this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
-      this.shipment.CarrierDetails.ServiceName = data.serviceCode;
+      // this.shipment.CarrierDetails.UserId = this.Userid;
+      // this.shipment.CarrierDetails.Password = this.Password;
+      // this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
+      // this.shipment.CarrierDetails.ServiceName = data.serviceCode;
       this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
       this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.CreatedDate;
 
-      // Set the billing account in the shipment object if it is for FedEx Freight
-      if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
-        this.shipment.CarrierDetails.ShippingAccount = billingAcc; // Set the account number
-      }
+      // // Set the billing account in the shipment object if it is for FedEx Freight
+      // if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
+      //   this.shipment.CarrierDetails.ShippingAccount = billingAcc; // Set the account number
+      // }
 
       // Check for specific carriers
       if (this.shipment?.CarrierDetails?.Carrier === 'ABF' || this.shipment?.CarrierDetails?.Carrier === 'RL') {
@@ -2980,30 +2822,30 @@ export class ShipRequestModalComponent implements AfterContentInit {
         }
       }
 
-      let isUserAssigned = false;
+      // let isUserAssigned = false;
 
-      // Iterate over carrier accounts and match based on CarrierName
-      this.carrierAccounts.forEach((xitem) => {
-        if (!isUserAssigned && xitem.CarrierName === this.shipment?.CarrierDetails?.Carrier) {
-          this.Userid = xitem.UserId;
-          this.Password = xitem.Password;
-          accessKey = (xitem.CarrierName === 'RL') ? xitem.AccessKey : '';
-          billingAcc = (xitem.CarrierName === 'FedEx Freight') ? xitem.Account : '';
+      // // Iterate over carrier accounts and match based on CarrierName
+      // this.carrierAccounts.forEach((xitem) => {
+      //   if (!isUserAssigned && xitem.CarrierName === this.shipment?.CarrierDetails?.Carrier) {
+      //     this.Userid = xitem.UserId;
+      //     this.Password = xitem.Password;
+      //     accessKey = (xitem.CarrierName === 'RL') ? xitem.AccessKey : '';
+      //     billingAcc = (xitem.CarrierName === 'FedEx Freight') ? xitem.Account : '';
 
-          isUserAssigned = true;
-        }
-      });
+      //     isUserAssigned = true;
+      //   }
+      // });
 
-      // Assign UserId and Password to CarrierDetails
-      this.shipment.CarrierDetails.UserId = this.Userid;
-      this.shipment.CarrierDetails.Password = this.Password;
-      this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
-      this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.CreatedDate;
+      // // Assign UserId and Password to CarrierDetails
+      // this.shipment.CarrierDetails.UserId = this.Userid;
+      // this.shipment.CarrierDetails.Password = this.Password;
+      // this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
+      // this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.CreatedDate;
 
-      // If it's FedEx Freight, set billing account
-      if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
-        this.shipment.CarrierDetails.ShippingAccount = billingAcc;
-      }
+      // // If it's FedEx Freight, set billing account
+      // if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
+      //   this.shipment.CarrierDetails.ShippingAccount = billingAcc;
+      // }
 
       // Set package class for specific carriers
       if (this.shipment?.CarrierDetails?.Carrier === 'ABF' || this.shipment?.CarrierDetails?.Carrier === 'RL') {
@@ -3239,7 +3081,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
     if (this.shipment.HeaderInfo.ShipmentType == "Inter Branch") {
       this.shipment.CarrierDetails.Carrier = "JPMorgan Chase Internal";
-      this.processChange('CarrierDetails', 'Carrier', this.shipment.CarrierDetails['Carrier'], '', '')
+      this.processChange(this.shipment.CarrierDetails['Carrier']);
       this.shipment.CarrierDetails.ServiceName = "Intra Express Service";
     }
     else {
@@ -3502,13 +3344,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.shipment.CarrierDetails.Carrier = this.selectedFreightProduct.Carrier;
 
     // Call processChange to handle updates for the Carrier field
-    this.processChange(
-      'CarrierDetails',              // blockname
-      'Carrier',                     // sourcefield
-      this.shipment.CarrierDetails.Carrier, // value
-      '',                            // effectedfields (if any)
-      ''                             // mappingfield (if any)
-    );
+    this.processChange(this.shipment.CarrierDetails.Carrier);
 
     // Optionally set the service name based on the selected freight product
     this.shipment.CarrierDetails.ServiceName = this.selectedFreightProduct.serviceCode;
@@ -3661,7 +3497,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
           this.mapItemFromPackage();
           this.products = [...this.shipment.Items, ...this.products];
         }
-        this.processChange('CarrierDetails', 'Carrier', this.shipment.CarrierDetails['Carrier'], '', '');
+        this.processChange(this.shipment.CarrierDetails['Carrier']);
         this.isFooterButtonEnable=true;
       },
       error: (err) => {
@@ -3993,13 +3829,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         console.log('products', this.products);
         var cchip = JSON.stringify(this.shipment);
         this.clearShip = JSON.parse(cchip);
-        this.processChange(
-          'CarrierDetails',
-          'Carrier',
-          this.shipment.CarrierDetails['Carrier'],
-          '',
-          ''
-        );
+        this.processChange(this.shipment.CarrierDetails['Carrier']);
         this.mapItemFromPackage();
         this.products = [...this.shipment.Items, ...this.products];
 
@@ -4058,4 +3888,16 @@ export class ShipRequestModalComponent implements AfterContentInit {
         },
       });
   }
+
+  OnServiceSelect(value){
+    const selectedService=this.ServiceList.find(item=>item.ServiceCode==value);
+    if(selectedService){
+      this.shipment.CarrierDetails.ShippingAccount = selectedService?.Account || ''
+      this.shipment.CarrierDetails.UserId =selectedService?.UserId || ''
+      this.shipment.CarrierDetails.Password = selectedService?.Password || ''
+      this.shipment.CarrierDetails.AccessKey =selectedService?.AccessKey || ''
+    }
+   
+  }
+
   }
