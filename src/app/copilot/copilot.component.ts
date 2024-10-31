@@ -354,26 +354,26 @@ export class CopilotComponent
             }, {})
         );
 
-        // Step 3: Create a new worksheet
-        const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(transformedData);
+      // Step 3: Create a new worksheet
+      const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(transformedData);
 
-        // Step 4: Create a new workbook
-        const workbook: XLSX.WorkBook = {
-            Sheets: { Data: worksheet },
-            SheetNames: ['Data'],
-        };
+      // Step 4: Create a new workbook
+      const workbook: XLSX.WorkBook = {
+          Sheets: { Data: worksheet },
+          SheetNames: ['Data'],
+      };
 
-        // Step 5: Convert the workbook to a buffer
-        const excelBuffer: any = XLSX.write(workbook, {
-            bookType: 'xlsx',
-            type: 'array',
-        });
+      // Step 5: Convert the workbook to a buffer
+      const excelBuffer: any = XLSX.write(workbook, {
+          bookType: 'xlsx',
+          type: 'array',
+      });
 
-        // Step 6: Save the Excel file
-        this.saveAsExcelFile(excelBuffer, `copilot-data-${data.content.copilotInputMsg.replace(/\s/g, '_')}`);
-    } else {
-        console.error('No valid data available to download.');
-    }
+      // Step 6: Save the Excel file
+      this.saveAsExcelFile(excelBuffer, `copilot-data-${data.content.copilotInputMsg.replace(/\s/g, '_')}`);
+  } else {
+      console.error('No valid data available to download.');
+  }
 }
 
   // Helper method to save the Excel file

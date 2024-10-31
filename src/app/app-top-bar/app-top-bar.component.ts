@@ -17,6 +17,7 @@ import { SidenavService } from '../services/sidenav.service';
 import { ThemeService } from '../theme.service';
 import { DropdownChangeEvent } from 'primeng/dropdown'; 
 import { Subscription } from 'rxjs';
+import { UserProfileService } from '../services/ user-profile.service';
 
 @Component({
   selector: 'app-topbar',
@@ -160,14 +161,26 @@ export class AppTopBarComponent {
     ];
     // this.themeService.setTheme('light');
     this.checkCurrentRoute();
+    this.userProfile.profile$.subscribe(profile => {
+      if(profile.themes){
+        this.profileCopilotTheme = profile.themes.copilot;
+        // this.themeService.setTheme(this.profileCopilotTheme);
+      }else{
+        this.themeService.setTheme('light');
+      }
+    });
+    const url = this.router.url;
+    if(url !== '/home/copilot'){
+      this.themeService.setTheme('light');
 
+    }
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         // Set theme to light if the URL is not dark-theme-component
         // this.themeService.setTheme(event.url === '/home/copilot' ? this.selectedTheme : 'light');
         if (event.url === '/home/copilot') {
-          const selectedTheme = window.sessionStorage.getItem('copilot-theme') || 'light';
-          this.themeService.setTheme(selectedTheme);
+          // const selectedTheme = window.sessionStorage.getItem('copilot-theme') || 'light';
+          this.themeService.setTheme(this.profileCopilotTheme);
         } else {
           this.themeService.setTheme('light');
         }
@@ -208,6 +221,7 @@ export class AppTopBarComponent {
       topbar?.classList.remove('shifted');
     }
   }
+  profileCopilotTheme: any;
   constructor(
     public app: AppComponent,
     public appMain: AppMainComponent,
@@ -219,10 +233,11 @@ export class AppTopBarComponent {
     private sidebarService: SidebarService,
     private cdr: ChangeDetectorRef,
     private userData : UserDataService,
+    private userProfile: UserProfileService,
     private zIndexService : ZIndexService,
     private layoutService: LayoutService,
     private sidenavService: SidenavService,
-    private themeService: ThemeService
+    private themeService: ThemeService,
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext')
     this.user['Image'] =
@@ -238,6 +253,8 @@ export class AppTopBarComponent {
     this.xfservice
       .getUserProfile(this.udetails['user_id'])
       .subscribe((data: any) => {
+
+        this.userProfile.setProfileTheme(data[0].details)
         if (data?.[0]?.details) {
           // Clone details object to avoid mutating the original data
           const details = { ...data[0].details };
@@ -294,12 +311,30 @@ export class AppTopBarComponent {
        });
      });*/
   }
-
+  userId;
   onThemeChange(event: any): void {
     console.log( event.value);
     const theme = event.value; // Access event.value directly
     this.themeService.setTheme(theme); // Update the theme in the service
     window.sessionStorage.setItem('copilot-theme', theme);
+    let data = this.userContext.getDecryptedCookie('usercontext');
+    this.userId = data.body.user_id;
+    this.themeService.postCopilotTheme(this.userId,"copilot" ,theme).subscribe(
+      (response) => {
+        console.log(
+          'theme configuration posted successfully:',
+          response
+          
+        );
+        this.userProfile.setProfileTheme(theme);
+       
+      },
+      (error) => {
+        console.error('Error posting default column configuration:', error);
+      }
+    );;
+    
+    
   }
 
   isDarkTheme(): boolean {
