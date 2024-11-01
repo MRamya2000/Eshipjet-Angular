@@ -1543,3 +1543,7 @@ hr {
 :host ::ng-deep .close-icon-container-small{
   padding: 16px !important;
 }
+
+::ng-deep input[type="number"] {
+  text-align: right !important;
+}

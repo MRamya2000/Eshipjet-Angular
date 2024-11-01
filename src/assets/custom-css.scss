@@ -215,6 +215,9 @@ img {
   border-right: 1px solid #2ca01c !important;
 }
 
+::ng-deep input[type="number"] {
+  text-align: right !important;
+}
 
 .p-inputtext:enabled:focus {
   border:1px solid #2ca01c !important

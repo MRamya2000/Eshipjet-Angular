@@ -1441,6 +1441,8 @@ export class ShipNowComponent {
     return newDate; // Return the new Date object
 }
 
+matchedArray :any = [];
+unmatchedArray:any = [];
 
   makeFreightShopAPICall() {
     const retrievedData = this.freightService.getShippingChargesData();
@@ -1684,27 +1686,25 @@ export class ShipNowComponent {
 
             if (this.FreightShopResult.length && !this.FreightShop_dialog) {
               this.FreightShop_dialog = true;
-              // this.FreightShopResult.forEach((item) => {
-              //   if (item.Carrier === "FedEx" && item.serviceCode) {
-              //     // Replace underscores with spaces in the serviceCode
-              //     item.serviceCode = item.serviceCode.replace(/_/g, " ");
-              //   }
-              // });
-              // Filter the FreightShopResult items based on supported carriers
               this.FreightShopResult = this.FreightShopResult.filter((item) => {
-                if (item.Carrier === "FedEx" && item.serviceCode) {
-                  // Replace underscores with spaces in the serviceCode for FedEx
-                  item.serviceCode = item.serviceCode.replace(/_/g, " ");
-                }
-
                 // Check if the item matches any supported carrier and serviceCode
-                return this.carrierServices.some(
+                const isMatched = this.carrierServices.some(
                   (carrier) =>
                     carrier.CarrierName === item.Carrier &&
                     carrier.ServiceCode === item.serviceCode
                 );
+
+                // Push to matched or unmatched array based on the result
+                if (isMatched) {
+                  this.matchedArray.push(item);
+                } else {
+                  this.unmatchedArray.push(item);
+                }
+
+                return isMatched; // Return true if matched to keep in the filtered result
               });
-              console.log("final data", this.FreightShopResult);
+              console.log(" this.matchedArray", this.matchedArray);
+              console.log(" this.unmatchedArray", this.unmatchedArray);
             }
 
             this.updateMinFreight(); // Update minimum freight after successful response
@@ -1721,19 +1721,24 @@ export class ShipNowComponent {
               // });
               console.log("supported Carriers", this.carrierServices);
               this.FreightShopResult = this.FreightShopResult.filter((item) => {
-                if (item.Carrier === "FedEx" && item.serviceCode) {
-                  // Replace underscores with spaces in the serviceCode for FedEx
-                  item.serviceCode = item.serviceCode.replace(/_/g, " ");
-                }
-
                 // Check if the item matches any supported carrier and serviceCode
-                return this.carrierServices.some(
+                const isMatched = this.carrierServices.some(
                   (carrier) =>
                     carrier.CarrierName === item.Carrier &&
                     carrier.ServiceCode === item.serviceCode
                 );
-              });
 
+                // Push to matched or unmatched array based on the result
+                if (isMatched) {
+                  this.matchedArray.push(item);
+                } else {
+                  this.unmatchedArray.push(item);
+                }
+
+                return isMatched; // Return true if matched to keep in the filtered result
+              });
+              console.log(" this.matchedArray", this.matchedArray);
+              console.log(" this.unmatchedArray", this.unmatchedArray);
               this.updateMinFreight();; // Reset to 999 and fixed position
             }, 2500);
             // Handle error and still attempt to update minimum freight
