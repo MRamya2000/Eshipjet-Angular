@@ -56,43 +56,36 @@
               </ng-container>
 
 
+
+
+
             
               <ng-container *ngIf="ConfigKey !== 'shiprequest'">
                 <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
-                    <div class="pe-auto text-success">
-                      <!-- <span [matTooltip]="shippingChargesTooltip(rowData)"
-                      matTooltipPosition="above"
-                      [ngStyle]="{ 'color': shippingChargesTooltip(rowData) ? 'red' : 'inherit' }">
-                  {{ pathValue }}
-                </span>  
-                               -->
-                <!-- <div class="tooltip-container" [ngClass]="{ 'has-error': shippingChargesTooltip(rowData) }">
-                  {{ pathValue }}
-                  <div *ngIf="shippingChargesTooltip(rowData)" class="custom-tooltip">
-                    <span class="tooltip-dot"></span>
-                    <span class="tooltip-text">{{ shippingChargesTooltip(rowData) }}</span>
-                  </div>
-                </div> -->
-                <span 
-                *ngIf="!shippingChargesTooltip(rowData)" 
-                [ngClass]="{ 'cancelled-text': pathValue === 'Cancelled' }"
-              >
-                {{ pathValue }}
-              </span>
+                    <div class="pe-auto text-success" *ngIf="ConfigKey !== 'orders'">
+                        <span 
+                            *ngIf="!shippingChargesTooltip(rowData)" 
+                            [ngClass]="{ 'cancelled-text': pathValue === 'Cancelled' }"
+                          >
+                            {{ pathValue }}
+                        </span>
               
-              
-                
-                <span *ngIf="shippingChargesTooltip(rowData)"
-                [ngStyle]="{ 'color': shippingChargesTooltip(rowData) ? 'red' : 'inherit' }" 
-                pTooltip="{{ shippingChargesTooltip(rowData) }}"  
-                tooltipPosition="top" 
-                tooltipStyleClass="custom-tooltip-text" 
-                >
-                {{ pathValue }}
-              </span>
-              
-                
+                        <span *ngIf="shippingChargesTooltip(rowData)"
+                        [ngStyle]="{ 'color': shippingChargesTooltip(rowData) ? 'red' : 'inherit' }" 
+                        pTooltip="{{ shippingChargesTooltip(rowData) }}"  
+                        tooltipPosition="top" 
+                        tooltipStyleClass="custom-tooltip-text" 
+                        >
+                        {{ pathValue }}
+                      </span>
+                    </div>
+                    <div class="pe-auto text-success" *ngIf="ConfigKey === 'orders'">
+                      <span 
+                      [ngStyle]="{ 'color': 'rgb(0, 174, 255)' }" 
+                      >
+                      {{ pathValue }}
+                    </span>
                     </div>
                   </ng-container>
                 </div>
