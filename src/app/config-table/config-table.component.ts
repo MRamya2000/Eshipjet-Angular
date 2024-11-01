@@ -188,6 +188,7 @@ this.zIndexService.setZIndex(true);
   }
 
   shippingChargesTooltip(rowData: any): string | null {
+    debugger
     const status = rowData.HeaderInfo?.Status;
     const shippingCharges = rowData.shippingCharges;
   
