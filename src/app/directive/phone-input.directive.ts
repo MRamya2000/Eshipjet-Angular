@@ -38,12 +38,12 @@ export class PhoneInputDirective {
   }
 
   private isNumeric(key: string): boolean {
-    return /^[0-9]$/.test(key);
+    return /^[0-9 ]$/.test(key);
   }
 
   private isValidPhoneNumber(value: string): boolean {
     // Allow only digits, parentheses, '+', and '-' for phone numbers
-    const regex = /^[0-9()+-]*$/;
+    const regex = /^[0-9 ()+-]*$/;
     return regex.test(value);
   }
  
