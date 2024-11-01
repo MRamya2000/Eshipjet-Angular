@@ -3011,13 +3011,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
         shipDate.setHours(shipDate.getHours() + 2);
 
         // Check if ShipDate is in the past
-        if (shipDate < currentDate) {
-          console.error("Error: ShipDate is in the past.");
-          this.ngZone.run(() => {
-            this.warningPopup.showWarning("Please provide a future ShipDate.");
-          });
-          return;
-        }
+        // if (shipDate < currentDate) {
+        //   console.error("Error: ShipDate is in the past.");
+        //   this.ngZone.run(() => {
+        //     this.warningPopup.showWarning("Please provide a future ShipDate.");
+        //   });
+        //   return;
+        // }
 
         // Check if ShipDate is more than 10 days in the future
         const tenDaysFromNow = new Date();
