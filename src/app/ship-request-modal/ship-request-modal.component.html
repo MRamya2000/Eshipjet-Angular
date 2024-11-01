@@ -421,7 +421,7 @@
                                             <label for="shipMethod" class="pt-2 pb-2">Ship Method</label>
                                             <p-dropdown id="shipMethod" [options]="carriers" (ngModelChange)="onFieldChange($event)" 
                                                 [(ngModel)]="shipment.CarrierDetails.Carrier" [filter]="true"
-                                                (onChange)="processChange('CarrierDetails', 'Carrier', this.shipment.CarrierDetails['Carrier'], '', '')"></p-dropdown>
+                                                (onChange)="processChange(this.shipment.CarrierDetails['Carrier'])"></p-dropdown>
 
                                         </div>
                                         
@@ -457,8 +457,8 @@
                                     <div class="col-6 col-6 pt-0 pr-0 pb-2 pl-3">
                                         <div class="form-group">
                                             <label for="serviceType" class="pt-2 pb-2">Service Name</label>
-                                            <p-dropdown id="serviceType" [options]="ServiceList"  optionLabel="label" optionValue="value" [filter]="true"
-                                                [(ngModel)]="shipment.CarrierDetails.ServiceName"
+                                            <p-dropdown id="serviceType" [options]="ServiceList"  optionLabel="ServiceName" optionValue="ServiceCode" [filter]="true"
+                                                [(ngModel)]="shipment.CarrierDetails.ServiceName" (onChange)="OnServiceSelect($event.value)"
                                                 placeholder="Select"></p-dropdown>
                                         </div>
                                         <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
