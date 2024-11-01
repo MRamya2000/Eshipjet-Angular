@@ -53,7 +53,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   @Input() shipments: any[] = []; userDetails: any;
 
 
-
+  defaultClassValue='50';
   showOverlayPopup: boolean = false;
   formType: any;
   FreightShop_dialog: boolean = false;
@@ -705,6 +705,21 @@ export class ShipRequestModalComponent implements AfterContentInit {
       value: '',
       LocationId: '',
     };
+
+    this.LocationMasterData.carrierconfiguration.forEach(item=>
+    {
+      this.carrierAccounts.push({
+            "LocationId": item?.LocationId,
+            "CarrierName": item?.CarrierName,
+            "Account": item?.carrierServices?.[0]?.Account || '',
+            "UserId": item.carrierServices?.[0]?.UserId || '',
+            "Password": item.carrierServices?.[0]?.Password || '',
+            "AccessKey": item.carrierServices?.[0]?.AccessKey || '',
+            "IsActive": true,
+            "id":''
+        })
+    }
+    )
     // Add the default carrier to the beginning of the list
     this.carriers.sort((a, b) => a.label.localeCompare(b.label));
     this.carriers.unshift(defaultCarrier);
@@ -1582,7 +1597,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
             HTSCode: '',
             ECCN: '',
             UN: '',
-            Class: '50',
+            Class: this.defaultClassValue,
             NMFC: '',
             Category: '',
             IsSerial: null,
@@ -2238,8 +2253,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       if (xitem.CarrierName == 'FedEx') {
         fedExCarrierData = { ...xitem };
       }
-    });
-    this.carrierAccounts.forEach((xitem) => {
       if (
         xitem.CarrierName == 'FedEx Freight' &&
         fedExCarrierData.CarrierName == 'FedEx'
@@ -2257,15 +2270,15 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     freightShopPayload = {
       HeaderInfo: {
-        FeederSystem: this.shipment.CarrierDetails?.FeederSystem ?? '',
-        DocumentNumber: this.shipment.CarrierDetails?.DocumentNumber ?? '',
-        DocumentType: this.shipment.CarrierDetails?.DocumentType ?? '',
+        FeederSystem: this.shipment.HeaderInfo?.FeederSystem ?? '',
+        DocumentNumber: this.shipment.HeaderInfo?.DocumentNumber ?? '',
+        DocumentType: this.shipment.HeaderInfo?.DocumentType ?? '',
         ShipDate: todayDate,
         CreatedDate: todayDate,
-        ShipmentType: this.shipment.CarrierDetails?.ShipmentType ?? '',
-        Location: this.shipment.CarrierDetails?.Location ?? '',
-        ERP: this.shipment.CarrierDetails?.ERP ?? '',
-        TotalWeight: this.shipment.CarrierDetails?.TotalWeight ?? '',
+        ShipmentType: this.shipment.HeaderInfo?.ShipmentType ?? '',
+        Location: this.shipment.HeaderInfo?.Location ?? '',
+        ERP: this.shipment.HeaderInfo?.ERP ?? '',
+        TotalWeight: this.shipment.HeaderInfo?.TotalWeight ?? '',
       },
       Shipper: {
         COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
@@ -2284,7 +2297,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         COMPANY: this.shipment?.ShipTo?.COMPANY ?? null,
         CONTACT: this.shipment?.ShipTo?.CONTACT ?? null,
         ADDRESS_LINE1: this.shipment?.ShipTo?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: this.shipment?.ShipTo?.ADDRESS_LINE2 ?? 'test',
+        ADDRESS_LINE2: this.shipment?.ShipTo?.ADDRESS_LINE2 ?? null,
         ADDRESS_LINE3: this.shipment?.ShipTo?.ADDRESS_LINE3 ?? null,
         CITY: this.shipment?.ShipTo?.CITY ?? null,
         STATE: this.shipment?.ShipTo?.STATE ?? null,
@@ -2315,11 +2328,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
           IsDG: item?.IsDG ?? false,
           UnitCost: item?.UnitCost ?? '',
           UnitWeight: pkg?.Weight ?? '',
-          Dimension: pkg.Dimension ?? '12X12X12',
+          Dimension: pkg.Dimension ?? '',
           HTSCode: item?.HTSCode ?? '',
           ECCN: item?.ECCN ?? '',
           UN: item?.UN ?? '',
-          Class: item?.Class ?? '50',
+          Class: item?.Class ?? this.defaultClassValue,
           NMFC: item?.NMFC ?? '',
           Category: item?.Category ?? '',
           IsSerial: item?.IsSerial ?? null,
@@ -2339,6 +2352,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         Sno: pkg.Sno ?? 1,
         HU: pkg.HU ?? null,
         Weight: pkg.Weight ?? '',
+        Dimension: pkg.Dimension ?? '',
         PackageSpecialServiceTyeps: pkg.PackageSpecialServiceTyeps ?? []
       })) ?? [],
       ShipmentLevelServices: this.shipment.Packages?.ShipmentLevelServices ?? {},
@@ -2395,7 +2409,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
         CONTACT: this.shipment?.ShipFrom?.CONTACT ?? null,
         ADDRESS_LINE1: this.shipment?.ShipFrom?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: this.shipment?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
+        ADDRESS_LINE2: this.shipment?.ShipFrom?.ADDRESS_LINE2 ?? null,
         ADDRESS_LINE3: this.shipment?.ShipFrom?.ADDRESS_LINE3 ?? null,
         CITY: this.shipment?.ShipFrom?.CITY ?? null,
         STATE: this.shipment?.ShipFrom?.STATE ?? null,
@@ -2826,7 +2840,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
       // Check for specific carriers
       if (this.shipment?.CarrierDetails?.Carrier === 'ABF' || this.shipment?.CarrierDetails?.Carrier === 'RL') {
-        packageClass = '50';
+        packageClass = this.defaultClassValue;
       }
     }
 
@@ -2919,7 +2933,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
       // Set package class for specific carriers
       if (this.shipment?.CarrierDetails?.Carrier === 'ABF' || this.shipment?.CarrierDetails?.Carrier === 'RL') {
-        packageClass = '50';
+        packageClass = this.defaultClassValue;
       }
 
       // Check if ShipFrom and ShipTo countries are different for International shipment
@@ -2935,12 +2949,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
             ProductNo: pkg.ItemsInfo[0].ProductNo,
             Description: pkg.ItemsInfo[0].Description,
             IsDG: pkg.ItemsInfo[0].IsDG,
-            UnitCost: pkg.ItemsInfo[0].UnitCost || "23.77",
+            UnitCost: pkg.ItemsInfo[0].UnitCost || "",
             UnitWeight: pkg.ItemsInfo[0].UnitWeight,
-            HTSCode: pkg.ItemsInfo[0].HTSCode || "900400",
+            HTSCode: pkg.ItemsInfo[0].HTSCode || "",
             ECCN: pkg.ItemsInfo[0].ECCN,
             UN: pkg.ItemsInfo[0].UN,
-            Class: pkg.ItemsInfo[0].Class || '50',
+            Class: pkg.ItemsInfo[0].Class || this.defaultClassValue,
             NMFC: pkg.ItemsInfo[0].NMFC,
             Category: pkg.ItemsInfo[0].Category,
             IsSerial: pkg.ItemsInfo[0].IsSerial,
