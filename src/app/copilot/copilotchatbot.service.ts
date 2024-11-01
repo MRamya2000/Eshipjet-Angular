@@ -1898,9 +1898,9 @@ export class CopilotchatbotService {
                         this.calculateWidthsAndEmit(updatedjsonarr, 'copilot-simple-json-array')
                         const columnWidth = this.utilityService.calculateColumnWidths(updatedjsonarr);
                         // Calculate the width of the first five columns, or fewer if not available
-                        const firstFiveColumnWidth = keys.slice(0, 5).reduce((totalWidth, key) => {
-                          return totalWidth + (columnWidth[key] || 0); // Only add width if it exists
-                        }, 0);
+                        // const firstFiveColumnWidth = keys.slice(0, 5).reduce((totalWidth, key) => {
+                        //   return totalWidth + (columnWidth[key] || 0); // Only add width if it exists
+                        // }, 0);
                         const botMessage = new Message(
                           'bot',
                           {
@@ -1909,7 +1909,7 @@ export class CopilotchatbotService {
                             copilotInputMsg: "Rate Response",
                             columnWidths: columnWidth,
                             alignmentKeys: alignmentKeys,
-                            firstFiveColumnWidth: firstFiveColumnWidth
+                            // firstFiveColumnWidth: firstFiveColumnWidth
                           },
                           'copilot-simple-json-array'
                         );
