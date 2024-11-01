@@ -647,7 +647,7 @@ let fedExFields = [
             type: "text",
             value: "",
             name: "ADDRESS_LINE1",
-            cls: "px-2",
+            cls: "AdressLine",
             parentName: "returnLabel",
           },
           {
@@ -655,7 +655,7 @@ let fedExFields = [
             type: "text",
             value: "",
             name: "ADDRESS_LINE2",
-            cls: "pr-2",
+            cls: "AdressLine",
             parentName: "returnLabel",
           },
           {

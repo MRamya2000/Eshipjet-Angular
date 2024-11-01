@@ -1558,7 +1558,7 @@ unmatchedArray:any = [];
           IsDG: item?.IsDG ?? false,
           UnitCost: item?.UnitCost ?? '',
           UnitWeight: pkg?.Weight ?? '',
-          Dimension: pkg.Dimension ?? '12X12X12',
+          Dimension: pkg.Dimension ?? '',
           HTSCode: item?.HTSCode ?? '',
           ECCN: item?.ECCN ?? '',
           UN: item?.UN ?? '',
@@ -1582,7 +1582,8 @@ unmatchedArray:any = [];
         Sno: pkg.Sno ?? 1,
         HU: pkg.HU ?? null,
         Weight: pkg.Weight ?? '',
-        PackageSpecialServiceTyeps: pkg.PackageSpecialServiceTyeps ?? []
+        PackageSpecialServiceTyeps: pkg.PackageSpecialServiceTyeps ?? [],
+        Dimension: pkg.Dimension ?? ''
       })) ?? [],
       ShipmentLevelServices: this.shipment.Packages?.ShipmentLevelServices ?? {},
       id: this.shipment.Packages?.id ?? 86,
