@@ -1150,7 +1150,7 @@ body {
   }
   .messageCont-open {
     width: 50vw !important;
-    height: 73vh !important;
+    // height: 73vh !important;
     margin: auto;
   }
 
@@ -1578,6 +1578,9 @@ body {
     max-height: 28px;
     
   }
+}
+.gallery-thumbnails {
+  display: none !important;
 }
 
 .bot-response-title {
