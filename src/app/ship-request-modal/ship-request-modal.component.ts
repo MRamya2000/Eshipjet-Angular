@@ -2016,6 +2016,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     switch (columnName) {
       case 'Quantity':
       case 'UnitWeight':
+      case 'UnitCost':
         return { textAlign: 'right' }; // Align text to the right
       default:
         return { textAlign: 'left' }; // Default alignment
