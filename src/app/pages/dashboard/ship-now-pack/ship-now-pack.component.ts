@@ -744,10 +744,13 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         console.log("newPackages",newPackages);
 
         // Append the new packages to the existing Packages
+        if (!this.shipment){
+          this.shipment=[]
+        }
         this.shipment.Packages = newPackages; // Keep only the first package
 
         // Ensure Items (products) stay the same unless specifically updated
-        delete this.shipment.Items;
+        delete this.shipment?.Items;
 
         console.log('Updated Shipment Data:', this.shipment);
         this.freightService.setShippingChargesData(this.shipment);
