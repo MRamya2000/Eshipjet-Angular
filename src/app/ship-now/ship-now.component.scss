@@ -511,34 +511,33 @@
   color: #898a8f;
 }
 
-.freight-main-table{
-  background-color: #fff !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
- }
-
- .freight-main-table {
+/* Remove borders from the table */
+.freight-main-table {
   border: none !important;
 }
 
 .freight-main-table th,
 .freight-main-table td {
   border: none !important;
-  width: 165px;
-  max-width: 250px;
 }
 
+/* Add alternative row colors */
 
-// .freight-main-table tr:nth-child(odd) {
+::ng-deep .alt-row {
+  background-color: #f9f9f9; /* Light gray for even rows */
+}
+
+// ::ng-deep .freight-main-table tr:nth-child(odd) {
 //   background-color: #eeedf3 !important; /* White for odd rows */
 // }
 
-// /* Optional: Add padding for better readability */
-// .freight-main-table th,
-// .freight-main-table td {
-//   padding: 10px;
-// }
+/* Optional: Add padding for better readability */
+::ng-deep .freight-main-table th,
+.freight-main-table td {
+  padding: 10px;
+}
 
-.freight-main-table .alt-row {
+::ng-deep .freight-main-table .alt-row {
   background-color: grey !important;
 }
 
@@ -565,3 +564,15 @@
   background-color: #258f1d !important;
   border:1px solid #258f1d !important;
 }
+
+/* Ensure radio button container is visible and aligned */
+td p-radioButton,
+td input[type="radio"] {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  margin: 0 auto;
+  vertical-align: middle;
+  transform: scale(1.2); /* Increase size for better visibility */
+}
+

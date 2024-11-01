@@ -646,8 +646,8 @@
                             <div class="col-10 py-0">
                                 <h4 class="mb-0">Products Information</h4>
                             </div>
-                            <div class="col-2 py-0 text-right">
-                                <img src="../../../../assets/images/close-icon.png" class="close-icon"  (click)="displayProductDialog = false"   />
+                            <div class="close-icon-container-small"  (click)="displayProductDialog = false">
+                                <img src="../../../../assets/images/close-icon.png"  class="close-icon-tag"     />
                             </div>
                         </div>
                     </div>
@@ -879,7 +879,7 @@
 
     <ng-template pTemplate="header" let-columns>
         <tr>
-            <th style="width: 5%;"></th>
+            <th style="width: 15%;"></th>
             <th style="color: #030927 !important" pSortableColumn="Carrier">
                 Carrier<p-sortIcon field="Carrier"></p-sortIcon>
             </th>
@@ -910,7 +910,7 @@
                 </p-radioButton>
             </td>
             <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["Carrier"] }}</td>
-            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["serviceName"] }}</td>
+            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["serviceName"] || rowData["serviceCode"] }}</td>
             <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
                 <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
                     <i *ngIf="rowData['publishedFreight'].toString() === minPublishedFreight" class="pi pi-star" style="color: red; margin-left: 5px;"></i>
@@ -944,9 +944,9 @@
         <button (click)="closeFreightModal()" class="frieghtCancelBtn">Cancel
         </button>
         <!-- Right aligned button -->
-        <button *ngIf="shipment?.HeaderInfo?.ShipmentType === 'Business'" (click)="bindCarrierfromFreightShop()" class="frieghtReviewBtn">Submit
+        <button *ngIf="clicktype === 1" (click)="bindCarrierfromFreightShop()" class="frieghtReviewBtn">Submit
         </button>
-        <button *ngIf="shipment?.HeaderInfo?.ShipmentType !== 'Business'" (click)="openSummaryPopup()" class="frieghtReviewBtn">Review and Buy
+        <button *ngIf="clicktype === 0" (click)="openSummaryPopup()" class="frieghtReviewBtn">Review and Buy
         </button>
     </div>
 

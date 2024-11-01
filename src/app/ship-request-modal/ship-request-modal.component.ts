@@ -315,12 +315,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
       maxlength: 35,
     },
     {
-      label: "Country",
+      label: "City",
       type: "text",
       value: "",
-      name: "COUNTRY",
+      name: "CITY",
       parentName: "returnLabel",
-      maxlength: 20,
+      maxlength: 15,
     },
     {
       label: "State / Province",
@@ -333,14 +333,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     },
     {
-      label: "City",
-      type: "text",
-      value: "",
-      name: "CITY",
-      parentName: "returnLabel",
-      maxlength: 15,
-    },
-    {
       label: "Zip / Postal Code",
       type: "text",
       value: "",
@@ -349,6 +341,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
       parentName: "returnLabel",
       maxlength: 15,
     },
+    {
+      label: "Country",
+      type: "text",
+      value: "",
+      name: "COUNTRY",
+      parentName: "returnLabel",
+      maxlength: 20,
+    }
   ]]
   returnLabelReqFields: any = {
     CONTACT: 'Contact',
@@ -1483,8 +1483,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
   // }
   // this.displaybuyPopup = true;
   // }
-
+  clicktype : number;
   shippingRates() {
+    this.clicktype = 1;
     this.isFreightShippingCharges = true;
     console.log(this.shipment.HeaderInfo.ShipmentType);
     this.loaderService.updateLoaderText(
@@ -1501,6 +1502,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   shippingRatesFreight() {
+    this.clicktype = 0;
     this.loaderService.updateLoaderText(
       'Getting Shipping rates.\nWe’re finding the best rates based on your requirements'
     );
@@ -2303,43 +2305,40 @@ export class ShipRequestModalComponent implements AfterContentInit {
         PHONE: '',
         EMAIL: '',
       },
-      Packages:
-        this.shipment.Packages?.map((pkg) => ({
-          ItemsInfo:
-            pkg?.ItemsInfo?.map((item) => ({
-              ItemNo: item?.ItemNo || item?.product || '',
-              ProductNo: item?.product ?? '',
-              Description: item?.description ?? '',
-              IsDG: item?.isDG ?? null,
-              UnitCost: item?.unitCost ?? '',
-              UnitWeight: item?.unitWeight || pkg?.Weight || '',
-              Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
-              HTSCode: item?.HTSCode ?? '',
-              ECCN: item?.ECCN ?? '',
-              UN: item?.UN ?? '',
-              Class: item?.class || 50,
-              NMFC: item?.NMFC ?? '',
-              Category: item?.Category ?? '',
-              IsSerial: item?.IsSerial ?? null,
-              IsBatch: item?.IsBatch ?? null,
-              IsStackable: item?.IsStackable ?? null,
-              IsActive: item?.IsActive ?? true,
-              LocationId: item?.LocationId ?? '',
-              id: item?.id ?? 1,
-              Sno: item?.Sno ?? 1,
-              Quantity: item?.totalQuantity ?? '',
-              Partial: item?.partialQuantity ?? '',
-              Balance: item?.balanceQuantity ?? '',
-            })) ?? [],
-          SpecialServices: pkg?.SpecialServices ?? {},
-          Weightunits: pkg?.Weightunits || 'LBS' || '',
-          DimensionUnits: pkg?.DimensionUnits || 'IN' || '',
-          Sno: pkg?.Sno ?? 1,
-          HU: pkg?.HU ?? null,
-          Weight: pkg?.Weight ?? '',
-          Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
-          PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
+      Packages: this.shipment.Packages?.map((pkg) => ({
+        ItemsInfo: pkg.ItemsInfo?.map((item) => ({
+          ItemNo: item?.ItemNo ?? '',
+          ProductNo: item?.ProductNo ?? '',
+          Description: item?.Description ?? '',
+          IsDG: item?.IsDG ?? false,
+          UnitCost: item?.UnitCost ?? '',
+          UnitWeight: pkg?.Weight ?? '',
+          Dimension: pkg.Dimension ?? '12X12X12',
+          HTSCode: item?.HTSCode ?? '',
+          ECCN: item?.ECCN ?? '',
+          UN: item?.UN ?? '',
+          Class: item?.Class ?? '50',
+          NMFC: item?.NMFC ?? '',
+          Category: item?.Category ?? '',
+          IsSerial: item?.IsSerial ?? null,
+          IsBatch: item?.IsBatch ?? null,
+          IsStackable: item?.IsStackable ?? null,
+          IsActive: item?.IsActive ?? true,
+          LocationId: item?.LocationId ?? '',
+          id: item?.id ?? 1,
+          Sno: item?.Sno ?? 1,
+          Quantity: item?.Quantity ?? '',
+          Partial: item?.Partial ?? '',
+          Balance: item?.Balance ?? ''
         })) ?? [],
+        SpecialServices: pkg.SpecialServices ?? {},
+        Weightunits: pkg.Weightunits || 'LBS',
+        DimensionUnits: pkg.DimensionUnits || 'IN',
+        Sno: pkg.Sno ?? 1,
+        HU: pkg.HU ?? null,
+        Weight: pkg.Weight ?? '',
+        PackageSpecialServiceTyeps: pkg.PackageSpecialServiceTyeps ?? []
+      })) ?? [],
       ShipmentLevelServices: this.shipment.Packages?.ShipmentLevelServices ?? {},
       id: this.shipment.Packages?.id ?? 86,
       items: [],
@@ -2442,6 +2441,25 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
             if (this.FreightShopResult.length && !this.FreightShop_dialog) {
               this.FreightShop_dialog = true;
+              // this.FreightShopResult.forEach((item) => {
+              //   if (item.Carrier === "FedEx" && item.serviceCode) {
+              //     // Replace underscores with spaces in the serviceCode
+              //     item.serviceCode = item.serviceCode.replace(/_/g, " ");
+              //   }
+              // });
+              this.FreightShopResult = this.FreightShopResult.filter((item) => {
+                if (item.Carrier === "FedEx" && item.serviceCode) {
+                  // Replace underscores with spaces in the serviceCode for FedEx
+                  item.serviceCode = item.serviceCode.replace(/_/g, " ");
+                }
+
+                // Check if the item matches any supported carrier and serviceCode
+                return this.carrierServices.some(
+                  (carrier) =>
+                    carrier.CarrierName === item.Carrier &&
+                    carrier.ServiceCode === item.serviceCode
+                );
+              });
             }
 
             this.updateMinFreight(); // Update minimum freight after successful response
@@ -2449,6 +2467,25 @@ export class ShipRequestModalComponent implements AfterContentInit {
           .catch((err) => {
             setTimeout(() => {
               console.log("inside settime", this.FreightShopResult);
+              // this.FreightShopResult.forEach((item) => {
+              //   if (item.Carrier === "FedEx" && item.serviceCode) {
+              //     // Replace underscores with spaces in the serviceCode
+              //     item.serviceCode = item.serviceCode.replace(/_/g, " ");
+              //   }
+              // });
+              this.FreightShopResult = this.FreightShopResult.filter((item) => {
+                if (item.Carrier === "FedEx" && item.serviceCode) {
+                  // Replace underscores with spaces in the serviceCode for FedEx
+                  item.serviceCode = item.serviceCode.replace(/_/g, " ");
+                }
+
+                // Check if the item matches any supported carrier and serviceCode
+                return this.carrierServices.some(
+                  (carrier) =>
+                    carrier.CarrierName === item.Carrier &&
+                    carrier.ServiceCode === item.serviceCode
+                );
+              });
               this.updateMinFreight();; // Reset to 999 and fixed position
             }, 2500);
             // Handle error and still attempt to update minimum freight
