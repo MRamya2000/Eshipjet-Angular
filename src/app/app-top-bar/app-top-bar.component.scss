@@ -599,9 +599,12 @@ p-dialog {
   }
 }
 
-
+.darkActiveted .layout-topbar{
+  border:none !important;
+}
 ::ng-deep .darkActiveted .topbar-menu > li > ul {
   background-color: rgb(47, 47, 47) !important;
+  
  a {
   span {
   color: rgb(180, 180, 180) !important;

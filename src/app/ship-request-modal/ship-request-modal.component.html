@@ -595,13 +595,13 @@
 
                                                         </ng-container>
                                                         <input *ngSwitchCase="'Quantity'" pInputText type="number"
+                                                        style="text-align: right !important; width: 100%; box-sizing: border-box;"
                                                             min="0" (keypress)="validateInput($event)"
                                                             [(ngModel)]="product[col.fieldName]"
                                                             style="text-align: right !important; width: 100%; box-sizing: border-box;" />
-                                                        <input *ngSwitchCase="'UnitWeight'" pInputText type="number"
-                                                            min="0" (keypress)="validateInput($event)"
-                                                            [(ngModel)]="product[col.fieldName]"
-                                                            style="text-align: right !important; width: 100%; box-sizing: border-box;" />
+                                                            <input *ngSwitchCase="'UnitWeight'" pInputText type="number" min="0" step="0.01"
+                                                                (keypress)="validateInputWeight($event)" [(ngModel)]="product[col.fieldName]"
+                                                                style="text-align: right !important; width: 100%; box-sizing: border-box;" />
                                                         <input *ngSwitchCase="'ProductNo'" pInputText maxlength="30"
                                                             [(ngModel)]="product[col.fieldName]"
                                                             style="text-align: left !important; width: 100%; box-sizing: border-box;" />
@@ -879,7 +879,7 @@
 
     <ng-template pTemplate="header" let-columns>
         <tr>
-            <th style="width: 15%;"></th>
+            <th style="width:5%;"></th>
             <th style="color: #030927 !important" pSortableColumn="Carrier">
                 Carrier<p-sortIcon field="Carrier"></p-sortIcon>
             </th>

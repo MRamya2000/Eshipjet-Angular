@@ -185,7 +185,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   isDataLoaded: boolean = false;
   package: any = {};
 
-  parameterId:any = -1;
+  parameterId: any = -1;
   saveButtontitle = 'Save';
   //MasterData
   Master_products: any[] = [];
@@ -1483,7 +1483,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   // }
   // this.displaybuyPopup = true;
   // }
-  clicktype : number;
+  clicktype: number;
   shippingRates() {
     this.clicktype = 1;
     this.isFreightShippingCharges = true;
@@ -1518,7 +1518,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   packAllItems(shipmentData, type: any) {
     console.log(type);
-    this.shipment.Packages=[] 
+    this.shipment.Packages = []
     const validProducts = this.products
       .filter(product =>
         product.product &&
@@ -1627,7 +1627,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         else if (type === "shippingRates") {
           this.makeFreightShopAPICall();
         }
-        else if (type==='packall'){
+        else if (type === 'packall') {
           this.makeShipRequestUpdateCall();
         }
         else {
@@ -1670,9 +1670,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
       if (type === 'save') {
         if (this.shipment.Packages && this.shipment.Packages.length > 0) {
           this.shipment.Packages = [];
-          this.packAllItems(this.shipment,'packall');
+          this.packAllItems(this.shipment, 'packall');
           this.shipment.Items = [];
-        }else{
+        } else {
           this.makeShipRequestUpdateCall();
         }
 
@@ -2210,6 +2210,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.selectedProductRow = i
     }
   }
+  matchedArray :any = [];
+  unmatchedArray:any = [];
 
   makeFreightShopAPICall() {
 
@@ -2447,19 +2449,28 @@ export class ShipRequestModalComponent implements AfterContentInit {
               //     item.serviceCode = item.serviceCode.replace(/_/g, " ");
               //   }
               // });
+              // Initialize matched and unmatched arrays
+  
               this.FreightShopResult = this.FreightShopResult.filter((item) => {
-                if (item.Carrier === "FedEx" && item.serviceCode) {
-                  // Replace underscores with spaces in the serviceCode for FedEx
-                  item.serviceCode = item.serviceCode.replace(/_/g, " ");
-                }
-
                 // Check if the item matches any supported carrier and serviceCode
-                return this.carrierServices.some(
+                const isMatched = this.carrierServices.some(
                   (carrier) =>
                     carrier.CarrierName === item.Carrier &&
                     carrier.ServiceCode === item.serviceCode
                 );
+
+                // Push to matched or unmatched array based on the result
+                if (isMatched) {
+                  this.matchedArray.push(item);
+                } else {
+                  this.unmatchedArray.push(item);
+                }
+
+                return isMatched; // Return true if matched to keep in the filtered result
               });
+              console.log(" this.matchedArray", this.matchedArray);
+              console.log(" this.unmatchedArray", this.unmatchedArray);
+
             }
 
             this.updateMinFreight(); // Update minimum freight after successful response
@@ -2474,18 +2485,25 @@ export class ShipRequestModalComponent implements AfterContentInit {
               //   }
               // });
               this.FreightShopResult = this.FreightShopResult.filter((item) => {
-                if (item.Carrier === "FedEx" && item.serviceCode) {
-                  // Replace underscores with spaces in the serviceCode for FedEx
-                  item.serviceCode = item.serviceCode.replace(/_/g, " ");
-                }
-
                 // Check if the item matches any supported carrier and serviceCode
-                return this.carrierServices.some(
+                const isMatched = this.carrierServices.some(
                   (carrier) =>
                     carrier.CarrierName === item.Carrier &&
                     carrier.ServiceCode === item.serviceCode
                 );
+
+                // Push to matched or unmatched array based on the result
+                if (isMatched) {
+                  this.matchedArray.push(item);
+                } else {
+                  this.unmatchedArray.push(item);
+                }
+
+                return isMatched; // Return true if matched to keep in the filtered result
               });
+              console.log(" this.matchedArray", this.matchedArray);
+              console.log(" this.unmatchedArray", this.unmatchedArray);
+
               this.updateMinFreight();; // Reset to 999 and fixed position
             }, 2500);
             // Handle error and still attempt to update minimum freight
@@ -2524,6 +2542,21 @@ export class ShipRequestModalComponent implements AfterContentInit {
       }
     }
   }
+
+  validateInputWeight(event: KeyboardEvent) {
+    const input = event.key;
+    const current = (event.target as HTMLInputElement).value;
+  
+    // Allow numbers, one decimal point, and control keys like backspace
+    if (!/^\d*\.?\d*$/.test(current + input) || input === '.') {
+      if (input === '.' && current.includes('.')) {
+        event.preventDefault();
+      } else if (!/[\d.]/.test(input)) {
+        event.preventDefault();
+      }
+    }
+  }
+  
 
   selectMinFreightRow() {
     // Find the row with the minimum publishedFreight
@@ -3839,26 +3872,26 @@ export class ShipRequestModalComponent implements AfterContentInit {
   mapItemFromPackage() {
 
 
-    if(!(this.shipment?.Items)){
-      this.shipment.Items=[]
-   }
-
-    if( (this.shipment?.Items.length == 0)){
-        const items = this.shipment.Packages.flatMap(pkg => pkg.ItemsInfo || []);
-        this.shipment.Items = [...this.shipment?.Items, ...items];   
+    if (!(this.shipment?.Items)) {
+      this.shipment.Items = []
     }
-   
+
+    if ((this.shipment?.Items.length == 0)) {
+      const items = this.shipment.Packages.flatMap(pkg => pkg.ItemsInfo || []);
+      this.shipment.Items = [...this.shipment?.Items, ...items];
+    }
+
   }
 
   loadShipRequest() {
-    let shipRequestId; 
+    let shipRequestId;
     if (typeof this.parameterId === 'string') {
       const value = this.parameterId.match(/(\d+)/);
       shipRequestId = value ? value[0] : this.parameterId;
     } else {
-      shipRequestId = this.parameterId; 
+      shipRequestId = this.parameterId;
     }
-   
+
     this.xfservice
       .getxFormRecordsByShipRequest(shipRequestId)
       .subscribe((data) => {
@@ -3880,19 +3913,19 @@ export class ShipRequestModalComponent implements AfterContentInit {
           this.shipment.HeaderInfo.CreatedDate = new Date();
           this.shipment.Packages = [];
           delete this.shipment.id;
-          delete this.shipment.HeaderInfo.DocumentNumber; 
+          delete this.shipment.HeaderInfo.DocumentNumber;
 
         }
         else if (this.parameterId > -1) {
-          this.saveButtontitle='Update'
+          this.saveButtontitle = 'Update'
           this.docNoDisplayFlag = true;
         }
         this.isDataLoaded = true;
       });
   }
 
- 
-  makeShipRequestUpdateCall(){
+
+  makeShipRequestUpdateCall() {
     this.xfservice.saveShipRequest(this.shipment).subscribe(
       {
         next: (response) => {
@@ -3907,9 +3940,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
               console.error("Error playing sound:", error);
             });
             this.activeTabIndex = 1;
-            if(this.saveButtontitle=='Update'){
-            this.closeShipScreen();
-            }else{
+            if (this.saveButtontitle == 'Update') {
+              this.closeShipScreen();
+            } else {
               this.clearShipScreen();
             }
 
