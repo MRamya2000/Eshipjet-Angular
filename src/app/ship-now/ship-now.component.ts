@@ -106,6 +106,7 @@ export class ShipNowComponent {
   makefreightDatafromShipReq : any = [];
   rowDataService: any;
   checkStatus : any;
+  selectedShippingRate: any;
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -470,7 +471,7 @@ export class ShipNowComponent {
     this.selectedTabIndex = value;
   }
 
-  validateForm(formValues: any): boolean {
+  validateForm(formValues: any,type): boolean {
     if (!formValues?.ShipTo?.COUNTRY) {
       this.warningPopup.showWarning('Please Enter Ship To Country');
       return false;
@@ -495,18 +496,19 @@ export class ShipNowComponent {
       this.warningPopup.showWarning('Please Enter Company Name');
       return false;
     }
-    if (!formValues?.CarrierDetails?.Carrier) {
+    if (!formValues?.CarrierDetails?.Carrier && type!='GetShippingRate') {
       this.warningPopup.showWarning('Please select Ship Method');
       return false;
     }
-    if (!formValues?.CarrierDetails?.ServiceName) {
+    if (!formValues?.CarrierDetails?.ServiceName && type!='GetShippingRate') {
       this.warningPopup.showWarning('Please select Service Name');
       return false;
     }
-    if (!formValues?.HeaderInfo?.DocumentNumber) {
+    if (!formValues?.HeaderInfo?.DocumentNumber && type!='GetShippingRate') {
       this.warningPopup.showWarning('Enter Delivery/Shipment #');
       return false;
     }
+   
     //   for (let i = 0; i < formValues.Packages.length; i++){
     //   if (!formValues.Packages[i].Weight) {
     //     this.warningPopup.showWarning('Enter Package Weight');
@@ -536,7 +538,7 @@ export class ShipNowComponent {
       this.showWarning = true;
 
       // Validate form values
-      const isValid = this.validateForm(res);
+      const isValid = this.validateForm(res,'');
 
       if (isValid) {
         // If form values are valid, proceed with the API call
@@ -1235,33 +1237,8 @@ export class ShipNowComponent {
     this.loaderService.updateLoaderText('Please wait....');
 
     // Update carrier and service details
-    const data = this.selectedCarrierandService;
-    console.log('Selected carrier and service:', data.serviceCode);
-
-    // Set basic carrier details
-    this.shipment.CarrierDetails.Carrier = data.Carrier; // Ensure data.Carrier exists
-    this.shipment.CarrierDetails.ServiceName = data.serviceCode; // Ensure data.serviceCode exists
-
-    // Find the matching carrier account from the carrier accounts list
-    const carrierAccount = this.Original_LocationMasterData.carrieraccounts.find(
-        (item) => item.CarrierName === data.Carrier && item.LocationId === this.shipment.LocationId
-    );
-
-    if (carrierAccount) {
-        // Append additional details from the carrier account
-        this.shipment.CarrierDetails.UserId = carrierAccount.UserId;
-        this.shipment.CarrierDetails.Password = carrierAccount.Password;
-        this.shipment.CarrierDetails.AccessKey = carrierAccount.AccessKey;
-        this.shipment.CarrierDetails.ShippingAccount = carrierAccount.Account || this.shipment.CarrierDetails.ShippingAccount;
-        
-        console.log('Updated shipment with carrier account details:', this.shipment);
-    } else {
-        console.warn('Carrier account not found for the selected carrier and location');
-    }
-
-    // Send updated carrier data to the service
-    this.freightService.setShippingCarrierData(this.shipment);
-
+    this.selectedShippingRate = this.selectedCarrierandService;
+ 
     // Close the dialog and reset the FreightShopResult
     this.FreightShop_dialog = false;
     this.FreightShopResult = [];
@@ -1417,7 +1394,7 @@ export class ShipNowComponent {
       this.showWarning = true;
 
       // Validate form values
-      const isValid = this.validateForm(res);
+      const isValid = this.validateForm(res,'GetShippingRate');
 
       if (isValid) {
         // If form values are valid, proceed with the API call
@@ -1445,16 +1422,12 @@ matchedArray :any = [];
 unmatchedArray:any = [];
 
   makeFreightShopAPICall() {
-    const retrievedData = this.freightService.getShippingChargesData();
-    console.log('Retrieved Ship From Data:', retrievedData);
-    this.shipment = retrievedData;
-    //const allData = this.dataService.getAllData();
-    // Extract data from the service
-    // this.shipment = this.makefreightDatafromShipReq;
-
-    if(this.shipment.Packages.length === 0)
+    const dashboardData = this.dashboardHeaderComponent.getFormValues();
+    const shipToFromData = this.shipToFromComponent.getFormValues();
+    const packNowData = this.shipNowPackComponent.getFormValues();
+    if(packNowData.length === 0)
     {
-      this.warningPopup.showWarning('Please craate package');
+      this.warningPopup.showWarning('Please create package');
       return;
     }
     const todayDate = new Date().toISOString();
@@ -1496,46 +1469,47 @@ unmatchedArray:any = [];
           }
         }
       });
+
     let freightShopPayload: any = {};
 
     freightShopPayload = {
       HeaderInfo: {
-        FeederSystem: this.shipment.CarrierDetails?.FeederSystem ?? '',
-        DocumentNumber: this.shipment.CarrierDetails?.DocumentNumber ?? '',
-        DocumentType: this.shipment.CarrierDetails?.DocumentType ?? '',
+        FeederSystem: dashboardData?.FeederSystem ?? '',
+        DocumentNumber: dashboardData?.DocumentNumber ?? '',
+        DocumentType: dashboardData?.DocumentType ?? '',
         ShipDate: shipDate2,
         CreatedDate: todayDate,
-        ShipmentType: this.shipment.CarrierDetails?.ShipmentType ?? '',
-        Location: this.shipment.CarrierDetails?.Location ?? '',
-        ERP: this.shipment.CarrierDetails?.ERP ?? '',
-        TotalWeight: this.shipment.CarrierDetails?.TotalWeight ?? '',
+        ShipmentType: dashboardData?.ShipmentType ?? '',
+        Location: dashboardData?.Location ?? '',
+        ERP: dashboardData?.ERP ?? '',
+        TotalWeight: dashboardData?.TotalWeight ?? '',
       },
       Shipper: {
-        COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
-        CONTACT: this.shipment?.ShipFrom?.CONTACT ?? null,
-        ADDRESS_LINE1: this.shipment?.ShipFrom?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: this.shipment?.ShipFrom?.ADDRESS_LINE2 ?? null,
-        ADDRESS_LINE3: this.shipment?.ShipFrom?.ADDRESS_LINE3 ?? null,
-        CITY: this.shipment?.ShipFrom?.CITY ?? null,
-        STATE: this.shipment?.ShipFrom?.STATE ?? null,
-        ZIPCODE: this.shipment?.ShipFrom?.ZIPCODE ?? null,
-        COUNTRY: this.shipment?.ShipFrom?.COUNTRY ?? null,
-        PHONE: this.shipment?.ShipFrom?.PHONE ?? null,
-        EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
+        COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
+        CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
+        ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
+        ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? null,
+        ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
+        CITY: shipToFromData?.ShipFrom?.CITY ?? null,
+        STATE: shipToFromData?.ShipFrom?.STATE ?? null,
+        ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
+        COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
+        PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
+        EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
       },
       ShipTo: {
-        COMPANY: this.shipment?.ShipTo?.COMPANY ?? null,
-        CONTACT: this.shipment?.ShipTo?.CONTACT ?? null,
-        ADDRESS_LINE1: this.shipment?.ShipTo?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: this.shipment?.ShipTo?.ADDRESS_LINE2 ?? 'test',
-        ADDRESS_LINE3: this.shipment?.ShipTo?.ADDRESS_LINE3 ?? null,
-        CITY: this.shipment?.ShipTo?.CITY ?? null,
-        STATE: this.shipment?.ShipTo?.STATE ?? null,
-        ZIPCODE: this.shipment?.ShipTo?.ZIPCODE ?? null,
-        COUNTRY: this.shipment?.ShipTo?.COUNTRY ?? null,
-        PHONE: this.shipment?.ShipTo?.PHONE ?? null,
-        EMAIL: this.shipment?.ShipTo?.EMAIL ?? null,
-        TAXID: this.shipment?.ShipTo?.TAXID ?? null,
+        COMPANY: shipToFromData?.ShipTo?.COMPANY ?? null,
+        CONTACT: shipToFromData?.ShipTo?.CONTACT ?? null,
+        ADDRESS_LINE1: shipToFromData?.ShipTo?.ADDRESS_LINE1 ?? null,
+        ADDRESS_LINE2: shipToFromData?.ShipTo?.ADDRESS_LINE2 ?? 'test',
+        ADDRESS_LINE3: shipToFromData?.ShipTo?.ADDRESS_LINE3 ?? null,
+        CITY: shipToFromData?.ShipTo?.CITY ?? null,
+        STATE: shipToFromData?.ShipTo?.STATE ?? null,
+        ZIPCODE: shipToFromData?.ShipTo?.ZIPCODE ?? null,
+        COUNTRY: shipToFromData?.ShipTo?.COUNTRY ?? null,
+        PHONE: shipToFromData?.ShipTo?.PHONE ?? null,
+        EMAIL: shipToFromData?.ShipTo?.EMAIL ?? null,
+        TAXID: shipToFromData?.ShipTo?.TAXID ?? null,
       },
       SoldTo: {
         COMPANY: '',
@@ -1550,7 +1524,7 @@ unmatchedArray:any = [];
         PHONE: '',
         EMAIL: '',
       },
-      Packages: this.shipment.Packages?.map((pkg) => ({
+      Packages: packNowData?.map((pkg) => ({
         ItemsInfo: pkg.ItemsInfo?.map((item) => ({
           ItemNo: item?.ItemNo ?? '',
           ProductNo: item?.ProductNo ?? '',
@@ -1558,7 +1532,7 @@ unmatchedArray:any = [];
           IsDG: item?.IsDG ?? false,
           UnitCost: item?.UnitCost ?? '',
           UnitWeight: pkg?.Weight ?? '',
-          Dimension: pkg.Dimension ?? '',
+          Dimension: pkg?.Dimension ?? '',
           HTSCode: item?.HTSCode ?? '',
           ECCN: item?.ECCN ?? '',
           UN: item?.UN ?? '',
@@ -1583,13 +1557,12 @@ unmatchedArray:any = [];
         HU: pkg.HU ?? null,
         Weight: pkg.Weight ?? '',
         PackageSpecialServiceTyeps: pkg.PackageSpecialServiceTyeps ?? [],
-        Dimension: pkg.Dimension ?? ''
+        Dimension: pkg?.Dimension ?? ''
       })) ?? [],
-      ShipmentLevelServices: this.shipment.Packages?.ShipmentLevelServices ?? {},
-      id: this.shipment.Packages?.id ?? 86,
+      ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
+      id: packNowData?.id ?? 86,
       items: [],
-      ShipmentSpecialServiceTyeps:
-        this.shipment.Packages?.ShipmentSpecialServiceTyeps ?? [],
+      ShipmentSpecialServiceTyeps: packNowData?.ShipmentSpecialServiceTyeps ?? [],
       InternationalDetails: {
         ItemInfo: [
           {
@@ -1636,17 +1609,17 @@ unmatchedArray:any = [];
     console.log(freightShopPayload);
     for (let i = 0; i < CarrierDetails.length; i++) {
       let ShipFrom = {
-        COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
-        CONTACT: this.shipment?.ShipFrom?.CONTACT ?? null,
-        ADDRESS_LINE1: this.shipment?.ShipFrom?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: this.shipment?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
-        ADDRESS_LINE3: this.shipment?.ShipFrom?.ADDRESS_LINE3 ?? null,
-        CITY: this.shipment?.ShipFrom?.CITY ?? null,
-        STATE: this.shipment?.ShipFrom?.STATE ?? null,
-        ZIPCODE: this.shipment?.ShipFrom?.ZIPCODE ?? null,
-        COUNTRY: this.shipment?.ShipFrom?.COUNTRY ?? null,
-        PHONE: this.shipment?.ShipFrom?.PHONE ?? null,
-        EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
+        COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
+        CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
+        ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
+        ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
+        ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
+        CITY: shipToFromData?.ShipFrom?.CITY ?? null,
+        STATE: shipToFromData?.ShipFrom?.STATE ?? null,
+        ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
+        COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
+        PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
+        EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
       },
         carrierName = CarrierDetails[i].Carrier;
 

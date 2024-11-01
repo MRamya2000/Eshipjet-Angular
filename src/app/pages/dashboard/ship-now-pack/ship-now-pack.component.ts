@@ -67,13 +67,26 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       fieldName: 'Description',
     },
     {
+      header: 'Quantity',
+      fieldName: 'Quantity',
+    },
+    {
       header: 'EPC-RFID No',
       fieldName: 'epc',
     },
     {
-      header: 'Quantity',
-      fieldName: 'Quantity',
-    }
+      header: 'Unit Cost',
+      fieldName: 'UnitCost',
+    },
+    {
+      header: 'Unit Weight',
+      fieldName: 'UnitWeight',
+    },
+    {
+      header: 'Dimensions',
+      fieldName: 'Dimension',
+    },
+    
   ]
 
   selectedProductColumns = [
@@ -744,10 +757,13 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         console.log("newPackages",newPackages);
 
         // Append the new packages to the existing Packages
+        if (!this.shipment){
+          this.shipment=[]
+        }
         this.shipment.Packages = newPackages; // Keep only the first package
 
         // Ensure Items (products) stay the same unless specifically updated
-        delete this.shipment.Items;
+        delete this.shipment?.Items;
 
         console.log('Updated Shipment Data:', this.shipment);
         this.freightService.setShippingChargesData(this.shipment);
@@ -915,7 +931,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       epc: product.epc,
       unitWeight: product?.UnitWeight || '',
       unitCost: product?.UnitCost || '',
-      HTSCode: product?.HTSCode || ''
+      HTSCode: product?.HTSCode || '',
+      dimension: product?.Dimension || '',
     };
     // Check if the product is not empty and index i is valid
     this.products.push(mappedProduct);
