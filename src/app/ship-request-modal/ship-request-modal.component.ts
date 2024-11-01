@@ -1107,7 +1107,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     return true;
   }
 
-  validateForm() {
+  validateForm(type) {
     if (!this.shipment.HeaderInfo.DocumentType) {
       this.showError('Order Type is required.');
       this.loaderService.updateLoaderText(
@@ -1257,14 +1257,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
       );
       return false;
     }
-    if (!this.shipment.CarrierDetails.Carrier) {
+    if (!this.shipment.CarrierDetails.Carrier && type=='shipNow') {
       this.showError('Ship Method is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
-    if (!this.shipment.CarrierDetails.ServiceName) {
+    if (!this.shipment.CarrierDetails.ServiceName && type=='shipNow') {
       this.showError('Service Type is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
@@ -1678,7 +1678,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         "RETURN_SHIPMENT_returnType": "PRINT_RETURN_LABEL"
       };
     }
-    if (this.validateForm()) {
+    if (this.validateForm('save')) {
       this.shipment.Items = this.products.filter(
         (product) => product.ProductNo
       );
@@ -2026,7 +2026,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   // new save
   //Action from Table
   saveNew() {
-    if (this.validateForm()) {
+    if (this.validateForm('save')) {
       this.shipment.Items = this.products.filter(
         (product) => product.ProductNo
       );
@@ -3300,7 +3300,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       // Ensure loader is shown when process starts
       this.loading$.next(true);
 
-      if (this.validateForm()) {
+      if (this.validateForm('shipNow')) {
         this.shipment.Items = this.products.filter(product => product.ProductNo);
         this.shipment.HeaderInfo.Status = 'Open';
         this.shipment.CarrierDetails.ServiceName = this.selectedFreightDataShop.serviceCode;
@@ -3679,7 +3679,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         "RETURN_SHIPMENT_returnType": "PRINT_RETURN_LABEL"
       };
     }
-    if (this.validateForm()) {
+    if (this.validateForm('shipNow')) {
       this.shipment.Items = this.products.filter(
         (product) => product.ProductNo
       );

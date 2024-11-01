@@ -20,6 +20,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   @Input() shipment!: any;
   @Input() refreshFlag: boolean = false;
   @Input() returnLabel: any = {}
+  @Input() shipRates: any = {}
   todayDate: Date = new Date();
   @Input() shipFromData: any = {};
   @Output() additionalOptPopupData = new EventEmitter<any>();
@@ -188,6 +189,30 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         this.onAdditionalInfoCheckbox({ name: 'returnLabel' }, '', true);
         this.cdr.detectChanges(); // Ensure view updates
     }
+    if (changes['shipRates'] && this.shipRates) {
+      this.onCarrierChange({CarrierName:this.shipRates.Carrier});
+      const carrier=this.carrierData.find(item=>item.CarrierName==this.shipRates.Carrier)
+      this.shipment.CarrierDetails.Carrier = carrier; // Ensure data.Carrier exists
+      this.shipment.CarrierDetails.ServiceName = this.shipRates.serviceCode; // Ensure data.serviceCode exists
+
+    // Find the matching carrier account from the carrier accounts list
+    const carrierAccount = this.Original_LocationMasterData.carrieraccounts.find(
+        (item) => item.CarrierName === this.shipRates.Carrier && item.LocationId === carrier.LocationId
+    );
+
+    if (carrierAccount) {
+        // Append additional details from the carrier account
+        this.shipment.CarrierDetails.UserId = carrierAccount.UserId;
+        this.shipment.CarrierDetails.Password = carrierAccount.Password;
+        this.shipment.CarrierDetails.AccessKey = carrierAccount.AccessKey;
+        this.shipment.CarrierDetails.ShippingAccount = carrierAccount.Account || this.shipment.CarrierDetails.ShippingAccount;
+        
+        console.log('Updated shipment with carrier account details:', this.shipment);
+    } else {
+        console.warn('Carrier account not found for the selected carrier and location');
+    }
+
+  }
 }
 onCarrierChange(event) {
   console.log(event);

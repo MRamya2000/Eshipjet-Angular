@@ -47,6 +47,7 @@
             *ngSwitchCase="'routing-billing-detail'"
             [refreshFlag]="refreshFlag"
             [shipment]="selectedOrder"
+            [shipRates]="selectedShippingRate"
             [returnLabel] = "returnLabel"
             [shipFromData] = 'shipFromToForRouteAndBill'
             (additionalOptPopupData) = "routeBillAddOptPopData($event)"
@@ -239,9 +240,7 @@
         <button (click)="closeFreightModal()" class="frieghtCancelBtn">Cancel
         </button>
         <!-- Right aligned button -->
-        <button *ngIf="shipment?.HeaderInfo?.ShipmentType === 'Business'" (click)="bindCarrierfromFreightShop()" class="frieghtReviewBtn">Submit
-        </button>
-        <button *ngIf="shipment?.HeaderInfo?.ShipmentType !== 'Business'" (click)="openSummaryPopup()" class="frieghtReviewBtn">Submit
+        <button (click)="bindCarrierfromFreightShop()" class="frieghtReviewBtn">Submit
         </button>
     </div>
 

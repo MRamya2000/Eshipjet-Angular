@@ -106,6 +106,7 @@ export class ShipNowComponent {
   makefreightDatafromShipReq : any = [];
   rowDataService: any;
   checkStatus : any;
+  selectedShippingRate: any;
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -470,7 +471,7 @@ export class ShipNowComponent {
     this.selectedTabIndex = value;
   }
 
-  validateForm(formValues: any): boolean {
+  validateForm(formValues: any,type): boolean {
     if (!formValues?.ShipTo?.COUNTRY) {
       this.warningPopup.showWarning('Please Enter Ship To Country');
       return false;
@@ -495,18 +496,19 @@ export class ShipNowComponent {
       this.warningPopup.showWarning('Please Enter Company Name');
       return false;
     }
-    if (!formValues?.CarrierDetails?.Carrier) {
+    if (!formValues?.CarrierDetails?.Carrier && type!='GetShippingRate') {
       this.warningPopup.showWarning('Please select Ship Method');
       return false;
     }
-    if (!formValues?.CarrierDetails?.ServiceName) {
+    if (!formValues?.CarrierDetails?.ServiceName && type!='GetShippingRate') {
       this.warningPopup.showWarning('Please select Service Name');
       return false;
     }
-    if (!formValues?.HeaderInfo?.DocumentNumber) {
+    if (!formValues?.HeaderInfo?.DocumentNumber && type!='GetShippingRate') {
       this.warningPopup.showWarning('Enter Delivery/Shipment #');
       return false;
     }
+   
     //   for (let i = 0; i < formValues.Packages.length; i++){
     //   if (!formValues.Packages[i].Weight) {
     //     this.warningPopup.showWarning('Enter Package Weight');
@@ -536,7 +538,7 @@ export class ShipNowComponent {
       this.showWarning = true;
 
       // Validate form values
-      const isValid = this.validateForm(res);
+      const isValid = this.validateForm(res,'');
 
       if (isValid) {
         // If form values are valid, proceed with the API call
@@ -1235,33 +1237,8 @@ export class ShipNowComponent {
     this.loaderService.updateLoaderText('Please wait....');
 
     // Update carrier and service details
-    const data = this.selectedCarrierandService;
-    console.log('Selected carrier and service:', data.serviceCode);
-
-    // Set basic carrier details
-    this.shipment.CarrierDetails.Carrier = data.Carrier; // Ensure data.Carrier exists
-    this.shipment.CarrierDetails.ServiceName = data.serviceCode; // Ensure data.serviceCode exists
-
-    // Find the matching carrier account from the carrier accounts list
-    const carrierAccount = this.Original_LocationMasterData.carrieraccounts.find(
-        (item) => item.CarrierName === data.Carrier && item.LocationId === this.shipment.LocationId
-    );
-
-    if (carrierAccount) {
-        // Append additional details from the carrier account
-        this.shipment.CarrierDetails.UserId = carrierAccount.UserId;
-        this.shipment.CarrierDetails.Password = carrierAccount.Password;
-        this.shipment.CarrierDetails.AccessKey = carrierAccount.AccessKey;
-        this.shipment.CarrierDetails.ShippingAccount = carrierAccount.Account || this.shipment.CarrierDetails.ShippingAccount;
-        
-        console.log('Updated shipment with carrier account details:', this.shipment);
-    } else {
-        console.warn('Carrier account not found for the selected carrier and location');
-    }
-
-    // Send updated carrier data to the service
-    this.freightService.setShippingCarrierData(this.shipment);
-
+    this.selectedShippingRate = this.selectedCarrierandService;
+ 
     // Close the dialog and reset the FreightShopResult
     this.FreightShop_dialog = false;
     this.FreightShopResult = [];
@@ -1417,7 +1394,7 @@ export class ShipNowComponent {
       this.showWarning = true;
 
       // Validate form values
-      const isValid = this.validateForm(res);
+      const isValid = this.validateForm(res,'GetShippingRate');
 
       if (isValid) {
         // If form values are valid, proceed with the API call
@@ -1445,16 +1422,12 @@ matchedArray :any = [];
 unmatchedArray:any = [];
 
   makeFreightShopAPICall() {
-    const retrievedData = this.freightService.getShippingChargesData();
-    console.log('Retrieved Ship From Data:', retrievedData);
-    this.shipment = retrievedData;
-    //const allData = this.dataService.getAllData();
-    // Extract data from the service
-    // this.shipment = this.makefreightDatafromShipReq;
-
-    if(this.shipment.Packages.length === 0)
+    const dashboardData = this.dashboardHeaderComponent.getFormValues();
+    const shipToFromData = this.shipToFromComponent.getFormValues();
+    const packNowData = this.shipNowPackComponent.getFormValues();
+    if(packNowData.length === 0)
     {
-      this.warningPopup.showWarning('Please craate package');
+      this.warningPopup.showWarning('Please create package');
       return;
     }
     const todayDate = new Date().toISOString();
@@ -1497,9 +1470,6 @@ unmatchedArray:any = [];
         }
       });
 
-    const dashboardData = this.dashboardHeaderComponent.getFormValues();
-    const shipToFromData = this.shipToFromComponent.getFormValues();
-    const packNowData = this.shipNowPackComponent.getFormValues();
     let freightShopPayload: any = {};
 
     freightShopPayload = {
