@@ -302,7 +302,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       type: "text",
       value: "",
       name: "ADDRESS_LINE1",
-      cls: "pr-2",
+      cls: "AdressLine",
       parentName: "returnLabel",
       maxlength: 35,
     },
@@ -310,6 +310,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       label: "Address Line 2",
       type: "text",
       value: "",
+      cls: "AdressLine",
       name: "ADDRESS_LINE2",
       parentName: "returnLabel",
       maxlength: 35,
@@ -718,6 +719,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
             "IsActive": true,
             "id":''
         })
+        item.carrierServices.forEach(service=>{
+          service.CarrierName=item?.CarrierName
+        });
+      this.carrierServices=[...this.carrierServices,...item.carrierServices]
     }
     )
     // Add the default carrier to the beginning of the list
@@ -1591,10 +1596,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
             ProductNo: item.ProductNo,
             Description: item.Description || '',
             IsDG: false,
-            UnitCost: '',  // Map UnitCost if needed
+            UnitCost: item.UnitCost,  // Map UnitCost if needed
             UnitWeight: item.UnitWeight,
             Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension),
-            HTSCode: '',
+            HTSCode: item.HTSCode,
             ECCN: '',
             UN: '',
             Class: this.defaultClassValue,
@@ -1987,17 +1992,22 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.overlayPanel.hide();
   }
 
-  getHeaderStyle(columnName: string): any {
+  getHeaderStyle(columnName: string): any { 
     if (
-      columnName == 'ProductNo' ||
-      columnName == 'epc' ||
-      columnName == 'UnitWeight' ||
-      columnName == 'Quantity'
-    ) {
-      return { width: '150px' };
-    } else if (columnName == 'Dimension') {
+      columnName == 'ProductNo' || columnName ==  'epc') {
+      return { width: '150px'};
+    } 
+    else if(columnName == 'UnitWeight' || columnName == 'Quantity'){
+        return { 'width': '150px', 'text-align': 'end'};
+    }
+    
+    else if (columnName == 'Dimension') {
       return { width: '300px' };
-    } else {
+    } 
+    else if (columnName == 'Balance' || columnName ==  'Partial' || columnName ==  'UnitCost') {
+      return { 'width': 'auto', 'text-align': 'end'};
+    } 
+    else {
       return { width: 'auto' };
     }
   }
@@ -2713,6 +2723,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.warningPopup.showWarning("Please select any one carrier shipping");
       });
     }
+
+    this.processChange(data.Carrier);
+    this.OnServiceSelect(data.serviceCode);
     // console.log(Number(data.publishedFreight));
     this.FreightShop_dialog = false;
     this.shipment.CarrierDetails.Carrier = data.Carrier;
@@ -2968,7 +2981,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
             Partial: Number(pkg.ItemsInfo[0].Quantity),
             Balance: pkg.ItemsInfo[0].Balance,
             UOM: pkg.ItemsInfo[0].UOM || '',
-            Harmonized: pkg.ItemsInfo[0].Harmonized || "900400",
+            Harmonized: pkg.ItemsInfo[0].HTSCode || "",
             LicenseNo: "",
             CountryOfMFR: shipFromCountry,
             Currency: pkg.ItemsInfo[0].Currency || ""
@@ -3420,7 +3433,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.loaderService.updateLoaderText(
       'Please wait....'
     );
-    this.serviceNames = this.ServiceList; // Ensure serviceNames is set
 
     console.log(this.selectedFreightProduct);
 
@@ -3429,9 +3441,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     // Call processChange to handle updates for the Carrier field
     this.processChange(this.shipment.CarrierDetails.Carrier);
+    this.serviceNames = this.ServiceList; // Ensure serviceNames is set
 
     // Optionally set the service name based on the selected freight product
     this.shipment.CarrierDetails.ServiceName = this.selectedFreightProduct.serviceCode;
+    this.OnServiceSelect(this.selectedFreightProduct.serviceCode);
 
     console.log(this.shipment.CarrierDetails.serviceCode);
 
