@@ -64,6 +64,8 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   }
   showSidebarOverlay: boolean;
   countryOptions: any;
+  carrierAccounts: any=[];
+  carrierConfigurationData: any;
   constructor(private xfservice: ERPSHIPService, private dataService: GetAllDataService, private shipNowService: ShipNowService,private cdr: ChangeDetectorRef,
     private defaultLocationService: DefaultLocationService,private freightService : ShippingChargesService,private zone: NgZone,private cd: ChangeDetectorRef
 
@@ -87,10 +89,31 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
           value: item.code,
           currency: item.currency,
         }));
-        this.carrierData = this.Original_LocationMasterData?.carriers?.filter((x: any) => x.LocationId == data['xLocationId']);
+        this.carrierConfigurationData = this.Original_LocationMasterData?.carrierconfiguration?.filter((x: any) => x.LocationId == data['xLocationId']);
+        this.carrierData=this.carrierConfigurationData.map((item: any) => ({
+          CarrierName: item.CarrierName,
+          CarrierType: item.CarrierType,
+        }));
         this.carrierData = this.sortByField(this.carrierData, 'CarrierName')
-        this.allCarrierServicesData = this.Original_LocationMasterData?.carrierservices?.filter((x: any) => x.LocationId == data['xLocationId']);
         this.costCenter = this.Original_LocationMasterData?.costcenter;
+        this.carrierConfigurationData.forEach(item=>
+          {
+            this.carrierAccounts.push({
+                  "LocationId": item?.LocationId,
+                  "CarrierName": item?.CarrierName,
+                  "Account": item?.carrierServices?.[0]?.Account || '',
+                  "UserId": item.carrierServices?.[0]?.UserId || '',
+                  "Password": item.carrierServices?.[0]?.Password || '',
+                  "AccessKey": item.carrierServices?.[0]?.AccessKey || '',
+                  "IsActive": true,
+                  "id":''
+              })
+              item.carrierServices.forEach(service=>{
+                service.CarrierName=item?.CarrierName
+              });
+              this.allCarrierServicesData=[...this.allCarrierServicesData,...item.carrierServices.filter(service=>service.IsActive)]
+          }
+          )
         // this.selectedCarrierData = fedExFields;
         // this.shipment.CarrierDetails.Carrier = this.carrierData.find((rec)=>rec.CarrierName == "FedEx");
         this.isConsLoaded = true
@@ -134,6 +157,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
             // Update other fields
             this.shipment.CarrierDetails.ServiceName = this.carrierServiceData
                 .find(item => item.ServiceCode === this.shipment.CarrierDetails.ServiceName)?.ServiceCode;
+            this.onServiceChange( this.shipment.CarrierDetails.ServiceName);
             
             // Handle additional fields for UPS carrier
             if (selectedCarrier?.CarrierName === 'UPS' && this.thirdPartyFlag) {
@@ -196,7 +220,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
       this.shipment.CarrierDetails.ServiceName = this.shipRates.serviceCode; // Ensure data.serviceCode exists
 
     // Find the matching carrier account from the carrier accounts list
-    const carrierAccount = this.Original_LocationMasterData.carrieraccounts.find(
+    const carrierAccount = this.carrierAccounts.find(
         (item) => item.CarrierName === this.shipRates.Carrier && item.LocationId === carrier.LocationId
     );
 
@@ -216,7 +240,6 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
 }
 onCarrierChange(event) {
   console.log(event);
-
   this.zone.run(() => {
     if (event != undefined) {
       const value = event?.value?.CarrierName || event.CarrierName;
@@ -233,7 +256,7 @@ onCarrierChange(event) {
       this.carrierServiceData = this.sortByField(this.carrierServiceData, 'ServiceName');
       console.log(this.carrierServiceData);
 
-      const locationDetails = this.Original_LocationMasterData.carrieraccounts.filter(item =>
+      const locationDetails = this.carrierAccounts.filter(item =>
         item.CarrierName == value && item.LocationId == this.shipment?.CarrierDetails?.Carrier?.LocationId
       );
 
@@ -475,5 +498,18 @@ onCarrierChange(event) {
     !validFlag && warning && this.showWarning.emit(warning);
     return validFlag;
   }
+
+
+  onServiceChange(value){
+    const selectedService=this.allCarrierServicesData.find(item=>item.ServiceCode==value);
+    if(selectedService){
+      this.shipment.CarrierDetails.ShippingAccount = selectedService?.Account || ''
+      this.shipment.CarrierDetails.UserId =selectedService?.UserId || ''
+      this.shipment.CarrierDetails.Password = selectedService?.Password || ''
+      this.shipment.CarrierDetails.AccessKey =selectedService?.AccessKey || ''
+    }
+   
+  }
+
 
 }

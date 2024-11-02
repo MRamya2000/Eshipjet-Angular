@@ -342,10 +342,15 @@ export class DashboardHeaderComponent implements OnInit {
         this.connections = this.connections.concat(data.erp);
         this.connections = this.sortByField(this.connections, 'Name')
         this.filters = this.sortByField(data.ordertypes, 'Name');
-        this.carrierOptions = data.carriers;
+        this.carrierOptions = data.carrierconfiguration;
+        this.services = this.LocationMasterData.carrierconfiguration.flatMap(item => {
+          item.carrierServices.forEach(service => {
+            service.CarrierName = item?.CarrierName;
+          });
+          return item.carrierServices.filter(service=>service.IsActive);
+        });
         this.filteredERPOptions = this.connections;
         this.statusOptions = data.shipmentstatuses;
-        this.services = data.carrierservices;
         this.statusOptions = [
           { description: "Select", id: "" },
           ...data.shipmentstatuses
