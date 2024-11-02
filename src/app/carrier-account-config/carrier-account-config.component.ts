@@ -52,6 +52,7 @@ export class CarrierAccountConfigComponent {
   displayColumnPopup: boolean = false;
   addcarrierAccountFlag: boolean = false;
   locationOptions: any = [];
+  RateShop: boolean = true;
 
   environmentOptions=[
     {label:'Test', value:'Test'},
@@ -310,7 +311,10 @@ export class CarrierAccountConfigComponent {
             }if(filter.ConnectionType!=catalog_service[i].ConnectionType){
               filter.ConnectionType=catalog_service[i].ConnectionType;
               item.IsupdatedFlag=true;
-            }
+            } if(filter.ERPCarrierID!=catalog_service[i].ERPCarrierID){
+              filter.ERPCarrierID=catalog_service[i].ERPCarrierID;
+              item.IsupdatedFlag=true;
+            } 
 
           }
         });
@@ -456,7 +460,7 @@ export class CarrierAccountConfigComponent {
       "UpdatedUser": this.userContext.body.user_id,
       "CreatedDate": new Date(),
       "UpdatedDate": new Date(),
-      "RateShop": '',
+      "RateShop": true,
       "ERPCarrierID": '',
     }
   }
