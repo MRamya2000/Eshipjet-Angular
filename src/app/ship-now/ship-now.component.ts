@@ -797,19 +797,14 @@ export class ShipNowComponent {
       },
     };
     const CarrierDetails = {
-      Carrier:
-        routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName ?? '',
+      Carrier: routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName ?? '',
+      CarrierType: routingAndBillingData?.CarrierDetails?.Carrier?.CarrierType ?? '',
       ServiceName: routingAndBillingData?.CarrierDetails?.ServiceName ?? '',
-      PaymentType:
-        routingAndBillingData?.CarrierDetails?.PaymentType?.value ?? '',
-      ShippingAccount:
-        shipAcc || routingAndBillingData?.CarrierDetails?.ShippingAccount || '',
-      BillingAccount:
-        routingAndBillingData?.CarrierDetails?.BillingAccount || billingAcc,
-      BillingCountry:
-        routingAndBillingData?.CarrierDetails?.BillingCountry ?? '',
-      BillingZipCode:
-        routingAndBillingData?.CarrierDetails?.BillingZipCode ?? '',
+      PaymentType: routingAndBillingData?.CarrierDetails?.PaymentType?.value ?? '',
+      ShippingAccount: shipAcc || routingAndBillingData?.CarrierDetails?.ShippingAccount || '',
+      BillingAccount: routingAndBillingData?.CarrierDetails?.BillingAccount || billingAcc,
+      BillingCountry: routingAndBillingData?.CarrierDetails?.BillingCountry ?? '',
+      BillingZipCode: routingAndBillingData?.CarrierDetails?.BillingZipCode ?? '',
       Reference1: routingAndBillingData?.CarrierDetails?.Reference1 ?? '',
       Reference2: routingAndBillingData?.CarrierDetails?.Reference2 ?? '',
       Reference3: routingAndBillingData?.CarrierDetails?.Reference3 ?? '',

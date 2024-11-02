@@ -218,46 +218,32 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
       const carrier=this.carrierData.find(item=>item.CarrierName==this.shipRates.Carrier)
       this.shipment.CarrierDetails.Carrier = carrier; // Ensure data.Carrier exists
       this.shipment.CarrierDetails.ServiceName = this.shipRates.serviceCode; // Ensure data.serviceCode exists
-
-    // Find the matching carrier account from the carrier accounts list
-    const carrierAccount = this.carrierAccounts.find(
-        (item) => item.CarrierName === this.shipRates.Carrier && item.LocationId === carrier.LocationId
-    );
-
-    if (carrierAccount) {
-        // Append additional details from the carrier account
-        this.shipment.CarrierDetails.UserId = carrierAccount.UserId;
-        this.shipment.CarrierDetails.Password = carrierAccount.Password;
-        this.shipment.CarrierDetails.AccessKey = carrierAccount.AccessKey;
-        this.shipment.CarrierDetails.ShippingAccount = carrierAccount.Account || this.shipment.CarrierDetails.ShippingAccount;
-        
-        console.log('Updated shipment with carrier account details:', this.shipment);
-    } else {
-        console.warn('Carrier account not found for the selected carrier and location');
-    }
-
+      this.onServiceChange(this.shipRates.serviceCode);
   }
 }
 onCarrierChange(event) {
   console.log(event);
   this.zone.run(() => {
     if (event != undefined) {
-      const value = event?.value?.CarrierName || event.CarrierName;
-      this.selectedCarrier = value;
-      this.selectedCarrierData = this.detailsData[value] || [];
-      this.additionalOptionPopupData = { ...this.popupFieldActionItems[value], ...this.additionalOptionPopupData };
+      const CarrierName = event?.value?.CarrierName || event?.CarrierName;
+      const CarrierType = this.carrierData.find(item=>item.CarrierName)?.CarrierType;
+
+      this.shipment.CarrierDetails.CarrierType= CarrierType;
+      this.selectedCarrier = CarrierName;
+      this.selectedCarrierData = this.detailsData[CarrierName] || [];
+      this.additionalOptionPopupData = { ...this.popupFieldActionItems[CarrierName], ...this.additionalOptionPopupData };
 
       if (Object.keys(this.returnLabel).length && this.returnLabel && this.returnLabel?.name == "returnLabel") {
         // this.additionalOptionsFormData.returnLabel = this.returnLabel?.visible;
         // this.onAdditionalInfoCheckbox({ name: "returnLabel" });
       }
 
-      this.carrierServiceData = this.allCarrierServicesData.filter((rec) => rec.CarrierName == value);
+      this.carrierServiceData = this.allCarrierServicesData.filter((rec) => rec.CarrierName == CarrierName);
       this.carrierServiceData = this.sortByField(this.carrierServiceData, 'ServiceName');
       console.log(this.carrierServiceData);
 
       const locationDetails = this.carrierAccounts.filter(item =>
-        item.CarrierName == value && item.LocationId == this.shipment?.CarrierDetails?.Carrier?.LocationId
+        item.CarrierName == CarrierName && item.LocationId == this.shipment?.CarrierDetails?.Carrier?.LocationId
       );
 
       if (locationDetails.length > 0) {

@@ -886,11 +886,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
       if (!this.shipment.CarrierDetails.PaymentType) {
         this.shipment.CarrierDetails.PaymentType = 'Sender';
       }
-      const filterCarrierService =this.LocationMasterData.carrierconfiguration.find(item=>item.CarrierName==value
+      const filterCarrier =this.LocationMasterData.carrierconfiguration.find(item=>item.CarrierName==value
         && item.LocationId == this.currentSelectedLocationid['LocationId']
-      )?.carrierServices
-      if(filterCarrierService){
-        this.ServiceList= filterCarrierService.filter(service=> service.IsActive);
+      )
+      this.shipment.CarrierDetails.CarrierType=filterCarrier?.CarrierType;
+      if(filterCarrier?.carrierServices){
+        this.ServiceList= filterCarrier?.carrierServices.filter(service=> service.IsActive);
       
         const defaultcarrierservices = {
           ServiceName: 'Select',
