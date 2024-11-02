@@ -2,7 +2,7 @@
   outline: none;
   position: absolute;
   inset: 0;
-  margin-top: 70px;
+  margin-top: 42px;
   border-top: 1px solid #dbdbdb;
   .content {
     min-height: calc(100% - 83px);
@@ -38,11 +38,30 @@
       font-weight: 450;
       line-height: 19.6px;
       margin-right: 20px;
+      font-family: AvenirNextCyrMedium !important;
+
     }
     .save-btn {
-      background-color: #030e4c;
+      background-color: #4ea732 !important;
+      border: 1px solid #4ea732 !important;
       color: #ffffff;
     }
+    .save-btn:hover{
+      background-color: #258f1d !important;
+      border: 1px solid #258f1d !important;
+    }
+    .cancel-btn:hover{
+      color: #fff !important;
+      background-color: #DA4345 !important;
+      border: 1px solid #DA4345 !important;
+    }
+
   }
+
 }
+:host ::nd-deep .p-dialog .p-dialog-header .p-dialog-header-icon .p-icon{
+  height: 2.1rem !important;
+  width: 2.1rem !important;
+}
+
 

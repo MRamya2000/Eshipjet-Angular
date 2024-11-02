@@ -44,7 +44,7 @@ export class CarrierAccountConfigComponent {
   selectCarrierFlag: boolean = false;
   searchQuery: string = '';
   selectedColumns: any[] = [];
-  scrollHeight = '400px';
+  scrollHeight = '350px';
 
 
   carrierServices:any;
