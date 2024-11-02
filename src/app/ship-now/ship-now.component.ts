@@ -682,11 +682,11 @@ export class ShipNowComponent {
         packNowData?.map((pkg) => ({
           ItemsInfo:
             pkg?.ItemsInfo?.map((item) => ({
-              ItemNo: item?.ItemNo || item?.product || '',
-              ProductNo: item?.product ?? '',
-              Description: item?.description ?? '',
+              ItemNo: item?.ItemNo || item?.product || item?.ProductNo || '',
+              ProductNo: item?.product || item?.ProductNo || '',
+              Description: item?.description || item?.Description || '',
               IsDG: item?.isDG ?? null,
-              UnitCost: item?.unitCost ?? '',
+              UnitCost: item?.unitCost || item?.UnitCost || '',
               UnitWeight: item?.unitWeight || pkg?.Weight || '',
               Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
               HTSCode: item?.HTSCode ?? '',
@@ -702,9 +702,9 @@ export class ShipNowComponent {
               LocationId: item?.LocationId ?? '',
               id: item?.id ?? 1,
               Sno: item?.Sno ?? 1,
-              Quantity: item?.totalQuantity ?? '',
-              Partial: item?.partialQuantity ?? '',
-              Balance: item?.balanceQuantity ?? '',
+              Quantity: item?.totalQuantity || item?.Quantity || '',
+              Partial: item?.partialQuantity || item?.Quantity || '',
+              Balance: item?.balanceQuantity || item?.Quantity || '',
             })) ?? [],
           SpecialServices: pkg?.SpecialServices ?? {},
           Weightunits: pkg?.Weightunits || 'LBS',
@@ -857,14 +857,14 @@ export class ShipNowComponent {
     if (this.validateData(payload)) {
       // If autoScan is enabled, call autoScan()
       // Make the first API call based on Carrier
-      let carrierName = payload.CarrierDetails?.Carrier;
+      let actionName = payload.CarrierDetails?.Carrier;
       if (payload.CarrierDetails?.Carrier === 'FedEx Freight') {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
-        carrierName = 'FedExFreight';
+        actionName = 'FedExFreight';
       }
       else if (payload.CarrierDetails?.Carrier === 'LTL' || payload.CarrierDetails?.Carrier === 'JPMorgan Chase Internal') {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
-        carrierName = 'generic';
+        actionName = 'generic';
       }
 
        // Handle DHL specific cases
@@ -911,7 +911,7 @@ export class ShipNowComponent {
   }
 }
 
-      this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
+      this.shipNowService.sendCarrierRequest(payload, actionName).subscribe({
         next: (response) => {
           // Check if the status is 'Error'
           if (response.status === 'Error') {
@@ -927,7 +927,7 @@ export class ShipNowComponent {
         },
         error: (err) => {
           console.error('Error in FedEx API call:', err);
-          this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
+          this.warningPopup.showWarning(`Error processing ${actionName} request. Please try again.`);
         },
       });
     }

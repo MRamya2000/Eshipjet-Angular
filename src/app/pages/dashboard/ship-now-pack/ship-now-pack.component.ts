@@ -199,10 +199,11 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       this.dataService.setPackingInfoData(this.shipment.Packages);
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
-      this.products = []
-      this.packedItems = []
-      this.productDetails = []
-      this.ngOnInit()
+      this.products = [];
+      this.packedItems = [];
+      this.productDetails = [];
+      this.shipment=[];
+      this.ngOnInit();
     }
 
   }
@@ -722,10 +723,10 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             ProductNo: item.product,
             Description: item.description || '',
             IsDG: false,
-            UnitCost: '',  // Map UnitCost if needed
-            UnitWeight: item.unitWeight,
+            UnitCost: item.unitCost || item.UnitCost || '',  // Map UnitCost if needed
+            UnitWeight: item.unitWeight || '',
             Dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
-            HTSCode: '',
+            HTSCode: item.HTSCode || '',
             ECCN: '',
             UN: '',
             Class: '50',
