@@ -170,6 +170,22 @@ export class CarrierAccountConfigComponent {
       editable: false,
       visible: false,
       datatype: 'string',
+    },
+    {
+      header: 'ERP Carrier ID',
+      fieldName: 'ERPCarrierID',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Rate Shop',
+      fieldName: 'RateShop',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
     }
   ];
 
@@ -421,6 +437,7 @@ export class CarrierAccountConfigComponent {
       'CarrierType':'',
       "carrierServices":  [{
         'ServiceName':'',
+        'ERPServiceID': '',
         'ServiceCode':'',
         'ServiceCoverage':'Domestic',
         'Account':'',
@@ -439,7 +456,8 @@ export class CarrierAccountConfigComponent {
       "UpdatedUser": this.userContext.body.user_id,
       "CreatedDate": new Date(),
       "UpdatedDate": new Date(),
-
+      "RateShop": '',
+      "ERPCarrierID": '',
     }
   }
 
