@@ -1247,7 +1247,7 @@ export class ShipNowComponent {
     this.loaderService.updateLoaderText('Please wait....');
 
     // Update carrier and service details
-    this.selectedShippingRate = this.selectedCarrierandService;
+    this.selectedShippingRate = this.selectedFreightProduct;
  
     // Close the dialog and reset the FreightShopResult
     this.FreightShop_dialog = false;
