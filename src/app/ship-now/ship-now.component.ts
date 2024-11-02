@@ -169,28 +169,43 @@ export class ShipNowComponent {
       "locationid": this.locationId,
       "defaultmodules": [
         "erp",
-        "carriers",
         "location",
         "ordertypes",
         "dimensions",
-        "carrieraccounts",
-        "carrierservices",
         "countrylist",
         "shipmentstatuses",
         "costcenter",
         "products",
         "addressbook",
-        "packagetypes"
+        "packagetypes",
+        'carrierconfiguration'
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
       this.defaultLocationService.setDefaultLocation(data);
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
-      this.carrierAccounts = this.Original_LocationMasterData?.carrieraccounts;
-      this.carrierServices = this.Original_LocationMasterData?.carrierservices;
       this.makefreightDatafromShipReq = this.shipToFromComponent?.getFormValues();
       this.checkStatus = this.makefreightDatafromShipReq.HeaderInfo.Status;
       console.log(this.checkStatus);
+
+      this.Original_LocationMasterData.carrierconfiguration.forEach(item=>
+        {
+          this.carrierAccounts.push({
+                "LocationId": item?.LocationId,
+                "CarrierName": item?.CarrierName,
+                "Account": item?.carrierServices?.[0]?.Account || '',
+                "UserId": item.carrierServices?.[0]?.UserId || '',
+                "Password": item.carrierServices?.[0]?.Password || '',
+                "AccessKey": item.carrierServices?.[0]?.AccessKey || '',
+                "IsActive": true,
+                "id":''
+            })
+            item.carrierServices.forEach(service=>{
+              service.CarrierName=item?.CarrierName
+            });
+          this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
+        }
+        )
 
       if (this.shipToFromComponent && this.shipToFromComponent?.getFormValues()) {
         let { ShipFrom } = this.shipToFromComponent.getFormValues();
@@ -557,8 +572,8 @@ export class ShipNowComponent {
       this.warningPopup.showWarning('Shipment is already proccessed for this order!!!');
       return;
     }
-    const allData = this.dataService.getAllData();
-    console.log(allData);
+    // const allData = this.dataService.getAllData();
+    // console.log(allData);
     let dataFromShipRequest = this.rowDataFromShipRequest.getShipFromData();
     let packageClass = '',
       accessKey = '',
@@ -586,17 +601,17 @@ export class ShipNowComponent {
     // (this.Userid = 'l70c717f3eaf284dc9af42169e93874b6e'),
     //   (this.Password = '7f271bf486084e8f8073945bb7e6a020');
 
-    this.carrierAccounts.forEach((xitem) => {
-      if (xitem.CarrierName == 'FedEx' && routingBillCarrierName == 'FedEx Freight') {
-        shipAcc = xitem.Account;
-      }
-      if (xitem.CarrierName == routingBillCarrierName) {
-        this.Userid = xitem.UserId;
-        this.Password = xitem.Password;
-        accessKey = (xitem.CarrierName == 'RL') ? xitem.AccessKey : '';
-        billingAcc = (xitem.CarrierName == 'FedEx Freight') ? xitem.Account : "";
-      }
-    });
+    // this.carrierAccounts.forEach((xitem) => {
+    //   if (xitem.CarrierName == 'FedEx' && routingBillCarrierName == 'FedEx Freight') {
+    //     shipAcc = xitem.Account;
+    //   }
+    //   if (xitem.CarrierName == routingBillCarrierName) {
+    //     this.Userid = xitem.UserId;
+    //     this.Password = xitem.Password;
+    //     accessKey = (xitem.CarrierName == 'RL') ? xitem.AccessKey : '';
+    //     billingAcc = (xitem.CarrierName == 'FedEx Freight') ? xitem.Account : "";
+    //   }
+    // });
     if (routingBillCarrierName == 'ABF' || routingBillCarrierName == 'RL') {
       packageClass = '50';
     }
@@ -800,8 +815,8 @@ export class ShipNowComponent {
       Reference3: routingAndBillingData?.CarrierDetails?.Reference3 ?? '',
       Reference4: routingAndBillingData?.CarrierDetails?.Reference4 ?? '',
       Note: routingAndBillingData?.CarrierDetails?.Note ?? '',
-      UserId: this.Userid, //"l70c717f3eaf284dc9af42169e93874b6e",
-      Password: this.Password, //"7f271bf486084e8f8073945bb7e6a020",
+      UserId: routingAndBillingData?.CarrierDetails?.UserId ?? '',
+      Password: routingAndBillingData?.CarrierDetails?.Password ?? '',
       AccessKey: routingAndBillingData?.CarrierDetails?.AccessKey || accessKey,
     };
     let ShipFrom = returnLableFlag ? returnLabelPopupData : {

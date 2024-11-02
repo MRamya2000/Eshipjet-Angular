@@ -722,7 +722,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         item.carrierServices.forEach(service=>{
           service.CarrierName=item?.CarrierName
         });
-      this.carrierServices=[...this.carrierServices,...item.carrierServices]
+      this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
     }
     )
     // Add the default carrier to the beginning of the list
