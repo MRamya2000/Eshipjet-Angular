@@ -215,9 +215,6 @@ img {
   border-right: 1px solid #2ca01c !important;
 }
 
-::ng-deep input[type="number"] {
-  text-align: right !important;
-}
 
 .p-inputtext:enabled:focus {
   border:1px solid #2ca01c !important
@@ -360,8 +357,8 @@ td {
 .p-dialog .p-dialog-header .p-dialog-header-icon .p-icon {
   color: #030927 !important;
   cursor: pointer;
-  height: 22px !important;
-  width: 22px !important;
+  height: 2.1rem;
+  width: 2.1rem;
   border-radius: 22px;
   display: inline-block;
   margin-right: 7px !important;
@@ -371,8 +368,8 @@ td {
 .p-dialog .p-dialog-header .p-dialog-header-icon .p-icon:hover {
   color: #030927 !important;
   background: none !important;
-  width: 1.5rem !important;
-  height: 1.5rem !important;
+  width: 2.1rem !important;
+  height: 2.1rem !important;
   background-color: #e9ecef !important;
 }
 
