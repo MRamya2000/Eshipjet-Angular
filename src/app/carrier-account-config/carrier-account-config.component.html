@@ -30,7 +30,7 @@
 </div>
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
 
-<p-dialog [(visible)]="addcarrierAccountFlag" [style]="{'width': '90%', 'height': '90%'}" showHeader="false">
+<p-dialog [(visible)]="addcarrierAccountFlag" [style]="{'width': '90%', 'height': '98%'}" showHeader="false">
 
     <div class="dialog-header d-flex justify-content-between align-items-center">
         <h4 class="mb-0" *ngIf="!isEditFlag">Add Carrier Configuration</h4>
@@ -141,6 +141,28 @@
                     </div>
                     <div class="row">
 
+
+                        <div class="col-12 d-flex flex-wrap align-items-center pt-1 pb-0 px-2">
+
+                            <div class="form-group mb-3 me-4" style="flex:6">
+                            
+                                <label for="managername">ERP Carrier ID</label>
+                                <div class="pt-2">
+                                    <input pInputText maxlength="20" id="costcentercode" type="text"
+                                    [(ngModel)]="carrierAccountsFormData.ERPCarrierID">
+                                </div>
+
+                            </div>
+                            <div class="form-group mt-4 me-0" style="flex:6">
+                                <div class="switch-container col-3 pr-1" style="padding-top: 1rem !important;">   
+                                    <p-checkbox class="pb-3 pt-2" id="costcentercode" [binary]="true" [(ngModel)]="carrierAccountsFormData.RateShop" ></p-checkbox>   
+                                    <label class="col-7 p-0 pr-1 mb-2 ml-1" for="managername" style="text-align: right;margin-right: 10px;">Rate Shop</label>  
+                                  </div>
+
+                            </div>
+
+                        </div>
+
                         <div class="col-12 d-flex flex-wrap align-items-center pt-1 pb-0 px-2">
 
                             <div class="form-group mb-3 me-4" style="flex:6">
@@ -199,19 +221,20 @@
                         <tr>
 
                             <th style="width: 20%;">Service Name</th>
-  <th style="width: 20%;">Service Code</th>
-  <th style="width: 10%;">Service Coverage</th>
-  <th style="width: 10%;">Connection Type</th>
-  <th style="width: 10%;">Account #</th>
-  <th style="width: 20%;">User ID</th>
-  <th style="width: 20%;">Password</th>
-  <th style="width: 20%;">AccessKey</th>
-  <th style="width: auto;">Meter ID</th>
-  <th style="width: auto;">Hub ID</th>
-  <th style="width: auto;">EDOC</th>
-  <th style="width: auto;">Fuel Charges</th>
-  <th style="width: auto;">Label Type</th>
-  <th>Status</th>
+                            <th style="width: 20%;">ERP Service ID</th>
+                            <th style="width: 20%;">Service Code</th>
+                            <th style="width: 10%;">Service Coverage</th>
+                            <th style="width: 10%;">Connection Type</th>
+                            <th style="width: 10%;">Account #</th>
+                            <th style="width: 20%;">User ID</th>
+                            <th style="width: 20%;">Password</th>
+                            <th style="width: 20%;">AccessKey</th>
+                            <th style="width: auto;">Meter ID</th>
+                            <th style="width: auto;">Hub ID</th>
+                            <th style="width: auto;">EDOC</th>
+                            <th style="width: auto;">Fuel Charges</th>
+                            <th style="width: auto;">Label Type</th>
+                            <th>Status</th>
 
                         </tr>
                     </ng-template>
@@ -219,6 +242,9 @@
                         <tr>
                             <td>
                                 <input pInputText disabled [(ngModel)]="carrier.ServiceName" class="textfieldstyling" />
+                            </td>
+                            <td>
+                                <input pInputText disabled [(ngModel)]="carrier.ERPServiceID" class="textfieldstyling" />
                             </td>
                             <td>
                                 <input pInputText disabled [(ngModel)]="carrier.ServiceCode" class="textfieldstyling" />

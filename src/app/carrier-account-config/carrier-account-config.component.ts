@@ -52,6 +52,7 @@ export class CarrierAccountConfigComponent {
   displayColumnPopup: boolean = false;
   addcarrierAccountFlag: boolean = false;
   locationOptions: any = [];
+  RateShop: boolean = true;
 
   environmentOptions=[
     {label:'Test', value:'Test'},
@@ -166,6 +167,22 @@ export class CarrierAccountConfigComponent {
     {
       header: 'Status',
       fieldName: 'IsActive',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'ERP Carrier ID',
+      fieldName: 'ERPCarrierID',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Rate Shop',
+      fieldName: 'RateShop',
       fieldType: 'inputSwitch',
       editable: false,
       visible: false,
@@ -294,7 +311,10 @@ export class CarrierAccountConfigComponent {
             }if(filter.ConnectionType!=catalog_service[i].ConnectionType){
               filter.ConnectionType=catalog_service[i].ConnectionType;
               item.IsupdatedFlag=true;
-            }
+            } if(filter.ERPCarrierID!=catalog_service[i].ERPCarrierID){
+              filter.ERPCarrierID=catalog_service[i].ERPCarrierID;
+              item.IsupdatedFlag=true;
+            } 
 
           }
         });
@@ -421,6 +441,7 @@ export class CarrierAccountConfigComponent {
       'CarrierType':'',
       "carrierServices":  [{
         'ServiceName':'',
+        'ERPServiceID': '',
         'ServiceCode':'',
         'ServiceCoverage':'Domestic',
         'Account':'',
@@ -439,7 +460,8 @@ export class CarrierAccountConfigComponent {
       "UpdatedUser": this.userContext.body.user_id,
       "CreatedDate": new Date(),
       "UpdatedDate": new Date(),
-
+      "RateShop": true,
+      "ERPCarrierID": '',
     }
   }
 
