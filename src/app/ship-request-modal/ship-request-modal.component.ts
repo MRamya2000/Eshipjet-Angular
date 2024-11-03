@@ -712,6 +712,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.carrierAccounts.push({
             "LocationId": item?.LocationId,
             "CarrierName": item?.CarrierName,
+            "RateShop": item?.RateShop,
             "Account": item?.carrierServices?.[0]?.Account || '',
             "UserId": item.carrierServices?.[0]?.UserId || '',
             "Password": item.carrierServices?.[0]?.Password || '',
@@ -2258,7 +2259,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
         ZIPCODE: '72601',
       };
     console.log("this.carrierAccounts", this.carrierAccounts);
-    this.carrierAccounts.forEach((xitem) => {
+    const filterRateShopCarrier= this.carrierAccounts.filter(item=> item.RateShop)
+    filterRateShopCarrier.forEach((xitem) => {
       if (xitem.CarrierName == 'FedEx Freight') {
         fedExAcc = xitem.Account;
       }
