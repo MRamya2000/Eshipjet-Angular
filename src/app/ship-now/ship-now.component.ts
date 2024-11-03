@@ -1204,10 +1204,10 @@ export class ShipNowComponent {
       stringVal
     );
   }
-  selectedCarrierandService : any;
+
   assigneServiceFromFreightshop(data: any) {
     console.log(data);
-    this.selectedCarrierandService = data;
+    this.selectedFreightProduct = data;
     if (this.shipment.HeaderInfo.ShipmentType === "Business") {
       if (this.minPublishedFreight != data.publishedFreight) {
         // this.shipLabelConfirmPopUpVisible = true;
