@@ -3047,7 +3047,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         }
 
       }
-      else if (payload.CarrierDetails?.Carrier === 'LTL' || payload.CarrierDetails?.Carrier === 'JPMorgan Chase Internal') {
+      else if (payload.CarrierDetails?.CarrierType?.toLowerCase() == "generic") {
         carrierName = 'generic';
       }
 

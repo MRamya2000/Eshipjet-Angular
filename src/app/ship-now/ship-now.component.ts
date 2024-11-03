@@ -82,6 +82,7 @@ export class ShipNowComponent {
   Userid: string = '';
   Password: string = '';
   trackingStatusFlag: boolean = false;
+  staticLTLClass = '50';
 
   refreshFlag = false;
   FreightShop_dialog: boolean = false;
@@ -598,23 +599,6 @@ export class ShipNowComponent {
     let billingAcc = '',
       shipAcc = '',
       routingBillCarrierName = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName;
-    // (this.Userid = 'l70c717f3eaf284dc9af42169e93874b6e'),
-    //   (this.Password = '7f271bf486084e8f8073945bb7e6a020');
-
-    // this.carrierAccounts.forEach((xitem) => {
-    //   if (xitem.CarrierName == 'FedEx' && routingBillCarrierName == 'FedEx Freight') {
-    //     shipAcc = xitem.Account;
-    //   }
-    //   if (xitem.CarrierName == routingBillCarrierName) {
-    //     this.Userid = xitem.UserId;
-    //     this.Password = xitem.Password;
-    //     accessKey = (xitem.CarrierName == 'RL') ? xitem.AccessKey : '';
-    //     billingAcc = (xitem.CarrierName == 'FedEx Freight') ? xitem.Account : "";
-    //   }
-    // });
-    if (routingBillCarrierName == 'ABF' || routingBillCarrierName == 'RL') {
-      packageClass = '50';
-    }
     let ShipmentSpecialServiceTypes = [],
       ShipmentLevelSpecialServices = {},
       payload: any = {},
@@ -692,7 +676,7 @@ export class ShipNowComponent {
               HTSCode: item?.HTSCode ?? '',
               ECCN: item?.ECCN ?? '',
               UN: item?.UN ?? '',
-              Class: item?.class || packageClass || 50,
+              Class: item?.class || this.staticLTLClass,
               NMFC: item?.NMFC ?? '',
               Category: item?.Category ?? '',
               IsSerial: item?.IsSerial ?? null,
@@ -857,14 +841,13 @@ export class ShipNowComponent {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         actionName = 'FedExFreight';
       }
-      else if (payload.CarrierDetails?.Carrier === 'LTL' || payload.CarrierDetails?.Carrier === 'JPMorgan Chase Internal') {
+      else if (payload.CarrierDetails?.CarrierType?.toLowerCase() === 'generic') {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         actionName = 'generic';
       }
 
        // Handle DHL specific cases
  if (payload.CarrierDetails.Carrier === "DHL") {
-  //carrierName = "mydhl";
 
   // Parse and validate ShipDate
   const shipDate = new Date(payload.HeaderInfo.ShipDate); // Use existing ShipDate
@@ -1546,7 +1529,7 @@ unmatchedArray:any = [];
           HTSCode: item?.HTSCode ?? '',
           ECCN: item?.ECCN ?? '',
           UN: item?.UN ?? '',
-          Class: item?.Class ?? '50',
+          Class: item?.Class ?? this.staticLTLClass,
           NMFC: item?.NMFC ?? '',
           Category: item?.Category ?? '',
           IsSerial: item?.IsSerial ?? null,
