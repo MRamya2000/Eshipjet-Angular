@@ -666,9 +666,7 @@
   ::ng-deep .p-dialog .p-dialog-footer {
   padding-right: 0.5rem !important;
   padding-bottom: 1rem !important;
-  display: flex;
-  justify-content: end;
-  padding: 0.5rem 1.5rem 1rem 2rem !important;
+  padding: 0.5rem 1.5rem 2rem 2rem !important;
   margin: 0px !important;
   }
   
@@ -1327,4 +1325,56 @@
   }
   ::ng-deep .desCriptionDev > .txtDescription{
     height: 80px !important;
+  }
+
+  .close-icon-container-small:hover {
+    background-color: #DA4345; 
+  }
+  
+  .close-icon-container-small:hover .close-icon-tag {
+    filter: brightness(0) invert(1); 
+  }
+  
+  .close-icon-container-small {
+    position: absolute; 
+    top: 0; 
+    right: 0;
+    display: flex;
+    align-items: center;
+    cursor: pointer; 
+    padding: 26px;
+    border-left: 1px solid gray; 
+    background-color: transparent; 
+    transition: background-color 0.3s; 
+  }
+  
+  :host ::ng-deep .close-icon-container-small{
+    padding: 16px !important;
+  }
+
+  ::ng-deep .CancelBtn {
+    color: #030e4c !important;
+    background-color: #fff !important;
+    font-family: AvenirNextCyrMedium !important;
+    border-radius: 4px !important;
+    border: 1px solid #030E4C !important;
+    font-size: 16px !important;
+    padding: 7px 30px;
+  }
+  ::ng-deep .CancelBtn:focus{
+    border:1px solid #DA4345 !important;
+  }
+  ::ng-deep .CancelBtn:hover{
+    color: #fff !important;
+    background-color:#DA4345 !important;
+    border: 1px solid #DA4345!important;
+  }
+  ::ng-deep .CancelBtn {
+    color: #030e4c !important;
+    background-color: #fff !important;
+    font-family: AvenirNextCyrMedium !important;
+    border-radius: 4px !important;
+    border: 1px solid #030E4C !important;
+    font-size: 16px !important;
+    padding: 7px 30px !important;
   }
