@@ -19,7 +19,7 @@
   display: flex;
   align-items: center;
   cursor: pointer; 
-  padding: 26px;
+  padding: 22px;
   border-left: 1px solid gray; 
   background-color: transparent; 
   transition: background-color 0.3s; 
@@ -38,6 +38,9 @@
   background-color: transparent !important;
 }
 
+.close-icon-tag {
+  padding-top: 8px !important;
+}
 
 ::ng-deep .p-datatable-thead>tr>th {
   padding: 7px 7px !important;

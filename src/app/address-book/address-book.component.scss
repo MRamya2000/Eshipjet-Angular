@@ -23,7 +23,7 @@
     display: flex;
     align-items: center;
     cursor: pointer; 
-    padding: 26px;
+    padding: 22px;
     border-left: 1px solid gray; 
     background-color: transparent; 
     transition: background-color 0.3s; 
@@ -996,4 +996,6 @@ background-color: rgba(0, 0, 0, 0.5);
 z-index: 1000;
 }
 
-  
+.close-icon-tag {
+  padding-top: 8px !important;
+}  
