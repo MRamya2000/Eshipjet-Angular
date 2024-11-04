@@ -286,6 +286,7 @@
        <tr>
          <th style="width: 5% !important">#</th>
        <th style="width: 150px !important">H.U.</th>
+       <th style="width: 150px !important">Handling Unit ID</th>
        <th style="width: 120px !important">Weight</th>
        <th *ngIf="packedItems.length > 0" style="width: 40px !important"></th>
        <th style="width: 120px !important" >Weight Units</th>
@@ -309,7 +310,10 @@
          
          <td>
                <a href="javascript:void(0)" (click)="getProducts(item)">{{ item.HU }}</a>
-         </td>      
+         </td>
+         <td>
+          <a href="javascript:void(0)" (click)="getProducts(item)">{{ item.HandlingUnitID }}</a>
+        </td>      
        <td pEditableColumn class="align-right">
          <p-cellEditor>
              <ng-template pTemplate="input">

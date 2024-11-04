@@ -42,7 +42,7 @@ import { OverlayPanel } from 'primeng/overlaypanel';
 import { OrderService } from 'src/app/services/order/order.service';
 import { NavigationService } from 'src/app/services/navigation.service';
 import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
-
+import { lastValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard-header',
@@ -820,12 +820,12 @@ export class DashboardHeaderComponent implements OnInit {
 
     this.xfservice.getShippedShipmentByDocumentNo(search).subscribe({
       next: (response: any) => {
-        if (response && response.length > 0) {
+        if (Array.isArray(response) && response.length > 0) {
           this.shipment = response[0].details;
         }
         else {
           // this.dataEmitter.emit(this.shipment);
-          this.warningPopup.showWarning('Order record not found');
+          this.warningPopup.showWarning('Request ID not found');
           return;
         }
 
@@ -870,11 +870,118 @@ export class DashboardHeaderComponent implements OnInit {
       if (erp.startsWith('SAP')) {
         this.orderService.getOrderAcumaticaData(searchTerm).subscribe(
           (data) => {
+            data={
+              "deliveryNo": "80000014",
+              "shipmentInformation": {
+                  "freightPayorAccountNumber": null,
+                  "carrierReference1": "80000014",
+                  "carrierReference2": "",
+                  "deliveryMode": "",
+                  "carrier": "",
+                  "service": "",
+                  "orderNo": "",
+                  "shippingNotes": null,
+                  "freightPayorType": "Sender"
+              },
+              "addresses": [
+                  {
+                      "addressType": "ShipTo",
+                      "company": "Plant 1710 as Business Partner",
+                      "contact": "Plant 1710 as Business Partner",
+                      "streetLine1": "3475",
+                      "streetLine2": "Deer Creek",
+                      "streetLine3": null,
+                      "city": "Palo Alto",
+                      "state": "CA",
+                      "country": "US",
+                      "zipCode": "94304-1355",
+                      "email": "info@17401710.com",
+                      "phone": "999 777 3475",
+                      "currency_Unit": null,
+                      "dimension_Unit": null
+                  }
+              ],
+              "items": [
+                  {
+                      "itemId": "EWMS4-02",
+                      "itemDescription": "Small Part, Fast-Moving Item",
+                      "totalQuantity": "5.000",
+                      "shipeedQuantity": "5.000",
+                      "unitPrice": null,
+                      "countryOfOrigin": null,
+                      "unitWeight": "5.000",
+                      "uom": "PC",
+                      "opT1": "000010",
+                      "opT2": null,
+                "handlingUnitID":"HU9001"
+                  },
+              {
+                      "itemId": "EWMS5-17",
+                      "itemDescription": "Small Part, Fast-Moving Item",
+                      "totalQuantity": "8.000",
+                      "shipeedQuantity": "8.000",
+                      "unitPrice": null,
+                      "countryOfOrigin": null,
+                      "unitWeight": "45.000",
+                      "uom": "PC",
+                      "opT1": "000010",
+                      "opT2": null,
+                "handlingUnitID":"HU9001"
+                  },
+              {
+                      "itemId": "EWMS5-13",
+                      "itemDescription": "Mobile",
+                      "totalQuantity": "8.000",
+                      "shipeedQuantity": "8.000",
+                      "unitPrice": null,
+                      "countryOfOrigin": null,
+                      "unitWeight": "45.000",
+                      "uom": "PC",
+                      "opT1": "000010",
+                      "opT2": null,
+                "handlingUnitID":"HU9002"
+                  },
+              {
+                      "itemId": "EWMS5-13",
+                      "itemDescription": "Mobile",
+                      "totalQuantity": "8.000",
+                      "shipeedQuantity": "8.000",
+                      "unitPrice": null,
+                      "countryOfOrigin": null,
+                      "unitWeight": "45.000",
+                      "uom": "PC",
+                      "opT1": "000010",
+                      "opT2": null,
+                  }
+              ],
+            "handlingUnits": [
+                  {
+                      "handlingUnitID": "HU9001",
+                      "weight": "15.3",
+                      "dimensions": "10X12X13",
+                      "trackingNumber": ""       
+                  },
+              {
+                      "handlingUnitID": "HU9002",
+                      "weight": "12",
+                      "dimensions": "10X12X13",
+                      "trackingNumber": ""       
+                  }
+              ],
+              "internationalDetails": {
+                  "incoterms": null,
+                  "termsOfSale": null,
+                  "dutiesPaymentType": null,
+                  "dutiesAccountNumber": null,
+                  "dutiesCountryCode": null,
+                  "dutiesCountryZipCode": null
+              }
+          }
             if (data) {
               this.mapShipment(data)
             }
             else {
-              this.warningPopup.showWarning('Order record not found');
+              this.warningPopup.showWarning('Request ID not found');
             }
           },
           (error) => {
@@ -1108,7 +1215,7 @@ export class DashboardHeaderComponent implements OnInit {
     });
   }
 
-  mapShipment(data) {
+  async mapShipment(data) {
     this.shipment = []
     // Map ShipTo Address
     const shipTo = data.addresses.find(address => address.addressType === "ShipTo");
@@ -1131,7 +1238,7 @@ export class DashboardHeaderComponent implements OnInit {
     }
 
     // Map Items
-    this.shipment.Items = data.items.map(item => ({
+    this.shipment.Items = data.items.filter(item=>!item?.handlingUnitID).map(item => ({
       LocationId: '',
       ItemNo: item.itemId,
       ProductNo: item.itemId,
@@ -1145,6 +1252,29 @@ export class DashboardHeaderComponent implements OnInit {
       IsActive: true,
       id: ''
     }));
+    this.shipment.ItemToBePack=[]
+    data?.handlingUnits?.forEach((handlingUnit)=>{
+      const handlingUnitItem=data?.items?.filter((item)=>
+        handlingUnit?.handlingUnitID==item?.handlingUnitID
+      ).map(item => ({
+        LocationId: '',
+        ItemNo: item.itemId,
+        ProductNo: item.itemId,
+        Description: item.itemDescription,
+        Quantity: item.totalQuantity,
+        UnitCost: item.unitPrice,
+        UnitWeight: item.unitWeight,
+        Dimension: item?.dimension || handlingUnit?.dimensions,
+        HTSCode: '',
+        epc: '',
+        IsActive: true,
+        id: '',
+        handlingUnitID: handlingUnit?.handlingUnitID,
+      }));
+      this.shipment?.ItemToBePack.push(handlingUnitItem);
+    })
+
+    await this.packAllItems(this.shipment?.ItemToBePack);
 
     // Map Carrier Details
     this.shipment.CarrierDetails = {
@@ -1169,6 +1299,7 @@ export class DashboardHeaderComponent implements OnInit {
       this.shipment.HeaderInfo.ShipmentType = "Business";
       this.shipment.HeaderInfo.DocumentNumber = data.deliveryNo;
     }
+    delete this.shipment?.ItemToBePack;
     this.dataEmitter.emit(this.shipment);
   }
 
@@ -1177,4 +1308,90 @@ export class DashboardHeaderComponent implements OnInit {
     this.endRowCount = event.end;
     this.getShipments('');
   }
+
+  async packAllItems(ItemToBePack) {
+    for (let i = 0; i < ItemToBePack.length; i++) {
+      const validProducts = ItemToBePack[i]
+      .filter(product =>
+        product.ProductNo &&
+        product.Quantity > 0 &&
+        product.Description 
+      )
+      .map(product => {
+        // const dimensionvalue = dimensionMap[product.dimension] || 'Unknown';
+        // Update partialQuantity to balanceQuantity for payload
+        return {
+          ...product,
+          partialQuantity: product.balanceQuantity,
+          dimensionvalue: product.Dimension
+        };
+      });
+    
+    // Prepare the payload
+    const payload = {
+      ItemsInfo: validProducts,
+      SpecialServices: {},
+      Weightunits: '',
+      DimensionUnits: '',
+      Sno: 1,
+      IsInternal: true,
+    };
+
+    const response= await lastValueFrom(this.shipNowService.packAllItems(payload));
+      console.log(response);
+
+      // updating this field for shipping rates 
+      if (response && response.ItemsInfo) {
+        // Mapping ItemsInfo from response to package structure
+        const newPackages = [{
+          ItemsInfo: response.ItemsInfo.map(item => ({
+            ItemNo: item.ProductNo,
+            ProductNo: item.ProductNo,
+            Description: item.Description || '',
+            IsDG: false,
+            UnitCost: item.unitCost || item.UnitCost || '',  // Map UnitCost if needed
+            UnitWeight: item.unitWeight || '',
+            Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension),
+            HTSCode: item.HTSCode || '',
+            ECCN: '',
+            UN: '',
+            Class: '50',
+            NMFC: '',
+            Category: '',
+            IsSerial: null,
+            IsBatch: null,
+            IsStackable: null,
+            IsActive: true,
+            LocationId: '',
+            id: item.id || 1,
+            Sno: 1,
+            Quantity: item.Quantity,
+            Partial: item.Quantity,
+            Balance: 0,
+            HandlingUnitID: item.handlingUnitID
+          })),
+          SpecialServices: {},  // Retain special services if needed
+          Weightunits: response.Weightunits || '',
+          DimensionUnits: response.DimensionUnits || '',
+          Sno: 1,  // Adjust as needed
+          HU: response.HU,
+          Weight: response.Weight ? response.Weight.toString() : 2,
+          Dimension: response.ItemsInfo?.[0]?.Dimension,
+          PackageSpecialServiceTyeps: []
+        }];
+        
+
+        // Append the new packages to the existing Packages
+        if (!this.shipment.Packages){
+          this.shipment.Packages=[]
+        }
+
+        this.shipment.Packages =[...this.shipment.Packages, ...newPackages]; // Keep only the first package
+      }
+
+    }
+
+     
+  }
+
 }

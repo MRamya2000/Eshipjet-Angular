@@ -810,9 +810,9 @@ export class TrackShipmentComponent implements OnInit {
       this.shipRequests.forEach((shipment)=>{
         const carrier = this.locationMasterData?.carrierconfiguration.find(item=>item?.CarrierName==shipment?.CarrierDetails?.Carrier)
         const matchedService = carrier?.carrierServices.find(
-          (service) => service.ServiceCode === shipment?.CarrierDetails.ServiceName
+          (service) => service?.ServiceCode === shipment?.CarrierDetails?.ServiceName
         );
-        shipment.ServiceName=matchedService.ServiceName;
+        shipment.ServiceName=matchedService?.ServiceName;
       })
       
       this.Org_shipRequests = Array.from(this.shipRequests);
