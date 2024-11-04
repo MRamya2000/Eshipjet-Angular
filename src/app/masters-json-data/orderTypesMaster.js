@@ -85,7 +85,7 @@ export const orderTypes = {
             label: 'Order Type Description',
             labelClass: 'otdcss',            
             type: 'text',
-            maxLength: '15'
+            maxLength: '50'
           },
           {
             name: "IsActive",
