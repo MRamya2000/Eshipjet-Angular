@@ -16,27 +16,7 @@ export class ShipmentGeneratePDFService {
 
 
 
-  constructor(private datePipe: DatePipe,
-    private shipNowService: ShipNowService,
-  ) {}
-
-  triggerMail(payload,email) {
-    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    let emailValid = emailPattern.test(email)
-
-    if (emailValid) {
-      this.shipNowService.sendMail(payload).subscribe(
-        {
-          next: (response) => {
-
-          },
-          error: (err) => {
-
-          },
-        });
-    }
-  }
-
+  constructor(private datePipe: DatePipe ) {}
 
   async generatePDF(shipRequest, type) {
     try {
