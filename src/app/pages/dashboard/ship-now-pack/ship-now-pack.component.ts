@@ -193,6 +193,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           class: '',
           tracking: packItem[i]['TrackingNumber'] ?? '',
           ItemsInfo: packProductList,
+          HandlingUnitID: packItem[i]?.ItemsInfo?.[0]?.['HandlingUnitID']
         };
         this.packedItems.push(newPack);
       }
