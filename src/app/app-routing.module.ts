@@ -46,6 +46,7 @@ import { QuickShipComponent } from './pages/dashboard/quick-ship/quick-ship.comp
 import { QuoteNowComponent } from './pages/dashboard/quote-now/quote-now.component';
 import { EtradeDocumentComponent } from './masterdata/etrade-document/etrade-document.component';
 import { CarrierAccountConfigComponent } from './carrier-account-config/carrier-account-config.component';
+import { DefaultConfigurationComponent } from './default-configuration/default-configuration.component';
 
 
 const routes: Routes = [
@@ -341,6 +342,11 @@ const routes: Routes = [
         component: CommonMasterComponent,
         pathMatch: 'full',
         data:{masterName: 'paymentTypesMaster'}
+      },
+      {
+        path: 'defaultconfiguration',
+        component: DefaultConfigurationComponent,
+        pathMatch: 'full',
       },
       //  {
       //    path: 'Editor',SpecialService

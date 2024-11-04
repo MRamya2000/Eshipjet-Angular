@@ -74,7 +74,7 @@ export const smtpConfigurationMaster = {
       {
         "header": "SSL",
         "fieldName": "IsSSL",
-        "fieldType": "Textbox",
+        "fieldType": "inputSwitch",
         "editable": false,
         "visible": true,
         "datatype": "string"
