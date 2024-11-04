@@ -199,6 +199,7 @@ import { QuoteNowComponent } from './pages/dashboard/quote-now/quote-now.compone
 import { MatTooltip, MatTooltipModule } from '@angular/material/tooltip';
 import { EtradeDocumentComponent } from './masterdata/etrade-document/etrade-document.component';
 import { CarrierAccountConfigComponent } from './carrier-account-config/carrier-account-config.component';
+import { DefaultConfigurationComponent } from './default-configuration/default-configuration.component';
 
 
 @NgModule({ 
@@ -282,7 +283,8 @@ import { CarrierAccountConfigComponent } from './carrier-account-config/carrier-
         QuickShipComponent,
         QuoteNowComponent,
         EtradeDocumentComponent,
-        CarrierAccountConfigComponent
+        CarrierAccountConfigComponent,
+        DefaultConfigurationComponent,
     ],
     bootstrap: [AppComponent], 
     imports: [

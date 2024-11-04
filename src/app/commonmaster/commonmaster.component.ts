@@ -80,6 +80,7 @@ export class CommonMasterComponent {
   costCenter: any;
   user: any; // for filter. todo
   Status: any;
+  SSL: any;
   feederSystemOptions = [];
   page: number = 0; // Current page index
   displayDialog: boolean = false;
