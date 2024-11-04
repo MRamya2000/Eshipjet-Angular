@@ -260,3 +260,30 @@
 .table-row-border:last-child {
   border-bottom: none;
 }
+
+::ng-deep .CancelBtn {
+  color: #030e4c !important;
+  background-color: #fff !important;
+  font-family: AvenirNextCyrMedium !important;
+  border-radius: 4px !important;
+  border: 1px solid #030E4C !important;
+  font-size: 16px !important;
+  padding: 7px 30px;
+}
+::ng-deep .CancelBtn:focus{
+  border:1px solid #DA4345 !important;
+}
+::ng-deep .CancelBtn:hover{
+  color: #fff !important;
+  background-color:#DA4345 !important;
+  border: 1px solid #DA4345!important;
+}
+::ng-deep .CancelBtn {
+  color: #030e4c !important;
+  background-color: #fff !important;
+  font-family: AvenirNextCyrMedium !important;
+  border-radius: 4px !important;
+  border: 1px solid #030E4C !important;
+  font-size: 16px !important;
+  padding: 7px 30px !important;
+}
