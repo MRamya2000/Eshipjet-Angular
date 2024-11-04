@@ -185,10 +185,6 @@ export class ShipNowComponent {
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
       this.defaultLocationService.setDefaultLocation(data);
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
-      this.makefreightDatafromShipReq = this.shipToFromComponent?.getFormValues();
-      this.checkStatus = this.makefreightDatafromShipReq.HeaderInfo.Status;
-      console.log(this.checkStatus);
-
       this.Original_LocationMasterData.carrierconfiguration.forEach(item=>
         {
           this.carrierAccounts.push({
@@ -388,6 +384,12 @@ export class ShipNowComponent {
       dataFromShipRequest?.isFooterEnabled ?? this.isFooterEnabled;
     dataFromShipRequest.isFooterEnabled = true;
     this.rowDataFromShipRequest.setShipFromData(null);
+    if (this.dataFromShipRequest?.HeaderInfo){
+      this.checkStatus = this.dataFromShipRequest.HeaderInfo.Status;
+    }else{
+      this.makefreightDatafromShipReq = this.shipToFromComponent?.getFormValues();
+      this.checkStatus = this.makefreightDatafromShipReq.HeaderInfo.Status;
+    }
     let fromURL = this.rowDataFromShipRequest.getFromURLData();
     this.isShippedRecord = !(
       dataFromShipRequest?.isOpenStatus ?? dataFromShipRequest?.isFooterEnabled
@@ -1180,6 +1182,7 @@ export class ShipNowComponent {
     this.refreshFlag = !this.refreshFlag; // Toggle to trigger change detection
     this.isFooterEnabled = true;
     this.isShippedRecord = false;
+    this.checkStatus='';
     this.migrateTab("Ship From / To");
   }
   displayErrorsSequentially(messages: string[]): void {
