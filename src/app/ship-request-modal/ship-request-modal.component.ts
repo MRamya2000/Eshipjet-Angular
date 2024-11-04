@@ -22,6 +22,7 @@ import { LoqateService } from '../loqate.service';
 import { DefaultLocationService } from '../services/defaultLocation.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ShipRequestToShipRequestModalService } from '../services/ship-now/shipRequestToShipRequestModal.service';
+import { ShipmentGeneratePDFService } from '../services/shipment_generate_PDF.service';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -468,7 +469,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private defaultLocationService: DefaultLocationService,
     private sanitizer: DomSanitizer,
     private ShipRequestDataConfigService: ShipRequestToShipRequestModalService,
-
+    private shipmentGeneratePDFService: ShipmentGeneratePDFService,
 
   ) {
 
@@ -3463,7 +3464,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.warningPopup.showWarning(mess);
   }
 
-  triggerMail(DocumentNumber) {
+  async triggerMail(DocumentNumber) {
+    // this.parameterId=DocumentNumber;
+    // await this.loadShipRequest();
     const locationId = this.Original_LocationMasterData.xLocationId;
     const email = this.Original_LocationMasterData.location.find(
       (item: any) => item.LocationId == locationId
@@ -3484,6 +3487,17 @@ export class ShipRequestModalComponent implements AfterContentInit {
       "fromName": this.shipment.ShipFrom.CONTACT,
       "fromPhoneNo": this.shipment.ShipFrom.PHONE
     };
+    // const binaryData = await this.shipmentGeneratePDFService.generatePDF(this.shipment, 'shipmentform');
+    // const payload = new FormData();
+    // payload.append('file', binaryData, 'document.pdf');
+    // payload.append('locationid', locationId);
+    // payload.append('toemail', JSON.stringify([{ email: email }]));
+    // payload.append('emailtype', 'shiprequest');
+    // payload.append('name', this.shipment.ShipTo.CONTACT);
+    // payload.append('documentNumber', this.shipment.HeaderInfo.DocumentNumber);
+    // payload.append('fromEmail', this.shipment.ShipFrom.EMAIL);
+    // payload.append('fromName', this.shipment.ShipFrom.CONTACT);
+    // payload.append('fromPhoneNo', this.shipment.ShipFrom.PHONE);
 
     if (emailValid) {
       this.shipNowService.sendMail(payload).subscribe(
