@@ -172,7 +172,7 @@ export class CommonMasterComponent {
       "defaultmodules": [
         "location",
         "countrylist",
-        "carriers",
+        "carrierconfiguration",
         "roles"
       ]
     }

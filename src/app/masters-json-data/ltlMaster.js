@@ -84,7 +84,7 @@ export const ltlMaster = {
             label: 'Ship Method',
             type: 'dropdown',
             options: [],
-            mappedOptionList: 'carriers',
+            mappedOptionList: 'carrierconfiguration',
             optionLabel: 'CarrierName',
             optionValue: 'CarrierName',
             isActionable:true,

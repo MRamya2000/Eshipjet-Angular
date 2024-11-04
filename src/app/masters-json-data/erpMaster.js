@@ -8,8 +8,8 @@ export const erpMaster = {
     thumbNailFilter:'IsActive',
     columns: [
       {
-        "header": "Location ID",
-        "fieldName": "LocationId",
+        "header": "Location Name",
+        "fieldName": "LocationName",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -34,7 +34,7 @@ export const erpMaster = {
     ],
     
     mandatoryColumns: [
-      'LocationId',
+      'LocationName',
       'Name',
       'IsActive',
     ],
