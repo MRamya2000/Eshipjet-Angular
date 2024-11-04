@@ -835,3 +835,49 @@ font-family: AvenirNextCyrMedium !important;
   ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a {
     padding: 8px 8px !important;
   }
+
+  .footer-save .p-button .p-button-label {
+    float: right;
+    background-color: #4ea732 !important;
+    border: 1px solid #4ea732 !important;
+    color: #ffffff !important;
+    width: 75px !important;
+    height: 30px !important;
+    padding: 5px !important;
+    outline-color: transparent;
+    box-shadow: none !important;
+    font-size: 12px !important;
+    border-radius: 2px !important;
+  }
+
+
+   
+  ::ng-deep .btnSave{
+    background-color: #4ea732 !important;
+    border: 1px solid #4ea732 !important;
+    float: right !important;
+    color: #fff !important;
+    font-size: 16px !important;
+    margin-right: 0px !important;
+  }
+
+  .btnSave:hover {
+    background-color: #258f1d !important;
+    border: 1px solid #258f1d !important;
+  }
+
+
+  ::ng-deep .frieghtCancelBtn {
+    color: #007ad9 !important;
+    background-color: #fff !important;
+    font-family: AvenirNextCyrMedium !important;
+    border-radius: 4px !important;
+    border: 1px solid #007ad9 !important;
+    font-size: 16px !important;
+    padding: 7px 30px !important;
+  }
+  ::ng-deep .frieghtCancelBtn:hover{
+    color: #fff !important;
+    background-color:#DA4345 !important;
+    border: 1px solid #DA4345 !important;
+  }

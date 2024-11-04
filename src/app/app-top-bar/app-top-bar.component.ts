@@ -37,6 +37,7 @@ export class AppTopBarComponent {
   user: any = {};
   udetails: any = {};
   profileflag: boolean = false;
+  defaultConfigflag: boolean = false;
   titlename: string = '';
   xformItems: any[] = [];
   xforms: any[] = [];
@@ -402,6 +403,12 @@ export class AppTopBarComponent {
     // this.udetails = JSON.parse(cparts[1])
 
     this.profileflag = true;
+  }
+
+
+  openDefaultConfig(): void {
+
+    this.defaultConfigflag = true;
   }
 
   openSettings(): void {
