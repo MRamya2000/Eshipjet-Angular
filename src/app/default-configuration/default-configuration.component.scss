@@ -1,0 +1,16 @@
+.search-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+  
+    .search-icon {
+      position: absolute;
+      right: 0.5rem;  // Adjust this value as needed
+      cursor: pointer;
+      z-index: 1;
+    }
+  
+    input {
+      padding-right: 2rem;  // Adjust this value to make space for the icon
+    }
+  }
