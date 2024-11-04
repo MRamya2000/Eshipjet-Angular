@@ -313,13 +313,13 @@ export class LocationComponent {
         // You can add more fields if required
       }];
 
-  this.loqateService.cleanseAddresses(addressData).subscribe(
+    this.xfservice.postMasters(this.ConfigKey, addressData).subscribe(
     (response) => {
       console.log('Cleanse Response:', response);
 
       // Check if there are matches for the input address
       if (response && response.length > 0) {
-          if (this.validateAddress(response[0])) {
+          // if (this.validateAddress(response[0])) {
             this.xfservice.postMasters(this.ConfigKey, this.locationdata).subscribe(
               (saveResponse) => {
                 console.log('Location Saved Successfully:', saveResponse);
@@ -330,11 +330,11 @@ export class LocationComponent {
                 console.error('Error saving location:', error);
               }
             );            // Proceed to save the location
-          } else {
-            console.log("inside else");
+          // } else {
+          //   console.log("inside else");
 
-            // Handle invalid address scenario
-          }
+          //   // Handle invalid address scenario
+          // }
           
       } else {
         console.warn('No response from the address validation service.');
