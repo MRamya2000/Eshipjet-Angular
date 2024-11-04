@@ -2697,6 +2697,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   assigneServiceFromFreightshop(data: any) {
     console.log(data);
+    this.selectedFreightProduct=data;
     if (this.shipment.HeaderInfo.ShipmentType === "Business") {
       if (this.minPublishedFreight != data.publishedFreight) {
         this.shipLabelConfirmPopUpVisible = true;

@@ -132,7 +132,7 @@ export class TrackShipmentComponent implements OnInit {
     },
     {
       header: 'Service Name',
-      fieldName: 'CarrierDetails.ServiceName',
+      fieldName: 'ServiceName',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -394,10 +394,10 @@ export class TrackShipmentComponent implements OnInit {
       "locationid": this.defaultLocationId,
       "defaultmodules": [
         "location",
-        "carriers",
         "erp",
         "countrylist",
-        "shipmentstatuses"
+        "shipmentstatuses",
+        'carrierconfiguration'
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
@@ -416,7 +416,7 @@ export class TrackShipmentComponent implements OnInit {
       )];
 
       // console.log(data)
-      this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carriers];
+      this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
       this.locationOptions = [{ LocationId: null, LocationName: 'Select' }, ...data?.location];
       this.selectedLocation = data?.xLocationId;
       // Set the default date to be one week back from today
@@ -564,7 +564,7 @@ export class TrackShipmentComponent implements OnInit {
     // Filter the carrier options based on the selected location
     this.carrierOptions = [
       { id: null, CarrierName: 'Select' },
-      ...this.locationMasterData?.carriers.filter((item) => item.LocationId === locationId)
+      ...this.locationMasterData?.carrierconfiguration.filter((item) => item.LocationId === locationId)
     ];
     this.feederSystemOptions = this.feederSystemOptions = [{ LocationId: null, Name: "Select" }, ...this.locationMasterData.erp.filter((item) => item.LocationId === locationId)]
     // Clear the selected carrier
@@ -807,6 +807,14 @@ export class TrackShipmentComponent implements OnInit {
         this.loadAllDataFlag = true;
       }
       this.shipRequests = shipdata;
+      this.shipRequests.forEach((shipment)=>{
+        const carrier = this.locationMasterData?.carrierconfiguration.find(item=>item?.CarrierName==shipment?.CarrierDetails?.Carrier)
+        const matchedService = carrier?.carrierServices.find(
+          (service) => service.ServiceCode === shipment?.CarrierDetails.ServiceName
+        );
+        shipment.ServiceName=matchedService.ServiceName;
+      })
+      
       this.Org_shipRequests = Array.from(this.shipRequests);
       this.thumbnailStatusOptions=this.thumbnailStatusOptions.sort((a, b) => (b.count ?? 0) - (a.count ?? 0));
       this.isDataLoaded = true;

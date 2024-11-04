@@ -396,8 +396,9 @@ export class ShipRequestComponent implements OnInit {
   print(shipRequest) {
     //console.log('Shiprequest_log: ' + JSON.stringify(shipRequest));
     const serviceCodeToMatch = shipRequest.CarrierDetails.ServiceName;
+    const carrier = this.locationData?.carrierconfiguration.find(item=>item.CarrierName==shipRequest?.CarrierDetails?.Carrier)
     // Find the matching service based on ServiceCode
-    const matchedService = this.locationData?.carrierservices.find(
+    const matchedService = carrier?.carrierServices.find(
       (service) => service.ServiceCode === serviceCodeToMatch
     );
 
@@ -417,11 +418,10 @@ export class ShipRequestComponent implements OnInit {
       "locationid": this.defaultLocationId,
       "defaultmodules": [
         "location",
-        "carriers",
         "erp",
         "countrylist",
         "shipmentstatuses",
-        "carrierservices"
+        "carrierconfiguration"
       ]
     }
     const requiredStatuses = [
@@ -1281,7 +1281,7 @@ export class ShipRequestComponent implements OnInit {
     this.statusOptions = [{ id: null, description: 'Select' }, ...this.statusOptions.filter(status =>
       requiredStatuses.includes(status.description)
     )];
-    this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carriers];
+    this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
     this.locationOptions = [{ id: null, LocationName: 'Select' }, ...data?.location];
     this.costCenterOptions = [{ label: "Select", value: null }, { label: 'Cost Center 1', value: 'costcenter1' }];
     this.selectedCostCenter = null;
@@ -1302,7 +1302,7 @@ export class ShipRequestComponent implements OnInit {
     // Filter the carrier options based on the selected location
     this.carrierOptions = [
       { id: null, CarrierName: 'Select' },
-      ...this.locationMasterData?.carriers.filter((item) => item.LocationId === locationId)
+      ...this.locationMasterData?.carrierconfiguration.filter((item) => item.LocationId === locationId)
     ];
 
     // Clear the selected carrier
@@ -1711,9 +1711,10 @@ export class ShipRequestComponent implements OnInit {
 
           if (details?.CarrierDetails) {
             // Assuming details contains a ServiceCode you want to match dynamically
+            const carrier = this.locationData?.carrierconfiguration.find(item=>item.CarrierName==details?.CarrierDetails?.Carrier)
             const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
             // Find the matching service based on ServiceCode
-            const matchedService = this.locationData?.carrierservices.find(
+            const matchedService = carrier?.carrierServices.find(
               (service) => service.ServiceCode === serviceCodeToMatch
             );
 

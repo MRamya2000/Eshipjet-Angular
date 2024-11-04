@@ -905,10 +905,9 @@
 
     <ng-template pTemplate="body" let-rowData let-i="rowIndex">
         <tr [ngClass]="{'alt-row': i % 2 === 0, 'highlight-row': rowData['publishedFreight'] === minPublishedFreight}"
-            style="height:60px !important">
+            style="height:60px !important" (click)="assigneServiceFromFreightshop(rowData)">
             <td>
-                <p-radioButton [value]="rowData" name="freightOptions" [(ngModel)]="selectedFreightProduct"
-                    (onClick)="assigneServiceFromFreightshop(rowData)">
+                <p-radioButton [value]="rowData" name="freightOptions" [(ngModel)]="selectedFreightProduct">
                 </p-radioButton>
             </td>
             <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["Carrier"] }}</td>
