@@ -375,7 +375,7 @@ export class AddressBookComponent {
     }
     else{
       this.resetForm()
-      this.isEditFlag=false;
+      
       this.zIndexService.setZIndex(true);
       this.addFlag=true;
       this.showSidebarOverlay = true;
@@ -383,6 +383,7 @@ export class AddressBookComponent {
 
   }
   handleSidebarHide(){
+    this.isEditFlag=false;
     this.showSidebarOverlay = false;
     this.zIndexService.setZIndex(false);
     this.addFlag = false;
@@ -404,36 +405,28 @@ export class AddressBookComponent {
   }
 
   save(){
-    if(this.validform()){
-      // this.xfservice.postMasters(this.ConfigKey,this.formData).subscribe(
-      //   (response) => {
-          
-      //     this.ngOnInit()
-      //     this. handleSidebarHide()
-      //   },
-      //   (error) => {
-  
-      //   }
-      // );
-       //const addressQuery = `${this.locationdata.AddressLine1}, ${this.locationdata.City}, ${this.locationdata.State}, ${this.locationdata.ZipCode}, ${this.locationdata.Country}`;
-       const addressData = [{
+    if (this.validform()) {
+     
+      //const addressQuery = `${this.locationdata.AddressLine1}, ${this.locationdata.City}, ${this.locationdata.State}, ${this.locationdata.ZipCode}, ${this.locationdata.Country}`;
+      const addressData = [{
         AddressLine1: this.formData.ADDRESS_LINE1,
         AddressLine2 : this.formData.ADDRESS_LINE2,
         Locality: this.formData.CITY,
         State: this.formData.STATE,
         PostalCode : this.formData.ZIPCODE,
         Country: this.formData.COUNTRY,
+
         // You can add more fields if required
       }];
 
-  this.loqateService.cleanseAddresses(addressData).subscribe(
+    this.xfservice.postMasters(this.ConfigKey, addressData).subscribe(
     (response) => {
       console.log('Cleanse Response:', response);
 
       // Check if there are matches for the input address
       if (response && response.length > 0) {
-          if (this.validateAddress(response[0])) {
-            this.xfservice.postMasters(this.ConfigKey,this.formData).subscribe(
+          // if (this.validateAddress(response[0])) {
+            this.xfservice.postMasters(this.ConfigKey, this.formData).subscribe(
               (saveResponse) => {
                 console.log('Location Saved Successfully:', saveResponse);
                 this.ngOnInit();
@@ -443,11 +436,11 @@ export class AddressBookComponent {
                 console.error('Error saving location:', error);
               }
             );            // Proceed to save the location
-          } else {
-            console.log("inside else");
+          // } else {
+          //   console.log("inside else");
 
-            // Handle invalid address scenario
-          }
+          //   // Handle invalid address scenario
+          // }
           
       } else {
         console.warn('No response from the address validation service.');
@@ -459,10 +452,11 @@ export class AddressBookComponent {
       // Handle error from the service
     }
   );
-      
     }
   
   }
+
+
   validateAddress(response: any): boolean {
     // Check AQI for validity
     const aqi = response.Matches?.[0].AQI;
