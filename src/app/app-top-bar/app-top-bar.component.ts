@@ -132,6 +132,7 @@ export class AppTopBarComponent {
       "defaultmodules": [
         "location",
         "erp",
+        "ordertypes",
         "countrylist",
         "shipmentstatuses",
         "carrierconfiguration"
