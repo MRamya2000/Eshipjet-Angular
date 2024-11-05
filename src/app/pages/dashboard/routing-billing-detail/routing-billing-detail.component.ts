@@ -240,6 +240,7 @@ onCarrierChange(event) {
       }
       this.carrierServiceData=[];
       this.carrierServiceData = this.allCarrierServicesData.filter((rec) => rec.CarrierName == CarrierName);
+      this.shipment.CarrierDetails.ShippingAccount = this.carrierServiceData.filter(item=>item.Account)?.[0]?.Account;
       this.sortByField(this.carrierServiceData, 'ServiceName');
       console.log(this.carrierServiceData);
 
