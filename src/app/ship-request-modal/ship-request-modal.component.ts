@@ -883,7 +883,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   //COUNTRY CHANGE END
   processChange(value: any) {
-   
+    this.shipment.CarrierDetails.ServiceName=null;
+    this.shipment.CarrierDetails.ShippingAccount=null;
     if (value) {
       if (!this.shipment.CarrierDetails.PaymentType) {
         this.shipment.CarrierDetails.PaymentType = 'Sender';
@@ -1269,7 +1270,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       return false;
     }
     if (!this.shipment.CarrierDetails.ServiceName && type=='shipNow') {
-      this.showError('Service Type is required.');
+      this.showError('Service Name is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
