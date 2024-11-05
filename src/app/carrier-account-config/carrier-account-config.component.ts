@@ -289,7 +289,7 @@ export class CarrierAccountConfigComponent {
           item.buttonItem = this.generateItems(item);
           const locationDetails = this.locationOptions.find(location => location.LocationId === item.LocationId);
           item.LocationName = locationDetails?.LocationName || null;
-          const catalog_service=this.carrierCatalogOptions.find(catalog=>catalog.CarrierName==item.CarrierName).carrierservices
+          const catalog_service=this.carrierCatalogOptions.find(catalog=>catalog.CarrierName==item.CarrierName)?.carrierservices||[];
           for(let i=0; i < catalog_service.length; i++){
             const filter= item.carrierServices.find(service=>
               service.ServiceName==catalog_service[i].ServiceName)
