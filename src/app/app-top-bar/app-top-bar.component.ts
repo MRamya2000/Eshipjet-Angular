@@ -18,6 +18,7 @@ import { ThemeService } from '../theme.service';
 import { DropdownChangeEvent } from 'primeng/dropdown'; 
 import { Subscription } from 'rxjs';
 import { UserProfileService } from '../services/ user-profile.service';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-topbar',
@@ -37,6 +38,7 @@ export class AppTopBarComponent {
   user: any = {};
   udetails: any = {};
   profileflag: boolean = false;
+  defaultConfigflag: boolean = false;
   titlename: string = '';
   xformItems: any[] = [];
   xforms: any[] = [];
@@ -106,6 +108,11 @@ export class AppTopBarComponent {
 
 
   menuitems: any[] = [];
+  carrierOptions: any;
+  defaultLocationId: any;
+  locationMasterData: any;
+  selectedCarrier: null;
+  selectedLocation: null;
   ngAfterViewInit(): void {
     setTimeout(() => {
       if (this.headerRef) {
@@ -118,6 +125,22 @@ export class AppTopBarComponent {
     }, 0); }
   
   ngOnInit() {  
+    this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+
+    const payload = {
+      "locationid": this.defaultLocationId,
+      "defaultmodules": [
+        "location",
+        "erp",
+        "countrylist",
+        "shipmentstatuses",
+        "carrierconfiguration"
+      ]
+    }
+
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+        this.updateFilterOptions(data);
+    })
     this.zIndexService.zindexVisible$.subscribe((zIndex) => {
       this.zIndexValue = zIndex;
       console.log('TopBar zIndex updated to:', this.zIndexValue); // Log the updated z-index value
@@ -196,6 +219,28 @@ export class AppTopBarComponent {
     });
   }
 
+  updateFilterOptions = (data) => {
+    this.locationMasterData = data;
+    this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
+
+  }
+
+
+  updateCarrierOptions(locationId: number): void {
+    // Filter the carrier options based on the selected location
+    this.carrierOptions = [
+      { id: null, CarrierName: 'Select' },
+      ...this.locationMasterData?.carrierconfiguration.filter((item) => item.LocationId === locationId)
+    ];
+
+    // Clear the selected carrier
+    this.selectedCarrier = null;
+
+    if (locationId === null) {
+      this.selectedLocation = null;
+    }
+  }
+
   checkCurrentRoute(): void {
     this.showCustomizeMenu = this.router.url === '/home/copilot';
   }
@@ -238,6 +283,7 @@ export class AppTopBarComponent {
     private layoutService: LayoutService,
     private sidenavService: SidenavService,
     private themeService: ThemeService,
+    private cookieService: CookieService,
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext')
     this.user['Image'] =
@@ -402,6 +448,12 @@ export class AppTopBarComponent {
     // this.udetails = JSON.parse(cparts[1])
 
     this.profileflag = true;
+  }
+
+
+  openDefaultConfig(): void {
+
+    this.defaultConfigflag = true;
   }
 
   openSettings(): void {
