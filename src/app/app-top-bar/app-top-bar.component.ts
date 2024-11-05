@@ -60,6 +60,7 @@ export class AppTopBarComponent {
   showCustomizeMenu: boolean = false;
   routerSubscription: Subscription; 
   checked:boolean=false;
+  ConfigKey='defaultconfiguration'
   items = [
     {
       label: 'Master Data',
@@ -113,6 +114,13 @@ export class AppTopBarComponent {
   locationMasterData: any;
   selectedCarrier: null;
   selectedLocation: null;
+  OrderTypes: any[] = [];
+  orderTypeOptions: any;
+  selectedOrder: null;
+  isEditFlag: boolean;
+  formData: any;
+  connectOptions: { id: any; }[];
+  erpOptions: any;
   ngAfterViewInit(): void {
     setTimeout(() => {
       if (this.headerRef) {
@@ -126,13 +134,14 @@ export class AppTopBarComponent {
   
   ngOnInit() {  
     this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    // this.OrderTypes = 
 
     const payload = {
       "locationid": this.defaultLocationId,
       "defaultmodules": [
         "location",
-        "erp",
         "ordertypes",
+        "erp",
         "countrylist",
         "shipmentstatuses",
         "carrierconfiguration"
@@ -141,8 +150,9 @@ export class AppTopBarComponent {
 
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
         this.updateFilterOptions(data);
+        // this.initializeData(data);
     })
-    this.zIndexService.zindexVisible$.subscribe((zIndex) => {
+    this.zIndexService.zindexVisible$.subscribe((zIndex) =>  {
       this.zIndexValue = zIndex;
       console.log('TopBar zIndex updated to:', this.zIndexValue); // Log the updated z-index value
     });
@@ -223,7 +233,8 @@ export class AppTopBarComponent {
   updateFilterOptions = (data) => {
     this.locationMasterData = data;
     this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
-
+    this.orderTypeOptions = [{ id: null, Name: 'Select' }, ...data?.ordertypes];
+    this.erpOptions = [{ id: null, Name: 'Select' }, ...data?.erp]
   }
 
 
@@ -531,4 +542,58 @@ export class AppTopBarComponent {
       this.router.navigate([route]);
     }
   }
+
+  saveConfig() {
+
+    const deafultConfigData = [{
+        
+          
+    }]
+
+    this.xfservice.postMasters(this.ConfigKey, this.locationMasterData).subscribe((response) => {
+        console.log(response);
+
+        if(response && response.length > 0) {
+          this.xfservice.postMasters(this.ConfigKey, this.formData).subscribe((saveConfigResponse) => {
+            console.log(saveConfigResponse);
+            this.ngOnInit();
+            this.handleConfigFormHide();
+          }, 
+        (error) => {
+          console.error(error)
+        }
+      )
+        } else {
+          console.warn('No response')
+        }
+    }, 
+    (error) => {
+      console.error('Error Validating', error)
+    }
+  )
+  }
+
+
+  handleConfigFormHide(){
+    this.isEditFlag=false;
+    this.defaultConfigflag = false;
+  }
+
+  // delete(data) {
+  //   this.xfservice.deleteMasters(this.ConfigKey,data.id).subscribe((data) => {
+  //     this.ngOnInit()
+  //   });
+  // }
+
+  editConfig() {
+    this.xfservice.putMasters(this.ConfigKey, this.locationMasterData).subscribe((response) => {
+      this.ngOnInit();
+      this.handleConfigFormHide();
+    }, 
+  (error) => {
+
+  })
+  }
+
+  
 }
