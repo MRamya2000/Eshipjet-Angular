@@ -64,8 +64,8 @@ export class InternationalDetailsComponent implements OnInit {
             this.packedItems = [];
             if (shipFromCountry !== shipToCountry) {
                    // Prepare the new pack item based on the data received
-                   for(let j=0; j < internationalHU.length; j++){
-                    for (let i = 0; i < internationalHU[j].orginalProductData.ItemsInfo.length; i++) {
+                   for(let j=0; j < internationalHU?.length; j++){
+                    for (let i = 0; i < internationalHU?.[j]?.orginalProductData.ItemsInfo.length; i++) {
                       const newPackItem = {
                         HU: internationalHU[j]?.orginalProductData?.HU ?? '',
                         licenseNo: internationalHU[j]?.orginalProductData?.licenseNo ?? '', // Example property, replace with correct data if needed
@@ -104,8 +104,8 @@ export class InternationalDetailsComponent implements OnInit {
       
       if (shipFromCountry !== shipToCountry) {
            // Prepare the new pack item based on the data received
-           for(let j=0; j < internationalHU.length; j++){
-            for (let i = 0; i < internationalHU[j].orginalProductData.ItemsInfo.length; i++) {
+           for(let j=0; j < internationalHU?.length; j++){
+            for (let i = 0; i < internationalHU?.[j]?.orginalProductData.ItemsInfo.length; i++) {
               const newPackItem = {
                 HU: internationalHU[j]?.orginalProductData?.HU ?? '',
                 licenseNo: internationalHU[j]?.orginalProductData?.licenseNo ?? '', // Example property, replace with correct data if needed

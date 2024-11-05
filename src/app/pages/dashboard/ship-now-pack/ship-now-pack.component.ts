@@ -261,7 +261,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       width: [''],
       height: [''],
       package: ['1'],
-      weight: ['1']
+      weight: ['1'],
+      packingOptions:[''],
     });
 
   }

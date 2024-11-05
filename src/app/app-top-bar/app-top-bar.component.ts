@@ -185,7 +185,7 @@ export class AppTopBarComponent {
     // this.themeService.setTheme('light');
     this.checkCurrentRoute();
     this.userProfile.profile$.subscribe(profile => {
-      if(profile.themes){
+      if(profile?.themes){
         this.profileCopilotTheme = profile.themes.copilot;
         // this.themeService.setTheme(this.profileCopilotTheme);
       }else{
