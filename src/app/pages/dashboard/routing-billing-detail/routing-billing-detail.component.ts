@@ -134,7 +134,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   }
   ngOnChanges(changes: SimpleChanges): void {
     if ((changes['shipment'] && this.shipment && this.isConsLoaded) || changes['shipFromData']) {
-        if (changes['shipment'] && this.shipment?.CarrierDetails?.Carrier) {
+        if (changes['shipment'] && this.shipment?.CarrierDetails?.Carrier!=undefined) {
             // Clone to update the reference
             this.shipment = structuredClone(this.shipment);
 

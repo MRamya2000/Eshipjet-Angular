@@ -523,6 +523,10 @@ export class ShipNowComponent {
       this.warningPopup.showWarning('Please select Service Name');
       return false;
     }
+    if (!formValues?.CarrierDetails?.PaymentType && type!='GetShippingRate') {
+      this.warningPopup.showWarning('Please select Payment Type');
+      return false;
+    }
     if (!formValues?.HeaderInfo?.DocumentNumber && type!='GetShippingRate') {
       this.warningPopup.showWarning('Enter Delivery/Shipment #');
       return false;
