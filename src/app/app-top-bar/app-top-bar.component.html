@@ -636,8 +636,8 @@
           <p-dropdown  optionLabel="name"  placeholder="Select"   optionValue="code"  filter="true"></p-dropdown>   
       </div>
     <div class="form-group col-6 pr-0">        
-      <label for="AddressCategory">Ship Method</label>
-      <p-dropdown  id="AddressCategory" optionLabel="label" placeholder="Select"  optionValue="value" filter="true"></p-dropdown>   
+      <label for="Carrier">Ship Method</label>
+      <p-dropdown  id="Carrier" [options]="carrierOptions" class="dropDownCss" [(ngModel)]="selectedCarrier"  optionLabel="CarrierName"  optionValue="CarrierName"></p-dropdown>   
     </div>
   </div>
 
