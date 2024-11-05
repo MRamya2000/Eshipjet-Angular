@@ -907,7 +907,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
         // Add the default defaultCountry to the beginning of the list
         this.ServiceList.sort((a, b) => a.ServiceName.localeCompare(b.ServiceName));
         this.ServiceList.unshift(defaultcarrierservices);
-      }   
+      }
+      this.shipment.CarrierDetails.ShippingAccount = this.ServiceList.filter(item=>item.Account)?.[0]?.Account;
       if (this.shipment.CarrierDetails.PaymentType === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType === "Receipient") {
         this.thirdPartyFlag = true;
       }
