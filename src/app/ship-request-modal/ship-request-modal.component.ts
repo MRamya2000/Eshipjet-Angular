@@ -3948,7 +3948,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
         console.log('products', this.products);
         var cchip = JSON.stringify(this.shipment);
         this.clearShip = JSON.parse(cchip);
+        let ServiceName=this.shipment.CarrierDetails.ServiceName;
         this.processChange(this.shipment.CarrierDetails['Carrier']);
+        this.shipment.CarrierDetails.ServiceName=ServiceName;
         this.mapItemFromPackage();
         this.products = [...this.shipment.Items, ...this.products];
 
