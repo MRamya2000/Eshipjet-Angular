@@ -121,6 +121,9 @@ export class AppTopBarComponent {
   formData: any;
   connectOptions: { id: any; }[];
   erpOptions: any;
+  configFormData: any;
+  configDataBackup: any;
+
   ngAfterViewInit(): void {
     setTimeout(() => {
       if (this.headerRef) {
@@ -132,10 +135,10 @@ export class AppTopBarComponent {
       }
     }, 0); }
   
-  ngOnInit() {  
-    this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
-    // this.OrderTypes = 
+  ngOnInit() { 
 
+    this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    this.resetForm();
     const payload = {
       "locationid": this.defaultLocationId,
       "defaultmodules": [
@@ -144,21 +147,27 @@ export class AppTopBarComponent {
         "erp",
         "countrylist",
         "shipmentstatuses",
-        "carrierconfiguration"
+        "carrierconfiguration",
       ]
     }
 
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+        
         this.updateFilterOptions(data);
-        // this.initializeData(data);
+        this.loadMaster();
+        
+        
     })
+
     this.zIndexService.zindexVisible$.subscribe((zIndex) =>  {
       this.zIndexValue = zIndex;
       console.log('TopBar zIndex updated to:', this.zIndexValue); // Log the updated z-index value
     });
+
     this.zIndexService.positionVisible$.subscribe((position) => {
       this.positionValue = position; // Update position value
     });
+
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe(() => {
@@ -230,11 +239,45 @@ export class AppTopBarComponent {
     });
   }
 
-  updateFilterOptions = (data) => {
+
+  loadMaster() {
+    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+      this.configDataBackup = data.filter(item=> item.details.CreatedDate).map(item=> item.details)
+      this.configDataBackup.sort((a, b) => b.CreatedDate.localeCompare(a.CreatedDate));
+
+      console.log(this.configDataBackup)
+     
+
+      if(this.configDataBackup?.[0]) {
+        this.configFormData =  {
+          ConnectTo: this.configDataBackup[0].ConnectTo,
+          OrderType: this.configDataBackup[0].OrderType,
+          ShipMethod: this.configDataBackup[0].ShipMethod,
+          "CreatedUser":  this.configDataBackup[0].CreatedUser,
+          "UpdatedUser":  this.udetails.user_id,
+          "CreatedDate": this.configDataBackup[0].CreatedDate,
+          "UpdatedDate":new Date(),
+        }
+        this.isEditFlag = true;
+      } else {
+        this.resetForm();
+        this.isEditFlag = false;
+      }
+      
+    })
+    
+
+  }
+
+  updateFilterOptions(data){
+    // this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+    //   this.configDataBackup = data.map(iten => item.details)
+    // })
     this.locationMasterData = data;
     this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
     this.orderTypeOptions = [{ id: null, Name: 'Select' }, ...data?.ordertypes];
     this.erpOptions = [{ id: null, Name: 'Select' }, ...data?.erp]
+
   }
 
 
@@ -545,12 +588,13 @@ export class AppTopBarComponent {
 
   saveConfig() {
 
-    const deafultConfigData = [{
-        
-          
-    }]
+    // const deafultConfigData = [{
+    //     ConnectTo: this.locationMasterData.CONNECTTO,
+    //     ShipMethod: this.locationMasterData.SHIPMETHOD,
+    //     OrderType: this.locationMasterData.ORDERTYPE
+    // }]
 
-    this.xfservice.postMasters(this.ConfigKey, this.locationMasterData).subscribe((response) => {
+    this.xfservice.postMasters(this.ConfigKey, this.configFormData).subscribe((response) => {
         console.log(response);
 
         if(response && response.length > 0) {
@@ -586,7 +630,9 @@ export class AppTopBarComponent {
   // }
 
   editConfig() {
-    this.xfservice.putMasters(this.ConfigKey, this.locationMasterData).subscribe((response) => {
+    this.configFormData.UpdatedDate=new Date();
+    this.configFormData.UpdatedUser=this.udetails.user_id;
+    this.xfservice.putMasters(this.ConfigKey, this.configFormData).subscribe((response) => {
       this.ngOnInit();
       this.handleConfigFormHide();
     }, 
@@ -595,5 +641,16 @@ export class AppTopBarComponent {
   })
   }
 
+  resetForm() {
+    this.configFormData = {
+      ConnectTo: "Select",
+      OrderType: "Select",
+      ShipMethod: "Select",
+      "CreatedUser":  this.udetails.user_id,
+      "UpdatedUser":  this.udetails.user_id,
+      "CreatedDate":new Date(),
+      "UpdatedDate":new Date(),
+    }
+  }
   
 }
