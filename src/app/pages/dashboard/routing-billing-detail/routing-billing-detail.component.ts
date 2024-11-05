@@ -96,6 +96,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         }));
         this.carrierData = this.sortByField(this.carrierData, 'CarrierName')
         this.costCenter = this.Original_LocationMasterData?.costcenter;
+        this.allCarrierServicesData=[];
         this.carrierConfigurationData.forEach(item=>
           {
             this.carrierAccounts.push({
@@ -111,7 +112,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
               item.carrierServices.forEach(service=>{
                 service.CarrierName=item?.CarrierName
               });
-              this.allCarrierServicesData=[...this.allCarrierServicesData,...item.carrierServices.filter(service=>service.IsActive)]
+              this.allCarrierServicesData=[...this.allCarrierServicesData,...item.carrierServices.filter(service=>service.IsActive)];
           }
           )
         // this.selectedCarrierData = fedExFields;
@@ -237,9 +238,9 @@ onCarrierChange(event) {
         // this.additionalOptionsFormData.returnLabel = this.returnLabel?.visible;
         // this.onAdditionalInfoCheckbox({ name: "returnLabel" });
       }
-
+      this.carrierServiceData=[];
       this.carrierServiceData = this.allCarrierServicesData.filter((rec) => rec.CarrierName == CarrierName);
-      this.carrierServiceData = this.sortByField(this.carrierServiceData, 'ServiceName');
+      this.sortByField(this.carrierServiceData, 'ServiceName');
       console.log(this.carrierServiceData);
 
       const locationDetails = this.carrierAccounts.filter(item =>

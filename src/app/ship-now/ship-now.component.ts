@@ -388,7 +388,7 @@ export class ShipNowComponent {
       this.checkStatus = this.dataFromShipRequest.HeaderInfo.Status;
     }else{
       this.makefreightDatafromShipReq = this.shipToFromComponent?.getFormValues();
-      this.checkStatus = this.makefreightDatafromShipReq.HeaderInfo.Status;
+      this.checkStatus = this.makefreightDatafromShipReq?.HeaderInfo?.Status;
     }
     let fromURL = this.rowDataFromShipRequest.getFromURLData();
     this.isShippedRecord = !(
