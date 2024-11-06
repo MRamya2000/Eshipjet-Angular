@@ -488,13 +488,16 @@
   border: 1px solid #8e9096 !important;
 }
 
-.btnSave{
+::ng-deep .btnSave {
   background-color: #4ea732 !important;
   border: 1px solid #4ea732 !important;
+  float: right !important;
   color: #fff !important;
   font-size: 16px !important;
-  height: 30px !important;
-  padding: 2px 16px !important;
+  margin-right: 0px !important;
+  border-radius: 4px !important;
+  height: 40px !important;
+  padding: 7px 30px !important;
 }
 
 .btnSave:hover {
@@ -835,6 +838,114 @@ font-family: AvenirNextCyrMedium !important;
   ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a {
     padding: 8px 8px !important;
   }
+
+  :host ::ng-deep label {
+    font-size: 16px !important;
+    font-family: AvenirNextCyrMedium !important;
+    color: #8d8d8d !important;
+    margin-right: 1rem !important;
+    padding-bottom: 0.5rem !important;
+}
+
+::ng-deep .p-dropdown {
+  height: 40px !important;
+  border: 1px solid #8e9096 !important;
+  padding-left: 5px;
+  font-family: AvenirNextCyrMedium !important;
+  color: #514f4f !important;
+}
+
+::ng-deep .p-inputtext {
+  color: #514f4f !important;
+  font-size: 15px !important;
+  height: 40px !important;
+  border: 1px solid #8e9096 !important;
+  border-radius: 4px !important;
+  font-weight: 400 !important;
+  line-height: 25px !important;
+  text-align: left !important;
+  font-family: AvenirNextCyrMedium !important;
+}
+
+::ng-deep .p-icon {
+  width: 1.3rem !important;
+  height: 1.3rem !important;
+}
+
+::ng-deep .CancelBtn {
+  color: #030e4c !important;
+  background-color: #fff !important;
+  font-family: AvenirNextCyrMedium !important;
+  border-radius: 4px !important;
+  border: 1px solid #030E4C !important;
+  font-size: 16px !important;
+  padding: 7px 30px;
+  margin-left: 4px !important;
+}
+::ng-deep .CancelBtn:focus{
+  border:1px solid #DA4345 !important;
+}
+::ng-deep .CancelBtn:hover{
+  color: #fff !important;
+  background-color:#DA4345 !important;
+  border: 1px solid #DA4345!important;
+}
+
+::ng-deep .p-dialog .p-dialog-footer {
+  border-top: 1px solid #ccc !important;
+  padding: 0.5rem 1.5rem 0.5rem 2rem !important;
+  margin: 0px !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+  padding-top: 4px !important;
+}
+
+.close-icon-container-small {
+  padding: 16px !important;
+}
+
+.close-icon-container-small {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 26px;
+  border-left: 1px solid gray;
+  background-color: transparent;
+  transition: background-color 0.3s;
+}
+
+.close-icon-container:hover .close-icon-tag {
+  filter: brightness(0) invert(1); 
+}
+
+.close-icon-tag:hover {
+  background-color: transparent !important;
+}
+
+.close-icon-container-small:hover {
+  background-color: #DA4345; 
+}
+
+.close-icon-container-small:hover .close-icon-tag {
+  filter: brightness(0) invert(1); 
+}
+
+.close-icon-container:hover .close-icon-tag {
+  filter: brightness(0) invert(1); 
+}
+
+.close-icon-tag:hover {
+  background-color: transparent !important;
+}
+
+.form-section {
+  padding-left: 10px !important;
+  padding-right: 5px !important;
+}
+
 
   // .footer-save .p-button .p-button-label {
   //   float: right;
