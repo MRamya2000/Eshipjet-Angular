@@ -370,6 +370,7 @@ export class AppTopBarComponent {
 
       if(this.configDataBackup?.[0]) {
         this.configFormData =  {
+          id: this.configDataBackup[0].id,
           ConnectTo: this.configDataBackup[0].ConnectTo,
           OrderType: this.configDataBackup[0].OrderType,
           ShipMethod: this.configDataBackup[0].ShipMethod,
@@ -393,7 +394,6 @@ export class AppTopBarComponent {
       (response) => {
 
         console.log(response)
-            // this.ngOnInit();
             this.handleConfigFormHide();
           }, 
           (error) => {
@@ -404,21 +404,14 @@ export class AppTopBarComponent {
 
 
   handleConfigFormHide(){
-    this.isEditFlag=false;
     this.defaultConfigflag = false;
   }
 
-  // delete(data) {
-  //   this.xfservice.deleteMasters(this.ConfigKey,data.id).subscribe((data) => {
-  //     this.ngOnInit()
-  //   });
-  // }
-
+  
   editConfig() {
     this.configFormData.UpdatedDate=new Date();
     this.configFormData.UpdatedUser=this.udetails.user_id;
     this.xfservice.putMasters(this.ConfigKey, this.configFormData).subscribe((response) => {
-      this.ngOnInit();
       this.handleConfigFormHide();
     }, 
   (error) => {
@@ -626,7 +619,6 @@ export class AppTopBarComponent {
       this.router.navigate([route]);
     }
   }
-
 
 
   resetForm() {
