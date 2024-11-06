@@ -292,27 +292,27 @@ export class CarrierAccountConfigComponent {
           const catalog_service=this.carrierCatalogOptions.find(catalog=>catalog.CarrierName==item.CarrierName)?.carrierservices||[];
           for(let i=0; i < catalog_service.length; i++){
             const filter= item.carrierServices.find(service=>
-              service.ServiceName==catalog_service[i].ServiceName)
+              service.ServiceName==catalog_service[i]?.ServiceName)
             if(!filter){
-              item.carrierServices.push(catalog_service[i].ServiceName)
+              item.carrierServices.push(catalog_service[i]?.ServiceName)
               item.IsupdatedFlag=true;
             }
-            if(filter.ServiceName!=catalog_service[i].ServiceName){
-              filter.ServiceName=catalog_service[i].ServiceName;
+            if(filter.ServiceName!=catalog_service[i]?.ServiceName){
+              filter.ServiceName=catalog_service[i]?.ServiceName;
               item.IsupdatedFlag=true;
             }
-            if(filter.ServiceCoverage!=catalog_service[i].ServiceCoverage){
-              filter.ServiceCoverage=catalog_service[i].ServiceCoverage;
+            if(filter.ServiceCoverage!=catalog_service[i]?.ServiceCoverage){
+              filter.ServiceCoverage=catalog_service[i]?.ServiceCoverage;
               item.IsupdatedFlag=true;
             }
-            if(filter.ServiceCode!=catalog_service[i].ServiceCode){
-              filter.ServiceCode=catalog_service[i].ServiceCode;
+            if(filter.ServiceCode!=catalog_service[i]?.ServiceCode){
+              filter.ServiceCode=catalog_service[i]?.ServiceCode;
               item.IsupdatedFlag=true;
-            }if(filter.ConnectionType!=catalog_service[i].ConnectionType){
-              filter.ConnectionType=catalog_service[i].ConnectionType;
+            }if(filter.ConnectionType!=catalog_service[i]?.ConnectionType){
+              filter.ConnectionType=catalog_service[i]?.ConnectionType;
               item.IsupdatedFlag=true;
-            } if(filter.ERPCarrierID!=catalog_service[i].ERPCarrierID){
-              filter.ERPCarrierID=catalog_service[i].ERPCarrierID;
+            } if(filter.ERPCarrierID!=catalog_service[i]?.ERPCarrierID){
+              filter.ERPCarrierID=catalog_service[i]?.ERPCarrierID;
               item.IsupdatedFlag=true;
             } 
 
