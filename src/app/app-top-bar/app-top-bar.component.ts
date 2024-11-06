@@ -135,192 +135,7 @@ export class AppTopBarComponent {
       }
     }, 0); }
   
-  ngOnInit() { 
-
-    this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
-    this.resetForm();
-    const payload = {
-      "locationid": this.defaultLocationId,
-      "defaultmodules": [
-        "location",
-        "ordertypes",
-        "erp",
-        "countrylist",
-        "shipmentstatuses",
-        "carrierconfiguration",
-      ]
-    }
-
-    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
-        
-        this.updateFilterOptions(data);
-        this.loadMaster();
-        
-        
-    })
-
-    this.zIndexService.zindexVisible$.subscribe((zIndex) =>  {
-      this.zIndexValue = zIndex;
-      console.log('TopBar zIndex updated to:', this.zIndexValue); // Log the updated z-index value
-    });
-
-    this.zIndexService.positionVisible$.subscribe((position) => {
-      this.positionValue = position; // Update position value
-    });
-
-    this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd)
-    ).subscribe(() => {
-      this.isOpen = false; // Close the sidebar when navigation ends
-      this.updateLayout(); // Update layout classes
-    });
-
-    this.menuitems = [
-      {
-        label: 'Ship Now',
-        icon: 'pi pi-bookmark',
-        routerLink: ['/home/shipnow'],
-      },
-      {
-        label: 'Ship Requests / Labels',
-        icon: 'pi pi-bookmark',
-        routerLink: ['/home/shiprequest'],
-      },
-      {
-        label: 'Shipping Manifest',
-        icon: 'pi pi-bookmark',
-        routerLink: ['/home/Manifest'],
-      },
-      {
-        label: 'Track Now',
-        icon: 'pi pi-bookmark',
-        routerLink: ['/home/TrackShipment'],
-      },
-      {
-        label: 'Quote Now',
-        icon: 'pi pi-bookmark',
-        routerLink: ['/home/Manifest'],
-      },
-    ];
-    // this.themeService.setTheme('light');
-    this.checkCurrentRoute();
-    this.userProfile.profile$.subscribe(profile => {
-      if(profile?.themes){
-        this.profileCopilotTheme = profile.themes.copilot;
-        // this.themeService.setTheme(this.profileCopilotTheme);
-      }else{
-        this.themeService.setTheme('light');
-      }
-    });
-    const url = this.router.url;
-    if(url !== '/home/copilot'){
-      this.themeService.setTheme('light');
-
-    }
-    this.router.events.subscribe(event => {
-      if (event instanceof NavigationEnd) {
-        // Set theme to light if the URL is not dark-theme-component
-        // this.themeService.setTheme(event.url === '/home/copilot' ? this.selectedTheme : 'light');
-        if (event.url === '/home/copilot') {
-          // const selectedTheme = window.sessionStorage.getItem('copilot-theme') || 'light';
-          this.themeService.setTheme(this.profileCopilotTheme);
-        } else {
-          this.themeService.setTheme('light');
-        }
-
-      }
-    });
-
-    this.routerSubscription = this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) {
-        // Check if the current route matches '/customize-shipper-copilot'
-        this.showCustomizeMenu = this.router.url === '/home/copilot';
-      }
-    });
-  }
-
-
-  loadMaster() {
-    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
-      this.configDataBackup = data.filter(item=> item.details.CreatedDate).map(item=> item.details)
-      this.configDataBackup.sort((a, b) => b.CreatedDate.localeCompare(a.CreatedDate));
-
-      console.log(this.configDataBackup)
-     
-
-      if(this.configDataBackup?.[0]) {
-        this.configFormData =  {
-          ConnectTo: this.configDataBackup[0].ConnectTo,
-          OrderType: this.configDataBackup[0].OrderType,
-          ShipMethod: this.configDataBackup[0].ShipMethod,
-          "CreatedUser":  this.configDataBackup[0].CreatedUser,
-          "UpdatedUser":  this.udetails.user_id,
-          "CreatedDate": this.configDataBackup[0].CreatedDate,
-          "UpdatedDate":new Date(),
-        }
-        this.isEditFlag = true;
-      } else {
-        this.resetForm();
-        this.isEditFlag = false;
-      }
-      
-    })
-    
-
-  }
-
-  updateFilterOptions(data){
-    // this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
-    //   this.configDataBackup = data.map(iten => item.details)
-    // })
-    this.locationMasterData = data;
-    this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
-    this.orderTypeOptions = [{ id: null, Name: 'Select' }, ...data?.ordertypes];
-    this.erpOptions = [{ id: null, Name: 'Select' }, ...data?.erp]
-
-  }
-
-
-  updateCarrierOptions(locationId: number): void {
-    // Filter the carrier options based on the selected location
-    this.carrierOptions = [
-      { id: null, CarrierName: 'Select' },
-      ...this.locationMasterData?.carrierconfiguration.filter((item) => item.LocationId === locationId)
-    ];
-
-    // Clear the selected carrier
-    this.selectedCarrier = null;
-
-    if (locationId === null) {
-      this.selectedLocation = null;
-    }
-  }
-
-  checkCurrentRoute(): void {
-    this.showCustomizeMenu = this.router.url === '/home/copilot';
-  }
-
-  ngOnDestroy(): void {
-    // Unsubscribe when component is destroyed to prevent memory leaks
-    if (this.routerSubscription) {
-      this.routerSubscription.unsubscribe();
-    }
-  }
   
-  private updateLayout() {
-    // Get elements for content and topbar
-    const contentWrapper = document.querySelector('.content-wrapper');
-    const topbar = document.querySelector('.layout-topbar');
-
-    // Add or remove the 'shifted' class based on sidebar state
-    if (this.isOpen) {
-      contentWrapper?.classList.add('shifted');
-      topbar?.classList.add('shifted');
-    } else {
-      contentWrapper?.classList.remove('shifted');
-      topbar?.classList.remove('shifted');
-    }
-  }
   profileCopilotTheme: any;
   constructor(
     public app: AppComponent,
@@ -438,6 +253,232 @@ export class AppTopBarComponent {
     
   }
 
+
+
+  ngOnInit() { 
+
+    this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    this.resetForm();
+    const payload = {
+      "locationid": this.defaultLocationId,
+      "defaultmodules": [
+        "location",
+        "ordertypes",
+        "erp",
+        "countrylist",
+        "shipmentstatuses",
+        "carrierconfiguration",
+      ]
+    }
+
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+        
+        this.updateFilterOptions(data);
+        
+        
+        
+    })
+
+    this.zIndexService.zindexVisible$.subscribe((zIndex) =>  {
+      this.zIndexValue = zIndex;
+      console.log('TopBar zIndex updated to:', this.zIndexValue); // Log the updated z-index value
+    });
+
+    this.zIndexService.positionVisible$.subscribe((position) => {
+      this.positionValue = position; // Update position value
+    });
+
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd)
+    ).subscribe(() => {
+      this.isOpen = false; // Close the sidebar when navigation ends
+      this.updateLayout(); // Update layout classes
+    });
+
+    this.menuitems = [
+      {
+        label: 'Ship Now',
+        icon: 'pi pi-bookmark',
+        routerLink: ['/home/shipnow'],
+      },
+      {
+        label: 'Ship Requests / Labels',
+        icon: 'pi pi-bookmark',
+        routerLink: ['/home/shiprequest'],
+      },
+      {
+        label: 'Shipping Manifest',
+        icon: 'pi pi-bookmark',
+        routerLink: ['/home/Manifest'],
+      },
+      {
+        label: 'Track Now',
+        icon: 'pi pi-bookmark',
+        routerLink: ['/home/TrackShipment'],
+      },
+      {
+        label: 'Quote Now',
+        icon: 'pi pi-bookmark',
+        routerLink: ['/home/Manifest'],
+      },
+    ];
+    // this.themeService.setTheme('light');
+    this.checkCurrentRoute();
+    this.userProfile.profile$.subscribe(profile => {
+      if(profile?.themes){
+        this.profileCopilotTheme = profile.themes.copilot;
+        // this.themeService.setTheme(this.profileCopilotTheme);
+      }else{
+        this.themeService.setTheme('light');
+      }
+    });
+    const url = this.router.url;
+    if(url !== '/home/copilot'){
+      this.themeService.setTheme('light');
+
+    }
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        // Set theme to light if the URL is not dark-theme-component
+        // this.themeService.setTheme(event.url === '/home/copilot' ? this.selectedTheme : 'light');
+        if (event.url === '/home/copilot') {
+          // const selectedTheme = window.sessionStorage.getItem('copilot-theme') || 'light';
+          this.themeService.setTheme(this.profileCopilotTheme);
+        } else {
+          this.themeService.setTheme('light');
+        }
+
+      }
+    });
+
+    this.routerSubscription = this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        // Check if the current route matches '/customize-shipper-copilot'
+        this.showCustomizeMenu = this.router.url === '/home/copilot';
+      }
+    });
+  }
+
+
+  loadMaster() {
+    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+      this.configDataBackup = data.filter(item=> item.details.CreatedDate).map(item=> item.details)
+      this.configDataBackup.sort((a, b) => b.CreatedDate.localeCompare(a.CreatedDate));
+
+      console.log(this.configDataBackup)
+     
+
+      if(this.configDataBackup?.[0]) {
+        this.configFormData =  {
+          ConnectTo: this.configDataBackup[0].ConnectTo,
+          OrderType: this.configDataBackup[0].OrderType,
+          ShipMethod: this.configDataBackup[0].ShipMethod,
+          "CreatedUser":  this.configDataBackup[0].CreatedUser,
+          "UpdatedUser":  this.udetails.user_id,
+          "CreatedDate": this.configDataBackup[0].CreatedDate,
+          "UpdatedDate":new Date(),
+        }
+        this.isEditFlag = true;
+      } else {
+        this.resetForm();
+        this.isEditFlag = false;
+      }
+      
+    })
+  }
+
+
+  saveConfig() {
+    this.xfservice.postMasters(this.ConfigKey, this.configFormData).subscribe(
+      (response) => {
+
+        console.log(response)
+            // this.ngOnInit();
+            this.handleConfigFormHide();
+          }, 
+          (error) => {
+            
+          }
+      )
+  }
+
+
+  handleConfigFormHide(){
+    this.isEditFlag=false;
+    this.defaultConfigflag = false;
+  }
+
+  // delete(data) {
+  //   this.xfservice.deleteMasters(this.ConfigKey,data.id).subscribe((data) => {
+  //     this.ngOnInit()
+  //   });
+  // }
+
+  editConfig() {
+    this.configFormData.UpdatedDate=new Date();
+    this.configFormData.UpdatedUser=this.udetails.user_id;
+    this.xfservice.putMasters(this.ConfigKey, this.configFormData).subscribe((response) => {
+      this.ngOnInit();
+      this.handleConfigFormHide();
+    }, 
+  (error) => {
+
+  })
+  }
+
+  updateFilterOptions(data){
+    // this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+    //   this.configDataBackup = data.map(iten => item.details)
+    // })
+    this.locationMasterData = data;
+    this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
+    this.orderTypeOptions = [{ id: null, Name: 'Select' }, ...data?.ordertypes];
+    this.erpOptions = [{ id: null, Name: 'Select' }, ...data?.erp]
+
+  }
+
+
+  updateCarrierOptions(locationId: number): void {
+    // Filter the carrier options based on the selected location
+    this.carrierOptions = [
+      { id: null, CarrierName: 'Select' },
+      ...this.locationMasterData?.carrierconfiguration.filter((item) => item.LocationId === locationId)
+    ];
+
+    // Clear the selected carrier
+    this.selectedCarrier = null;
+
+    if (locationId === null) {
+      this.selectedLocation = null;
+    }
+  }
+
+  checkCurrentRoute(): void {
+    this.showCustomizeMenu = this.router.url === '/home/copilot';
+  }
+
+  ngOnDestroy(): void {
+    // Unsubscribe when component is destroyed to prevent memory leaks
+    if (this.routerSubscription) {
+      this.routerSubscription.unsubscribe();
+    }
+  }
+  
+  private updateLayout() {
+    // Get elements for content and topbar
+    const contentWrapper = document.querySelector('.content-wrapper');
+    const topbar = document.querySelector('.layout-topbar');
+
+    // Add or remove the 'shifted' class based on sidebar state
+    if (this.isOpen) {
+      contentWrapper?.classList.add('shifted');
+      topbar?.classList.add('shifted');
+    } else {
+      contentWrapper?.classList.remove('shifted');
+      topbar?.classList.remove('shifted');
+    }
+  }
+
   isDarkTheme(): boolean {
     return this.selectedTheme === 'dark';
 
@@ -507,7 +548,7 @@ export class AppTopBarComponent {
 
 
   openDefaultConfig(): void {
-
+    this.loadMaster();
     this.defaultConfigflag = true;
   }
 
@@ -586,60 +627,7 @@ export class AppTopBarComponent {
     }
   }
 
-  saveConfig() {
 
-    // const deafultConfigData = [{
-    //     ConnectTo: this.locationMasterData.CONNECTTO,
-    //     ShipMethod: this.locationMasterData.SHIPMETHOD,
-    //     OrderType: this.locationMasterData.ORDERTYPE
-    // }]
-
-    this.xfservice.postMasters(this.ConfigKey, this.configFormData).subscribe((response) => {
-        console.log(response);
-
-        if(response && response.length > 0) {
-          this.xfservice.postMasters(this.ConfigKey, this.formData).subscribe((saveConfigResponse) => {
-            console.log(saveConfigResponse);
-            this.ngOnInit();
-            this.handleConfigFormHide();
-          }, 
-        (error) => {
-          console.error(error)
-        }
-      )
-        } else {
-          console.warn('No response')
-        }
-    }, 
-    (error) => {
-      console.error('Error Validating', error)
-    }
-  )
-  }
-
-
-  handleConfigFormHide(){
-    this.isEditFlag=false;
-    this.defaultConfigflag = false;
-  }
-
-  // delete(data) {
-  //   this.xfservice.deleteMasters(this.ConfigKey,data.id).subscribe((data) => {
-  //     this.ngOnInit()
-  //   });
-  // }
-
-  editConfig() {
-    this.configFormData.UpdatedDate=new Date();
-    this.configFormData.UpdatedUser=this.udetails.user_id;
-    this.xfservice.putMasters(this.ConfigKey, this.configFormData).subscribe((response) => {
-      this.ngOnInit();
-      this.handleConfigFormHide();
-    }, 
-  (error) => {
-
-  })
-  }
 
   resetForm() {
     this.configFormData = {
