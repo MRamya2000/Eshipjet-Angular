@@ -151,12 +151,8 @@ export class AppTopBarComponent {
       ]
     }
 
-    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
-        
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {   
         this.updateFilterOptions(data);
-        this.loadMaster();
-        
-        
     })
 
     this.zIndexService.zindexVisible$.subscribe((zIndex) =>  {
@@ -250,6 +246,7 @@ export class AppTopBarComponent {
 
       if(this.configDataBackup?.[0]) {
         this.configFormData =  {
+          id: this.configDataBackup[0].id,
           ConnectTo: this.configDataBackup[0].ConnectTo,
           OrderType: this.configDataBackup[0].OrderType,
           ShipMethod: this.configDataBackup[0].ShipMethod,
@@ -507,7 +504,7 @@ export class AppTopBarComponent {
 
 
   openDefaultConfig(): void {
-
+    this.loadMaster();
     this.defaultConfigflag = true;
   }
 
@@ -587,29 +584,9 @@ export class AppTopBarComponent {
   }
 
   saveConfig() {
-
-    // const deafultConfigData = [{
-    //     ConnectTo: this.locationMasterData.CONNECTTO,
-    //     ShipMethod: this.locationMasterData.SHIPMETHOD,
-    //     OrderType: this.locationMasterData.ORDERTYPE
-    // }]
-
     this.xfservice.postMasters(this.ConfigKey, this.configFormData).subscribe((response) => {
         console.log(response);
-
-        if(response && response.length > 0) {
-          this.xfservice.postMasters(this.ConfigKey, this.formData).subscribe((saveConfigResponse) => {
-            console.log(saveConfigResponse);
-            this.ngOnInit();
-            this.handleConfigFormHide();
-          }, 
-        (error) => {
-          console.error(error)
-        }
-      )
-        } else {
-          console.warn('No response')
-        }
+        this.handleConfigFormHide();
     }, 
     (error) => {
       console.error('Error Validating', error)
@@ -619,7 +596,6 @@ export class AppTopBarComponent {
 
 
   handleConfigFormHide(){
-    this.isEditFlag=false;
     this.defaultConfigflag = false;
   }
 
@@ -633,7 +609,6 @@ export class AppTopBarComponent {
     this.configFormData.UpdatedDate=new Date();
     this.configFormData.UpdatedUser=this.udetails.user_id;
     this.xfservice.putMasters(this.ConfigKey, this.configFormData).subscribe((response) => {
-      this.ngOnInit();
       this.handleConfigFormHide();
     }, 
   (error) => {
