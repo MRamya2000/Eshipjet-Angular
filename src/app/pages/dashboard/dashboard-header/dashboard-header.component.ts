@@ -1146,7 +1146,7 @@ export class DashboardHeaderComponent implements OnInit {
       ItemNo: item.itemId,
       ProductNo: item.itemId,
       Description: item.itemDescription,
-      Quantity: item.totalQuantity,
+      Quantity: item?.shippedQuantity || item?.totalQuantity,
       UnitCost: item.unitPrice,
       UnitWeight: item.unitWeight,
       Dimension: '',
@@ -1169,7 +1169,7 @@ export class DashboardHeaderComponent implements OnInit {
         ItemNo: item.itemId,
         ProductNo: item.itemId,
         Description: item.itemDescription,
-        Quantity: item.totalQuantity,
+        Quantity: item?.shippedQuantity || item?.totalQuantity,
         UnitCost: item.unitPrice,
         UnitWeight: item.unitWeight,
         Dimension: item?.dimension || handlingUnit?.dimension || '',
@@ -1234,7 +1234,7 @@ export class DashboardHeaderComponent implements OnInit {
           dimensionvalue: product.Dimension
         };
       });
-    
+
     // Prepare the payload
     const payload = {
       ItemsInfo: validProducts,
@@ -1276,7 +1276,7 @@ export class DashboardHeaderComponent implements OnInit {
             Quantity: item.Quantity,
             Partial: item.Quantity,
             Balance: 0,
-            ERPHandlingUnit: item.huid
+            ERPHandlingUnit: item.ERPHandlingUnit
           })),
           SpecialServices: {},  // Retain special services if needed
           Weightunits: response.Weightunits || '',
