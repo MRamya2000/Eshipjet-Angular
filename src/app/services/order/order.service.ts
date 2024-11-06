@@ -16,8 +16,8 @@ export class OrderService {
     return this.http.post<any>(`${this.baseUrl}/orders/getorders`,data);
   }
 
-  getOrderAcumaticaData(DeliveryNo): Observable<any> {
-    return this.http.get<any>(`${this.AcumaticaUrl}api/GetDeliveryDetails?ErpName=SAPS4Hana&Environment=Qa&Operation=GetDeliveryInfo&DeliveryNo=`+DeliveryNo);
+  getOrderAcumaticaData(param): Observable<any> {
+    return this.http.get<any>(`${this.AcumaticaUrl}api/GetDeliveryDetails?ErpName=${param.ErpName}&Environment=${param.Environment}&Operation=${param.Operation}&DeliveryNo=${param.DeliveryNo}&OrderType=${param.OrderType}`);
   }
 
   updateAcumaticaData(DeliveryNo:any,shipmentId:any): Observable<any> {

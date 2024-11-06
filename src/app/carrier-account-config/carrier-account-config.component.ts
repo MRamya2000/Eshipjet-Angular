@@ -289,35 +289,44 @@ export class CarrierAccountConfigComponent {
           item.buttonItem = this.generateItems(item);
           const locationDetails = this.locationOptions.find(location => location.LocationId === item.LocationId);
           item.LocationName = locationDetails?.LocationName || null;
-          const catalog_service=this.carrierCatalogOptions.find(catalog=>catalog.CarrierName==item.CarrierName)?.carrierservices||[];
+          const catalog_service=this.carrierCatalogOptions.find(catalog=>catalog.CarrierName==item.CarrierName)?.carrierservices||[]; 
           for(let i=0; i < catalog_service.length; i++){
             const filter= item.carrierServices.find(service=>
-              service.ServiceName==catalog_service[i]?.ServiceName)
+              service.ServiceCode==catalog_service[i]?.ServiceCode)
+              
             if(!filter){
-              item.carrierServices.push(catalog_service[i]?.ServiceName)
+              item.carrierServices.push(catalog_service[i]);
               item.IsupdatedFlag=true;
+            }else{
+              if(filter.ServiceName!=catalog_service[i]?.ServiceName){
+                filter.ServiceName=catalog_service[i]?.ServiceName;
+                item.IsupdatedFlag=true;
+              }
+              if(filter.ServiceCoverage!=catalog_service[i]?.ServiceCoverage){
+                filter.ServiceCoverage=catalog_service[i]?.ServiceCoverage;
+                item.IsupdatedFlag=true;
+              }
+              if(filter.ServiceCode!=catalog_service[i]?.ServiceCode){
+                filter.ServiceCode=catalog_service[i]?.ServiceCode;
+                item.IsupdatedFlag=true;
+              }if(filter.ConnectionType!=catalog_service[i]?.ConnectionType){
+                filter.ConnectionType=catalog_service[i]?.ConnectionType;
+                item.IsupdatedFlag=true;
+              } if(filter.ERPCarrierID!=catalog_service[i]?.ERPCarrierID){
+                filter.ERPCarrierID=catalog_service[i]?.ERPCarrierID;
+                item.IsupdatedFlag=true;
+              } 
             }
-            if(filter.ServiceName!=catalog_service[i]?.ServiceName){
-              filter.ServiceName=catalog_service[i]?.ServiceName;
-              item.IsupdatedFlag=true;
-            }
-            if(filter.ServiceCoverage!=catalog_service[i]?.ServiceCoverage){
-              filter.ServiceCoverage=catalog_service[i]?.ServiceCoverage;
-              item.IsupdatedFlag=true;
-            }
-            if(filter.ServiceCode!=catalog_service[i]?.ServiceCode){
-              filter.ServiceCode=catalog_service[i]?.ServiceCode;
-              item.IsupdatedFlag=true;
-            }if(filter.ConnectionType!=catalog_service[i]?.ConnectionType){
-              filter.ConnectionType=catalog_service[i]?.ConnectionType;
-              item.IsupdatedFlag=true;
-            } if(filter.ERPCarrierID!=catalog_service[i]?.ERPCarrierID){
-              filter.ERPCarrierID=catalog_service[i]?.ERPCarrierID;
-              item.IsupdatedFlag=true;
-            } 
-
           }
-        });
+
+          for (let i = item.carrierServices.length - 1; i >= 0; i--) {
+            const serviceExists = catalog_service.some(catalogService => item.carrierServices[i].ServiceCode === catalogService.ServiceCode);
+            if (!serviceExists) {
+              item.carrierServices.splice(i, 1);
+              item.IsupdatedFlag=true;
+            }
+          }
+        });  
         const totalCount = this.carrierAccountDataBackup.length;
         const activeCount = this.carrierAccountDataBackup.filter(item => item.IsActive).length;
         const inactiveCount = this.carrierAccountDataBackup.filter(item => !item.IsActive).length;

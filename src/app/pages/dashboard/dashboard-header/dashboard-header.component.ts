@@ -868,115 +868,18 @@ export class DashboardHeaderComponent implements OnInit {
     } else {
       const erp = this.form.get('selectedConnection').value
       if (erp.startsWith('SAP')) {
-        this.orderService.getOrderAcumaticaData(searchTerm).subscribe(
+        const selectedOrderName = this.form.get('selectedFilter').value
+        const orderCode=this.filters.find(item=>item.Name==selectedOrderName)?.code
+        const param={
+          ErpName:'SAPS4Hana',
+          Environment:'Qa',
+          Operation:'GetDeliveryInfo',
+          DeliveryNo:searchTerm,
+          OrderType: orderCode
+        }
+        
+        this.orderService.getOrderAcumaticaData(param).subscribe(
           (data) => {
-            data={
-              "deliveryNo": "80000014",
-              "shipmentInformation": {
-                  "freightPayorAccountNumber": null,
-                  "carrierReference1": "80000014",
-                  "carrierReference2": "",
-                  "deliveryMode": "",
-                  "carrier": "",
-                  "service": "",
-                  "orderNo": "",
-                  "shippingNotes": null,
-                  "freightPayorType": "Sender"
-              },
-              "addresses": [
-                  {
-                      "addressType": "ShipTo",
-                      "company": "Plant 1710 as Business Partner",
-                      "contact": "Plant 1710 as Business Partner",
-                      "streetLine1": "3475",
-                      "streetLine2": "Deer Creek",
-                      "streetLine3": null,
-                      "city": "Palo Alto",
-                      "state": "CA",
-                      "country": "US",
-                      "zipCode": "94304-1355",
-                      "email": "info@17401710.com",
-                      "phone": "999 777 3475",
-                      "currency_Unit": null,
-                      "dimension_Unit": null
-                  }
-              ],
-              "items": [
-                  {
-                      "itemId": "EWMS4-02",
-                      "itemDescription": "Small Part, Fast-Moving Item",
-                      "totalQuantity": "5.000",
-                      "shipeedQuantity": "5.000",
-                      "unitPrice": null,
-                      "countryOfOrigin": null,
-                      "unitWeight": "5.000",
-                      "uom": "PC",
-                      "opT1": "000010",
-                      "opT2": null,
-                "handlingUnitID":"HU9001"
-                  },
-              {
-                      "itemId": "EWMS5-17",
-                      "itemDescription": "Small Part, Fast-Moving Item",
-                      "totalQuantity": "8.000",
-                      "shipeedQuantity": "8.000",
-                      "unitPrice": null,
-                      "countryOfOrigin": null,
-                      "unitWeight": "45.000",
-                      "uom": "PC",
-                      "opT1": "000010",
-                      "opT2": null,
-                "handlingUnitID":"HU9001"
-                  },
-              {
-                      "itemId": "EWMS5-13",
-                      "itemDescription": "Mobile",
-                      "totalQuantity": "8.000",
-                      "shipeedQuantity": "8.000",
-                      "unitPrice": null,
-                      "countryOfOrigin": null,
-                      "unitWeight": "45.000",
-                      "uom": "PC",
-                      "opT1": "000010",
-                      "opT2": null,
-                "handlingUnitID":"HU9002"
-                  },
-              {
-                      "itemId": "EWMS5-13",
-                      "itemDescription": "Mobile",
-                      "totalQuantity": "8.000",
-                      "shipeedQuantity": "8.000",
-                      "unitPrice": null,
-                      "countryOfOrigin": null,
-                      "unitWeight": "45.000",
-                      "uom": "PC",
-                      "opT1": "000010",
-                      "opT2": null,
-                  }
-              ],
-            "handlingUnits": [
-                  {
-                      "handlingUnitID": "HU9001",
-                      "weight": "15.3",
-                      "dimensions": "10X12X13",
-                      "trackingNumber": ""       
-                  },
-              {
-                      "handlingUnitID": "HU9002",
-                      "weight": "12",
-                      "dimensions": "10X12X13",
-                      "trackingNumber": ""       
-                  }
-              ],
-              "internationalDetails": {
-                  "incoterms": null,
-                  "termsOfSale": null,
-                  "dutiesPaymentType": null,
-                  "dutiesAccountNumber": null,
-                  "dutiesCountryCode": null,
-                  "dutiesCountryZipCode": null
-              }
-          }
             if (data) {
               this.mapShipment(data)
             }
@@ -1238,7 +1141,7 @@ export class DashboardHeaderComponent implements OnInit {
     }
 
     // Map Items
-    this.shipment.Items = data.items.filter(item=>!item?.handlingUnitID).map(item => ({
+    this.shipment.Items = data.items.filter(item=>!item?.huid).map(item => ({
       LocationId: '',
       ItemNo: item.itemId,
       ProductNo: item.itemId,
@@ -1253,9 +1156,14 @@ export class DashboardHeaderComponent implements OnInit {
       id: ''
     }));
     this.shipment.ItemToBePack=[]
-    data?.handlingUnits?.forEach((handlingUnit)=>{
+    let formatDimension = (value: number) => value % 1 === 0 ? value.toFixed(0) : value.toString();
+    data?.packages?.forEach((handlingUnit)=>{
+      if(handlingUnit?.length != null && handlingUnit?.width != null && handlingUnit?.height != null && 
+        handlingUnit.length > 0 && handlingUnit.width > 0 && handlingUnit.height > 0){
+        handlingUnit.dimension = `${formatDimension(Number(handlingUnit.length))}X${formatDimension(Number(handlingUnit.width))}X${formatDimension(Number(handlingUnit.height))}`;
+      }
       const handlingUnitItem=data?.items?.filter((item)=>
-        handlingUnit?.handlingUnitID==item?.handlingUnitID
+        handlingUnit?.huid==item?.huid
       ).map(item => ({
         LocationId: '',
         ItemNo: item.itemId,
@@ -1264,12 +1172,12 @@ export class DashboardHeaderComponent implements OnInit {
         Quantity: item.totalQuantity,
         UnitCost: item.unitPrice,
         UnitWeight: item.unitWeight,
-        Dimension: item?.dimension || handlingUnit?.dimensions,
+        Dimension: item?.dimension || handlingUnit?.dimension || '',
         HTSCode: '',
         epc: '',
         IsActive: true,
         id: '',
-        handlingUnitID: handlingUnit?.handlingUnitID,
+        ERPHandlingUnit: handlingUnit?.huid,
       }));
       this.shipment?.ItemToBePack.push(handlingUnitItem);
     })
@@ -1368,7 +1276,7 @@ export class DashboardHeaderComponent implements OnInit {
             Quantity: item.Quantity,
             Partial: item.Quantity,
             Balance: 0,
-            HandlingUnitID: item.handlingUnitID
+            ERPHandlingUnit: item.huid
           })),
           SpecialServices: {},  // Retain special services if needed
           Weightunits: response.Weightunits || '',
