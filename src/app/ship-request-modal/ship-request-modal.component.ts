@@ -3963,9 +3963,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
           this.saveButtontitle = 'Save & New';
           this.shipment.HeaderInfo.CreatedDate = new Date();
           this.shipment.Packages = [];
-          delete this.shipment.id;
-          delete this.shipment.HeaderInfo.DocumentNumber;
-
+          this.shipment.InternationalDetails = [];
+          delete this.shipment?.id;
+          delete this.shipment?.HeaderInfo?.DocumentNumber;
+          delete this.shipment?.shippingCharges;
+          delete this.shipment?.shippingDocuments;
         }
         else if (this.parameterId > -1) {
           this.saveButtontitle = 'Update'
