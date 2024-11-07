@@ -117,6 +117,11 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
           )
         // this.selectedCarrierData = fedExFields;
         // this.shipment.CarrierDetails.Carrier = this.carrierData.find((rec)=>rec.CarrierName == "FedEx");
+        if(this.shipment?.CarrierDetails){
+          if(!this.shipment?.CarrierDetails?.Carrier){
+          this.shipment.CarrierDetails.Carrier= this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod;
+          }
+        }
         this.isConsLoaded = true
         // Method to manually trigger ngOnChanges
         const changes: SimpleChanges = {
@@ -205,7 +210,12 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         this.selectedCarrierData = [];
         this.carrierServiceData = [];
         this.thirdPartyFlag = false;
-        this.cdr.detectChanges(); // Update view
+        const carrierName = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod;
+        const selectedCarrier = this.carrierData?.find(item =>
+                item?.CarrierName === carrierName);
+        this.shipment.CarrierDetails.Carrier=selectedCarrier; ;
+        this.onCarrierChange(this.shipment.CarrierDetails.Carrier);
+        // this.cdr.detectChanges(); // Update view
     }
 
     // Handle additional options for special service types

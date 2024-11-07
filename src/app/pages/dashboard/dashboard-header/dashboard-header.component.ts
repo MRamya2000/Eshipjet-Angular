@@ -365,8 +365,8 @@ export class DashboardHeaderComponent implements OnInit {
         this.filterERPByLocation(this.xhistoryLocationId);
         this.filterForm?.get('locationid').patchValue(this.xhistoryLocationId);
         this.filterForm?.get('status').patchValue("Shipped");
-        this.form.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.details?.OrderType || 'Delivery Order');
-        this.form.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.details?.ConnectTo ||'Manual');
+        this.form.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
+        this.form.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
       }
 
     });
@@ -1014,6 +1014,8 @@ export class DashboardHeaderComponent implements OnInit {
     this.triggerRefresh.emit(); // Emit event to parent
     this.rowDataFromShipRequest.setData('');
     this.ngOnInit();
+    this.form.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
+    this.form.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
     // window.location.reload();
   }
 
