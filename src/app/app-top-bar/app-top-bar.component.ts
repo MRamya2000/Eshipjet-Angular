@@ -256,7 +256,13 @@ export class AppTopBarComponent {
 
 
   ngOnInit() { 
-
+    const url = this.router.url;
+    if (url === '/home/copilot') {
+      const copilotTheme = window.sessionStorage.getItem('copilot-theme');
+      this.themeService.setTheme(copilotTheme);
+    } else {
+      this.themeService.setTheme('light');
+    }
     this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.resetForm();
     const payload = {
@@ -325,17 +331,20 @@ export class AppTopBarComponent {
     // this.themeService.setTheme('light');
     this.checkCurrentRoute();
     this.userProfile.profile$.subscribe(profile => {
-      if(profile?.themes){
+      if (profile?.themes) {
         this.profileCopilotTheme = profile.themes.copilot;
-        // this.themeService.setTheme(this.profileCopilotTheme);
-      }else{
-        this.themeService.setTheme('light');
+        if (url === '/home/copilot') {
+          this.themeService.setTheme(this.profileCopilotTheme);
+        } else {
+          this.themeService.setTheme('light');
+        }
+      } else {
+        // this.themeService.setTheme('light');
       }
     });
-    const url = this.router.url;
+    
     if(url !== '/home/copilot'){
       this.themeService.setTheme('light');
-
     }
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
@@ -344,6 +353,7 @@ export class AppTopBarComponent {
         if (event.url === '/home/copilot') {
           // const selectedTheme = window.sessionStorage.getItem('copilot-theme') || 'light';
           this.themeService.setTheme(this.profileCopilotTheme);
+          window.sessionStorage.setItem('copilot-theme', this.profileCopilotTheme);
         } else {
           this.themeService.setTheme('light');
         }
