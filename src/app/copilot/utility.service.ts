@@ -175,7 +175,7 @@ export class UtilityService {
       },
       {
         header: 'Priority Level',
-        fieldName: 'details.HeaderInfo.PriorityLevel',
+        fieldName: 'details.HeaderInfo.category',
         fieldType: 'Textbox',
         editable: false,
         visible: true,
@@ -198,6 +198,85 @@ export class UtilityService {
         datatype: 'boolean',
       },
     ];
+  }
+  getRateColumns(){
+    return [
+      {
+        header: 'Carrier',
+        fieldName: 'Carrier',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        dataType: 'string',
+      },
+      {
+        header: 'Service Name',
+        fieldName: 'serviceName',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        dataType: 'string',
+      },
+      {
+        header: 'Published Rate',
+        fieldName: 'publishedFreight',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        dataType: 'number',
+      },
+      {
+        header: 'Discount Rate',
+        fieldName: 'discountFreight',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        dataType: 'number',
+      },
+      {
+        header: 'Estimated Arrival',
+        fieldName: 'expectedDeliveryDate',
+        fieldType: 'Date',
+        editable: false,
+        visible: true,
+        dataType: 'date',
+      },
+      {
+        header: 'In Days',
+        fieldName: 'transitDays',
+        fieldType: 'number',
+        editable: false,
+        visible: true,
+        dataType: 'number',
+      },
+    
+    ]
+  }
+  formatDateToMMDDYYYYWithDay(dateString: string): string {
+    const date = new Date(dateString);
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+    const day = String(date.getDate()).padStart(2, '0');
+    const year = date.getFullYear();
+    
+    // Get the day name abbreviation (e.g., "Mon", "Tue")
+    const dayName = date.toLocaleDateString('en-US', { weekday: 'short' });
+
+    return `${month}/${day}/${year} ${dayName}`;
+  }
+  formatDateToMMDDYYYY(dateString: string): string {
+    const date = new Date(dateString);
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+    const day = String(date.getDate()).padStart(2, '0');
+    const year = date.getFullYear();
+    
+    return `${month}/${day}/${year}`;
+  }
+  getTransitDays(expectedDeliveryDate: Date): number {
+    const today = new Date();
+    const expectedDate = new Date(expectedDeliveryDate);
+    const timeDiff = expectedDate.getTime() - today.getTime(); // difference in milliseconds
+    const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)); // convert to days
+    return dayDiff >= 0 ? dayDiff : 0; // return 0 if negative (past date)
   }
   calculateColumnWidths(data: any[]): { [key: string]: number } {
     
