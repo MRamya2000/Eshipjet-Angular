@@ -117,6 +117,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
           )
         // this.selectedCarrierData = fedExFields;
         // this.shipment.CarrierDetails.Carrier = this.carrierData.find((rec)=>rec.CarrierName == "FedEx");
+        this.shipment.CarrierDetails.Carrier= this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod;
         this.isConsLoaded = true
         // Method to manually trigger ngOnChanges
         const changes: SimpleChanges = {
