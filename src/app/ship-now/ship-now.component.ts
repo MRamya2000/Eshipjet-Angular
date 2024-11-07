@@ -179,7 +179,8 @@ export class ShipNowComponent {
         "products",
         "addressbook",
         "packagetypes",
-        'carrierconfiguration'
+        'carrierconfiguration',
+        'defaultconfiguration'
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
