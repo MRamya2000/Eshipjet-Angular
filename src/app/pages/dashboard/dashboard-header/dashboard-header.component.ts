@@ -1014,6 +1014,8 @@ export class DashboardHeaderComponent implements OnInit {
     this.triggerRefresh.emit(); // Emit event to parent
     this.rowDataFromShipRequest.setData('');
     this.ngOnInit();
+    this.form.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
+    this.form.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
     // window.location.reload();
   }
 
