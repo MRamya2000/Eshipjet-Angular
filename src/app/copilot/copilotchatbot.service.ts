@@ -17,7 +17,7 @@ export class Message {
     public author: string,
     public content: any,
     public type: string
-  ) { }
+  ) {}
 }
 @Injectable({ providedIn: 'root' })
 export class CopilotchatbotService {
@@ -40,8 +40,10 @@ export class CopilotchatbotService {
   private showratecard = new BehaviorSubject<any>([]);
   public showrate = this.showratecard.asObservable();
 
-  private columnWidthsSubject = new BehaviorSubject<[{ [key: string]: number }, string]>([{}, '']);
-  columnWidths$ = this.columnWidthsSubject.asObservable();
+  private columnWidthsSubject = new BehaviorSubject<
+    [{ [key: string]: number }, string]
+  >([{}, '']);
+  // columnWidths$ = this.columnWidthsSubject.asObservable();
   messages: Message[] = [];
 
   constructor(
@@ -54,7 +56,7 @@ export class CopilotchatbotService {
     private copilotAuthService: CopilotAuthService,
     private cdr: ChangeDetectorRef,
     private utilityService: UtilityService
-  ) { }
+  ) {}
 
   conversation = new Subject<Message[]>();
   image = new Subject<any>();
@@ -336,10 +338,10 @@ export class CopilotchatbotService {
                 weight: element.weight,
                 dimensions: element.dimensions
                   ? [
-                    element.dimensions.x,
-                    element.dimensions.y,
-                    element.dimensions.z,
-                  ]
+                      element.dimensions.x,
+                      element.dimensions.y,
+                      element.dimensions.z,
+                    ]
                   : [1, 1, 1],
                 boxItems: [
                   {
@@ -366,11 +368,11 @@ export class CopilotchatbotService {
               <td>
                 <ul style="list-style-type:none; margin:0; padding:0;" class="legend">
                   ${box.boxItems
-              .map(
-                (item) =>
-                  `<li data-box-index="${index}" data-volume-index="${item.index}" style="width:20px; height:20px; margin:0 5px 5px 0; float:left; background-color:${item.color}"></li>`
-              )
-              .join('')}
+                    .map(
+                      (item) =>
+                        `<li data-box-index="${index}" data-volume-index="${item.index}" style="width:20px; height:20px; margin:0 5px 5px 0; float:left; background-color:${item.color}"></li>`
+                    )
+                    .join('')}
                 </ul>
               </td>
               <td>${box.name || box.refId}</td>
@@ -539,7 +541,7 @@ export class CopilotchatbotService {
           });
           try {
             target.classList.add('svg-viewer');
-          } catch { }
+          } catch {}
 
           hideBoxes();
 
@@ -646,10 +648,9 @@ export class CopilotchatbotService {
   }
   ////////////////////////////End Paccurate Changes///////////////////////////////////
   askQuestion(question: string): Observable<any> {
-
     // Set headers
     const headers = new HttpHeaders({
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
     });
 
     const nodeEndpoint: string = `${environment.apiUrl}/`;
@@ -658,19 +659,15 @@ export class CopilotchatbotService {
 
     const body = {
       question,
-      node_endpoint: nodeEndpoint,      // Node endpoint
+      node_endpoint: nodeEndpoint, // Node endpoint
       carrier_endpoint: carrierEndpoint, // Carrier endpoint
-      'X-Token': token                  // Token passed as part of the request body if needed
+      'X-Token': token, // Token passed as part of the request body if needed
     };
-    const url = `${environment.apiUrl}/shippercopilotai/execute-query`;
-    // const url = `http://localhost:3000/shippercopilotai/execute-query`;
+    // const url = `${environment.apiUrl}/shippercopilotai/execute-query`;
+    const url = `http://localhost:3000/shippercopilotai/execute-query`;
 
     // Call the Node.js API (localhost) without a token
-    return this.http.post<any>(
-      url,
-      body,
-      { headers }
-    );
+    return this.http.post<any>(url, body, { headers });
     // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
   }
 
@@ -688,12 +685,13 @@ export class CopilotchatbotService {
     ]);
   }
   gridData: any;
-  private calculateWidthsAndEmit(data: any[], elementType: string) {
-    this.copilotColumns = this.utilityService.getCopilotColumns();
-    const widths = this.utilityService.calculateColumnWidths(data);
-    console.log("Calculated column widths:", widths);
-    this.columnWidthsSubject.next([widths, elementType]); // Emit widths
-  }
+  // private calculateWidthsAndEmit(data: any[], columnType: any[], elementType: string) {
+  //   this.copilotColumns = columnType;
+  //   const widths = this.utilityService.calculateColumnWidths(data);
+  //   console.log('Calculated column widths:', widths);
+  //   this.columnWidthsSubject.next([widths, elementType]); // Emit widths
+  // }
+  
   getBotAnswer(msg: string) {
     const msgwords: string[] = msg.split(' ');
     console.log('Received Message:', msg);
@@ -705,23 +703,25 @@ export class CopilotchatbotService {
     setTimeout(() => this.conversation.next([userMessage]), 200);
 
     if (msg.toLowerCase().includes('png')) return;
+    this.askQuestion(msg).subscribe({
+      next: (data) => {
+        if (data.hasOwnProperty('type') && data.type === 'RATE') {
+            this.processFreightShop(data.message);
+            this.checkspc = hasSpaces;
+        }
+        // else {
+        //   const botMessage = new Message(
+        //     'bot',
+        //     this.getShipReqByDocNo(msg, 'RATE'),
+        //     'text'
+        //   );
+        //   setTimeout(() => {
+        //     this.conversation.next([botMessage]);
+        //   }, 2000);
+        // }
 
-    if (this.containsKeyword(msg, ['rate', 'RATE'])) {
-      this.checkspc = hasSpaces;
-      if (this.checkspc) {
-        const words = msg.split(' ');
-        this.processFreightShop(words[1]);
-      } else {
-        const botMessage = new Message(
-          'bot',
-          this.getShipReqByDocNo(msg, 'RATE'),
-          'text'
-        );
-        setTimeout(() => {
-          this.conversation.next([botMessage]);
-        }, 2000);
-      }
-    } else if (msgwords[0].toLowerCase() === 'shipto') {
+      }})
+    if (msgwords[0].toLowerCase() === 'shipto') {
       // Normalize the message to check for spaces or formatting
       if (msg.toLowerCase().includes('ship to')) {
         this.checkspc = true; // Handle cases with spaces like "ship to"
@@ -831,16 +831,18 @@ export class CopilotchatbotService {
     const columns = utilityService.getCopilotColumns();
 
     // Array to store the final transformed data
-    const transformedData = data.map(item => {
+    const transformedData = data.map((item) => {
       // Build each row based on the defined columns
       const row = {};
-      columns.forEach(column => {
+      columns.forEach((column) => {
         let fieldValue = utilityService.getNestedValue(item, column.fieldName);
 
         // If the field type is 'Date', format the date to 'MM/dd/yyyy'
         if (column.fieldType === 'Date' && fieldValue) {
           const date = new Date(fieldValue);
-          fieldValue = isNaN(date.getTime()) ? fieldValue : date.toLocaleDateString('en-US');
+          fieldValue = isNaN(date.getTime())
+            ? fieldValue
+            : date.toLocaleDateString('en-US');
         }
 
         row[column.header] = fieldValue;
@@ -862,7 +864,6 @@ export class CopilotchatbotService {
       next: (data) => {
         // Verify 'details' key exists and is an object
         if (data && data.length > 0) {
-
           if (
             data[0].hasOwnProperty('details') &&
             typeof data[0].details === 'object'
@@ -870,10 +871,19 @@ export class CopilotchatbotService {
             this.gridData = data;
             this.copilotColumns = this.utilityService.getCopilotColumns();
             // const widths = this.utilityService.calculateColumnWidths(data, this.copilotColumns);
-            const transformedData = this.buildDataArray(data, this.utilityService);
-            this.calculateWidthsAndEmit(transformedData, 'copilot-json-array');
-            const columnWidth = this.utilityService.calculateColumnWidths(transformedData);
-            const firstFiveColumnWidth = columnWidth['Request ID'] + columnWidth['Created Date'] + columnWidth['Ship Date'] + columnWidth['Shipment Type'] + columnWidth['Carrier Name'];
+            const transformedData = this.buildDataArray(
+              data,
+              this.utilityService
+            );
+            // this.calculateWidthsAndEmit(transformedData, this.copilotColumns, 'copilot-json-array');
+            const columnWidth =
+              this.utilityService.calculateColumnWidths(transformedData);
+            const firstFiveColumnWidth =
+              columnWidth['Request ID'] +
+              columnWidth['Created Date'] +
+              columnWidth['Ship Date'] +
+              columnWidth['Shipment Type'] +
+              columnWidth['Carrier Name'];
             this.conversation.next([
               new Message(
                 'bot',
@@ -893,7 +903,7 @@ export class CopilotchatbotService {
             this.gridData = data;
             const alignmentKeys = keys.reduce((acc, key) => {
               // Check if all values for this key are numeric
-              const isNumeric = data.every(item => this.isNumber(item[key]));
+              const isNumeric = data.every((item) => this.isNumber(item[key]));
               if (isNumeric) {
                 acc[key] = true; // Store alignment as 'right' for numeric keys
               } else {
@@ -901,7 +911,7 @@ export class CopilotchatbotService {
               }
               return acc;
             }, {});
-            this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
+            // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
             const columnWidth = this.utilityService.calculateColumnWidths(data);
             this.conversation.next([
               new Message(
@@ -917,8 +927,10 @@ export class CopilotchatbotService {
               ),
             ]);
           }
-        }
-        else if (data.hasOwnProperty('type') && data.type === 'LABEL_MULTIPLE') {
+        } else if (
+          data.hasOwnProperty('type') &&
+          data.type === 'LABEL_MULTIPLE'
+        ) {
           this.conversation.next([
             new Message(
               'bot',
@@ -939,8 +951,7 @@ export class CopilotchatbotService {
               'shipping-label-array'
             ),
           ]);
-        }
-        else if (data.hasOwnProperty('type') && data.type === 'LABEL') {
+        } else if (data.hasOwnProperty('type') && data.type === 'LABEL') {
           this.conversation.next([
             new Message(
               'bot',
@@ -954,6 +965,8 @@ export class CopilotchatbotService {
               'shipping-label'
             ),
           ]);
+        }else if(data.hasOwnProperty('type') && data.type === 'RATE'){
+          // do nothing as it is handled else where 
         } else {
           this.sendBotResponse('Sorry, I could not understand your query.');
         }
@@ -998,6 +1011,7 @@ export class CopilotchatbotService {
 
   idforHU: any;
   getShipReqByDocNo(docno: string, type: string) {
+    let msg = docno;
     let messagereturn: string = '';
     this.xfservice.getShipRequest(docno).subscribe((data) => {
       let error = '';
@@ -1127,7 +1141,7 @@ export class CopilotchatbotService {
               this.conversation.next([botMessage]);
             }, 1000);
             this.getpaccurateinfo(incomingItemsInfo).subscribe(
-              (paccurresponse) => { }
+              (paccurresponse) => {}
             );
           } else if (type == 'PACKSHIP') {
             let custommsg: any =
@@ -1147,7 +1161,7 @@ export class CopilotchatbotService {
               this.conversation.next([botMessage]);
             }, 1000);
             this.getpaccurateinfo(incomingItemsInfo).subscribe(
-              (paccurresponse) => { }
+              (paccurresponse) => {}
             );
             incomingItemsInfo.forEach((item) => {
               this.products.push({
@@ -1160,7 +1174,7 @@ export class CopilotchatbotService {
                 UnitWeight: item.UnitWeight,
               });
             });
-            this.packAllItems(this.shiprequest, 'SHIP');
+            this.packAllItems(this.shiprequest, 'SHIP', msg);
           } else {
             let custommsg: any =
               'Delivery ' +
@@ -1192,7 +1206,7 @@ export class CopilotchatbotService {
                 UnitWeight: item.UnitWeight,
               });
             });
-            this.packAllItems(this.shiprequest, 'SHIP');
+            this.packAllItems(this.shiprequest, 'SHIP', msg);
           }
         }
       } catch (e) {
@@ -1206,7 +1220,7 @@ export class CopilotchatbotService {
   products: any = [];
   packedItems: any = [];
   messagereturn: string = '';
-  packAllItems(shipmentData, type): void {
+  packAllItems(shipmentData, type, msg): void {
     // Prepare valid products by updating partialQuantity to balanceQuantity
     if (type === 'RATE') {
       const validProducts = this.products
@@ -1262,11 +1276,9 @@ export class CopilotchatbotService {
         })),
         SpecialServices: {},
         Weightunits: totalWeight.toFixed(2), // Set the total weight, rounded to 2 decimal places
-        DimensionUnits: dimensionUnits, // Use dimension units from the first product
         id: this.idforHU,
         IsInternal: true,
       };
-
       this.ShipNowService.packAllItems(payload).subscribe(
         (response) => {
           console.log(response);
@@ -1282,7 +1294,7 @@ export class CopilotchatbotService {
                   IsDG: false,
                   UnitCost: '', // Map UnitCost if needed
                   UnitWeight: item.UnitWeight,
-                  Dimension: item.Dimension || '10X10X10', // Map Dimension if available
+                  Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension), // Map Dimension if available
                   HTSCode: '',
                   ECCN: '',
                   UN: '',
@@ -1307,7 +1319,7 @@ export class CopilotchatbotService {
               Sno: 1,
               HU: res.HU, // Example HU, map as needed
               Weight: totalWeight.toString(),
-              Dimension: item.Dimension || '', // Add dimension from response if available
+              Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension, // Add dimension from response if available
               PackageSpecialServiceTyeps: [],
             }));
 
@@ -1324,7 +1336,7 @@ export class CopilotchatbotService {
 
             console.log('Updated Shipment Data:', this.shipment);
             // Call BookShipment as before
-            this.makeAPIcallFeight(this.shipment);
+            this.makeAPIcallFeight(this.shipment,msg);
 
             console.log(this.shipment);
           }
@@ -1561,6 +1573,7 @@ export class CopilotchatbotService {
 
   processFreightShop(docno: string): void {
     this.xfservice.getShipRequest(docno).subscribe((docdata) => {
+      const msg = 'Rate shopping for Delivery ' + docno;
       let error = '';
       if (docdata.length == '') {
         error = 'Invalid Doc Number';
@@ -1583,12 +1596,16 @@ export class CopilotchatbotService {
         }, 200);
 
         this.shipment = docdata[0].details;
-        this.shiprequest = docdata?.[0]?.details;
-        this.idforHU = docdata?.[0]?.id;
+        this.shiprequest = docdata[0]?.details;
+        this.idforHU = docdata[0]?.id;
         console.log(this.shiprequest);
 
         // Extract ItemsInfo from Packages or InternationalDetails
-        const incomingItemsInfo = docdata?.[0]?.details.Items || [];
+        const incomingItemsInfo =
+          docdata[0]?.details.Packages.length === 0
+            ? docdata[0]?.details.Items
+            : docdata[0]?.details.Packages[0].ItemsInfo;
+        // const incomingItemsInfo = [];
         console.log(incomingItemsInfo);
 
         // Append incoming ItemsInfo to existing products
@@ -1607,14 +1624,20 @@ export class CopilotchatbotService {
             deducted: false, // Add any other necessary fields
             Quantity: item.Quantity,
             UnitWeight: item.UnitWeight,
+            Dimension: item.Dimension
           });
         });
-        this.packAllItems(this.shiprequest, 'RATE');
+        if(docdata[0]?.details.Packages.length !== 0){
+          this.makeAPIcallFeight(this.shipment,msg);
+        }else{
+          this.packAllItems(this.shiprequest, 'RATE', msg);
+        }
+
       }
     });
   }
 
-  makeAPIcallFeight(shipment): void {
+  makeAPIcallFeight(shipment,msg): void {
     this.FreightShopResult = [];
     this.xfservice.getLocationMasterData().subscribe((data) => {
       this.LocationMasterData = data;
@@ -1662,361 +1685,278 @@ export class CopilotchatbotService {
           // rateRequest[index].CarrierDetails.ShippingAccount = acc.Account;
           // rateRequest[index].CarrierDetails.PaymentType = 'Sender';
 
-          rateRequest[0].CarrierDetails.Carrier = 'FedEx';
-          rateRequest[0].CarrierDetails.UserId =
-            'l70c717f3eaf284dc9af42169e93874b6e';
-          rateRequest[0].CarrierDetails.Password =
-            '7f271bf486084e8f8073945bb7e6a020';
-          rateRequest[0].CarrierDetails.ShippingAccount = '740561073';
-          rateRequest[0].CarrierDetails.PaymentType = 'Sender';
+          // rateRequest[0].CarrierDetails.Carrier = 'FedEx';
+          // rateRequest[0].CarrierDetails.UserId =
+          //   'l70c717f3eaf284dc9af42169e93874b6e';
+          // rateRequest[0].CarrierDetails.Password =
+          //   '7f271bf486084e8f8073945bb7e6a020';
+          // rateRequest[0].CarrierDetails.ShippingAccount = '740561073';
+          // rateRequest[0].CarrierDetails.PaymentType = 'Sender';
 
           //console.log("Rate_Request_" + "FedEx" + "_" + JSON.stringify(rateRequest[index]));
 
           //rateResponse.push(this.xfservice.processRateShop(rateRequest[index], rateRequest[index].CarrierDetails['Carrier'] + 'Rate'))
-          const request = new XMLHttpRequest();
-          const method = 'POST';
-          const url =
-            environment.shipapiurl +
-            '/' +
-            rateRequest[0].CarrierDetails['Carrier'] +
-            'Rate';
-          const packObj = rateRequest[0];
-          request.open(method, url, true);
-          request.setRequestHeader('Content-Type', 'application/json');
-          request.onreadystatechange = () => {
-            if (request.readyState === XMLHttpRequest.DONE) {
-              const status = request.status;
-              if (status === 0 || (status >= 200 && status < 400)) {
-                try {
-                  const packResponse = JSON.parse(request.responseText);
-                  rateResponse.push(packResponse);
 
-                  rateRequest[0].CarrierDetails.Carrier = 'UPS';
-                  rateRequest[0].CarrierDetails.UserId =
-                    '6ljUpEbuu1OlOk7ow932lsxXHISUET0WKjTn59GzQ5MRdEbA';
-                  rateRequest[0].CarrierDetails.Password =
-                    'ioZmsfcbrzlWfGh7wGMhqHL6sY4EAaKzZObullipni0cEGJGChjFmGpkcdCWQynK';
-                  rateRequest[0].CarrierDetails.ShippingAccount = 'B24W72';
-                  rateRequest[0].CarrierDetails.PaymentType = 'Sender';
-
-                  const upsrequest = new XMLHttpRequest();
-                  const method = 'POST';
-                  const url = environment.shipapiurl + '/UPSRate';
-                  const upspackObj = rateRequest[0];
-                  upsrequest.open(method, url, true);
-                  upsrequest.setRequestHeader(
-                    'Content-Type',
-                    'application/json'
-                  );
-                  upsrequest.onreadystatechange = () => {
-                    if (upsrequest.readyState === XMLHttpRequest.DONE) {
-                      const upsstatus = upsrequest.status;
-                      if (
-                        upsstatus === 0 ||
-                        (upsstatus >= 200 && upsstatus < 400)
-                      ) {
-                        const upspackResponse = JSON.parse(
-                          upsrequest.responseText
-                        );
-                        rateResponse.push(upspackResponse);
-
-                        let ABFdata: any[] = [];
-                        ABFdata = [
-                          {
-                            Carrier: 'ABF Freight',
-                            AccountNumber: '',
-                            serviceCode: 'STND',
-                            serviceName: 'Standard',
-                            publishedFreight: '206.13',
-                            discountFreight: '206.13',
-                            expectedDeliveryDate: '2024-09-17',
-                            transitDays: '1 Day',
-                          },
-                          {
-                            Carrier: 'ABF Freight',
-                            AccountNumber: '',
-                            serviceCode: 'GTD_NOON',
-                            serviceName: 'Time Critical by noon',
-                            publishedFreight: '407.00',
-                            discountFreight: '407.00',
-                            expectedDeliveryDate: '2024-09-17',
-                            transitDays: '2024-09-17',
-                          },
-                          {
-                            Carrier: 'ABF Freight',
-                            AccountNumber: '',
-                            serviceCode: 'GTD_PM',
-                            serviceName: 'Time Critical by 5pm',
-                            publishedFreight: '370.00',
-                            discountFreight: '370.00',
-                            expectedDeliveryDate: '2024-09-17',
-                            transitDays: '2024-09-17',
-                          },
-                        ];
-
-                        // Loop through ABFdata and push each item to rateResponse
-                        ABFdata.forEach((item) => {
-                          rateResponse.push(item);
-                        });
-
-                        let RLData: any[] = [];
-                        RLData = [
-                          {
-                            Carrier: 'RandL Freight',
-                            AccountNumber: '',
-                            serviceCode: 'STD',
-                            serviceName: 'Standard Service',
-                            publishedFreight: 670.62,
-                            discountFreight: 670.62,
-                            expectedDeliveryDate: '2024-09-17T00:00:00.000Z',
-                            transitDays: 1,
-                            surCharges: [
-                              {
-                                type: '',
-                                description: 'Class: 50',
-                                amount: '$3.42',
-                              },
-                              {
-                                type: 'MINIMUM',
-                                description: 'Minimum Charge',
-                                amount: '$670.62',
-                              },
-                              {
-                                type: 'DISCNT',
-                                description: 'R+L Discount Saves This Much',
-                                amount: '$435.90',
-                              },
-                              {
-                                type: 'DISCNF',
-                                description: 'Discounted Freight Charge',
-                                amount: '$234.72',
-                              },
-                              {
-                                type: 'FUEL',
-                                description: 'Fuel Surcharge',
-                                amount: '$71.12',
-                              },
-                              {
-                                type: 'NET',
-                                description: 'Net Charge',
-                                amount: '$305.84',
-                              },
-                            ],
-                          },
-                          {
-                            Carrier: 'RandL Freight',
-                            AccountNumber: '',
-                            serviceCode: 'GSDS',
-                            serviceName: 'Guaranteed Service',
-                            publishedFreight: 729.22,
-                            discountFreight: 729.22,
-                            expectedDeliveryDate: '2024-09-17T00:00:00.000Z',
-                            transitDays: 1,
-                            surCharges: [
-                              {
-                                type: '',
-                                description: 'Class: 50',
-                                amount: '$3.42',
-                              },
-                              {
-                                type: 'MINIMUM',
-                                description: 'Minimum Charge',
-                                amount: '$670.62',
-                              },
-                              {
-                                type: 'DISCNT',
-                                description: 'R+L Discount Saves This Much',
-                                amount: '$435.90',
-                              },
-                              {
-                                type: 'DISCNF',
-                                description: 'Discounted Freight Charge',
-                                amount: '$234.72',
-                              },
-                              {
-                                type: 'FUEL',
-                                description: 'Fuel Surcharge',
-                                amount: '$71.12',
-                              },
-                              {
-                                type: 'NET',
-                                description: 'Net Charge',
-                                amount: '$305.84',
-                              },
-                            ],
-                          },
-                        ];
-                        RLData.forEach((item) => {
-                          rateResponse.push(item);
-                        });
-
-                        rateResponse.forEach((rateres) => {
-                          this.FreightShopResult =
-                            this.FreightShopResult.concat(rateres);
-                        });
-                        const jsonarr: any = this.handleMissingTransitDays(
-                          this.FreightShopResult
-                        );
-                        (jsonarr || []).forEach((item: any) => {
-                          if (item.expectedDeliveryDate) {
-                            item.expectedDeliveryDate =
-                              this.datePipe.transform(
-                                item?.expectedDeliveryDate,
-                                'yyyy-MM-dd HH:mm:ss'
-                              ) || '';
-                          }
-                        });
-                        const lowestDiscountFreight = jsonarr.reduce(
-                          (prev, curr) => {
-                            return curr.discountFreight < prev.discountFreight
-                              ? curr
-                              : prev;
-                          }
-                        ).discountFreight;
-                        const updatedjsonarr = jsonarr.map((item) => ({
-                          ...item,
-                          isLowestlowestDiscountFreight:
-                            item.discountFreight === lowestDiscountFreight,
-                        }));
-                        // const botMessage = new Message(
-                        //   'bot',
-                        //   updatedjsonarr,
-                        //   'custom-text'
-                        // );
-                        const keys = Object.keys(updatedjsonarr[1]);
-                        
-                        const alignmentKeys = keys.reduce((acc, key) => {
-                          // Check if all values for this key are numeric
-                          const isNumeric = updatedjsonarr.every(item => this.isNumber(item[key]));
-                          if (isNumeric) {
-                            acc[key] = true; // Store alignment as 'right' for numeric keys
-                          } else {
-                            acc[key] = false; // Default to 'left' alignment for non-numeric keys
-                          }
-                          return acc;
-                        }, {});
-                        this.calculateWidthsAndEmit(updatedjsonarr, 'copilot-simple-json-array')
-                        const columnWidth = this.utilityService.calculateColumnWidths(updatedjsonarr);
-                        // Calculate the width of the first five columns, or fewer if not available
-                        // const firstFiveColumnWidth = keys.slice(0, 5).reduce((totalWidth, key) => {
-                        //   return totalWidth + (columnWidth[key] || 0); // Only add width if it exists
-                        // }, 0);
-                        const botMessage = new Message(
-                          'bot',
-                          {
-                            keys: keys,
-                            content: updatedjsonarr,
-                            copilotInputMsg: "Rate Response",
-                            columnWidths: columnWidth,
-                            alignmentKeys: alignmentKeys,
-                            // firstFiveColumnWidth: firstFiveColumnWidth
-                          },
-                          'copilot-simple-json-array'
-                        );
-                        setTimeout(() => {
-                          this.conversation.next([botMessage]);
-                        }, 1000);
-                        // rateRequest[0].CarrierDetails.Carrier = "ABF";
-                        // rateRequest[0].CarrierDetails.UserId = "ABFESHIPJET";
-                        // rateRequest[0].CarrierDetails.Password = "Legacy!@3";
-                        // rateRequest[0].CarrierDetails.AccessKey = "JVG9SX85";
-                        // rateRequest[0].CarrierDetails.ShippingAccount = "";
-                        // rateRequest[0].CarrierDetails.PaymentType = 'Sender';
-                        // const abfrequest = new XMLHttpRequest();
-                        // const method = 'POST';
-                        // const url = 'https://shipapiv2.cfapps.eu10-004.hana.ondemand.com/' + 'abfRate';
-                        // const abfpackObj = rateRequest[0];
-                        // abfrequest.open(method, url, true);
-                        // abfrequest.setRequestHeader('Content-Type', 'application/json');
-                        // abfrequest.onreadystatechange = () => {
-                        //   if (abfrequest.readyState === XMLHttpRequest.DONE) {
-                        //     const abfstatus = abfrequest.status;
-                        //     if (abfstatus === 0 || (abfstatus >= 200 && abfstatus < 400)) {
-                        //       const abfpackResponse = JSON.parse(abfrequest.responseText);
-                        //       rateResponse.push(abfpackResponse);
-
-                        //       rateRequest[0].CarrierDetails.Carrier = "RL";
-                        //       rateRequest[0].CarrierDetails.AccessKey = "ItO0YzFzIxZ1Q0MWQtZWNlZi00MDVkLTgxYzNGNiQlMzMTkTC";
-                        //       rateRequest[0].CarrierDetails.PaymentType = 'Sender';
-
-                        //       const rlrequest = new XMLHttpRequest();
-                        //       const method = 'POST';
-                        //       const url = 'https://shipapiv2.cfapps.eu10-004.hana.ondemand.com/' + 'RLRate';
-                        //       const rlpackObj = rateRequest[0];
-                        //       rlrequest.open(method, url, true);
-                        //       rlrequest.setRequestHeader('Content-Type', 'application/json');
-                        //       rlrequest.onreadystatechange = () => {
-                        //       if (rlrequest.readyState === XMLHttpRequest.DONE) {
-                        //         const rlstatus = rlrequest.status;
-                        //       if (rlstatus === 0 || (rlstatus >= 200 && rlstatus < 400)) {
-                        //         const rlpackResponse = JSON.parse(rlrequest.responseText);
-                        //         rateResponse.push(rlpackResponse);
-
-                        //         // rateResponse.forEach(rateres => {
-                        //         // this.FreightShopResult = this.FreightShopResult.concat(rateres);
-                        //         // })
-                        //         // const jsonarr: Array<{}> = this.handleMissingTransitDays(this.FreightShopResult);
-                        //         // const botMessage = new Message('bot', jsonarr,'json-array');
-                        //         //   setTimeout(()=>{
-                        //         //   this.conversation.next([botMessage]);
-                        //         //   }, 1000);
-
-                        //         rateResponse.forEach(rateres => {
-                        //           this.FreightShopResult = this.FreightShopResult.concat(rateres);
-                        //           })
-                        //           const jsonarr: any = this.handleMissingTransitDays(this.FreightShopResult);
-                        //           (jsonarr || []).forEach((item: any) => {
-                        //             if(item.expectedDeliveryDate) {
-                        //               item.expectedDeliveryDate = this.datePipe.transform(item?.expectedDeliveryDate, 'yyyy-MM-dd HH:mm:ss') || '';
-                        //             }
-                        //           })
-                        //           const lowestDiscountFreight = jsonarr.reduce((prev, curr) => {
-                        //             return curr.discountFreight < prev.discountFreight ? curr : prev;
-                        //           }).discountFreight;
-                        //           const updatedjsonarr = jsonarr.map(item => ({
-                        //             ...item,
-                        //             isLowestlowestDiscountFreight: item.discountFreight === lowestDiscountFreight
-                        //           }));
-                        //           const botMessage = new Message('bot', updatedjsonarr,'json-array');
-                        //             setTimeout(()=>{
-                        //             this.conversation.next([botMessage]);
-                        //             }, 1000);
-
-                        //           }
-                        //         }
-                        //       };rlrequest.send(JSON.stringify(rlpackObj));
-
-                        //     }
-                        //   }
-                        // };abfrequest.send(JSON.stringify(abfpackObj));
-                      }
-                    }
-                  };
-                  upsrequest.send(JSON.stringify(upspackObj));
-                } catch (e) {
-                  alert(e);
-                  console.error(e);
-                }
-              } else {
-                console.log(status);
-              }
-            }
+          const sendRateRequestPromise = (payload: any, carrier: string) => {
+            return new Promise((resolve, reject) => {
+              this.ShipNowService.sendRateRequest(payload, carrier).subscribe({
+                next: (response) => {
+                  if (response.status === 'Error') {
+                    reject('Error occurred in response.');
+                  } else {
+                    resolve(response);
+                  }
+                },
+                error: (err) => {
+                  reject(`Error in API call: ${err}`);
+                },
+              });
+            });
           };
-          request.send(JSON.stringify(packObj));
 
-          // console.log("Rate_Response_" + acc.CarrierName + "_" + JSON.stringify(rateResponse));
-          // });
+          if (this.shipment) {
+            const rateRequests = activeCarrierAccounts.map(async (account) => {
+              const carrierName =
+                account.CarrierName === 'FedEx Freight'
+                  ? 'FedExFreight'
+                  : account.CarrierName;
 
+              // Create a customized `rateRequest` for each carrier
+              const request = {
+                ...rateRequest[0], // Clone the base request object
+                CarrierDetails: {
+                  ...rateRequest[0].CarrierDetails,
+                  Carrier: carrierName,
+                  UserId: account.UserId,
+                  Password: account.Password,
+                  ShippingAccount: account.Account,
+                  AccessKey: account.AccessKey,
+                },
+              };
+
+              try {
+                // Await `sendRateRequestPromise` to ensure it completes before moving on
+                const response = await sendRateRequestPromise(
+                  request,
+                  carrierName
+                );
+                console.log(`Response for ${carrierName}:`, response); // Log each response
+                return response; // Return the resolved response for `Promise.allSettled`
+              } catch (error) {
+                console.error(`Error for ${carrierName}:`, error);
+                return []; // Return an empty array or handle the error as needed
+              }
+            });
+
+            // Combine all responses using Promise.all
+            Promise.allSettled(rateRequests)
+              .then((results) => {
+                // Process each fulfilled or rejected result
+                setTimeout(() => {
+                  results.forEach((result, index) => {
+                    if (
+                      result.status === 'fulfilled' &&
+                      Array.isArray(result.value)
+                    ) {
+                      // Successful responses are in `result.value`
+                      console.log(`Result ${index} fulfilled:`, result.value);
+                      this.FreightShopResult.push(...result.value); // Assuming `result.value` is an array
+                    } else {
+                      // Rejected responses are in `result.reason`
+                      console.error(
+                        `Result ${index} rejected:`,
+                        result || 'No reason provided'
+                      );
+                    }
+                  });
+                  console.log('Combined Responses:', this.FreightShopResult);
+                  const rateData = this.FreightShopResult;
+                  const formattedData = rateData.map(item => {
+                    const publishedFreight =  Number(item.publishedFreight).toFixed(2);
+                    const discountFreight =  Number(item.discountFreight*0.7).toFixed(2);
+                    return{
+                      Carrier: item.Carrier,
+                      serviceName: item.serviceName,
+                      publishedFreight: `$${publishedFreight}`,
+                      discountFreight: `$${discountFreight}`,
+                      expectedDeliveryDate: this.utilityService.formatDateToMMDDYYYYWithDay(item.expectedDeliveryDate),
+                      transitDays: this.utilityService.getTransitDays(item.expectedDeliveryDate)
+                    }});
+                  const rateColumns = this.utilityService.getRateColumns();
+                  // const widths = this.utilityService.calculateColumnWidths(data, this.copilotColumns);
+                  // const transformedData = this.buildDataArray( rateData,this.utilityService);
+                  // this.calculateWidthsAndEmit(rateData, rateColumns,'copilot-rate-json-array');
+                  const columnWidth = this.utilityService.calculateColumnWidths(formattedData);
+                  const firstFiveColumnWidth =
+                    columnWidth['Carrier'] +
+                    columnWidth['serviceName'] +
+                    columnWidth['publishedFreight'] +
+                    columnWidth['discountFreight'] +
+                    columnWidth['expectedDeliveryDate'];
+                  this.conversation.next([
+                    new Message(
+                      'bot',
+                      {
+                        content: formattedData,
+                        copilotInputMsg: msg,
+                        columnWidths: columnWidth,
+                        firstFiveColumnWidth: firstFiveColumnWidth,
+                      },
+                      'copilot-rate-json-array'
+                    ),
+                  ]);
+
+                  // const updateJsonArr = this.FreightShopResult
+                  // const keys = Object.keys(updateJsonArr[1]);
+
+                  // const alignmentKeys = keys.reduce((acc, key) => {
+                  //   // Check if all values for this key are numeric
+                  //   const isNumeric = updateJsonArr.every((item) =>
+                  //     this.isNumber(item[key])
+                  //   );
+                  //   if (isNumeric) {
+                  //     acc[key] = true; // Store alignment as 'right' for numeric keys
+                  //   } else {
+                  //     acc[key] = false; // Default to 'left' alignment for non-numeric keys
+                  //   }
+                  //   return acc;
+                  // }, {});
+
+                  // this.calculateWidthsAndEmit(updateJsonArr,'copilot-simple-json-array');
+                  // const columnWidth = this.utilityService.calculateColumnWidths(updateJsonArr);
+                  // // Calculate the width of the first five columns, or fewer if not available
+                  // // const firstFiveColumnWidth = keys.slice(0, 5).reduce((totalWidth, key) => {
+                  // //   return totalWidth + (columnWidth[key] || 0); // Only add width if it exists
+                  // // }, 0);
+                  // const botMessage = new Message(
+                  //   'bot',
+                  //   {
+                  //     keys: keys,
+                  //     content: updateJsonArr,
+                  //     copilotInputMsg: 'Rate Response',
+                  //     columnWidths: columnWidth,
+                  //     alignmentKeys: alignmentKeys,
+                  //     // firstFiveColumnWidth: firstFiveColumnWidth
+                  //   },
+                  //   'copilot-simple-json-array'
+                  // );
+                  // setTimeout(() => {
+                  //   this.conversation.next([botMessage]);
+                  // }, 1000);
+                }, 0);
+                console.log('Combined Responses:', this.FreightShopResult);
+
+                // Further processing for matched and unmatched items
+                // this.FreightShopResult = this.FreightShopResult.filter((item) => {
+                //     const isMatched = this.carrierServices.some(
+                //         (carrier) =>
+                //             carrier.CarrierName === item.Carrier &&
+                //             carrier.ServiceCode === item.serviceCode
+                //     );
+
+                //     if (isMatched) {
+                //         this.matchedArray.push(item);
+                //     } else {
+                //         this.unmatchedArray.push(item);
+                //     }
+
+                //     return isMatched; // Keep only matched items in FreightShopResult
+                // });
+
+                // console.log("Matched Array:", this.matchedArray);
+                // console.log("Unmatched Array:", this.unmatchedArray);
+
+                // Update minimum freight after successful response
+                // this.updateMinFreight();
+              })
+              .catch((error) => {
+                console.error('Error in processing rate requests:', error);
+                // Handle error here if necessary
+              });
+            //     Promise.all(rateRequests).then((responses: any[]) => {
+            //     // Flatten the array of arrays into a single array
+            //     this.FreightShopResult = responses.reduce((acc, response) => acc.concat(response), []);
+            //     console.log('Combined Responses:', this.FreightShopResult);
+
+            //     // Filter and separate matched and unmatched responses
+            //     // this.FreightShopResult = this.FreightShopResult.filter((item) => {
+            //     //     const isMatched = this.carrierServices.some(
+            //     //         (carrier) =>
+            //     //             carrier.CarrierName === item.Carrier &&
+            //     //             carrier.ServiceCode === item.serviceCode
+            //     //     );
+
+            //     //     if (isMatched) {
+            //     //         this.matchedArray.push(item);
+            //     //     } else {
+            //     //         this.unmatchedArray.push(item);
+            //     //     }
+
+            //     //     return isMatched; // Keep only matched items in FreightShopResult
+            //     // });
+
+            //     // console.log("Matched Array:", this.matchedArray);
+            //     // console.log("Unmatched Array:", this.unmatchedArray);
+
+            //     // // Update minimum freight after successful response
+            //     // this.updateMinFreight();
+            // })
+            // .catch((error) => {
+            //     console.error('Error in processing rate requests:', error);
+
+            //     setTimeout(() => {
+            //         console.log('inside setTimeout', rateRequest[0]);
+            //         this.FreightShopResult = this.FreightShopResult.filter((item) => {
+            //             // Process unmatched items if necessary
+            //             // const isMatched = this.carrierServices.some(
+            //             //     (carrier) =>
+            //             //         carrier.CarrierName === item.Carrier &&
+            //             //         carrier.ServiceCode === item.serviceCode
+            //             // );
+
+            //             // if (isMatched) {
+            //             //     this.matchedArray.push(item);
+            //             // } else {
+            //             //     this.unmatchedArray.push(item);
+            //             // }
+
+            //             // return isMatched; // Return true if matched to keep in the filtered result
+            //         });
+
+            //         // console.log("Matched Array after error:", this.matchedArray);
+            //         // console.log("Unmatched Array after error:", this.unmatchedArray);
+
+            //         // // Attempt to update minimum freight if data is available
+            //         // if (this.FreightShopResult.length > 0) {
+            //         //     this.updateMinFreight();
+            //         // } else {
+            //         //     this.selectedFreightProduct = null;
+            //         //     console.log('No valid freight data available to select.');
+            //         // }
+            //     }, 2500);
+            //   });
+          }
           forkJoin(rateResponse).subscribe(
             (res) => {
               this.FreightShopResult = [];
-              rateResponse.forEach((rateres) => {
+              res.forEach((rateres) => {
                 this.FreightShopResult = this.FreightShopResult.concat(rateres);
               });
+              //console.log(this.handleMissingTransitDays(this.FreightShopResult));
+
+              // this.FreightShopResult = this.FreightShopResult.map((item) => {
+              //   return {
+              //     ...item, // Spread the original properties
+              //     expectedDeliveryDate: item.expectedDeliveryDate.replace('T', ' ') // Replace "T" with a space
+              //   };
+              // });
+              // console.log(this.FreightShopResult);
               const jsonarr: Array<{}> = this.handleMissingTransitDays(
                 this.FreightShopResult
               );
-              const botMessage = new Message('bot', jsonarr, 'custom-text');
+              //const finaljsonarr: Array<{}> = this.formatDateTime(jsonarr);
+
+              const botMessage = new Message('bot', jsonarr, 'json-array');
               setTimeout(() => {
                 this.conversation.next([botMessage]);
               }, 1000);
@@ -2025,34 +1965,9 @@ export class CopilotchatbotService {
               // alert('An error occurred:' + error);
             }
           );
-          // forkJoin(rateResponse).subscribe((res) => {
-
-          //   this.FreightShopResult = [];
-          //   res.forEach(rateres => {
-          //     this.FreightShopResult = this.FreightShopResult.concat(rateres);
-          //   })
-          //   //console.log(this.handleMissingTransitDays(this.FreightShopResult));
-
-          //   // this.FreightShopResult = this.FreightShopResult.map((item) => {
-          //   //   return {
-          //   //     ...item, // Spread the original properties
-          //   //     expectedDeliveryDate: item.expectedDeliveryDate.replace('T', ' ') // Replace "T" with a space
-          //   //   };
-          //   // });
-          //   // console.log(this.FreightShopResult);
-          //   const jsonarr: Array<{}> = this.handleMissingTransitDays(this.FreightShopResult);
-          //   //const finaljsonarr: Array<{}> = this.formatDateTime(jsonarr);
-
-          //   const botMessage = new Message('bot', jsonarr,'json-array');
-          //     setTimeout(()=>{
-          //       this.conversation.next([botMessage]);
-          //     }, 1000);
-
-          // }, error => {
-          //   // alert('An error occurred:' + error);
-          // });
         }
       }
+      this.products = [];
     });
   }
   companyName: any;
@@ -2158,7 +2073,8 @@ export class CopilotchatbotService {
             galleryImagesArray.push(newGalleryImages);
             console.log(galleryImagesArray);
             // Pick the last set of images for rendering
-            const latestGalleryImages = galleryImagesArray[galleryImagesArray.length - 1];
+            const latestGalleryImages =
+              galleryImagesArray[galleryImagesArray.length - 1];
             // Now that the new Blob URLs are generated, set oldBlobUrls to the current newBlobUrls for future revocation
             oldBlobUrls = newBlobUrls;
 
@@ -2175,7 +2091,6 @@ export class CopilotchatbotService {
             setTimeout(() => {
               this.conversation.next([responseMessage]);
             }, 200);
-
 
             //**************************************** */
             // const responseMessage = new Message(

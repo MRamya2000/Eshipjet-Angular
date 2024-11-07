@@ -49,6 +49,7 @@ import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
 import { ThemeService } from '../theme.service';
 import { UtilityService } from './utility.service';
+import { TableModule } from 'primeng/table';
 
 @Component({
   selector: 'app-copilot',
@@ -61,6 +62,7 @@ import { UtilityService } from './utility.service';
     GalleryModule,
     LightboxModule,
     GalleriaModule,
+    TableModule
   ],
   templateUrl: './copilot.component.html',
   styleUrl: './copilot.component.scss',
@@ -142,22 +144,7 @@ export class CopilotComponent
   
     return false;
   }
-  // isColumnNumeric(key: string): boolean {
-  //   if (!this.messages || this.messages.length === 0) return false;
-
-  //   // Find the first message that has content and check if the key is numeric
-  //   const messageWithContent = this.messages.find(
-  //     (msg) => msg.content && msg.content.content
-  //   );
-
-  //   if (messageWithContent) {
-  //     return messageWithContent.content.content.some((item) =>
-  //       this.isNumber(item[key])
-  //     );
-  //   }
-
-  //   return false;
-  // }
+  
   toggleConnectPopup(): void {
     this.showConnect = !this.showConnect;
     if (this.showConnect) {
@@ -294,6 +281,7 @@ export class CopilotComponent
   username: String;
   timeOfDay: string = '';
   copilotColumns;
+  rateColumns;
   columns: {
     header: string;
     alias: string;
@@ -313,15 +301,7 @@ export class CopilotComponent
     height: string;
   }[] = [];
 
-  colorDots: string[] = [
-    '#ff0000',
-    '#ffa500',
-    '#ffff00',
-    '#008000',
-    '#0000ff',
-    '#4b0082',
-    '#ee82ee',
-  ]; // Color dots array
+  colorDots: string[] = ['#ff0000','#ffa500','#ffff00','#008000','#0000ff','#4b0082','#ee82ee']; // Color dots array
   expandedRowIndex: number | null = null; // Keep track of the expanded row
 
   showGrid: boolean = false;
@@ -330,12 +310,18 @@ export class CopilotComponent
   shipImage: any;
   carrierName: string = '';
   shippingLabelDetails: any;
-  currentIndex: number = 0;
+  currentIndex: number = 0; 
   getKeys(obj: any): string[] {
     return Object.keys(obj);
   }
   
-
+  getTransitDays(expectedDeliveryDate: Date): number {
+    const today = new Date();
+    const expectedDate = new Date(expectedDeliveryDate);
+    const timeDiff = expectedDate.getTime() - today.getTime(); // difference in milliseconds
+    const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)); // convert to days
+    return dayDiff >= 0 ? dayDiff : 0; // return 0 if negative (past date)
+  }
 
   downloadSimpleExcel(data): void {
     const content = data?.content?.content;
@@ -425,24 +411,6 @@ export class CopilotComponent
   @ViewChild('copilotTableContainer') copilotTableContainer: ElementRef;
   @ViewChild('copilotSimpleTableContainer') copilotSimpleTableContainer: ElementRef;
   firstFiveColumnWidth: number = 0;
-  adjustColumnWidths(elementType): void {
-    this.loadDataType = elementType;
-    this.firstFiveColumnWidth =
-      this.columnWidths['Request ID'] +
-      this.columnWidths['Created Date'] +
-      this.columnWidths['Ship Date'] +
-      this.columnWidths['Shipment Type'] +
-      this.columnWidths['Carrier Name'];
-
-    Object.keys(this.columnWidths).forEach((key) => {
-      const initialWidth = this.columnWidths[key];
-      this.columnWidths[key] = initialWidth; // Keep original width, no adjustments
-    });
-    const columns = this.utilityService.getCopilotColumns();
-    
-
-    this.cdr.detectChanges();
-  }
   public formatKey(key: string): string {
     return key.replace(/_/g, ' ');
   }
@@ -609,6 +577,7 @@ export class CopilotComponent
       // this.CopilotchatbotService.messages = this.messages;
     });
     this.copilotColumns = this.utilityService.getCopilotColumns();
+    this.rateColumns = this.utilityService.getRateColumns();
     this.columns = [
       { header: 'Carrier', alias: 'Carrier', align: 'left' },
       { header: 'serviceName', alias: 'Service Name', align: 'left' },
@@ -649,16 +618,7 @@ export class CopilotComponent
     this.themeService.currentTheme$.subscribe((theme) => {
       this.currentTheme = theme;
     });
-    this.CopilotchatbotService.columnWidths$.subscribe((data) => {
-      this.columnWidths = data[0];
-      this.totalMinWidth = Object.values(data[0]).reduce(
-        (sum, width) => sum + width,
-        0
-      );
-
-      this.adjustColumnWidths(data[1]); // Adjust widths after they are set
-      console.log('Column Widths:', this.columnWidths);
-    });
+    
   }
 
   isDarkTheme(): boolean {
@@ -666,12 +626,7 @@ export class CopilotComponent
   }
   
 
-  ngAfterViewInit(): void {
-    // Ensure columns are adjusted after view initializes
-    setTimeout(() => {
-      this.adjustColumnWidths(this.loadDataType);
-    }, 0);
-  }
+  ngAfterViewInit(): void {}
 
   getValue(item: any, fieldName: string): any {
     return this.utilityService.getNestedValue(item, fieldName);
