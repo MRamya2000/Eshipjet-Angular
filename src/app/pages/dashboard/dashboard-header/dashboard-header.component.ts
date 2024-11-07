@@ -365,6 +365,8 @@ export class DashboardHeaderComponent implements OnInit {
         this.filterERPByLocation(this.xhistoryLocationId);
         this.filterForm?.get('locationid').patchValue(this.xhistoryLocationId);
         this.filterForm?.get('status').patchValue("Shipped");
+        this.form.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.details?.OrderType || 'Delivery Order');
+        this.form.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.details?.ConnectTo ||'Manual');
       }
 
     });
@@ -391,8 +393,8 @@ export class DashboardHeaderComponent implements OnInit {
       this.filterERPByLocation(selectedLocationId);
       this.populateData();
     });
-    this.form.controls['selectedFilter'].setValue('Delivery Order');
-    this.form.controls['selectedConnection'].setValue('Manual');
+    // this.form.controls['selectedFilter'].setValue('Delivery Order');
+    // this.form.controls['selectedConnection'].setValue('Manual');
     this.searchId = this.rowDataFromShipRequest.getData();
     this.form.get('searchTerm')?.setValue(this.rowDataFromShipRequest.getData());
     if(this.searchId){
