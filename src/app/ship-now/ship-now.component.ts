@@ -480,6 +480,7 @@ export class ShipNowComponent {
       packages = packages?.length && packages[0];
       this.isShippedRecord = (status == "Shipped");
       this.isFooterEnabled = !this.isShippedRecord;
+      this.checkStatus = data?.HeaderInfo?.Status;
       this.voidPayload = this.constructVoidPayload(carrierDetails, packages);
       this.VoidShipmentPayload = { "DocumentNumber": data?.HeaderInfo?.DocumentNumber, "Status": "Cancelled" }
     } catch (err) {
