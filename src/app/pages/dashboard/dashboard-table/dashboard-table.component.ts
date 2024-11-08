@@ -22,6 +22,8 @@ export class DashboardTableComponent implements OnChanges {
     this.setScrollHeight()
       this.productService.getProductsMini().then((data) => {
           this.products = data;
+          this.updateProductDate(this.shipment.ShipFrom, 0);
+          this.updateProductDate(this.shipment.ShipFrom, 1);
       });
   }
   ngOnChanges(changes: SimpleChanges): void {
@@ -41,7 +43,6 @@ export class DashboardTableComponent implements OnChanges {
       // }
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
-
       this.ngOnInit();
     }
   }
