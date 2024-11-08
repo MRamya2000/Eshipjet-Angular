@@ -717,8 +717,8 @@
   margin-top: -3px;
 }
 
-:host ::ng-deep .p-dialog {
-  height: 580px !important;
+:host ::ng-deep .p-dialog.shipHistoryPopup {
+  height: 600px !important;
 }
 ::ng-deep .flex-column > label{
   color: #514f4f  !important;

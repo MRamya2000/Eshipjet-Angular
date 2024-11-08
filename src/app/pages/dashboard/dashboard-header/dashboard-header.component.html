@@ -120,21 +120,21 @@
                    
                            <!-- HISTORY OPEN & MANIFEST LIST DIALOG  openorderloading-->
                            <p-dialog [(visible)]="history_Dialog" [modal]="true"
-                           [style]="{'width': '77%', 'height': '30vh'}" showHeader="false"  styleClass="p-fluid shipHistoryPopup">
+                           [style]="{'width': '77%', 'height': '81vh'}" showHeader="false"  styleClass="p-fluid shipHistoryPopup">
                          
                             <div class="dialog-header">
                                 <div class="grid m-0">
                                     <div class="col-10 py-0">
                                         <h4 class="mb-0">Shipment History</h4>
                                     </div>
-                                    <div class="col-2 py-0 text-right">
-                                        <img src="../../../../assets/images/close-icon.png" class="close-icon" (click)="history_Dialog = false" />
+                                    <div class="col-2 py-0 pe-0 text-right">
+                                        <img src="../../../../assets/images/close-icon.png" class="close-icon me-0" (click)="history_Dialog = false" />
                                     </div>
                                 </div>
                             </div>
 
 
-                          <div style="overflow-y: auto !important; height: 100%; overflow-x: hidden;">
+                          <div id="shipnow-shipmenthistory" style="overflow-y: auto !important; height: 100%; overflow-x: hidden;">
 
                                                                              
                            <!-- MANIFEST TABLE -->
@@ -248,7 +248,7 @@
                                   ></p-dropdown>
                                 </div>
                                 <div class="button">
-                                  <span class="d-flex align-items-center px-3 py-3"> 
+                                  <span class="d-flex align-items-center px-3 py-4"> 
                                    <button  (click)="applyFilter()" class="applyButton  mt-3" [style]="{'width': '120px','padding':'10px','margin-top':'8px','justify-content':'center'}">Apply</button>
                                    <button  (click)="removeFilter()" class="clearButton  mt-3" [style]="{'width': '120px','padding':'10px','margin-top':'8px','justify-content':'center'}">Clear</button>
                                   </span>

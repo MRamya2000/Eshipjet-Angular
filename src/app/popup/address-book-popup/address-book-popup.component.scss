@@ -158,7 +158,10 @@
   height: 77.1vh !important;
   overflow: auto !important; 
 }
-
+::ng-deep #shipnow-shipmenthistory #track-grid  .p-datatable-scrollable>.p-datatable-wrapper {     
+  padding-top: 0px !important;
+  margin-top: 10px !important;
+}
 .freight-main-table th,
 .freight-main-table td {
   border: none !important;
