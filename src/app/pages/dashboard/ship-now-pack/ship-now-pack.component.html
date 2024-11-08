@@ -251,25 +251,42 @@
       <button type="button" (click)="searchProducts()" class="m-2 btn-addressbook">Add Product</button>
       
       </div>
-      <div class="row p-3 mr-5" style="background-color:#fff;">   
-        <div class="text-center mt-1">
-          <button (click)="openPackInfoDialog('Pack')" class="btn-default-css btnPack mr-3">
-            <span class="d-flex align-items-center">
+      <div class="row p-3 mr-5" style="background-color:#fff;">  
+        <div class="col-4">
+           <div class="row mr-0">
+            <div class="col-3 ps-0">
+              <label>Scan Handling Unit</label>
+            </div>
+            <div class="col-9">
+              <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control" />
+            </div>  
+           </div>
+        </div> 
+        <div class="col-4">
+          <div class="text-center mt-1">
+            <button (click)="openPackInfoDialog('Pack')" class="btn-default-css btnPack mr-3">
+              <span class="d-flex align-items-center">
+                  <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
+                  Pack
+              </span>
+          </button>
+          <!-- (click)="packAllItems()" -->
+          <button (click)="openPackInfoDialog('PackAll')" class="btn-default-css btnPackall mr-3">
+            <span  class="d-flex align-items-center">
                 <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
-                Pack
+                Pack All
             </span>
-        </button>
-        <!-- (click)="packAllItems()" -->
-        <button (click)="openPackInfoDialog('PackAll')" class="btn-default-css btnPackall mr-3">
-          <span  class="d-flex align-items-center">
-              <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
-              Pack All
-          </span>
-      </button>   
-       <!-- <span class="total-bal mr-5">
-        TOTAL BAL QTY: {{ getTotalBalanceQuantity() }}
-       </span>      -->
+        </button>   
+         <!-- <span class="total-bal mr-5">
+          TOTAL BAL QTY: {{ getTotalBalanceQuantity() }}
+         </span>      -->
+          </div>
         </div>
+        <div class="col-4">
+          &nbsp;
+        </div>
+        
+     
         </div>
 
 

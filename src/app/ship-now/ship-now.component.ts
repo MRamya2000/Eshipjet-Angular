@@ -452,7 +452,7 @@ export class ShipNowComponent {
     { header: 'DG', label: 'DG', content: 'dg', visible: true, default: false },
     { header: 'Charges', label: 'Charges', content: 'charges', visible: true, default: true },
     { header: 'Documents', label: 'Documents', content: 'documents', visible: true, default: true },
-    { header: 'Track', label: 'Track', content: 'track', visible: true, default: false },
+    { header: 'Track', label: 'Track', content: 'track', visible: true, default: false,class:'borderBottom'},
     { header: 'AutoPack', label: 'AutoPack', content: 'AutoPack', visible: false, default: false },
     { header: 'AutoScan', label: 'AutoScan', content: 'AutoScan', visible: false, default: false },
     { header: 'Cartonization', label: 'Cartonization', content: 'Cartonization', visible: false, default: false },
