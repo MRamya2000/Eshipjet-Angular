@@ -590,8 +590,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   receiveData(data: any) {
-    this.finalColumns = data.map(col => ({ ...col }));
-    this.allColumns = data.map(col => ({ ...col }));
+    const res = structuredClone(data)
+    this.finalColumns = res.map(col => ({ ...col }));
+    this.allColumns = res.map(col => ({ ...col }));
   }
 
   closeShipScreen(): void {

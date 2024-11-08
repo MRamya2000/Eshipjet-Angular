@@ -421,7 +421,7 @@ export class LocationComponent {
  
   
 receiveData(data:any) {
-  this.finalColumns = data;
+  this.finalColumns = structuredClone(data);
 }
 
 resetForm(){

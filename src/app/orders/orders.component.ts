@@ -533,7 +533,7 @@ export class OrdersComponent {
   }
 
   receiveData(data:any) {
-    this.finalColumns = data;
+    this.finalColumns = structuredClone(data);
   }
 
 }
