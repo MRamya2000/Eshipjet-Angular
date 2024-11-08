@@ -15,7 +15,7 @@ import { DashboardHeaderComponent } from '../pages/dashboard/dashboard-header/da
 import { UserDataService } from '../services/user-data.service';
 import { ShipRequestToShipNowService } from '../services/ship-now/shiprequesttoshipnow.service';
 import { ColumnConfigService } from '../services/column-config-service';
-import { BehaviorSubject, retry } from 'rxjs';
+import { BehaviorSubject, lastValueFrom, retry } from 'rxjs';
 import { CookieService } from 'ngx-cookie-service';
 
 import { OverlayPanel } from 'primeng/overlaypanel';
@@ -166,56 +166,7 @@ export class ShipNowComponent {
         }
       }
     });
-    const payload = {
-      "locationid": this.locationId,
-      "defaultmodules": [
-        "erp",
-        "location",
-        "ordertypes",
-        "dimensions",
-        "countrylist",
-        "shipmentstatuses",
-        "costcenter",
-        "products",
-        "addressbook",
-        "packagetypes",
-        'carrierconfiguration',
-        'defaultconfiguration'
-      ]
-    }
-    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
-      this.defaultLocationService.setDefaultLocation(data);
-      this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
-      this.Original_LocationMasterData.carrierconfiguration.forEach(item=>
-        {
-          this.carrierAccounts.push({
-                "LocationId": item?.LocationId,
-                "CarrierName": item?.CarrierName,
-                "RateShop": item?.RateShop,
-                "Account": item?.carrierServices?.[0]?.Account || '',
-                "UserId": item.carrierServices?.[0]?.UserId || '',
-                "Password": item.carrierServices?.[0]?.Password || '',
-                "AccessKey": item.carrierServices?.[0]?.AccessKey || '',
-                "IsActive": true,
-                "id":''
-            })
-            item.carrierServices.forEach(service=>{
-              service.CarrierName=item?.CarrierName
-            });
-          this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
-        }
-        )
-
-      if (this.shipToFromComponent && this.shipToFromComponent?.getFormValues()) {
-        let { ShipFrom } = this.shipToFromComponent.getFormValues();
-        if (ShipFrom) {
-          this.shipFromToForRouteAndBill = ShipFrom;
-        }
-      }
-      // setTimeout(() => {
-       
-      // }, 1000);
-    });
+    this.loadLocationMaster();
     const savedTabIndex: any = this.storageService.getItem('selectedTabIndex');
     this.selectedTabIndex = savedTabIndex ? parseInt(savedTabIndex, 10) : 0;
     this.selectedFilter = this.filters[0];
@@ -1978,4 +1929,53 @@ unmatchedArray:any = [];
     this.warningPopup.showWarning(warn);
   }
 
+  async loadLocationMaster(){
+    const payload = {
+      "locationid": this.locationId,
+      "defaultmodules": [
+        "erp",
+        "location",
+        "ordertypes",
+        "dimensions",
+        "countrylist",
+        "shipmentstatuses",
+        "costcenter",
+        "products",
+        "addressbook",
+        "packagetypes",
+        'carrierconfiguration',
+        'defaultconfiguration'
+      ]
+    }
+    const data= await lastValueFrom(this.xfservice.getLocationMasterDefaultData(payload));
+      this.defaultLocationService.setDefaultLocation(data);
+      this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
+      this.Original_LocationMasterData.carrierconfiguration.forEach(item=>
+        {
+          this.carrierAccounts.push({
+                "LocationId": item?.LocationId,
+                "CarrierName": item?.CarrierName,
+                "RateShop": item?.RateShop,
+                "Account": item?.carrierServices?.[0]?.Account || '',
+                "UserId": item.carrierServices?.[0]?.UserId || '',
+                "Password": item.carrierServices?.[0]?.Password || '',
+                "AccessKey": item.carrierServices?.[0]?.AccessKey || '',
+                "IsActive": true,
+                "id":''
+            })
+            item.carrierServices.forEach(service=>{
+              service.CarrierName=item?.CarrierName
+            });
+          this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
+        }
+        )
+
+      if (this.shipToFromComponent && this.shipToFromComponent?.getFormValues()) {
+        let { ShipFrom } = this.shipToFromComponent.getFormValues();
+        if (ShipFrom) {
+          this.shipFromToForRouteAndBill = ShipFrom;
+        }
+      }
+    
+  }
 }
