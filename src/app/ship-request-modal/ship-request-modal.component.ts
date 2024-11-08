@@ -615,7 +615,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.resetShipment();
     this.thirdPartyFlag = false;
     this.businessCls = false;
-    this.docNoDisplayFlag = false;
+    // this.docNoDisplayFlag = true;
     this.saveButtontitle = 'Save';
     this.shipment.HeaderInfo.ShipmentType = 'Business';
     this.shipment.HeaderInfo.FeederSystem = 'Ship Request / Label';
@@ -883,12 +883,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   //COUNTRY CHANGE END
   processChange(value: any) {
-    this.shipment.CarrierDetails.ServiceName=null;
+    // this.shipment.CarrierDetails.ServiceName=null;
     this.shipment.CarrierDetails.ShippingAccount=null;
     if (value) {
       if (!this.shipment.CarrierDetails.PaymentType) {
         this.shipment.CarrierDetails.PaymentType = 'Sender';
       }
+      console.log(this.LocationMasterData.carrierconfiguration)
       const filterCarrier =this.LocationMasterData.carrierconfiguration.find(item=>item.CarrierName==value
         && item.LocationId == this.currentSelectedLocationid['LocationId']
       )
@@ -908,7 +909,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
         // Add the default defaultCountry to the beginning of the list
         this.ServiceList.sort((a, b) => a.ServiceName.localeCompare(b.ServiceName));
         this.ServiceList.unshift(defaultcarrierservices);
+        // console.log(this.ServiceList)
       }
+      // this.shipment.CarrierDetails.ServiceName = this.ServiceList.filter(item=> item.ServiceName)?.[0]?.ServiceName;
       this.shipment.CarrierDetails.ShippingAccount = this.ServiceList.filter(item=>item.Account)?.[0]?.Account;
       if (this.shipment.CarrierDetails.PaymentType === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType === "Receipient") {
         this.thirdPartyFlag = true;
@@ -1022,14 +1025,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
       return false;
     }
     if (!this.shipment.ShipTo.CONTACT) {
-      this.showError('Ship To Contact Name is required.');
+      this.showError('Contact Name is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.COMPANY) {
-      this.showError('Ship To Company Name is required.');
+      this.showError('Company Name is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
@@ -1037,42 +1040,42 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
 
     if (!this.shipment.ShipTo.ADDRESS_LINE1) {
-      this.showError('Ship To Address Line 1 is required.');
+      this.showError('Address Line 1 is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.ADDRESS_LINE2) {
-      this.showError('Ship To Address Line 2 is required.');
+      this.showError('Address Line 2 is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.CITY) {
-      this.showError('Ship To City is required.');
+      this.showError('City is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.STATE) {
-      this.showError('Ship To State is required.');
+      this.showError('State is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.ZIPCODE) {
-      this.showError('Ship To Zip Code is required.');
+      this.showError('Zip Code is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.COUNTRY) {
-      this.showError('Ship To Country is required.');
+      this.showError('Country is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
@@ -1192,14 +1195,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
       return false;
     }
     if (!this.shipment.ShipTo.CONTACT) {
-      this.showError('Ship To Contact Name is required.');
+      this.showError('Contact Name is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.COMPANY) {
-      this.showError('Ship To Company Name is required.');
+      this.showError('Company Name is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
@@ -1207,56 +1210,56 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
 
     if (!this.shipment.ShipTo.ADDRESS_LINE1) {
-      this.showError('Ship To Address Line 1 is required.');
+      this.showError('Address Line 1 is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.ADDRESS_LINE2) {
-      this.showError('Ship To Address Line 2 is required.');
+      this.showError('Address Line 2 is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.CITY) {
-      this.showError('Ship To City is required.');
+      this.showError('City is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.STATE) {
-      this.showError('Ship To State is required.');
+      this.showError('State is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.ZIPCODE) {
-      this.showError('Ship To Zip Code is required.');
+      this.showError('Zip Code is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.COUNTRY) {
-      this.showError('Ship To Country is required.');
+      this.showError('Country is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.PHONE) {
-      this.showError('Ship To Phone is required.');
+      this.showError('Phone is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.EMAIL) {
-      this.showError('Ship To Email is required.');
+      this.showError('Email is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
@@ -3615,9 +3618,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
           this.shipment = response[0].details;
           this.mapItemFromPackage();
           this.products = [...this.shipment.Items, ...this.products];
+          this.ShipRequestDataConfigService.setData(search.id);
         }
         this.processChange(this.shipment.CarrierDetails['Carrier']);
         this.isFooterButtonEnable=true;
+        this.docNoDisplayFlag=true;
       },
       error: (err) => {
 
@@ -3964,10 +3969,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
           this.shipment.HeaderInfo.CreatedDate = new Date();
           this.shipment.Packages = [];
           this.shipment.InternationalDetails = [];
+          this.docNoDisplayFlag = true;
           delete this.shipment?.id;
           delete this.shipment?.HeaderInfo?.DocumentNumber;
           delete this.shipment?.shippingCharges;
           delete this.shipment?.shippingDocuments;
+          
         }
         else if (this.parameterId > -1) {
           this.saveButtontitle = 'Update'
