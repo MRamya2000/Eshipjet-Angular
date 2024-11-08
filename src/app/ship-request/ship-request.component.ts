@@ -676,39 +676,63 @@ export class ShipRequestComponent implements OnInit {
       )
   }
 
-  onVoidConfirm(shipRequest) {
-    this.shipNowService
-      .sendVoidRequest(
-        shipRequest,
-        shipRequest?.CarrierDetails?.Carrier
-      )
-      .subscribe({
-        next: (response) => {
-            const voidShipmentPayL = { "DocumentNumber": shipRequest?.HeaderInfo?.DocumentNumber, "Status": "Cancelled" }
 
-          this.shipNowService.sendVoidShipment(voidShipmentPayL).subscribe({
-            next: (data) => {
-              // this.triggerRefresh()
-              this.applyFilter();
-              if (data?.HeaderInfo?.Status == 'Shipped') {
-                shipRequest.updateAcumaticaData(data.HeaderInfo.Status, 'Cancelled').subscribe(
-                  (data) => {
+  sendVoidShipment(shipRequest) {
+    const voidShipmentPayL = { "DocumentNumber": shipRequest?.HeaderInfo?.DocumentNumber, "Status": "Cancelled" }
+    this.shipNowService.sendVoidShipment(voidShipmentPayL).subscribe({
+      next: (data) => {
+        // this.triggerRefresh()
+        this.applyFilter();
+        // if (data?.HeaderInfo?.Status == 'Shipped') {
+        //   shipRequest.updateAcumaticaData(data.HeaderInfo.Status, 'Cancelled').subscribe(
+        //     (data) => {
+                    
+        //      });
+            
+        // }
+      }
+    })
+  }
+  
+
+
+  
+
+  onVoidConfirm(shipRequest) {
+
+    this.sendVoidShipment(shipRequest);
+    // this.shipNowService
+    //   .sendVoidRequest(
+    //     shipRequest,
+    //     shipRequest?.CarrierDetails?.Carrier
+    //   )
+      // .subscribe({
+      //   next: (data) => {
+      //       const voidShipmentPayL = { "DocumentNumber": shipRequest?.HeaderInfo?.DocumentNumber, "Status": "Cancelled" }
+      //       console.log(data?.HeaderInfo?.Status )
+      //     this.shipNowService.sendVoidShipment(voidShipmentPayL).subscribe({
+      //       next: (data) => {
+      //         this.triggerRefresh()
+      //         this.applyFilter();
+      //         if (data?.HeaderInfo?.Status == 'Shipped') {
+      //           shipRequest.updateAcumaticaData(data.HeaderInfo.Status, 'Cancelled').subscribe(
+      //             (data) => {
                           
-                   });
-                  
-              }
-            }
-          })
+      //              });
+      //             data?.HeaderInfo?.Status == 'Cancelled'
+      //         }
+      //       }
+      //     })
           
-          // this.voidPopUpVisible = false;
-          // If no error, proceed to update the status and make the second API call
-        },
-        error: (err) => {
-          console.error('Error in API call:', err);
-          this.warningPopup.showWarning('Error processing request. Please try again.');
-          // this.voidPopUpVisible = false;
-        },
-      });
+      //     this.voidPopUpVisible = false;
+      //     If no error, proceed to update the status and make the second API call
+      //   },
+      //   error: (err) => {
+      //     console.error('Error in API call:', err);
+      //     this.warningPopup.showWarning('Error processing request. Please try again.');
+      //     // this.voidPopUpVisible = false;
+      //   },
+      // });
   }
   
 
