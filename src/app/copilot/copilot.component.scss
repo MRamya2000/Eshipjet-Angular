@@ -1905,25 +1905,22 @@ body {
   overflow-y: scroll;
 
   /* Fixed mask-position */
-  box-shadow: inset 0 10px 10px -10px rgba(0, 0, 0, 0.3),  /* Top shadow */
-  inset 10px 0 10px -10px rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 10px 10px -10px rgba(255, 255, 255, 0.3),  /* Top shadow */
+  inset 10px 0 10px -10px rgba(255, 255, 255, 0.3);
 }
 .copilotcontent:hover{
   padding: 0 2px 2px 0;
   // mask-position: left top;
   // -webkit-mask-position: left top;
 }
-.copilotcontent,.chat-container {
+.copilotcontent {
   scrollbar-width: none;
-  overflow: hidden;
-
-  &:hover {
-    scrollbar-width: thin;
-    scrollbar-color: transparent transparent;
-    transition: scrollbar-color .3s;
-    scrollbar-color: black transparent;
-    overflow: scroll;
-  }
+  scrollbar-color: lightgrey transparent;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color .3s;
+  overflow: scroll;
+  box-shadow: inset 0 10px 10px -10px rgba(0, 0, 0, 0.3),  /* Top shadow */
+  inset 10px 0 10px -10px rgba(0, 0, 0, 0.3);
 
   &:not(:hover)::-webkit-scrollbar-thumb {
     background: transparent;
@@ -1937,19 +1934,57 @@ body {
   &::-webkit-scrollbar-thumb {
     border-radius: 5px;
     transition: background 0.3s;
-    background: rgba(0, 0, 0, .75);
+    background:lightgrey;
+  }
+}
+.chat-container {
+  scrollbar-width: thin;
+  overflow: hidden;
+  scrollbar-color: lightgrey transparent;
+  transition: scrollbar-color .3s;
+  overflow-y: scroll;
+  
+
+  &:not(:hover)::-webkit-scrollbar-thumb {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    transition: background 0.3s;
+    background: lightgrey;
   }
 }
 
-
-.dark-theme .copilotcontent,.dark-theme .chat-container {
+.dark-theme .copilotcontent {
   scrollbar-width: none;
-  &:hover {
-    scrollbar-width: thin;
-    scrollbar-color: transparent transparent;
-    transition: scrollbar-color .3s;
-    scrollbar-color: rgba(255, 255, 255, 0.8) transparent;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color .3s;
+  scrollbar-color: rgba(0,0,0,0.75) transparent;
+ 
+  &:not(:hover)::-webkit-scrollbar-thumb {
+    background: transparent;
   }
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.9) transparent;
+  }
+  
+}
+.dark-theme .chat-container {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color .3s;
+  scrollbar-color: rgba(0,0,0,0.75) transparent;
+  
   &:not(:hover)::-webkit-scrollbar-thumb {
     background: transparent;
   }
