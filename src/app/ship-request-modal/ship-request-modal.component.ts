@@ -990,14 +990,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
       return false;
     }
     if (!this.shipment.ShipFrom.STATE) {
-      this.showError('Ship From State is required.');
+      this.showError('Ship From State / Province is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipFrom.ZIPCODE) {
-      this.showError('Ship From Zip Code is required.');
+      this.showError('Ship From Zip / Postal Code is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
@@ -1011,7 +1011,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       return false;
     }
     if (!this.shipment.ShipFrom.PHONE) {
-      this.showError('Ship From Phone is required.');
+      this.showError('Ship From Phone No is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
@@ -1061,14 +1061,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
       return false;
     }
     if (!this.shipment.ShipTo.STATE) {
-      this.showError('State is required.');
+      this.showError('State / Province is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.ZIPCODE) {
-      this.showError('Zip Code is required.');
+      this.showError('State / Province is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
@@ -1082,14 +1082,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
       return false;
     }
     if (!this.shipment.ShipTo.PHONE) {
-      this.showError('Ship To Phone is required.');
+      this.showError('Phone No is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.EMAIL) {
-      this.showError('Ship To Email is required.');
+      this.showError('Email is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
@@ -1160,14 +1160,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
       return false;
     }
     if (!this.shipment.ShipFrom.STATE) {
-      this.showError('Ship From State is required.');
+      this.showError('Ship From State / Province is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipFrom.ZIPCODE) {
-      this.showError('Ship From Zip Code is required.');
+      this.showError('Ship From Zip / Postal Code is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
@@ -1181,7 +1181,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       return false;
     }
     if (!this.shipment.ShipFrom.PHONE) {
-      this.showError('Ship From Phone is required.');
+      this.showError('Ship From Phone No is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
@@ -1231,14 +1231,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
       return false;
     }
     if (!this.shipment.ShipTo.STATE) {
-      this.showError('State is required.');
+      this.showError('State / Province is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
     if (!this.shipment.ShipTo.ZIPCODE) {
-      this.showError('Zip Code is required.');
+      this.showError('Zip / Postal Code is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
@@ -1252,7 +1252,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       return false;
     }
     if (!this.shipment.ShipTo.PHONE) {
-      this.showError('Phone is required.');
+      this.showError('Phone No is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
@@ -1544,9 +1544,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
   }
 
-  packAllItems(shipmentData, type: any) {
+  packAllItems(shipmentData, type: any):boolean {
     console.log(type);
     this.shipment.Packages = []
+
+    if (!this.validateProducts()) {
+      return false;
+    }
+
     const validProducts = this.products
       .filter(product =>
         product.product &&
@@ -1661,14 +1666,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
         else {
           this.makeAPICall(this.shipment, this.shipment.HeaderInfo.DocumentNumber);
         }
-      }
-      return;
+      }     
       // Show success toast
       //  this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Items packed successfully!', life: 3000 });
     }, (error) => {
       // Show error toast
     });
-
+    return true;
 
   }
 
@@ -3081,6 +3085,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
               });
             }
             return;
+          }
+          else
+          {
+            this.carrierFailed = false;
           }
 
           this.prepareAndSendShipRequest(response);
