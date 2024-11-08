@@ -83,7 +83,7 @@
         padding-left: 15px !important;
       }
    }
-
+  
    ::ng-deep .p-card{
     background: #fff;
     // border: 2px solid #007bff;
@@ -93,7 +93,7 @@
    ::ng-deep  .address-info-card .p-card .p-card-body {
     background: #fff !important;
     border-radius: 4px !important;
-    height: 443px;
+    height: 470px;
     padding-left: 15px !important;
     padding-right: 7px !important;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
@@ -258,3 +258,10 @@ justify-content: space-between;
   background-color: transparent !important;
 }
 
+::ng-deep .adIcon{
+  width: 30px;
+  cursor: pointer;
+  padding: 4px !important;
+  border-radius: 22px !important;
+  display: inline-block !important;
+}
