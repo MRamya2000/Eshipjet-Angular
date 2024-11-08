@@ -966,35 +966,70 @@ font-family: AvenirNextCyrMedium !important;
     align-items: center;
   }
 
+  ::ng-deep .frieghtCancelBtn {
+    color: #030e4c !important;
+    background-color: #fff !important;
+    font-family: AvenirNextCyrMedium !important;
+    border-radius: 4px !important;
+    border: 1px solid #030E4C !important;
+    font-size: 16px !important;
+    padding: 7px 30px !important;
+  }
 
-   
-  // .btnSave{
-  //   background-color: #4ea732 !important;
-  //   border: 1px solid #4ea732 !important;
-  //   float: right !important;
-  //   color: #fff !important;
-  //   font-size: 16px !important;
-  //   margin-right: 0px !important;
-  // }
+  ::ng-deep .defaultCancelBtn {
+    color: #030e4c !important;
+    background-color: #fff !important;
+    font-family: AvenirNextCyrMedium !important;
+    border-radius: 4px !important;
+    border: 1px solid #030E4C !important;
+    font-size: 16px !important;
+    padding: 7px 30px;
+  }
+  ::ng-deep .defaultCancelBtn:focus{
+    border:1px solid #DA4345 !important;
+  }
+  ::ng-deep .defaultCancelBtn:hover{
+    color: #fff !important;
+    background-color:#DA4345 !important;
+    border: 1px solid #DA4345!important;
+  }
+  ::ng-deep .frieghtReviewBtn {
+    font-family: AvenirNextCyrMedium !important;
+    background: #4E9C2D !important;
+    color:#fff !important;
+    border-radius: 4px !important;
+    border: 1px solid #4E9C2D !important;
+    font-size: 16px !important;
+    padding: 7px 30px;
+  }
 
-  // .btnSave:hover {
-  //   background-color: #258f1d !important;
-  //   border: 1px solid #258f1d !important;
-  // }
+  ::ng-deep .p-dialog .p-dialog-footer .cancelbtn {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
 
-
-  //  .frieghtCancelBtn {
-  //   color: #007ad9 !important;
-  //   background-color: #fff !important;
-  //   font-family: AvenirNextCyrMedium !important;
-  //   border-radius: 4px !important;
-  //   border: 1px solid #007ad9 !important;
-  //   font-size: 16px !important;
-  //   padding: 7px 30px !important;
-  // }
+  .close-icon-container1 {
+    position: absolute; 
+    top: 0; 
+    right: 0;
+    display: flex;
+    align-items: center;
+    cursor: pointer; 
+    padding: 16px;
+    border-left: 1px solid gray; 
+    background-color: transparent; 
+    transition: background-color 0.3s; 
+  }
   
-  // .frieghtCancelBtn:hover{
-  //   color: #fff !important;
-  //   background-color:#DA4345 !important;
-  //   border: 1px solid #DA4345 !important;
-  // }
+  
+  .close-icon-container1:hover {
+    background-color: #DA4345; 
+  }
+  
+  .close-icon-container1:hover .close-icon-tag1 {
+    filter: brightness(0) invert(1); 
+  }
+  
+  .close-icon-tag1:hover {
+    background-color: transparent !important;
+  }
