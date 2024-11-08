@@ -3618,7 +3618,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
           this.shipment = response[0].details;
           this.mapItemFromPackage();
           this.products = [...this.shipment.Items, ...this.products];
-          this.ShipRequestDataConfigService.setData(search.id);
+          // this.ShipRequestDataConfigService.setData(search.id);
         }
         this.processChange(this.shipment.CarrierDetails['Carrier']);
         this.isFooterButtonEnable=true;
