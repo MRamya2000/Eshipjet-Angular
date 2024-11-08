@@ -430,6 +430,8 @@ export class DashboardHeaderComponent implements OnInit {
     // Check for changes in shipment or specifically the country
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.ngOnInit();
+      this.form.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
+      this.form.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
     }
   }
   applyFilter(): void {
