@@ -109,8 +109,8 @@
             <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Partial Qty</th>
             <th style="width: 120px !important;text-align: center;" >Is Serial</th>
             <th  style="width: 120px !important;text-align: center;">Is DG</th>
-            <th style="width: 120px !important;text-align: center;"> 
-             <img (click)="deleteAll()" class="btn-img" style="margin-left:13px !important;" src="../../assets/icon/material-symbols_delete-outline.png">
+            <th style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;"> 
+             <img (click)="deleteAll()" class="btn-img"  src="../../assets/icon/material-symbols_delete-outline.png">
             </th>
             </tr>
           </ng-template>
@@ -241,7 +241,7 @@
             </td>
               <td (click)="onRowClick(i)" style="text-align: center;"><input type="checkbox" [(ngModel)]="product.s" /></td>
               <td  (click)="onRowClick(i)" style="text-align: center;"><input type="checkbox" [(ngModel)]="product.isDG" /></td>
-              <td style="text-align: center;">
+              <td style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
                   <img (click)="deleteProduct(i)" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
               </td>
             </tr>
@@ -311,7 +311,7 @@
        <th style="width: 250px !important">Dimension Units</th>
        <th style="width: 150px !important">Class</th>
        <th>Tracking#</th>
-       <th style="width: 120px !important;text-align: center;" >
+       <th style="width: 68px !important;text-align: center; padding-right: 22px !important;" >
         <img (click)="deleteAllHU()" class="btn-img" style="margin-left: 13px !important;" src="../../assets/icon/material-symbols_delete-outline.png">
          </th>
        <!-- <th style="width: 150px !important" >
@@ -417,8 +417,8 @@
              </ng-template>
          </p-cellEditor>
        </td>
-         <td style="text-align: center;">
-           <img (click)="deleteItem(item)" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
+         <td style="width: 68px !important;text-align: center; padding-right: 22px !important;">
+           <img (click)="deleteItem(item)" style="margin-left: 13px !important;" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
          </td>
          <!-- <td>
            <img  (click)="getProducts(item)" class="btn-img ml-5" src="../../assets/icon/tabler_search.png">

@@ -3320,7 +3320,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.loading$.next(true);
 
       if (this.validateForm('shipNow')) {
-        this.shipment.Items = this.products.filter(product => product.ProductNo);
+        // this.shipment.Items = this.products.filter(product => product.ProductNo);
         this.shipment.HeaderInfo.Status = 'Open';
         this.shipment.CarrierDetails.ServiceName = this.selectedFreightDataShop.serviceCode;
         this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.CreatedDate;
