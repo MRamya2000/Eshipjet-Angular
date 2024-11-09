@@ -604,6 +604,12 @@
                                                         <input *ngSwitchCase="'UnitWeight'" pInputText type="number" min="0" step="0.01"
                                                             (keypress)="validateInputWeight($event)" [(ngModel)]="product[col.fieldName]"
                                                             style="text-align: right !important; width: 100%; box-sizing: border-box;" />
+                                                        <input *ngSwitchCase="'Balance'" pInputText type="number" min="0"
+                                                        (keypress)="validateInputWeight($event)" [(ngModel)]="product[col.fieldName]"
+                                                        style="text-align: right !important; width: 100%; box-sizing: border-box;" />
+                                                        <input *ngSwitchCase="'Partial'" pInputText type="number" min="0" step="0.01"
+                                                        (keypress)="validateInputWeight($event)" [(ngModel)]="product[col.fieldName]"
+                                                            style="text-align: right !important; width: 100%; box-sizing: border-box;" />
                                                         <input *ngSwitchCase="'ProductNo'" pInputText maxlength="30"
                                                             [(ngModel)]="product[col.fieldName]"
                                                             style="text-align: left !important; width: 100%; box-sizing: border-box;" />
@@ -629,7 +635,6 @@
                                     <!-- Actions Column -->
                                     <td [ngStyle]="{ 'width': '80px'}">
                                         <img (click)="confirmDelete(rowIndex)" class="btn-img"
-                                            style="margin-left: 0px !important;"
                                             src="../../assets/icon/material-symbols_delete-outline.png">
                                     </td>
                                 </tr>
