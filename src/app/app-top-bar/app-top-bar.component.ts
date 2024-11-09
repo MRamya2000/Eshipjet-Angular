@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild, ElementRef, HostListener, OnDestroy } from '@angular/core';
 import { AppComponent } from '../app.component';
 import { AppMainComponent } from '../app-main/app-main.component';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
@@ -15,17 +15,18 @@ import { ZIndexService } from '../services/zindex.service';
 import { LayoutService } from '../services/layout.service';
 import { SidenavService } from '../services/sidenav.service';
 import { ThemeService } from '../theme.service';
-import { DropdownChangeEvent } from 'primeng/dropdown'; 
+import { Dropdown, DropdownChangeEvent } from 'primeng/dropdown'; 
 import { Subscription } from 'rxjs';
 import { UserProfileService } from '../services/ user-profile.service';
 import { CookieService } from 'ngx-cookie-service';
+import { Dialog } from 'primeng/dialog';
 
 @Component({
   selector: 'app-topbar',
   templateUrl: './app-top-bar.component.html',
   styleUrls: ['./app-top-bar.component.scss'],
 })
-export class AppTopBarComponent {
+export class AppTopBarComponent implements OnDestroy {
   showNavbar: boolean = false;
   isOpen: boolean = false;
   excludedUrls = ['/home/shipnow', '/home/shiprequestmodal','home/copilot','/home/routingguidemodal', '/home/AddEEIPopup']; // URLs where sidenav should not work
@@ -134,8 +135,64 @@ export class AppTopBarComponent {
         this.layoutService.setFooterHeight(footerHeight); // Update the height in the shared service
       }
     }, 0); }
+
+    // Listen for clicks outside of the dialog
+  @HostListener('document:click', ['$event.target'])
+  public onClick(targetElement) {
+      if (this.dialogContent && !this.dialogContent.nativeElement.contains(targetElement) && this.settingsFlag && !this.dropdownClicked) {
+        this.settingsFlag = false; // Close the dialog if clicked outside
+      }
+      this.dropdownClicked = false;
+  }
+  // // setIsOpen:boolean = false;
+  handleCustomizeClick(event: Event) {
+    event.preventDefault(); // Prevent default anchor behavior
+    event.stopPropagation();
+    this.appMain.onTopbarSubItemClick(event);
+    this.appMain.activeTopbarItem = null; 
+    setTimeout(()=>{
+      this.openSettings();
+    },0)
+     // Open the dialog
+  }
+  onDataChange1(event:any){
+    debugger;
+    this.dropdownClicked = true;
+  }
+  onDataChange(type){
+    
+    this.dropdownClicked = true;
+  }
+  // ngOnDestroy() {
+  //   // Clean up listener when component is destroyed
+    
+  // }
   
-  
+    @ViewChild('dialogContent') dialogContent:ElementRef;
+    @ViewChild('dialogContainer') dialogContainer: Dialog;
+    @ViewChild('themeDropdown') themeDropdown:Dropdown;
+    closeDropdowns(){
+      console.log('onclose', this.themeDropdown)
+      this.themeDropdown.hide();
+      const dialog = document.querySelector('#cp-mainDialog');
+      if(dialog){
+        const dropdownPanels = dialog.querySelectorAll('.p-dropdown-panel');
+        dropdownPanels.forEach(panel =>{
+          panel.classList.add('hidden-overlay');
+        });
+      }
+      
+
+      setTimeout(()=>{
+        this.settingsFlag = false;
+        if(dialog){
+          const dropdownPanels = dialog.querySelectorAll('.p-dropdown-panel');
+          dropdownPanels.forEach(panel =>{
+            panel.classList.remove('hidden-overlay');
+          })
+        }
+      },0)
+    }
   profileCopilotTheme: any;
   constructor(
     public app: AppComponent,
@@ -154,6 +211,7 @@ export class AppTopBarComponent {
     private sidenavService: SidenavService,
     private themeService: ThemeService,
     private cookieService: CookieService,
+    private elementRef: ElementRef
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext')
     this.user['Image'] =
@@ -165,7 +223,7 @@ export class AppTopBarComponent {
     this.themeService.currentTheme$.subscribe(theme => {
       this.selectedTheme = theme ?? 'light';  // Use 'light' if theme is undefined
     });
-
+    
     this.xfservice
       .getUserProfile(this.udetails['user_id'])
       .subscribe((data: any) => {
@@ -227,14 +285,20 @@ export class AppTopBarComponent {
        });
      });*/
   }
+
   userId;
+  dropdownClicked:boolean = false;
   onThemeChange(event: any): void {
     console.log( event.value);
+    // event.preventDefault();
+    // event.stopPropagation();
     const theme = event.value; // Access event.value directly
     this.themeService.setTheme(theme); // Update the theme in the service
     window.sessionStorage.setItem('copilot-theme', theme);
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
+    
+    this.dropdownClicked = true;
     this.themeService.postCopilotTheme(this.userId,"copilot" ,theme).subscribe(
       (response) => {
         console.log(
@@ -243,7 +307,6 @@ export class AppTopBarComponent {
           
         );
         this.userProfile.setProfileTheme(theme);
-       
       },
       (error) => {
         console.error('Error posting default column configuration:', error);
@@ -461,6 +524,7 @@ export class AppTopBarComponent {
   }
 
   ngOnDestroy(): void {
+    this.settingsFlag = false;
     // Unsubscribe when component is destroyed to prevent memory leaks
     if (this.routerSubscription) {
       this.routerSubscription.unsubscribe();

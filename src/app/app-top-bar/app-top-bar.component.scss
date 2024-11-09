@@ -97,6 +97,20 @@
     content: none;
   }
 }
+#cp-mainDialog .p-dialog-header .custom-close-btn{
+
+}
+#cp-mainDialog .p-dialog-header .custom-close-btn .pi {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.2em;
+  cursor: pointer;
+  // position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
 
 .title {
   font-size: 20px;
@@ -620,12 +634,34 @@ p-dialog {
 
 // css for copilot customized popup 
 
+#cp-mainDialog .p-dialog-header {
+  padding:0px !important;
+  display: flex;
+  justify-content: space-between;
+  width:100%;
+}
+
 ::ng-deep #cp-mainDialog {
   .p-dialog {
     position: fixed;
     top: 50px;
     right: 50px;
     font-family: Inter;
+    .p-dialog-header {
+      padding:0px 1.5rem !important;
+      display: flex;
+      justify-content: space-between;
+      width:100%;
+      button{
+        border:none;
+        background-color: rgb(244 244 244) !important;
+        display: flex;
+        align-items: flex-end;
+      }
+      button span{
+        font-size:1rem !important;
+      }
+    }
   }
  .select-container {
     display: inline-flex;
@@ -715,13 +751,18 @@ p-dialog {
 
 }
 
- ::ng-deep .dark-p-mainDialog {
+ ::ng-deep .dark-p-mainDialog#cp-mainDialog  {
   .p-dialog-header {
     background-color: #2E2E2E!important;
     color: #ffffff !important;
-    svg {
-    color: rgb(180 180 180) !important;
-
+    svg {color: rgb(180 180 180) !important;}
+    button{
+      border:none;
+      opacity:1;
+      color:lightgrey;
+      background-color: #2E2E2E !important;
+      display: flex;
+      align-items: flex-end;
     }
   }
   .horizonalLine{
