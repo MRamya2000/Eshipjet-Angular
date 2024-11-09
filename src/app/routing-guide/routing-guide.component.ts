@@ -509,7 +509,7 @@ export class RoutingGuideComponent {
   }
 
   receiveData(data:any) {
-    this.finalColumns = data;
+    this.finalColumns = structuredClone(data);
   }
 
   modalOpenClick() {

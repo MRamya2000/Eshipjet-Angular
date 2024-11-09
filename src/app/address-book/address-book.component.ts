@@ -504,7 +504,7 @@ export class AddressBookComponent {
  
   
 receiveData(data:any) {
-  this.finalColumns = data;
+  this.finalColumns = structuredClone(data);
 }
 
 resetForm(){

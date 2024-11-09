@@ -285,7 +285,7 @@ throw new Error('Method not implemented.');
 
   }
   receiveData(data:any) {
-    this.finalColumns = data;
+    this.finalColumns = structuredClone(data);
   }
   
   resetForm(){

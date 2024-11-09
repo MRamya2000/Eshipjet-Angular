@@ -100,7 +100,6 @@ export class AddressBookPopupComponent implements OnInit {
   page: number = 0; // Current page index
   rows = 50;
   totalRecords = 0;
-  selectedData: any;
   selectedAddress: any;
 
 
@@ -130,11 +129,11 @@ export class AddressBookPopupComponent implements OnInit {
 
   selectAddress(rowData: any) {
     this.selectedAddress = rowData;
-    this.selectedData = rowData;
   };
 
   close() {
     this.display = false;
+    this.selectedAddress = null;
     this.onClose.emit();
   }
 
@@ -170,7 +169,7 @@ export class AddressBookPopupComponent implements OnInit {
   }
 
   emitResponse() {
-    this.onSelect.emit(this.selectedData); // Emit the selected row data
+    this.onSelect.emit(this.selectedAddress); // Emit the selected row data
     this.selectedAddress = null;
     this.close();
   }

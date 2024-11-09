@@ -337,7 +337,7 @@ export class CarrierCatalogComponent {
  
   
 receiveData(data:any) {
-  this.finalColumns = data;
+  this.finalColumns = structuredClone(data);
 }
 
 

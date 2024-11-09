@@ -431,7 +431,7 @@ export class CarrierAccountConfigComponent {
   }
 
   receiveData(data: any) {
-    this.finalColumns = data;
+    this.finalColumns = structuredClone(data);
   }
 
   resetForm() {
