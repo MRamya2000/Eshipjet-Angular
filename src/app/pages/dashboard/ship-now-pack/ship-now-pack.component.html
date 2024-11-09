@@ -288,7 +288,8 @@
         
      
         </div>
-
+        <app-col-config [columns]="packColumns" [mandatoryColumns]="packMandatoryColumns" style="position: absolute; right: 48px; bottom: 300px;"
+        (finalColumns)="receiveData($event)" [ConfigKey]="'PackGrid'"></app-col-config>
 
       <div class="mt-1 packeditemsgrid">
         <p-table [value]="packedItems" 
@@ -302,15 +303,37 @@
      <ng-template pTemplate="header">
        <tr>
          <th style="width: 5% !important">#</th>
-       <th style="width: 150px !important">H.U.</th>
-       <th style="width: 150px !important">ERP Handling Unit</th>
-       <th style="width: 120px !important; text-align: right; padding-right: 10px !important; ">Weight</th>
-       <th *ngIf="packedItems.length > 0" style="width: 40px !important"></th>
-       <th style="width: 120px !important" >Weight Units</th>
-       <th style="width: 250px !important" >Dimensions</th>
-       <th style="width: 250px !important">Dimension Units</th>
-       <th style="width: 150px !important">Class</th>
-       <th>Tracking#</th>
+         <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
+          <ng-container [ngSwitch]="col.header">
+            <ng-container *ngSwitchCase="'H.U.'">
+              <th style="width: 150px !important">H.U.</th>
+            </ng-container>
+            <ng-container *ngSwitchCase="'ERP Handling Unit'">
+              <th style="width: 150px !important">ERP Handling Unit</th>
+            </ng-container>
+            <ng-container *ngSwitchCase="'Weight'">
+              <th style="width: 120px !important; text-align: right; padding-right: 10px !important; ">Weight</th>
+            </ng-container>
+            <ng-container *ngSwitchCase="'Scale Weight'">
+              <th *ngIf="packedItems.length > 0" style="width: 40px !important"></th>
+            </ng-container>
+            <ng-container *ngSwitchCase="'Weight Units'">
+              <th style="width: 120px !important" >Weight Units</th>
+            </ng-container>
+            <ng-container *ngSwitchCase="'Dimensions'">
+              <th style="width: 250px !important" >Dimensions</th>
+            </ng-container>
+            <ng-container *ngSwitchCase="'Dimension Units'">
+              <th style="width: 250px !important" >Dimension Units</th>
+            </ng-container>
+            <ng-container *ngSwitchCase="'Class'">
+              <th style="width: 150px !important">Class</th>
+            </ng-container>
+            <ng-container *ngSwitchCase="'Tracking'">
+              <th>Tracking#</th>
+            </ng-container>
+          </ng-container>
+         </ng-container>
        <th style="width: 68px !important;text-align: center; padding-right: 22px !important;" >
         <img (click)="deleteAllHU()" class="btn-img" style="margin-left: 13px !important;" src="../../assets/icon/material-symbols_delete-outline.png">
          </th>
@@ -324,99 +347,121 @@
      <ng-template pTemplate="body" let-item let-i="rowIndex">
        <tr *ngIf="packedItems.length > 0">
          <td>{{ i + 1 }}</td>
-         
-         <td>
-               <a href="javascript:void(0)" (click)="getProducts(item)">{{ item.HU }}</a>
-         </td>
-         <td>
-          <a href="javascript:void(0)" (click)="getProducts(item)">{{ item.ERPHandlingUnit }}</a>
-        </td>      
-       <td pEditableColumn class="align-right">
-         <p-cellEditor>
-             <ng-template pTemplate="input">
-                 <div class="overflow-container">
-                   <input pInputText type="number" min="0"  (keypress)="validateInput($event)" [(ngModel)]="item.Weight" (ngModelChange)="onInputChange()">
-                 </div>
-             </ng-template>
-             <ng-template pTemplate="output">
-                 {{ item.Weight }}
-             </ng-template>
-         </p-cellEditor>
-       </td>
-       <td *ngIf="packedItems.length > 0" style="cursor: pointer;position: relative;right: 5px;" (click)="getScaleweight(i)" pEditableColumn class="align-right">
-         <i class="pi pi-box" style="color: #888;"></i>
-       </td>    
-       <td pEditableColumn>
-         <p-cellEditor>
-             <ng-template pTemplate="input">
-                 <div class="overflow-container">
-                   <input pInputText maxlength="3"  type="text" [(ngModel)]="item.WeightUnits" (ngModelChange)="onInputChange()">
-                 </div>
-             </ng-template>
-             <ng-template pTemplate="output">
-                 {{ item.WeightUnits }}
-             </ng-template>
-         </p-cellEditor>
-       </td>
-       <td pEditableColumn>
-         <p-cellEditor>
-             <ng-template pTemplate="input">
-              <div class="dimensionDropdown">
-                <p-dropdown
-                optionLabel="diaplayValue" placeholder="Select" (input)="dimensionValidateInput($event,i,'packedItems')"
-                 editable="true" [options]="Dimensions" optionValue="diaplayValue" [(ngModel)]="item.dimension" 
-                 appendTo="body">
-            </p-dropdown>
-            <i class="pi pi-plus" (click)="addDimensionOpen($event,i,'packedItems')"
-                style="cursor: pointer; color:gray; padding-top: 12px;"></i>
-          </div>
-                 
-             </ng-template>
-             <ng-template pTemplate="output">
-              {{item.dimension}}
-              <!-- {{ getNameFromDimension(item.dimension) }} -->
-            </ng-template>
-         </p-cellEditor>
-       </td>
-       <td pEditableColumn>
-         <p-cellEditor>
-             <ng-template pTemplate="input">
-                 <div class="overflow-container">
-                   <input pInputText type="text" maxlength="2" [(ngModel)]="item.dimensionUnits" (ngModelChange)="onInputChange()">
-   
-                 </div>
-             </ng-template>
-             <ng-template pTemplate="output">
-                 {{ item.dimensionUnits }}
-             </ng-template>
-         </p-cellEditor>
-       </td>
-       <td pEditableColumn>
-         <p-cellEditor>
-             <ng-template pTemplate="input">
-                 <div class="overflow-container">
-                   <input pInputText type="text" maxlength="20" [(ngModel)]="item.class" (ngModelChange)="onInputChange()">
-   
-                 </div>
-             </ng-template>
-             <ng-template pTemplate="output">
-                 {{ item.class }}
-             </ng-template>
-         </p-cellEditor>
-       </td>
-       <td pEditableColumn>
-         <p-cellEditor>
-             <ng-template pTemplate="input">
-                 <div class="overflow-container">
-                   <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="item.tracking" (ngModelChange)="onInputChange()">
-   
-                 </div>
-             </ng-template>
-             <ng-template pTemplate="output">
-                 {{ item.tracking }}
-             </ng-template>
-         </p-cellEditor>
-       </td>
+
+         <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
+          <ng-container [ngSwitch]="col.fieldName">
+          
+              <ng-container *ngSwitchCase="'HU'">
+                <td>  
+                <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] }}</a>
+              </td>
+              </ng-container>
+              <ng-container *ngSwitchCase="'ERPHandlingUnit'">
+                <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] }}</a></td>
+              </ng-container>
+              <ng-container *ngSwitchCase="'Weight'">
+                <td pEditableColumn class="align-right">
+                  <p-cellEditor>
+                      <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input pInputText type="number" min="0"  (keypress)="validateInput($event)" [(ngModel)]="item.Weight" (ngModelChange)="onInputChange()">
+                          </div>
+                      </ng-template>
+                      <ng-template pTemplate="output">
+                          {{ item.Weight }}
+                      </ng-template>
+                  </p-cellEditor>
+                </td>
+              </ng-container>
+              <ng-container *ngSwitchCase="'getScaleweight'">
+                <td *ngIf="packedItems.length > 0" style="cursor: pointer;position: relative;right: 5px;" (click)="getScaleweight(i)" pEditableColumn class="align-right">
+                  <i class="pi pi-box" style="color: #888;"></i>
+                </td>    
+              </ng-container>
+              <ng-container *ngSwitchCase="'WeightUnits'">
+                <td pEditableColumn>
+                  <p-cellEditor>
+                      <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input pInputText maxlength="3"  type="text" [(ngModel)]="item.WeightUnits" (ngModelChange)="onInputChange()">
+                          </div>
+                      </ng-template>
+                      <ng-template pTemplate="output">
+                          {{ item.WeightUnits }}
+                      </ng-template>
+                  </p-cellEditor>
+                </td>
+              </ng-container>
+              <ng-container *ngSwitchCase="'dimension'">
+                <td pEditableColumn>
+                  <p-cellEditor>
+                      <ng-template pTemplate="input">
+                       <div class="dimensionDropdown">
+                         <p-dropdown
+                         optionLabel="diaplayValue" placeholder="Select" (input)="dimensionValidateInput($event,i,'packedItems')"
+                          editable="true" [options]="Dimensions" optionValue="diaplayValue" [(ngModel)]="item.dimension" 
+                          appendTo="body">
+                     </p-dropdown>
+                     <i class="pi pi-plus" (click)="addDimensionOpen($event,i,'packedItems')"
+                         style="cursor: pointer; color:gray; padding-top: 12px;"></i>
+                   </div>
+                          
+                      </ng-template>
+                      <ng-template pTemplate="output">
+                       {{item.dimension}}
+                       <!-- {{ getNameFromDimension(item.dimension) }} -->
+                     </ng-template>
+                  </p-cellEditor>
+                </td>
+              </ng-container>
+              <ng-container *ngSwitchCase="'dimensionUnits'">
+                <td pEditableColumn>
+                  <p-cellEditor>
+                      <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input pInputText type="text" maxlength="2" [(ngModel)]="item.dimensionUnits" (ngModelChange)="onInputChange()">
+            
+                          </div>
+                      </ng-template>
+                      <ng-template pTemplate="output">
+                          {{ item.dimensionUnits }}
+                      </ng-template>
+                  </p-cellEditor>
+                </td>
+
+              </ng-container>
+              <ng-container *ngSwitchCase="'class'">
+                <td pEditableColumn>
+                  <p-cellEditor>
+                      <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input pInputText type="text" maxlength="20" [(ngModel)]="item.class" (ngModelChange)="onInputChange()">
+            
+                          </div>
+                      </ng-template>
+                      <ng-template pTemplate="output">
+                          {{ item.class }}
+                      </ng-template>
+                  </p-cellEditor>
+                </td>
+              </ng-container>
+              <ng-container *ngSwitchCase="'tracking'">
+                <td pEditableColumn>
+                  <p-cellEditor>
+                      <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="item.tracking" (ngModelChange)="onInputChange()">
+            
+                          </div>
+                      </ng-template>
+                      <ng-template pTemplate="output">
+                          {{ item.tracking }}
+                      </ng-template>
+                  </p-cellEditor>
+                </td>
+              </ng-container>
+          </ng-container>  
+         </ng-container>
          <td style="width: 68px !important;text-align: center; padding-right: 22px !important;">
            <img (click)="deleteItem(item)" style="margin-left: 13px !important;" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
          </td>

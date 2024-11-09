@@ -95,6 +95,92 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     { header: 'Quantity', fieldName: 'partialQuantity' }
   ]
 
+  packMandatoryColumns = [
+    'H.U.',
+    'ERP Handling Unit',
+    'Weight',
+    'Weight Units',
+    'Dimension',
+    'Dimension Units',
+    'Class',
+    'Tracking',
+    'Scale Weight'
+  ];
+
+  packColumns = [
+    {
+      header: 'H.U.',
+      fieldName: 'HU',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'ERP Handling Unit',
+      fieldName: 'ERPHandlingUnit',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Weight',
+      fieldName: 'Weight',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Scale Weight',
+      fieldName: 'getScaleweight',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Weight Units',
+      fieldName: 'WeightUnits',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Dimensions',
+      fieldName: 'dimension',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Dimension Units',
+      fieldName: 'dimensionUnits',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Class',
+      fieldName: 'class',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Tracking',
+      fieldName: 'tracking',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+  ]
   package1: any; // or a default value
   weight1: any; // or a default value
   position: string = 'center';
@@ -120,6 +206,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   locationId: any;
   selectedProductRow = 0;
   selectedTableArray: any;
+  packFinalColumns: any;
   constructor(private ShipNowService: ShipNowService,
     private cookieService: CookieService,
     private storageService: StorageService,
@@ -1684,5 +1771,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       this.selectedProductRow = i
       this.selectedTableArray = tableArray
     }
+  }
+  receiveData(data: any) {
+    this.packFinalColumns = structuredClone(data);
   }
 }

@@ -2030,6 +2030,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
       case 'Quantity':
       case 'UnitWeight':
       case 'UnitCost':
+      case 'Balance':
+      case 'Partial':
         return { textAlign: 'right' }; // Align text to the right
       default:
         return { textAlign: 'left' }; // Default alignment

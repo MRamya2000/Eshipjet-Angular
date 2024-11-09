@@ -108,6 +108,49 @@ export class ShipNowComponent {
   rowDataService: any;
   checkStatus : any;
   selectedShippingRate: any;
+  selectedTabIndex = 0;
+  ConfigKey = 'shipnow'
+
+  mandatoryTabs = ['Ship From / To', 'Routing & Billing Details', 'Pack', 'Additional Info', 'International Details', 'Charges', 'Documents', 'Track']
+  tabs = [
+    {
+      header: 'Ship From / To',
+      label: 'Ship From / To',
+      content: 'ship-to-from',
+      visible: true,
+      default: true,
+    },
+    {
+      header: 'Routing & Billing Details',
+      label: 'Routing & Billing Details',
+      content: 'routing-billing-detail',
+      visible: true,
+      default: true,
+    },
+    {
+      header: 'Additional Info',
+      label: 'Additional Info',
+      content: 'additional-info',
+      visible: true,
+      default: true,
+    },
+    { header: 'Pack', label: 'Pack', content: 'ship-now-pack', visible: true, default: true },
+    {
+      header: 'International Details',
+      label: 'International Details',
+      content: 'international-details',
+      visible: true,
+      default: true,
+    },
+    { header: 'DG', label: 'DG', content: 'dg', visible: true, default: false },
+    { header: 'Charges', label: 'Charges', content: 'charges', visible: true, default: true },
+    { header: 'Documents', label: 'Documents', content: 'documents', visible: true, default: true },
+    { header: 'Track', label: 'Track', content: 'track', visible: true, default: false,class:'borderBottom'},
+    { header: 'AutoPack', label: 'AutoPack', content: 'AutoPack', visible: false, default: false },
+    { header: 'AutoScan', label: 'AutoScan', content: 'AutoScan', visible: false, default: false },
+    { header: 'Cartonization', label: 'Cartonization', content: 'Cartonization', visible: false, default: false },
+    { header: 'Return Label', label: 'ReturnLabel', content: 'ReturnLabel', visible: false, default: false },
+  ];
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -162,13 +205,11 @@ export class ShipNowComponent {
     this.sharedService.fromUrlSubject$.subscribe((fromUrlSubject) => {
       if (fromUrlSubject) {
         if (fromUrlSubject === 'shiprequest') {
-          this.selectedTabIndex = 3;
+          this.migrateTab('Pack');
         }
       }
     });
     this.loadLocationMaster();
-    const savedTabIndex: any = this.storageService.getItem('selectedTabIndex');
-    this.selectedTabIndex = savedTabIndex ? parseInt(savedTabIndex, 10) : 0;
     this.selectedFilter = this.filters[0];
 
     this.shipment = {
@@ -358,7 +399,7 @@ export class ShipNowComponent {
       )
       : {};
     if (fromURL === 'shiprequest') {
-      this.selectedTabIndex = 3;
+      this.migrateTab("Pack");
     }
   }
   ngOnChanges(changes: SimpleChanges): void {
@@ -366,49 +407,7 @@ export class ShipNowComponent {
       console.log(this.shipment);
     }
   }
-  selectedTabIndex = 0;
-  ConfigKey = 'shipnow'
 
-  mandatoryTabs = ['Ship From / To', 'Routing & Billing Details', 'Pack', 'Additional Info', 'International Details', 'Charges', 'Documents', 'Track']
-  tabs = [
-    {
-      header: 'Ship From / To',
-      label: 'Ship From / To',
-      content: 'ship-to-from',
-      visible: true,
-      default: true,
-    },
-    {
-      header: 'Routing & Billing Details',
-      label: 'Routing & Billing Details',
-      content: 'routing-billing-detail',
-      visible: true,
-      default: true,
-    },
-    {
-      header: 'Additional Info',
-      label: 'Additional Info',
-      content: 'additional-info',
-      visible: true,
-      default: true,
-    },
-    { header: 'Pack', label: 'Pack', content: 'ship-now-pack', visible: true, default: true },
-    {
-      header: 'International Details',
-      label: 'International Details',
-      content: 'international-details',
-      visible: true,
-      default: true,
-    },
-    { header: 'DG', label: 'DG', content: 'dg', visible: true, default: false },
-    { header: 'Charges', label: 'Charges', content: 'charges', visible: true, default: true },
-    { header: 'Documents', label: 'Documents', content: 'documents', visible: true, default: true },
-    { header: 'Track', label: 'Track', content: 'track', visible: true, default: false,class:'borderBottom'},
-    { header: 'AutoPack', label: 'AutoPack', content: 'AutoPack', visible: false, default: false },
-    { header: 'AutoScan', label: 'AutoScan', content: 'AutoScan', visible: false, default: false },
-    { header: 'Cartonization', label: 'Cartonization', content: 'Cartonization', visible: false, default: false },
-    { header: 'Return Label', label: 'ReturnLabel', content: 'ReturnLabel', visible: false, default: false },
-  ];
 
   drop(event: CdkDragDrop<string[]>) {
     const prevIndex = event.previousIndex;
@@ -1292,7 +1291,12 @@ export class ShipNowComponent {
     //   // Find the object containing 'shipnow' and map it directly to 'this.tabs'
     //   const shipNowConfig = data.find((item) => item.hasOwnProperty('shipnow'));
     if (data) {
-      this.tabs = data;
+      this.tabs.forEach(item=>{
+        const check =data.find(dt=>dt?.header==item?.header)
+        if (check?.visible!=item?.visible){
+          item.visible=check.visible
+        }
+      })
       this.tempTabs = JSON.parse(JSON.stringify(this.tabs)); // Temporary array for managing settings dialog changes
       this.autoPackEnabled = this.isAutoPackEnabled(this.tabs);
       this.autoScanEnabled = this.isAutoScanEnabled(this.tabs);
