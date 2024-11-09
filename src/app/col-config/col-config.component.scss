@@ -21,15 +21,22 @@
     padding-bottom: 10px !important;
     margin-bottom: 10px !important;
   }
-  
+  ::ng-deep .p-button .p-button-label:hover {
+    color: #1554a1 !important;
+    font-weight: bold !important;
+  }  
+  ::ng-deep .p-button.p-button-text:enabled:hover{
+    border-right: 1px solid #3276cb !important;
+  }
   ::ng-deep .actionbtn > .p-splitbutton > .p-button {
-    border-right: 1px solid #A9B0BA !important;
+    border-right: 1px solid #3276cb !important;
     border-left: none !important;
     border-top: none !important;
     border-bottom: none !important;
     border-radius: 0 !important;
     padding-right: 8px !important;
     height: 24px;
+    padding-top: 7px !important;
 }
 
 ::ng-deep .actionbtn > .p-button-text > .p-button {
@@ -39,4 +46,7 @@
   font-weight: bold !important;
   // padding-right: 0px !important;
   padding-left: 0px !important;
+}
+::ng-deep .chevron-icon  {
+  animation: none !important;
 }
