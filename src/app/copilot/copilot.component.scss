@@ -1038,6 +1038,10 @@ body {
   flex-direction: column;
   justify-content: center;
 }
+.image-message-open, .image-message-closed{
+  height:100px;
+  margin-bottom:20px;
+}
 .message-container-closed {
   width: 50vw;
   margin: auto;
@@ -1236,7 +1240,10 @@ body {
     cursor: pointer;
     margin-left: 12rem !important;
   }
-
+  .image-message-open, .image-message-closed{
+    height:210px;
+    margin-bottom:20px;
+  }
   .json-array-grid-open {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -2002,6 +2009,7 @@ body {
   }
   
 }
+
 .dark-theme .chat-container {
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
