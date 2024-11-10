@@ -11,6 +11,7 @@ import { CopilotAuthService } from '../services/copilot-auth.service';
 import { environment } from 'src/environments/environment';
 import { ImageItem } from '@ngx-gallery/core';
 import { UtilityService } from './utility.service';
+import { LoadingService } from '../services/loading-service.service';
 
 export class Message {
   constructor(
@@ -47,6 +48,7 @@ export class CopilotchatbotService {
   messages: Message[] = [];
 
   constructor(
+    private loadingService: LoadingService,
     private xfservice: ERPSHIPService,
     public messageService: MessageService,
     private http: HttpClient,
@@ -693,6 +695,7 @@ export class CopilotchatbotService {
   // }
   
   getBotAnswer(msg: string) {
+    msg = msg.trim();
     const msgwords: string[] = msg.split(' ');
     console.log('Received Message:', msg);
 
@@ -1492,6 +1495,7 @@ export class CopilotchatbotService {
                   );
                   setTimeout(() => {
                     this.conversation.next([userMessage]);
+                    
                   }, 200);
                 }
                 if (shipresponse.status == 'Error') {
@@ -1549,6 +1553,7 @@ export class CopilotchatbotService {
                       );
                       setTimeout(() => {
                         this.conversation.next([botMessage]);
+                        this.loadingService.hide();
                       }, 2000);
                     });
                 }
