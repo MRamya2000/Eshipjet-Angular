@@ -528,7 +528,7 @@ export class ShipRequestComponent implements OnInit {
           let updateReturnPayload = {
             "DocumentNumber": responses?.HeaderInfo?.DocumentNumber,
             "id": responses?.id,
-            "shippingDocuments": payload.shippingDocuments
+            "shippingDocuments": payload?.shippingDocuments
           }
           this.shipNowService?.updateReturnLabel(updateReturnPayload).subscribe({
             next: (response) => {
