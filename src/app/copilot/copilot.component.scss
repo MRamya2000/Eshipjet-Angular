@@ -2057,7 +2057,9 @@ body {
   position: relative;
   z-index: 3; /* Higher to bring the scrollbar above sticky elements */
 }
-@media (mion-width:1537px) {
+
+// 1920 100% resolution 
+@media (min-width:1537px) {
   .chatbot-content{
     height:98vh;
   }
