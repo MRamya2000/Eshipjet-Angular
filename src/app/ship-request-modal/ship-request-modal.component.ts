@@ -3980,7 +3980,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
           this.shipment.HeaderInfo.CreatedDate = new Date();
           this.shipment.Packages = [];
           this.shipment.InternationalDetails = [];
-          this.docNoDisplayFlag = true;
+          this.docNoDisplayFlag = false;
           delete this.shipment?.id;
           delete this.shipment?.HeaderInfo?.DocumentNumber;
           delete this.shipment?.shippingCharges;
