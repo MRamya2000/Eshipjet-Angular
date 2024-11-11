@@ -1565,22 +1565,22 @@ unmatchedArray:any = [];
         payorCountryCode: '',
       },
     };
+    let ShipFrom = {
+      COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
+      CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
+      ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
+      ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
+      ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
+      CITY: shipToFromData?.ShipFrom?.CITY ?? null,
+      STATE: shipToFromData?.ShipFrom?.STATE ?? null,
+      ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
+      COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
+      PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
+      EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+    };
     console.log(freightShopPayload);
     for (let i = 0; i < CarrierDetails.length; i++) {
-      let ShipFrom = {
-        COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
-        CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
-        ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
-        ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
-        CITY: shipToFromData?.ShipFrom?.CITY ?? null,
-        STATE: shipToFromData?.ShipFrom?.STATE ?? null,
-        ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
-        COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
-        PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
-        EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
-      },
-        carrierName = CarrierDetails[i].Carrier;
+        let carrierName = CarrierDetails[i].Carrier;
 
       if (CarrierDetails[i].Carrier == 'FedEx Freight') {
         ShipFrom = { ...ShipFrom, ...shipFromAddr };
@@ -1588,15 +1588,15 @@ unmatchedArray:any = [];
         CarrierDetails[i].BillingAccount = fedExAcc;
       }
 
-      freightShopPayload = {
-        ...freightShopPayload,
-        CarrierDetails: CarrierDetails[i],
-        ShipFrom,
-      };
-
-      const sendRateRequestPromise = (payload: any, carrier: string) => {
+    }
+    freightShopPayload = {
+      ...freightShopPayload,
+      CarrierDetails: CarrierDetails,
+      ShipFrom,
+    };
+      const sendRateRequestPromise = (payload: any) => {
         return new Promise((resolve, reject) => {
-          this.shipNowService.sendRateRequest(payload, carrier).subscribe({
+          this.shipNowService.sendFreightShopRequest(payload).subscribe({
             next: (response) => {
               if (response.status === 'Error') {
                 reject('Error occurred in response.');
@@ -1612,7 +1612,7 @@ unmatchedArray:any = [];
       };
 
       if (this.shipment) {
-        sendRateRequestPromise(freightShopPayload, carrierName)
+        sendRateRequestPromise(freightShopPayload)
           .then((response: any) => {
             response.forEach((rec) => this.FreightShopResult.push(rec));
             console.log(response);
@@ -1686,7 +1686,7 @@ unmatchedArray:any = [];
             }
           });
       }
-    }
+    // }
   }
   minPublishedFreight
   private updateMinFreight() {
