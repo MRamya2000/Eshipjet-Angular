@@ -139,3 +139,19 @@
     padding-bottom: 10px;
     padding-right: 13px;
 }
+
+::ng-deep .custom-button {
+  border: 1px solid #393a3d !important;
+}
+
+::ng-deep .custom-button .p-button .p-button-label:hover {
+  color: #fff !important;
+}
+
+::ng-deep .custom-button .p-button:hover {
+  color: #fff !important;
+}
+
+::ng-deep .p-button {
+  color: #fff !important;
+}
