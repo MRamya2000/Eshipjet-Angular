@@ -498,6 +498,10 @@
   border-radius: 0 !important;
   height: 39px !important;
 }
+:host::ng-deep .p-splitbutton-defaultbutton.p-button .p-button-label:hover {
+  color: #fff !important;
+  font-weight: 400 !important;
+}
 ::ng-deep .p-tieredmenu {
   width: auto !important;
   margin-right: 0px !important;
@@ -514,7 +518,6 @@
 ::ng-deep .p-button:focus {
   box-shadow: none !important;
 }
-
 .productstable th,
 .productstable td {
   /* Adjust based on your needs */
