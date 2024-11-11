@@ -900,3 +900,12 @@
 .close-icon-tag:hover {
   background-color: transparent !important;
 }
+
+gridclass {
+  display: flex;
+  justify-content: space-between;
+}
+
+::ng-deep .menu-dropdown-sec .custom-dropdown .p-dropdown-label {
+  padding-right: 0px !important;
+}
