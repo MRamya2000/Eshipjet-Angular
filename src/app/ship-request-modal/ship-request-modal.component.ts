@@ -3146,6 +3146,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.ngZone.run(() => {
       this.displaybuyPopup = false;
       this.displayLabel = true;
+      this.showSidebarOverlay = true;
     });
 
 
@@ -3155,6 +3156,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.ngZone.run(() => {
       this.displaybuyPopup = false;
       this.displayLabel = true;
+      this.showSidebarOverlay = true;
     });
 
     // Send the ship request
@@ -3282,6 +3284,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.displaybuyPopup = false;
     console.log(this.shippingDocuments);
     this.displayLabel = true;
+    this.showSidebarOverlay = true;
   }
 
   // processShipRequest(): void {
