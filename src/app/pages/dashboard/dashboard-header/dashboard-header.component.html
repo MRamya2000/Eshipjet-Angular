@@ -18,19 +18,19 @@
       </div>
       <div class="add-ship-request-header">
           <div class="grid m-0">
-              <div class="col-5 p-0">
-                <div class="grid m-0">
-                    <div class="col-4 p-0">
+              <div class="col-6 p-0">
+                <div class="grid m-0 shipheadersec gridclass">
+                    <div class="col-5 p-0">
                       <div class="menu-dropdown-sec">                          
                       <span><img src="../../assets/images/attchment-icon.png" class="attachmentimagecss" /></span>  
-                      <p-dropdown formControlName="selectedConnection" class="custom-dropdown mr-2 attachment-dropdown"  [options]="connections" filter="true"
+                      <p-dropdown formControlName="selectedConnection" class="custom-dropdown attachment-dropdown"  [options]="connections" filter="true"
                       placeholder="Select" optionLabel="Name" optionValue="Name">
                     </p-dropdown>
                       </div>
                     </div>
                     <div class="col-6 pb-0 pt-0 pl-0">
                       <div class="grid m-0">
-                        <div class="col-6 p-0 px-2">
+                        <div class="col-7 p-0 px-2">
                           <p-dropdown class="deliveryOrderCss"
                           id="selectedFilter"
                           formControlName="selectedFilter" 
@@ -51,7 +51,7 @@
                            </ul>
                          </div> -->
                         </div>
-                        <div class="col-6 p-0">
+                        <div class="col-5 p-0">
                          <div class="search-container">
                            <!-- Search Input Field -->
                            <input #cursorFocus type="text" maxlength="40" formControlName="searchTerm" [(ngModel)]="searchTerm" placeholder="Search..."
@@ -282,15 +282,15 @@
                         </div>
                    </div>
                     </div>
-                    <div class="col-2 pt-0 pb-0">
+                    <div class="col-1 pt-0 pb-0">
                       <button type="button" (click)="searchFilter()" class="btn-default-css shipheadergetbutton">Get</button>
                     </div>
                 </div>            
               </div>
-              <div class="col-6 p-0">
+              <div class="col-5 p-0">
                   <div class="grid m-0">
                     <div class="col-2 pt-0 pb-0 pr-0">
-                      <button type="button" class="btn-default-css shipheaderconsolidationbutton">Consolidation</button>
+                      <button type="button" class="btn-default-css shipheaderconsolidationbutton p-0">Consolidation</button>
                     </div>
                       <div class="col-5 p-0">
                           <div class="grid m-0">
