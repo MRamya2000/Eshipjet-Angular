@@ -524,7 +524,7 @@ export class ShipRequestComponent implements OnInit {
           let shipDoc = responses?.shippingDocuments || [],
             returnLbl = shipDoc.find(rec => rec?.contentType == 'Return Label');
           this.baseImgUrl = ("data:image/png;base64," + returnLbl?.encodedLabel) || "";
-          payload.shippingDocuments = [...payload?.shippingDocuments,...shipDoc ]
+          payload.shippingDocuments = [...payload?.shippingDocuments,...shipDoc ];
           let updateReturnPayload = {
             "DocumentNumber": responses?.HeaderInfo?.DocumentNumber,
             "id": responses?.id,
