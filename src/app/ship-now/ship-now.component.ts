@@ -151,6 +151,7 @@ export class ShipNowComponent {
     { header: 'Cartonization', label: 'Cartonization', content: 'Cartonization', visible: false, default: false },
     { header: 'Return Label', label: 'ReturnLabel', content: 'ReturnLabel', visible: false, default: false },
   ];
+  showSidebarOverlay: boolean;
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -1184,6 +1185,7 @@ export class ShipNowComponent {
   openSummaryPopup()
   {
     this.FreightShop_dialog = false;
+    this.showSidebarOverlay = false;
   }
 
   bindCarrierfromFreightShop() {
@@ -1194,6 +1196,7 @@ export class ShipNowComponent {
  
     // Close the dialog and reset the FreightShopResult
     this.FreightShop_dialog = false;
+    this.showSidebarOverlay = false;
     this.FreightShopResult = [];
 }
 
@@ -1619,6 +1622,7 @@ unmatchedArray:any = [];
 
             if (this.FreightShopResult.length && !this.FreightShop_dialog) {
               this.FreightShop_dialog = true;
+              this.showSidebarOverlay = true;
               this.FreightShopResult = this.FreightShopResult.filter((item) => {
                 // Check if the item matches any supported carrier and serviceCode
                 const isMatched = this.carrierServices.some(
@@ -1911,6 +1915,7 @@ unmatchedArray:any = [];
 
   closeFreightModal() {
     this.FreightShop_dialog = false;
+    this.showSidebarOverlay = false;
     this.FreightShopResult = [];
     this.loaderService.updateLoaderText(
       'Please wait....'
