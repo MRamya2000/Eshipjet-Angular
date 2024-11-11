@@ -545,6 +545,15 @@ td[rowspan] {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
+::ng-deep .carrier-info-card .p-card .p-card-body {
+  background: #fff !important;
+  border-radius: 4px !important;
+  height: 775px;
+  padding: 0.5rem !important;
+  padding-left: 15px !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
 ::ng-deep .p-card.p-component {
   background: #fff;
   padding: 1rem;
@@ -663,6 +672,11 @@ td[rowspan] {
   width: 100%;
 }
 
+::ng-deep .carrierlabel-img {
+  height: 80vh;
+  width: 100%;
+}
+
 .labeldiv {
   padding-top: 15px !important;
   padding-bottom: 13px !important;
@@ -674,6 +688,13 @@ td[rowspan] {
     width: 507px;
   }
   ::ng-deep .return-info-card .p-card .p-card-body {
+    width: 535px;
+  }
+  .carrierlabel-img {
+    height: 750px;
+    width: 507px;
+  }
+  ::ng-deep .carrier-info-card .p-card .p-card-body {
     width: 535px;
   }
 }

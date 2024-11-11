@@ -334,25 +334,66 @@
   </ng-template>
 </p-sidebar>
 
-<p-dialog  [(visible)]="isImageDialogVisible" showHeader="false" 
+<!-- <p-dialog  [(visible)]="isImageDialogVisible" showHeader="false" 
 [style]="{'width': '30%','margin-top':'-5px !important'}" styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
 <div class="sidebar-header">
   <h3 style="margin-right: 10px !important;">Carrier Label</h3>
   <button type="button" pButton icon="pi pi-times" (click)="onImageDialogHide()"
     class="ui-button-secondary ui-button-sm close-button mr-3"></button>
 </div>
-<div style="width: 100%; display: flex; align-items: center; justify-content: center;">
+<div style="width: 100%; display: flex; align-items: center; justify-content: center;"> -->
   <!-- Show image if docType is not PDF -->
-  <img *ngIf="getLabel?.docType !== 'PDF'" [src]="previewUrl" style="width: 53vh; object-fit: contain;" />
+  <!-- <img *ngIf="getLabel?.docType !== 'PDF'" [src]="previewUrl" style="width: 53vh; object-fit: contain;" /> -->
 
   <!-- Show PDF in iframe if docType is PDF -->
-  <iframe *ngIf="getLabel?.docType === 'PDF'"
+  <!-- <iframe *ngIf="getLabel?.docType === 'PDF'"
           [src]="previewUrl" type="application/pdf"
           width="100%" height="750px">
   </iframe>
 </div>
 
   
-</p-dialog>
+</p-dialog> -->
+
+<p-sidebar [(visible)]="isImageDialogVisible" position="right" [dismissible]="false" [modal]="false"
+  [style]="{'width': '39%', 'height': '99vh','margin-top':'-4.5rem'}" [showCloseIcon]="false" showheader="false"
+  [modal]="false" (onHide)="onImageDialogHide()" styleClass="ui-sidebar-lg">
+  <ng-template pTemplate="header">  
+    <div class="siderbar-header-container">
+      <div class="font-semibold text-xl">Carrier Label</div>
+      <div class="close-icon-container" (click)="onImageDialogHide()">
+        <img
+          src="../../../../assets/images/close-icon.png"
+          class="close-icon-tag"
+        />
+      </div>
+    </div>
+  </ng-template>
+
+  <div class="p-fluid custom-form-container pt-1">
+    <div class="form-section py-0">
+      <div class="carrier-info-card">
+    <p-card class="titleTypoh3 ">
+      <div>  
+        <!-- Show image if docType is not PDF -->
+        <img *ngIf="getLabel?.docType !== 'PDF'" class="carrierlabel-img" [src]="previewUrl" type="application/img"/>
+
+        <!-- Show PDF in iframe if docType is PDF -->
+        <iframe *ngIf="getLabel?.docType === 'PDF'"
+          [src]="previewUrl" type="application/pdf" class="carrierlabel-img" 
+        >
+        </iframe>
+      </div>
+        </p-card>
+        </div>
+        </div>
+        </div>
+
+  <ng-template pTemplate="footer">
+    <div class="p-d-flex footer-save">
+      <button (click)="onImageDialogHide()" class="frieghtCancelBtn">Cancel</button>
+    </div>
+  </ng-template>
+</p-sidebar>
 
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
