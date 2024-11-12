@@ -655,8 +655,8 @@ export class CopilotchatbotService {
       'Content-Type': 'application/json',
     });
 
-    const nodeEndpoint: string = `${environment.apiUrl}/`;
-    const carrierEndpoint: string = `${environment.shipapiurl}/`;
+    const nodeEndpoint: string = `${environment.serviceapiUrl}/`;
+    const carrierEndpoint: string = `${environment.scpapiurl}/`;
     const token: any = window.sessionStorage.getItem('X-Token');
 
     const body = {
@@ -665,7 +665,7 @@ export class CopilotchatbotService {
       carrier_endpoint: carrierEndpoint, // Carrier endpoint
       'X-Token': token, // Token passed as part of the request body if needed
     };
-    const url = `${environment.apiUrl}/shippercopilotai/execute-query`;
+    const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
     // const url = `http://localhost:3000/shippercopilotai/execute-query`;
 
     // Call the Node.js API (localhost) without a token

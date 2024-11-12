@@ -2,46 +2,29 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-import { timeout } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
-import { Environment } from 'monaco-editor';
+
 @Injectable({
   providedIn: 'root',
 })
 export class ERPSHIPService {
-  //sourceurl: string = 'http://localhost:3000';
-  //shipapiurl :string ='http://localhost:5001'
-  // erpurl :string ='http://localhost:6001';
-  //erpurl :string ='https://sapewmservices-unexpected-manatee-iy.cfapps.eu10-004.hana.ondemand.com';
-  erpurl: string = environment.erpurl;
-  //  erpurl:string ='http://localhost:6001'
-  //sourceurl: string = 'https://xcservices.cfapps.eu10-004.hana.ondemand.com';
-  // sourceurl: string =
-  //   'https://eshipjet-dev-srv.azurewebsites.net';
-  sourceurl = environment.apiUrl
-  //sourceurl = 'http://localhost:3000';
-  shipapiurl = environment.shipapiurl;
-
-  //sourceurl: string = 'https://pcship2023.plutocloud.com/ESPServices';
-  //  shipapiurl: string ='https://pcship2023.plutocloud.com/ShipApi'
-
-  chatbotServiceUrl = environment.chatbotServiceUrl;
-
-  trackShippingStatusUrl = environment.trackShippingStatusUrl;
-
+  erpurl: string = environment.erpapiurl;
+  sourceurl = environment.serviceapiUrl
+  shipapiurl = environment.scpapiurl;
+ 
   constructor(private http: HttpClient) {}
 
   //Chatbot communication
 
-  processChatbot(request: any): Observable<any> {
-    const headers = {
-      'content-type': 'application/json',
-      'X-CSRF-Token': 'Fetch',
-    };
-    return this.http.post(this.chatbotServiceUrl, request, {
-      headers,
-    });
-  }
+  // processChatbot(request: any): Observable<any> {
+  //   const headers = {
+  //     'content-type': 'application/json',
+  //     'X-CSRF-Token': 'Fetch',
+  //   };
+  //   return this.http.post(this.chatbotServiceUrl, request, {
+  //     headers,
+  //   });
+  // }
 
   //packship defaults post
   savePackShipDefaults(request: any): Observable<any> {
@@ -502,15 +485,10 @@ export class ERPSHIPService {
     return this.http.post<any>(this.sourceurl + '/LocationMaster/defaultdata',payload);
   }
 
-  // getOpenOrders(order:any): Observable<any> {
-  //   return this.http.get<any>(this.sourceurl + '/openRequest' + order);
-  // }
-
   getOpenOrders(order:any): Observable<any> {
 
     return this.http.get<any>(this.sourceurl + '/shipments/openRequest/' + order);
   }
-
 
   getScreenTemplateByName(screenName: any): Observable<any> {
     return this.http.get<any>(this.sourceurl + '/Template/' + screenName);
@@ -807,7 +785,7 @@ export class ERPSHIPService {
       'X-CSRF-Token': 'Fetch',
     };
     return this.http.post(
-      this.trackShippingStatusUrl + `/${carrier}Tracking`,
+      this.shipapiurl + `/${carrier}Tracking`,
       payload,
       {
         headers,

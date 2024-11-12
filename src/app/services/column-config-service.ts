@@ -7,7 +7,7 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root',
 })
 export class ColumnConfigService {
-  private configUrl = `${environment.apiUrl}/profile/config`; // API endpoint to fetch column config
+  private configUrl = `${environment.serviceapiUrl}/profile/config`; // API endpoint to fetch column config
   private profileDetailsSubject = new BehaviorSubject<any>(null);
   constructor(private http: HttpClient) {}
 
