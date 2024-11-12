@@ -448,6 +448,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
   defaultLocationId: any;
   private carrierFailed: boolean = false;
   safePdfUrl: SafeResourceUrl | null = null;
+  isFreightShopLastCarrierCall: boolean;
+  isFreightShopResultLoaded: boolean;
+
 
   constructor(
     private confirmationService: ConfirmationService,
@@ -616,6 +619,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.thirdPartyFlag = false;
     this.businessCls = false;
     this.showSidebarOverlay = false;
+    this.isFreightShopResultLoaded = false;
     // this.docNoDisplayFlag = true;
     this.saveButtontitle = 'Save';
     this.shipment.HeaderInfo.ShipmentType = 'Business';
@@ -2256,7 +2260,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   matchedArray :any = [];
   unmatchedArray:any = [];
 
-  makeFreightShopAPICall() {
+  async makeFreightShopAPICall() {
 
     //const allData = this.dataService.getAllData();
     // Extract data from the service
@@ -2433,6 +2437,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       },
     };
     console.log(freightShopPayload);
+    this.isFreightShopLastCarrierCall = false;
     for (let i = 0; i < CarrierDetails.length; i++) {
       let ShipFrom = {
         COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
@@ -2479,7 +2484,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       };
 
       if (this.shipment) {
-        sendRateRequestPromise(freightShopPayload, carrierName)
+        await sendRateRequestPromise(freightShopPayload, carrierName)
           .then((response: any) => {
             response.forEach((rec) => this.FreightShopResult.push(rec));
             console.log(response);
@@ -2516,6 +2521,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
               console.log(" this.unmatchedArray", this.unmatchedArray);
 
             }
+            if((CarrierDetails.length - 1) == i){
+              this.isFreightShopLastCarrierCall = true;
+            }
+
             this.updateMinFreight(); // Update minimum freight after successful response
           })
           .catch((err) => {
@@ -2551,6 +2560,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
             }, 2500);
             // Handle error and still attempt to update minimum freight
             if (this.FreightShopResult.length > 0) {
+              if((CarrierDetails.length - 1) == i){
+                this.isFreightShopLastCarrierCall = true;
+              }
               setTimeout(() => {
                 this.updateMinFreight();; // Reset to 999 and fixed position
               }, 2500);
@@ -2581,7 +2593,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
         console.log('Default selected freight product:', this.selectedFreightDataShop);
 
       }
-      this.cdr.detectChanges();
+      if (this.isFreightShopLastCarrierCall){
+        this.isFreightShopResultLoaded = true;
+        this.cdr.detectChanges();
+        this.loading$.next(false);
+        }
     }
   }
 
@@ -3425,6 +3441,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.FreightShop_dialog = false;
     this.showSidebarOverlay = false;
     this.FreightShopResult = [];
+    this.isFreightShopResultLoaded = false;
     this.loaderService.updateLoaderText(
       'Please wait....'
     );
@@ -3489,6 +3506,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.FreightShop_dialog = false;
     this.showSidebarOverlay = false;
     this.FreightShopResult = [];
+    this.isFreightShopResultLoaded = false;
   }
 
   AddAddressBookError(mess) {
