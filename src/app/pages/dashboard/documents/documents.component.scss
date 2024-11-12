@@ -255,6 +255,39 @@ label{
   font-weight: bold;
 }
 
+.close-icon-container-small:hover {
+  background-color: #DA4345; 
+}
+
+.close-icon-container-small:hover .close-icon-tag {
+  filter: brightness(0) invert(1); 
+}
+
+.close-icon-container-small {
+  position: absolute; 
+  top: 0; 
+  right: 0;
+  display: flex;
+  align-items: center;
+  cursor: pointer; 
+  padding: 26px;
+  border-left: 1px solid gray; 
+  background-color: transparent; 
+  transition: background-color 0.3s; 
+}
+
+:host ::ng-deep .close-icon-container-small{
+  padding: 14px !important;
+}
+
+.close-icon-container:hover .close-icon-tag {
+  filter: brightness(0) invert(1); 
+}
+
+.close-icon-tag:hover {
+  background-color: transparent !important;
+}
+
 
 // .chevron-icon {
 //   animation: pulse 1.5s infinite; /* Apply pulse animation */
