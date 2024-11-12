@@ -168,7 +168,7 @@
 
 
         <!-- Display table only if data is available -->
-        <p-table *ngIf="!loading && FreightShopResult.length" #fsdt [value]="FreightShopResult"
+        <p-table *ngIf="!loading && FreightShopResult.length && isFreightShopResultLoaded" #fsdt [value]="FreightShopResult"
     [style]="{ width: '100%' }" [scrollable]="true" responsiveLayout="stack" selectionMode="single"
     [(selection)]="selectedFreightProduct" dataKey="serviceCode" [paginator]="false"
     [metaKeySelection]="false" class="freight-main-table">
