@@ -1853,13 +1853,13 @@ unmatchedArray:any = [];
     )
   }
   onVoidConfirm() {
-    this.shipNowService
-      .sendVoidRequest(
-        this.voidPayload,
-        this.voidPayload?.CarrierDetails?.Carrier
-      )
-      .subscribe({
-        next: (response) => {
+    // this.shipNowService
+    //   .sendVoidRequest(
+    //     this.voidPayload,
+    //     this.voidPayload?.CarrierDetails?.Carrier
+    //   )
+    //   .subscribe({
+    //     next: (response) => {
           // Check if the status is 'Error'
           //           if (response.status === 'Error') {
           //             const errorMessage = response.Errors
@@ -1873,24 +1873,26 @@ unmatchedArray:any = [];
           //               'Cancelled'
           //             );
           //           }
-          this.shipNowService.sendVoidShipment(this.VoidShipmentPayload).subscribe({
-            next: (data) => {
-              this.triggerRefresh()
-              if (response?.HeaderInfo?.ERP.startsWith('SAP')) {
-                this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber, '').subscribe(
-                  (data) => { });
-              }
-            }
-          })
-          this.voidPopUpVisible = false;
+          
           // If no error, proceed to update the status and make the second API call
-        },
-        error: (err) => {
-          console.error('Error in API call:', err);
-          this.warningPopup.showWarning('Error processing request. Please try again.');
-          this.voidPopUpVisible = false;
-        },
-      });
+        // },
+
+        this.shipNowService.sendVoidShipment(this.VoidShipmentPayload).subscribe({
+          next: (data) => {
+            this.triggerRefresh()
+            if (data?.HeaderInfo?.ERP.startsWith('SAP')) {
+              this.orderService.updateAcumaticaData(data.HeaderInfo.DocumentNumber, '').subscribe(
+                (data) => { });
+            }
+          }
+        })
+        this.voidPopUpVisible = false;
+      //   error: (err) => {
+      //     console.error('Error in API call:', err);
+      //     this.warningPopup.showWarning('Error processing request. Please try again.');
+      //     this.voidPopUpVisible = false;
+      //   },
+      // });
   }
   constructVoidPayload(dataFromShipRequestCarrierDetails, trackNumber?) {
     let carrier = dataFromShipRequestCarrierDetails?.Carrier;
