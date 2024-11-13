@@ -888,7 +888,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   //COUNTRY CHANGE END
   processChange(value: any) {
-    // this.shipment.CarrierDetails.ServiceName=null;
+    this.shipment.CarrierDetails.ServiceName=null;
     this.shipment.CarrierDetails.ShippingAccount=null;
     if (value) {
       if (!this.shipment.CarrierDetails.PaymentType) {
@@ -3654,7 +3654,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
           this.products = this.shipment.Items;
           // this.ShipRequestDataConfigService.setData(search.id);
         }
+        const serviceName = this.shipment.CarrierDetails.ServiceName;
         this.processChange(this.shipment.CarrierDetails['Carrier']);
+        this.shipment.CarrierDetails.ServiceName = serviceName;
         this.isFooterButtonEnable=true;
         this.saveButtontitle = 'Update'
         this.docNoDisplayFlag=true;
