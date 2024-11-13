@@ -96,11 +96,11 @@
   [(visible)]="costCenterImport">
   <app-warning-popup></app-warning-popup>
   <ng-template pTemplate="header">
-      <span style="padding: 11px" class="font-semibold text-xl">Import Users</span>
+      <span style="padding: 11px" class="font-semibold text-xl">{{clickedSplitBtn}}</span>
       <button
           type="button"
           class="p-button p-component p-button-icon-only"
-          style="float: right; margin: 5px;"
+          style="float: right; margin: 5px; background:grey;"
           (click)="closeSidebar()"
           aria-label="Close">
           <span class="p-button-icon p-c" aria-hidden="true">

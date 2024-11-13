@@ -26,6 +26,7 @@ import { CookieService } from 'ngx-cookie-service';
 import { incotermsMaster } from '../masters-json-data/incotermsMaster';
 import { dimensionsMaster } from '../masters-json-data/dimensionMaster';
 import { paymentTypesMaster } from '../masters-json-data/paymentTypesMaster';
+import {locationMaster} from '../masters-json-data/locationMaster';
 
 
 
@@ -57,6 +58,7 @@ export class CommonMasterComponent {
     incotermsMaster,
     dimensionsMaster,
     paymentTypesMaster,
+    locationMaster
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
@@ -113,6 +115,7 @@ export class CommonMasterComponent {
   popupAddFormHeader: any;
   popupEditFormHeader: any;
   formValueLimitations: any;
+  clickedSplitBtn: string = "";
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -234,8 +237,9 @@ export class CommonMasterComponent {
           }
     });
   }
-  masterSidebar(data){
+  masterSidebar(data,clickedBtn:any = {}){
     // this.isEditFlag=false
+    this.clickedSplitBtn = clickedBtn?.label || "Import Users";
     console.log(data);
     if(data === "Import")
     {

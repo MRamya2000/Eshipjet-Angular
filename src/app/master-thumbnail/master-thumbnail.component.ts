@@ -6,7 +6,7 @@ import { Component, ElementRef, Input, SimpleChanges, ViewChild } from '@angular
   styleUrl: './master-thumbnail.component.scss'
 })
 export class MasterThumbnailComponent {
-  @Input() sharedViewFunction!: (data) => void;
+  @Input() sharedViewFunction!: (data,clickedBtn) => void;
   @Input() sharedThumbnailFunction!: (value) => void;
 
   @Input() parentResponse!: any;
@@ -28,7 +28,7 @@ export class MasterThumbnailComponent {
       return  {
         label: rec.label,
         command: () => {
-          this.splitBtnOptionClick(rec.name);
+          this.splitBtnOptionClick(rec);
         }
       }
     });
@@ -38,15 +38,15 @@ export class MasterThumbnailComponent {
     if (changes['parentResponse'] && changes['parentResponse'].currentValue) {
     }
   }
-  splitBtnOptionClick(clickedBtnName){
+  splitBtnOptionClick(clickedBtn){
     if (this.sharedViewFunction) {
-      this.sharedViewFunction('Import'); 
+      this.sharedViewFunction('Import',clickedBtn); 
     }
   }   
 
   callParentView(): void {
     if (this.sharedViewFunction) {
-      this.sharedViewFunction('Add'); 
+      this.sharedViewFunction('Add',{}); 
     }
   }
 
