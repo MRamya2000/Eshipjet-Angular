@@ -119,7 +119,6 @@ import { AppMenuitemComponent } from './app-menuitem/app-menuitem.component';
 import { DashBoardComponent } from './dash-board/dash-board.component';
 import { DynamicformsComponent } from './dynamicforms/dynamicforms.component';
 import { FormOperationsComponent } from './form-operations/form-operations.component';
-import { XShipComponent } from './xship/xship.component';
 
 //MONACO EDITOR
 import { MonacoEditorModule, MONACO_PATH } from '@materia-ui/ngx-monaco-editor';
@@ -137,10 +136,7 @@ import { SloginComponent } from './slogin/slogin.component';
 import { RoutingGuideParametersComponent } from './routing-guide-parameters/routing-guide-parameters.component';
 import { RGFieldPriorityComponent } from './rgfield-priority/rgfield-priority.component';
 import { NewroutingruleComponent } from './newroutingrule/newroutingrule.component';
-import { PackshipComponent } from './packship/packship.component';
-import { PackShipV2Component } from './pack-ship-v2/pack-ship-v2.component';
 import { RoutingGuideDefaultsComponent } from './routing-guide-defaults/routing-guide-defaults.component';
-import { ChatbotComponent } from './chatbot/chatbot.component';
 import { EmailprocessComponent } from './emailprocess/emailprocess.component';
 import { DashBoardsComponent } from './dash-boards/dash-boards.component';
 import { RoutingBillingDetailsComponent } from './routing-billing-details/routing-billing-details.component';
@@ -214,9 +210,7 @@ import { DefaultConfigurationComponent } from './default-configuration/default-c
         DashBoardComponent,
         DynamicformsComponent,
         FormOperationsComponent,
-        XShipComponent,
         AppConfigComponent,
-        // ShipRequestlistComponent,
         CarrierSpecialServiceConfigComponent,
         shipComponent,
         ManifestComponent,
@@ -230,10 +224,7 @@ import { DefaultConfigurationComponent } from './default-configuration/default-c
         RoutingGuideParametersComponent,
         RGFieldPriorityComponent,
         NewroutingruleComponent,
-        PackshipComponent,
-        PackShipV2Component,
         RoutingGuideDefaultsComponent,
-        ChatbotComponent,
         EmailprocessComponent,
         DashBoardsComponent,
         ReportsComponent,
@@ -394,8 +385,6 @@ import { DefaultConfigurationComponent } from './default-configuration/default-c
   MessageService,
   ConfirmationService,
   DatePipe,
-        { provide: ChatbotComponent },
-        // { provide: LocationStrategy, useClass: HashLocationStrategy, },
         { provide: MONACO_PATH, useValue: 'https://unpkg.com/monaco-editor@0.31.1/min/vs', },
         { provide: HTTP_INTERCEPTORS, useClass: TokenInterceptor, multi: true },
         AppMenuServiceService, ConfirmationService,

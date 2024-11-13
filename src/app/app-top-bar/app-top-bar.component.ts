@@ -2,7 +2,6 @@ import { ChangeDetectorRef, Component, OnInit, ViewChild, ElementRef, HostListen
 import { AppComponent } from '../app.component';
 import { AppMainComponent } from '../app-main/app-main.component';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { ChatbotComponent } from '../chatbot/chatbot.component';
 import { MenuItem, MessageService, PrimeNGConfig } from 'primeng/api';
 import { HttpClient } from '@angular/common/http';
 import { ERPSHIPService } from '../erpship.service';
@@ -197,7 +196,6 @@ export class AppTopBarComponent implements OnDestroy {
   constructor(
     public app: AppComponent,
     public appMain: AppMainComponent,
-    public chat: ChatbotComponent,
     private router: Router,
     private xfservice: ERPSHIPService,
     private columnConfigService: ColumnConfigService,

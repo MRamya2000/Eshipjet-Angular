@@ -6,7 +6,6 @@ import { DashBoardComponent } from './dash-board/dash-board.component';
 import { DashBoardsComponent } from './dash-boards/dash-boards.component';
 import { DynamicformsComponent } from './dynamicforms/dynamicforms.component';
 import { FormOperationsComponent } from './form-operations/form-operations.component';
-import { XShipComponent } from './xship/xship.component';
 import { ShipRequestComponent } from './ship-request/ship-request.component';
 import { CarrierSpecialServiceConfigComponent } from './carrier-special-service-config/carrier-special-service-config.component';
 import { shipComponent } from './ship/ship.component';
@@ -18,8 +17,6 @@ import { RoutingguideComponent } from './routingguide/routingguide.component';
 import { RoutingGuideParametersComponent } from './routing-guide-parameters/routing-guide-parameters.component';
 import { RGFieldPriorityComponent } from './rgfield-priority/rgfield-priority.component';
 import { NewroutingruleComponent } from './newroutingrule/newroutingrule.component';
-import { PackshipComponent } from './packship/packship.component';
-import { PackShipV2Component } from './pack-ship-v2/pack-ship-v2.component';
 import { RoutingGuideDefaultsComponent } from './routing-guide-defaults/routing-guide-defaults.component';
 import { ShipNowComponent } from './ship-now/ship-now.component';
 import { ProductService } from './pages/dashboard/dashboard-table/productservice';
@@ -106,11 +103,6 @@ const routes: Routes = [
       },
       { path: 'Manifest', component: ManifestComponent, pathMatch: 'full' },
       { path: 'Ship', component: shipComponent, pathMatch: 'full' },
-      { path: 'PackShip', component: PackshipComponent, pathMatch: 'full' },
-      { path: 'PackShipV2', component: PackShipV2Component, pathMatch: 'full' },
-      // { path: 'ShipNow',    component: ShipNowComponent,   pathMatch: 'full',       },
-      { path: 'xShip', component: XShipComponent, pathMatch: 'full' },
-      { path: 'xShip/:id', component: XShipComponent, pathMatch: 'full' },
       {
         path: 'BatchShip',
         component: BatchShippingComponent,
