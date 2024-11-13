@@ -672,6 +672,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           }
           // Remove the processed item from packedItems and update data service
           this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
+          this.shipment.Packages=[]
           this.dataService.setPackingInfoData(this.packedItems);
           this.packedItems = [];
         },
@@ -804,60 +805,13 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       console.log(response);
 
       // updating this field for shipping rates 
-      if (response && response.ItemsInfo) {
-        // Mapping ItemsInfo from response to package structure
-        const newPackages = [{
-          ItemsInfo: response.ItemsInfo.map(item => ({
-            ItemNo: item.product,
-            ProductNo: item.product,
-            Description: item.description || '',
-            IsDG: false,
-            UnitCost: item.unitCost || item.UnitCost || '',  // Map UnitCost if needed
-            UnitWeight: item.unitWeight || '',
-            Dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
-            HTSCode: item.HTSCode || '',
-            ECCN: '',
-            UN: '',
-            Class: '50',
-            NMFC: '',
-            Category: '',
-            IsSerial: null,
-            IsBatch: null,
-            IsStackable: null,
-            IsActive: true,
-            LocationId: '',
-            id: item.id || 1,
-            Sno: 1,
-            Quantity: item.totalQuantity,
-            Partial: item.totalQuantity,
-            Balance: 0
-          })),
-          SpecialServices: {},  // Retain special services if needed
-          Weightunits: response.Weightunits || '',
-          DimensionUnits: response.DimensionUnits || '',
-          Sno: 1,  // Adjust as needed
-          HU: response.HU,
-          Weight: response.Weight ? response.Weight.toString() : 2,
-          Dimension: response.ItemsInfo?.[0]?.dimension,
-          PackageSpecialServiceTyeps: []
-        }];
-        
-        // Copying current shipment data
-        console.log(this.shipment);
-        console.log("newPackages",newPackages);
+      this.UpdatePackage(response, 'packall');
 
-        // Append the new packages to the existing Packages
-        if (!this.shipment){
-          this.shipment=[]
-        }
-        this.shipment.Packages = newPackages; // Keep only the first package
+      // Ensure Items (products) stay the same unless specifically updated
+      delete this.shipment?.Items;
 
-        // Ensure Items (products) stay the same unless specifically updated
-        delete this.shipment?.Items;
-
-        console.log('Updated Shipment Data:', this.shipment);
-        this.freightService.setShippingChargesData(this.shipment);
-      }
+      console.log('Updated Shipment Data:', this.shipment);
+      this.freightService.setShippingChargesData(this.shipment);
       // Process each item in the response
       response.ItemsInfo.forEach(item => {
         const product = this.products.find(p => p.product === item.product);
@@ -1383,7 +1337,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         // Update partialQuantity to balanceQuantity for payload
         return {
           ...product,
-          partialQuantity: product.balanceQuantity,
+          // partialQuantity: product.balanceQuantity,
           dimensionvalue: dimensionvalue
         };
       });
@@ -1422,11 +1376,13 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       (response) => {
         // Update the products table
         validProducts.forEach(product => {
-          this.updateBalanceAfterPacking(product, product.partialQuantity);
-          product.partialQuantity = 0; // Reset partial quantity
+          const filter=this.products.find(item=> item.product == product.product);
+          this.updateBalanceAfterPacking(filter, filter.partialQuantity);
+          filter.partialQuantity = 0; // Reset partial quantity
         });
 
         // Remove products with zero balance from the list
+
         this.products = this.products.filter(product => product.balanceQuantity > 0);
 
         // Check if there's already a packed item with the same HU
@@ -1440,7 +1396,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             HU: response.HU,
             Weight: response.Weight || '11',
             WeightUnits: response.Weightunits,
-            dimension: response.Dimension || '',
+            dimension: response.ItemsInfo?.[0]?.dimension || '',
             dimensionUnits: response.DimensionUnits,
             tracking: response.tracking || '',
             ItemsInfo: response.ItemsInfo,
@@ -1451,6 +1407,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             orginalProductData: response
           });
         }
+        this.UpdatePackage(response, 'pack');
         this.sharedService.updateinternationalHU(this.packedItems);
 
         this.dataService.setPackingInfoData(this.packedItems);
@@ -1513,6 +1470,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         }
         // Remove the processed item from packedItems and update data service
         this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
+        this.shipment.Packages = this.shipment?.Packages.filter(packedItem => packedItem.HU !== item.HU);
         this.dataService.setPackingInfoData(this.packedItems);
       }
     );
@@ -1775,4 +1733,60 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   receiveData(data: any) {
     this.packFinalColumns = structuredClone(data);
   }
+  
+  UpdatePackage(response, type){
+    if (response && response.ItemsInfo) {
+      // Mapping ItemsInfo from response to package structure
+      const newPackages = [{
+        ItemsInfo: response.ItemsInfo.map(item => ({
+          ItemNo: item.product,
+          ProductNo: item.product,
+          Description: item.description || '',
+          IsDG: false,
+          UnitCost: item.unitCost || item.UnitCost || '',  // Map UnitCost if needed
+          UnitWeight: item.unitWeight || '',
+          Dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
+          HTSCode: item.HTSCode || '',
+          ECCN: '',
+          UN: '',
+          Class: '50',
+          NMFC: '',
+          Category: '',
+          IsSerial: null,
+          IsBatch: null,
+          IsStackable: null,
+          IsActive: true,
+          LocationId: '',
+          id: item.id || 1,
+          Sno: 1,
+          Quantity: item.totalQuantity,
+          Partial: type == 'pack' ? item.partialQuantity : item.balanceQuantity,
+          Balance: 0
+        })),
+        SpecialServices: {},  // Retain special services if needed
+        Weightunits: response.Weightunits || '',
+        DimensionUnits: response.DimensionUnits || '',
+        Sno: 1,  // Adjust as needed
+        HU: response.HU,
+        Weight: response.Weight ? response.Weight.toString() : 2,
+        Dimension: response.ItemsInfo?.[0]?.dimension,
+        PackageSpecialServiceTyeps: []
+      }];
+      
+      // Copying current shipment data
+      console.log(this.shipment);
+      console.log("newPackages",newPackages);
+
+      // Append the new packages to the existing Packages
+      if (!this.shipment){
+        this.shipment=[]
+      }
+      if(this.shipment?.Packages){
+      this.shipment.Packages = [...this.shipment.Packages,...newPackages];
+      }else{
+        this.shipment.Packages = newPackages;
+      }
+
+  }
+}
 }
