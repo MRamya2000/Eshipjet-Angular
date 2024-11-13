@@ -87,6 +87,7 @@ export class ShipNowComponent {
   refreshFlag = false;
   FreightShop_dialog: boolean = false;
   FreightShopResult: any = [];
+  isFreightShopResultLoaded: boolean = false;
   selectedFreightProduct: any = {};
   userContext: any;
   carrierServices: any = [];
@@ -151,6 +152,8 @@ export class ShipNowComponent {
     { header: 'Cartonization', label: 'Cartonization', content: 'Cartonization', visible: false, default: false },
     { header: 'Return Label', label: 'ReturnLabel', content: 'ReturnLabel', visible: false, default: false },
   ];
+  showSidebarOverlay: boolean;
+  isFreightShopLastCarrierCall: boolean;
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -645,9 +648,9 @@ export class ShipNowComponent {
               LocationId: item?.LocationId ?? '',
               id: item?.id ?? 1,
               Sno: item?.Sno ?? 1,
-              Quantity: item?.totalQuantity || item?.Quantity || '',
-              Partial: item?.partialQuantity || item?.Quantity || '',
-              Balance: item?.balanceQuantity || item?.Quantity || '',
+              Quantity: item?.Quantity || item?.totalQuantity ||  '',
+              Partial: item?.Partial || item?.partialQuantity || '',
+              Balance: item?.Balance || item?.balanceQuantity || '',
             })) ?? [],
           SpecialServices: pkg?.SpecialServices ?? {},
           Weightunits: pkg?.Weightunits || 'LBS',
@@ -1184,6 +1187,7 @@ export class ShipNowComponent {
   openSummaryPopup()
   {
     this.FreightShop_dialog = false;
+    this.showSidebarOverlay = false;
   }
 
   bindCarrierfromFreightShop() {
@@ -1194,7 +1198,9 @@ export class ShipNowComponent {
  
     // Close the dialog and reset the FreightShopResult
     this.FreightShop_dialog = false;
+    this.showSidebarOverlay = false;
     this.FreightShopResult = [];
+    this.isFreightShopResultLoaded = false;
 }
 
 
@@ -1379,7 +1385,7 @@ export class ShipNowComponent {
 matchedArray :any = [];
 unmatchedArray:any = [];
 
-  makeFreightShopAPICall() {
+  async makeFreightShopAPICall() {
     const dashboardData = this.dashboardHeaderComponent.getFormValues();
     const shipToFromData = this.shipToFromComponent.getFormValues();
     const packNowData = this.shipNowPackComponent.getFormValues();
@@ -1566,6 +1572,7 @@ unmatchedArray:any = [];
       },
     };
     console.log(freightShopPayload);
+    this.isFreightShopLastCarrierCall = false;
     for (let i = 0; i < CarrierDetails.length; i++) {
       let ShipFrom = {
         COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
@@ -1612,13 +1619,14 @@ unmatchedArray:any = [];
       };
 
       if (this.shipment) {
-        sendRateRequestPromise(freightShopPayload, carrierName)
+       await sendRateRequestPromise(freightShopPayload, carrierName)
           .then((response: any) => {
             response.forEach((rec) => this.FreightShopResult.push(rec));
             console.log(response);
 
             if (this.FreightShopResult.length && !this.FreightShop_dialog) {
               this.FreightShop_dialog = true;
+              this.showSidebarOverlay = true;
               this.FreightShopResult = this.FreightShopResult.filter((item) => {
                 // Check if the item matches any supported carrier and serviceCode
                 const isMatched = this.carrierServices.some(
@@ -1638,6 +1646,9 @@ unmatchedArray:any = [];
               });
               console.log(" this.matchedArray", this.matchedArray);
               console.log(" this.unmatchedArray", this.unmatchedArray);
+            }
+            if((CarrierDetails.length - 1) == i){
+              this.isFreightShopLastCarrierCall = true;
             }
 
             this.updateMinFreight(); // Update minimum freight after successful response
@@ -1676,6 +1687,9 @@ unmatchedArray:any = [];
             }, 2500);
             // Handle error and still attempt to update minimum freight
             if (this.FreightShopResult.length > 0) {
+              if((CarrierDetails.length - 1) == i){
+                this.isFreightShopLastCarrierCall = true;
+              }
 
               setTimeout(() => {
                 this.updateMinFreight();; // Reset to 999 and fixed position
@@ -1698,7 +1712,6 @@ unmatchedArray:any = [];
       // Check if a valid row is found
       if (minFreightRowIndex) {
         // Force Angular to check for changes after setting the default
-        this.cdr.detectChanges();
         this.selectedFreightDataShop = this.selectedFreightProduct;
 
         // Sort the FreightShopResult array by publishedFreight
@@ -1706,7 +1719,10 @@ unmatchedArray:any = [];
         this.selectedFreightProduct = this.FreightShopResult[0];
         this.selectedFreightDataShop = this.selectedFreightProduct;
         console.log('Default selected freight product:', this.selectedFreightDataShop);
-
+      }
+      if (this.isFreightShopLastCarrierCall){
+      this.isFreightShopResultLoaded = true;
+      this.cdr.detectChanges();
       }
     }
   }
@@ -1733,9 +1749,8 @@ unmatchedArray:any = [];
       this.selectedFreightProduct = this.FreightShopResult[minFreightRowIndex];
 
       // Force Angular to check for changes after setting the default
-      this.cdr.detectChanges();
-
       console.log('Default selected freight product:', this.selectedFreightProduct);
+      this.cdr.detectChanges();
     }
   }
 
@@ -1838,13 +1853,13 @@ unmatchedArray:any = [];
     )
   }
   onVoidConfirm() {
-    this.shipNowService
-      .sendVoidRequest(
-        this.voidPayload,
-        this.voidPayload?.CarrierDetails?.Carrier
-      )
-      .subscribe({
-        next: (response) => {
+    // this.shipNowService
+    //   .sendVoidRequest(
+    //     this.voidPayload,
+    //     this.voidPayload?.CarrierDetails?.Carrier
+    //   )
+    //   .subscribe({
+    //     next: (response) => {
           // Check if the status is 'Error'
           //           if (response.status === 'Error') {
           //             const errorMessage = response.Errors
@@ -1858,24 +1873,26 @@ unmatchedArray:any = [];
           //               'Cancelled'
           //             );
           //           }
-          this.shipNowService.sendVoidShipment(this.VoidShipmentPayload).subscribe({
-            next: (data) => {
-              this.triggerRefresh()
-              if (response?.HeaderInfo?.ERP.startsWith('SAP')) {
-                this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber, '').subscribe(
-                  (data) => { });
-              }
-            }
-          })
-          this.voidPopUpVisible = false;
+          
           // If no error, proceed to update the status and make the second API call
-        },
-        error: (err) => {
-          console.error('Error in API call:', err);
-          this.warningPopup.showWarning('Error processing request. Please try again.');
-          this.voidPopUpVisible = false;
-        },
-      });
+        // },
+
+        this.shipNowService.sendVoidShipment(this.VoidShipmentPayload).subscribe({
+          next: (data) => {
+            this.triggerRefresh()
+            if (data?.HeaderInfo?.ERP.startsWith('SAP')) {
+              this.orderService.updateAcumaticaData(data.HeaderInfo.DocumentNumber, '').subscribe(
+                (data) => { });
+            }
+          }
+        })
+        this.voidPopUpVisible = false;
+      //   error: (err) => {
+      //     console.error('Error in API call:', err);
+      //     this.warningPopup.showWarning('Error processing request. Please try again.');
+      //     this.voidPopUpVisible = false;
+      //   },
+      // });
   }
   constructVoidPayload(dataFromShipRequestCarrierDetails, trackNumber?) {
     let carrier = dataFromShipRequestCarrierDetails?.Carrier;
@@ -1911,7 +1928,9 @@ unmatchedArray:any = [];
 
   closeFreightModal() {
     this.FreightShop_dialog = false;
+    this.showSidebarOverlay = false;
     this.FreightShopResult = [];
+    this.isFreightShopResultLoaded = false;
     this.loaderService.updateLoaderText(
       'Please wait....'
     );

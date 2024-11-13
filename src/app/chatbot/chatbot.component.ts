@@ -40,20 +40,20 @@ export class ChatbotComponent {
      
 
 
-      this.xfservice.processChatbot(chatrequest).subscribe((data:any)=>{ 
-        const res:any ={};
-        res['source']='Chatbot';
-        res['data'] = data;
+      // this.xfservice.processChatbot(chatrequest).subscribe((data:any)=>{ 
+      //   const res:any ={};
+      //   res['source']='Chatbot';
+      //   res['data'] = data;
 
-        //this.messages.push(res);
+      //   //this.messages.push(res);
 
-        const filteredArray = this.messages.filter(obj => obj.msgindex === data.index && obj.source === 'Chatbot');
-        if ( filteredArray.length > 0)
-        {
-          (filteredArray[0])['data'] = data
-        }
+      //   const filteredArray = this.messages.filter(obj => obj.msgindex === data.index && obj.source === 'Chatbot');
+      //   if ( filteredArray.length > 0)
+      //   {
+      //     (filteredArray[0])['data'] = data
+      //   }
 
-      })
+      // })
 
     
       // Add logic to send userMessage to chatbot service and get bot response

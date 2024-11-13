@@ -144,26 +144,46 @@ export class CopilotComponent
   
     return false;
   }
-  
-  toggleConnectPopup(): void {
-    this.showConnect = !this.showConnect;
-    if (this.showConnect) {
-      this.setPosition();
+  showConnectCard: boolean = false;
+  toggleConnectPop(){
+    this.showConnectCard = !this.showConnectCard;
+    if (this.showConnectCard) {
+      // this.setPosition();
       this.cdr.detectChanges();
     }
   }
-
-  setPosition(): void {
-    if (this.chainIcon?.nativeElement) {
-      const iconRect = this.chainIcon.nativeElement.getBoundingClientRect();
-      this.popupPosition = {
-        position: 'absolute',
-        left: `${iconRect.left + window.scrollX}px`, // Align horizontally with the icon
-        top: `${iconRect.top + window.scrollY}px`, // Align vertically with the icon
-        transform: 'translateY(-120%)', // Center vertically if needed
-      };
+  toggleConnectPopup(): void {
+    this.showConnect = !this.showConnect;
+    if (this.showConnect) {
+      // this.setPosition();
+      this.cdr.detectChanges();
     }
   }
+  @ViewChild ('connectContainer') connectContainer: ElementRef;
+  @ViewChild ('connectContainerLog') connectContainerLog: ElementRef;
+  
+  
+  @HostListener('document:click', ['$event.target'])
+  public onClick(targetElement) {
+      const chainIcon = targetElement.className.includes('chain-link-icon') ;
+      const connectContainer = this.connectContainer && !this.connectContainer.nativeElement.contains(targetElement);
+      const connectContainerLog = this.connectContainerLog && !this.connectContainerLog.nativeElement.contains(targetElement);
+      if (!chainIcon && (connectContainer || connectContainerLog)) {
+        this.showConnect = false; // Close the dialog if clicked outside
+        this.showConnectCard = false;
+      }
+  }
+  // setPosition(): void {
+  //   if (this.chainIcon?.nativeElement) {
+  //     const iconRect = this.chainIcon.nativeElement.getBoundingClientRect();
+  //     this.popupPosition = {
+  //       position: 'absolute',
+  //       left: `${iconRect.left + window.scrollX}px`, // Align horizontally with the icon
+  //       top: `${iconRect.top + window.scrollY}px`, // Align vertically with the icon
+  //       transform: 'translateY(-120%)', // Center vertically if needed
+  //     };
+  //   }
+  // }
   // }
   isCollapsed = false;
   isSidebarOpen = false;
@@ -723,7 +743,7 @@ export class CopilotComponent
   //Get The time of the Day
   getTimeOfDay(): string {
     const currentHour = new Date().getHours(); // Get the current hour (0-23)
-
+    // "Good Afternoon Robert, I'm ready for the task"
     if (currentHour >= 5 && currentHour < 12) {
       return 'Good morning ' + this.respusername + ", I'm ready for the task";
     } else if (currentHour >= 12 && currentHour < 17) {

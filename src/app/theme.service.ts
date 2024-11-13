@@ -21,7 +21,7 @@ export class ThemeService {
     this.currentTheme$ = this.themeSubject.asObservable();
     this.setTheme(savedTheme); // Apply the initial theme
   }
-  private themeUrl = `${environment.apiUrl}/profile/updatecopilottheme`; 
+  private themeUrl = `${environment.serviceapiUrl}/profile/updatecopilottheme`; 
   postCopilotTheme(
     userId: string,
     module: string,

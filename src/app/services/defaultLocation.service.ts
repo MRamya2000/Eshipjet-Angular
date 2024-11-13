@@ -9,7 +9,7 @@ import { environment } from 'src/environments/environment';
 })
 export class DefaultLocationService {
   private defaultLocationSubject = new BehaviorSubject<any>({});
-  private baseUrl: string = environment.apiUrl;
+  private baseUrl: string = environment.serviceapiUrl;
   
   defaultLocation$ = this.defaultLocationSubject.asObservable();
 

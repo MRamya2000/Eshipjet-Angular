@@ -21,10 +21,10 @@
     padding-bottom: 10px !important;
     margin-bottom: 10px !important;
   }
-  ::ng-deep .p-button .p-button-label:hover {
+  ::ng-deep .actionbtn > .p-button-text > .p-button .p-button-label:hover {
     color: #1554a1 !important;
     font-weight: bold !important;
-  }  
+  }
   ::ng-deep .p-button.p-button-text:enabled:hover{
     border-right: 1px solid #3276cb !important;
   }

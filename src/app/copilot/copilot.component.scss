@@ -98,13 +98,14 @@
 
 .quick-actions {
   display: flex;
-  justify-content: center;
-  margin-top: 40px;
+  justify-content: space-between;
+  margin-top: 40px !important;
+  width: 620px;
+  margin: auto;
 }
 
 .action-card {
   padding: 15px;
-  margin-right: 10px;
   border: 1px solid #d5d5d5;
   transition: box-shadow 0.3s;
   cursor: pointer;
@@ -327,7 +328,7 @@ body {
 }
 
 .copilotinput {
-  padding: 1.04166666667vw 4.5138888889vw 1.04166666667vw 2.89vw !important;
+  padding: 1.04166666667vw 4.5138888889vw 1.04166666667vw 2.4vw !important;
   background: #f1f1f1 !important;
   width: 100%;
   border-radius: 35px !important;
@@ -583,12 +584,13 @@ body {
 .input-group-wrapper-child {
   position: relative;
   height: 52px;
+  width: 50vw;
   padding: 0.375rem;
   padding-left: 0;
-  padding-right:0;
+  padding-right: 0;
 }
-.issingleobject{
-  border:none !important;
+.issingleobject {
+  border: none !important;
   box-shadow: none !important;
 }
 ::ng-deep .p-input-icon-right > i {
@@ -749,12 +751,11 @@ body {
   background: #ffffff !important;
 }
 
-
 .chain-link-icon {
   position: absolute;
   top: 62%;
   transform: translateY(-50%);
-  left: 1.25vw;
+  left: 0.6vw;
   cursor: pointer;
   width: 1.6vw;
   height: 1.6vw;
@@ -769,7 +770,7 @@ body {
   height: 350px;
   padding: 20px;
   position: absolute;
-  bottom: 160px;
+  bottom: 40px;
   z-index: 1001;
 
   .connect-card {
@@ -793,7 +794,7 @@ body {
   .upload-container {
     display: flex;
     align-items: center;
-    border-top: 1px solid #d9d9d9;
+    border-top: 1px solid #757575;
     padding-top: 12px;
   }
 }
@@ -954,9 +955,8 @@ body {
 .chatbot-content {
   display: flex;
   flex-direction: column;
-  // flex: 1; /* Allow it to take up all available space */
   overflow: hidden; /* Prevent content from spilling outside */
-  margin-bottom: 210px;
+  height:92vh;
 }
 
 .chat-container {
@@ -965,7 +965,7 @@ body {
   flex-direction: column;
   width: 100%;
   overflow-x: hidden;
-  margin-bottom: 35px;
+
   justify-content: start;
   // border:1px solid red;
 }
@@ -974,25 +974,32 @@ body {
   margin-top: 18vh;
 }
 .input-group-wrapper {
-  position: absolute;
-  width: 50vw;
+  position: fixed;
+  bottom:111px;
+  width: 100%;
   background-color: white;
   padding: 10px 0px;
   z-index: 1000;
-  margin-bottom: 2.08333333333vw;
+  // margin-bottom: 2.08333333333vw;
+  display: flex;
+  justify-content: center;
 }
 .not-show-logo {
-  bottom: 7rem;
+  // bottom: 7rem;
 }
 
+.showlogchat .input-group-wrapper-child {
+  width: 625px;
+
+}
 .showlogchat {
   width: 100% !important;
-  max-width: 625px !important;
   padding: 0 !important;
-  margin-top: 24px;
-
+  margin-top: 35px;
+  position: relative;
+  bottom:0px;
   .chain-link-icon {
-    left: 1vw;
+    left: 0.5vw;
     width: 5%;
     height: 54%;
   }
@@ -1001,7 +1008,6 @@ body {
     font-size: none !important;
   }
 }
-
 
 /* Ensure the input field size matches the space we reserve for it */
 .input-group {
@@ -1038,9 +1044,10 @@ body {
   flex-direction: column;
   justify-content: center;
 }
-.image-message-open, .image-message-closed{
-  height:100px;
-  margin-bottom:20px;
+.image-message-open,
+.image-message-closed {
+  height: 14vw;
+  margin-bottom: 20px;
 }
 .message-container-closed {
   width: 50vw;
@@ -1240,9 +1247,10 @@ body {
     cursor: pointer;
     margin-left: 12rem !important;
   }
-  .image-message-open, .image-message-closed{
-    height:210px;
-    margin-bottom:20px;
+  .image-message-open,
+  .image-message-closed {
+    height: 210px;
+    margin-bottom: 20px;
   }
   .json-array-grid-open {
     display: grid;
@@ -1576,14 +1584,13 @@ body {
   }
 }
 .download {
-  width:fit-content ;
+  width: fit-content;
   img {
     width: 1.6vw;
-    height: 1.6vw;  
+    height: 1.6vw;
     margin-top: 10px;
     max-width: 28px;
     max-height: 28px;
-    
   }
 }
 .gallery-thumbnails {
@@ -1877,10 +1884,10 @@ body {
 //   /* Separate mask gradients for top and left */
 //   mask-image: linear-gradient(to top, transparent, black 0px), /* Vertical gradient */
 //               linear-gradient(to left, transparent 5px, black 0px); /* Horizontal gradient */
-  
+
 //   mask-size: 100% 100%; /* Fit the mask to the content */
 //   mask-position: left bottom;
-  
+
 //   -webkit-mask-image: linear-gradient(to top, transparent, black 0px),
 //                       linear-gradient(to left, transparent 5px, black 0px);
 //   -webkit-mask-size: 100% 100%;
@@ -1888,7 +1895,6 @@ body {
 
 //   /* Smooth transition on hover */
 //   transition: mask-position 0.3s, -webkit-mask-position 0.3s;
-
 
 // }
 
@@ -1902,8 +1908,8 @@ body {
 // //   // float: left;
 // //   animation: background 5s infinite alternate;
 // // }
-.copilot-simple-json-array-multiple{
-  max-width:47vw;
+.copilot-simple-json-array-multiple {
+  max-width: 47vw;
   overflow-x: auto;
 }
 
@@ -1912,10 +1918,10 @@ body {
   overflow-y: scroll;
 
   /* Fixed mask-position */
-  box-shadow: inset 0 10px 10px -10px rgba(255, 255, 255, 0.3),  /* Top shadow */
-  inset 10px 0 10px -10px rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 10px 10px -10px rgba(255, 255, 255, 0.3),
+    /* Top shadow */ inset 10px 0 10px -10px rgba(255, 255, 255, 0.3);
 }
-.copilotcontent:hover{
+.copilotcontent:hover {
   padding: 0 2px 2px 0;
   // mask-position: left top;
   // -webkit-mask-position: left top;
@@ -1923,14 +1929,14 @@ body {
 .copilotcontent {
   scrollbar-width: none;
   // scrollbar-color: transparent transparent;
-  transition: scrollbar-color .3s;
+  transition: scrollbar-color 0.3s;
   overflow: scroll;
   // box-shadow: inset 0 10px 10px -10px rgba(0, 0, 0, 0.3),  /* Top shadow */
   // inset 10px 0 10px -10px rgba(0, 0, 0, 0.3);
-  &:hover{
+  &:hover {
     scrollbar-width: thin;
     scrollbar-color: lightgrey transparent;
-    transition: scrollbar-color .3s;
+    transition: scrollbar-color 0.3s;
   }
 
   &:not(:hover)::-webkit-scrollbar-thumb {
@@ -1938,8 +1944,8 @@ body {
   }
   &:not(:hover)::-webkit-scrollbar-track {
     background: transparent;
-    width:0px;
-    opacity:0;
+    width: 0px;
+    opacity: 0;
   }
 
   &::-webkit-scrollbar {
@@ -1950,22 +1956,21 @@ body {
   &::-webkit-scrollbar-thumb {
     border-radius: 5px;
     transition: background 0.3s;
-    background:lightgrey;
+    background: lightgrey;
   }
 }
 .chat-container {
   scrollbar-width: thin;
   // scrollbar-color: transparent transparent;
-  transition: scrollbar-color .3s;
+  transition: scrollbar-color 0.3s;
   overflow-y: scroll;
 }
 
 .dark-theme .chat-container {
   scrollbar-width: thin;
   scrollbar-color: rgb(88, 88, 88) transparent !important;
-  transition: scrollbar-color .3s;
+  transition: scrollbar-color 0.3s;
   overflow-y: scroll;
-  
 
   &:not(:hover)::-webkit-scrollbar-thumb {
     background: transparent;
@@ -1979,21 +1984,22 @@ body {
   &::-webkit-scrollbar-thumb {
     border-radius: 5px;
     transition: background 0.3s;
-    background:   rgb(88, 88, 88);
+    background: rgb(88, 88, 88);
   }
 }
 
 .dark-theme .copilotcontent {
   scrollbar-width: none;
   // scrollbar-color: transparent transparent;
-  transition: scrollbar-color .3s;
+  transition: scrollbar-color 0.3s;
   overflow: scroll;
-  box-shadow: inset 0 10px 10px -10px  rgb(88, 88, 88),  /* Top shadow */
-  inset 10px 0 10px -10px  rgb(88, 88, 88);
-  &:hover{
+  box-shadow: none;
+  // box-shadow: inset 0 10px 10px -10px rgb(88, 88, 88),
+  //   /* Top shadow */ inset 10px 0 10px -10px rgb(88, 88, 88);
+  &:hover {
     scrollbar-width: thin;
-    scrollbar-color:  rgb(88, 88, 88) transparent;
-    transition: scrollbar-color .3s;
+    scrollbar-color: rgb(88, 88, 88) transparent;
+    transition: scrollbar-color 0.3s;
   }
   &:not(:hover)::-webkit-scrollbar-thumb {
     background: transparent;
@@ -2007,15 +2013,14 @@ body {
     transition: background 0.3s;
     background: rgba(255, 255, 255, 0.8) !important;
   }
-  
 }
 
 .dark-theme .chat-container {
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
-  transition: scrollbar-color .3s;
-  scrollbar-color: rgba(88,88,88,0.75) transparent;
-  
+  transition: scrollbar-color 0.3s;
+  scrollbar-color: rgba(88, 88, 88, 0.75) transparent;
+
   &:not(:hover)::-webkit-scrollbar-thumb {
     background: transparent;
   }
@@ -2024,26 +2029,38 @@ body {
     height: 4px;
   }
   &::-webkit-scrollbar-thumb {
-    
     background: rgba(255, 255, 255, 0.8) !important;
   }
-  
 }
-// for windows browsers 
-.copilotcontent::-webkit-scrollbar, .chat-container::-webkit-scrollbar {
+// for windows browsers
+.copilotcontent::-webkit-scrollbar,
+.chat-container::-webkit-scrollbar {
   width: 4px;
   height: 4px;
 }
 // /* Default (light theme) styling for scrollbar corner */
-.copilotlighttheme::-webkit-scrollbar-corner, .chat-container:not(.dark-theme)::-webkit-scrollbar-corner {
+.copilotlighttheme::-webkit-scrollbar-corner,
+.chat-container:not(.dark-theme)::-webkit-scrollbar-corner {
   background-color: rgba(255, 255, 255, 0.1); /* Light color */
 }
 
-.copilotdarktheme::-webkit-scrollbar-corner, .dark-theme .chat-container::-webkit-scrollbar-corner {
-  background-color: rgba(46,46,46,0.8); /* Dark color for corner in dark theme */
+.copilotdarktheme::-webkit-scrollbar-corner,
+.dark-theme .chat-container::-webkit-scrollbar-corner {
+  background-color: rgba(
+    46,
+    46,
+    46,
+    0.8
+  ); /* Dark color for corner in dark theme */
 }
-.copilotcontent{
+.copilotcontent {
   position: relative;
   z-index: 3; /* Higher to bring the scrollbar above sticky elements */
 }
 
+// 1920 100% resolution 
+@media (min-width:1537px) {
+  .chatbot-content{
+    height:98vh;
+  }
+}

@@ -448,6 +448,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
   defaultLocationId: any;
   private carrierFailed: boolean = false;
   safePdfUrl: SafeResourceUrl | null = null;
+  isFreightShopLastCarrierCall: boolean;
+  isFreightShopResultLoaded: boolean;
 
 
   constructor(
@@ -616,7 +618,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.resetShipment();
     this.thirdPartyFlag = false;
     this.businessCls = false;
-    // this.docNoDisplayFlag = true;
+    this.showSidebarOverlay = false;
+    this.isFreightShopResultLoaded = false;
+    this.docNoDisplayFlag =false;
     this.saveButtontitle = 'Save';
     this.shipment.HeaderInfo.ShipmentType = 'Business';
     this.shipment.HeaderInfo.FeederSystem = 'Ship Request / Label';
@@ -1360,6 +1364,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   showDialog() {
     this.displaybuyPopup = true;
+    this.showSidebarOverlay = true;
   }
 
   print() {
@@ -1713,6 +1718,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       else {
         console.log(this.shipment);
         this.displaybuyPopup = true;
+        this.showSidebarOverlay = true;
       }
 
     }
@@ -1995,16 +2001,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
   }
 
-  selectHistory(shipment: any) {
-    shipment.details.HeaderInfo.ShipDate = new Date(
-      shipment?.details?.HeaderInfo?.ShipDate
-    );
-    this.shipment = shipment?.details;
-    this.products = shipment?.details?.Items
-    this.processChange(this.shipment?.CarrierDetails['Carrier']);
-    this.overlayPanel.hide();
-  }
-
   getHeaderStyle(columnName: string): any { 
     if (
       columnName == 'ProductNo' || columnName ==  'epc') {
@@ -2134,12 +2130,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
     if (this.formType == 'ShipTo') {
       this.shipment = {
         ...this.shipment,
-        ShipTo: address,
+        ShipTo: structuredClone(address),
       };
     } else if (this.formType == 'ShipFrom') {
       this.shipment = {
         ...this.shipment,
-        ShipFrom: address,
+        ShipFrom: structuredClone(address),
       };
     }
     // this.checkAddressIsValid(address);
@@ -2254,7 +2250,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   matchedArray :any = [];
   unmatchedArray:any = [];
 
-  makeFreightShopAPICall() {
+  async makeFreightShopAPICall() {
 
     //const allData = this.dataService.getAllData();
     // Extract data from the service
@@ -2431,6 +2427,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       },
     };
     console.log(freightShopPayload);
+    this.isFreightShopLastCarrierCall = false;
     for (let i = 0; i < CarrierDetails.length; i++) {
       let ShipFrom = {
         COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
@@ -2477,13 +2474,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
       };
 
       if (this.shipment) {
-        sendRateRequestPromise(freightShopPayload, carrierName)
+        await sendRateRequestPromise(freightShopPayload, carrierName)
           .then((response: any) => {
             response.forEach((rec) => this.FreightShopResult.push(rec));
             console.log(response);
 
             if (this.FreightShopResult.length && !this.FreightShop_dialog) {
               this.FreightShop_dialog = true;
+              this.showSidebarOverlay = true;
               // this.FreightShopResult.forEach((item) => {
               //   if (item.Carrier === "FedEx" && item.serviceCode) {
               //     // Replace underscores with spaces in the serviceCode
@@ -2512,6 +2510,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
               console.log(" this.matchedArray", this.matchedArray);
               console.log(" this.unmatchedArray", this.unmatchedArray);
 
+            }
+            if((CarrierDetails.length - 1) == i){
+              this.isFreightShopLastCarrierCall = true;
             }
 
             this.updateMinFreight(); // Update minimum freight after successful response
@@ -2549,7 +2550,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
             }, 2500);
             // Handle error and still attempt to update minimum freight
             if (this.FreightShopResult.length > 0) {
-
+              if((CarrierDetails.length - 1) == i){
+                this.isFreightShopLastCarrierCall = true;
+              }
               setTimeout(() => {
                 this.updateMinFreight();; // Reset to 999 and fixed position
               }, 2500);
@@ -2571,7 +2574,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       // Check if a valid row is found
       if (minFreightRowIndex) {
         // Force Angular to check for changes after setting the default
-        this.cdr.detectChanges();
         this.selectedFreightDataShop = this.selectedFreightProduct;
 
         // Sort the FreightShopResult array by publishedFreight
@@ -2581,6 +2583,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
         console.log('Default selected freight product:', this.selectedFreightDataShop);
 
       }
+      if (this.isFreightShopLastCarrierCall){
+        this.isFreightShopResultLoaded = true;
+        this.cdr.detectChanges();
+        this.loading$.next(false);
+        }
     }
   }
 
@@ -2746,6 +2753,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.OnServiceSelect(data.serviceCode);
     // console.log(Number(data.publishedFreight));
     this.FreightShop_dialog = false;
+    this.showSidebarOverlay = false;
     this.shipment.CarrierDetails.Carrier = data.Carrier;
     this.shipment.CarrierDetails.ServiceName = data.serviceName; // Set according to your logic
     this.mailService = data.Carrier;
@@ -2754,15 +2762,18 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.shippingRate = freightDiscount;
     this.serviceNameSummary = data.serviceName;
     this.displaybuyPopup = true;
+    this.showSidebarOverlay = true;
   }
 
   showFromDialog() {
     this.displaybuyPopup = false;
+    this.showSidebarOverlay = false;
     this.activeTabIndex = 0;
   }
 
   showToDialog() {
     this.displaybuyPopup = false;
+    this.showSidebarOverlay = false;
     this.activeTabIndex = 1;
   }
 
@@ -3138,6 +3149,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.ngZone.run(() => {
       this.displaybuyPopup = false;
       this.displayLabel = true;
+      this.showSidebarOverlay = true;
     });
 
 
@@ -3147,6 +3159,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.ngZone.run(() => {
       this.displaybuyPopup = false;
       this.displayLabel = true;
+      this.showSidebarOverlay = true;
     });
 
     // Send the ship request
@@ -3206,6 +3219,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     else {
       this.shipment.CarrierDetails.Carrier = "";
       this.shipment.CarrierDetails.ServiceName = "";
+      this.shipment.CarrierDetails.ShippingAccount = "";
     }
   }
 
@@ -3273,6 +3287,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.displaybuyPopup = false;
     console.log(this.shippingDocuments);
     this.displayLabel = true;
+    this.showSidebarOverlay = true;
   }
 
   // processShipRequest(): void {
@@ -3355,6 +3370,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   refreshpage() {
     this.displayLabel = false;
+    this.showSidebarOverlay = false;
     // window.location.reload();
     this.clearShipScreen();
   }
@@ -3413,7 +3429,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   closeFreightModal() {
     this.FreightShop_dialog = false;
+    this.showSidebarOverlay = false;
     this.FreightShopResult = [];
+    this.isFreightShopResultLoaded = false;
     this.loaderService.updateLoaderText(
       'Please wait....'
     );
@@ -3429,10 +3447,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   closeDisplayBuyPopup() {
     this.displaybuyPopup = false;
+    this.showSidebarOverlay = false;
+
     this.loaderService.updateLoaderText(
       'Please wait....'
     );
     this.FreightShop_dialog = true;
+    this.showSidebarOverlay = true;
   }
 
   showPopupShipTo(formtype): void {
@@ -3473,7 +3494,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     // Close the dialog and reset the results
     this.FreightShop_dialog = false;
+    this.showSidebarOverlay = false;
     this.FreightShopResult = [];
+    this.isFreightShopResultLoaded = false;
   }
 
   AddAddressBookError(mess) {
@@ -3628,11 +3651,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
         if (response && response.length > 0) {
           this.shipment = response[0].details;
           this.mapItemFromPackage();
-          this.products = [...this.shipment.Items, ...this.products];
+          this.products = this.shipment.Items;
           // this.ShipRequestDataConfigService.setData(search.id);
         }
         this.processChange(this.shipment.CarrierDetails['Carrier']);
         this.isFooterButtonEnable=true;
+        this.saveButtontitle = 'Update'
         this.docNoDisplayFlag=true;
       },
       error: (err) => {
@@ -3980,7 +4004,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
           this.shipment.HeaderInfo.CreatedDate = new Date();
           this.shipment.Packages = [];
           this.shipment.InternationalDetails = [];
-          this.docNoDisplayFlag = true;
+          this.docNoDisplayFlag = false;
           delete this.shipment?.id;
           delete this.shipment?.HeaderInfo?.DocumentNumber;
           delete this.shipment?.shippingCharges;

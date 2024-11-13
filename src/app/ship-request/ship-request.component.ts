@@ -503,6 +503,7 @@ export class ShipRequestComponent implements OnInit {
         if (returnLbl) {
           this.baseImgUrl = ("data:image/png;base64," + returnLbl?.encodedLabel);
           this.returnLableSidebar = true;
+          this.showSidebarOverlay = true;
           this.zIndexService.setZIndex(true);
           return;
         }
@@ -519,15 +520,17 @@ export class ShipRequestComponent implements OnInit {
             return; // Exit the function without making the second API call
           }
           this.returnLableSidebar = true;
+          this.showSidebarOverlay = true;
           this.zIndexService.setZIndex(true);
 
           let shipDoc = responses?.shippingDocuments || [],
             returnLbl = shipDoc.find(rec => rec?.contentType == 'Return Label');
           this.baseImgUrl = ("data:image/png;base64," + returnLbl?.encodedLabel) || "";
+          payload.shippingDocuments = [...payload?.shippingDocuments,...shipDoc ];
           let updateReturnPayload = {
             "DocumentNumber": responses?.HeaderInfo?.DocumentNumber,
             "id": responses?.id,
-            "shippingDocuments": responses?.shippingDocuments
+            "shippingDocuments": payload?.shippingDocuments
           }
           this.shipNowService?.updateReturnLabel(updateReturnPayload).subscribe({
             next: (response) => {
@@ -654,6 +657,7 @@ export class ShipRequestComponent implements OnInit {
     this.getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
    console.log(this.getLabel);
    this.isImageDialogVisible = true;
+   this.showSidebarOverlay = true;
    this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${this.getLabel?.encodedLabel}`); // Assuming base64 encoding
    console.log("shippingDocuments",this.getLabel);
 
@@ -662,6 +666,7 @@ export class ShipRequestComponent implements OnInit {
   onImageDialogHide()
   {
     this.isImageDialogVisible = false;
+    this.showSidebarOverlay = false;
   }
 
   ConfirmPopup = (shipRequest) =>{
@@ -1123,6 +1128,7 @@ export class ShipRequestComponent implements OnInit {
 
   handleReturnLableSidebar() {
     this.returnLableSidebar = false;
+    this.showSidebarOverlay = false;
     this.zIndexService.setZIndex(false);
   }
   safePdfUrl: SafeResourceUrl | null = null; 

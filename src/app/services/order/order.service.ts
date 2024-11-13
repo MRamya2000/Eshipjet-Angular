@@ -7,8 +7,8 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root'
 })
 export class OrderService {
-  private baseUrl: string = environment.apiUrl;
-  private AcumaticaUrl: string= environment.erpurl + '/';
+  private baseUrl: string = environment.serviceapiUrl;
+  private AcumaticaUrl: string= environment.erpapiurl + '/';
 
   constructor(private http: HttpClient) { }
 

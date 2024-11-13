@@ -34,9 +34,9 @@ export const erpMaster = {
     ],
     
     mandatoryColumns: [
-      'LocationName',
-      'Name',
-      'IsActive',
+      'Location Name',
+      'ERP Name',
+      'Status',
     ],
     thumbnailDetails: {
       Title: 'ERP',
