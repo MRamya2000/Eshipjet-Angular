@@ -620,7 +620,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.businessCls = false;
     this.showSidebarOverlay = false;
     this.isFreightShopResultLoaded = false;
-    // this.docNoDisplayFlag = true;
+    this.docNoDisplayFlag =false;
     this.saveButtontitle = 'Save';
     this.shipment.HeaderInfo.ShipmentType = 'Business';
     this.shipment.HeaderInfo.FeederSystem = 'Ship Request / Label';
@@ -2001,16 +2001,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
   }
 
-  selectHistory(shipment: any) {
-    shipment.details.HeaderInfo.ShipDate = new Date(
-      shipment?.details?.HeaderInfo?.ShipDate
-    );
-    this.shipment = shipment?.details;
-    this.products = shipment?.details?.Items
-    this.processChange(this.shipment?.CarrierDetails['Carrier']);
-    this.overlayPanel.hide();
-  }
-
   getHeaderStyle(columnName: string): any { 
     if (
       columnName == 'ProductNo' || columnName ==  'epc') {
@@ -2140,12 +2130,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
     if (this.formType == 'ShipTo') {
       this.shipment = {
         ...this.shipment,
-        ShipTo: address,
+        ShipTo: structuredClone(address),
       };
     } else if (this.formType == 'ShipFrom') {
       this.shipment = {
         ...this.shipment,
-        ShipFrom: address,
+        ShipFrom: structuredClone(address),
       };
     }
     // this.checkAddressIsValid(address);
@@ -3661,11 +3651,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
         if (response && response.length > 0) {
           this.shipment = response[0].details;
           this.mapItemFromPackage();
-          this.products = [...this.shipment.Items, ...this.products];
+          this.products = this.shipment.Items;
           // this.ShipRequestDataConfigService.setData(search.id);
         }
         this.processChange(this.shipment.CarrierDetails['Carrier']);
         this.isFooterButtonEnable=true;
+        this.saveButtontitle = 'Update'
         this.docNoDisplayFlag=true;
       },
       error: (err) => {
