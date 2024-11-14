@@ -402,12 +402,12 @@ export class ShipToFromComponent {
     if (this.formType == 'ShipTo') {
       this.shipment = {
         ...this.shipment,
-        ShipTo: address
+        ShipTo: structuredClone(address)
       };
     } else if (this.formType == 'ShipFrom') {
       this.shipment = {
         ...this.shipment,
-        ShipFrom: address
+        ShipFrom: structuredClone(address)
       };
     }
     this.dataService.setShipToFromData(this.shipment);

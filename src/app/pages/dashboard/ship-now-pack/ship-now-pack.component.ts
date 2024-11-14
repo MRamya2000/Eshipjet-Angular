@@ -647,7 +647,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           if (!item.autopack) {
             if (checkProductExistFlag) {
               // If no valid products exist, map the new item to products
-              this.mapDataToProducts(this.packedItems);
+              this.packedItems.forEach(item=> {
+                this.mapDataToProducts(item);
+              })
             } else {
               // Process each item in ItemsInfo
               item?.[0]?.ItemsInfo.forEach(info => {
@@ -1198,6 +1200,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
         // Push the transformed item into the packedItems array
         this.packedItems.push(packedItem);
+        if(!this.shipment){
+          this.shipment=[];
+        }
         this.shipment.Packages = [...this.packedItems];
         this.dataService.setPackingInfoData(this.packedItems);
 
@@ -1217,6 +1222,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     //   });
     // }
     // console.log(this.packedItems);
+    this.form.get('package')?.setValue(1);
+    this.form.get('weight')?.setValue(1);
   }
 
   onPackageChange(value: string) {
@@ -1242,6 +1249,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   // Function to map and add products to the first index of this.products array
   mapDataToProducts(data: any): void {
     console.log(data);
+    if( Array.isArray(data)){
+      data = data?.filter(item=> !item?.autopack);
+    }
     const itemsInfo = (data?.[0]?.ItemsInfo || data?.ItemsInfo || []);
 
     // Iterate over the items and add or update products
@@ -1251,8 +1261,15 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       if (existingProductIndex !== -1) {
         // Update existing product
         this.products[existingProductIndex] = {
-          ...this.products[existingProductIndex],
-          ...item
+          product: item.product,
+          description: item.description,
+          epc: item.epc,
+          dimension: item.dimension,
+          totalQuantity: parseInt(item.totalQuantity, 10),
+          balanceQuantity: this.products[existingProductIndex].balanceQuantity + item.partialQuantity,
+          partialQuantity: 0,
+          s: item.s,
+          isDG: item.isDG
         };
       } else {
         // Add new product at the first index
@@ -1470,7 +1487,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         }
         // Remove the processed item from packedItems and update data service
         this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
-        this.shipment.Packages = this.shipment?.Packages.filter(packedItem => packedItem.HU !== item.HU);
+        this.shipment.Packages = this.shipment?.Packages?.filter(packedItem => packedItem.HU !== item.HU);
         this.dataService.setPackingInfoData(this.packedItems);
       }
     );

@@ -8,7 +8,7 @@
         <div class="form-group">
           <label for="shipMethod">Ship Method</label>
           <p-dropdown id="shipMethod" [options]="carrierData" optionLabel="CarrierName"  [(ngModel)]="shipment.CarrierDetails.Carrier"  name='selectedCarrier' [filter]="true"
-          filterBy="CarrierName" placeholder="Carrier" (onChange)="onCarrierChange($event)" ></p-dropdown>
+          filterBy="CarrierName" placeholder="Carrier" (onChange)="onCarrierChange($event)" #dropdown  (onHide)="dropdown.filterValue=''" ></p-dropdown>
         </div>
       </div>
   
@@ -17,7 +17,7 @@
         <div class="form-group">
           <label for="serviceType">Service Name</label>
           <p-dropdown id="serviceType" [options]="carrierServiceData" (onChange)="onServiceChange($event.value)"  optionLabel="ServiceName" optionValue="ServiceCode" [(ngModel)]="shipment.CarrierDetails.ServiceName" name='selectedCarrierService' [filter]="true"
-          filterBy="ServiceName" placeholder="Service Name" ></p-dropdown>
+          filterBy="ServiceName" placeholder="Service Name" #serviceDropdown  (onHide)="serviceDropdown.filterValue=''"></p-dropdown>
         </div>
       </div>
   
