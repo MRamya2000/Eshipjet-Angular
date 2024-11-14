@@ -8,7 +8,6 @@ import { DynamicformsComponent } from './dynamicforms/dynamicforms.component';
 import { FormOperationsComponent } from './form-operations/form-operations.component';
 import { ShipRequestComponent } from './ship-request/ship-request.component';
 import { CarrierSpecialServiceConfigComponent } from './carrier-special-service-config/carrier-special-service-config.component';
-import { shipComponent } from './ship/ship.component';
 import { ManifestComponent } from './manifest/manifest.component';
 import { ConsolidationComponent } from './consolidation/consolidation.component';
 import { ConsolidationTemplateComponent } from './consolidation-template/consolidation-template.component';
@@ -102,7 +101,6 @@ const routes: Routes = [
         pathMatch: 'full',
       },
       { path: 'Manifest', component: ManifestComponent, pathMatch: 'full' },
-      { path: 'Ship', component: shipComponent, pathMatch: 'full' },
       {
         path: 'BatchShip',
         component: BatchShippingComponent,

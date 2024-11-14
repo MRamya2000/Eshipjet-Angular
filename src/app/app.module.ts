@@ -124,7 +124,6 @@ import { FormOperationsComponent } from './form-operations/form-operations.compo
 import { MonacoEditorModule, MONACO_PATH } from '@materia-ui/ngx-monaco-editor';
 import { AppConfigComponent } from './app-config/app-config.component';
 import { CarrierSpecialServiceConfigComponent } from './carrier-special-service-config/carrier-special-service-config.component';
-import { shipComponent } from './ship/ship.component';
 import { ManifestComponent } from './manifest/manifest.component';
 import { ConsolidationComponent } from './consolidation/consolidation.component';
 import { ConsolidationTemplateComponent } from './consolidation-template/consolidation-template.component';
@@ -212,7 +211,6 @@ import { DefaultConfigurationComponent } from './default-configuration/default-c
         FormOperationsComponent,
         AppConfigComponent,
         CarrierSpecialServiceConfigComponent,
-        shipComponent,
         ManifestComponent,
         ConsolidationComponent,
         ConsolidationTemplateComponent,
