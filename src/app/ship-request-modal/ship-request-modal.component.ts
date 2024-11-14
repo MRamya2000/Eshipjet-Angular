@@ -3727,6 +3727,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.packAllItems(this.shipment, "SaveAndShip");
       return;  // Exit the function to prevent re-running other logic
     }
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+    // this.isFreightShippingCharges = false;
 
     // Existing logic for creating shipments
     if (Object.keys(this.returnLabelpopUpSavedData).length && this.returnLabelChecked) {
