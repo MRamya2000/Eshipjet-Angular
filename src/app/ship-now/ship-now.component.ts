@@ -435,7 +435,7 @@ export class ShipNowComponent {
       this.isFooterEnabled = !this.isShippedRecord;
       this.checkStatus = data?.HeaderInfo?.Status;
       this.voidPayload = this.constructVoidPayload(carrierDetails, packages);
-      this.VoidShipmentPayload = { "DocumentNumber": data?.HeaderInfo?.DocumentNumber, "Status": "Cancelled" }
+      this.VoidShipmentPayload = { "DocumentNumber": data?.HeaderInfo?.DocumentNumber, "Status": "Cancelled", "ShipmentId": data?.id }
     } catch (err) {
       console.log(err);
     }
@@ -1860,21 +1860,22 @@ unmatchedArray:any = [];
     //   )
     //   .subscribe({
     //     next: (response) => {
-          // Check if the status is 'Error'
-          //           if (response.status === 'Error') {
-          //             const errorMessage = response.Errors
-          //               ? response.Errors.join(', ')
-          //               : 'Unknown error occurred.';
-          // this.warningPopup.showWarning(errorMessage);
-          //             return; // Exit the function without making the second API call
-          //           } else {
-          //             this.prepareAndSendShipRequest(
-          //               this.dataFromShipRequest,
-          //               'Cancelled'
-          //             );
-          //           }
+    //       // Check if the status is 'Error'
+    //                 if (response.status === 'Error') {
+    //                   const errorMessage = response.Errors
+    //                     ? response.Errors.join(', ')
+    //                     : 'Unknown error occurred.';
+    //       this.warningPopup.showWarning(errorMessage);
+    //                   return; // Exit the function without making the second API call
+    //                 } else {
+    //                   this.prepareAndSendShipRequest(
+    //                     this.dataFromShipRequest,
+    //                     'Cancelled'
+    //                   );
+    //                 }
           
           // If no error, proceed to update the status and make the second API call
+          
         // },
 
         this.shipNowService.sendVoidShipment(this.VoidShipmentPayload).subscribe({
@@ -1887,11 +1888,13 @@ unmatchedArray:any = [];
           }
         })
         this.voidPopUpVisible = false;
-      //   error: (err) => {
-      //     console.error('Error in API call:', err);
-      //     this.warningPopup.showWarning('Error processing request. Please try again.');
-      //     this.voidPopUpVisible = false;
-      //   },
+
+        
+        // error: (err) => {
+        //   console.error('Error in API call:', err);
+        //   this.warningPopup.showWarning('Error processing request. Please try again.');
+        //   this.voidPopUpVisible = false;
+        // },
       // });
   }
   constructVoidPayload(dataFromShipRequestCarrierDetails, trackNumber?) {
