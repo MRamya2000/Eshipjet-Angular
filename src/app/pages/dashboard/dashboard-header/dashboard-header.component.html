@@ -24,7 +24,7 @@
                       <div class="menu-dropdown-sec">                          
                       <span><img src="../../assets/images/attchment-icon.png" class="attachmentimagecss" /></span>  
                       <p-dropdown formControlName="selectedConnection" class="custom-dropdown attachment-dropdown"  [options]="connections" filter="true"
-                      placeholder="Select" optionLabel="Name" optionValue="Name">
+                      placeholder="Select" optionLabel="Name" optionValue="Name" #connectionDropdown  (onHide)="connectionDropdown.filterValue=''">
                     </p-dropdown>
                       </div>
                     </div>
