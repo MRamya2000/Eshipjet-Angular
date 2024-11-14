@@ -61,7 +61,7 @@
           <div class="pt-2">            
           <p-dropdown [options]="locations" optionLabel="LocationName" 
           optionValue="LocationId" [autoDisplayFirst]="false" [(ngModel)]="roleFormData.LocationId"
-          id="location" [filter]="true" placeholder="Select Location">
+          id="location" [filter]="true" placeholder="Select Location" #locationNameDropdown  (onHide)="locationNameDropdown.filterValue=''">
       </p-dropdown>       
           </div>
       </div>
