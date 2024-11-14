@@ -36,13 +36,25 @@
           </div>
 
           <!-- Image Message -->
-          <div *ngIf="message.type === 'image'"
+          <div *ngIf="message.type === 'image'" class="image-message"
             [ngClass]="{'image-message-closed': !isSidebarOpen, 'image-message-open': isSidebarOpen}"
-            (click)="openDetailImage(message.content)">
+            (click)="openDetailImage(message.content.content)">
             <div class="copilot-logo">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
-            <img [src]="message.content" alt="Chatbot Image" />
+            <!-- <img [src]="message.content" alt="Chatbot Image" /> -->
+            <div>  
+              <!-- Show image if docType is not PDF -->
+              <img *ngIf="message.content.docType !== 'PDF'" class="carrierlabel-img" [src]="message.content.content" type="application/img" [ngStyle]="{ 'max-width': '45vw', 'max-height': '14vw' }" />
+      
+              <!-- Show PDF in iframe if docType is PDF -->
+              <iframe *ngIf="message.content.docType === 'PDF'" [src]="message.content.content" type="application/pdf" class="carrierlabel-img" >
+              </iframe>
+              <!-- <div *ngIf="message.content.docType === 'PDF'" class="pdf-container">
+                <canvas #pdfCanvas></canvas>
+                <button (click)="downloadPdf()">Download PDF</button>
+              </div> -->
+            </div>
           </div>
           <div *ngIf="message.type === 'copilot-json-array'" class="copilot-flex-container largeJsonArray"
             [ngStyle]="isDarkTheme() ? { 'background-color': 'transparent'}:{}"
@@ -591,6 +603,7 @@
               </div>
             </ng-container>
           </div>
+          
         </div>
 
         <!-- <div class="input-group-wrapper" 
