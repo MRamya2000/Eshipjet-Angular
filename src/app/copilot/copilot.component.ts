@@ -296,6 +296,7 @@ export class CopilotComponent
   lowestPrice: number | null = null;
 
   galleryImages: any;
+  galleryImagesPdf:any;
   value: any;
   copilotInputMsg: string = '';
   username: String;
@@ -508,12 +509,41 @@ export class CopilotComponent
               (doc.contentType === 'LABEL' || doc.contentType === 'Label') &&
               doc.docType !== 'PDF'
           );
+          const filteredDocumentsPdf = shippingDocuments.filter(
+            (doc) =>
+              (doc.contentType === 'LABEL' || doc.contentType === 'Label') &&
+              doc.docType === 'PDF'
+          );
 
           const encodedLabels = filteredDocuments.flatMap(
             (doc) => doc.encodedLabel || []
           );
 
           // Create gallery images from encoded labels as Blob URLs
+          this.galleryImagesPdf = filteredDocumentsPdf.map((doc, index) => {
+            const image = doc.encodedLabel; // Assuming there's only one encoded label per document
+
+            const byteCharacters = atob(image); // Decode base64 string
+            const byteNumbers = new Array(byteCharacters.length);
+
+            // Convert to byte array
+            for (let i = 0; i < byteCharacters.length; i++) {
+              byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+
+            const byteArray = new Uint8Array(byteNumbers);
+            const blob = new Blob([byteArray], { type: 'image/png' }); // Create a Blob
+            const blobUrl = URL.createObjectURL(blob); // Create a Blob URL 
+
+            // Get the tracking number for the current document
+            //const trackingNumber = this.shippingLabelDetails[index]?.Packages[0]?.TrackingNumber || 'No Tracking Number'; // Use the current index to get the right tracking number
+
+            return new ImageItem({
+              src: blobUrl,
+              thumb: blobUrl,
+              // alt: `Tracking Number: ${trackingNumber} | Carrier: ${this.shippingLabelDetails[index].CarrierDetails.Carrier}`, // Constructing alt text
+            });
+          });
           this.galleryImages = filteredDocuments.map((doc, index) => {
             const image = doc.encodedLabel; // Assuming there's only one encoded label per document
 
@@ -640,13 +670,20 @@ export class CopilotComponent
     });
     
   }
-
+  
   isDarkTheme(): boolean {
     return this.currentTheme === 'dark';
   }
-  
+  @ViewChild('pdfCanvas', { static: false }) pdfCanvas!: ElementRef<HTMLCanvasElement>;
 
-  ngAfterViewInit(): void {}
+
+  ngAfterViewInit(): void {
+    // this.utilityService.loadPdfToCanvas(this.message.content.content, this.pdfCanvas.nativeElement);
+
+  }
+  downloadPdf() {
+    // this.utilityService.downloadPdf(this.message.content.content);
+  }
 
   getValue(item: any, fieldName: string): any {
     return this.utilityService.getNestedValue(item, fieldName);

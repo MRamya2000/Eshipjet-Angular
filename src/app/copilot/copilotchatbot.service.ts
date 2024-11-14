@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, Injectable } from '@angular/core';
-import { Observable, retry, Subject } from 'rxjs';
-import { BehaviorSubject, forkJoin } from 'rxjs';
+import { Observable, retry, Subject, of, BehaviorSubject, forkJoin } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { ERPSHIPService } from '../erpship.service';
 import { MessageService } from 'primeng/api';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
@@ -25,7 +25,7 @@ export class CopilotchatbotService {
   shiprequest: any = {};
   base64Image: string = '';
   showImage: boolean = false;
-  imagecode: string = '';
+  imagecode:any = '';
   LocationMasterData: any;
   Original_LocationMasterData: any;
   shipment: any = {};
@@ -1025,28 +1025,28 @@ export class CopilotchatbotService {
         if (getShipStatus === 'Shipped' || getShipStatus === 'shipped') {
           const shipTo = `
               Ship To:
-              Company: ${data.ShipTo.COMPANY}
-              Contact: ${data.ShipTo.CONTACT}
-              Address: ${data.ShipTo.ADDRESS_LINE1}, ${data.ShipTo.CITY}, ${data.ShipTo.STATE}, ${data.ShipTo.COUNTRY}, ${data.ShipTo.ZIPCODE}
-              Email: ${data.ShipTo.EMAIL}
-              Phone: ${data.ShipTo.PHONE}`;
+              Company: ${data[0].details.ShipTo.COMPANY}
+              Contact: ${data[0].details.ShipTo.CONTACT}
+              Address: ${data[0].details.ShipTo.ADDRESS_LINE1}, ${data[0].details.ShipTo.CITY}, ${data[0].details.ShipTo.STATE}, ${data[0].details.ShipTo.COUNTRY}, ${data[0].details.ShipTo.ZIPCODE}
+              Email: ${data[0].details.ShipTo.EMAIL}
+              Phone: ${data[0].details.ShipTo.PHONE}`;
 
           const shipFrom = `
               Ship From:
-              Company: ${data.ShipFrom.COMPANY}
-              Contact: ${data.ShipFrom.CONTACT}
-              Address: ${data.ShipFrom.ADDRESS_LINE1}, ${data.ShipFrom.CITY}, ${data.ShipFrom.STATE}, ${data.ShipFrom.COUNTRY}, ${data.ShipFrom.ZIPCODE}
-              Email: ${data.ShipFrom.EMAIL}
-              Phone: ${data.ShipFrom.PHONE}`;
+              Company: ${data[0].details.ShipFrom.COMPANY}
+              Contact: ${data[0].details.ShipFrom.CONTACT}
+              Address: ${data[0].details.ShipFrom.ADDRESS_LINE1}, ${data[0].details.ShipFrom.CITY}, ${data[0].details.ShipFrom.STATE}, ${data[0].details.ShipFrom.COUNTRY}, ${data[0].details.ShipFrom.ZIPCODE}
+              Email: ${data[0].details.ShipFrom.EMAIL}
+              Phone: ${data[0].details.ShipFrom.PHONE}`;
 
           const carrierDetails = `
               Carrier Details:
-              Carrier: ${data.CarrierDetails.Carrier}
-              Service: ${data.CarrierDetails.ServiceName}
-              Tracking Number: ${data.Packages[0].TrackingNumber}`;
+              Carrier: ${data[0].details.CarrierDetails.Carrier}
+              Service: ${data[0].details.CarrierDetails.ServiceName}
+              Tracking Number: ${data[0].details.Packages[0].TrackingNumber}`;
 
           let packagesInfo = `Packages:\n`;
-          data.Packages.forEach((pkg, index) => {
+          data[0].details.Packages.forEach((pkg, index) => {
             packagesInfo += `
               Package ${index + 1}:
               Weight: ${pkg.Weight} ${pkg.Weightunits}
@@ -1121,7 +1121,8 @@ export class CopilotchatbotService {
           console.log(this.shiprequest);
 
           // Extract ItemsInfo from Packages or InternationalDetails
-          const incomingItemsInfo = data?.[0]?.details.Items || [];
+          // const incomingItemsInfo = data[0]?.details.Items || [];
+          const incomingItemsInfo = data[0]?.details.Packages.length === 0 ? data[0]?.details.Items : data[0]?.details.Packages[0].ItemsInfo;
 
           if (type == 'PACK') {
             let custommsg: any =
@@ -1177,7 +1178,12 @@ export class CopilotchatbotService {
                 UnitWeight: item.UnitWeight,
               });
             });
-            this.packAllItems(this.shiprequest, 'SHIP', msg);
+            // this.packAllItems(this.shiprequest, 'SHIP', msg);
+            if(data[0]?.details.Packages.length !== 0){
+              this.makeAPIcallFeight(this.shipment,msg);
+            }else{
+              this.packAllItems(this.shiprequest, 'RATE', msg);
+            }
           } else {
             let custommsg: any =
               'Delivery ' +
@@ -1461,7 +1467,7 @@ export class CopilotchatbotService {
 
             // Ensure Items (products) stay the same unless specifically updated
             delete shipmentData.Items;
-
+            
             // Assign the updated shipmentData back to this.shipment
             this.shipment = shipmentData;
 
@@ -1471,12 +1477,33 @@ export class CopilotchatbotService {
             );
             // Call BookShipment as before
             let messagereturn: string = '';
-            this.xfservice
-              .BookShipment(
-                this.shiprequest,
-                this.shiprequest.CarrierDetails.Carrier
-              )
-              .subscribe((shipresponse) => {
+            try {
+              this.xfservice.BookShipment(this.shiprequest,this.shiprequest.CarrierDetails.Carrier).pipe(
+                catchError((error) => {
+                  let errorMessage = 'An unexpected error occurred.';
+              
+                  // Check if the error response is HTML content
+                  if (typeof error.error === 'string' && error.error.startsWith('<!DOCTYPE html>')) {
+                    // Use a regular expression to capture the first line in the <pre> tag
+                    const firstLineMatch = error.error.match(/<pre>\s*([^<]+)<br>/);
+                    
+                    if (firstLineMatch && firstLineMatch[1]) {
+                      // Extracted first line message
+                      errorMessage = firstLineMatch[1].trim();
+                    }
+                  } else if (error.message) {
+                    // Fallback to error message if available
+                    errorMessage = error.message;
+                  }
+              
+                  // Send the extracted error message as a bot response
+                  const userMessage = new Message('bot', errorMessage, 'custom-text');
+                  this.conversation.next([userMessage]);
+              
+                  // Return an observable with a user-friendly error
+                  return of({ status: 'Error', message: errorMessage });
+                })
+              ).subscribe((shipresponse) => {
                 // Existing BookShipment logic
                 console.log(
                   'Shipment_Response: ' + JSON.stringify(shipresponse)
@@ -1487,10 +1514,28 @@ export class CopilotchatbotService {
                     doc.contentType === 'LABEL' || doc.contentType === 'Label'
                 );
                 if (shippingDocument && shippingDocument.encodedLabel) {
-                  this.imagecode = `data:image/png;base64,${shippingDocument.encodedLabel}`;
+                  this.imagecode = this.sanitizer.bypassSecurityTrustResourceUrl(
+                    'data:application/pdf;base64,' + shippingDocument.encodedLabel
+                  );
+                  // this.conversation.next([
+                  //   new Message(
+                  //     'bot',
+                  //     {
+                  //       contentType: shippingDocument.contentType, // The type is already 'LABEL'
+                  //       status: shipresponse.status,
+                  //       docType: shippingDocument.docType, // Assuming the docType is PNG, adjust as needed
+                  //       encodedLabel: shippingDocument.encodedLabel, // Use the base64-encoded string from the API
+                  //       copilotInputMsg: msg,
+                  //     },
+                  //     'shipping-label'
+                  //   ),
+                  // ]);
                   const userMessage = new Message(
                     'bot',
-                    this.imagecode,
+                    {
+                      docType: shippingDocument.docType, 
+                      content:this.imagecode,
+                    },
                     'image'
                   );
                   setTimeout(() => {
@@ -1551,6 +1596,7 @@ export class CopilotchatbotService {
                         messagereturn,
                         'custom-text'
                       );
+                      
                       setTimeout(() => {
                         this.conversation.next([botMessage]);
                         this.loadingService.hide();
@@ -1562,6 +1608,10 @@ export class CopilotchatbotService {
                   'Shipment_Response: ' + JSON.stringify(shipresponse)
                 );
               });
+            } catch (error) {
+              
+            }
+            
 
             console.log(this.shipment);
           }
@@ -1573,6 +1623,7 @@ export class CopilotchatbotService {
           // Show error toast
         }
       );
+      this.products=[];
     }
   }
 

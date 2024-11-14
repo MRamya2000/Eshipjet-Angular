@@ -1,10 +1,14 @@
 import { Injectable } from '@angular/core';
 
+
+
 @Injectable({
   providedIn: 'root',
 })
 export class UtilityService {
-  constructor() {}
+  constructor() {
+    
+  }
   public containerWidth: number = 0; 
   setContainerWidth(width: number): void {
     this.containerWidth = width;
@@ -392,4 +396,39 @@ export class UtilityService {
   
     return transformedData;
   };
+
+  // Loading PDF to canvas 
+  // async loadPdfToCanvas(pdfUrl: string, canvas: HTMLCanvasElement): Promise<void> {
+  //   try {
+  //     // Fetch the PDF
+  //     const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+  //     const page = await pdf.getPage(1);
+
+  //     // Get viewport and adjust for canvas size
+  //     const viewport = page.getViewport({ scale: 1 });
+  //     const context = canvas.getContext('2d');
+  //     if (context) {
+  //       canvas.height = viewport.height;
+  //       canvas.width = viewport.width;
+
+  //       // Render the page
+  //       const renderContext = {
+  //         canvasContext: context,
+  //         viewport: viewport
+  //       };
+  //       await page.render(renderContext).promise;
+  //     }
+  //   } catch (error) {
+  //     console.error('Error loading PDF:', error);
+  //   }
+  // }
+
+  // downloadPdf(pdfUrl: string, filename: string = 'document.pdf'): void {
+  //   const link = document.createElement('a');
+  //   link.href = pdfUrl;
+  //   link.download = filename;
+  //   link.click();
+  // }
+
+
 }
