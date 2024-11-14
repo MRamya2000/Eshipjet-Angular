@@ -70,7 +70,7 @@
                             <div class="attachment-icon-css">
                                 <img src="../../assets/images/attchment-icon.png" class="attachmentimagecss" />
                                 <p-dropdown class="vertical-align-middle attachment-dropdown"
-                                    [(ngModel)]="shipment.HeaderInfo.FeederSystem" [options]="ErpList" [filter]="true">
+                                    [(ngModel)]="shipment.HeaderInfo.FeederSystem" [options]="ErpList" [filter]="true" #erpListDropdown  (onHide)="erpListDropdown.filterValue=''">
                                 </p-dropdown>
                             </div>
                         </div>
@@ -83,7 +83,7 @@
                             </div>
                             <div class="col-8 pl-0 pr-0">
                                 <p-dropdown id="ordertype" [filter]="true" [options]="OrderTypes"
-                                    [(ngModel)]="shipment.HeaderInfo.DocumentType">
+                                    [(ngModel)]="shipment.HeaderInfo.DocumentType" #orderTypeDropdown  (onHide)="orderTypeDropdown.filterValue=''">
                                 </p-dropdown>
                             </div>
                         </div>
@@ -99,7 +99,7 @@
                             </div>
                             <div class="col-7 pl-0 pr-0">
                                 <p-dropdown id="shipmenttype" [options]="ShipmentTypes" [filter]="true"
-                                    [(ngModel)]="shipment.HeaderInfo.ShipmentType" (onChange)="onShipmentType()">
+                                    [(ngModel)]="shipment.HeaderInfo.ShipmentType" (onChange)="onShipmentType()" #shipmentTypeDropdown  (onHide)="shipmentTypeDropdown.filterValue=''">
                                 </p-dropdown>
                             </div>
                         </div>
@@ -111,7 +111,7 @@
                             </div>
                             <div class="col-8 pl-0 pr-0">
                                 <p-dropdown id="shipmenttype" [options]="categoryOptions" [filter]="true"
-                                    [(ngModel)]="shipment.HeaderInfo.category">
+                                    [(ngModel)]="shipment.HeaderInfo.category" #categoryTypeDropdown  (onHide)="categoryTypeDropdown.filterValue=''">
                                 </p-dropdown>
                             </div>
                         </div>
@@ -138,8 +138,8 @@
                                 <label class="lbl-css" for="recipient">Requester</label>
                             </div>
                             <div class="col-8 pr-0">
-                                <p-dropdown id="requester" [options]="requesterValues"
-                                [(ngModel)]="shipment.HeaderInfo.Requester" (onChange)="requesterOnChange($event.value)">
+                                <p-dropdown id="requester" [options]="requesterValues" [filter]="true"
+                                [(ngModel)]="shipment.HeaderInfo.Requester" (onChange)="requesterOnChange($event.value)" #requesterDropdown  (onHide)="requesterDropdown.filterValue=''">
                             </p-dropdown>
                             </div>
                                 </div>
@@ -259,7 +259,7 @@
                                                 <div class="form-group">
                                                     <label for="countryFrom" class="pt-2 pb-2">Country</label>
                                                     <p-dropdown [options]="countries" [filter]="true"
-                                                        [(ngModel)]="shipment.ShipFrom.COUNTRY"></p-dropdown>
+                                                        [(ngModel)]="shipment.ShipFrom.COUNTRY" #countryFromDropdown  (onHide)="countryFromDropdown.filterValue=''"></p-dropdown>
                                                 </div>
                                             </div>
                                         </div>
@@ -268,8 +268,8 @@
                                                 <div class="form-group">
                                                     <label for="addressTypeFrom" class="pt-2 pb-2">Address Type</label>
                                                     <p-dropdown [options]="addressTypes" optionLabel="label"
-                                                        optionValue="value"
-                                                        [(ngModel)]="shipment.ShipFrom.AddressType"></p-dropdown>
+                                                        optionValue="value" [filter]="true"
+                                                        [(ngModel)]="shipment.ShipFrom.AddressType" #addressTypeFromDropdown  (onHide)="addressTypeFromDropdown.filterValue=''"></p-dropdown>
                                                 </div>
                                             </div>
                                             <div class="col-3 pt-0 pr-0 pl-2">
@@ -378,8 +378,8 @@
                                                 <div class="form-group">
                                                     <label class="shipto_labels pt-2 pb-2" for="countryTo">Country
                                                     </label>
-                                                    <p-dropdown [options]="countries" (ngModelChange)="onFieldChange($event)" 
-                                                        [(ngModel)]="shipment.ShipTo.COUNTRY"></p-dropdown>
+                                                    <p-dropdown [options]="countries" (ngModelChange)="onFieldChange($event)"  [filter]="true"
+                                                        [(ngModel)]="shipment.ShipTo.COUNTRY" #countryToDropdown  (onHide)="countryToDropdown.filterValue=''"></p-dropdown>
                                                 </div>
                                             </div>
                                         </div>
@@ -389,8 +389,8 @@
                                                 <div class="form-group">
                                                     <label class="shipto_labels pt-2 pb-2" for="addressTypeFrom">Address Type</label>
                                                     <p-dropdown [options]="addressTypes" optionLabel="label" (ngModelChange)="onFieldChange($event)" 
-                                                        optionValue="value"
-                                                        [(ngModel)]="shipment.ShipTo.AddressType"></p-dropdown>
+                                                        optionValue="value" [filter]="true"
+                                                        [(ngModel)]="shipment.ShipTo.AddressType" #addressTypeToDropdown  (onHide)="addressTypeToDropdown.filterValue=''"></p-dropdown>
                                                 </div>
                                             </div>
                                             <div class="col-3 pt-0 pr-0 pl-2">
@@ -421,7 +421,7 @@
                                             <label for="shipMethod" class="pt-2 pb-2">Ship Method</label>
                                             <p-dropdown id="shipMethod" [options]="carriers" (ngModelChange)="onFieldChange($event)" 
                                                 [(ngModel)]="shipment.CarrierDetails.Carrier" [filter]="true"
-                                                (onChange)="processChange(this.shipment.CarrierDetails['Carrier'])"></p-dropdown>
+                                                (onChange)="processChange(this.shipment.CarrierDetails['Carrier'])" #carriersDropdown  (onHide)="carriersDropdown.filterValue=''"></p-dropdown>
 
                                         </div>
                                         
@@ -435,16 +435,16 @@
                                         <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
                                             <label for="costCenter" class="pt-2 pb-2">Cost Center</label>
                                             <p-dropdown id="costCenter" [options]="costCenters"
-                                                optionValue="description" optionLabel="description"
-                                                [(ngModel)]="shipment.CarrierDetails.CostCenter"></p-dropdown>
+                                                optionValue="description" optionLabel="description" [filter]="true"
+                                                [(ngModel)]="shipment.CarrierDetails.CostCenter" #costCenterDropdown  (onHide)="costCenterDropdown.filterValue=''"></p-dropdown>
                                         </div>
                                        
                                         <div *ngIf="thirdPartyFlag" class="pt-2 pb-2" style="display: ruby;">
                                             <div class="pt-3 px-1" style="width: 50%;">
                                                 <label for="costCenter" class="pt-2 pb-2">Cost Center</label>
                                                 <p-dropdown id="costCenter" [options]="costCenters"
-                                                    optionValue="description" optionLabel="description"
-                                                    [(ngModel)]="shipment.CarrierDetails.CostCenter"></p-dropdown>
+                                                    optionValue="description" optionLabel="description" [filter]="true"
+                                                    [(ngModel)]="shipment.CarrierDetails.CostCenter" #costCenterDropdown  (onHide)="costCenterDropdown.filterValue=''"></p-dropdown>
                                             </div>
                                             <div class="pt-3 px-1" style="width: 50%;">
                                                 <label for="poNo" class="pt-2 pb-2">PO No</label>
@@ -459,12 +459,12 @@
                                             <label for="serviceType" class="pt-2 pb-2">Service Name</label>
                                             <p-dropdown id="serviceType" [options]="ServiceList"  optionLabel="ServiceName" optionValue="ServiceCode" [filter]="true"
                                                 [(ngModel)]="shipment.CarrierDetails.ServiceName" (onChange)="OnServiceSelect($event.value)"
-                                                placeholder="Select"></p-dropdown>
+                                                placeholder="Select" #serviceNameDropdown  (onHide)="serviceNameDropdown.filterValue=''"></p-dropdown>
                                         </div>
                                         <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
                                             <label for="paymentType" class="pt-2 pb-2">Payment Type</label>
                                             <p-dropdown id="paymentType" [options]="paymentTypes" [filter]="true"
-                                                [(ngModel)]="shipment.CarrierDetails.PaymentType" (onChange)=paymentTypeOnChange($event.value)></p-dropdown>
+                                                [(ngModel)]="shipment.CarrierDetails.PaymentType" (onChange)=paymentTypeOnChange($event.value) #paymentTypeDropdown  (onHide)="paymentTypeDropdown.filterValue=''"></p-dropdown>
                                         </div>
                                         
                                         <div *ngIf="thirdPartyFlag" class="form-group pt-3" style="display: ruby;">
