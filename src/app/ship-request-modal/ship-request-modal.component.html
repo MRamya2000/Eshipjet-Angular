@@ -458,8 +458,8 @@
                                         <div class="form-group">
                                             <label for="serviceType" class="pt-2 pb-2">Service Name</label>
                                             <p-dropdown id="serviceType" [options]="ServiceList"  optionLabel="ServiceName" optionValue="ServiceCode" [filter]="true"
-                                                [(ngModel)]="shipment.CarrierDetails.ServiceName" (onChange)="OnServiceSelect($event.value)"
-                                                placeholder="Select" #serviceNameDropdown  (onHide)="serviceNameDropdown.filterValue=''"></p-dropdown>
+                                                [(ngModel)]="shipment.CarrierDetails.ServiceName" placeholder="Select" #serviceNameDropdown 
+                                                 (onHide)="serviceNameDropdown.filterValue=''"></p-dropdown>
                                         </div>
                                         <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
                                             <label for="paymentType" class="pt-2 pb-2">Payment Type</label>

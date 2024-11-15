@@ -67,6 +67,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   countryOptions: any;
   carrierAccounts: any=[];
   carrierConfigurationData: any;
+  xLocationId: any;
   constructor(private xfservice: ERPSHIPService, private dataService: GetAllDataService, private shipNowService: ShipNowService,private cdr: ChangeDetectorRef,
     private defaultLocationService: DefaultLocationService,private freightService : ShippingChargesService,private zone: NgZone,private cd: ChangeDetectorRef
 
@@ -86,6 +87,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
         this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
+        this.xLocationId = this.Original_LocationMasterData?.xLocationId;
         this.countryOptions = this.Original_LocationMasterData.countrylist.map((item: any) => ({
           label: item.name,
           value: item.code,
@@ -165,7 +167,6 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
             // Update other fields
             this.shipment.CarrierDetails.ServiceName = this.carrierServiceData
                 .find(item => item.ServiceCode === this.shipment.CarrierDetails.ServiceName)?.ServiceCode;
-            this.onServiceChange( this.shipment.CarrierDetails.ServiceName);
             
             // Handle additional fields for UPS carrier
             if (selectedCarrier?.CarrierName === 'UPS' && this.thirdPartyFlag) {
@@ -231,13 +232,13 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
       const carrier=this.carrierData.find(item=>item.CarrierName==this.shipRates.Carrier)
       this.shipment.CarrierDetails.Carrier = carrier; // Ensure data.Carrier exists
       this.shipment.CarrierDetails.ServiceName = this.shipRates.serviceCode; // Ensure data.serviceCode exists
-      this.onServiceChange(this.shipRates.serviceCode);
   }
 }
 onCarrierChange(event) {
   console.log(event);
   this.zone.run(() => {
     if (event != undefined) {
+      // this.shipment.CarrierDetails.ServiceName = null;
       const CarrierName = event?.value?.CarrierName || event?.CarrierName;
       const CarrierType = this.carrierData.find(item=>item.CarrierName)?.CarrierType;
 
@@ -252,19 +253,28 @@ onCarrierChange(event) {
       }
       this.carrierServiceData=[];
       this.carrierServiceData = this.allCarrierServicesData.filter((rec) => rec.CarrierName == CarrierName);
-      this.shipment.CarrierDetails.ShippingAccount = this.carrierServiceData.filter(item=>item.Account)?.[0]?.Account;
       this.sortByField(this.carrierServiceData, 'ServiceName');
-      console.log(this.carrierServiceData);
-
-      const locationDetails = this.carrierAccounts.filter(item =>
-        item.CarrierName == CarrierName && item.LocationId == this.shipment?.CarrierDetails?.Carrier?.LocationId
+      const carrierDetails = this.carrierAccounts.find(item =>
+        item.CarrierName == CarrierName && item.LocationId == this.xLocationId
       );
 
-      if (locationDetails.length > 0) {
-        this.shipment.CarrierDetails.ShippingAccount = locationDetails[0].Account;
-        console.log(locationDetails[0].Account);
+      if (carrierDetails) {
+        this.shipment.CarrierDetails.CarrierType = carrierDetails?.CarrierType || '';
+        this.shipment.CarrierDetails.ShippingAccount = carrierDetails?.Account || '';
+        this.shipment.CarrierDetails.UserId = carrierDetails?.UserId || '';
+        this.shipment.CarrierDetails.Password = carrierDetails?.Password || '';
+        this.shipment.CarrierDetails.AccessKey =carrierDetails?.AccessKey || '';
+        this.shipment.CarrierDetails.ConnectionType = carrierDetails?.ConnectionType || '';
+        this.shipment.CarrierDetails.CostCenterName = carrierDetails?.CostCenterName || '';
+        this.shipment.CarrierDetails.ShipURL = carrierDetails?.ShipURL || '';
+        this.shipment.CarrierDetails.TrackURL = carrierDetails?.TrackURL || '';
+        this.shipment.CarrierDetails.RateURL = carrierDetails?.RateURL || '';
+        this.shipment.CarrierDetails.ShipToCountry = carrierDetails?.ShipToCountry || '';
+        this.shipment.CarrierDetails.VoidURL = carrierDetails?.VoidURL || '';
+        this.shipment.CarrierDetails.ShipfromCountry = carrierDetails?.ShipfromCountry || '';
+        this.shipment.CarrierDetails.ERPCarrierID = carrierDetails?.ERPCarrierID || '';
+        this.shipment.CarrierDetails.LocationId = carrierDetails?.LocationId || '';
       }
-
       this.thirdPartyFlag = this.shipment.CarrierDetails.PaymentType?.value === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType?.value === "Receipient";
 
       if (this.thirdPartyFlag) {
@@ -498,18 +508,4 @@ onCarrierChange(event) {
     !validFlag && warning && this.showWarning.emit(warning);
     return validFlag;
   }
-
-
-  onServiceChange(value){
-    const selectedService=this.allCarrierServicesData.find(item=>item.ServiceCode==value);
-    if(selectedService){
-      this.shipment.CarrierDetails.ShippingAccount = selectedService?.Account || ''
-      this.shipment.CarrierDetails.UserId =selectedService?.UserId || ''
-      this.shipment.CarrierDetails.Password = selectedService?.Password || ''
-      this.shipment.CarrierDetails.AccessKey =selectedService?.AccessKey || ''
-    }
-   
-  }
-
-
 }
