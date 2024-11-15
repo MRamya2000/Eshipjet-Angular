@@ -56,7 +56,7 @@
                                     <p-dropdown [options]="locationOptions" optionLabel="LocationName"
                                         optionValue="LocationId" [autoDisplayFirst]="false"
                                         [(ngModel)]="carrierAccountsFormData.LocationId" id="location" [filter]="true"
-                                        placeholder="Select">
+                                        #locationNameDropdown  (onHide)="locationNameDropdown.filterValue=''" placeholder="Select">
                                     </p-dropdown>
                                 </div>
                             </div>
@@ -79,7 +79,7 @@
                                 <div class="pt-2 pr-0">
                                     <p-dropdown [options]="countryOptions" optionLabel="name" optionValue="code"
                                         [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.ShipfromCountry"
-                                        id="ShipfromCountry" [filter]="true" placeholder="Select">
+                                        id="ShipfromCountry" [filter]="true" #shipFromDropdown  (onHide)="shipFromDropdown.filterValue=''"  placeholder="Select">
                                     </p-dropdown>
                                 </div>
                             </div>
@@ -89,7 +89,7 @@
                                 <div class="pt-2 pr-0">
                                     <p-dropdown [options]="countryOptions" optionLabel="name" optionValue="code"
                                         [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.ShipToCountry"
-                                        id="ShipToCountry" [filter]="true" placeholder="Select">
+                                        id="ShipToCountry" [filter]="true" #shipToDropdown  (onHide)="shipToDropdown.filterValue=''"  placeholder="Select">
                                     </p-dropdown>
                                 </div>
                             </div>
@@ -99,7 +99,7 @@
                                 <div class="pt-2 pr-0">
                                     <p-dropdown [options]="costCenterOptions" optionLabel="name" optionValue="name"
                                         [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.CostCenterName"
-                                        id="CostCenterName" [filter]="true" placeholder="Select">
+                                        id="CostCenterName" [filter]="true" #costCenterDropdown  (onHide)="costCenterDropdown.filterValue=''"  placeholder="Select">
                                     </p-dropdown>
                                 </div>
 
@@ -111,7 +111,7 @@
                                 <div class="pt-2 pr-0">
                                     <p-dropdown [options]="environmentOptions" optionLabel="label" optionValue="value"
                                         [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.Environment"
-                                        id="location" [filter]="true" placeholder="Select">
+                                        id="location" [filter]="true" #environmentOptionsDropdown  (onHide)="environmentOptionsDropdown.filterValue=''"  placeholder="Select">
                                     </p-dropdown>
                                 </div>
                             </div>
@@ -122,7 +122,7 @@
                                 <div class="pt-2 pr-0">
                                     <p-dropdown [options]="carriertypes" optionLabel="label" optionValue="value"
                                     [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.CarrierType"
-                                        id="CarrierType" [filter]="true" placeholder="Select">
+                                        id="CarrierType" [filter]="true" #shipMethodTypeDropdown  (onHide)="shipMethodTypeDropdown.filterValue=''"  placeholder="Select">
                                     </p-dropdown>
 
                                 </div>
@@ -253,14 +253,14 @@
                             <td>
                                 <p-dropdown [options]="serviceCoverageOptions" optionLabel="label"
                                    optionValue="value" [(ngModel)]="carrier.ServiceCoverage"
-                                    id="ServiceCoverage" placeholder="Select" appendTo="body">
+                                    id="ServiceCoverage" placeholder="Select" appendTo="body" [filter]="true" #serviceCoverageDropdown  (onHide)="serviceCoverageDropdown.filterValue=''">
                                 </p-dropdown>
 
                             </td>
                             <td>
                                 <p-dropdown [options]="connectiontypes" optionLabel="label"
                                     optionValue="value" [(ngModel)]="carrier.ConnectionType"
-                                    id="ConnectionType" placeholder="Select" appendTo="body">
+                                    id="ConnectionType" placeholder="Select" appendTo="body" [filter]="true" #connectionTypeDropdown  (onHide)="connectionTypeDropdown.filterValue=''">
                                 </p-dropdown>
 
                             </td>
