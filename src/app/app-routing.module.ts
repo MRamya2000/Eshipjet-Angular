@@ -123,7 +123,7 @@ const routes: Routes = [
       },
       {
         path: 'location',
-        component: CommonMasterComponent,
+        component: LocationComponent,
         pathMatch: 'full',
         data:{masterName: 'locationMaster'}
       },
