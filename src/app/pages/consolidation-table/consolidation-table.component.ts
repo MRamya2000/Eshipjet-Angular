@@ -39,6 +39,11 @@ export class ConsolidationTableComponent {
     // console.log(this.displayedArray);
     this.loadHistoryNotes();
    }
+
+   deleteItem(item)
+   {
+    console.log(item);
+   }
   
    ngOnChanges(changes: SimpleChanges): void {
     if (changes['displayedData'] && this.displayedData) {
@@ -116,6 +121,7 @@ export class ConsolidationTableComponent {
       this.pageRangeChangeToParent.emit(event);
     }
     callParentView(shipRequest: any) {
+      console.log(shipRequest);
       if (this.sharedViewFunction) {
         this.sharedViewFunction(shipRequest);
       }
@@ -131,6 +137,7 @@ export class ConsolidationTableComponent {
   
     }
     callParentShip(data){
+      console.log(data);
       if (this.sharedShipFunction) {
         this.sharedShipFunction(data); 
       }

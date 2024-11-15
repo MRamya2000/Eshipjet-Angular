@@ -24,7 +24,7 @@
       </ng-template>
 
       <ng-template pTemplate="body" let-shipRequest let-expanded="expanded" let-rowData let-columns="columns">
-        <tr [ngClass]="{'highlight-row': rowData.isMismatched}">
+        <tr [style.background-color]="rowData.isMismatched ? '#ffdddd !important' : ''">
             <td hidden>{{ shipRequest.id }}</td>
             <td *ngFor="let col of columns | visibleColumns">
                 <div *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
@@ -44,6 +44,20 @@
                 </div>
             </td>
             <!-- Actions column here -->
+            <td
+            style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
+            <!-- <p-button 
+              
+              icon="pi pi-trash" 
+              class="p-button-rounded p-button-danger" 
+              (onClick)="deleteItem(shipRequest)" 
+             
+              tooltipPosition="top">
+            </p-button> -->
+            <img (onClick)="callParentShip(shipRequest)" class="btn-img" style="margin-left: 13px !important;" src="../../assets/icon/material-symbols_delete-outline.png">
+
+          </td>
+          
         </tr>
     </ng-template>
     

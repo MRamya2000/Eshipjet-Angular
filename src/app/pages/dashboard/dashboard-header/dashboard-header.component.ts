@@ -146,15 +146,6 @@ export class DashboardHeaderComponent implements OnInit {
     {
       header: 'Country',
       fieldName: 'ShipTo.COUNTRY',
-    },
-
-    {
-      header: 'Tracking Number',
-      fieldName: 'Packages[0].TrackingNumber',
-    },
-    {
-      header: 'Status',
-      fieldName: 'HeaderInfo.Status',
     }
   ]
 
@@ -1409,8 +1400,6 @@ export class DashboardHeaderComponent implements OnInit {
     'Ship Date',
     'Ship Method',
     'Service Name',
-    'Tracking Number',
-    'Status',
     'Ship To Contact',
     'Ship To Company',
     
@@ -1436,6 +1425,16 @@ export class DashboardHeaderComponent implements OnInit {
         if (validData.length > 0) {
             const details = validData[0].details;
             const currentShipTo = details.ShipTo;
+            if(details.HeaderInfo.Status === "Shipped")
+            {
+              this.messageService.add({
+                key: 'tc',
+                severity: 'error',
+                summary: 'Consolidation Error',
+                detail: 'Order already shipped, consolidation is not possible.',
+            });
+              return;
+            }
 
             if (!this.baseShipToData) {
                 this.baseShipToData = currentShipTo;
@@ -1606,6 +1605,7 @@ onVoidConfirm(payload: any, docNo: any) {
 }
 
 viewShipNow(shipRequest) {
+  console.log(shipRequest);
   shipRequest.isFooterEnabled = false;
   this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
   this.rowDataService.setShipFromData(shipRequest);
