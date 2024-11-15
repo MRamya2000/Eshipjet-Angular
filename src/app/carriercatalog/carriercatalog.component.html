@@ -81,14 +81,14 @@
         <div class="form-group mb-3 me-4" style="flex: 1.2;">
           <label class="col-form-label" for="CarrierType">Ship Method Type</label>
           <p-dropdown id="CarrierType" formControlName="CarrierType" [options]="carriertypes"
-            optionLabel="label" optionValue="value" placeholder="Select" class="custom-dropdown"></p-dropdown>
+            optionLabel="label" optionValue="value" placeholder="Select" class="custom-dropdown"filter="true" #shipMethodDropdown  (onHide)="shipMethodDropdown.filterValue=''" ></p-dropdown>
         </div>
 
         <!-- Carrier Coverage -->
         <div class="form-group mb-3 me-0" style="flex: 1.2;">
           <label class="col-form-label" for="CarrierCoverage">Ship Method Coverage</label>
           <p-dropdown id="CarrierCoverage" formControlName="CarrierCoverage" [options]="carriercoverages"
-            optionLabel="label" optionValue="value" placeholder="Select" class="custom-dropdown"></p-dropdown>
+            optionLabel="label" optionValue="value" placeholder="Select" class="custom-dropdown" filter="true" #shipMethodCoverageDropdown  (onHide)="shipMethodCoverageDropdown.filterValue=''"></p-dropdown>
         </div>
 
         <!-- Active Status -->
@@ -124,10 +124,10 @@
             maxlength="30"  style="width: 100%;" /></td>
           <td><input pInputText formControlName="ServiceCode" placeholder="Service Code" style="width: 100%;" /></td>
           <td>
-            <p-dropdown formControlName="ServiceCoverage" placeholder="Select" [options]="servicecoverages"  appendTo="body"></p-dropdown>
+            <p-dropdown formControlName="ServiceCoverage" placeholder="Select" [options]="servicecoverages"  appendTo="body" filter="true" #serviceCoverageDropdown  (onHide)="serviceCoverageDropdown.filterValue=''">></p-dropdown>
           </td>
           <td>
-            <p-dropdown formControlName="ConnectionType" placeholder="Select" [options]="connectiontypes"  appendTo="body"></p-dropdown>
+            <p-dropdown formControlName="ConnectionType" placeholder="Select" [options]="connectiontypes"  appendTo="body" filter="true" #connectionTypeDropdown  (onHide)="connectionTypeDropdown.filterValue=''">></p-dropdown>
           </td>
           <td class="text-center">
             <p-inputSwitch formControlName="IsActive"></p-inputSwitch>

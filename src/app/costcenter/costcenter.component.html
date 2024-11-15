@@ -71,7 +71,7 @@
             <div class="pt-2 pr-0">            
               <p-dropdown [options]="locations" optionLabel="LocationName"
               optionValue="LocationId" [autoDisplayFirst]="false" [(ngModel)]="costCenterFormData.LocationId"
-              id="location" [filter]="true" placeholder="Select Location">
+              id="location" [filter]="true" #costCenterDropdown  (onHide)="costCenterDropdown.filterValue=''" placeholder="Select Location">
             </p-dropdown>       
           </div>
         </div>
@@ -128,7 +128,7 @@
           <div class="pt-2">
             <p-dropdown [options]="emailNotificationOptions" optionLabel="label"
             optionValue="value" [autoDisplayFirst]="false" placeholder="Select"
-            id="emailNotification" [(ngModel)]="costCenterFormData.emailNotification" [filter]="true">
+            id="emailNotification" [(ngModel)]="costCenterFormData.emailNotification" [filter]="true" #emailNotificationDropdown  (onHide)="emailNotificationDropdown.filterValue=''">
           </p-dropdown> 
           </div>
       </div>
