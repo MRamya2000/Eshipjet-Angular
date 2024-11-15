@@ -102,10 +102,10 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
             this.carrierAccounts.push({
                   "LocationId": item?.LocationId,
                   "CarrierName": item?.CarrierName,
-                  "Account": item?.carrierServices?.[0]?.Account || '',
-                  "UserId": item.carrierServices?.[0]?.UserId || '',
-                  "Password": item.carrierServices?.[0]?.Password || '',
-                  "AccessKey": item.carrierServices?.[0]?.AccessKey || '',
+                  "Account": item?.Account || '',
+                  "UserId": item?.UserId || '',
+                  "Password": item?.Password || '',
+                  "AccessKey": item?.AccessKey || '',
                   "IsActive": true,
                   "id":''
               })
