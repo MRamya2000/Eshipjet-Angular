@@ -195,6 +195,7 @@ import { MatTooltip, MatTooltipModule } from '@angular/material/tooltip';
 import { EtradeDocumentComponent } from './masterdata/etrade-document/etrade-document.component';
 import { CarrierAccountConfigComponent } from './carrier-account-config/carrier-account-config.component';
 import { DefaultConfigurationComponent } from './default-configuration/default-configuration.component';
+import { ConsolidationTableComponent } from './pages/consolidation-table/consolidation-table.component';
 
 
 @NgModule({ 
@@ -273,6 +274,7 @@ import { DefaultConfigurationComponent } from './default-configuration/default-c
         QuoteNowComponent,
         EtradeDocumentComponent,
         CarrierAccountConfigComponent,
+        ConsolidationTableComponent,
         DefaultConfigurationComponent,
     ],
     bootstrap: [AppComponent], 

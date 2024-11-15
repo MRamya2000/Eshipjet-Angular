@@ -290,7 +290,7 @@
               <div class="col-5 p-0">
                   <div class="grid m-0">
                     <div class="col-2 pt-0 pb-0 pr-0">
-                      <button type="button" class="btn-default-css shipheaderconsolidationbutton p-0">Consolidation</button>
+                      <button (click)="showConsolidationDialog = true" type="button" class="btn-default-css shipheaderconsolidationbutton p-0">Consolidation</button>
                     </div>
                       <div class="col-5 p-0">
                           <div class="grid m-0">
@@ -359,3 +359,68 @@
 </p-overlayPanel>
 
 <app-warning-popup></app-warning-popup>
+
+
+<p-dialog [(visible)]="showConsolidationDialog" header="Consolidation" [style]="{width: '70vw'}" [modal]="true" [closable]="true">
+  <div class="p-3">
+    <div class="card p-5">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center flex-grow-0 ml-4">
+          <div class="text-center flex-grow-2">
+            <!-- <div class="pageTitle">Quick Ship</div> -->
+          </div>
+          <div class="input-group mx-2">
+            <input type="text" class="form-control inputField mr-4" style="margin-left: -1rem;"
+                   [(ngModel)]="additionalInfo" placeholder="Scan or Enter Shipment Order" aria-label="Additional Info"
+                   (ngModelChange)="additionalInfo = additionalInfo.trim()" (keyup.enter)="getOpenOrders()">       
+            <button [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" [disabled]="!isInputValid() && shipbtnDisable"
+                    class="frieghtReviewBtn" (click)="getOpenOrders()">Get Details</button>
+          </div>
+        </div>
+
+        <!-- <button [ngClass]="{'disabled-btn': !voidBtnEnable}" [disabled]="!voidBtnEnable"
+                class="frieghtReviewBtn" (click)="cancelShipment()">Void Now</button> -->
+      </div>    
+    </div>  
+  </div>  
+
+  <div class="grid-dev-sec" style="margin-top:-45px">  
+    <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
+      <div class="filterSec col-12 pl-0 pr-0">
+        <div class="icon-container d-flex align-items-center">
+          <div class="pl-0 pb-0">
+            <img class="filter-icon" src="assets/icon/filter.png" alt="filter" (click)="op.toggle($event)" />
+          </div>
+          <div style="width: 80px;"></div>
+          <div class="ml-auto text-right pr-0 pb-0">
+            <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" />
+            <app-col-config [columns]="columnsConsolidation" [mandatoryColumns]="mandatoryColumnsConsolidation" (finalColumns)="receiveDataConsolidation($event)" [ConfigKey]="ConfigKey"></app-col-config>
+          </div>
+        </div>
+        <app-consolidation-table *ngIf="consolidationShipRequests" [displayedData]="consolidationShipRequests" [columns]="finalColumnsConsolidation"
+          [sharedViewFunction]="viewShipNow.bind(this)" [sharedShipFunction]="ship.bind(this)" [shipmentState]="progressDetails.shipmentState"
+          [OpenStatusbar]="OpenStatusbar.bind(this)" [ConfigKey]="ConfigKey"></app-consolidation-table>            
+      </div>
+    </div>
+  </div>
+
+  <div class="filterPopup">
+    <p-overlayPanel #op [showCloseIcon]="true" class="filterPopupCss" [dismissable]="true" [style]="{width: '60%'}">
+      <!-- Filters Section -->
+      <div class="grid m-0 p-fluid pt-0">
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-field">
+            <label for="locationName">Location Name</label>
+            <p-dropdown id="locationName" [options]="locationOptions" class="dropDownCss" [(ngModel)]="selectedLocation"
+              optionLabel="LocationName" optionValue="LocationId" (onChange)="onLocationChange($event)"></p-dropdown>
+          </div>
+        </div>
+        <!-- Additional filters here -->
+      </div>
+      <div class="d-flex p-fluid justify-content-end pr-3 pt-2">
+        <p-button styleClass="text-primary" label="Reset"></p-button>
+        <p-button label="Apply"></p-button> 
+      </div>
+    </p-overlayPanel>
+  </div>
+</p-dialog>

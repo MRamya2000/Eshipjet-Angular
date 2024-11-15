@@ -23,6 +23,7 @@ import { DefaultLocationService } from '../services/defaultLocation.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ShipRequestToShipRequestModalService } from '../services/ship-now/shipRequestToShipRequestModal.service';
 import { ShipmentGeneratePDFService } from '../services/shipment_generate_PDF.service';
+import { ZIndexService } from '../services/zindex.service';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -472,6 +473,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private sanitizer: DomSanitizer,
     private ShipRequestDataConfigService: ShipRequestToShipRequestModalService,
     private shipmentGeneratePDFService: ShipmentGeneratePDFService,
+    private zIndexService: ZIndexService,
 
   ) {
 
@@ -2720,6 +2722,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.selectedFreightProduct=data;
     if (this.shipment.HeaderInfo.ShipmentType === "Business") {
       if (this.minPublishedFreight != data.publishedFreight) {
+        this.zIndexService.setZIndex(false);
         this.shipLabelConfirmPopUpVisible = true;
         this.shipLabelInvalidEmail = false;
         console.log(this.shipment);

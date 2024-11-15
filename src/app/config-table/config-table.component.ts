@@ -36,6 +36,10 @@ throw new Error('Method not implemented.');
  ngOnInit(){
  //this.setScrollHeight();
   // console.log(this.displayedArray);
+  console.log(this.displayedData);
+  console.log(this.columns);
+  console.log(this.ConfigKey);
+
   this.loadHistoryNotes();
  }
 
