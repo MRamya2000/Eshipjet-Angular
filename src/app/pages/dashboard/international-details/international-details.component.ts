@@ -175,10 +175,10 @@ export class InternationalDetailsComponent implements OnInit {
   ReasonForExport = [{ value: '', label: 'Select' },
     { value: 'SOLD', label: 'Sold' },
     { value: 'SAMPLE', label: 'Sample' },
-    { value: 'NOT_SOLD', label: 'Not_Sold' },
+    { value: 'NOT_SOLD', label: 'Not Sold' },
     { value: 'GIFT', label: 'Gift' },
-    { value: 'PERSONAL_EFFECTS', label: 'Personal_Effects' },
-    { value: 'REPAIR_AND_RETURN', label: 'Repair_And_Return' },
+    { value: 'PERSONAL_EFFECTS', label: 'Personal Effects' },
+    { value: 'REPAIR_AND_RETURN', label: 'Repair and Return' },
     { value: 'MERCHANDISE', label: 'Merchandise' }
   ];
   INTDutiesTaxes = [{ value: '', label: 'Select' },
@@ -227,6 +227,8 @@ export class InternationalDetailsComponent implements OnInit {
   showOverlay;
   selectedProduct;
   displayProductDetails;
+  ReasonForExportValue='SOLD';
+  INTDutiesTaxesValue='RECIPIENT';
 
   deleteAll() {
     this.packedItems = [];
