@@ -16,7 +16,10 @@
   width: 100%;
   // background: #f5f5f7 !important;
 }
-
+::ng-deep .p-dialog .p-dialog-header .p-dialog-header-icon .p-icon{
+  height: 2.1rem !important;
+  width: 2.1rem !important;
+}	
 .shipping-area {
   display: flex;
   flex-direction: column;
