@@ -28,7 +28,7 @@
                         <label>Package Type</label>
                     </div>
                     <div class="col-3 pr-0">
-                      <p-dropdown formControlName="packingOptions" [options]="packagetypes" optionValue="code" optionLabel="Name"  placeholder="Select" ></p-dropdown>
+                      <p-dropdown formControlName="packingOptions" [options]="packagetypes" optionValue="code" optionLabel="Name"  placeholder="Select" [filter]="true" #packageTypeDropdown  (onHide)="packageTypeDropdown.filterValue=''"></p-dropdown>
                     </div>
                     <div class="col-3 text-right">
                       <label>Dimensions</label>
@@ -36,7 +36,7 @@
                     <div class="col-3 pr-0">
                       <p-dropdown formControlName="dimensions" placeholder="Select"  
                       (onChange)="onDimensionChange($event)" optionValue="diaplayValue"
-                      optionLabel="diaplayValue"  placeholder="Select"  [options]="Dimensions"></p-dropdown>
+                      optionLabel="diaplayValue"  placeholder="Select"  [options]="Dimensions" [filter]="true" #dimensionsDropdown  (onHide)="dimensionsDropdown.filterValue=''"></p-dropdown>
                     </div>
                     </div>
                     </div>
