@@ -562,7 +562,7 @@ export class ShipNowComponent {
       shipAcc = '',
       routingBillCarrierName = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName;
     let ShipmentSpecialServiceTypes = [],
-      ShipmentLevelSpecialServices = {},
+      ShipmentLevelSpecialServices:any = {},
       payload: any = {},
       returnLabelPopupData = this?.additionalOptPopupData?.returnLabel || {},
       returnLableFlag = (this.additionalOptionsFormData?.returnLabel && Object.keys(returnLabelPopupData).length) ? true : false;
@@ -582,6 +582,10 @@ export class ShipNowComponent {
         ShipmentSpecialServiceTypes = [];
         ShipmentLevelSpecialServices = {}
       }
+    }
+    if(routingBillCarrierName == 'DHL'){
+      ShipmentLevelSpecialServices = {...this.additionalOptionsFormData};
+      delete ShipmentLevelSpecialServices.returnLabel;
     }
 
     payload = {

@@ -125,6 +125,7 @@ const routes: Routes = [
         path: 'location',
         component: LocationComponent,
         pathMatch: 'full',
+        data:{masterName: 'locationMaster'}
       },
       {
         path: 'carriercatalog',
