@@ -120,6 +120,7 @@ export class CommonMasterComponent {
     private zIndexService : ZIndexService,
     private route: ActivatedRoute,
     private cookieService: CookieService,
+    private cdr: ChangeDetectorRef,
 
   ) {
   }
@@ -205,8 +206,13 @@ export class CommonMasterComponent {
         
             this.currentMasterDataBackup.forEach((item: any) => {
                 item.buttonItem=this.generateItems(item);
-                const locationDetails= this.locationMasterData.location.find(location => location.LocationId === item.LocationId);
+                const locationDetails= this.locationMasterData?.location?.find(location => location?.LocationId === item?.LocationId);
               item.LocationName=locationDetails?.LocationName||null;
+              if(this.ConfigKey=='users'){
+                const role= this.locationMasterData?.roles?.find(role => role?.code === item?.Role);
+                item.Role=role?.Name||null;
+              }
+              
             });
             let filterStr = this.currentMaster?.thumbNailFilter;
             const totalCount=this.currentMasterDataBackup.length;
@@ -232,6 +238,7 @@ export class CommonMasterComponent {
             this.isDataLoaded = true;
             this.masterPageData=this.currentMasterDataBackup
           }
+          this.cdr.detectChanges();
     });
   }
   masterSidebar(data){

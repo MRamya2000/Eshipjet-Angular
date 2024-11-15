@@ -34,23 +34,23 @@ interface ModuleConfig {
   styleUrl: './user-roles.component.scss'
 })
 export class UserRolesComponent implements OnInit {
-toggleAllModules() {
-throw new Error('Method not implemented.');
-}
-toggleModule(_t232: AccessControlItem) {
-throw new Error('Method not implemented.');
-}
-  roleFormData:any;
-  ConfigKey='roles'
+  toggleAllModules() {
+    throw new Error('Method not implemented.');
+  }
+  toggleModule(_t232: AccessControlItem) {
+    throw new Error('Method not implemented.');
+  }
+  roleFormData: any;
+  ConfigKey = 'roles'
   locationName: string = '';
 
- @ViewChild('ot') overlayPanel: OverlayPanel;
- @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
- @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
+  @ViewChild('ot') overlayPanel: OverlayPanel;
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+  @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
 
   isDataLoaded: boolean = false;
   shipToDate: any;
-  shipFromDate:any;
+  shipFromDate: any;
 
   Carrier: any;
   costCenter: any;
@@ -58,19 +58,10 @@ throw new Error('Method not implemented.');
   Status: any;
   feederSystemOptions = [];
   scrollHeight = '400px';
-  locations:any=[];
 
-  addRoleFlag:boolean=false;
+  addRoleFlag: boolean = false;
 
   columns = [
-    {
-      header: 'Location Name',
-      fieldName: 'LocationName',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
     {
       header: 'Role ID',
       fieldName: 'code',
@@ -96,9 +87,8 @@ throw new Error('Method not implemented.');
       datatype: 'string',
     }
   ];
-  
+
   mandatoryColumns = [
-    'Location Name',
     'Role ID',
     'Role Name',
     'Status'
@@ -121,84 +111,81 @@ throw new Error('Method not implemented.');
 
   constructor(private xfservice: ERPSHIPService,
     private userdata: UserDataService,
-    private zIndexService : ZIndexService,
+    private zIndexService: ZIndexService,
     private cookieService: CookieService,
-    private cdRef: ChangeDetectorRef
+    private cdRef: ChangeDetectorRef,
 
   ) {
   }
-   
+
   ngOnInit(): void {
-    this.masterList= masterList;
-    this.moduleList= moduleList;
+    this.masterList = masterList;
+    this.moduleList = moduleList;
     this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     const payload = {
-    "locationid": this.xLocationId,
-    "defaultmodules": [
-      "location",
-    ]
-  }
-  this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+      "locationid": this.xLocationId,
+      "defaultmodules": [
+        "location",
+      ]
+    }
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
       this.locationMasterData = data;
-      this.xLocationId=this.locationMasterData.xLocationId
-      this.locations = Object.assign(this.locationMasterData['location']);
+      this.xLocationId = this.locationMasterData.xLocationId;
       this.loadData();
     });
-   
+
   }
 
-  loadData(){
+  loadData() {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.resetForm()
     this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
-      
-      this.roleDataBackup = data.map(item=> item.details)
-      console.log(this.roleDataBackup)
-      if(this.roleDataBackup != undefined)
-        {
-      
-          this.roleDataBackup.forEach((item: any) => {
-              item.buttonItem=this.generateItems(item);
-              const locationDetails= this.locations.find(location => location.LocationId === item.LocationId);
-              item.LocationName=locationDetails?.LocationName||null;
-          });
-          const totalCount=this.roleDataBackup.length;
-          const activeCount = this.roleDataBackup.filter(item => item.IsActive).length;
-          const inactiveCount = this.roleDataBackup.filter(item => !item.IsActive).length;
 
-          const documentCountList = {
-            'totalRecords': totalCount|| 0,
-            'totalActive' : activeCount|| 0,
-            'totalInactive' : inactiveCount|| 0,
-          }
-          this.thumbnailDetails={
-            Title:'Roles',
-            buttonName:'Add Role',
-            splitbuttonName: "Roles",
-            documentCountList:documentCountList,
-            totalCountLabel: 'Role'
-          }
-          this.isDataLoaded = true;
-          this.roleData=this.roleDataBackup
+      this.roleDataBackup = data.map(item => item.details)
+      console.log(this.roleDataBackup)
+      if (this.roleDataBackup != undefined) {
+
+        this.roleDataBackup.forEach((item: any) => {
+          item.buttonItem = this.generateItems(item);
+        });
+        const totalCount = this.roleDataBackup.length;
+        const activeCount = this.roleDataBackup.filter(item => item.IsActive).length;
+        const inactiveCount = this.roleDataBackup.filter(item => !item.IsActive).length;
+
+        const documentCountList = {
+          'totalRecords': totalCount || 0,
+          'totalActive': activeCount || 0,
+          'totalInactive': inactiveCount || 0,
         }
+        this.thumbnailDetails = {
+          Title: 'Roles',
+          buttonName: 'Add Role',
+          splitbuttonName: "Roles",
+          documentCountList: documentCountList,
+          totalCountLabel: 'Role'
+        }
+        this.isDataLoaded = true;
+        this.roleData = this.roleDataBackup
+      }
+      this.cdRef.detectChanges();
     });
-    
+
     this.tabs = [
       { title: 'Masters', content: 'Tab 1 Content' },
       { title: 'Modules', content: 'Tab 2 Content' },
       { title: 'Functions', content: 'Tab 3 Content' }
     ];
-    this.selectedMasters= [];
-    this.selecteModules= [];
+    this.selectedMasters = [];
+    this.selecteModules = [];
   }
 
   delete(data) {
-    this.xfservice.deleteMasters(this.ConfigKey,data.id).subscribe((data) => {
+    this.xfservice.deleteMasters(this.ConfigKey, data.id).subscribe((data) => {
       this.ngOnInit()
     });
   }
-  
+
   generateItems = (record) => {
     // this.cdr.detectChanges();
     return [
@@ -211,588 +198,517 @@ throw new Error('Method not implemented.');
     ];
   };
 
-  RoleSidebar(data){
-    if(data === "Import")
-    {
+  RoleSidebar(data) {
+    if (data === "Import") {
       this.zIndexService.setZIndex(true);
       this.costCenterImport = true;
     }
-    else{
-      this.isEditFlag=false
+    else {
+      this.isEditFlag = false
       this.zIndexService.setZIndex(true);
       this.resetForm()
-      this.addRoleFlag=true;
+      this.addRoleFlag = true;
       this.showSidebarOverlay = true;
     }
 
 
   }
-  handleSidebarHide(){
+  handleSidebarHide() {
     this.showSidebarOverlay = false;
     this.addRoleFlag = false;
     this.zIndexService.setZIndex(false);
 
   }
-  editRole(data){
-    this.isEditFlag=true
+  editRole(data) {
+    this.isEditFlag = true
     this.zIndexService.setZIndex(true);
-    this.addRoleFlag=true;
+    this.addRoleFlag = true;
     this.showSidebarOverlay = true;
-    this.roleFormData=JSON.parse(JSON.stringify(data));
+    this.roleFormData = JSON.parse(JSON.stringify(data));
   }
-  
-  async save(){
-    let rolesPayload = await this.generatePayload();
-    console.log(rolesPayload);
-    console.log(this.roleFormData)
-    if(this.validform()){
-      this.xfservice.postMasters(this.ConfigKey,rolesPayload).subscribe(
+
+  async save() {
+
+    if (this.validform()) {
+      this.xfservice.postMasters(this.ConfigKey, this.roleFormData).subscribe(
         (response) => {
-          
+
           this.ngOnInit()
-          this. handleSidebarHide()
+          this.handleSidebarHide()
         },
         (error) => {
-  
+
         }
       );
     }
-  
+
   }
 
 
-  edit(){
-    if(this.validform()){
-      this.roleFormData.UpdatedDate=new Date();
-      this.roleFormData.UpdatedUser=this.userContext.body.user_id;
+  edit() {
+    if (this.validform()) {
+      this.roleFormData.UpdatedDate = new Date();
+      this.roleFormData.UpdatedUser = this.userContext.body.user_id;
       delete this.roleFormData?.buttonItem;
-      this.xfservice.putMasters(this.ConfigKey,this.roleFormData).subscribe(
+      this.xfservice.putMasters(this.ConfigKey, this.roleFormData).subscribe(
         (response) => {
-          
+
           this.ngOnInit()
-          this. handleSidebarHide()
+          this.handleSidebarHide()
         },
         (error) => {
-  
+
         }
       );
     }
-   
-  }
-
-  cancelSidebar(){
-    this. handleSidebarHide()
 
   }
-  receiveData(data:any) {
+
+  cancelSidebar() {
+    this.handleSidebarHide()
+
+  }
+  receiveData(data: any) {
     this.finalColumns = structuredClone(data);
   }
-  
-  resetForm(){
-    this.roleFormData={
-      "LocationId": this.xLocationId,
+
+  resetForm() {
+    this.roleFormData = {
       "code": "",
       "Name": "",
       "IsActive": true,
-      "masters":{
-        'Locations': "",
-        'AddressBook': "",
-        'Carriers': "",
-        'TrackingRange': "",
-        'Dimensions': "",
-        'PaymentTypes': "",
-        'CostCenter': "",
-        'ShipmentStatus': "",
-        'ReturnAddresses': "",
-        'Incoterms': "",
-        'OrderTypes': "",
-        'AdvancedRoutingGuide': "",
-        'HandlingCharges': "",
-        'ReasonsCodes': "",
-        'LTLClasses': "",
-        'NMFC': "",
-        'TrackingURLS': "",
-        'CommodityDescription': "",
-        'Embargo': "",
-        'MOT': "",
-        'Surcharges': "",
-        'DimensionFactor': "",
-        'ACEAESDirect': "",
-        'DGLicenseConfiguration': "",
-        'Suppliers': "",
-        'SupplierLocation': "",
-        'SupplierUserRegistration': "",
-        'SupplierAdvancedRoutingGuide': ""
+      "masters": {
+        "location": {
+          'Locations': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 1 },
+          'AddressBook': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 2 },
+          'Carriers': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 3 },
+          'TrackingRange': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 4 },
+          'Dimensions': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 5 },
+          'PaymentTypes': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 6 },
+          'CostCenter': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 7 },
+          'ShipmentStatus': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 8 },
+          'ReturnAddresses': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 9 },
+          'Incoterms': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 10 },
+          'OrderTypes': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 11 },
+          'AdvancedRoutingGuide': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 12 },
+          'HandlingCharges': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 13 },
+          'ReasonsCodes': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 14 },
+          'LTLClasses': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 15 },
+          'NMFC': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 16 },
+          'TrackingURLS': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 17 },
+          'CommodityDescription': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 18 },
+          'Embargo': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 19 },
+          'MOT': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 20 },
+          'Surcharges': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 21 },
+          'DimensionFactor': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 22 },
+          'ACEAESDirect': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 23 },
+          'DGLicenseConfiguration': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 24 },
+          'Suppliers': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 25 },
+          'SupplierLocation': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 26 },
+          'SupplierUserRegistration': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 27 },
+          'SupplierAdvancedRoutingGuide': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 28 }
+        }, 'allViewAccess': false, 'allReadAccess': false
       },
-      "modules":{
-        'Orders': "",
-        'ShipRequest': "",
-        'TrackNow': "",
-        'ShipNow': "",
-        'QuoteNow': "",
-        'Manifest': "",
-        'AESDirect': "",
-        'Dashboard': "",
-        'Reports': "",
-        'Returns': "",
-        'RoutingGuide': "",
-        'QuickShip': "",
-        'BatchShip': ""
+      "modules": {
+        "Orders": {
+          "viewAccess": false,
+          "readAccess": false, 'orderFlow': 1
+        },
+        "Ship Request": {
+          "International Shipments": {
+            "viewAccess": false,
+            "readAccess": false, 'orderFlow': ''
+          },
+          "Get Ship Method": {
+            "viewAccess": false,
+            "readAccess": false, 'orderFlow': ''
+          },
+          "viewAccess": false,
+          "readAccess": false, 'orderFlow': 2,
+          'allViewAccess': false, 'allReadAccess': false
+        },
+        "Ship": {
+          "Consolidation": {
+            "viewAccess": false,
+            "readAccess": false, 'orderFlow': ''
+          },
+          "International Shipments": {
+            "viewAccess": false,
+            "readAccess": false, 'orderFlow': ''
+          },
+          "Get Ship Method": {
+            "viewAccess": false,
+            "readAccess": false, 'orderFlow': ''
+          },
+          "viewAccess": false,
+          "readAccess": false, 'orderFlow': 3
+          , 'allViewAccess': false, 'allReadAccess': false
+        },
+        "Quote Now": {
+          "viewAccess": false,
+          "readAccess": false, 'orderFlow': 4
+        },
+        "AES": {
+          "viewAccess": false,
+          "readAccess": false, 'orderFlow': 5
+        },
+        "Batch Ship": {
+          "viewAccess": false,
+          "readAccess": false, 'orderFlow': 6
+        }, 'allViewAccess': false, 'allReadAccess': false
       },
-      "functions":{
-        "AutoPack":"",
-        "AutoScan":""
+      "reports":
+      {
+        "Track Now": {
+          "viewAccess": false,
+          "readAccess": false, 'orderFlow': 1
+        },
+        "Manifest": {
+          "viewAccess": false,
+          "readAccess": false, 'orderFlow': 2
+        },
+        "Analytics": {
+          "viewAccess": false,
+          "readAccess": false, 'orderFlow': 3
+        }, 'allViewAccess': false, 'allReadAccess': false
       },
-      "CreatedUser":  this.userContext.body.user_id,
-      "UpdatedUser":  this.userContext.body.user_id,
-      "CreatedDate":new Date(),
-      "UpdatedDate":new Date(),
+      "CreatedUser": this.userContext.body.user_id,
+      "UpdatedUser": this.userContext.body.user_id,
+      "CreatedDate": new Date(),
+      "UpdatedDate": new Date(),
     }
-    }
-
-    
-validform(){
-  if(!this.roleFormData.LocationId){
-    this.warningPopup.showWarning('Location ID is required');
-    return false
-  }
-  else if(!this.roleFormData.code){
-    this.warningPopup.showWarning('Role Code is required');
-    return false
-  } else if(!this.roleFormData.Name){
-    this.warningPopup.showWarning('Role Description is required');
-    return false
-
-  } 
-   return true
-}
-
-    
-ConfirmPopup = (data) => {
-  this.confirmPopup.showConfirm(
-    'Are you sure you want to delete this record?',
-    ()=>{
-      this.delete(data);
-    },
-    ()=>{
-
-    }
-  )
-}
-
-filterByThumbnail(value){
-  if(value=="totalRecords"){
-    this.roleData=this.roleDataBackup;
-
-  }else if(value=="totalActive"){
-    this.roleData=this.roleDataBackup.filter(item => item.IsActive);
-
-  }else if(value=="totalInactive"){
-    this.roleData=this.roleDataBackup.filter(item => !item.IsActive);
-  }
-}
-costCenterImport : boolean = false;
-
-closeSidebar()
-{
-  this.costCenterImport = false;
-  this.costCenterImport = false;
-  // this.zIndexService.setZIndex(false);
-  setTimeout(() => {
-    this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
-}, 1500); // 1500 milliseconds = 1.5 seconds
-
-}
-
-
-onFileSelected(event: any) {
-  const fileInput = event.target;
-  let file = fileInput.files[0];
-
-  if (file) {
-    this.readExcelFile(file);
   }
 
-  // Reset the file input to allow the same file to be selected again
-  fileInput.value = ''; 
-}
-expectedHeaders = [
-  "REQUESTNO",
-  "SHIPDATE",
-  "SHIPTOCOMPANY",
-  "SHIPTOCONTACT",
-  "SHIPTOADDRESSLINE1",
-  "SHIPTOADDRESSLINE2",
-  "SHIPTOCITY",
-  "SHIPTOSTATE",
-  "SHIPTOCOUNTRY",
-  "SHIPTOZIPCODE",
-  "SHIPTOPHONE",
-  "SHIPTOEMAIL",
-  "CARRIER",
-  "SERVICE",
-  "TOTALWEIGHT",
-  "SHIPMENTTYPE",
-  "DIMENSIONS",
-  "MATERIALID",
-  "HTSCODE",
-  "DESCRIPTION",
-  "COUNTRYOFORIGIN",
-  "WEIGHT",
-  "LTLCLASS",
-  "NMFCNO",
-  "NOOFBOXES",
-  "WEIGHTUNIT",
-  "QTY",
-  "QTYUNIT",
-  "UNITVALUE",
-  "ECCN",
-  "ITNNUMBER",
-  "FREIGHTCURRENCY"
-];
 
-ErrorfromExcel : boolean = false;
-errorMessage : any;
-readExcelFile(file: File) {
-  const reader = new FileReader();
-  reader.onload = (e: any) => {
-    const binaryStr = e.target.result;
-    const workbook = XLSX.read(binaryStr, { type: 'binary' });
+  validform() {
+    if (!this.roleFormData.code) {
+      this.warningPopup.showWarning('Role Code is required');
+      return false
+    } else if (!this.roleFormData.Name) {
+      this.warningPopup.showWarning('Role Description is required');
+      return false
 
-    // Assuming you want to read the first sheet
-    const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-    const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+    }
+    return true
+  }
 
-    // Map the data to a structured JSON format
-    if (jsonData.length > 0) {
-      const headers: any = jsonData[0]; // The first row contains the headers
 
-      // Compare headers with expected headers
-      const missingHeaders = this.expectedHeaders.filter(expected => !headers.includes(expected));
-      const extraHeaders = headers.filter(header => !this.expectedHeaders.includes(header));
+  ConfirmPopup = (data) => {
+    this.confirmPopup.showConfirm(
+      'Are you sure you want to delete this record?',
+      () => {
+        this.delete(data);
+      },
+      () => {
 
-      if (missingHeaders.length > 0 || extraHeaders.length > 0) {
-        this.ErrorfromExcel = true;
-        console.error('Header mismatch found!');
-        if (missingHeaders.length > 0) {
-          console.error('Missing headers:', missingHeaders.join(', '));
+      }
+    )
+  }
+
+  filterByThumbnail(value) {
+    if (value == "totalRecords") {
+      this.roleData = this.roleDataBackup;
+
+    } else if (value == "totalActive") {
+      this.roleData = this.roleDataBackup.filter(item => item.IsActive);
+
+    } else if (value == "totalInactive") {
+      this.roleData = this.roleDataBackup.filter(item => !item.IsActive);
+    }
+  }
+  costCenterImport: boolean = false;
+
+  closeSidebar() {
+    this.costCenterImport = false;
+    this.costCenterImport = false;
+    // this.zIndexService.setZIndex(false);
+    setTimeout(() => {
+      this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
+    }, 1500); // 1500 milliseconds = 1.5 seconds
+
+  }
+
+
+  onFileSelected(event: any) {
+    const fileInput = event.target;
+    let file = fileInput.files[0];
+
+    if (file) {
+      this.readExcelFile(file);
+    }
+
+    // Reset the file input to allow the same file to be selected again
+    fileInput.value = '';
+  }
+  expectedHeaders = [
+    "REQUESTNO",
+    "SHIPDATE",
+    "SHIPTOCOMPANY",
+    "SHIPTOCONTACT",
+    "SHIPTOADDRESSLINE1",
+    "SHIPTOADDRESSLINE2",
+    "SHIPTOCITY",
+    "SHIPTOSTATE",
+    "SHIPTOCOUNTRY",
+    "SHIPTOZIPCODE",
+    "SHIPTOPHONE",
+    "SHIPTOEMAIL",
+    "CARRIER",
+    "SERVICE",
+    "TOTALWEIGHT",
+    "SHIPMENTTYPE",
+    "DIMENSIONS",
+    "MATERIALID",
+    "HTSCODE",
+    "DESCRIPTION",
+    "COUNTRYOFORIGIN",
+    "WEIGHT",
+    "LTLCLASS",
+    "NMFCNO",
+    "NOOFBOXES",
+    "WEIGHTUNIT",
+    "QTY",
+    "QTYUNIT",
+    "UNITVALUE",
+    "ECCN",
+    "ITNNUMBER",
+    "FREIGHTCURRENCY"
+  ];
+
+  ErrorfromExcel: boolean = false;
+  errorMessage: any;
+  readExcelFile(file: File) {
+    const reader = new FileReader();
+    reader.onload = (e: any) => {
+      const binaryStr = e.target.result;
+      const workbook = XLSX.read(binaryStr, { type: 'binary' });
+
+      // Assuming you want to read the first sheet
+      const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+      const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+      // Map the data to a structured JSON format
+      if (jsonData.length > 0) {
+        const headers: any = jsonData[0]; // The first row contains the headers
+
+        // Compare headers with expected headers
+        const missingHeaders = this.expectedHeaders.filter(expected => !headers.includes(expected));
+        const extraHeaders = headers.filter(header => !this.expectedHeaders.includes(header));
+
+        if (missingHeaders.length > 0 || extraHeaders.length > 0) {
           this.ErrorfromExcel = true;
+          console.error('Header mismatch found!');
+          if (missingHeaders.length > 0) {
+            console.error('Missing headers:', missingHeaders.join(', '));
+            this.ErrorfromExcel = true;
+          }
+          if (extraHeaders.length > 0) {
+            console.error('Unexpected headers:', extraHeaders.join(', '));
+          }
+          this.errorMessage = `Header mismatch found! \n\n Missing headers: ${missingHeaders.join(', ')} \n\n Unexpected headers: ${extraHeaders.join(', ')}`
+          throw new Error('Header mismatch found! Please make sure the Excel file contains the correct headers.');
         }
-        if (extraHeaders.length > 0) {
-          console.error('Unexpected headers:', extraHeaders.join(', '));
-        }
-         this.errorMessage = `Header mismatch found! \n\n Missing headers: ${missingHeaders.join(', ')} \n\n Unexpected headers: ${extraHeaders.join(', ')}`
-        throw new Error('Header mismatch found! Please make sure the Excel file contains the correct headers.');
-      }
 
-      const rows = jsonData.slice(1); // The rest are data rows
-      
-      const structuredData = rows.map(row => {
-        const rowData: { [key: string]: any } = {};
-        headers.forEach((header: string, index: number) => {
-          rowData[header] = row[index]; // Map header to row value
+        const rows = jsonData.slice(1); // The rest are data rows
+
+        const structuredData = rows.map(row => {
+          const rowData: { [key: string]: any } = {};
+          headers.forEach((header: string, index: number) => {
+            rowData[header] = row[index]; // Map header to row value
+          });
+          return rowData;
         });
-        return rowData;
-      });
 
-      this.userDetails = this.userdata.getDecryptedCookie('details');
-      console.log(this.userDetails);
-      console.log('Structured JSON Data:', structuredData);
-      
-      let payload = structuredData.map(element => {
-        return this.formatJsonPayload(element); // Assuming formatJsonPayload returns a value
-      });
-      console.log(payload);
-      this.costCenterDetails = payload;
-      this.ErrorfromExcel = false;
+        this.userDetails = this.userdata.getDecryptedCookie('details');
+        console.log(this.userDetails);
+        console.log('Structured JSON Data:', structuredData);
 
-    } else {
-      console.error('No data found in the Excel file.');
-    }
-  };
-
-  reader.readAsBinaryString(file);
-}
-
-formatJsonPayload(sourceData: any): any {
-  const currentDate = new Date();
-  const formattedDate = currentDate.toISOString(); // Format to ISO string
-  const carrier = this.costCenterDetails?.carrieraccounts.find(service => service.CarrierName === sourceData.CARRIER);
-  console.log(carrier);
-
-  const payload = {
-  };
-
-  return payload;
-}
-
-
-downloadTemplate() {
-  const link = document.createElement('a');
-  link.href = 'assets/templates/BatchShipment.xlsx'; // Update the path to your template file
-  link.download = 'BatchShipment.xlsx';
-  link.click();
-}
-
-costCenterDetails:any;
-userDetails : any;
-
-finishImport()
-{
-  
-}
-
- // Updated modules list with nested structure for sub-parents
- modulesList: AccessControlItem[] = [
-  { name: 'Orders', selected: false, viewAccess: false, readaccess: false, orderFlow: 1 },
-  {
-    name: 'Ship Request',
-    selected: false,
-    viewAccess: false,
-    readaccess: false,
-    orderFlow: 2,
-    children: [
-        { name: 'International Shipments', selected: false, viewAccess: false, readaccess: false, orderFlow: null },
-        { name: 'Get Ship Method', selected: false, viewAccess: false, readaccess: false, orderFlow: null }
-    ]
-},
-  {
-      name: 'Ship',
-      selected: false,
-      viewAccess: false,
-      readaccess: false,
-      orderFlow: 3,
-      children: [
-          { name: 'Consolidation', selected: false, viewAccess: false, readaccess: false, orderFlow: null },
-          { name: 'International Shipments', selected: false, viewAccess: false, readaccess: false, orderFlow: null },
-          { name: 'Get Ship Method', selected: false, viewAccess: false, readaccess: false, orderFlow: null }
-      ]
-  },
-  
-  { name: 'Quote Now', selected: false, viewAccess: false, readaccess: false, orderFlow: 4 },
-  { name: 'AES', selected: false, viewAccess: false, readaccess: false, orderFlow: 5 },
-  { name: 'Batch Ship', selected: false, viewAccess: false, readaccess: false, orderFlow: 6 },
-];
-
-// Parent checkbox tracking
-allModulesSelected = false;
-// Masters list with all fields
-mastersList: AccessControlItem[] = [
-  { name: 'Locations', selected: false, viewAccess: false, readaccess: false, orderFlow: 1 },
-  { name: 'Roles', selected: false, viewAccess: false, readaccess: false, orderFlow: 2 },
-  { name: 'Users', selected: false, viewAccess: false, readaccess: false, orderFlow: 3 },
-  { name: 'Address Book', selected: false, viewAccess: false, readaccess: false, orderFlow: 4 },
-  { name: 'Carrier Accounts', selected: false, viewAccess: false, readaccess: false, orderFlow: 5 },
-  { name: 'Products', selected: false, viewAccess: false, readaccess: false, orderFlow: 6 },
-  { name: 'Dimensions', selected: false, viewAccess: false, readaccess: false, orderFlow: 7 },
-  { name: 'Package Types', selected: false, viewAccess: false, readaccess: false, orderFlow: 8 },
-  { name: 'Statuses', selected: false, viewAccess: false, readaccess: false, orderFlow: 9 },
-  { name: 'Default Config', selected: false, viewAccess: false, readaccess: false, orderFlow: 10 },
-  { name: 'Cost Center', selected: false, viewAccess: false, readaccess: false, orderFlow: 11 },
-  { name: 'Third Party', selected: false, viewAccess: false, readaccess: false, orderFlow: 12 },
-  { name: 'LTL Classes', selected: false, viewAccess: false, readaccess: false, orderFlow: 13 },
-  { name: 'NMFC', selected: false, viewAccess: false, readaccess: false, orderFlow: 14 },
-  { name: 'MOT', selected: false, viewAccess: false, readaccess: false, orderFlow: 15 },
-  { name: 'Order Types', selected: false, viewAccess: false, readaccess: false, orderFlow: 16 },
-  { name: 'SMTP Config', selected: false, viewAccess: false, readaccess: false, orderFlow: 17 },
-  { name: 'ERP Config', selected: false, viewAccess: false, readaccess: false, orderFlow: 18 },
-  { name: 'Routing Guide', selected: false, viewAccess: false, readaccess: false, orderFlow: 19 },
-  { name: 'AES Config', selected: false, viewAccess: false, readaccess: false, orderFlow: 20 },
-];
-
-// Reports list with all fields
-reportsList: AccessControlItem[] = [
-  { name: 'Track Now', selected: false, viewAccess: false, readaccess: false, orderFlow: 1 },
-  { name: 'Manifest', selected: false, viewAccess: false, readaccess: false, orderFlow: 2 },
-  { name: 'Analytics', selected: false, viewAccess: false, readaccess: false, orderFlow: 3 }
-];
-
-// Parent checkboxes for each section
-allMastersSelected = false;
-allReportsSelected = false;
-
-/**
-* Toggles all checkboxes within a section based on the parent checkbox state.
-* @param section - The section name ('modules', 'masters', 'reports').
-* @param isSelected - Boolean indicating if the parent checkbox is selected.
-*/
-toggleAll(section: string, isSelected: boolean) {
-  const list: AccessControlItem[] = this[`${section}List`];
-  list.forEach(item => {
-      item.selected = isSelected;
-      item.viewAccess = isSelected;
-      item.readaccess = isSelected;
-  });
-}
-
-/**
-* Checks the selection state of each child checkbox in a section and updates
-* the parent checkbox state accordingly.
-* @param section - The section name ('modules', 'masters', 'reports').
-*/
-checkParentSelection(section: string) {
-  const list: AccessControlItem[] = this[`${section}List`];
-  this[`all${section.charAt(0).toUpperCase() + section.slice(1)}Selected`] =
-      list.every(item => item.selected && item.viewAccess && item.readaccess);
-}
-
- // Checkbox states
- allModulesViewAccess = false;
- allModulesreadaccess = false;
-
- allMastersViewAccess = false;
- allMastersreadaccess = false;
-
- allReportsViewAccess = false;
- allReportsreadaccess = false;
-
- toggleAllViewAccess(isChecked: boolean) {
-   this.modulesList.forEach(module => {
-     module.viewAccess = isChecked;
-     if (module.children) {
-       module.children.forEach(child => {
-         child.viewAccess = isChecked;
-       });
-     }
-   });
- }
-
- toggleAllreadaccess(isChecked: boolean) {
-   this.modulesList.forEach(module => {
-     module.readaccess = isChecked;
-     if (module.children) {
-       module.children.forEach(child => {
-         child.readaccess = isChecked;
-       });
-     }
-   });
- }
-
- toggleAllMastersViewAccess(isChecked: boolean) {
-   this.mastersList.forEach(master => {
-     master.viewAccess = isChecked;
-   });
- }
-
- toggleAllMastersreadaccess(isChecked: boolean) {
-   this.mastersList.forEach(master => {
-     master.readaccess = isChecked;
-   });
- }
-
- toggleAllReportsViewAccess(isChecked: boolean) {
-   this.reportsList.forEach(report => {
-     report.viewAccess = isChecked;
-   });
- }
-
- toggleAllReportsreadaccess(isChecked: boolean) {
-   this.reportsList.forEach(report => {
-     report.readaccess = isChecked;
-   });
- }
- modulesViewSelected: boolean = false;
- modulesFullSelected: boolean = false;
- mastersViewSelected: boolean = false;
- mastersFullSelected: boolean = false;
- reportsViewSelected: boolean = false;
- reportsFullSelected: boolean = false;
- 
- toggleSection(list: string, accessType: string, isChecked: boolean) {
-  // Handle the main list (Modules, Masters, Reports)
-  if (list === 'modulesList') {
-    this.modulesList.forEach(module => {
-      module.viewAccess = accessType === 'viewAccess' ? isChecked : module.viewAccess;
-      module.readaccess = accessType === 'readaccess' ? isChecked : module.readaccess;
-      
-      // Check if the module has children
-      if (module.children) {
-        module.children.forEach(child => {
-          child.viewAccess = accessType === 'viewAccess' ? isChecked : child.viewAccess;
-          child.readaccess = accessType === 'readaccess' ? isChecked : child.readaccess;
+        let payload = structuredData.map(element => {
+          return this.formatJsonPayload(element); // Assuming formatJsonPayload returns a value
         });
+        console.log(payload);
+        this.costCenterDetails = payload;
+        this.ErrorfromExcel = false;
+
+      } else {
+        console.error('No data found in the Excel file.');
       }
-    });
-  } else if (list === 'mastersList') {
-    // Similar logic for masters
-    this.mastersList.forEach(master => {
-      master.viewAccess = accessType === 'viewAccess' ? isChecked : master.viewAccess;
-      master.readaccess = accessType === 'readaccess' ? isChecked : master.readaccess;
-    });
-  } else if (list === 'reportsList') {
-    // Similar logic for reports
-    this.reportsList.forEach(report => {
-      report.viewAccess = accessType === 'viewAccess' ? isChecked : report.viewAccess;
-      report.readaccess = accessType === 'readaccess' ? isChecked : report.readaccess;
-    });
+    };
+
+    reader.readAsBinaryString(file);
   }
-}
+
+  formatJsonPayload(sourceData: any): any {
+    const currentDate = new Date();
+    const formattedDate = currentDate.toISOString(); // Format to ISO string
+    const carrier = this.costCenterDetails?.carrieraccounts.find(service => service.CarrierName === sourceData.CARRIER);
+    console.log(carrier);
+
+    const payload = {
+    };
+
+    return payload;
+  }
 
 
-//  // Payload properties
-//  locationId = "1001"; // Example static value
-//  code = "ADM"; // Example static value
-//  name = "Admin"; // Example static value
-//  IsActive = true; // Example static value
-//  CreatedUser = "info@eshipjet.ai"; // Example static value
-//  UpdatedUser = "info@eshipjet.ai"; // Example static value
-//  CreatedDate = new Date().toISOString(); // Current date
-//  UpdatedDate = new Date().toISOString(); // Current date
-//  id = 1; // Example static value
+  downloadTemplate() {
+    const link = document.createElement('a');
+    link.href = 'assets/templates/BatchShipment.xlsx'; // Update the path to your template file
+    link.download = 'BatchShipment.xlsx';
+    link.click();
+  }
 
- generatePayload() {
-   // Create masters payload
-   const masters = this.mastersList.reduce((acc, master) => {
-     acc[master.name] = {
-       viewaccess: master.viewAccess,
-       readaccess: master.readaccess
-     };
-     return acc;
-   }, {});
+  costCenterDetails: any;
+  userDetails: any;
 
-   // Create modules payload
-   const modules = this.modulesList.reduce((acc, module) => {
-     const childrenAccess = module.children ? module.children.reduce((childAcc, child) => {
-       childAcc[child.name] = {
-         viewaccess: child.viewAccess,
-         readaccess: child.readaccess
-       };
-       return childAcc;
-     }, {}) : {};
+  finishImport() {
 
-     acc[module.name] = {
-       ...childrenAccess,
-       viewaccess: module.viewAccess,
-       readaccess: module.readaccess
-     };
-     return acc;
-   }, {});
+  }
 
-   // Create reports payload
-   const reports = this.reportsList.reduce((acc, report) => {
-     acc[report.name] = {
-       viewaccess: report.viewAccess,
-       readaccess: report.readaccess
-     };
-     return acc;
-   }, {});
+  toggleSection(list: string, accessType: string, array = null, isChecked: boolean) {
+    // Handle the main list (Modules, Masters, Reports)
+    if (list === 'modulesList') {
+      for (const key in this.roleFormData.modules) {
+        if (this.roleFormData.modules.hasOwnProperty(key) && this.checkExcludeKey(key)) {
+          const module = this.roleFormData.modules[key];  // Access the inner object
+          module.viewAccess = accessType === 'viewAccess' ? isChecked : module.viewAccess;
+          module.readAccess = accessType === 'readAccess' ? isChecked : module.readAccess;
+        }
+      }
+    } else if (list === 'modulesChildList') {
+      for (const key in array) {
+        if (array.hasOwnProperty(key) && this.checkExcludeKey(key)) {
+          const module = array[key];  // Access the inner object
+          module.viewAccess = accessType === 'viewAccess' ? isChecked : module.viewAccess;
+          module.readAccess = accessType === 'readAccess' ? isChecked : module.readAccess;
+        }
+      }
+    }
+    else if (list === 'mastersList') {
+      for (const key in this.roleFormData.masters.location) {
+        if (this.roleFormData.masters.location.hasOwnProperty(key) && this.checkExcludeKey(key)) {
+          const module = this.roleFormData.masters.location[key];  // Access the inner object
+          module.viewAccess = accessType === 'viewAccess' ? isChecked : module.viewAccess;
+          module.readAccess = accessType === 'readAccess' ? isChecked : module.readAccess;
+        }
+      }
 
-   // Construct the final payload
-   const payload = {
-     LocationId: this.xLocationId,
-     code: this.roleFormData.code,
-     Name:  this.roleFormData.Name,
-     IsActive: true,
-     masters: { location: masters },
-     modules,
-     reports,
-     "CreatedUser":  this.userContext.body.user_id,
-     "UpdatedUser":  this.userContext.body.user_id,
-     "CreatedDate":new Date(),
-     "UpdatedDate":new Date(),
-   };
+    } else if (list === 'reportsList') {
+      for (const key in this.roleFormData.reports) {
+        if (this.roleFormData.reports.hasOwnProperty(key) && this.checkExcludeKey(key)) {
+          const module = this.roleFormData.reports[key];  // Access the inner object
+          module.viewAccess = accessType === 'viewAccess' ? isChecked : module.viewAccess;
+          module.readAccess = accessType === 'readAccess' ? isChecked : module.readAccess;
+        }
+      }
 
-   console.log(payload);
-   return payload;
- }
+    }
+  }
+
+
+
+  moduleViewAccessOnChange() {
+    for (const key in this.roleFormData.modules) {
+      if (this.roleFormData.modules.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allReadAccess') {
+        const module = this.roleFormData.modules[key];  // Access the inner object
+        if (!module.viewAccess) {
+          this.roleFormData.modules.allViewAccess = false;
+          return;
+        } else {
+          this.roleFormData.modules.allViewAccess = true;
+        }
+      }
+    }
+  }
+
+  moduleReadAccessOnChange() {
+    for (const key in this.roleFormData.modules) {
+      if (this.roleFormData.modules.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allReadAccess') {
+        const module = this.roleFormData.modules[key];  // Access the inner object
+        if (!module.readAccess) {
+          this.roleFormData.modules.allReadAccess = false;
+          return;
+        } else {
+          this.roleFormData.modules.allReadAccess = true;
+        }
+      }
+    }
+  }
+
+  masterViewAccessOnChange() {
+    for (const key in this.roleFormData.masters.location) {
+      if (this.roleFormData.masters.location.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allReadAccess') {
+        const module = this.roleFormData.masters.location[key];  // Access the inner object
+        if (!module.viewAccess) {
+          this.roleFormData.masters.location.allViewAccess = false;
+          return;
+        } else {
+          this.roleFormData.masters.location.allViewAccess = true;
+        }
+      }
+    }
+  }
+
+  masterReadAccessOnChange() {
+    for (const key in this.roleFormData.masters.location) {
+      if (this.roleFormData.masters.location.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allReadAccess') {
+        const module = this.roleFormData.masters.location[key];  // Access the inner object
+        if (!module.readAccess) {
+          this.roleFormData.masters.location.allReadAccess = false;
+          return;
+        } else {
+          this.roleFormData.masters.location.allReadAccess = true;
+        }
+      }
+    }
+  }
+
+  reportViewAccessOnChange() {
+    for (const key in this.roleFormData.reports) {
+      if (this.roleFormData.reports.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allReadAccess') {
+        const module = this.roleFormData.reports[key];  // Access the inner object
+        if (!module.viewAccess) {
+          this.roleFormData.reports.allViewAccess = false;
+          return;
+        } else {
+          this.roleFormData.reports.allViewAccess = true;
+        }
+      }
+    }
+  }
+
+  reportReadAccessOnChange() {
+    for (const key in this.roleFormData.reports) {
+      if (this.roleFormData.reports.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allReadAccess') {
+        const module = this.roleFormData.reports[key];  // Access the inner object
+        if (!module.readAccess) {
+          this.roleFormData.reports.allReadAccess = false;
+          return;
+        } else {
+          this.roleFormData.reports.allReadAccess = true;
+        }
+      }
+    }
+  }
+
+  hasChildren(data: any): boolean {
+    if (Object.keys(data).length >= 2) {
+      if (data[Object.keys(data)[0]]?.hasOwnProperty('viewAccess')) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  checkExcludeKey(Key: string): boolean {
+    const excludedKeys = [
+      'viewAccess',
+      'readAccess',
+      'orderFlow',
+      'allReadAccess',
+      'allViewAccess'
+    ];
+    return !excludedKeys.includes(Key);
+  }
+
 }

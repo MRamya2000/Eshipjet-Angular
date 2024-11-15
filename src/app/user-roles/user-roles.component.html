@@ -4,26 +4,25 @@
 <p-toast position="bottom-center" key="bc"></p-toast>
 
 <app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="RoleSidebar.bind(this)"
-[parentResponse]="thumbnailDetails" [sharedThumbnailFunction]="filterByThumbnail.bind(this)"
-></app-master-thumbnail>
+  [parentResponse]="thumbnailDetails" [sharedThumbnailFunction]="filterByThumbnail.bind(this)"></app-master-thumbnail>
 
 <div class="grid-dev-sec">
 
   <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
     <div class="filterSec">
       <div class="grid m-0 pt-1 pb-0">
-       
+
         <div class="col text-right pr-0 pb-0">
-          <img class="download-icon" src="assets/icon/download.png" alt="download"  style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
-          <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
-          (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey">
+          <img class="download-icon" src="assets/icon/download.png" alt="download"
+            style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
+          <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns" (finalColumns)="receiveData($event)"
+            [ConfigKey]="ConfigKey">
           </app-col-config>
         </div>
       </div>
     </div>
-    <app-config-table *ngIf="isDataLoaded" [displayedData]="roleData" 
-        [columns]="finalColumns" [sharedViewFunction]="editRole.bind(this)" 
-        [ConfigKey]="ConfigKey">
+    <app-config-table *ngIf="isDataLoaded" [displayedData]="roleData" [columns]="finalColumns"
+      [sharedViewFunction]="editRole.bind(this)" [ConfigKey]="ConfigKey">
     </app-config-table>
 
 
@@ -31,7 +30,9 @@
 </div>
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
 
-<p-sidebar *ngIf="isDataLoaded" [(visible)]="addRoleFlag" position="right"  [dismissible]="false" [style]="{'width': '70%', 'height': '101vh','margin-top':'-4.9rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false"(onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
+<p-sidebar *ngIf="isDataLoaded" [(visible)]="addRoleFlag" position="right" [dismissible]="false"
+  [style]="{'width': '70%', 'height': '101vh','margin-top':'-4.9rem'}" [showCloseIcon]="false" showheader="false"
+  [modal]="false" (onHide)="handleSidebarHide()" styleClass="ui-sidebar-lg">
   <ng-template pTemplate="header">
     <div #sidebarContent>
       <div class="siderbar-header-container">
@@ -39,342 +40,299 @@
         <div class="font-semibold text-xl header-sec" *ngIf="isEditFlag">Update Role</div>
         <div class="close-icon-container" (click)="handleSidebarHide()">
           <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
-        </div> 
+        </div>
       </div>
     </div>
   </ng-template>
   <div class="p-fluid custom-form-container">
     <div class="form-section py-0">
       <div class="form-info-card">
-    <p-card class="titleTypoh3 ">
-      <div class="header-container">
-        <div class="grid col-12 p-0 m-0">
-          <div class="col-8 p-0">  
-          </div>
-        </div>
-      </div>
-      <div class="row col-12 pt-0 pb-0 pr-0">
-        <div class="form-group col-6 px-2 pt-0 pr-0">   
-          <div>
-            <label for="locationName">Location Name</label>
-          </div>     
-          <div class="pt-2">            
-          <p-dropdown [options]="locations" optionLabel="LocationName" 
-          optionValue="LocationId" [autoDisplayFirst]="false" [(ngModel)]="roleFormData.LocationId"
-          id="location" [filter]="true" placeholder="Select Location">
-      </p-dropdown>       
-          </div>
-      </div>
-      <div class="form-group col-6 pt-0 ps-3 pr-1">
-        <div>
-          <label for="code">Role ID</label>
-        </div>
-        <div class="pt-2">            
-
-          <input pInputText id="code" type="text" [(ngModel)]="roleFormData.code" maxlength="20">
-        </div>
-      </div>
-    </div>
-    <div class="row col-12 pt-2 pb-0 pr-0">
-      
-      <div class="form-group col-6 px-2 pt-0 pr-0">
-        <div>
-          <label for="name">Role Name</label>
-        </div>
-        <div class="pt-2">            
-
-          <input pInputText id="name" type="text" [(ngModel)]="roleFormData.Name" maxlength="30">
-        </div>
-      </div>
-
-      <div class="form-group col-6  pt-0 ps-3 pr-1">
-        <div class="switch-container">
-          <div class="row m-0">
-             <div class="col-2 ps-0">
-              <label for="status">Status</label> 
-             </div>
-             <div class="col-10">
-              <p-inputSwitch id="status" class="statusRadioBtn" [(ngModel)]="roleFormData.IsActive"></p-inputSwitch>
-             </div>
-          </div>
-        </div>  
-      </div>
-    </div>
-      </p-card>
-      <div class="card mt-3 TabsCardSec">
-        <!-- <p-tabView>
-            <p-tabPanel>
-                <ng-template pTemplate="header">
-                    <span class="mr-2">Masters</span>
-                </ng-template>
-                <div class="checkbox-container">
-                  <div *ngFor="let master of masterList" class="field-checkbox">
-                      <p-checkbox
-                          [binary]="true"
-                          [(ngModel)]="roleFormData.masters[master.key]"
-                          [label]="master.name"
-                          name="group"
-                          [value]="master" />
-                  </div>
+        <p-card class="titleTypoh3 ">
+          <div class="header-container">
+            <div class="grid col-12 p-0 m-0">
+              <div class="col-8 p-0">
               </div>
-            </p-tabPanel>
-            <p-tabPanel>
-                <ng-template pTemplate="header">
-                    <span class="mr-2">Modules</span>
-                </ng-template>
-                <div>
-                    <div class="checkbox-container">
-                        <div *ngFor="let module of moduleList" class="field-checkbox">
-                            <p-checkbox
-                                [binary]="true"
-                                [(ngModel)]="roleFormData.modules[module.key]"
-                                [label]="module.name"
-                                name="group"
-                                [value]="module" />
-                        </div>
-                    </div>
-                </div>
-            </p-tabPanel>
-            <p-tabPanel>
-                <ng-template pTemplate="header">
-                    <span class="mr-2">Functions</span>
-                </ng-template>
+            </div>
+          </div>
+          <div class="row col-12 pt-0 pb-0 pr-0">
+            <div class="form-group col-6 px-2 pt-0 pr-0">
+              <div>
+                <label for="code">Role ID</label>
+              </div>
+              <div class="pt-2">
 
-                <div class="flex align-items-center mt-3">
-                    <p-checkbox 
-                    [binary]="true"
-                    [(ngModel)]="roleFormData.functions.AutoPack"
-                    label="Auto Pack"
-                    name="group"/>
-                </div>
-                <div class="flex align-items-center mt-3">
-                    <p-checkbox 
-                    [binary]="true"
-                    [(ngModel)]="roleFormData.functions.AutoScan"
-                    label="Auto Scan"
-                    name="group"/>
-                </div>
+                <input pInputText id="code" type="text" [(ngModel)]="roleFormData.code" maxlength="20">
+              </div>
 
-            </p-tabPanel>
-        </p-tabView> -->
-        <div class="role-access-container">
-          <table class="access-table">
-            <thead>
-              <tr>
-                <th style="text-align: left;">Name</th>
-                <th style="text-align: left;">View Access</th>
-                <th style="text-align: left;">Read Access</th>
-                <th style="text-align: left;">Order Flow</th>
-              </tr>
-            </thead>
-          </table>
-        
-          <p-accordion>
-            <p-accordionTab header="">
-              <ng-template pTemplate="header">
-                <!-- <div class="header-content">
-                  <span style="width: 13.5vw;">Modules</span>
-                  <p-checkbox [style]="{'width': '9.4vw'}" [(ngModel)]="modulesViewSelected" (onChange)="toggleSection('modulesList', 'viewAccess', modulesViewSelected)" binary="true"></p-checkbox>
-                  <p-checkbox [(ngModel)]="modulesFullSelected" (onChange)="toggleSection('modulesList', 'readaccess', modulesFullSelected)" binary="true"></p-checkbox>
-                </div> -->
-                <div class="header-content">
-                  <span style="width: 13.5vw;">Modules</span>
-                  <p-checkbox
-                    [style]="{'width': '9.4vw'}"
-                    [(ngModel)]="modulesViewSelected"
-                    (click)="$event.stopPropagation()"
-                    (onChange)="toggleSection('modulesList', 'viewAccess', modulesViewSelected)"
-                    binary="true">
-                  </p-checkbox>
-                  <p-checkbox
-                    [(ngModel)]="modulesFullSelected"
-                    (click)="$event.stopPropagation()"
-                    (onChange)="toggleSection('modulesList', 'readaccess', modulesFullSelected)"
-                    binary="true">
-                  </p-checkbox>
+            </div>
+            <div class="form-group col-6 pt-0 ps-3 pr-1">
+              <div>
+                <label for="name">Role Name</label>
+              </div>
+              <div class="pt-2">
+                <input pInputText id="name" type="text" [(ngModel)]="roleFormData.Name" maxlength="30">
+              </div>
+            </div>
+          </div>
+          <div class="row col-12 pt-2 pb-0 pr-0">
+            <div class="form-group col-6  pt-0 ps-3 pr-1">
+              <div class="switch-container">
+                <div class="row m-0">
+                  <div class="col-2 ps-0">
+                    <label for="status">Status</label>
+                  </div>
+                  <div class="col-10">
+                    <p-inputSwitch id="status" class="statusRadioBtn"
+                      [(ngModel)]="roleFormData.IsActive"></p-inputSwitch>
+                  </div>
                 </div>
-                
-              </ng-template>
-              <table class="access-table accordion-table">
-                <tbody>
-                  <tr *ngFor="let module of modulesList">
-                    <td style="text-align: left;">{{ module.name }}</td>
-                    <td><p-checkbox [(ngModel)]="module.viewAccess" binary="true"></p-checkbox></td>
-                    <td><p-checkbox [(ngModel)]="module.readaccess" binary="true"></p-checkbox></td>
-                    <td>{{ module.orderFlow }}</td>
-                  </tr>
-                  <ng-container *ngFor="let module of modulesList">
-                    <tr *ngIf="module.children">
-                      <td colspan="4">
-                        <p-accordion>
-                          <p-accordionTab [header]="module.name">
-                            <table class="access-table accordion-table">
-                              <tbody>
-                                <tr *ngFor="let child of module.children">
-                                  <td style="text-align: left;">{{ child.name }}</td>
-                                  <td><p-checkbox [(ngModel)]="child.viewAccess" binary="true"></p-checkbox></td>
-                                  <td><p-checkbox [(ngModel)]="child.readaccess" binary="true"></p-checkbox></td>
-                                  <td>{{ child.orderFlow }}</td>
-                                </tr>
-                              </tbody>
-                            </table>
-                          </p-accordionTab>
-                        </p-accordion>
-                      </td>
-                    </tr>
-                  </ng-container>
-                </tbody>
-              </table>
-            </p-accordionTab>
-        
-            <!-- Masters Section -->
-            <p-accordionTab header="">
-              <ng-template pTemplate="header">
-                <div class="header-content">
-                  <span style="width: 13.5vw;">Masters</span>
-                  <p-checkbox [style]="{'width': '9.4vw'}"  [(ngModel)]="mastersViewSelected"   (click)="$event.stopPropagation()" (onChange)="toggleSection('mastersList', 'viewAccess', mastersViewSelected)" binary="true"></p-checkbox>
-                  <p-checkbox [(ngModel)]="mastersFullSelected"   (click)="$event.stopPropagation()" (onChange)="toggleSection('mastersList', 'readaccess', mastersFullSelected)" binary="true"></p-checkbox>
-                </div>
-              </ng-template>
-              <table class="access-table accordion-table">
-                <tbody>
-                  <tr *ngFor="let master of mastersList">
-                    <td style="text-align: left;">{{ master.name }}</td>
-                    <td >
-                      <span style="margin-right: -20px !important;">
-                        <p-checkbox [(ngModel)]="master.viewAccess" binary="true"></p-checkbox>
-                      </span>
-                    </td>
-                    <td >
-                      <span style="margin-right: -33px !important;">
-                        <p-checkbox [(ngModel)]="master.readaccess" binary="true"></p-checkbox>
-                      </span>
-                    </td>
-                    <td>{{ master.orderFlow }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </p-accordionTab>
-        
-            <!-- Reports Section -->
-            <p-accordionTab header="">
-              <ng-template pTemplate="header">
-                <div class="header-content">
-                  <span  style="width: 13.5vw;">Reports</span>
-                  <p-checkbox   (click)="$event.stopPropagation()" [style]="{'width': '9.4vw'}" [(ngModel)]="reportsViewSelected" (onChange)="toggleSection('reportsList', 'viewAccess', reportsViewSelected)" binary="true"></p-checkbox>
-                  <p-checkbox   (click)="$event.stopPropagation()" [(ngModel)]="reportsFullSelected" (onChange)="toggleSection('reportsList', 'readaccess', reportsFullSelected)" binary="true"></p-checkbox>
-                </div>
-              </ng-template>
-              <table class="access-table accordion-table">
-                <tbody>
-                  <tr *ngFor="let report of reportsList">
-                    <td style="text-align: left;">{{ report.name }}</td>
-                    <td><p-checkbox [(ngModel)]="report.viewAccess" binary="true"></p-checkbox></td>
-                    <td><p-checkbox [(ngModel)]="report.readaccess" binary="true"></p-checkbox></td>
-                    <td>{{ report.orderFlow }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </p-accordionTab>
-          </p-accordion>
+              </div>
+            </div>
+          </div>
+        </p-card>
+        <div class="card mt-3 TabsCardSec">
+          <div class="role-access-container">
+            <table class="access-table">
+              <thead>
+                <tr>
+                  <th style="text-align: left;">Name</th>
+                  <th style="text-align: left;">View Access</th>
+                  <th style="text-align: left;">Read Access</th>
+                  <th style="text-align: left;">Order Flow</th>
+                </tr>
+              </thead>
+            </table>
+
+            <p-accordion>
+              <p-accordionTab header="">
+                <ng-template pTemplate="header">
+                  <div class="header-content">
+                    <span style="width: 13.5vw;">Modules</span>
+                    <p-checkbox [style]="{'width': '9.4vw'}" [(ngModel)]="roleFormData.modules.allViewAccess"
+                      (click)="$event.stopPropagation()"
+                      (onChange)="toggleSection('modulesList', 'viewAccess', '',roleFormData.modules.allViewAccess)"
+                      binary="true">
+                    </p-checkbox>
+                    <p-checkbox [(ngModel)]="roleFormData.modules.allReadAccess" (click)="$event.stopPropagation()"
+                      (onChange)="toggleSection('modulesList', 'readAccess','', roleFormData.modules.allReadAccess)"
+                      binary="true">
+                    </p-checkbox>
+                  </div>
+
+                </ng-template>
+                <table class="access-table accordion-table">
+                  <tbody>
+                    <ng-container *ngFor="let entry of roleFormData.modules | keyvalue">
+                      <tr *ngIf=" entry.key != 'allReadAccess' && entry.key != 'allViewAccess'">
+                        <td style="text-align: left;">{{ entry.key }}</td>
+                        <td><p-checkbox [(ngModel)]="entry.value['viewAccess']" (onChange)="moduleViewAccessOnChange()"
+                            binary="true"></p-checkbox></td>
+                        <td><p-checkbox [(ngModel)]="entry.value['readAccess']" (onChange)="moduleReadAccessOnChange()"
+                            binary="true"></p-checkbox></td>
+                        <td> <input pInputText [(ngModel)]="entry.value['orderFlow']" class="textfieldstyling" /></td>
+                      </tr>
+                    </ng-container>
+
+                    <ng-container *ngFor="let entry of roleFormData.modules | keyvalue">
+                      <tr *ngIf="hasChildren(entry.value)">
+                        <td colspan="4">
+                          <p-accordion>
+                            <p-accordionTab [header]="">
+                              <ng-template pTemplate="header">
+                                <div class="header-content">
+                                  <span style="width: 13.5vw;">{{entry.key}}</span>
+                                  <p-checkbox [style]="{'width': '9.4vw'}" [(ngModel)]="entry.value['allViewAccess']"
+                                    (click)="$event.stopPropagation()"
+                                    (onChange)="toggleSection('modulesChildList', 'viewAccess', entry.value ,entry.value['allViewAccess'])"
+                                    binary="true">
+                                  </p-checkbox>
+                                  <p-checkbox [(ngModel)]="entry.value['allReadAccess']"
+                                    (click)="$event.stopPropagation()"
+                                    (onChange)="toggleSection('modulesChildList', 'readAccess', entry.value ,entry.value['allReadAccess'])"
+                                    binary="true">
+                                  </p-checkbox>
+                                </div>
+                              </ng-template>
+                              <table class="access-table accordion-table">
+                                <tbody>
+                                  <ng-container *ngFor="let child of entry.value | keyvalue">
+                                    <tr *ngIf="checkExcludeKey(child.key)">
+                                      <td style="text-align: left;">{{ child.key }}</td>
+                                      <td><p-checkbox [(ngModel)]="child.value['viewAccess']"
+                                          binary="true"></p-checkbox></td>
+                                      <td><p-checkbox [(ngModel)]="child.value['readAccess']"
+                                          binary="true"></p-checkbox></td>
+                                      <td><input pInputText [(ngModel)]="child.value['orderFlow']"
+                                          class="textfieldstyling" /></td>
+                                    </tr>
+                                  </ng-container>
+                                </tbody>
+                              </table>
+                            </p-accordionTab>
+                          </p-accordion>
+                        </td>
+                      </tr>
+                    </ng-container>
+                  </tbody>
+                </table>
+              </p-accordionTab>
+
+              <!-- Masters Section -->
+              <p-accordionTab header="">
+                <ng-template pTemplate="header">
+                  <div class="header-content">
+                    <span style="width: 13.5vw;">Masters</span>
+                    <p-checkbox [style]="{'width': '9.4vw'}" [(ngModel)]="roleFormData.masters.location.allViewAccess"
+                      (click)="$event.stopPropagation()"
+                      (onChange)="toggleSection('mastersList', 'viewAccess','', roleFormData.masters.location.allViewAccess)"
+                      binary="true"></p-checkbox>
+                    <p-checkbox [(ngModel)]="roleFormData.masters.location.allReadAccess"
+                      (click)="$event.stopPropagation()"
+                      (onChange)="toggleSection('mastersList', 'readAccess','', roleFormData.masters.location.allReadAccess)"
+                      binary="true"></p-checkbox>
+                  </div>
+                </ng-template>
+                <table class="access-table accordion-table">
+                  <tbody>
+                    <ng-container *ngFor="let entry of roleFormData.masters.location | keyvalue">
+                      <tr *ngIf=" entry.key != 'allReadAccess' && entry.key != 'allViewAccess'">
+                        <td style="text-align: left;">{{ entry.key }}</td>
+                        <td>
+                          <span style="margin-right: -20px !important;">
+                            <p-checkbox [(ngModel)]="entry.value['viewAccess']" (onChange)="masterViewAccessOnChange()"
+                              binary="true"></p-checkbox>
+                          </span>
+                        </td>
+                        <td>
+                          <span style="margin-right: -33px !important;">
+                            <p-checkbox [(ngModel)]="entry.value['readAccess']" (onChange)="masterReadAccessOnChange()"
+                              binary="true"></p-checkbox>
+                          </span>
+                        </td>
+                        <td><input pInputText [(ngModel)]="entry.value['orderFlow']" class="textfieldstyling" /></td>
+                      </tr>
+                    </ng-container>
+                  </tbody>
+                </table>
+              </p-accordionTab>
+
+              <!-- Reports Section -->
+              <p-accordionTab header="">
+                <ng-template pTemplate="header">
+                  <div class="header-content">
+                    <span style="width: 13.5vw;">Reports</span>
+                    <p-checkbox (click)="$event.stopPropagation()" [style]="{'width': '9.4vw'}"
+                      [(ngModel)]="roleFormData.reports.allViewAccess"
+                      (onChange)="toggleSection('reportsList', 'viewAccess','', roleFormData.reports.allViewAccess)"
+                      binary="true"></p-checkbox>
+                    <p-checkbox (click)="$event.stopPropagation()" [(ngModel)]="roleFormData.reports.allReadAccess"
+                      (onChange)="toggleSection('reportsList', 'readAccess','', roleFormData.reports.allReadAccess)"
+                      binary="true"></p-checkbox>
+                  </div>
+                </ng-template>
+                <table class="access-table accordion-table">
+                  <tbody>
+                    <ng-container *ngFor="let entry of roleFormData.reports | keyvalue">
+                      <tr *ngIf=" entry.key != 'allReadAccess' && entry.key != 'allViewAccess'">
+                        <td style="text-align: left;">{{ entry.key }}</td>
+                        <td><p-checkbox [(ngModel)]="entry.value['viewAccess']" (onChange)="reportViewAccessOnChange()"
+                            binary="true"></p-checkbox></td>
+                        <td><p-checkbox [(ngModel)]="entry.value['readAccess']" (onChange)="reportReadAccessOnChange()"
+                            binary="true"></p-checkbox></td>
+                        <td><input pInputText [(ngModel)]="entry.value['orderFlow']" class="textfieldstyling" /></td>
+                      </tr>
+                    </ng-container>
+                  </tbody>
+                </table>
+              </p-accordionTab>
+            </p-accordion>
+          </div>
         </div>
-        
-      
-    </div>
       </div>
 
-        </div>
-  
+    </div>
+
   </div>
   <ng-template pTemplate="footer">
     <div class="p-d-flex footer-save">
       <button (click)="handleSidebarHide()" class="frieghtCancelBtn">Cancel</button>
     </div>
-       
-            <div class="p-d-flex footer-save">
-              <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="save()">Save</button>
-              <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="edit()">Update</button>
-            </div>
-</ng-template>
+
+    <div class="p-d-flex footer-save">
+      <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="save()">Save</button>
+      <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="edit()">Update</button>
+    </div>
+  </ng-template>
+  <app-warning-popup></app-warning-popup>
 </p-sidebar>
 
 
-<p-sidebar position="right" 
-  [dismissible]="false" 
-  [style]="{'width': '45%', 'height': '97.5vh', 'margin-top':'-5rem'}"  
-  [showCloseIcon]="false" 
-  [modal]="false" 
-  [(visible)]="costCenterImport">
+<p-sidebar position="right" [dismissible]="false" [style]="{'width': '45%', 'height': '97.5vh', 'margin-top':'-5rem'}"
+  [showCloseIcon]="false" [modal]="false" [(visible)]="costCenterImport">
   <app-warning-popup></app-warning-popup>
   <ng-template pTemplate="header">
-      <span style="padding: 11px" class="font-semibold text-xl">Import Roles</span>
-      <button
-          type="button"
-          class="p-button p-component p-button-icon-only"
-          style="float: right; margin: 5px;"
-          (click)="closeSidebar()"
-          aria-label="Close">
-          <span class="p-button-icon p-c" aria-hidden="true">
-              <i class="pi pi-times" style="font-size: 1.5em;"></i>
-          </span>
-      </button>
+    <span style="padding: 11px" class="font-semibold text-xl">Import Roles</span>
+    <button type="button" class="p-button p-component p-button-icon-only" style="float: right; margin: 5px;"
+      (click)="closeSidebar()" aria-label="Close">
+      <span class="p-button-icon p-c" aria-hidden="true">
+        <i class="pi pi-times" style="font-size: 1.5em;"></i>
+      </span>
+    </button>
   </ng-template>
-  
+
   <div style="padding: 20px;height: 62vh;">
     <div class="row mb-3">
       <div class="col-md-6 d-flex align-items-center">
-          <label for="batchId" class="p-d-block">Role ID</label>
-          <input id="batchId" type="text" pInputText  class="form-control" maxlength="20" />
+        <label for="batchId" class="p-d-block">Role ID</label>
+        <input id="batchId" type="text" pInputText class="form-control" maxlength="20" />
       </div>
       <div class="col-md-6 d-flex align-items-center">
-          <label for="description" class="p-d-block">Description</label>
-          <input id="description" type="text" pInputText  class="form-control" maxlength="25" />
+        <label for="description" class="p-d-block">Description</label>
+        <input id="description" type="text" pInputText class="form-control" maxlength="25" />
       </div>
       <!-- <div class="col-md-4 d-flex align-items-center">
           <label for="batchSource" class="p-d-block">Batch Source</label>
           <input id="batchSource" type="text" pInputText [(ngModel)]="batchSource" class="form-control" />
       </div> -->
-  </div>
-  <div class="p-field file-upload mt-5">
-    <!-- <label>Upload File</label> -->
-    <p-fileUpload 
-        name="file" 
-        url="YOUR_UPLOAD_URL" 
-        accept=".xlsx" 
-        maxFileSize="1000000" 
-        class="mb-5 mt-5"
+    </div>
+    <div class="p-field file-upload mt-5">
+      <!-- <label>Upload File</label> -->
+      <p-fileUpload name="file" url="YOUR_UPLOAD_URL" accept=".xlsx" maxFileSize="1000000" class="mb-5 mt-5"
         (onUpload)="onFileSelected($event)">
         <ng-template pTemplate="content">
-            <div class="upload-area">
-                <span class="upload-instruction">Please drag and drop your CSV or Excel file here, and I'll take care of the rest!</span>
-                <button class="frieghtCancelBtn mt-4" (click)="fileUploadInput.click()">Select file</button>
-                <input type="file" accept=".xlsx" #fileUploadInput style="display: none;" (change)="onFileSelected($event)" />
-            </div>
+          <div class="upload-area">
+            <span class="upload-instruction">Please drag and drop your CSV or Excel file here, and I'll take care of the
+              rest!</span>
+            <button class="frieghtCancelBtn mt-4" (click)="fileUploadInput.click()">Select file</button>
+            <input type="file" accept=".xlsx" #fileUploadInput style="display: none;"
+              (change)="onFileSelected($event)" />
+          </div>
         </ng-template>
-    </p-fileUpload>
-    <button class="frieghtCancelBtn mt-5" (click)="downloadTemplate()">Download Sample</button>
+      </p-fileUpload>
+      <button class="frieghtCancelBtn mt-5" (click)="downloadTemplate()">Download Sample</button>
 
-    <div *ngIf="costCenterDetails?.length > 0" class="row mt-4">
-      <span>Total {{costCenterDetails?.length}} orders will be imported</span>
+      <div *ngIf="costCenterDetails?.length > 0" class="row mt-4">
+        <span>Total {{costCenterDetails?.length}} orders will be imported</span>
+      </div>
+      <div *ngIf="ErrorfromExcel" class="row mt-4">
+        <span style="color: red;font-weight: 700;"> {{errorMessage}} </span>
+      </div>
     </div>
-    <div *ngIf="ErrorfromExcel" class="row mt-4">
-      <span style="color: red;font-weight: 700;"> {{errorMessage}}  </span>
-    </div>
-</div>
-</div>
+  </div>
 
 
-<div class="flex justify-content-between flex-wrap" style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-15rem;margin-left:5px !important;margin-right:5px !important">
-  <div class="flex">
+  <div class="flex justify-content-between flex-wrap"
+    style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-15rem;margin-left:5px !important;margin-right:5px !important">
+    <div class="flex">
       <!-- <button (click)="closeSidebar()" class="frieghtCancelBtn">Cancel
       </button> -->
-  </div>
-  <div class="flex"></div>
-  <div class="flex">
+    </div>
+    <div class="flex"></div>
+    <div class="flex">
       <button (click)="finishImport()" class="frieghtReviewBtn">Finish Importing
       </button>
+    </div>
   </div>
-</div>
 </p-sidebar>
 
 
