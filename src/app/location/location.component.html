@@ -193,7 +193,7 @@
           </div>
           <div class="form-group col-6 pr-0">        
             <label for="country">Country</label>
-            <p-dropdown [options]="countries"  optionLabel="name"   optionValue="code" [(ngModel)]="locationdata.Country" filter="true" #countryDropdown  (onHide)="countryDropdown.filterValue=''"></p-dropdown>   
+            <p-dropdown [options]="countries"  optionLabel="name"   optionValue="code" [(ngModel)]="locationdata.Country" filter="true"></p-dropdown>   
           </div>
         </div>
         <div class="row col-12 pt-0 pb-0 pr-0">
@@ -247,7 +247,7 @@
                 <div class="row col-12 pt-0 pb-0 pr-0">
                   <div class="form-group col-6 px-2 pr-0">        
                     <label for="weightUnit">Weight Units</label>
-                    <p-dropdown id="weightUnit" [options]="weightUnits" [(ngModel)]="locationdata.weightunit" filter="true" #weightUnitDropdown  (onHide)="weightUnitDropdown.filterValue=''"></p-dropdown>        
+                    <p-dropdown id="weightUnit" [options]="weightUnits" [(ngModel)]="locationdata.weightunit"></p-dropdown>        
                   </div>
                   <div class="form-group col-6 pr-0">         
                     <label for="currency">Currency</label>
@@ -257,7 +257,7 @@
                   <div class="row col-12 pt-0 pb-0 pr-0">
                     <div class="form-group col-6 px-2 pr-0">        
                       <label for="dimensionUnits">Dimension Units</label>
-                      <p-dropdown [options]="dimensionUnits" [(ngModel)]="locationdata.dimensionunit" filter="true" #dimensionsDropdown  (onHide)="dimensionsDropdown.filterValue=''"></p-dropdown>        
+                      <p-dropdown [options]="dimensionUnits" [(ngModel)]="locationdata.dimensionunit"></p-dropdown>        
                     </div>
                     <div class="form-group col-6 pr-0">         
                       <label for="timezone">Time Zone</label>
@@ -365,7 +365,7 @@
 </div>
 
 
-<div class="flex justify-content-between flex-wrap" style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-15rem;margin-left:5px !important;margin-right:5px !important">
+<div class="flex justify-content-between flex-wrap" style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-14rem;margin-left:5px !important;margin-right:20px !important">
   <div class="flex">
       <!-- <button (click)="closeSidebar()" class="frieghtCancelBtn">Cancel
       </button> -->
