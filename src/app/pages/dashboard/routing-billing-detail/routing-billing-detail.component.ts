@@ -3,6 +3,7 @@ import fedExFields, { FedExPopupFieldActionItems,fedExRequirePopupfields } from 
 import upsFields, { UPSPopupFieldActionItems } from "./additional-info-details-data/upsFields";
 import uspsFields from "./additional-info-details-data/uspsFields";
 import ltlGeneric from "./additional-info-details-data/ltlGeneric";
+import dhlFields from "./additional-info-details-data/dhlFields";
 import { ERPSHIPService } from '../../../../app/erpship.service';
 import { GetAllDataService } from 'src/app/services/ship-now/get-all-data.service';
 import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
@@ -75,7 +76,8 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
       'UPS': upsFields,
       'FedEx': fedExFields,
       'USPS': uspsFields,
-      'YRC': ltlGeneric
+      'YRC': ltlGeneric,
+      'DHL':dhlFields
     };
     this.popupValidation = {
       FedEx: fedExRequirePopupfields,
