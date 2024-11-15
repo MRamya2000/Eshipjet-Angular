@@ -67,6 +67,16 @@ export class DashboardHeaderComponent implements OnInit {
   @Input() refreshFlag: boolean = false;
   startRowCount=0;
   showConsolidationDialog : boolean = false;
+  showConsolidationPopup()
+  {
+    if (this.connectionsConsolidations.length > 0) {
+      this.selectedConnectionConsolidation = this.connectionsConsolidations[5].Name;
+    } 
+    if (this.filtersConsolidations.length > 0) {
+      this.selectedFilterConsolidations = this.filtersConsolidations[2].Name;
+    } 
+    this.showConsolidationDialog = true;
+  }
   endRowCount=50;
   columns = [
     {
@@ -265,7 +275,15 @@ export class DashboardHeaderComponent implements OnInit {
   connections: any = [
     { LocationId: '1', Name: 'Manual', IsActive: true, id: 1 },
   ];
+  connectionsConsolidations: any = [
+    { LocationId: '1', Name: 'Manual', IsActive: true, id: 1 },
+  ];
   filters: any;
+  filtersConsolidations: any;
+
+  selectedConnectionConsolidation: any = null;
+  selectedFilterConsolidations: any = null;
+
   deliveries: any;
   listVisible: boolean = false;
   menuVisible: boolean = false;
@@ -391,8 +409,13 @@ export class DashboardHeaderComponent implements OnInit {
           { LocationId: '1', Name: 'Manual', IsActive: true, id: 1 },
         ];
         this.connections = this.connections.concat(data.erp);
+        this.connectionsConsolidations = this.connectionsConsolidations.concat(data.erp);
         this.connections = this.sortByField(this.connections, 'Name')
+        this.connectionsConsolidations = this.sortByField(this.connectionsConsolidations, 'Name')
+
         this.filters = this.sortByField(data.ordertypes, 'Name');
+        this.filtersConsolidations = this.sortByField(data.ordertypes, 'Name');
+        console.log("connectionsConsolidations", this.filtersConsolidations);
         this.carrierOptions = data.carrierconfiguration;
         this.services = this.LocationMasterData.carrierconfiguration.flatMap(item => {
           item.carrierServices.forEach(service => {
@@ -401,6 +424,7 @@ export class DashboardHeaderComponent implements OnInit {
           return item.carrierServices.filter(service=>service.IsActive);
         });
         this.filteredERPOptions = this.connections;
+        this.filteredERPOptions = this.connectionsConsolidations;
         this.statusOptions = data.shipmentstatuses;
         this.statusOptions = [
           { description: "Select", id: "" },
@@ -925,7 +949,7 @@ export class DashboardHeaderComponent implements OnInit {
       const erp = this.form.get('selectedConnection').value
       if (erp.startsWith('SAP')) {
         const selectedOrderName = this.form.get('selectedFilter').value
-        const orderCode=this.filters.find(item=>item.Name==selectedOrderName)?.code
+        const orderCode=this.filters.find(item=>item.Name==selectedOrderName)?.code;
         const param={
           ErpName:'SAPS4Hana',
           Environment:'Qa',
@@ -1145,6 +1169,8 @@ export class DashboardHeaderComponent implements OnInit {
   }
   filterERPByLocation(locationId: number) {
     this.filteredERPOptions = this.connections.filter(carrier => carrier.LocationId == locationId);
+    this.filteredERPOptions = this.connectionsConsolidations.filter(carrier => carrier.LocationId == locationId);
+
     this.filteredERPOptions = [
       { Name: "Select", Id: "" },
       ...this.filteredERPOptions
@@ -1413,7 +1439,7 @@ export class DashboardHeaderComponent implements OnInit {
   };
 
   consolidationShipRequests : any = [];
-  getOpenOrders() { 
+  getOpenOrders() {
     let payload = this.additionalInfo;
 
     this.xfservice.getOpenOrders(payload).subscribe((data) => {
@@ -1423,17 +1449,19 @@ export class DashboardHeaderComponent implements OnInit {
         });
 
         if (validData.length > 0) {
+          this.additionalInfo = ''
             const details = validData[0].details;
             const currentShipTo = details.ShipTo;
             if(details.HeaderInfo.Status === "Shipped")
             {
-              this.messageService.add({
-                key: 'tc',
-                severity: 'error',
-                summary: 'Consolidation Error',
-                detail: 'Order already shipped, consolidation is not possible.',
-            });
-              return;
+            //   this.messageService.add({
+            //     key: 'tc',
+            //     severity: 'error',
+            //     summary: 'Consolidation Error',
+            //     detail: 'Order already shipped, consolidation is not possible.',
+            // });
+            this.warningPopup.showWarning('Order already shipped, consolidation is not possible.');
+            return;
             }
 
             if (!this.baseShipToData) {
@@ -1458,7 +1486,14 @@ export class DashboardHeaderComponent implements OnInit {
             }
 
             // Update consolidationShipRequests and trigger change detection
-            this.consolidationShipRequests = [...this.sendFilteredData];
+            const uniqueData = this.sendFilteredData.filter(
+              (newItem) => !this.consolidationShipRequests.some(existingItem => existingItem.id === newItem.id)
+          );
+      
+          // Update `consolidationShipRequests` with only unique data
+          this.consolidationShipRequests = [...this.consolidationShipRequests, ...uniqueData];
+      
+          console.log('Updated consolidationShipRequests:', this.consolidationShipRequests);
             this.isDataLoaded = true;
             this.cdr.detectChanges();
         } else {
@@ -1468,6 +1503,7 @@ export class DashboardHeaderComponent implements OnInit {
                 summary: 'Quick Ship',
                 detail: 'Invalid document number. Please enter a valid document number.',
             });
+            this.warningPopup.showWarning('Invalid document number. Please enter a valid document number.');
         }
     });
 }
@@ -1709,6 +1745,11 @@ updateCarrierOptions(locationId: number): void {
 
 ship(shipRequest) {
   console.log('issue', shipRequest);
+  console.log("consolidationShipRequests", this.consolidationShipRequests);
+  if(this.consolidationShipRequests && this.consolidationShipRequests.length > 0)
+  {
+    this.deleteShipRequest(shipRequest);
+  }
   this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
   this.rowDataService.setFromURLData('shiprequest');
   this.rowDataService.setShipFromData(shipRequest);
@@ -1716,6 +1757,19 @@ ship(shipRequest) {
     state: { data: JSON.stringify(shipRequest) },
   });
 }
+
+deleteShipRequest(shipRequest: any): void {
+  console.log('issue', shipRequest);
+  console.log("consolidationShipRequests before delete", this.consolidationShipRequests);
+
+  // Filter out the item with the matching id
+  this.consolidationShipRequests = this.consolidationShipRequests.filter(
+      (request: any) => request.id !== shipRequest.id
+  );
+
+  console.log("consolidationShipRequests after delete", this.consolidationShipRequests);
+}
+
 
 updateDataonSave()
 {
@@ -2668,5 +2722,17 @@ TableformatTime(input: string): string {
   
   }
   baseShipToData: any = null;
+
+  // Trims the additional info input
+  trimInput(): void {
+    this.additionalInfo = this.additionalInfo.trim();
+  }
+
+
+  // Clears the dropdown filter
+  clearDropdownFilter(dropdown: any): void {
+    dropdown.filterValue = '';
+  }
+
 
 }
