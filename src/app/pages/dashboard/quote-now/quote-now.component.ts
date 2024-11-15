@@ -3415,7 +3415,7 @@ constructFinalData(shippingData, carrierRates) {
           "Carrier": rate.Carrier,
           "Service Name": rate.serviceName,
           "publishedFreight": rate.publishedFreight,
-          "Discounted Rate": rate.discountFreight,
+          "Discounted Rate": rate.discountFreight * 0.7,
           "Estimated Arrival": rate.expectedDeliveryDate,
           "Transit Days": rate.transitDay || '5',
           "serviceCode" :  rate.serviceCode // Some rates may not have transit days
