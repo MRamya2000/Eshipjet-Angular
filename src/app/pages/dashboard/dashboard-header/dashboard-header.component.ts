@@ -872,36 +872,36 @@ export class DashboardHeaderComponent implements OnInit {
   }
   filterShipment: any;
 
-  // filterShipment(search) {
+  filterHistoryShipment(search) {
 
-  //   this.xfservice.getShippedShipmentByDocumentNo(search).subscribe({
-  //     next: (response: any) => {
-  //       if (Array.isArray(response) && response.length > 0) {
-  //         this.shipment = response[0].details;
-  //       }
-  //       else {
-  //         // this.dataEmitter.emit(this.shipment);
-  //         this.warningPopup.showWarning('Request ID not found');
-  //         return;
-  //       }
+    this.xfservice.getShippedShipmentByDocumentNo(search).subscribe({
+      next: (response: any) => {
+        if (Array.isArray(response) && response.length > 0) {
+          this.shipment = response[0].details;
+        }
+        else {
+          // this.dataEmitter.emit(this.shipment);
+          this.warningPopup.showWarning('Request ID not found');
+          return;
+        }
 
-  //       if (this.isFromShipNow) {
-  //         this.shipment.HeaderInfo.ShipmentType = "Business"
-  //       }
-  //       const value = this.form.get('selectedFilter')?.value;
-  //       this.searchTerm = this.shipment.HeaderInfo.DocumentNumber;
-  //       this.dataEmitter.emit(this.shipment);
-  //       this.updateHeaderFormData(this.shipment);
+        if (this.isFromShipNow) {
+          this.shipment.HeaderInfo.ShipmentType = "Business"
+        }
+        const value = this.form.get('selectedFilter')?.value;
+        this.searchTerm = this.shipment.HeaderInfo.DocumentNumber;
+        this.dataEmitter.emit(this.shipment);
+        this.updateHeaderFormData(this.shipment);
 
-  //     },
-  //     error: (err) => {
+      },
+      error: (err) => {
 
-  //     },
-  //   });
-  //   if(this.overlayPanel){
-  //   this.overlayPanel.hide();
-  //   }
-  // }
+      },
+    });
+    if(this.overlayPanel){
+    this.overlayPanel.hide();
+    }
+  }
 
   updateHeaderFormData(data) {
     this.form.get('selectedFilter')?.setValue(data['HeaderInfo']['DocumentType']);
@@ -949,7 +949,7 @@ export class DashboardHeaderComponent implements OnInit {
         );
 
       } else {
-        this.filterShipment(searchTerm);
+        this.filterHistoryShipment(searchTerm);
       };
 
     }
@@ -1026,16 +1026,16 @@ export class DashboardHeaderComponent implements OnInit {
   }
   searchTerm: any;
   selectHistory(shipment: any) {
-    const shipDate = new Date(shipment.details.HeaderInfo.ShipDate);
-    const feederSystem = shipment.details.HeaderInfo.FeederSystem;
+    const shipDate = new Date(shipment?.details?.HeaderInfo?.ShipDate);
+    const feederSystem = shipment?.details?.HeaderInfo?.FeederSystem;
     // Log to ensure data is set
-    const documentType = shipment.details.HeaderInfo.DocumentType;
+    const documentType = shipment?.details?.HeaderInfo?.DocumentType;
     // const selectedFilter = this.filters.find(
     //   (filter) => filter.Name === documentType
     // );
     this.form.controls['selectedFilter'].setValue(documentType);
     this.HistoryService.setHistory(shipment);
-    this.searchTerm = shipment.details.HeaderInfo.DocumentNumber;
+    this.searchTerm = shipment?.details?.HeaderInfo?.DocumentNumber;
     this.form.patchValue({
       pickupDate: shipDate,
       shipDate: this.today,

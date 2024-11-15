@@ -16,7 +16,7 @@
       <div class="col-md-3">
         <div class="form-group">
           <label for="serviceType">Service Name</label>
-          <p-dropdown id="serviceType" [options]="carrierServiceData" (onChange)="onServiceChange($event.value)"  optionLabel="ServiceName" optionValue="ServiceCode" [(ngModel)]="shipment.CarrierDetails.ServiceName" name='selectedCarrierService' [filter]="true"
+          <p-dropdown id="serviceType" [options]="carrierServiceData"  optionLabel="ServiceName" optionValue="ServiceCode" [(ngModel)]="shipment.CarrierDetails.ServiceName" name='selectedCarrierService' [filter]="true"
           filterBy="ServiceName" placeholder="Service Name" #serviceDropdown  (onHide)="serviceDropdown.filterValue=''"></p-dropdown>
         </div>
       </div>

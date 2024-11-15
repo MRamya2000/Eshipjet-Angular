@@ -155,7 +155,6 @@ export class AppTopBarComponent implements OnDestroy {
      // Open the dialog
   }
   onDataChange1(event:any){
-    debugger;
     this.dropdownClicked = true;
   }
   onDataChange(type){

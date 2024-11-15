@@ -763,6 +763,16 @@ export class ShipNowComponent {
       UserId: routingAndBillingData?.CarrierDetails?.UserId ?? '',
       Password: routingAndBillingData?.CarrierDetails?.Password ?? '',
       AccessKey: routingAndBillingData?.CarrierDetails?.AccessKey || accessKey,
+      ConnectionType: routingAndBillingData?.CarrierDetails?.ConnectionType ?? '',
+      CostCenterName: routingAndBillingData?.CarrierDetails?.CostCenterName ?? '',
+      ShipURL: routingAndBillingData?.CarrierDetails?.ShipURL ?? '',
+      TrackURL: routingAndBillingData?.CarrierDetails?.TrackURL ?? '',
+      RateURL: routingAndBillingData?.CarrierDetails?.RateURL ?? '',
+      VoidURL: routingAndBillingData?.CarrierDetails?.VoidURL ?? '',
+      ShipfromCountry: routingAndBillingData?.CarrierDetails?.ShipfromCountry ?? '',
+      ShipToCountry: routingAndBillingData?.CarrierDetails?.ShipToCountry ?? '',
+      ERPCarrierID: routingAndBillingData?.CarrierDetails?.ERPCarrierID ?? '',
+
     };
     let ShipFrom = returnLableFlag ? returnLabelPopupData : {
       COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,

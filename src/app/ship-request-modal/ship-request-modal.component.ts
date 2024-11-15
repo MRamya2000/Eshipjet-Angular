@@ -891,7 +891,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
   //COUNTRY CHANGE END
   processChange(value: any) {
     this.shipment.CarrierDetails.ServiceName=null;
-    this.shipment.CarrierDetails.ShippingAccount=null;
     if (value) {
       if (!this.shipment.CarrierDetails.PaymentType) {
         this.shipment.CarrierDetails.PaymentType = 'Sender';
@@ -900,7 +899,22 @@ export class ShipRequestModalComponent implements AfterContentInit {
       const filterCarrier =this.LocationMasterData.carrierconfiguration.find(item=>item.CarrierName==value
         && item.LocationId == this.currentSelectedLocationid['LocationId']
       )
-      this.shipment.CarrierDetails.CarrierType=filterCarrier?.CarrierType;
+      this.shipment.CarrierDetails.CarrierType = filterCarrier?.CarrierType || '';
+      this.shipment.CarrierDetails.ShippingAccount = filterCarrier?.Account || ''
+      this.shipment.CarrierDetails.UserId = filterCarrier?.UserId || ''
+      this.shipment.CarrierDetails.Password = filterCarrier?.Password || ''
+      this.shipment.CarrierDetails.AccessKey =filterCarrier?.AccessKey || ''
+      this.shipment.CarrierDetails.ConnectionType = filterCarrier?.ConnectionType || ''
+      this.shipment.CarrierDetails.CostCenterName = filterCarrier?.CostCenterName || ''
+      this.shipment.CarrierDetails.ShipURL = filterCarrier?.ShipURL || ''
+      this.shipment.CarrierDetails.TrackURL = filterCarrier?.TrackURL || ''
+      this.shipment.CarrierDetails.RateURL = filterCarrier?.RateURL || ''
+      this.shipment.CarrierDetails.ShipToCountry = filterCarrier?.ShipToCountry || ''
+      this.shipment.CarrierDetails.VoidURL = filterCarrier?.VoidURL || ''
+      this.shipment.CarrierDetails.ShipfromCountry = filterCarrier?.ShipfromCountry || ''
+      this.shipment.CarrierDetails.ERPCarrierID = filterCarrier?.ERPCarrierID || ''
+      this.shipment.CarrierDetails.LocationId = filterCarrier?.LocationId || ''
+
       if(filterCarrier?.carrierServices){
         this.ServiceList= filterCarrier?.carrierServices.filter(service=> service.IsActive);
       
@@ -908,18 +922,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
           ServiceName: 'Select',
           ServiceCode: '',
           ServiceCoverage: '',
-          ConnectionType: '',
-          Account: '',
-          Password: '',
-          UserId: '',
         };
         // Add the default defaultCountry to the beginning of the list
         this.ServiceList.sort((a, b) => a.ServiceName.localeCompare(b.ServiceName));
         this.ServiceList.unshift(defaultcarrierservices);
         // console.log(this.ServiceList)
       }
-      // this.shipment.CarrierDetails.ServiceName = this.ServiceList.filter(item=> item.ServiceName)?.[0]?.ServiceName;
-      this.shipment.CarrierDetails.ShippingAccount = this.ServiceList.filter(item=>item.Account)?.[0]?.Account;
+     
       if (this.shipment.CarrierDetails.PaymentType === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType === "Receipient") {
         this.thirdPartyFlag = true;
       }
@@ -2753,7 +2762,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
 
     this.processChange(data.Carrier);
-    this.OnServiceSelect(data.serviceCode);
     // console.log(Number(data.publishedFreight));
     this.FreightShop_dialog = false;
     this.showSidebarOverlay = false;
@@ -3491,7 +3499,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     // Optionally set the service name based on the selected freight product
     this.shipment.CarrierDetails.ServiceName = this.selectedFreightProduct.serviceCode;
-    this.OnServiceSelect(this.selectedFreightProduct.serviceCode);
 
     console.log(this.shipment.CarrierDetails.serviceCode);
 
@@ -4062,16 +4069,4 @@ export class ShipRequestModalComponent implements AfterContentInit {
         },
       });
   }
-
-  OnServiceSelect(value){
-    const selectedService=this.ServiceList.find(item=>item.ServiceCode==value);
-    if(selectedService){
-      this.shipment.CarrierDetails.ShippingAccount = selectedService?.Account || ''
-      this.shipment.CarrierDetails.UserId =selectedService?.UserId || ''
-      this.shipment.CarrierDetails.Password = selectedService?.Password || ''
-      this.shipment.CarrierDetails.AccessKey =selectedService?.AccessKey || ''
-    }
-   
-  }
-
   }
