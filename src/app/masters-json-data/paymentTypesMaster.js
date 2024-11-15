@@ -8,14 +8,6 @@ export const paymentTypesMaster = {
     thumbNailFilter:'IsActive',
     columns: [
       {
-        "header": "Location Name",
-        "fieldName": "LocationName",
-        "fieldType": "Textbox",
-        "editable": false,
-        "visible": true,
-        "datatype": "string",
-      },
-      {
         "header": "Payment Type",
         "fieldName": "paymentType",
         "fieldType": "Textbox",
@@ -50,7 +42,6 @@ export const paymentTypesMaster = {
     ],
     
     mandatoryColumns: [
-      'Location Name',
       'Payment Type',
       'Payment Code',
       'Description',
@@ -63,7 +54,6 @@ export const paymentTypesMaster = {
       splitBtnOptions:[{name:"importPaymentTypesClass",label:'Import Payment Types'}]
     },
     requiredMasterFormData: {
-        LocationId: "Location Name",
         paymentType: "Payment Type",
         code: "Payment Code",
         Name: "Description",
@@ -72,17 +62,6 @@ export const paymentTypesMaster = {
     formFieldSections: [
       {
         masterFormFields: [
-          {
-            name: "LocationId",
-            label: 'Location Name',
-            type: 'dropdown',
-            options: [],
-            mappedOptionList: 'location',
-            optionLabel: 'LocationName',
-            optionValue: 'LocationId',
-            isActionable:true,
-            bindData:false
-          },
           {
             name: "paymentType",
             label: 'Payment Type',

@@ -67,7 +67,7 @@
               <p-inputSwitch *ngIf = "field.type == 'inputSwitch'" name={{field.name}} id = "[field.name]" [(ngModel)]="masterFormData[field.name]"></p-inputSwitch>
               <p-colorPicker *ngIf = "field.type == 'colorPicker'" name={{field.name}} id = "[field.name]" [(ngModel)]="masterFormData[field.name]"></p-colorPicker>
               <p-calendar *ngIf = "field.type == 'date'" name={{field.name}}  [(ngModel)]="masterFormData[field.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay"  ></p-calendar>
-              <p-dropdown [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'" name={{field.name}} [options]="field.options" optionValue = {{field.optionValue}} optionLabel = {{field.optionLabel}} [(ngModel)]="masterFormData[field.name]" (onChange)="onDropdownChange($event,field)"></p-dropdown>
+              <p-dropdown [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'" name={{field.name}} [options]="field.options" optionValue = {{field.optionValue}} optionLabel = {{field.optionLabel}} [(ngModel)]="masterFormData[field.name]" (onChange)="onDropdownChange($event,field)" #commonMasterDropdown  (onHide)="commonMasterDropdown.filterValue=''"></p-dropdown>
             </div>
             <!-- <input id="length" type="number" min="0" max="999" pInputText [(ngModel)]="dimensionForm.Length" placeholder="L"  (input)="dimensionOnInputChange('Length')"  (keypress)="validateInput($event)"  /> -->
 

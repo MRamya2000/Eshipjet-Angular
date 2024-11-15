@@ -309,7 +309,7 @@
     overflow: auto !important;
   }
   .dialog-content {
-    display: flex; justify-content: space-between;padding: 10px !important;height:85.5vh !important;border-bottom: 1px solid #ddd;
+    display: flex; justify-content: space-between;padding: 10px !important;height:85.5vh;
     p{
       line-height:1 !important;
       font-size: 12px !important;
@@ -1035,6 +1035,14 @@ label {
     border: none !important;
     border-radius: 4px !important;
   }
+  .footer-section-container {
+    bottom: -6.5% !important;
+    border-top: 1px solid #ddd;
+    border-top: 1px #ddd;
+  }
+  .dialog-content {
+    height: fit-content !important;
+  }
 }
 
 /* styles.css or your component's stylesheet */
@@ -1192,6 +1200,7 @@ hr {
   padding-right: 0px !important;
   position: relative;
   bottom: -32.5%;
+  border-top: 1px solid #ddd !important;
 }
 // ::ng-deep .p-dialog {
 //   height: 120rem !important;

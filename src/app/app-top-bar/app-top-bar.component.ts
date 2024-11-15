@@ -226,8 +226,9 @@ export class AppTopBarComponent implements OnDestroy {
       .getUserProfile(this.udetails['user_id'])
       .subscribe((data: any) => {
 
-        this.userProfile.setProfileTheme(data[0].details)
         if (data?.[0]?.details) {
+        this.userProfile.setProfileTheme(data?.[0]?.details)
+        
           // Clone details object to avoid mutating the original data
           const details = { ...data[0].details };
           
@@ -240,7 +241,8 @@ export class AppTopBarComponent implements OnDestroy {
         } else {
           console.error('No details found in data');
         }        
-              if (data.length > 0) {
+              
+        if (data.length > 0) {
           this.columnConfigService.setProfileDetails(data);
           if (data[0].details.Image) {
             this.profileImage =

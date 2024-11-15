@@ -134,22 +134,22 @@
         <div class="row col-12 pt-0 pb-0 pr-0">
             <div class="form-group col-6 px-2">        
                 <label for="country">Country</label>
-                <p-dropdown [options]="countries"  optionLabel="name"  placeholder="Select"   optionValue="code" [(ngModel)]="formData.COUNTRY" filter="true"></p-dropdown>   
+                <p-dropdown [options]="countries"  optionLabel="name"  placeholder="Select"   optionValue="code" [(ngModel)]="formData.COUNTRY" filter="true" #countryDropdown  (onHide)="countryDropdown.filterValue=''"></p-dropdown>   
             </div>
           <div class="form-group col-6 pr-0">        
             <label for="AddressCategory">Address Category</label>
-            <p-dropdown  id="AddressCategory"  [options]="addressCategoryOptions"  optionLabel="label" placeholder="Select"  optionValue="value" [(ngModel)]="formData.AddressCategory" filter="true"></p-dropdown>   
+            <p-dropdown  id="AddressCategory"  [options]="addressCategoryOptions"  optionLabel="label" placeholder="Select"  optionValue="value" [(ngModel)]="formData.AddressCategory" filter="true" #addressCategoryDropdown  (onHide)="addressCategoryDropdown.filterValue=''"></p-dropdown>   
           </div>
         </div>
 
         <div class="row col-12 pt-0 pb-0 pr-0">
             <div class="form-group col-6 px-2">        
                 <label for="AddressType">Address Type</label>
-                <p-dropdown [options]="addressType" id="AddressType" optionLabel="label"   optionValue="value" [(ngModel)]="formData.AddressType" ></p-dropdown>   
+                <p-dropdown [options]="addressType" id="AddressType" optionLabel="label"   optionValue="value" [(ngModel)]="formData.AddressType" filter="true" #addressTypeDropdown  (onHide)="addressTypeDropdown.filterValue=''"></p-dropdown>   
             </div>
           <div class="form-group col-6 pr-0">        
             <label for="CostCenter">Cost Center</label>
-            <p-dropdown [options]="costCenterOptions" id="CostCenter" optionLabel="code" placeholder="Select"  optionValue="code" [(ngModel)]="formData.CostCenter" ></p-dropdown>   
+            <p-dropdown [options]="costCenterOptions" id="CostCenter" optionLabel="code" placeholder="Select"  optionValue="code" [(ngModel)]="formData.CostCenter" filter="true" #costCenterDropdown  (onHide)="costCenterDropdown.filterValue=''"></p-dropdown>   
           </div>
         </div>
 

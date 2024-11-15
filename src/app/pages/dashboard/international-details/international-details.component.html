@@ -4,7 +4,7 @@
       <div class="col-md-2">
         <div class="form-group">
           <label for="INTDutiesTaxes">INT Duties/Taxes</label>
-          <p-dropdown id="INTDutiesTaxes" [options]="INTDutiesTaxes"></p-dropdown>
+          <p-dropdown id="INTDutiesTaxes" [options]="INTDutiesTaxes" [filter]="true" #internationalDropdown  (onHide)="internationalDropdown.filterValue=''"></p-dropdown>
         </div>
       </div>
   
@@ -32,14 +32,14 @@
       <div class="col-md-2">
         <div class="form-group">
           <label for="TermsOfShipment">Terms of Shipment</label>
-          <p-dropdown id="TermsOfShipment" [options]="TermsOfShipment"></p-dropdown>
+          <p-dropdown id="TermsOfShipment" [options]="TermsOfShipment" [filter]="true" #termsOfShipmentDropdown  (onHide)="termsOfShipmentDropdown.filterValue=''"></p-dropdown>
         </div>
       </div>
 
       <div class="col-md-2">
         <div class="form-group">
           <label for="DocumentsContentType">Documents Content Type</label>
-          <p-dropdown id="DocumentsContentType" [options]="DocumentsContentType"></p-dropdown>
+          <p-dropdown id="DocumentsContentType" [options]="DocumentsContentType" [filter]="true" #docContentTypeDropdown  (onHide)="docContentTypeDropdown.filterValue=''"></p-dropdown>
         </div>
       </div>
     </div>
@@ -76,7 +76,7 @@
         <div class="col-md-2">
           <div class="form-group">
             <label for="ReasonForExport">Reason for Export</label>
-            <p-dropdown id="ReasonForExport" [options]="ReasonForExport" ></p-dropdown>
+            <p-dropdown id="ReasonForExport" [options]="ReasonForExport" [filter]="true" #reasonForExportDropdown  (onHide)="reasonForExportDropdown.filterValue=''"></p-dropdown>
           </div>
         </div>
   
@@ -106,7 +106,7 @@
         <div class="col-md-2">
           <div class="form-group">
             <label for="B13AFilingOption">B13A Filing Option</label>
-            <p-dropdown id="B13AFilingOption" [options]="B13AFilingOption"></p-dropdown>
+            <p-dropdown id="B13AFilingOption" [options]="B13AFilingOption" [filter]="true" #fillingOptionDropdown  (onHide)="fillingOptionDropdown.filterValue=''"></p-dropdown>
           </div>
         </div>
     
