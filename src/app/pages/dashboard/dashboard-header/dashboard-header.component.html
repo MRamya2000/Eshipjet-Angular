@@ -1,3 +1,5 @@
+<app-warning-popup></app-warning-popup>
+
 <form [formGroup]="form">
   <div class="main-dev-sec">
         <div class="add-ship-request-title">
@@ -290,7 +292,7 @@
               <div class="col-5 p-0">
                   <div class="grid m-0">
                     <div class="col-2 pt-0 pb-0 pr-0">
-                      <button (click)="showConsolidationDialog = true" type="button" class="btn-default-css shipheaderconsolidationbutton p-0">Consolidation</button>
+                      <button (click)="showConsolidationPopup()" type="button" class="btn-default-css shipheaderconsolidationbutton p-0">Consolidation</button>
                     </div>
                       <div class="col-5 p-0">
                           <div class="grid m-0">
@@ -358,29 +360,76 @@
 </div>
 </p-overlayPanel>
 
-<app-warning-popup></app-warning-popup>
 
 
 <p-dialog [(visible)]="showConsolidationDialog" header="Consolidation" [style]="{width: '70vw'}" [modal]="true" [closable]="true">
   <div class="p-3">
     <div class="card p-5">
-      <div class="d-flex justify-content-between align-items-center">
-        <div class="d-flex align-items-center flex-grow-0 ml-4">
+        <div class="align-items-center flex-grow-0 ml-4">
           <div class="text-center flex-grow-2">
             <!-- <div class="pageTitle">Quick Ship</div> -->
           </div>
-          <div class="input-group mx-2">
-            <input type="text" class="form-control inputField mr-4" style="margin-left: -1rem;"
-                   [(ngModel)]="additionalInfo" placeholder="Scan or Enter Shipment Order" aria-label="Additional Info"
-                   (ngModelChange)="additionalInfo = additionalInfo.trim()" (keyup.enter)="getOpenOrders()">       
-            <button [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" [disabled]="!isInputValid() && shipbtnDisable"
-                    class="frieghtReviewBtn" (click)="getOpenOrders()">Get Details</button>
+          <div class="container">
+            <div class="row align-items-center">
+              <!-- Input field -->
+    
+              
+              <!-- First dropdown -->
+              <div class="col-md-3">
+                <p-dropdown 
+                [(ngModel)]="selectedConnectionConsolidation" 
+                class="custom-dropdown attachment-dropdown" 
+                  [options]="connectionsConsolidations" 
+                  filter="true"
+                  placeholder="Select" 
+                  optionLabel="Name" 
+                  optionValue="Name" 
+                  #connectionDropdown  
+                  (onHide)="clearDropdownFilter(connectionDropdown)">
+                </p-dropdown>
+              </div>
+              
+              <!-- Second dropdown -->
+              <div class="col-md-3">
+                <p-dropdown 
+                  class="deliveryOrderCss"
+                  id="selectedFilter"
+                  [(ngModel)]="selectedFilterConsolidations" 
+                  [options]="filtersConsolidations"
+                  optionLabel="Name"
+                  optionValue="Name"
+                  placeholder="Select an option">
+                </p-dropdown>
+              </div>
+          
+              <div class="col-md-3">
+                <div class="input-group">
+                  <input 
+                    type="text" 
+                    class="form-control inputField" 
+                    [(ngModel)]="additionalInfo" 
+                    placeholder="Scan or Enter Shipment Order" 
+                    aria-label="Additional Info"
+                    (ngModelChange)="trimInput()"
+                    (keyup.enter)="getOpenOrders()">
+                </div>
+              </div>
+              <!-- Button -->
+              <div class="col-md-3 text-md-right">
+                <button 
+                  [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
+                  [disabled]="!isInputValid() && shipbtnDisable"
+                  class="btn btn-primary frieghtReviewBtn" 
+                  (click)="getOpenOrders()">Get Details
+                </button>
+              </div>
+            </div>
           </div>
+          
         </div>
 
         <!-- <button [ngClass]="{'disabled-btn': !voidBtnEnable}" [disabled]="!voidBtnEnable"
                 class="frieghtReviewBtn" (click)="cancelShipment()">Void Now</button> -->
-      </div>    
     </div>  
   </div>  
 
@@ -402,6 +451,7 @@
           [OpenStatusbar]="OpenStatusbar.bind(this)" [ConfigKey]="ConfigKey"></app-consolidation-table>            
       </div>
     </div>
+    
   </div>
 
   <div class="filterPopup">
@@ -423,4 +473,17 @@
       </div>
     </p-overlayPanel>
   </div>
+  <!-- <ng-template pTemplate="footer">
+    <div class="p-d-flex footer-save">
+      <button  class="frieghtCancelBtn">Consolidate</button>
+      <button  class="frieghtCancelBtn">Cancel</button>
+    </div>
+  </ng-template> -->
+  <ng-template pTemplate="footer">
+    <div>
+      <button style="float: left;" class="frieghtCancelBtn">Cancel</button>
+      <button class="frieghtReviewBtn" (click)="showConsolidationDialog = false">Consolidate</button>
+    </div>
+  </ng-template>
+  
 </p-dialog>
