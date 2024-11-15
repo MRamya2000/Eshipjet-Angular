@@ -4,7 +4,7 @@
       <div class="col-md-2">
         <div class="form-group">
           <label for="INTDutiesTaxes">INT Duties/Taxes</label>
-          <p-dropdown id="INTDutiesTaxes" [options]="INTDutiesTaxes" [filter]="true" #internationalDropdown  (onHide)="internationalDropdown.filterValue=''"></p-dropdown>
+          <p-dropdown id="INTDutiesTaxes"  [(ngModel)]="INTDutiesTaxesValue" optionValue="value" optionLabel="label" [options]="INTDutiesTaxes" [filter]="true" #INTDutiesTaxesDropdown  (onHide)="INTDutiesTaxesDropdown.filterValue=''"></p-dropdown>
         </div>
       </div>
   
@@ -31,16 +31,16 @@
 
       <div class="col-md-2">
         <div class="form-group">
-          <label for="TermsOfShipment">Terms of Shipment</label>
+          <label for="TermsOfShipment">IncoTerm</label>
           <p-dropdown id="TermsOfShipment" [options]="TermsOfShipment" [filter]="true" #termsOfShipmentDropdown  (onHide)="termsOfShipmentDropdown.filterValue=''"></p-dropdown>
         </div>
       </div>
 
       <div class="col-md-2">
         <div class="form-group">
-          <label for="DocumentsContentType">Documents Content Type</label>
-          <p-dropdown id="DocumentsContentType" [options]="DocumentsContentType" [filter]="true" #docContentTypeDropdown  (onHide)="docContentTypeDropdown.filterValue=''"></p-dropdown>
-        </div>
+          <label for="IncoTermLocation">IncoTerm Location</label>
+          <input id="IncoTermLocation" type="text" pInputText class="form-control" />
+      </div>
       </div>
     </div>
   
@@ -76,7 +76,7 @@
         <div class="col-md-2">
           <div class="form-group">
             <label for="ReasonForExport">Reason for Export</label>
-            <p-dropdown id="ReasonForExport" [options]="ReasonForExport" [filter]="true" #reasonForExportDropdown  (onHide)="reasonForExportDropdown.filterValue=''"></p-dropdown>
+            <p-dropdown id="ReasonForExport" [options]="ReasonForExport" optionValue="value" optionLabel="label" [(ngModel)]="ReasonForExportValue" [filter]="true" #reasonForExportDropdown  (onHide)="reasonForExportDropdown.filterValue=''"></p-dropdown>
           </div>
         </div>
   
@@ -121,6 +121,13 @@
           <div class="form-group">
             <label for="CompliStatement">Compli. Statement</label>
             <input id="CompliStatement" type="text" pInputText class="form-control" />
+          </div>
+        </div>
+
+        <div class="col-md-2">
+          <div class="form-group">
+            <label for="DocumentsContentType">Documents Content Type</label>
+            <p-dropdown id="DocumentsContentType" [options]="DocumentsContentType" [filter]="true" #docContentTypeDropdown  (onHide)="docContentTypeDropdown.filterValue=''"></p-dropdown>
           </div>
         </div>
   
