@@ -305,12 +305,12 @@ export class AppTopBarComponent implements OnDestroy {
           response
           
         );
-        this.userProfile.setProfileTheme(theme);
+        // this.userProfile.setProfileTheme(theme);
       },
       (error) => {
         console.error('Error posting default column configuration:', error);
       }
-    );;
+    );
     
     
   }
@@ -321,9 +321,11 @@ export class AppTopBarComponent implements OnDestroy {
     const url = this.router.url;
     if (url === '/home/copilot' || url === '/home/quickShip') {
       const copilotTheme = window.sessionStorage.getItem('copilot-theme');
+      console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
       this.themeService.setTheme(copilotTheme);
     } else {
       this.themeService.setTheme('light');
+      console.log('theme set to light');
     }
     this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.resetForm();
@@ -394,10 +396,14 @@ export class AppTopBarComponent implements OnDestroy {
     this.checkCurrentRoute();
     this.userProfile.profile$.subscribe(profile => {
       if (profile?.themes) {
-        this.profileCopilotTheme = profile.themes.copilot;
-        if (url === '/home/copilot' || url === '/home/quickShip') {
+        this.profileCopilotTheme = profile?.themes.copilot;
+        window.sessionStorage.setItem('copilot-theme', this.profileCopilotTheme);
+        if (url === '/home/copilot') {
+          console.log(this.profileCopilotTheme, 'profileCopilotTheme', 'copilot-theme ');
           this.themeService.setTheme(this.profileCopilotTheme);
+          
         } else {
+          window.sessionStorage.setItem('copilot-theme', 'light');
           this.themeService.setTheme('light');
         }
       } else {

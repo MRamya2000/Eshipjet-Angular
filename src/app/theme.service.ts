@@ -34,8 +34,8 @@ export class ThemeService {
       }
       
     };
-
-    return this.http.post(this.themeUrl, body);
+    const response = this.http.post(this.themeUrl, body, { responseType: 'text' });
+    return response;
   }
   // Method to change the theme
   setTheme(theme: string) {
