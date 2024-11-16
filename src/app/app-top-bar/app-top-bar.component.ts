@@ -319,7 +319,7 @@ export class AppTopBarComponent implements OnDestroy {
 
   ngOnInit() { 
     const url = this.router.url;
-    if (url === '/home/copilot') {
+    if (url === '/home/copilot' || url === '/home/quickShip') {
       const copilotTheme = window.sessionStorage.getItem('copilot-theme');
       this.themeService.setTheme(copilotTheme);
     } else {
@@ -395,7 +395,7 @@ export class AppTopBarComponent implements OnDestroy {
     this.userProfile.profile$.subscribe(profile => {
       if (profile?.themes) {
         this.profileCopilotTheme = profile.themes.copilot;
-        if (url === '/home/copilot') {
+        if (url === '/home/copilot' || url === '/home/quickShip') {
           this.themeService.setTheme(this.profileCopilotTheme);
         } else {
           this.themeService.setTheme('light');
@@ -405,14 +405,14 @@ export class AppTopBarComponent implements OnDestroy {
       }
     });
     
-    if(url !== '/home/copilot'){
+    if(url !== '/home/copilot' && url != '/home/quickShip'){
       this.themeService.setTheme('light');
     }
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         // Set theme to light if the URL is not dark-theme-component
         // this.themeService.setTheme(event.url === '/home/copilot' ? this.selectedTheme : 'light');
-        if (event.url === '/home/copilot') {
+        if (event.url === '/home/copilot' || url === '/home/quickShip') {
           // const selectedTheme = window.sessionStorage.getItem('copilot-theme') || 'light';
           this.themeService.setTheme(this.profileCopilotTheme);
           window.sessionStorage.setItem('copilot-theme', this.profileCopilotTheme);

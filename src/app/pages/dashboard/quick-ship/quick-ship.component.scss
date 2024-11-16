@@ -277,7 +277,9 @@
   }
   
   :host ::ng-deep .p-datatable-wrapper{
-    height: 58vh !important;
+    height: 65vh !important;
+    background-color: rgb(47, 47, 47) !important;
+  
   }
   
   :host ::ng-deep .p-overlaypanel .p-overlaypanel-content {
@@ -288,7 +290,7 @@
     border-radius: 4px !important;
     margin-top: 6px !important;
     padding-top: 0px !important;
-    height: 67.5vh !important;
+    height: 76.5.5vh !important;
     margin-left: 13px !important;
     margin-right: 13px !important;
   }
@@ -296,6 +298,8 @@
   ::ng-deep .card {
     border-radius: 4px !important;
   }
+
+
   @media screen and (min-width: 1200px) and (max-height: 800px) {
     // .transform {
     //   transform: scale(0.8);
@@ -322,7 +326,7 @@
   }
   
   :host ::ng-deep  .table>:not(caption)>*>* {
-     padding: 0 !important; 
+     margin-left: 20px !important; 
   }
   
   ::ng-deep .p-sidebar-header {
@@ -659,4 +663,122 @@
   height: 111vh;
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 1000;
+}
+
+/* General dark theme settings */
+.dark-theme {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+.dark-theme .gridCommonCss {
+  background-color: #121212 !important;
+  color: #ffffff;
+
+}
+
+.dark-theme .card {
+  background-color: #1e1e1e !important;
+  border: 1px solid #f7f7f8 !important;
+  color: #e0e0e0;
+}
+
+.dark-theme .pageTitle{
+  color: #f7f7f8 !important;
+
+}
+
+.dark-theme .inputField,
+.dark-theme .dropDownCss,
+.dark-theme .calendarCss {
+  background-color: #2c2c2c !important;
+  color: #ffffff !important;
+  border: 1px solid #444 !important;
+}
+
+.dark-theme .freightReviewBtn {
+  background-color: #333 !important;
+  color: #ffffff !important;
+  border: 1px solid #555 !important;
+}
+
+.dark-theme .freightReviewBtn:hover {
+  background-color: #555 !important;
+  color: #ffffff !important;
+}
+
+.dark-theme .filter-icon,
+.dark-theme .download-icon {
+  filter: invert(1) !important; 
+}
+
+.dark-theme .filterPopupCss {
+  background-color: #2a2a2a !important;
+  color: #ffffff !important;
+  border: 1px solid #444 !important;
+}
+
+.dark-theme .p-calendar {
+  background-color: #2c2c2c !important;
+  color: #ffffff !important;
+}
+
+.dark-theme .p-calendar .p-inputtext {
+  background-color: #2c2c2c !important;
+  color: #ffffff !important;
+}
+
+.dark-theme .tracking-container {
+  background-color: #1e1e1e !important;
+  color: #e0e0e0 !important;
+}
+
+.dark-theme .tracking-container .shipmentDetailsDev {
+  border: 1px solid #333 !important;
+}
+
+.dark-theme .shipment-details .grid-label {
+  color: #a0a0a0 !important;
+}
+
+.dark-theme .shipment-details .grid-value {
+  color: #ffffff !important;
+}
+
+.dark-theme .shipmentTravelHistroyDev .track-table {
+  background-color: #1e1e1e !important;
+  color: #ffffff !important;
+}
+
+.dark-theme .py-2 {
+  color: #23A1B7;
+}
+
+.dark-theme .pi-download {
+  color: #23A1B7;
+}
+
+/* Sidebar adjustments */
+.dark-theme .p-sidebar {
+  background-color: #1e1e1e;
+  color: #ffffff;
+}
+
+/* Reset and Apply buttons */
+.dark-theme .footer-reset p-button,
+.dark-theme .footer-apply p-button {
+  background-color: #333 !important;
+  color: #ffffff !important;
+}
+
+.dark-theme .footer-reset p-button:hover,
+.dark-theme .footer-apply p-button:hover {
+  background-color: #555;
+  color: #ffffff;
+}
+
+::ng-deep .p-datatable.p-datatable-scrollable > .p-datatable-wrapper > .p-datatable-table > .p-datatable-thead, .p-datatable.p-datatable-scrollable > .p-datatable-wrapper > .p-datatable-table > .p-datatable-tfoot {
+  color: #f8f9fa !important;
+  background-color: rgb(47, 47, 47) !important;
+
 }
