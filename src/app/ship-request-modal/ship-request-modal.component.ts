@@ -3235,6 +3235,21 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   printDocument(encodedLabel: string): void {
+
+    let contentHtml = '';
+
+    if (this.shippingDocuments.docType === 'PNG' || this.shippingDocuments.docType === 'GIF' && this.shippingDocuments.encodedLabel) {
+      // If the encoded label is an image (e.g., PNG, JPEG, etc.)
+      contentHtml = `
+        <img src="data:image/png;base64,${encodedLabel}" alt="Label" />
+      `;
+    } else if (this.shippingDocuments?.docType === 'PDF' && this.shippingDocuments.encodedLabel) {
+      // If the encoded label is a PDF
+      contentHtml = `
+        <iframe id="pdfIframe" width='100%' height='100%' src='data:application/pdf;base64,${encodedLabel}' style="border: none;"></iframe>
+      `;
+    } 
+
     const printWindow = window.open('', '_blank');
 
     if (encodedLabel) {
@@ -3262,11 +3277,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
                   </style>
               </head>
               <body>
-                  <img src="data:image/png;base64,${encodedLabel}" alt="Label" />
+                   ${contentHtml}
               </body>
           </html>
-      `);
-
+      `); 
       printWindow.document.close();
       printWindow.onload = () => {
         printWindow.print();
