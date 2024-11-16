@@ -6,14 +6,14 @@
 <!-- <app-progress-status *ngIf="isProgressDataAvl"
   [parentResponse]="progressDetails" [sharedViewFunction]="modalOpenClick.bind(this)"
    [documentsCount]="documentCountList"></app-progress-status> -->
-   <div class="p-3">
+   <div class="p-3" [ngClass]="{ 'dark-theme': isDarkTheme(), 'light-theme': !isDarkTheme() }">
     <div class="card p-5">
 
       <div class="d-flex justify-content-between align-items-center">
         <!-- Input field and Ship Batch Now button on the left -->
         <div class="d-flex align-items-center flex-grow-0 ml-4">
           <div class="text-center flex-grow-2">
-            <div class="pageTitle">Quick Ship</div>
+            <div class="pageTitle">Scan and Ship</div>
          </div>
             <div class="input-group mx-2">
                 <input type="text" 
@@ -21,7 +21,7 @@
                        class="form-control inputField mr-4" 
                        style="margin-left: -1rem;"
                        [(ngModel)]="additionalInfo"  
-                       placeholder="Scan or Enter Shipment Order" 
+                       placeholder="Enter DN, HU or ODO" 
                        aria-label="Additional Info"
                        (ngModelChange)="additionalInfo = additionalInfo.trim()"
                        (keyup.enter)="getOpenOrders()">       
@@ -51,9 +51,9 @@
   </div>
   
 
-<div class="grid-dev-sec" style="margin-top:-45px">  
+<div [ngClass]="{ 'dark-theme': isDarkTheme(), 'light-theme': !isDarkTheme() }" style="margin-top:-55px">  
 
-  <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
+  <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded" >
     <div class="filterSec col-12 pl-0 pr-0">
       <div class="icon-container d-flex align-items-center">
         <!-- Filter Icon -->

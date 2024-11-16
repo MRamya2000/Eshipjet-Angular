@@ -412,10 +412,10 @@ export class DashboardHeaderComponent implements OnInit {
         this.connectionsConsolidations = this.connectionsConsolidations.concat(data.erp);
         this.connections = this.sortByField(this.connections, 'Name')
         this.connectionsConsolidations = this.sortByField(this.connectionsConsolidations, 'Name')
+        console.log("connectionsConsolidations", this.connectionsConsolidations);
 
         this.filters = this.sortByField(data.ordertypes, 'Name');
         this.filtersConsolidations = this.sortByField(data.ordertypes, 'Name');
-        console.log("connectionsConsolidations", this.filtersConsolidations);
         this.carrierOptions = data.carrierconfiguration;
         this.services = this.LocationMasterData.carrierconfiguration.flatMap(item => {
           item.carrierServices.forEach(service => {
