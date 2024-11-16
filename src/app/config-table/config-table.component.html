@@ -30,7 +30,7 @@
   
           
             <ng-container *ngIf="col.fieldType === 'Textbox'">
-              <ng-container *ngIf="ConfigKey === 'shiprequest' || ConfigKey === 'consolidate' ">
+              <ng-container *ngIf="ConfigKey === 'shiprequest' || ConfigKey === 'orders' ||ConfigKey === 'consolidate' ">
                 <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <div *ngFor="let colour of shipmentState" 
@@ -55,12 +55,7 @@
                 </div>
               </ng-container>
 
-
-
-
-
-            
-              <ng-container *ngIf="ConfigKey !== 'shiprequest' && ConfigKey !== 'consolidate' ">
+              <ng-container *ngIf="ConfigKey !== 'shiprequest' && ConfigKey !== 'consolidate' && ConfigKey !== 'orders'">
                 <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <div class="pe-auto text-success" *ngIf="ConfigKey !== 'orders'">
@@ -81,9 +76,7 @@
                       </span>
                     </div>
                     <div class="pe-auto text-success" *ngIf="ConfigKey === 'orders'">
-                      <span 
-                      [ngStyle]="{ 'color': 'rgb(0, 174, 255)' }" 
-                      >
+                      <span [ngStyle]="{ 'color': 'rgb(0, 174, 255)' }" >
                       {{ pathValue }}
                     </span>
                     </div>
