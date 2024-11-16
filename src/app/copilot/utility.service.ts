@@ -397,6 +397,42 @@ export class UtilityService {
     return transformedData;
   };
 
+  public GetStatusPayload = (selectedCarrier: string) => {
+    let payload: any;
+    if(selectedCarrier === 'ups'){
+        payload = {
+            "CarrierDetails": {
+                "Carrier": "UPS",
+                "UserId": "6ljUpEbuu1OlOk7ow932lsxXHISUET0WKjTn59GzQ5MRdEbA",
+                "Password": "ioZmsfcbrzlWfGh7wGMhqHL6sY4EAaKzZObullipni0cEGJGChjFmGpkcdCWQynK",
+                "Reference1": "xyz"
+            },
+            "Packages": [
+                {
+                    "TrackingNumber": "1Z30KH8T0331530032"
+                }
+            ]
+        }
+    }
+    else if(selectedCarrier === 'fedex'){
+
+        payload={
+            "CarrierDetails": {
+                "Carrier": "FEDEX",
+                "UserId": "l74268712d9cbc46c6a246002dd196cd34",
+                "Password": "2d6a0bbce81448ea9a24f669a01e1ec9",
+                "Reference1": "xyz"
+            },
+            "Packages": [
+                {
+                    "TrackingNumber": "1234567890"
+                }
+            ]
+        }
+    }
+    return payload;
+  };
+
   // Loading PDF to canvas 
   // async loadPdfToCanvas(pdfUrl: string, canvas: HTMLCanvasElement): Promise<void> {
   //   try {
