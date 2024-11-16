@@ -721,6 +721,19 @@ export class ERPSHIPService {
       );
     }
 
+    //order filter
+    getOrderFilters(condition: any): Observable<any> {
+      const headers = {
+        'content-type': 'application/json',
+        'X-CSRF-Token': 'Fetch',
+      };
+      return this.http.post<any>(
+        this.sourceurl + '/orders/filter',
+        condition,
+        { headers }
+      );
+    }
+
   //To Save Consolidation Template
 
   saveConsolidationTemplate(record: any): Observable<any> {
