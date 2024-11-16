@@ -1,12 +1,64 @@
-<app-progress-status *ngIf="isProgressDataAvl"
-[parentResponse]="progressDetails" [documentsCount]="documentCountList"></app-progress-status>
+<div *ngIf="isDataLoaded" class="main-container pagedetails-header">
+  <div class="titleContainer flex text-dark justify-content-left p-3">
+    <div class="pageTitle">Order</div>
+  </div>
+  <div class="main-container1 p-grid p-align-center p-justify-between xcarr-filters__wrapper">
+      <!-- Dashboard Filters Section -->
+      <div class="xcarr-dashbrd-filters p-d-flex p-jc-start p-ai-center pageStatus" id="thumbdiv"
+          style="overflow-x: auto; margin-bottom: 5px !important;">
+          <div *ngFor="let dummy of ' '.repeat(3).split(''), let x = index">
+
+              <div *ngIf="x==0" class="flex justify-content-between grid col-12 ps-2"
+                  style="padding-bottom: 0px !important;">
+                  <ng-container *ngFor="let status of thumbnailStatusOptions">
+                      <div *ngIf="status.id !== null" class="col ps-0 border-round-sm totalRec-container">
+                          <div class="w-6rem">
+                              <span class="count text-left font-bold text-base">{{status.count}}</span>
+                          </div>
+                      </div>
+                  </ng-container>
+              </div>
+               <div *ngIf="x==1" class="flex justify-content-between grid col-12 ps-2 pt-0">
+                  <ng-container *ngFor="let status of thumbnailStatusOptions">
+                      <div  *ngIf="status.id !== null" class="col pt-0 ps-0 border-round-sm">
+                          <div class="w-6rem">
+                              <span class="text-left font-bold thumbtitle">{{status.description}}</span>
+                          </div>
+                      </div>
+                  </ng-container>
+              </div>
+              <div *ngIf="x==2" class="flex justify-content-between grid col-12 ps-2"
+                  style="padding-bottom: 10px !important;">
+                  <ng-container *ngFor="let status of thumbnailStatusOptions">
+                      <!-- <span>{{status.description}}</span> -->
+                      <div *ngIf="status.id !== null"
+                          class="totalProgressbar col pr-2 mr-1 border-round-sm {{status.active}}"
+                          (click)="changeStatus(status)"
+                          [ngClass]="{'shipped': status.code === 'SPD', 'tracking' : status.code === 'INT','delivered': status.code === 'DLV', 'cancelled' : status.code === 'CAN', 'open' : status.code === 'OPN', 'total' : status.code === 'TOL' }"
+                          [ngStyle]="{'background-color': status.colorpicker, 'cursor': 'pointer'}">
+                          <!-- <div class="p-1">
+                              
+                              <div class="thumbtitle" style="cursor: pointer; padding-left: 4px !important;">
+                                  <div>
+                                      <span class="text-left">{{status.description}}</span>
+                                  </div>
+                              </div>
+                          </div> -->
+                      </div>
+                  </ng-container>
+              </div>
+          </div>
+      </div>
+  </div>
+
+</div>
 
 
 <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
   <div class="filterSec col-12 pl-0 pr-0">
     <div class="icon-container">
       <div class="pl-0 pb-0">
-      <img class="filter-icon" src="assets/icon/filter.png" alt="download"  style="font-size: 18px; vertical-align: middle;" (click)="op.toggle($event)" />
+      <img class="filter-icon" src="assets/icon/filter.png" alt="download"  style="font-size: 18px; vertical-align: middle;" (click)="filterOverlay.toggle($event)" />
       </div>
       <div class="text-right pr-0 pb-0">
         <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
@@ -20,12 +72,12 @@
  
 
 
-<app-config-table *ngIf="isDataLoaded" [displayedData]="shipRequests" 
-[columns]="finalColumns" [sharedViewFunction]="viewShipNow.bind(this)" 
+<app-config-table *ngIf="isDataLoaded" [displayedData]="shipRequests"  (pageRangeChangeToParent)="handlePageRangeChange($event)"
+[columns]="finalColumns" [sharedViewFunction]="viewShipNow.bind(this)"  [totalRecordsFilter]="totalRecordsPaginator"
 [ConfigKey]="ConfigKey"></app-config-table>
 <div class="filterPopup">
 
-  <p-overlayPanel #op [showCloseIcon]="true" [dismissable]="true" [style]="{width: '50%'}">
+  <p-overlayPanel #filterOverlay [showCloseIcon]="true" [dismissable]="true" [style]="{width: '50%'}">
 
     <div class="grid m-0 p-fluid pt-0">
         <div class="col-12 md:col-4 pr-3">
@@ -68,7 +120,7 @@
       <div class="col-12 md:col-4 pr-3">
         <div class="p-field">
           <div>
-            <label for="costCenter">Connect To</label>
+            <label for="feederSystem">Connect To</label>
           </div>
           <div class="pt-2">
             <p-dropdown id="feederSystem" [options]="feederSystemOptions" class="dropDownCss" [(ngModel)]="feederSystem" optionLabel="Name"
@@ -76,13 +128,36 @@
           </div>
         </div>
       </div>
+
+      <div class="col-12 md:col-4 pr-3">
+        <div class="p-field">
+          <div>
+            <label for="Status">Status</label>
+          </div>
+          <div class="pt-2">
+            <p-dropdown id="Status" [options]="statusOptions" class="dropDownCss" [(ngModel)]="selectedStatus" optionLabel="description" optionValue="description"
+            ></p-dropdown>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-4 pr-3">
+        <div class="p-field">
+          <div>
+            <label for="Status">Delivery No</label>
+          </div>
+          <div class="pt-2">
+            <input  type="text" maxlength="40"  [(ngModel)]="selectedDeliveryNo" class="p-inputtext p-component" />
+          </div>
+        </div>
+      </div>
   
       <div class="button-container apply-div pr-3 pt-2">
         <div class="footer-reset pr-4">
-          <p-button  type="button" label="Reset" (click)="ngOnInit()"></p-button>
+          <p-button  type="button" label="Reset" (click)="resetFilter()"></p-button>
         </div>
           <div class="footer-apply">
-            <p-button  type="button" label="Apply" (click)="OrderFilter()"></p-button>
+            <p-button  type="button" label="Apply" (click)="applyFilter()"></p-button>
           </div>
         </div>
       </div>
