@@ -838,7 +838,8 @@ export class CopilotchatbotService {
       this.xfservice.getShipRequest(words[1]).subscribe((data) => {
         try {
           let getShipStatus = data?.[0]?.details;
-          const selectedCarrierType =
+          if(getShipStatus.HeaderInfo.Status === "Shipped" && (getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase()==='fedex' || getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase() === 'ups') ){
+            const selectedCarrierType =
             getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase();
           const payload = this.utilityService.GetStatusPayload(
             selectedCarrierType
@@ -889,6 +890,10 @@ export class CopilotchatbotService {
                 console.error('Error fetching shipping status:', err);
               },
             });
+          }else{
+            this.sendBotResponse('No Tracking Details Found');
+          }
+          
         } catch (error) {}
       });
 
