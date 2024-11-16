@@ -74,7 +74,7 @@
 
 <app-config-table *ngIf="isDataLoaded" [displayedData]="shipRequests"  (pageRangeChangeToParent)="handlePageRangeChange($event)"
 [columns]="finalColumns" [sharedViewFunction]="viewShipNow.bind(this)"  [totalRecordsFilter]="totalRecordsPaginator"
-[ConfigKey]="ConfigKey"></app-config-table>
+[shipmentState]="thumbnailStatusOptions" [ConfigKey]="ConfigKey"></app-config-table>
 <div class="filterPopup">
 
   <p-overlayPanel #filterOverlay [showCloseIcon]="true" [dismissable]="true" [style]="{width: '50%'}">
@@ -98,7 +98,7 @@
           </div>
           <div class="pt-2">
             <p-calendar [(ngModel)]="shipFromDate" [iconDisplay]="'input'" class="calendarCss" [showIcon]="true" 
-            [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
+            [dateFormat]="'mm/dd/yy'" inputId="icondisplay" />
           </div>
         </div>
       </div>
@@ -109,7 +109,7 @@
           </div>
           <div class="pt-2">
             <p-calendar [(ngModel)]="shipToDate" [iconDisplay]="'input'" [showIcon]="true" class="calendarCss" 
-            [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
+            [dateFormat]="'mm/dd/yy'" inputId="icondisplay" />
           </div>
         </div>
       </div>
@@ -123,7 +123,7 @@
             <label for="feederSystem">Connect To</label>
           </div>
           <div class="pt-2">
-            <p-dropdown id="feederSystem" [options]="feederSystemOptions" class="dropDownCss" [(ngModel)]="feederSystem" optionLabel="Name"
+            <p-dropdown id="feederSystem" [options]="feederSystemOptions" class="dropDownCss" [(ngModel)]="feederSystem" optionValue="Name" optionLabel="Name"
             placeholder="Select Feeder System" filter="true"></p-dropdown>
           </div>
         </div>
