@@ -1,5 +1,6 @@
 import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation,EventEmitter,Output } from '@angular/core';
 import { ZIndexService } from '../services/zindex.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-config-table',
@@ -31,17 +32,19 @@ throw new Error('Method not implemented.');
  scrollHeight = '400px';
  displaySidebarNotes : boolean = false;
  
- constructor(private zIndexService : ZIndexService){}
+ constructor(private zIndexService : ZIndexService,private router: Router){}
 
  ngOnInit(){
  //this.setScrollHeight();
   // console.log(this.displayedArray);
-  console.log(this.displayedData);
-  console.log(this.columns);
-  console.log(this.ConfigKey);
+  console.log("columns",this.columns);
+
 
   this.loadHistoryNotes();
  }
+ get isQuickShipPage(): boolean {
+  return this.router.url === '/home/quickShip';
+}
 
  ngOnChanges(changes: SimpleChanges): void {
   if (changes['displayedData'] && this.displayedData) {

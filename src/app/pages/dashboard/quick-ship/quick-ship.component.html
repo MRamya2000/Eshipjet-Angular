@@ -21,14 +21,14 @@
                        class="form-control inputField mr-4" 
                        style="margin-left: -1rem;"
                        [(ngModel)]="additionalInfo"  
-                       placeholder="Enter DN, HU or ODO" 
+                       placeholder="Enter SAP DN, Handing Unit or ODO" 
                        aria-label="Additional Info"
                        (ngModelChange)="additionalInfo = additionalInfo.trim()"
                        (keyup.enter)="getOpenOrders()">       
                 <button
                 [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
                 [disabled]="!isInputValid() && shipbtnDisable"
-                    class="frieghtReviewBtn" 
+                    class="frieghtReviewBtnShip" 
                     (click)="getOpenOrders()"
                    >
                     Ship Now
@@ -55,23 +55,21 @@
 
   <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded" >
     <div class="filterSec col-12 pl-0 pr-0">
-      <div class="icon-container d-flex align-items-center">
-        <!-- Filter Icon -->
-        <div class="pl-0 pb-0">
-          <img class="filter-icon" src="assets/icon/filter.png" alt="filter" style="font-size: 18px; vertical-align: middle;" (click)="op.toggle($event)" />
+      <div class="icon-container">
+        <!-- Filter icon on the left -->
+        <div>
+            <img class="filter-icon" src="assets/icon/filter.png" alt="Filter"
+                style="font-size: 18px; vertical-align: middle;"  />
         </div>
-      
-        <!-- Space between filter icon and dropdown -->
-        <div style="width: 80px;"></div>
-      
-        <!-- Dropdown -->
 
-        <!-- Download Icon -->
-        <div class="ml-auto text-right pr-0 pb-0">
-          <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
-          <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns" (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
+        <!-- Share and settings icons on the right -->
+        <div class="text-right">
+            <img class="download-icon" src="assets/icon/download.png" alt="Download"
+                style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
+            <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
+                (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
         </div>
-      </div>
+    </div>
       
       <app-config-table *ngIf="isDataLoaded" [displayedData]="filteredShipRequests" 
       [columns]="finalColumns" [sharedViewFunction]="viewShipNow.bind(this)" [sharedShipFunction]="ship.bind(this)"
@@ -193,7 +191,7 @@
       <span style="padding: 11px" class="font-semibold text-xl">ShipperCopilot™ Tracking ID - {{ filterShipment?.trackingNumber }}</span>
       <button
           type="button"
-          class="p-button p-component p-button-icon-only"
+          class="p-button p-component close-btn"
           style="float: right; margin: 5px;"
           (click)="closeSidebar()"
           aria-label="Close">
@@ -383,7 +381,7 @@
 <div class="sidebar-header">
   <h3 style="margin-right: 10px !important;">Carrier Label</h3>
   <button type="button" pButton icon="pi pi-times" (click)="onImageDialogHide()"
-    class="ui-button-secondary ui-button-sm close-button mr-3"></button>
+    class="ui-button-secondary ui-button-sm close-btn mr-3"></button>
 </div> 
 <div style="width: 100%; display: flex; align-items: center; justify-content: center;">
     <img *ngIf="isImageDialogVisible" [src]="previewUrl" style="width: 53vh; object-fit: contain;" />

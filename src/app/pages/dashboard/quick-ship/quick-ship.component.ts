@@ -86,7 +86,7 @@ export class QuickShipComponent {
   pdfserviceName: any = '';
   columns = [
     {
-      header: 'Request ID / Label ID',
+      header: 'SAP Shipment ID',
       fieldName: 'HeaderInfo.DocumentNumber',
       fieldType: 'Textbox',
       editable: false,
@@ -247,30 +247,30 @@ export class QuickShipComponent {
       visible: false,
       datatype: 'string',
     },
-    {
-      header: 'Priority Level',
-      fieldName: 'HeaderInfo.PriorityLevel',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'RF ID',
-      fieldName: 'HeaderInfo.Rfid',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'Updated',
-      fieldName: 'HeaderInfo.updated',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'boolean',
-    },
+    // {
+    //   header: 'Priority Level',
+    //   fieldName: 'HeaderInfo.PriorityLevel',
+    //   fieldType: 'Textbox',
+    //   editable: false,
+    //   visible: true,
+    //   datatype: 'string',
+    // },
+    // {
+    //   header: 'RF ID',
+    //   fieldName: 'HeaderInfo.Rfid',
+    //   fieldType: 'Textbox',
+    //   editable: false,
+    //   visible: true,
+    //   datatype: 'string',
+    // },
+    // {
+    //   header: 'Updated',
+    //   fieldName: 'HeaderInfo.updated',
+    //   fieldType: 'Textbox',
+    //   editable: false,
+    //   visible: true,
+    //   datatype: 'boolean',
+    // },
     // {
     //   header: 'Notes',
     //   fieldName: 'shippingCharges',
@@ -2398,9 +2398,9 @@ async shipBatchNow() {
             foundData = true; // Set flag if valid data is found
           }
         }
-        if (foundData) {
-          this.updateDataonSave(); // Call once after all iterations
-        }
+        // if (foundData) {
+        //   this.updateDataonSave(); // Call once after all iterations
+        // }
         const alertSound = new Audio('../../../../assets/sounds/shippingdone.mp3');
         this.isProcessing = false;   // Path to your sound file
         alertSound.play().catch(error => {
@@ -3030,7 +3030,100 @@ this.shipBatchNow().finally(() => {
 
 
  // Load the filtered data from localStorage if available and not expired
- loadStoredResponses() {
+//  loadStoredResponses() {
+//   const storedResponses = JSON.parse(localStorage.getItem('shipmentResponses') || '[]');
+//   const storedTimestamp = localStorage.getItem('shipmentTimestamp');
+
+//   // Check if the stored responses exist
+//   if (storedResponses && storedTimestamp) {
+//     const storedDate = new Date(Number(storedTimestamp));
+//     const currentDate = new Date();
+
+//     // Reset to 12 AM for both storedDate and currentDate
+//     storedDate.setHours(0, 0, 0, 0);
+//     currentDate.setHours(0, 0, 0, 0);
+
+//     // Compare dates; if they are the same, show the stored responses
+//     if (storedDate.getTime() === currentDate.getTime()) {
+//       console.log('Stored responses:', storedResponses);
+      
+//       // Loop through storedResponses and process each item
+//       storedResponses.forEach((item: any) => {
+//         const details = item;
+//         console.log('Processing details:', details);
+    
+//         // Handling Status and Open/Close logic
+//         if (details?.HeaderInfo?.Status === 'Open') {
+//           details.items = this.generateOpenItems(details);
+//           details.isOpenStatus = true;
+//           console.log('Status is Open:', details);
+//         } else if (details?.HeaderInfo?.Status === 'Shipped') {
+//           details.items = this.generateItems(details);
+//           details.isOpenStatus = false;
+//           console.log('Status is Shipped:', details);
+//         } else if (details?.HeaderInfo?.Status === 'Cancelled') {
+//           details.items = this.generateItems(details);
+//           details.isOpenStatus = false;
+//           console.log('Status is Cancelled:', details);
+//         } else {
+//           details.items = this.generateItems(details);
+//           details.isOpenStatus = false;
+//           console.log('Status is Other:', details);
+//         }
+    
+//         // Handling TrackingNumber
+//         if (details?.Packages && details.Packages.length > 0) {
+//           const trackingNumber = details.Packages.find(pkg => pkg.TrackingNumber)?.TrackingNumber;
+//           details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
+//           console.log('Tracking number:', details.TrackingNumber);
+//         }
+    
+//         // Handling CarrierDetails and ServiceName
+//         if (details?.CarrierDetails) {
+//           console.log('CarrierDetails found:', details.CarrierDetails);
+//           const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
+//           console.log('ServiceName to match:', serviceCodeToMatch);
+//           console.log('ServiceName to match:', this.locationData?.carrierservices);
+    
+//           const matchedService = this.locationData?.carrierservices.find(service => service.ServiceCode === serviceCodeToMatch);
+//           console.log('Matched service:', matchedService);
+    
+//           if (matchedService) {
+//             const serviceName = matchedService.ServiceName;
+//             console.log('Matched Service:', matchedService);
+//             console.log('Service name found:', serviceName);
+            
+//             // Push updated details to shipRequests
+//             this.shipRequests.push({
+//                 ...details,
+//                 TrackingNumber: details?.TrackingNumber,
+//                 ServiceName: serviceName,
+//             });
+    
+//             console.log('Updated shipRequests:', this.shipRequests);
+//           } else {
+//             console.log('No matched service found for:', details?.TrackingNumber);
+//           }
+//         } else {
+//           console.log('No CarrierDetails found for:', details);
+//         }
+//       });
+//        console.log("this.shipRequests",this.shipRequests);
+//       // After processing all items, update filteredShipRequests
+//       this.filteredShipRequests = [...this.shipRequests];  // Copy the updated shipRequests
+    
+//       console.log('Updated filteredShipRequests:', this.filteredShipRequests);
+    
+//     } else {
+//       // Clear old data if the stored date is not today
+//       console.log('Stored date is not today, clearing old data');
+//       localStorage.removeItem('shipmentResponses');
+//       localStorage.removeItem('shipmentTimestamp');
+//     }    
+    
+//   }
+// }
+loadStoredResponses() {
   const storedResponses = JSON.parse(localStorage.getItem('shipmentResponses') || '[]');
   const storedTimestamp = localStorage.getItem('shipmentTimestamp');
 
@@ -3046,6 +3139,8 @@ this.shipBatchNow().finally(() => {
     // Compare dates; if they are the same, show the stored responses
     if (storedDate.getTime() === currentDate.getTime()) {
       console.log('Stored responses:', storedResponses);
+      
+      // Loop through storedResponses and process each item
       storedResponses.forEach((item: any) => {
         const details = item;
         console.log('Processing details:', details);
@@ -3082,37 +3177,49 @@ this.shipBatchNow().finally(() => {
           const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
           console.log('ServiceName to match:', serviceCodeToMatch);
           console.log('ServiceName to match:', this.locationData?.carrierservices);
+    
           const matchedService = this.locationData?.carrierservices.find(service => service.ServiceCode === serviceCodeToMatch);
           console.log('Matched service:', matchedService);
     
           if (matchedService) {
             const serviceName = matchedService.ServiceName;
+            console.log('Matched Service:', matchedService);
             console.log('Service name found:', serviceName);
-            this.shipRequests.push({
-              ...details,
-              TrackingNumber: details?.TrackingNumber,
-              ServiceName: serviceName,
-            });
+            
+            // Check if the item with the same TrackingNumber already exists in shipRequests
+            const existingItem = this.shipRequests.find(req => req.HeaderInfo.DocumentNumber === details.HeaderInfo.DocumentNumber);
+            if (!existingItem) {
+              // Push updated details to shipRequests only if not already present
+              this.shipRequests.push({
+                  ...details,
+                  TrackingNumber: details?.TrackingNumber,
+                  ServiceName: serviceName,
+              });
+    
+              console.log('Updated shipRequests:', this.shipRequests);
+            } else {
+              console.log('Duplicate item detected for TrackingNumber:', details.TrackingNumber);
+            }
           } else {
-            console.log('No matched service, using original ServiceName:', details?.CarrierDetails.ServiceName);
-            this.shipRequests.push({
-              ...details,
-              TrackingNumber: details?.TrackingNumber,
-              ServiceName: details?.CarrierDetails.ServiceName,
-            });
+            console.log('No matched service found for:', details?.TrackingNumber);
           }
         } else {
           console.log('No CarrierDetails found for:', details);
         }
       });
+      console.log("this.shipRequests", this.shipRequests);
+      
+      // After processing all items, update filteredShipRequests
+      this.filteredShipRequests = [...this.shipRequests];  // Copy the updated shipRequests
     
-      this.filteredShipRequests = storedResponses;
+      console.log('Updated filteredShipRequests:', this.filteredShipRequests);
+    
     } else {
       // Clear old data if the stored date is not today
       console.log('Stored date is not today, clearing old data');
       localStorage.removeItem('shipmentResponses');
       localStorage.removeItem('shipmentTimestamp');
-    }
+    }    
     
   }
 }

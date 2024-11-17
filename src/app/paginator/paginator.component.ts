@@ -1,16 +1,27 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Router } from '@angular/router';
+import { UserDataService } from '../services/user-data.service';
 
 @Component({
   selector: 'app-paginator',
   templateUrl: './paginator.component.html',
   styleUrls: ['./paginator.component.scss']
 })
-export class PaginatorComponent {
+export class PaginatorComponent implements OnInit {
   @Input() page: number = 0; // Current page index
   @Input() rows: number = 50; // Records per page
   @Input() totalRecords: number = 0; // Total records
   @Output() pageChange = new EventEmitter<number>(); // EventEmitter to notify page changes
   @Output() pageRangeChange = new EventEmitter<{ start: number; end: number }>()
+  constructor(private router: Router,private userdata:UserDataService) {}
+  isQuickShipPage: boolean = false;
+  userDetails : any;
+  ngOnInit(): void {
+    // Check if the current URL is '/home/quickShip'
+    this.isQuickShipPage = this.router.url === '/home/quickShip';
+    this.userDetails = this.userdata.getDecryptedCookie('details');
+    console.log(this.userDetails);
+  }
   // Calculate total number of pages
   get totalPages(): number {
     return Math.ceil(this.totalRecords / this.rows);
