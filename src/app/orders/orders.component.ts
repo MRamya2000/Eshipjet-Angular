@@ -285,7 +285,7 @@ export class OrdersComponent {
     // this.cdr.detectChanges();
     return [
       {
-        label: 'shipNow',
+        label: 'View',
         command: () => {
           this.viewShipRequest(shipRequest);
         },
@@ -347,7 +347,7 @@ export class OrdersComponent {
       )];
       this.statusOptions = this.thumbnailStatusOptions;
 
-      this.thumbnailStatusOptions.push({
+      this.thumbnailStatusOptions.unshift({
         "id": 23,
         "IsActive": true,
         "LocationId": "1001",
@@ -463,7 +463,7 @@ export class OrdersComponent {
         "fromdate": this.shipFromDate,
         "todate": this.shipToDate,
         "feedersystem": this.feederSystem || null,
-        "status": this.selectedStatus !== 'Select' && this.selectedStatus !== 'Total' ? this.selectedStatus : null,
+        "status": 'Open',
         "deliveryno": this.selectedDeliveryNo || null,
         "rowstart": this.startRow == 0 ? this.startRow : this.startRow - 1,
         "rowend": this.endRow
@@ -531,7 +531,7 @@ export class OrdersComponent {
         const Shipped = data.thumbnailcount.find(item => item.StatusDesc === 'Shipped')
         const Cancelled = data.thumbnailcount.find(item => item.StatusDesc === 'Cancelled')
         const Open = data.thumbnailcount.find(item => item.StatusDesc === 'Open')
-        if (!payload.filters.status) {
+        if (payload.filters.status) {
 
           if (Cancelled) {
             const borderColor = this.darkenColor(Cancelled?.StatusColor, 30)
