@@ -74,7 +74,7 @@
 
 <app-config-table *ngIf="isDataLoaded" [displayedData]="shipRequests"  (pageRangeChangeToParent)="handlePageRangeChange($event)"
 [columns]="finalColumns" [sharedShipFunction]="viewShipNow.bind(this)"  [totalRecordsFilter]="totalRecordsPaginator"
-[shipmentState]="thumbnailStatusOptions" [ConfigKey]="ConfigKey"></app-config-table>
+[shipmentState]="statusOptions" [ConfigKey]="ConfigKey"></app-config-table>
 <div class="filterPopup">
 
   <p-overlayPanel #filterOverlay [showCloseIcon]="true" [dismissable]="true" [style]="{width: '50%'}">
@@ -86,7 +86,7 @@
             <label for="locationName">Location Name</label>
           </div>
           <div class="pt-2">
-            <p-dropdown id="locationName" [options]="locationOption" class="dropDownCss" [(ngModel)]="locationName"
+            <p-dropdown id="locationName" [options]="locationOption" class="dropDownCss" [(ngModel)]="locationName" optionValue="LocationId"
             optionLabel="LocationName" placeholder="Select Location Name" filter="true"></p-dropdown>
           </div>         
         </div>
@@ -129,6 +129,18 @@
         </div>
       </div>
 
+      <div class="col-12 md:col-4 pr-3">
+        <div class="p-field">
+          <div>
+            <label for="orderType">Order Type</label>
+          </div>
+          <div class="pt-2">
+            <p-dropdown id="orderType" [(ngModel)]="selectedOrderType" [options]="filters" optionLabel="Name"
+            optionValue="Name" placeholder="Select"></p-dropdown>
+          </div>
+        </div>
+      </div>
+
       <!-- <div class="col-12 md:col-4 pr-3">
         <div class="p-field">
           <div>
@@ -163,3 +175,4 @@
       </div>
   </p-overlayPanel>
 </div>
+<app-warning-popup></app-warning-popup>
