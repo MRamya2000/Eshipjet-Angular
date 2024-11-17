@@ -470,8 +470,17 @@ export class DashboardHeaderComponent implements OnInit {
     });
     // this.form.controls['selectedFilter'].setValue('Delivery Order');
     // this.form.controls['selectedConnection'].setValue('Manual');
-    this.searchId = this.rowDataFromShipRequest.getData();
-    this.form.get('searchTerm')?.setValue(this.rowDataFromShipRequest.getData());
+    const data= this.rowDataFromShipRequest.getData();
+    if(data?.FeederSystem){
+      this.searchId=data?.docNo;
+      this.form.get('selectedConnection')?.setValue(data?.FeederSystem);
+      this.form.get('selectedFilter')?.setValue(data?.orderType);
+    }
+    else{
+      this.searchId=data;
+      this.form.get('searchTerm')?.setValue(data);
+    }
+   
     if(this.searchId){
       this.searchFilter();
       this.rowDataFromShipRequest.setData('')
@@ -940,7 +949,7 @@ export class DashboardHeaderComponent implements OnInit {
     //   ? this.searchId.toString()
     //   : this.form.get('searchTerm')?.value;
 
-    let searchTerm = this.form.get('searchTerm')?.value || this.rowDataFromShipRequest.getData();
+    let searchTerm = this.searchTerm || this.searchId;
     searchTerm = typeof searchTerm == 'string' ? searchTerm.trim() : searchTerm;
     if (!searchTerm) {
       this.showWarning = true;
