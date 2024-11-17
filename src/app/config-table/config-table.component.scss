@@ -273,3 +273,45 @@ color: #484848 !important;
   color: red;
 }
 
+
+.hr {
+  border: none; /* Remove default border */
+  height: 2px; /* Set the height to 2px */
+  background-color: gray; /* Gray color */
+  margin: 16px 0; /* Optional spacing */
+}
+
+/* Table Header Styling */
+th {
+  background: #2C2C2C !important;
+  color: #FFFFFF !important;
+  border-top: 2px solid #4CAF50 !important;
+  border-bottom: 2px solid #4CAF50 !important;
+  padding: 0.8rem !important;
+  text-align: left !important;
+  font-weight: bold !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2 !important;
+}
+
+.quick-ship-table th {
+  background: #2C2C2C !important;
+  color: #FFFFFF !important;
+  border-top: 2px solid #4CAF50 !important;
+  border-bottom: 2px solid #4CAF50 !important;
+  padding: 0.8rem !important;
+  text-align: left !important;
+  font-weight: bold !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2 !important;
+}
+
+/* Sticky Action Column */
+th:last-child {
+  background: #2C2C2C !important; /* Matches the header theme */
+  text-align: center !important;
+  padding-right: 5px !important;
+  border-left: 2px solid #4CAF50 !important; /* Separates the actions column visually */
+}

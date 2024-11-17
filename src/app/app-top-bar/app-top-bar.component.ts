@@ -319,11 +319,17 @@ export class AppTopBarComponent implements OnDestroy {
 
   ngOnInit() { 
     const url = this.router.url;
-    if (url === '/home/copilot' || url === '/home/quickShip') {
+    if (url === '/home/copilot' ) {
       const copilotTheme = window.sessionStorage.getItem('copilot-theme');
       console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
       this.themeService.setTheme(copilotTheme);
-    } else {
+    } 
+    else if (url === '/home/quickShip' ) {
+      const copilotTheme = window.sessionStorage.getItem('copilot-theme');
+      console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
+      this.themeService.setTheme("dark");
+    } 
+    else {
       this.themeService.setTheme('light');
       console.log('theme set to light');
     }
@@ -398,7 +404,7 @@ export class AppTopBarComponent implements OnDestroy {
       if (profile?.themes) {
         this.profileCopilotTheme = profile?.themes.copilot;
         window.sessionStorage.setItem('copilot-theme', this.profileCopilotTheme);
-        if (url === '/home/copilot') {
+        if (url === '/home/copilot' || url === '/home/quickShip') {
           console.log(this.profileCopilotTheme, 'profileCopilotTheme', 'copilot-theme ');
           this.themeService.setTheme(this.profileCopilotTheme);
           

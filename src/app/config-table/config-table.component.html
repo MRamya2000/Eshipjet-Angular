@@ -13,7 +13,7 @@
       <ng-template pTemplate="header">
         <tr>
           <th hidden>Id</th>
-          <th *ngFor="let col of columns | visibleColumns" pSortableColumn="{{col.fieldName}}">
+          <th *ngFor="let col of columns | visibleColumns" pSortableColumn="{{col.fieldName}}" [ngClass]="{'quick-ship-table': isQuickShipPage}">
             {{ col.header }}  <p-sortIcon field="{{col.fieldName}}"></p-sortIcon>
           </th>
   
@@ -30,7 +30,7 @@
   
           
             <ng-container *ngIf="col.fieldType === 'Textbox'">
-              <ng-container *ngIf="ConfigKey === 'shiprequest' || ConfigKey === 'orders' ||ConfigKey === 'consolidate' ">
+              <ng-container *ngIf="ConfigKey === 'shiprequest' || ConfigKey === 'consolidate' ">
                 <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <div *ngFor="let colour of shipmentState" 
@@ -55,7 +55,12 @@
                 </div>
               </ng-container>
 
-              <ng-container *ngIf="ConfigKey !== 'shiprequest' && ConfigKey !== 'consolidate' && ConfigKey !== 'orders'">
+
+
+
+
+            
+              <ng-container *ngIf="ConfigKey !== 'shiprequest' && ConfigKey !== 'consolidate' ">
                 <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <div class="pe-auto text-success" *ngIf="ConfigKey !== 'orders'">
@@ -76,7 +81,9 @@
                       </span>
                     </div>
                     <div class="pe-auto text-success" *ngIf="ConfigKey === 'orders'">
-                      <span [ngStyle]="{ 'color': 'rgb(0, 174, 255)' }" >
+                      <span 
+                      [ngStyle]="{ 'color': 'rgb(0, 174, 255)' }" 
+                      >
                       {{ pathValue }}
                     </span>
                     </div>
@@ -144,7 +151,7 @@
             </ng-template>            
             </p-splitButton>
           </td>
-          <td *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles'&& ConfigKey != 'orders' && ConfigKey != 'batchship' && ConfigKey != 'quickShip' &&  ConfigKey != 'consolidate' "
+          <td *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles' && ConfigKey != 'batchship' && ConfigKey != 'quickShip' &&  ConfigKey != 'consolidate' "
           style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
             <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="Edit"
               (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
@@ -154,7 +161,7 @@
             </ng-template>            
             </p-splitButton>
           </td>
-          <td *ngIf="ConfigKey ==='shiprequest' || ConfigKey === 'orders' || ConfigKey === 'batchship' || ConfigKey === 'consolidate' || ConfigKey === 'quickShip'"
+          <td *ngIf="ConfigKey ==='shiprequest' || ConfigKey === 'batchship' || ConfigKey === 'consolidate' || ConfigKey === 'quickShip'"
           style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
             <p-splitButton *ngIf="shipRequest.isOpenStatus" class="bg-none actionbtn" [style]="{float:'right'}" outlined
               label="Ship Now" (onClick)="callParentShip(shipRequest)" styleClass="p-button-text" appendTo="body"

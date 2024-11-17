@@ -50,3 +50,7 @@
 ::ng-deep .chevron-icon  {
   animation: none !important;
 }
+
+.dark-theme-icon {
+  filter: invert(1) !important;
+}

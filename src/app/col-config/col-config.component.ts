@@ -39,7 +39,7 @@ export class ColConfigComponent {
   postColumns: any[] = [];
   searchQuery = '';
   selectAll: boolean = true;
-
+  isQuickShipUrl: boolean = false;
   constructor(
     private router: Router,
     private xfservice: ERPSHIPService,
@@ -61,6 +61,7 @@ export class ColConfigComponent {
   }
 
   ngOnInit(): void {
+    this.isQuickShipUrl = this.router.url === '/home/quickShip';
     this.setScrollHeight();
     console.log(this.userId);
     // this.locationData = this.storageService.getItem('data');
