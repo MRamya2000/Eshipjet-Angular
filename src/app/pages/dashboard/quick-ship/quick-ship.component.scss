@@ -518,20 +518,20 @@
     font-size: 16px !important;
     padding: 7px 30px !important;
   }
-   ::ng-deep .frieghtReviewBtn {
+   ::ng-deep .frieghtReviewBtnVoid {
     font-family: AvenirNextCyrMedium !important;
-    background: #4E9C2D !important;
+    background-color: gray !important;
     color:#fff !important;
     border-radius: 15px !important;
     border: 1px solid #4E9C2D !important;
     font-size: 16px !important;
     padding: 10px 30px !important;
   }
-  ::ng-deep .frieghtReviewBtn:hover{
+  ::ng-deep .frieghtReviewBtnVoid:hover{
     background-color: red !important;
     border:1px solid red !important;
   }
-  .frieghtReviewBtn:hover{
+  .frieghtReviewBtnVoid:hover{
     background-color: red !important;
     color:#fff !important;
     border: 1px solid red !important;
@@ -540,7 +540,7 @@
   ::ng-deep .frieghtReviewBtnShip
   {
     font-family: AvenirNextCyrMedium !important;
-    background: #4E9C2D !important;
+    background: gray !important;
     color:#fff !important;
     border-radius: 15px !important;
     border: 1px solid #4E9C2D !important;
@@ -838,8 +838,8 @@ header nav a:hover {
 
 /* Buttons */
 button {
-  background: linear-gradient(135deg, #4CAF50, #00BCD4);
-  color: #FFFFFF;
+  // background: linear-gradient(135deg, #4CAF50, #00BCD4);
+  // color: #FFFFFF;
   border: none;
   border-radius: 6px;
   padding: 0.8rem 1.5rem;
