@@ -2882,6 +2882,7 @@ onVoidConfirm(docNo: any) {
           delete storedResponses[shipmentIndex].Packages?.[0]?.TrackingNumber; // Remove the TrackingNumber field
           const alertSound = new Audio('../../../../assets/sounds/shippingdone.mp3');
           this.isProcessing = false;   // Path to your sound file
+          this.additionalInfo = "";
           alertSound.play().catch(error => {
               console.error("Error playing sound:", error);
           });
@@ -2909,6 +2910,7 @@ onVoidConfirm(docNo: any) {
               storedResponses.push(shipment);
               localStorage.setItem('shipmentResponses', JSON.stringify(storedResponses));
               localStorage.setItem('shipmentTimestamp', Date.now().toString());
+              this.additionalInfo = "";
               this.loadStoredResponses();
               this.cdr.detectChanges(); // Manually trigger change detection
               const alertSound = new Audio('../../../../assets/sounds/shippingdone.mp3');
