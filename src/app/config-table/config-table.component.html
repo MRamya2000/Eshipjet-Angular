@@ -144,7 +144,7 @@
             </ng-template>            
             </p-splitButton>
           </td>
-          <td *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles' && ConfigKey != 'batchship' && ConfigKey != 'quickShip' &&  ConfigKey != 'consolidate' "
+          <td *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles'&& ConfigKey != 'orders' && ConfigKey != 'batchship' && ConfigKey != 'quickShip' &&  ConfigKey != 'consolidate' "
           style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
             <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="Edit"
               (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
@@ -154,7 +154,7 @@
             </ng-template>            
             </p-splitButton>
           </td>
-          <td *ngIf="ConfigKey ==='shiprequest' || ConfigKey === 'batchship' || ConfigKey === 'consolidate' || ConfigKey === 'quickShip'"
+          <td *ngIf="ConfigKey ==='shiprequest' || ConfigKey === 'orders' || ConfigKey === 'batchship' || ConfigKey === 'consolidate' || ConfigKey === 'quickShip'"
           style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
             <p-splitButton *ngIf="shipRequest.isOpenStatus" class="bg-none actionbtn" [style]="{float:'right'}" outlined
               label="Ship Now" (onClick)="callParentShip(shipRequest)" styleClass="p-button-text" appendTo="body"

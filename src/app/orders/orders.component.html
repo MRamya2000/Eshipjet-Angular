@@ -73,7 +73,7 @@
 
 
 <app-config-table *ngIf="isDataLoaded" [displayedData]="shipRequests"  (pageRangeChangeToParent)="handlePageRangeChange($event)"
-[columns]="finalColumns" [sharedViewFunction]="viewShipNow.bind(this)"  [totalRecordsFilter]="totalRecordsPaginator"
+[columns]="finalColumns" [sharedShipFunction]="viewShipNow.bind(this)"  [totalRecordsFilter]="totalRecordsPaginator"
 [shipmentState]="thumbnailStatusOptions" [ConfigKey]="ConfigKey"></app-config-table>
 <div class="filterPopup">
 
@@ -129,7 +129,7 @@
         </div>
       </div>
 
-      <div class="col-12 md:col-4 pr-3">
+      <!-- <div class="col-12 md:col-4 pr-3">
         <div class="p-field">
           <div>
             <label for="Status">Status</label>
@@ -139,7 +139,7 @@
             ></p-dropdown>
           </div>
         </div>
-      </div>
+      </div> -->
 
       <div class="col-12 md:col-4 pr-3">
         <div class="p-field">
