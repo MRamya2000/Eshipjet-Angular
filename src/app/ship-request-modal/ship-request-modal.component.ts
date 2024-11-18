@@ -2493,40 +2493,16 @@ export class ShipRequestModalComponent implements AfterContentInit {
       if (this.shipment) {
         await sendRateRequestPromise(freightShopPayload, carrierName)
           .then((response: any) => {
-            response.forEach((rec) => this.FreightShopResult.push(rec));
-            console.log(response);
-
-            if (this.FreightShopResult.length && !this.FreightShop_dialog) {
-              this.FreightShop_dialog = true;
-              this.showSidebarOverlay = true;
-              // this.FreightShopResult.forEach((item) => {
-              //   if (item.Carrier === "FedEx" && item.serviceCode) {
-              //     // Replace underscores with spaces in the serviceCode
-              //     item.serviceCode = item.serviceCode.replace(/_/g, " ");
-              //   }
-              // });
-              // Initialize matched and unmatched arrays
-  
-              this.FreightShopResult = this.FreightShopResult.filter((item) => {
-                // Check if the item matches any supported carrier and serviceCode
-                const isMatched = this.carrierServices.some(
-                  (carrier) =>
-                    carrier.CarrierName === item.Carrier &&
-                    carrier.ServiceCode === item.serviceCode
-                );
-
-                // Push to matched or unmatched array based on the result
-                if (isMatched) {
-                  this.matchedArray.push(item);
-                } else {
-                  this.unmatchedArray.push(item);
+            const FreightShopResult=response;
+            if (FreightShopResult.length) {
+              FreightShopResult.forEach(item=>{
+                const filteredService=this.carrierServices.find(service=> service.CarrierName === item.Carrier 
+                  && service.ServiceCode === item.serviceCode);
+                if(filteredService){
+                  item.serviceName= filteredService.ServiceName;
+                  this.FreightShopResult.push(item)
                 }
-
-                return isMatched; // Return true if matched to keep in the filtered result
               });
-              console.log(" this.matchedArray", this.matchedArray);
-              console.log(" this.unmatchedArray", this.unmatchedArray);
-
             }
             if((CarrierDetails.length - 1) == i){
               this.isFreightShopLastCarrierCall = true;
@@ -2537,36 +2513,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
           .catch((err) => {
             setTimeout(() => {
               console.log("inside settime", this.FreightShopResult);
-              // this.FreightShopResult.forEach((item) => {
-              //   if (item.Carrier === "FedEx" && item.serviceCode) {
-              //     // Replace underscores with spaces in the serviceCode
-              //     item.serviceCode = item.serviceCode.replace(/_/g, " ");
-              //   }
-              // });
-              this.FreightShopResult = this.FreightShopResult.filter((item) => {
-                // Check if the item matches any supported carrier and serviceCode
-                const isMatched = this.carrierServices.some(
-                  (carrier) =>
-                    carrier.CarrierName === item.Carrier &&
-                    carrier.ServiceCode === item.serviceCode
-                );
-
-                // Push to matched or unmatched array based on the result
-                if (isMatched) {
-                  this.matchedArray.push(item);
-                } else {
-                  this.unmatchedArray.push(item);
-                }
-
-                return isMatched; // Return true if matched to keep in the filtered result
-              });
-              this.FreightShopResult.forEach(item=>{
-                const filteredService=this.carrierServices.find(service=> service.CarrierName === item.Carrier && service.ServiceCode === item.serviceCode)
-                item.serviceName= filteredService.ServiceName;
-              });
-              console.log(" this.matchedArray", this.matchedArray);
-              console.log(" this.unmatchedArray", this.unmatchedArray);
-
               this.updateMinFreight();; // Reset to 999 and fixed position
             }, 2500);
             // Handle error and still attempt to update minimum freight
@@ -2606,6 +2552,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
       }
       if (this.isFreightShopLastCarrierCall){
         this.isFreightShopResultLoaded = true;
+        this.showSidebarOverlay = true;
+        this.FreightShop_dialog = true;
         this.cdr.detectChanges();
         this.loading$.next(false);
         }

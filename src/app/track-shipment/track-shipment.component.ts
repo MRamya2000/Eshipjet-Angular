@@ -320,6 +320,7 @@ export class TrackShipmentComponent implements OnInit {
     { status: 'In-Transit', image: 'assets/images/statusProgress.png' },
     { status: 'Shipped', image: 'assets/images/statusProgress.png' }
   ];
+  carrierServices: any=[];
 
   constructor(private router: Router, public messageService: MessageService, private cdr: ChangeDetectorRef, private zIndexService: ZIndexService,
     private columnConfigService: ColumnConfigService
@@ -416,7 +417,26 @@ export class TrackShipmentComponent implements OnInit {
       )];
 
       // console.log(data)
-      this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
+      this.locationMasterData?.carrierconfiguration.forEach(item=>
+        {
+          this.carrierOptions.push({
+                "LocationId": item?.LocationId,
+                "CarrierName": item?.CarrierName,
+                "RateShop": item?.RateShop,
+                "Account": item?.Account || '',
+                "UserId": item?.UserId || '',
+                "Password": item?.Password || '',
+                "AccessKey": item?.AccessKey || '',
+                "IsActive": true,
+                "id":''
+            })
+            item.carrierServices.forEach(service=>{
+              service.CarrierName=item?.CarrierName
+            });
+          this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
+        }
+        )
+      this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...this.carrierOptions];
       this.locationOptions = [{ LocationId: null, LocationName: 'Select' }, ...data?.location];
       this.selectedLocation = data?.xLocationId;
       // Set the default date to be one week back from today
@@ -596,10 +616,11 @@ export class TrackShipmentComponent implements OnInit {
     this.selectedCarrierType = shipRequest.CarrierDetails['Carrier']?.toLocaleLowerCase();
     //
     const payload = GetStatusPayload(this.selectedCarrierType);
+    const filteredService=this.carrierServices.find(item=>item.ServiceCode==shipRequest.CarrierDetails.ServiceName)
     this.filterShipment = {
       carrierName: shipRequest.CarrierDetails.Carrier,
       trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
-      service: shipRequest.CarrierDetails.ServiceName,
+      service: filteredService.ServiceName,
       deliveredTo: shipRequest.ShipTo.COMPANY,
       shipDate: shipRequest.HeaderInfo.ShipDate ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate) : '',
       standardTransit: shipRequest.HeaderInfo.ShipDate ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate) + ' before ' + this.TableformatTime(shipRequest.HeaderInfo.ShipDate) : '',
