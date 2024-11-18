@@ -31,20 +31,25 @@ throw new Error('Method not implemented.');
   totalRecords = 0;
  scrollHeight = '400px';
  displaySidebarNotes : boolean = false;
- 
+ isQuickShipPage: boolean = false;
+
  constructor(private zIndexService : ZIndexService,private router: Router){}
 
  ngOnInit(){
+  this.router.events.subscribe(() => {
+    this.isQuickShipPage = this.router.url === '/home/quickShip';
+  });
+  if(this.router.url === '/home/quickShip')
+  {
+    this.isQuickShipPage = true;
+  }  console.log(" this.this.router.url ", this.router.url);
+
  //this.setScrollHeight();
   // console.log(this.displayedArray);
-  console.log("columns",this.columns);
 
 
   this.loadHistoryNotes();
  }
- get isQuickShipPage(): boolean {
-  return this.router.url === '/home/quickShip';
-}
 
  ngOnChanges(changes: SimpleChanges): void {
   if (changes['displayedData'] && this.displayedData) {

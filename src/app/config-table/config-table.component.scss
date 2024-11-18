@@ -285,8 +285,8 @@ color: #484848 !important;
 th {
   background: #2C2C2C !important;
   color: #FFFFFF !important;
-  border-top: 2px solid #4CAF50 !important;
-  border-bottom: 2px solid #4CAF50 !important;
+  // border-top: 2px solid #4CAF50 !important;
+  // border-bottom: 2px solid #4CAF50 !important;
   padding: 0.8rem !important;
   text-align: left !important;
   font-weight: bold !important;
@@ -295,7 +295,7 @@ th {
   z-index: 2 !important;
 }
 
-.quick-ship-table th {
+.quick-ship-table {
   background: #2C2C2C !important;
   color: #FFFFFF !important;
   border-top: 2px solid #4CAF50 !important;
@@ -307,6 +307,20 @@ th {
   top: 0 !important;
   z-index: 2 !important;
 }
+
+
+// .quick-ship-table th {
+//   background: #2C2C2C !important;
+//   color: #FFFFFF !important;
+//   border-top: 2px solid #4CAF50 !important;
+//   border-bottom: 2px solid #4CAF50 !important;
+//   padding: 0.8rem !important;
+//   text-align: left !important;
+//   font-weight: bold !important;
+//   position: sticky !important;
+//   top: 0 !important;
+//   z-index: 2 !important;
+// }
 
 /* Sticky Action Column */
 th:last-child {
