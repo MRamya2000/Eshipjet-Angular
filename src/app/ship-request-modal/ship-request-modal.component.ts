@@ -2554,6 +2554,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
                 return isMatched; // Return true if matched to keep in the filtered result
               });
+              this.FreightShopResult.forEach(item=>{
+                const filteredService=this.carrierServices.find(service=> service.CarrierName === item.Carrier && service.ServiceCode === item.serviceCode)
+                item.serviceName= filteredService.ServiceName;
+              });
               console.log(" this.matchedArray", this.matchedArray);
               console.log(" this.unmatchedArray", this.unmatchedArray);
 
@@ -3494,7 +3498,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     const expectedDate = new Date(expectedDeliveryDate);
     const timeDiff = expectedDate.getTime() - today.getTime(); // difference in milliseconds
     const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)); // convert to days
-    return dayDiff >= 0 ? dayDiff : 0; // return 0 if negative (past date)
+    return dayDiff > 0 ? dayDiff : 5; // return 0 if negative (past date)
   }
 
   bindCarrierfromFreightShop() {
