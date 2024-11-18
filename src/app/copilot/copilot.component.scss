@@ -2064,3 +2064,20 @@ body {
     height:98vh;
   }
 }
+
+::ng-deep .g-nav-next, 
+::ng-deep .g-nav-prev {
+  top: 7% !important;
+}
+
+::ng-deep .g-nav-prev {
+  left: 0.6em !important;
+}
+
+::ng-deep .g-nav-next {
+  left: 3em !important;
+}
+
+::ng-deep gallery-image img {
+  padding: 3.5em 0 1em 0;
+}

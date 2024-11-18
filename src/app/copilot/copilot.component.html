@@ -563,7 +563,7 @@
 
                 <!-- <gallery gallerize   [items]="galleryImages" ></gallery> -->
                 <!-- Gallery Section -->
-                <gallery gallerize thumbPosition="left" [items]="message.content.galleryImages"></gallery>
+                <gallery gallerize [items]="message.content.galleryImages" [thumb]="false"></gallery>
                 <!-- Feedback and Download All section -->
                 <div *ngIf="shippingLabelDetails.successLabel.length > 0" class="action-icons"
                   style="margin-top: 20px;">
@@ -574,9 +574,6 @@
 
                 </div>
               </div>
-
-
-
             </ng-container>
 
           </div>
@@ -591,7 +588,7 @@
 
                 <!-- <gallery gallerize   [items]="galleryImages" ></gallery> -->
                 <!-- Gallery Section -->
-                <gallery gallerize thumbPosition="left" [items]="message.content.galleryImages"></gallery>
+                <gallery gallerize [items]="message.content.galleryImages" [thumb]="false"></gallery>
 
                 <!-- <img [src]="message.content.galleryImages[0].data.src" alt="Shipping Label" /> -->
                 <!-- Feedback and Download All section -->
