@@ -236,7 +236,7 @@ export const userMaster = {
           type: 'text',
         },
         {
-          name: "RoleAssignment",
+          name: "Role",
           label: 'Role Assignment',
           type: 'dropdown',
           options: [],
