@@ -1,5 +1,12 @@
 import { ChangeDetectorRef, Component, Injectable } from '@angular/core';
-import { Observable, retry, Subject, of, BehaviorSubject, forkJoin } from 'rxjs';
+import {
+  Observable,
+  retry,
+  Subject,
+  of,
+  BehaviorSubject,
+  forkJoin,
+} from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { ERPSHIPService } from '../erpship.service';
 import { MessageService } from 'primeng/api';
@@ -25,7 +32,7 @@ export class CopilotchatbotService {
   shiprequest: any = {};
   base64Image: string = '';
   showImage: boolean = false;
-  imagecode:any = '';
+  imagecode: any = '';
   LocationMasterData: any;
   Original_LocationMasterData: any;
   shipment: any = {};
@@ -665,8 +672,8 @@ export class CopilotchatbotService {
       carrier_endpoint: carrierEndpoint, // Carrier endpoint
       'X-Token': token, // Token passed as part of the request body if needed
     };
-    const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
-    // const url = `http://localhost:3000/shippercopilotai/execute-query`;
+    // const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
+    const url = `http://localhost:3000/shippercopilotai/execute-query`;
 
     // Call the Node.js API (localhost) without a token
     return this.http.post<any>(url, body, { headers });
@@ -693,7 +700,7 @@ export class CopilotchatbotService {
   //   console.log('Calculated column widths:', widths);
   //   this.columnWidthsSubject.next([widths, elementType]); // Emit widths
   // }
-  
+
   getBotAnswer(msg: string) {
     msg = msg.trim();
     const msgwords: string[] = msg.split(' ');
@@ -709,8 +716,8 @@ export class CopilotchatbotService {
     this.askQuestion(msg).subscribe({
       next: (data) => {
         if (data.hasOwnProperty('type') && data.type === 'RATE') {
-            this.processFreightShop(data.message);
-            this.checkspc = hasSpaces;
+          this.processFreightShop(data.message);
+          this.checkspc = hasSpaces;
         }
         // else {
         //   const botMessage = new Message(
@@ -722,8 +729,8 @@ export class CopilotchatbotService {
         //     this.conversation.next([botMessage]);
         //   }, 2000);
         // }
-
-      }})
+      },
+    });
     if (msgwords[0].toLowerCase() === 'shipto') {
       // Normalize the message to check for spaces or formatting
       if (msg.toLowerCase().includes('ship to')) {
@@ -870,7 +877,7 @@ export class CopilotchatbotService {
     //               return acc;
     //             }, {});
     //             // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
-                
+
     //             const columnWidth =
     //               this.utilityService.calculateColumnWidths(data);
     //             this.conversation.next([
@@ -894,7 +901,7 @@ export class CopilotchatbotService {
     //       }else{
     //         this.sendBotResponse('No Tracking Details Found');
     //       }
-          
+
     //     } catch (error) {}
     //   });
 
@@ -1948,7 +1955,7 @@ export class CopilotchatbotService {
     //   //     type: 'custom-text',
     //   //   });
     //   // }
-    // } 
+    // }
     else {
       this.callInferenceAPI(msg);
     }
@@ -2055,6 +2062,58 @@ export class CopilotchatbotService {
               ),
             ]);
           }
+        } else if (data.hasOwnProperty('type') && data.type === 'MULTIPLE') {
+          try {
+            const dataMsg = data.message;
+            const keys = Object.keys(dataMsg.addressDetails[0][1]);
+            const gridDataMsg = dataMsg.addressDetails; // Assuming this is the provided data
+            let formattedData: any[] = [];
+
+            // Loop through gridData and process each item
+            gridDataMsg.forEach((item: any) => {
+              // Extract the second element of the array (address details object)
+              if (
+                Array.isArray(item) &&
+                item[1] &&
+                typeof item[1] === 'object'
+              ) {
+                formattedData.push(item[1]);
+              }
+            });
+
+            const gridData = formattedData; // Assign the processed data to this.gridData
+            const alignmentKeys = keys.reduce((acc, key) => {
+              // Check if all values for this key are numeric
+              const isNumeric = gridData.every((item) =>
+                this.isNumber(item[key])
+              );
+              if (isNumeric) {
+                acc[key] = true; // Store alignment as 'right' for numeric keys
+              } else {
+                acc[key] = false; // Default to 'left' alignment for non-numeric keys
+              }
+              return acc;
+            }, {});
+            // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
+            const columnWidth = this.utilityService.calculateColumnWidths(gridData);
+            const firstFiveColumnWidth = columnWidth[keys[0]] + columnWidth[keys[1]] + columnWidth[keys[2]] + columnWidth[keys[3]] + columnWidth[keys[4]];
+            this.conversation.next([
+              new Message(
+                'bot',
+                {
+                  keys: keys,
+                  content: gridData,
+                  copilotInputMsg: msg,
+                  columnWidths: columnWidth,
+                  alignmentKeys: alignmentKeys,
+                  firstFiveColumnWidth:firstFiveColumnWidth
+                },
+                'copilot-selection-json-array'
+              ),
+            ]);
+          } catch (error) {
+            console.log('multiple error msg', error);
+          }
         } else if (
           data.hasOwnProperty('type') &&
           data.type === 'LABEL_MULTIPLE'
@@ -2093,8 +2152,8 @@ export class CopilotchatbotService {
               'shipping-label'
             ),
           ]);
-        }else if(data.hasOwnProperty('type') && data.type === 'RATE'){
-          // do nothing as it is handled else where 
+        } else if (data.hasOwnProperty('type') && data.type === 'RATE') {
+          // do nothing as it is handled else where
         } else {
           this.sendBotResponse('Sorry, I could not understand your query.');
         }
@@ -2247,7 +2306,10 @@ export class CopilotchatbotService {
 
           // Extract ItemsInfo from Packages or InternationalDetails
           // const incomingItemsInfo = data[0]?.details.Items || [];
-          const incomingItemsInfo = data[0]?.details.Packages.length === 0 ? data[0]?.details.Items : data[0]?.details.Packages[0].ItemsInfo;
+          const incomingItemsInfo =
+            data[0]?.details.Packages.length === 0
+              ? data[0]?.details.Items
+              : data[0]?.details.Packages[0].ItemsInfo;
 
           if (type == 'PACK') {
             let custommsg: any =
@@ -2304,9 +2366,9 @@ export class CopilotchatbotService {
               });
             });
             // this.packAllItems(this.shiprequest, 'SHIP', msg);
-            if(data[0]?.details.Packages.length !== 0){
-              this.makeAPIcallFeight(this.shipment,msg);
-            }else{
+            if (data[0]?.details.Packages.length !== 0) {
+              this.makeAPIcallFeight(this.shipment, msg);
+            } else {
               this.packAllItems(this.shiprequest, 'RATE', msg);
             }
           } else {
@@ -2428,7 +2490,11 @@ export class CopilotchatbotService {
                   IsDG: false,
                   UnitCost: '', // Map UnitCost if needed
                   UnitWeight: item.UnitWeight,
-                  Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension), // Map Dimension if available
+                  Dimension:
+                    item.Dimension === 'Select'
+                      ? ''
+                      : item.Dimension?.match(/\(([^)]+)\)/)?.[1] ||
+                        item.Dimension, // Map Dimension if available
                   HTSCode: '',
                   ECCN: '',
                   UN: '',
@@ -2453,7 +2519,11 @@ export class CopilotchatbotService {
               Sno: 1,
               HU: res.HU, // Example HU, map as needed
               Weight: totalWeight.toString(),
-              Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension, // Add dimension from response if available
+              Dimension:
+                res.ItemsInfo?.[0]?.Dimension === 'Select'
+                  ? ''
+                  : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] ||
+                    res.ItemsInfo?.[0]?.Dimension, // Add dimension from response if available
               PackageSpecialServiceTyeps: [],
             }));
 
@@ -2470,7 +2540,7 @@ export class CopilotchatbotService {
 
             console.log('Updated Shipment Data:', this.shipment);
             // Call BookShipment as before
-            this.makeAPIcallFeight(this.shipment,msg);
+            this.makeAPIcallFeight(this.shipment, msg);
 
             console.log(this.shipment);
           }
@@ -2592,7 +2662,7 @@ export class CopilotchatbotService {
 
             // Ensure Items (products) stay the same unless specifically updated
             delete shipmentData.Items;
-            
+
             // Assign the updated shipmentData back to this.shipment
             this.shipment = shipmentData;
 
@@ -2603,140 +2673,152 @@ export class CopilotchatbotService {
             // Call BookShipment as before
             let messagereturn: string = '';
             try {
-              this.xfservice.BookShipment(this.shiprequest,this.shiprequest.CarrierDetails.Carrier).pipe(
-                catchError((error) => {
-                  let errorMessage = 'An unexpected error occurred.';
-              
-                  // Check if the error response is HTML content
-                  if (typeof error.error === 'string' && error.error.startsWith('<!DOCTYPE html>')) {
-                    // Use a regular expression to capture the first line in the <pre> tag
-                    const firstLineMatch = error.error.match(/<pre>\s*([^<]+)<br>/);
-                    
-                    if (firstLineMatch && firstLineMatch[1]) {
-                      // Extracted first line message
-                      errorMessage = firstLineMatch[1].trim();
+              this.xfservice
+                .BookShipment(
+                  this.shiprequest,
+                  this.shiprequest.CarrierDetails.Carrier
+                )
+                .pipe(
+                  catchError((error) => {
+                    let errorMessage = 'An unexpected error occurred.';
+
+                    // Check if the error response is HTML content
+                    if (
+                      typeof error.error === 'string' &&
+                      error.error.startsWith('<!DOCTYPE html>')
+                    ) {
+                      // Use a regular expression to capture the first line in the <pre> tag
+                      const firstLineMatch =
+                        error.error.match(/<pre>\s*([^<]+)<br>/);
+
+                      if (firstLineMatch && firstLineMatch[1]) {
+                        // Extracted first line message
+                        errorMessage = firstLineMatch[1].trim();
+                      }
+                    } else if (error.message) {
+                      // Fallback to error message if available
+                      errorMessage = error.message;
                     }
-                  } else if (error.message) {
-                    // Fallback to error message if available
-                    errorMessage = error.message;
-                  }
-              
-                  // Send the extracted error message as a bot response
-                  const userMessage = new Message('bot', errorMessage, 'custom-text');
-                  this.conversation.next([userMessage]);
-              
-                  // Return an observable with a user-friendly error
-                  return of({ status: 'Error', message: errorMessage });
-                })
-              ).subscribe((shipresponse) => {
-                // Existing BookShipment logic
-                console.log(
-                  'Shipment_Response: ' + JSON.stringify(shipresponse)
-                );
-                let error = '';
-                const shippingDocument = shipresponse.shippingDocuments?.find(
-                  (doc: any) =>
-                    doc.contentType === 'LABEL' || doc.contentType === 'Label'
-                );
-                if (shippingDocument && shippingDocument.encodedLabel) {
-                  this.imagecode = this.sanitizer.bypassSecurityTrustResourceUrl(
-                    'data:application/pdf;base64,' + shippingDocument.encodedLabel
-                  );
-                  // this.conversation.next([
-                  //   new Message(
-                  //     'bot',
-                  //     {
-                  //       contentType: shippingDocument.contentType, // The type is already 'LABEL'
-                  //       status: shipresponse.status,
-                  //       docType: shippingDocument.docType, // Assuming the docType is PNG, adjust as needed
-                  //       encodedLabel: shippingDocument.encodedLabel, // Use the base64-encoded string from the API
-                  //       copilotInputMsg: msg,
-                  //     },
-                  //     'shipping-label'
-                  //   ),
-                  // ]);
-                  const userMessage = new Message(
-                    'bot',
-                    {
-                      docType: shippingDocument.docType, 
-                      content:this.imagecode,
-                    },
-                    'image'
-                  );
-                  setTimeout(() => {
-                    this.conversation.next([userMessage]);
-                    
-                  }, 200);
-                }
-                if (shipresponse.status == 'Error') {
-                  shipresponse.Errors.forEach((err: any) => {
-                    error = err;
-                    messagereturn = err;
+
+                    // Send the extracted error message as a bot response
                     const userMessage = new Message(
                       'bot',
-                      messagereturn,
+                      errorMessage,
                       'custom-text'
                     );
                     this.conversation.next([userMessage]);
-                    return error;
-                  });
-                } else if (shipresponse.status == 'Success') {
-                  this.shiprequest = shipresponse;
-                  console.log(shipresponse);
-                  this.shipment = shipresponse.HeaderInfo.Status = 'Shipped';
 
-                  // Object.keys(this.shiprequest.HeaderInfo).forEach((key) => {
-
-                  //     console.log(key + '   ' + this.shiprequest.HeaderInfo[key])
-                  //     this.shiprequest[key] = this.shiprequest.HeaderInfo[key]
-
-                  //     console.log(this.shiprequest[key])
-                  //   })
-
-                  //   Object.keys(this.shiprequest.CarrierDetails).forEach((key) => {
-
-                  //     console.log(key + '   ' + this.shiprequest.CarrierDetails[key])
-                  //     this.shiprequest[key] = this.shiprequest.CarrierDetails[key]
-
-                  //     console.log(this.shiprequest[key])
-                  //   })
-
-                  var manifestship = JSON.parse(
-                    JSON.stringify(this.shiprequest)
+                    // Return an observable with a user-friendly error
+                    return of({ status: 'Error', message: errorMessage });
+                  })
+                )
+                .subscribe((shipresponse) => {
+                  // Existing BookShipment logic
+                  console.log(
+                    'Shipment_Response: ' + JSON.stringify(shipresponse)
                   );
-
-                  this.xfservice
-                    .SaveShipment(manifestship)
-                    .subscribe((sdata) => {
-                      this.messageService.add({
-                        key: 'tc',
-                        severity: 'success',
-                        summary: 'Shipment',
-                        detail: 'Shipment Processed Successfully',
-                      });
-                      let successmsg = 'Shipment Processed Successfully';
-                      messagereturn = successmsg;
-                      const botMessage = new Message(
+                  let error = '';
+                  const shippingDocument = shipresponse.shippingDocuments?.find(
+                    (doc: any) =>
+                      doc.contentType === 'LABEL' || doc.contentType === 'Label'
+                  );
+                  if (shippingDocument && shippingDocument.encodedLabel) {
+                    this.imagecode =
+                      this.sanitizer.bypassSecurityTrustResourceUrl(
+                        'data:application/pdf;base64,' +
+                          shippingDocument.encodedLabel
+                      );
+                    // this.conversation.next([
+                    //   new Message(
+                    //     'bot',
+                    //     {
+                    //       contentType: shippingDocument.contentType, // The type is already 'LABEL'
+                    //       status: shipresponse.status,
+                    //       docType: shippingDocument.docType, // Assuming the docType is PNG, adjust as needed
+                    //       encodedLabel: shippingDocument.encodedLabel, // Use the base64-encoded string from the API
+                    //       copilotInputMsg: msg,
+                    //     },
+                    //     'shipping-label'
+                    //   ),
+                    // ]);
+                    const userMessage = new Message(
+                      'bot',
+                      {
+                        docType: shippingDocument.docType,
+                        content: this.imagecode,
+                      },
+                      'image'
+                    );
+                    setTimeout(() => {
+                      this.conversation.next([userMessage]);
+                    }, 200);
+                  }
+                  if (shipresponse.status == 'Error') {
+                    shipresponse.Errors.forEach((err: any) => {
+                      error = err;
+                      messagereturn = err;
+                      const userMessage = new Message(
                         'bot',
                         messagereturn,
                         'custom-text'
                       );
-                      
-                      setTimeout(() => {
-                        this.conversation.next([botMessage]);
-                        this.loadingService.hide();
-                      }, 2000);
+                      this.conversation.next([userMessage]);
+                      return error;
                     });
-                }
+                  } else if (shipresponse.status == 'Success') {
+                    this.shiprequest = shipresponse;
+                    console.log(shipresponse);
+                    this.shipment = shipresponse.HeaderInfo.Status = 'Shipped';
 
-                console.log(
-                  'Shipment_Response: ' + JSON.stringify(shipresponse)
-                );
-              });
-            } catch (error) {
-              
-            }
-            
+                    // Object.keys(this.shiprequest.HeaderInfo).forEach((key) => {
+
+                    //     console.log(key + '   ' + this.shiprequest.HeaderInfo[key])
+                    //     this.shiprequest[key] = this.shiprequest.HeaderInfo[key]
+
+                    //     console.log(this.shiprequest[key])
+                    //   })
+
+                    //   Object.keys(this.shiprequest.CarrierDetails).forEach((key) => {
+
+                    //     console.log(key + '   ' + this.shiprequest.CarrierDetails[key])
+                    //     this.shiprequest[key] = this.shiprequest.CarrierDetails[key]
+
+                    //     console.log(this.shiprequest[key])
+                    //   })
+
+                    var manifestship = JSON.parse(
+                      JSON.stringify(this.shiprequest)
+                    );
+
+                    this.xfservice
+                      .SaveShipment(manifestship)
+                      .subscribe((sdata) => {
+                        this.messageService.add({
+                          key: 'tc',
+                          severity: 'success',
+                          summary: 'Shipment',
+                          detail: 'Shipment Processed Successfully',
+                        });
+                        let successmsg = 'Shipment Processed Successfully';
+                        messagereturn = successmsg;
+                        const botMessage = new Message(
+                          'bot',
+                          messagereturn,
+                          'custom-text'
+                        );
+
+                        setTimeout(() => {
+                          this.conversation.next([botMessage]);
+                          this.loadingService.hide();
+                        }, 2000);
+                      });
+                  }
+
+                  console.log(
+                    'Shipment_Response: ' + JSON.stringify(shipresponse)
+                  );
+                });
+            } catch (error) {}
 
             console.log(this.shipment);
           }
@@ -2748,7 +2830,7 @@ export class CopilotchatbotService {
           // Show error toast
         }
       );
-      this.products=[];
+      this.products = [];
     }
   }
 
@@ -2805,20 +2887,19 @@ export class CopilotchatbotService {
             deducted: false, // Add any other necessary fields
             Quantity: item.Quantity,
             UnitWeight: item.UnitWeight,
-            Dimension: item.Dimension
+            Dimension: item.Dimension,
           });
         });
-        if(docdata[0]?.details.Packages.length !== 0){
-          this.makeAPIcallFeight(this.shipment,msg);
-        }else{
+        if (docdata[0]?.details.Packages.length !== 0) {
+          this.makeAPIcallFeight(this.shipment, msg);
+        } else {
           this.packAllItems(this.shiprequest, 'RATE', msg);
         }
-
       }
     });
   }
 
-  makeAPIcallFeight(shipment,msg): void {
+  makeAPIcallFeight(shipment, msg): void {
     this.FreightShopResult = [];
     this.xfservice.getLocationMasterData().subscribe((data) => {
       this.LocationMasterData = data;
@@ -2952,22 +3033,33 @@ export class CopilotchatbotService {
                   });
                   console.log('Combined Responses:', this.FreightShopResult);
                   const rateData = this.FreightShopResult;
-                  const formattedData = rateData.map(item => {
-                    const publishedFreight =  Number(item.publishedFreight).toFixed(2);
-                    const discountFreight =  Number(item.discountFreight*0.7).toFixed(2);
-                    return{
+                  const formattedData = rateData.map((item) => {
+                    const publishedFreight = Number(
+                      item.publishedFreight
+                    ).toFixed(2);
+                    const discountFreight = Number(
+                      item.discountFreight * 0.7
+                    ).toFixed(2);
+                    return {
                       Carrier: item.Carrier,
                       serviceName: item.serviceName,
                       publishedFreight: `$${publishedFreight}`,
                       discountFreight: `$${discountFreight}`,
-                      expectedDeliveryDate: this.utilityService.formatDateToMMDDYYYYWithDay(item.expectedDeliveryDate),
-                      transitDays: this.utilityService.getTransitDays(item.expectedDeliveryDate)
-                    }});
+                      expectedDeliveryDate:
+                        this.utilityService.formatDateToMMDDYYYYWithDay(
+                          item.expectedDeliveryDate
+                        ),
+                      transitDays: this.utilityService.getTransitDays(
+                        item.expectedDeliveryDate
+                      ),
+                    };
+                  });
                   const rateColumns = this.utilityService.getRateColumns();
                   // const widths = this.utilityService.calculateColumnWidths(data, this.copilotColumns);
                   // const transformedData = this.buildDataArray( rateData,this.utilityService);
                   // this.calculateWidthsAndEmit(rateData, rateColumns,'copilot-rate-json-array');
-                  const columnWidth = this.utilityService.calculateColumnWidths(formattedData);
+                  const columnWidth =
+                    this.utilityService.calculateColumnWidths(formattedData);
                   const firstFiveColumnWidth =
                     columnWidth['Carrier'] +
                     columnWidth['serviceName'] +
@@ -3189,7 +3281,7 @@ export class CopilotchatbotService {
       // API call to fetch shipping information
       this.ShipNowService.doShippingbyNameCopilot(refactor).subscribe(
         (res) => {
-          // Success handling 
+          // Success handling
           console.log(res);
           if (res.responseCode === '1001') {
             let resmsg: any = `I cannot find any company with the name ${refactor[1]}, please enter the full name.`;
