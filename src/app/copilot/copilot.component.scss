@@ -1014,6 +1014,16 @@ body {
 .p-dialog {
   max-height: 80vh; /* Adjust the height if needed */
 }
+.fedexlogo,  .dhlLogo, .uspslogo {
+  width: 50px;
+  height: 25px;
+  margin-right: 20px;
+}
+.upslogo{
+  width: 30px;
+  height: 25px;
+  margin-right: 20px;
+}
 
 // .message-container-open {
 //   margin-bottom: 10px; /* Adds some space between messages */

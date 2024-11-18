@@ -3,7 +3,7 @@
     <!-- Quick Actions (inside scrollable area) -->
     <div class="chat-container" #chatmaincontainer>
       <!-- Logo at the center -->
-      
+
 
       <div class="chatboxcontainer"
         [ngClass]="{'messageCont-closed': isSidebarOpen, 'messageCont-open': !isSidebarOpen}" #chatContainer>
@@ -43,12 +43,14 @@
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
             <!-- <img [src]="message.content" alt="Chatbot Image" /> -->
-            <div>  
+            <div>
               <!-- Show image if docType is not PDF -->
-              <img *ngIf="message.content.docType !== 'PDF'" class="carrierlabel-img" [src]="message.content.content" type="application/img" [ngStyle]="{ 'max-width': '45vw', 'max-height': '14vw' }" />
-      
+              <img *ngIf="message.content.docType !== 'PDF'" class="carrierlabel-img" [src]="message.content.content"
+                type="application/img" [ngStyle]="{ 'max-width': '45vw', 'max-height': '14vw' }" />
+
               <!-- Show PDF in iframe if docType is PDF -->
-              <iframe *ngIf="message.content.docType === 'PDF'" [src]="message.content.content" type="application/pdf" class="carrierlabel-img" >
+              <iframe *ngIf="message.content.docType === 'PDF'" [src]="message.content.content" type="application/pdf"
+                class="carrierlabel-img">
               </iframe>
               <!-- <div *ngIf="message.content.docType === 'PDF'" class="pdf-container">
                 <canvas #pdfCanvas></canvas>
@@ -118,7 +120,7 @@
             <div class="copilot-logo">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
-            <div class="copilot-main-container">
+            <div class="copilot-main-container">da
               <!-- Header Section -->
               <div class="bot-response-title">
                 <!-- <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" /> -->
@@ -167,24 +169,6 @@
             </div>
 
           </div>
-          <!-- copilot JSON Array Grid -->
-          <!-- <div *ngIf="message.type === 'copilot-json-array'" class="copilot-flex-container">
-            <div class="copilot-logo">
-              <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
-            </div>
-            <div class="copilot-main-container">
-              
-              <div class="bot-response-title">
-
-                <span>Details found for - {{ message.content.copilotInputMsg }}</span>
-              </div>
-               <ng-container #tableContainer></ng-container>
-              <div class="download" (click)="downloadExcel(message)">
-                <img src="../../assets/images/iconoir_download.png" alt="excel download">
-              </div>
-            </div>
-
-          </div> -->
 
           <!-- copilot Simple JSON Array Grid -->
 
@@ -197,8 +181,14 @@
             </div>
             <div class="copilot-main-container">
               <!-- Header Section -->
-              <div class="bot-response-title">
-
+              <div class="bot-response-title" *ngIf="message.content.carrier === 'ups'">
+                <img class="upslogo" src="assets/images/ups.png" alt="UPS Logo" /> <span> {{message.content.tracking}}</span>
+              </div>
+              <div class="bot-response-title" *ngIf="message.content.carrier === 'fedex'">
+                <img class="fedexlogo" src="assets/images/fedex.png" alt="FedEx Logo" /> <span> {{message.content.tracking}}</span>
+              </div>
+              <div class="bot-response-title" *ngIf="message.content.carrier === 'no-track'" >
+                
                 <span>Details found for - {{ message.content.copilotInputMsg }}</span>
               </div>
 
@@ -271,91 +261,9 @@
             </div>
           </div>
 
-          <!-- copilot general JSON Array Grid -->
-          <div *ngIf="message.type === 'copilot-general-json-array'"
-          [ngClass]="{'darkcopilot-simple-json-array': isDarkTheme()}"
-          [ngStyle]="isDarkTheme() ? { 'background-color': 'transparent'}:{}"
-          class="copilot-flex-container copilot-simple-json-array">
-          <div class="copilot-logo">
-            <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
-          </div>
-          <div class="copilot-main-container">
-            <!-- Header Section -->
-            <div class="bot-response-title">
-              <span>Details found for - {{ message.content.copilotInputMsg }}</span>
-            </div>
-      
-            <div class="copilotcontent" #copilotSimpleTableContainer [ngClass]="{
-                'copilot-simple-json-array-multiple': message.content.content?.length > 1,
-                'copilot-simple-json-array-single': message.content.content?.length === 1,
-                'copilotlighttheme': !isDarkTheme(),
-                'copilotdarktheme': isDarkTheme(),
-                'issingleobject': message.content.content?.length === 1,
-              }">
-      
-              <p-table *ngIf="message.content.content?.length; else noDataMessage" #fsdt [value]="message.content.content"
-                  [style]="{ width: '100%' }" [scrollable]="true" responsiveLayout="stack" selectionMode="single"
-                  dataKey="serviceCode" [paginator]="false" [metaKeySelection]="false" class="freight-main-table">
-      
-                <ng-template pTemplate="header" let-columns>
-                  <tr>
-                    <th style="color: #030927 !important" pSortableColumn="Carrier">
-                      Carrier<p-sortIcon field="Carrier"></p-sortIcon>
-                    </th>
-                    <th style="color: #030927 !important" pSortableColumn="serviceName">
-                      Service Name<p-sortIcon field="serviceName"></p-sortIcon>
-                    </th>
-                    <th style="color: #030927 !important; text-align: right;" pSortableColumn="publishedFreight">
-                      Published Rate $<p-sortIcon field="publishedFreight"></p-sortIcon>
-                    </th>
-                    <th style="color: #030927 !important; text-align: right;" pSortableColumn="discountFreight">
-                      Discount Rate $<p-sortIcon field="discountFreight"></p-sortIcon>
-                    </th>
-                    <th style="color: #030927 !important; text-align: right;" pSortableColumn="expectedDeliveryDate">
-                      Estimated Arrival<p-sortIcon field="expectedDeliveryDate"></p-sortIcon>
-                    </th>
-                    <th style="color: #030927 !important; text-align: right;padding-right:15px !important;"
-                        pSortableColumn="transitDay">
-                      In-Days<p-sortIcon field="transitDay"></p-sortIcon>
-                    </th>
-                  </tr>
-                </ng-template>
-      
-                <ng-template pTemplate="body" let-rowData let-i="rowIndex">
-                  <tr style="height:60px !important">
-                    <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["Carrier"] }}</td>
-                    <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["serviceName"] || rowData["serviceCode"] }}</td>
-                    <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
-                      <span class="output-text-red">{{ rowData["publishedFreight"] | currency : rowData["currency"] }}</span>
-                    </td>
-                    <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
-                      <span class="output-text-red">{{ (rowData["discountFreight"] * 0.7) | currency : rowData["currency"] }}</span>
-                    </td>
-                    <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;">
-                      {{ rowData["expectedDeliveryDate"] | date: 'M/d/yy (EEE)' }}
-                    </td>
-                    <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;padding-right:15px !important;">
-                      {{ getTransitDays(rowData["expectedDeliveryDate"]) }}
-                    </td>
-                  </tr>
-                </ng-template>
-              </p-table>
-              
-              <ng-template #noDataMessage>
-                <div class="no-data-message">No data available</div>
-              </ng-template>
-      
-            </div>
-      
-            <div class="download" (click)="downloadSimpleExcel(message)"
-                [ngClass]="message.content.content?.length > 1 ? 'copilot-simple-json-array-multiple-download' : 'copilot-simple-json-array-single-download'">
-              <img *ngIf="!isDarkTheme()" src="../../assets/images/iconoir_download.png" alt="excel download">
-              <img *ngIf="isDarkTheme()" src="../../assets/images/backdarkDownload.png" alt="excel download">
-            </div>
-          </div>
-        </div>
+          <!-- Copilot selection Choice  JSON Array Grid -->
 
-          <div *ngIf="message.type === 'copilot-general-json-array'"
+          <div *ngIf="message.type === 'copilot-selection-json-array'"
             [ngClass]="{'darkcopilot-simple-json-array': isDarkTheme()}"
             [ngStyle]="isDarkTheme() ? { 'background-color': 'transparent'}:{}"
             class="copilot-flex-container copilot-simple-json-array">
@@ -369,86 +277,44 @@
                 <span>Details found for - {{ message.content.copilotInputMsg }}</span>
               </div>
 
-              <div class="copilotcontent" #copilotSimpleTableContainer [ngClass]="{
-                'copilot-simple-json-array-multiple': message.content.content?.length > 1,
-                'copilot-simple-json-array-single': message.content.content?.length !< 1,
-                'copilotlighttheme': !isDarkTheme(),
-                'copilotdarktheme': isDarkTheme(),
-                'issingleobject': message.content.content?.length === 1,
-              }">
+              <div class="copilotcontent" [ngClass]="{'copilotlighttheme': !isDarkTheme(),'copilotdarktheme': isDarkTheme()}"
+                [ngStyle]="{ 'max-width.px': message.content.firstFiveColumnWidth, 'flex': '1' }"
+              >
+                <!-- Table Display for Multiple Objects -->
+                
+                  <div class="flex-row header-row" *ngIf="message.content.keys.length > 0">
+                    <div *ngFor="let key of message.content.keys" class="flex-item-header"
+                      [ngClass]="{ 'align-right': message.content.alignmentKeys[key] }"
+                      [ngStyle]="{ 'max-width.px': message.content.columnWidths[key], 'flex': '1' }">
+                      {{ key | titlecase }}
+                    </div>
+                  </div>
 
-
-                <p-table *ngIf="message.content.content.length" #fsdt [value]="message.content.content"
-                  [style]="{ width: '100%' }" [scrollable]="true" responsiveLayout="stack" selectionMode="single"
-                   dataKey="serviceCode" [paginator]="false"
-                  [metaKeySelection]="false" class="freight-main-table">
-
-                  <ng-template pTemplate="header" let-columns>
-                    <tr>
-                      
-                      <th style="color: #030927 !important" pSortableColumn="Carrier">
-                        Carrier<p-sortIcon field="Carrier"></p-sortIcon>
-                      </th>
-                      <th style=" color: #030927 !important" pSortableColumn="serviceName">
-                        Service Name<p-sortIcon field="serviceName"></p-sortIcon>
-                      </th>
-                      <th style="color: #030927 !important; text-align: right;" pSortableColumn="publishedFreight">
-                        Published Rate $<p-sortIcon field="publishedFreight"></p-sortIcon>
-                      </th>
-                      <th style=" color: #030927 !important; text-align: right;" pSortableColumn="discountFreight">
-                        Discount Rate $<p-sortIcon field="discountFreight"></p-sortIcon>
-                      </th>
-                      <th style=" color: #030927 !important; text-align: right;" pSortableColumn="expectedDeliveryDate">
-                        Estimated Arrival<p-sortIcon field="expectedDeliveryDate"></p-sortIcon>
-                      </th>
-                      <th style=" color: #030927 !important; text-align: right;padding-right:15px !important;"
-                        pSortableColumn="transitDay">
-                        In-Days<p-sortIcon field="transitDay"></p-sortIcon>
-                      </th>
-                    </tr>
-                  </ng-template>
-
-                  <ng-template pTemplate="body" let-rowData let-i="rowIndex">
-                    <tr
-                      
-                      style="height:60px !important">
-                      
-                      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["Carrier"] }}</td>
-                      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["serviceName"] ||
-                        rowData["serviceCode"] }}</td>
-                      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
-                        <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
-                          
-                          {{ rowData["publishedFreight"] | currency : rowData["currency"] }}
-                        </span>
-                      </td>
-                      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
-                        <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
-                          {{ (rowData["discountFreight"] * 0.7) | currency : rowData["currency"] }}
-                        </span>
-                      </td>
-                      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;">
-                        {{ rowData["expectedDeliveryDate"] | date: 'M/d/yy (EEE)' }}
-                      </td>
-                      <td
-                        style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;padding-right:15px !important;">
-                        {{ getTransitDays(rowData["expectedDeliveryDate"]) }}
-                      </td>
-                    </tr>
-                  </ng-template>
-                </p-table>
+                  <ng-container *ngIf="message.content.content?.length > 0; else noDataMessage">
+                    <div *ngFor="let item of message.content.content; let i = index" class="flex-row">
+                      <div *ngFor="let key of message.content.keys" class="flex-item"
+                        [ngClass]="{'align-right': isNumber(item[key])}" [ngStyle]="{ 
+                       'max-width.px': message.content.columnWidths[key], 
+                       'flex': '1',
+                        
+                     }">
+                        {{ item[key] || 'N/A' }}
+                      </div>
+                    </div>
+                  </ng-container>
+                
                 <ng-template #noDataMessage>
                   <div class="no-data-message">No data available</div>
                 </ng-template>
               </div>
 
-              <div class="download" (click)="downloadSimpleExcel(message)"
-                [ngClass]="message.content.content?.length > 1 ? 'copilot-simple-json-array-multiple-download' : 'copilot-simple-json-array-single-download'">
+              <div class="download copilot-simple-json-array-multiple-download" (click)="downloadSimpleExcel(message)">
                 <img *ngIf="!isDarkTheme()" src="../../assets/images/iconoir_download.png" alt="excel download">
                 <img *ngIf="isDarkTheme()" src="../../assets/images/backdarkDownload.png" alt="excel download">
               </div>
             </div>
           </div>
+
 
           <!-- JSON Array Weight -->
           <div *ngIf="message.type === 'json-array-Weight'" [innerHTML]="message.content"
@@ -603,7 +469,7 @@
               </div>
             </ng-container>
           </div>
-          
+
         </div>
 
         <!-- <div class="input-group-wrapper" 
@@ -619,9 +485,9 @@
         </div> -->
 
 
-        
+
       </div>
-      
+
     </div>
     <div class="cardsContainer">
       <ng-container *ngIf="showLogo && isInputGroupWrapper">
@@ -641,7 +507,8 @@
         <div class="input-group-wrapper showlogchat" [ngStyle]="isDarkTheme() ? { 'background-color': '#212121'}:{}"
           [ngClass]="{'margin-left-open': isSidebarOpen, 'margin-left-closed': !isSidebarOpen}">
           <div class="p-inputgroup input-group-wrapper-child p-input-icon-right">
-            <div class="connect-container" #connectContainerLog *ngIf="showConnectCard" [ngStyle]="isDarkTheme() ? { 'background-color': '#212121', 'border': '1px solid #757575'}:{}">
+            <div class="connect-container" #connectContainerLog *ngIf="showConnectCard"
+              [ngStyle]="isDarkTheme() ? { 'background-color': '#212121', 'border': '1px solid #757575'}:{}">
               <div class="connect-card" *ngFor="let item of connectList">
                 <img [src]="item.icon" alt="{{ item.label }}" />
                 <span>{{ item.label }}</span>
@@ -652,12 +519,11 @@
               </div>
             </div>
             <img class="chain-link-icon" src="assets/images/chain-link.png" (click)="toggleConnectPop()"
-              *ngIf="!isDarkTheme()"  />
+              *ngIf="!isDarkTheme()" />
             <img class="chain-link-icon" *ngIf="isDarkTheme()" src="assets/images/chainLinkDark.png"
-              (click)="toggleConnectPop()"/>
-            <input class="copilotinput" [(ngModel)]="value"
-              placeholder={{getTimeOfDay()}} (keyup.enter)="sendMessage()" type="text"
-              aria-label="Recipient's username" aria-describedby="button-addon2" />
+              (click)="toggleConnectPop()" />
+            <input class="copilotinput" [(ngModel)]="value" placeholder={{getTimeOfDay()}} (keyup.enter)="sendMessage()"
+              type="text" aria-label="Recipient's username" aria-describedby="button-addon2" />
             <i class="fa-solid fa-circle-arrow-up" (click)="sendMessage()"></i>
             <!-- Triggers API call when icon is clicked -->
           </div>
@@ -665,43 +531,44 @@
       </ng-container>
     </div>
     <div class="input-group-wrapper" *ngIf="!showLogo && !isInputGroupWrapper"
-        [ngStyle]="isDarkTheme() ? { 'background-color': '#212121'}:{}"
-        [ngClass]="{'margin-left-open': isSidebarOpen, 'margin-left-closed': !isSidebarOpen, 'not-show-logo': !showLogo}">
-        
-        
-        <div class="p-inputgroup input-group-wrapper-child p-input-icon-right">
-          <div class="connect-container" #connectContainer *ngIf="showConnect" [ngStyle]="isDarkTheme() ? { 'background-color': '#212121', 'border': '1px solid #757575'}:{}">
-            <div class="connect-card" *ngFor="let item of connectList">
-              <img [src]="item.icon" alt="{{ item.label }}" />
-              <span>{{ item.label }}</span>
-            </div>
-            <div class="upload-container">
-              <img src="assets/images/file-upload.png" alt="file upload" />
-              <span>Upload from Computer</span>
-            </div>
-          </div>
-          <img class="chain-link-icon" *ngIf="!isDarkTheme()" src="assets/images/chain-link.png"
-            (click)="toggleConnectPopup()" #chainIcon />
-          <img class="chain-link-icon" *ngIf="isDarkTheme()" src="assets/images/chainLinkDark.png"
-            (click)="toggleConnectPopup()" />
+      [ngStyle]="isDarkTheme() ? { 'background-color': '#212121'}:{}"
+      [ngClass]="{'margin-left-open': isSidebarOpen, 'margin-left-closed': !isSidebarOpen, 'not-show-logo': !showLogo}">
 
-          <input class="copilotinput" [(ngModel)]="value" placeholder={{getTimeOfDay()}}
-            (keyup.enter)="sendMessage()" type="text" aria-label="Recipient's username"
-            aria-describedby="button-addon2" />
-          <i class="fa-solid fa-circle-arrow-up" (click)="sendMessage()"></i>
+
+      <div class="p-inputgroup input-group-wrapper-child p-input-icon-right">
+        <div class="connect-container" #connectContainer *ngIf="showConnect"
+          [ngStyle]="isDarkTheme() ? { 'background-color': '#212121', 'border': '1px solid #757575'}:{}">
+          <div class="connect-card" *ngFor="let item of connectList">
+            <img [src]="item.icon" alt="{{ item.label }}" />
+            <span>{{ item.label }}</span>
+          </div>
+          <div class="upload-container">
+            <img src="assets/images/file-upload.png" alt="file upload" />
+            <span>Upload from Computer</span>
+          </div>
         </div>
+        <img class="chain-link-icon" *ngIf="!isDarkTheme()" src="assets/images/chain-link.png"
+          (click)="toggleConnectPopup()" #chainIcon />
+        <img class="chain-link-icon" *ngIf="isDarkTheme()" src="assets/images/chainLinkDark.png"
+          (click)="toggleConnectPopup()" />
+
+        <input class="copilotinput" [(ngModel)]="value" placeholder={{getTimeOfDay()}} (keyup.enter)="sendMessage()"
+          type="text" aria-label="Recipient's username" aria-describedby="button-addon2" />
+        <i class="fa-solid fa-circle-arrow-up" (click)="sendMessage()"></i>
       </div>
+    </div>
   </div>
 
   <!-- Dialog for showing large image -->
   <p-dialog header="Ship Image" [modal]="true" [(visible)]="openImageDialog"
     [style]="{ width: '400px', minHeight: '600px' }" draggable="false">
     <div class="content">
-      <div class="ship-image"  *ngIf="shipImageContent?.docType === 'PNG' || shipImageContent?.docType === 'JPG'">
+      <div class="ship-image" *ngIf="shipImageContent?.docType === 'png' || shipImageContent?.docType === 'jpg'">
         <img [src]="shipImageContent.content" alt="Chatbot Image" />
       </div>
-      <div class="ship-image"  *ngIf="shipImageContent?.docType === 'PDF'">
-        <iframe  [src]="shipImageContent.content" type="application/pdf" class="carrierlabel-img" style="width: 100%; height: 100%; border: none; overflow: hidden;" >
+      <div class="ship-image" *ngIf="shipImageContent?.docType === 'PDF'">
+        <iframe [src]="shipImageContent.content" type="application/pdf" class="carrierlabel-img"
+          style="width: 100%; height: 100%; border: none; overflow: hidden;">
         </iframe>
       </div>
     </div>
