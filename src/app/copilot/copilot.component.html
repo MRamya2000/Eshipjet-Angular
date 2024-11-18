@@ -181,8 +181,14 @@
             </div>
             <div class="copilot-main-container">
               <!-- Header Section -->
-              <div class="bot-response-title">
-
+              <div class="bot-response-title" *ngIf="message.content.carrier === 'ups'">
+                <img class="upslogo" src="assets/images/ups.png" alt="UPS Logo" /> <span> {{message.content.tracking}}</span>
+              </div>
+              <div class="bot-response-title" *ngIf="message.content.carrier === 'fedex'">
+                <img class="fedexlogo" src="assets/images/fedex.png" alt="FedEx Logo" /> <span> {{message.content.tracking}}</span>
+              </div>
+              <div class="bot-response-title" *ngIf="message.content.carrier === 'no-track'" >
+                
                 <span>Details found for - {{ message.content.copilotInputMsg }}</span>
               </div>
 
