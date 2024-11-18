@@ -111,6 +111,8 @@ import { TokenInterceptor } from './token.interceptor';
 
 import { AppComponent } from './app.component';
 import { LoginComponent } from './login/login.component';
+import { bLoginComponent } from './blogin/blogin.component';
+
 import { AppMainComponent } from './app-main/app-main.component';
 import { AppTopBarComponent } from './app-top-bar/app-top-bar.component';
 import { AppProfileComponent } from './app-profile/app-profile.component';
@@ -202,6 +204,7 @@ import { ConsolidationTableComponent } from './pages/consolidation-table/consoli
   declarations: [
         AppComponent,
         LoginComponent,
+        bLoginComponent,
         AppMainComponent,
         AppTopBarComponent,
         AppProfileComponent,

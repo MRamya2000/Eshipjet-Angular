@@ -1,6 +1,8 @@
 import { Component, NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LoginComponent } from './login/login.component';
+import { bLoginComponent } from './blogin/blogin.component';
+
 import { AppMainComponent } from './app-main/app-main.component';
 import { DashBoardComponent } from './dash-board/dash-board.component';
 import { DashBoardsComponent } from './dash-boards/dash-boards.component';
@@ -48,6 +50,7 @@ import { DefaultConfigurationComponent } from './default-configuration/default-c
 const routes: Routes = [
   { path: '', component: LoginComponent },
   { path: 'slogin', component: SloginComponent },
+  { path: 'blogin', component: bLoginComponent },
   { path: 'payment', component: PaymentComponent },
   {
     path: 'home',
