@@ -889,7 +889,7 @@ export class ShipRequestComponent implements OnInit {
     this.filterShipment = {
       carrierName: shipRequest.CarrierDetails.Carrier,
       trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
-      service: shipRequest.CarrierDetails.ServiceName,
+      service: filteredService?.ServiceName,
       deliveredTo: shipRequest.ShipTo.COMPANY,
       shipDate: shipRequest.HeaderInfo.ShipDate
         ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate)
