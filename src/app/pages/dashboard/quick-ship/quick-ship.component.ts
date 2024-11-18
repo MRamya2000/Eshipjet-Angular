@@ -3054,6 +3054,9 @@ getOpenOrders()
  this.xfservice.getOpenOrders(payload).subscribe((data) => {
   console.log(data?.[0]?.details.HeaderInfo.Status);
   let status = data?.[0]?.details.HeaderInfo.Status;
+  let carrier = data?.[0]?.details.CarrierDetails.Carrier;
+  let ServiceName = data?.[0]?.details.CarrierDetails.ServiceName;
+
   if(status === "Shipped")
   {
     this.voidBtnEnable = true;
@@ -3066,6 +3069,18 @@ getOpenOrders()
     });
     return;  // Exit if already processing
   }
+  if((carrier === "" || carrier === null) && (ServiceName === null || ServiceName === "") )
+    {
+      this.voidBtnEnable = true;
+      this.shipbtnDisable = true;
+      this.messageService.add({
+        key: 'tc',
+        severity: 'error',
+        summary: 'Quick Ship',
+        detail: 'Carrier and Service is not selected please choose Carrier and Service.',
+      });
+      return;  // Exit if already processing
+    }
   if(data.length > 0)
   {
 
