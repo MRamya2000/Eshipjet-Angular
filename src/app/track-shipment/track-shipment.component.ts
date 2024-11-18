@@ -602,10 +602,10 @@ export class TrackShipmentComponent implements OnInit {
 
   closeSidebar() {
     this.displaySidebar = false;
-    // this.zIndexService.setZIndex(false);
-    setTimeout(() => {
-      this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
-    }, 1500); // 1500 milliseconds = 1.5 seconds
+    this.zIndexService.setZIndex(false);
+    // setTimeout(() => {
+    //   this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
+    // }, 1500); // 1500 milliseconds = 1.5 seconds
 
   }
 

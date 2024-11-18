@@ -327,6 +327,7 @@ export class ShipRequestComponent implements OnInit {
     { status: 'In-Transit', image: 'assets/images/statusProgress.png' },
     { status: 'Shipped', image: 'assets/images/statusProgress.png' },
   ];
+  carrierServices:any=[];
 
   constructor(
     private router: Router,
@@ -448,6 +449,15 @@ export class ShipRequestComponent implements OnInit {
           })
       this.isProgressDataAvl = true;
       this.locationData = data;
+      this.locationMasterData?.carrierconfiguration.forEach(item=>
+        {
+          
+            item.carrierServices.forEach(service=>{
+              service.CarrierName=item?.CarrierName
+            });
+          this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
+        }
+        )
       if (this.locationData != undefined) {
         this.resetFilter();
         this.applyFilter();
@@ -875,6 +885,7 @@ export class ShipRequestComponent implements OnInit {
       shipRequest.CarrierDetails['Carrier']?.toLocaleLowerCase();
     //
     const payload = GetStatusPayload(this.selectedCarrierType);
+    const filteredService=this.carrierServices.find(item=>item.ServiceCode==shipRequest.CarrierDetails.ServiceName)
     this.filterShipment = {
       carrierName: shipRequest.CarrierDetails.Carrier,
       trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
@@ -1079,10 +1090,10 @@ export class ShipRequestComponent implements OnInit {
   closeSidebar() {
     this.displaySidebar = false;
     this.showSidebarOverlay=false;
-    // this.zIndexService.setZIndex(false);
-    setTimeout(() => {
-      this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
-    }, 1500); // 1500 milliseconds = 1.5 seconds
+    this.zIndexService.setZIndex(false);
+    // setTimeout(() => {
+    //   this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
+    // }, 1500); // 1500 milliseconds = 1.5 seconds
 
   }
 
