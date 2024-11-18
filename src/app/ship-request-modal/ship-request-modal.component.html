@@ -705,6 +705,11 @@
     </div>
 </div>
 
+<!-- <app-modal *ngIf="showModal" 
+           [contentHtml]="modalContentHtml" 
+           (close)="closeModal()">
+</app-modal> -->
+
 <app-address-book-popup #addressBookpopup [refreshFlag]="refreshDataFlag" (onSelect)="handleAddressSelect($event)" (onClose)="handlePopupClose()">
 </app-address-book-popup>
 <app-ship-to *ngIf="loadAddressbook" #shipToPopup (formError)="AddAddressBookError($event)"
