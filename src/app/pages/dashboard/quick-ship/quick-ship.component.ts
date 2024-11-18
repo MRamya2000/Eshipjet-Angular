@@ -30,7 +30,7 @@ import { GetStatusPayload, GetStatusImageData, GetDateTimeFromNumber, formatTrac
 import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
 import { ThemeService } from 'src/app/theme.service';
 
-(pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
+(pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 interface ModuleConfig {
   [key: string]: string[];
 }

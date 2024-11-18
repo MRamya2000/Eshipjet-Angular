@@ -34,7 +34,7 @@ import { ShipNowService } from '../services/ship-now/ship-now.service';
 import { lastValueFrom } from 'rxjs';
 import { DomSanitizer } from '@angular/platform-browser';
 
-(pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
+(pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 interface ModuleConfig {
   [key: string]: string[];
 }

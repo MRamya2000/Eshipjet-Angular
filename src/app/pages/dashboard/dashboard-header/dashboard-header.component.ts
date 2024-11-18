@@ -49,7 +49,7 @@ import * as QRCode from 'qrcode';
 import * as pdfMake from 'pdfmake/build/pdfMake';
 import * as pdfFonts from 'pdfmake/build/vfs_fonts';
 
-(pdfMake as any).vfs = pdfFonts.pdfMake.vfs;import { lastValueFrom } from 'rxjs';
+(pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;import { lastValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard-header',

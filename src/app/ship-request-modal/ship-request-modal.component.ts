@@ -53,6 +53,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   @ViewChild(ShipToComponent) shipToPopup: ShipToComponent;
   @ViewChild('sidebarContent', { static: false }) sidebarContent!: ElementRef;
   @Input() shipments: any[] = []; userDetails: any;
+  // @ViewChild(AppModalComponent) appModalComponent: AppModalComponent;
 
 
   defaultClassValue='50';
@@ -451,6 +452,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
   safePdfUrl: SafeResourceUrl | null = null;
   isFreightShopLastCarrierCall: boolean;
   isFreightShopResultLoaded: boolean;
+
+  // modalContentHtml: string;
+  // showModal: boolean;
+
+  // contentHtml: string;
 
 
   constructor(
@@ -3238,11 +3244,34 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
   }
 
+  // printDocument(encodedLabel: string): void {
+
+  //   // let modalContentHtml = '';
+
+  //   if (this.shippingDocuments.docType === 'PNG' || this.shippingDocuments.docType === 'GIF') {
+  //     this.modalContentHtml = `
+  //       <img src="data:image/png;base64,${encodedLabel}" alt="Label" />
+  //     `;
+  //   } else if (this.shippingDocuments?.docType === 'PDF') {
+  //     this.modalContentHtml = `
+  //       <iframe width="100%" height="100%" src="data:application/pdf;base64,${encodedLabel}" style="border: none;"></iframe>
+  //     `;
+  //   }
+
+  //   this.showModal = true;
+  //   this.displayLabel = false;
+  // }
+
+  // closeModal() {
+  //   this.showModal = false;
+  //   this.refreshpage();
+  // }
+
+
   printDocument(encodedLabel: string): void {
-
-    let contentHtml = '';
-
-    if (this.shippingDocuments.docType === 'PNG' || this.shippingDocuments.docType === 'GIF' && this.shippingDocuments.encodedLabel) {
+    let contentHtml = ' ';
+    
+    if (this.shippingDocuments?.docType === 'PNG' || this.shippingDocuments?.docType === 'GIF' && this.shippingDocuments.encodedLabel) {
       // If the encoded label is an image (e.g., PNG, JPEG, etc.)
       contentHtml = `
         <img src="data:image/png;base64,${encodedLabel}" alt="Label" />
@@ -3254,9 +3283,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
       `;
     } 
 
-    const printWindow = window.open('', '_blank');
 
     if (encodedLabel) {
+      
+    const printWindow = window.open(' ', '_blank');
+    // window.focus();
+    
       printWindow.document.write(`
           <html>
               <head>
