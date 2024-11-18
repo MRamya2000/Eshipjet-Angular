@@ -260,6 +260,7 @@ export class AppTopBarComponent implements OnDestroy {
             'iVBORw0KGgoAAAANSUhEUgAAAA4AAAAQCAIAAACp9tltAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAVSURBVChTY/hPNBhVOqp0gJX+/w8AsF2df6BLlVIAAAAASUVORK5CYII=';
           this.isDataLoaded = true;
         }
+        this.resetForm();
       });
 
     /* this.xfservice.getxForms().subscribe((data) => {
@@ -455,12 +456,12 @@ export class AppTopBarComponent implements OnDestroy {
       if(this.configDataBackup?.[0]) {
         this.configFormData =  {
           id: this.configDataBackup[0].id,
-          ConnectTo: this.configDataBackup[0].ConnectTo,
-          OrderType: this.configDataBackup[0].OrderType,
-          ShipMethod: this.configDataBackup[0].ShipMethod,
-          "CreatedUser":  this.configDataBackup[0].CreatedUser,
-          "UpdatedUser":  this.udetails.user_id,
-          "CreatedDate": this.configDataBackup[0].CreatedDate,
+          ConnectTo: this.configDataBackup?.[0]?.ConnectTo,
+          OrderType: this.configDataBackup?.[0]?.OrderType,
+          ShipMethod: this.configDataBackup?.[0]?.ShipMethod,
+          "CreatedUser":  this.configDataBackup?.[0]?.CreatedUser,
+          "UpdatedUser":  this.udetails?.user_id,
+          "CreatedDate": this.configDataBackup?.[0]?.CreatedDate,
           "UpdatedDate":new Date(),
         }
         this.isEditFlag = true;
@@ -468,7 +469,6 @@ export class AppTopBarComponent implements OnDestroy {
         this.resetForm();
         this.isEditFlag = false;
       }
-      
     })
   }
 
