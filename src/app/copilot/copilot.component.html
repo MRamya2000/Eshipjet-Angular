@@ -563,7 +563,7 @@
   <p-dialog header="Ship Image" [modal]="true" [(visible)]="openImageDialog"
     [style]="{ width: '400px', minHeight: '600px' }" draggable="false">
     <div class="content">
-      <div class="ship-image" *ngIf="shipImageContent?.docType === 'png' || shipImageContent?.docType === 'jpg'">
+      <div class="ship-image" *ngIf="shipImageContent?.docType === 'PNG' || shipImageContent?.docType === 'jpg'">
         <img [src]="shipImageContent.content" alt="Chatbot Image" />
       </div>
       <div class="ship-image" *ngIf="shipImageContent?.docType === 'PDF'">
