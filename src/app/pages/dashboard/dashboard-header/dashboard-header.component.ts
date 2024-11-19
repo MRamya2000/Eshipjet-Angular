@@ -462,6 +462,7 @@ export class DashboardHeaderComponent implements OnInit {
   ngOnInit() {
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId
     this.initializeForm();
+    this.resetHistoryForm();
     // Listen to changes in the location dropdown
     this.filterForm.get('locationid').valueChanges.subscribe((selectedLocationId) => {
       this.filterCarriersByLocation(selectedLocationId);
@@ -563,27 +564,7 @@ export class DashboardHeaderComponent implements OnInit {
 
 
   removeFilter(): void {
-    // Reset the form fields to default values
-    this.filterForm.reset({
-      location: '',
-      carrier: '',
-      fromdate: '',
-      todate: '',
-      feederSystem: '',
-      deliveryNumber: '',
-      shipToCompany: '',
-      status: ''
-    });
-    const currentDate = new Date();
-    const nextWeekDate = new Date();
-    nextWeekDate.setDate(currentDate.getDate() - 6);
-
-    this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
-    this.filterForm.get('status').patchValue("Shipped");
-    this.filterForm.get('fromdate').patchValue(nextWeekDate);
-    this.filterForm.get('todate').patchValue(currentDate);
-    // Log that filters have been removed
-    // Reset the filtered data or perform any additional logic as needed
+    this.resetHistoryForm();
   }
   ngAfterViewInit(): void {
     // Focus the input field
@@ -705,22 +686,7 @@ export class DashboardHeaderComponent implements OnInit {
   private isInitialized = false;  // Track whether initialization has occurred
 
   getShipments(payload) {
-    if (!this.isInitialized) {  // Run initialization logic only once
-      const currentDate = new Date();
-      const nextWeekDate = new Date();
-      nextWeekDate.setDate(currentDate.getDate() - 6);
-
-      const nextDayDate = new Date();
-      nextDayDate.setDate(nextDayDate.getDate() + 2);
-
-      // Initialize filter form with default values
-      this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
-      this.filterForm.get('status').patchValue('Shipped');
-      this.filterForm.get('fromdate').patchValue(nextWeekDate);
-      this.filterForm.get('todate').patchValue(nextDayDate);
-      this.filterForm.get('carrier').patchValue('');
-      this.filterForm.get('feedersystem').patchValue('');
-
+     
       // Update the payload with the initial form values
       payload = this.filterForm.value;
 
@@ -736,34 +702,11 @@ export class DashboardHeaderComponent implements OnInit {
           locationid: this.filterForm.get('locationid').value,
           deliveryno: this.filterForm.get('deliveryno').value,
           shiptocompany: this.filterForm.get('shiptocompany').value,
-          rowstart: 0,
-          rowend: 50
-        }
-      };
-
-      // Mark as initialized after the first payload setup
-      this.isInitialized = true;
-    } else {
-      // If already initialized, use the updated payload from the form
-      payload = this.filterForm.value;
-
-      // Construct the formatted payload based on updated form values
-      this.formattedPayload = {
-        user_id: this.userName.body.user_id,
-        filters: {
-          fromdate: this.filterForm.get('fromdate').value,
-          todate: this.filterForm.get('todate').value,
-          carrier: this.filterForm.get('carrier').value,
-          status: this.filterForm.get('status').value,
-          feedersystem: this.filterForm.get('feedersystem').value,
-          locationid: this.filterForm.get('locationid').value,
-          deliveryno: this.filterForm.get('deliveryno').value,
-          shiptocompany: this.filterForm.get('shiptocompany').value,
           rowstart: this.startRowCount == 0 ? this.startRowCount : this.startRowCount - 1,
           rowend: this.endRowCount
         }
       };
-    }
+     
 
     // Check if the payload has changed before making the API request
     this.xfservice.getdatafromfilters(this.formattedPayload).subscribe(
@@ -2743,5 +2686,22 @@ TableformatTime(input: string): string {
     dropdown.filterValue = '';
   }
 
+  resetHistoryForm(){
+    const currentDate = new Date();
+    const nextWeekDate = new Date();
+    nextWeekDate.setDate(currentDate.getDate() - 6);
+
+    const nextDayDate = new Date();
+    nextDayDate.setDate(nextDayDate.getDate() + 2);
+
+    // Initialize filter form with default values
+    this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
+    this.filterForm.get('fromdate').patchValue(nextWeekDate);
+    this.filterForm.get('todate').patchValue(nextDayDate);
+    this.filterForm.get('carrier').patchValue('');
+    this.filterForm.get('feedersystem').patchValue('');
+    this.filterForm.get('status').patchValue('Shipped');
+
+  }
 
 }

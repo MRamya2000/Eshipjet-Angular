@@ -937,7 +937,7 @@
                 {{ rowData["expectedDeliveryDate"] | date: 'M/d/yy (EEE)' }}
             </td>
             <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;padding-right:15px !important;">
-                {{ getTransitDays(rowData["expectedDeliveryDate"]) }}
+                {{ rowData["transitDay"] }}
             </td>
         </tr>
     </ng-template>
