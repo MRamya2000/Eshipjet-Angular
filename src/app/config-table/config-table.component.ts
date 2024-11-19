@@ -57,10 +57,13 @@ throw new Error('Method not implemented.');
     console.log("this.isDarkTheme",this.isDarkTheme);
 
   });
-  if(this.router.url === '/home/quickShip')
+  if(this.router.url === '/home/quickShip' || this.router.url === '/home/quoteNow')
   {
+    console.log("came here");
     this.isQuickShipPage = true;
-  }  console.log(" this.this.router.url ", this.router.url);
+    this.themeService.setTheme("dark")
+  }  
+  console.log(" this.this.router.url ", this.router.url);
 
  //this.setScrollHeight();
   // console.log(this.displayedArray);

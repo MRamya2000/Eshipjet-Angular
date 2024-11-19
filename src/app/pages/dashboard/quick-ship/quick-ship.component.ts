@@ -1092,6 +1092,7 @@ export class QuickShipComponent {
   ngOnInit(): void {
     this.themeService.currentTheme$.subscribe((theme) => {
       this.currentTheme = theme;
+      console.log("theme", this.currentTheme);
       document.body.classList.toggle('dark-theme', theme === 'dark');
       document.body.classList.toggle('light-theme', theme === 'light');
     });
