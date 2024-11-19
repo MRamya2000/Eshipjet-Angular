@@ -2502,6 +2502,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
                   item.serviceName= filteredService.ServiceName;
                   this.FreightShopResult.push(item)
                 }
+                item.transitDay=this.getTransitDays(item.expectedDeliveryDate);
               });
             }
             if((CarrierDetails.length - 1) == i){
@@ -2860,27 +2861,28 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     // Validate the data
     if (this.validateData(payload)) {
+      payload.SoldTo = {
+        COMPANY: payload.ShipTo.COMPANY,
+        CONTACT: payload.ShipTo.CONTACT,
+        ADDRESS_LINE1: payload.ShipTo.ADDRESS_LINE1,
+        ADDRESS_LINE2: payload.ShipTo.ADDRESS_LINE2,
+        CITY: payload.ShipTo.CITY,
+        STATE: payload.ShipTo.STATE,
+        ZIPCODE: payload.ShipTo.ZIPCODE,
+        COUNTRY: payload.ShipTo.COUNTRY,
+        PHONE: payload.ShipTo.PHONE,
+        EMAIL: payload.ShipTo.EMAIL
+      };
 
       // Determine if it's an international shipment
-      const isInternational = payload.ShipTo.COUNTRY !== 'US';
+      // const isInternational = payload.ShipTo.COUNTRY !== 'US';
 
       // Set the SoldTo address (if international or mandatory)
-      if (!payload.SoldTo || !payload.SoldTo.STATE || !payload.SoldTo.COUNTRY) {
-        if (isInternational) {
-          payload.SoldTo = {
-            COMPANY: payload.ShipTo.COMPANY,
-            CONTACT: payload.ShipTo.CONTACT,
-            ADDRESS_LINE1: payload.ShipTo.ADDRESS_LINE1,
-            ADDRESS_LINE2: payload.ShipTo.ADDRESS_LINE2,
-            CITY: payload.ShipTo.CITY,
-            STATE: payload.ShipTo.STATE,
-            ZIPCODE: payload.ShipTo.ZIPCODE,
-            COUNTRY: payload.ShipTo.COUNTRY,
-            PHONE: payload.ShipTo.PHONE,
-            EMAIL: payload.ShipTo.EMAIL
-          };
-        }
-      }
+      // if (!payload.SoldTo || !payload.SoldTo.STATE || !payload.SoldTo.COUNTRY) {
+      //   if (isInternational) {
+         
+      //   }
+      // }
 
       if(this.shipment?.CarrierDetails?.Carrier === 'FedEx Freight'){
         const filteredCarrier = this.carrierAccounts.find(item=>item.CarrierName=='FedEx');
@@ -3020,9 +3022,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
           else
           {
             this.carrierFailed = false;
+            this.prepareAndSendShipRequest(response);
           }
 
-          this.prepareAndSendShipRequest(response);
         },
         error: (err) => {
           console.error('Error in API call:', err);

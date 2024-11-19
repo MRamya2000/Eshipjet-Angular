@@ -1652,6 +1652,7 @@ unmatchedArray:any = [];
                   item.serviceName= filteredService.ServiceName;
                   this.FreightShopResult.push(item)
                 }
+                item.transitDay=this.getTransitDays(item.expectedDeliveryDate);
               });
             }
             if((CarrierDetails.length - 1) == i){
@@ -1998,5 +1999,6 @@ unmatchedArray:any = [];
     shipDate.setMinutes(currentTime.getMinutes());
     shipDate.setSeconds(currentTime.getSeconds());
     shipDate.setMilliseconds(currentTime.getMilliseconds());
+    return shipDate;
   }
 }
