@@ -550,6 +550,17 @@ export class CopilotchatbotService {
               generateMarkup(svgs[index], box, boxes.length - 1, index)
             );
           });
+          // the below code is only for adjusting the scroll on the page 
+          this.conversation.next([
+            new Message(
+              'bot',
+              {
+                content: '',
+                copilotInputMsg:'',
+              },
+              ''
+            ),
+          ]);
           try {
             target.classList.add('svg-viewer');
           } catch {}
@@ -924,7 +935,7 @@ export class CopilotchatbotService {
     this.askQuestion(msg).subscribe({
       next: (data) => {
         // Verify 'details' key exists and is an object
-        if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeyword(msg, ['SHIP', 'Ship', 'ship'])) {
+        if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP', 'Ship', 'ship'])) {
           if (data && data.length > 0) {
             if (
               data[0].hasOwnProperty('details') &&
@@ -1128,6 +1139,12 @@ export class CopilotchatbotService {
 
   private containsKeyword(value: string, keywords: string[]): boolean {
     return keywords.some((keyword) => value.includes(keyword));
+  }
+  private containsKeywordShip(value: string, keywords: string[]): boolean {
+    return keywords.some((keyword) => {
+      const regex = new RegExp(`\\b${keyword}\\b`, 'i'); // Match whole words, case-insensitive
+      return regex.test(value);
+    });
   }
   getBotMessage(question: string) {
     let answer = this.messageMap[question];
