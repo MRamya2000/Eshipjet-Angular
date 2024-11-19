@@ -270,7 +270,7 @@ color: #484848 !important;
 }
 
 .cancelled-text {
-  color: red;
+  color:#B31B1B;
 }
 
 
@@ -295,18 +295,6 @@ th {
   z-index: 2 !important;
 }
 
-.quick-ship-table {
-  background: #2C2C2C !important;
-  color: #FFFFFF !important;
-  border-top: 2px solid #4CAF50 !important;
-  border-bottom: 2px solid #4CAF50 !important;
-  padding: 0.8rem !important;
-  text-align: left !important;
-  font-weight: bold !important;
-  position: sticky !important;
-  top: 0 !important;
-  z-index: 2 !important;
-}
 
 
 // .quick-ship-table th {
@@ -328,4 +316,97 @@ th:last-child {
   text-align: center !important;
   padding-right: 5px !important;
   border-left: 2px solid #4CAF50 !important; /* Separates the actions column visually */
+}
+
+.dark-theme :host ::ng-deep  .quick-ship-table {
+  background: #2C2C2C !important;
+  color: #FFFFFF !important;
+  border-top: 2px solid #4CAF50 !important;
+  border-bottom: 2px solid #4CAF50 !important;
+  padding: 0.8rem !important;
+  text-align: left !important;
+  font-weight: bold !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2 !important;
+}
+
+
+.actntbn{
+  position: sticky; 
+  right: 0; 
+  background: white; 
+  z-index: 1; 
+  padding-right: 5px;
+}
+
+.dark-theme :host ::ng-deep .actntbn{
+  position: sticky; 
+  right: 0; 
+  background: #212121 !important; 
+  z-index: 1; 
+  padding-right: 5px;
+}
+
+.dark-theme :host ::ng-deep .actionbtn > .p-splitbutton > .p-button {
+  border-right: 2px solid #767676 !important;
+  border-left: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  padding-right: 8px !important;
+  height: 24px;
+  padding-top: 7px !important;
+}
+
+
+
+
+.dark-theme :host ::ng-deep .actionbtn > .p-button-text > .p-button {
+  margin-left: 0px !important;
+  border-radius: 0 !important;
+  color: #767676 !important;
+  font-weight: bold !important;
+  // padding-right: 0px !important;
+  padding-left: 0px !important;
+  background-color: #212121 !important;
+}
+
+/* Styles for light theme */
+.light-theme .actionbtn > .p-button-text > .p-button {
+  margin-left: 0px !important;
+  border-radius: 0 !important;
+  color: #3276cb !important;
+  font-weight: bold !important;
+  padding-left: 0px !important;
+}
+
+.light-theme .actionbtn > .p-splitbutton > .p-button {
+  border-left: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  padding-right: 8px !important;
+  height: 24px;
+  padding-top: 7px !important;
+}
+
+/* Styles for dark theme */
+.dark-theme .actionbtn > .p-button-text > .p-button {
+  margin-left: 0px !important;
+  border-radius: 0 !important;
+  color: #767676 !important; /* Change color for dark theme */
+  font-weight: bold !important;
+  padding-left: 0px !important;
+  background-color: #212121 !important;
+}
+
+.dark-theme .actionbtn > .p-splitbutton > .p-button {
+  border-left: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  padding-right: 8px !important;
+  height: 24px;
+  padding-top: 7px !important;
 }

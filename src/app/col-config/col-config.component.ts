@@ -15,6 +15,7 @@ import { MessageService } from 'primeng/api';
 import { StorageService } from '../services/storage.service';
 import { UserDataService } from '../services/user-data.service';
 import { ERPSHIPService } from '../erpship.service';
+import { ThemeService } from '../theme.service';
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -40,6 +41,7 @@ export class ColConfigComponent {
   searchQuery = '';
   selectAll: boolean = true;
   isQuickShipUrl: boolean = false;
+  currentTheme :any;
   constructor(
     private router: Router,
     private xfservice: ERPSHIPService,
@@ -47,7 +49,8 @@ export class ColConfigComponent {
     private columnConfigService: ColumnConfigService,
     private messageService: MessageService,
     private storageService: StorageService,
-    private userContext: UserDataService
+    private userContext: UserDataService,
+    private themeService : ThemeService
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
@@ -60,7 +63,19 @@ export class ColConfigComponent {
     );
   }
 
+  isDarktheme : boolean = false;
+
   ngOnInit(): void {
+    this.themeService.currentTheme$.subscribe((theme) => {
+      this.currentTheme = theme;
+      console.log("this.currentTheme",this.currentTheme);
+      if(this.currentTheme === "dark")
+      {
+        this.isDarktheme = true;
+      }
+      document.body.classList.toggle('dark-theme', theme === 'dark');
+      document.body.classList.toggle('light-theme', theme === 'light');
+    });
     this.isQuickShipUrl = this.router.url === '/home/quickShip';
     this.setScrollHeight();
     console.log(this.userId);

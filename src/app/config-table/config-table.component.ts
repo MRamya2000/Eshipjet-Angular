@@ -1,6 +1,7 @@
 import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation,EventEmitter,Output } from '@angular/core';
 import { ZIndexService } from '../services/zindex.service';
 import { Router } from '@angular/router';
+import { ThemeService } from '../theme.service';
 
 @Component({
   selector: 'app-config-table',
@@ -32,12 +33,29 @@ throw new Error('Method not implemented.');
  scrollHeight = '400px';
  displaySidebarNotes : boolean = false;
  isQuickShipPage: boolean = false;
-
- constructor(private zIndexService : ZIndexService,private router: Router){}
-
+ currentTheme : any;
+ constructor(private zIndexService : ZIndexService,private router: Router,private themeService: ThemeService){}
+ isDarkTheme : boolean = false;
  ngOnInit(){
   this.router.events.subscribe(() => {
     this.isQuickShipPage = this.router.url === '/home/quickShip';
+  });
+  this.themeService.currentTheme$.subscribe((theme) => {
+    this.currentTheme = theme;
+    console.log("this.currentTheme",this.currentTheme);
+
+    if(this.currentTheme === "dark")
+    {
+      this.isDarkTheme = true;
+    }
+    else
+    {
+      this.isDarkTheme = false;
+    }
+    document.body.classList.toggle('dark-theme', theme === 'dark');
+    document.body.classList.toggle('light-theme', theme === 'light');
+    console.log("this.isDarkTheme",this.isDarkTheme);
+
   });
   if(this.router.url === '/home/quickShip')
   {
