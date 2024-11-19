@@ -924,7 +924,7 @@ export class CopilotchatbotService {
     this.askQuestion(msg).subscribe({
       next: (data) => {
         // Verify 'details' key exists and is an object
-        if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack'])) {
+        if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeyword(msg, ['SHIP', 'Ship', 'ship'])) {
           if (data && data.length > 0) {
             if (
               data[0].hasOwnProperty('details') &&
