@@ -2313,7 +2313,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         FeederSystem: this.shipment.HeaderInfo?.FeederSystem ?? '',
         DocumentNumber: this.shipment.HeaderInfo?.DocumentNumber ?? '',
         DocumentType: this.shipment.HeaderInfo?.DocumentType ?? '',
-        ShipDate: todayDate,
+        ShipDate:  this.updateShipDate(this.shipment),
         CreatedDate: todayDate,
         ShipmentType: this.shipment.HeaderInfo?.ShipmentType ?? '',
         Location: this.shipment.HeaderInfo?.Location ?? '',
@@ -2802,52 +2802,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
     console.log(data);
     console.log(DocumentNumber);
     let payload: any = this.shipment;
-    let shipAcc = '';
-    let accessKey = '';
-    let billingAcc = '';
     let packageClass = '';
-    let carrierName = payload.CarrierDetails.Carrier;
-
+    let carrierName = payload?.CarrierDetails?.Carrier?.replace(/\s+/g, '');;
+    payload.HeaderInfo.ShipDate = this.updateShipDate(payload); 
     // Validate the data
     if (this.validateData(payload)) {
-
-      // Set ShipFrom address
-      this.shipFromAddr = {
-        CITY: 'Harrison',
-        STATE: 'AR',
-        ZIPCODE: '72601',
-      };
-
-      // let isUserAssigned = false; // flag to prevent overwriting
-
-      // // Iterate over carrier accounts and match based on CarrierName
-      // this.carrierAccounts.forEach((xitem) => {
-      //   if (xitem.CarrierName === 'FedEx' && this.shipment?.CarrierDetails?.Carrier === 'FedEx Freight') {
-      //     shipAcc = xitem.Account;
-      //   }
-
-      //   if (!isUserAssigned && xitem.CarrierName === this.shipment?.CarrierDetails?.Carrier) {
-      //     this.Userid = xitem.UserId;
-      //     this.Password = xitem.Password;
-      //     accessKey = (xitem.CarrierName === 'RL') ? xitem.AccessKey : '';
-      //     billingAcc = (xitem.CarrierName === 'FedEx Freight') ? xitem.Account : '';
-
-      //     isUserAssigned = true; // stop further overwrites
-      //   }
-      // });
-
-      // Set the UserId and Password in the shipment object
-      // this.shipment.CarrierDetails.UserId = this.Userid;
-      // this.shipment.CarrierDetails.Password = this.Password;
-      // this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
-      // this.shipment.CarrierDetails.ServiceName = data.serviceCode;
+      if(this.shipment?.CarrierDetails?.Carrier === 'FedEx Freight'){
+        const filteredCarrier = this.carrierAccounts.find(item=>item.CarrierName=='FedEx');
+        this.shipment.CarrierDetails.UserId = filteredCarrier?.UserId;
+        this.shipment.CarrierDetails.Password = filteredCarrier?.Password;
+        this.shipment.CarrierDetails.BillingAccount = this.shipment?.CarrierDetails?.ShippingAccount;
+        this.shipment.CarrierDetails.ShippingAccount = filteredCarrier?.Account;
+      }
       this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
       this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.CreatedDate;
-
-      // // Set the billing account in the shipment object if it is for FedEx Freight
-      // if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
-      //   this.shipment.CarrierDetails.ShippingAccount = billingAcc; // Set the account number
-      // }
 
       // Check for specific carriers
       if (this.shipment?.CarrierDetails?.Carrier === 'ABF' || this.shipment?.CarrierDetails?.Carrier === 'RL') {
@@ -2887,11 +2855,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     console.log(DocumentNumber);
 
     let payload: any = this.shipment;
-    let shipAcc = '';
-    let accessKey = '';
-    let billingAcc = '';
     let packageClass = '';
-    let carrierName = payload.CarrierDetails.Carrier;
+    let carrierName = payload?.CarrierDetails?.Carrier?.replace(/\s+/g, '');
 
     // Validate the data
     if (this.validateData(payload)) {
@@ -2917,30 +2882,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
         }
       }
 
-      // let isUserAssigned = false;
-
-      // // Iterate over carrier accounts and match based on CarrierName
-      // this.carrierAccounts.forEach((xitem) => {
-      //   if (!isUserAssigned && xitem.CarrierName === this.shipment?.CarrierDetails?.Carrier) {
-      //     this.Userid = xitem.UserId;
-      //     this.Password = xitem.Password;
-      //     accessKey = (xitem.CarrierName === 'RL') ? xitem.AccessKey : '';
-      //     billingAcc = (xitem.CarrierName === 'FedEx Freight') ? xitem.Account : '';
-
-      //     isUserAssigned = true;
-      //   }
-      // });
-
-      // // Assign UserId and Password to CarrierDetails
-      // this.shipment.CarrierDetails.UserId = this.Userid;
-      // this.shipment.CarrierDetails.Password = this.Password;
-      // this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
-      // this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.CreatedDate;
-
-      // // If it's FedEx Freight, set billing account
-      // if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
-      //   this.shipment.CarrierDetails.ShippingAccount = billingAcc;
-      // }
+      if(this.shipment?.CarrierDetails?.Carrier === 'FedEx Freight'){
+        const filteredCarrier = this.carrierAccounts.find(item=>item.CarrierName=='FedEx');
+        this.shipment.CarrierDetails.UserId = filteredCarrier?.UserId;
+        this.shipment.CarrierDetails.Password = filteredCarrier?.Password;
+        this.shipment.CarrierDetails.BillingAccount = this.shipment?.CarrierDetails?.ShippingAccount;
+        this.shipment.CarrierDetails.ShippingAccount = filteredCarrier?.Account;
+      }
 
       // Set package class for specific carriers
       if (this.shipment?.CarrierDetails?.Carrier === 'ABF' || this.shipment?.CarrierDetails?.Carrier === 'RL') {
@@ -3000,13 +2948,15 @@ export class ShipRequestModalComponent implements AfterContentInit {
       //   return pkg;
       // });
       // Handle DHL specific cases
+      payload.HeaderInfo.ShipDate = this.updateShipDate(payload); // Assign the formatted date
+
       if (payload.CarrierDetails.Carrier === "DHL") {
         //carrierName = "mydhl";
 
         // Parse and validate ShipDate
-        const shipDate = new Date(payload.HeaderInfo.ShipDate); // Use existing ShipDate
+       
         const currentDate = new Date();
-        shipDate.setHours(shipDate.getHours() + 2);
+       
 
         // Check if ShipDate is in the past
         // if (shipDate < currentDate) {
@@ -3020,7 +2970,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         // Check if ShipDate is more than 10 days in the future
         const tenDaysFromNow = new Date();
         tenDaysFromNow.setDate(currentDate.getDate() + 10);
-        if (shipDate > tenDaysFromNow) {
+        if (payload.HeaderInfo.ShipDate > tenDaysFromNow) {
           console.error("Error: ShipDate is more than 10 days in the future.");
           this.ngZone.run(() => {
             this.warningPopup.showWarning("ShipDate must not be more than 10 days in the future.");
@@ -3030,9 +2980,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
         // Format the ShipDate for DHL
         // Use toISOString() for UTC format or toLocaleString() for local time
-        const formattedShipDate = shipDate.toISOString(); // Formats to 'YYYY-MM-DDTHH:MM:SSZ'
-        payload.HeaderInfo.ShipDate = formattedShipDate; // Assign the formatted date
-
+        
         // Check for any DHL-specific fields that are required
         if (!payload.Packages[0].Dimension) {
           console.error("Error: Missing dimensions for DHL shipment.");
@@ -3886,8 +3834,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
       HeaderInfo: {
         FeederSystem: '',
         DocumentType: '',
-        ShipDate: '',
-        CreatedDate: '',
+        ShipDate: new Date(),
+        CreatedDate: new Date(),
         DocumentNumber: '',
         Location: this.locationId,
         ShipmentType: '',
@@ -4066,5 +4014,17 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
         },
       });
+  }
+
+  updateShipDate(payload){
+    let shipDate = new Date(payload.HeaderInfo.ShipDate);
+    let currentTime = new Date();
+
+    // Set the time of the specific date to the current time
+    shipDate.setHours(currentTime.getHours()  + 2);
+    shipDate.setMinutes(currentTime.getMinutes());
+    shipDate.setSeconds(currentTime.getSeconds());
+    shipDate.setMilliseconds(currentTime.getMilliseconds());
+    return shipDate;
   }
   }
