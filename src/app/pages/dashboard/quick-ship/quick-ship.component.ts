@@ -976,16 +976,31 @@ export class QuickShipComponent {
   };
   isImageDialogVisible : boolean = false;
   previewUrl :any;
-  showLabel(shipRequest)
-  {
-   this.zIndexService.setZIndex(true);
-   console.log(shipRequest.shippingDocuments);
-   let getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
-   console.log(getLabel);
-   this.isImageDialogVisible = true;
-   this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${getLabel.encodedLabel}`); // Assuming base64 encoding
-
+  isPdfDialogVisible : boolean = false;
+  showLabel(shipRequest) {
+    this.zIndexService.setZIndex(true);
+    console.log(shipRequest.shippingDocuments);
+    
+    let getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' || x.contentType === 'Label')[0];
+    
+    if (getLabel.docType === "PDF") {
+      console.log("here");
+      this.isPdfDialogVisible = true;
+      this.isImageDialogVisible = false;
+  
+      // Setting the base64 PDF data
+      this.previewUrl = `data:application/pdf;base64,${getLabel.encodedLabel}`;
+      this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${getLabel.encodedLabel}`);
+    } else {
+      console.log(getLabel);
+      this.isPdfDialogVisible = false;
+      this.isImageDialogVisible = true;
+  
+      // Handle image case if needed
+      this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:image/png;base64,${getLabel.encodedLabel}`);
+    }
   }
+  
 
   downloadTemplate() {
     const link = document.createElement('a');
@@ -997,6 +1012,7 @@ export class QuickShipComponent {
   onImageDialogHide()
   {
     this.isImageDialogVisible = false;
+    this.isPdfDialogVisible =false;
   }
 
   generateItems = (shipRequest) => {
@@ -2555,41 +2571,42 @@ async packAllItems(shipmentData) {
                   res = response; // Assign the original response if parsing fails
               }
               if (res && res.ItemsInfo) {
-                  const newPackages = res.ItemsInfo.map(item => ({
-                      ItemsInfo: [{
-                          ItemNo: '',
-                          ProductNo: item.ProductNo,
-                          Description: item.Description || '',
-                          IsDG: false,
-                          UnitCost: '',
-                          UnitWeight: item.UnitWeight,
-                          Dimension: item.Dimension || '10X10X10',
-                          HTSCode: '',
-                          ECCN: '',
-                          UN: '',
-                          Class: '50',
-                          NMFC: '',
-                          Category: '',
-                          IsSerial: null,
-                          IsBatch: null,
-                          IsStackable: null,
-                          IsActive: true,
-                          LocationId: '',
-                          id: item.id || 1,
-                          Sno: 1,
-                          Quantity: item.Quantity,
-                          Partial: item.partialQuantity,
-                          Balance: item.balanceQuantity
-                      }],
-                      SpecialServices: {},
-                      Weightunits: res.Weightunits || '',
-                      DimensionUnits: res.DimensionUnits || '',
-                      Sno: 1,
-                      HU: res.HU,
-                      Weight: totalWeight.toString(),
-                      Dimension: '',
-                      PackageSpecialServiceTyeps: []
-                  }));
+                const newPackages = [{
+                  ItemsInfo: res.ItemsInfo.map(item => ({
+                    ItemNo: item.ItemNo,
+                    ProductNo: item.ProductNo,
+                    Description: item.Description || '',
+                    IsDG: false,
+                    UnitCost: item.UnitCost,  // Map UnitCost if needed
+                    UnitWeight: item.UnitWeight,
+                    Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension),
+                    HTSCode: item.HTSCode,
+                    ECCN: '',
+                    UN: '',
+                    Class: "50",
+                    NMFC: '',
+                    Category: '',
+                    IsSerial: null,
+                    IsBatch: null,
+                    IsStackable: null,
+                    IsActive: true,
+                    LocationId: '',
+                    id: item.id || 1,
+                    Sno: 1,
+                    Quantity: item.Quantity,
+                    Partial: item.Quantity,
+                    Balance: 0
+                  })),
+                  SpecialServices: {},  // Retain special services if needed
+                  Weightunits: res.Weightunits || '',
+                  DimensionUnits: res.DimensionUnits || '',
+                  Sno: 1,  // Adjust as needed
+                  HU: res.HU,
+                  Weight: res.Weight ? res.Weight.toString() : '0',
+                  Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension,
+                  PackageSpecialServiceTyeps: []
+                }];
+        
 
                   shipmentData.Packages = [...newPackages.slice(0, 1)];
                   delete shipmentData.Items;
