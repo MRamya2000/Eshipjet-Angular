@@ -812,10 +812,16 @@ export class ShipNowComponent {
     if (this.validateData(payload)) {
       // If autoScan is enabled, call autoScan()
       // Make the first API call based on Carrier
-      let actionName = payload.CarrierDetails?.Carrier;
+      let actionName = payload.CarrierDetails?.Carrier?.replace(/\s+/g, '');
+      payload.HeaderInfo.ShipDate = this.updateShipDate(payload); // Assign the formatted date
       if (payload.CarrierDetails?.Carrier === 'FedEx Freight') {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         actionName = 'FedExFreight';
+        const filteredCarrier = this.carrierAccounts.find(item=>item.CarrierName=='FedEx');
+        payload.CarrierDetails.UserId = filteredCarrier?.UserId;
+        payload.CarrierDetails.Password = filteredCarrier?.Password;
+        payload.CarrierDetails.BillingAccount = payload?.CarrierDetails?.ShippingAccount;
+        payload.CarrierDetails.ShippingAccount = filteredCarrier?.Account;
       }
       else if (payload.CarrierDetails?.CarrierType?.toLowerCase() === 'generic') {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
@@ -1587,6 +1593,8 @@ unmatchedArray:any = [];
     };
     console.log(freightShopPayload);
     this.isFreightShopLastCarrierCall = false;
+    freightShopPayload.HeaderInfo.ShipDate = this.updateShipDate(freightShopPayload); // Assign the formatted date
+
     for (let i = 0; i < CarrierDetails.length; i++) {
       let ShipFrom = {
         COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
@@ -1978,5 +1986,17 @@ unmatchedArray:any = [];
         }
       }
     
+  }
+  updateShipDate(payload){
+    let shipDate = new Date();
+    if (payload?.HeaderInfo?.ShipDate){
+      shipDate = new Date(payload.HeaderInfo.ShipDate);
+    }
+    let currentTime = new Date();
+    // Set the time of the specific date to the current time
+    shipDate.setHours(currentTime.getHours()  + 2);
+    shipDate.setMinutes(currentTime.getMinutes());
+    shipDate.setSeconds(currentTime.getSeconds());
+    shipDate.setMilliseconds(currentTime.getMilliseconds());
   }
 }
