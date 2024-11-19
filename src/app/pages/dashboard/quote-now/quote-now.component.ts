@@ -29,6 +29,7 @@ import { UserDataService } from 'src/app/services/user-data.service';
 import { ZIndexService } from 'src/app/services/zindex.service';
 import { GetStatusPayload, GetStatusImageData, GetDateTimeFromNumber, formatTrackingData } from 'src/app/track-shipment/track-data/common-data';
 import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
+import { ThemeService } from 'src/app/theme.service';
 @Component({
   selector: 'app-quote-now',
   templateUrl: './quote-now.component.html',
@@ -334,7 +335,9 @@ export class QuoteNowComponent   {
     private userdata:UserDataService,
     private loaderService : LoadingService,
     private sanitizer:DomSanitizer,
-    private shipNowService : ShipNowService
+    private shipNowService : ShipNowService,
+    private themeService: ThemeService,
+
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
@@ -1102,8 +1105,22 @@ export class QuoteNowComponent   {
   carrierAccounts
   carrierServices
   serviceNames
+  currentTheme
+  isQuickShipPage: boolean = true;
+
   shipment: any = {}; //super master data
   ngOnInit(): void {
+    this.themeService.currentTheme$.subscribe((theme) => {
+      this.currentTheme = theme;
+      console.log("theme", this.currentTheme);
+      if(this.currentTheme === "light")
+      {
+        this.themeService.setTheme("dark");
+      }
+      document.body.classList.toggle('dark-theme', theme === 'dark');
+      document.body.classList.toggle('light-theme', theme === 'light');
+      console.log("dark", this.currentTheme);
+    });
     this.shipment = {
       HeaderInfo: {
         FeederSystem: '',
@@ -1406,7 +1423,9 @@ export class QuoteNowComponent   {
       }
     });
   }
-
+  isDarkTheme(): boolean {
+    return this.currentTheme === 'dark';
+  }
   updateDataonSave()
   {
     this.shipRequests = [];
