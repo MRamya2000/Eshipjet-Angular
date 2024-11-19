@@ -140,7 +140,14 @@ export class UserRolesComponent implements OnInit {
   loadData() {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.resetForm()
-    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+    const payload = {
+      filters: {
+        "locationid": '',
+        "rowstart": 0,
+        "rowend": 50,
+      },
+    };
+    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
 
       this.roleDataBackup = data.map(item => item.details)
       console.log(this.roleDataBackup)

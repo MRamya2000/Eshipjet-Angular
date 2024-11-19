@@ -1,5 +1,7 @@
 export const paymentTypesMaster = {
     configKey: 'paymenttypes',
+    isFilterAvail: false,
+    loadBasedOnLocation: false,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",

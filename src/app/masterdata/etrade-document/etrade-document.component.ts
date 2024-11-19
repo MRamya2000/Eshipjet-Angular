@@ -194,7 +194,14 @@ export class EtradeDocumentComponent {
   }
 
   loadcostCenter(){
-    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+    const payload = {
+      filters: {
+        "locationid": this.xLocationId,
+        "rowstart": 0,
+        "rowend": 50,
+      },
+    };
+    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
       this.costCenterDataBackup = data.map(item=> item.details)
       if(this.costCenterDataBackup != undefined)
         {

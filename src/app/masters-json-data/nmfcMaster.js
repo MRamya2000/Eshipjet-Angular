@@ -1,5 +1,7 @@
 export const nmfcMaster = {
     configKey: 'nmfc',
+    isFilterAvail: true,
+    loadBasedOnLocation: true,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",

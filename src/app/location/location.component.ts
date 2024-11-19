@@ -224,7 +224,7 @@ export class LocationComponent {
 
 
     const payload = {
-      "locationid": this.xLocationId,
+      "locationid": '',
       "defaultmodules": [
         "countrylist"
       ]
@@ -239,7 +239,14 @@ export class LocationComponent {
   }
 
   loadMaster(){
-    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+    const payload = {
+      filters: {
+        "locationid": '',
+        "rowstart": 0,
+        "rowend": 50,
+      },
+    };
+    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
       this.locationDataBackup = data.map(item=> item.details)
       if(this.locationDataBackup != undefined)
         {

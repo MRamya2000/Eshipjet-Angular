@@ -1,5 +1,7 @@
 export const userMaster = {
   configKey: 'users',
+  isFilterAvail: true,
+  loadBasedOnLocation: true,
   documentCountList :{
     'total': "totalRecords",
     'active' : "totalActive",

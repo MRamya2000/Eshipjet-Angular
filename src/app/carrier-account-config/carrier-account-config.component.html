@@ -13,7 +13,11 @@
         <div class="filterSec col-12 pl-0 pr-0">
 
             <div class="icon-container">
-              
+                <div class="pl-0 pb-0">
+                    <img class="filter-icon" src="assets/icon/filter.png" alt="download"
+                        style="font-size: 18px; vertical-align: middle;" (click)="filterOverlay.toggle($event)" />
+                </div>
+
                 <div class="col text-right pr-0 pb-0">
                     <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()"
                         style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
@@ -31,18 +35,18 @@
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
 
 <p-dialog [(visible)]="addcarrierAccountFlag" [style]="{'width': '90%', 'height': '98%'}" showHeader="false">
-        <div class="dialog-header">
-            <div class="grid m-0">
-                <div class="col-10 py-0">
-                    <h4 class="mb-0" *ngIf="!isEditFlag">Add Carrier Configuration</h4>
-            <h4 class="mb-0" *ngIf="isEditFlag">Update Carrier Configuration</h4>
-                </div>
-                <div class="close-icon-container-small" (click)="handleSidebarHide()">
-            <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
-        </div>
+    <div class="dialog-header">
+        <div class="grid m-0">
+            <div class="col-10 py-0">
+                <h4 class="mb-0" *ngIf="!isEditFlag">Add Carrier Configuration</h4>
+                <h4 class="mb-0" *ngIf="isEditFlag">Update Carrier Configuration</h4>
+            </div>
+            <div class="close-icon-container-small" (click)="handleSidebarHide()">
+                <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
             </div>
         </div>
-     
+    </div>
+
     <div class="p-fluid custom-form-container">
         <div class="form-section py-0">
             <div class="carrierAccount-info-card">
@@ -56,13 +60,14 @@
                                     <p-dropdown [options]="locationOptions" optionLabel="LocationName"
                                         optionValue="LocationId" [autoDisplayFirst]="false"
                                         [(ngModel)]="carrierAccountsFormData.LocationId" id="location" [filter]="true"
-                                        #locationNameDropdown  (onHide)="locationNameDropdown.filterValue=''" placeholder="Select">
+                                        #locationNameDropdown (onHide)="locationNameDropdown.filterValue=''"
+                                        placeholder="Select">
                                     </p-dropdown>
                                 </div>
                             </div>
                             <div class="form-group mb-3 me-4" style="flex: 1.2;">
                                 <label for="ShipMethod">Ship Method</label>
-                               
+
                                 <div class="pt-2 pr-0">
                                     <div class="p-inputgroup p-input-icon-right">
                                         <i class="pi pi-search" style="cursor: pointer;"
@@ -70,7 +75,7 @@
                                         <input [disabled]="isEditFlag" pInputText maxlength="35" id="CarrierName"
                                             [(ngModel)]="carrierAccountsFormData.CarrierName" />
                                     </div>
-                                   
+
                                 </div>
                             </div>
                             <div class="form-group mb-3 me-4" style="flex: 1.2;">
@@ -79,7 +84,8 @@
                                 <div class="pt-2 pr-0">
                                     <p-dropdown [options]="countryOptions" optionLabel="name" optionValue="code"
                                         [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.ShipfromCountry"
-                                        id="ShipfromCountry" [filter]="true" #shipFromDropdown  (onHide)="shipFromDropdown.filterValue=''"  placeholder="Select">
+                                        id="ShipfromCountry" [filter]="true" #shipFromDropdown
+                                        (onHide)="shipFromDropdown.filterValue=''" placeholder="Select">
                                     </p-dropdown>
                                 </div>
                             </div>
@@ -89,7 +95,8 @@
                                 <div class="pt-2 pr-0">
                                     <p-dropdown [options]="countryOptions" optionLabel="name" optionValue="code"
                                         [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.ShipToCountry"
-                                        id="ShipToCountry" [filter]="true" #shipToDropdown  (onHide)="shipToDropdown.filterValue=''"  placeholder="Select">
+                                        id="ShipToCountry" [filter]="true" #shipToDropdown
+                                        (onHide)="shipToDropdown.filterValue=''" placeholder="Select">
                                     </p-dropdown>
                                 </div>
                             </div>
@@ -99,7 +106,8 @@
                                 <div class="pt-2 pr-0">
                                     <p-dropdown [options]="costCenterOptions" optionLabel="name" optionValue="name"
                                         [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.CostCenterName"
-                                        id="CostCenterName" [filter]="true" #costCenterDropdown  (onHide)="costCenterDropdown.filterValue=''"  placeholder="Select">
+                                        id="CostCenterName" [filter]="true" #costCenterDropdown
+                                        (onHide)="costCenterDropdown.filterValue=''" placeholder="Select">
                                     </p-dropdown>
                                 </div>
 
@@ -111,7 +119,8 @@
                                 <div class="pt-2 pr-0">
                                     <p-dropdown [options]="environmentOptions" optionLabel="label" optionValue="value"
                                         [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.Environment"
-                                        id="location" [filter]="true" #environmentOptionsDropdown  (onHide)="environmentOptionsDropdown.filterValue=''"  placeholder="Select">
+                                        id="location" [filter]="true" #environmentOptionsDropdown
+                                        (onHide)="environmentOptionsDropdown.filterValue=''" placeholder="Select">
                                     </p-dropdown>
                                 </div>
                             </div>
@@ -121,8 +130,9 @@
                                 <label for="locationName">Ship Method Type</label>
                                 <div class="pt-2 pr-0">
                                     <p-dropdown [options]="carriertypes" optionLabel="label" optionValue="value"
-                                    [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.CarrierType"
-                                        id="CarrierType" [filter]="true" #shipMethodTypeDropdown  (onHide)="shipMethodTypeDropdown.filterValue=''"  placeholder="Select">
+                                        [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.CarrierType"
+                                        id="CarrierType" [filter]="true" #shipMethodTypeDropdown
+                                        (onHide)="shipMethodTypeDropdown.filterValue=''" placeholder="Select">
                                     </p-dropdown>
 
                                 </div>
@@ -134,94 +144,103 @@
                             <div class="form-group mb-3 me-4" style="flex: 1.2;">
                                 <label for="ConnectionType">Connection Type</label>
                                 <div class="pt-2 pr-0">
-                                    <p-dropdown [options]="connectiontypes" optionLabel="label"
-                                    optionValue="value" [(ngModel)]="carrierAccountsFormData.ConnectionType"
-                                    id="ConnectionType" placeholder="Select" appendTo="body">
-                                </p-dropdown>
+                                    <p-dropdown [options]="connectiontypes" optionLabel="label" optionValue="value"
+                                        [(ngModel)]="carrierAccountsFormData.ConnectionType" id="ConnectionType"
+                                        placeholder="Select" appendTo="body">
+                                    </p-dropdown>
                                 </div>
                             </div>
                             <div class="form-group mb-3 me-4" style="flex: 1.2;">
                                 <label for="Account">Account No</label>
-                               
+
                                 <div class="pt-2 pr-0">
-                                <input pInputText [(ngModel)]="carrierAccountsFormData.Account" class="textfieldstyling" />
-                                    
+                                    <input pInputText [(ngModel)]="carrierAccountsFormData.Account"
+                                        class="textfieldstyling" />
+
                                 </div>
                             </div>
                             <div class="form-group mb-3 me-4" style="flex: 1.2;">
                                 <label for="UserId">User ID</label>
-                               
+
                                 <div class="pt-2 pr-0">
-                                    <input pInputText [(ngModel)]="carrierAccountsFormData.UserId" class="textfieldstyling" />
-                                    
+                                    <input pInputText [(ngModel)]="carrierAccountsFormData.UserId"
+                                        class="textfieldstyling" />
+
                                 </div>
                             </div>
                             <div class="form-group mb-3 me-4" style="flex: 1.2;">
                                 <label for="Password">Password</label>
-                               
+
                                 <div class="pt-2 pr-0">
-                                    <input pInputText [(ngModel)]="carrierAccountsFormData.Password" class="textfieldstyling" />
-                                    
+                                    <input pInputText [(ngModel)]="carrierAccountsFormData.Password"
+                                        class="textfieldstyling" />
+
                                 </div>
                             </div>
                             <div class="form-group mb-3 me-4" style="flex: 1.2;">
                                 <label for="AccessKey">Access Key</label>
-                               
+
                                 <div class="pt-2 pr-0">
-                                    <input pInputText [(ngModel)]="carrierAccountsFormData.AccessKey" class="textfieldstyling" />
-                                    
+                                    <input pInputText [(ngModel)]="carrierAccountsFormData.AccessKey"
+                                        class="textfieldstyling" />
+
                                 </div>
                             </div>
                             <div class="form-group mb-3 me-4" style="flex: 1.2;">
                                 <label for="MeterId">Meter ID</label>
-                               
+
                                 <div class="pt-2 pr-0">
-                                    <input pInputText [(ngModel)]="carrierAccountsFormData.MeterId" class="textfieldstyling" />
-                                    
+                                    <input pInputText [(ngModel)]="carrierAccountsFormData.MeterId"
+                                        class="textfieldstyling" />
+
                                 </div>
                             </div>
                             <div class="form-group mb-3 me-4" style="flex: 1.2;">
                                 <label for="HubId">Hub ID</label>
-                               
+
                                 <div class="pt-2 pr-0">
-                                    <input pInputText [(ngModel)]="carrierAccountsFormData.HubId" class="textfieldstyling" />
-                                    
+                                    <input pInputText [(ngModel)]="carrierAccountsFormData.HubId"
+                                        class="textfieldstyling" />
+
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-12 d-flex flex-wrap align-items-center pt-1 pb-0 px-2">
-                           
+
                             <div class="form-group mb-3 me-4" style="width: 13%;">
                                 <label for="EDOC">EDOC</label>
-                               
+
                                 <div class="pt-2 pr-0 ">
-                                    <input pInputText [(ngModel)]="carrierAccountsFormData.EDOC" class="textfieldstyling" />
-                                    
+                                    <input pInputText [(ngModel)]="carrierAccountsFormData.EDOC"
+                                        class="textfieldstyling" />
+
                                 </div>
                             </div>
                             <div class="form-group mb-3 me-4" style="width: 13%;">
                                 <label for="FuelCharges">Fuel Charges</label>
-                               
-                                <div class="pt-2 pr-0" >
-                                    <input pInputText [(ngModel)]="carrierAccountsFormData.FuelCharges" class="textfieldstyling" />
-                                    
+
+                                <div class="pt-2 pr-0">
+                                    <input pInputText [(ngModel)]="carrierAccountsFormData.FuelCharges"
+                                        class="textfieldstyling" />
+
                                 </div>
                             </div>
                             <div class="form-group mb-3 me-4" style="width: 13%;">
                                 <label for="LabelType">Label Type</label>
-                               
+
                                 <div class="pt-2 pr-0">
-                                    <input pInputText [(ngModel)]="carrierAccountsFormData.LabelType" class="textfieldstyling" />
-                                    
+                                    <input pInputText [(ngModel)]="carrierAccountsFormData.LabelType"
+                                        class="textfieldstyling" />
+
                                 </div>
                             </div>
                             <div class="form-group mb-3 me-4" style="width: 13%;">
                                 <label for="managername">ERP Carrier ID</label>
                                 <div class="pt-2">
                                     <input pInputText maxlength="20" id="costcentercode" type="text"
-                                    [(ngModel)]="carrierAccountsFormData.ERPCarrierID">
+                                        [(ngModel)]="carrierAccountsFormData.ERPCarrierID">
                                 </div>
 
                             </div>
@@ -229,15 +248,17 @@
                                 <label for="managername">Ship URL</label>
                                 <div class="pt-2">
                                     <input pInputText maxlength="35" id="costcentercode" type="text"
-                                    [(ngModel)]="carrierAccountsFormData.ShipURL">
+                                        [(ngModel)]="carrierAccountsFormData.ShipURL">
                                 </div>
                             </div>
 
                             <div class="form-group mb-3 me-4" style="flex:1">
-                                <div class="switch-container col-3 pr-1 ps-0" style="padding-top: 1rem !important;">   
-                                    <p-checkbox class="pb-3 pt-5 ps-0" id="costcentercode" [binary]="true" [(ngModel)]="carrierAccountsFormData.RateShop" ></p-checkbox>   
-                                    <label class="col-9 p-0 pr-1 mb-2 ml-0 pl-3 pt-4" for="managername" style="margin-right: 10px;">Rate Shop</label>  
-                                  </div>
+                                <div class="switch-container col-3 pr-1 ps-0" style="padding-top: 1rem !important;">
+                                    <p-checkbox class="pb-3 pt-5 ps-0" id="costcentercode" [binary]="true"
+                                        [(ngModel)]="carrierAccountsFormData.RateShop"></p-checkbox>
+                                    <label class="col-9 p-0 pr-1 mb-2 ml-0 pl-3 pt-4" for="managername"
+                                        style="margin-right: 10px;">Rate Shop</label>
+                                </div>
                             </div>
 
                             <div class="form-group mb-3 me-0" style="flex:4">
@@ -252,27 +273,27 @@
                     </div>
                     <div class="row">
                         <div class="col-12 d-flex flex-wrap align-items-center pt-1 pb-0 px-2">
-                                <div class="form-group mb-3 me-4" style="flex:4">
-                                    <label for="managername">Void URL</label>
-                                    <div class="pt-2">
-                                        <input pInputText maxlength="35" id="costcentercode" type="text"
-                                        [(ngModel)]="carrierAccountsFormData.VoidURL">  
-                                    </div>
+                            <div class="form-group mb-3 me-4" style="flex:4">
+                                <label for="managername">Void URL</label>
+                                <div class="pt-2">
+                                    <input pInputText maxlength="35" id="costcentercode" type="text"
+                                        [(ngModel)]="carrierAccountsFormData.VoidURL">
                                 </div>
-                                <div class="form-group mb-3 me-4" style="flex:4">
-                                    <label for="managername">Rate URL</label>
-                                    <div class="pt-2">
-                                        <input pInputText maxlength="35" id="costcentercode" type="text"
+                            </div>
+                            <div class="form-group mb-3 me-4" style="flex:4">
+                                <label for="managername">Rate URL</label>
+                                <div class="pt-2">
+                                    <input pInputText maxlength="35" id="costcentercode" type="text"
                                         [(ngModel)]="carrierAccountsFormData.RateURL">
-                                    </div>
                                 </div>
-                                <div class="form-group mb-3 me-4" style="flex:4">
-                                    <label for="managername">Track URL</label>
-                                    <div class="pt-2">
-                                        <input pInputText maxlength="35" id="costcentercode" type="text"
-                                            [(ngModel)]="carrierAccountsFormData.TrackURL">
-                                    </div>
+                            </div>
+                            <div class="form-group mb-3 me-4" style="flex:4">
+                                <label for="managername">Track URL</label>
+                                <div class="pt-2">
+                                    <input pInputText maxlength="35" id="costcentercode" type="text"
+                                        [(ngModel)]="carrierAccountsFormData.TrackURL">
                                 </div>
+                            </div>
                         </div>
                     </div>
                 </p-card>
@@ -304,9 +325,10 @@
 
                             </td>
                             <td>
-                                <p-dropdown [options]="serviceCoverageOptions" optionLabel="label"
-                                   optionValue="value" [(ngModel)]="carrier.ServiceCoverage"
-                                    id="ServiceCoverage" placeholder="Select" appendTo="body" [filter]="true" #serviceCoverageDropdown  (onHide)="serviceCoverageDropdown.filterValue=''">
+                                <p-dropdown [options]="serviceCoverageOptions" optionLabel="label" optionValue="value"
+                                    [(ngModel)]="carrier.ServiceCoverage" id="ServiceCoverage" placeholder="Select"
+                                    appendTo="body" [filter]="true" #serviceCoverageDropdown
+                                    (onHide)="serviceCoverageDropdown.filterValue=''">
                                 </p-dropdown>
 
                             </td>
@@ -334,14 +356,15 @@
 
                 <div class="footer-save">
                     <div class="row">
-                    <div class="col-6" style="display: flex; justify-content: flex-start;">
-                    <button *ngIf="!isEditFlag" class="btn-default-css CancelBtn" (click)="handleSidebarHide()">Cancel</button>
-                </div>
-                <div class="col-6" style="display: flex; justify-content: flex-end">
-                    <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="save()">Save</button>
-                    <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="edit()">Update</button>
-                </div>
-            </div>
+                        <div class="col-6" style="display: flex; justify-content: flex-start;">
+                            <button *ngIf="!isEditFlag" class="btn-default-css CancelBtn"
+                                (click)="handleSidebarHide()">Cancel</button>
+                        </div>
+                        <div class="col-6" style="display: flex; justify-content: flex-end">
+                            <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="save()">Save</button>
+                            <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="edit()">Update</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -458,5 +481,32 @@
     </p-table>
 
 </p-dialog>
+
+<div class="filterPopup">
+    <p-overlayPanel #filterOverlay [showCloseIcon]="true" class="filterPopupCss" [dismissable]="true"
+        [style]="{width: '20%'}">
+        <!-- <img src="../../assets/images/close-icon.png" class="closeImg" (click)="this.filterPopup = false" /> -->
+        <div style="clear: both;"></div>
+
+        <div>
+            <label for="locationName">Location Name</label>
+        </div>
+        <div class="pt-2">
+            <p-dropdown id="locationName" [options]="locationOptions" class="dropDownCss"
+                [(ngModel)]="filteredLocationId" optionLabel="LocationName" optionValue="LocationId"></p-dropdown>
+        </div>
+
+        <div class="d-flex p-fluid justify-content-end pr-3 pt-2">
+            <div class="flex flex-end">
+                <div class="p-d-flex footer-reset pr-4">
+                    <p-button styleClass="text-primary" label="Reset" (click)="resetFilter()"></p-button>
+                </div>
+                <div class="p-d-flex footer-apply">
+                    <p-button label="Apply" (click)="applyFilter()"></p-button>
+                </div>
+            </div>
+        </div>
+    </p-overlayPanel>
+</div>
 <app-warning-popup></app-warning-popup>
 <app-confirm-popup></app-confirm-popup>

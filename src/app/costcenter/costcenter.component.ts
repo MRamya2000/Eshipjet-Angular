@@ -32,6 +32,8 @@ export class CostCenterComponent {
  @ViewChild('ot') overlayPanel: OverlayPanel;
  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
  @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
+ @ViewChild('filterOverlay') filterOverlay: OverlayPanel;
+
  costCenterImport : boolean = false;
 
   isDataLoaded: boolean = false;
@@ -150,6 +152,7 @@ export class CostCenterComponent {
   locationMasterData: any;
   xLocationId: any;
   xLocationName: any;
+  filteredLocationId: any;
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -202,35 +205,15 @@ export class CostCenterComponent {
   }
 
   loadcostCenter(){
-    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
-      this.costCenterDataBackup = data.map(item=> item.details)
-      if(this.costCenterDataBackup != undefined)
-        {
-          this.costCenterDataBackup.forEach((item: any) => {
-              item.buttonItem=this.generateItems(item);
-              const locationDetails= this.locations.find(location => location.LocationId === item.LocationId);
-              item.LocationName=locationDetails?.LocationName||null;
-          });
-          const totalCount=this.costCenterDataBackup.length;
-          const activeCount = this.costCenterDataBackup.filter(item => item.IsActive).length;
-          const inactiveCount = this.costCenterDataBackup.filter(item => !item.IsActive).length;
-
-          const documentCountList = {
-            'totalRecords': totalCount|| 0,
-            'totalActive' : activeCount|| 0,
-            'totalInactive' : inactiveCount|| 0,
-          }
-          this.thumbnailDetails={
-            Title:'Cost Centers',
-            buttonName:'Add Cost Center',
-            splitbuttonName: "Cost Centers",
-            documentCountList:documentCountList,
-            totalCountLabel: 'Total Cost Centers'
-          }
-          this.isDataLoaded = true;
-          this.costCenterData=this.costCenterDataBackup
-        }
-    });
+    const payload = {
+      filters: {
+        "locationid": this.xLocationId,
+        "rowstart": 0,
+        "rowend": 50,
+      },
+    };
+    this.getMasterAPIService(payload);
+    this.resetFilter();
 
   }
   costCenterSidebar(data){
@@ -517,6 +500,54 @@ userDetails : any;
 finishImport()
 {
   
+}
+
+resetFilter(){
+  this.filteredLocationId=this.xLocationId;
+}
+
+applyFilter(){
+  const payload = {
+    filters: {
+      "locationid": this.filteredLocationId,
+      "rowstart": 0,
+      "rowend": 50,
+    },
+  };
+ this.getMasterAPIService(payload)
+ this.filterOverlay.hide();
+
+}
+getMasterAPIService(payload){
+  this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
+    this.costCenterDataBackup = data.map(item=> item.details)
+    if(this.costCenterDataBackup != undefined)
+      {
+        this.costCenterDataBackup.forEach((item: any) => {
+            item.buttonItem=this.generateItems(item);
+            const locationDetails= this.locations.find(location => location.LocationId === item.LocationId);
+            item.LocationName=locationDetails?.LocationName||null;
+        });
+        const totalCount=this.costCenterDataBackup.length;
+        const activeCount = this.costCenterDataBackup.filter(item => item.IsActive).length;
+        const inactiveCount = this.costCenterDataBackup.filter(item => !item.IsActive).length;
+
+        const documentCountList = {
+          'totalRecords': totalCount|| 0,
+          'totalActive' : activeCount|| 0,
+          'totalInactive' : inactiveCount|| 0,
+        }
+        this.thumbnailDetails={
+          Title:'Cost Centers',
+          buttonName:'Add Cost Center',
+          splitbuttonName: "Cost Centers",
+          documentCountList:documentCountList,
+          totalCountLabel: 'Total Cost Centers'
+        }
+        this.isDataLoaded = true;
+        this.costCenterData=this.costCenterDataBackup
+      }
+  });
 }
   
 }
