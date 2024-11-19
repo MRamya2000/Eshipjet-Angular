@@ -1,5 +1,7 @@
 export const ltlMaster = {
     configKey: 'ltlclass',
+    isFilterAvail: true,
+    loadBasedOnLocation: true,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",

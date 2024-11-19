@@ -1,5 +1,7 @@
 export const locationMaster = {
     configKey: "location",
+    isFilterAvail: false,
+    loadBasedOnLocation: false,
     documentCountList: {
         total: "totalRecords",
         active: "totalActive",

@@ -1,5 +1,7 @@
 export const incotermsMaster = {
     configKey: 'incoterms',
+     isFilterAvail: false,
+    loadBasedOnLocation: false,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",

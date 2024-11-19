@@ -1,5 +1,7 @@
 export const dimensionsMaster = {
     configKey: 'dimensions',
+    isFilterAvail: true,
+    loadBasedOnLocation: true,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",

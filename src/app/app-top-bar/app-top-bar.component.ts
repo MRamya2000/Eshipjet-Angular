@@ -446,7 +446,14 @@ export class AppTopBarComponent implements OnDestroy {
 
 
   loadMaster() {
-    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+    const payload = {
+      filters: {
+        "locationid": '',
+        "rowstart": 0,
+        "rowend": 50,
+      },
+    };
+    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
       this.configDataBackup = data.filter(item=> item.details.CreatedDate).map(item=> item.details)
       this.configDataBackup.sort((a, b) => b.CreatedDate.localeCompare(a.CreatedDate));
 

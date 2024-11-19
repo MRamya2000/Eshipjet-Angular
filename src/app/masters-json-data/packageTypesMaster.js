@@ -1,5 +1,7 @@
 export const packageTypesMaster = {
     configKey: 'packagetypes',
+    isFilterAvail: true,
+    loadBasedOnLocation: true,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",

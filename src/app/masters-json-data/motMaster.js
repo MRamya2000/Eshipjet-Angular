@@ -1,5 +1,7 @@
 export const motMaster = {
     configKey: 'mot',
+    isFilterAvail: true,
+    loadBasedOnLocation: true,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",

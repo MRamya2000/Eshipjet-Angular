@@ -1,5 +1,7 @@
 export const smtpConfigurationMaster = {
     configKey: 'smtpconfiguration',
+    isFilterAvail: true,
+    loadBasedOnLocation: true,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",
