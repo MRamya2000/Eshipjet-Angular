@@ -538,9 +538,11 @@ export class CopilotchatbotService {
         const writeLegend = (json: any): void => {
           const packData = json;
           const index = this.messages.length - 1;
-          const target = document.querySelector<HTMLElement>(
-            `#pack-list-${index}`
-          );
+
+          // const target = document.querySelector<HTMLElement>(`#${uniqueId}`);
+          const allPackLists =
+            document.querySelectorAll<HTMLElement>('[id^="pack-list"]');
+          const target = allPackLists[allPackLists.length - 1];
           const svgs = packData.svgs;
           const boxes = packData.boxes;
           boxes.forEach((box: any, index: number) => {
@@ -556,7 +558,6 @@ export class CopilotchatbotService {
 
           addLegendListeners();
         };
-
         const request = new XMLHttpRequest();
         const method = 'POST';
         const url = 'https://api.paccurate.io/';
@@ -575,45 +576,7 @@ export class CopilotchatbotService {
                 const packResponse = JSON.parse(request.responseText);
 
                 writeLegend(packResponse);
-                //alert("Before");
-                // for (let i = 1; i < this.activeBoxes.length-1; i++) {
-                //const boxId = this.activeBoxes[i];
-
-                const botMessage = new Message(
-                  'bot',
-                  this.getsetpbystepboxinfo(),
-                  'svg-content'
-                );
-                // setTimeout(()=>{
-                //   this.conversation.next([botMessage]);
-                // }, 300);
-
-                //alert("After");
-
-                // setTimeout(() => {
-                //   this.toggleBox(1);
-                // },  1000);
-
-                // setTimeout(() => {
-                //   this.toggleBox(2);
-                // },  2500);
-
-                // setTimeout(() => {
-                //   this.toggleBox(3);
-                // },  4000);
-
-                // setTimeout(() => {
-                //   this.toggleBox(4);
-                // },  6500);
-
-                // setTimeout(() => {
-                //   this.toggleBox(5);
-                // },  8000);
-
-                // setTimeout(() => {
-                //   this.toggleBox(6);
-                // },  9500);
-                //}
+                this.getsetpbystepboxinfo();
               } catch (e) {
                 alert(e);
                 console.error(e);
@@ -718,7 +681,11 @@ export class CopilotchatbotService {
     if (msg.toLowerCase().includes('png')) return;
     this.askQuestion(msg).subscribe({
       next: (data) => {
-        if (data.hasOwnProperty('type') && data.type === 'RATE') {
+        if (
+          data.hasOwnProperty('type') &&
+          data.type === 'RATE' &&
+          !this.containsKeyword(msg, ['PACK', 'Pack', 'pack'])
+        ) {
           this.processFreightShop(data.message);
           this.checkspc = hasSpaces;
         }
@@ -830,12 +797,12 @@ export class CopilotchatbotService {
       ])
     ) {
       this.handlePackShipRequest(msg, msgwords, 'PACKSHIP');
-    } else if (this.containsKeyword(msgwords[0], ['PACK', 'Pack'])) {
+    } else if (this.containsKeyword(msgwords[0], ['PACK', 'Pack', 'pack'])) {
       this.handlePackShipRequest(msg, msgwords, 'PACK');
     } else if (msg.toLowerCase() === 'hello' || msg.toLowerCase() === 'hi') {
       this.sendBotResponse('Welcome to ShipperCopilot');
     }
-     if (
+    if (
       msg.includes('TRACK') ||
       msg.includes('Track') ||
       msg.includes('track')
@@ -849,68 +816,76 @@ export class CopilotchatbotService {
       this.xfservice.getShipRequest(words[1]).subscribe((data) => {
         try {
           let getShipStatus = data?.[0]?.details;
-          if(getShipStatus.HeaderInfo.Status === "Shipped" && (getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase()==='fedex' || getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase() === 'ups') ){
+          if (
+            getShipStatus.HeaderInfo.Status === 'Shipped' &&
+            (getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase() ===
+              'fedex' ||
+              getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase() ===
+                'ups')
+          ) {
             const selectedCarrierType =
-            getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase();
-          const payload = this.utilityService.GetStatusPayload(
-            selectedCarrierType
-          );
-          this.xfservice
-            .getTrackShippingStatus(payload, selectedCarrierType)
-            .subscribe({
-              next: (data: any) => {
-                const dataResult = data[0].length > 0 ? data[0] : data;
-                const keys = Object.keys(data[0]);
-                this.gridData = data;
-                this.gridData = this.gridData.filter((item) => item.TrackingNumber);
-                // const transfromedData = this.buildDataArray(data, this.utilityService);
-                this.gridData.forEach(element => {
-                  element.DateTime = this.utilityService.formatDateToMMDDYYYY(element.DateTime)
-                });
-                const alignmentKeys = keys.reduce((acc, key) => {
-                  // Check if all values for this key are numeric
-                  const isNumeric = data.every((item) =>
-                    this.isNumber(item[key])
+              getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase();
+            const payload =
+              this.utilityService.GetStatusPayload(selectedCarrierType);
+            this.xfservice
+              .getTrackShippingStatus(payload, selectedCarrierType)
+              .subscribe({
+                next: (data: any) => {
+                  const dataResult = data[0].length > 0 ? data[0] : data;
+                  const keys = Object.keys(data[0]);
+                  this.gridData = data;
+                  this.gridData = this.gridData.filter(
+                    (item) => item.TrackingNumber
                   );
-                  if (isNumeric) {
-                    acc[key] = true; // Store alignment as 'right' for numeric keys
-                  } else {
-                    acc[key] = false; // Default to 'left' alignment for non-numeric keys
-                  }
-                  return acc;
-                }, {});
-                // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
+                  // const transfromedData = this.buildDataArray(data, this.utilityService);
+                  this.gridData.forEach((element) => {
+                    element.DateTime = this.utilityService.formatDateToMMDDYYYY(
+                      element.DateTime
+                    );
+                  });
+                  const alignmentKeys = keys.reduce((acc, key) => {
+                    // Check if all values for this key are numeric
+                    const isNumeric = data.every((item) =>
+                      this.isNumber(item[key])
+                    );
+                    if (isNumeric) {
+                      acc[key] = true; // Store alignment as 'right' for numeric keys
+                    } else {
+                      acc[key] = false; // Default to 'left' alignment for non-numeric keys
+                    }
+                    return acc;
+                  }, {});
+                  // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
 
-                const columnWidth =
-                  this.utilityService.calculateColumnWidths(data);
-                this.conversation.next([
-                  new Message(
-                    'bot',
-                    {
-                      keys: keys,
-                      content: this.gridData,
-                      copilotInputMsg: msg,
-                      columnWidths: columnWidth,
-                      alignmentKeys: alignmentKeys,
-                      carrier: getShipStatus.CarrierDetails['Carrier'].toLowerCase(),
-                      tracking: this.gridData[0].TrackingNumber,
-                    },
-                    'copilot-simple-json-array'
-                  ),
-                ]);
-              },
-              error: (err) => {
-                console.error('Error fetching shipping status:', err);
-              },
-            });
-          }else{
+                  const columnWidth =
+                    this.utilityService.calculateColumnWidths(data);
+                  this.conversation.next([
+                    new Message(
+                      'bot',
+                      {
+                        keys: keys,
+                        content: this.gridData,
+                        copilotInputMsg: msg,
+                        columnWidths: columnWidth,
+                        alignmentKeys: alignmentKeys,
+                        carrier:
+                          getShipStatus.CarrierDetails['Carrier'].toLowerCase(),
+                        tracking: this.gridData[0].TrackingNumber,
+                      },
+                      'copilot-simple-json-array'
+                    ),
+                  ]);
+                },
+                error: (err) => {
+                  console.error('Error fetching shipping status:', err);
+                },
+              });
+          } else {
             this.sendBotResponse('No Tracking Details Found');
           }
-
         } catch (error) {}
       });
-    }
-    else {
+    } else {
       this.callInferenceAPI(msg);
     }
   }
@@ -942,172 +917,183 @@ export class CopilotchatbotService {
 
     return transformedData;
   };
- 
+
   private callInferenceAPI(msg: string) {
     this.messages.push({ author: 'user', content: msg, type: 'text' });
 
     this.askQuestion(msg).subscribe({
       next: (data) => {
         // Verify 'details' key exists and is an object
-        if (data && data.length > 0) {
-          if (
-            data[0].hasOwnProperty('details') &&
-            typeof data[0].details === 'object'
-          ) {
-            this.gridData = data;
-            this.copilotColumns = this.utilityService.getCopilotColumns();
-            // const widths = this.utilityService.calculateColumnWidths(data, this.copilotColumns);
-            const transformedData = this.buildDataArray(
-              data,
-              this.utilityService
-            );
-            // this.calculateWidthsAndEmit(transformedData, this.copilotColumns, 'copilot-json-array');
-            const columnWidth =
-              this.utilityService.calculateColumnWidths(transformedData);
-            const firstFiveColumnWidth =
-              columnWidth['Request ID'] +
-              columnWidth['Created Date'] +
-              columnWidth['Ship Date'] +
-              columnWidth['Shipment Type'] +
-              columnWidth['Carrier Name'];
-            this.conversation.next([
-              new Message(
-                'bot',
-                {
-                  content: transformedData,
-                  copilotInputMsg: msg,
-                  columnWidths: columnWidth,
-                  firstFiveColumnWidth: firstFiveColumnWidth,
-                },
-                'copilot-json-array'
-              ),
-            ]);
-            // this.messages.push({ author: 'bot', content: this.gridData, type: 'copilot-json-array' });
-            this.cdr.detectChanges();
-          } else {
-            const keys = Object.keys(data[0]);
-            this.gridData = data;
-            const alignmentKeys = keys.reduce((acc, key) => {
-              // Check if all values for this key are numeric
-              const isNumeric = data.every((item) => this.isNumber(item[key]));
-              if (isNumeric) {
-                acc[key] = true; // Store alignment as 'right' for numeric keys
-              } else {
-                acc[key] = false; // Default to 'left' alignment for non-numeric keys
-              }
-              return acc;
-            }, {});
-            // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
-            const columnWidth = this.utilityService.calculateColumnWidths(data);
-            this.conversation.next([
-              new Message(
-                'bot',
-                {
-                  keys: keys,
-                  content: this.gridData,
-                  copilotInputMsg: msg,
-                  columnWidths: columnWidth,
-                  alignmentKeys: alignmentKeys,
-                  carrier:'no-track',
-                },
-                'copilot-simple-json-array'
-              ),
-            ]);
-          }
-        } else if (data.hasOwnProperty('type') && data.type === 'MULTIPLE') {
-          try {
-            const dataMsg = data.message;
-            const keys = Object.keys(dataMsg.addressDetails[0][1]);
-            const gridDataMsg = dataMsg.addressDetails; // Assuming this is the provided data
-            let formattedData: any[] = [];
-
-            // Loop through gridData and process each item
-            gridDataMsg.forEach((item: any) => {
-              // Extract the second element of the array (address details object)
-              if (
-                Array.isArray(item) &&
-                item[1] &&
-                typeof item[1] === 'object'
-              ) {
-                formattedData.push(item[1]);
-              }
-            });
-
-            const gridData = formattedData; // Assign the processed data to this.gridData
-            const alignmentKeys = keys.reduce((acc, key) => {
-              // Check if all values for this key are numeric
-              const isNumeric = gridData.every((item) =>
-                this.isNumber(item[key])
+        if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack'])) {
+          if (data && data.length > 0) {
+            if (
+              data[0].hasOwnProperty('details') &&
+              typeof data[0].details === 'object'
+            ) {
+              this.gridData = data;
+              this.copilotColumns = this.utilityService.getCopilotColumns();
+              // const widths = this.utilityService.calculateColumnWidths(data, this.copilotColumns);
+              const transformedData = this.buildDataArray(
+                data,
+                this.utilityService
               );
-              if (isNumeric) {
-                acc[key] = true; // Store alignment as 'right' for numeric keys
-              } else {
-                acc[key] = false; // Default to 'left' alignment for non-numeric keys
-              }
-              return acc;
-            }, {});
-            // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
-            const columnWidth = this.utilityService.calculateColumnWidths(gridData);
-            const firstFiveColumnWidth = columnWidth[keys[0]] + columnWidth[keys[1]] + columnWidth[keys[2]] + columnWidth[keys[3]] + columnWidth[keys[4]];
+              // this.calculateWidthsAndEmit(transformedData, this.copilotColumns, 'copilot-json-array');
+              const columnWidth =
+                this.utilityService.calculateColumnWidths(transformedData);
+              const firstFiveColumnWidth =
+                columnWidth['Request ID'] +
+                columnWidth['Created Date'] +
+                columnWidth['Ship Date'] +
+                columnWidth['Shipment Type'] +
+                columnWidth['Carrier Name'];
+              this.conversation.next([
+                new Message(
+                  'bot',
+                  {
+                    content: transformedData,
+                    copilotInputMsg: msg,
+                    columnWidths: columnWidth,
+                    firstFiveColumnWidth: firstFiveColumnWidth,
+                  },
+                  'copilot-json-array'
+                ),
+              ]);
+              // this.messages.push({ author: 'bot', content: this.gridData, type: 'copilot-json-array' });
+              this.cdr.detectChanges();
+            } else {
+              const keys = Object.keys(data[0]);
+              this.gridData = data;
+              const alignmentKeys = keys.reduce((acc, key) => {
+                // Check if all values for this key are numeric
+                const isNumeric = data.every((item) =>
+                  this.isNumber(item[key])
+                );
+                if (isNumeric) {
+                  acc[key] = true; // Store alignment as 'right' for numeric keys
+                } else {
+                  acc[key] = false; // Default to 'left' alignment for non-numeric keys
+                }
+                return acc;
+              }, {});
+              // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
+              const columnWidth =
+                this.utilityService.calculateColumnWidths(data);
+              this.conversation.next([
+                new Message(
+                  'bot',
+                  {
+                    keys: keys,
+                    content: this.gridData,
+                    copilotInputMsg: msg,
+                    columnWidths: columnWidth,
+                    alignmentKeys: alignmentKeys,
+                    carrier: 'no-track',
+                  },
+                  'copilot-simple-json-array'
+                ),
+              ]);
+            }
+          } else if (data.hasOwnProperty('type') && data.type === 'MULTIPLE') {
+            try {
+              const dataMsg = data.message;
+              const keys = Object.keys(dataMsg.addressDetails[0][1]);
+              const gridDataMsg = dataMsg.addressDetails; // Assuming this is the provided data
+              let formattedData: any[] = [];
+
+              // Loop through gridData and process each item
+              gridDataMsg.forEach((item: any) => {
+                // Extract the second element of the array (address details object)
+                if (
+                  Array.isArray(item) &&
+                  item[1] &&
+                  typeof item[1] === 'object'
+                ) {
+                  formattedData.push(item[1]);
+                }
+              });
+
+              const gridData = formattedData; // Assign the processed data to this.gridData
+              const alignmentKeys = keys.reduce((acc, key) => {
+                // Check if all values for this key are numeric
+                const isNumeric = gridData.every((item) =>
+                  this.isNumber(item[key])
+                );
+                if (isNumeric) {
+                  acc[key] = true; // Store alignment as 'right' for numeric keys
+                } else {
+                  acc[key] = false; // Default to 'left' alignment for non-numeric keys
+                }
+                return acc;
+              }, {});
+              // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
+              const columnWidth =
+                this.utilityService.calculateColumnWidths(gridData);
+              const firstFiveColumnWidth =
+                columnWidth[keys[0]] +
+                columnWidth[keys[1]] +
+                columnWidth[keys[2]] +
+                columnWidth[keys[3]] +
+                columnWidth[keys[4]];
+              this.conversation.next([
+                new Message(
+                  'bot',
+                  {
+                    keys: keys,
+                    content: gridData,
+                    copilotInputMsg: msg,
+                    columnWidths: columnWidth,
+                    alignmentKeys: alignmentKeys,
+                    firstFiveColumnWidth: firstFiveColumnWidth,
+                  },
+                  'copilot-selection-json-array'
+                ),
+              ]);
+            } catch (error) {
+              console.log('multiple error msg', error);
+            }
+          } else if (
+            data.hasOwnProperty('type') &&
+            data.type === 'LABEL_MULTIPLE'
+          ) {
             this.conversation.next([
               new Message(
                 'bot',
                 {
-                  keys: keys,
-                  content: gridData,
+                  successLabel: [
+                    {
+                      shippingDocuments: [
+                        {
+                          contentType: data.type, // The type is already 'LABEL'
+                          docType: 'PNG', // Assuming the docType is PNG, adjust as needed
+                          encodedLabel: data.label, // Use the base64-encoded string from the API
+                        },
+                      ],
+                    },
+                  ],
                   copilotInputMsg: msg,
-                  columnWidths: columnWidth,
-                  alignmentKeys: alignmentKeys,
-                  firstFiveColumnWidth:firstFiveColumnWidth
                 },
-                'copilot-selection-json-array'
+                'shipping-label-array'
               ),
             ]);
-          } catch (error) {
-            console.log('multiple error msg', error);
+          } else if (data.hasOwnProperty('type') && data.type === 'LABEL') {
+            this.conversation.next([
+              new Message(
+                'bot',
+                {
+                  contentType: data.type, // The type is already 'LABEL'
+                  status: data.status,
+                  docType: 'PNG', // Assuming the docType is PNG, adjust as needed
+                  encodedLabel: data.label, // Use the base64-encoded string from the API
+                  copilotInputMsg: msg,
+                },
+                'shipping-label'
+              ),
+            ]);
+          } else if (data.hasOwnProperty('type') && data.type === 'RATE') {
+            // do nothing as it is handled else where
+          } else {
+            this.sendBotResponse('Sorry, I could not understand your query.');
           }
-        } else if (
-          data.hasOwnProperty('type') &&
-          data.type === 'LABEL_MULTIPLE'
-        ) {
-          this.conversation.next([
-            new Message(
-              'bot',
-              {
-                successLabel: [
-                  {
-                    shippingDocuments: [
-                      {
-                        contentType: data.type, // The type is already 'LABEL'
-                        docType: 'PNG', // Assuming the docType is PNG, adjust as needed
-                        encodedLabel: data.label, // Use the base64-encoded string from the API
-                      },
-                    ],
-                  },
-                ],
-                copilotInputMsg: msg,
-              },
-              'shipping-label-array'
-            ),
-          ]);
-        } else if (data.hasOwnProperty('type') && data.type === 'LABEL') {
-          this.conversation.next([
-            new Message(
-              'bot',
-              {
-                contentType: data.type, // The type is already 'LABEL'
-                status: data.status,
-                docType: 'PNG', // Assuming the docType is PNG, adjust as needed
-                encodedLabel: data.label, // Use the base64-encoded string from the API
-                copilotInputMsg: msg,
-              },
-              'shipping-label'
-            ),
-          ]);
-        } else if (data.hasOwnProperty('type') && data.type === 'RATE') {
-          // do nothing as it is handled else where
-        } else {
-          this.sendBotResponse('Sorry, I could not understand your query.');
         }
       },
       error: (error) => {
@@ -1121,7 +1107,7 @@ export class CopilotchatbotService {
     const hasSpaces = msg.includes(' ');
     if (hasSpaces) {
       const words = msg.split(' ');
-      this.conversation.next([new Message('user', msg, 'custom-text')]);
+      // this.conversation.next([new Message('user', msg, 'custom-text')]);
 
       setTimeout(() => {
         this.conversation.next([new Message('bot', '', 'svg-content')]);
