@@ -342,6 +342,12 @@ const routes: Routes = [
         component: DefaultConfigurationComponent,
         pathMatch: 'full',
       },
+      {
+        path: 'countrylist',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'countriesMaster'}
+      },
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,
