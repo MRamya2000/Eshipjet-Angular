@@ -27,6 +27,7 @@ import { incotermsMaster } from '../masters-json-data/incotermsMaster';
 import { dimensionsMaster } from '../masters-json-data/dimensionMaster';
 import { paymentTypesMaster } from '../masters-json-data/paymentTypesMaster';
 import {locationMaster} from '../masters-json-data/locationMaster';
+import {countriesMaster} from '../masters-json-data/countriesMaster';
 
 
 
@@ -58,7 +59,8 @@ export class CommonMasterComponent {
     incotermsMaster,
     dimensionsMaster,
     paymentTypesMaster,
-    locationMaster
+    locationMaster,
+    countriesMaster
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
