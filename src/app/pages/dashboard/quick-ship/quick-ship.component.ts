@@ -67,6 +67,7 @@ export class QuickShipComponent {
   searchQuery: string = '';
   selectedColumns: any[] = [];
   scrollHeight = '400px';
+  @ViewChild('filterOverlay') filterOverlay: OverlayPanel;
 
   displayColumnPopup: boolean = false;
   filterShipment: any;
@@ -1091,16 +1092,14 @@ export class QuickShipComponent {
   ngOnInit(): void {
     this.themeService.currentTheme$.subscribe((theme) => {
       this.currentTheme = theme;
-      console.log("this.currentTheme",this.currentTheme);
-      if(this.currentTheme === 'light')
-      {
-        this.currentTheme = 'dark';
-      }
+      document.body.classList.toggle('dark-theme', theme === 'dark');
+      document.body.classList.toggle('light-theme', theme === 'light');
     });
     this.router.events.subscribe(event => {
       if (event instanceof NavigationStart) {
         // Update the loader text on route change start
         this.loaderService.updateLoaderText('please wait...');
+        this.themeService.setTheme("light")
       } else if (
         event instanceof NavigationEnd ||
         event instanceof NavigationCancel ||
@@ -1291,6 +1290,7 @@ export class QuickShipComponent {
 
   receiveData(data: any) {
     this.finalColumns = structuredClone(data);
+    console.log("finalcolumns", this.finalColumns);
   }
 
   modalOpenClick() {
@@ -3328,7 +3328,9 @@ loadStoredResponses() {
       console.log("this.shipRequests", this.shipRequests);
       
       // After processing all items, update filteredShipRequests
-      this.filteredShipRequests = [...this.shipRequests];  // Copy the updated shipRequests
+      this.filteredShipRequests = [...this.shipRequests];
+      this.initializeFilters();
+       // Copy the updated shipRequests
       this.cdr.detectChanges();
       console.log('Updated filteredShipRequests:', this.filteredShipRequests);
     
@@ -3341,6 +3343,274 @@ loadStoredResponses() {
     
   }
 }
+
+filterFields = [
+  {
+    id: 'locationName',
+    label: 'Location Name',
+    type: 'dropdown',
+    options: this.generateFilterOptions('LocationName'),
+    optionLabel: 'name',
+    optionValue: 'value',
+    selectedValue: null,
+  },
+  {
+    id: 'carrier',
+    label: 'Carrier',
+    type: 'dropdown',
+    options: this.generateFilterOptions('Carrier'),
+    optionLabel: 'name',
+    optionValue: 'value',
+    selectedValue: null,
+  },
+  {
+    id: 'status',
+    label: 'Status',
+    type: 'dropdown',
+    options: this.generateFilterOptions('Status'),
+    optionLabel: 'name',
+    optionValue: 'value',
+    selectedValue: null,
+  },
+  {
+    id: 'search',
+    label: 'Search',
+    type: 'text',
+    placeholder: 'Enter keyword',
+    selectedValue: '',
+  },
+];
+
+generateFilterOptions(fieldPath: string): any[] {
+  const resolveNested = (obj: any, path: string): any => {
+    return path.split('.').reduce((prev, curr) => prev && prev[curr], obj);
+  };
+
+  const uniqueValues = new Set(
+    this.filteredShipRequests.map((request) =>
+      resolveNested(request, fieldPath)
+    )
+  );
+
+  return Array.from(uniqueValues).map((value) => ({
+    name: value || 'Unknown', // Handle null/undefined values
+    value: value,
+  }));
+}
+getDropdownOptions(options: any[]): any[] {
+  return [{ label: 'Select', value: null }, ...options];
+}
+
+initializeFilters() {
+  if (this.filteredShipRequests?.length) {
+    this.filterFields = [
+      {
+        id: 'carrier',
+        label: 'Carrier',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null,name:"Select" }, ...this.generateFilterOptions('CarrierDetails.Carrier')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+      {
+        id: 'serviceName',
+        label: 'Service Name',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null ,name:"Select" }, ...this.generateFilterOptions('ServiceName')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+      {
+        id: 'shiptocompany',
+        label: 'Ship To Company',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null,name:"Select"  }, ...this.generateFilterOptions('ShipTo.COMPANY')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+      {
+        id: 'shiptocity',
+        label: 'Ship To City',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null ,name:"Select" }, ...this.generateFilterOptions('ShipTo.CITY')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+      {
+        id: 'shiptocontact',
+        label: 'Ship To Contact',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null,name:"Select"  }, ...this.generateFilterOptions('ShipTo.CONTACT')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+      {
+        id: 'shiptocountry',
+        label: 'Ship To Country',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null,name:"Select"  }, ...this.generateFilterOptions('ShipTo.COUNTRY')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+      {
+        id: 'status',
+        label: 'Status',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null,name:"Select"  }, ...this.generateFilterOptions('HeaderInfo.Status')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+      {
+        id: 'shipmenttype',
+        label: 'Shipment Type',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null,name:"Select"  }, ...this.generateFilterOptions('HeaderInfo.ShipmentType')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+    ];
+  }
+}
+
+// applyFilters() {
+//   const appliedFilters = this.filterFields.filter(filter => filter.selectedValue != null);
+//   console.log('Applied Filters:', appliedFilters); // Debugging to check if filters are being collected properly
+
+//   if (appliedFilters.length) {
+//     this.filteredShipRequests = this.filteredShipRequests.filter(request => {
+//       return appliedFilters.every(filter => {
+//         const fieldPath = this.getFilterPath(filter.id);  // Map the field id to the correct path
+//         const selectedValue = filter.selectedValue;
+//         console.log(`Checking filter: ${fieldPath} with value: ${selectedValue}`); // Debugging the field and value
+
+//         const requestValue = this.getNestedValue(request, fieldPath);
+//         console.log(`Request value for ${fieldPath}: ${requestValue}`); // Debugging the value retrieved from the request
+
+//         return selectedValue == null || requestValue === selectedValue;
+//       });
+//     });
+//     console.log('Filtered Ship Requests:', this.filteredShipRequests); // Debugging to check the filtered results
+//   } else {
+//     console.log('No filters selected.');
+//     this.loadStoredResponses();
+
+//   }
+// }
+applyFilters() {
+  // Make a snapshot of the original filtered data
+  const originalData = [...this.filteredShipRequests];
+  console.log('Original Data Snapshot:', originalData); // Debugging to see the original data
+
+  const appliedFilters = this.filterFields.filter(filter => filter.selectedValue != null);
+  console.log('Applied Filters:', appliedFilters); // Debugging to check if filters are being collected properly
+
+  if (appliedFilters.length) {
+    // Apply the filters on the snapshot of data
+    this.filteredShipRequests = originalData.filter(request => {
+      return appliedFilters.every(filter => {
+        const fieldPath = this.getFilterPath(filter.id);  // Map the field id to the correct path
+        const selectedValue = filter.selectedValue;
+        console.log(`Checking filter: ${fieldPath} with value: ${selectedValue}`); // Debugging the field and value
+
+        const requestValue = this.getNestedValue(request, fieldPath);
+        console.log(`Request value for ${fieldPath}: ${requestValue}`); // Debugging the value retrieved from the request
+
+        return selectedValue == null || requestValue === selectedValue;
+      });
+    });
+    console.log('Filtered Ship Requests:', this.filteredShipRequests); // Debugging to check the filtered results
+  } else {
+    console.log('No filters selected.');
+    this.loadStoredResponses();
+  }
+}
+
+
+getFilterPath(filterId: string): string {
+  // Mapping filter ID to correct field path in the object
+  const filterPaths: { [key: string]: string } = {
+    "carrier": "CarrierDetails.Carrier",
+    "serviceName":"ServiceName",
+    "shiptocompany":"ShipTo.COMPANY",
+    "shiptocity": "ShipTo.CITY",
+    "shiptocontact" : "ShipTo.CONTACT",
+    "shiptocountry" : "ShipTo.COUNTRY",
+    "status" : "HeaderInfo.Status",
+    "shipmenttype" : "HeaderInfo.ShipmentType"
+    // Add more mappings here as needed
+  };
+
+  return filterPaths[filterId] || filterId; // Default to the provided filterId if no mapping found
+}
+getNestedValue(obj: any, path: string): any {
+  const pathParts = path.split('.');
+  let value = obj;
+  
+  for (let part of pathParts) {
+    if (value && value.hasOwnProperty(part)) {
+      value = value[part];
+    } else {
+      value = undefined;
+      break;
+    }
+  }
+
+  console.log(`getNestedValue for path ${path}: ${value}`); // Debugging to see the nested value being retrieved
+  return value;
+}
+
+resetFilters() {
+  this.loadStoredResponses();
+  //this.filteredShipRequests = [...this.filteredShipRequests];
+}
+
+searchQueryFilter = '';
+
+applySearch() {
+  this.filteredShipRequests = this.filteredShipRequests.filter((row) =>
+    Object.values(row).some((val) =>
+      String(val).toLowerCase().includes(this.searchQueryFilter.toLowerCase())
+    )
+  );
+}
+exportToExcel(): void {
+  const worksheetData = this.createExcelData(this.finalColumns, this.filteredShipRequests);
+  const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(worksheetData);
+  const wb: XLSX.WorkBook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Shipment Data');
+  XLSX.writeFile(wb, 'shipment_data.xlsx');
+}
+
+// Map the header data to the actual shipment data
+createExcelData(headers: any[], data: any[]): any[] {
+  const formattedData = [];
+
+  // Add header row to the Excel sheet
+  const headerRow = headers.map(header => header.header);
+  formattedData.push(headerRow);
+
+  // Loop through each shipment data and map it to the header field names
+  data.forEach((shipment) => {
+    const row = headers.map(header => {
+      const fields = header.fieldName.split('.');
+      let value = shipment;
+      fields.forEach(field => value = value ? value[field] : '');
+      return value;
+    });
+    formattedData.push(row);
+  });
+
+  return formattedData;
+}
+
 
 }
 
