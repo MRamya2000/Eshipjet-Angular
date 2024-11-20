@@ -29,7 +29,7 @@
           <!-- Custom Text Message -->
           <div *ngIf="message.type === 'custom-text'" class="custom-text-message"
             [ngClass]="{'detail-message-closed': isSidebarOpen, 'detail-message-open': !isSidebarOpen}">
-            <div class="copilot-logo">
+            <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type == 'svg-content') ? (messages[i-2].type != 'text') : (messages[i-1].type != 'text')}">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Copilot Logo" />
             </div>
             <div class="detail-text">{{ message.content }}</div>
@@ -39,7 +39,7 @@
           <div *ngIf="message.type === 'image'" class="image-message"
             [ngClass]="{'image-message-closed': !isSidebarOpen, 'image-message-open': isSidebarOpen}"
             (click)="openDetailImage(message.content)">
-            <div class="copilot-logo">
+            <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type != 'text')}">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
             <!-- <img [src]="message.content" alt="Chatbot Image" /> -->
@@ -61,7 +61,7 @@
           <div *ngIf="message.type === 'copilot-json-array'" class="copilot-flex-container largeJsonArray"
             [ngStyle]="isDarkTheme() ? { 'background-color': 'transparent'}:{}"
             [ngClass]="{'darkCopilotJsonArray': isDarkTheme()}">
-            <div class="copilot-logo">
+            <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type != 'text')}">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
             <div class="copilot-main-container">
@@ -117,7 +117,7 @@
           <div *ngIf="message.type === 'copilot-rate-json-array'" class="copilot-flex-container"
             [ngStyle]="isDarkTheme() ? { 'background-color': 'transparent'}:{}"
             [ngClass]="{'darkCopilotJsonArray': isDarkTheme()}">
-            <div class="copilot-logo">
+            <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type != 'text')}">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
             <div class="copilot-main-container">
@@ -176,7 +176,7 @@
             [ngClass]="{'darkcopilot-simple-json-array': isDarkTheme()}"
             [ngStyle]="isDarkTheme() ? { 'background-color': 'transparent'}:{}"
             class="copilot-flex-container copilot-simple-json-array">
-            <div class="copilot-logo">
+            <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type != 'text')}">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
             <div class="copilot-main-container">
@@ -267,7 +267,7 @@
             [ngClass]="{'darkcopilot-simple-json-array': isDarkTheme()}"
             [ngStyle]="isDarkTheme() ? { 'background-color': 'transparent'}:{}"
             class="copilot-flex-container copilot-simple-json-array">
-            <div class="copilot-logo">
+            <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type != 'text')}">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
             <div class="copilot-main-container">
@@ -324,7 +324,7 @@
           <!-- Grid Display -->
           <div *ngIf="message.type === 'json-array-track-fedex'"
             [ngClass]="{'json-array-track-grid-closed': isSidebarOpen, 'json-array-track-grid-open': !isSidebarOpen}">
-            <div class="copilot-logo">
+            <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type != 'text')}">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
             <!-- Grid Title and Download Button -->
@@ -369,7 +369,7 @@
 
           <div *ngIf="message.type === 'json-array-track-ups'"
             [ngClass]="{'json-array-track-grid-closed': isSidebarOpen, 'json-array-track-grid-open': !isSidebarOpen}">
-            <div class="copilot-logo">
+            <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type != 'text')}">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
             <!-- Grid Title and Download Button -->
@@ -419,7 +419,7 @@
   </div> -->
           <div *ngIf="message.type === 'shipping-label-array'" class="shipping-label-array-container">
             <ng-container *ngIf="shippingLabelDetails.successLabel.length > 0">
-              <div class="copilot-logo">
+              <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type != 'text')}">
                 <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
               </div>
 
@@ -449,7 +449,7 @@
 
           <div *ngIf="message.type === 'shipping-label'" class="shipping-label-array-container">
             <ng-container *ngIf="message.content.status">
-              <div class="copilot-logo">
+              <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type != 'text')}">
                 <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
               </div>
               <div *ngIf="message.content.status"
