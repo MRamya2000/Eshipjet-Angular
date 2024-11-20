@@ -208,7 +208,8 @@ export class AppTopBarComponent implements OnDestroy {
     private sidenavService: SidenavService,
     private themeService: ThemeService,
     private cookieService: CookieService,
-    private elementRef: ElementRef
+    private elementRef: ElementRef,
+
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext')
     this.user['Image'] =
@@ -316,10 +317,11 @@ export class AppTopBarComponent implements OnDestroy {
     
   }
 
-
+ url :any;
 
   ngOnInit() { 
     const url = this.router.url;
+    console.log("this.url", this.url)
     if (url === '/home/copilot' ) {
       const copilotTheme = window.sessionStorage.getItem('copilot-theme');
       console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
@@ -359,6 +361,27 @@ export class AppTopBarComponent implements OnDestroy {
     this.zIndexService.zindexVisible$.subscribe((zIndex) =>  {
       this.zIndexValue = zIndex;
       console.log('TopBar zIndex updated to:', this.zIndexValue); // Log the updated z-index value
+      const url = this.router.url;
+      
+     if (url === '/home/copilot' ) {
+      const copilotTheme = window.sessionStorage.getItem('copilot-theme');
+      console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
+      this.themeService.setTheme(copilotTheme);
+      this.showCustomizeMenu = true;
+
+    } 
+    else if (url === '/home/quickShip' ) {
+      const copilotTheme = window.sessionStorage.getItem('copilot-theme');
+      console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
+      this.showCustomizeMenu = true;
+      this.themeService.setTheme("dark");
+    } 
+    else {
+      this.themeService.setTheme('light');
+      console.log('theme set to light');
+      this.showCustomizeMenu = true;
+
+    }
     });
 
     this.zIndexService.positionVisible$.subscribe((position) => {
@@ -405,9 +428,11 @@ export class AppTopBarComponent implements OnDestroy {
       if (profile?.themes) {
         this.profileCopilotTheme = profile?.themes.copilot;
         window.sessionStorage.setItem('copilot-theme', this.profileCopilotTheme);
-        if (url === '/home/copilot' || url === '/home/quickShip') {
+        if (this.url === '/home/copilot' || this.url === '/home/quickShip') {
           console.log(this.profileCopilotTheme, 'profileCopilotTheme', 'copilot-theme ');
           this.themeService.setTheme(this.profileCopilotTheme);
+          this.showCustomizeMenu = true;
+
           
         } else {
           window.sessionStorage.setItem('copilot-theme', 'light');
@@ -415,22 +440,35 @@ export class AppTopBarComponent implements OnDestroy {
         }
       } else {
         // this.themeService.setTheme('light');
+        
       }
     });
     
-    if(url !== '/home/copilot' && url != '/home/quickShip'){
+    if(this.url !== '/home/copilot' && this.url != '/home/quickShip'){
       this.themeService.setTheme('light');
     }
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         // Set theme to light if the URL is not dark-theme-component
         // this.themeService.setTheme(event.url === '/home/copilot' ? this.selectedTheme : 'light');
-        if (event.url === '/home/copilot' || url === '/home/quickShip') {
+        if (event.url === '/home/copilot' || this.url === '/home/quickShip') {
           // const selectedTheme = window.sessionStorage.getItem('copilot-theme') || 'light';
           this.themeService.setTheme(this.profileCopilotTheme);
           window.sessionStorage.setItem('copilot-theme', this.profileCopilotTheme);
-        } else {
+          this.showCustomizeMenu = true;
+          this.cdr.detectChanges(); 
+        } 
+        else if (event.url === '/home/quickShip') {
+          // const selectedTheme = window.sessionStorage.getItem('copilot-theme') || 'light';
+          this.themeService.setTheme("dark");
+          window.sessionStorage.setItem('copilot-theme', this.profileCopilotTheme);
+          this.showCustomizeMenu = true;
+          this.cdr.detectChanges(); 
+        } 
+        else {
           this.themeService.setTheme('light');
+          this.cdr.detectChanges(); 
+
         }
 
       }
@@ -440,6 +478,7 @@ export class AppTopBarComponent implements OnDestroy {
       if (event instanceof NavigationEnd) {
         // Check if the current route matches '/customize-shipper-copilot'
         this.showCustomizeMenu = this.router.url === '/home/copilot';
+        this.showCustomizeMenu = this.router.url === '/home/quickShip';
       }
     });
   }
@@ -539,7 +578,20 @@ export class AppTopBarComponent implements OnDestroy {
 
   checkCurrentRoute(): void {
     this.showCustomizeMenu = this.router.url === '/home/copilot';
+    this.showCustomizeMenu = this.router.url === '/home/quickShip';
+
   }
+
+  getCustomizeLabel(): string {
+    const currentUrl = this.router.url;
+    if (currentUrl === '/home/copilot') {
+      return 'ShipperCopilot';
+    } else if (currentUrl === '/home/quickShip') {
+      return 'Scan and Ship';
+    }
+    return '';
+  }
+  
 
   ngOnDestroy(): void {
     this.settingsFlag = false;

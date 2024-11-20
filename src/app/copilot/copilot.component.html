@@ -120,7 +120,7 @@
             <div class="copilot-logo">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
-            <div class="copilot-main-container">da
+            <div class="copilot-main-container">
               <!-- Header Section -->
               <div class="bot-response-title">
                 <!-- <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" /> -->
@@ -410,7 +410,7 @@
 
           <!-- SVG Content -->
           <div *ngIf="message.type === 'svg-content'">
-            <div [id]="'pack-list-'+ i"></div>
+            <div [id]="'pack-list-'+i"></div>
           </div>
 
           <!--- Shipping Label Generations-->
@@ -563,7 +563,7 @@
   <p-dialog header="Ship Image" [modal]="true" [(visible)]="openImageDialog"
     [style]="{ width: '400px', minHeight: '600px' }" draggable="false">
     <div class="content">
-      <div class="ship-image" *ngIf="shipImageContent?.docType === 'png' || shipImageContent?.docType === 'jpg'">
+      <div class="ship-image" *ngIf="shipImageContent?.docType === 'PNG' || shipImageContent?.docType === 'GIF'">
         <img [src]="shipImageContent.content" alt="Chatbot Image" />
       </div>
       <div class="ship-image" *ngIf="shipImageContent?.docType === 'PDF'">
