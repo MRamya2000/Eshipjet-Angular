@@ -931,11 +931,11 @@ export class CopilotchatbotService {
 
   private callInferenceAPI(msg: string) {
     this.messages.push({ author: 'user', content: msg, type: 'text' });
+    if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack'])) {
+      this.askQuestion(msg).subscribe({
+        next: (data) => {
+          // Verify 'details' key exists and is an object
 
-    this.askQuestion(msg).subscribe({
-      next: (data) => {
-        // Verify 'details' key exists and is an object
-        if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP', 'Ship', 'ship'])) {
           if (data && data.length > 0) {
             if (
               data[0].hasOwnProperty('details') &&
@@ -1105,13 +1105,13 @@ export class CopilotchatbotService {
           } else {
             this.sendBotResponse('Sorry, I could not understand your query.');
           }
-        }
-      },
-      error: (error) => {
-        console.error('Error calling Inference API:', error);
-        this.sendBotResponse('Error processing your request.');
-      },
-    });
+        },
+        error: (error) => {
+          console.error('Error calling Inference API:', error);
+          this.sendBotResponse('Error processing your request.');
+        },
+      });
+    }
   }
 
   private handlePackShipRequest(msg: string, msgwords: string[], type: string) {
