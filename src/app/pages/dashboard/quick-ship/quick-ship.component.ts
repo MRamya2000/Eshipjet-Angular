@@ -29,6 +29,7 @@ import { ZIndexService } from 'src/app/services/zindex.service';
 import { GetStatusPayload, GetStatusImageData, GetDateTimeFromNumber, formatTrackingData } from 'src/app/track-shipment/track-data/common-data';
 import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
 import { ThemeService } from 'src/app/theme.service';
+import { CookieService } from 'ngx-cookie-service';
 
 (pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 interface ModuleConfig {
@@ -306,6 +307,8 @@ export class QuickShipComponent {
   loadAllTackStatusFlag: boolean;
   displayTrackStatusArray: any;
   currentTheme: string = 'dark'; // Default theme
+  defaultLocationId: any;
+  carrierServices: any;
   constructor(
     private router: Router,
     private xfservice: ERPSHIPService,
@@ -323,6 +326,7 @@ export class QuickShipComponent {
     private sanitizer:DomSanitizer,
     private shipNowService : ShipNowService,
     private themeService: ThemeService,
+    private cookieService: CookieService,
     private ngZone: NgZone,
 
 
@@ -366,7 +370,7 @@ export class QuickShipComponent {
     //console.log('Shiprequest_log: ' + JSON.stringify(shipRequest));
     const serviceCodeToMatch = shipRequest.CarrierDetails.ServiceName;
     // Find the matching service based on ServiceCode
-    const matchedService = this.locationData?.carrierservices.find(
+    const matchedService = this.carrierServices.find(
       (service) => service.ServiceCode === serviceCodeToMatch
     );
 
@@ -1073,9 +1077,10 @@ export class QuickShipComponent {
       this.statusOptions = [{ id: null, description: 'Select' },...this.statusOptions.filter(status => 
         requiredStatuses.includes(status.description)
       )];
-      this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carriers];
+      this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
+      this.carrierServices = data?.carrierconfiguration?.flatMap(item => item.carrierServices);
       this.locationOptions = [{ id: null, LocationName: 'Select' }, ...data?.location];
-      this.costCenterOptions = [{label:"Select", value: null},{ label: 'Cost Center 1', value: 'costcenter1' }];
+      this.costCenterOptions = [{label:"Select", value: null}, ...data?.costcenter];
       this.selectedCostCenter = null;
       // this.serviceNames = [{ id: null, name: 'Select' }, ...data?.carrierservices];
       this.selectedLocation = data?.xLocationId;
@@ -1109,6 +1114,7 @@ export class QuickShipComponent {
   }
   batchShipDetailsDropdown : any;
   ngOnInit(): void {
+    this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.themeService.currentTheme$.subscribe((theme) => {
       this.currentTheme = theme;
       console.log("theme", this.currentTheme);
@@ -1133,7 +1139,16 @@ export class QuickShipComponent {
     console.log(this.userId);
     // this.locationData = this.storageService.getItem('data');
     // Call the service method to post the column conf
-    this.xfservice.getLocationMasterData().subscribe((data) => {
+    const payload = {
+      "locationid": this.defaultLocationId,
+      "defaultmodules": [
+        "costcenter",
+        "location",
+        'carrierconfiguration',
+        "shipmentstatuses"
+      ]
+    }
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
       this.updateFilterOptions(data);
       this.progressDetails.shipmentState = data.shipmentstatuses;
       this.isProgressDataAvl = true;
@@ -1209,7 +1224,7 @@ export class QuickShipComponent {
           // Assuming details contains a ServiceCode you want to match dynamically
           const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
           // Find the matching service based on ServiceCode
-          const matchedService = this.locationData?.carrierservices.find(
+          const matchedService = this.carrierServices.find(
             (service) => service.ServiceCode === serviceCodeToMatch
           );
 
@@ -1777,7 +1792,7 @@ readExcelFile(file: File) {
 formatJsonPayload(sourceData: any): any {
   const currentDate = new Date();
   const formattedDate = currentDate.toISOString(); // Format to ISO string
-  const carrier = this.locationData?.carrieraccounts.find(service => service.CarrierName === sourceData.CARRIER);
+  const carrier = this.locationData?.carrierconfiguration.find(service => service.CarrierName === sourceData.CARRIER);
   console.log(carrier);
 
   const payload = {
@@ -3425,20 +3440,18 @@ loadStoredResponses() {
           console.log('CarrierDetails found:', details.CarrierDetails);
           const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
           console.log('ServiceName to match:', serviceCodeToMatch);
-          console.log('ServiceName to match:', this.locationData?.carrierservices);
+          console.log('ServiceName to match:', this.carrierServices);
           // Iterate through the carrierservices array and update the matching object
-this.locationData?.carrierservices.forEach(service => {
-  if (
-      service.CarrierName === "RL" &&
-      service.ServiceName === "Standard" &&
-      service.ServiceCode === "STF"
-  ) {
-      service.ServiceCode = "STD"; // Update ServiceCode
-  }
-});
-
-    
-          const matchedService = this.locationData?.carrierservices.find(service => service.ServiceCode === serviceCodeToMatch);
+          this.carrierServices.forEach(service => {
+            if (
+                service.CarrierName === "RL" &&
+                service.ServiceName === "Standard" &&
+                service.ServiceCode === "STF"
+            ) {
+                service.ServiceCode = "STD"; // Update ServiceCode
+            }
+          });
+          const matchedService = this.carrierServices.find(service => service.ServiceCode === serviceCodeToMatch);
           console.log('Matched service:', matchedService);
     
           if (matchedService) {
