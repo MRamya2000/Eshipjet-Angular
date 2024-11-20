@@ -390,7 +390,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   specialServiceData: any = {};
   displaybuyPopup: boolean = false;
   mailService = "USPS Media Mail";
-  estimatedArrival = "Tuesday, September 24th, 2024";
+  estimatedArrival = new Date();
   shippingRate: any = "$4.63";
   loading: boolean = false;
   isFreightShippingCharges: boolean = false;
@@ -1722,6 +1722,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       });
       this.shipment.HeaderInfo.Status = 'Open';
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
+      this.shipment.HeaderInfo.ShipDate = this.updateShipDate(this.shipment); // Assign the formatted date
       if (type === 'save') {
         if (this.shipment.Packages && this.shipment.Packages.length > 0) {
           this.shipment.Packages = [];
