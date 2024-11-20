@@ -6,7 +6,7 @@
 <!-- <app-progress-status *ngIf="isProgressDataAvl"
   [parentResponse]="progressDetails" [sharedViewFunction]="modalOpenClick.bind(this)"
    [documentsCount]="documentCountList"></app-progress-status> -->
-  <div class="p-3" [ngClass]="{ 'dark-theme': isDarkTheme(), 'light-theme': !isDarkTheme() }">
+  <div class="p-3">
     <div class="card p-5">
    
 
@@ -51,11 +51,11 @@
   </div>
   
 
-<div [ngClass]="{ 'dark-theme': isDarkTheme(), 'light-theme': !isDarkTheme() }" style="margin-top:-55px">  
+<div class="grid-dev-sec" style="margin-top:-45px">  
 
   <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
-    <div class="filterSec col-12 pl-0 pr-0" style="height: 73vh;">
-    <div class="row p-3 dynamicHeight">
+    <div class="filterSec col-12 pl-0 pr-0">
+    <div class="row p-3 dynamicHeight" style="border-bottom: 1px solid #E0E0E0;">
         <!-- Loader and message -->
         <!-- Loader and message -->
         <div *ngIf="loading" class="loading-container"
@@ -68,90 +68,90 @@
 
 
         <!-- Display table only if data is available -->
-     <p-table *ngIf="!loading && FreightShopResult.length" #fsdt [value]="FreightShopResult"
+        <p-table *ngIf="!loading && FreightShopResult.length" #fsdt [value]="FreightShopResult"
     [style]="{ width: '100%' }" [scrollable]="true" responsiveLayout="stack" selectionMode="single"
     [(selection)]="selectedFreightProduct" dataKey="serviceCode" [paginator]="false"
-    [metaKeySelection]="false" class="freight-main-table" [ngClass]="{ 'dark-theme': isDarkTheme(), 'light-theme': !isDarkTheme() }">
+    [metaKeySelection]="false" class="freight-main-table">
 
 <!-- Header Template -->
-<ng-template pTemplate="header" let-columns >
+<ng-template pTemplate="header" let-columns>
   <tr>
-    <th style="width: 5%;"  [ngClass]="{'quick-ship-table': isQuickShipPage}" ></th>
+    <th style="width: 5%;"></th>
 
       <!-- Ship Date -->
-      <th  pSortableColumn="shipDate" [ngClass]="{'quick-ship-table': isQuickShipPage}" >
+      <th style="color: #030927 !important" pSortableColumn="shipDate">
           Ship Date
           <p-sortIcon field="shipDate"></p-sortIcon>
       </th>
 
       <!-- Ship From City -->
-      <th  pSortableColumn="shipFromCity" [ngClass]="{'quick-ship-table': isQuickShipPage}" >
+      <th style="color: #030927 !important" pSortableColumn="shipFromCity">
           Ship From City
           <p-sortIcon field="shipFromCity"></p-sortIcon>
       </th>
 
       <!-- Ship From Zip -->
-      <th style=" text-align: right;" pSortableColumn="shipFromZip" [ngClass]="{'quick-ship-table': isQuickShipPage}" >
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="shipFromZip">
           Ship From Zip
           <p-sortIcon field="shipFromZip"></p-sortIcon>
       </th>
 
       <!-- Ship To City -->
-      <th style=" text-align: right;" pSortableColumn="shipToCity" [ngClass]="{'quick-ship-table': isQuickShipPage}" >
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="shipToCity">
           Ship To City
           <p-sortIcon field="shipToCity"></p-sortIcon>
       </th>
 
       <!-- Ship To Zip -->
-      <th style=" text-align: right;" pSortableColumn="shipToZip" [ngClass]="{'quick-ship-table': isQuickShipPage}" >
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="shipToZip">
           Ship To Zip
           <p-sortIcon field="shipToZip"></p-sortIcon>
       </th>
 
       <!-- Total Weight -->
-      <th style=" text-align: right;" pSortableColumn="totalWeight"[ngClass]="{'quick-ship-table': isQuickShipPage}" >
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="totalWeight">
           Total Weight (lbs)
           <p-sortIcon field="totalWeight"></p-sortIcon>
       </th>
 
       <!-- Package Count -->
-      <th style=" text-align: right;" pSortableColumn="packageCount" [ngClass]="{'quick-ship-table': isQuickShipPage}" >
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="packageCount">
           Package Count
           <p-sortIcon field="packageCount"></p-sortIcon>
       </th>
 
       <!-- Carrier -->
-      <th  pSortableColumn="Carrier"[ngClass]="{'quick-ship-table': isQuickShipPage}">
+      <th style="color: #030927 !important" pSortableColumn="Carrier">
           Carrier
           <p-sortIcon field="Carrier"></p-sortIcon>
       </th>
 
       <!-- Service Name -->
-      <th  pSortableColumn="serviceName" [ngClass]="{'quick-ship-table': isQuickShipPage}" >
+      <th style="color: #030927 !important" pSortableColumn="serviceName">
           Service Name
           <p-sortIcon field="serviceName"></p-sortIcon>
       </th>
 
       <!-- Published Rate -->
-      <th style=" text-align: right;" pSortableColumn="publishedFreight" [ngClass]="{'quick-ship-table': isQuickShipPage}" >
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="publishedFreight">
           Published Rate $
           <p-sortIcon field="publishedFreight"></p-sortIcon>
       </th>
 
       <!-- Discounted Rate -->
-      <th style=" text-align: right;" pSortableColumn="discountFreight"[ngClass]="{'quick-ship-table': isQuickShipPage}" >
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="discountFreight">
           Discounted Rate $
           <p-sortIcon field="discountFreight"></p-sortIcon>
       </th>
 
       <!-- Estimated Arrival -->
-      <th style=" text-align: right;" pSortableColumn="expectedDeliveryDate" [ngClass]="{'quick-ship-table': isQuickShipPage}">
+      <th style="color: #030927 !important; text-align: right;" pSortableColumn="expectedDeliveryDate">
           Estimated Arrival
           <p-sortIcon field="expectedDeliveryDate"></p-sortIcon>
       </th>
 
       <!-- Transit Days -->
-      <th style=" text-align: right;padding-right:15px !important;" pSortableColumn="transitDay" [ngClass]="{'quick-ship-table': isQuickShipPage}" >
+      <th style="color: #030927 !important; text-align: right;padding-right:15px !important;" pSortableColumn="transitDay">
           Transit Days
           <p-sortIcon field="transitDay"></p-sortIcon>
       </th>
@@ -161,58 +161,58 @@
 <!-- Body Template -->
 <ng-template pTemplate="body" let-rowData let-i="rowIndex">
   <tr [ngClass]="{'alt-row': i % 2 === 0, 'highlight-row': rowData['publishedFreight'] === minPublishedFreight}" style="height: 50px !important;">
-    <td    [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" style="text-align: center;">
+    <td style="text-align: center;">
       <p-radioButton [value]="rowData" name="freightOptions" [(ngModel)]="selectedFreightProduct"
           (onClick)="assigneServiceFromFreightshop(rowData)">
       </p-radioButton>
   </td>
       <!-- Ship Date Data -->
-      <td   [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500; text-align: center;">
           {{ rowData["Ship Date"] | date: 'M/d/yy (EEE)' }}
       </td>
 
       <!-- Ship From City Data -->
-      <td   [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500; text-align: center;">
           {{ rowData["Ship From City"] }}
       </td>
 
       <!-- Ship From Zip Data -->
-      <td   [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500; text-align: center;">
           {{ rowData["Ship From Zip"] }}
       </td>
 
       <!-- Ship To City Data -->
-      <td   [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500; text-align: center;">
           {{ rowData["Ship To City"] }}
       </td>
 
       <!-- Ship To Zip Data -->
-      <td   [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500; text-align: center;">
           {{ rowData["Ship To Zip"] }}
       </td>
 
       <!-- Total Weight Data -->
-      <td   [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}"style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500; text-align: center;">
           {{ rowData["Total Weight"] }}
       </td>
 
       <!-- Package Count Data -->
-      <td   [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500; text-align: center;">
           {{ rowData["Package Count"] }}
       </td>
 
       <!-- Carrier Data -->
-      <td   [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}"  style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">
           {{ rowData["Carrier"] }}
       </td>
 
       <!-- Service Name Data -->
-      <td   [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}"  style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">
           {{ rowData["Service Name"] }}
       </td>
 
       <!-- Published Rate Data (right-aligned) -->
-      <td   [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
         <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
           <i *ngIf="rowData['publishedFreight'].toString() === minPublishedFreight" class="pi pi-star" style="color: red; margin-left: 5px;"></i>
           {{ rowData["publishedFreight"] | currency : rowData["currency"] }}
@@ -221,17 +221,17 @@
       </td>
 
       <!-- Discounted Rate Data (right-aligned) -->
-      <td   [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
           {{ rowData["Discounted Rate"] | currency : 'USD' }}
       </td>
 
       <!-- Estimated Arrival Data -->
-      <td   [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;">
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;">
           {{ rowData["Estimated Arrival"] | date: 'M/d/yy (EEE)' }}
       </td>
 
       <!-- Transit Days Data -->
-      <td   [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;padding-right:15px !important;">
+      <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;padding-right:15px !important;">
           {{ rowData["Transit Days"] }}
       </td>
   </tr>
@@ -450,9 +450,9 @@
                 <ng-container *ngFor="let event of displayTrackStatusArray; let i = index">
                     <ng-container *ngFor="let detail of event.details; let j = index">
                     <tr [ngStyle]="{'background-color': getRowBackgroundColor(event.date)}">
-                        <td   [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" *ngIf="j === 0" [attr.rowspan]="event.details.length">{{ event.date }}</td>
+                        <td *ngIf="j === 0" [attr.rowspan]="event.details.length">{{ event.date }}</td>
                         <td>{{ detail.time }}</td>
-                        <td   [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" class="timeline-bar">
+                        <td class="timeline-bar">
                         <i  *ngIf="!(i === displayTrackStatusArray.length -1 && j === event.details.length -1)" class="pi pi-circle timeline-icon"></i>
                         <i *ngIf="(i === displayTrackStatusArray.length -1 && j === event.details.length -1 )" class="pi pi-check-circle timeline-check-circle"></i>
                         <span *ngIf="i === 0 && j === 0" class="timeline-line-top"></span>
