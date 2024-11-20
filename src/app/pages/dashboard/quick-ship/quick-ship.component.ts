@@ -1013,6 +1013,7 @@ export class QuickShipComponent {
   {
     this.isImageDialogVisible = false;
     this.isPdfDialogVisible =false;
+    this.zIndexService.setZIndex(false); 
   }
 
   generateItems = (shipRequest) => {

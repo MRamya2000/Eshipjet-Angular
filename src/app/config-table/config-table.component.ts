@@ -57,9 +57,14 @@ throw new Error('Method not implemented.');
     console.log("this.isDarkTheme",this.isDarkTheme);
 
   });
-  if(this.router.url === '/home/quickShip' || this.router.url === '/home/quoteNow')
+  if(this.router.url === '/home/quickShip')
   {
     console.log("came here");
+    this.isQuickShipPage = true;
+    this.themeService.setTheme("dark")
+  }
+  else if(this.router.url === '/home/quoteNow')
+  {
     this.isQuickShipPage = true;
     this.themeService.setTheme("dark")
   }  
