@@ -1,4 +1,4 @@
-import { Component,Input } from '@angular/core';
+import { Component,Input, SimpleChanges } from '@angular/core';
 
 @Component({
   selector: 'app-additional-info',
@@ -18,4 +18,56 @@ export class AdditionalInfoComponent {
   selectedShipmentMethod: string = '';
   referOptions: any[] = [];
   selectedRefer: string = '';
+  TermsOfShipment = [{ value: '', label: 'Select' },
+    { value: 'CFR', label: 'Cost and Freight' },
+    { value: 'CIF', label: 'Cost Insurance and Freight' },
+    { value: 'CIP', label: 'Carraige Insurance Paid' },
+    { value: 'DDP', label: 'Delivered Duty Paid' },
+    { value: 'DDU', label: 'Delivered Duty Unpaid' },
+    { value: 'EXW', label: 'Ex Works' },
+    { value: 'CPT', label: 'Carriage Paid To' },
+    { value: 'DAP', label: 'Delivered at Place' },
+    { value: 'DPU', label: 'Delivered at Place Unloaded' },
+    { value: 'FAS', label: 'Free Alongside Ship' },
+    { value: 'FOB', label: 'Free On Board' },
+    { value: 'FCA', label: 'Free Carrier' }
+  ];
+  additionalInfo:any;
+
+  constructor(){}
+
+  ngOnInit(){
+      this.resetForm();
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+   
+    if (changes['shipment'] && this.shipment) {
+     
+    }
+    if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
+      this.resetForm();
+    }
+  }
+
+  resetForm(){
+  this.additionalInfo={
+    "PONo":"",
+    "InvoiceNo":"",
+    "SONo":"",
+    "References":"",
+    "Prefix":"",
+    "TransportationMode":"",
+    "MoveCode":"",
+    "ShipmentMethod":"",
+    "Refer":"",
+    "InsuranceAmount":"",
+    "InsuranceCurrency":"",
+    "Currency":"",
+    "Description":"",
+    "IncoTerm":"",
+    "IncoTermLocation":"",
+    "Notes":"",
+  }
+  }
 }

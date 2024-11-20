@@ -9,11 +9,13 @@ import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
   styleUrl: './international-details.component.scss'
 })
 export class InternationalDetailsComponent implements OnInit {
+  InternationalAddInfo: any;
   constructor(private dataService : GetAllDataService,private sharedService: SharedService, private cdr:ChangeDetectorRef){}
   @Input() shipment!: any;
   @Input() refreshFlag: boolean = false;
 
   ngOnInit(): void {
+    this.resetForm(),
     this.sharedService.shipment$.subscribe(updatedShipment => {
       console.log(this.shipment);
       console.log(updatedShipment);
@@ -150,20 +152,6 @@ export class InternationalDetailsComponent implements OnInit {
   shipMethods = [
     { label: 'Ship Method 1', value: 'Ship Method 1' },
     { label: 'Ship Method 2', value: 'Ship Method 2' }
-  ];
-  TermsOfShipment = [{ value: '', label: 'Select' },
-    { value: 'CFR', label: 'Cost and Freight' },
-    { value: 'CIF', label: 'Cost Insurance and Freight' },
-    { value: 'CIP', label: 'Carraige Insurance Paid' },
-    { value: 'DDP', label: 'Delivered Duty Paid' },
-    { value: 'DDU', label: 'Delivered Duty Unpaid' },
-    { value: 'EXW', label: 'Ex Works' },
-    { value: 'CPT', label: 'Carriage Paid To' },
-    { value: 'DAP', label: 'Delivered at Place' },
-    { value: 'DPU', label: 'Delivered at Place Unloaded' },
-    { value: 'FAS', label: 'Free Alongside Ship' },
-    { value: 'FOB', label: 'Free On Board' },
-    { value: 'FCA', label: 'Free Carrier' }
   ];
 
   DocumentsContentType = [{ value: '', label: 'Select' },
@@ -403,6 +391,29 @@ getFormValues() {
 
   return processPackages(this.packedItems, 'dimension');
   
+  }
+
+  resetForm(){
+    this.InternationalAddInfo={
+      "INTDutiesTaxes":"",
+      "PayorZipCode":"",
+      "ITNXTNSEDEEI":"",
+      "ATLASMRN":"",
+      "IncoTermLocation":"",
+      "CustomDecValCurrency":"",
+      "DutiesAccount":"",
+      "PayorCountryCode":"",
+      "ShipFromTax":"",
+      "BookingConfirm":"",
+      "ShipToTax":"",
+      "ReasonForExport":"",
+      "FreightForwarderTax":"",
+      "Permit":"",
+      "B13AFilingOption":"",
+      "CustomDecVal":"",
+      "CompliStatement":"",
+      "DocumentsContentType":""
+    }
   }
 
 }

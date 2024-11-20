@@ -24,6 +24,24 @@ let dhlFields = [
     type: "checkbox",
     cls: "check-container",
   },
+  {
+    name: "DryIce",
+    label: "Dry Ice",
+    type: "checkbox",
+    cls: "check-container",
+  },
+  {
+    name: "DryIce_value",
+    label: "Dry Ice Value",
+    type: "text",
+    cls: "check-container",
+  },
+  {
+    name: "DryIce_units",
+    label: "Dry Ice Units",
+    type: "text",
+    cls: "check-container",
+  },
 ];
 
 export default dhlFields;
