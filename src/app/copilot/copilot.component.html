@@ -29,7 +29,7 @@
           <!-- Custom Text Message -->
           <div *ngIf="message.type === 'custom-text'" class="custom-text-message"
             [ngClass]="{'detail-message-closed': isSidebarOpen, 'detail-message-open': !isSidebarOpen}">
-            <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type != 'text')}">
+            <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type == 'svg-content') ? (messages[i-2].type != 'text') : (messages[i-1].type != 'text')}">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Copilot Logo" />
             </div>
             <div class="detail-text">{{ message.content }}</div>
