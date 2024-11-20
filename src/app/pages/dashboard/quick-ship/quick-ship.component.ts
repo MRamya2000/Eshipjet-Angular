@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
+import { Component, HostListener, OnInit, ViewChild,NgZone } from '@angular/core';
 import { ActivatedRoute, NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 import { saveAs } from 'file-saver-es';
@@ -323,6 +323,8 @@ export class QuickShipComponent {
     private sanitizer:DomSanitizer,
     private shipNowService : ShipNowService,
     private themeService: ThemeService,
+    private ngZone: NgZone,
+
 
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
@@ -2699,6 +2701,106 @@ haveOpenOrders : boolean = false;
 // }
 async makeAPICall(payload) {
   return new Promise((resolve, reject) => {
+
+    // Check if ShipFrom and ShipTo countries are different for International shipment
+    const shipFromCountry = payload.ShipFrom.COUNTRY;
+    const shipToCountry = payload.ShipTo.COUNTRY;
+
+    if (shipFromCountry && shipToCountry && shipFromCountry !== shipToCountry) {
+      // International shipment - add InternationalDetails to the payload
+      payload.InternationalDetails = {
+        ItemInfo: payload.Packages.map((pkg) => ({
+          HU: pkg.HU,
+          ItemNo: pkg.ItemsInfo[0].ItemNo,
+          ProductNo: pkg.ItemsInfo[0].ProductNo,
+          Description: pkg.ItemsInfo[0].Description,
+          IsDG: pkg.ItemsInfo[0].IsDG,
+          UnitCost: pkg.ItemsInfo[0].UnitCost || "",
+          UnitWeight: pkg.ItemsInfo[0].UnitWeight,
+          HTSCode: pkg.ItemsInfo[0].HTSCode || "",
+          ECCN: pkg.ItemsInfo[0].ECCN,
+          UN: pkg.ItemsInfo[0].UN,
+          Class: pkg.ItemsInfo[0].Class || "50",
+          NMFC: pkg.ItemsInfo[0].NMFC,
+          Category: pkg.ItemsInfo[0].Category,
+          IsSerial: pkg.ItemsInfo[0].IsSerial,
+          IsBatch: pkg.ItemsInfo[0].IsBatch,
+          IsStackable: pkg.ItemsInfo[0].IsStackable,
+          IsActive: pkg.ItemsInfo[0].IsActive,
+          LocationId: pkg.ItemsInfo[0].LocationId,
+          id: pkg.ItemsInfo[0].id,
+          Sno: pkg.ItemsInfo[0].Sno,
+          Quantity: pkg.ItemsInfo[0].Quantity,
+          Partial: Number(pkg.ItemsInfo[0].Quantity),
+          Balance: pkg.ItemsInfo[0].Balance,
+          UOM: pkg.ItemsInfo[0].UOM || '',
+          Harmonized: pkg.ItemsInfo[0].HTSCode || "",
+          LicenseNo: "",
+          CountryOfMFR: shipFromCountry,
+          Currency: pkg.ItemsInfo[0].Currency || ""
+        })),
+        termsofShipment: "DDU",
+        reasonforExport: "SOLD",
+        customDecVal: payload.InternationalDetails.customDecVal || "",
+        iNTDutiesTaxes: "Recipient",
+      };
+    }
+
+    // Ensure dimensions are provided in Packages
+    // this.shipment.Packages = this.shipment.Packages.map(pkg => {
+    //   if (!pkg.Dimension || pkg.Dimension === "") {
+    //     // Set default dimensions if missing (replace with actual default values)
+    //     pkg.Dimension = "10x10x10";
+    //   }
+    //   return pkg;
+    // });
+    // Handle DHL specific cases
+    payload.HeaderInfo.ShipDate = this.updateShipDate(payload); // Assign the formatted date
+
+    if (payload.CarrierDetails.Carrier === "DHL") {
+      //carrierName = "mydhl";
+
+      // Parse and validate ShipDate
+     
+      const currentDate = new Date();
+     
+
+      // Check if ShipDate is in the past
+      // if (shipDate < currentDate) {
+      //   console.error("Error: ShipDate is in the past.");
+      //   this.ngZone.run(() => {
+      //     this.warningPopup.showWarning("Please provide a future ShipDate.");
+      //   });
+      //   return;
+      // }
+
+      // Check if ShipDate is more than 10 days in the future
+      const tenDaysFromNow = new Date();
+      tenDaysFromNow.setDate(currentDate.getDate() + 10);
+      if (payload.HeaderInfo.ShipDate > tenDaysFromNow) {
+        console.error("Error: ShipDate is more than 10 days in the future.");
+        this.ngZone.run(() => {
+          this.warningPopup.showWarning("ShipDate must not be more than 10 days in the future.");
+        });
+        return;
+      }
+
+      // Format the ShipDate for DHL
+      // Use toISOString() for UTC format or toLocaleString() for local time
+      
+      // Check for any DHL-specific fields that are required
+      if (!payload.Packages[0].Dimension) {
+        console.error("Error: Missing dimensions for DHL shipment.");
+        this.ngZone.run(() => {
+          this.warningPopup.showWarning("Please provide dimensions for DHL shipment.");
+        });
+        return;
+      }
+
+    }
+    else if (payload.CarrierDetails?.CarrierType?.toLowerCase() == "generic") {
+      payload.CarrierDetails.Carrier = 'generic';
+    }
       this.xfservice.BookShipment(payload, payload.CarrierDetails.Carrier).subscribe(
           (shipresponse) => {
               console.log("Shipment_Response:", JSON.stringify(shipresponse));
@@ -2957,7 +3059,17 @@ onVoidConfirm(docNo: any) {
     });
   });
 }
+updateShipDate(payload){
+  let shipDate = new Date(payload.HeaderInfo.ShipDate);
+  let currentTime = new Date();
 
+  // Set the time of the specific date to the current time
+  shipDate.setHours(currentTime.getHours()  + 2);
+  shipDate.setMinutes(currentTime.getMinutes());
+  shipDate.setSeconds(currentTime.getSeconds());
+  shipDate.setMilliseconds(currentTime.getMilliseconds());
+  return shipDate;
+}
 
 disableShipBtn : boolean = false;
 disableOpenBtn : boolean = false;
@@ -3116,16 +3228,16 @@ getOpenOrders()
   this.sendFilteredData = [data?.[0]?.details]  ;
   console.log(this.sendFilteredData);
 
-  if (this.isProcessing) {
-    // console.log('Already processing, ignoring this Enter key press.');
-     this.messageService.add({
-       key: 'tc',
-       severity: 'error',
-       summary: 'Batch Shipment',
-       detail: 'Already processing, ignoring this Enter key press.',
-     });
-     return;  // Exit if already processing
-   }
+  // if (this.isProcessing) {
+  //   // console.log('Already processing, ignoring this Enter key press.');
+  //    this.messageService.add({
+  //      key: 'tc',
+  //      severity: 'error',
+  //      summary: 'Batch Shipment',
+  //      detail: 'Already processing, ignoring this Enter key press.',
+  //    });
+  //    return;  // Exit if already processing
+  //  }
   this.isProcessing = true;
   // Check if there are any filtered requests
   this.shipBatchNow()
@@ -3313,6 +3425,17 @@ loadStoredResponses() {
           const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
           console.log('ServiceName to match:', serviceCodeToMatch);
           console.log('ServiceName to match:', this.locationData?.carrierservices);
+          // Iterate through the carrierservices array and update the matching object
+this.locationData?.carrierservices.forEach(service => {
+  if (
+      service.CarrierName === "RL" &&
+      service.ServiceName === "Standard" &&
+      service.ServiceCode === "STF"
+  ) {
+      service.ServiceCode = "STD"; // Update ServiceCode
+  }
+});
+
     
           const matchedService = this.locationData?.carrierservices.find(service => service.ServiceCode === serviceCodeToMatch);
           console.log('Matched service:', matchedService);
