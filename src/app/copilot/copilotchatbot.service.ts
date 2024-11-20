@@ -1349,6 +1349,8 @@ export class CopilotchatbotService {
               // If it doesn't exist, add it to products
               this.products.push({
                 product: item.ProductNo,
+                Description:item.Description,
+                Dimension:item.Dimension,
                 totalQuantity: parseInt(item.Quantity),
                 balanceQuantity: 0,
                 partialQuantity: parseInt(item.Quantity), // Initialize partial quantity
@@ -1551,7 +1553,7 @@ export class CopilotchatbotService {
 
       // Get dimension units from the first valid product, or default if not present
       const dimensionUnits =
-        this.products.length > 0 ? this.products[0].UnitWeight : '';
+        this.products.length > 0 ? this.products[0].DimensionUnits?this.products[0].DimensionUnits :'' : '';
 
       // Prepare the payload
       const payload = {
@@ -1581,7 +1583,7 @@ export class CopilotchatbotService {
                   IsDG: false,
                   UnitCost: '', // Map UnitCost if needed
                   UnitWeight: item.UnitWeight || '',
-                  Dimension: item.Dimension || '', // Map Dimension if available
+                  Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension), // Map Dimension if available
                   HTSCode: '',
                   ECCN: '',
                   UN: '',
@@ -1601,12 +1603,12 @@ export class CopilotchatbotService {
                 },
               ],
               SpecialServices: {},
-              Weightunits: item.UnitWeight || '',
-              DimensionUnits: res.DimensionUnits,
+              Weightunits:  res?.Weightunits || 'LBS',
+              DimensionUnits: res?.DimensionUnits || 'IN' || '',
               Sno: 1,
               HU: res.HU, // Example HU, map as needed
               Weight: totalWeight.toString(),
-              Dimension: item.Dimension || '', // Add dimension from response if available
+              Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension, // Add dimension from response if available
               PackageSpecialServiceTyeps: [],
             }));
 
