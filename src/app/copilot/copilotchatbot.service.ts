@@ -1562,7 +1562,7 @@ export class CopilotchatbotService {
           partialQuantity: product.balanceQuantity,
         })),
         SpecialServices: {},
-        Weightunits: totalWeight.toFixed(2), // Set the total weight, rounded to 2 decimal places
+        Weightunits: "LBS", // Set the total weight, rounded to 2 decimal places
         DimensionUnits: dimensionUnits, // Use dimension units from the first product
         id: this.idforHU,
         IsInternal: true,
