@@ -695,21 +695,12 @@ export class CopilotchatbotService {
         if (
           data.hasOwnProperty('type') &&
           data.type === 'RATE' &&
-          !this.containsKeyword(msg, ['PACK', 'Pack', 'pack'])
+          !this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship'])
         ) {
           this.processFreightShop(data.message);
           this.checkspc = hasSpaces;
         }
-        // else {
-        //   const botMessage = new Message(
-        //     'bot',
-        //     this.getShipReqByDocNo(msg, 'RATE'),
-        //     'text'
-        //   );
-        //   setTimeout(() => {
-        //     this.conversation.next([botMessage]);
-        //   }, 2000);
-        // }
+        
       },
     });
     if (msgwords[0].toLowerCase() === 'shipto') {
@@ -931,7 +922,7 @@ export class CopilotchatbotService {
 
   private callInferenceAPI(msg: string) {
     this.messages.push({ author: 'user', content: msg, type: 'text' });
-    if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack'])) {
+    if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship'])) {
       this.askQuestion(msg).subscribe({
         next: (data) => {
           // Verify 'details' key exists and is an object
