@@ -2715,6 +2715,8 @@ haveOpenOrders : boolean = false;
 // //       });
 // //   });
 // }
+carrierAccounts: any[] = [];
+
 async makeAPICall(payload) {
   return new Promise((resolve, reject) => {
 
@@ -2772,7 +2774,7 @@ async makeAPICall(payload) {
     // });
     // Handle DHL specific cases
     payload.HeaderInfo.ShipDate = this.updateShipDate(payload); // Assign the formatted date
-
+    let endPointName =  payload.CarrierDetails.Carrier;
     if (payload.CarrierDetails.Carrier === "DHL") {
       //carrierName = "mydhl";
 
@@ -2814,10 +2816,28 @@ async makeAPICall(payload) {
       }
 
     }
-    else if (payload.CarrierDetails?.CarrierType?.toLowerCase() == "generic") {
-      payload.CarrierDetails.Carrier = 'generic';
+    // else if (payload.CarrierDetails?.CarrierType?.toLowerCase() == "generic") {
+    //   payload.CarrierDetails.Carrier = 'generic';
+    // }
+    if(payload.CarrierDetails?.CarrierType?.toLowerCase() == "generic")
+    {
+      endPointName = "generic";
     }
-      this.xfservice.BookShipment(payload, payload.CarrierDetails.Carrier).subscribe(
+    // else if(payload.CarrierDetails?.Carrier === 'FedEx Freight'){
+  
+     
+    // }
+ 
+    if(endPointName === "FedEx Freight")
+    {
+      const filteredCarrier = this.carrierOptions.find(item=>item.CarrierName=='FedEx');
+      payload.CarrierDetails.UserId = "l70c717f3eaf284dc9af42169e93874b6e";
+      payload.CarrierDetails.Password = "7f271bf486084e8f8073945bb7e6a020";
+      payload.CarrierDetails.BillingAccount = payload?.CarrierDetails?.ShippingAccount;
+      payload.CarrierDetails.ShippingAccount = filteredCarrier?.Account;
+      endPointName = "FedExFreight";
+    }
+      this.xfservice.BookShipment(payload, endPointName).subscribe(
           (shipresponse) => {
               console.log("Shipment_Response:", JSON.stringify(shipresponse));
               resolve(shipresponse);  // Return response on success
@@ -3460,19 +3480,40 @@ loadStoredResponses() {
             console.log('Service name found:', serviceName);
             
             // Check if the item with the same TrackingNumber already exists in shipRequests
-            const existingItem = this.shipRequests.find(req => req.HeaderInfo.DocumentNumber === details.HeaderInfo.DocumentNumber);
-            if (!existingItem) {
-              // Push updated details to shipRequests only if not already present
-              this.shipRequests.push({
-                  ...details,
-                  TrackingNumber: details?.TrackingNumber,
-                  ServiceName: serviceName,
-              });
+            // const existingItem = this.shipRequests.find(req => req.HeaderInfo.DocumentNumber === details.HeaderInfo.DocumentNumber);
+            // if (!existingItem) {
+            //   // Push updated details to shipRequests only if not already present
+            //   this.shipRequests.push({
+            //       ...details,
+            //       TrackingNumber: details?.TrackingNumber,
+            //       ServiceName: serviceName,
+            //   });
     
-              console.log('Updated shipRequests:', this.shipRequests);
-            } else {
-              console.log('Duplicate item detected for TrackingNumber:', details.TrackingNumber);
-            }
+            //   console.log('Updated shipRequests:', this.shipRequests);
+            // } else {
+            //   console.log('Duplicate item detected for TrackingNumber:', details.HeaderInfo.DocumentNumber);
+            // }
+            const existingItemIndex = this.shipRequests.findIndex(req => req.HeaderInfo.DocumentNumber === details.HeaderInfo.DocumentNumber);
+
+if (existingItemIndex === -1) {
+  // If no existing item is found, push the new item
+  this.shipRequests.push({
+    ...details,
+    TrackingNumber: details?.TrackingNumber,
+    ServiceName: serviceName,
+  });
+  console.log('Updated shipRequests:', this.shipRequests);
+} else {
+  // Update the existing item with new details
+  this.shipRequests[existingItemIndex] = {
+    ...this.shipRequests[existingItemIndex], // Keep existing properties
+    ...details, // Overwrite with new details
+    TrackingNumber: details?.TrackingNumber, // Explicitly set updated TrackingNumber
+    ServiceName: serviceName, // Explicitly set updated ServiceName
+  };
+  console.log('Updated existing item in shipRequests:', this.shipRequests[existingItemIndex]);
+}
+
           } else {
             console.log('No matched service found for:', details?.TrackingNumber);
           }
