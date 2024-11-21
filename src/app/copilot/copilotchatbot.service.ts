@@ -695,21 +695,12 @@ export class CopilotchatbotService {
         if (
           data.hasOwnProperty('type') &&
           data.type === 'RATE' &&
-          !this.containsKeyword(msg, ['PACK', 'Pack', 'pack'])
+          !this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship'])
         ) {
           this.processFreightShop(data.message);
           this.checkspc = hasSpaces;
         }
-        // else {
-        //   const botMessage = new Message(
-        //     'bot',
-        //     this.getShipReqByDocNo(msg, 'RATE'),
-        //     'text'
-        //   );
-        //   setTimeout(() => {
-        //     this.conversation.next([botMessage]);
-        //   }, 2000);
-        // }
+        
       },
     });
     if (msgwords[0].toLowerCase() === 'shipto') {
@@ -931,11 +922,11 @@ export class CopilotchatbotService {
 
   private callInferenceAPI(msg: string) {
     this.messages.push({ author: 'user', content: msg, type: 'text' });
+    if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship']) && !this.containsKeywordShip(msg, ['SHIPTo','Shipto','shipto'])) {
+      this.askQuestion(msg).subscribe({
+        next: (data) => {
+          // Verify 'details' key exists and is an object
 
-    this.askQuestion(msg).subscribe({
-      next: (data) => {
-        // Verify 'details' key exists and is an object
-        if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP', 'Ship', 'ship'])) {
           if (data && data.length > 0) {
             if (
               data[0].hasOwnProperty('details') &&
@@ -1105,13 +1096,13 @@ export class CopilotchatbotService {
           } else {
             this.sendBotResponse('Sorry, I could not understand your query.');
           }
-        }
-      },
-      error: (error) => {
-        console.error('Error calling Inference API:', error);
-        this.sendBotResponse('Error processing your request.');
-      },
-    });
+        },
+        error: (error) => {
+          console.error('Error calling Inference API:', error);
+          this.sendBotResponse('Error processing your request.');
+        },
+      });
+    }
   }
 
   private handlePackShipRequest(msg: string, msgwords: string[], type: string) {
@@ -1562,7 +1553,7 @@ export class CopilotchatbotService {
           partialQuantity: product.balanceQuantity,
         })),
         SpecialServices: {},
-        Weightunits: totalWeight.toFixed(2), // Set the total weight, rounded to 2 decimal places
+        Weightunits: "LBS", // Set the total weight, rounded to 2 decimal places
         DimensionUnits: dimensionUnits, // Use dimension units from the first product
         id: this.idforHU,
         IsInternal: true,
