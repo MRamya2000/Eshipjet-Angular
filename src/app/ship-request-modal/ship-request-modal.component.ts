@@ -3167,64 +3167,57 @@ export class ShipRequestModalComponent implements AfterContentInit {
   // }
 
 
-  printDocument(encodedLabel: string): void {
-    let contentHtml = ' ';
-    
-    if (this.shippingDocuments?.docType === 'PNG' || this.shippingDocuments?.docType === 'GIF' && this.shippingDocuments.encodedLabel) {
-      // If the encoded label is an image (e.g., PNG, JPEG, etc.)
-      contentHtml = `
-        <img src="data:image/png;base64,${encodedLabel}" alt="Label" />
-      `;
-    } else if (this.shippingDocuments?.docType === 'PDF' && this.shippingDocuments.encodedLabel) {
-      // If the encoded label is a PDF
-      contentHtml = `
-        <iframe id="pdfIframe" width='100%' height='100%' src='data:application/pdf;base64,${encodedLabel}' style="border: none;"></iframe>
-      `;
-    } 
+  printDocument(docObject: string, docType: string)  {
 
-
-    if (encodedLabel) {
-      
-    const printWindow = window.open(' ', '_blank');
-    // window.focus();
-    
-      printWindow.document.write(`
+    if (docType === 'PDF') {
+      // Open PDF in a new tab
+      const pdfWindow = window.open("");
+  
+      if (pdfWindow) {
+        pdfWindow.document.open();
+        pdfWindow.document.write(`
           <html>
-              <head>
-                  <title>Print Document</title>
-                  <style>
-                      @media print {
-                          body {
-                              margin: 0; 
-                              padding: 0; 
-                              width: 100%; 
-                              height: auto; 
-                              overflow: hidden;
-                          }
-                          img {
-                              display: block; 
-                              max-width: 100%; 
-                              max-height: 100vh; /* Ensure it fits within the height */
-                              height: auto;
-                              page-break-inside: avoid; /* Prevents breaks inside the image */
-                          }
-                      }
-                  </style>
-              </head>
-              <body>
-                   ${contentHtml}
-              </body>
+            <head>
+              <title>Print PDF</title>
+            </head>
+            <body>
+              <iframe id="pdfIframe" width='100%' height='100%' src='data:application/pdf;base64,${docObject}' style="border: none;"></iframe>
+              
+            </body>
           </html>
-      `); 
-      printWindow.document.close();
-      printWindow.onload = () => {
-        printWindow.print();
-        printWindow.close();
-      };
+        `);
+        pdfWindow.document.close();
+        pdfWindow.focus();
+      }
+    } else if (docType === 'PNG' || docType === 'GIF') {
+      // Show a message indicating that printing is not supported for images
+      const imageWindow = window.open("");
+  
+      if (imageWindow) {
+        imageWindow.document.open();
+        imageWindow.document.write(`
+          <html>
+            <head>
+              <title>Print Image</title>
+            </head>
+            <body style="text-align: center;">
+              <img src="data:image/png;base64,${docObject}" style="width: 100%; height:800px;" />
+              <script>
+                window.onload = function() {
+                  window.print(); // Trigger the print dialog
+                };
+              </script>
+            </body>
+          </html>
+        `);
+        imageWindow.document.close();
+        imageWindow.focus();
+      }
     } else {
-      console.error('No encoded label available for printing.');
+      console.warn("Unsupported document type for printing");
     }
   }
+  
 
   showLabel() {
     let data = [
