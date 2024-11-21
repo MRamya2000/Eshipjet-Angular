@@ -4017,7 +4017,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     let currentTime = new Date();
 
     // Set the time of the specific date to the current time
-    shipDate.setHours(currentTime.getHours()  + 2);
+    shipDate.setHours(currentTime.getHours());
     shipDate.setMinutes(currentTime.getMinutes());
     shipDate.setSeconds(currentTime.getSeconds());
     shipDate.setMilliseconds(currentTime.getMilliseconds());
