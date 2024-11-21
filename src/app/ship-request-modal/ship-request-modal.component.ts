@@ -650,6 +650,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     const currentUrl = window.location.href;
     const updatedUrl = currentUrl.replace(/\/COPY-\d+/, ''); // Adjust regex if the pattern changes
     window.history.replaceState({}, '', updatedUrl);
+    this.ServiceList = [];
   }
 
   // Filtered shipments based on selectedShipmentType, sorted by ShipDate, and limited to the top 20 recent
