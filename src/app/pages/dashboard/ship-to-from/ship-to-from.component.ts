@@ -414,6 +414,8 @@ export class ShipToFromComponent {
       shipToCountry: this.shipment.ShipTo.COUNTRY,
       shipFromCountry: this.shipment.ShipFrom.COUNTRY
     }
+    // Notify other components about the update
+    this.sharedService.updateShipment(this.shipment);
     this.dataService.setShipToFromData(this.shipment);
     this.sharedService.setShipmentCountryDetail(countryInfo);
     // this.showOverlay = false;

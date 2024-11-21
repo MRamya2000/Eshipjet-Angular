@@ -43,7 +43,12 @@ export class AdditionalInfoComponent {
   ngOnChanges(changes: SimpleChanges): void {
    
     if (changes['shipment'] && this.shipment) {
-     
+      this.additionalInfo.InsuranceAmount= this.shipment?.HeaderInfo?.InsuranceAmount ?? '';
+      this.additionalInfo.InsuranceCurrency= this.shipment?.HeaderInfo?.InsuranceCurrency ?? '';
+      this.additionalInfo.Currency= this.shipment?.HeaderInfo?.Currency ?? '';
+      this.additionalInfo.IncoTerm= this.shipment?.HeaderInfo?.IncoTerm ?? '';
+      this.additionalInfo.Notes= this.shipment?.HeaderInfo?.Notes ?? '';
+      this.additionalInfo.Description= this.shipment?.HeaderInfo?.Description ?? '';
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.resetForm();
@@ -62,12 +67,18 @@ export class AdditionalInfoComponent {
     "ShipmentMethod":"",
     "Refer":"",
     "InsuranceAmount":"",
-    "InsuranceCurrency":"",
-    "Currency":"",
+    "InsuranceCurrency": "USD",
+    "Currency": "USD",
     "Description":"",
     "IncoTerm":"",
     "IncoTermLocation":"",
     "Notes":"",
   }
+  }
+
+  
+  getFormValues() {
+   
+    return this.additionalInfo
   }
 }
