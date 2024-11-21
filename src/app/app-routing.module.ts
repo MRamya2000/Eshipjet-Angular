@@ -343,6 +343,12 @@ const routes: Routes = [
         pathMatch: 'full',
       },
       {
+        path: 'EUCountrylist',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'euCountriesMaster'}
+      },
+      {
         path: 'countrylist',
         component: CommonMasterComponent,
         pathMatch: 'full',

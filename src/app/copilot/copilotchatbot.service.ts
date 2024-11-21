@@ -550,6 +550,17 @@ export class CopilotchatbotService {
               generateMarkup(svgs[index], box, boxes.length - 1, index)
             );
           });
+          // the below code is only for adjusting the scroll on the page 
+          this.conversation.next([
+            new Message(
+              'bot',
+              {
+                content: '',
+                copilotInputMsg:'',
+              },
+              ''
+            ),
+          ]);
           try {
             target.classList.add('svg-viewer');
           } catch {}
@@ -684,21 +695,12 @@ export class CopilotchatbotService {
         if (
           data.hasOwnProperty('type') &&
           data.type === 'RATE' &&
-          !this.containsKeyword(msg, ['PACK', 'Pack', 'pack'])
+          !this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship'])
         ) {
           this.processFreightShop(data.message);
           this.checkspc = hasSpaces;
         }
-        // else {
-        //   const botMessage = new Message(
-        //     'bot',
-        //     this.getShipReqByDocNo(msg, 'RATE'),
-        //     'text'
-        //   );
-        //   setTimeout(() => {
-        //     this.conversation.next([botMessage]);
-        //   }, 2000);
-        // }
+        
       },
     });
     if (msgwords[0].toLowerCase() === 'shipto') {
@@ -920,11 +922,11 @@ export class CopilotchatbotService {
 
   private callInferenceAPI(msg: string) {
     this.messages.push({ author: 'user', content: msg, type: 'text' });
+    if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship']) && !this.containsKeywordShip(msg, ['SHIPTo','Shipto','shipto'])) {
+      this.askQuestion(msg).subscribe({
+        next: (data) => {
+          // Verify 'details' key exists and is an object
 
-    this.askQuestion(msg).subscribe({
-      next: (data) => {
-        // Verify 'details' key exists and is an object
-        if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack'])) {
           if (data && data.length > 0) {
             if (
               data[0].hasOwnProperty('details') &&
@@ -1094,13 +1096,13 @@ export class CopilotchatbotService {
           } else {
             this.sendBotResponse('Sorry, I could not understand your query.');
           }
-        }
-      },
-      error: (error) => {
-        console.error('Error calling Inference API:', error);
-        this.sendBotResponse('Error processing your request.');
-      },
-    });
+        },
+        error: (error) => {
+          console.error('Error calling Inference API:', error);
+          this.sendBotResponse('Error processing your request.');
+        },
+      });
+    }
   }
 
   private handlePackShipRequest(msg: string, msgwords: string[], type: string) {
@@ -1128,6 +1130,12 @@ export class CopilotchatbotService {
 
   private containsKeyword(value: string, keywords: string[]): boolean {
     return keywords.some((keyword) => value.includes(keyword));
+  }
+  private containsKeywordShip(value: string, keywords: string[]): boolean {
+    return keywords.some((keyword) => {
+      const regex = new RegExp(`\\b${keyword}\\b`, 'i'); // Match whole words, case-insensitive
+      return regex.test(value);
+    });
   }
   getBotMessage(question: string) {
     let answer = this.messageMap[question];
@@ -1332,6 +1340,8 @@ export class CopilotchatbotService {
               // If it doesn't exist, add it to products
               this.products.push({
                 product: item.ProductNo,
+                Description:item.Description,
+                Dimension:item.Dimension,
                 totalQuantity: parseInt(item.Quantity),
                 balanceQuantity: 0,
                 partialQuantity: parseInt(item.Quantity), // Initialize partial quantity
@@ -1534,7 +1544,7 @@ export class CopilotchatbotService {
 
       // Get dimension units from the first valid product, or default if not present
       const dimensionUnits =
-        this.products.length > 0 ? this.products[0].UnitWeight : '';
+        this.products.length > 0 ? this.products[0].DimensionUnits?this.products[0].DimensionUnits :'' : '';
 
       // Prepare the payload
       const payload = {
@@ -1543,7 +1553,7 @@ export class CopilotchatbotService {
           partialQuantity: product.balanceQuantity,
         })),
         SpecialServices: {},
-        Weightunits: totalWeight.toFixed(2), // Set the total weight, rounded to 2 decimal places
+        Weightunits: "LBS", // Set the total weight, rounded to 2 decimal places
         DimensionUnits: dimensionUnits, // Use dimension units from the first product
         id: this.idforHU,
         IsInternal: true,
@@ -1564,7 +1574,7 @@ export class CopilotchatbotService {
                   IsDG: false,
                   UnitCost: '', // Map UnitCost if needed
                   UnitWeight: item.UnitWeight || '',
-                  Dimension: item.Dimension || '', // Map Dimension if available
+                  Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension), // Map Dimension if available
                   HTSCode: '',
                   ECCN: '',
                   UN: '',
@@ -1584,12 +1594,12 @@ export class CopilotchatbotService {
                 },
               ],
               SpecialServices: {},
-              Weightunits: item.UnitWeight || '',
-              DimensionUnits: res.DimensionUnits,
+              Weightunits:  res?.Weightunits || 'LBS',
+              DimensionUnits: res?.DimensionUnits || 'IN' || '',
               Sno: 1,
               HU: res.HU, // Example HU, map as needed
               Weight: totalWeight.toString(),
-              Dimension: item.Dimension || '', // Add dimension from response if available
+              Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension, // Add dimension from response if available
               PackageSpecialServiceTyeps: [],
             }));
 

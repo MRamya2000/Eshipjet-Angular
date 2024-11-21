@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
+import { Component, HostListener, OnInit, ViewChild,NgZone } from '@angular/core';
 import { ActivatedRoute, NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 import { saveAs } from 'file-saver-es';
@@ -29,6 +29,7 @@ import { ZIndexService } from 'src/app/services/zindex.service';
 import { GetStatusPayload, GetStatusImageData, GetDateTimeFromNumber, formatTrackingData } from 'src/app/track-shipment/track-data/common-data';
 import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
 import { ThemeService } from 'src/app/theme.service';
+import { CookieService } from 'ngx-cookie-service';
 
 (pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 interface ModuleConfig {
@@ -306,6 +307,8 @@ export class QuickShipComponent {
   loadAllTackStatusFlag: boolean;
   displayTrackStatusArray: any;
   currentTheme: string = 'dark'; // Default theme
+  defaultLocationId: any;
+  carrierServices: any;
   constructor(
     private router: Router,
     private xfservice: ERPSHIPService,
@@ -323,6 +326,9 @@ export class QuickShipComponent {
     private sanitizer:DomSanitizer,
     private shipNowService : ShipNowService,
     private themeService: ThemeService,
+    private cookieService: CookieService,
+    private ngZone: NgZone,
+
 
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
@@ -364,7 +370,7 @@ export class QuickShipComponent {
     //console.log('Shiprequest_log: ' + JSON.stringify(shipRequest));
     const serviceCodeToMatch = shipRequest.CarrierDetails.ServiceName;
     // Find the matching service based on ServiceCode
-    const matchedService = this.locationData?.carrierservices.find(
+    const matchedService = this.carrierServices.find(
       (service) => service.ServiceCode === serviceCodeToMatch
     );
 
@@ -976,16 +982,31 @@ export class QuickShipComponent {
   };
   isImageDialogVisible : boolean = false;
   previewUrl :any;
-  showLabel(shipRequest)
-  {
-   this.zIndexService.setZIndex(true);
-   console.log(shipRequest.shippingDocuments);
-   let getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
-   console.log(getLabel);
-   this.isImageDialogVisible = true;
-   this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${getLabel.encodedLabel}`); // Assuming base64 encoding
-
+  isPdfDialogVisible : boolean = false;
+  showLabel(shipRequest) {
+    this.zIndexService.setZIndex(true);
+    console.log(shipRequest.shippingDocuments);
+    
+    let getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' || x.contentType === 'Label')[0];
+    
+    if (getLabel.docType === "PDF") {
+      console.log("here");
+      this.isPdfDialogVisible = true;
+      this.isImageDialogVisible = false;
+  
+      // Setting the base64 PDF data
+      this.previewUrl = `data:application/pdf;base64,${getLabel.encodedLabel}`;
+      this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${getLabel.encodedLabel}`);
+    } else {
+      console.log(getLabel);
+      this.isPdfDialogVisible = false;
+      this.isImageDialogVisible = true;
+  
+      // Handle image case if needed
+      this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:image/png;base64,${getLabel.encodedLabel}`);
+    }
   }
+  
 
   downloadTemplate() {
     const link = document.createElement('a');
@@ -997,6 +1018,8 @@ export class QuickShipComponent {
   onImageDialogHide()
   {
     this.isImageDialogVisible = false;
+    this.isPdfDialogVisible =false;
+    this.zIndexService.setZIndex(false); 
   }
 
   generateItems = (shipRequest) => {
@@ -1054,9 +1077,10 @@ export class QuickShipComponent {
       this.statusOptions = [{ id: null, description: 'Select' },...this.statusOptions.filter(status => 
         requiredStatuses.includes(status.description)
       )];
-      this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carriers];
+      this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
+      this.carrierServices = data?.carrierconfiguration?.flatMap(item => item.carrierServices);
       this.locationOptions = [{ id: null, LocationName: 'Select' }, ...data?.location];
-      this.costCenterOptions = [{label:"Select", value: null},{ label: 'Cost Center 1', value: 'costcenter1' }];
+      this.costCenterOptions = [{label:"Select", value: null}, ...data?.costcenter];
       this.selectedCostCenter = null;
       // this.serviceNames = [{ id: null, name: 'Select' }, ...data?.carrierservices];
       this.selectedLocation = data?.xLocationId;
@@ -1090,6 +1114,7 @@ export class QuickShipComponent {
   }
   batchShipDetailsDropdown : any;
   ngOnInit(): void {
+    this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.themeService.currentTheme$.subscribe((theme) => {
       this.currentTheme = theme;
       console.log("theme", this.currentTheme);
@@ -1114,7 +1139,16 @@ export class QuickShipComponent {
     console.log(this.userId);
     // this.locationData = this.storageService.getItem('data');
     // Call the service method to post the column conf
-    this.xfservice.getLocationMasterData().subscribe((data) => {
+    const payload = {
+      "locationid": this.defaultLocationId,
+      "defaultmodules": [
+        "costcenter",
+        "location",
+        'carrierconfiguration',
+        "shipmentstatuses"
+      ]
+    }
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
       this.updateFilterOptions(data);
       this.progressDetails.shipmentState = data.shipmentstatuses;
       this.isProgressDataAvl = true;
@@ -1190,7 +1224,7 @@ export class QuickShipComponent {
           // Assuming details contains a ServiceCode you want to match dynamically
           const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
           // Find the matching service based on ServiceCode
-          const matchedService = this.locationData?.carrierservices.find(
+          const matchedService = this.carrierServices.find(
             (service) => service.ServiceCode === serviceCodeToMatch
           );
 
@@ -1758,7 +1792,7 @@ readExcelFile(file: File) {
 formatJsonPayload(sourceData: any): any {
   const currentDate = new Date();
   const formattedDate = currentDate.toISOString(); // Format to ISO string
-  const carrier = this.locationData?.carrieraccounts.find(service => service.CarrierName === sourceData.CARRIER);
+  const carrier = this.locationData?.carrierconfiguration.find(service => service.CarrierName === sourceData.CARRIER);
   console.log(carrier);
 
   const payload = {
@@ -2555,41 +2589,42 @@ async packAllItems(shipmentData) {
                   res = response; // Assign the original response if parsing fails
               }
               if (res && res.ItemsInfo) {
-                  const newPackages = res.ItemsInfo.map(item => ({
-                      ItemsInfo: [{
-                          ItemNo: '',
-                          ProductNo: item.ProductNo,
-                          Description: item.Description || '',
-                          IsDG: false,
-                          UnitCost: '',
-                          UnitWeight: item.UnitWeight,
-                          Dimension: item.Dimension || '10X10X10',
-                          HTSCode: '',
-                          ECCN: '',
-                          UN: '',
-                          Class: '50',
-                          NMFC: '',
-                          Category: '',
-                          IsSerial: null,
-                          IsBatch: null,
-                          IsStackable: null,
-                          IsActive: true,
-                          LocationId: '',
-                          id: item.id || 1,
-                          Sno: 1,
-                          Quantity: item.Quantity,
-                          Partial: item.partialQuantity,
-                          Balance: item.balanceQuantity
-                      }],
-                      SpecialServices: {},
-                      Weightunits: res.Weightunits || '',
-                      DimensionUnits: res.DimensionUnits || '',
-                      Sno: 1,
-                      HU: res.HU,
-                      Weight: totalWeight.toString(),
-                      Dimension: '',
-                      PackageSpecialServiceTyeps: []
-                  }));
+                const newPackages = [{
+                  ItemsInfo: res.ItemsInfo.map(item => ({
+                    ItemNo: item.ItemNo,
+                    ProductNo: item.ProductNo,
+                    Description: item.Description || '',
+                    IsDG: false,
+                    UnitCost: item.UnitCost,  // Map UnitCost if needed
+                    UnitWeight: item.UnitWeight,
+                    Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension),
+                    HTSCode: item.HTSCode,
+                    ECCN: '',
+                    UN: '',
+                    Class: "50",
+                    NMFC: '',
+                    Category: '',
+                    IsSerial: null,
+                    IsBatch: null,
+                    IsStackable: null,
+                    IsActive: true,
+                    LocationId: '',
+                    id: item.id || 1,
+                    Sno: 1,
+                    Quantity: item.Quantity,
+                    Partial: item.Quantity,
+                    Balance: 0
+                  })),
+                  SpecialServices: {},  // Retain special services if needed
+                  Weightunits: res.Weightunits || '',
+                  DimensionUnits: res.DimensionUnits || '',
+                  Sno: 1,  // Adjust as needed
+                  HU: res.HU,
+                  Weight: res.Weight ? res.Weight.toString() : '0',
+                  Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension,
+                  PackageSpecialServiceTyeps: []
+                }];
+        
 
                   shipmentData.Packages = [...newPackages.slice(0, 1)];
                   delete shipmentData.Items;
@@ -2680,9 +2715,129 @@ haveOpenOrders : boolean = false;
 // //       });
 // //   });
 // }
+carrierAccounts: any[] = [];
+
 async makeAPICall(payload) {
   return new Promise((resolve, reject) => {
-      this.xfservice.BookShipment(payload, payload.CarrierDetails.Carrier).subscribe(
+
+    // Check if ShipFrom and ShipTo countries are different for International shipment
+    const shipFromCountry = payload.ShipFrom.COUNTRY;
+    const shipToCountry = payload.ShipTo.COUNTRY;
+
+    if (shipFromCountry && shipToCountry && shipFromCountry !== shipToCountry) {
+      // International shipment - add InternationalDetails to the payload
+      payload.InternationalDetails = {
+        ItemInfo: payload.Packages.map((pkg) => ({
+          HU: pkg.HU,
+          ItemNo: pkg.ItemsInfo[0].ItemNo,
+          ProductNo: pkg.ItemsInfo[0].ProductNo,
+          Description: pkg.ItemsInfo[0].Description,
+          IsDG: pkg.ItemsInfo[0].IsDG,
+          UnitCost: pkg.ItemsInfo[0].UnitCost || "",
+          UnitWeight: pkg.ItemsInfo[0].UnitWeight,
+          HTSCode: pkg.ItemsInfo[0].HTSCode || "",
+          ECCN: pkg.ItemsInfo[0].ECCN,
+          UN: pkg.ItemsInfo[0].UN,
+          Class: pkg.ItemsInfo[0].Class || "50",
+          NMFC: pkg.ItemsInfo[0].NMFC,
+          Category: pkg.ItemsInfo[0].Category,
+          IsSerial: pkg.ItemsInfo[0].IsSerial,
+          IsBatch: pkg.ItemsInfo[0].IsBatch,
+          IsStackable: pkg.ItemsInfo[0].IsStackable,
+          IsActive: pkg.ItemsInfo[0].IsActive,
+          LocationId: pkg.ItemsInfo[0].LocationId,
+          id: pkg.ItemsInfo[0].id,
+          Sno: pkg.ItemsInfo[0].Sno,
+          Quantity: pkg.ItemsInfo[0].Quantity,
+          Partial: Number(pkg.ItemsInfo[0].Quantity),
+          Balance: pkg.ItemsInfo[0].Balance,
+          UOM: pkg.ItemsInfo[0].UOM || '',
+          Harmonized: pkg.ItemsInfo[0].HTSCode || "",
+          LicenseNo: "",
+          CountryOfMFR: shipFromCountry,
+          Currency: pkg.ItemsInfo[0].Currency || ""
+        })),
+        termsofShipment: "DDU",
+        reasonforExport: "SOLD",
+        customDecVal: payload.InternationalDetails.customDecVal || "",
+        iNTDutiesTaxes: "Recipient",
+      };
+    }
+
+    // Ensure dimensions are provided in Packages
+    // this.shipment.Packages = this.shipment.Packages.map(pkg => {
+    //   if (!pkg.Dimension || pkg.Dimension === "") {
+    //     // Set default dimensions if missing (replace with actual default values)
+    //     pkg.Dimension = "10x10x10";
+    //   }
+    //   return pkg;
+    // });
+    // Handle DHL specific cases
+    payload.HeaderInfo.ShipDate = this.updateShipDate(payload); // Assign the formatted date
+    let endPointName =  payload.CarrierDetails.Carrier;
+    if (payload.CarrierDetails.Carrier === "DHL") {
+      //carrierName = "mydhl";
+
+      // Parse and validate ShipDate
+     
+      const currentDate = new Date();
+     
+
+      // Check if ShipDate is in the past
+      // if (shipDate < currentDate) {
+      //   console.error("Error: ShipDate is in the past.");
+      //   this.ngZone.run(() => {
+      //     this.warningPopup.showWarning("Please provide a future ShipDate.");
+      //   });
+      //   return;
+      // }
+
+      // Check if ShipDate is more than 10 days in the future
+      const tenDaysFromNow = new Date();
+      tenDaysFromNow.setDate(currentDate.getDate() + 10);
+      if (payload.HeaderInfo.ShipDate > tenDaysFromNow) {
+        console.error("Error: ShipDate is more than 10 days in the future.");
+        this.ngZone.run(() => {
+          this.warningPopup.showWarning("ShipDate must not be more than 10 days in the future.");
+        });
+        return;
+      }
+
+      // Format the ShipDate for DHL
+      // Use toISOString() for UTC format or toLocaleString() for local time
+      
+      // Check for any DHL-specific fields that are required
+      if (!payload.Packages[0].Dimension) {
+        console.error("Error: Missing dimensions for DHL shipment.");
+        this.ngZone.run(() => {
+          this.warningPopup.showWarning("Please provide dimensions for DHL shipment.");
+        });
+        return;
+      }
+
+    }
+    // else if (payload.CarrierDetails?.CarrierType?.toLowerCase() == "generic") {
+    //   payload.CarrierDetails.Carrier = 'generic';
+    // }
+    if(payload.CarrierDetails?.CarrierType?.toLowerCase() == "generic")
+    {
+      endPointName = "generic";
+    }
+    // else if(payload.CarrierDetails?.Carrier === 'FedEx Freight'){
+  
+     
+    // }
+ 
+    if(endPointName === "FedEx Freight")
+    {
+      const filteredCarrier = this.carrierOptions.find(item=>item.CarrierName=='FedEx');
+      payload.CarrierDetails.UserId = "l70c717f3eaf284dc9af42169e93874b6e";
+      payload.CarrierDetails.Password = "7f271bf486084e8f8073945bb7e6a020";
+      payload.CarrierDetails.BillingAccount = payload?.CarrierDetails?.ShippingAccount;
+      payload.CarrierDetails.ShippingAccount = filteredCarrier?.Account;
+      endPointName = "FedExFreight";
+    }
+      this.xfservice.BookShipment(payload, endPointName).subscribe(
           (shipresponse) => {
               console.log("Shipment_Response:", JSON.stringify(shipresponse));
               resolve(shipresponse);  // Return response on success
@@ -2940,7 +3095,17 @@ onVoidConfirm(docNo: any) {
     });
   });
 }
+updateShipDate(payload){
+  let shipDate = new Date(payload.HeaderInfo.ShipDate);
+  let currentTime = new Date();
 
+  // Set the time of the specific date to the current time
+  shipDate.setHours(currentTime.getHours()  + 2);
+  shipDate.setMinutes(currentTime.getMinutes());
+  shipDate.setSeconds(currentTime.getSeconds());
+  shipDate.setMilliseconds(currentTime.getMilliseconds());
+  return shipDate;
+}
 
 disableShipBtn : boolean = false;
 disableOpenBtn : boolean = false;
@@ -3099,16 +3264,16 @@ getOpenOrders()
   this.sendFilteredData = [data?.[0]?.details]  ;
   console.log(this.sendFilteredData);
 
-  if (this.isProcessing) {
-    // console.log('Already processing, ignoring this Enter key press.');
-     this.messageService.add({
-       key: 'tc',
-       severity: 'error',
-       summary: 'Batch Shipment',
-       detail: 'Already processing, ignoring this Enter key press.',
-     });
-     return;  // Exit if already processing
-   }
+  // if (this.isProcessing) {
+  //   // console.log('Already processing, ignoring this Enter key press.');
+  //    this.messageService.add({
+  //      key: 'tc',
+  //      severity: 'error',
+  //      summary: 'Batch Shipment',
+  //      detail: 'Already processing, ignoring this Enter key press.',
+  //    });
+  //    return;  // Exit if already processing
+  //  }
   this.isProcessing = true;
   // Check if there are any filtered requests
   this.shipBatchNow()
@@ -3295,9 +3460,18 @@ loadStoredResponses() {
           console.log('CarrierDetails found:', details.CarrierDetails);
           const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
           console.log('ServiceName to match:', serviceCodeToMatch);
-          console.log('ServiceName to match:', this.locationData?.carrierservices);
-    
-          const matchedService = this.locationData?.carrierservices.find(service => service.ServiceCode === serviceCodeToMatch);
+          console.log('ServiceName to match:', this.carrierServices);
+          // Iterate through the carrierservices array and update the matching object
+          this.carrierServices.forEach(service => {
+            if (
+                service.CarrierName === "RL" &&
+                service.ServiceName === "Standard" &&
+                service.ServiceCode === "STF"
+            ) {
+                service.ServiceCode = "STD"; // Update ServiceCode
+            }
+          });
+          const matchedService = this.carrierServices.find(service => service.ServiceCode === serviceCodeToMatch);
           console.log('Matched service:', matchedService);
     
           if (matchedService) {
@@ -3306,19 +3480,40 @@ loadStoredResponses() {
             console.log('Service name found:', serviceName);
             
             // Check if the item with the same TrackingNumber already exists in shipRequests
-            const existingItem = this.shipRequests.find(req => req.HeaderInfo.DocumentNumber === details.HeaderInfo.DocumentNumber);
-            if (!existingItem) {
-              // Push updated details to shipRequests only if not already present
-              this.shipRequests.push({
-                  ...details,
-                  TrackingNumber: details?.TrackingNumber,
-                  ServiceName: serviceName,
-              });
+            // const existingItem = this.shipRequests.find(req => req.HeaderInfo.DocumentNumber === details.HeaderInfo.DocumentNumber);
+            // if (!existingItem) {
+            //   // Push updated details to shipRequests only if not already present
+            //   this.shipRequests.push({
+            //       ...details,
+            //       TrackingNumber: details?.TrackingNumber,
+            //       ServiceName: serviceName,
+            //   });
     
-              console.log('Updated shipRequests:', this.shipRequests);
-            } else {
-              console.log('Duplicate item detected for TrackingNumber:', details.TrackingNumber);
-            }
+            //   console.log('Updated shipRequests:', this.shipRequests);
+            // } else {
+            //   console.log('Duplicate item detected for TrackingNumber:', details.HeaderInfo.DocumentNumber);
+            // }
+            const existingItemIndex = this.shipRequests.findIndex(req => req.HeaderInfo.DocumentNumber === details.HeaderInfo.DocumentNumber);
+
+if (existingItemIndex === -1) {
+  // If no existing item is found, push the new item
+  this.shipRequests.push({
+    ...details,
+    TrackingNumber: details?.TrackingNumber,
+    ServiceName: serviceName,
+  });
+  console.log('Updated shipRequests:', this.shipRequests);
+} else {
+  // Update the existing item with new details
+  this.shipRequests[existingItemIndex] = {
+    ...this.shipRequests[existingItemIndex], // Keep existing properties
+    ...details, // Overwrite with new details
+    TrackingNumber: details?.TrackingNumber, // Explicitly set updated TrackingNumber
+    ServiceName: serviceName, // Explicitly set updated ServiceName
+  };
+  console.log('Updated existing item in shipRequests:', this.shipRequests[existingItemIndex]);
+}
+
           } else {
             console.log('No matched service found for:', details?.TrackingNumber);
           }
