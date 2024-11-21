@@ -589,6 +589,9 @@ export class AppTopBarComponent implements OnDestroy {
     } else if (currentUrl === '/home/quickShip') {
       return 'Scan and Ship';
     }
+    else if (currentUrl === '/home/quoteNow') {
+      return 'Quote Now';
+    }
     return '';
   }
   
