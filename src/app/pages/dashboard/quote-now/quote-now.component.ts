@@ -29,6 +29,7 @@ import { UserDataService } from 'src/app/services/user-data.service';
 import { ZIndexService } from 'src/app/services/zindex.service';
 import { GetStatusPayload, GetStatusImageData, GetDateTimeFromNumber, formatTrackingData } from 'src/app/track-shipment/track-data/common-data';
 import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
+import { ThemeService } from 'src/app/theme.service';
 @Component({
   selector: 'app-quote-now',
   templateUrl: './quote-now.component.html',
@@ -334,7 +335,9 @@ export class QuoteNowComponent   {
     private userdata:UserDataService,
     private loaderService : LoadingService,
     private sanitizer:DomSanitizer,
-    private shipNowService : ShipNowService
+    private shipNowService : ShipNowService,
+    private themeService: ThemeService,
+
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
@@ -1102,8 +1105,20 @@ export class QuoteNowComponent   {
   carrierAccounts
   carrierServices
   serviceNames
+  currentTheme
   shipment: any = {}; //super master data
   ngOnInit(): void {
+    this.themeService.currentTheme$.subscribe((theme) => {
+      this.currentTheme = theme;
+      console.log("theme", this.currentTheme);
+      // if(this.currentTheme === "light")
+      // {
+      //   this.themeService.setTheme("dark");
+      // }
+      document.body.classList.toggle('dark-theme', theme === 'dark');
+      document.body.classList.toggle('light-theme', theme === 'light');
+      console.log("dark", this.currentTheme);
+    });
     this.shipment = {
       HeaderInfo: {
         FeederSystem: '',
@@ -1278,7 +1293,7 @@ export class QuoteNowComponent   {
     // this.locationData = this.storageService.getItem('data');
     // Call the service method to post the column conf
     this.xfservice.getLocationMasterData().subscribe((data) => {
-      this.updateFilterOptions(data);
+     // this.updateFilterOptions(data);
       this.progressDetails.shipmentState = data.shipmentstatuses;
       this.isProgressDataAvl = true;
       this.locationData = data;
@@ -1287,124 +1302,128 @@ export class QuoteNowComponent   {
       this.carrierServices = this.Original_LocationMasterData?.carrierservices;
       this.serviceNames = data.carrierservices
       if (this.locationData != undefined) {
-        this.xfservice
-          .getxFormRecordsByFromName('ShipRequest')
-          .subscribe((data: any) => {
-             // Filter out records that do not have a BatchID in HeaderInfo
-    // const validData = data.filter((item: any) => {
-    //   const details = item.details;
-    //   return (
-    //     details &&
-    //     Object.keys(details).length > 1 && // Ensure 'details' has more than just 'id'
-    //     details.HeaderInfo?.BatchID // Ensure BatchID exists in HeaderInfo
-    //   );
-    // });
+        this.isDataLoaded = true;
+    //     this.xfservice
+    //       .getxFormRecordsByFromName('ShipRequest')
+    //       .subscribe((data: any) => {
+    //          // Filter out records that do not have a BatchID in HeaderInfo
+    // // const validData = data.filter((item: any) => {
+    // //   const details = item.details;
+    // //   return (
+    // //     details &&
+    // //     Object.keys(details).length > 1 && // Ensure 'details' has more than just 'id'
+    // //     details.HeaderInfo?.BatchID // Ensure BatchID exists in HeaderInfo
+    // //   );
+    // // });
 
-            data.sort((a, b) => b.id - a.id);
-            const validData = data.filter((item: any) => {
-              const details = item.details;
-              return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
-            });
-            // Initialize counters
-            let openCount = 0;
-            let shippedCount = 0;
-            let cancelledCount = 0;
+    //         data.sort((a, b) => b.id - a.id);
+    //         const validData = data.filter((item: any) => {
+    //           const details = item.details;
+    //           return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
+    //         });
+    //         // Initialize counters
+    //         let openCount = 0;
+    //         let shippedCount = 0;
+    //         let cancelledCount = 0;
 
-            validData.forEach((item: any) => {
-              const details = item.details;
+    //         validData.forEach((item: any) => {
+    //           const details = item.details;
 
-              // Handling Status and Open/Close logic
-              if (details?.HeaderInfo?.Status === 'Open') {
-                details.items = this.generateOpenItems(details);
-                details.isOpenStatus = true;
-                openCount++; // Increment openCount if status is 'Open'
-              } else if (details?.HeaderInfo?.Status === 'Shipped') {
-                details.items = this.generateItems(details);
-                details.isOpenStatus = false;
-                shippedCount++; // Increment shippedCount if status is 'Shipped'
-              } else if (details?.HeaderInfo?.Status === 'Cancelled') {
-                details.items = this.generateItems(details);
-                details.isOpenStatus = false;
-                cancelledCount++; // Increment shippedCount if
-              } else {
-                details.items = this.generateItems(details);
-                details.isOpenStatus = false;
-              }
+    //           // Handling Status and Open/Close logic
+    //           if (details?.HeaderInfo?.Status === 'Open') {
+    //             details.items = this.generateOpenItems(details);
+    //             details.isOpenStatus = true;
+    //             openCount++; // Increment openCount if status is 'Open'
+    //           } else if (details?.HeaderInfo?.Status === 'Shipped') {
+    //             details.items = this.generateItems(details);
+    //             details.isOpenStatus = false;
+    //             shippedCount++; // Increment shippedCount if status is 'Shipped'
+    //           } else if (details?.HeaderInfo?.Status === 'Cancelled') {
+    //             details.items = this.generateItems(details);
+    //             details.isOpenStatus = false;
+    //             cancelledCount++; // Increment shippedCount if
+    //           } else {
+    //             details.items = this.generateItems(details);
+    //             details.isOpenStatus = false;
+    //           }
 
-              if (details?.Packages && details?.Packages.length > 0) {
-                // Loop through all packages to find the tracking number
-                const trackingNumber = details.Packages.find(
-                  (pkg) => pkg.TrackingNumber
-                )?.TrackingNumber;
-                details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
-              }
+    //           if (details?.Packages && details?.Packages.length > 0) {
+    //             // Loop through all packages to find the tracking number
+    //             const trackingNumber = details.Packages.find(
+    //               (pkg) => pkg.TrackingNumber
+    //             )?.TrackingNumber;
+    //             details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
+    //           }
 
-              if (details?.CarrierDetails) {
-                // Assuming details contains a ServiceCode you want to match dynamically
-                const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
-                // Find the matching service based on ServiceCode
-                const matchedService = this.locationData?.carrierservices.find(
-                  (service) => service.ServiceCode === serviceCodeToMatch
-                );
+    //           if (details?.CarrierDetails) {
+    //             // Assuming details contains a ServiceCode you want to match dynamically
+    //             const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
+    //             // Find the matching service based on ServiceCode
+    //             const matchedService = this.locationData?.carrierservices.find(
+    //               (service) => service.ServiceCode === serviceCodeToMatch
+    //             );
 
-                if (matchedService) {
-                  const serviceName = matchedService.ServiceName;
-                  // Push the details with the matched service name
-                  this.shipRequests.push({
-                    ...details,
-                    TrackingNumber: details?.TrackingNumber,
-                    ServiceName: serviceName, // push the dynamically found ServiceName
-                  });
-                } else {
-                  this.shipRequests.push({
-                    ...details,
-                    TrackingNumber: details?.TrackingNumber,
-                    ServiceName: details?.CarrierDetails.ServiceName, // push the dynamically found ServiceName
-                  });
-                }
-              }
-            });
-            // Create a Set to keep track of unique BatchIDs and Descriptions
-            const batchInfoMap = new Map<string, string>();
+    //             if (matchedService) {
+    //               const serviceName = matchedService.ServiceName;
+    //               // Push the details with the matched service name
+    //               this.shipRequests.push({
+    //                 ...details,
+    //                 TrackingNumber: details?.TrackingNumber,
+    //                 ServiceName: serviceName, // push the dynamically found ServiceName
+    //               });
+    //             } else {
+    //               this.shipRequests.push({
+    //                 ...details,
+    //                 TrackingNumber: details?.TrackingNumber,
+    //                 ServiceName: details?.CarrierDetails.ServiceName, // push the dynamically found ServiceName
+    //               });
+    //             }
+    //           }
+    //         });
+    //         // Create a Set to keep track of unique BatchIDs and Descriptions
+    //         const batchInfoMap = new Map<string, string>();
 
-            this.shipRequests.forEach(record => {
-              const batchID = record.HeaderInfo.BatchID;
-              const batchDescription = record.HeaderInfo.batchDescription;
+    //         this.shipRequests.forEach(record => {
+    //           const batchID = record.HeaderInfo.BatchID;
+    //           const batchDescription = record.HeaderInfo.batchDescription;
 
-              // Add only unique BatchIDs with their description
-              if (!batchInfoMap.has(batchID)) {
-                batchInfoMap.set(batchID, batchDescription);
-              }
-            });
+    //           // Add only unique BatchIDs with their description
+    //           if (!batchInfoMap.has(batchID)) {
+    //             batchInfoMap.set(batchID, batchDescription);
+    //           }
+    //         });
 
-            // Convert the Map into an array to use as dropdown options
-            this.batchShipDetailsDropdown = Array.from(batchInfoMap).map(([batchID, batchDescription]) => {
-              return {
-                label: `${batchID} - ${batchDescription}`,
-                value: batchID
-              };
-            });
-            // const batchIds = this.shipRequests.map(item => item.HeaderInfo.BatchID);  // Extract batch IDs
-            // this.batchShipDetailsDropdown = Array.from(new Set(batchIds)); // Remove duplicates
-            // this.batchShipDetailsDropdown = this.shipRequests;
-            // Store the counts in variables or use them as needed
-        //     console.log(this.batchShipDetailsDropdown);
-        //     this.selectedBatchID = this.batchShipDetailsDropdown?.[0]?.value; // Select the first BatchID by default
-        // this.onBatchSelect({ value: this.selectedBatchID }); // Call the method to filter based on this selection
-            this.totalRecords = validData.length;
-            this.openRecordsCount = openCount; // Add this property to track open count
-            this.shippedRecordsCount = shippedCount;
-            this.cancelledRecordsCount = cancelledCount; // Add this property to track shipped count
-            // this.documentCountList = {
-            //   totalRecords: this.totalRecords || 0,
-            //   openRecords: this.openRecordsCount || 0,
-            //   shippedRecords: this.shippedRecordsCount || 0,
-            //   cancelledRecords: this.cancelledRecordsCount || 0,
-            // };
-            this.isDataLoaded = true;
-          });
+    //         // Convert the Map into an array to use as dropdown options
+    //         this.batchShipDetailsDropdown = Array.from(batchInfoMap).map(([batchID, batchDescription]) => {
+    //           return {
+    //             label: `${batchID} - ${batchDescription}`,
+    //             value: batchID
+    //           };
+    //         });
+    //         // const batchIds = this.shipRequests.map(item => item.HeaderInfo.BatchID);  // Extract batch IDs
+    //         // this.batchShipDetailsDropdown = Array.from(new Set(batchIds)); // Remove duplicates
+    //         // this.batchShipDetailsDropdown = this.shipRequests;
+    //         // Store the counts in variables or use them as needed
+    //     //     console.log(this.batchShipDetailsDropdown);
+    //     //     this.selectedBatchID = this.batchShipDetailsDropdown?.[0]?.value; // Select the first BatchID by default
+    //     // this.onBatchSelect({ value: this.selectedBatchID }); // Call the method to filter based on this selection
+    //         this.totalRecords = validData.length;
+    //         this.openRecordsCount = openCount; // Add this property to track open count
+    //         this.shippedRecordsCount = shippedCount;
+    //         this.cancelledRecordsCount = cancelledCount; // Add this property to track shipped count
+    //         // this.documentCountList = {
+    //         //   totalRecords: this.totalRecords || 0,
+    //         //   openRecords: this.openRecordsCount || 0,
+    //         //   shippedRecords: this.shippedRecordsCount || 0,
+    //         //   cancelledRecords: this.cancelledRecordsCount || 0,
+    //         // };
+    //         this.isDataLoaded = true;
+    //       });
       }
     });
+  }
+  isDarkTheme(): boolean {
+    return this.currentTheme === 'dark';
   }
 
   updateDataonSave()
@@ -3118,7 +3137,7 @@ shippingRatesFreight(): Promise<void> {
   // Call packAllItems and return the Promise it returns
   return this.packAllItems(this.shipment).then(() => {
     // Optionally, call filterShipRequests if needed
-    this.filterShipRequests();
+  //  this.filterShipRequests();
   }).catch((error) => {
     console.error('Error in shippingRatesFreight:', error);
     // Handle any errors here
