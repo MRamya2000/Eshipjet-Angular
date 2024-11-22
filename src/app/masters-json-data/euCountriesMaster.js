@@ -1,5 +1,5 @@
 export const euCountriesMaster = {
-    configKey: 'EUCountrylist',
+  configKey: 'eucountrylist',
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",
@@ -56,7 +56,9 @@ export const euCountriesMaster = {
                 name: "code",
                 label: 'Country Code',
                 type: 'text',
-                maxLength: '2'
+                maxLength: '2',
+                editDisable: true
+
             },
           {
             name: "Name",

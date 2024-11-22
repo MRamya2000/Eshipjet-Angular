@@ -57,7 +57,8 @@ export const incotermsMaster = {
             name: "code",
             label: 'Incoterm',
             type: 'text',
-            maxLength: '10'
+            maxLength: '10',
+            editDisable: true
           }, 
           {
             name: "Name",

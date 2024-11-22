@@ -80,7 +80,8 @@ export const orderTypes = {
             name: "code",
             label: 'Order Type Code',
             type: 'text',
-            maxLength: '10'
+            maxLength: '10',
+            editDisable: true
           },
           {
             name: "Name",

@@ -269,12 +269,14 @@ export class CommonMasterComponent {
     if(this.validform()){
       this.xfservice.postMasters(this.ConfigKey,this.masterFormData).subscribe(
         (response) => {
-          
+         
           this.ngOnInit()
           this. handleSidebarHide()
+        
+          
         },
         (error) => {
-  
+          this.warningPopup.showWarning(error?.error?.message);
         }
       );
     }
