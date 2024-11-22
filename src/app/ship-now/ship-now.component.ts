@@ -1419,7 +1419,7 @@ unmatchedArray:any = [];
     const newDate = this.addDays(todayDate2, 2);
 
 // Convert the updated date to ISO string format
-    const shipDate2: string = newDate.toISOString(); // Convert to string when needed
+    const shipDate2: any = new Date(); // Convert to string when needed
     let location = this.Original_LocationMasterData,
       locationId = location?.xLocationId,
       fedExAcc = '',
