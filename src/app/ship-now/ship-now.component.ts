@@ -26,6 +26,7 @@ import { LoadingService } from '../services/loading-service.service';
 import { Router } from '@angular/router';
 import { DefaultLocationService } from '../services/defaultLocation.service';
 import { ShippingChargesService } from '../services/shipping-charges.service';
+import { AdditionalInfoComponent } from '../additional-info/additional-info.component';
 
 @Component({
   selector: 'app-ship-now',
@@ -49,6 +50,8 @@ export class ShipNowComponent {
   @ViewChild(DashboardHeaderComponent)
   dashboardHeaderComponent: DashboardHeaderComponent;
   @ViewChild(InternationalDetailsComponent) internationalDetailsComponent: InternationalDetailsComponent;
+  @ViewChild(AdditionalInfoComponent) AdditionalInfoComponent: AdditionalInfoComponent;
+
 
   @ViewChild('ot') overlayPanel: OverlayPanel;
 
@@ -557,6 +560,10 @@ export class ShipNowComponent {
     const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
     const packNowData = this.shipNowPackComponent.getFormValues();
     const internationalData = this.internationalDetailsComponent.getFormValues();
+    const internationalAddInfoData = this.internationalDetailsComponent.InternationalAddInfo;
+
+    const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
+    const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
     const todayDate = new Date().toISOString();
     let billingAcc = '',
       shipAcc = '',
@@ -599,6 +606,13 @@ export class ShipNowComponent {
         Location: dashboardData?.Location ?? '',
         ERP: dashboardData?.ERP ?? '',
         TotalWeight: dashboardData?.TotalWeight ?? '',
+        InsuranceAmount: additionalInfoData?.InsuranceAmount ?? '',
+        InsuranceCurrency: additionalInfoData?.InsuranceCurrency ?? '',
+        Currency: additionalInfoData?.Currency ?? '',
+        Incoterm: additionalInfoData?.IncoTerm ?? '',
+        Notes: additionalInfoData?.Notes ?? '',
+        Description: additionalInfoData?.Description ?? '',
+        IsDutiable: IsDutiable ?? false,
       },
       ShipTo: {
         COMPANY: shipToFromData?.ShipTo?.COMPANY ?? null,
@@ -613,6 +627,9 @@ export class ShipNowComponent {
         PHONE: shipToFromData?.ShipTo?.PHONE ?? null,
         EMAIL: shipToFromData?.ShipTo?.EMAIL ?? null,
         TAXID: shipToFromData?.ShipTo?.TAXID ?? null,
+        VAT: shipToFromData?.ShipTo?.VAT ?? null,
+        EORI: shipToFromData?.ShipTo?.EORI ?? null,
+        LocationType: shipToFromData?.ShipTo?.LocationType ?? null,
       },
       SoldTo: {
         COMPANY: '',
@@ -626,6 +643,10 @@ export class ShipNowComponent {
         COUNTRY: '',
         PHONE: '',
         EMAIL: '',
+        TAXID: shipToFromData?.ShipTo?.TAXID ?? null,
+        VAT: shipToFromData?.ShipTo?.VAT ?? null,
+        EORI: shipToFromData?.ShipTo?.EORI ?? null,
+        LocationType: shipToFromData?.ShipTo?.LocationType ?? null,
       },
       Items: dataFromShipRequest?.Items,
       Packages:
@@ -744,6 +765,24 @@ export class ShipNowComponent {
         ITN: '',
         compliStatement: '',
         payorCountryCode: '',
+        INTDutiesTaxes: internationalAddInfoData?.INTDutiesTaxes ?? '',
+        PayorZipCode: internationalAddInfoData?.PayorZipCode ?? '',
+        ITNXTNSEDEEI: internationalAddInfoData?.ITNXTNSEDEEI ?? '',
+        ATLASMRN: internationalAddInfoData?.ATLASMRN ?? '',
+        IncoTermLocation: internationalAddInfoData?.IncoTermLocation ?? '',
+        CustomDecValCurrency: internationalAddInfoData?.CustomDecValCurrency ?? '',
+        DutiesAccount: internationalAddInfoData?.DutiesAccount ?? '',
+        PayorCountryCode: internationalAddInfoData?.PayorCountryCode ?? '',
+        ShipFromTax: internationalAddInfoData?.ShipFromTax ?? '',
+        BookingConfirm: internationalAddInfoData?.BookingConfirm ?? '',
+        ShipToTax: internationalAddInfoData?.ShipToTax ?? '',
+        ReasonForExport: internationalAddInfoData?.ReasonForExport ?? '',
+        FreightForwarderTax: internationalAddInfoData?.FreightForwarderTax ?? '',
+        Permit: internationalAddInfoData?.Permit ?? '',
+        CustomDecVal: internationalAddInfoData?.CustomDecVal ?? '',
+        CompliStatement: internationalAddInfoData?.CompliStatement ?? '',
+        DocumentsContentType: internationalAddInfoData?.DocumentsContentType ?? '',
+        InvoiceNumber: additionalInfoData?.InvoiceNumber ?? ''
       },
     };
     const CarrierDetails = {
@@ -786,6 +825,11 @@ export class ShipNowComponent {
       COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
       PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
       EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+      TAXID: shipToFromData?.ShipTo?.TAXID ?? null,
+      VAT: shipToFromData?.ShipTo?.VAT ?? null,
+      EORI: shipToFromData?.ShipTo?.EORI ?? null,
+      LocationType: shipToFromData?.ShipTo?.LocationType ?? null,
+      
     }
     let Shipper = {
       COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
@@ -1954,7 +1998,8 @@ unmatchedArray:any = [];
         "addressbook",
         "packagetypes",
         'carrierconfiguration',
-        'defaultconfiguration'
+        'defaultconfiguration',
+        'eucountrylist'
       ]
     }
     const data= await lastValueFrom(this.xfservice.getLocationMasterDefaultData(payload));
