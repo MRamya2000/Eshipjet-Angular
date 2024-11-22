@@ -260,6 +260,7 @@ export class CarrierCatalogComponent {
     else{
       this.resetForm()
       this.isEditFlag = false
+    this.carriercatalogdata.get('CarrierId').enable();
       this.isEditcarriercatalog=false;
       this.zIndexService.setZIndex(true);
       this.addcarriercatalogFlag=true;
@@ -276,6 +277,7 @@ export class CarrierCatalogComponent {
   editcarriercatalogSidebar(shipRequest: any) {
     console.log('Edit requested for:', shipRequest);
     this.isEditFlag = true
+    this.carriercatalogdata.get('CarrierId').disable();
      this.carrierId = shipRequest.id;
      console.log(this.carrierId);
     // Populate the form with the shipRequest data
@@ -726,6 +728,7 @@ if (invalidServices.length > 0 || hasInvalidServices) {
     },
     (error) => {
       console.error('Error saving carrier:', error);
+      this.warningPopup.showWarning(error?.error?.message);
       // Handle error, e.g., show a toast or popup
     }
   );

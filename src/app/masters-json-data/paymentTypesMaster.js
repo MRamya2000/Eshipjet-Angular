@@ -80,6 +80,7 @@ export const paymentTypesMaster = {
             label: 'Payment Code',
             type: 'text',
             maxLength: '10',
+            editDisable: true
           },
           {
             name: "Name",

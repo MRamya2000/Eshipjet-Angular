@@ -76,7 +76,8 @@ export const countriesMaster = {
             name: "code",
             label: 'Country Code',
             type: 'text',
-            maxLength: '2'
+            maxLength: '2',
+            editDisable: true
           },
           {
             name: "name",

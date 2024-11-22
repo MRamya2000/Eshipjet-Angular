@@ -176,7 +176,7 @@ export const locationMaster = {
                     isActionable: true,
                     bindData: false,
                 },
-                { name: "LocationName", type: "text", label: "Location Name" },
+                { name: "LocationName", type: "text", label: "Location Name", editDisable: true },
                 { name: "Contact", type: "text", label: "Contact Name" },
                 { name: "Phone", type: "text", label: "Phone" },
                 { name: "Email", type: "text", label: "Email" },

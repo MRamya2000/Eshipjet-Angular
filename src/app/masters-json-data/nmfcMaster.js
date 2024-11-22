@@ -88,7 +88,8 @@ export const nmfcMaster = {
             name: "code",
             label: 'NMFC Code',
             type: 'text',
-            maxLength: '10'
+            maxLength: '10',
+            editDisable: true
           },
           {
             name: "Name",
