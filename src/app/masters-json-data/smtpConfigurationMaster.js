@@ -153,6 +153,7 @@ export const smtpConfigurationMaster = {
             name: "UserId",
             label: 'User ID',
             type: 'text',
+            editDisable: true
           },
           {
             name: "password",

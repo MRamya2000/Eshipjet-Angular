@@ -69,6 +69,7 @@ export const erpMaster = {
             name: "Name",
             label: 'ERP Name',
             type: 'text',
+            editDisable: true
           },
           {
             name: "IsActive",

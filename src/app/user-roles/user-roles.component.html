@@ -61,7 +61,7 @@
               </div>
               <div class="pt-2">
 
-                <input pInputText id="code" type="text" [(ngModel)]="roleFormData.code" maxlength="20">
+                <input pInputText id="code" type="text" [(ngModel)]="roleFormData.code" maxlength="20" [disabled]="isEditFlag" >
               </div>
 
             </div>

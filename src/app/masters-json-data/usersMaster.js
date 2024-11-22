@@ -164,6 +164,7 @@ export const userMaster = {
           name: "UserId",
           label: 'User ID',
           type: 'text',
+          editDisable: true
         },
         {
           name: "LocationId",
@@ -236,6 +237,7 @@ export const userMaster = {
           name: "Password",
           label: 'Password',
           type: 'text',
+          editDisable: true
         },
         {
           name: "Role",
