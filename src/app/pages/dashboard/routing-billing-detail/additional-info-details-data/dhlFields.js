@@ -39,8 +39,11 @@ let dhlFields = [
   {
     name: "DryIce_units",
     label: "Dry Ice Units",
-    type: "text",
+    type: "dropdown",
     cls: "check-container",
+    options: [ { label: "Select", value: "" },
+      { label: "LBS", value: "LBS" },
+      { label: "KGS", value: "KGS" }]
   },
 ];
 

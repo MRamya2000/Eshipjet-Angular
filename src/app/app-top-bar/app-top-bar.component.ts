@@ -19,6 +19,7 @@ import { Subscription } from 'rxjs';
 import { UserProfileService } from '../services/ user-profile.service';
 import { CookieService } from 'ngx-cookie-service';
 import { Dialog } from 'primeng/dialog';
+import { SharedService } from '../services/ship-now/shared.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 
 @Component({
@@ -225,6 +226,8 @@ export class AppTopBarComponent implements OnDestroy {
     private themeService: ThemeService,
     private cookieService: CookieService,
     private elementRef: ElementRef,
+    private sharedService: SharedService,
+
 
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext')
@@ -369,9 +372,6 @@ export class AppTopBarComponent implements OnDestroy {
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
         
         this.updateFilterOptions(data);
-        
-        
-        
     })
 
     this.zIndexService.zindexVisible$.subscribe((zIndex) =>  {
