@@ -287,7 +287,7 @@ getFormValues() {
           var shipFromCountry = details?.shipFromCountry ?? "";
           var shipToCountry = details?.shipToCountry ?? "";
         }
-        this.isInternationalFlag = (this.EUCountriesList.includes(shipFromCountry) && this.EUCountriesList.includes(shipToCountry)) || shipFromCountry !== shipToCountry;
+        this.isInternationalFlag = !(this.EUCountriesList.includes(shipFromCountry) && this.EUCountriesList.includes(shipToCountry)) && shipFromCountry != shipToCountry;
         // Assuming packedItems is initialized as an empty array
         this.packedItems = [];
         if (this.isInternationalFlag) {
