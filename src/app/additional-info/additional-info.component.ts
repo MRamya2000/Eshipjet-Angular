@@ -70,7 +70,7 @@ export class AdditionalInfoComponent {
     "InsuranceCurrency": "USD",
     "Currency": "USD",
     "Description":"",
-    "IncoTerm":"",
+    "IncoTerm":"DDU",
     "IncoTermLocation":"",
     "Notes":"",
   }

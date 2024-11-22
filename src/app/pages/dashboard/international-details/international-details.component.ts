@@ -97,8 +97,6 @@ export class InternationalDetailsComponent implements OnInit {
   showOverlay;
   selectedProduct;
   displayProductDetails;
-  ReasonForExportValue='SOLD';
-  INTDutiesTaxesValue='RECIPIENT';
 
   deleteAll() {
     this.packedItems = [];
@@ -247,7 +245,7 @@ getFormValues() {
 
   resetForm(){
     this.InternationalAddInfo={
-      "INTDutiesTaxes":"",
+      "INTDutiesTaxes": "RECIPIENT",
       "PayorZipCode":"",
       "ITNXTNSEDEEI":"",
       "ATLASMRN":"",
@@ -258,7 +256,7 @@ getFormValues() {
       "ShipFromTax":"",
       "BookingConfirm":"",
       "ShipToTax":"",
-      "ReasonForExport":"",
+      "ReasonForExport":"SOLD",
       "FreightForwarderTax":"",
       "Permit":"",
       "B13AFilingOption":"",
