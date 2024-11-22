@@ -24,8 +24,10 @@
     </div>
 
     <div class="col-md-2">
-      <label for="CustomDecValCurrency">Custom Dec Val Currency</label>
-      <input id="CustomDecValCurrency" type="text" pInputText [(ngModel)]="InternationalAddInfo.CustomDecValCurrency" />
+      <label for="DocumentsContentType">Documents Content Type</label>
+      <p-dropdown id="DocumentsContentType" [options]="DocumentsContentType"
+        [(ngModel)]="InternationalAddInfo.DocumentsContentType" [filter]="true" #docContentTypeDropdown
+        (onHide)="docContentTypeDropdown.filterValue=''"></p-dropdown>
     </div>
 
     <div class="col-md-2">
@@ -84,7 +86,12 @@
 
     <div class="col-md-2">
       <label for="CustomDecVal">Customs Declared Value</label>
-      <input id="CustomDecVal" type="text" pInputText [(ngModel)]="InternationalAddInfo.CustomDecVal" />
+      <input id="CustomDecVal" type="number" pInputText [(ngModel)]="InternationalAddInfo.CustomDecVal"  [disabled]="true"/>
+    </div>
+
+    <div class="col-md-2">
+      <label for="CustomDecValCurrency">Currency</label>
+      <input id="CustomDecValCurrency" type="text" pInputText [(ngModel)]="InternationalAddInfo.CustomDecValCurrency" />
     </div>
 
     <div class="col-md-2">
@@ -92,12 +99,7 @@
       <input id="CompliStatement" type="text" pInputText [(ngModel)]="InternationalAddInfo.CompliStatement" />
     </div>
 
-    <div class="col-md-2">
-      <label for="DocumentsContentType">Documents Content Type</label>
-      <p-dropdown id="DocumentsContentType" [options]="DocumentsContentType"
-        [(ngModel)]="InternationalAddInfo.DocumentsContentType" [filter]="true" #docContentTypeDropdown
-        (onHide)="docContentTypeDropdown.filterValue=''"></p-dropdown>
-    </div>
+    
 
   </div>
 
@@ -265,15 +267,15 @@
 
             <td>
               <!-- Input field for Weight -->
-              <input pInputText type="text" [(ngModel)]="item.weight" />
+              <input pInputText type="number" [(ngModel)]="item.weight" />
             </td>
             <td>
               <!-- Input field for Quantity -->
-              <input pInputText type="text" [(ngModel)]="item.totalQuantity" />
+              <input pInputText type="number" [(ngModel)]="item.totalQuantity" (input)="onChangeCustomDecVal()"/>
             </td>
             <td>
               <!-- Input field for Unit Value -->
-              <input pInputText type="text" [(ngModel)]="item.unitValue" />
+              <input pInputText type="number" [(ngModel)]="item.unitValue" (input)="onChangeCustomDecVal()" />
             </td>
             <!-- <td>
             <img

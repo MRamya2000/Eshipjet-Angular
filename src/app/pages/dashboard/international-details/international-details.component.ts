@@ -19,7 +19,7 @@ export class InternationalDetailsComponent implements OnInit {
   @Input() refreshFlag: boolean = false;
 
   ngOnInit(): void {
-    this.resetForm(),
+    this.resetForm();
     this.loadLocationMasterData();
     this.sharedService.shipment$.subscribe(updatedShipment => {
       if (updatedShipment) {
@@ -260,7 +260,7 @@ getFormValues() {
       "FreightForwarderTax":"",
       "Permit":"",
       "B13AFilingOption":"",
-      "CustomDecVal":"",
+      "CustomDecVal": 0,
       "CompliStatement":"",
       "DocumentsContentType":""
     }
@@ -270,7 +270,10 @@ getFormValues() {
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
         this.EUCountriesList = data.eucountrylist.map(item=> item.code);
+        const locationDetails = this.sharedService.getPlantedLocationDetail();
+        this.InternationalAddInfo.CustomDecValCurrency=locationDetails?.Currency;
       }
+    
     });
   }
 
@@ -289,8 +292,10 @@ getFormValues() {
         // Assuming packedItems is initialized as an empty array
         this.packedItems = [];
         if (this.isInternationalFlag) {
+          let idCount=0;
              // Prepare the new pack item based on the data received
              for(let j=0; j < internationalHU?.length; j++){
+              idCount+=1;
               for (let i = 0; i < internationalHU?.[j]?.orginalProductData.ItemsInfo.length; i++) {
                 const newPackItem = {
                   HU: internationalHU[j]?.orginalProductData?.HU ?? '',
@@ -310,17 +315,38 @@ getFormValues() {
                   isSerial:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.isSerial,
                   partialQuantity:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.partialQuantity,
                   product:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.product,
-                  totalQuantity:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.totalQuantity
+                  totalQuantity:internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.totalQuantity,
+                  id: idCount,
                 };
                 this.packedItems.push(newPackItem);
+                const quantity = parseFloat(newPackItem.totalQuantity);
+                const unitValue = parseFloat(newPackItem.unitValue);
+                if(quantity && unitValue){
+                  let CustomDecVal = quantity * unitValue;
+                  this.InternationalAddInfo.CustomDecVal+=CustomDecVal;
+                }
               }
              }
             
         }
+        this.onChangeCustomDecVal();
       }
       
     });
         
   }
+
+ onChangeCustomDecVal(){
+  this.InternationalAddInfo.CustomDecVal=0;
+  this.packedItems.forEach(item=>{
+    const quantity = parseFloat(item.totalQuantity);
+    const unitValue = parseFloat(item.unitValue);
+    if(quantity && unitValue){
+      let CustomDecVal = quantity * unitValue;
+      this.InternationalAddInfo.CustomDecVal+=CustomDecVal;
+    }
+  });
+  this.InternationalAddInfo.CustomDecVal= this.InternationalAddInfo.CustomDecVal.toFixed(3);
+ }
 
 }

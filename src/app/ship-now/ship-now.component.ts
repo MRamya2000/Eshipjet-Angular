@@ -157,6 +157,7 @@ export class ShipNowComponent {
   ];
   showSidebarOverlay: boolean;
   isFreightShopLastCarrierCall: boolean;
+  defaultLocationDeatils: any;
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -626,10 +627,10 @@ export class ShipNowComponent {
         COUNTRY: shipToFromData?.ShipTo?.COUNTRY ?? null,
         PHONE: shipToFromData?.ShipTo?.PHONE ?? null,
         EMAIL: shipToFromData?.ShipTo?.EMAIL ?? null,
-        TAXID: shipToFromData?.ShipTo?.TAXID ?? null,
-        VAT: shipToFromData?.ShipTo?.VAT ?? null,
-        EORI: shipToFromData?.ShipTo?.EORI ?? null,
-        LocationType: shipToFromData?.ShipTo?.LocationType ?? null,
+        TAXID: null,
+        VAT: null,
+        EORI: null,
+        LocationType: null,
       },
       SoldTo: {
         COMPANY: '',
@@ -643,10 +644,10 @@ export class ShipNowComponent {
         COUNTRY: '',
         PHONE: '',
         EMAIL: '',
-        TAXID: shipToFromData?.ShipTo?.TAXID ?? null,
-        VAT: shipToFromData?.ShipTo?.VAT ?? null,
-        EORI: shipToFromData?.ShipTo?.EORI ?? null,
-        LocationType: shipToFromData?.ShipTo?.LocationType ?? null,
+        TAXID: null,
+        VAT: null,
+        EORI: null,
+        LocationType: null,
       },
       Items: dataFromShipRequest?.Items,
       Packages:
@@ -712,16 +713,16 @@ export class ShipNowComponent {
           IsStackable: null,
           IsActive: true,
           LocationId: this.locationId,
-          id: 1,
+          id: item.id,
           Sno: 1,
           Quantity: item.totalQuantity,
           Partial: item.partialQuantity,
           Balance: item.balanceQuantity,
-          UOM: item.uom,
+          UOM: item?.uom ?? 'LB',
           Harmonized: item.harmonized,
           LicenseNo: item.licenseNo,
           CountryOfMFR: item.countryOfMFR,
-          Currency: item.currency,
+          Currency: item?.currency ?? this.defaultLocationDeatils?.Currency,
         })) || [{
           HU: '',
           ItemNo: '',
@@ -755,7 +756,6 @@ export class ShipNowComponent {
         }],
         TermsofShipment: additionalInfoData?.IncoTerm ?? '',
         dutiesAccountnumber: '',
-        bookingConfirmnumber: '',
         B13AFilingOption: '',
         Permitnumber: '',
         ITN: '',
@@ -768,7 +768,7 @@ export class ShipNowComponent {
         DutiesAccount: internationalAddInfoData?.DutiesAccount ?? '',
         payorCountryCode: internationalAddInfoData?.PayorCountryCode ?? '',
         ShipFromTax: internationalAddInfoData?.ShipFromTax ?? '',
-        BookingConfirm: internationalAddInfoData?.BookingConfirm ?? '',
+        bookingConfirmnumber: internationalAddInfoData?.BookingConfirm ?? '',
         ShipToTax: internationalAddInfoData?.ShipToTax ?? '',
         ReasonforExport: internationalAddInfoData?.ReasonForExport ?? '',
         FreightForwarderTax: internationalAddInfoData?.FreightForwarderTax ?? '',
@@ -776,7 +776,7 @@ export class ShipNowComponent {
         CustomDecVal: internationalAddInfoData?.CustomDecVal ?? '',
         compliStatement: internationalAddInfoData?.CompliStatement ?? '',
         documentsContentType: internationalAddInfoData?.DocumentsContentType ?? '',
-        InvoiceNumber: additionalInfoData?.InvoiceNumber ?? ''
+        InvoiceNumber: dashboardData?.DocumentNumber ?? '',
       },
     };
     const CarrierDetails = {
@@ -819,10 +819,10 @@ export class ShipNowComponent {
       COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
       PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
       EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
-      TAXID: shipToFromData?.ShipTo?.TAXID ?? null,
-      VAT: shipToFromData?.ShipTo?.VAT ?? null,
-      EORI: shipToFromData?.ShipTo?.EORI ?? null,
-      LocationType: shipToFromData?.ShipTo?.LocationType ?? null,
+      TAXID: null,
+      VAT: null,
+      EORI: null,
+      LocationType: null,
       
     }
     let Shipper = {
@@ -837,6 +837,10 @@ export class ShipNowComponent {
       COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
       PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
       EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+      TAXID: null,
+      VAT: null,
+      EORI: null,
+      LocationType: null,
     }
     payload = { ...payload, CarrierDetails, ShipFrom,Shipper };
     if (this.autoPackEnabled) {
@@ -986,7 +990,8 @@ export class ShipNowComponent {
   idforHU: any;
   shipmentData;
   packAllItems(shipmentData): void {
-    this.products = shipmentData.Items;
+    if(shipmentData){
+      this.products = shipmentData?.Items;
     // Convert weight to the common unit and calculate the total weight
     const totalWeight = this.products.reduce((sum, item) => {
       const unitWeight = parseFloat(item.UnitWeight || '0');
@@ -1121,6 +1126,7 @@ export class ShipNowComponent {
         // Show error toast
       }
     );
+    }
   }
 
   autoScanItems(payload) {
@@ -1997,6 +2003,8 @@ unmatchedArray:any = [];
       ]
     }
     const data= await lastValueFrom(this.xfservice.getLocationMasterDefaultData(payload));
+    this.defaultLocationDeatils=data.location.find(item=> item?.LocationId == this.locationId);
+    this.sharedService.setPlantedLocationDetail(this.defaultLocationDeatils); 
       this.defaultLocationService.setDefaultLocation(data);
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
       this.Original_LocationMasterData.carrierconfiguration.forEach(item=>
@@ -2025,7 +2033,7 @@ unmatchedArray:any = [];
           this.shipFromToForRouteAndBill = ShipFrom;
         }
       }
-    
+      this.cdr.detectChanges();
   }
   updateShipDate(payload){
     let shipDate = new Date();

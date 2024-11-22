@@ -26,6 +26,7 @@ export class SharedService {
   private fromUrlSubject = new BehaviorSubject<any>(null);
   fromUrlSubject$ = this.fromUrlSubject.asObservable();
   shipmentCountryDetail: any;
+  plantedLocationDetail: any;
 
   updateShipment(shipment: any): void {
     this.shipmentSubject.next(shipment);
@@ -69,6 +70,14 @@ export class SharedService {
 
   getShipmentCountryDetail() {
     return this.shipmentCountryDetail;
+  }
+
+  setPlantedLocationDetail(data: any) {
+    this.plantedLocationDetail = data;
+  }
+
+  getPlantedLocationDetail() {
+    return this.plantedLocationDetail;
   }
 
   clearShipmentCountryDetail() {
