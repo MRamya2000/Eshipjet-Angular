@@ -885,4 +885,17 @@ export class ERPSHIPService {
         id
     );
   }
+
+  postPasswordMasters(data): Observable<any> {
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+    return this.http.post<any>(
+      this.sourceurl + '/masterOperations/updatepwd', 
+      data,
+      { headers }
+    );
+  }
+  
 }

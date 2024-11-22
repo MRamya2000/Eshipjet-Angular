@@ -19,6 +19,7 @@ import { Subscription } from 'rxjs';
 import { UserProfileService } from '../services/ user-profile.service';
 import { CookieService } from 'ngx-cookie-service';
 import { Dialog } from 'primeng/dialog';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 
 @Component({
   selector: 'app-topbar',
@@ -123,6 +124,21 @@ export class AppTopBarComponent implements OnDestroy {
   erpOptions: any;
   configFormData: any;
   configDataBackup: any;
+  
+  changePasswordFlag: boolean = false;
+  showCurrentPassword: boolean = false;
+  showNewPassword: boolean = false;
+  showConfirmPassword: boolean = false;
+ 
+  changePasswordData = {
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: ''
+  };
+  passwordError: string = '';
+  passwordMatchError: string = '';
+
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -779,5 +795,82 @@ export class AppTopBarComponent implements OnDestroy {
       "UpdatedDate":new Date(),
     }
   }
+
+  openChangePassword(): void {
+    this.loadMaster();
+    this.changePasswordFlag = true;
+  }
   
+
+  validatePassword(password: string): boolean {
+    const regexPattern = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]{8,15}$/;
+    return regexPattern.test(password);
+  }
+  
+  checkPasswordMatch(): boolean {
+    if (this.changePasswordData.newPassword !== this.changePasswordData.confirmPassword) {
+      this.passwordMatchError = 'Passwords do not match!';
+      return false;
+    } else {
+      this.passwordMatchError = '';
+      return true;
+    }
+  }
+  
+  
+  
+  savePassword() {
+    if (!this.validatePassword(this.changePasswordData.newPassword)) {
+      this.passwordError = 'Password must be between 8-15 characters, contain at least one uppercase letter, one number, and one special character.';
+      return;  // Don't proceed with the API call if validation fails
+    } else {
+      this.passwordError = ''; // Clear error if validation passes
+    }
+  
+   
+    const payload = {
+      LocationId: this.udetails.LocationId,
+      UserId: this.udetails.user_id,
+      CurrentPassword: this.changePasswordData.currentPassword,
+      NewPassword: this.changePasswordData.newPassword
+    };
+  
+    // Check if the new password and confirm password match
+    const isPasswordMatch = this.checkPasswordMatch();
+    if (isPasswordMatch) {
+  
+      this.xfservice.postPasswordMasters(payload).subscribe(
+        (response) => {
+          console.log(response)
+          this.handleChangePasswordFormHide();
+        },
+        (error) => {
+          console.error('Current password validation failed', error);
+        }
+      );
+    } else {
+      (error) => {
+        this.warningPopup.showWarning(error)
+      }
+    }
+    
+  }
+  
+  
+  handleChangePasswordFormHide() {
+    this.changePasswordFlag = false;
+  }
+  
+  
+  toggleCurrentPassword() {
+    this.showCurrentPassword = !this.showCurrentPassword;
+  }
+  
+  toggleNewPassword() {
+    this.showNewPassword = !this.showNewPassword;
+  }
+  
+  toggleConfirmPassword() {
+    this.showConfirmPassword = !this.showConfirmPassword;
+  }
 }
