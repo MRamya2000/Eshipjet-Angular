@@ -67,7 +67,7 @@
               <input *ngIf = "field.type == 'text' && field.name!= 'Dimension' && !(isEditFlag && field.name== 'Password')" type = {{field.type}} maxlength={{field.maxLength}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]" [disabled]="(field.editDisable && isEditFlag)"  />
               <input *ngIf = "isEditFlag && field.name== 'Password'" type = password maxlength={{field.maxLength}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]" [disabled]="(field.editDisable && isEditFlag)"  />
               <input *ngIf = "field.type == 'number'" type = {{field.type}} name={{field.name}} pInputText (input)="valueLimitOnInputChange(field.name)" [(ngModel)]="masterFormData[field.name]"/>
-              <textarea  *ngIf = "field.type == 'textarea'" name={{field.name}} rows="5"cols="30" pInputTextarea [(ngModel)]="masterFormData[field.name]"></textarea>
+              <textarea  *ngIf = "field.type == 'textarea'" name={{field.name}} rows="5"cols="30" pInputTextarea [(ngModel)]="masterFormData[field.name]" [ngClass]='field.fieldCls'></textarea>
               <p-checkbox *ngIf = "field.type == 'checkbox'" [(ngModel)]="masterFormData[field.name]" [binary]="true" name={{field.name}} value={{field.label}} ></p-checkbox>
               <p-inputSwitch *ngIf = "field.type == 'inputSwitch'" name={{field.name}} id = "[field.name]" [(ngModel)]="masterFormData[field.name]"></p-inputSwitch>
               <p-colorPicker *ngIf = "field.type == 'colorPicker'" name={{field.name}} id = "[field.name]" [(ngModel)]="masterFormData[field.name]"></p-colorPicker>
