@@ -50,7 +50,7 @@
           </a>
         </li>
         <li role="menuitem" class="px-1">
-          <a class="ps-0" href="#">
+          <a class="ps-0" (click)="openChangePassword()">
             <span><img src="../../assets/icon/Lock_Icon.png" class="lock_img" /></span>
             <span class="textFont">Change Password</span>
           </a>
@@ -695,6 +695,55 @@
       <div class="p-d-flex footer-save">
         <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="saveConfig()">Save</button>
         <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="editConfig()">Update</button>
+      </div>
+    </div>
+  </ng-template>
+  <app-warning-popup></app-warning-popup>
+</p-dialog>
+
+<p-dialog [(visible)]="changePasswordFlag" showHeader="false" [style]="{ width: '44%' }" [modal]="true"
+  [draggable]="false">
+  <div class="dialog-header">
+    <div class="grid m-0">
+      <div class="col-10 py-0">
+        <h4 class="mb-0">Change Password</h4>
+      </div>
+      <div class="col-2 py-0 text-right" class="close-icon-container1" (click)="handleChangePasswordFormHide()">
+        <img src="../../../../assets/images/close-icon.png" class="close-icon-tag1" />
+      </div>
+    </div>
+  </div>
+  <div class="form-section">
+    <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
+      <div class="form-group col-12 px-2">
+        <label for="currentPassword">Current Password</label>
+        <input pInputText minlength="6" maxlength="100" id="currentPassword" [type]="!showCurrentPassword ? 'password' : 'text'"  [(ngModel)]="changePasswordData.currentPassword">
+        <i class="pi eye-icon" [ngClass]="!showCurrentPassword ? 'pi-eye-slash' : 'pi-eye'" (click)="toggleCurrentPassword()"></i>
+      </div>
+    </div>
+    <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
+      <div class="form-group col-12 px-2">
+        <label for="newPassword">New Password</label>
+        <input pInputText minlength="6" maxlength="100" id="newPassword" [type]="!showNewPassword ? 'password' : 'text'"  [(ngModel)]="changePasswordData.newPassword">
+        <i class="pi eye-icon" [ngClass]="!showNewPassword ? 'pi-eye-slash' : 'pi-eye'" (click)="toggleNewPassword()"></i>
+        <div *ngIf="passwordError" class="error">{{ passwordError }}</div>
+      </div>
+    </div>
+    <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
+      <div class="form-group col-12 px-2">
+        <label for="confirmPassword">Confirm Password</label>
+        <input pInputText minlength="6" maxlength="100" id="confirmPassword" [type]="!showConfirmPassword ? 'password' : 'text'"  [(ngModel)]="changePasswordData.confirmPassword">
+        <i class="pi eye-icon" [ngClass]="!showConfirmPassword ? 'pi-eye-slash' : 'pi-eye'" (click)="toggleConfirmPassword()"></i>
+        <div *ngIf="passwordMatchError" class="error">{{ passwordMatchError }}</div>
+      </div>
+    </div>
+  </div>
+  <ng-template pTemplate="footer">
+    <div class="p-d-flex footer-save-btn cancelbtn">
+      <button (click)="handleChangePasswordFormHide()" class="defaultCancelBtn">Cancel</button>
+
+      <div class="p-d-flex footer-save">
+        <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="savePassword()">Update</button>
       </div>
     </div>
   </ng-template>

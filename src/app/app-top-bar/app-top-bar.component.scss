@@ -1074,3 +1074,30 @@ font-family: AvenirNextCyrMedium !important;
   .close-icon-tag1:hover {
     background-color: transparent !important;
   }
+
+
+  .pwd {
+    color: #030927;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 15px;
+   }
+  
+  
+   
+  
+  .pwd-input {
+    position: relative;
+    input {
+      padding-right: 40px;
+    }
+  }
+  
+  .eye-icon {
+    position: absolute;
+    right: 30px;
+    cursor: pointer;
+    color: #aeadb9;
+    font-size: 22px;
+  }
+  
