@@ -100,7 +100,7 @@ export const dimensionsMaster = {
     },
     requiredMasterFormData: {
         LocationId: "Location Name",
-        Name: "Dimension Code",
+        Name: "Name",
         Length: "Length (inch/cm)",
         Width: "Width (inch/cm)",
         Height: "Height (inch/cm)",
@@ -123,7 +123,7 @@ export const dimensionsMaster = {
           },
           {
             name: "Name",
-            label: 'Dimension Code',
+            label: 'Name',
             type: 'text',
             maxLength: '10',
             editDisable: true
