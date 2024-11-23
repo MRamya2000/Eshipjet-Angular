@@ -3029,12 +3029,75 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       return;
     }
 
-    this.packedItems = this.packedPalletItems;
+    try {
+      this.packedPalletItems.forEach(info => {
+        info.ItemsInfo.forEach(ite => {
+
+          if (ite.ItemsInfo) {
+
+            const newPackages = [{
+              ItemsInfo: ite.ItemsInfo.map(item => ({
+                ItemNo: item.product,
+                ProductNo: item.product,
+                Description: item.description || '',
+                IsDG: false,
+                UnitCost: item.unitCost || item.UnitCost || '',  // Map UnitCost if needed
+                UnitWeight: item.unitWeight || '',
+                Dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
+                HTSCode: item.HTSCode || '',
+                ECCN: '',
+                UN: '',
+                Class: '50',
+                NMFC: '',
+                Category: '',
+                IsSerial: null,
+                IsBatch: null,
+                IsStackable: null,
+                IsActive: true,
+                LocationId: '',
+                id: item.id || 1,
+                Sno: 1,
+                Quantity: item.totalQuantity,
+                Partial: item.partialQuantity,
+                Balance: 0
+              })),
+              SpecialServices: {},  // Retain special services if needed
+              Weightunits: info.Weightunits || '',
+              WeightUnits: info.Weightunits || '',
+              DimensionUnits: info.DimensionUnits || '',
+              dimensionUnits: info.DimensionUnits || '',
+              Sno: 1,  // Adjust as needed
+              HU: info.HU,
+              Weight: info.Weight ? info.Weight.toString() : 2,
+              Dimension: ite.dimension,
+              dimension: ite.dimension,
+              PackageSpecialServiceTyeps: []
+            }];
+
+            // Append the new packages to the existing Packages
+            if (!this.shipment) {
+              this.shipment = []
+            }
+            if (this.shipment?.Packages) {
+              this.shipment.Packages = [...this.shipment.Packages, ...newPackages];
+            } else {
+              this.shipment.Packages = newPackages;
+            }
+          }
+        });
+      });
+    } catch (e) {
+
+    }
+
+    this.dataService.setPackingInfoData(this.shipment.Packages);
+    this.sharedService.updateinternationalHU(this.shipment.Packages);
+    this.packedItems = this.shipment.Packages;
+    //this.packedItems = this.packedPalletItems;
     this.displayMultiLevelPackDialog = false;
-    //this.addMultipackProductRow();
     this.products = this.multiPackProducts;
 
-  }
+  }  
   // Pallet Logic ends here //
 
 
