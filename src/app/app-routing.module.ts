@@ -235,8 +235,9 @@ const routes: Routes = [
       },
       {
         path: 'addressbook',
-        component: AddressBookComponent,
+        component: CommonMasterComponent,
         pathMatch: 'full',
+        data:{masterName: 'addressBookMaster'}
       },
       {
         path: 'roles',
