@@ -220,6 +220,7 @@ export class ShipToFromComponent {
         this.shipment.ShipFrom = this.shipFromLocationBackup
       }
       this.dataService.setShipToFromData(this.shipment);
+      this.sharedService.updateShipment(this.shipment);
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.ngOnInit();

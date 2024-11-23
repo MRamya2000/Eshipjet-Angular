@@ -1,4 +1,6 @@
 import { Component,Input, SimpleChanges } from '@angular/core';
+import { DefaultLocationService } from '../services/defaultLocation.service';
+import { SharedService } from '../services/ship-now/shared.service';
 
 @Component({
   selector: 'app-additional-info',
@@ -34,10 +36,13 @@ export class AdditionalInfoComponent {
   ];
   additionalInfo:any;
 
-  constructor(){}
+  constructor(
+    private defaultLocationService: DefaultLocationService,
+    private sharedService: SharedService){}
 
   ngOnInit(){
       this.resetForm();
+      this.loadLocationMasterData();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -67,10 +72,10 @@ export class AdditionalInfoComponent {
     "ShipmentMethod":"",
     "Refer":"",
     "InsuranceAmount":"",
-    "InsuranceCurrency": "USD",
-    "Currency": "USD",
+    "InsuranceCurrency": "",
+    "Currency": "",
     "Description":"",
-    "IncoTerm":"",
+    "IncoTerm":"DDU",
     "IncoTermLocation":"",
     "Notes":"",
   }
@@ -80,5 +85,15 @@ export class AdditionalInfoComponent {
   getFormValues() {
    
     return this.additionalInfo
+  }
+
+  loadLocationMasterData(){
+    this.defaultLocationService.defaultLocation$.subscribe((data) => {
+      if (Object.keys(data).length > 0) {
+        const locationDetails = this.sharedService.getPlantedLocationDetail();
+        this.additionalInfo.Currency=locationDetails?.Currency;
+      }
+    
+    });
   }
 }

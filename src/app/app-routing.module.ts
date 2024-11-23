@@ -244,11 +244,6 @@ const routes: Routes = [
         pathMatch: 'full',
       },
       {
-        path: 'roles',
-        component: UserRolesComponent,
-        pathMatch: 'full',
-      },
-      {
         path: 'carrierconfiguration',
         component: CarrierAccountConfigComponent,
         pathMatch: 'full',
