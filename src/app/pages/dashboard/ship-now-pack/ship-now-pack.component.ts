@@ -185,6 +185,15 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   weight1: any; // or a default value
   position: string = 'center';
   products: any[] = [];
+  multiPackProducts: any[] = [];
+
+  boxs: any[] = [];
+  box: any = [];
+  pallets: any[] = [];
+  pallet: any = [];
+  displayMultiLevelPackDialog: boolean = false;
+  packedPalletBoxs: any[] = [];
+  palletFinalColumns: any;
   displayDialog: boolean = false;
   displayDialogbox: boolean = false;
   productDetails: any = null;
@@ -287,6 +296,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       this.dataService.setPackingInfoData(this.shipment.Packages);
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
+      this.boxs = [];
+      this.packedPalletBoxs = [];
       this.products = [];
       this.packedItems = [];
       this.productDetails = [];
@@ -339,6 +350,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     });
 
     this.addProductRow(); // Automatically add one row on component initialization
+    this.addMultipackProductRow();
     this.form = this.fb.group({
       scanProduct: [''],
       quantity: [''],
@@ -1775,4 +1787,743 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   receiveData(data: any) {
     this.packFinalColumns = structuredClone(data);
   }
+  receivePalletData(data: any) {
+    this.palletFinalColumns = structuredClone(data);
+  }
+  openMultilevelPackInfoDialog(): void {
+    this.displayMultiLevelPackDialog = true;
+    //this.addMultipackProductRow();
+    this.multiPackProducts = this.products;
+
+  }
+
+  addMultipackProductRow(): void {
+    const newProduct = {
+      product: '',
+      description: '',
+      totalQuantity: 0,
+      balanceQuantity: 0,
+      partialQuantity: 0,
+      s: false,
+      isDG: false,
+    };
+    this.multiPackProducts.push(newProduct);
+  }
+
+  addBoxRow(): void {
+    const newBox = {
+      description: '',
+      dimension: '',
+      totalQuantity: 0,
+      balanceQuantity: 0,
+      partialQuantity: 0,
+      s: false,
+      isDG: false,
+    };
+    this.boxs.push(newBox);
+  }
+  manageBoxRows(index: number): void {
+    const box = this.boxs[index]; // Access the product object
+    const description = box.description; // Access the description
+
+    // Check if the row is not empty
+    if (description || box.totalQuantity > 0) {
+      // If the last row is being edited, add a new empty row
+      if (index === this.boxs.length - 1) {
+        this.addBoxRow();
+      }
+    } else if (index < this.boxs.length - 1) {
+      // Remove the row if it's empty and not the last one
+      this.boxs.splice(index, 1);
+    }
+  }
+  onBoxRowClick(rowIndex: number): void {
+    if (rowIndex === this.boxs.length - 1 && this.boxs[rowIndex].box) {
+      // If it's the last row, add a new row
+      this.addBoxRow();
+    }
+  }
+
+
+  openBoxPackInfoDialog(packType: string) {
+    const dimensionMap = this.Dimensions.reduce((acc, dimension) => {
+      acc[dimension.Name] = dimension.dimensionvalue;
+      return acc;
+    }, {});
+    // Prepare valid products by updating partialQuantity to balanceQuantity
+    const validProducts = this.multiPackProducts
+      .filter(product =>
+        product.product &&
+        product.totalQuantity > 0 &&
+        product.balanceQuantity >= 0 &&
+        product.partialQuantity >= 0
+      )
+      .map(product => {
+        const dimensionvalue = dimensionMap[product.dimension] || 'Unknown';
+        // Update partialQuantity to balanceQuantity for payload
+        return {
+          ...product,
+          partialQuantity: product.balanceQuantity,
+          dimensionvalue: dimensionvalue
+        };
+      });
+    console.log(validProducts);
+    if (validProducts.length === 0) {
+      this.warningPopup.showWarning('Please add partial quantity for at least one valid product.');
+      return;
+    }
+
+    if (this.Cartonization) {
+      let data = {
+        Dimension: this.form.value?.dimensions === 'Select' ? '' : this.form.value?.dimensions?.match(/\(([^)]+)\)/)?.[1] || this.form.value?.dimensions,
+        UnitWeight: this.form.value.weight,
+        products: validProducts
+      }
+      const ref = this.dialogService.open(PackInfoComponent, {
+        header: "AI Cartonization & Auto Pack",
+        width: '90%',
+        height: '100%',
+        baseZIndex: 1,
+        closeOnEscape: false,
+        contentStyle: { height: 'calc(100% - 83px)' },
+        style: { 'min-width': '600px', 'min-height': '660px' },
+        data: data,
+      });
+
+      // When the dialog is closed, trigger the packItem() function
+      ref.onClose.subscribe((response: any) => {
+        if (response && response.pack) {
+          if (packType == "Pack") {
+            this.boxPackItem(); // Call packItem function after closing the dialog
+          }
+          else {
+            this.boxPackAllItems(); // Call packItem function after closing the dialog
+          }
+        }
+      });
+    } else {
+      if (packType == "Pack") {
+        this.boxPackItem(); // Call packItem function after closing the dialog
+      }
+      else {
+        this.boxPackAllItems(); // Call packItem function after closing the dialog
+      }
+    }
+
+  }
+
+  boxPackItem(): void {
+    const dimensionMap = this.Dimensions.reduce((acc, dimension) => {
+      acc[dimension.Name] = dimension.dimensionvalue;
+      return acc;
+    }, {});
+    const validProducts = this.multiPackProducts
+      .filter(product =>
+        product.product &&
+        product.totalQuantity > 0 &&
+        product.balanceQuantity >= 0 &&
+        product.partialQuantity > 0
+      )
+      .map(product => {
+        const dimensionvalue = dimensionMap[product.dimension] || 'Unknown';
+        // Update partialQuantity to balanceQuantity for payload
+        return {
+          ...product,
+          partialQuantity: product.balanceQuantity,
+          dimensionvalue: dimensionvalue
+        };
+      });
+    if (validProducts.length === 0) {
+      this.warningPopup.showWarning('Please add partial quantity for at least one valid product.');
+      return;
+    }
+    // Check if any product has a negative balance quantity
+    // Check if any product has a partial quantity greater than the balance quantity
+    const hasInvalidPartialQuantity = this.multiPackProducts.some(product => product.partialQuantity > product.balanceQuantity);
+    if (hasInvalidPartialQuantity) {
+      this.warningPopup.showWarning('Partial quantity cannot be more than the balance quantity. Please correct it before packing.');
+      return; // Stop execution if any partial quantity is greater than balance quantity
+    }
+    const payload = {
+      ItemsInfo: validProducts,
+      SpecialServices: {},
+      Weightunits: '',
+      DimensionUnits: '',
+      Sno: 1,
+      IsInternal: true,
+    };
+    this.ShipNowService.packItem(payload).subscribe(
+      (response) => {
+        // Update the products table
+        validProducts.forEach(product => {
+          this.updateBalanceAfterPacking(product, product.partialQuantity);
+          product.partialQuantity = 0; // Reset partial quantity
+        });
+
+        // Remove products with zero balance from the list
+        this.multiPackProducts = this.multiPackProducts.filter(product => product.balanceQuantity > 0);
+
+        // Check if there's already a packed item with the same HU
+        const existingPackedItem = this.boxs.find(box => box.HU === response.HU);
+        if (existingPackedItem) {
+          // Merge ItemsInfo for existing packed item
+          response.ItemsInfo.forEach(item => existingPackedItem.ItemsInfo.push(item));
+        } else {
+          // Add a new packed item if it doesn't exist
+          this.boxs.push({
+            HU: response.HU,
+            description: response.HU + "_Box",
+            weight: response.Weight || '11',
+            dimension: response.Dimension || '',
+            totalQuantity:1,
+            balanceQuantity:1,
+            partialQuantity:1,
+            ItemsInfo: response.ItemsInfo,
+            id: response.id,
+            //HTSCode: response?.HTSCode,
+            //unitCost: response?.unitCost,
+            //unitWeight: response?.unitWeight,
+            //dimensionUnits: response.DimensionUnits,
+            //tracking: response.tracking || '',
+            //WeightUnits: response.Weightunits,
+            orginalProductData: response
+          });
+        }
+        this.sharedService.updateinternationalHU(this.boxs);
+
+        this.dataService.setPackingInfoData(this.boxs);
+        // After all products are packed, create 3 empty rows if the products list is empty
+        if (this.multiPackProducts.length === 0) {
+          for (let i = 0; i < 1; i++) {
+            this.multiPackProducts.push({
+              product: '',
+              description: '',
+              totalQuantity: 0,
+              balanceQuantity: 0,
+              partialQuantity: 0,
+              isSerial: false,
+              isDG: false,
+            });
+          }
+        }
+      },
+      (error) => {
+        this.warningPopup.showWarning('Failed to pack items. Please try again.');
+        // this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Failed to pack items. Please try again.', life: 3000 });
+      }
+    );
+  }
+
+  boxPackAllItems(): void {
+    const dimensionMap = this.Dimensions.reduce((acc, dimension) => {
+      acc[dimension.Name] = dimension.dimensionvalue;
+      return acc;
+    }, {});
+    // Prepare valid products by updating partialQuantity to balanceQuantity
+    const validProducts = this.multiPackProducts
+      .filter(product =>
+        product.product &&
+        product.totalQuantity > 0 &&
+        product.balanceQuantity >= 0 &&
+        product.partialQuantity >= 0
+      )
+      .map(product => {
+        // const dimensionvalue = dimensionMap[product.dimension] || 'Unknown';
+        // Update partialQuantity to balanceQuantity for payload
+        return {
+          ...product,
+          partialQuantity: product.balanceQuantity,
+          dimensionvalue: product.Dimension
+        };
+      });
+    console.log(validProducts);
+    if (validProducts.length === 0) {
+      this.warningPopup.showWarning('Please add partial quantity for at least one valid product.');
+      return;
+    }
+
+    // Prepare the payload
+    const payload = {
+      ItemsInfo: validProducts,
+      SpecialServices: {},
+      Weightunits: '',
+      DimensionUnits: '',
+      Sno: 1,
+      IsInternal: true,
+    };
+
+    this.ShipNowService.packAllItems(payload).subscribe((response) => {
+      console.log(response);
+
+      // updating this field for shipping rates 
+      if (response && response.ItemsInfo) {
+        // Mapping ItemsInfo from response to package structure
+        const newPackages = [{
+          ItemsInfo: response.ItemsInfo.map(item => ({
+            ItemNo: item.product,
+            ProductNo: item.product,
+            Description: item.description || '',
+            IsDG: false,
+            UnitCost: item.unitCost || item.UnitCost || '',  // Map UnitCost if needed
+            UnitWeight: item.unitWeight || '',
+            Dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
+            HTSCode: item.HTSCode || '',
+            ECCN: '',
+            UN: '',
+            Class: '50',
+            NMFC: '',
+            Category: '',
+            IsSerial: null,
+            IsBatch: null,
+            IsStackable: null,
+            IsActive: true,
+            LocationId: '',
+            id: item.id || 1,
+            Sno: 1,
+            Quantity: item.totalQuantity,
+            Partial: item.totalQuantity,
+            Balance: 0
+          })),
+          SpecialServices: {},  // Retain special services if needed
+          Weightunits: response.Weightunits || '',
+          DimensionUnits: response.DimensionUnits || '',
+          Sno: 1,  // Adjust as needed
+          HU: response.HU,
+          Weight: response.Weight ? response.Weight.toString() : 2,
+          Dimension: response.ItemsInfo?.[0]?.dimension,
+          PackageSpecialServiceTyeps: []
+        }];
+
+        // Copying current shipment data
+        console.log(this.shipment);
+        console.log("newPackages", newPackages);
+
+        // Append the new packages to the existing Packages
+        if (!this.shipment) {
+          this.shipment = []
+        }
+        this.shipment.Packages = newPackages; // Keep only the first package
+
+        // Ensure Items (products) stay the same unless specifically updated
+        delete this.shipment?.Items;
+
+        console.log('Updated Shipment Data:', this.shipment);
+        this.freightService.setShippingChargesData(this.shipment);
+      }
+      // Process each item in the response
+      response.ItemsInfo.forEach(item => {
+        const product = this.multiPackProducts.find(p => p.product === item.product);
+
+        if (product) {
+          if (!product.deducted) {
+            product.deducted = true; // Mark as deducted for future saves
+          } else if (product.balanceQuantity >= item.partialQuantity) {
+            product.balanceQuantity -= item.partialQuantity;
+          } else {
+            this.warningPopup.showWarning('Balance quantity cannot be negative.');
+            return; // Stop further processing if any product is invalid
+          }
+        }
+      });
+
+      // Check if there's already a packed item with the same ID
+      let existingPackedItem = this.boxs.find(box => box.HU === response.HU);
+      this.multiPackProducts.forEach(product => {
+        product.balanceQuantity = 0; // Reset balance quantity after packing
+        product.partialQuantity = 0; // Reset partial quantity
+      });
+      let productFilter = this.multiPackProducts.filter(x => x.product != '' && x.totalQuantity != '0');
+      // Remove the filtered items from the original array
+      this.multiPackProducts = this.multiPackProducts.filter(x => !(
+        productFilter.some(filteredItem =>
+          filteredItem.product === x.product && filteredItem.totalQuantity === x.totalQuantity
+        )
+      ));
+      if (existingPackedItem) {
+        // Merge ItemsInfo for existing packed item
+        response.ItemsInfo.forEach(item => existingPackedItem.ItemsInfo.push(item));
+      } else {
+        // Add a new packed item if it doesn't exist
+        this.boxs.push({
+          HU: response.HU,
+          description: response.HU + "_Box",
+          weight: response.Weight || '11',
+          dimension: response.ItemsInfo?.[0]?.dimension || '',
+          totalQuantity: 1,
+          balanceQuantity: 1,
+          partialQuantity: 1,
+          //WeightUnits: response.Weightunits,
+          //dimensionUnits: response.DimensionUnits,
+          //class: '', // You may need to adjust this field if needed
+          //tracking: response.tracking || '',
+          ItemsInfo: response.ItemsInfo,
+          id: response.id,  // Store the ID for future reference,
+          orginalProductData: response
+        });
+        this.dataService.setPackingInfoData(this.boxs);
+        this.sharedService.updateinternationalHU(this.boxs);
+        console.log(this.boxs);
+        console.log(this.shipment);
+
+      }
+      this.dataService.setPackingInfoData(this.boxs);
+      //if (this.multiPackProducts.length === 0) {
+      //  for (let i = 0; i < 1; i++) {
+      //    this.multiPackProducts.push({
+      //      product: '',
+      //      description: '',
+      //      totalQuantity: 0,
+      //      balanceQuantity: 0,
+      //      partialQuantity: 0,
+      //      isSerial: false,
+      //      isDG: false,
+      //    });
+      //  }
+      //}
+    }, (error) => {
+      // Show error toast
+      this.warningPopup.showWarning('Failed to pack items. Please try again.');
+    });
+  }
+
+
+  openPalletPackInfoDialog(packType: string) {
+    const dimensionMap = this.Dimensions.reduce((acc, dimension) => {
+      acc[dimension.Name] = dimension.dimensionvalue;
+      return acc;
+    }, {});
+    // Prepare valid products by updating partialQuantity to balanceQuantity
+    const validProducts = this.boxs
+      .filter(product =>
+        product.HU &&
+        product.totalQuantity > 0 &&
+        product.balanceQuantity >= 0 &&
+        product.partialQuantity >= 0
+      )
+      .map(product => {
+        const dimensionvalue = dimensionMap[product.dimension] || 'Unknown';
+        // Update partialQuantity to balanceQuantity for payload
+        return {
+          ...product,
+          partialQuantity: product.balanceQuantity,
+          dimensionvalue: dimensionvalue
+        };
+      });
+    console.log(validProducts);
+    if (validProducts.length === 0) {
+      this.warningPopup.showWarning('Please add partial quantity for at least one valid product.');
+      return;
+    }
+
+    if (this.Cartonization) {
+      let data = {
+        Dimension: this.form.value?.dimensions === 'Select' ? '' : this.form.value?.dimensions?.match(/\(([^)]+)\)/)?.[1] || this.form.value?.dimensions,
+        UnitWeight: this.form.value.weight,
+        products: validProducts
+      }
+      const ref = this.dialogService.open(PackInfoComponent, {
+        header: "AI Cartonization & Auto Pack",
+        width: '90%',
+        height: '100%',
+        baseZIndex: 1,
+        closeOnEscape: false,
+        contentStyle: { height: 'calc(100% - 83px)' },
+        style: { 'min-width': '600px', 'min-height': '660px' },
+        data: data,
+      });
+
+      // When the dialog is closed, trigger the packItem() function
+      ref.onClose.subscribe((response: any) => {
+        if (response && response.pack) {
+          if (packType == "Pack") {
+            this.PalletPackItem(); // Call packItem function after closing the dialog
+          }
+          else {
+            this.PalletPackAllItems(); // Call packItem function after closing the dialog
+          }
+        }
+      });
+    } else {
+      if (packType == "Pack") {
+        this.PalletPackItem(); // Call packItem function after closing the dialog
+      }
+      else {
+        this.PalletPackAllItems(); // Call packItem function after closing the dialog
+      }
+    }
+
+  }
+
+  PalletPackItem(): void {
+    const dimensionMap = this.Dimensions.reduce((acc, dimension) => {
+      acc[dimension.Name] = dimension.dimensionvalue;
+      return acc;
+    }, {});
+    const validProducts = this.boxs
+      .filter(product =>
+        product.HU &&
+        product.totalQuantity > 0 &&
+        product.balanceQuantity >= 0 &&
+        product.partialQuantity > 0
+      )
+      .map(product => {
+        const dimensionvalue = dimensionMap[product.dimension] || 'Unknown';
+        // Update partialQuantity to balanceQuantity for payload
+        return {
+          ...product,
+          partialQuantity: product.balanceQuantity,
+          dimensionvalue: dimensionvalue,
+          product: product.HU
+        };
+      });
+    if (validProducts.length === 0) {
+      this.warningPopup.showWarning('Please add partial quantity for at least one valid product.');
+      return;
+    }
+    // Check if any product has a negative balance quantity
+    // Check if any product has a partial quantity greater than the balance quantity
+    const hasInvalidPartialQuantity = this.boxs.some(box => box.partialQuantity > box.balanceQuantity);
+    if (hasInvalidPartialQuantity) {
+      this.warningPopup.showWarning('Partial quantity cannot be more than the balance quantity. Please correct it before packing.');
+      return; // Stop execution if any partial quantity is greater than balance quantity
+    }
+    const payload = {
+      ItemsInfo: validProducts,
+      BoxInfo: validProducts,
+      SpecialServices: {},
+      Weightunits: '',
+      DimensionUnits: '',
+      Sno: 1,
+      IsInternal: true,
+    };
+    this.ShipNowService.packItem(payload).subscribe(
+      (response) => {
+        // Update the products table
+        validProducts.forEach(box => {
+          this.updateBalanceAfterPacking(box, box.partialQuantity);
+          box.partialQuantity = 0; // Reset partial quantity
+        });
+
+        // Remove products with zero balance from the list
+        this.boxs = this.boxs.filter(box => box.balanceQuantity > 0);
+
+        // Check if there's already a packed item with the same HU
+        const existingPackedItem = this.pallets.find(pallet => pallet.HU === response.HU);
+        if (existingPackedItem) {
+          // Merge ItemsInfo for existing packed item
+          response.ItemsInfo.forEach(item => existingPackedItem.ItemsInfo.push(item));
+        } else {
+          // Add a new packed item if it doesn't exist
+          this.pallets.push({
+            HU: response.HU,
+            description: response.HU,
+            weight: response.Weight || '11',
+            dimension: response.Dimension || '',
+            ItemsInfo: response.ItemsInfo,
+            id: response.id,
+            HTSCode: response?.HTSCode,
+            unitCost: response?.unitCost,
+            unitWeight: response?.unitWeight,
+            dimensionUnits: response.DimensionUnits,
+            tracking: response.tracking || '',
+            WeightUnits: response.Weightunits,
+            orginalProductData: response
+          });
+        }
+        this.sharedService.updateinternationalHU(this.pallets);
+
+        this.dataService.setPackingInfoData(this.pallets);
+        // After all products are packed, create 3 empty rows if the products list is empty
+        //if (this.multiPackProducts.length === 0) {
+        //  for (let i = 0; i < 1; i++) {
+        //    this.multiPackProducts.push({
+        //      product: '',
+        //      description: '',
+        //      totalQuantity: 0,
+        //      balanceQuantity: 0,
+        //      partialQuantity: 0,
+        //      isSerial: false,
+        //      isDG: false,
+        //    });
+        //  }
+        //}
+      },
+      (error) => {
+        this.warningPopup.showWarning('Failed to pack items. Please try again.');
+        // this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Failed to pack items. Please try again.', life: 3000 });
+      }
+    );
+  }
+
+  PalletPackAllItems(): void {
+    const dimensionMap = this.Dimensions.reduce((acc, dimension) => {
+      acc[dimension.Name] = dimension.dimensionvalue;
+      return acc;
+    }, {});
+    // Prepare valid products by updating partialQuantity to balanceQuantity
+    const validProducts = this.multiPackProducts
+      .filter(product =>
+        product.product &&
+        product.totalQuantity > 0 &&
+        product.balanceQuantity >= 0 &&
+        product.partialQuantity >= 0
+      )
+      .map(product => {
+        // const dimensionvalue = dimensionMap[product.dimension] || 'Unknown';
+        // Update partialQuantity to balanceQuantity for payload
+        return {
+          ...product,
+          partialQuantity: product.balanceQuantity,
+          dimensionvalue: product.Dimension
+        };
+      });
+    console.log(validProducts);
+    if (validProducts.length === 0) {
+      this.warningPopup.showWarning('Please add partial quantity for at least one valid product.');
+      return;
+    }
+
+    // Prepare the payload
+    const payload = {
+      ItemsInfo: validProducts,
+      SpecialServices: {},
+      Weightunits: '',
+      DimensionUnits: '',
+      Sno: 1,
+      IsInternal: true,
+    };
+
+    this.ShipNowService.packAllItems(payload).subscribe((response) => {
+      console.log(response);
+
+      // updating this field for shipping rates 
+      if (response && response.ItemsInfo) {
+        // Mapping ItemsInfo from response to package structure
+        const newPackages = [{
+          ItemsInfo: response.ItemsInfo.map(item => ({
+            ItemNo: item.product,
+            ProductNo: item.product,
+            Description: item.description || '',
+            IsDG: false,
+            UnitCost: item.unitCost || item.UnitCost || '',  // Map UnitCost if needed
+            UnitWeight: item.unitWeight || '',
+            Dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
+            HTSCode: item.HTSCode || '',
+            ECCN: '',
+            UN: '',
+            Class: '50',
+            NMFC: '',
+            Category: '',
+            IsSerial: null,
+            IsBatch: null,
+            IsStackable: null,
+            IsActive: true,
+            LocationId: '',
+            id: item.id || 1,
+            Sno: 1,
+            Quantity: item.totalQuantity,
+            Partial: item.totalQuantity,
+            Balance: 0
+          })),
+          SpecialServices: {},  // Retain special services if needed
+          Weightunits: response.Weightunits || '',
+          DimensionUnits: response.DimensionUnits || '',
+          Sno: 1,  // Adjust as needed
+          HU: response.HU,
+          Weight: response.Weight ? response.Weight.toString() : 2,
+          Dimension: response.ItemsInfo?.[0]?.dimension,
+          PackageSpecialServiceTyeps: []
+        }];
+
+        // Copying current shipment data
+        console.log(this.shipment);
+        console.log("newPackages", newPackages);
+
+        // Append the new packages to the existing Packages
+        if (!this.shipment) {
+          this.shipment = []
+        }
+        this.shipment.Packages = newPackages; // Keep only the first package
+
+        // Ensure Items (products) stay the same unless specifically updated
+        delete this.shipment?.Items;
+
+        console.log('Updated Shipment Data:', this.shipment);
+        this.freightService.setShippingChargesData(this.shipment);
+      }
+      // Process each item in the response
+      response.ItemsInfo.forEach(item => {
+        const product = this.multiPackProducts.find(p => p.product === item.product);
+
+        if (product) {
+          if (!product.deducted) {
+            product.deducted = true; // Mark as deducted for future saves
+          } else if (product.balanceQuantity >= item.partialQuantity) {
+            product.balanceQuantity -= item.partialQuantity;
+          } else {
+            this.warningPopup.showWarning('Balance quantity cannot be negative.');
+            return; // Stop further processing if any product is invalid
+          }
+        }
+      });
+
+      // Check if there's already a packed item with the same ID
+      let existingPackedItem = this.boxs.find(box => box.HU === response.HU);
+      this.multiPackProducts.forEach(product => {
+        product.balanceQuantity = 0; // Reset balance quantity after packing
+        product.partialQuantity = 0; // Reset partial quantity
+      });
+      let productFilter = this.multiPackProducts.filter(x => x.product != '' && x.totalQuantity != '0');
+      // Remove the filtered items from the original array
+      this.multiPackProducts = this.multiPackProducts.filter(x => !(
+        productFilter.some(filteredItem =>
+          filteredItem.product === x.product && filteredItem.totalQuantity === x.totalQuantity
+        )
+      ));
+      if (existingPackedItem) {
+        // Merge ItemsInfo for existing packed item
+        response.ItemsInfo.forEach(item => existingPackedItem.ItemsInfo.push(item));
+      } else {
+        // Add a new packed item if it doesn't exist
+        this.boxs.push({
+          HU: response.HU,
+          description: response.HU + "_Box",
+          weight: response.Weight || '11',
+          dimension: response.ItemsInfo?.[0]?.dimension || '',
+          totalQuantity: 1,
+          balanceQuantity: 1,
+          partialQuantity: 1,
+          //WeightUnits: response.Weightunits,
+          //dimensionUnits: response.DimensionUnits,
+          //class: '', // You may need to adjust this field if needed
+          //tracking: response.tracking || '',
+          ItemsInfo: response.ItemsInfo,
+          id: response.id,  // Store the ID for future reference,
+          orginalProductData: response
+        });
+        this.dataService.setPackingInfoData(this.boxs);
+        this.sharedService.updateinternationalHU(this.boxs);
+        console.log(this.boxs);
+        console.log(this.shipment);
+
+      }
+      this.dataService.setPackingInfoData(this.boxs);
+    }, (error) => {
+      // Show error toast
+      this.warningPopup.showWarning('Failed to pack items. Please try again.');
+    });
+  }
+
+  deletePallet(index: number) {
+  }
+
+  deletePalletAll(): void {
+  }
+
+  deleteBox(index: number) {
+  }
+
+  deleteBoxAll() {
+  } 
+    
 }
