@@ -113,8 +113,8 @@
                       (onChange)="toggleSection('modulesList', 'viewAccess', '',roleFormData.modules.allViewAccess)"
                       binary="true">
                     </p-checkbox>
-                    <p-checkbox [(ngModel)]="roleFormData.modules.allReadAccess" (click)="$event.stopPropagation()"
-                      (onChange)="toggleSection('modulesList', 'readAccess','', roleFormData.modules.allReadAccess)"
+                    <p-checkbox [(ngModel)]="roleFormData.modules.allWriteAccess" (click)="$event.stopPropagation()"
+                      (onChange)="toggleSection('modulesList', 'writeAccess','', roleFormData.modules.allWriteAccess)"
                       binary="true">
                     </p-checkbox>
                   </div>
@@ -123,11 +123,11 @@
                 <table class="access-table accordion-table">
                   <tbody>
                     <ng-container *ngFor="let entry of roleFormData.modules | keyvalue">
-                      <tr *ngIf=" entry.key != 'allReadAccess' && entry.key != 'allViewAccess'">
+                      <tr *ngIf=" entry.key != 'allWriteAccess' && entry.key != 'allViewAccess'">
                         <td style="text-align: left;">{{ entry.key }}</td>
                         <td><p-checkbox [(ngModel)]="entry.value['viewAccess']" (onChange)="moduleViewAccessOnChange()"
                             binary="true"></p-checkbox></td>
-                        <td><p-checkbox [(ngModel)]="entry.value['readAccess']" (onChange)="moduleReadAccessOnChange()"
+                        <td><p-checkbox [(ngModel)]="entry.value['writeAccess']" (onChange)="moduleWriteAccessOnChange()"
                             binary="true"></p-checkbox></td>
                         <td> <input pInputText [(ngModel)]="entry.value['orderFlow']" class="textfieldstyling" /></td>
                       </tr>
@@ -146,9 +146,9 @@
                                     (onChange)="toggleSection('modulesChildList', 'viewAccess', entry.value ,entry.value['allViewAccess'])"
                                     binary="true">
                                   </p-checkbox>
-                                  <p-checkbox [(ngModel)]="entry.value['allReadAccess']"
+                                  <p-checkbox [(ngModel)]="entry.value['allWriteAccess']"
                                     (click)="$event.stopPropagation()"
-                                    (onChange)="toggleSection('modulesChildList', 'readAccess', entry.value ,entry.value['allReadAccess'])"
+                                    (onChange)="toggleSection('modulesChildList', 'writeAccess', entry.value ,entry.value['allWriteAccess'])"
                                     binary="true">
                                   </p-checkbox>
                                 </div>
@@ -160,7 +160,7 @@
                                       <td style="text-align: left;">{{ child.key }}</td>
                                       <td><p-checkbox [(ngModel)]="child.value['viewAccess']"
                                           binary="true"></p-checkbox></td>
-                                      <td><p-checkbox [(ngModel)]="child.value['readAccess']"
+                                      <td><p-checkbox [(ngModel)]="child.value['writeAccess']"
                                           binary="true"></p-checkbox></td>
                                       <td><input pInputText [(ngModel)]="child.value['orderFlow']"
                                           class="textfieldstyling" /></td>
@@ -186,16 +186,16 @@
                       (click)="$event.stopPropagation()"
                       (onChange)="toggleSection('mastersList', 'viewAccess','', roleFormData.masters.location.allViewAccess)"
                       binary="true"></p-checkbox>
-                    <p-checkbox [(ngModel)]="roleFormData.masters.location.allReadAccess"
+                    <p-checkbox [(ngModel)]="roleFormData.masters.location.allWriteAccess"
                       (click)="$event.stopPropagation()"
-                      (onChange)="toggleSection('mastersList', 'readAccess','', roleFormData.masters.location.allReadAccess)"
+                      (onChange)="toggleSection('mastersList', 'writeAccess','', roleFormData.masters.location.allWriteAccess)"
                       binary="true"></p-checkbox>
                   </div>
                 </ng-template>
                 <table class="access-table accordion-table">
                   <tbody>
                     <ng-container *ngFor="let entry of roleFormData.masters.location | keyvalue">
-                      <tr *ngIf=" entry.key != 'allReadAccess' && entry.key != 'allViewAccess'">
+                      <tr *ngIf=" entry.key != 'allWriteAccess' && entry.key != 'allViewAccess'">
                         <td style="text-align: left;">{{ entry.key }}</td>
                         <td>
                           <span style="margin-right: -20px !important;">
@@ -205,7 +205,7 @@
                         </td>
                         <td>
                           <span style="margin-right: -33px !important;">
-                            <p-checkbox [(ngModel)]="entry.value['readAccess']" (onChange)="masterReadAccessOnChange()"
+                            <p-checkbox [(ngModel)]="entry.value['writeAccess']" (onChange)="masterWriteAccessOnChange()"
                               binary="true"></p-checkbox>
                           </span>
                         </td>
@@ -225,19 +225,19 @@
                       [(ngModel)]="roleFormData.reports.allViewAccess"
                       (onChange)="toggleSection('reportsList', 'viewAccess','', roleFormData.reports.allViewAccess)"
                       binary="true"></p-checkbox>
-                    <p-checkbox (click)="$event.stopPropagation()" [(ngModel)]="roleFormData.reports.allReadAccess"
-                      (onChange)="toggleSection('reportsList', 'readAccess','', roleFormData.reports.allReadAccess)"
+                    <p-checkbox (click)="$event.stopPropagation()" [(ngModel)]="roleFormData.reports.allWriteAccess"
+                      (onChange)="toggleSection('reportsList', 'writeAccess','', roleFormData.reports.allWriteAccess)"
                       binary="true"></p-checkbox>
                   </div>
                 </ng-template>
                 <table class="access-table accordion-table">
                   <tbody>
                     <ng-container *ngFor="let entry of roleFormData.reports | keyvalue">
-                      <tr *ngIf=" entry.key != 'allReadAccess' && entry.key != 'allViewAccess'">
+                      <tr *ngIf=" entry.key != 'allWriteAccess' && entry.key != 'allViewAccess'">
                         <td style="text-align: left;">{{ entry.key }}</td>
                         <td><p-checkbox [(ngModel)]="entry.value['viewAccess']" (onChange)="reportViewAccessOnChange()"
                             binary="true"></p-checkbox></td>
-                        <td><p-checkbox [(ngModel)]="entry.value['readAccess']" (onChange)="reportReadAccessOnChange()"
+                        <td><p-checkbox [(ngModel)]="entry.value['writeAccess']" (onChange)="reportWriteAccessOnChange()"
                             binary="true"></p-checkbox></td>
                         <td><input pInputText [(ngModel)]="entry.value['orderFlow']" class="textfieldstyling" /></td>
                       </tr>
