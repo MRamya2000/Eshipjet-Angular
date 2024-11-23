@@ -568,7 +568,7 @@
               <th style="width: 120px !important;text-align: center;">Is Serial</th>
               <th style="width: 120px !important;text-align: center;">Is DG</th>
               <th style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
-                <img (click)="deleteAll()" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
+                <img (click)="deleteAllMultilevelProducts()" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
               </th>
             </tr>
           </ng-template>
@@ -696,7 +696,7 @@
               <td (click)="onRowClick(i)" style="text-align: center;"><input type="checkbox" [(ngModel)]="product.s" /></td>
               <td (click)="onRowClick(i)" style="text-align: center;"><input type="checkbox" [(ngModel)]="product.isDG" /></td>
               <td style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
-                <img (click)="deleteProduct(i)" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
+                <img (click)="deleteMultilevelProduct(i)" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
               </td>
             </tr>
           </ng-template>
@@ -724,7 +724,7 @@
       </div>
 
       <div class="boxGrid">
-        <p-table [value]="boxs" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'400px'" [style]="{'height':'25vh','overflow':'auto'}">
+        <p-table [value]="packedBoxItems" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'400px'" [style]="{'height':'25vh','overflow':'auto'}">
           <ng-template pTemplate="header">
             <tr>
               <th style="width: 5% !important">#</th>
@@ -739,7 +739,7 @@
               <th style="width: 120px !important;text-align: center;">Is Serial</th>
               <th style="width: 120px !important;text-align: center;">Is DG</th>
               <th style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
-                <img (click)="deleteBoxAll()" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
+                <img (click)="deleteAllBoxHU()" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
               </th>
             </tr>
           </ng-template>
@@ -835,7 +835,7 @@
               <td (click)="onBoxRowClick(i)" style="text-align: center;"><input type="checkbox" [(ngModel)]="box.s" /></td>
               <td (click)="onBoxRowClick(i)" style="text-align: center;"><input type="checkbox" [(ngModel)]="box.isDG" /></td>
               <td style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
-                <img (click)="deleteBox(i)" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
+                <img (click)="deleteBoxItem(box)" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
               </td>
             </tr>
           </ng-template>
@@ -863,7 +863,7 @@
       </div>
 
       <div class="palletGrid">
-        <p-table [value]="pallets" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'400px'" [style]="{'height':'25vh','overflow':'auto'}">
+        <p-table [value]="packedPalletItems" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'400px'" [style]="{'height':'25vh','overflow':'auto'}">
           <ng-template pTemplate="header">
             <tr>
               <th style="width: 5% !important">#</th>
@@ -875,7 +875,7 @@
               <th style="width: 150px !important">Dimension Units</th>
               <th style="width: 150px !important">Tracking #</th>
               <th style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
-                <img (click)="deletePalletAll()" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
+                <img (click)="deleteAllPalletHU()" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
               </th>
             </tr>
           </ng-template>
@@ -883,16 +883,16 @@
             <tr>
               <td>{{ i + 1 }}</td>
               <td>
-                <a href="javascript:void(0)" (click)="getProducts(pallet)"> {{ pallet.HU }}</a>
+                <a href="javascript:void(0)" (click)="getBoxs(pallet)"> {{ pallet.HU }}</a>
               </td>
               <td>
-                <a href="javascript:void(0)" (click)="getProducts(pallet)"> {{ pallet.ERPHandlingUnit }}</a>
+                <a href="javascript:void(0)" (click)="getBoxs(pallet)"> {{ pallet.ERPHandlingUnit }}</a>
               </td>
               <td pEditableColumn class="align-right">
                 <p-cellEditor>
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
-                      <input pInputText type="number" min="0" (keypress)="validateInput($event)" [(ngModel)]="pallet.weight" (ngModelChange)="onInputChange()">
+                      <input pInputText type="number" min="0" (keypress)="validateInput($event)" [(ngModel)]="pallet.Weight" (ngModelChange)="onInputChange()">
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
@@ -912,7 +912,6 @@
                   </ng-template>
                 </p-cellEditor>
               </td>
-
               <td pEditableColumn>
                 <p-cellEditor>
                   <ng-template pTemplate="input">
@@ -929,7 +928,7 @@
                   <ng-template pTemplate="output">
                     {{pallet.dimension}}
                   </ng-template>
-                </p-cellEditor>                
+                </p-cellEditor>
               </td>
               <td pEditableColumn class="align-right">
                 <p-cellEditor>
@@ -947,19 +946,6 @@
                 <p-cellEditor>
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
-                      <input pInputText type="text" maxlength="20" [(ngModel)]="pallet.class" (ngModelChange)="onInputChange()">
-
-                    </div>
-                  </ng-template>
-                  <ng-template pTemplate="output">
-                    {{ pallet.class }}
-                  </ng-template>
-                </p-cellEditor>
-              </td>
-              <td pEditableColumn class="align-right">
-                <p-cellEditor>
-                  <ng-template pTemplate="input">
-                    <div class="overflow-container">
                       <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="pallet.tracking" (ngModelChange)="onInputChange()">
 
                     </div>
@@ -970,18 +956,46 @@
                 </p-cellEditor>
               </td>
               <td style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
-                <img (click)="deletePallet(i)" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
+                <img (click)="deletePalletItem(pallet)" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
               </td>
             </tr>
           </ng-template>
         </p-table>
       </div>
 
-
+      <div class="row p-3 mr-5" style="background-color:#fff;">
+        <div class="col-4">
+          <div class="text-center mt-1">
+            <button (click)="ContinuePalletPack()" class="btn-default-css btnPack mr-3">
+              <span class="d-flex align-items-center">
+                Coninue
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="col-4">
+          &nbsp;
+        </div>
+      </div>
 
     </div>
   </p-dialog>
 
+  <p-dialog showHeader="false" [(visible)]="displayBoxDetails" [modal]="true"
+            [style]="{'width': '75%'}">
+    <div class="dialog-header">
+      <div class="grid m-0">
+        <div class="col-10 py-0">
+          <h4 class="mb-0">Box Details</h4>
+        </div>
+        <div class="col-2 py-0 text-right">
+          <img src="../../../../assets/images/close-icon.png" class="close-icon" (click)="displayBoxDetails=false" />
+        </div>
+      </div>
+    </div>
+    <app-dialog-table [displayedData]="selectedProduct.ItemsInfo" [snoFlag]="false"
+                      [columns]="selectedBoxColumns"></app-dialog-table>
+  </p-dialog>
 
   <p-overlayPanel #adddimension (onHide)="restDimensionForm()" [showCloseIcon]="true" [dismissable]="true" [style]="{ width: '300px' }" [baseZIndex]="1000">
     <span style="font-weight: 600; font-size: 1.25rem;">Add Dimension</span>
