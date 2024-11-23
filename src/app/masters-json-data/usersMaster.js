@@ -18,6 +18,14 @@ export const userMaster = {
       "datatype": "string",
     },
     {
+      "header": "User ID",
+      "fieldName": "UserId",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
       "header": "Contact Name",
       "fieldName": "ContactName",
       "fieldType": "Textbox",
@@ -93,14 +101,6 @@ export const userMaster = {
     {
       "header": "Country",
       "fieldName": "Country",
-      "fieldType": "Textbox",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
-      "header": "User ID",
-      "fieldName": "UserId",
       "fieldType": "Textbox",
       "editable": false,
       "visible": true,
