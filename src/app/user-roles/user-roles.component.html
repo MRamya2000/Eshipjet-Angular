@@ -182,19 +182,19 @@
                 <ng-template pTemplate="header">
                   <div class="header-content">
                     <span style="width: 13.5vw;">Masters</span>
-                    <p-checkbox [style]="{'width': '9.4vw'}" [(ngModel)]="roleFormData.masters.location.allViewAccess"
+                    <p-checkbox [style]="{'width': '9.4vw'}" [(ngModel)]="roleFormData.masters.allViewAccess"
                       (click)="$event.stopPropagation()"
-                      (onChange)="toggleSection('mastersList', 'viewAccess','', roleFormData.masters.location.allViewAccess)"
+                      (onChange)="toggleSection('mastersList', 'viewAccess','', roleFormData.masters.allViewAccess)"
                       binary="true"></p-checkbox>
-                    <p-checkbox [(ngModel)]="roleFormData.masters.location.allWriteAccess"
+                    <p-checkbox [(ngModel)]="roleFormData.masters.allWriteAccess"
                       (click)="$event.stopPropagation()"
-                      (onChange)="toggleSection('mastersList', 'writeAccess','', roleFormData.masters.location.allWriteAccess)"
+                      (onChange)="toggleSection('mastersList', 'writeAccess','', roleFormData.masters.allWriteAccess)"
                       binary="true"></p-checkbox>
                   </div>
                 </ng-template>
                 <table class="access-table accordion-table">
                   <tbody>
-                    <ng-container *ngFor="let entry of roleFormData.masters.location | keyvalue">
+                    <ng-container *ngFor="let entry of roleFormData.masters | keyvalue">
                       <tr *ngIf=" entry.key != 'allWriteAccess' && entry.key != 'allViewAccess'">
                         <td style="text-align: left;">{{ entry.key }}</td>
                         <td>

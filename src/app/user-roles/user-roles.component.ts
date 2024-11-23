@@ -285,7 +285,7 @@ export class UserRolesComponent implements OnInit {
       "Name": "",
       "IsActive": true,
       "masters": {
-        "location": {
+        //"location": {
           'Locations': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 1 },
           'AddressBook': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 2 },
           'Carriers': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 3 },
@@ -314,19 +314,20 @@ export class UserRolesComponent implements OnInit {
           'SupplierLocation': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 26 },
           'SupplierUserRegistration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 27 },
           'SupplierAdvancedRoutingGuide': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 28 }
-        }, 'allViewAccess': false, 'allWriteAccess': false
+        //},
+        ,'allViewAccess': false, 'allWriteAccess': false
       },
       "modules": {
         "Orders": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 1
         },
-        "Ship Request": {
+        "ShipRequest": {
           "International Shipments": {
             "viewAccess": false,
             "writeAccess": false, 'orderFlow': ''
           },
-          "Get Ship Method": {
+          "GetShipMethod": {
             "viewAccess": false,
             "writeAccess": false, 'orderFlow': ''
           },
@@ -343,7 +344,7 @@ export class UserRolesComponent implements OnInit {
             "viewAccess": false,
             "writeAccess": false, 'orderFlow': ''
           },
-          "Get Ship Method": {
+          "GetShipMethod": {
             "viewAccess": false,
             "writeAccess": false, 'orderFlow': ''
           },
@@ -359,14 +360,14 @@ export class UserRolesComponent implements OnInit {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 5
         },
-        "Batch Ship": {
+        "BatchShip": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 6
         }, 'allViewAccess': false, 'allWriteAccess': false
       },
       "reports":
       {
-        "Track Now": {
+        "TrackNow": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 1
         },
@@ -592,9 +593,9 @@ export class UserRolesComponent implements OnInit {
       }
     }
     else if (list === 'mastersList') {
-      for (const key in this.roleFormData.masters.location) {
-        if (this.roleFormData.masters.location.hasOwnProperty(key) && this.checkExcludeKey(key)) {
-          const module = this.roleFormData.masters.location[key];  // Access the inner object
+      for (const key in this.roleFormData.masters) {
+        if (this.roleFormData.masters.hasOwnProperty(key) && this.checkExcludeKey(key)) {
+          const module = this.roleFormData.masters[key];  // Access the inner object
           module.viewAccess = accessType === 'viewAccess' ? isChecked : module.viewAccess;
           module.writeAccess = accessType === 'writeAccess' ? isChecked : module.writeAccess;
         }
@@ -643,28 +644,28 @@ export class UserRolesComponent implements OnInit {
   }
 
   masterViewAccessOnChange() {
-    for (const key in this.roleFormData.masters.location) {
-      if (this.roleFormData.masters.location.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allWriteAccess') {
-        const module = this.roleFormData.masters.location[key];  // Access the inner object
+    for (const key in this.roleFormData.masters) {
+      if (this.roleFormData.masters.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allWriteAccess') {
+        const module = this.roleFormData.masters[key];  // Access the inner object
         if (!module.viewAccess) {
-          this.roleFormData.masters.location.allViewAccess = false;
+          this.roleFormData.masters.allViewAccess = false;
           return;
         } else {
-          this.roleFormData.masters.location.allViewAccess = true;
+          this.roleFormData.masters.allViewAccess = true;
         }
       }
     }
   }
 
   masterWriteAccessOnChange() {
-    for (const key in this.roleFormData.masters.location) {
-      if (this.roleFormData.masters.location.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allWriteAccess') {
-        const module = this.roleFormData.masters.location[key];  // Access the inner object
+    for (const key in this.roleFormData.masters) {
+      if (this.roleFormData.masters.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allWriteAccess') {
+        const module = this.roleFormData.masters[key];  // Access the inner object
         if (!module.writeAccess) {
-          this.roleFormData.masters.location.allWriteAccess = false;
+          this.roleFormData.masters.allWriteAccess = false;
           return;
         } else {
-          this.roleFormData.masters.location.allWriteAccess = true;
+          this.roleFormData.masters.allWriteAccess = true;
         }
       }
     }
