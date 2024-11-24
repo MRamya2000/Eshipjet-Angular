@@ -2065,19 +2065,29 @@ body {
   }
 }
 
-::ng-deep .g-nav-next, 
-::ng-deep .g-nav-prev {
-  top: 7% !important;
+#image_gallery ::ng-deep .g-nav-next, 
+#image_gallery ::ng-deep .g-nav-prev {
+  top: 5% !important;
 }
 
-::ng-deep .g-nav-prev {
+#image_gallery::ng-deep .g-nav-prev {
   left: 0.6em !important;
 }
 
-::ng-deep .g-nav-next {
+#image_gallery ::ng-deep .g-nav-next {
   left: 3em !important;
+  right: unset !important;
 }
 
-::ng-deep gallery-image img {
-  padding: 3.5em 0 1em 0;
+#image_gallery ::ng-deep gallery-image img {
+  padding: 1em 0 1em 0;
+}
+
+#image_gallery {
+  width: 25vw !important;
+}
+
+#image_gallery ::ng-deep .g-nav-next svg, 
+#image_gallery ::ng-deep .g-nav-prev svg {
+  fill: #000;
 }
