@@ -53,6 +53,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   @ViewChild(ShipToComponent) shipToPopup: ShipToComponent;
   @ViewChild('sidebarContent', { static: false }) sidebarContent!: ElementRef;
   @Input() shipments: any[] = []; userDetails: any;
+  // @ViewChild(AppModalComponent) appModalComponent: AppModalComponent;
 
 
   defaultClassValue='50';
@@ -389,7 +390,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   specialServiceData: any = {};
   displaybuyPopup: boolean = false;
   mailService = "USPS Media Mail";
-  estimatedArrival = "Tuesday, September 24th, 2024";
+  estimatedArrival = new Date();
   shippingRate: any = "$4.63";
   loading: boolean = false;
   isFreightShippingCharges: boolean = false;
@@ -451,6 +452,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
   safePdfUrl: SafeResourceUrl | null = null;
   isFreightShopLastCarrierCall: boolean;
   isFreightShopResultLoaded: boolean;
+
+  // modalContentHtml: string;
+  // showModal: boolean;
+
+  // contentHtml: string;
 
 
   constructor(
@@ -644,6 +650,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     const currentUrl = window.location.href;
     const updatedUrl = currentUrl.replace(/\/COPY-\d+/, ''); // Adjust regex if the pattern changes
     window.history.replaceState({}, '', updatedUrl);
+    this.ServiceList = [];
   }
 
   // Filtered shipments based on selectedShipmentType, sorted by ShipDate, and limited to the top 20 recent
@@ -1716,6 +1723,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       });
       this.shipment.HeaderInfo.Status = 'Open';
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
+      this.shipment.HeaderInfo.ShipDate = this.updateShipDate(this.shipment); // Assign the formatted date
       if (type === 'save') {
         if (this.shipment.Packages && this.shipment.Packages.length > 0) {
           this.shipment.Packages = [];
@@ -2307,7 +2315,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         FeederSystem: this.shipment.HeaderInfo?.FeederSystem ?? '',
         DocumentNumber: this.shipment.HeaderInfo?.DocumentNumber ?? '',
         DocumentType: this.shipment.HeaderInfo?.DocumentType ?? '',
-        ShipDate: todayDate,
+        ShipDate:  this.updateShipDate(this.shipment),
         CreatedDate: todayDate,
         ShipmentType: this.shipment.HeaderInfo?.ShipmentType ?? '',
         Location: this.shipment.HeaderInfo?.Location ?? '',
@@ -2487,40 +2495,17 @@ export class ShipRequestModalComponent implements AfterContentInit {
       if (this.shipment) {
         await sendRateRequestPromise(freightShopPayload, carrierName)
           .then((response: any) => {
-            response.forEach((rec) => this.FreightShopResult.push(rec));
-            console.log(response);
-
-            if (this.FreightShopResult.length && !this.FreightShop_dialog) {
-              this.FreightShop_dialog = true;
-              this.showSidebarOverlay = true;
-              // this.FreightShopResult.forEach((item) => {
-              //   if (item.Carrier === "FedEx" && item.serviceCode) {
-              //     // Replace underscores with spaces in the serviceCode
-              //     item.serviceCode = item.serviceCode.replace(/_/g, " ");
-              //   }
-              // });
-              // Initialize matched and unmatched arrays
-  
-              this.FreightShopResult = this.FreightShopResult.filter((item) => {
-                // Check if the item matches any supported carrier and serviceCode
-                const isMatched = this.carrierServices.some(
-                  (carrier) =>
-                    carrier.CarrierName === item.Carrier &&
-                    carrier.ServiceCode === item.serviceCode
-                );
-
-                // Push to matched or unmatched array based on the result
-                if (isMatched) {
-                  this.matchedArray.push(item);
-                } else {
-                  this.unmatchedArray.push(item);
+            const FreightShopResult=response;
+            if (FreightShopResult.length) {
+              FreightShopResult.forEach(item=>{
+                const filteredService=this.carrierServices.find(service=> service.CarrierName === item.Carrier 
+                  && service.ServiceCode === item.serviceCode);
+                if(filteredService){
+                  item.serviceName= filteredService.ServiceName;
+                  this.FreightShopResult.push(item)
                 }
-
-                return isMatched; // Return true if matched to keep in the filtered result
+                item.transitDay=this.getTransitDays(item.expectedDeliveryDate);
               });
-              console.log(" this.matchedArray", this.matchedArray);
-              console.log(" this.unmatchedArray", this.unmatchedArray);
-
             }
             if((CarrierDetails.length - 1) == i){
               this.isFreightShopLastCarrierCall = true;
@@ -2531,32 +2516,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
           .catch((err) => {
             setTimeout(() => {
               console.log("inside settime", this.FreightShopResult);
-              // this.FreightShopResult.forEach((item) => {
-              //   if (item.Carrier === "FedEx" && item.serviceCode) {
-              //     // Replace underscores with spaces in the serviceCode
-              //     item.serviceCode = item.serviceCode.replace(/_/g, " ");
-              //   }
-              // });
-              this.FreightShopResult = this.FreightShopResult.filter((item) => {
-                // Check if the item matches any supported carrier and serviceCode
-                const isMatched = this.carrierServices.some(
-                  (carrier) =>
-                    carrier.CarrierName === item.Carrier &&
-                    carrier.ServiceCode === item.serviceCode
-                );
-
-                // Push to matched or unmatched array based on the result
-                if (isMatched) {
-                  this.matchedArray.push(item);
-                } else {
-                  this.unmatchedArray.push(item);
-                }
-
-                return isMatched; // Return true if matched to keep in the filtered result
-              });
-              console.log(" this.matchedArray", this.matchedArray);
-              console.log(" this.unmatchedArray", this.unmatchedArray);
-
               this.updateMinFreight();; // Reset to 999 and fixed position
             }, 2500);
             // Handle error and still attempt to update minimum freight
@@ -2596,6 +2555,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
       }
       if (this.isFreightShopLastCarrierCall){
         this.isFreightShopResultLoaded = true;
+        this.showSidebarOverlay = true;
+        this.FreightShop_dialog = true;
         this.cdr.detectChanges();
         this.loading$.next(false);
         }
@@ -2844,52 +2805,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
     console.log(data);
     console.log(DocumentNumber);
     let payload: any = this.shipment;
-    let shipAcc = '';
-    let accessKey = '';
-    let billingAcc = '';
     let packageClass = '';
-    let carrierName = payload.CarrierDetails.Carrier;
-
+    let carrierName = payload?.CarrierDetails?.Carrier?.replace(/\s+/g, '');;
+    payload.HeaderInfo.ShipDate = this.updateShipDate(payload); 
     // Validate the data
     if (this.validateData(payload)) {
-
-      // Set ShipFrom address
-      this.shipFromAddr = {
-        CITY: 'Harrison',
-        STATE: 'AR',
-        ZIPCODE: '72601',
-      };
-
-      // let isUserAssigned = false; // flag to prevent overwriting
-
-      // // Iterate over carrier accounts and match based on CarrierName
-      // this.carrierAccounts.forEach((xitem) => {
-      //   if (xitem.CarrierName === 'FedEx' && this.shipment?.CarrierDetails?.Carrier === 'FedEx Freight') {
-      //     shipAcc = xitem.Account;
-      //   }
-
-      //   if (!isUserAssigned && xitem.CarrierName === this.shipment?.CarrierDetails?.Carrier) {
-      //     this.Userid = xitem.UserId;
-      //     this.Password = xitem.Password;
-      //     accessKey = (xitem.CarrierName === 'RL') ? xitem.AccessKey : '';
-      //     billingAcc = (xitem.CarrierName === 'FedEx Freight') ? xitem.Account : '';
-
-      //     isUserAssigned = true; // stop further overwrites
-      //   }
-      // });
-
-      // Set the UserId and Password in the shipment object
-      // this.shipment.CarrierDetails.UserId = this.Userid;
-      // this.shipment.CarrierDetails.Password = this.Password;
-      // this.shipment.CarrierDetails.ShippingAccount = data.AccountNumber;
-      // this.shipment.CarrierDetails.ServiceName = data.serviceCode;
+      if(this.shipment?.CarrierDetails?.Carrier === 'FedEx Freight'){
+        const filteredCarrier = this.carrierAccounts.find(item=>item.CarrierName=='FedEx');
+        this.shipment.CarrierDetails.UserId = filteredCarrier?.UserId;
+        this.shipment.CarrierDetails.Password = filteredCarrier?.Password;
+        this.shipment.CarrierDetails.BillingAccount = this.shipment?.CarrierDetails?.ShippingAccount;
+        this.shipment.CarrierDetails.ShippingAccount = filteredCarrier?.Account;
+      }
       this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
       this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.CreatedDate;
-
-      // // Set the billing account in the shipment object if it is for FedEx Freight
-      // if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
-      //   this.shipment.CarrierDetails.ShippingAccount = billingAcc; // Set the account number
-      // }
 
       // Check for specific carriers
       if (this.shipment?.CarrierDetails?.Carrier === 'ABF' || this.shipment?.CarrierDetails?.Carrier === 'RL') {
@@ -2929,60 +2858,41 @@ export class ShipRequestModalComponent implements AfterContentInit {
     console.log(DocumentNumber);
 
     let payload: any = this.shipment;
-    let shipAcc = '';
-    let accessKey = '';
-    let billingAcc = '';
     let packageClass = '';
-    let carrierName = payload.CarrierDetails.Carrier;
+    let carrierName = payload?.CarrierDetails?.Carrier?.replace(/\s+/g, '');
 
     // Validate the data
     if (this.validateData(payload)) {
+      payload.SoldTo = {
+        COMPANY: payload.ShipTo.COMPANY,
+        CONTACT: payload.ShipTo.CONTACT,
+        ADDRESS_LINE1: payload.ShipTo.ADDRESS_LINE1,
+        ADDRESS_LINE2: payload.ShipTo.ADDRESS_LINE2,
+        CITY: payload.ShipTo.CITY,
+        STATE: payload.ShipTo.STATE,
+        ZIPCODE: payload.ShipTo.ZIPCODE,
+        COUNTRY: payload.ShipTo.COUNTRY,
+        PHONE: payload.ShipTo.PHONE,
+        EMAIL: payload.ShipTo.EMAIL
+      };
 
       // Determine if it's an international shipment
-      const isInternational = payload.ShipTo.COUNTRY !== 'US';
+      // const isInternational = payload.ShipTo.COUNTRY !== 'US';
 
       // Set the SoldTo address (if international or mandatory)
-      if (!payload.SoldTo || !payload.SoldTo.STATE || !payload.SoldTo.COUNTRY) {
-        if (isInternational) {
-          payload.SoldTo = {
-            COMPANY: payload.ShipTo.COMPANY,
-            CONTACT: payload.ShipTo.CONTACT,
-            ADDRESS_LINE1: payload.ShipTo.ADDRESS_LINE1,
-            ADDRESS_LINE2: payload.ShipTo.ADDRESS_LINE2,
-            CITY: payload.ShipTo.CITY,
-            STATE: payload.ShipTo.STATE,
-            ZIPCODE: payload.ShipTo.ZIPCODE,
-            COUNTRY: payload.ShipTo.COUNTRY,
-            PHONE: payload.ShipTo.PHONE,
-            EMAIL: payload.ShipTo.EMAIL
-          };
-        }
-      }
-
-      // let isUserAssigned = false;
-
-      // // Iterate over carrier accounts and match based on CarrierName
-      // this.carrierAccounts.forEach((xitem) => {
-      //   if (!isUserAssigned && xitem.CarrierName === this.shipment?.CarrierDetails?.Carrier) {
-      //     this.Userid = xitem.UserId;
-      //     this.Password = xitem.Password;
-      //     accessKey = (xitem.CarrierName === 'RL') ? xitem.AccessKey : '';
-      //     billingAcc = (xitem.CarrierName === 'FedEx Freight') ? xitem.Account : '';
-
-      //     isUserAssigned = true;
+      // if (!payload.SoldTo || !payload.SoldTo.STATE || !payload.SoldTo.COUNTRY) {
+      //   if (isInternational) {
+         
       //   }
-      // });
-
-      // // Assign UserId and Password to CarrierDetails
-      // this.shipment.CarrierDetails.UserId = this.Userid;
-      // this.shipment.CarrierDetails.Password = this.Password;
-      // this.shipment.HeaderInfo.DocumentNumber = DocumentNumber;
-      // this.shipment.HeaderInfo.ShipDate = this.shipment.HeaderInfo.CreatedDate;
-
-      // // If it's FedEx Freight, set billing account
-      // if (payload.CarrierDetails.Carrier === 'FedEx Freight') {
-      //   this.shipment.CarrierDetails.ShippingAccount = billingAcc;
       // }
+
+      if(this.shipment?.CarrierDetails?.Carrier === 'FedEx Freight'){
+        const filteredCarrier = this.carrierAccounts.find(item=>item.CarrierName=='FedEx');
+        this.shipment.CarrierDetails.UserId = filteredCarrier?.UserId;
+        this.shipment.CarrierDetails.Password = filteredCarrier?.Password;
+        this.shipment.CarrierDetails.BillingAccount = this.shipment?.CarrierDetails?.ShippingAccount;
+        this.shipment.CarrierDetails.ShippingAccount = filteredCarrier?.Account;
+      }
 
       // Set package class for specific carriers
       if (this.shipment?.CarrierDetails?.Carrier === 'ABF' || this.shipment?.CarrierDetails?.Carrier === 'RL') {
@@ -3042,13 +2952,15 @@ export class ShipRequestModalComponent implements AfterContentInit {
       //   return pkg;
       // });
       // Handle DHL specific cases
+      payload.HeaderInfo.ShipDate = this.updateShipDate(payload); // Assign the formatted date
+
       if (payload.CarrierDetails.Carrier === "DHL") {
         //carrierName = "mydhl";
 
         // Parse and validate ShipDate
-        const shipDate = new Date(payload.HeaderInfo.ShipDate); // Use existing ShipDate
+       
         const currentDate = new Date();
-        shipDate.setHours(shipDate.getHours() + 2);
+       
 
         // Check if ShipDate is in the past
         // if (shipDate < currentDate) {
@@ -3062,7 +2974,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         // Check if ShipDate is more than 10 days in the future
         const tenDaysFromNow = new Date();
         tenDaysFromNow.setDate(currentDate.getDate() + 10);
-        if (shipDate > tenDaysFromNow) {
+        if (payload.HeaderInfo.ShipDate > tenDaysFromNow) {
           console.error("Error: ShipDate is more than 10 days in the future.");
           this.ngZone.run(() => {
             this.warningPopup.showWarning("ShipDate must not be more than 10 days in the future.");
@@ -3072,9 +2984,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
         // Format the ShipDate for DHL
         // Use toISOString() for UTC format or toLocaleString() for local time
-        const formattedShipDate = shipDate.toISOString(); // Formats to 'YYYY-MM-DDTHH:MM:SSZ'
-        payload.HeaderInfo.ShipDate = formattedShipDate; // Assign the formatted date
-
+        
         // Check for any DHL-specific fields that are required
         if (!payload.Packages[0].Dimension) {
           console.error("Error: Missing dimensions for DHL shipment.");
@@ -3114,9 +3024,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
           else
           {
             this.carrierFailed = false;
+            this.prepareAndSendShipRequest(response);
           }
 
-          this.prepareAndSendShipRequest(response);
         },
         error: (err) => {
           console.error('Error in API call:', err);
@@ -3234,62 +3144,81 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
   }
 
-  printDocument(encodedLabel: string): void {
+  // printDocument(encodedLabel: string): void {
 
-    let contentHtml = '';
+  //   // let modalContentHtml = '';
 
-    if (this.shippingDocuments.docType === 'PNG' || this.shippingDocuments.docType === 'GIF' && this.shippingDocuments.encodedLabel) {
-      // If the encoded label is an image (e.g., PNG, JPEG, etc.)
-      contentHtml = `
-        <img src="data:image/png;base64,${encodedLabel}" alt="Label" />
-      `;
-    } else if (this.shippingDocuments?.docType === 'PDF' && this.shippingDocuments.encodedLabel) {
-      // If the encoded label is a PDF
-      contentHtml = `
-        <iframe id="pdfIframe" width='100%' height='100%' src='data:application/pdf;base64,${encodedLabel}' style="border: none;"></iframe>
-      `;
-    } 
+  //   if (this.shippingDocuments.docType === 'PNG' || this.shippingDocuments.docType === 'GIF') {
+  //     this.modalContentHtml = `
+  //       <img src="data:image/png;base64,${encodedLabel}" alt="Label" />
+  //     `;
+  //   } else if (this.shippingDocuments?.docType === 'PDF') {
+  //     this.modalContentHtml = `
+  //       <iframe width="100%" height="100%" src="data:application/pdf;base64,${encodedLabel}" style="border: none;"></iframe>
+  //     `;
+  //   }
 
-    const printWindow = window.open('', '_blank');
+  //   this.showModal = true;
+  //   this.displayLabel = false;
+  // }
 
-    if (encodedLabel) {
-      printWindow.document.write(`
+  // closeModal() {
+  //   this.showModal = false;
+  //   this.refreshpage();
+  // }
+
+
+  printDocument(docObject: string, docType: string)  {
+
+    if (docType === 'PDF') {
+      // Open PDF in a new tab
+      const pdfWindow = window.open("");
+  
+      if (pdfWindow) {
+        pdfWindow.document.open();
+        pdfWindow.document.write(`
           <html>
-              <head>
-                  <title>Print Document</title>
-                  <style>
-                      @media print {
-                          body {
-                              margin: 0; 
-                              padding: 0; 
-                              width: 100%; 
-                              height: auto; 
-                              overflow: hidden;
-                          }
-                          img {
-                              display: block; 
-                              max-width: 100%; 
-                              max-height: 100vh; /* Ensure it fits within the height */
-                              height: auto;
-                              page-break-inside: avoid; /* Prevents breaks inside the image */
-                          }
-                      }
-                  </style>
-              </head>
-              <body>
-                   ${contentHtml}
-              </body>
+            <head>
+              <title>Print PDF</title>
+            </head>
+            <body>
+              <iframe id="pdfIframe" width='100%' height='100%' src='data:application/pdf;base64,${docObject}' style="border: none;"></iframe>
+              
+            </body>
           </html>
-      `); 
-      printWindow.document.close();
-      printWindow.onload = () => {
-        printWindow.print();
-        printWindow.close();
-      };
+        `);
+        pdfWindow.document.close();
+        pdfWindow.focus();
+      }
+    } else if (docType === 'PNG' || docType === 'GIF') {
+      // Show a message indicating that printing is not supported for images
+      const imageWindow = window.open("");
+  
+      if (imageWindow) {
+        imageWindow.document.open();
+        imageWindow.document.write(`
+          <html>
+            <head>
+              <title>Print Image</title>
+            </head>
+            <body style="text-align: center;">
+              <img src="data:image/png;base64,${docObject}" style="width: 100%; height:800px;" />
+              <script>
+                window.onload = function() {
+                  window.print(); // Trigger the print dialog
+                };
+              </script>
+            </body>
+          </html>
+        `);
+        imageWindow.document.close();
+        imageWindow.focus();
+      }
     } else {
-      console.error('No encoded label available for printing.');
+      console.warn("Unsupported document type for printing");
     }
   }
+  
 
   showLabel() {
     let data = [
@@ -3494,7 +3423,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     const expectedDate = new Date(expectedDeliveryDate);
     const timeDiff = expectedDate.getTime() - today.getTime(); // difference in milliseconds
     const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)); // convert to days
-    return dayDiff >= 0 ? dayDiff : 0; // return 0 if negative (past date)
+    return dayDiff > 0 ? dayDiff : 5; // return 0 if negative (past date)
   }
 
   bindCarrierfromFreightShop() {
@@ -3902,8 +3831,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
       HeaderInfo: {
         FeederSystem: '',
         DocumentType: '',
-        ShipDate: '',
-        CreatedDate: '',
+        ShipDate: new Date(),
+        CreatedDate: new Date(),
         DocumentNumber: '',
         Location: this.locationId,
         ShipmentType: '',
@@ -4082,5 +4011,17 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
         },
       });
+  }
+
+  updateShipDate(payload){
+    let shipDate = new Date(payload.HeaderInfo.ShipDate);
+    let currentTime = new Date();
+
+    // Set the time of the specific date to the current time
+    shipDate.setHours(currentTime.getHours());
+    shipDate.setMinutes(currentTime.getMinutes());
+    shipDate.setSeconds(currentTime.getSeconds());
+    shipDate.setMilliseconds(currentTime.getMilliseconds());
+    return shipDate;
   }
   }

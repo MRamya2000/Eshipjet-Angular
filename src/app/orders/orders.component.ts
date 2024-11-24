@@ -650,13 +650,13 @@ export class OrdersComponent {
       const borderColor = this.darkenColor(this.thumbnailStatusOptions.find(item => item.description == 'Total').colorpicker, 30)
       document.documentElement.style.setProperty('--totalProgress-border-color', borderColor);
 
-      this.totalRecordsPaginator = Open.Count + Cancelled.Count + Shipped.Count;
+      this.totalRecordsPaginator = Open.Count;
       this.totalRecordsTile = this.totalRecordsPaginator;
       const countsMap = {
         "Total": this.totalRecordsPaginator,
-        "Cancelled": Cancelled.Count,
-        "Open": Open.Count,
-        "Shipped": Shipped.Count,
+        "Cancelled": Cancelled?.Count,
+        "Open": Open?.Count,
+        "Shipped": Shipped?.Count,
       };
       this.thumbnailStatusOptions = this.thumbnailStatusOptions.map(status => {
         return {
@@ -668,7 +668,7 @@ export class OrdersComponent {
         item.active = '';
       });
     } else {
-      this.totalRecordsPaginator = Open?.Count + Cancelled?.Count + Shipped?.Count;
+      this.totalRecordsPaginator = Open?.Count;
       this.thumbnailStatusOptions.forEach(item => {
         item.active = item.description === this.selectedStatus ? 'active' : '';
       });

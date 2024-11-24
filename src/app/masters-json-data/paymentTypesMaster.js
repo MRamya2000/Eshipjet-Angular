@@ -1,5 +1,7 @@
 export const paymentTypesMaster = {
     configKey: 'paymenttypes',
+    isFilterAvail: false,
+    loadBasedOnLocation: false,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",
@@ -78,6 +80,7 @@ export const paymentTypesMaster = {
             label: 'Payment Code',
             type: 'text',
             maxLength: '10',
+            editDisable: true
           },
           {
             name: "Name",

@@ -1014,6 +1014,16 @@ body {
 .p-dialog {
   max-height: 80vh; /* Adjust the height if needed */
 }
+.fedexlogo,  .dhlLogo, .uspslogo {
+  width: 50px;
+  height: 25px;
+  margin-right: 20px;
+}
+.upslogo{
+  width: 30px;
+  height: 25px;
+  margin-right: 20px;
+}
 
 // .message-container-open {
 //   margin-bottom: 10px; /* Adds some space between messages */
@@ -1027,12 +1037,12 @@ body {
   .svg-viewer {
     margin-bottom: 40px;
     padding: 10px;
-    border: 1px solid #ddd;
+    // border: 1px solid #ddd;
     border-radius: 5px;
     clear: both;
     position: relative;
-    left: 9%;
-    width: 83%;
+    // left: 9%;
+    // width: 83%;
   }
 }
 .chatboxcontainer {
@@ -1051,12 +1061,12 @@ body {
   .svg-viewer {
     margin-bottom: 40px;
     padding: 10px;
-    border: 1px solid #ddd;
+    // border: 1px solid #ddd;
     border-radius: 5px;
     clear: both;
     position: relative;
-    left: 8%;
-    width: 81%;
+    // left: 8%;
+    // width: 81%;
   }
 }
 .copilot-json-array-grid-open {
@@ -1066,12 +1076,12 @@ body {
   .svg-viewer {
     margin-bottom: 40px;
     padding: 10px;
-    border: 1px solid #ddd;
+    // border: 1px solid #ddd;
     border-radius: 5px;
     clear: both;
     position: relative;
-    left: 12% !important;
-    width: 79%;
+    // left: 12% !important;
+    // width: 79%;
   }
   .detail-message-open {
     display: flex;
@@ -2063,6 +2073,9 @@ body {
   .chatbot-content{
     height:98vh;
   }
+}
+.hidevisibility {
+  visibility: hidden;
 }
 
 #image_gallery ::ng-deep .g-nav-next, 

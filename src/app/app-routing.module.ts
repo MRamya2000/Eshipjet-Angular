@@ -126,7 +126,7 @@ const routes: Routes = [
       },
       {
         path: 'location',
-        component: LocationComponent,
+        component: CommonMasterComponent,
         pathMatch: 'full',
         data:{masterName: 'locationMaster'}
       },
@@ -244,11 +244,6 @@ const routes: Routes = [
         pathMatch: 'full',
       },
       {
-        path: 'roles',
-        component: UserRolesComponent,
-        pathMatch: 'full',
-      },
-      {
         path: 'carrierconfiguration',
         component: CarrierAccountConfigComponent,
         pathMatch: 'full',
@@ -341,6 +336,18 @@ const routes: Routes = [
         path: 'defaultconfiguration',
         component: DefaultConfigurationComponent,
         pathMatch: 'full',
+      },
+      {
+        path: 'EUCountrylist',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'euCountriesMaster'}
+      },
+      {
+        path: 'countrylist',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'countriesMaster'}
       },
       //  {
       //    path: 'Editor',SpecialService

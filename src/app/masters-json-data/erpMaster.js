@@ -1,5 +1,7 @@
 export const erpMaster = {
     configKey: 'erp',
+    isFilterAvail: true,
+    loadBasedOnLocation: true,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",
@@ -67,6 +69,7 @@ export const erpMaster = {
             name: "Name",
             label: 'ERP Name',
             type: 'text',
+            editDisable: true
           },
           {
             name: "IsActive",

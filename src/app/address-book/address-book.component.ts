@@ -327,7 +327,14 @@ export class AddressBookComponent {
   }
 
   loadMaster(){
-    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+    const payload = {
+      filters: {
+        "locationid": '',
+        "rowstart": 0,
+        "rowend": 50,
+      },
+    };
+    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
       this.dataBackup = data.map(item=> item.details)
       if(this.dataBackup != undefined)
         {

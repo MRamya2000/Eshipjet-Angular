@@ -1,5 +1,7 @@
 export const shipmentStatusMaster = {
     configKey: 'shipmentstatuses',
+    isFilterAvail: true,
+    loadBasedOnLocation: true,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",
@@ -84,7 +86,8 @@ export const shipmentStatusMaster = {
             name: "code",
             label: 'Code',
             type: 'text',
-            maxLength: '10'
+            maxLength: '10',
+            editDisable: true
           },
           {
             name: "description",

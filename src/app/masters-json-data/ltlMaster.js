@@ -1,5 +1,7 @@
 export const ltlMaster = {
     configKey: 'ltlclass',
+    isFilterAvail: true,
+    loadBasedOnLocation: true,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",
@@ -17,7 +19,7 @@ export const ltlMaster = {
       },
       {
         "header": "LTL Class",
-        "fieldName": "Name",
+        "fieldName": "code",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -55,7 +57,7 @@ export const ltlMaster = {
     },
     requiredMasterFormData: {
         LocationId: "Location Name",
-        Name: "LTL Class",
+        code: "LTL Class",
         carrierName: "Ship Method",
         IsActive: "Status"
     },
@@ -74,10 +76,11 @@ export const ltlMaster = {
             bindData:false
           },
           {
-            name: "Name",
+            name: "code",
             label: 'LTL Class Code',
             type: 'text',
-            maxLength: '10'
+            maxLength: '10',
+            editDisable: true
           },
           {
             name: "carrierName",

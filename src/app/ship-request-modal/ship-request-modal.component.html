@@ -705,6 +705,11 @@
     </div>
 </div>
 
+<!-- <app-modal *ngIf="showModal" 
+           [contentHtml]="modalContentHtml" 
+           (close)="closeModal()">
+</app-modal> -->
+
 <app-address-book-popup #addressBookpopup [refreshFlag]="refreshDataFlag" (onSelect)="handleAddressSelect($event)" (onClose)="handlePopupClose()">
 </app-address-book-popup>
 <app-ship-to *ngIf="loadAddressbook" #shipToPopup (formError)="AddAddressBookError($event)"
@@ -903,7 +908,7 @@
                 Estimated Arrival<p-sortIcon field="expectedDeliveryDate"></p-sortIcon>
             </th>
             <th style=" color: #030927 !important; text-align: right;padding-right:15px !important;" pSortableColumn="transitDay">
-                In-Days<p-sortIcon field="transitDay"></p-sortIcon>
+                Transit Days<p-sortIcon field="transitDay"></p-sortIcon>
             </th>
         </tr>
     </ng-template>
@@ -932,7 +937,7 @@
                 {{ rowData["expectedDeliveryDate"] | date: 'M/d/yy (EEE)' }}
             </td>
             <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;padding-right:15px !important;">
-                {{ getTransitDays(rowData["expectedDeliveryDate"]) }}
+                {{ rowData["transitDay"] }}
             </td>
         </tr>
     </ng-template>
@@ -1011,7 +1016,7 @@
         </button>
 
         <!-- Right ali  <button (click)="printDocument(this.shippingDocuments?.encodedLabel)">Print</button>gned button -->
-        <button (click)="printDocument(this.shippingDocuments?.encodedLabel)" class="frieghtReviewBtn">Print
+        <button (click)="printDocument(this.shippingDocuments?.encodedLabel, this.shippingDocuments?.docType)" class="frieghtReviewBtn">Print
         </button>
     </div>
 

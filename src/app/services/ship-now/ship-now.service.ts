@@ -494,7 +494,7 @@ export class ShipNowService {
             target?.appendChild(generateMarkup(svgs[index], box, boxes.length - 1, index));
           });
           // try{
-            target.classList.add("svg-viewer");
+            target?.classList?.add("svg-viewer");
           // }catch{}
           
     

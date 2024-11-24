@@ -1,5 +1,12 @@
 import { ChangeDetectorRef, Component, Injectable } from '@angular/core';
-import { Observable, retry, Subject, of, BehaviorSubject, forkJoin } from 'rxjs';
+import {
+  Observable,
+  retry,
+  Subject,
+  of,
+  BehaviorSubject,
+  forkJoin,
+} from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { ERPSHIPService } from '../erpship.service';
 import { MessageService } from 'primeng/api';
@@ -25,7 +32,7 @@ export class CopilotchatbotService {
   shiprequest: any = {};
   base64Image: string = '';
   showImage: boolean = false;
-  imagecode:any = '';
+  imagecode: any = '';
   LocationMasterData: any;
   Original_LocationMasterData: any;
   shipment: any = {};
@@ -531,9 +538,11 @@ export class CopilotchatbotService {
         const writeLegend = (json: any): void => {
           const packData = json;
           const index = this.messages.length - 1;
-          const target = document.querySelector<HTMLElement>(
-            `#pack-list-${index}`
-          );
+
+          // const target = document.querySelector<HTMLElement>(`#${uniqueId}`);
+          const allPackLists =
+            document.querySelectorAll<HTMLElement>('[id^="pack-list"]');
+          const target = allPackLists[allPackLists.length - 1];
           const svgs = packData.svgs;
           const boxes = packData.boxes;
           boxes.forEach((box: any, index: number) => {
@@ -541,6 +550,17 @@ export class CopilotchatbotService {
               generateMarkup(svgs[index], box, boxes.length - 1, index)
             );
           });
+          // the below code is only for adjusting the scroll on the page 
+          this.conversation.next([
+            new Message(
+              'bot',
+              {
+                content: '',
+                copilotInputMsg:'',
+              },
+              ''
+            ),
+          ]);
           try {
             target.classList.add('svg-viewer');
           } catch {}
@@ -549,7 +569,6 @@ export class CopilotchatbotService {
 
           addLegendListeners();
         };
-
         const request = new XMLHttpRequest();
         const method = 'POST';
         const url = 'https://api.paccurate.io/';
@@ -568,45 +587,7 @@ export class CopilotchatbotService {
                 const packResponse = JSON.parse(request.responseText);
 
                 writeLegend(packResponse);
-                //alert("Before");
-                // for (let i = 1; i < this.activeBoxes.length-1; i++) {
-                //const boxId = this.activeBoxes[i];
-
-                const botMessage = new Message(
-                  'bot',
-                  this.getsetpbystepboxinfo(),
-                  'svg-content'
-                );
-                // setTimeout(()=>{
-                //   this.conversation.next([botMessage]);
-                // }, 300);
-
-                //alert("After");
-
-                // setTimeout(() => {
-                //   this.toggleBox(1);
-                // },  1000);
-
-                // setTimeout(() => {
-                //   this.toggleBox(2);
-                // },  2500);
-
-                // setTimeout(() => {
-                //   this.toggleBox(3);
-                // },  4000);
-
-                // setTimeout(() => {
-                //   this.toggleBox(4);
-                // },  6500);
-
-                // setTimeout(() => {
-                //   this.toggleBox(5);
-                // },  8000);
-
-                // setTimeout(() => {
-                //   this.toggleBox(6);
-                // },  9500);
-                //}
+                this.getsetpbystepboxinfo();
               } catch (e) {
                 alert(e);
                 console.error(e);
@@ -693,7 +674,10 @@ export class CopilotchatbotService {
   //   console.log('Calculated column widths:', widths);
   //   this.columnWidthsSubject.next([widths, elementType]); // Emit widths
   // }
-  
+  isNumber(value: any): boolean {
+    const identifyDataType = !isNaN(parseFloat(value)) && isFinite(value);
+    return identifyDataType;
+  }
   getBotAnswer(msg: string) {
     msg = msg.trim();
     const msgwords: string[] = msg.split(' ');
@@ -708,22 +692,17 @@ export class CopilotchatbotService {
     if (msg.toLowerCase().includes('png')) return;
     this.askQuestion(msg).subscribe({
       next: (data) => {
-        if (data.hasOwnProperty('type') && data.type === 'RATE') {
-            this.processFreightShop(data.message);
-            this.checkspc = hasSpaces;
+        if (
+          data.hasOwnProperty('type') &&
+          data.type === 'RATE' &&
+          !this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship'])
+        ) {
+          this.processFreightShop(data.message);
+          this.checkspc = hasSpaces;
         }
-        // else {
-        //   const botMessage = new Message(
-        //     'bot',
-        //     this.getShipReqByDocNo(msg, 'RATE'),
-        //     'text'
-        //   );
-        //   setTimeout(() => {
-        //     this.conversation.next([botMessage]);
-        //   }, 2000);
-        // }
-
-      }})
+        
+      },
+    });
     if (msgwords[0].toLowerCase() === 'shipto') {
       // Normalize the message to check for spaces or formatting
       if (msg.toLowerCase().includes('ship to')) {
@@ -820,1136 +799,95 @@ export class CopilotchatbotService {
       ])
     ) {
       this.handlePackShipRequest(msg, msgwords, 'PACKSHIP');
-    } else if (this.containsKeyword(msgwords[0], ['PACK', 'Pack'])) {
+    } else if (this.containsKeyword(msgwords[0], ['PACK', 'Pack', 'pack'])) {
       this.handlePackShipRequest(msg, msgwords, 'PACK');
     } else if (msg.toLowerCase() === 'hello' || msg.toLowerCase() === 'hi') {
       this.sendBotResponse('Welcome to ShipperCopilot');
     }
-    //  if (
-    //   msg.includes('TRACK') ||
-    //   msg.includes('Track') ||
-    //   msg.includes('track')
-    // ) {
-    //   // this.messages.push({
-    //   //   author: 'user',
-    //   //   content: this.value,
-    //   //   type: 'text',
-    //   // });
-    //   const words = msg.split(' ');
-    //   this.xfservice.getShipRequest(words[1]).subscribe((data) => {
-    //     try {
-    //       let getShipStatus = data?.[0]?.details;
-    //       if(getShipStatus.HeaderInfo.Status === "Shipped" && (getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase()==='fedex' || getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase() === 'ups') ){
-    //         const selectedCarrierType =
-    //         getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase();
-    //       const payload = this.utilityService.GetStatusPayload(
-    //         selectedCarrierType
-    //       );
-    //       this.xfservice
-    //         .getTrackShippingStatus(payload, selectedCarrierType)
-    //         .subscribe({
-    //           next: (data: any) => {
-    //             const dataResult = data[0].length > 0 ? data[0] : data;
-    //             const keys = Object.keys(data[0]);
-    //             this.gridData = data;
-    //             this.gridData = this.gridData.filter((item) => item.TrackingNumber);
-    //             // const transfromedData = this.buildDataArray(data, this.utilityService);
-    //             this.gridData.forEach(element => {
-    //               element.DateTime = this.utilityService.formatDateToMMDDYYYY(element.DateTime)
-    //             });
-    //             const alignmentKeys = keys.reduce((acc, key) => {
-    //               // Check if all values for this key are numeric
-    //               const isNumeric = data.every((item) =>
-    //                 this.isNumber(item[key])
-    //               );
-    //               if (isNumeric) {
-    //                 acc[key] = true; // Store alignment as 'right' for numeric keys
-    //               } else {
-    //                 acc[key] = false; // Default to 'left' alignment for non-numeric keys
-    //               }
-    //               return acc;
-    //             }, {});
-    //             // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
-                
-    //             const columnWidth =
-    //               this.utilityService.calculateColumnWidths(data);
-    //             this.conversation.next([
-    //               new Message(
-    //                 'bot',
-    //                 {
-    //                   keys: keys,
-    //                   content: this.gridData,
-    //                   copilotInputMsg: msg,
-    //                   columnWidths: columnWidth,
-    //                   alignmentKeys: alignmentKeys,
-    //                 },
-    //                 'copilot-simple-json-array'
-    //               ),
-    //             ]);
-    //           },
-    //           error: (err) => {
-    //             console.error('Error fetching shipping status:', err);
-    //           },
-    //         });
-    //       }else{
-    //         this.sendBotResponse('No Tracking Details Found');
-    //       }
-          
-    //     } catch (error) {}
-    //   });
+    if (
+      msg.includes('TRACK') ||
+      msg.includes('Track') ||
+      msg.includes('track')
+    ) {
+      // this.messages.push({
+      //   author: 'user',
+      //   content: this.value,
+      //   type: 'text',
+      // });
+      const words = msg.split(' ');
+      this.xfservice.getShipRequest(words[1]).subscribe((data) => {
+        try {
+          let getShipStatus = data?.[0]?.details;
+          if (
+            getShipStatus.HeaderInfo.Status === 'Shipped' &&
+            (getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase() ===
+              'fedex' ||
+              getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase() ===
+                'ups')
+          ) {
+            const selectedCarrierType =
+              getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase();
+            const payload =
+              this.utilityService.GetStatusPayload(selectedCarrierType);
+            this.xfservice
+              .getTrackShippingStatus(payload, selectedCarrierType)
+              .subscribe({
+                next: (data: any) => {
+                  const dataResult = data[0].length > 0 ? data[0] : data;
+                  const keys = Object.keys(data[0]);
+                  this.gridData = data;
+                  this.gridData = this.gridData.filter(
+                    (item) => item.TrackingNumber
+                  );
+                  // const transfromedData = this.buildDataArray(data, this.utilityService);
+                  this.gridData.forEach((element) => {
+                    element.DateTime = this.utilityService.formatDateToMMDDYYYY(
+                      element.DateTime
+                    );
+                  });
+                  const alignmentKeys = keys.reduce((acc, key) => {
+                    // Check if all values for this key are numeric
+                    const isNumeric = data.every((item) =>
+                      this.isNumber(item[key])
+                    );
+                    if (isNumeric) {
+                      acc[key] = true; // Store alignment as 'right' for numeric keys
+                    } else {
+                      acc[key] = false; // Default to 'left' alignment for non-numeric keys
+                    }
+                    return acc;
+                  }, {});
+                  // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
 
-    //   // if (words[1] == 'DL0000000085') {
-    //   //   //setTimeout(()=>{
-    //   //   this.carrierNamefedex = 'FedEx';
-    //   //   let custommsg: any =
-    //   //     'Tracking details provided for Delivery ' +
-    //   //     words[1] +
-    //   //     ' by ShipperCopilot.';
-    //   //   //this.trackmsg = words[1];
-    //   //   //DL456789098765
-    //   //   this.trackmsgfedex = '411819246142';
-    //   //   this.messages.push({
-    //   //     author: 'user',
-    //   //     content: custommsg,
-    //   //     type: 'custom-text',
-    //   //   });
-    //   //   //}, 200);
-    //   //   const data = {
-    //   //     shipmentStatus: [
-    //   //       {
-    //   //         result: {
-    //   //           pro: 531041028,
-    //   //           billOfLadingNumber: 638157062344974300,
-    //   //           purchaseOrder: 'NS',
-    //   //           status: 'DELIVERED',
-    //   //           statusDateTime: '2023-04-08T03:50:10',
-    //   //           comment: '',
-    //   //           consignee: {
-    //   //             name: 'MARKS FARM',
-    //   //             address1: '6314 CANNAN RD',
-    //   //             address2: '',
-    //   //             city: 'LOWVILLE',
-    //   //             state: 'NY',
-    //   //             zip: 133674802,
-    //   //           },
-    //   //           shipper: {
-    //   //             name: 'ARMOR ANIMAL HEALTH',
-    //   //             address1: '3910 N GEORGE ST EXT',
-    //   //             address2: '',
-    //   //             city: 'MANCHESTER',
-    //   //             state: 'PA',
-    //   //             zip: 17345,
-    //   //           },
-    //   //           billTo: {
-    //   //             name: 'ARMOR ANIMAL HEALTH',
-    //   //             address1: '3910 N GEORGE ST EXT',
-    //   //             address2: '',
-    //   //             city: 'MANCHESTER',
-    //   //             state: 'PA',
-    //   //             zip: 17345,
-    //   //           },
-    //   //           interlineFrom: '',
-    //   //           interlineFromPro: '',
-    //   //           interlineTo: '',
-    //   //           interlineToPro: '',
-    //   //           shipmentDetails: { weight: 333, pieces: 1 },
-    //   //           statusHistory: {
-    //   //             statusDetail: [
-    //   //               {
-    //   //                 description: 'PICKED UP',
-    //   //                 location: 'MANCHESTER, PA',
-    //   //                 start: '2023-03-29 14:15:00',
-    //   //                 end: '2023-03-29T14:15:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'DEPARTED TERMINAL',
-    //   //                 location: 'YORK, PA',
-    //   //                 start: '2023-03-29 19:48:00',
-    //   //                 end: '2023-03-29T19:48:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'ARRIVED AT TERMINAL',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-30 00:37:00',
-    //   //                 end: '2023-03-30T00:37:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'OUT FOR DELIVERY',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-30 09:03:00',
-    //   //                 end: '2023-03-30T09:03:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'OUT FOR DELIVERY',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-31 08:50:00',
-    //   //                 end: '2023-03-31T08:50:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'DELIVERED',
-    //   //                 location: 'LOWVILLE, NY',
-    //   //                 start: '2023-03-31 14:22:00',
-    //   //                 end: '2023-03-31T14:22:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'ETA WINDOW',
-    //   //                 location: 'LOWVILLE, NY',
-    //   //                 start: '2023-03-31 16:22:00',
-    //   //                 end: '2023-03-31T17:22:00',
-    //   //               },
-    //   //             ],
-    //   //           },
-    //   //         },
-    //   //       },
-    //   //       {
-    //   //         result: {
-    //   //           pro: 531041028456789,
-    //   //           errorMessage: 'We are unable to find this shipment.',
-    //   //         },
-    //   //       },
-    //   //     ],
-    //   //   };
-    //   //   const result = data.shipmentStatus[0]?.result;
-    //   //   const arraygridData = [
-    //   //     {
-    //   //       description: 'Picked up',
-    //   //       location: 'SUWANEE, GA, US 30024',
-    //   //       start: '2024-09-11 19:15:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Arrived at FedEx location',
-    //   //       location: 'SUWANEE, GA, US 30024',
-    //   //       start: '2024-09-11 19:36:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Shipment arriving On-Time',
-    //   //       location: 'SUWANEE, GA, US 30024',
-    //   //       start: '2024-09-11 19:46:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Left FedEx origin facility',
-    //   //       location: 'SUWANEE, GA, US 30024',
-    //   //       start: '2024-09-11 20:34:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Arrived at FedEx location',
-    //   //       location: 'CHARLOTTE NC US 28214',
-    //   //       start: '2024-09-12 03:13:00',
-    //   //     },
-
-    //   //     {
-    //   //       description: 'Departed FedEx Location',
-    //   //       location: 'CHARLOTTE NC US 28214',
-    //   //       start: '2024-09-12 10:31:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'At local FedEx facility',
-    //   //       location: 'LADSON SC US 29456',
-    //   //       start: '2024-09-13 06:31:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'On FedEx vehicle for delivery',
-    //   //       location: 'LADSON SC US 29456',
-    //   //       start: '2024-09-13 18:35:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Delivered',
-    //   //       location: 'Huger SC US 29450',
-    //   //       start: '2024-09-13 19:05:00',
-    //   //     },
-
-    //   //     // Additional rows here...
-    //   //   ].map((item, index) => ({
-    //   //     ...item,
-    //   //     colorClass: this.getColorClass(item.description), // Assign color dots
-    //   //   }));
-
-    //   //   //this.showGrid = true;
-    //   //   this.messages.push({
-    //   //     author: 'bot',
-    //   //     content: arraygridData,
-    //   //     type: 'json-array-track-fedex',
-    //   //   });
-    //   // } else if (words[1] == 'DL0000000086') {
-    //   //   //setTimeout(()=>{
-    //   //   this.carrierNamefedex = 'FedEx';
-    //   //   let custommsg: any =
-    //   //     'Tracking details provided for Delivery ' +
-    //   //     words[1] +
-    //   //     ' by ShipperCopilot.';
-    //   //   //this.trackmsg = words[1];
-    //   //   //DL456789098765
-    //   //   this.trackmsgfedex = '415685896990';
-    //   //   this.messages.push({
-    //   //     author: 'user',
-    //   //     content: custommsg,
-    //   //     type: 'custom-text',
-    //   //   });
-    //   //   //}, 200);
-    //   //   const data = {
-    //   //     shipmentStatus: [
-    //   //       {
-    //   //         result: {
-    //   //           pro: 531041028,
-    //   //           billOfLadingNumber: 638157062344974300,
-    //   //           purchaseOrder: 'NS',
-    //   //           status: 'DELIVERED',
-    //   //           statusDateTime: '2023-04-08T03:50:10',
-    //   //           comment: '',
-    //   //           consignee: {
-    //   //             name: 'MARKS FARM',
-    //   //             address1: '6314 CANNAN RD',
-    //   //             address2: '',
-    //   //             city: 'LOWVILLE',
-    //   //             state: 'NY',
-    //   //             zip: 133674802,
-    //   //           },
-    //   //           shipper: {
-    //   //             name: 'ARMOR ANIMAL HEALTH',
-    //   //             address1: '3910 N GEORGE ST EXT',
-    //   //             address2: '',
-    //   //             city: 'MANCHESTER',
-    //   //             state: 'PA',
-    //   //             zip: 17345,
-    //   //           },
-    //   //           billTo: {
-    //   //             name: 'ARMOR ANIMAL HEALTH',
-    //   //             address1: '3910 N GEORGE ST EXT',
-    //   //             address2: '',
-    //   //             city: 'MANCHESTER',
-    //   //             state: 'PA',
-    //   //             zip: 17345,
-    //   //           },
-    //   //           interlineFrom: '',
-    //   //           interlineFromPro: '',
-    //   //           interlineTo: '',
-    //   //           interlineToPro: '',
-    //   //           shipmentDetails: { weight: 333, pieces: 1 },
-    //   //           statusHistory: {
-    //   //             statusDetail: [
-    //   //               {
-    //   //                 description: 'PICKED UP',
-    //   //                 location: 'MANCHESTER, PA',
-    //   //                 start: '2023-03-29 14:15:00',
-    //   //                 end: '2023-03-29T14:15:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'DEPARTED TERMINAL',
-    //   //                 location: 'YORK, PA',
-    //   //                 start: '2023-03-29 19:48:00',
-    //   //                 end: '2023-03-29T19:48:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'ARRIVED AT TERMINAL',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-30 00:37:00',
-    //   //                 end: '2023-03-30T00:37:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'OUT FOR DELIVERY',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-30 09:03:00',
-    //   //                 end: '2023-03-30T09:03:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'OUT FOR DELIVERY',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-31 08:50:00',
-    //   //                 end: '2023-03-31T08:50:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'DELIVERED',
-    //   //                 location: 'LOWVILLE, NY',
-    //   //                 start: '2023-03-31 14:22:00',
-    //   //                 end: '2023-03-31T14:22:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'ETA WINDOW',
-    //   //                 location: 'LOWVILLE, NY',
-    //   //                 start: '2023-03-31 16:22:00',
-    //   //                 end: '2023-03-31T17:22:00',
-    //   //               },
-    //   //             ],
-    //   //           },
-    //   //         },
-    //   //       },
-    //   //       {
-    //   //         result: {
-    //   //           pro: 531041028456789,
-    //   //           errorMessage: 'We are unable to find this shipment.',
-    //   //         },
-    //   //       },
-    //   //     ],
-    //   //   };
-    //   //   const result = data.shipmentStatus[0]?.result;
-    //   //   this.gridData = [
-    //   //     {
-    //   //       description: 'Picked up',
-    //   //       location: 'MANCHESTER, PA',
-    //   //       start: '2023-03-29 14:15:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Departed Terminal',
-    //   //       location: 'YORK, PA',
-    //   //       start: '2023-03-29 19:48:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Arrived At Terminal',
-    //   //       location: 'YORK, PA',
-    //   //       start: '2023-03-29 19:48:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Out For Delivery',
-    //   //       location: 'YORK, PA',
-    //   //       start: '2023-03-29 19:48:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Delivered',
-    //   //       location: 'YORK, PA',
-    //   //       start: '2023-03-29 19:48:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Eta Window',
-    //   //       location: 'YORK, PA',
-    //   //       start: '2023-03-29 19:48:00',
-    //   //     },
-
-    //   //     // Additional rows here...
-    //   //   ].map((item, index) => ({
-    //   //     ...item,
-    //   //     colorClass: this.getColorClass(item.description), // Assign color dots
-    //   //   }));
-
-    //   //   //this.showGrid = true;
-    //   //   this.messages.push({
-    //   //     author: 'bot',
-    //   //     content: this.gridData,
-    //   //     type: 'json-array-track-fedex',
-    //   //   });
-    //   // } else if (words[1] == 'DL0000000087') {
-    //   //   //setTimeout(()=>{
-    //   //   this.carrierNamefedex = 'FedEx';
-    //   //   let custommsg: any =
-    //   //     'Tracking details provided for Delivery ' +
-    //   //     words[1] +
-    //   //     ' by ShipperCopilot.';
-    //   //   //this.trackmsg = words[1];
-    //   //   //DL456789098765
-    //   //   this.trackmsgfedex = '778488243438';
-    //   //   this.messages.push({
-    //   //     author: 'user',
-    //   //     content: custommsg,
-    //   //     type: 'custom-text',
-    //   //   });
-    //   //   //}, 200);
-    //   //   const data = {
-    //   //     shipmentStatus: [
-    //   //       {
-    //   //         result: {
-    //   //           pro: 531041028,
-    //   //           billOfLadingNumber: 638157062344974300,
-    //   //           purchaseOrder: 'NS',
-    //   //           status: 'DELIVERED',
-    //   //           statusDateTime: '2023-04-08T03:50:10',
-    //   //           comment: '',
-    //   //           consignee: {
-    //   //             name: 'MARKS FARM',
-    //   //             address1: '6314 CANNAN RD',
-    //   //             address2: '',
-    //   //             city: 'LOWVILLE',
-    //   //             state: 'NY',
-    //   //             zip: 133674802,
-    //   //           },
-    //   //           shipper: {
-    //   //             name: 'ARMOR ANIMAL HEALTH',
-    //   //             address1: '3910 N GEORGE ST EXT',
-    //   //             address2: '',
-    //   //             city: 'MANCHESTER',
-    //   //             state: 'PA',
-    //   //             zip: 17345,
-    //   //           },
-    //   //           billTo: {
-    //   //             name: 'ARMOR ANIMAL HEALTH',
-    //   //             address1: '3910 N GEORGE ST EXT',
-    //   //             address2: '',
-    //   //             city: 'MANCHESTER',
-    //   //             state: 'PA',
-    //   //             zip: 17345,
-    //   //           },
-    //   //           interlineFrom: '',
-    //   //           interlineFromPro: '',
-    //   //           interlineTo: '',
-    //   //           interlineToPro: '',
-    //   //           shipmentDetails: { weight: 333, pieces: 1 },
-    //   //           statusHistory: {
-    //   //             statusDetail: [
-    //   //               {
-    //   //                 description: 'PICKED UP',
-    //   //                 location: 'MANCHESTER, PA',
-    //   //                 start: '2023-03-29 14:15:00',
-    //   //                 end: '2023-03-29T14:15:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'DEPARTED TERMINAL',
-    //   //                 location: 'YORK, PA',
-    //   //                 start: '2023-03-29 19:48:00',
-    //   //                 end: '2023-03-29T19:48:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'ARRIVED AT TERMINAL',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-30 00:37:00',
-    //   //                 end: '2023-03-30T00:37:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'OUT FOR DELIVERY',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-30 09:03:00',
-    //   //                 end: '2023-03-30T09:03:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'OUT FOR DELIVERY',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-31 08:50:00',
-    //   //                 end: '2023-03-31T08:50:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'DELIVERED',
-    //   //                 location: 'LOWVILLE, NY',
-    //   //                 start: '2023-03-31 14:22:00',
-    //   //                 end: '2023-03-31T14:22:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'ETA WINDOW',
-    //   //                 location: 'LOWVILLE, NY',
-    //   //                 start: '2023-03-31 16:22:00',
-    //   //                 end: '2023-03-31T17:22:00',
-    //   //               },
-    //   //             ],
-    //   //           },
-    //   //         },
-    //   //       },
-    //   //       {
-    //   //         result: {
-    //   //           pro: 531041028456789,
-    //   //           errorMessage: 'We are unable to find this shipment.',
-    //   //         },
-    //   //       },
-    //   //     ],
-    //   //   };
-    //   //   const result = data.shipmentStatus[0]?.result;
-    //   //   this.gridData = [
-    //   //     {
-    //   //       description: 'Picked up',
-    //   //       location: 'FREMONT CA, US 94538',
-    //   //       start: '2024-09-11 19:15:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Arrived at FedEx location',
-    //   //       location: 'FREMONT CA, US 94538',
-    //   //       start: '2024-09-11 19:36:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Shipment arriving On-Time',
-    //   //       location: 'FREMONT CA, US 94538',
-    //   //       start: '2024-09-11 19:46:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Left FedEx origin facility',
-    //   //       location: 'FREMONT CA, US 94538',
-    //   //       start: '2024-09-11 20:34:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Customs Clearance - In Progress',
-    //   //       location: 'SAN FRANCISCO CA US 94016',
-    //   //       start: '2024-09-13 03:13:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Customs Clearance - Complete',
-    //   //       location: 'SAN FRANCISCO CA US 94016',
-    //   //       start: '2024-09-13 06:02:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Departed FedEx Location',
-    //   //       location: 'SAN FRANCISCO CA US 94016',
-    //   //       start: '2024-09-13 10:31:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'At local FedEx facility',
-    //   //       location: 'HYDERABAD TS IND 500086',
-    //   //       start: '2024-09-15 06:31:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'On FedEx vehicle for delivery',
-    //   //       location: 'HYDERABAD TS IND 500086',
-    //   //       start: '2024-09-15 18:35:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Delivered',
-    //   //       location: 'HYDERABAD TS IND 500018',
-    //   //       start: '2024-09-15 19:05:00',
-    //   //     },
-
-    //   //     // Additional rows here...
-    //   //   ].map((item, index) => ({
-    //   //     ...item,
-    //   //     colorClass: this.getColorClass(item.description), // Assign color dots
-    //   //   }));
-
-    //   //   //this.showGrid = true;
-    //   //   this.messages.push({
-    //   //     author: 'bot',
-    //   //     content: this.gridData,
-    //   //     type: 'json-array-track-fedex',
-    //   //   });
-    //   // } else if (words[1] == 'DL0000000088') {
-    //   //   //setTimeout(()=>{
-    //   //   this.carrierNameups = 'UPS';
-    //   //   const words: string[] = this.value.split(' ');
-    //   //   let custommsg: any =
-    //   //     'Tracking details provided for Delivery ' +
-    //   //     words[1] +
-    //   //     ' by ShipperCopilot.';
-    //   //   //this.trackmsg = words[1];
-    //   //   //DL456789098765
-    //   //   this.trackmsgups = '1Z846A626673015944';
-    //   //   this.messages.push({
-    //   //     author: 'user',
-    //   //     content: custommsg,
-    //   //     type: 'custom-text',
-    //   //   });
-    //   //   //}, 200);
-    //   //   const data = {
-    //   //     shipmentStatus: [
-    //   //       {
-    //   //         result: {
-    //   //           pro: 531041028,
-    //   //           billOfLadingNumber: 638157062344974300,
-    //   //           purchaseOrder: 'NS',
-    //   //           status: 'DELIVERED',
-    //   //           statusDateTime: '2023-04-08T03:50:10',
-    //   //           comment: '',
-    //   //           consignee: {
-    //   //             name: 'MARKS FARM',
-    //   //             address1: '6314 CANNAN RD',
-    //   //             address2: '',
-    //   //             city: 'LOWVILLE',
-    //   //             state: 'NY',
-    //   //             zip: 133674802,
-    //   //           },
-    //   //           shipper: {
-    //   //             name: 'ARMOR ANIMAL HEALTH',
-    //   //             address1: '3910 N GEORGE ST EXT',
-    //   //             address2: '',
-    //   //             city: 'MANCHESTER',
-    //   //             state: 'PA',
-    //   //             zip: 17345,
-    //   //           },
-    //   //           billTo: {
-    //   //             name: 'ARMOR ANIMAL HEALTH',
-    //   //             address1: '3910 N GEORGE ST EXT',
-    //   //             address2: '',
-    //   //             city: 'MANCHESTER',
-    //   //             state: 'PA',
-    //   //             zip: 17345,
-    //   //           },
-    //   //           interlineFrom: '',
-    //   //           interlineFromPro: '',
-    //   //           interlineTo: '',
-    //   //           interlineToPro: '',
-    //   //           shipmentDetails: { weight: 333, pieces: 1 },
-    //   //           statusHistory: {
-    //   //             statusDetail: [
-    //   //               {
-    //   //                 description: 'PICKED UP',
-    //   //                 location: 'MANCHESTER, PA',
-    //   //                 start: '2023-03-29 14:15:00',
-    //   //                 end: '2023-03-29T14:15:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'DEPARTED TERMINAL',
-    //   //                 location: 'YORK, PA',
-    //   //                 start: '2023-03-29 19:48:00',
-    //   //                 end: '2023-03-29T19:48:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'ARRIVED AT TERMINAL',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-30 00:37:00',
-    //   //                 end: '2023-03-30T00:37:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'OUT FOR DELIVERY',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-30 09:03:00',
-    //   //                 end: '2023-03-30T09:03:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'OUT FOR DELIVERY',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-31 08:50:00',
-    //   //                 end: '2023-03-31T08:50:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'DELIVERED',
-    //   //                 location: 'LOWVILLE, NY',
-    //   //                 start: '2023-03-31 14:22:00',
-    //   //                 end: '2023-03-31T14:22:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'ETA WINDOW',
-    //   //                 location: 'LOWVILLE, NY',
-    //   //                 start: '2023-03-31 16:22:00',
-    //   //                 end: '2023-03-31T17:22:00',
-    //   //               },
-    //   //             ],
-    //   //           },
-    //   //         },
-    //   //       },
-    //   //       {
-    //   //         result: {
-    //   //           pro: 531041028456789,
-    //   //           errorMessage: 'We are unable to find this shipment.',
-    //   //         },
-    //   //       },
-    //   //     ],
-    //   //   };
-    //   //   const result = data.shipmentStatus[0]?.result;
-    //   //   const arraygridDataups = [
-    //   //     {
-    //   //       description: 'Shipment Created',
-    //   //       location: 'New York, NY, USA',
-    //   //       start: '2024-09-05 08:12:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Origin Scan',
-    //   //       location: 'New York, NY, USA',
-    //   //       start: '2024-09-05 17:30:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Departure Scan',
-    //   //       location: 'New York, NY, USA',
-    //   //       start: '2024-09-05 21:00:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Arrival Scan',
-    //   //       location: 'Louisville, KY, USA',
-    //   //       start: '2024-09-06 02:15:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Departure Scan (International Hub)',
-    //   //       location: 'Louisville, KY, USA',
-    //   //       start: '2024-09-06 04:30:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Customs Clearance - In Progress',
-    //   //       location: 'London, UK',
-    //   //       start: '2024-09-07 08:45:00',
-    //   //     },
-
-    //   //     {
-    //   //       description: 'Customs Clearance - Completed',
-    //   //       location: 'London, UK',
-    //   //       start: '2024-09-07 12:15:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Arrival Scan',
-    //   //       location: 'London, UK',
-    //   //       start: '2024-09-07 02:30:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Out for Delivery',
-    //   //       location: 'London, UK',
-    //   //       start: '2024-09-08 09:30:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Delivered',
-    //   //       location: 'London, UK',
-    //   //       start: '2024-09-08 05:5:00',
-    //   //     },
-
-    //   //     // Additional rows here...
-    //   //   ].map((item, index) => ({
-    //   //     ...item,
-    //   //     colorClass: this.getColorClass(item.description), // Assign color dots
-    //   //   }));
-
-    //   //   //this.showGrid = true;
-    //   //   this.messages.push({
-    //   //     author: 'bot',
-    //   //     content: arraygridDataups,
-    //   //     type: 'json-array-track-ups',
-    //   //   });
-    //   //   this.gridData = [];
-    //   // } else if (words[1] == 'DL0000000089') {
-    //   //   //setTimeout(()=>{
-    //   //   this.carrierNameups = 'UPS';
-    //   //   const words: string[] = this.value.split(' ');
-    //   //   let custommsg: any =
-    //   //     'Tracking details provided for Delivery ' +
-    //   //     words[1] +
-    //   //     ' by ShipperCopilot.';
-    //   //   //this.trackmsg = words[1];
-    //   //   //DL456789098765
-    //   //   this.trackmsgups = '1ZY1668V0398808549';
-    //   //   this.messages.push({
-    //   //     author: 'user',
-    //   //     content: custommsg,
-    //   //     type: 'custom-text',
-    //   //   });
-    //   //   //}, 200);
-    //   //   const data = {
-    //   //     shipmentStatus: [
-    //   //       {
-    //   //         result: {
-    //   //           pro: 531041028,
-    //   //           billOfLadingNumber: 638157062344974300,
-    //   //           purchaseOrder: 'NS',
-    //   //           status: 'DELIVERED',
-    //   //           statusDateTime: '2023-04-08T03:50:10',
-    //   //           comment: '',
-    //   //           consignee: {
-    //   //             name: 'MARKS FARM',
-    //   //             address1: '6314 CANNAN RD',
-    //   //             address2: '',
-    //   //             city: 'LOWVILLE',
-    //   //             state: 'NY',
-    //   //             zip: 133674802,
-    //   //           },
-    //   //           shipper: {
-    //   //             name: 'ARMOR ANIMAL HEALTH',
-    //   //             address1: '3910 N GEORGE ST EXT',
-    //   //             address2: '',
-    //   //             city: 'MANCHESTER',
-    //   //             state: 'PA',
-    //   //             zip: 17345,
-    //   //           },
-    //   //           billTo: {
-    //   //             name: 'ARMOR ANIMAL HEALTH',
-    //   //             address1: '3910 N GEORGE ST EXT',
-    //   //             address2: '',
-    //   //             city: 'MANCHESTER',
-    //   //             state: 'PA',
-    //   //             zip: 17345,
-    //   //           },
-    //   //           interlineFrom: '',
-    //   //           interlineFromPro: '',
-    //   //           interlineTo: '',
-    //   //           interlineToPro: '',
-    //   //           shipmentDetails: { weight: 333, pieces: 1 },
-    //   //           statusHistory: {
-    //   //             statusDetail: [
-    //   //               {
-    //   //                 description: 'PICKED UP',
-    //   //                 location: 'MANCHESTER, PA',
-    //   //                 start: '2023-03-29 14:15:00',
-    //   //                 end: '2023-03-29T14:15:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'DEPARTED TERMINAL',
-    //   //                 location: 'YORK, PA',
-    //   //                 start: '2023-03-29 19:48:00',
-    //   //                 end: '2023-03-29T19:48:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'ARRIVED AT TERMINAL',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-30 00:37:00',
-    //   //                 end: '2023-03-30T00:37:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'OUT FOR DELIVERY',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-30 09:03:00',
-    //   //                 end: '2023-03-30T09:03:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'OUT FOR DELIVERY',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-31 08:50:00',
-    //   //                 end: '2023-03-31T08:50:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'DELIVERED',
-    //   //                 location: 'LOWVILLE, NY',
-    //   //                 start: '2023-03-31 14:22:00',
-    //   //                 end: '2023-03-31T14:22:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'ETA WINDOW',
-    //   //                 location: 'LOWVILLE, NY',
-    //   //                 start: '2023-03-31 16:22:00',
-    //   //                 end: '2023-03-31T17:22:00',
-    //   //               },
-    //   //             ],
-    //   //           },
-    //   //         },
-    //   //       },
-    //   //       {
-    //   //         result: {
-    //   //           pro: 531041028456789,
-    //   //           errorMessage: 'We are unable to find this shipment.',
-    //   //         },
-    //   //       },
-    //   //     ],
-    //   //   };
-    //   //   const result = data.shipmentStatus[0]?.result;
-    //   //   this.gridData = [
-    //   //     {
-    //   //       description: 'Shipper created a label',
-    //   //       location: 'New York, NY, USA',
-    //   //       start: '2024-09-11 18:44:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Departed from Facility',
-    //   //       location: 'New York, NY, USA',
-    //   //       start: '2024-09-11 20:10:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Arrived at Facility',
-    //   //       location: 'New Stanton PA, US',
-    //   //       start: '2024-09-11 23:44:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Departed from Facility',
-    //   //       location: 'New Stanton PA, US',
-    //   //       start: '2024-09-12 03:48:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Arrived at Facility',
-    //   //       location: 'Sharonville OH, US',
-    //   //       start: '2024-09-12 09:19:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Departed from Facility',
-    //   //       location: 'Sharonville OH, US',
-    //   //       start: '2024-09-12 14:23:00',
-    //   //     },
-
-    //   //     {
-    //   //       description: 'Arrived at Facility',
-    //   //       location: 'Lexington KY, US',
-    //   //       start: '2024-09-12 15:57:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Processing at UPS Facility',
-    //   //       location: 'Lexington KY, US',
-    //   //       start: '2024-09-12 19:12:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Out For Delivery Today',
-    //   //       location: 'Lexington KY, US',
-    //   //       start: '2024-09-13 09:05:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Delivered',
-    //   //       location: 'Paris KY US',
-    //   //       start: '2024-09-13 10:15:00',
-    //   //     },
-
-    //   //     // Additional rows here...
-    //   //   ].map((item, index) => ({
-    //   //     ...item,
-    //   //     colorClass: this.getColorClass(item.description), // Assign color dots
-    //   //   }));
-
-    //   //   //this.showGrid = true;
-    //   //   this.messages.push({
-    //   //     author: 'bot',
-    //   //     content: this.gridData,
-    //   //     type: 'json-array-track-ups',
-    //   //   });
-    //   // } else if (words[1] == 'DL0000000090') {
-    //   //   //setTimeout(()=>{
-    //   //   this.carrierNameups = 'UPS';
-    //   //   const words: string[] = this.value.split(' ');
-    //   //   let custommsg: any =
-    //   //     'Tracking details provided for Delivery ' +
-    //   //     words[1] +
-    //   //     ' by ShipperCopilot.';
-    //   //   //this.trackmsg = words[1];
-    //   //   //DL456789098765
-    //   //   this.trackmsgups = '1ZX580110134528031';
-    //   //   this.messages.push({
-    //   //     author: 'user',
-    //   //     content: custommsg,
-    //   //     type: 'custom-text',
-    //   //   });
-    //   //   //}, 200);
-    //   //   const data = {
-    //   //     shipmentStatus: [
-    //   //       {
-    //   //         result: {
-    //   //           pro: 531041028,
-    //   //           billOfLadingNumber: 638157062344974300,
-    //   //           purchaseOrder: 'NS',
-    //   //           status: 'DELIVERED',
-    //   //           statusDateTime: '2023-04-08T03:50:10',
-    //   //           comment: '',
-    //   //           consignee: {
-    //   //             name: 'MARKS FARM',
-    //   //             address1: '6314 CANNAN RD',
-    //   //             address2: '',
-    //   //             city: 'LOWVILLE',
-    //   //             state: 'NY',
-    //   //             zip: 133674802,
-    //   //           },
-    //   //           shipper: {
-    //   //             name: 'ARMOR ANIMAL HEALTH',
-    //   //             address1: '3910 N GEORGE ST EXT',
-    //   //             address2: '',
-    //   //             city: 'MANCHESTER',
-    //   //             state: 'PA',
-    //   //             zip: 17345,
-    //   //           },
-    //   //           billTo: {
-    //   //             name: 'ARMOR ANIMAL HEALTH',
-    //   //             address1: '3910 N GEORGE ST EXT',
-    //   //             address2: '',
-    //   //             city: 'MANCHESTER',
-    //   //             state: 'PA',
-    //   //             zip: 17345,
-    //   //           },
-    //   //           interlineFrom: '',
-    //   //           interlineFromPro: '',
-    //   //           interlineTo: '',
-    //   //           interlineToPro: '',
-    //   //           shipmentDetails: { weight: 333, pieces: 1 },
-    //   //           statusHistory: {
-    //   //             statusDetail: [
-    //   //               {
-    //   //                 description: 'PICKED UP',
-    //   //                 location: 'MANCHESTER, PA',
-    //   //                 start: '2023-03-29 14:15:00',
-    //   //                 end: '2023-03-29T14:15:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'DEPARTED TERMINAL',
-    //   //                 location: 'YORK, PA',
-    //   //                 start: '2023-03-29 19:48:00',
-    //   //                 end: '2023-03-29T19:48:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'ARRIVED AT TERMINAL',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-30 00:37:00',
-    //   //                 end: '2023-03-30T00:37:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'OUT FOR DELIVERY',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-30 09:03:00',
-    //   //                 end: '2023-03-30T09:03:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'OUT FOR DELIVERY',
-    //   //                 location: 'SYRACUSE, NY',
-    //   //                 start: '2023-03-31 08:50:00',
-    //   //                 end: '2023-03-31T08:50:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'DELIVERED',
-    //   //                 location: 'LOWVILLE, NY',
-    //   //                 start: '2023-03-31 14:22:00',
-    //   //                 end: '2023-03-31T14:22:00',
-    //   //               },
-    //   //               {
-    //   //                 description: 'ETA WINDOW',
-    //   //                 location: 'LOWVILLE, NY',
-    //   //                 start: '2023-03-31 16:22:00',
-    //   //                 end: '2023-03-31T17:22:00',
-    //   //               },
-    //   //             ],
-    //   //           },
-    //   //         },
-    //   //       },
-    //   //       {
-    //   //         result: {
-    //   //           pro: 531041028456789,
-    //   //           errorMessage: 'We are unable to find this shipment.',
-    //   //         },
-    //   //       },
-    //   //     ],
-    //   //   };
-    //   //   const result = data.shipmentStatus[0]?.result;
-    //   //   this.gridData = [
-    //   //     {
-    //   //       description: 'Shipper created a label',
-    //   //       location: 'Erie PA, US',
-    //   //       start: '2024-09-11 18:44:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Departed from Facility',
-    //   //       location: 'Erie PA, US',
-    //   //       start: '2024-09-11 20:10:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Arrived at Facility',
-    //   //       location: 'New Stanton PA, US',
-    //   //       start: '2024-09-11 23:44:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Departed from Facility',
-    //   //       location: 'New Stanton PA, US',
-    //   //       start: '2024-09-12 03:48:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Arrived at Facility',
-    //   //       location: 'Sharonville OH, US',
-    //   //       start: '2024-09-12 09:19:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Departed from Facility',
-    //   //       location: 'Sharonville OH, US',
-    //   //       start: '2024-09-12 14:23:00',
-    //   //     },
-
-    //   //     {
-    //   //       description: 'Arrived at Facility',
-    //   //       location: 'Lexington KY, US',
-    //   //       start: '2024-09-12 15:57:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Processing at UPS Facility',
-    //   //       location: 'Lexington KY, US',
-    //   //       start: '2024-09-12 19:12:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Out For Delivery Today',
-    //   //       location: 'Lexington KY, US',
-    //   //       start: '2024-09-13 09:05:00',
-    //   //     },
-    //   //     {
-    //   //       description: 'Delivered',
-    //   //       location: 'PARIS KY US',
-    //   //       start: '2024-09-13 10:15:00',
-    //   //     },
-
-    //   //     // Additional rows here...
-    //   //   ].map((item, index) => ({
-    //   //     ...item,
-    //   //     colorClass: this.getColorClass(item.description), // Assign color dots
-    //   //   }));
-
-    //   //   //this.showGrid = true;
-    //   //   this.messages.push({
-    //   //     author: 'bot',
-    //   //     content: this.gridData,
-    //   //     type: 'json-array-track-ups',
-    //   //   });
-    //   // } else {
-    //   //   const words: string[] = this.value.split(' ');
-    //   //   let custommsg: any =
-    //   //     'I am unable to locate the tracking number ' + words[1] + '.';
-
-    //   //   this.messages.push({
-    //   //     author: 'user',
-    //   //     content: custommsg,
-    //   //     type: 'custom-text',
-    //   //   });
-    //   // }
-    // } 
-    else {
+                  const columnWidth =
+                    this.utilityService.calculateColumnWidths(data);
+                  this.conversation.next([
+                    new Message(
+                      'bot',
+                      {
+                        keys: keys,
+                        content: this.gridData,
+                        copilotInputMsg: msg,
+                        columnWidths: columnWidth,
+                        alignmentKeys: alignmentKeys,
+                        carrier:
+                          getShipStatus.CarrierDetails['Carrier'].toLowerCase(),
+                        tracking: this.gridData[0].TrackingNumber,
+                      },
+                      'copilot-simple-json-array'
+                    ),
+                  ]);
+                },
+                error: (err) => {
+                  console.error('Error fetching shipping status:', err);
+                },
+              });
+          } else {
+            this.sendBotResponse('No Tracking Details Found');
+          }
+        } catch (error) {}
+      });
+    } else {
       this.callInferenceAPI(msg);
     }
   }
@@ -1981,136 +919,197 @@ export class CopilotchatbotService {
 
     return transformedData;
   };
-  isNumber(value: any): boolean {
-    const identifyDataType = !isNaN(parseFloat(value)) && isFinite(value);
-    return identifyDataType;
-  }
+
   private callInferenceAPI(msg: string) {
     this.messages.push({ author: 'user', content: msg, type: 'text' });
+    if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship']) && !this.containsKeywordShip(msg, ['SHIPTo','Shipto','shipto'])) {
+      this.askQuestion(msg).subscribe({
+        next: (data) => {
+          // Verify 'details' key exists and is an object
 
-    this.askQuestion(msg).subscribe({
-      next: (data) => {
-        // Verify 'details' key exists and is an object
-        if (data && data.length > 0) {
-          if (
-            data[0].hasOwnProperty('details') &&
-            typeof data[0].details === 'object'
-          ) {
-            this.gridData = data;
-            this.copilotColumns = this.utilityService.getCopilotColumns();
-            // const widths = this.utilityService.calculateColumnWidths(data, this.copilotColumns);
-            const transformedData = this.buildDataArray(
-              data,
-              this.utilityService
-            );
-            // this.calculateWidthsAndEmit(transformedData, this.copilotColumns, 'copilot-json-array');
-            const columnWidth =
-              this.utilityService.calculateColumnWidths(transformedData);
-            const firstFiveColumnWidth =
-              columnWidth['Request ID'] +
-              columnWidth['Created Date'] +
-              columnWidth['Ship Date'] +
-              columnWidth['Shipment Type'] +
-              columnWidth['Carrier Name'];
-            this.conversation.next([
-              new Message(
-                'bot',
-                {
-                  content: transformedData,
-                  copilotInputMsg: msg,
-                  columnWidths: columnWidth,
-                  firstFiveColumnWidth: firstFiveColumnWidth,
-                },
-                'copilot-json-array'
-              ),
-            ]);
-            // this.messages.push({ author: 'bot', content: this.gridData, type: 'copilot-json-array' });
-            this.cdr.detectChanges();
-          } else {
-            const keys = Object.keys(data[0]);
-            this.gridData = data;
-            const alignmentKeys = keys.reduce((acc, key) => {
-              // Check if all values for this key are numeric
-              const isNumeric = data.every((item) => this.isNumber(item[key]));
-              if (isNumeric) {
-                acc[key] = true; // Store alignment as 'right' for numeric keys
-              } else {
-                acc[key] = false; // Default to 'left' alignment for non-numeric keys
-              }
-              return acc;
-            }, {});
-            // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
-            const columnWidth = this.utilityService.calculateColumnWidths(data);
-            this.conversation.next([
-              new Message(
-                'bot',
-                {
-                  keys: keys,
-                  content: this.gridData,
-                  copilotInputMsg: msg,
-                  columnWidths: columnWidth,
-                  alignmentKeys: alignmentKeys,
-                },
-                'copilot-simple-json-array'
-              ),
-            ]);
-          }
-        } else if (
-          data.hasOwnProperty('type') &&
-          data.type === 'LABEL_MULTIPLE'
-        ) {
-          this.conversation.next([
-            new Message(
-              'bot',
-              {
-                successLabel: [
+          if (data && data.length > 0) {
+            if (
+              data[0].hasOwnProperty('details') &&
+              typeof data[0].details === 'object'
+            ) {
+              this.gridData = data;
+              this.copilotColumns = this.utilityService.getCopilotColumns();
+              // const widths = this.utilityService.calculateColumnWidths(data, this.copilotColumns);
+              const transformedData = this.buildDataArray(
+                data,
+                this.utilityService
+              );
+              // this.calculateWidthsAndEmit(transformedData, this.copilotColumns, 'copilot-json-array');
+              const columnWidth =
+                this.utilityService.calculateColumnWidths(transformedData);
+              const firstFiveColumnWidth =
+                columnWidth['Request ID'] +
+                columnWidth['Created Date'] +
+                columnWidth['Ship Date'] +
+                columnWidth['Shipment Type'] +
+                columnWidth['Carrier Name'];
+              this.conversation.next([
+                new Message(
+                  'bot',
                   {
-                    shippingDocuments: [
-                      {
-                        contentType: data.type, // The type is already 'LABEL'
-                        docType: 'PNG', // Assuming the docType is PNG, adjust as needed
-                        encodedLabel: data.label, // Use the base64-encoded string from the API
-                      },
-                    ],
+                    content: transformedData,
+                    copilotInputMsg: msg,
+                    columnWidths: columnWidth,
+                    firstFiveColumnWidth: firstFiveColumnWidth,
                   },
-                ],
-                copilotInputMsg: msg,
-              },
-              'shipping-label-array'
-            ),
-          ]);
-        } else if (data.hasOwnProperty('type') && data.type === 'LABEL') {
-          this.conversation.next([
-            new Message(
-              'bot',
-              {
-                contentType: data.type, // The type is already 'LABEL'
-                status: data.status,
-                docType: 'PNG', // Assuming the docType is PNG, adjust as needed
-                encodedLabel: data.label, // Use the base64-encoded string from the API
-                copilotInputMsg: msg,
-              },
-              'shipping-label'
-            ),
-          ]);
-        }else if(data.hasOwnProperty('type') && data.type === 'RATE'){
-          // do nothing as it is handled else where 
-        } else {
-          this.sendBotResponse('Sorry, I could not understand your query.');
-        }
-      },
-      error: (error) => {
-        console.error('Error calling Inference API:', error);
-        this.sendBotResponse('Error processing your request.');
-      },
-    });
+                  'copilot-json-array'
+                ),
+              ]);
+              // this.messages.push({ author: 'bot', content: this.gridData, type: 'copilot-json-array' });
+              this.cdr.detectChanges();
+            } else {
+              const keys = Object.keys(data[0]);
+              this.gridData = data;
+              const alignmentKeys = keys.reduce((acc, key) => {
+                // Check if all values for this key are numeric
+                const isNumeric = data.every((item) =>
+                  this.isNumber(item[key])
+                );
+                if (isNumeric) {
+                  acc[key] = true; // Store alignment as 'right' for numeric keys
+                } else {
+                  acc[key] = false; // Default to 'left' alignment for non-numeric keys
+                }
+                return acc;
+              }, {});
+              // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
+              const columnWidth =
+                this.utilityService.calculateColumnWidths(data);
+              this.conversation.next([
+                new Message(
+                  'bot',
+                  {
+                    keys: keys,
+                    content: this.gridData,
+                    copilotInputMsg: msg,
+                    columnWidths: columnWidth,
+                    alignmentKeys: alignmentKeys,
+                    carrier: 'no-track',
+                  },
+                  'copilot-simple-json-array'
+                ),
+              ]);
+            }
+          } else if (data.hasOwnProperty('type') && data.type === 'MULTIPLE') {
+            try {
+              const dataMsg = data.message;
+              const keys = Object.keys(dataMsg.addressDetails[0][1]);
+              const gridDataMsg = dataMsg.addressDetails; // Assuming this is the provided data
+              let formattedData: any[] = [];
+
+              // Loop through gridData and process each item
+              gridDataMsg.forEach((item: any) => {
+                // Extract the second element of the array (address details object)
+                if (
+                  Array.isArray(item) &&
+                  item[1] &&
+                  typeof item[1] === 'object'
+                ) {
+                  formattedData.push(item[1]);
+                }
+              });
+
+              const gridData = formattedData; // Assign the processed data to this.gridData
+              const alignmentKeys = keys.reduce((acc, key) => {
+                // Check if all values for this key are numeric
+                const isNumeric = gridData.every((item) =>
+                  this.isNumber(item[key])
+                );
+                if (isNumeric) {
+                  acc[key] = true; // Store alignment as 'right' for numeric keys
+                } else {
+                  acc[key] = false; // Default to 'left' alignment for non-numeric keys
+                }
+                return acc;
+              }, {});
+              // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
+              const columnWidth =
+                this.utilityService.calculateColumnWidths(gridData);
+              const firstFiveColumnWidth =
+                columnWidth[keys[0]] +
+                columnWidth[keys[1]] +
+                columnWidth[keys[2]] +
+                columnWidth[keys[3]] +
+                columnWidth[keys[4]];
+              this.conversation.next([
+                new Message(
+                  'bot',
+                  {
+                    keys: keys,
+                    content: gridData,
+                    copilotInputMsg: msg,
+                    columnWidths: columnWidth,
+                    alignmentKeys: alignmentKeys,
+                    firstFiveColumnWidth: firstFiveColumnWidth,
+                  },
+                  'copilot-selection-json-array'
+                ),
+              ]);
+            } catch (error) {
+              console.log('multiple error msg', error);
+            }
+          } else if (
+            data.hasOwnProperty('type') &&
+            data.type === 'LABEL_MULTIPLE'
+          ) {
+            this.conversation.next([
+              new Message(
+                'bot',
+                {
+                  successLabel: [
+                    {
+                      shippingDocuments: [
+                        {
+                          contentType: data.type, // The type is already 'LABEL'
+                          docType: 'PNG', // Assuming the docType is PNG, adjust as needed
+                          encodedLabel: data.label, // Use the base64-encoded string from the API
+                        },
+                      ],
+                    },
+                  ],
+                  copilotInputMsg: msg,
+                },
+                'shipping-label-array'
+              ),
+            ]);
+          } else if (data.hasOwnProperty('type') && data.type === 'LABEL') {
+            this.conversation.next([
+              new Message(
+                'bot',
+                {
+                  contentType: data.type, // The type is already 'LABEL'
+                  status: data.status,
+                  docType: 'PNG', // Assuming the docType is PNG, adjust as needed
+                  encodedLabel: data.label, // Use the base64-encoded string from the API
+                  copilotInputMsg: msg,
+                },
+                'shipping-label'
+              ),
+            ]);
+          } else if (data.hasOwnProperty('type') && data.type === 'RATE') {
+            // do nothing as it is handled else where
+          } else {
+            this.sendBotResponse('Sorry, I could not understand your query.');
+          }
+        },
+        error: (error) => {
+          console.error('Error calling Inference API:', error);
+          this.sendBotResponse('Error processing your request.');
+        },
+      });
+    }
   }
 
   private handlePackShipRequest(msg: string, msgwords: string[], type: string) {
     const hasSpaces = msg.includes(' ');
     if (hasSpaces) {
       const words = msg.split(' ');
-      this.conversation.next([new Message('user', msg, 'custom-text')]);
+      // this.conversation.next([new Message('user', msg, 'custom-text')]);
 
       setTimeout(() => {
         this.conversation.next([new Message('bot', '', 'svg-content')]);
@@ -2131,6 +1130,12 @@ export class CopilotchatbotService {
 
   private containsKeyword(value: string, keywords: string[]): boolean {
     return keywords.some((keyword) => value.includes(keyword));
+  }
+  private containsKeywordShip(value: string, keywords: string[]): boolean {
+    return keywords.some((keyword) => {
+      const regex = new RegExp(`\\b${keyword}\\b`, 'i'); // Match whole words, case-insensitive
+      return regex.test(value);
+    });
   }
   getBotMessage(question: string) {
     let answer = this.messageMap[question];
@@ -2247,7 +1252,10 @@ export class CopilotchatbotService {
 
           // Extract ItemsInfo from Packages or InternationalDetails
           // const incomingItemsInfo = data[0]?.details.Items || [];
-          const incomingItemsInfo = data[0]?.details.Packages.length === 0 ? data[0]?.details.Items : data[0]?.details.Packages[0].ItemsInfo;
+          const incomingItemsInfo =
+            data[0]?.details.Packages.length === 0
+              ? data[0]?.details.Items
+              : data[0]?.details.Packages[0].ItemsInfo;
 
           if (type == 'PACK') {
             let custommsg: any =
@@ -2304,9 +1312,9 @@ export class CopilotchatbotService {
               });
             });
             // this.packAllItems(this.shiprequest, 'SHIP', msg);
-            if(data[0]?.details.Packages.length !== 0){
-              this.makeAPIcallFeight(this.shipment,msg);
-            }else{
+            if (data[0]?.details.Packages.length !== 0) {
+              this.makeAPIcallFeight(this.shipment, msg);
+            } else {
               this.packAllItems(this.shiprequest, 'RATE', msg);
             }
           } else {
@@ -2332,6 +1340,8 @@ export class CopilotchatbotService {
               // If it doesn't exist, add it to products
               this.products.push({
                 product: item.ProductNo,
+                Description:item.Description,
+                Dimension:item.Dimension,
                 totalQuantity: parseInt(item.Quantity),
                 balanceQuantity: 0,
                 partialQuantity: parseInt(item.Quantity), // Initialize partial quantity
@@ -2428,7 +1438,11 @@ export class CopilotchatbotService {
                   IsDG: false,
                   UnitCost: '', // Map UnitCost if needed
                   UnitWeight: item.UnitWeight,
-                  Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension), // Map Dimension if available
+                  Dimension:
+                    item.Dimension === 'Select'
+                      ? ''
+                      : item.Dimension?.match(/\(([^)]+)\)/)?.[1] ||
+                        item.Dimension, // Map Dimension if available
                   HTSCode: '',
                   ECCN: '',
                   UN: '',
@@ -2453,7 +1467,11 @@ export class CopilotchatbotService {
               Sno: 1,
               HU: res.HU, // Example HU, map as needed
               Weight: totalWeight.toString(),
-              Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension, // Add dimension from response if available
+              Dimension:
+                res.ItemsInfo?.[0]?.Dimension === 'Select'
+                  ? ''
+                  : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] ||
+                    res.ItemsInfo?.[0]?.Dimension, // Add dimension from response if available
               PackageSpecialServiceTyeps: [],
             }));
 
@@ -2470,7 +1488,7 @@ export class CopilotchatbotService {
 
             console.log('Updated Shipment Data:', this.shipment);
             // Call BookShipment as before
-            this.makeAPIcallFeight(this.shipment,msg);
+            this.makeAPIcallFeight(this.shipment, msg);
 
             console.log(this.shipment);
           }
@@ -2526,7 +1544,7 @@ export class CopilotchatbotService {
 
       // Get dimension units from the first valid product, or default if not present
       const dimensionUnits =
-        this.products.length > 0 ? this.products[0].UnitWeight : '';
+        this.products.length > 0 ? this.products[0].DimensionUnits?this.products[0].DimensionUnits :'' : '';
 
       // Prepare the payload
       const payload = {
@@ -2535,7 +1553,7 @@ export class CopilotchatbotService {
           partialQuantity: product.balanceQuantity,
         })),
         SpecialServices: {},
-        Weightunits: totalWeight.toFixed(2), // Set the total weight, rounded to 2 decimal places
+        Weightunits: "LBS", // Set the total weight, rounded to 2 decimal places
         DimensionUnits: dimensionUnits, // Use dimension units from the first product
         id: this.idforHU,
         IsInternal: true,
@@ -2556,7 +1574,7 @@ export class CopilotchatbotService {
                   IsDG: false,
                   UnitCost: '', // Map UnitCost if needed
                   UnitWeight: item.UnitWeight || '',
-                  Dimension: item.Dimension || '', // Map Dimension if available
+                  Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension), // Map Dimension if available
                   HTSCode: '',
                   ECCN: '',
                   UN: '',
@@ -2576,12 +1594,12 @@ export class CopilotchatbotService {
                 },
               ],
               SpecialServices: {},
-              Weightunits: item.UnitWeight || '',
-              DimensionUnits: res.DimensionUnits,
+              Weightunits:  res?.Weightunits || 'LBS',
+              DimensionUnits: res?.DimensionUnits || 'IN' || '',
               Sno: 1,
               HU: res.HU, // Example HU, map as needed
               Weight: totalWeight.toString(),
-              Dimension: item.Dimension || '', // Add dimension from response if available
+              Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension, // Add dimension from response if available
               PackageSpecialServiceTyeps: [],
             }));
 
@@ -2592,7 +1610,7 @@ export class CopilotchatbotService {
 
             // Ensure Items (products) stay the same unless specifically updated
             delete shipmentData.Items;
-            
+
             // Assign the updated shipmentData back to this.shipment
             this.shipment = shipmentData;
 
@@ -2603,140 +1621,152 @@ export class CopilotchatbotService {
             // Call BookShipment as before
             let messagereturn: string = '';
             try {
-              this.xfservice.BookShipment(this.shiprequest,this.shiprequest.CarrierDetails.Carrier).pipe(
-                catchError((error) => {
-                  let errorMessage = 'An unexpected error occurred.';
-              
-                  // Check if the error response is HTML content
-                  if (typeof error.error === 'string' && error.error.startsWith('<!DOCTYPE html>')) {
-                    // Use a regular expression to capture the first line in the <pre> tag
-                    const firstLineMatch = error.error.match(/<pre>\s*([^<]+)<br>/);
-                    
-                    if (firstLineMatch && firstLineMatch[1]) {
-                      // Extracted first line message
-                      errorMessage = firstLineMatch[1].trim();
+              this.xfservice
+                .BookShipment(
+                  this.shiprequest,
+                  this.shiprequest.CarrierDetails.Carrier
+                )
+                .pipe(
+                  catchError((error) => {
+                    let errorMessage = 'An unexpected error occurred.';
+
+                    // Check if the error response is HTML content
+                    if (
+                      typeof error.error === 'string' &&
+                      error.error.startsWith('<!DOCTYPE html>')
+                    ) {
+                      // Use a regular expression to capture the first line in the <pre> tag
+                      const firstLineMatch =
+                        error.error.match(/<pre>\s*([^<]+)<br>/);
+
+                      if (firstLineMatch && firstLineMatch[1]) {
+                        // Extracted first line message
+                        errorMessage = firstLineMatch[1].trim();
+                      }
+                    } else if (error.message) {
+                      // Fallback to error message if available
+                      errorMessage = error.message;
                     }
-                  } else if (error.message) {
-                    // Fallback to error message if available
-                    errorMessage = error.message;
-                  }
-              
-                  // Send the extracted error message as a bot response
-                  const userMessage = new Message('bot', errorMessage, 'custom-text');
-                  this.conversation.next([userMessage]);
-              
-                  // Return an observable with a user-friendly error
-                  return of({ status: 'Error', message: errorMessage });
-                })
-              ).subscribe((shipresponse) => {
-                // Existing BookShipment logic
-                console.log(
-                  'Shipment_Response: ' + JSON.stringify(shipresponse)
-                );
-                let error = '';
-                const shippingDocument = shipresponse.shippingDocuments?.find(
-                  (doc: any) =>
-                    doc.contentType === 'LABEL' || doc.contentType === 'Label'
-                );
-                if (shippingDocument && shippingDocument.encodedLabel) {
-                  this.imagecode = this.sanitizer.bypassSecurityTrustResourceUrl(
-                    'data:application/pdf;base64,' + shippingDocument.encodedLabel
-                  );
-                  // this.conversation.next([
-                  //   new Message(
-                  //     'bot',
-                  //     {
-                  //       contentType: shippingDocument.contentType, // The type is already 'LABEL'
-                  //       status: shipresponse.status,
-                  //       docType: shippingDocument.docType, // Assuming the docType is PNG, adjust as needed
-                  //       encodedLabel: shippingDocument.encodedLabel, // Use the base64-encoded string from the API
-                  //       copilotInputMsg: msg,
-                  //     },
-                  //     'shipping-label'
-                  //   ),
-                  // ]);
-                  const userMessage = new Message(
-                    'bot',
-                    {
-                      docType: shippingDocument.docType, 
-                      content:this.imagecode,
-                    },
-                    'image'
-                  );
-                  setTimeout(() => {
-                    this.conversation.next([userMessage]);
-                    
-                  }, 200);
-                }
-                if (shipresponse.status == 'Error') {
-                  shipresponse.Errors.forEach((err: any) => {
-                    error = err;
-                    messagereturn = err;
+
+                    // Send the extracted error message as a bot response
                     const userMessage = new Message(
                       'bot',
-                      messagereturn,
+                      errorMessage,
                       'custom-text'
                     );
                     this.conversation.next([userMessage]);
-                    return error;
-                  });
-                } else if (shipresponse.status == 'Success') {
-                  this.shiprequest = shipresponse;
-                  console.log(shipresponse);
-                  this.shipment = shipresponse.HeaderInfo.Status = 'Shipped';
 
-                  // Object.keys(this.shiprequest.HeaderInfo).forEach((key) => {
-
-                  //     console.log(key + '   ' + this.shiprequest.HeaderInfo[key])
-                  //     this.shiprequest[key] = this.shiprequest.HeaderInfo[key]
-
-                  //     console.log(this.shiprequest[key])
-                  //   })
-
-                  //   Object.keys(this.shiprequest.CarrierDetails).forEach((key) => {
-
-                  //     console.log(key + '   ' + this.shiprequest.CarrierDetails[key])
-                  //     this.shiprequest[key] = this.shiprequest.CarrierDetails[key]
-
-                  //     console.log(this.shiprequest[key])
-                  //   })
-
-                  var manifestship = JSON.parse(
-                    JSON.stringify(this.shiprequest)
+                    // Return an observable with a user-friendly error
+                    return of({ status: 'Error', message: errorMessage });
+                  })
+                )
+                .subscribe((shipresponse) => {
+                  // Existing BookShipment logic
+                  console.log(
+                    'Shipment_Response: ' + JSON.stringify(shipresponse)
                   );
-
-                  this.xfservice
-                    .SaveShipment(manifestship)
-                    .subscribe((sdata) => {
-                      this.messageService.add({
-                        key: 'tc',
-                        severity: 'success',
-                        summary: 'Shipment',
-                        detail: 'Shipment Processed Successfully',
-                      });
-                      let successmsg = 'Shipment Processed Successfully';
-                      messagereturn = successmsg;
-                      const botMessage = new Message(
+                  let error = '';
+                  const shippingDocument = shipresponse.shippingDocuments?.find(
+                    (doc: any) =>
+                      doc.contentType === 'LABEL' || doc.contentType === 'Label'
+                  );
+                  if (shippingDocument && shippingDocument.encodedLabel) {
+                    this.imagecode =
+                      this.sanitizer.bypassSecurityTrustResourceUrl(
+                        'data:application/pdf;base64,' +
+                          shippingDocument.encodedLabel
+                      );
+                    // this.conversation.next([
+                    //   new Message(
+                    //     'bot',
+                    //     {
+                    //       contentType: shippingDocument.contentType, // The type is already 'LABEL'
+                    //       status: shipresponse.status,
+                    //       docType: shippingDocument.docType, // Assuming the docType is PNG, adjust as needed
+                    //       encodedLabel: shippingDocument.encodedLabel, // Use the base64-encoded string from the API
+                    //       copilotInputMsg: msg,
+                    //     },
+                    //     'shipping-label'
+                    //   ),
+                    // ]);
+                    const userMessage = new Message(
+                      'bot',
+                      {
+                        docType: shippingDocument.docType,
+                        content: this.imagecode,
+                      },
+                      'image'
+                    );
+                    setTimeout(() => {
+                      this.conversation.next([userMessage]);
+                    }, 200);
+                  }
+                  if (shipresponse.status == 'Error') {
+                    shipresponse.Errors.forEach((err: any) => {
+                      error = err;
+                      messagereturn = err;
+                      const userMessage = new Message(
                         'bot',
                         messagereturn,
                         'custom-text'
                       );
-                      
-                      setTimeout(() => {
-                        this.conversation.next([botMessage]);
-                        this.loadingService.hide();
-                      }, 2000);
+                      this.conversation.next([userMessage]);
+                      return error;
                     });
-                }
+                  } else if (shipresponse.status == 'Success') {
+                    this.shiprequest = shipresponse;
+                    console.log(shipresponse);
+                    this.shipment = shipresponse.HeaderInfo.Status = 'Shipped';
 
-                console.log(
-                  'Shipment_Response: ' + JSON.stringify(shipresponse)
-                );
-              });
-            } catch (error) {
-              
-            }
-            
+                    // Object.keys(this.shiprequest.HeaderInfo).forEach((key) => {
+
+                    //     console.log(key + '   ' + this.shiprequest.HeaderInfo[key])
+                    //     this.shiprequest[key] = this.shiprequest.HeaderInfo[key]
+
+                    //     console.log(this.shiprequest[key])
+                    //   })
+
+                    //   Object.keys(this.shiprequest.CarrierDetails).forEach((key) => {
+
+                    //     console.log(key + '   ' + this.shiprequest.CarrierDetails[key])
+                    //     this.shiprequest[key] = this.shiprequest.CarrierDetails[key]
+
+                    //     console.log(this.shiprequest[key])
+                    //   })
+
+                    var manifestship = JSON.parse(
+                      JSON.stringify(this.shiprequest)
+                    );
+
+                    this.xfservice
+                      .SaveShipment(manifestship)
+                      .subscribe((sdata) => {
+                        this.messageService.add({
+                          key: 'tc',
+                          severity: 'success',
+                          summary: 'Shipment',
+                          detail: 'Shipment Processed Successfully',
+                        });
+                        let successmsg = 'Shipment Processed Successfully';
+                        messagereturn = successmsg;
+                        const botMessage = new Message(
+                          'bot',
+                          messagereturn,
+                          'custom-text'
+                        );
+
+                        setTimeout(() => {
+                          this.conversation.next([botMessage]);
+                          this.loadingService.hide();
+                        }, 2000);
+                      });
+                  }
+
+                  console.log(
+                    'Shipment_Response: ' + JSON.stringify(shipresponse)
+                  );
+                });
+            } catch (error) {}
 
             console.log(this.shipment);
           }
@@ -2748,7 +1778,7 @@ export class CopilotchatbotService {
           // Show error toast
         }
       );
-      this.products=[];
+      this.products = [];
     }
   }
 
@@ -2805,20 +1835,19 @@ export class CopilotchatbotService {
             deducted: false, // Add any other necessary fields
             Quantity: item.Quantity,
             UnitWeight: item.UnitWeight,
-            Dimension: item.Dimension
+            Dimension: item.Dimension,
           });
         });
-        if(docdata[0]?.details.Packages.length !== 0){
-          this.makeAPIcallFeight(this.shipment,msg);
-        }else{
+        if (docdata[0]?.details.Packages.length !== 0) {
+          this.makeAPIcallFeight(this.shipment, msg);
+        } else {
           this.packAllItems(this.shiprequest, 'RATE', msg);
         }
-
       }
     });
   }
 
-  makeAPIcallFeight(shipment,msg): void {
+  makeAPIcallFeight(shipment, msg): void {
     this.FreightShopResult = [];
     this.xfservice.getLocationMasterData().subscribe((data) => {
       this.LocationMasterData = data;
@@ -2952,22 +1981,33 @@ export class CopilotchatbotService {
                   });
                   console.log('Combined Responses:', this.FreightShopResult);
                   const rateData = this.FreightShopResult;
-                  const formattedData = rateData.map(item => {
-                    const publishedFreight =  Number(item.publishedFreight).toFixed(2);
-                    const discountFreight =  Number(item.discountFreight*0.7).toFixed(2);
-                    return{
+                  const formattedData = rateData.map((item) => {
+                    const publishedFreight = Number(
+                      item.publishedFreight
+                    ).toFixed(2);
+                    const discountFreight = Number(
+                      item.discountFreight * 0.7
+                    ).toFixed(2);
+                    return {
                       Carrier: item.Carrier,
                       serviceName: item.serviceName,
                       publishedFreight: `$${publishedFreight}`,
                       discountFreight: `$${discountFreight}`,
-                      expectedDeliveryDate: this.utilityService.formatDateToMMDDYYYYWithDay(item.expectedDeliveryDate),
-                      transitDays: this.utilityService.getTransitDays(item.expectedDeliveryDate)
-                    }});
+                      expectedDeliveryDate:
+                        this.utilityService.formatDateToMMDDYYYYWithDay(
+                          item.expectedDeliveryDate
+                        ),
+                      transitDays: this.utilityService.getTransitDays(
+                        item.expectedDeliveryDate
+                      ),
+                    };
+                  });
                   const rateColumns = this.utilityService.getRateColumns();
                   // const widths = this.utilityService.calculateColumnWidths(data, this.copilotColumns);
                   // const transformedData = this.buildDataArray( rateData,this.utilityService);
                   // this.calculateWidthsAndEmit(rateData, rateColumns,'copilot-rate-json-array');
-                  const columnWidth = this.utilityService.calculateColumnWidths(formattedData);
+                  const columnWidth =
+                    this.utilityService.calculateColumnWidths(formattedData);
                   const firstFiveColumnWidth =
                     columnWidth['Carrier'] +
                     columnWidth['serviceName'] +
@@ -3189,7 +2229,7 @@ export class CopilotchatbotService {
       // API call to fetch shipping information
       this.ShipNowService.doShippingbyNameCopilot(refactor).subscribe(
         (res) => {
-          // Success handling 
+          // Success handling
           console.log(res);
           if (res.responseCode === '1001') {
             let resmsg: any = `I cannot find any company with the name ${refactor[1]}, please enter the full name.`;

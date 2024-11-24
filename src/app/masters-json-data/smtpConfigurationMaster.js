@@ -1,5 +1,7 @@
 export const smtpConfigurationMaster = {
     configKey: 'smtpconfiguration',
+    isFilterAvail: true,
+    loadBasedOnLocation: true,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",
@@ -41,7 +43,7 @@ export const smtpConfigurationMaster = {
       },
       {
         "header": "User ID",
-        "fieldName": "userId",
+        "fieldName": "UserId",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -111,7 +113,7 @@ export const smtpConfigurationMaster = {
         serverName: "SMTP Server Name",
         portNumber: "Port No",
         email: "Email",
-        userId: "User ID",
+        UserId: "User ID",
         password: "Password",
         emailPriority: "Email Priority",
         userEmail: "User Email",
@@ -148,9 +150,10 @@ export const smtpConfigurationMaster = {
             type: 'text',
           },
           {
-            name: "userId",
+            name: "UserId",
             label: 'User ID',
             type: 'text',
+            editDisable: true
           },
           {
             name: "password",

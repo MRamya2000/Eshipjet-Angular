@@ -1,5 +1,7 @@
 export const productsMaster = {
     configKey: 'products',
+    isFilterAvail: true,
+    loadBasedOnLocation: true,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",

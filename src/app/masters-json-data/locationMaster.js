@@ -1,5 +1,7 @@
 export const locationMaster = {
     configKey: "location",
+    isFilterAvail: false,
+    loadBasedOnLocation: false,
     documentCountList: {
         total: "totalRecords",
         active: "totalActive",
@@ -88,7 +90,7 @@ export const locationMaster = {
             datatype: "string",
         },
         {
-            header: "Weight Units",
+            header: "Weight Unit",
             fieldName: "weightunit",
             fieldType: "Textbox",
             editable: false,
@@ -104,7 +106,7 @@ export const locationMaster = {
             datatype: "string",
         },
         {
-            header: "Dimension Units",
+            header: "Dimension Unit",
             fieldName: "dimensionunit",
             fieldType: "Textbox",
             editable: false,
@@ -148,33 +150,19 @@ export const locationMaster = {
         ZipCode: "Zip Code",
         IsActive: "Is Active",
         LocationId: "Location Id",
-        weightunit: "weightunit",
-        AddressLine1: "Address Line1",
-        AddressLine2: "Address Line2",
+        weightunit: "Weight Unit",
+        AddressLine1: "Address Line 1",
+        AddressLine2: "Address Line 2",
         LocationName: "Location Name",
-        dimensionunit: "dimensionunit",     
-        shipFromTax: "ship From Tax",
-        mailRoomPhone: "mail Room Phone",
-        mailRoomEmail: "mail Room Email",
-        mailRoomContact: "mail Room Contact",
+        dimensionunit: "Dimension Unit",     
     },
     formFieldSections: [
         {
             img: "assets/images/ph_address-book-bold.png",
             label: "Name and Contact",
             masterFormFields: [
-                {
-                    name: "LocationId",
-                    label: "Location Name",
-                    type: "dropdown",
-                    options: [],
-                    mappedOptionList: "location",
-                    optionLabel: "LocationName",
-                    optionValue: "LocationId",
-                    isActionable: true,
-                    bindData: false,
-                },
-                { name: "LocationName", type: "text", label: "Location Name" },
+                { name: "LocationId", type: "text", label: "Location Code", editDisable: true },
+                { name: "LocationName", type: "text", label: "Location Name"},
                 { name: "Contact", type: "text", label: "Contact Name" },
                 { name: "Phone", type: "text", label: "Phone" },
                 { name: "Email", type: "text", label: "Email" },
@@ -229,7 +217,7 @@ export const locationMaster = {
                 {
                     name: "dimensionunit",
                     type: "dropdown",
-                    label: "Dimension Units",
+                    label: "Dimension Unit",
                     options: [
                         { label: "CM", value: "CM" },
                         { label: "IN", value: "IN" },
@@ -251,6 +239,4 @@ export const locationMaster = {
     popupAddFormHeader: "Add Location",
     popupEditFormHeader: "Update Location",
     pageTitle: "Locations",
-
-    limitValues: ["Length", "Width", "Height"],
 };

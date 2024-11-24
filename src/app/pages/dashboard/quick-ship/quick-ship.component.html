@@ -58,13 +58,13 @@
       <div class="icon-container">
         <!-- Filter icon on the left -->
         <div>
-            <img class="filter-icon" src="assets/icon/filter.png" alt="Filter"
-                style="font-size: 18px; vertical-align: middle;"  />
+            <img class="filter-icon"  pTooltip="Filter" tooltipPosition="top" src="assets/icon/filter.png" alt="Filter"
+                style="font-size: 18px; vertical-align: middle;" (click)="filterOverlay.toggle($event)"   />
         </div>
 
         <!-- Share and settings icons on the right -->
         <div class="text-right">
-            <img class="download-icon" src="assets/icon/download.png" alt="Download"
+            <img class="download-icon"  pTooltip="Download" (click)="exportToExcel()" tooltipPosition="top" src="assets/icon/download.png" alt="Download"
                 style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
             <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
                 (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
@@ -83,108 +83,67 @@
      </div> -->
   </div>
 </div>
-<div class="filterPopup" >
-  <p-overlayPanel #op [showCloseIcon]="true" class="filterPopupCss"  [dismissable]="true" [style]="{width: '60%'}">
-    <!-- <img src="../../assets/images/close-icon.png" class="closeImg" (click)="this.filterPopup = false" /> -->
-      <div style="clear: both;"></div> 
-      <div class="grid m-0 p-fluid pt-0">
-        <div class="col-12 md:col-3 pr-3">
-          <div class="p-field">
-            <div>
-              <label for="locationName">Location Name</label>
-            </div>
-            <div class="pt-2">
-              <p-dropdown id="locationName" [options]="locationOptions" class="dropDownCss" [(ngModel)]="selectedLocation"
-              optionLabel="LocationName" optionValue="LocationId" (onChange)="onLocationChange($event)"></p-dropdown>
-            </div>
+<div class="filterPopup">
+  <p-overlayPanel #filterOverlay [showCloseIcon]="true"
+  [ngClass]="{'light-theme': currentTheme === 'light', 'dark-theme': currentTheme === 'dark'}"
+   class="filterPopupCss" [dismissable]="true"
+   [style]="{
+    width: '60%',
+    'background-color': currentTheme === 'dark' ? '#212121' : '#f9f9f9',
+    color: currentTheme === 'dark' ? '#fff' : '#333'
+  }">
+    <div class="grid m-0 p-fluid pt-0">
+      <div *ngFor="let filter of filterFields" class="col-12 md:col-3 pr-3">
+        <div class="p-field">
+          <div>
+            <label [for]="filter.id">{{ filter.label }}</label>
           </div>
-        </div>
-        <div class="col-12 md:col-3 pr-3">
-          <div class="p-field">
-            <div>
-              <label for="Carrier">Carrier</label>
-            </div>
-            <div class="pt-2">
-              <p-dropdown id="Carrier" [options]="carrierOptions" class="dropDownCss" [(ngModel)]="selectedCarrier" optionLabel="CarrierName" optionValue="id"
-              ></p-dropdown>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 md:col-3 pr-3">
-          <div class="p-inputgroup p-input-icon-right">
-            <div>
-              <label class="delivery-title">Ship From </label>
-            </div>
-            <div class="pt-2">
-              <p-calendar [(ngModel)]="filters['shipDateFrom']" [iconDisplay]="'input'" class="calendarCss" [showIcon]="true"
-              [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
-            </div>
-          </div>
-        </div>
-        <div class="col-12 md:col-3 pr-3">
-          <div class="p-inputgroup p-input-icon-right">
-            <div>
-              <label class="delivery-title">Ship To</label>
-            </div>
-            <div class="pt-2">
-              <p-calendar [(ngModel)]="filters['shipDateTo']" [iconDisplay]="'input'" class="calendarCss" [showIcon]="true" 
-              [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
-            </div>
-          </div>
-        </div>
-    
-      </div>
-      <div class="grid m-0 p-fluid pt-1">
-    
-        <div class="col-12 md:col-3 pr-3">
-          <div class="p-field">
-            <div>
-              <label for="costCenter">Cost Center</label>
-            </div>
-            <div class="pt-2">
-              <p-dropdown id="costCenter" [options]="costCenterOptions" class="dropDownCss" [(ngModel)]="selectedCostCenter" optionLabel="label" optionValue= "value"
-             ></p-dropdown>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 md:col-3 pr-3">
-          <div class="p-inputgroup p-input-icon-right">
-            <div>
-              <label for="user">User</label>
-            </div>
-            <div class="search-container pt-2">
-                <input id="user" type="text" pInputText class="inputTextCss" [(ngModel)]="user" maxlength="30" />
-                <i class="pi pi-search search-icon"></i>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 md:col-3 pr-3">
-          <div class="p-field">
-            <div>
-              <label for="Status">Status</label>
-            </div>
-            <div class="pt-2">
-              <p-dropdown id="Status" [options]="statusOptions" class="dropDownCss" [(ngModel)]="selectedStatus" optionLabel="description" optionValue="id"
-              ></p-dropdown>
-            </div>
+          <div class="pt-2">
+            <ng-container [ngSwitch]="filter.type">
+              <p-dropdown
+                *ngSwitchCase="'dropdown'"
+                [id]="filter.id"
+                [options]="filter.options"
+                class="dropDownCss"
+                [(ngModel)]="filter.selectedValue"
+                [optionLabel]="filter.optionLabel"
+                [optionValue]="filter.optionValue">
+              </p-dropdown>
+              <input
+                *ngSwitchCase="'text'"
+                [id]="filter.id"
+                pInputText
+                class="inputTextCss"
+                [(ngModel)]="filter.selectedValue"
+                [placeholder]="filter.placeholder" />
+              <p-calendar
+                *ngSwitchCase="'calendar'"
+                [(ngModel)]="filter.selectedValue"
+                [dateFormat]="'dd/mm/yy'"
+                [showIcon]="true"
+                inputId="filter.id">
+              </p-calendar>
+            </ng-container>
           </div>
         </div>
       </div>
-    
-      <div class="d-flex p-fluid justify-content-end pr-3 pt-2">
-        <div class="flex flex-end">
-          <div class="p-d-flex footer-reset pr-4">
-            <p-button styleClass="text-primary" label="Reset"></p-button>
-        </div>
-            <div class="p-d-flex footer-apply">
-                <p-button  label="Apply"></p-button> 
-            </div>
-        </div>
+    </div>
+    <!-- <div class="d-flex p-fluid justify-content-end pr-3 pt-2">
+      <div>
+        <p-button label="Reset" (click)="resetFilters()"></p-button>
+        <p-button label="Apply" (click)="applyFilters()"></p-button>
       </div>
-    </p-overlayPanel>
+    </div> -->
+    <div class="p-d-flex apply-div pr-3 pt-2">
+      <div class="footer-reset">
+          <p-button class="p-d-flex footer-cancel pr-4" (click)="resetFilters()" label="Reset"></p-button>
+      </div>
+      <div class="footer-apply">
+          <p-button label="Apply" (click)="applyFilters()"></p-button>
+      </div>
+  </div>
+  </p-overlayPanel>
 </div>
-
-
 <!-- <p-sidebar position="right" [modal]="true" [(visible)]="displaySidebar"> -->
   <p-sidebar position="right"  [dismissible]="false" [style]="{'width': '65%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false" [(visible)]="displaySidebar">
     <ng-template pTemplate="header">
@@ -376,14 +335,43 @@
 </p-sidebar>
 
 
-<p-dialog  [(visible)]="isImageDialogVisible" showHeader="false" [modal]="true" 
+<!-- <p-dialog  [(visible)]="isImageDialogVisible" showHeader="false" [modal]="true" 
 [style]="{'width': '30%','margin-top':'-5px !important'}" styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
 <div class="sidebar-header">
   <h3 style="margin-right: 10px !important;">Carrier Label</h3>
   <button type="button" pButton icon="pi pi-times" (click)="onImageDialogHide()"
     class="ui-button-secondary ui-button-sm close-btn mr-3"></button>
 </div> 
-<div style="width: 100%; display: flex; align-items: center; justify-content: center;">
+<div style="width: 100%; display: flex; align-items: center; justify-content: center;box-shadow: 0px 4px 10.7px 5px rgba(255, 255, 255, 0.12) !important;">
+    <img *ngIf="isImageDialogVisible" [src]="previewUrl" style="width: 53vh; object-fit: contain;" />
+    <iframe *ngIf="isPdfDialogVisible" [src]="previewUrl" style="width: 100%; height:90vh"></iframe>
+  </div>
+</p-dialog> -->
+<p-dialog [(visible)]="isPdfDialogVisible" showHeader="false" [modal]="true" 
+[style]="{'width': '30%'}"  styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
+  
+  <div class="sidebar-header">
+    <h3 style="margin-right: 10px !important;">Carrier Label</h3>
+    <button type="button" pButton icon="pi pi-times" (click)="onImageDialogHide()"
+      class="ui-button-secondary ui-button-sm close-btn mr-3"></button>
+  </div>
+
+  <div style="width: 100%; height: 82.5vh; display: flex; align-items: center; justify-content: center;margin-top: -25px;">
+    <!-- Use iframe to render the PDF -->
+    <iframe *ngIf="isPdfDialogVisible" [src]="previewUrl" width="100%" height="100%" frameborder="0"></iframe>
+  </div>
+</p-dialog>
+
+<!-- If image is not PDF, render the image -->
+<p-dialog [(visible)]="isImageDialogVisible" showHeader="false" [modal]="true" 
+  [style]="{'width': '30%', 'margin-top':'-5px !important'}" styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
+  <div class="sidebar-header">
+    <h3 style="margin-right: 10px !important;">Carrier Label</h3>
+    <button type="button" pButton icon="pi pi-times" (click)="onImageDialogHide()"
+      class="ui-button-secondary ui-button-sm close-btn mr-3"></button>
+  </div>
+  
+  <div style="width: 100%; display: flex; align-items: center; justify-content: center;">
     <img *ngIf="isImageDialogVisible" [src]="previewUrl" style="width: 53vh; object-fit: contain;" />
   </div>
 </p-dialog>

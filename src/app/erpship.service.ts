@@ -840,21 +840,14 @@ export class ERPSHIPService {
     });
   }
 
-  getMasters(formName): Observable<any> {
-    const data = {
-      filters: {
-        locationid: '',
-        rowstart: 0,
-        rowend: 50,
-      },
-    };
+  getMasters(formName, payload): Observable<any> {
     const headers = {
       'content-type': 'application/json',
       'X-CSRF-Token': 'Fetch',
     };
     return this.http.post<any>(
       this.sourceurl + '/masterOperations/getmasterdata/' + formName,
-      data,
+      payload,
       { headers }
     );
   }
@@ -892,4 +885,17 @@ export class ERPSHIPService {
         id
     );
   }
+
+  postPasswordMasters(data): Observable<any> {
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+    return this.http.post<any>(
+      this.sourceurl + '/masterOperations/updatepwd', 
+      data,
+      { headers }
+    );
+  }
+  
 }
