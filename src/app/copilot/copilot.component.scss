@@ -2074,7 +2074,33 @@ body {
     height:98vh;
   }
 }
-
 .hidevisibility {
   visibility: hidden;
+}
+
+#image_gallery ::ng-deep .g-nav-next, 
+#image_gallery ::ng-deep .g-nav-prev {
+  top: 5% !important;
+}
+
+#image_gallery::ng-deep .g-nav-prev {
+  left: 0.6em !important;
+}
+
+#image_gallery ::ng-deep .g-nav-next {
+  left: 3em !important;
+  right: unset !important;
+}
+
+#image_gallery ::ng-deep gallery-image img {
+  padding: 1em 0 1em 0;
+}
+
+#image_gallery {
+  width: 25vw !important;
+}
+
+#image_gallery ::ng-deep .g-nav-next svg, 
+#image_gallery ::ng-deep .g-nav-prev svg {
+  fill: #000;
 }

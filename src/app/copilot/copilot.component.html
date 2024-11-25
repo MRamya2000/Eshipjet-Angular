@@ -424,12 +424,12 @@
               </div>
 
 
-              <div *ngIf="shippingLabelDetails.successLabel.length > 0"
+              <div id="image_gallery" *ngIf="shippingLabelDetails.successLabel.length > 0"
                 [ngClass]="{'shipping-label-array-closed': isSidebarOpen, 'shipping-label-array-open': !isSidebarOpen}">
 
                 <!-- <gallery gallerize   [items]="galleryImages" ></gallery> -->
                 <!-- Gallery Section -->
-                <gallery gallerize thumbPosition="left" [items]="message.content.galleryImages"></gallery>
+                <gallery gallerize [items]="message.content.galleryImages" [thumb]="false"></gallery>
                 <!-- Feedback and Download All section -->
                 <div *ngIf="shippingLabelDetails.successLabel.length > 0" class="action-icons"
                   style="margin-top: 20px;">
@@ -440,9 +440,6 @@
 
                 </div>
               </div>
-
-
-
             </ng-container>
 
           </div>
@@ -452,12 +449,12 @@
               <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type != 'text')}">
                 <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
               </div>
-              <div *ngIf="message.content.status"
+              <div id="image_gallery" *ngIf="message.content.status"
                 [ngClass]="{'shipping-label-array-closed': isSidebarOpen, 'shipping-label-array-open': !isSidebarOpen}">
 
                 <!-- <gallery gallerize   [items]="galleryImages" ></gallery> -->
                 <!-- Gallery Section -->
-                <gallery gallerize thumbPosition="left" [items]="message.content.galleryImages"></gallery>
+                <gallery gallerize [items]="message.content.galleryImages" [thumb]="false"></gallery>
 
                 <!-- <img [src]="message.content.galleryImages[0].data.src" alt="Shipping Label" /> -->
                 <!-- Feedback and Download All section -->
