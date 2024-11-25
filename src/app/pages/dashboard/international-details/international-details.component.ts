@@ -185,7 +185,7 @@ export class InternationalDetailsComponent implements OnInit {
           ecc: internationalHU?.ECCN ?? '',
           uom: internationalHU?.UOM ?? '',
           currency: internationalHU?.Currency ?? '',
-          countryOfMFR: internationalHU?.CountryOfMFR ?? '',
+          countryOfMFR: internationalHU?.CountryofOrigin ?? '',
           harmonized: internationalHU?.ItemInfo[i]?.HTSCode ?? '',
           weight: internationalHU?.ItemInfo[i]?.UnitWeight ?? '',
           unitValue: internationalHU?.ItemInfo[i]?.UnitCost ?? '',
@@ -197,7 +197,7 @@ export class InternationalDetailsComponent implements OnInit {
           isSerial: internationalHU?.ItemInfo[i]?.IsSerial,
           partialQuantity: internationalHU?.ItemInfo[i]?.Partial,
           product: internationalHU?.ItemInfo[i]?.ProductNo,
-          totalQuantity: internationalHU?.ItemInfo[i]?.Quantity
+          totalQuantity: internationalHU?.ItemInfo[i]?.Quantity,
         };
         this.packedItems.push(newPackItem);
       }
@@ -291,26 +291,27 @@ export class InternationalDetailsComponent implements OnInit {
           // Prepare the new pack item based on the data received
           for (let j = 0; j < internationalHU?.length; j++) {
             idCount += 1;
-            for (let i = 0; i < internationalHU?.[j]?.orginalProductData.ItemsInfo.length; i++) {
+            for (let i = 0; i < internationalHU?.[j]?.ItemsInfo.length; i++) {
               const newPackItem = {
-                HU: internationalHU[j]?.orginalProductData?.HU ?? '',
-                licenseNo: internationalHU[j]?.orginalProductData?.licenseNo ?? '',
-                ecc: internationalHU[j]?.orginalProductData?.ecc ?? '',
-                uom: internationalHU[j]?.orginalProductData?.uom ?? '',
-                currency: internationalHU[j]?.orginalProductData?.currency ?? '',
-                countryOfMFR: internationalHU[j]?.orginalProductData?.countryOfMFR ?? '',
-                harmonized: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.HTSCode ?? '',
-                weight: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.unitWeight ?? '',
-                unitValue: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.unitCost ?? '',
-                balanceQuantity: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.balanceQuantity,
-                description: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.description,
-                dimensionvalue: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.dimensionvalue,
-                epc: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.epc,
-                isDG: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.isDG,
-                isSerial: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.isSerial,
-                partialQuantity: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.partialQuantity,
-                product: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.product,
-                totalQuantity: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.totalQuantity,
+                HU: internationalHU[j]?.HU ?? '',
+                licenseNo: internationalHU[j]?.licenseNo ?? '',
+                ecc: internationalHU[j]?.ItemsInfo[i]?.ecc ?? '',
+                uom: internationalHU[j]?.ItemsInfo[i]?.UOM ?? '',
+                currency: internationalHU[j]?.ItemsInfo[i]?.currency ?? '',
+                countryOfMFR: internationalHU[j]?.ItemsInfo[i]?.CountryofOrigin ?? '',
+                harmonized: internationalHU[j]?.ItemsInfo[i]?.HTSCode ?? '',
+                weight: internationalHU[j]?.ItemsInfo[i]?.unitWeight ?? '',
+                unitValue: internationalHU[j]?.ItemsInfo[i]?.unitCost ?? '',
+                balanceQuantity: internationalHU[j]?.ItemsInfo[i]?.balanceQuantity,
+                description: internationalHU[j]?.ItemsInfo[i]?.description,
+                dimensionvalue: internationalHU[j]?.ItemsInfo[i]?.dimensionvalue,
+                dimension: internationalHU[j]?.ItemsInfo[i]?.dimension,
+                epc: internationalHU[j]?.ItemsInfo[i]?.epc,
+                isDG: internationalHU[j]?.ItemsInfo[i]?.isDG,
+                isSerial: internationalHU[j]?.ItemsInfo[i]?.isSerial,
+                partialQuantity: internationalHU[j]?.ItemsInfo[i]?.partialQuantity,
+                product: internationalHU[j]?.ItemsInfo[i]?.product,
+                totalQuantity: internationalHU[j]?.ItemsInfo[i]?.totalQuantity,
                 id: idCount,
               };
               this.packedItems.push(newPackItem);

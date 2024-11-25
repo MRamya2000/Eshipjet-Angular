@@ -272,7 +272,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           isDG: productItem[i]['IsDG'] ?? false,
           unitWeight: productItem[i]?.UnitWeight || '',
           unitCost: productItem[i]?.UnitCost || '',
-          HTSCode: productItem[i]?.HTSCode || ''
+          HTSCode: productItem[i]?.HTSCode || '',
+          CountryofOrigin: productItem[i]?.CountryofOrigin || '',
+          UOM: productItem?.[i]?.UOM || '',
         };
         this.products.push(newProduct);
       }
@@ -295,7 +297,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             isDG: packProduct[j]['IsDG'] ?? false,
             unitWeight: productItem[i]?.UnitWeight || '',
             unitCost: productItem[i]?.UnitCost || '',
-            HTSCode: productItem[i]?.HTSCode || ''
+            HTSCode: productItem[i]?.HTSCode || '',
+            CountryofOrigin:  productItem[i]?.CountryofOrigin || '',
+            UOM: productItem?.[i]?.UOM || '',
           };
           packProductList.push(newPack);
         }
@@ -309,7 +313,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           class: '',
           tracking: packItem[i]['TrackingNumber'] ?? '',
           ItemsInfo: packProductList,
-          ERPHandlingUnit: packItem[i]?.ItemsInfo?.[0]?.['ERPHandlingUnit']
+          ERPHandlingUnit: packItem[i]?.ItemsInfo?.[0]?.['ERPHandlingUnit'],
         };
         this.packedItems.push(newPack);
       }
@@ -608,6 +612,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         partialQuantity: item.Partial || 0,
         s: item.s || false,
         isDG: item.isDG || false,
+        CountryofOrigin:  item?.CountryofOrigin || '',
       };
       this.products.push(newProduct);
     });
@@ -896,7 +901,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           tracking: response.tracking || '',
           ItemsInfo: response.ItemsInfo,
           id: response.id,  // Store the ID for future reference,
-          orginalProductData: response
         });
         this.dataService.setPackingInfoData(this.packedItems);
         this.sharedService.updateinternationalHU(this.packedItems);
@@ -1011,6 +1015,10 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       unitCost: product?.UnitCost || '',
       HTSCode: product?.HTSCode || '',
       dimension: product?.Dimension || '',
+      CountryofOrigin:  product?.countryofOrigin || '',
+      UOM:  product?.UOM || '',
+
+
     };
     // Check if the product is not empty and index i is valid
     this.products.push(mappedProduct);
@@ -1301,7 +1309,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           balanceQuantity: this.products[existingProductIndex].balanceQuantity + item.partialQuantity,
           partialQuantity: 0,
           s: item.s,
-          isDG: item.isDG
+          isDG: item.isDG,
+          CountryofOrigin:  item?.CountryofOrigin ?? '',
+          UOM: item?.UOM || '',
         };
       } else {
         // Add new product at the first index
@@ -1453,7 +1463,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             HTSCode: response?.HTSCode,
             unitCost: response?.unitCost,
             unitWeight: response?.unitWeight,
-            orginalProductData: response
           });
         }
         this.UpdatePackage(response, 'pack');
@@ -2107,7 +2116,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             dimension: response.ItemsInfo?.[0]?.dimension || '',
             ItemsInfo: response.ItemsInfo,
             id: response.id,
-            orginalProductData: response,
             selectRow:false
           });
         }
@@ -2244,7 +2252,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           dimension: response.ItemsInfo?.[0]?.dimension || '',
           ItemsInfo: response.ItemsInfo,
           id: response.id,  // Store the ID for future reference,
-          orginalProductData: response,
           selectRow: false
         });
         this.dataService.setPackingBoxInfoData(this.packedBoxItems);
@@ -2647,7 +2654,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             HTSCode: response?.HTSCode,
             unitCost: response?.unitCost,
             unitWeight: response?.unitWeight,
-            orginalProductData: response
           });
         }
         this.UpdatePallet(response, 'pack');
@@ -2780,7 +2786,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           tracking: response.tracking || '',
           ItemsInfo: response.ItemsInfo,
           id: response.id,  // Store the ID for future reference,
-          orginalProductData: response
         });
         this.dataService.setPackingPalletInfoData(this.packedPalletItems);
         //this.sharedService.updateinternationalHU(this.packedPalletItems);
