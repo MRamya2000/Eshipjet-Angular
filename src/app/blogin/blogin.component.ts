@@ -75,7 +75,7 @@ export class bLoginComponent implements OnInit {
         this.isValid = false;
         if(error.error.status === false)
         {
-          this.warningPopup.showWarning('Failed to login.Please check username and password');
+          this.warningPopup.showWarning(error.error.message);
         }
 
       });
