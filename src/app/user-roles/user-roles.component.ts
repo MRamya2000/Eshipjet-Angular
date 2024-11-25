@@ -108,6 +108,7 @@ export class UserRolesComponent implements OnInit {
   masterList: any[];
   moduleList: any[];
   xLocationId: any;
+  rolesRefreshFlag: boolean = false;
 
   constructor(private xfservice: ERPSHIPService,
     private userdata: UserDataService,
@@ -214,6 +215,7 @@ export class UserRolesComponent implements OnInit {
       this.isEditFlag = false
       this.zIndexService.setZIndex(true);
       this.resetForm()
+      this.rolesRefreshFlag= true;
       this.addRoleFlag = true;
       this.showSidebarOverlay = true;
     }
@@ -223,12 +225,14 @@ export class UserRolesComponent implements OnInit {
   handleSidebarHide() {
     this.showSidebarOverlay = false;
     this.addRoleFlag = false;
+    this.rolesRefreshFlag= false;
     this.zIndexService.setZIndex(false);
 
   }
   editRole(data) {
     this.isEditFlag = true
     this.zIndexService.setZIndex(true);
+    this.rolesRefreshFlag= true;
     this.addRoleFlag = true;
     this.showSidebarOverlay = true;
     this.roleFormData = JSON.parse(JSON.stringify(data));
