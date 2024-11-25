@@ -26,6 +26,11 @@ import { CookieService } from 'ngx-cookie-service';
 import { incotermsMaster } from '../masters-json-data/incotermsMaster';
 import { dimensionsMaster } from '../masters-json-data/dimensionMaster';
 import { paymentTypesMaster } from '../masters-json-data/paymentTypesMaster';
+import {locationMaster} from '../masters-json-data/locationMaster';
+import {countriesMaster} from '../masters-json-data/countriesMaster';
+import {euCountriesMaster} from '../masters-json-data/euCountriesMaster';
+import {costCenterMaster} from '../masters-json-data/costCenterMaster';
+import {addressBookMaster} from '../masters-json-data/addressBookMaster';
 
 
 
@@ -57,6 +62,11 @@ export class CommonMasterComponent {
     incotermsMaster,
     dimensionsMaster,
     paymentTypesMaster,
+    locationMaster,
+    countriesMaster,
+    euCountriesMaster,
+    costCenterMaster,
+    addressBookMaster
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
@@ -65,6 +75,8 @@ export class CommonMasterComponent {
  @ViewChild('ot') overlayPanel: OverlayPanel;
  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
  @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
+ @ViewChild('filterOverlay') filterOverlay: OverlayPanel;
+
 
  columns:any;
  mandatoryColumns:any;
@@ -113,6 +125,10 @@ export class CommonMasterComponent {
   popupAddFormHeader: any;
   popupEditFormHeader: any;
   formValueLimitations: any;
+  clickedSplitBtn: string = "";
+  filteredLocationId: any;
+  isFilterAvail: boolean;
+  loadBasedOnLocation: any;
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -120,6 +136,7 @@ export class CommonMasterComponent {
     private zIndexService : ZIndexService,
     private route: ActivatedRoute,
     private cookieService: CookieService,
+    private cdr: ChangeDetectorRef,
 
   ) {
   }
@@ -157,6 +174,8 @@ export class CommonMasterComponent {
     this.dataFromRoute = this.route.data.subscribe(({ masterName }) => {
       this.currentMaster = this.multipleMasters[masterName];
       this.ConfigKey = this.currentMaster?.configKey;
+      this.isFilterAvail= this.currentMaster?.isFilterAvail;
+      this.loadBasedOnLocation= this.currentMaster?.loadBasedOnLocation;
       this.columns = this.currentMaster?.columns;
       this.mandatoryColumns = this.currentMaster?.mandatoryColumns;
       this.popupAddFormHeader = this.currentMaster?.popupAddFormHeader;
@@ -197,45 +216,19 @@ export class CommonMasterComponent {
   }
 
   loadData(){
-    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
-      let requiredMasterData = data.map(item=> item.details);
-        this.currentMasterDataBackup = requiredMasterData;
-        if(this.currentMasterDataBackup != undefined)
-          {
-        
-            this.currentMasterDataBackup.forEach((item: any) => {
-                item.buttonItem=this.generateItems(item);
-                const locationDetails= this.locationMasterData.location.find(location => location.LocationId === item.LocationId);
-              item.LocationName=locationDetails?.LocationName||null;
-            });
-            let filterStr = this.currentMaster?.thumbNailFilter;
-            const totalCount=this.currentMasterDataBackup.length;
-            const activeCount = this.currentMasterDataBackup.filter(item => {
-              let filterConfig = item?.hasOwnProperty(filterStr);
-              filterConfig = filterConfig ? filterStr : 'status';
-              return item?.[filterConfig];
-            }).length;
-            const inactiveCount = this.currentMasterDataBackup.filter(item => {
-              let filterConfig = item?.hasOwnProperty(filterStr);
-              filterConfig = filterConfig ? filterStr : 'status';
-              return !item?.[filterConfig];
-            }).length;
-            const documentCountList = {
-              [this.currentMaster.documentCountList?.total]: totalCount|| 0,
-              [this.currentMaster.documentCountList?.active] : activeCount|| 0,
-              [this.currentMaster.documentCountList?.inActive] : inactiveCount|| 0,
-            }
-            this.thumbnailDetails={
-              ...this.currentMaster?.thumbnailDetails,
-              documentCountList:documentCountList,
-            }
-            this.isDataLoaded = true;
-            this.masterPageData=this.currentMasterDataBackup
-          }
-    });
+    const payload = {
+      filters: {
+        "locationid": this.loadBasedOnLocation ? this.xLocationId : '',
+        "rowstart": 0,
+        "rowend": 50,
+      },
+    };
+    this.getMasterAPIService(payload);
+   this.resetFilter();
   }
-  masterSidebar(data){
+  masterSidebar(data,clickedBtn:any = {}){
     // this.isEditFlag=false
+    this.clickedSplitBtn = clickedBtn?.label || "Import Users";
     console.log(data);
     if(data === "Import")
     {
@@ -280,12 +273,14 @@ export class CommonMasterComponent {
     if(this.validform()){
       this.xfservice.postMasters(this.ConfigKey,this.masterFormData).subscribe(
         (response) => {
-          
+         
           this.ngOnInit()
           this. handleSidebarHide()
+        
+          
         },
         (error) => {
-  
+          this.warningPopup.showWarning(error?.error?.message);
         }
       );
     }
@@ -570,6 +565,69 @@ dimensionValidateInput(event: Event, fieldName) {
   this.masterFormData[fieldName]=filteredValue.toUpperCase(); 
  
 }
+
+resetFilter(){
+  this.filteredLocationId=this.xLocationId;
+}
+
+applyFilter(){
+  const payload = {
+    filters: {
+      "locationid": this.filteredLocationId,
+      "rowstart": 0,
+      "rowend": 50,
+    },
+  };
+ this.getMasterAPIService(payload)
+ this.filterOverlay.hide();
+
+}
+
+getMasterAPIService(payload){
+  this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
+    let requiredMasterData = data.map(item=> item.details);
+      this.currentMasterDataBackup = requiredMasterData;
+      if(this.currentMasterDataBackup != undefined)
+        {
+      
+          this.currentMasterDataBackup.forEach((item: any) => {
+              item.buttonItem=this.generateItems(item);
+              const locationDetails= this.locationMasterData?.location?.find(location => location?.LocationId === item?.LocationId);
+            item.LocationName=locationDetails?.LocationName||null;
+            if(this.ConfigKey=='users'){
+              const role= this.locationMasterData?.roles?.find(role => role?.code === item?.Role);
+              item.Role=role?.Name||null;
+            }
+            
+          });
+          let filterStr = this.currentMaster?.thumbNailFilter;
+          const totalCount=this.currentMasterDataBackup.length;
+          const activeCount = this.currentMasterDataBackup.filter(item => {
+            let filterConfig = item?.hasOwnProperty(filterStr);
+            filterConfig = filterConfig ? filterStr : 'status';
+            return item?.[filterConfig];
+          }).length;
+          const inactiveCount = this.currentMasterDataBackup.filter(item => {
+            let filterConfig = item?.hasOwnProperty(filterStr);
+            filterConfig = filterConfig ? filterStr : 'status';
+            return !item?.[filterConfig];
+          }).length;
+          const documentCountList = {
+            [this.currentMaster.documentCountList?.total]: totalCount|| 0,
+            [this.currentMaster.documentCountList?.active] : activeCount|| 0,
+            [this.currentMaster.documentCountList?.inActive] : inactiveCount|| 0,
+          }
+          this.thumbnailDetails={
+            ...this.currentMaster?.thumbnailDetails,
+            documentCountList:documentCountList,
+          }
+          this.isDataLoaded = true;
+          this.masterPageData=this.currentMasterDataBackup
+        }
+        this.cdr.detectChanges();
+  });
+}
+
 
 }
 

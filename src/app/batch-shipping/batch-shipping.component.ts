@@ -34,7 +34,7 @@ import { ShipNowService } from '../services/ship-now/ship-now.service';
 import { lastValueFrom } from 'rxjs';
 import { DomSanitizer } from '@angular/platform-browser';
 
-(pdfMake as any).vfs = pdfFonts.pdfMake.vfs;
+(pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -1670,64 +1670,6 @@ return (
   finishImport() {
     // Clear previous error messages or flags if necessary
     this.messageService.clear();
-  
-    // Validate Batch ID
-    // if (!this.batchId || this.batchId.trim() === '') {
-    //   this.messageService.add({
-    //     key: 'tc',
-    //     severity: 'error',
-    //     summary: 'Batch Shipment',
-    //     detail: 'Please enter the Batch ID',
-    //   });
-    //   return;
-    // }
-  
-    // Check if Batch ID already exists
-    // if(this.batchId != "")
-    // {
-    //   this.xfservice.checkBatchID(this.batchId).subscribe((sdata) => {
-    //     let exists = sdata[0]?.exists;
-    //     if (exists) {
-    //       this.messageService.add({
-    //         key: 'tc',
-    //         severity: 'error',
-    //         summary: 'Batch Shipment',
-    //         detail: `Batch ID ${this.batchId} already exists, please use a different Batch ID.`,
-    //       });
-    //       return;
-    //     }
-    
-    //     // Continue the validation after checking Batch ID existence
-    
-    //     // Validate Description
-    //     if (!this.description || this.description.trim() === '') {
-    //       this.messageService.add({
-    //         key: 'tc',
-    //         severity: 'error',
-    //         summary: 'Batch Shipment',
-    //         detail: 'Please enter the Batch description.',
-    //       });
-    //       return;
-    //     }
-    
-    //     // Validate File Upload (batchShipDetails)
-    //     if (!this.batchShipDetails || this.batchShipDetails.length === 0) {
-    //       this.messageService.add({
-    //         key: 'tc',
-    //         severity: 'error',
-    //         summary: 'Batch Shipment',
-    //         detail: 'Please upload the file.',
-    //       });
-    //       return;
-    //     }
-    
-    //     // If all validations pass, proceed with saving the shipment details
-    //     this.SaveBatchShipment('save', this.batchShipDetails);
-    
-    //     // Close the batch shipment modal and refresh the component
-    
-    //   });
-    // }
 
     if (!this.description || this.description.trim() === '') {
       this.messageService.add({

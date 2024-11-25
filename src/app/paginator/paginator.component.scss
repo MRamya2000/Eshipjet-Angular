@@ -1,4 +1,108 @@
-.custom-paginator {
+// .custom-paginator {
+//   display: flex;
+//   justify-content: flex-end; /* Keep the buttons on the right */
+//   align-items: center;
+//   padding: 10px;
+//   gap: 1rem;
+// }
+
+// .custom-paginator .left-label {
+//   margin-right: auto; /* Push the label to the left */
+//   font-family: AvenirNextCyrMedium !important;
+// }
+
+// ::ng-deep .custom-paginator button {
+//   margin: 0 5px;
+//   font-weight: normal !important;
+//   font-family: AvenirNextCyrMedium !important;
+// }
+
+::ng-deep .custom-paginator .p-element {
+  padding-left: 10px;
+  padding-right: 5px;
+  font-weight: normal !important;
+  font-family: AvenirNextCyrMedium !important;
+  color: white !important;
+}
+
+// ::ng-deep .pagination-labels {
+//   font-family: AvenirNextCyrMedium !important;
+// }
+
+
+// ::ng-deep .table>:not(caption)>*>* {
+//   padding: .5rem .5rem;
+//   color: white !important;
+//    background-color: transparent !important; 
+//   border-bottom-width: var(--bs-border-width);
+//   box-shadow: inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg)));
+// }
+
+// .records{
+//   padding: 10px;
+//   background-color: green;
+//   color: white;
+// }
+
+/* Styles for Quick Ship Page */
+.quick-ship-styles {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px;
+  gap: 1rem;
+}
+
+.quick-ship-styles .left-label
+ {
+  margin-right: auto;
+  font-family: AvenirNextCyrMedium !important;
+  padding: .5rem .5rem;
+  color: black !important;
+  background-color: transparent !important;
+  border-bottom-width: var(--bs-border-width);
+  box-shadow: inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg)));
+}
+
+.quick-ship-styles .table>:not(caption)>*>* {
+  padding: .5rem .5rem;
+  color: var(--bs-table-color-state, var(--bs-table-color-type, var(--bs-table-color)));
+  background-color: transparent !important; 
+  border-bottom-width: var(--bs-border-width);
+  box-shadow: inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg)));
+}
+
+
+.quick-ship-styles ::ng-deep button {
+  margin: 0 5px;
+  font-weight: normal !important;
+  font-family: AvenirNextCyrMedium !important;
+}
+
+.quick-ship-styles ::ng-deep .p-element {
+  padding-left: 10px;
+  padding-right: 5px;
+  font-weight: normal !important;
+  font-family: AvenirNextCyrMedium !important;
+  color: black !important;
+  background: transparent !important;
+}
+
+.quick-ship-styles .records {
+  padding: 5px 15px;
+  background-color: green;
+  color: black;
+}
+
+.quick-ship-styles ::ng-deep .pagination-labels {
+  font-family: AvenirNextCyrMedium !important;
+  background: transparent !important;
+  color: black !important;
+}
+
+
+/* Default Styles */
+.default-styles {
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -6,21 +110,52 @@
   padding-right: 0px !important;
 }
 
-::ng-deep .custom-paginator button {
+.default-styles ::ng-deep button {
   margin: 0 5px;
   font-weight: normal !important;
   font-family: AvenirNextCyrMedium !important;
 }
 
-::ng-deep .custom-paginator .p-element
-{
+.default-styles ::ng-deep .p-element {
   padding-left: 10px;
   padding-right: 5px;
   font-weight: normal !important;
   font-family: AvenirNextCyrMedium !important;
   color: #030927 !important;
-  
 }
-::ng-deep .pagination-labels{
+
+.default-styles ::ng-deep .pagination-labels {
   font-family: AvenirNextCyrMedium !important;
+}
+
+.dark-theme :host ::ng-deep .pagination-labels {
+  font-family: AvenirNextCyrMedium !important;
+  background: transparent !important;
+  color: white !important;
+}
+
+.dark-theme :host ::ng-deep .p-element {
+  padding-left: 10px;
+  padding-right: 5px;
+  font-weight: normal !important;
+  font-family: AvenirNextCyrMedium !important;
+  color: white !important;
+}
+
+.dark-theme :host ::ng-deep .p-element {
+  padding-left: 10px;
+  padding-right: 5px;
+  font-weight: normal !important;
+  font-family: AvenirNextCyrMedium !important;
+  color: white !important;
+}
+
+.dark-theme :host ::ng-deep .quick-ship-styles .left-label{
+  margin-right: auto;
+  font-family: AvenirNextCyrMedium !important;
+  padding: .5rem .5rem;
+  color: white !important;
+  background-color: transparent !important;
+  border-bottom-width: var(--bs-border-width);
+  box-shadow: inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg)));
 }

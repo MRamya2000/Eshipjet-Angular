@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PackShipV2Component } from './pack-ship-v2.component';
+import { bLoginComponent } from './blogin.component';
 
-describe('PackShipV2Component', () => {
-  let component: PackShipV2Component;
-  let fixture: ComponentFixture<PackShipV2Component>;
+describe('bLoginComponent', () => {
+  let component: bLoginComponent;
+  let fixture: ComponentFixture<bLoginComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PackShipV2Component ]
+      declarations: [ bLoginComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PackShipV2Component);
+    fixture = TestBed.createComponent(bLoginComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

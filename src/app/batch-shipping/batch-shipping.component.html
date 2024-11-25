@@ -26,7 +26,7 @@
                   </div>
                   <div class="col-9">  
                     <p-dropdown  [(ngModel)]="selectedBatchID"   (onChange)="onBatchSelect($event)" 
-                    placeholder="Select Batch ID" id="ordertype" [filter]="true" [options]="batchShipDetailsDropdown"></p-dropdown>
+                    placeholder="Select Batch ID" id="ordertype" [filter]="true" [options]="batchShipDetailsDropdown" #batchNumberDropdown  (onHide)="batchNumberDropdown.filterValue=''"></p-dropdown>
                   </div>
                 </div>               
               </div>

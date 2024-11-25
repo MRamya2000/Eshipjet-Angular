@@ -1,5 +1,7 @@
 export const incotermsMaster = {
     configKey: 'incoterms',
+     isFilterAvail: false,
+    loadBasedOnLocation: false,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",
@@ -7,14 +9,6 @@ export const incotermsMaster = {
     },
     thumbNailFilter:'IsActive',
     columns: [
-      {
-        "header": "Location Name",
-        "fieldName": "LocationName",
-        "fieldType": "Textbox",
-        "editable": false,
-        "visible": true,
-        "datatype": "string",
-      },
       {
         "header": "Incoterm",
         "fieldName": "code",
@@ -42,7 +36,6 @@ export const incotermsMaster = {
     ],
     
     mandatoryColumns: [
-      'Location Name',
       'Incoterm',
       'Status',
     ],
@@ -53,7 +46,6 @@ export const incotermsMaster = {
       splitBtnOptions:[{name:"importIncotermsClass",label:'Import Incoterms'}]
     },
     requiredMasterFormData: {
-        LocationId: "Location Name",
         code: "Incoterm",
         Name: "Description",
         IsActive: "Status"
@@ -62,21 +54,11 @@ export const incotermsMaster = {
       {
         masterFormFields: [
           {
-            name: "LocationId",
-            label: 'Location Name',
-            type: 'dropdown',
-            options: [],
-            mappedOptionList: 'location',
-            optionLabel: 'LocationName',
-            optionValue: 'LocationId',
-            isActionable:true,
-            bindData:false
-          },
-          {
             name: "code",
             label: 'Incoterm',
             type: 'text',
-            maxLength: '10'
+            maxLength: '10',
+            editDisable: true
           }, 
           {
             name: "Name",

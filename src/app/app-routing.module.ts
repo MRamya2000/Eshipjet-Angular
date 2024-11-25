@@ -1,15 +1,15 @@
 import { Component, NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LoginComponent } from './login/login.component';
+import { bLoginComponent } from './blogin/blogin.component';
+
 import { AppMainComponent } from './app-main/app-main.component';
 import { DashBoardComponent } from './dash-board/dash-board.component';
 import { DashBoardsComponent } from './dash-boards/dash-boards.component';
 import { DynamicformsComponent } from './dynamicforms/dynamicforms.component';
 import { FormOperationsComponent } from './form-operations/form-operations.component';
-import { XShipComponent } from './xship/xship.component';
 import { ShipRequestComponent } from './ship-request/ship-request.component';
 import { CarrierSpecialServiceConfigComponent } from './carrier-special-service-config/carrier-special-service-config.component';
-import { shipComponent } from './ship/ship.component';
 import { ManifestComponent } from './manifest/manifest.component';
 import { ConsolidationComponent } from './consolidation/consolidation.component';
 import { ConsolidationTemplateComponent } from './consolidation-template/consolidation-template.component';
@@ -18,8 +18,6 @@ import { RoutingguideComponent } from './routingguide/routingguide.component';
 import { RoutingGuideParametersComponent } from './routing-guide-parameters/routing-guide-parameters.component';
 import { RGFieldPriorityComponent } from './rgfield-priority/rgfield-priority.component';
 import { NewroutingruleComponent } from './newroutingrule/newroutingrule.component';
-import { PackshipComponent } from './packship/packship.component';
-import { PackShipV2Component } from './pack-ship-v2/pack-ship-v2.component';
 import { RoutingGuideDefaultsComponent } from './routing-guide-defaults/routing-guide-defaults.component';
 import { ShipNowComponent } from './ship-now/ship-now.component';
 import { ProductService } from './pages/dashboard/dashboard-table/productservice';
@@ -52,6 +50,7 @@ import { DefaultConfigurationComponent } from './default-configuration/default-c
 const routes: Routes = [
   { path: '', component: LoginComponent },
   { path: 'slogin', component: SloginComponent },
+  { path: 'blogin', component: bLoginComponent },
   { path: 'payment', component: PaymentComponent },
   {
     path: 'home',
@@ -105,12 +104,6 @@ const routes: Routes = [
         pathMatch: 'full',
       },
       { path: 'Manifest', component: ManifestComponent, pathMatch: 'full' },
-      { path: 'Ship', component: shipComponent, pathMatch: 'full' },
-      { path: 'PackShip', component: PackshipComponent, pathMatch: 'full' },
-      { path: 'PackShipV2', component: PackShipV2Component, pathMatch: 'full' },
-      // { path: 'ShipNow',    component: ShipNowComponent,   pathMatch: 'full',       },
-      { path: 'xShip', component: XShipComponent, pathMatch: 'full' },
-      { path: 'xShip/:id', component: XShipComponent, pathMatch: 'full' },
       {
         path: 'BatchShip',
         component: BatchShippingComponent,
@@ -133,8 +126,9 @@ const routes: Routes = [
       },
       {
         path: 'location',
-        component: LocationComponent,
+        component: CommonMasterComponent,
         pathMatch: 'full',
+        data:{masterName: 'locationMaster'}
       },
       {
         path: 'carriercatalog',
@@ -229,9 +223,9 @@ const routes: Routes = [
       },
       {
         path: 'costcenter',
-        component: CostCenterComponent,
+        component: CommonMasterComponent,
         pathMatch: 'full',
-        data:{masterName: 'costcenter'}
+        data:{masterName: 'costCenterMaster'}
       },
       {
         path: 'users',
@@ -241,13 +235,9 @@ const routes: Routes = [
       },
       {
         path: 'addressbook',
-        component: AddressBookComponent,
+        component: CommonMasterComponent,
         pathMatch: 'full',
-      },
-      {
-        path: 'roles',
-        component: UserRolesComponent,
-        pathMatch: 'full',
+        data:{masterName: 'addressBookMaster'}
       },
       {
         path: 'roles',
@@ -347,6 +337,18 @@ const routes: Routes = [
         path: 'defaultconfiguration',
         component: DefaultConfigurationComponent,
         pathMatch: 'full',
+      },
+      {
+        path: 'EUCountrylist',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'euCountriesMaster'}
+      },
+      {
+        path: 'countrylist',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        data:{masterName: 'countriesMaster'}
       },
       //  {
       //    path: 'Editor',SpecialService

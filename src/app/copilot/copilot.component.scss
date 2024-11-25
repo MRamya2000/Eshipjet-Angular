@@ -371,16 +371,12 @@ body {
 }
 
 .image-message-closed img {
-  max-width: 20%;
+
   border-radius: 5px;
-  margin-top: -5px;
-  /* Move the image closer to the text */
-  margin-bottom: -2rem;
-  /* Optional: Adjust if needed for bottom gap */
   display: block;
   clear: both;
   cursor: pointer;
-  /* Ensure the image is treated as a block element */
+
 }
 // .lowest-Freight {
 //   background-color: yellow;
@@ -847,7 +843,7 @@ body {
 
 .ship-image {
   width: 400px;
-  // height: 400px;
+  height: calc(60vh - 10px);
   img {
     width: 100%;
     height: 100%;
@@ -1018,6 +1014,16 @@ body {
 .p-dialog {
   max-height: 80vh; /* Adjust the height if needed */
 }
+.fedexlogo,  .dhlLogo, .uspslogo {
+  width: 50px;
+  height: 25px;
+  margin-right: 20px;
+}
+.upslogo{
+  width: 30px;
+  height: 25px;
+  margin-right: 20px;
+}
 
 // .message-container-open {
 //   margin-bottom: 10px; /* Adds some space between messages */
@@ -1031,12 +1037,12 @@ body {
   .svg-viewer {
     margin-bottom: 40px;
     padding: 10px;
-    border: 1px solid #ddd;
+    // border: 1px solid #ddd;
     border-radius: 5px;
     clear: both;
     position: relative;
-    left: 9%;
-    width: 83%;
+    // left: 9%;
+    // width: 83%;
   }
 }
 .chatboxcontainer {
@@ -1055,12 +1061,12 @@ body {
   .svg-viewer {
     margin-bottom: 40px;
     padding: 10px;
-    border: 1px solid #ddd;
+    // border: 1px solid #ddd;
     border-radius: 5px;
     clear: both;
     position: relative;
-    left: 8%;
-    width: 81%;
+    // left: 8%;
+    // width: 81%;
   }
 }
 .copilot-json-array-grid-open {
@@ -1070,12 +1076,12 @@ body {
   .svg-viewer {
     margin-bottom: 40px;
     padding: 10px;
-    border: 1px solid #ddd;
+    // border: 1px solid #ddd;
     border-radius: 5px;
     clear: both;
     position: relative;
-    left: 12% !important;
-    width: 79%;
+    // left: 12% !important;
+    // width: 79%;
   }
   .detail-message-open {
     display: flex;
@@ -1238,19 +1244,22 @@ body {
   }
 
   .image-message-open img {
-    max-width: 20%;
+    
     border-radius: 5px;
-    margin-top: -5px;
-    margin-bottom: -2rem;
+    
     display: block;
     clear: both;
     cursor: pointer;
-    margin-left: 12rem !important;
+    
   }
   .image-message-open,
   .image-message-closed {
     height: 210px;
     margin-bottom: 20px;
+
+  }
+  .image-message{
+    display: flex;
   }
   .json-array-grid-open {
     display: grid;
@@ -1282,16 +1291,19 @@ body {
   }
 
   .image-message-closed img {
-    max-width: 20%;
+
     border-radius: 5px;
-    margin-top: -5px;
-    margin-bottom: -2rem;
+  
     display: block;
     clear: both;
     cursor: pointer;
-    margin-left: 23rem !important;
+
   }
 
+  .carrierlabel-img{
+    max-height:14vw;
+    max-width: 45vw;
+  }
   .shipping-label-array-open {
     clear: both;
     display: flex;
@@ -1496,16 +1508,14 @@ body {
 }
 
 .image-message-open img {
-  max-width: 20%;
   border-radius: 5px;
-  margin-top: -5px;
-  margin-bottom: -2rem;
   display: block;
   clear: both;
   cursor: pointer;
-  margin-left: 10rem;
 }
-
+.image-message{
+  display: flex;
+}
 .copilot-flex-container {
   display: flex;
   flex-direction: row;
@@ -2063,4 +2073,8 @@ body {
   .chatbot-content{
     height:98vh;
   }
+}
+
+.hidevisibility {
+  visibility: hidden;
 }

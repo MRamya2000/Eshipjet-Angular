@@ -28,15 +28,16 @@
                       <label>Package Type</label>
                     </div>
                     <div class="col-3 pr-0">
-                      <p-dropdown formControlName="packingOptions" [options]="packagetypes" optionValue="code" optionLabel="Name" placeholder="Select"></p-dropdown>
+                      <p-dropdown formControlName="packingOptions" [options]="packagetypes" optionValue="code" optionLabel="Name"  placeholder="Select" [filter]="true" #packageTypeDropdown  (onHide)="packageTypeDropdown.filterValue=''"></p-dropdown>
                     </div>
                     <div class="col-3 text-right">
                       <label>Dimensions</label>
                     </div>
                     <div class="col-3 pr-0">
-                      <p-dropdown formControlName="dimensions" placeholder="Select"
-                                  (onChange)="onDimensionChange($event)" optionValue="diaplayValue"
-                                  optionLabel="diaplayValue" placeholder="Select" [options]="Dimensions"></p-dropdown>
+                      <p-dropdown formControlName="dimensions" placeholder="Select"  
+                      (onChange)="onDimensionChange($event)" optionValue="diaplayValue"
+                      optionLabel="diaplayValue"  placeholder="Select"  [options]="Dimensions" [filter]="true" #dimensionsDropdown  (onHide)="dimensionsDropdown.filterValue=''"></p-dropdown>
+                    </div>
                     </div>
                   </div>
                 </div>
@@ -253,7 +254,7 @@
             <div class="col-3 ps-0">
               <label>Scan Handling Unit</label>
             </div>
-            <div class="col-6">
+            <div class="col-6" [formGroup]="form">
               <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control" />
             </div>
           </div>

@@ -8,7 +8,7 @@
         <div class="form-group">
           <label for="shipMethod">Ship Method</label>
           <p-dropdown id="shipMethod" [options]="carrierData" optionLabel="CarrierName"  [(ngModel)]="shipment.CarrierDetails.Carrier"  name='selectedCarrier' [filter]="true"
-          filterBy="CarrierName" placeholder="Carrier" (onChange)="onCarrierChange($event)" ></p-dropdown>
+          filterBy="CarrierName" placeholder="Carrier" (onChange)="onCarrierChange($event)" #dropdown  (onHide)="dropdown.filterValue=''" ></p-dropdown>
         </div>
       </div>
   
@@ -16,8 +16,8 @@
       <div class="col-md-3">
         <div class="form-group">
           <label for="serviceType">Service Name</label>
-          <p-dropdown id="serviceType" [options]="carrierServiceData" (onChange)="onServiceChange($event.value)"  optionLabel="ServiceName" optionValue="ServiceCode" [(ngModel)]="shipment.CarrierDetails.ServiceName" name='selectedCarrierService' [filter]="true"
-          filterBy="ServiceName" placeholder="Service Name" ></p-dropdown>
+          <p-dropdown id="serviceType" [options]="carrierServiceData"  optionLabel="ServiceName" optionValue="ServiceCode" [(ngModel)]="shipment.CarrierDetails.ServiceName" name='selectedCarrierService' [filter]="true"
+          filterBy="ServiceName" placeholder="Service Name" #serviceDropdown  (onHide)="serviceDropdown.filterValue=''"></p-dropdown>
         </div>
       </div>
   
@@ -59,7 +59,9 @@
             [(ngModel)]="shipment.CarrierDetails.PaymentType"
             optionLabel="label"  
             name="PaymentType"(onChange)=paymentTypeOnChange($event.value)
-            placeholder="Payment Type">
+            placeholder="Payment Type"
+            [filter]="true"
+            #paymentDropdown  (onHide)="paymentDropdown.filterValue=''">
           </p-dropdown>
         </div>
       </div>
@@ -68,7 +70,7 @@
         <div class="form-group">
           <label for="costCenter">Cost Center</label>
           <p-dropdown id="costCenter" [options]="costCenter" [(ngModel)]="shipment.CarrierDetails.CostCenter"
-            optionLabel="name" optionValue="name" name="costcenter" placeholder="Cost Center">></p-dropdown>
+            optionLabel="name" optionValue="name" name="costcenter" [filter]="true" #costCenterDropdown  (onHide)="costCenterDropdown.filterValue=''" placeholder="Cost Center">></p-dropdown>
         </div>
       </div>
   
@@ -239,7 +241,7 @@
               <i [ngClass]="field.actionCls" *ngIf = "field.action" (click)="onIconClick($event,field)" class="fa fa-2x fa-pencil-square-o" style="font-size: 1.5rem"></i>
             </div>
             <p-calendar *ngIf = "field.type == 'date'" name={{field.name}} [(ngModel)]="additionalOptionsFormData[field.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay" [minDate]="todayDate" ></p-calendar>
-            <p-dropdown [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'" name={{field.name}} [options]="field.options" [(ngModel)]="additionalOptionsFormData[field.name]" (onChange)="onAddDetailsDropdownChange($event,field)"></p-dropdown>
+            <p-dropdown appendTo="body" [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'" name={{field.name}} [options]="field.options" [(ngModel)]="additionalOptionsFormData[field.name]" (onChange)="onAddDetailsDropdownChange($event,field)" #fieldDropdown  (onHide)="fieldDropdown.filterValue=''"></p-dropdown>
           </div>
         </div>
         <div *ngIf = "selectedCarrierData.length == 0" class="routeBill" ></div>

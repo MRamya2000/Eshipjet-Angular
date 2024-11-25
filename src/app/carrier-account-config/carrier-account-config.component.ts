@@ -28,6 +28,8 @@ export class CarrierAccountConfigComponent {
   @ViewChild('ot') overlayPanel: OverlayPanel;
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
+  @ViewChild('filterOverlay') filterOverlay: OverlayPanel;
+
   carrierAccountImport: boolean = false;
 
   isDataLoaded: boolean = false;
@@ -219,6 +221,7 @@ export class CarrierAccountConfigComponent {
   costCenterOptions: any;
   costCenter:any;
   costCenterCode:any;
+  filteredLocationId: string;
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -282,75 +285,15 @@ export class CarrierAccountConfigComponent {
   }
 
   loadcarrierAccount() {
-    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
-      this.carrierAccountDataBackup = data.map(item => item.details)
-      if (this.carrierAccountDataBackup != undefined) {
-        this.carrierAccountDataBackup.forEach((item: any) => {
-          item.buttonItem = this.generateItems(item);
-          const locationDetails = this.locationOptions.find(location => location.LocationId === item.LocationId);
-          item.LocationName = locationDetails?.LocationName || null;
-          const catalog_service=this.carrierCatalogOptions.find(catalog=>catalog.CarrierName==item.CarrierName)?.carrierservices||[]; 
-          for(let i=0; i < catalog_service.length; i++){
-            const filter= item.carrierServices.find(service=>
-              service.ServiceCode==catalog_service[i]?.ServiceCode)
-              
-            if(!filter){
-              item.carrierServices.push(catalog_service[i]);
-              item.IsupdatedFlag=true;
-            }else{
-              if(filter.ServiceName!=catalog_service[i]?.ServiceName){
-                filter.ServiceName=catalog_service[i]?.ServiceName;
-                item.IsupdatedFlag=true;
-              }
-              if(filter.ServiceCoverage!=catalog_service[i]?.ServiceCoverage){
-                filter.ServiceCoverage=catalog_service[i]?.ServiceCoverage;
-                item.IsupdatedFlag=true;
-              }
-              if(filter.ServiceCode!=catalog_service[i]?.ServiceCode){
-                filter.ServiceCode=catalog_service[i]?.ServiceCode;
-                item.IsupdatedFlag=true;
-              }if(filter.ConnectionType!=catalog_service[i]?.ConnectionType){
-                filter.ConnectionType=catalog_service[i]?.ConnectionType;
-                item.IsupdatedFlag=true;
-              } if(filter.ERPCarrierID!=catalog_service[i]?.ERPCarrierID){
-                filter.ERPCarrierID=catalog_service[i]?.ERPCarrierID;
-                item.IsupdatedFlag=true;
-              } 
-            }
-          }
-
-          for (let i = item.carrierServices.length - 1; i >= 0; i--) {
-            const serviceExists = catalog_service.some(catalogService => item.carrierServices[i].ServiceCode === catalogService.ServiceCode);
-            if (!serviceExists) {
-              item.carrierServices.splice(i, 1);
-              item.IsupdatedFlag=true;
-            }
-          }
-        });  
-        const totalCount = this.carrierAccountDataBackup.length;
-        const activeCount = this.carrierAccountDataBackup.filter(item => item.IsActive).length;
-        const inactiveCount = this.carrierAccountDataBackup.filter(item => !item.IsActive).length;
-
-        const documentCountList = {
-          'totalRecords': totalCount || 0,
-          'totalActive': activeCount || 0,
-          'totalInactive': inactiveCount || 0,
-        }
-        this.thumbnailDetails = {
-          Title: 'Carrier Account Configuration',
-          buttonName: 'Add Carrier Account',
-          splitbuttonName: "Carrier Accounts",
-          documentCountList: documentCountList,
-          totalCountLabel: 'Total Carrier Accounts'
-        }
-        this.isDataLoaded = true;
-        this.carrierAccountData = this.carrierAccountDataBackup
-      }
-
-      
-      
-    });
-
+    const payload = {
+      filters: {
+        "locationid": this.xLocationId,
+        "rowstart": 0,
+        "rowend": 50,
+      },
+    };
+   this.getMasterAPIService(payload);
+   this.resetFilter();
   }
   carrierAccountSidebar(data) {
     console.log(data);
@@ -448,20 +391,21 @@ export class CarrierAccountConfigComponent {
       'TrackURL': '',
       'Environment': 'Test',
       'CarrierType':'',
+      'Account':'',
+      'UserId':'',
+      'Password':'',
+      'AccessKey':'',
+      'MeterId':'',
+      'HubId':'',
+      'EDOC':'',
+      'FuelCharges':'',
+      'LabelType':'',
+      'ConnectionType':'',
       "carrierServices":  [{
         'ServiceName':'',
         'ERPServiceID': '',
         'ServiceCode':'',
         'ServiceCoverage':'Domestic',
-        'Account':'',
-        'UserId':'',
-        'Password':'',
-        'AccessKey':'',
-        'MeterId':'',
-        'HubId':'',
-        'EDOC':'',
-        'FuelCharges':'',
-        'LabelType':'',
         'IsActive':true,
       }],
       "IsActive": true,
@@ -671,5 +615,90 @@ export class CarrierAccountConfigComponent {
     this.carrierAccountsFormData.CarrierType=data.CarrierType;
 
     this.CloseSelectCarrierPopup();
+  }
+
+  resetFilter(){
+    this.filteredLocationId=this.xLocationId;
+  }
+
+  applyFilter(){
+    const payload = {
+      filters: {
+        "locationid": this.filteredLocationId,
+        "rowstart": 0,
+        "rowend": 50,
+      },
+    };
+   this.getMasterAPIService(payload)
+   this.filterOverlay.hide();
+
+  }
+
+  getMasterAPIService(payload){
+    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
+      this.carrierAccountDataBackup = data.map(item => item.details)
+      if (this.carrierAccountDataBackup != undefined) {
+        this.carrierAccountDataBackup.forEach((item: any) => {
+          item.buttonItem = this.generateItems(item);
+          const locationDetails = this.locationOptions.find(location => location.LocationId === item.LocationId);
+          item.LocationName = locationDetails?.LocationName || null;
+          const catalog_service=this.carrierCatalogOptions.find(catalog=>catalog.CarrierName==item.CarrierName)?.carrierservices||[]; 
+          for(let i=0; i < catalog_service.length; i++){
+            const filter= item.carrierServices.find(service=>
+              service.ServiceCode==catalog_service[i]?.ServiceCode)
+              
+            if(!filter){
+              item.carrierServices.push(catalog_service[i]);
+              item.IsupdatedFlag=true;
+            }else{
+              if(filter.ServiceName!=catalog_service[i]?.ServiceName){
+                filter.ServiceName=catalog_service[i]?.ServiceName;
+                item.IsupdatedFlag=true;
+              }
+              if(filter.ServiceCoverage!=catalog_service[i]?.ServiceCoverage){
+                filter.ServiceCoverage=catalog_service[i]?.ServiceCoverage;
+                item.IsupdatedFlag=true;
+              }
+              if(filter.ServiceCode!=catalog_service[i]?.ServiceCode){
+                filter.ServiceCode=catalog_service[i]?.ServiceCode;
+                item.IsupdatedFlag=true;
+              }if(filter.ConnectionType!=catalog_service[i]?.ConnectionType){
+                filter.ConnectionType=catalog_service[i]?.ConnectionType;
+                item.IsupdatedFlag=true;
+              } if(filter.ERPCarrierID!=catalog_service[i]?.ERPCarrierID){
+                filter.ERPCarrierID=catalog_service[i]?.ERPCarrierID;
+                item.IsupdatedFlag=true;
+              } 
+            }
+          }
+
+          for (let i = item.carrierServices.length - 1; i >= 0; i--) {
+            const serviceExists = catalog_service.some(catalogService => item.carrierServices[i].ServiceCode === catalogService.ServiceCode);
+            if (!serviceExists) {
+              item.carrierServices.splice(i, 1);
+              item.IsupdatedFlag=true;
+            }
+          }
+        });  
+        const totalCount = this.carrierAccountDataBackup.length;
+        const activeCount = this.carrierAccountDataBackup.filter(item => item.IsActive).length;
+        const inactiveCount = this.carrierAccountDataBackup.filter(item => !item.IsActive).length;
+
+        const documentCountList = {
+          'totalRecords': totalCount || 0,
+          'totalActive': activeCount || 0,
+          'totalInactive': inactiveCount || 0,
+        }
+        this.thumbnailDetails = {
+          Title: 'Carrier Account Configuration',
+          buttonName: 'Add Carrier Account',
+          splitbuttonName: "Carrier Accounts",
+          documentCountList: documentCountList,
+          totalCountLabel: 'Total Carrier Accounts'
+        }
+        this.isDataLoaded = true;
+        this.carrierAccountData = this.carrierAccountDataBackup
+      } 
+    });
   }
 }

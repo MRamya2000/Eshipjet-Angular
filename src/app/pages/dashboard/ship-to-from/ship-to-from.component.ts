@@ -220,6 +220,7 @@ export class ShipToFromComponent {
         this.shipment.ShipFrom = this.shipFromLocationBackup
       }
       this.dataService.setShipToFromData(this.shipment);
+      this.sharedService.updateShipment(this.shipment);
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.ngOnInit();
@@ -402,15 +403,22 @@ export class ShipToFromComponent {
     if (this.formType == 'ShipTo') {
       this.shipment = {
         ...this.shipment,
-        ShipTo: address
+        ShipTo: structuredClone(address)
       };
     } else if (this.formType == 'ShipFrom') {
       this.shipment = {
         ...this.shipment,
-        ShipFrom: address
+        ShipFrom: structuredClone(address)
       };
     }
+    const countryInfo = {
+      shipToCountry: this.shipment.ShipTo.COUNTRY,
+      shipFromCountry: this.shipment.ShipFrom.COUNTRY
+    }
+    // Notify other components about the update
+    this.sharedService.updateShipment(this.shipment);
     this.dataService.setShipToFromData(this.shipment);
+    this.sharedService.setShipmentCountryDetail(countryInfo);
     // this.showOverlay = false;
   };
 

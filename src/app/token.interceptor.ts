@@ -104,7 +104,7 @@ export class TokenInterceptor implements HttpInterceptor {
         }
       }),
       catchError((error: HttpErrorResponse) => {
-        const isLoginApi = request.url === `${environment.apiUrl}\User`;
+        const isLoginApi = request.url === `${environment.serviceapiUrl}\User`;
   
         if ((error.status === 401 || error.status === 403) && !isLoginApi) {
           if (!this.notificationShown) {

@@ -1,6 +1,7 @@
 import { Component, ViewChild, EventEmitter, Output, Input, OnInit, SimpleChanges } from '@angular/core';
 import { ERPSHIPService } from 'src/app/erpship.service';
 import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
+import { WarningPopupComponent } from '../warning-popup/warning-popup.component';
 
 @Component({
   selector: 'app-address-book-popup',
@@ -16,6 +17,9 @@ export class AddressBookPopupComponent implements OnInit {
   @Input() refreshFlag: boolean = false;
   @Output() onClose = new EventEmitter<any>();
   value: any; // This is the value to be returned
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+  
+
 
   AddressBook_dialog: boolean = false;
   addressbookcols: any = [
@@ -169,9 +173,15 @@ export class AddressBookPopupComponent implements OnInit {
   }
 
   emitResponse() {
-    this.onSelect.emit(this.selectedAddress); // Emit the selected row data
-    this.selectedAddress = null;
-    this.close();
+    if(this.selectedAddress) {
+      this.onSelect.emit(this.selectedAddress); // Emit the selected row data
+      this.selectedAddress = null;
+      this.close();
+    } 
+    // else {
+    //   this.warningPopup.showWarning('Please select address')
+    // }
+
   }
 
 

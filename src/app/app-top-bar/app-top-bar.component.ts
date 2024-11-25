@@ -2,7 +2,6 @@ import { ChangeDetectorRef, Component, OnInit, ViewChild, ElementRef, HostListen
 import { AppComponent } from '../app.component';
 import { AppMainComponent } from '../app-main/app-main.component';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { ChatbotComponent } from '../chatbot/chatbot.component';
 import { MenuItem, MessageService, PrimeNGConfig } from 'primeng/api';
 import { HttpClient } from '@angular/common/http';
 import { ERPSHIPService } from '../erpship.service';
@@ -20,6 +19,8 @@ import { Subscription } from 'rxjs';
 import { UserProfileService } from '../services/ user-profile.service';
 import { CookieService } from 'ngx-cookie-service';
 import { Dialog } from 'primeng/dialog';
+import { SharedService } from '../services/ship-now/shared.service';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 
 @Component({
   selector: 'app-topbar',
@@ -124,6 +125,21 @@ export class AppTopBarComponent implements OnDestroy {
   erpOptions: any;
   configFormData: any;
   configDataBackup: any;
+  
+  changePasswordFlag: boolean = false;
+  showCurrentPassword: boolean = false;
+  showNewPassword: boolean = false;
+  showConfirmPassword: boolean = false;
+ 
+  changePasswordData = {
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: ''
+  };
+  passwordError: string = '';
+  passwordMatchError: string = '';
+
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -156,7 +172,6 @@ export class AppTopBarComponent implements OnDestroy {
      // Open the dialog
   }
   onDataChange1(event:any){
-    debugger;
     this.dropdownClicked = true;
   }
   onDataChange(type){
@@ -197,7 +212,6 @@ export class AppTopBarComponent implements OnDestroy {
   constructor(
     public app: AppComponent,
     public appMain: AppMainComponent,
-    public chat: ChatbotComponent,
     private router: Router,
     private xfservice: ERPSHIPService,
     private columnConfigService: ColumnConfigService,
@@ -211,7 +225,10 @@ export class AppTopBarComponent implements OnDestroy {
     private sidenavService: SidenavService,
     private themeService: ThemeService,
     private cookieService: CookieService,
-    private elementRef: ElementRef
+    private elementRef: ElementRef,
+    private sharedService: SharedService,
+
+
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext')
     this.user['Image'] =
@@ -228,8 +245,9 @@ export class AppTopBarComponent implements OnDestroy {
       .getUserProfile(this.udetails['user_id'])
       .subscribe((data: any) => {
 
-        this.userProfile.setProfileTheme(data[0].details)
         if (data?.[0]?.details) {
+        this.userProfile.setProfileTheme(data?.[0]?.details)
+        
           // Clone details object to avoid mutating the original data
           const details = { ...data[0].details };
           
@@ -242,7 +260,8 @@ export class AppTopBarComponent implements OnDestroy {
         } else {
           console.error('No details found in data');
         }        
-              if (data.length > 0) {
+              
+        if (data.length > 0) {
           this.columnConfigService.setProfileDetails(data);
           if (data[0].details.Image) {
             this.profileImage =
@@ -261,6 +280,7 @@ export class AppTopBarComponent implements OnDestroy {
             'iVBORw0KGgoAAAANSUhEUgAAAA4AAAAQCAIAAACp9tltAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAVSURBVChTY/hPNBhVOqp0gJX+/w8AsF2df6BLlVIAAAAASUVORK5CYII=';
           this.isDataLoaded = true;
         }
+        this.resetForm();
       });
 
     /* this.xfservice.getxForms().subscribe((data) => {
@@ -306,25 +326,34 @@ export class AppTopBarComponent implements OnDestroy {
           response
           
         );
-        this.userProfile.setProfileTheme(theme);
+        // this.userProfile.setProfileTheme(theme);
       },
       (error) => {
         console.error('Error posting default column configuration:', error);
       }
-    );;
+    );
     
     
   }
 
-
+ url :any;
 
   ngOnInit() { 
     const url = this.router.url;
-    if (url === '/home/copilot') {
+    console.log("this.url", this.url)
+    if (url === '/home/copilot' ) {
       const copilotTheme = window.sessionStorage.getItem('copilot-theme');
+      console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
       this.themeService.setTheme(copilotTheme);
-    } else {
+    } 
+    else if (url === '/home/quickShip' ) {
+      const copilotTheme = window.sessionStorage.getItem('copilot-theme');
+      console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
+      this.themeService.setTheme("dark");
+    } 
+    else {
       this.themeService.setTheme('light');
+      console.log('theme set to light');
     }
     this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.resetForm();
@@ -343,14 +372,32 @@ export class AppTopBarComponent implements OnDestroy {
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
         
         this.updateFilterOptions(data);
-        
-        
-        
     })
 
     this.zIndexService.zindexVisible$.subscribe((zIndex) =>  {
       this.zIndexValue = zIndex;
       console.log('TopBar zIndex updated to:', this.zIndexValue); // Log the updated z-index value
+      const url = this.router.url;
+      
+     if (url === '/home/copilot' ) {
+      const copilotTheme = window.sessionStorage.getItem('copilot-theme');
+      console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
+      this.themeService.setTheme(copilotTheme);
+      this.showCustomizeMenu = true;
+
+    } 
+    else if (url === '/home/quickShip' ) {
+      const copilotTheme = window.sessionStorage.getItem('copilot-theme');
+      console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
+      this.showCustomizeMenu = true;
+      this.themeService.setTheme("dark");
+    } 
+    else {
+      this.themeService.setTheme('light');
+      console.log('theme set to light');
+      this.showCustomizeMenu = true;
+
+    }
     });
 
     this.zIndexService.positionVisible$.subscribe((position) => {
@@ -395,30 +442,49 @@ export class AppTopBarComponent implements OnDestroy {
     this.checkCurrentRoute();
     this.userProfile.profile$.subscribe(profile => {
       if (profile?.themes) {
-        this.profileCopilotTheme = profile.themes.copilot;
-        if (url === '/home/copilot') {
+        this.profileCopilotTheme = profile?.themes.copilot;
+        window.sessionStorage.setItem('copilot-theme', this.profileCopilotTheme);
+        if (this.url === '/home/copilot' || this.url === '/home/quickShip') {
+          console.log(this.profileCopilotTheme, 'profileCopilotTheme', 'copilot-theme ');
           this.themeService.setTheme(this.profileCopilotTheme);
+          this.showCustomizeMenu = true;
+
+          
         } else {
+          window.sessionStorage.setItem('copilot-theme', 'light');
           this.themeService.setTheme('light');
         }
       } else {
         // this.themeService.setTheme('light');
+        
       }
     });
     
-    if(url !== '/home/copilot'){
+    if(this.url !== '/home/copilot' && this.url != '/home/quickShip'){
       this.themeService.setTheme('light');
     }
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         // Set theme to light if the URL is not dark-theme-component
         // this.themeService.setTheme(event.url === '/home/copilot' ? this.selectedTheme : 'light');
-        if (event.url === '/home/copilot') {
+        if (event.url === '/home/copilot' || this.url === '/home/quickShip') {
           // const selectedTheme = window.sessionStorage.getItem('copilot-theme') || 'light';
           this.themeService.setTheme(this.profileCopilotTheme);
           window.sessionStorage.setItem('copilot-theme', this.profileCopilotTheme);
-        } else {
+          this.showCustomizeMenu = true;
+          this.cdr.detectChanges(); 
+        } 
+        else if (event.url === '/home/quickShip') {
+          // const selectedTheme = window.sessionStorage.getItem('copilot-theme') || 'light';
+          this.themeService.setTheme("dark");
+          window.sessionStorage.setItem('copilot-theme', this.profileCopilotTheme);
+          this.showCustomizeMenu = true;
+          this.cdr.detectChanges(); 
+        } 
+        else {
           this.themeService.setTheme('light');
+          this.cdr.detectChanges(); 
+
         }
 
       }
@@ -428,13 +494,21 @@ export class AppTopBarComponent implements OnDestroy {
       if (event instanceof NavigationEnd) {
         // Check if the current route matches '/customize-shipper-copilot'
         this.showCustomizeMenu = this.router.url === '/home/copilot';
+        this.showCustomizeMenu = this.router.url === '/home/quickShip';
       }
     });
   }
 
 
   loadMaster() {
-    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+    const payload = {
+      filters: {
+        "locationid": '',
+        "rowstart": 0,
+        "rowend": 50,
+      },
+    };
+    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
       this.configDataBackup = data.filter(item=> item.details.CreatedDate).map(item=> item.details)
       this.configDataBackup.sort((a, b) => b.CreatedDate.localeCompare(a.CreatedDate));
 
@@ -444,12 +518,12 @@ export class AppTopBarComponent implements OnDestroy {
       if(this.configDataBackup?.[0]) {
         this.configFormData =  {
           id: this.configDataBackup[0].id,
-          ConnectTo: this.configDataBackup[0].ConnectTo,
-          OrderType: this.configDataBackup[0].OrderType,
-          ShipMethod: this.configDataBackup[0].ShipMethod,
-          "CreatedUser":  this.configDataBackup[0].CreatedUser,
-          "UpdatedUser":  this.udetails.user_id,
-          "CreatedDate": this.configDataBackup[0].CreatedDate,
+          ConnectTo: this.configDataBackup?.[0]?.ConnectTo,
+          OrderType: this.configDataBackup?.[0]?.OrderType,
+          ShipMethod: this.configDataBackup?.[0]?.ShipMethod,
+          "CreatedUser":  this.configDataBackup?.[0]?.CreatedUser,
+          "UpdatedUser":  this.udetails?.user_id,
+          "CreatedDate": this.configDataBackup?.[0]?.CreatedDate,
           "UpdatedDate":new Date(),
         }
         this.isEditFlag = true;
@@ -457,7 +531,6 @@ export class AppTopBarComponent implements OnDestroy {
         this.resetForm();
         this.isEditFlag = false;
       }
-      
     })
   }
 
@@ -521,7 +594,23 @@ export class AppTopBarComponent implements OnDestroy {
 
   checkCurrentRoute(): void {
     this.showCustomizeMenu = this.router.url === '/home/copilot';
+    this.showCustomizeMenu = this.router.url === '/home/quickShip';
+
   }
+
+  getCustomizeLabel(): string {
+    const currentUrl = this.router.url;
+    if (currentUrl === '/home/copilot') {
+      return 'ShipperCopilot';
+    } else if (currentUrl === '/home/quickShip') {
+      return 'Scan and Ship';
+    }
+    else if (currentUrl === '/home/quoteNow') {
+      return 'Quote Now';
+    }
+    return '';
+  }
+  
 
   ngOnDestroy(): void {
     this.settingsFlag = false;
@@ -706,5 +795,82 @@ export class AppTopBarComponent implements OnDestroy {
       "UpdatedDate":new Date(),
     }
   }
+
+  openChangePassword(): void {
+    this.loadMaster();
+    this.changePasswordFlag = true;
+  }
   
+
+  validatePassword(password: string): boolean {
+    const regexPattern = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]{8,15}$/;
+    return regexPattern.test(password);
+  }
+  
+  checkPasswordMatch(): boolean {
+    if (this.changePasswordData.newPassword !== this.changePasswordData.confirmPassword) {
+      this.passwordMatchError = 'Passwords do not match!';
+      return false;
+    } else {
+      this.passwordMatchError = '';
+      return true;
+    }
+  }
+  
+  
+  
+  savePassword() {
+    if (!this.validatePassword(this.changePasswordData.newPassword)) {
+      this.passwordError = 'Password must be between 8-15 characters, contain at least one uppercase letter, one number, and one special character.';
+      return;  // Don't proceed with the API call if validation fails
+    } else {
+      this.passwordError = ''; // Clear error if validation passes
+    }
+  
+   
+    const payload = {
+      LocationId: this.udetails.LocationId,
+      UserId: this.udetails.user_id,
+      CurrentPassword: this.changePasswordData.currentPassword,
+      NewPassword: this.changePasswordData.newPassword
+    };
+  
+    // Check if the new password and confirm password match
+    const isPasswordMatch = this.checkPasswordMatch();
+    if (isPasswordMatch) {
+  
+      this.xfservice.postPasswordMasters(payload).subscribe(
+        (response) => {
+          console.log(response)
+          this.handleChangePasswordFormHide();
+        },
+        (error) => {
+          console.error('Current password validation failed', error);
+        }
+      );
+    } else {
+      (error) => {
+        this.warningPopup.showWarning(error)
+      }
+    }
+    
+  }
+  
+  
+  handleChangePasswordFormHide() {
+    this.changePasswordFlag = false;
+  }
+  
+  
+  toggleCurrentPassword() {
+    this.showCurrentPassword = !this.showCurrentPassword;
+  }
+  
+  toggleNewPassword() {
+    this.showNewPassword = !this.showNewPassword;
+  }
+  
+  toggleConfirmPassword() {
+    this.showConfirmPassword = !this.showConfirmPassword;
+  }
 }

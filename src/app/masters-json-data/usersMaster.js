@@ -1,5 +1,7 @@
 export const userMaster = {
   configKey: 'users',
+  isFilterAvail: true,
+  loadBasedOnLocation: true,
   documentCountList :{
     'total': "totalRecords",
     'active' : "totalActive",
@@ -14,6 +16,14 @@ export const userMaster = {
       "editable": false,
       "visible": true,
       "datatype": "string",
+    },
+    {
+      "header": "User ID",
+      "fieldName": "UserId",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
     },
     {
       "header": "Contact Name",
@@ -97,14 +107,6 @@ export const userMaster = {
       "datatype": "string"
     },
     {
-      "header": "User ID",
-      "fieldName": "UserId",
-      "fieldType": "Textbox",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
       "header": "Role",
       "fieldName": "Role",
       "fieldType": "Textbox",
@@ -162,6 +164,7 @@ export const userMaster = {
           name: "UserId",
           label: 'User ID',
           type: 'text',
+          editDisable: true
         },
         {
           name: "LocationId",
@@ -234,9 +237,10 @@ export const userMaster = {
           name: "Password",
           label: 'Password',
           type: 'text',
+          editDisable: true
         },
         {
-          name: "RoleAssignment",
+          name: "Role",
           label: 'Role Assignment',
           type: 'dropdown',
           options: [],

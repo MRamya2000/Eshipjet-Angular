@@ -1,9 +1,28 @@
-<div class="custom-paginator">
+<!-- <div [ngClass]="{ 'quick-ship-styles': isQuickShipPage }" class="custom-paginator">
+  <span *ngIf="isQuickShipPage" class="left-label pagination-labels">Total Shipped by {{userDetails.FirstName}} {{userDetails.LastName}}: <span class="records">{{ totalRecords }}</span></span>
+
   <p-button class="pagination-labels" (click)="onFirst()" [disabled]="page === 0">First</p-button>
   <p-button class="pagination-labels" (click)="onPrevious()" [disabled]="page === 0">Previous</p-button>
   
-  <span class="pagination-labels">{{currentPageRange}}</span>
+  <span class="pagination-labels">{{ currentPageRange }}</span>
   
+  <p-button class="pagination-labels" (click)="onNext()" [disabled]="page === totalPages - 1">Next</p-button>
+  <p-button class="pagination-labels" (click)="onLast()" [disabled]="page === totalPages - 1">Last</p-button>
+</div> -->
+<div
+  class="custom-paginator"
+  [ngClass]="{ 'quick-ship-styles': isQuickShipPage, 'default-styles': !isQuickShipPage }"
+>
+  <span *ngIf="isQuickShipPage" class="left-label pagination-labels">
+    Total Shipped by {{ userDetails.FirstName }} {{ userDetails.LastName }} 
+    <span class="records">{{ totalRecords }}</span>
+  </span>
+
+  <p-button class="pagination-labels" (click)="onFirst()" [disabled]="page === 0">First</p-button>
+  <p-button class="pagination-labels" (click)="onPrevious()" [disabled]="page === 0">Previous</p-button>
+
+  <span class="pagination-labels">{{ currentPageRange }}</span>
+
   <p-button class="pagination-labels" (click)="onNext()" [disabled]="page === totalPages - 1">Next</p-button>
   <p-button class="pagination-labels" (click)="onLast()" [disabled]="page === totalPages - 1">Last</p-button>
 </div>

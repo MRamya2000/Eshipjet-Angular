@@ -7,16 +7,15 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root'
 })
 export class ShipNowService {
-  private mainUrl = environment.shipapiurl +'/';
-  private fedExUrl = environment.shipapiurl +'/FedEx';
-  private UPSUrl = environment.shipapiurl +'/UPS';
-  private rateAll = environment.shipapiurl +'/rateall';
-  private AbfUrl = environment.shipapiurl +'/ABF';
-  private rlUrl = environment.shipapiurl +'/RL';
-  private fedExFreightUrl = environment.shipapiurl +'/FedExFreight';
+  private mainUrl = environment.scpapiurl +'/';
+  private fedExUrl = environment.scpapiurl +'/FedEx';
+  private UPSUrl = environment.scpapiurl +'/UPS';
+  private rateAll = environment.scpapiurl +'/rateall';
+  private AbfUrl = environment.scpapiurl +'/ABF';
+  private rlUrl = environment.scpapiurl +'/RL';
+  private fedExFreightUrl = environment.scpapiurl +'/FedExFreight';
 
-  private baseUrl: string = environment.apiUrl;
-  private deleteurl : string = environment.deleteAPI;
+  private baseUrl: string = environment.serviceapiUrl;
   
   freightShopRowData = new Subject<any>();
 
@@ -46,10 +45,6 @@ export class ShipNowService {
   }
   packAllItems(payload: any): Observable<any> {
     return this.http.post<any>(`${this.baseUrl}/hu`, payload);
-  }
-
-  deleteItems(payload: any): Observable<any> {
-    return this.http.post<any>(`${this.deleteurl}`, payload);
   }
 
   getTimelineData(): Observable<any> {
@@ -499,7 +494,7 @@ export class ShipNowService {
             target?.appendChild(generateMarkup(svgs[index], box, boxes.length - 1, index));
           });
           // try{
-            target.classList.add("svg-viewer");
+            target?.classList?.add("svg-viewer");
           // }catch{}
           
     
@@ -605,6 +600,7 @@ export class ShipNowService {
 
   doShippingbyNameCopilot(payload:any): Observable<any> {
     return this.http.get<any>(`${this.baseUrl}/shippercopilot?company=${payload}`);
+    // return this.http.get<any>(`http://localhost:3000/shippercopilot?company=${payload}`);
   }
 
   getLastBatchNumber(): Observable<any> {

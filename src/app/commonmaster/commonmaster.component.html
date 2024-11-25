@@ -13,6 +13,10 @@
     <div class="filterSec col-12 pl-0 pr-0">
 
       <div class="icon-container">
+        <div class="pl-0 pb-0" *ngIf="isFilterAvail">
+          <img class="filter-icon" src="assets/icon/filter.png" alt="download"
+              style="font-size: 18px; vertical-align: middle;" (click)="filterOverlay.toggle($event)" />
+      </div>
       
         <div class="col text-right pr-0 pb-0">
           <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
@@ -57,17 +61,18 @@
               </div>
             </div>
           <div class = "fields-container" >
-            <div class="fieldItem" [ngClass]='field.cls' *ngFor = "let field of rec.masterFormFields">
-              <label [ngClass]='field.labelClass' for={{field.name}}>{{field.label}}</label>
-              <input *ngIf = "field.type == 'text' && field.name== 'Dimension'" type = {{field.type}} maxlength={{field.maxLength}} name={{field.name}} pInputText  [(ngModel)]="masterFormData[field.name]"  (input)="dimensionValidateInput($event,field.name)"/>
-              <input *ngIf = "field.type == 'text' && field.name!= 'Dimension'" type = {{field.type}} maxlength={{field.maxLength}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]"/>
-              <input *ngIf = "field.type == 'number'" type = {{field.type}} name={{field.name}} pInputText (input)="valueLimitOnInputChange(field.name)" [(ngModel)]="masterFormData[field.name]"/>
-              <textarea  *ngIf = "field.type == 'textarea'" name={{field.name}} rows="5"cols="30" pInputTextarea [(ngModel)]="masterFormData[field.name]"></textarea>
-              <p-checkbox *ngIf = "field.type == 'checkbox'" [(ngModel)]="masterFormData[field.name]" [binary]="true" name={{field.name}} value={{field.label}} ></p-checkbox>
-              <p-inputSwitch *ngIf = "field.type == 'inputSwitch'" name={{field.name}} id = "[field.name]" [(ngModel)]="masterFormData[field.name]"></p-inputSwitch>
-              <p-colorPicker *ngIf = "field.type == 'colorPicker'" name={{field.name}} id = "[field.name]" [(ngModel)]="masterFormData[field.name]"></p-colorPicker>
-              <p-calendar *ngIf = "field.type == 'date'" name={{field.name}}  [(ngModel)]="masterFormData[field.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay"  ></p-calendar>
-              <p-dropdown [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'" name={{field.name}} [options]="field.options" optionValue = {{field.optionValue}} optionLabel = {{field.optionLabel}} [(ngModel)]="masterFormData[field.name]" (onChange)="onDropdownChange($event,field)"></p-dropdown>
+            <div class="fieldItem" [ngClass]='field?.cls' *ngFor = "let field of rec.masterFormFields">
+              <label [ngClass]='field?.labelClass' for={{field?.name}}>{{field?.label}}</label>
+              <input *ngIf = "field?.type == 'text' && field?.name== 'Dimension'" type = {{field?.type}} maxlength={{field?.maxLength}} name={{field?.name}} pInputText  [(ngModel)]="masterFormData[field?.name]"  (input)="dimensionValidateInput($event,field?.name)"/>
+              <input *ngIf = "field?.type == 'text' && field?.name!= 'Dimension' && !(isEditFlag && field?.name== 'Password')" type = {{field?.type}} maxlength={{field?.maxLength}} name={{field?.name}} pInputText [(ngModel)]="masterFormData[field?.name]" [disabled]="(field?.editDisable && isEditFlag)"  />
+              <input *ngIf = "isEditFlag && field?.name== 'Password'" type = password maxlength={{field?.maxLength}} name={{field?.name}} pInputText [(ngModel)]="masterFormData[field?.name]" [disabled]="(field?.editDisable && isEditFlag)"  />
+              <input *ngIf = "field?.type == 'number'" type = {{field?.type}} name={{field?.name}} pInputText (input)="valueLimitOnInputChange(field?.name)" [(ngModel)]="masterFormData[field?.name]"/>
+              <textarea  *ngIf = "field?.type == 'textarea'" name={{field?.name}} rows="5"cols="30" pInputTextarea [(ngModel)]="masterFormData[field?.name]" [ngClass]='field?.fieldCls'></textarea>
+              <p-checkbox *ngIf = "field?.type == 'checkbox'" [(ngModel)]="masterFormData[field?.name]" [binary]="true" name={{field?.name}} value={{field?.label}} ></p-checkbox>
+              <p-inputSwitch *ngIf = "field?.type == 'inputSwitch'" name={{field?.name}} id = "[field?.name]" [(ngModel)]="masterFormData[field?.name]"></p-inputSwitch>
+              <p-colorPicker *ngIf = "field?.type == 'colorPicker'" name={{field?.name}} id = "[field?.name]" [(ngModel)]="masterFormData[field?.name]"></p-colorPicker>
+              <p-calendar *ngIf = "field?.type == 'date'" name={{field?.name}}  [(ngModel)]="masterFormData[field?.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay"  ></p-calendar>
+              <p-dropdown [filter]="true" placeholder="Select" *ngIf="field?.type == 'dropdown'" name={{field?.name}} [options]="field?.options" optionValue = {{field?.optionValue}} optionLabel = {{field?.optionLabel}} [(ngModel)]="masterFormData[field?.name]" (onChange)="onDropdownChange($event,field)" #commonMasterDropdown  (onHide)="commonMasterDropdown.filterValue=''"></p-dropdown>
             </div>
             <!-- <input id="length" type="number" min="0" max="999" pInputText [(ngModel)]="dimensionForm.Length" placeholder="L"  (input)="dimensionOnInputChange('Length')"  (keypress)="validateInput($event)"  /> -->
 
@@ -96,11 +101,11 @@
   [(visible)]="costCenterImport">
   <app-warning-popup></app-warning-popup>
   <ng-template pTemplate="header">
-      <span style="padding: 11px" class="font-semibold text-xl">Import Users</span>
+      <span style="padding: 11px" class="font-semibold text-xl">{{clickedSplitBtn}}</span>
       <button
           type="button"
           class="p-button p-component p-button-icon-only"
-          style="float: right; margin: 5px;"
+          style="float: right; margin: 5px; background:grey;"
           (click)="closeSidebar()"
           aria-label="Close">
           <span class="p-button-icon p-c" aria-hidden="true">
@@ -166,6 +171,32 @@
 </div>
 </p-sidebar>
 
+<div class="filterPopup">
+  <p-overlayPanel #filterOverlay [showCloseIcon]="true" class="filterPopupCss" [dismissable]="true"
+      [style]="{width: '20%'}">
+      <!-- <img src="../../assets/images/close-icon.png" class="closeImg" (click)="this.filterPopup = false" /> -->
+      <div style="clear: both;"></div>
+
+      <div>
+          <label for="locationName">Location Name</label>
+      </div>
+      <div class="pt-2">
+          <p-dropdown id="locationName" [options]="locationMasterData.location" class="dropDownCss"
+              [(ngModel)]="filteredLocationId" optionLabel="LocationName" optionValue="LocationId"></p-dropdown>
+      </div>
+
+      <div class="d-flex p-fluid justify-content-end pr-3 pt-2">
+          <div class="flex flex-end">
+              <div class="p-d-flex footer-reset pr-4">
+                  <p-button styleClass="text-primary" label="Reset" (click)="resetFilter()"></p-button>
+              </div>
+              <div class="p-d-flex footer-apply">
+                  <p-button label="Apply" (click)="applyFilter()"></p-button>
+              </div>
+          </div>
+      </div>
+  </p-overlayPanel>
+</div>
 
 <app-warning-popup></app-warning-popup>
 <app-confirm-popup></app-confirm-popup>

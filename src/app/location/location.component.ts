@@ -159,6 +159,22 @@ export class LocationComponent {
       datatype: 'string',
     },
     {
+      header: 'VAT',
+      fieldName: 'VAT',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'EORI',
+      fieldName: 'EORI',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
       header: 'Status',
       fieldName: 'IsActive',
       fieldType: 'inputSwitch',
@@ -224,7 +240,7 @@ export class LocationComponent {
 
 
     const payload = {
-      "locationid": this.xLocationId,
+      "locationid": '',
       "defaultmodules": [
         "countrylist"
       ]
@@ -239,7 +255,14 @@ export class LocationComponent {
   }
 
   loadMaster(){
-    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+    const payload = {
+      filters: {
+        "locationid": '',
+        "rowstart": 0,
+        "rowend": 50,
+      },
+    };
+    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
       this.locationDataBackup = data.map(item=> item.details)
       if(this.locationDataBackup != undefined)
         {
@@ -446,6 +469,8 @@ this.locationdata={
   "mailRoomPhone":null,
   "mailRoomEmail":null,
   "mailRoomContact":null,
+  "VAT":null,
+  "EORI":null,
   "CreatedUser":  this.userContext.body.user_id,
   "UpdatedUser":  this.userContext.body.user_id,
   "CreatedDate":new Date(),

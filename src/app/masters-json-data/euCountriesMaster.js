@@ -1,0 +1,81 @@
+export const euCountriesMaster = {
+  configKey: 'eucountrylist',
+    documentCountList :{
+      'total': "totalRecords",
+      'active' : "totalActive",
+      'inActive' : "totalInactive"
+    },
+    thumbNailFilter:'IsActive',
+    columns: [
+      {
+        "header": "Country Code",
+        "fieldName": "code",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": true,
+        "datatype": "string"
+      },
+      {
+        "header": "Country Description",
+        "fieldName": "Name",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": true,
+        "datatype": "string"
+      },
+      {
+        "header": "Status",
+        "fieldName": "IsActive",
+        "fieldType": "inputSwitch",
+        "editable": false,
+        "visible": true,
+        "datatype": "string"
+      }
+    ],
+    
+    mandatoryColumns: [
+      'Country Code',
+      'Country Description',
+      'Status',
+    ],
+    thumbnailDetails: {
+      Title: 'EU Countries',
+      buttonName: 'Add EU Countries',
+      totalCountLabel: 'Total EU Countries',
+      splitBtnOptions:[{name:"importEUCountries",label:'Import EU Countries'}]
+    },
+    requiredMasterFormData: {
+        'code':"Country Code",
+        'Name': "Country Description",
+        'IsActive':'Status',
+      },
+    formFieldSections: [
+      {
+        masterFormFields: [
+            {
+                name: "code",
+                label: 'Country Code',
+                type: 'text',
+                maxLength: '2',
+                editDisable: true
+
+            },
+          {
+            name: "Name",
+            label: 'Country Description',
+            type: 'text',
+            maxLength: '60'
+          },
+          {
+            name: "IsActive",
+            label: 'Status',
+            type: 'inputSwitch',
+            cls: 'switchCls',
+            valueType:'boolean'
+          }
+        ]
+      }],
+    popupAddFormHeader: "Add EU Countries",
+    popupEditFormHeader: "Update EU Countries",
+    pageTitle: 'EU Countries',
+  }

@@ -13,6 +13,7 @@ import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.comp
 import { LoqateService } from '../loqate.service';
 import * as XLSX from 'xlsx';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { CookieService } from 'ngx-cookie-service';
 
 interface ModuleConfig {
   [key: string]: string[];
@@ -126,13 +127,15 @@ export class CarrierCatalogComponent {
   carriercatalogDataBackup: any[] = []; // Holds the fetched carrier data
   carrierImport: boolean = false;
   costCenterDetails: any;
+  xLocationId: any;
   constructor(
     private xfservice: ERPSHIPService,
     private zIndexService : ZIndexService,
     private userdata: UserDataService,
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef,
-    private ngZone: NgZone
+    private ngZone: NgZone,
+    private cookieService: CookieService
   ) {
     this.carriercatalogdata = this.fb.group({
       CarrierId: [''],
@@ -171,7 +174,16 @@ export class CarrierCatalogComponent {
  
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
-    this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+    this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+
+    const payload = {
+      filters: {
+        "locationid":'',
+        "rowstart": 0,
+        "rowend": 50,
+      },
+    };
+    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
       this.carriercatalogDataBackup = data.map((item) => item.details);
       if (this.carriercatalogDataBackup) {
         this.carrierservices.clear(); // Clear the FormArray before populating
@@ -248,6 +260,7 @@ export class CarrierCatalogComponent {
     else{
       this.resetForm()
       this.isEditFlag = false
+    this.carriercatalogdata.get('CarrierId').enable();
       this.isEditcarriercatalog=false;
       this.zIndexService.setZIndex(true);
       this.addcarriercatalogFlag=true;
@@ -264,6 +277,7 @@ export class CarrierCatalogComponent {
   editcarriercatalogSidebar(shipRequest: any) {
     console.log('Edit requested for:', shipRequest);
     this.isEditFlag = true
+    this.carriercatalogdata.get('CarrierId').disable();
      this.carrierId = shipRequest.id;
      console.log(this.carrierId);
     // Populate the form with the shipRequest data
@@ -714,6 +728,7 @@ if (invalidServices.length > 0 || hasInvalidServices) {
     },
     (error) => {
       console.error('Error saving carrier:', error);
+      this.warningPopup.showWarning(error?.error?.message);
       // Handle error, e.g., show a toast or popup
     }
   );

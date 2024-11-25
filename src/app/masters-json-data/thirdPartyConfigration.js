@@ -1,5 +1,7 @@
 export const thirdPartyMaster = {
   configKey: 'thirdpartyconfig',
+  isFilterAvail: true,
+  loadBasedOnLocation: true,
   documentCountList :{
     'total': "totalRecords",
     'active' : "totalActive",

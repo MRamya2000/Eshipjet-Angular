@@ -71,7 +71,7 @@
                   <div class="form-group">
                     <label for="countryFrom">Country</label>
                     <p-dropdown optionValue="code" [(ngModel)]="shipment.ShipFrom.COUNTRY"  [options]="countries" (ngModelChange)="onInputChange()"
-                         id="ShipFromCountry" optionLabel="name" (onChange)="changeCountryShipFrom($event)" [filter]="true" [disabled]="isDisabled"></p-dropdown>
+                         id="ShipFromCountry" optionLabel="name" (onChange)="changeCountryShipFrom($event)" [filter]="true" [disabled]="isDisabled" #shipFromCountryDropdown  (onHide)="shipFromCountryDropdown.filterValue=''"></p-dropdown>
                   </div>
                  </div>
             </div>
@@ -89,7 +89,8 @@
                 <div class="col-6 p-0">
                   <div class="form-group">
                     <label for="contact">Address Type</label>
-                    <p-dropdown (ngModelChange)="onInputChange()" [options]="addressTypes" [(ngModel)]="shipment.ShipFrom.AddressType" [disabled]="isDisabled"></p-dropdown>
+                    <p-dropdown (ngModelChange)="onInputChange()" [options]="addressTypes" [(ngModel)]="shipment.ShipFrom.AddressType" [filter]="true" 
+                    [disabled]="isDisabled" #shipFromAddressDropdown  (onHide)="shipFromAddressDropdown.filterValue=''"></p-dropdown>
                   </div>
                 </div>
             </div>         
@@ -172,7 +173,8 @@
                   <div class="col-6 p-0">
                     <div class="form-group">
                       <label for="countryFrom">Country</label>
-                      <p-dropdown optionLabel="name" optionValue="code" id="countryTo" [style]="{'minWidth':'100px'}" [(ngModel)]="shipment.ShipTo.COUNTRY" (ngModelChange)="onInputChange()" [options]="countries" (onChange)="changeCountryShipTo($event)" [filter]="true" [disabled]="isDisabled"></p-dropdown>
+                      <p-dropdown optionLabel="name" optionValue="code" id="countryTo" [style]="{'minWidth':'100px'}" [(ngModel)]="shipment.ShipTo.COUNTRY" (ngModelChange)="onInputChange()" [options]="countries" 
+                      (onChange)="changeCountryShipTo($event)" [filter]="true" [disabled]="isDisabled" #shipToCountryDropdown  (onHide)="shipToCountryDropdown.filterValue=''"></p-dropdown>
                     </div>
                   </div>
              </div>
@@ -190,7 +192,8 @@
                   <div class="col-6 p-0">
                     <div class="form-group">
                       <label for="addressTypeFrom">Address Type</label>
-                      <p-dropdown  [options]="addressTypes" [(ngModel)]="shipment.ShipTo.AddressType" (ngModelChange)="onInputChange()" [disabled]="isDisabled"></p-dropdown>
+                      <p-dropdown  [options]="addressTypes" [(ngModel)]="shipment.ShipTo.AddressType" (ngModelChange)="onInputChange()" [filter]="true" [disabled]="isDisabled"
+                      #shipToAddressDropdown  (onHide)="shipToAddressDropdown.filterValue=''"></p-dropdown>
                     </div>
                   </div>
              </div>

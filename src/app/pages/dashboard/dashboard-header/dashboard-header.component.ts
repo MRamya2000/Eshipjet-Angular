@@ -21,7 +21,7 @@ import { ShipRequestToShipNowService } from '../../../services/ship-now/shiprequ
 import { Observable, forkJoin } from 'rxjs';
 import { PrimeNGConfig } from 'primeng/api';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { JsonPipe, Location } from '@angular/common';
+import { DatePipe, JsonPipe, Location } from '@angular/common';
 import {
   FormGroup,
   FormControl,
@@ -42,7 +42,14 @@ import { OverlayPanel } from 'primeng/overlaypanel';
 import { OrderService } from 'src/app/services/order/order.service';
 import { NavigationService } from 'src/app/services/navigation.service';
 import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
-import { lastValueFrom } from 'rxjs';
+import { ZIndexService } from 'src/app/services/zindex.service';
+import { DomSanitizer } from '@angular/platform-browser';
+import { GetStatusPayload, GetStatusImageData, GetDateTimeFromNumber, formatTrackingData } from 'src/app/track-shipment/track-data/common-data';
+import * as QRCode from 'qrcode';
+import * as pdfMake from 'pdfmake/build/pdfMake';
+import * as pdfFonts from 'pdfmake/build/vfs_fonts';
+
+(pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;import { lastValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard-header',
@@ -59,6 +66,17 @@ export class DashboardHeaderComponent implements OnInit {
   @ViewChild('ot') overlayPanel: OverlayPanel;
   @Input() refreshFlag: boolean = false;
   startRowCount=0;
+  showConsolidationDialog : boolean = false;
+  showConsolidationPopup()
+  {
+    if (this.connectionsConsolidations.length > 0) {
+      this.selectedConnectionConsolidation = this.connectionsConsolidations[5].Name;
+    } 
+    if (this.filtersConsolidations.length > 0) {
+      this.selectedFilterConsolidations = this.filtersConsolidations[2].Name;
+    } 
+    this.showConsolidationDialog = true;
+  }
   endRowCount=50;
   columns = [
     {
@@ -102,6 +120,42 @@ export class DashboardHeaderComponent implements OnInit {
     {
       header: 'Status',
       fieldName: 'details.HeaderInfo.Status',
+    }
+  ]
+
+  columnsConsolidation = [
+    {
+      header: 'Request ID / Label ID',
+      fieldName: 'HeaderInfo.DocumentNumber',
+    },
+    {
+      header: 'Ship Date',
+      fieldName: 'HeaderInfo.ShipDate',
+    },
+    {
+      header: 'Ship Method',
+      fieldName: 'CarrierDetails.Carrier',
+    },
+    {
+      header: 'Service Name',
+      fieldName: 'Packages[0].ItemsInfo[0].Class',
+    },
+    {
+      header: 'Ship To Contact',
+      fieldName: 'ShipTo.CONTACT',
+    },
+    {
+      header: 'Ship To Company',
+      fieldName: 'ShipTo.COMPANY',
+    },
+
+    {
+      header: 'Ship To Zip / Postal Code',
+      fieldName: 'ShipTo.ZIPCODE',
+    },
+    {
+      header: 'Country',
+      fieldName: 'ShipTo.COUNTRY',
     }
   ]
 
@@ -221,7 +275,15 @@ export class DashboardHeaderComponent implements OnInit {
   connections: any = [
     { LocationId: '1', Name: 'Manual', IsActive: true, id: 1 },
   ];
+  connectionsConsolidations: any = [
+    { LocationId: '1', Name: 'Manual', IsActive: true, id: 1 },
+  ];
   filters: any;
+  filtersConsolidations: any;
+
+  selectedConnectionConsolidation: any = null;
+  selectedFilterConsolidations: any = null;
+
   deliveries: any;
   listVisible: boolean = false;
   menuVisible: boolean = false;
@@ -249,6 +311,13 @@ export class DashboardHeaderComponent implements OnInit {
     private location: Location,
     private navigationService: NavigationService,
     private defaultLocationService: DefaultLocationService,
+    private rowDataService : ShipRequestToShipNowService,
+    private zIndexService : ZIndexService,
+    private sanitizer:DomSanitizer,
+    private datePipe: DatePipe,
+    private cd: ChangeDetectorRef,
+
+
 
   ) {
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
@@ -340,8 +409,13 @@ export class DashboardHeaderComponent implements OnInit {
           { LocationId: '1', Name: 'Manual', IsActive: true, id: 1 },
         ];
         this.connections = this.connections.concat(data.erp);
+        this.connectionsConsolidations = this.connectionsConsolidations.concat(data.erp);
         this.connections = this.sortByField(this.connections, 'Name')
+        this.connectionsConsolidations = this.sortByField(this.connectionsConsolidations, 'Name')
+        console.log("connectionsConsolidations", this.connectionsConsolidations);
+
         this.filters = this.sortByField(data.ordertypes, 'Name');
+        this.filtersConsolidations = this.sortByField(data.ordertypes, 'Name');
         this.carrierOptions = data.carrierconfiguration;
         this.services = this.LocationMasterData.carrierconfiguration.flatMap(item => {
           item.carrierServices.forEach(service => {
@@ -350,10 +424,11 @@ export class DashboardHeaderComponent implements OnInit {
           return item.carrierServices.filter(service=>service.IsActive);
         });
         this.filteredERPOptions = this.connections;
+        this.filteredERPOptions = this.connectionsConsolidations;
         this.statusOptions = data.shipmentstatuses;
         this.statusOptions = [
           { description: "Select", id: "" },
-          ...data.shipmentstatuses
+          ...data?.shipmentstatuses
         ];
         this.locationIdData = data.location;
         // this.locationIdData = [
@@ -365,8 +440,8 @@ export class DashboardHeaderComponent implements OnInit {
         this.filterERPByLocation(this.xhistoryLocationId);
         this.filterForm?.get('locationid').patchValue(this.xhistoryLocationId);
         this.filterForm?.get('status').patchValue("Shipped");
-        this.form.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
-        this.form.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
+        this.form?.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
+        this.form?.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
       }
 
     });
@@ -387,6 +462,7 @@ export class DashboardHeaderComponent implements OnInit {
   ngOnInit() {
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId
     this.initializeForm();
+    this.resetHistoryForm();
     // Listen to changes in the location dropdown
     this.filterForm.get('locationid').valueChanges.subscribe((selectedLocationId) => {
       this.filterCarriersByLocation(selectedLocationId);
@@ -395,8 +471,17 @@ export class DashboardHeaderComponent implements OnInit {
     });
     // this.form.controls['selectedFilter'].setValue('Delivery Order');
     // this.form.controls['selectedConnection'].setValue('Manual');
-    this.searchId = this.rowDataFromShipRequest.getData();
-    this.form.get('searchTerm')?.setValue(this.rowDataFromShipRequest.getData());
+    const data= this.rowDataFromShipRequest.getData();
+    if(data?.FeederSystem){
+      this.searchId=data?.docNo;
+      this.form.get('selectedConnection')?.setValue(data?.FeederSystem);
+      this.form.get('selectedFilter')?.setValue(data?.orderType);
+    }
+    else{
+      this.searchId=data;
+      this.form.get('searchTerm')?.setValue(data);
+    }
+   
     if(this.searchId){
       this.searchFilter();
       this.rowDataFromShipRequest.setData('')
@@ -479,27 +564,7 @@ export class DashboardHeaderComponent implements OnInit {
 
 
   removeFilter(): void {
-    // Reset the form fields to default values
-    this.filterForm.reset({
-      location: '',
-      carrier: '',
-      fromdate: '',
-      todate: '',
-      feederSystem: '',
-      deliveryNumber: '',
-      shipToCompany: '',
-      status: ''
-    });
-    const currentDate = new Date();
-    const nextWeekDate = new Date();
-    nextWeekDate.setDate(currentDate.getDate() - 6);
-
-    this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
-    this.filterForm.get('status').patchValue("Shipped");
-    this.filterForm.get('fromdate').patchValue(nextWeekDate);
-    this.filterForm.get('todate').patchValue(currentDate);
-    // Log that filters have been removed
-    // Reset the filtered data or perform any additional logic as needed
+    this.resetHistoryForm();
   }
   ngAfterViewInit(): void {
     // Focus the input field
@@ -621,22 +686,7 @@ export class DashboardHeaderComponent implements OnInit {
   private isInitialized = false;  // Track whether initialization has occurred
 
   getShipments(payload) {
-    if (!this.isInitialized) {  // Run initialization logic only once
-      const currentDate = new Date();
-      const nextWeekDate = new Date();
-      nextWeekDate.setDate(currentDate.getDate() - 6);
-
-      const nextDayDate = new Date();
-      nextDayDate.setDate(nextDayDate.getDate() + 2);
-
-      // Initialize filter form with default values
-      this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
-      this.filterForm.get('status').patchValue('Shipped');
-      this.filterForm.get('fromdate').patchValue(nextWeekDate);
-      this.filterForm.get('todate').patchValue(nextDayDate);
-      this.filterForm.get('carrier').patchValue('');
-      this.filterForm.get('feedersystem').patchValue('');
-
+     
       // Update the payload with the initial form values
       payload = this.filterForm.value;
 
@@ -652,34 +702,11 @@ export class DashboardHeaderComponent implements OnInit {
           locationid: this.filterForm.get('locationid').value,
           deliveryno: this.filterForm.get('deliveryno').value,
           shiptocompany: this.filterForm.get('shiptocompany').value,
-          rowstart: 0,
-          rowend: 50
-        }
-      };
-
-      // Mark as initialized after the first payload setup
-      this.isInitialized = true;
-    } else {
-      // If already initialized, use the updated payload from the form
-      payload = this.filterForm.value;
-
-      // Construct the formatted payload based on updated form values
-      this.formattedPayload = {
-        user_id: this.userName.body.user_id,
-        filters: {
-          fromdate: this.filterForm.get('fromdate').value,
-          todate: this.filterForm.get('todate').value,
-          carrier: this.filterForm.get('carrier').value,
-          status: this.filterForm.get('status').value,
-          feedersystem: this.filterForm.get('feedersystem').value,
-          locationid: this.filterForm.get('locationid').value,
-          deliveryno: this.filterForm.get('deliveryno').value,
-          shiptocompany: this.filterForm.get('shiptocompany').value,
           rowstart: this.startRowCount == 0 ? this.startRowCount : this.startRowCount - 1,
           rowend: this.endRowCount
         }
       };
-    }
+     
 
     // Check if the payload has changed before making the API request
     this.xfservice.getdatafromfilters(this.formattedPayload).subscribe(
@@ -819,8 +846,9 @@ export class DashboardHeaderComponent implements OnInit {
       return String(item).includes(searchTerm);
     });
   }
+  filterShipment: any;
 
-  filterShipment(search) {
+  filterHistoryShipment(search) {
 
     this.xfservice.getShippedShipmentByDocumentNo(search).subscribe({
       next: (response: any) => {
@@ -864,7 +892,7 @@ export class DashboardHeaderComponent implements OnInit {
     //   ? this.searchId.toString()
     //   : this.form.get('searchTerm')?.value;
 
-    let searchTerm = this.form.get('searchTerm')?.value || this.rowDataFromShipRequest.getData();
+    let searchTerm = this.searchTerm || this.searchId;
     searchTerm = typeof searchTerm == 'string' ? searchTerm.trim() : searchTerm;
     if (!searchTerm) {
       this.showWarning = true;
@@ -873,7 +901,7 @@ export class DashboardHeaderComponent implements OnInit {
       const erp = this.form.get('selectedConnection').value
       if (erp.startsWith('SAP')) {
         const selectedOrderName = this.form.get('selectedFilter').value
-        const orderCode=this.filters.find(item=>item.Name==selectedOrderName)?.code
+        const orderCode=this.filters.find(item=>item.Name==selectedOrderName)?.code;
         const param={
           ErpName:'SAPS4Hana',
           Environment:'Qa',
@@ -897,7 +925,7 @@ export class DashboardHeaderComponent implements OnInit {
         );
 
       } else {
-        this.filterShipment(searchTerm);
+        this.filterHistoryShipment(searchTerm);
       };
 
     }
@@ -974,16 +1002,16 @@ export class DashboardHeaderComponent implements OnInit {
   }
   searchTerm: any;
   selectHistory(shipment: any) {
-    const shipDate = new Date(shipment.details.HeaderInfo.ShipDate);
-    const feederSystem = shipment.details.HeaderInfo.FeederSystem;
+    const shipDate = new Date(shipment?.details?.HeaderInfo?.ShipDate);
+    const feederSystem = shipment?.details?.HeaderInfo?.FeederSystem;
     // Log to ensure data is set
-    const documentType = shipment.details.HeaderInfo.DocumentType;
+    const documentType = shipment?.details?.HeaderInfo?.DocumentType;
     // const selectedFilter = this.filters.find(
     //   (filter) => filter.Name === documentType
     // );
     this.form.controls['selectedFilter'].setValue(documentType);
     this.HistoryService.setHistory(shipment);
-    this.searchTerm = shipment.details.HeaderInfo.DocumentNumber;
+    this.searchTerm = shipment?.details?.HeaderInfo?.DocumentNumber;
     this.form.patchValue({
       pickupDate: shipDate,
       shipDate: this.today,
@@ -1093,6 +1121,8 @@ export class DashboardHeaderComponent implements OnInit {
   }
   filterERPByLocation(locationId: number) {
     this.filteredERPOptions = this.connections.filter(carrier => carrier.LocationId == locationId);
+    this.filteredERPOptions = this.connectionsConsolidations.filter(carrier => carrier.LocationId == locationId);
+
     this.filteredERPOptions = [
       { Name: "Select", Id: "" },
       ...this.filteredERPOptions
@@ -1306,6 +1336,1372 @@ export class DashboardHeaderComponent implements OnInit {
     }
 
      
+  }
+
+  // COnsolidation Code 
+  isImageDialogVisible = false;
+  pdfserviceName : any;
+  previewUrl : any;
+  locationMasterData:any;
+  footerlenght: any = '';
+  shipRequests: any = [];
+  selectedLocation:any;
+  additionalInfo: string = ''; // For storing the input value
+  locationData :any;
+  filteredShipRequests: any[] = []; // Filtered data array
+  selectedBatchID: string = ''; // To store selected BatchID
+  sendFilteredData : any = [];
+  voidBtnEnable = false;
+  shipbtnDisable = false;
+  isProcessing = false;
+  postColumns: any[] = [];
+  selectedCarrier :any;
+  selectedCarrierType : any;
+  selectedShippingStatusData : any;
+  filterEventData : any;
+  displayTrackStatusArray : any;
+  mandatoryColumns = [
+    'Request ID/Label ID',
+    'Created Date',
+    'Ship Date',
+    'Ship Method',
+    'Service Name',
+    'Tracking Number',
+    'Status',
+    'Ship To Contact',
+    'Ship To Company',
+    
+  ];
+  mandatoryColumnsConsolidation = [
+    'Request ID/Label ID',
+    'Created Date',
+    'Ship Date',
+    'Ship Method',
+    'Service Name',
+    'Ship To Contact',
+    'Ship To Company',
+    
+  ];
+  finalColumns: any;
+  ConfigKey = 'consolidate';
+  progressDetails: any = {
+    pageTitle: 'Batch Shipping',
+    buttonTitle: 'Create Batch',
+    isButtonAvl: true,
+  };
+
+  consolidationShipRequests : any = [];
+  getOpenOrders() {
+    let payload = this.additionalInfo;
+
+    this.xfservice.getOpenOrders(payload).subscribe((data) => {
+        const validData = data.filter((item: any) => {
+            const details = item.details;
+            return details && Object.keys(details).length > 1;
+        });
+
+        if (validData.length > 0) {
+          this.additionalInfo = ''
+            const details = validData[0].details;
+            const currentShipTo = details.ShipTo;
+            if(details.HeaderInfo.Status === "Shipped")
+            {
+            //   this.messageService.add({
+            //     key: 'tc',
+            //     severity: 'error',
+            //     summary: 'Consolidation Error',
+            //     detail: 'Order already shipped, consolidation is not possible.',
+            // });
+            this.warningPopup.showWarning('Order already shipped, consolidation is not possible.');
+            return;
+            }
+
+            if (!this.baseShipToData) {
+                this.baseShipToData = currentShipTo;
+                details.isMismatched = false;  // Initial data has no mismatch
+                this.sendFilteredData = [details];
+            } else {
+                if (this.isSameShipTo(currentShipTo, this.baseShipToData)) {
+                    details.isMismatched = false;
+                    this.sendFilteredData.push(details);
+                } else {
+                    details.isMismatched = true;  // Mark this record as mismatched
+                    this.sendFilteredData.push(details);
+                    
+                    this.messageService.add({
+                        key: 'tc',
+                        severity: 'error',
+                        summary: 'Consolidation Error',
+                        detail: 'The ShipTo details do not match the base shipment, consolidation is not possible.',
+                    });
+                }
+            }
+
+            // Update consolidationShipRequests and trigger change detection
+            const uniqueData = this.sendFilteredData.filter(
+              (newItem) => !this.consolidationShipRequests.some(existingItem => existingItem.id === newItem.id)
+          );
+      
+          // Update `consolidationShipRequests` with only unique data
+          this.consolidationShipRequests = [...this.consolidationShipRequests, ...uniqueData];
+      
+          console.log('Updated consolidationShipRequests:', this.consolidationShipRequests);
+            this.isDataLoaded = true;
+            this.cdr.detectChanges();
+        } else {
+            this.messageService.add({
+                key: 'tc',
+                severity: 'error',
+                summary: 'Quick Ship',
+                detail: 'Invalid document number. Please enter a valid document number.',
+            });
+            this.warningPopup.showWarning('Invalid document number. Please enter a valid document number.');
+        }
+    });
+}
+
+
+isInputValid(): boolean {
+  return this.additionalInfo.length >= 5;  // Set minimum character length (e.g., 3)
+}
+isSameShipTo(shipTo1: any, shipTo2: any): boolean {
+  // Compare relevant fields in ShipTo data
+  return (
+    shipTo1.CITY === shipTo2.CITY &&
+    shipTo1.STATE === shipTo2.STATE &&
+    shipTo1.COUNTRY === shipTo2.COUNTRY &&
+    shipTo1.ZIPCODE === shipTo2.ZIPCODE &&
+    shipTo1.ADDRESS_LINE1 === shipTo2.ADDRESS_LINE1 &&
+    shipTo1.COMPANY === shipTo2.COMPANY
+  );
+}
+onEnter(): void {
+  console.log('Enter key pressed!'); 
+  if(this.sendFilteredData[0] === undefined)
+    {
+      this.messageService.add({
+        key: 'tc',
+        severity: 'error',
+        summary: 'Quick Ship',
+        detail: 'Invalid document number.Please enter a valid document number.',
+      });
+      return;  // Exit if already processing
+    }
+  if (this.isProcessing) {
+   // console.log('Already processing, ignoring this Enter key press.');
+    this.messageService.add({
+      key: 'tc',
+      severity: 'error',
+      summary: 'Batch Shipment',
+      detail: 'Already processing, ignoring this Enter key press.',
+    });
+    return;  // Exit if already processing
+  }
+// Check if this logs
+// this.shipBatchNow().finally(() => {
+// // Reset the flag when processing is done
+// }); // Optionally call filterShipRequests
+}
+
+receiveData(data: any) {
+  this.finalColumns = data;
+}
+finalColumnsConsolidation : any;
+receiveDataConsolidation(data: any) {
+  this.finalColumnsConsolidation = data;
+  console.log("this.finalColumnsConsolidation",this.finalColumnsConsolidation);
+}
+
+async cancelShipment() {
+  // Ensure both arrays have data before processing
+  if (this.filteredShipRequests && this.locationData && this.locationData.carrierservices) {
+    
+    // Loop through each item in filteredShipRequests
+    for (let request of this.filteredShipRequests) {
+      
+      // Check if carrier services are available and process them
+      if (this.locationData.carrierservices.length > 0) {
+        
+        for (let carrierService of this.locationData.carrierservices) {
+          
+          // Match the ServiceCode and ServiceName
+          if (carrierService.ServiceCode === request.CarrierDetails.ServiceName) {
+            console.log('Matched Carrier Service:', carrierService);
+
+            // Construct data payload
+            let data = {
+              "CarrierDetails": carrierService,
+              "Packages": [
+                {
+                  "TrackingNumber": request.TrackingNumber
+                }
+              ]
+            };
+
+            // Document number payload
+            let docNo = {
+              "DocumentNumber": request.HeaderInfo.DocumentNumber,
+              "Status": "Cancelled"
+            };
+
+            // Call the method to confirm the void request and pass the payload
+            await this.onVoidConfirm(data, docNo);
+            console.log("Final Payload:", data);
+          }
+        }
+      } else {
+        console.log('No carrier services available.');
+      }
+    }
+    
+    // Call updateDataonSave after the for loop completes
+    this.updateDataonSave();
+
+  } else {
+    console.log('No data available.');
+  }
+}
+
+downloadFile(): void {
+  alert('DOWNLAOD STARTED');
+}
+
+// Function to handle void confirmation and sending requests
+onVoidConfirm(payload: any, docNo: any) {
+  return new Promise((resolve, reject) => {
+    this.shipNowService.sendVoidRequest(payload,payload.CarrierDetails.CarrierName)
+      .subscribe({
+        next: (response) => {
+          this.shipNowService.sendVoidShipment(docNo).subscribe({
+            next: (data) => {
+              resolve(data);
+            },
+            error: (err) => {
+              console.error('Error in void shipment:', err);
+              this.warningPopup.showWarning('Error processing shipment cancellation. Please try again.');
+              reject(err);
+            }
+          });
+        },
+        error: (err) => {
+          console.error('Error in void request API call:', err);
+          this.warningPopup.showWarning('Error processing void request. Please try again.');
+          reject(err);
+        }
+      });
+  });
+}
+
+viewShipNow(shipRequest) {
+  console.log(shipRequest);
+  shipRequest.isFooterEnabled = false;
+  this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
+  this.rowDataService.setShipFromData(shipRequest);
+  this.router.navigate(['/home/shipnow'], {
+    state: { data: JSON.stringify(shipRequest) },
+  });
+}
+disableShipBtn : boolean = false;
+disableOpenBtn : boolean = false;
+
+OpenStatusbar = (shipRequest: any) => {
+  // console.log(shipRequest);
+  //
+  this.zIndexService.setZIndex(true);
+  this.selectedCarrierType =
+    shipRequest.CarrierDetails['Carrier']?.toLocaleLowerCase();
+  //
+  const payload :any = GetStatusPayload(this.selectedCarrierType);
+  this.filterShipment = {
+    carrierName: shipRequest.CarrierDetails.Carrier,
+    trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
+    service: shipRequest.CarrierDetails.ServiceName,
+    deliveredTo: shipRequest.ShipTo.COMPANY,
+    shipDate: shipRequest.HeaderInfo.ShipDate
+      ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate)
+      : '',
+    standardTransit: shipRequest.HeaderInfo.ShipDate
+      ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate) +
+        ' before ' +
+        this.TableformatTime(shipRequest.HeaderInfo.ShipDate)
+      : '',
+    delivered: shipRequest.HeaderInfo.ShipDate
+      ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate) +
+        ' at ' +
+        this.TableformatTime(shipRequest.HeaderInfo.ShipDate)
+      : '',
+    signedBy: shipRequest.ShipTo.CONTACT,
+    status: 'Delivered',
+  };
+  this.xfservice
+    .getTrackShippingStatus(payload, this.selectedCarrierType)
+    .subscribe({
+      next: (data: any) => {
+        const dataResult = data[0].length > 0 ? data[0] : data;
+        this.selectedShippingStatusData =
+          dataResult &&
+          dataResult.length > 0 &&
+          dataResult.map((record: any) => ({
+            ...record,
+            documentNumber: shipRequest.HeaderInfo?.DocumentNumber,
+            trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
+            carrierDetails: shipRequest.CarrierDetails,
+            shipFrom: shipRequest.ShipFrom,
+            shipTo: shipRequest.ShipFrom,
+            shipperContact: shipRequest.Shipper['CONTACT'],
+            shipDate: shipRequest.HeaderInfo['ShipDate'],
+            statusImgData: GetStatusImageData(record.StatusCode),
+            DateTime: GetDateTimeFromNumber(record.DateTime), // Update the 'date' column
+          }));
+        // this.selectedShippingStatusData = data[0];
+        // this.shippingStatusData = shippingStatus;
+        this.filterEventData = this.transformDataList(
+          this.selectedShippingStatusData
+        );
+        this.displayTrackStatusArray=this.loadTableData('minus');
+        if (this.selectedShippingStatusData.length > 0) {
+          //
+          Promise.resolve(
+            formatTrackingData(this.selectedShippingStatusData)
+          ).then((x) => {
+            this.travelHistory = x;
+            this.cd.markForCheck();
+          });
+        }
+        this.displaySidebar = true;
+      },
+      error: (err) => {
+        console.error('Error fetching shipping status:', err);
+      },
+    });
+};
+travelHistory : any;
+onLocationChange(event: any): void {
+  const selectedLocationId = event.value;
+  this.updateCarrierOptions(selectedLocationId);
+}
+updateCarrierOptions(locationId: number): void {
+  // Filter the carrier options based on the selected location
+  this.carrierOptions = [
+    { id: null, CarrierName: 'Select' },
+    ...this.locationMasterData?.carriers.filter((item) => item.LocationId === locationId)
+  ];
+
+  // Clear the selected carrier
+  this.selectedCarrier = null;
+
+  if(locationId === null){
+    this.selectedLocation = null;
+  }
+}
+
+ship(shipRequest) {
+  console.log('issue', shipRequest);
+  console.log("consolidationShipRequests", this.consolidationShipRequests);
+  if(this.consolidationShipRequests && this.consolidationShipRequests.length > 0)
+  {
+    this.deleteShipRequest(shipRequest);
+  }
+  this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
+  this.rowDataService.setFromURLData('shiprequest');
+  this.rowDataService.setShipFromData(shipRequest);
+  this.router.navigate(['/home/shipnow'], {
+    state: { data: JSON.stringify(shipRequest) },
+  });
+}
+
+deleteShipRequest(shipRequest: any): void {
+  console.log('issue', shipRequest);
+  console.log("consolidationShipRequests before delete", this.consolidationShipRequests);
+
+  // Filter out the item with the matching id
+  this.consolidationShipRequests = this.consolidationShipRequests.filter(
+      (request: any) => request.id !== shipRequest.id
+  );
+
+  console.log("consolidationShipRequests after delete", this.consolidationShipRequests);
+}
+
+
+updateDataonSave()
+{
+  this.shipRequests = [];
+  this.xfservice
+  .getxFormRecordsByFromName('ShipRequest')
+  .subscribe((data: any) => {
+     // Filter out records that do not have a BatchID in HeaderInfo
+// const validData = data.filter((item: any) => {
+// const details = item.details;
+// return (
+//   details &&
+//   Object.keys(details).length > 1 && // Ensure 'details' has more than just 'id'
+//   details.HeaderInfo?.BatchID // Ensure BatchID exists in HeaderInfo
+// );
+// });
+
+    data.sort((a, b) => b.id - a.id);
+    const validData = data.filter((item: any) => {
+      const details = item.details;
+      return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
+    });
+    // Initialize counters
+    let openCount = 0;
+    let shippedCount = 0;
+    let cancelledCount = 0;
+
+    validData.forEach((item: any) => {
+      const details = item.details;
+
+      // Handling Status and Open/Close logic
+      if (details?.HeaderInfo?.Status === 'Open') {
+        details.items = this.generateOpenItems(details);
+        details.isOpenStatus = true;
+        openCount++; // Increment openCount if status is 'Open'
+      } else if (details?.HeaderInfo?.Status === 'Shipped') {
+        details.items = this.generateItems(details);
+        details.isOpenStatus = false;
+        shippedCount++; // Increment shippedCount if status is 'Shipped'
+      } else if (details?.HeaderInfo?.Status === 'Cancelled') {
+        details.items = this.generateItems(details);
+        details.isOpenStatus = false;
+        cancelledCount++; // Increment shippedCount if
+      } else {
+        details.items = this.generateItems(details);
+        details.isOpenStatus = false;
+      }
+
+      if (details?.Packages && details?.Packages.length > 0) {
+        // Loop through all packages to find the tracking number
+        const trackingNumber = details.Packages.find(
+          (pkg) => pkg.TrackingNumber
+        )?.TrackingNumber;
+        details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
+      }
+
+      if (details?.CarrierDetails) {
+        // Assuming details contains a ServiceCode you want to match dynamically
+        const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
+        // Find the matching service based on ServiceCode
+        const matchedService = this.locationData?.carrierservices.find(
+          (service) => service.ServiceCode === serviceCodeToMatch
+        );
+
+        if (matchedService) {
+          const serviceName = matchedService.ServiceName;
+          // Push the details with the matched service name
+          this.shipRequests.push({
+            ...details,
+            TrackingNumber: details?.TrackingNumber,
+            ServiceName: serviceName, // push the dynamically found ServiceName
+          });
+        } else {
+          this.shipRequests.push({
+            ...details,
+            TrackingNumber: details?.TrackingNumber,
+            ServiceName: details?.CarrierDetails.ServiceName, // push the dynamically found ServiceName
+          });
+        }
+      }
+    });
+    // Create a Set to keep track of unique BatchIDs and Descriptions
+    const batchInfoMap = new Map<string, string>();
+
+    this.shipRequests.forEach(record => {
+      const batchID = record.HeaderInfo.BatchID;
+      const batchDescription = record.HeaderInfo.batchDescription;
+
+      // Add only unique BatchIDs with their description
+      if (!batchInfoMap.has(batchID)) {
+        batchInfoMap.set(batchID, batchDescription);
+      }
+    });
+
+    // Convert the Map into an array to use as dropdown options
+    this.batchShipDetailsDropdown = Array.from(batchInfoMap).map(([batchID, batchDescription]) => {
+      return {
+        label: `${batchID} - ${batchDescription}`,
+        value: batchID
+      };
+    });
+    this.filterShipRequests()
+    this.isDataLoaded = true;
+  });
+}
+batchShipDetailsDropdown:any;
+generateItems = (shipRequest) => {
+  // this.cdr.detectChanges();
+  return [
+    {
+      label: 'View Label',
+      command: () => {
+        this.showLabel(shipRequest);
+      },
+    },
+    {
+      label: 'Print',
+      command: () => {
+        this.print(shipRequest);
+      },
+    },
+    {
+      label: 'Copy',
+      command: () => {
+        this.copy(shipRequest);
+      },
+    },
+  ];
+};
+
+generateOpenItems = (shipRequest) => {
+  // this.cdr.detectChanges();
+  return [
+    {
+      label: 'View',
+      command: () => {
+        this.viewShipRequest(shipRequest);
+      },
+    },
+    {
+      label: 'Edit',
+      command: () => {
+        this.edit(shipRequest);
+      },
+    },
+    {
+      label: 'Copy',
+      command: () => {
+        this.copy(shipRequest);
+      },
+    },
+    {
+      label: 'Delete',
+      command: () => {
+        this.delete(shipRequest);
+      },
+    },
+    {
+      label: 'Print',
+      command: () => {
+        this.print(shipRequest);
+      },
+    },
+  ];
+};
+
+viewShipRequest(shipRequest) {
+  this.router.navigate(['/home/shiprequestmodal', 'View-' + shipRequest.id]);
+}
+//Action from Table
+edit(shipRequest) {
+  this.router.navigate(['/home/shiprequestmodal', shipRequest.id]);
+  throw new Error('Method not implemented.');
+}
+status(shipRequest) {
+  throw new Error('Method not implemented.');
+}
+copy(shipRequest) {
+  this.router.navigate(['/home/shiprequestmodal', 'COPY-' + shipRequest.id]);
+}
+delete(shipRequest) {
+  console.log('delete functionality ');
+}
+print(shipRequest) {
+  //console.log('Shiprequest_log: ' + JSON.stringify(shipRequest));
+  const serviceCodeToMatch = shipRequest.CarrierDetails.ServiceName;
+  // Find the matching service based on ServiceCode
+  const matchedService = this.locationData?.carrierservices.find(
+    (service) => service.ServiceCode === serviceCodeToMatch
+  );
+
+  if (matchedService) {
+    this.pdfserviceName = matchedService.ServiceName;
+  }
+  this.generatePDF(shipRequest);
+}
+
+async generatePDF(shipRequest) {
+  //console.log('ShipRequest1: ' + JSON.stringify(shipRequest));
+  //console.log('ShipRequest_delno: ' + shipRequest.HeaderInfo.DocumentNumber);
+
+  const qrCodeUrl = await this.generateQRCode(
+    shipRequest.HeaderInfo.DocumentNumber,
+    shipRequest
+  );
+
+  //const docDefinition = this.getDocDefinition(section);
+  const docDefinition = this.getDocDefinition(shipRequest, qrCodeUrl);
+  // Generate the PDF and open it in a new tab
+  try {
+    pdfMake.createPdf(docDefinition).getBlob((blob) => {
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank'); // Open the generated PDF in a new tab
+    });
+  } catch {}
+}
+
+async generateQRCode(data: string, shipRequest): Promise<string> {
+  return new Promise((resolve, reject) => {
+    QRCode.toDataURL(data, { errorCorrectionLevel: 'H' }, (err, url) => {
+      if (err) {
+        console.error('Error generating QR Code', err);
+        reject(err);
+      } else {
+        resolve(url);
+      }
+    });
+  });
+}
+
+
+getDocDefinition(shipRequest, qrCodeUrl: string) {
+  const formattedDate = this.datePipe.transform(
+    shipRequest.HeaderInfo.ShipDate,
+    'MM/dd/yyyy h:mm a'
+  );
+
+  if (shipRequest.Items.length < 4) {
+    this.footerlenght = 70;
+  } else {
+    this.footerlenght = 40;
+  }
+
+  const totalWeight = this.getTotalUnitWeight(shipRequest);
+  return {
+    content: [
+      // Header Section with the QR code and the red line
+      {
+        columns: [
+          //{ text: 'JPMorgan Chase & Co.', style: 'header' },
+          { text: shipRequest.Shipper.COMPANY, style: 'header' },
+          {
+            text: 'SHIP REQUEST FORM',
+            //style: 'header',
+            margin: [50, 0, 0, 0],
+            alignment: 'left',
+            fontSize: 18,
+            bold: true,
+            color: '#000084',
+          },
+        ],
+      },
+      // Adding a red horizontal line below the header
+      {
+        canvas: [
+          {
+            type: 'line',
+            x1: 0,
+            y1: 0,
+            x2: 515, // Width of the page to span the entire width
+            y2: 0,
+            lineWidth: 1,
+            lineColor: 'red',
+          },
+        ],
+        margin: [0, 10, 0, 10], // Adds some margin around the line for spacing
+      },
+      // QR Code and Shipment Type Information side by side
+      {
+        columns: [
+          {
+            //width: 'auto',
+            image: qrCodeUrl,
+            width: 140,
+            margin: [15, -10, 0, 0], // Margin around the Order ID box
+            alignment: 'left',
+          },
+          {
+            width: '*',
+            table: {
+              widths: ['auto', '*'],
+              body: [
+                [{ text: 'Shipment Date' }, { text: formattedDate }],
+                [
+                  { text: 'Shipment Type', margin: [0, 5, 0, 0] },
+                  {
+                    text: shipRequest.HeaderInfo.ShipmentType,
+                    margin: [0, 5, 0, 0],
+                  },
+                ],
+                [
+                  { text: 'Shipment Category', margin: [0, 5, 0, 0] },
+                  {
+                    text: shipRequest.HeaderInfo.category,
+                    margin: [0, 5, 0, 0],
+                  },
+                ],
+                [
+                  { text: 'Paid By', margin: [0, 5, 0, 0] },
+                  { text: 'John', margin: [0, 5, 0, 0] },
+                ],
+                [
+                  { text: 'Ship Method', margin: [0, 5, 0, 0] },
+                  {
+                    text: shipRequest.CarrierDetails.Carrier,
+                    margin: [0, 5, 0, 0],
+                  },
+                ],
+                [
+                  { text: 'Service Name', margin: [0, 5, 0, 0] },
+                  {
+                    text: this.pdfserviceName,
+                    margin: [0, 5, 0, 0],
+                  },
+                ],
+                // [
+                //   { text: 'Dimensions', margin: [0, 5, 0, 0] },
+                //   { text: '40X50X60', margin: [0, 5, 0, 0] },
+                // ],
+                [
+                  { text: 'Weight(lbs)', margin: [0, 5, 0, 0] },
+                  { text: totalWeight, margin: [0, 5, 0, 0] },
+                ],
+                [
+                  { text: 'Total Packages', margin: [0, 5, 0, 0] },
+                  { text: shipRequest.Items.length, margin: [0, 5, 0, 0] },
+                ],
+              ],
+            },
+            layout: 'noBorders',
+            margin: [160, 0, 0, 0], // Adds spacing between the QR code and the text
+          },
+        ],
+        margin: [0, 10, 0, 0], // Margin to add space between the QR code and the content
+      },
+
+      // Order ID in a Box
+      {
+        table: {
+          widths: ['auto'],
+          body: [
+            [
+              {
+                stack: [
+                  {
+                    text:
+                      'Ship Request ID: ' +
+                      shipRequest.HeaderInfo.DocumentNumber,
+                    bold: true,
+
+                    margin: [20, 13, 0, 5],
+                  },
+                ],
+                border: [false, false, false, false], // Add borders around the cell
+                margin: [0, 0, 0, 0],
+              },
+            ],
+          ],
+        },
+        layout: {
+          hLineWidth: function () {
+            return 1; // Set the line width for the horizontal borders
+          },
+          vLineWidth: function () {
+            return 1; // Set the line width for the vertical borders
+          },
+        },
+        margin: [0, -40, 0, 0], // Margin around the Order ID box
+      },
+
+      // Sender and Recipient Information Table
+      {
+        table: {
+          widths: ['50%', '50%'],
+          body: [
+            [
+              {
+                text: 'Sender Information',
+                style: 'tableHeader',
+                fillColor: '#eeeeee',
+                color: 'black',
+                alignment: 'left',
+              },
+              {
+                text: 'Recipient Information',
+                style: 'tableHeader',
+                fillColor: '#eeeeee',
+                color: 'black',
+                alignment: 'left',
+              },
+            ],
+            [
+              {
+                stack: [
+                  {
+                    text: 'Company Name: ',
+                    margin: [0, 5, 0, 0],
+                  },
+                  {
+                    text: shipRequest.Shipper.COMPANY,
+                    margin: [75, -10, 0, 0],
+                    bold: true,
+                  },
+                  {
+                    text: 'Contact Name: ',
+                    margin: [0, 5, 0, 0],
+                  },
+                  {
+                    text: shipRequest.Shipper.CONTACT,
+                    margin: [75, -10, 0, 0],
+                    bold: true,
+                  },
+                  {
+                    text: 'Address1: ',
+                    margin: [0, 5, 0, 0],
+                  },
+                  {
+                    text: shipRequest.Shipper.ADDRESS_LINE1,
+                    margin: [75, -10, 0, 0],
+                    bold: true,
+                  },
+                  {
+                    text: 'City, State Zip: ',
+                    margin: [0, 5, 0, 0],
+                  },
+                  {
+                    text:
+                      shipRequest.Shipper.CITY +
+                      ', ' +
+                      shipRequest.Shipper.STATE +
+                      ' ' +
+                      shipRequest.Shipper.ZIPCODE,
+                    margin: [75, -10, 0, 0],
+                    bold: true,
+                  },
+                  {
+                    text: 'Phone: ',
+                    margin: [0, 5, 0, 0],
+                  },
+                  {
+                    text: this.formatPhoneNumber(shipRequest.Shipper.PHONE),
+                    margin: [75, -10, 0, 0],
+                    bold: true,
+                  },
+                  {
+                    text: 'Email: ',
+                    margin: [0, 5, 0, 0],
+                  },
+                  {
+                    text: shipRequest.Shipper.EMAIL,
+                    margin: [75, -10, 0, 0],
+                    bold: true,
+                  },
+                ],
+
+                // { text: 'Contact Name: David' },
+                // { text: 'Address1: 3695 Peachtree Pkwy' },
+                // { text: 'Address2: St 678' },
+                // { text: 'City, State Zip: Suwanee, GA 30024' },
+                // { text: 'Phone: 8888888888' },
+                // { text: 'Email: info@jpmorgan.com' },
+              },
+              {
+                stack: [
+                  {
+                    text: 'Company Name: ',
+                    margin: [0, 5, 0, 0],
+                  },
+                  {
+                    text: shipRequest.ShipTo.COMPANY,
+                    margin: [75, -10, 0, 0],
+                    bold: true,
+                  },
+                  {
+                    text: 'Contact Name: ',
+                    margin: [0, 5, 0, 0],
+                  },
+                  {
+                    text: shipRequest.ShipTo.CONTACT,
+                    margin: [75, -10, 0, 0],
+                    bold: true,
+                  },
+                  {
+                    text: 'Address1: ',
+                    margin: [0, 5, 0, 0],
+                  },
+                  {
+                    text: shipRequest.ShipTo.ADDRESS_LINE1,
+                    margin: [75, -10, 0, 0],
+                    bold: true,
+                  },
+                  {
+                    text: 'City, State Zip: ',
+                    margin: [0, 5, 0, 0],
+                  },
+                  {
+                    text:
+                      shipRequest.ShipTo.CITY +
+                      ', ' +
+                      shipRequest.ShipTo.STATE +
+                      ' ' +
+                      shipRequest.ShipTo.ZIPCODE,
+                    margin: [75, -10, 0, 0],
+                    bold: true,
+                  },
+                  {
+                    text: 'Phone: ',
+                    margin: [0, 5, 0, 0],
+                  },
+                  {
+                    text: this.formatPhoneNumber(shipRequest.ShipTo.PHONE),
+                    margin: [75, -10, 0, 0],
+                    bold: true,
+                  },
+                  {
+                    text: 'Email: ',
+                    margin: [0, 5, 0, 0],
+                  },
+                  {
+                    text: shipRequest.ShipTo.EMAIL,
+                    margin: [75, -10, 0, 0],
+                    bold: true,
+                  },
+                ],
+              },
+            ],
+          ],
+        },
+        layout: {
+          hLineWidth: function () {
+            return 1; // Set the line width for the horizontal borders
+          },
+          vLineWidth: function () {
+            return 1; // Set the line width for the vertical borders
+          },
+          hLineColor: function () {
+            return '#000'; // Black color for the borders
+          },
+          vLineColor: function () {
+            return '#000'; // Black color for the borders
+          },
+        },
+        margin: [0, 30, 0, 20], // Margin around the table
+      },
+
+      {
+        text: 'Item Details',
+        style: 'subheader',
+      },
+      // Shipment Details Table
+      {
+        table: {
+          headerRows: 1,
+          margin: [0, 10, 0, 0],
+          // fillColor: '#eeeeee',
+          // color: 'black',
+          widths: ['auto', '*', '*', 'auto', 'auto', 'auto'],
+          body: this.getBodyContent(shipRequest),
+        },
+      },
+
+      // Special Instructions and Services Section
+      {
+        text: 'Special Instructions and Services',
+        style: 'subheader',
+        margin: [0, 25, 0, 10],
+      },
+      {
+        columns: [
+          {
+            width: '*',
+            text: [
+              { text: 'Signature Required on Delivery ' },
+              { text: '[   ]  ' },
+              { text: 'Fragile ' },
+              { text: '[   ]  ' },
+              { text: 'Perishable ' },
+              { text: '[   ]  ' },
+              { text: 'Hazmat Materials ' },
+              { text: '[   ]' },
+            ],
+          },
+        ],
+        margin: [0, 0, 0, 10],
+      },
+
+      // Other Instructions Section with a Box
+      { text: 'Other Instructions', margin: [0, 10, 0, 0] },
+      {
+        table: {
+          widths: ['*'],
+          body: [
+            [
+              {
+                text: '', // Empty space to create the appearance of an input box
+                border: [true, true, true, true],
+                margin: [0, 15, 0, 15],
+              },
+            ],
+          ],
+        },
+        layout: {
+          hLineWidth: function () {
+            return 1;
+          },
+          vLineWidth: function () {
+            return 1;
+          },
+        },
+        margin: [0, 5, 0, 20], // Margin around the other instructions box
+      },
+
+      // Payment Information Section
+      {
+        text: 'Payment Information',
+        style: 'subheader',
+        margin: [0, 0, 0, 0],
+      },
+      {
+        columns: [
+          {
+            width: '*',
+            stack: [
+              { text: 'Account Number:', margin: [0, 10, 0, 0] },
+              { text: 'Billing Information:', margin: [0, 10, 0, 0] },
+            ],
+          },
+        ],
+      },
+
+      // Adding a red horizontal line below the header
+      {
+        canvas: [
+          {
+            type: 'line',
+            x1: 0,
+            y1: 0,
+            x2: 515, // Width of the page to span the entire width
+            y2: 0,
+            lineWidth: 1,
+            lineColor: 'red',
+          },
+        ],
+        margin: [0, this.footerlenght, 0, 10], // Adds some margin around the line for spacing
+      },
+      {
+        text: 'Copyright ©2024 eshipjet.ai, Inc. All rights reserved.',
+        alignment: 'center',
+        margin: [0, -5, 0, 0],
+      },
+    ],
+    styles: {
+      header: { fontSize: 16, bold: false },
+      subheader: { fontSize: 12, bold: false, margin: [0, 10, 0, 5] },
+      tableHeader: {
+        bold: false,
+        fontSize: 10,
+        fillColor: '#eeeeee',
+        color: 'black',
+        margin: [0, 5, 0, 5],
+      },
+    },
+    defaultStyle: {
+      fontSize: 9,
+    },
+  };
+}
+
+showLabel(shipRequest)
+{
+ this.zIndexService.setZIndex(true);
+ console.log(shipRequest.shippingDocuments);
+ let getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
+ console.log(getLabel);
+ this.isImageDialogVisible = true;
+ this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${getLabel.encodedLabel}`); // Assuming base64 encoding
+
+}
+
+formatDimension(dimension) {
+  return dimension
+    .split('X')
+    .map((num) =>
+      parseInt(num, 10) < 10 && num.length === 1 ? '0' + num : num
+    )
+    .join('X');
+}
+
+getBodyContent(shipRequest) {
+  // Add the header row
+  const body = [
+    [
+      { text: '#', style: 'tableHeader' },
+      { text: 'Product Code', style: 'tableHeader' },
+      { text: 'Description', style: 'tableHeader' },
+      { text: 'Quantity', style: 'tableHeader' },
+      { text: 'Dimensions', style: 'tableHeader' },
+      { text: 'Weight(lbs)', style: 'tableHeader' },
+    ],
+  ];
+
+  // Add rows dynamically based on the items
+  shipRequest.Items.forEach((item, index) => {
+    body.push([
+      (index + 1).toString(), // Serial number
+      item.ProductNo, // Product Code
+      item.Description, // Description
+      { text: item.Quantity, alignment: 'right' }, // Quantity aligned right
+      this.formatDimension(item.Dimension), // Dimensions
+      { text: item.UnitWeight, alignment: 'right' }, // Weight aligned center
+    ]);
+  });
+
+  return body;
+}
+getTotalUnitWeight(shipRequest): number {
+  const totalWeight = shipRequest.Items.reduce((total, item) => {
+    // Ensure that UnitWeight is treated as a number and add it to the total
+    return total + parseFloat(item.UnitWeight);
+  }, 0);
+  // Round the total to 2 decimal places and return it as a number
+  return parseFloat(totalWeight.toFixed(2));
+}
+
+formatPhoneNumber(phoneNumber: string): string {
+  // Check if the phone number exists
+  if (!phoneNumber) {
+    return ''; // Return an empty string or handle as needed if no phone number is provided
+  }
+
+  // Remove all non-digit characters to normalize the phone number
+  const cleanedPhoneNumber = phoneNumber.replace(/\D/g, '');
+
+  // Check if the phone number is 10 digits long
+  if (cleanedPhoneNumber.length !== 10) {
+    return phoneNumber; // Return the original if the phone number is not 10 digits
+  }
+
+  // Format the phone number to (XXX) XXX XXXX
+  const formattedPhoneNumber = cleanedPhoneNumber.replace(
+    /(\d{3})(\d{3})(\d{4})/,
+    '($1) $2 $3'
+  );
+
+  return formattedPhoneNumber;
+}
+TableformatDate(input: string): string {
+  const date = new Date(input);
+  const options: Intl.DateTimeFormatOptions = {
+    year: '2-digit',
+    month: '2-digit',
+    day: '2-digit',
+  };
+  return date.toLocaleDateString('en-US', options).replace(/\//g, '/');
+}
+
+TableformatTime(input: string): string {
+  const date = new Date(input);
+  const options: Intl.DateTimeFormatOptions = {
+    hour: 'numeric',
+    minute: 'numeric',
+    hour12: true,
+  };
+  return date.toLocaleTimeString('en-US', options);
+}
+
+  // Function to transform and sort data
+  transformDataList(inputList: any[]): any[] {
+    const filteredInputList = inputList.filter(
+      (item) => item.DateTime !== undefined
+    );
+    const groupedData = this.groupByDate(filteredInputList);
+
+    return Object.keys(groupedData)
+      .sort((a, b) => new Date(a).getTime() - new Date(b).getTime()) // Sort by date
+      .map((date) => ({
+        date: this.formatDate(new Date(date)),
+        details: this.sortByTime(
+          groupedData[date].map((entry) => ({
+            time: this.formatTime(new Date(entry.DateTime)),
+            location: entry.Location || '', // Handle optional location
+            status: entry.status,
+          }))
+        ),
+      }));
+  }
+  groupByDate(inputList: any[]): { [key: string]: any[] } {
+    return inputList.reduce((acc, item) => {
+      if (!this.isISO8601Format(item.DateTime)) {
+        item.DateTime = this.convertToISO8601(item.DateTime);
+      }
+      const dateKey = new Date(item.DateTime).toISOString().split('T')[0]; // Group by date in YYYY-MM-DD format
+      if (!acc[dateKey]) {
+        acc[dateKey] = [];
+      }
+      acc[dateKey].push(item);
+      return acc;
+    }, {} as { [key: string]: any[] });
+  }
+  convertTo24HourTime(time: string): Date {
+    const [timePart, period] = time.split(' ');
+    let [hours, minutes] = timePart.split(':').map(Number);
+
+    if (period === 'PM' && hours !== 12) {
+      hours += 12;
+    }
+    if (period === 'AM' && hours === 12) {
+      hours = 0;
+    }
+
+    return new Date(1970, 0, 1, hours, minutes);
+  }
+
+  sortByTime(details: any[]): any[] {
+    return details.sort((a, b) => {
+      const timeA = this.convertTo24HourTime(a.time);
+      const timeB = this.convertTo24HourTime(b.time);
+      return timeA.getTime() - timeB.getTime();
+    });
+  }
+  isISO8601Format(dateStr) {
+    // Regular expression to check for ISO 8601 format
+    const iso8601Pattern =
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+\-]\d{2}:\d{2})$/;
+    return iso8601Pattern.test(dateStr);
+  }
+
+  convertToISO8601(dateStr) {
+    // Parse the date and time string
+    const [datePart, timePart, period] = dateStr.split(/[\s:]+/);
+    const [month, day, year] = datePart.split('/').map(Number);
+    const [hours, minutes] = [parseInt(timePart, 10), parseInt(timePart, 10)];
+
+    // Adjust hours for AM/PM
+    let hour24 = hours;
+    if (period === 'PM' && hour24 !== 12) {
+      hour24 += 12;
+    } else if (period === 'AM' && hour24 === 12) {
+      hour24 = 0;
+    }
+
+    // Create a Date object
+    const date = new Date(year, month - 1, day, hour24, minutes);
+
+    // Convert to ISO string
+    let isoString = date.toISOString();
+
+    // Adjust to local time zone offset (replace with actual timezone if known)
+    const offset = new Date().getTimezoneOffset() * -1;
+    const offsetHours = String(Math.floor(offset / 60)).padStart(2, '0');
+    const offsetMinutes = String(offset % 60).padStart(2, '0');
+    const offsetSign = offset >= 0 ? '+' : '-';
+
+    // Format ISO 8601 with timezone offset
+    isoString = isoString.replace(
+      'Z',
+      `${offsetSign}${offsetHours}:${offsetMinutes}`
+    );
+
+    return isoString;
+  }
+  formatTime(date: Date): string {
+    return date.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
+  }
+  formatDate(date: Date): string {
+    const options: Intl.DateTimeFormatOptions = {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    };
+    return new Intl.DateTimeFormat('en-US', options).format(date);
+  }
+  batchShipment = false;
+  displaySidebar = false
+  closeSidebar()
+  {
+    this.displaySidebar = false;
+    this.batchShipment = false;
+    // this.zIndexService.setZIndex(false);
+    setTimeout(() => {
+      this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
+  }, 1500); // 1500 milliseconds = 1.5 seconds
+
+  }
+  loadAllTackStatusFlag=false;
+  loadTableData(value){
+    if(value=='plus'){
+      this.loadAllTackStatusFlag=true;
+      this.displayTrackStatusArray=this.filterEventData;
+    }
+    else{
+      this.loadAllTackStatusFlag=false;
+      this.displayTrackStatusArray=this.getLatestRecords(this.filterEventData);
+    }
+  
+    return this.displayTrackStatusArray;
+  }
+
+  getLatestRecords(data) {
+    return data.map(function(entry) {
+        const allSameTime = entry.details.every(function(detail) {
+            return detail.time === entry.details[0].time;
+        });
+  
+        if (allSameTime) {
+            // If all records have the same time, return the first one
+            return {
+                date: entry.date,
+                details: [entry.details[0]]
+            };
+        } else {
+            // Otherwise, find the latest detail
+            const latestDetail = entry.details.reduce(function(latest, current) {
+                const latestTime = new Date(`1970-01-01T${latest.time}`);
+                const currentTime = new Date(`1970-01-01T${current.time}`);
+                return currentTime > latestTime ? current : latest;
+            });
+            return {
+                date: entry.date,
+                details: [latestDetail]
+            };
+        }
+    });
+  }
+  filterShipRequests() {
+    console.log(this.shipRequests);
+  
+    // Filter based on DocumentNumber matching the additionalInfo
+    const newFilteredRequests = this.shipRequests.filter(item => {
+      return item.HeaderInfo.DocumentNumber === this.additionalInfo;
+    });
+  
+    console.log(newFilteredRequests);
+  
+    // Append the new filtered requests to the existing filteredShipRequests array
+  
+  }
+  baseShipToData: any = null;
+
+  // Trims the additional info input
+  trimInput(): void {
+    this.additionalInfo = this.additionalInfo.trim();
+  }
+
+
+  // Clears the dropdown filter
+  clearDropdownFilter(dropdown: any): void {
+    dropdown.filterValue = '';
+  }
+
+  resetHistoryForm(){
+    const currentDate = new Date();
+    const nextWeekDate = new Date();
+    nextWeekDate.setDate(currentDate.getDate() - 6);
+
+    const nextDayDate = new Date();
+    nextDayDate.setDate(nextDayDate.getDate() + 2);
+
+    // Initialize filter form with default values
+    this.filterForm.get('locationid').patchValue(this.xhistoryLocationId);
+    this.filterForm.get('fromdate').patchValue(nextWeekDate);
+    this.filterForm.get('todate').patchValue(nextDayDate);
+    this.filterForm.get('carrier').patchValue('');
+    this.filterForm.get('feedersystem').patchValue('');
+    this.filterForm.get('status').patchValue('Shipped');
+
   }
 
 }

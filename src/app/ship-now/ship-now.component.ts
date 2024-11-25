@@ -26,6 +26,7 @@ import { LoadingService } from '../services/loading-service.service';
 import { Router } from '@angular/router';
 import { DefaultLocationService } from '../services/defaultLocation.service';
 import { ShippingChargesService } from '../services/shipping-charges.service';
+import { AdditionalInfoComponent } from '../additional-info/additional-info.component';
 
 @Component({
   selector: 'app-ship-now',
@@ -49,6 +50,8 @@ export class ShipNowComponent {
   @ViewChild(DashboardHeaderComponent)
   dashboardHeaderComponent: DashboardHeaderComponent;
   @ViewChild(InternationalDetailsComponent) internationalDetailsComponent: InternationalDetailsComponent;
+  @ViewChild(AdditionalInfoComponent) AdditionalInfoComponent: AdditionalInfoComponent;
+
 
   @ViewChild('ot') overlayPanel: OverlayPanel;
 
@@ -87,6 +90,7 @@ export class ShipNowComponent {
   refreshFlag = false;
   FreightShop_dialog: boolean = false;
   FreightShopResult: any = [];
+  isFreightShopResultLoaded: boolean = false;
   selectedFreightProduct: any = {};
   userContext: any;
   carrierServices: any = [];
@@ -152,7 +156,8 @@ export class ShipNowComponent {
     { header: 'Return Label', label: 'ReturnLabel', content: 'ReturnLabel', visible: false, default: false },
   ];
   showSidebarOverlay: boolean;
-  
+  isFreightShopLastCarrierCall: boolean;
+  defaultLocationDeatils: any;
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -434,7 +439,7 @@ export class ShipNowComponent {
       this.isFooterEnabled = !this.isShippedRecord;
       this.checkStatus = data?.HeaderInfo?.Status;
       this.voidPayload = this.constructVoidPayload(carrierDetails, packages);
-      this.VoidShipmentPayload = { "DocumentNumber": data?.HeaderInfo?.DocumentNumber, "Status": "Cancelled" }
+      this.VoidShipmentPayload = { "DocumentNumber": data?.HeaderInfo?.DocumentNumber, "Status": "Cancelled", "ShipmentId": data?.id }
     } catch (err) {
       console.log(err);
     }
@@ -556,12 +561,16 @@ export class ShipNowComponent {
     const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
     const packNowData = this.shipNowPackComponent.getFormValues();
     const internationalData = this.internationalDetailsComponent.getFormValues();
+    const internationalAddInfoData = this.internationalDetailsComponent.InternationalAddInfo;
+
+    const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
+    const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
     const todayDate = new Date().toISOString();
     let billingAcc = '',
       shipAcc = '',
       routingBillCarrierName = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName;
     let ShipmentSpecialServiceTypes = [],
-      ShipmentLevelSpecialServices = {},
+      ShipmentLevelSpecialServices:any = {},
       payload: any = {},
       returnLabelPopupData = this?.additionalOptPopupData?.returnLabel || {},
       returnLableFlag = (this.additionalOptionsFormData?.returnLabel && Object.keys(returnLabelPopupData).length) ? true : false;
@@ -582,6 +591,10 @@ export class ShipNowComponent {
         ShipmentLevelSpecialServices = {}
       }
     }
+    if(routingBillCarrierName == 'DHL'){
+      ShipmentLevelSpecialServices = {...this.additionalOptionsFormData};
+      delete ShipmentLevelSpecialServices.returnLabel;
+    }
 
     payload = {
       HeaderInfo: {
@@ -594,6 +607,13 @@ export class ShipNowComponent {
         Location: dashboardData?.Location ?? '',
         ERP: dashboardData?.ERP ?? '',
         TotalWeight: dashboardData?.TotalWeight ?? '',
+        InsuranceAmount: additionalInfoData?.InsuranceAmount ?? '',
+        InsuranceCurrency: additionalInfoData?.InsuranceCurrency ?? '',
+        Currency: additionalInfoData?.Currency ?? '',
+        Incoterm: additionalInfoData?.IncoTerm ?? '',
+        Notes: additionalInfoData?.Notes ?? '',
+        Description: additionalInfoData?.Description ?? '',
+        IsDutiable: IsDutiable ?? false,
       },
       ShipTo: {
         COMPANY: shipToFromData?.ShipTo?.COMPANY ?? null,
@@ -607,7 +627,10 @@ export class ShipNowComponent {
         COUNTRY: shipToFromData?.ShipTo?.COUNTRY ?? null,
         PHONE: shipToFromData?.ShipTo?.PHONE ?? null,
         EMAIL: shipToFromData?.ShipTo?.EMAIL ?? null,
-        TAXID: shipToFromData?.ShipTo?.TAXID ?? null,
+        TAXID: null,
+        VAT: null,
+        EORI: null,
+        LocationType: null,
       },
       SoldTo: {
         COMPANY: '',
@@ -621,6 +644,10 @@ export class ShipNowComponent {
         COUNTRY: '',
         PHONE: '',
         EMAIL: '',
+        TAXID: null,
+        VAT: null,
+        EORI: null,
+        LocationType: null,
       },
       Items: dataFromShipRequest?.Items,
       Packages:
@@ -647,9 +674,9 @@ export class ShipNowComponent {
               LocationId: item?.LocationId ?? '',
               id: item?.id ?? 1,
               Sno: item?.Sno ?? 1,
-              Quantity: item?.totalQuantity || item?.Quantity || '',
-              Partial: item?.partialQuantity || item?.Quantity || '',
-              Balance: item?.balanceQuantity || item?.Quantity || '',
+              Quantity: item?.Quantity || item?.totalQuantity ||  '',
+              Partial: item?.Partial || item?.partialQuantity || '',
+              Balance: item?.Balance || item?.balanceQuantity || '',
             })) ?? [],
           SpecialServices: pkg?.SpecialServices ?? {},
           Weightunits: pkg?.Weightunits || 'LBS',
@@ -686,16 +713,16 @@ export class ShipNowComponent {
           IsStackable: null,
           IsActive: true,
           LocationId: this.locationId,
-          id: 1,
+          id: item.id,
           Sno: 1,
           Quantity: item.totalQuantity,
           Partial: item.partialQuantity,
           Balance: item.balanceQuantity,
-          UOM: item.uom,
+          UOM: item?.uom ?? 'LB',
           Harmonized: item.harmonized,
           LicenseNo: item.licenseNo,
           CountryOfMFR: item.countryOfMFR,
-          Currency: item.currency,
+          Currency: item?.currency ?? this.defaultLocationDeatils?.Currency,
         })) || [{
           HU: '',
           ItemNo: '',
@@ -727,18 +754,29 @@ export class ShipNowComponent {
           CountryOfMFR: '',
           Currency: '',
         }],
-        termsofShipment: 'DDU',
-        reasonforExport: 'SOLD',
-        customDecVal: '',
-        documentsContentType: '',
-        iNTDutiesTaxes: 'Recipient',
+        TermsofShipment: additionalInfoData?.IncoTerm ?? '',
         dutiesAccountnumber: '',
-        bookingConfirmnumber: '',
         B13AFilingOption: '',
         Permitnumber: '',
         ITN: '',
-        compliStatement: '',
-        payorCountryCode: '',
+        iNTDutiesTaxes: internationalAddInfoData?.INTDutiesTaxes ?? '',
+        PayorZipCode: internationalAddInfoData?.PayorZipCode ?? '',
+        ITNXTNSEDEEI: internationalAddInfoData?.ITNXTNSEDEEI ?? '',
+        ATLASMRN: internationalAddInfoData?.ATLASMRN ?? '',
+        IncoTermLocation: internationalAddInfoData?.IncoTermLocation ?? '',
+        CustomDecValCurrency: internationalAddInfoData?.CustomDecValCurrency ?? '',
+        DutiesAccount: internationalAddInfoData?.DutiesAccount ?? '',
+        payorCountryCode: internationalAddInfoData?.PayorCountryCode ?? '',
+        ShipFromTax: internationalAddInfoData?.ShipFromTax ?? '',
+        bookingConfirmnumber: internationalAddInfoData?.BookingConfirm ?? '',
+        ShipToTax: internationalAddInfoData?.ShipToTax ?? '',
+        ReasonforExport: internationalAddInfoData?.ReasonForExport ?? '',
+        FreightForwarderTax: internationalAddInfoData?.FreightForwarderTax ?? '',
+        Permit: internationalAddInfoData?.Permit ?? '',
+        CustomDecVal: internationalAddInfoData?.CustomDecVal ?? '',
+        compliStatement: internationalAddInfoData?.CompliStatement ?? '',
+        documentsContentType: internationalAddInfoData?.DocumentsContentType ?? '',
+        InvoiceNumber: dashboardData?.DocumentNumber ?? '',
       },
     };
     const CarrierDetails = {
@@ -758,6 +796,16 @@ export class ShipNowComponent {
       UserId: routingAndBillingData?.CarrierDetails?.UserId ?? '',
       Password: routingAndBillingData?.CarrierDetails?.Password ?? '',
       AccessKey: routingAndBillingData?.CarrierDetails?.AccessKey || accessKey,
+      ConnectionType: routingAndBillingData?.CarrierDetails?.ConnectionType ?? '',
+      CostCenterName: routingAndBillingData?.CarrierDetails?.CostCenterName ?? '',
+      ShipURL: routingAndBillingData?.CarrierDetails?.ShipURL ?? '',
+      TrackURL: routingAndBillingData?.CarrierDetails?.TrackURL ?? '',
+      RateURL: routingAndBillingData?.CarrierDetails?.RateURL ?? '',
+      VoidURL: routingAndBillingData?.CarrierDetails?.VoidURL ?? '',
+      ShipfromCountry: routingAndBillingData?.CarrierDetails?.ShipfromCountry ?? '',
+      ShipToCountry: routingAndBillingData?.CarrierDetails?.ShipToCountry ?? '',
+      ERPCarrierID: routingAndBillingData?.CarrierDetails?.ERPCarrierID ?? '',
+
     };
     let ShipFrom = returnLableFlag ? returnLabelPopupData : {
       COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
@@ -771,6 +819,11 @@ export class ShipNowComponent {
       COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
       PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
       EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+      TAXID: null,
+      VAT: null,
+      EORI: null,
+      LocationType: null,
+      
     }
     let Shipper = {
       COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
@@ -784,6 +837,10 @@ export class ShipNowComponent {
       COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
       PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
       EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+      TAXID: null,
+      VAT: null,
+      EORI: null,
+      LocationType: null,
     }
     payload = { ...payload, CarrierDetails, ShipFrom,Shipper };
     if (this.autoPackEnabled) {
@@ -797,10 +854,16 @@ export class ShipNowComponent {
     if (this.validateData(payload)) {
       // If autoScan is enabled, call autoScan()
       // Make the first API call based on Carrier
-      let actionName = payload.CarrierDetails?.Carrier;
+      let actionName = payload.CarrierDetails?.Carrier?.replace(/\s+/g, '');
+      payload.HeaderInfo.ShipDate = this.updateShipDate(payload); // Assign the formatted date
       if (payload.CarrierDetails?.Carrier === 'FedEx Freight') {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
         actionName = 'FedExFreight';
+        const filteredCarrier = this.carrierAccounts.find(item=>item.CarrierName=='FedEx');
+        payload.CarrierDetails.UserId = filteredCarrier?.UserId;
+        payload.CarrierDetails.Password = filteredCarrier?.Password;
+        payload.CarrierDetails.BillingAccount = payload?.CarrierDetails?.ShippingAccount;
+        payload.CarrierDetails.ShippingAccount = filteredCarrier?.Account;
       }
       else if (payload.CarrierDetails?.CarrierType?.toLowerCase() === 'generic') {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
@@ -927,7 +990,8 @@ export class ShipNowComponent {
   idforHU: any;
   shipmentData;
   packAllItems(shipmentData): void {
-    this.products = shipmentData.Items;
+    if(shipmentData){
+      this.products = shipmentData?.Items;
     // Convert weight to the common unit and calculate the total weight
     const totalWeight = this.products.reduce((sum, item) => {
       const unitWeight = parseFloat(item.UnitWeight || '0');
@@ -1062,6 +1126,7 @@ export class ShipNowComponent {
         // Show error toast
       }
     );
+    }
   }
 
   autoScanItems(payload) {
@@ -1199,6 +1264,7 @@ export class ShipNowComponent {
     this.FreightShop_dialog = false;
     this.showSidebarOverlay = false;
     this.FreightShopResult = [];
+    this.isFreightShopResultLoaded = false;
 }
 
 
@@ -1383,7 +1449,7 @@ export class ShipNowComponent {
 matchedArray :any = [];
 unmatchedArray:any = [];
 
-  makeFreightShopAPICall() {
+  async makeFreightShopAPICall() {
     const dashboardData = this.dashboardHeaderComponent.getFormValues();
     const shipToFromData = this.shipToFromComponent.getFormValues();
     const packNowData = this.shipNowPackComponent.getFormValues();
@@ -1570,6 +1636,9 @@ unmatchedArray:any = [];
       },
     };
     console.log(freightShopPayload);
+    this.isFreightShopLastCarrierCall = false;
+    freightShopPayload.HeaderInfo.ShipDate = this.updateShipDate(freightShopPayload); // Assign the formatted date
+
     for (let i = 0; i < CarrierDetails.length; i++) {
       let ShipFrom = {
         COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
@@ -1616,70 +1685,37 @@ unmatchedArray:any = [];
       };
 
       if (this.shipment) {
-       sendRateRequestPromise(freightShopPayload, carrierName)
+       await sendRateRequestPromise(freightShopPayload, carrierName)
           .then((response: any) => {
-            response.forEach((rec) => this.FreightShopResult.push(rec));
-            console.log(response);
-
-            if (this.FreightShopResult.length && !this.FreightShop_dialog) {
-              this.FreightShop_dialog = true;
-              this.showSidebarOverlay = true;
-              this.FreightShopResult = this.FreightShopResult.filter((item) => {
-                // Check if the item matches any supported carrier and serviceCode
-                const isMatched = this.carrierServices.some(
-                  (carrier) =>
-                    carrier.CarrierName === item.Carrier &&
-                    carrier.ServiceCode === item.serviceCode
-                );
-
-                // Push to matched or unmatched array based on the result
-                if (isMatched) {
-                  this.matchedArray.push(item);
-                } else {
-                  this.unmatchedArray.push(item);
+            const FreightShopResult=response;
+            if (FreightShopResult.length) {
+              FreightShopResult.forEach(item=>{
+                const filteredService=this.carrierServices.find(service=> service.CarrierName === item.Carrier 
+                  && service.ServiceCode === item.serviceCode);
+                if(filteredService){
+                  item.serviceName= filteredService.ServiceName;
+                  this.FreightShopResult.push(item)
                 }
-
-                return isMatched; // Return true if matched to keep in the filtered result
+                item.transitDay=this.getTransitDays(item.expectedDeliveryDate);
               });
-              console.log(" this.matchedArray", this.matchedArray);
-              console.log(" this.unmatchedArray", this.unmatchedArray);
             }
+            if((CarrierDetails.length - 1) == i){
+              this.isFreightShopLastCarrierCall = true;
+            }
+
             this.updateMinFreight(); // Update minimum freight after successful response
           })
           .catch((err) => {
             setTimeout(() => {
               console.log("inside settime", this.FreightShopResult);
-              // Assuming FreightShopResult is your data array
-              // this.FreightShopResult.forEach((item) => {
-              //   if (item.Carrier === "FedEx" && item.serviceCode) {
-              //     // Replace underscores with spaces in the serviceCode
-              //     item.serviceCode = item.serviceCode.replace(/_/g, " ");
-              //   }
-              // });
-              console.log("supported Carriers", this.carrierServices);
-              this.FreightShopResult = this.FreightShopResult.filter((item) => {
-                // Check if the item matches any supported carrier and serviceCode
-                const isMatched = this.carrierServices.some(
-                  (carrier) =>
-                    carrier.CarrierName === item.Carrier &&
-                    carrier.ServiceCode === item.serviceCode
-                );
-
-                // Push to matched or unmatched array based on the result
-                if (isMatched) {
-                  this.matchedArray.push(item);
-                } else {
-                  this.unmatchedArray.push(item);
-                }
-
-                return isMatched; // Return true if matched to keep in the filtered result
-              });
-              console.log(" this.matchedArray", this.matchedArray);
-              console.log(" this.unmatchedArray", this.unmatchedArray);
               this.updateMinFreight();; // Reset to 999 and fixed position
             }, 2500);
             // Handle error and still attempt to update minimum freight
             if (this.FreightShopResult.length > 0) {
+              if((CarrierDetails.length - 1) == i){
+                this.isFreightShopLastCarrierCall = true;
+              }
+
               setTimeout(() => {
                 this.updateMinFreight();; // Reset to 999 and fixed position
               }, 2500);
@@ -1709,7 +1745,12 @@ unmatchedArray:any = [];
         this.selectedFreightDataShop = this.selectedFreightProduct;
         console.log('Default selected freight product:', this.selectedFreightDataShop);
       }
+      if (this.isFreightShopLastCarrierCall){
+      this.isFreightShopResultLoaded = true;
+      this.showSidebarOverlay = true;
+      this.FreightShop_dialog = true;
       this.cdr.detectChanges();
+      }
     }
   }
 
@@ -1718,7 +1759,7 @@ unmatchedArray:any = [];
     const expectedDate = new Date(expectedDeliveryDate);
     const timeDiff = expectedDate.getTime() - today.getTime(); // difference in milliseconds
     const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)); // convert to days
-    return dayDiff >= 0 ? dayDiff : 0; // return 0 if negative (past date)
+    return dayDiff > 0 ? dayDiff : 5; // return 0 if negative (past date)
   }
   ngAfterContentInit(): void {
     this.selectMinFreightRow()
@@ -1839,44 +1880,49 @@ unmatchedArray:any = [];
     )
   }
   onVoidConfirm() {
-    this.shipNowService
-      .sendVoidRequest(
-        this.voidPayload,
-        this.voidPayload?.CarrierDetails?.Carrier
-      )
-      .subscribe({
-        next: (response) => {
-          // Check if the status is 'Error'
-          //           if (response.status === 'Error') {
-          //             const errorMessage = response.Errors
-          //               ? response.Errors.join(', ')
-          //               : 'Unknown error occurred.';
-          // this.warningPopup.showWarning(errorMessage);
-          //             return; // Exit the function without making the second API call
-          //           } else {
-          //             this.prepareAndSendShipRequest(
-          //               this.dataFromShipRequest,
-          //               'Cancelled'
-          //             );
-          //           }
-          this.shipNowService.sendVoidShipment(this.VoidShipmentPayload).subscribe({
-            next: (data) => {
-              this.triggerRefresh()
-              if (response?.HeaderInfo?.ERP.startsWith('SAP')) {
-                this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber, '').subscribe(
-                  (data) => { });
-              }
-            }
-          })
-          this.voidPopUpVisible = false;
+    // this.shipNowService
+    //   .sendVoidRequest(
+    //     this.voidPayload,
+    //     this.voidPayload?.CarrierDetails?.Carrier
+    //   )
+    //   .subscribe({
+    //     next: (response) => {
+    //       // Check if the status is 'Error'
+    //                 if (response.status === 'Error') {
+    //                   const errorMessage = response.Errors
+    //                     ? response.Errors.join(', ')
+    //                     : 'Unknown error occurred.';
+    //       this.warningPopup.showWarning(errorMessage);
+    //                   return; // Exit the function without making the second API call
+    //                 } else {
+    //                   this.prepareAndSendShipRequest(
+    //                     this.dataFromShipRequest,
+    //                     'Cancelled'
+    //                   );
+    //                 }
+          
           // If no error, proceed to update the status and make the second API call
-        },
-        error: (err) => {
-          console.error('Error in API call:', err);
-          this.warningPopup.showWarning('Error processing request. Please try again.');
-          this.voidPopUpVisible = false;
-        },
-      });
+          
+        // },
+
+        this.shipNowService.sendVoidShipment(this.VoidShipmentPayload).subscribe({
+          next: (data) => {
+            this.triggerRefresh()
+            if (data?.HeaderInfo?.ERP.startsWith('SAP')) {
+              this.orderService.updateAcumaticaData(data.HeaderInfo.DocumentNumber, '').subscribe(
+                (data) => { });
+            }
+          }
+        })
+        this.voidPopUpVisible = false;
+
+        
+        // error: (err) => {
+        //   console.error('Error in API call:', err);
+        //   this.warningPopup.showWarning('Error processing request. Please try again.');
+        //   this.voidPopUpVisible = false;
+        // },
+      // });
   }
   constructVoidPayload(dataFromShipRequestCarrierDetails, trackNumber?) {
     let carrier = dataFromShipRequestCarrierDetails?.Carrier;
@@ -1914,6 +1960,7 @@ unmatchedArray:any = [];
     this.FreightShop_dialog = false;
     this.showSidebarOverlay = false;
     this.FreightShopResult = [];
+    this.isFreightShopResultLoaded = false;
     this.loaderService.updateLoaderText(
       'Please wait....'
     );
@@ -1951,10 +1998,13 @@ unmatchedArray:any = [];
         "addressbook",
         "packagetypes",
         'carrierconfiguration',
-        'defaultconfiguration'
+        'defaultconfiguration',
+        'eucountrylist'
       ]
     }
     const data= await lastValueFrom(this.xfservice.getLocationMasterDefaultData(payload));
+    this.defaultLocationDeatils=data.location.find(item=> item?.LocationId == this.locationId);
+    this.sharedService.setPlantedLocationDetail(this.defaultLocationDeatils); 
       this.defaultLocationService.setDefaultLocation(data);
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
       this.Original_LocationMasterData.carrierconfiguration.forEach(item=>
@@ -1963,10 +2013,10 @@ unmatchedArray:any = [];
                 "LocationId": item?.LocationId,
                 "CarrierName": item?.CarrierName,
                 "RateShop": item?.RateShop,
-                "Account": item?.carrierServices?.[0]?.Account || '',
-                "UserId": item.carrierServices?.[0]?.UserId || '',
-                "Password": item.carrierServices?.[0]?.Password || '',
-                "AccessKey": item.carrierServices?.[0]?.AccessKey || '',
+                "Account": item?.Account || '',
+                "UserId": item?.UserId || '',
+                "Password": item?.Password || '',
+                "AccessKey": item?.AccessKey || '',
                 "IsActive": true,
                 "id":''
             })
@@ -1983,6 +2033,19 @@ unmatchedArray:any = [];
           this.shipFromToForRouteAndBill = ShipFrom;
         }
       }
-    
+      this.cdr.detectChanges();
+  }
+  updateShipDate(payload){
+    let shipDate = new Date();
+    if (payload?.HeaderInfo?.ShipDate){
+      shipDate = new Date(payload.HeaderInfo.ShipDate);
+    }
+    let currentTime = new Date();
+    // Set the time of the specific date to the current time
+    shipDate.setHours(currentTime.getHours());
+    shipDate.setMinutes(currentTime.getMinutes());
+    shipDate.setSeconds(currentTime.getSeconds());
+    shipDate.setMilliseconds(currentTime.getMilliseconds());
+    return shipDate;
   }
 }

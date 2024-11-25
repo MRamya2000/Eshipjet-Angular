@@ -1,10 +1,14 @@
 import { Injectable } from '@angular/core';
 
+
+
 @Injectable({
   providedIn: 'root',
 })
 export class UtilityService {
-  constructor() {}
+  constructor() {
+    
+  }
   public containerWidth: number = 0; 
   setContainerWidth(width: number): void {
     this.containerWidth = width;
@@ -392,4 +396,75 @@ export class UtilityService {
   
     return transformedData;
   };
+
+  public GetStatusPayload = (selectedCarrier: string) => {
+    let payload: any;
+    if(selectedCarrier === 'ups'){
+        payload = {
+            "CarrierDetails": {
+                "Carrier": "UPS",
+                "UserId": "6ljUpEbuu1OlOk7ow932lsxXHISUET0WKjTn59GzQ5MRdEbA",
+                "Password": "ioZmsfcbrzlWfGh7wGMhqHL6sY4EAaKzZObullipni0cEGJGChjFmGpkcdCWQynK",
+                "Reference1": "xyz"
+            },
+            "Packages": [
+                {
+                    "TrackingNumber": "1Z30KH8T0331530032"
+                }
+            ]
+        }
+    }
+    else if(selectedCarrier === 'fedex'){
+
+        payload={
+            "CarrierDetails": {
+                "Carrier": "FEDEX",
+                "UserId": "l74268712d9cbc46c6a246002dd196cd34",
+                "Password": "2d6a0bbce81448ea9a24f669a01e1ec9",
+                "Reference1": "xyz"
+            },
+            "Packages": [
+                {
+                    "TrackingNumber": "1234567890"
+                }
+            ]
+        }
+    }
+    return payload;
+  };
+
+  // Loading PDF to canvas 
+  // async loadPdfToCanvas(pdfUrl: string, canvas: HTMLCanvasElement): Promise<void> {
+  //   try {
+  //     // Fetch the PDF
+  //     const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+  //     const page = await pdf.getPage(1);
+
+  //     // Get viewport and adjust for canvas size
+  //     const viewport = page.getViewport({ scale: 1 });
+  //     const context = canvas.getContext('2d');
+  //     if (context) {
+  //       canvas.height = viewport.height;
+  //       canvas.width = viewport.width;
+
+  //       // Render the page
+  //       const renderContext = {
+  //         canvasContext: context,
+  //         viewport: viewport
+  //       };
+  //       await page.render(renderContext).promise;
+  //     }
+  //   } catch (error) {
+  //     console.error('Error loading PDF:', error);
+  //   }
+  // }
+
+  // downloadPdf(pdfUrl: string, filename: string = 'document.pdf'): void {
+  //   const link = document.createElement('a');
+  //   link.href = pdfUrl;
+  //   link.download = filename;
+  //   link.click();
+  // }
+
+
 }

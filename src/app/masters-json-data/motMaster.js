@@ -1,5 +1,7 @@
 export const motMaster = {
     configKey: 'mot',
+    isFilterAvail: true,
+    loadBasedOnLocation: true,
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",
@@ -17,7 +19,7 @@ export const motMaster = {
       },
       {
         "header": "Mode",
-        "fieldName": "Name",
+        "fieldName": "code",
         "fieldType": "Textbox",
         "editable": false,
         "visible": true,
@@ -46,7 +48,7 @@ export const motMaster = {
     },
     requiredMasterFormData: {
         LocationId: "Location Name",
-        Name: "Mode",
+        code: "Mode",
         IsActive: "Status"
     },
     formFieldSections: [
@@ -64,9 +66,10 @@ export const motMaster = {
             bindData:false
           },
           {
-            name: "Name",
+            name: "code",
             label: 'Mode',
             type: 'text',
+            editDisable: true
           }, 
           {
             name: "IsActive",

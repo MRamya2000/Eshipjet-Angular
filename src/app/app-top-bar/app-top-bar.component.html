@@ -10,7 +10,7 @@
     </div>
     <!-- Title -->
     <div routerLink="/home/DashBoards" class="title"
-      [ngStyle]="isDarkTheme() ? { 'color': '#b4b4b4' } : { 'color': '#727272' }">ShipperCopilot 6.4</div>
+      [ngStyle]="isDarkTheme() ? { 'color': '#b4b4b4' } : { 'color': '#727272' }">SAP ShipperCopilot 6.4</div>
   </div>
   <ul class="topbar-menu fadeInDown" [ngClass]="{'topbar-menu-visible': appMain.topbarMenuActive}">
 
@@ -33,7 +33,7 @@
             <span class="textFont">Profile</span>
           </a>
         </li>
-        <li role="menuitem" *ngIf="showCustomizeMenu" class="px-1">
+        <li role="menuitem" *ngIf="getCustomizeLabel()" class="px-1">
           <a href="#" class="ps-0" (click)="handleCustomizeClick($event)">
             <span>
               <img style="width: 14px;" class="textFont" *ngIf="!isDarkTheme" src="assets/images/custome.png"
@@ -43,11 +43,14 @@
               <img *ngIf="isDarkTheme" src="../../assets/icon/Customise_Icon.png" class="customiseIcon"
                 alt="dark Menu Icon" />
             </span>
-            <span class="textFont">Customize ShipperCopilot</span>
+            <span>
+              Customize {{ getCustomizeLabel() }}
+            </span>
+            
           </a>
         </li>
         <li role="menuitem" class="px-1">
-          <a class="ps-0" href="#">
+          <a class="ps-0" (click)="openChangePassword()">
             <span><img src="../../assets/icon/Lock_Icon.png" class="lock_img" /></span>
             <span class="textFont">Change Password</span>
           </a>
@@ -190,8 +193,10 @@
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/smtpconfiguration')"><span>SMTP
                     Configuration</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/erp')"><span>ERP Configuration</span></a></li>
-              <li role="menuitem" style="border: none !important;"><a (click)="openDefaultConfig()"><span>Default
-                    Configuration</span></a></li>
+              <li role="menuitem"><a (click)="openDefaultConfig()"><span>Default
+                    Configuration</span></a></li>       
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/countrylist')"><span>Countries</span></a></li>
+              <li role="menuitem"  style="border: none !important;"><a (click)="reloadCurrentRoute('/home/EUCountrylist')"><span>EU Countries</span></a></li>
             </ul>
           </div>
         </div>
@@ -210,7 +215,7 @@
       <div class="copilot-icon">
         <img src="assets/images/copilot.png" alt="Edit">
       </div>
-      <div class="sidenav-title">ShipperCopilot</div>
+      <div class="sidenav-title">SAP ShipperCopilot</div>
     </div>
     <div class="wrap">
       <div class="links">
@@ -335,7 +340,7 @@
           <div class="field-icon">
             <img src="assets/images/quickship_icon.png" alt="Edit">
           </div>
-          <div class="sidenav-title">Quick Ship</div>
+          <div class="sidenav-title">Scan & Ship</div>
         </div>
         <i class="pi pi-bookmark"></i>
       </div>
@@ -483,11 +488,6 @@
   <p-panelMenu [model]="items" [style]="{'width':'300px'}"></p-panelMenu>
 </p-overlayPanel>
 
-<p-dialog [(visible)]="chatflag" [style]="{ width: '70%' }" [header]="'Profile : ' + udetails['user_id']  "
-  [modal]="true" styleClass="p-fluid">
-  <app-chatbot></app-chatbot>
-</p-dialog>
-
 
 
 <p-dialog [(visible)]="profileflag" [style]="{ width: '70%' }" [header]="'Profile : ' + udetails['user_id']  "
@@ -576,7 +576,9 @@
   (onHide)="closeDropdowns()">
   <ng-template pTemplate="header">
     <div class="p-dialog-header">
-      <span>Customize ShipperCopilot</span>
+      <span>Customize 
+        <ng-container *ngIf="url === '/home/quickShip'"> Scan and Ship</ng-container>
+      <ng-container *ngIf="url === '/home/copilot'">ShipperCopilot</ng-container></span>
       <button type="button" class="custom-close-btn" (click)="settingsFlag = false">
         <span class="pi pi-times"></span> <!-- PrimeIcons "X" icon -->
       </button>
@@ -667,7 +669,7 @@
       <div class="form-group col-12 px-2">
         <label for="erp">Connect To</label>
         <p-dropdown id="erp" [options]="erpOptions" class="dropDownCss" [(ngModel)]="configFormData.ConnectTo"
-          optionLabel="Name" appendTo="body" optionValue="Name" [filter]="true"></p-dropdown>
+          optionLabel="Name" appendTo="body" optionValue="Name" [filter]="true" #connectToDropdown  (onHide)="connectToDropdown.filterValue=''"></p-dropdown>
       </div>
     </div>
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
@@ -675,14 +677,14 @@
         <label for="orderType">Order Type</label>
         <p-dropdown id="orderType" [options]="orderTypeOptions" class="dropDownCss"
           [(ngModel)]="configFormData.OrderType" optionLabel="Name" appendTo="body" optionValue="Name"
-          [filter]="true"></p-dropdown>
+          [filter]="true" #orderTypeDropdown  (onHide)="orderTypeDropdown.filterValue=''"></p-dropdown>
       </div>
     </div>
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
         <label for="Carrier">Ship Method</label>
         <p-dropdown id="Carrier" [options]="carrierOptions" class="dropDownCss" [(ngModel)]="configFormData.ShipMethod"
-          optionLabel="CarrierName" appendTo="body" optionValue="CarrierName" [filter]="true"></p-dropdown>
+          optionLabel="CarrierName" appendTo="body" optionValue="CarrierName" [filter]="true" #shipMethodDropdown  (onHide)="shipMethodDropdown.filterValue=''"></p-dropdown>
       </div>
     </div>
   </div>
@@ -693,6 +695,55 @@
       <div class="p-d-flex footer-save">
         <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="saveConfig()">Save</button>
         <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="editConfig()">Update</button>
+      </div>
+    </div>
+  </ng-template>
+  <app-warning-popup></app-warning-popup>
+</p-dialog>
+
+<p-dialog [(visible)]="changePasswordFlag" showHeader="false" [style]="{ width: '44%' }" [modal]="true"
+  [draggable]="false">
+  <div class="dialog-header">
+    <div class="grid m-0">
+      <div class="col-10 py-0">
+        <h4 class="mb-0">Change Password</h4>
+      </div>
+      <div class="col-2 py-0 text-right" class="close-icon-container1" (click)="handleChangePasswordFormHide()">
+        <img src="../../../../assets/images/close-icon.png" class="close-icon-tag1" />
+      </div>
+    </div>
+  </div>
+  <div class="form-section">
+    <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
+      <div class="form-group col-12 px-2">
+        <label for="currentPassword">Current Password</label>
+        <input pInputText minlength="6" maxlength="100" id="currentPassword" [type]="!showCurrentPassword ? 'password' : 'text'"  [(ngModel)]="changePasswordData.currentPassword">
+        <i class="pi eye-icon" [ngClass]="!showCurrentPassword ? 'pi-eye-slash' : 'pi-eye'" (click)="toggleCurrentPassword()"></i>
+      </div>
+    </div>
+    <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
+      <div class="form-group col-12 px-2">
+        <label for="newPassword">New Password</label>
+        <input pInputText minlength="6" maxlength="100" id="newPassword" [type]="!showNewPassword ? 'password' : 'text'"  [(ngModel)]="changePasswordData.newPassword">
+        <i class="pi eye-icon" [ngClass]="!showNewPassword ? 'pi-eye-slash' : 'pi-eye'" (click)="toggleNewPassword()"></i>
+        <div *ngIf="passwordError" class="error">{{ passwordError }}</div>
+      </div>
+    </div>
+    <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
+      <div class="form-group col-12 px-2">
+        <label for="confirmPassword">Confirm Password</label>
+        <input pInputText minlength="6" maxlength="100" id="confirmPassword" [type]="!showConfirmPassword ? 'password' : 'text'"  [(ngModel)]="changePasswordData.confirmPassword">
+        <i class="pi eye-icon" [ngClass]="!showConfirmPassword ? 'pi-eye-slash' : 'pi-eye'" (click)="toggleConfirmPassword()"></i>
+        <div *ngIf="passwordMatchError" class="error">{{ passwordMatchError }}</div>
+      </div>
+    </div>
+  </div>
+  <ng-template pTemplate="footer">
+    <div class="p-d-flex footer-save-btn cancelbtn">
+      <button (click)="handleChangePasswordFormHide()" class="defaultCancelBtn">Cancel</button>
+
+      <div class="p-d-flex footer-save">
+        <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="savePassword()">Update</button>
       </div>
     </div>
   </ng-template>

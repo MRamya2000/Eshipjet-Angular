@@ -1,17 +1,18 @@
-import { Injectable,  } from '@angular/core';
+import { Injectable, OnInit,  } from '@angular/core';
 import { BehaviorSubject, Observable  } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
 })
-export class ThemeService {
+export class ThemeService implements OnInit {
   private themeSubject: BehaviorSubject<string>;
   public theme$: Observable<string>;
   public currentTheme$: Observable<string>;
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient,private router : Router) {
     // Initialize the theme based on sessionStorage or default to 'dark'
     const savedTheme = window.sessionStorage.getItem('copilot-theme') || 'dark';
     this.themeSubject = new BehaviorSubject<string>(savedTheme);
@@ -21,7 +22,11 @@ export class ThemeService {
     this.currentTheme$ = this.themeSubject.asObservable();
     this.setTheme(savedTheme); // Apply the initial theme
   }
-  private themeUrl = `${environment.apiUrl}/profile/updatecopilottheme`; 
+
+  ngOnInit(): void {
+    console.log('Full Current URL:', this.router.url);
+  }
+  private themeUrl = `${environment.serviceapiUrl}/profile/updatecopilottheme`; 
   postCopilotTheme(
     userId: string,
     module: string,
@@ -34,8 +39,8 @@ export class ThemeService {
       }
       
     };
-
-    return this.http.post(this.themeUrl, body);
+    const response = this.http.post(this.themeUrl, body, { responseType: 'text' });
+    return response;
   }
   // Method to change the theme
   setTheme(theme: string) {
