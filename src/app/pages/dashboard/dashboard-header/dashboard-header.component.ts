@@ -1391,74 +1391,139 @@ export class DashboardHeaderComponent implements OnInit {
   };
 
   consolidationShipRequests : any = [];
-  getOpenOrders() {
-    let payload = this.additionalInfo;
+//   getOpenOrders() {
+//     let payload = this.additionalInfo;
 
-    this.xfservice.getOpenOrders(payload).subscribe((data) => {
-        const validData = data.filter((item: any) => {
-            const details = item.details;
-            return details && Object.keys(details).length > 1;
-        });
+//     this.xfservice.getOpenOrders(payload).subscribe((data) => {
+//         const validData = data.filter((item: any) => {
+//             const details = item.details;
+//             return details && Object.keys(details).length > 1;
+//         });
 
-        if (validData.length > 0) {
-          this.additionalInfo = ''
-            const details = validData[0].details;
-            const currentShipTo = details.ShipTo;
-            if(details.HeaderInfo.Status === "Shipped")
-            {
-            //   this.messageService.add({
-            //     key: 'tc',
-            //     severity: 'error',
-            //     summary: 'Consolidation Error',
-            //     detail: 'Order already shipped, consolidation is not possible.',
-            // });
-            this.warningPopup.showWarning('Order already shipped, consolidation is not possible.');
-            return;
-            }
+//         if (validData.length > 0) {
+//           this.additionalInfo = ''
+//             const details = validData[0].details;
+//             const currentShipTo = details.ShipTo;
+//             if(details.HeaderInfo.Status === "Shipped")
+//             {
+//             //   this.messageService.add({
+//             //     key: 'tc',
+//             //     severity: 'error',
+//             //     summary: 'Consolidation Error',
+//             //     detail: 'Order already shipped, consolidation is not possible.',
+//             // });
+//             this.warningPopup.showWarning('Order already shipped, consolidation is not possible.');
+//             return;
+//             }
 
-            if (!this.baseShipToData) {
-                this.baseShipToData = currentShipTo;
-                details.isMismatched = false;  // Initial data has no mismatch
-                this.sendFilteredData = [details];
-            } else {
-                if (this.isSameShipTo(currentShipTo, this.baseShipToData)) {
-                    details.isMismatched = false;
-                    this.sendFilteredData.push(details);
-                } else {
-                    details.isMismatched = true;  // Mark this record as mismatched
-                    this.sendFilteredData.push(details);
+//             if (!this.baseShipToData) {
+//                 this.baseShipToData = currentShipTo;
+//                 details.isMismatched = false;  // Initial data has no mismatch
+//                 this.sendFilteredData = [details];
+//             } else {
+//                 if (this.isSameShipTo(currentShipTo, this.baseShipToData)) {
+//                     details.isMismatched = false;
+//                     this.sendFilteredData.push(details);
+//                 } else {
+//                     details.isMismatched = true;  // Mark this record as mismatched
+//                     this.sendFilteredData.push(details);
                     
-                    this.messageService.add({
-                        key: 'tc',
-                        severity: 'error',
-                        summary: 'Consolidation Error',
-                        detail: 'The ShipTo details do not match the base shipment, consolidation is not possible.',
-                    });
-                }
-            }
+//                     this.messageService.add({
+//                         key: 'tc',
+//                         severity: 'error',
+//                         summary: 'Consolidation Error',
+//                         detail: 'The ShipTo details do not match the base shipment, consolidation is not possible.',
+//                     });
+//                 }
+//             }
 
-            // Update consolidationShipRequests and trigger change detection
-            const uniqueData = this.sendFilteredData.filter(
-              (newItem) => !this.consolidationShipRequests.some(existingItem => existingItem.id === newItem.id)
-          );
+//             // Update consolidationShipRequests and trigger change detection
+//             const uniqueData = this.sendFilteredData.filter(
+//               (newItem) => !this.consolidationShipRequests.some(existingItem => existingItem.id === newItem.id)
+//           );
       
-          // Update `consolidationShipRequests` with only unique data
-          this.consolidationShipRequests = [...this.consolidationShipRequests, ...uniqueData];
+//           // Update `consolidationShipRequests` with only unique data
+//           this.consolidationShipRequests = [...this.consolidationShipRequests, ...uniqueData];
       
-          console.log('Updated consolidationShipRequests:', this.consolidationShipRequests);
-            this.isDataLoaded = true;
-            this.cdr.detectChanges();
-        } else {
-            this.messageService.add({
-                key: 'tc',
-                severity: 'error',
-                summary: 'Quick Ship',
-                detail: 'Invalid document number. Please enter a valid document number.',
-            });
-            this.warningPopup.showWarning('Invalid document number. Please enter a valid document number.');
-        }
+//           console.log('Updated consolidationShipRequests:', this.consolidationShipRequests);
+//             this.isDataLoaded = true;
+//             this.cdr.detectChanges();
+//         } else {
+//             this.messageService.add({
+//                 key: 'tc',
+//                 severity: 'error',
+//                 summary: 'Quick Ship',
+//                 detail: 'Invalid document number. Please enter a valid document number.',
+//             });
+//             this.warningPopup.showWarning('Invalid document number. Please enter a valid document number.');
+//         }
+//     });
+// }
+getOpenOrders() {
+  const payload = this.additionalInfo;
+
+  this.xfservice.getOpenOrders(payload).subscribe((data) => {
+    const validData = data.filter((item: any) => {
+      const details = item.details;
+      return details && Object.keys(details).length > 1;
     });
+
+    if (validData.length > 0) {
+      this.additionalInfo = '';
+      const details = validData[0].details;
+      const currentShipTo = details.ShipTo;
+
+      if (details.HeaderInfo.Status === 'Shipped') {
+        this.warningPopup.showWarning('Order already shipped, consolidation is not possible.');
+        return;
+      }
+
+      // Check and update baseShipToData
+      if (!this.baseShipToData) {
+        this.baseShipToData = currentShipTo;
+        details.isMismatched = false;
+        this.sendFilteredData = [details];
+      } else {
+        // Compare with baseShipToData
+        if (this.isSameShipTo(currentShipTo, this.baseShipToData)) {
+          details.isMismatched = false;
+          this.sendFilteredData.push(details);
+        } else {
+          details.isMismatched = true;
+          this.sendFilteredData.push(details);
+          this.messageService.add({
+            key: 'tc',
+            severity: 'error',
+            summary: 'Consolidation Error',
+            detail: 'The ShipTo details do not match the base shipment, consolidation is not possible.',
+          });
+        }
+      }
+
+      // Update consolidationShipRequests with unique and matched data only
+      const uniqueData = this.sendFilteredData.filter(
+        (newItem) =>
+          !this.consolidationShipRequests.some((existingItem) => existingItem.id === newItem.id) &&
+          !newItem.isMismatched
+      );
+
+      this.consolidationShipRequests = [...this.consolidationShipRequests, ...uniqueData];
+      console.log('Updated consolidationShipRequests:', this.consolidationShipRequests);
+
+      this.isDataLoaded = true;
+      this.cdr.detectChanges();
+    } else {
+      this.messageService.add({
+        key: 'tc',
+        severity: 'error',
+        summary: 'Quick Ship',
+        detail: 'Invalid document number. Please enter a valid document number.',
+      });
+      this.warningPopup.showWarning('Invalid document number. Please enter a valid document number.');
+    }
+  });
 }
+
 
 
 isInputValid(): boolean {
@@ -1710,17 +1775,43 @@ ship(shipRequest) {
   });
 }
 
-deleteShipRequest(shipRequest: any): void {
-  console.log('issue', shipRequest);
-  console.log("consolidationShipRequests before delete", this.consolidationShipRequests);
+// deleteShipRequest(shipRequest: any): void {
+//   console.log('issue', shipRequest);
+//   console.log("consolidationShipRequests before delete", this.consolidationShipRequests);
 
-  // Filter out the item with the matching id
+//   // Filter out the item with the matching id
+//   this.consolidationShipRequests = this.consolidationShipRequests.filter(
+//       (request: any) => request.id !== shipRequest.id
+//   );
+
+//   console.log("consolidationShipRequests after delete", this.consolidationShipRequests);
+// }
+deleteShipRequest(shipRequest: any): void {
+  console.log('Issue:', shipRequest);
+  console.log('consolidationShipRequests before delete:', this.consolidationShipRequests);
+
+  // Remove the selected item
   this.consolidationShipRequests = this.consolidationShipRequests.filter(
-      (request: any) => request.id !== shipRequest.id
+    (request: any) => request.id !== shipRequest.id
   );
 
-  console.log("consolidationShipRequests after delete", this.consolidationShipRequests);
+  console.log('consolidationShipRequests after delete:', this.consolidationShipRequests);
+
+  // Update the baseShipToData with the new 0th index (if any)
+  if (this.consolidationShipRequests.length > 0) {
+    this.baseShipToData = this.consolidationShipRequests[0].ShipTo;
+
+    // Remove mismatched records
+    this.consolidationShipRequests = this.consolidationShipRequests.filter((request: any) =>
+      this.isSameShipTo(request.ShipTo, this.baseShipToData)
+    );
+  } else {
+    this.baseShipToData = null; // Reset if no data is left
+  }
+
+  console.log('Filtered consolidationShipRequests:', this.consolidationShipRequests);
 }
+
 
 
 updateDataonSave()

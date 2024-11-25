@@ -576,9 +576,7 @@
   (onHide)="closeDropdowns()">
   <ng-template pTemplate="header">
     <div class="p-dialog-header">
-      <span>Customize 
-        <ng-container *ngIf="url === '/home/quickShip'"> Scan and Ship</ng-container>
-      <ng-container *ngIf="url === '/home/copilot'">ShipperCopilot</ng-container></span>
+      <span>Customize {{ getCustomizeLabel() }}</span>
       <button type="button" class="custom-close-btn" (click)="settingsFlag = false">
         <span class="pi pi-times"></span> <!-- PrimeIcons "X" icon -->
       </button>

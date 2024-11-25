@@ -66,19 +66,20 @@ export class ColConfigComponent {
   isDarktheme : boolean = false;
 
   ngOnInit(): void {
-    this.themeService.currentTheme$.subscribe((theme) => {
-      this.currentTheme = theme;
-      console.log("this.currentTheme",this.currentTheme);
-      if(this.currentTheme === "dark")
-      {
-        this.isDarktheme = true;
-      }
-      document.body.classList.toggle('dark-theme', theme === 'dark');
-      document.body.classList.toggle('light-theme', theme === 'light');
-    });
-    this.isQuickShipUrl = this.router.url === '/home/quickShip';
+    // this.themeService.currentTheme$.subscribe((theme) => {
+    //   this.currentTheme = theme;
+    //   console.log("this.currentTheme",this.currentTheme);
+    //   if(this.currentTheme === "dark")
+    //   {
+    //     this.isDarktheme = true;
+    //   }
+    //   document.body.classList.toggle('dark-theme', theme === 'dark');
+    //   document.body.classList.toggle('light-theme', theme === 'light');
+    // });
     this.setScrollHeight();
     console.log(this.userId);
+    this.isQuickShipUrl = this.router.url === '/home/quickShip';
+
     // this.locationData = this.storageService.getItem('data');
     this.getColumnConfiguration();
   }
