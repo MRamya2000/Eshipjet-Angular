@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, ViewChild,NgZone } from '@angular/core';
+import { Component, HostListener, OnInit, ViewChild,NgZone, AfterContentInit, AfterViewInit } from '@angular/core';
 import { ActivatedRoute, NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 import { saveAs } from 'file-saver-es';
@@ -41,7 +41,7 @@ interface ModuleConfig {
   templateUrl: './quick-ship.component.html',
   styleUrl: './quick-ship.component.scss'
 })
-export class QuickShipComponent {
+export class QuickShipComponent implements AfterViewInit {
   @ViewChild('fileUploadInput') fileUploadInput: any;
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   @ViewChild('ot') overlayPanel: OverlayPanel;
@@ -340,10 +340,31 @@ export class QuickShipComponent {
         this.router.navigate(['']);
       }
     );
+    
   }
   viewShipRequest(shipRequest) {
     this.router.navigate(['/home/shiprequestmodal', 'View-' + shipRequest.id]);
   }
+
+  ngAfterViewInit(): void {
+    // Subscribe to the theme observable to ensure the component reflects the current theme
+    this.themeService.currentTheme$.subscribe((theme) => {
+      this.currentTheme = theme;
+      console.log("this.currentTheme",this.currentTheme);
+      // Apply the theme manually on body tag
+      
+      document.body.setAttribute('data-theme', theme);  // Ensure theme is applied to body
+    });
+
+    // Ensure the theme is applied if not already done
+    const savedTheme = window.localStorage.getItem('theme');
+    console.log("savedTheme",savedTheme);
+
+    if (this.currentTheme !== savedTheme) {
+      this.themeService.setTheme(savedTheme); // Apply theme if it's not already set
+    }
+  }
+
   viewShipNow(shipRequest) {
     shipRequest.isFooterEnabled = false;
     this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
@@ -1115,17 +1136,16 @@ export class QuickShipComponent {
   batchShipDetailsDropdown : any;
   ngOnInit(): void {
     this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
-    this.themeService.currentTheme$.subscribe((theme) => {
-      this.currentTheme = theme;
-      console.log("theme", this.currentTheme);
-      document.body.classList.toggle('dark-theme', theme === 'dark');
-      document.body.classList.toggle('light-theme', theme === 'light');
-    });
+    // this.themeService.currentTheme$.subscribe((theme) => {
+    //   this.currentTheme = theme;
+    //   console.log("theme", this.currentTheme);
+    //   document.body.classList.toggle('dark-theme', theme === 'dark');
+    //   document.body.classList.toggle('light-theme', theme === 'light');
+    // });
     this.router.events.subscribe(event => {
       if (event instanceof NavigationStart) {
         // Update the loader text on route change start
         this.loaderService.updateLoaderText('please wait...');
-        this.themeService.setTheme("light")
       } else if (
         event instanceof NavigationEnd ||
         event instanceof NavigationCancel ||

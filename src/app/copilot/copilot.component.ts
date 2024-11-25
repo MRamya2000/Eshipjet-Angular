@@ -464,6 +464,7 @@ export class CopilotComponent
   transformedData: any;
 
   ngOnInit(): void {
+
     // this.sendMessage();
     this.isInputGroupWrapper = true;
     this.sidebarService.sidebarState$.subscribe((state: boolean) => {
@@ -688,17 +689,32 @@ export class CopilotComponent
         height: '37px',
       },
     ];
+    // this.themeService.currentTheme$.subscribe((theme) => {
+    //   this.currentTheme = theme;
+    //   console.log("this.currentTheme",this.currentTheme);
+    // });
+  }
 
+  ngAfterViewInit(): void {
+    // Subscribe to the theme observable to ensure the component reflects the current theme
     this.themeService.currentTheme$.subscribe((theme) => {
       this.currentTheme = theme;
+      // Apply the theme manually on body tag
+      document.body.setAttribute('data-theme', theme);  // Ensure theme is applied to body
     });
+
+    // Ensure the theme is applied if not already done
+    const savedTheme = window.localStorage.getItem('theme') || 'dark';
+    if (this.currentTheme !== savedTheme) {
+      this.themeService.setTheme(savedTheme); // Apply theme if it's not already set
+    }
   }
 
   isDarkTheme(): boolean {
     return this.currentTheme === 'dark';
   }
 
-  ngAfterViewInit(): void {}
+  // ngAfterViewInit(): void {}
 
   getValue(item: any, fieldName: string): any {
     return this.utilityService.getNestedValue(item, fieldName);
