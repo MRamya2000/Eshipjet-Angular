@@ -20,9 +20,9 @@
         </div>
         <div class="col-8">
           <div class="grid">
-            <div class="col-7">
+            <div class="col-12">
               <div class="grid">
-                <div class="col-11">
+                <div class="col-6">
                   <div class="grid">
                     <div class="col-3 text-right">
                       <label>Package Type</label>
@@ -39,14 +39,11 @@
                       optionLabel="diaplayValue"  placeholder="Select"  [options]="Dimensions" [filter]="true" #dimensionsDropdown  (onHide)="dimensionsDropdown.filterValue=''"></p-dropdown>
                     </div>
                     </div>
-                  </div>
                 </div>
                 <div class="col-1">
                   <i class="pi pi-plus" (click)="addDimensionOpen($event,-1,'products')"
                      style="cursor: pointer; color:gray; padding-top: 12px;"></i>
                 </div>
-              </div>
-            </div>
             <!-- <div class="col-4" >
               <div class="grid">
                 <div class="col-4">
@@ -87,13 +84,14 @@
 
           </div>
         </div>
+      </div>
+    </div>
         <div class="col-1">
           &nbsp;
         </div>
-      </div>
+</div>
+     
     </form>
-
-
     <div>
       <div class="productGrid">
         <p-table [value]="products" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'400px'" [style]="{'height':'25vh','overflow':'auto'}">
@@ -997,7 +995,6 @@
     <app-dialog-table [displayedData]="selectedProduct.ItemsInfo" [snoFlag]="false"
                       [columns]="selectedBoxColumns"></app-dialog-table>
   </p-dialog>
-
   <p-overlayPanel #adddimension (onHide)="restDimensionForm()" [showCloseIcon]="true" [dismissable]="true" [style]="{ width: '300px' }" [baseZIndex]="1000">
     <span style="font-weight: 600; font-size: 1.25rem;">Add Dimension</span>
     <div style="margin-top: 10px;">
@@ -1024,5 +1021,4 @@
   <app-warning-popup></app-warning-popup>
   <app-confirm-popup></app-confirm-popup>
 </div>
-
 

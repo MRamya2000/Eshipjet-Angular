@@ -3102,5 +3102,3 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
 
 }
-}
-}
