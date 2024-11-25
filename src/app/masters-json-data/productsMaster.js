@@ -130,6 +130,14 @@ export const productsMaster = {
         "datatype": "string"
       },
       {
+        "header": "Country of Origin",
+        "fieldName": "countryofOrigin",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": false,
+        "datatype": "string"
+      },
+      {
         "header": "Status",
         "fieldName": "IsActive",
         "fieldType": "inputSwitch",
@@ -150,6 +158,7 @@ export const productsMaster = {
       'Dimension',
       'HTSCode',
       'IsActive',
+      'countryofOrigin'
     ],
     thumbnailDetails: {
       Title: 'Products',
@@ -243,6 +252,11 @@ export const productsMaster = {
           //   label: 'Category',
           //   type: 'text',
           // },
+          {
+            name: "countryofOrigin",
+            label: 'Country of Origin',
+            type: 'text'
+          },
           {
             name: "epc",
             label: 'EPC-RFID No',

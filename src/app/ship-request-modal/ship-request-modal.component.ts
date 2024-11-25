@@ -245,7 +245,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "Category", fieldName: "Category", fieldType: "Textbox", editable: true, visible: false },
     { header: "Serial", fieldName: "IsSerial", fieldType: "Checkbox", editable: true, visible: false },
     { header: "Batch", fieldName: "IsBatch", fieldType: "Checkbox", editable: true, visible: false },
-    { header: "Stackable", fieldName: "IsStackable", fieldType: "Checkbox", editable: true, visible: false }
+    { header: "Stackable", fieldName: "IsStackable", fieldType: "Checkbox", editable: true, visible: false },
+    { header: "Country of Origin", fieldName: "CountryofOrigin", fieldType: "Textbox", editable: true, visible: false }
   ];
   shipLabelConfirmPopUpVisible: boolean = false;
   shipLabelConfirmFieldsData: any = {};
@@ -1651,7 +1652,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
             Sno: 1,
             Quantity: item.Quantity,
             Partial: item.Quantity,
-            Balance: 0
+            Balance: 0,
+            CountryofOrigin:  item?.CountryofOrigin || '',
           })),
           SpecialServices: {},  // Retain special services if needed
           Weightunits: res.Weightunits || '',
@@ -1886,7 +1888,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
         UOM: product.UOM || this.products[this.selectedRowIndex].UOM,
         epc: product.epc || this.products[this.selectedRowIndex].epc,
         IsActive: product.IsActive !== undefined ? product.IsActive : this.products[this.selectedRowIndex].IsActive,
-        id: product.id || this.products[this.selectedRowIndex].id
+        id: product.id || this.products[this.selectedRowIndex].id,
+        CountryofOrigin: product.countryofOrigin || this.products[this.selectedRowIndex].countryofOrigin
+
       };
     } else {
       // If no empty row is found, add a new row with all fields from the selected product
@@ -1916,7 +1920,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
         UOM: product.UOM,
         epc: product.epc,
         IsActive: product.IsActive,
-        id: product.id
+        id: product.id,
+        CountryofOrigin: product.countryofOrigin
       };
 
       // Push the new row to the products array
