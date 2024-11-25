@@ -217,7 +217,10 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         const carrierName = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod;
         const selectedCarrier = this.carrierData?.find(item =>
                 item?.CarrierName === carrierName);
-        this.shipment.CarrierDetails.Carrier=selectedCarrier; ;
+        this.shipment.CarrierDetails.Carrier=selectedCarrier;
+        this.additionalOptionsFormData= {
+          returnLabel: this?.returnLabel.visible ?? false
+        };
         this.onCarrierChange(this.shipment.CarrierDetails.Carrier);
         // this.cdr.detectChanges(); // Update view
     }

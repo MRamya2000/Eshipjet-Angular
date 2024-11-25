@@ -207,7 +207,7 @@ export class InternationalDetailsComponent implements OnInit {
       if (this.shipment) {
         this.shipment = null;
       }
-      this.ngOnInit();
+      this.resetForm();
     }
   }
   getFormValues() {
