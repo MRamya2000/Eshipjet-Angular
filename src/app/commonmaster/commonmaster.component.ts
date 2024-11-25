@@ -193,7 +193,8 @@ export class CommonMasterComponent {
         "location",
         "countrylist",
         "carrierconfiguration",
-        "roles"
+        "roles",
+        "costcenter"
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
