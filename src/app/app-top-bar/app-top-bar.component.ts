@@ -141,6 +141,8 @@ export class AppTopBarComponent implements OnDestroy {
   existingThemes : any;
 
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+  countryList: any;
+  profileLogo: any;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -272,6 +274,7 @@ export class AppTopBarComponent implements OnDestroy {
         }
         if (data.length > 0) {
           this.columnConfigService.setProfileDetails(data);
+          this.profileLogo = data?.[0]?.details?.FirstName?.charAt(0).toUpperCase() + data?.[0]?.details?.LastName?.charAt(0).toUpperCase();
           if (data[0].details.Image) {
             this.profileImage =
               'data:image/png;base64,' + data[0].details.Image;
@@ -589,7 +592,7 @@ this.existingThemes = updatedThemes;
     this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
     this.orderTypeOptions = [{ id: null, Name: 'Select' }, ...data?.ordertypes];
     this.erpOptions = [{ id: null, Name: 'Select' }, ...data?.erp]
-
+    this.countryList = [{ id: null, Name: 'Select' }, ...data?.countrylist];
   }
 
 

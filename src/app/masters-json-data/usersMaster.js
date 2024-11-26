@@ -26,14 +26,6 @@ export const userMaster = {
       "datatype": "string"
     },
     {
-      "header": "Contact Name",
-      "fieldName": "ContactName",
-      "fieldType": "Textbox",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
       "header": "Company Name",
       "fieldName": "CompanyName",
       "fieldType": "Textbox",
@@ -41,7 +33,22 @@ export const userMaster = {
       "visible": true,
       "datatype": "string"
     },
-    
+    {
+      "header": "First Name",
+      "fieldName": "FirstName",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "Last Name",
+      "fieldName": "LastName",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
     {
       "header": "Phone No",
       "fieldName": "Phone",
@@ -126,7 +133,8 @@ export const userMaster = {
   
   mandatoryColumns: [
     'Location Name',
-    'Contact Name',
+    'First Name',
+    'Last Name',
     'Company Name',
     'Phone No',
     'Email',
@@ -144,8 +152,9 @@ export const userMaster = {
   requiredMasterFormData: {
     UserId : "User ID",
     LocationId: "Location Name",
-    ContactName: "Contact Name",
     CompanyName: "Company Name",
+    FirstName: "First Name",
+    LastName: "Last Name",
     Phone: "Phone No",
     Email: "Email",
     AddressLine1: "Address Line 1",
@@ -164,7 +173,8 @@ export const userMaster = {
           name: "UserId",
           label: 'User ID',
           type: 'text',
-          editDisable: true
+          editDisable: true,
+          cls:'user-location-id-assignment-cls'
         },
         {
           name: "LocationId",
@@ -176,45 +186,50 @@ export const userMaster = {
           optionValue: 'LocationId',
           isActionable:true,
           bindData:false,
-          isOptionLabelMapToPayLoad:false
-        },
-        {
-          name: "ContactName",
-          label: 'Contact Name',
-          type: 'text',
+          isOptionLabelMapToPayLoad:false,
+          cls:'user-location-id-assignment-cls'
         },
         {
           name: "CompanyName",
           label: 'Company Name',
           type: 'text',
         },
-        
+        {
+          name: "FirstName",
+          label: 'First Name',
+          type: 'text',
+        },
+        {
+          name: "LastName",
+          label: 'Last Name',
+          type: 'text',
+        },
         {
           name: "AddressLine1",
           label: 'Address Line 1',
           type: 'text',
         },
-		{
+		    {
           name: "AddressLine2",
           label: 'Address Line 2',
           type: 'text',
         },
-		{
+		    {
           name: "City",
           label: 'City',
           type: 'text',
         },
-		{
+		    {
           name: "State",
           label: 'State / Province',
           type: 'text',
         },
-		{
+		    {
           name: "ZipCode",
           label: 'Zip / Postal Code',
           type: 'text',
         },
-		{
+		    {
           name: "Country",
           label: 'Country',
           type: 'dropdown',
@@ -228,7 +243,7 @@ export const userMaster = {
           label: 'Phone No',
           type: 'text',
         },
-		{
+		    {
           name: "Email",
           label: 'Email',
           type: 'text',
