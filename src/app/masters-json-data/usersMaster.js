@@ -132,7 +132,7 @@ export const userMaster = {
     'Email',
     'Address Line 1',
     'User ID',
-    'Role Name',
+    'Role',
     'Status',
   ],
   thumbnailDetails: {
