@@ -18,13 +18,15 @@
     <li #profile class="user-profile" *ngIf="app.profileMode==='popup'||appMain.isHorizontal()"
       [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === profile}">
 
-      <a href="#" (click)="appMain.onTopbarItemClick($event,profile)">
-
+      <!-- <a href="#" (click)="appMain.onTopbarItemClick($event,profile)">
         <p-avatar [image]="profileImage" size="large" shape="circle">
         </p-avatar>
-
-
-      </a>
+      </a> -->
+      <span href="#" (click)="appMain.onTopbarItemClick($event,profile)">
+        <div class="profile-logo">
+          <span class="initials">{{ profileLogo }}</span>
+        </div>
+      </span>
 
       <ul class="fadeInDown px-0" style="padding-left: 0px !important;padding-right: 0px !important;">
         <li role="menuitem" class="px-1">
@@ -488,86 +490,74 @@
   <p-panelMenu [model]="items" [style]="{'width':'300px'}"></p-panelMenu>
 </p-overlayPanel>
 
-
-
-<p-dialog [(visible)]="profileflag" [style]="{ width: '70%' }" [header]="'Profile : ' + udetails['user_id']  "
-  [modal]="true" styleClass="p-fluid">
-
-  <div class="grid p-fluid">
-    <div class="col-12 md:col-12 mt-3" hidden="true">
-      <span class="p-float-label">
-        <input type="text" pInputText [(ngModel)]="user['user_id']" />
-        <label>First Name</label>
-      </span>
+<p-dialog [(visible)]="profileflag" showHeader="false" [style]="{ width: '60%' }" [modal]="true"
+  [draggable]="false">
+  <div class="dialog-header">
+    <div class="grid m-0">
+      <div class="col-10 py-0">
+        <h4 class="mb-0">Profile : {{udetails['user_id']}}</h4>
+      </div>
+      <div class="col-2 py-0 text-right" class="close-icon-container1" (click)="profileflag=false">
+        <img src="../../../../assets/images/close-icon.png" class="close-icon-tag1" />
+      </div>
     </div>
-    <div class="col-12 md:col-6 mt-3">
-      <span class="p-float-label">
-        <input type="text" pInputText [(ngModel)]="user['FirstName']" />
-        <label>First Name</label>
-      </span>
-    </div>
-    <div class="col-12 md:col-6 mt-3">
-      <span class="p-float-label">
-        <input type="text" pInputText [(ngModel)]="user['LastName']" />
-        <label>Last Name</label>
-      </span>
-    </div>
-    <div class="col-12 md:col-6 mt-3">
-      <span class="p-float-label">
-        <input type="text" pInputText [(ngModel)]="user['Address1']" />
-        <label>Address1</label>
-      </span>
-    </div>
-
-    <div class="col-12 md:col-6 mt-3">
-      <span class="p-float-label">
-        <input type="text" pInputText [(ngModel)]="user['Address2']" />
-        <label>Address2</label>
-      </span>
-    </div>
-    <div class="col-12 md:col-6 mt-3">
-      <span class="p-float-label">
-        <input type="text" pInputText [(ngModel)]="user['City']" />
-        <label>City</label>
-      </span>
-    </div>
-    <div class="col-12 md:col-6 mt-3">
-      <span class="p-float-label">
-        <input type="text" pInputText [(ngModel)]="user['State']" />
-        <label>State</label>
-      </span>
-    </div>
-    <div class="col-12 md:col-6 mt-3">
-      <span class="p-float-label">
-        <input type="text" pInputText [(ngModel)]="user['ZipCode']" />
-        <label>Zip Code</label>
-      </span>
-    </div>
-    <div class="col-12 md:col-6 mt-3">
-      <span class="p-float-label">
-        <input type="text" pInputText [(ngModel)]="user['Country']" />
-        <label>Country</label>
-      </span>
-    </div>
-    <div class="col-12 md:col-6 mt-3">
-      <span class="p-float-label">
-        <input type="text" phoneInput pInputText [(ngModel)]="user['Phone']" />
-        <label>Phone</label>
-      </span>
-    </div>
-    <div class="col-12 md:col-6 mt-3">
-      <span class="p-float-label">
-        <input type="text" pInputText [(ngModel)]="user['E-mail']" />
-        <label>E-mail</label>
-      </span>
-    </div>
-
-
-    <p-image [src]="'data:image/png;base64,' + user['Image']" alt="Image" width="150" [preview]="true"></p-image>
-    <p-fileUpload name="myfile" [maxFileSize]="50000" accept="{{filetype}}" mode="basic" chooseLabel="Select Image"
-      (onSelect)="fileToBase64($event.files[0])"></p-fileUpload>
   </div>
-  <button pButton pRipple label="Save" icon="pi pi-check" class="p-button-sm" (click)="Save()"></button>
+  <div class="fields-container">
+    <div class="fieldItem">
+      <label>First Name</label>
+      <input type="text" pInputText [(ngModel)]="user['FirstName']" />
+    </div>
+    <div class="fieldItem">
+      <label>Last Name</label>
+      <input type="text" pInputText [(ngModel)]="user['LastName']" />  
+    </div>
+    <div class="fieldItem">
+      <label>Address1</label>
+      <input type="text" pInputText [(ngModel)]="user['Address1']" />
+    </div>
+    <div class="fieldItem">
+      <label>Address2</label>
+      <input type="text" pInputText [(ngModel)]="user['Address2']" />
+    </div>
+    <div class="fieldItem">
+      <label>City</label>
+      <input type="text" pInputText [(ngModel)]="user['City']" />
+    </div>
+    <div class="fieldItem">
+      <label>State</label>
+      <input type="text" pInputText [(ngModel)]="user['State']" />
+    </div>
+    <div class="fieldItem">
+      <label>Zip Code</label>
+      <input type="text" pInputText [(ngModel)]="user['ZipCode']" />
+    </div>
+    <div class="fieldItem">
+      <label for="country">Country</label>
+      <p-dropdown optionValue="code" [(ngModel)]="user['Country']"  [options]="countryList"
+      id="country" optionLabel="name"  [filter]="true" #shipFromCountryDropdown 
+       (onHide)="shipFromCountryDropdown.filterValue=''"></p-dropdown>
+    </div>
+    <div class="fieldItem">
+      <label>Phone</label>
+      <input type="text" phoneInput pInputText [(ngModel)]="user['Phone']" />
+    </div>
+    <div class="fieldItem">
+      <label>E-mail</label>
+      <input type="text" pInputText [(ngModel)]="user['E-mail']" />
+    </div>
+   
+  </div>
+  
+  <ng-template pTemplate="footer">
+    <div class="p-d-flex footer-save-btn cancelbtn">
+      <button (click)="profileflag=false" class="defaultCancelBtn">Cancel</button>
+
+      <div class="p-d-flex footer-save">
+        <button class="btn-default-css btnSave" (click)="Save()">Save</button>
+      </div>
+    </div>
+  </ng-template>
+  <app-warning-popup></app-warning-popup>
 </p-dialog>
 
 <p-dialog #dialogContainer [(visible)]="settingsFlag" id="cp-mainDialog" [dismissableMask]="true" [closable]="false"
