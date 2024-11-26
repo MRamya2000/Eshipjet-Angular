@@ -246,7 +246,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "Serial", fieldName: "IsSerial", fieldType: "Checkbox", editable: true, visible: false },
     { header: "Batch", fieldName: "IsBatch", fieldType: "Checkbox", editable: true, visible: false },
     { header: "Stackable", fieldName: "IsStackable", fieldType: "Checkbox", editable: true, visible: false },
-    { header: "Country of Origin", fieldName: "CountryofOrigin", fieldType: "Textbox", editable: true, visible: false }
+    { header: "Country of Origin", fieldName: "CountryofOrigin", fieldType: "Textbox", editable: true, visible: false },
+    { header: "Currency", fieldName: "Currency", fieldType: "Textbox", editable: true, visible: false },
+    { header: "License No", fieldName: "LicenseNo", fieldType: "Textbox", editable: true, visible: false },
+    { header: "UOM", fieldName: "UOM", fieldType: "Textbox", editable: true, visible: false },
   ];
   shipLabelConfirmPopUpVisible: boolean = false;
   shipLabelConfirmFieldsData: any = {};
@@ -1638,7 +1641,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
             UnitWeight: item.UnitWeight,
             Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension),
             HTSCode: item.HTSCode,
-            ECCN: '',
+            ECCN: item?.ECCN || '',
             UN: '',
             Class: this.defaultClassValue,
             NMFC: '',
@@ -1654,6 +1657,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
             Partial: item.Quantity,
             Balance: 0,
             CountryofOrigin:  item?.CountryofOrigin || '',
+            Currency:  item?.Currency || '',
+            LicenseNo:  item?.LicenseNo || '',
           })),
           SpecialServices: {},  // Retain special services if needed
           Weightunits: res.Weightunits || '',
@@ -1889,8 +1894,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
         epc: product.epc || this.products[this.selectedRowIndex].epc,
         IsActive: product.IsActive !== undefined ? product.IsActive : this.products[this.selectedRowIndex].IsActive,
         id: product.id || this.products[this.selectedRowIndex].id,
-        CountryofOrigin: product.countryofOrigin || this.products[this.selectedRowIndex].countryofOrigin
-
+        CountryofOrigin: product.CountryofOrigin || this.products[this.selectedRowIndex].CountryofOrigin,
+        Currency: product.Currency || this.products[this.selectedRowIndex].Currency,
+        LicenseNo: product.LicenseNo || this.products[this.selectedRowIndex].LicenseNo
       };
     } else {
       // If no empty row is found, add a new row with all fields from the selected product
@@ -1921,7 +1927,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
         epc: product.epc,
         IsActive: product.IsActive,
         id: product.id,
-        CountryofOrigin: product.countryofOrigin
+        CountryofOrigin: product.CountryofOrigin,
+        Currency: product.Currency,
+        LicenseNo: product.LicenseNo
       };
 
       // Push the new row to the products array

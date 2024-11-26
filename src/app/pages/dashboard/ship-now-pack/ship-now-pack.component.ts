@@ -102,6 +102,26 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       header: 'Dimensions',
       fieldName: 'Dimension',
     },
+    {
+      header: 'Country of Origin',
+      fieldName: 'CountryofOrigin',
+    },
+    {
+      header: 'UOM',
+      fieldName: 'UOM',
+    },
+    {
+      header: 'Currency',
+      fieldName: 'Currency',
+    },
+    {
+      header: 'License No',
+      fieldName: 'LicenseNo',
+    },
+    {
+      header: 'ECCN',
+      fieldName: 'ECCN',
+    },
     
   ]
 
@@ -202,6 +222,39 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       datatype: 'string',
     },
   ]
+
+  productMandatoryColumns = [
+    'Product Code',
+    'Description',
+    'EPC-RFID No',
+    'Dimensions',
+    'Total Qty',
+    'Balance Qty',
+    'Partial Qty',
+    'Is Serial',
+    'Is DG'
+  ];
+
+  productColumns = [
+    { header: 'Product Code', fieldName: 'product', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Description', fieldName: 'description', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'EPC-RFID No', fieldName: 'epc', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Dimensions', fieldName: 'dimension', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Total Qty', fieldName: 'totalQuantity', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Balance Qty', fieldName: 'balanceQuantity', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Partial Qty', fieldName: 'partialQuantity', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Is Serial', fieldName: 's', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Is DG', fieldName: 'isDG', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Unit Weight', fieldName: 'unitWeight', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Unit Cost', fieldName: 'unitCost', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'HTSCode', fieldName: 'HTSCode', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'CountryofOrigin', fieldName: 'CountryofOrigin', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
+    { header: 'UOM', fieldName: 'UOM', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Currency', fieldName: 'Currency', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
+    { header: 'LicenseNo', fieldName: 'LicenseNo', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
+    { header: 'ECCN', fieldName: 'ECCN', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
+
+  ]
   package1: any; // or a default value
   weight1: any; // or a default value
   position: string = 'center';
@@ -236,6 +289,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   selectedProductRow = 0;
   selectedTableArray: any;
   packFinalColumns: any;
+  ProductFinalColumns: any;
   constructor(private ShipNowService: ShipNowService,
     private cookieService: CookieService,
     private storageService: StorageService,
@@ -275,6 +329,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           HTSCode: productItem[i]?.HTSCode || '',
           CountryofOrigin: productItem[i]?.CountryofOrigin || '',
           UOM: productItem?.[i]?.UOM || '',
+          Currency:  productItem?.[i]?.Currency || '',
+          LicenseNo :  productItem?.[i]?.LicenseNo  || '',
+          ECCN :  productItem?.[i]?.ECCN  || '',
         };
         this.products.push(newProduct);
       }
@@ -300,6 +357,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             HTSCode: productItem[i]?.HTSCode || '',
             CountryofOrigin:  productItem[i]?.CountryofOrigin || '',
             UOM: productItem?.[i]?.UOM || '',
+            Currency:  productItem?.[i]?.Currency || '',
+            LicenseNo :  productItem?.[i]?.LicenseNo  || '',
+            ECCN :  productItem?.[i]?.ECCN  || '',
           };
           packProductList.push(newPack);
         }
@@ -484,6 +544,13 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             product.partialQuantity = 0;
             product.isSerial = false;
             product.isDG = false;
+            product.epc = '';
+            product.dimension = '';
+            product.CountryofOrigin = '';
+            product.UOM = '';
+            product.Currency = '';
+            product.LicenseNo = '';
+            product.ECCN = '';
           },
           () => {
             //handle if neccessary
@@ -613,6 +680,10 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         s: item.s || false,
         isDG: item.isDG || false,
         CountryofOrigin:  item?.CountryofOrigin || '',
+        UOM:  item?.UOM || '',
+        Currency:  item?.Currency || '',
+        LicenseNo :  item?.LicenseNo  || '',
+        ECCN :  item?.ECCN  || '',
       };
       this.products.push(newProduct);
     });
@@ -1015,10 +1086,11 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       unitCost: product?.UnitCost || '',
       HTSCode: product?.HTSCode || '',
       dimension: product?.Dimension || '',
-      CountryofOrigin:  product?.countryofOrigin || '',
+      CountryofOrigin:  product?.CountryofOrigin || '',
       UOM:  product?.UOM || '',
-
-
+      Currency:  product?.Currency || '',
+      LicenseNo :  product?.LicenseNo  || '',
+      ECCN :  product?.ECCN  || '',
     };
     // Check if the product is not empty and index i is valid
     this.products.push(mappedProduct);
@@ -1312,6 +1384,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           isDG: item.isDG,
           CountryofOrigin:  item?.CountryofOrigin ?? '',
           UOM: item?.UOM || '',
+          Currency:  item?.Currency || '',
+          LicenseNo :  item?.LicenseNo  || '',
+          ECCN :  item?.ECCN  || '',
         };
       } else {
         // Add new product at the first index
@@ -1324,7 +1399,12 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           balanceQuantity: item.partialQuantity,
           partialQuantity: 0, // Ensure it's a number
           s: item.s,
-          isDG: item.isDG
+          isDG: item.isDG,
+          CountryofOrigin:  item?.CountryofOrigin ?? '',
+          UOM: item?.UOM || '',
+          Currency:  item?.Currency || '',
+          LicenseNo :  item?.LicenseNo  || '',
+          ECCN :  item?.ECCN  || '',
         });
       }
     });
@@ -3104,6 +3184,10 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
   }  
   // Pallet Logic ends here //
+
+  receiveProductConfigData(data: any) {
+    this.ProductFinalColumns = structuredClone(data);
+  }
 
 
 }
