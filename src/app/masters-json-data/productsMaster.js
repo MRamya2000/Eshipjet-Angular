@@ -131,7 +131,7 @@ export const productsMaster = {
       },
       {
         "header": "Country of Origin",
-        "fieldName": "countryofOrigin",
+        "fieldName": "CountryofOrigin",
         "fieldType": "Textbox",
         "editable": false,
         "visible": false,
@@ -158,7 +158,7 @@ export const productsMaster = {
       'Dimension',
       'HTSCode',
       'IsActive',
-      'countryofOrigin'
+      'CountryofOrigin'
     ],
     thumbnailDetails: {
       Title: 'Products',
@@ -169,7 +169,11 @@ export const productsMaster = {
     requiredMasterFormData: {
         'LocationId':"Location ID",
         'ItemNo': "Item No",
-        'Description': "Description"
+        'Description': "Description",
+        'CountryofOrigin': "Country of Origin",
+        'Currency': "Currency",
+        'LicenseNo': "License No",
+        'UOM': "UOM"
       },
     formFieldSections: [
       {
@@ -253,13 +257,26 @@ export const productsMaster = {
           //   type: 'text',
           // },
           {
-            name: "countryofOrigin",
+            name: "CountryofOrigin",
             label: 'Country of Origin',
-            type: 'text'
+            type: "dropdown",
+            options: [],
+            mappedOptionList: "countrylist",
+            optionLabel: "name",
+            optionValue: "code",
           },
           {
             name: "epc",
             label: 'EPC-RFID No',
+            type: 'text'
+          },
+          {
+            name: "Currency",
+            label: 'Currency',
+            type: 'text'
+          },{
+            name: "LicenseNo",
+            label: 'License No ',
             type: 'text'
           },
           // {
@@ -280,7 +297,10 @@ export const productsMaster = {
           {
             name: "UOM",
             label: 'UOM',
-            type: 'text'
+            options:[{ label: 'LBS', value: 'LB' }, { label: 'KGS', value: 'KG' }],
+            type: "dropdown",
+            optionLabel: "label",
+            optionValue: "value",
           },
           {
             name: "IsActive",

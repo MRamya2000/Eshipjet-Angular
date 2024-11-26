@@ -35,6 +35,7 @@ export class AdditionalInfoComponent {
     { value: 'FCA', label: 'Free Carrier' }
   ];
   additionalInfo:any;
+  defaultLocationDetails: any;
 
   constructor(
     private defaultLocationService: DefaultLocationService,
@@ -50,8 +51,8 @@ export class AdditionalInfoComponent {
     if (changes['shipment'] && this.shipment) {
       this.additionalInfo.InsuranceAmount= this.shipment?.HeaderInfo?.InsuranceAmount ?? '';
       this.additionalInfo.InsuranceCurrency= this.shipment?.HeaderInfo?.InsuranceCurrency ?? '';
-      this.additionalInfo.Currency= this.shipment?.HeaderInfo?.Currency ?? '';
-      this.additionalInfo.IncoTerm= this.shipment?.HeaderInfo?.IncoTerm ?? '';
+      this.additionalInfo.Currency= this.shipment?.HeaderInfo?.Currency ?? this.defaultLocationDetails?.Currency;;
+      this.additionalInfo.IncoTerm= this.shipment?.HeaderInfo?.IncoTerm ?? "DDU";
       this.additionalInfo.Notes= this.shipment?.HeaderInfo?.Notes ?? '';
       this.additionalInfo.Description= this.shipment?.HeaderInfo?.Description ?? '';
     }
@@ -81,17 +82,15 @@ export class AdditionalInfoComponent {
   }
   }
 
-  
   getFormValues() {
-   
     return this.additionalInfo
   }
 
   loadLocationMasterData(){
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
-        const locationDetails = this.sharedService.getPlantedLocationDetail();
-        this.additionalInfo.Currency=locationDetails?.Currency;
+        this.defaultLocationDetails = this.sharedService.getPlantedLocationDetail();
+        this.additionalInfo.Currency = this.defaultLocationDetails?.Currency;
       }
     
     });
