@@ -243,7 +243,7 @@ export class AppTopBarComponent implements OnDestroy {
     this.xfservice
       .getUserProfile(this.udetails['user_id'])
       .subscribe((data: any) => {
-        if (data?.[0].details?.themes) {
+        if (data?.[0]?.details?.themes) {
           this.handleThemeSetup(data?.[0].details?.themes);
           this.router.events.subscribe((event) => {
             if (event instanceof NavigationEnd) {

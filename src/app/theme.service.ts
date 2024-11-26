@@ -77,13 +77,12 @@ export class ThemeService implements OnInit{
     if (theme === 'dark') {
       document.body.classList.add('dark-theme');
       document.body.classList.remove('light-theme');
-    } else if (theme === 'light') {
+    } else {
       document.body.classList.add('light-theme');
       document.body.classList.remove('dark-theme');
-    } else {
-      console.error('Unsupported theme:', theme);
-    }
+   
   }
+}
   
 
   getTheme(): string {
