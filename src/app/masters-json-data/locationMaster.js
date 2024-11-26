@@ -238,7 +238,8 @@ export const locationMaster = {
             masterFormFields: [ 
                 {
                     name: "DeleteLocation",
-                    valueType: "boolean"
+                    valueType: "boolean",
+                    cls: "deleteLocationCls"
                 }
             ]  
         }
