@@ -59,10 +59,22 @@ payload={login: "", password: ""}
     this.xfservice
       .processLogin(this.payload)
       .subscribe((response) => {
+        console.log(response.body);
         // response.headers.keys().map((key: any) => console.log(`${key}: ${response.headers.get(key)}`));
         // console.log('JWT : ' + response.headers.get('x-token'))
         window.sessionStorage.setItem('X-Token', response.body?.key)
-        this.userContext.setEncryptedCookie('usercontext',response, 1);
+        let datatoSend = response.body;
+        delete datatoSend.ConfigureRoles;
+        console.log("datatoSend", datatoSend);
+        
+        // Update body to only include user_id
+        datatoSend.body = {
+          user_id: datatoSend.user_id // Only assign the user_id to the body
+        };
+        
+        console.log("datatoSend with body:", datatoSend);        
+        
+        this.userContext.setEncryptedCookie('usercontext',datatoSend,7);
         const dtoken: any = JSON.stringify(JSON.parse(window.atob(response?.body?.key.split('.')[1])))
         let date = new Date();
         date.setTime(date.getTime() + (1 * 24 * 60 * 60 * 1000));

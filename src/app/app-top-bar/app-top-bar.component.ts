@@ -238,7 +238,7 @@ export class AppTopBarComponent implements OnDestroy {
     let data = this.userContext.getDecryptedCookie('usercontext')
     this.user['Image'] =
       'iVBORw0KGgoAAAANSUhEUgAAAA4AAAAQCAIAAACp9tltAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAVSURBVChTY/hPNBhVOqp0gJX+/w8AsF2df6BLlVIAAAAASUVORK5CYII=';
-    this.udetails = data.body;
+      this.udetails = data.body;
     
     this.xfservice
       .getUserProfile(this.udetails['user_id'])
@@ -266,7 +266,7 @@ export class AppTopBarComponent implements OnDestroy {
           delete details.columnconfig;
 
           // Store the cleaned details object in the encrypted cookie for 7 days
-          this.userData.setEncryptedCookie('details', details, 7);
+         // this.userData.setEncryptedCookie('details', details, 7);
         } else {
           console.error('No details found in data');
         }
