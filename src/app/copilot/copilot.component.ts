@@ -132,11 +132,20 @@ export class CopilotComponent
   showConnect: boolean = false;
   popupPosition: any;
   clickCount = 0;
+  
   selectOption(actualMsg, item) {
-    actualMsg.addressDetails = actualMsg.addressDetails.filter(
-      (element) => element[1].id === item.id
+    // Object.keys(this.CopilotchatbotService.locationKeyMapping).forEach((key) => {
+    //   item.reduce((acc, curr) => {
+    //     if (curr.id === key) {
+    //       acc[key] = curr;
+    //     }
+    //     return acc;
+    //   }, {});
+    // });
+    
+    actualMsg.addressDetails = this.CopilotchatbotService.gridDataMsgValue.filter(
+      (element) => element[1].id === item.Id
     );
-
     // Now make the API call with the updated actualMsg
     console.log('Filtered Message:', actualMsg);
     if (this.clickCount === 0) {
@@ -147,24 +156,7 @@ export class CopilotComponent
           console.log('API Response:', response);
 
           if (response.status === true) {
-            this.CopilotchatbotService.conversationLabelLoad('bot', response, "Label")
-            // this.messages.push({
-            //   author: 'bot',
-            //   content: '',
-            //   successLabel: [
-            //     {
-            //       shippingDocuments: [
-            //         {
-            //           contentType: response.type, // The type is already 'LABEL'
-            //           docType: 'PNG', // Assuming the docType is PNG, adjust as needed
-            //           encodedLabel: response.label, // Use the base64-encoded string from the API
-            //         },
-            //       ],
-            //     },
-            //   ],
-            //   type: 'shipping-label-array',
-            // });
-
+            this.CopilotchatbotService.conversationLabelLoad('bot', response, "Label");
             this.clickCount = this.clickCount + 1;
           } else if (typeof response === 'string') {
             this.messages.push({
@@ -921,6 +913,7 @@ export class CopilotComponent
   selectedCarrierType;
   conversation = new Subject<Message[]>();
   sendMessage() {
+    this.clickCount = 0;
     // this.value = "show me personal shipments";
     if (this.value.trim() !== '') {
       this.isInputGroupWrapper = false;
