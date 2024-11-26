@@ -24,7 +24,8 @@ export class Message {
   constructor(
     public author: string,
     public content: any,
-    public type: string
+    public type: string,
+    public successLabel?: any
   ) {}
 }
 @Injectable({ providedIn: 'root' })
@@ -646,14 +647,33 @@ export class CopilotchatbotService {
       carrier_endpoint: carrierEndpoint, // Carrier endpoint
       'X-Token': token, // Token passed as part of the request body if needed
     };
-    const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
-    // const url = `http://localhost:3000/shippercopilotai/execute-query`;
+    // const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
+    const url = `http://localhost:3000/shippercopilotai/execute-query`;
 
     // Call the Node.js API (localhost) without a token
     return this.http.post<any>(url, body, { headers });
     // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
   }
-
+  conversationLabelLoad(bot, data, msg) {
+    this.conversation.next([new Message(
+      bot,
+      {
+        successLabel: [
+          {
+            shippingDocuments: [
+              {
+                contentType: data.type, // The type is already 'LABEL'
+                docType: 'PNG', // Assuming the docType is PNG, adjust as needed
+                encodedLabel: data.label, // Use the base64-encoded string from the API
+              },
+            ],
+          },
+        ],
+        copilotInputMsg: msg,
+      },
+      'shipping-label-array'
+    )])
+  }
   // copilotchatbot.service.ts
   updateConversation(gridData: any[], lastUserInput: string) {
     this.conversation.next([
@@ -1046,6 +1066,7 @@ export class CopilotchatbotService {
                     columnWidths: columnWidth,
                     alignmentKeys: alignmentKeys,
                     firstFiveColumnWidth: firstFiveColumnWidth,
+                    actualMsg:dataMsg
                   },
                   'copilot-selection-json-array'
                 ),
