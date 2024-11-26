@@ -24,7 +24,8 @@ export class Message {
   constructor(
     public author: string,
     public content: any,
-    public type: string
+    public type: string,
+    public successLabel?: any
   ) {}
 }
 @Injectable({ providedIn: 'root' })
@@ -646,14 +647,33 @@ export class CopilotchatbotService {
       carrier_endpoint: carrierEndpoint, // Carrier endpoint
       'X-Token': token, // Token passed as part of the request body if needed
     };
-    const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
-    // const url = `http://localhost:3000/shippercopilotai/execute-query`;
+    // const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
+    const url = `http://localhost:3000/shippercopilotai/execute-query`;
 
     // Call the Node.js API (localhost) without a token
     return this.http.post<any>(url, body, { headers });
     // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
   }
-
+  conversationLabelLoad(bot, data, msg) {
+    this.conversation.next([new Message(
+      bot,
+      {
+        successLabel: [
+          {
+            shippingDocuments: [
+              {
+                contentType: data.type, // The type is already 'LABEL'
+                docType: 'PNG', // Assuming the docType is PNG, adjust as needed
+                encodedLabel: data.label, // Use the base64-encoded string from the API
+              },
+            ],
+          },
+        ],
+        copilotInputMsg: msg,
+      },
+      'shipping-label-array'
+    )])
+  }
   // copilotchatbot.service.ts
   updateConversation(gridData: any[], lastUserInput: string) {
     this.conversation.next([
@@ -919,7 +939,30 @@ export class CopilotchatbotService {
 
     return transformedData;
   };
-
+  // Mapping of original keys to readable column names
+  locationKeyMapping = {
+    "CreatedUser": "Created By",
+    "UpdatedUser": "Updated By",
+    "CreatedDate": "Date Created",
+    "UpdatedDate": "Date Updated",
+    "emailPriority": "Email Priority",
+    "IsActive": "Active Status",
+    "RFIDTag": "RFID Tag",
+    "CONTACT": "Contact Name",
+    "COMPANY": "Company Name",
+    "PHONE": "Phone Number",
+    "EMAIL": "Email Address",
+    "ADDRESS_LINE1": "Address Line 1",
+    "ADDRESS_LINE2": "Address Line 2",
+    "CITY": "City",
+    "STATE": "State",
+    "ZIPCODE": "Zip Code",
+    "COUNTRY": "Country",
+    "AddressCategory": "Address Category",
+    "AddressType": "Address Type",
+    "id": "Id"
+  };
+  gridDataMsgValue
   private callInferenceAPI(msg: string) {
     this.messages.push({ author: 'user', content: msg, type: 'text' });
     if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship']) && !this.containsKeywordShip(msg, ['SHIPTo','Shipto','shipto'])) {
@@ -998,8 +1041,9 @@ export class CopilotchatbotService {
           } else if (data.hasOwnProperty('type') && data.type === 'MULTIPLE') {
             try {
               const dataMsg = data.message;
-              const keys = Object.keys(dataMsg.addressDetails[0][1]);
+              // const keys = Object.keys(dataMsg.addressDetails[0][1]);
               const gridDataMsg = dataMsg.addressDetails; // Assuming this is the provided data
+              this.gridDataMsgValue = dataMsg.addressDetails;
               let formattedData: any[] = [];
 
               // Loop through gridData and process each item
@@ -1013,8 +1057,27 @@ export class CopilotchatbotService {
                   formattedData.push(item[1]);
                 }
               });
+              // Original object
 
+
+        
+
+        // Replace keys using the mapping
+        formattedData = formattedData.map((item) => {
+          return Object.keys(item).reduce((acc, key) => {
+            const newKey = this.locationKeyMapping[key] || key; // Use the mapped key or fallback to the original key
+          
+            if (key === "CreatedDate" || key === "UpdatedDate") {
+              acc[newKey] = this.utilityService.formatDateToMMDDYYYY(item[key]);
+          } else {
+              acc[newKey] = item[key];
+          }
+            return acc;
+          }, {});
+        });
+              console.log(formattedData);
               const gridData = formattedData; // Assign the processed data to this.gridData
+              const keys = Object.keys(gridData[0]);
               const alignmentKeys = keys.reduce((acc, key) => {
                 // Check if all values for this key are numeric
                 const isNumeric = gridData.every((item) =>
@@ -1046,6 +1109,7 @@ export class CopilotchatbotService {
                     columnWidths: columnWidth,
                     alignmentKeys: alignmentKeys,
                     firstFiveColumnWidth: firstFiveColumnWidth,
+                    actualMsg:dataMsg
                   },
                   'copilot-selection-json-array'
                 ),
@@ -1093,12 +1157,23 @@ export class CopilotchatbotService {
             ]);
           } else if (data.hasOwnProperty('type') && data.type === 'RATE') {
             // do nothing as it is handled else where
-          } else {
+          } else if(data.status === false){
+            const content = data.message;
+            this.conversation.next([
+              new Message(
+                'bot',
+                content,
+                'custom-text'
+              ),
+            ]);
+            
+          }else{
             this.sendBotResponse('Sorry, I could not understand your query.');
           }
         },
         error: (error) => {
           console.error('Error calling Inference API:', error);
+
           this.sendBotResponse('Error processing your request.');
         },
       });

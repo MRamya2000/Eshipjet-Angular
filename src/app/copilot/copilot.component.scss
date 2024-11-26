@@ -1874,11 +1874,103 @@ body {
   .copilot-logo {
     display: flex;
     align-items: center;
+    height:30px;
   }
   .detail-text {
     padding: 5px 0px;
   }
 }
+.selection-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Create 2 equal-width columns */
+  gap: 20px; /* Add spacing between items */
+  width: 100%; /* Full width container */
+  margin-top: 20px; /* Top margin */
+}
+
+.selection-card-content {
+  border: 1px solid #d5d5d5;
+  padding: 20px;
+  border-radius: 10px;
+  height: 8vw; /* Set fixed height */
+  overflow-y: auto; /* Allow vertical scroll if needed */
+  transition: box-shadow 0.3s;
+
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+.selection-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Create 2 equal-width columns */
+  gap: 20px; /* Add spacing between items */
+  width: 100%; /* Full width container */
+  margin-top: 20px; /* Top margin */
+}
+
+.selection-card-content {
+  border: 1px solid #d5d5d5;
+  padding: 20px;
+  border-radius: 10px;
+  height: 8vw; /* Set fixed height */
+  overflow-y: auto; /* Allow vertical scroll if needed */
+  transition: box-shadow 0.3s;
+  scrollbar-width: none;
+  
+  &:hover {
+    scrollbar-width: thin;
+    scrollbar-color: lightgrey transparent;
+    transition: scrollbar-color 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  &:not(:hover)::-webkit-scrollbar-thumb {
+    background: transparent;
+  }
+  &:not(:hover)::-webkit-scrollbar-track {
+    background: transparent;
+    width: 0px;
+    opacity: 0;
+  }
+}
+// .selection-cards{
+//   display: flex;
+//   flex-direction: row;
+//   width:47vw;
+//   justify-content: space-between;
+//   margin-top: 20px;
+  
+// }
+// .selection-card-content{
+//   width:49%;
+//   border:1px solid #d5d5d5;
+//   padding: 20px;
+//   overflow-y: auto;
+//   height:8vw;
+//   scrollbar-width: none;
+//   border-radius:10px;
+//   // scrollbar-color: transparent transparent;
+//   transition: scrollbar-color 0.3s;
+//   overflow: scroll;
+//   // box-shadow: inset 0 10px 10px -10px rgba(0, 0, 0, 0.3),  /* Top shadow */
+//   // inset 10px 0 10px -10px rgba(0, 0, 0, 0.3);
+//   &:hover {
+//     scrollbar-width: thin;
+//     scrollbar-color: lightgrey transparent;
+//     transition: scrollbar-color 0.3s;
+//     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+//   }
+
+//   &:not(:hover)::-webkit-scrollbar-thumb {
+//     background: transparent;
+//   }
+//   &:not(:hover)::-webkit-scrollbar-track {
+//     background: transparent;
+//     width: 0px;
+//     opacity: 0;
+//   }
+// }
+
 @media screen and (max-width: 1350px) {
   .copilotinput[_ngcontent-ng-c659155857] {
     padding-left: 3.75vw !important;

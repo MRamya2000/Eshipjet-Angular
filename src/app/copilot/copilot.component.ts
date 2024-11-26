@@ -51,6 +51,7 @@ import { ThemeService } from '../theme.service';
 import { UtilityService } from './utility.service';
 import { TableModule } from 'primeng/table';
 import { Subject } from 'rxjs';
+import { CopilotApiService } from './api.service';
 
 @Component({
   selector: 'app-copilot',
@@ -130,7 +131,52 @@ export class CopilotComponent
   }
   showConnect: boolean = false;
   popupPosition: any;
+  clickCount = 0;
+  
+  selectOption(actualMsg, item) {
+    // Object.keys(this.CopilotchatbotService.locationKeyMapping).forEach((key) => {
+    //   item.reduce((acc, curr) => {
+    //     if (curr.id === key) {
+    //       acc[key] = curr;
+    //     }
+    //     return acc;
+    //   }, {});
+    // });
+    
+    actualMsg.addressDetails = this.CopilotchatbotService.gridDataMsgValue.filter(
+      (element) => element[1].id === item.Id
+    );
+    // Now make the API call with the updated actualMsg
+    console.log('Filtered Message:', actualMsg);
+    if (this.clickCount === 0) {
+      // Example API call
+      this.copilotApiService
+        .sendSelectedOption(actualMsg)
+        .subscribe((response) => {
+          console.log('API Response:', response);
 
+          if (response.status === true) {
+            this.CopilotchatbotService.conversationLabelLoad('bot', response, "Label");
+            this.clickCount = this.clickCount + 1;
+          } else if (typeof response === 'string') {
+            this.messages.push({
+              author: 'bot',
+              content: response,
+              type: 'custom-text',
+            });
+            this.clickCount = 0;
+          } else {
+            this.messages.push({
+              author: 'bot',
+              content: response.message,
+              type: 'custom-text',
+            });
+            this.clickCount = 0;
+          }
+        });
+    }
+    // api call
+  } 
   isColumnNumeric(key: string): boolean {
     if (!this.messages || this.messages.length === 0) return false;
 
@@ -440,6 +486,7 @@ export class CopilotComponent
     private cdr: ChangeDetectorRef,
     private themeService: ThemeService,
     private utilityService: UtilityService,
+    private copilotApiService: CopilotApiService,
     private resolver: ComponentFactoryResolver
   ) {
     this.userData = this.userContext.getDecryptedCookie('usercontext');
@@ -866,6 +913,7 @@ export class CopilotComponent
   selectedCarrierType;
   conversation = new Subject<Message[]>();
   sendMessage() {
+    this.clickCount = 0;
     // this.value = "show me personal shipments";
     if (this.value.trim() !== '') {
       this.isInputGroupWrapper = false;
@@ -878,7 +926,7 @@ export class CopilotComponent
       }
       if (this.checkspc) {
         const words: string[] = this.value.split(' ');
-        
+
         if (
           this.value.includes('Dim') ||
           this.value.includes('Dims') ||

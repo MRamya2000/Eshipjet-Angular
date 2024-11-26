@@ -49,7 +49,7 @@
                 type="application/img" [ngStyle]="{ 'max-width': '45vw', 'max-height': '14vw' }" />
 
               <!-- Show PDF in iframe if docType is PDF -->
-              <iframe *ngIf="message.content.docType === 'PDF'" [src]="message.content.content" type="application/pdf"
+              <iframe *ngIf="message.content.docType === 'PDF'" [src]="message.content.content + '#zoom=100&view=FitH'" type="application/pdf" [ngStyle]="{ 'max-width': '45vw', 'max-height': '14vw', 'border': 'none' }"
                 class="carrierlabel-img">
               </iframe>
               <!-- <div *ngIf="message.content.docType === 'PDF'" class="pdf-container">
@@ -276,11 +276,17 @@
 
                 <span>Details found for - {{ message.content.copilotInputMsg }}</span>
               </div>
-
-              <div class="copilotcontent" [ngClass]="{'copilotlighttheme': !isDarkTheme(),'copilotdarktheme': isDarkTheme()}"
+              <div class="selection-cards">
+                <div *ngFor="let item of message.content.content; let i = index" class="selection-card-content" (click)="selectOption(message.content.actualMsg,item)">
+                  <div *ngFor="let key of message.content.keys" >
+                        {{ key | titlecase }} : {{ item[key] || 'N/A' }}
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="copilotcontent" [ngClass]="{'copilotlighttheme': !isDarkTheme(),'copilotdarktheme': isDarkTheme()}"
                 [ngStyle]="{ 'max-width.px': message.content.firstFiveColumnWidth, 'flex': '1' }"
               >
-                <!-- Table Display for Multiple Objects -->
+               
                 
                   <div class="flex-row header-row" *ngIf="message.content.keys.length > 0">
                     <div *ngFor="let key of message.content.keys" class="flex-item-header"
@@ -311,7 +317,7 @@
               <div class="download copilot-simple-json-array-multiple-download" (click)="downloadSimpleExcel(message)">
                 <img *ngIf="!isDarkTheme()" src="../../assets/images/iconoir_download.png" alt="excel download">
                 <img *ngIf="isDarkTheme()" src="../../assets/images/backdarkDownload.png" alt="excel download">
-              </div>
+              </div> -->
             </div>
           </div>
 
