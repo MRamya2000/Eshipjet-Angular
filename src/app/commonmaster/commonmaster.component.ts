@@ -194,7 +194,8 @@ export class CommonMasterComponent {
         "countrylist",
         "carrierconfiguration",
         "roles",
-        "costcenter"
+        "costcenter",
+        "eucountrylist"
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
@@ -566,6 +567,15 @@ dimensionValidateInput(event: Event, fieldName) {
   this.masterFormData[fieldName]=filteredValue.toUpperCase(); 
  
 }
+
+
+currencyValidateInput(event: Event, fieldName) {
+  const inputElement = event.target as HTMLInputElement;
+  const inputValue = inputElement.value;
+  inputElement.value = inputValue.toUpperCase(); 
+  this.masterFormData[fieldName]=inputValue.toUpperCase(); 
+}
+
 
 resetFilter(){
   this.filteredLocationId=this.xLocationId;

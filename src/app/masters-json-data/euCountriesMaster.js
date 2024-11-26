@@ -1,5 +1,5 @@
 export const euCountriesMaster = {
-  configKey: 'eucountrylist',
+  configKey: 'EUCountrylist',
     documentCountList :{
       'total': "totalRecords",
       'active' : "totalActive",
@@ -52,19 +52,25 @@ export const euCountriesMaster = {
     formFieldSections: [
       {
         masterFormFields: [
+           
             {
-                name: "code",
-                label: 'Country Code',
-                type: 'text',
-                maxLength: '2',
-                editDisable: true
-
+              name: "Name",
+              label: 'Country Description',
+              type: 'dropdown',
+              optionLabel: 'Name',
+              optionValue: 'Name',
+              options: [],
+              mappedOptionList: 'eucountrylist',
+              isActionable:true,
+              bindData:false,
             },
-          {
-            name: "Name",
-            label: 'Country Description',
-            type: 'text',
-            maxLength: '60'
+            {
+              name: "code",
+              label: 'Country Code',
+              type: 'text',
+              maxLength: '2',
+              editDisable: true,
+              onChangeFlag: true
           },
           {
             name: "IsActive",

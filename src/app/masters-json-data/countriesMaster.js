@@ -77,7 +77,8 @@ export const countriesMaster = {
             label: 'Country Code',
             type: 'text',
             maxLength: '2',
-            editDisable: true
+            editDisable: true,
+            onChangeFlag: true
           },
           {
             name: "name",
@@ -100,7 +101,8 @@ export const countriesMaster = {
             name: "currency",
             label: 'Currency',
             type: 'text',
-            maxLength: '60'
+            maxLength: '3',
+            onChangeFlag: true
         },
           {
             name: "IsActive",
