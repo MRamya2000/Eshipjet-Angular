@@ -141,20 +141,19 @@ export const locationMaster = {
         
     },
     requiredMasterFormData: {
-        City: "City",
-        Email: "Email",
-        Phone: "Phone",
-        State: "State",
-        Contact: "Contact",
-        Country: "Country",
-        ZipCode: "Zip Code",
-        IsActive: "Is Active",
-        LocationId: "Location Id",
-        weightunit: "Weight Unit",
-        AddressLine1: "Address Line 1",
-        AddressLine2: "Address Line 2",
+        LocationId: "Location Code",
         LocationName: "Location Name",
-        dimensionunit: "Dimension Unit",     
+        Contact: "Contact Name",
+        Phone: "Phone No",
+        Email: "Email",
+        AddressLine1: "Address Line 1",
+        AddressLine2: "Address Line 2", 
+        City: "City",
+        State: "State / Province",  
+        ZipCode: "Zip / Postal Code",
+        Country: "Country", 
+        weightunit: "Weight Units",
+        dimensionunit: "Dimension Unit",      
     },
     formFieldSections: [
         {
@@ -164,7 +163,7 @@ export const locationMaster = {
                 { name: "LocationId", type: "text", label: "Location Code", editDisable: true },
                 { name: "LocationName", type: "text", label: "Location Name"},
                 { name: "Contact", type: "text", label: "Contact Name" },
-                { name: "Phone", type: "text", label: "Phone" },
+                { name: "Phone", type: "text", label: "Phone No" },
                 { name: "Email", type: "text", label: "Email" },
             ],
         },
@@ -172,8 +171,11 @@ export const locationMaster = {
             img: "assets/images/ph_address-book-bold.png",
             label: "Address Info",
             masterFormFields: [
-                { name: "AddressLine1", type: "text", label: "Address Line1" },
-                { name: "AddressLine2", type: "text", label: "Address Line2" },
+                { name: "AddressLine1", type: "text", label: "Address Line 1" },
+                { name: "AddressLine2", type: "text", label: "Address Line 2" },
+                { name: "City", type: "text", label: "City" },
+                { name: "State", type: "text", label: "State / Province" },   
+                { name: "ZipCode", type: "text", label: "Zip / Postal Code" },
                 {
                     name: "Country",
                     label: "Country",
@@ -183,9 +185,6 @@ export const locationMaster = {
                     optionLabel: "name",
                     optionValue: "code",
                 },
-                { name: "State", type: "text", label: "State/Province" },
-                { name: "City", type: "text", label: "City" },
-                { name: "ZipCode", type: "text", label: "Zip / Postal Code" },
                 { name: "shipFromTax", type: "text", label: "Ship From Tax" },
             ],
         },
@@ -235,6 +234,14 @@ export const locationMaster = {
                 },
             ],
         },
+        {    
+            masterFormFields: [ 
+                {
+                    name: "DeleteLocation",
+                    valueType: "boolean"
+                }
+            ]  
+        }
     ],
     popupAddFormHeader: "Add Location",
     popupEditFormHeader: "Update Location",
