@@ -311,7 +311,7 @@ export class InternationalDetailsComponent implements OnInit {
                 isSerial: internationalHU[j]?.ItemsInfo[i]?.isSerial,
                 partialQuantity: internationalHU[j]?.ItemsInfo[i]?.partialQuantity,
                 product: internationalHU[j]?.ItemsInfo[i]?.product,
-                totalQuantity: internationalHU[j]?.ItemsInfo[i]?.totalQuantity,
+                totalQuantity: internationalHU[j]?.ItemsInfo[i]?.partialQuantity,
                 id: idCount,
               };
               this.packedItems.push(newPackItem);
