@@ -234,8 +234,8 @@ export const addressBookMaster = {
           type: "text",
           editDisable: false,
         },
-        { name: "PHONE", label: "Phone No", type: "text", editDisable: false },
-        { name: "EMAIL", label: "Email", type: "text", editDisable: false },
+        { name: "PHONE", label: "Phone No", type: "phonenumber", editDisable: false,maxLength:15 },
+        { name: "EMAIL", label: "Email", type: "email", editDisable: false, maxLength:50},
       ]
     },
     {

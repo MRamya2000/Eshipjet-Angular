@@ -638,7 +638,12 @@ getMasterAPIService(payload){
         this.cdr.detectChanges();
   });
 }
-
-
+  onKeyDownField(field:any = {}){
+    if(field.type == 'text'){
+      let fieldValue = this.masterFormData[field.name];
+      fieldValue = fieldValue.replace(/\s+/g, ' ').trim();
+      this.masterFormData[field.name] = fieldValue;
+    }
+  }
 }
 
