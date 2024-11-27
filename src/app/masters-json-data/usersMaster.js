@@ -193,11 +193,13 @@ export const userMaster = {
           name: "CompanyName",
           label: 'Company Name',
           type: 'text',
+          maxLength: '35'
         },
         {
           name: "FirstName",
           label: 'First Name',
           type: 'text',
+          
         },
         {
           name: "LastName",
@@ -208,26 +210,31 @@ export const userMaster = {
           name: "AddressLine1",
           label: 'Address Line 1',
           type: 'text',
+          maxLength: '35',
         },
 		    {
           name: "AddressLine2",
           label: 'Address Line 2',
           type: 'text',
+          maxLength: '35'
         },
 		    {
           name: "City",
           label: 'City',
           type: 'text',
+          maxLength: '35'
         },
 		    {
           name: "State",
           label: 'State / Province',
           type: 'text',
+          maxLength: '3'
         },
 		    {
           name: "ZipCode",
           label: 'Zip / Postal Code',
           type: 'text',
+          maxLength: '10'
         },
 		    {
           name: "Country",
@@ -242,12 +249,13 @@ export const userMaster = {
           name: "Phone",
           label: 'Phone No',
           type: 'phonenumber',
+          maxLength: '15'
         },
 		    {
           name: "Email",
           label: 'Email',
           type: 'email',
-          maxLength:50
+          maxLength: '50'
         },
         {
           name: "Password",
