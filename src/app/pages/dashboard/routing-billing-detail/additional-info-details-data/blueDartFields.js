@@ -5,7 +5,7 @@ export default [{
     type: "dropdown",
     cls: "",
     options:[
-        {value : "HYD",label: "Hyderabad"},
-        {value:'',label:'Select'}
+        {value:'',label:'Select'},
+        {value : "HYD",label: "Hyderabad"}
     ]
   }]
