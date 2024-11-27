@@ -34,7 +34,8 @@
               "src/favicon.ico",
               "src/assets",
               "src/manifest.webmanifest",
-              "src/.htaccess"
+              "src/.htaccess",
+              "src/runtime-config.json"
             ],
             "styles": [
               "node_modules/primeng/resources/themes/saga-blue/theme.css",
@@ -137,7 +138,8 @@
             "assets": [
               "src/favicon.ico",
               "src/assets",
-              "src/manifest.webmanifest"
+              "src/manifest.webmanifest",
+               "src/runtime-config.json"
             ],
             "styles": [
               "node_modules/primeng/resources/themes/saga-blue/theme.css",
