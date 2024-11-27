@@ -542,6 +542,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         'addressbook',
         "products",
         'carrierconfiguration',
+        'eucountrylist'
 
       ]
     }
@@ -2915,46 +2916,100 @@ export class ShipRequestModalComponent implements AfterContentInit {
       // Check if ShipFrom and ShipTo countries are different for International shipment
       const shipFromCountry = this.shipment.ShipFrom.COUNTRY;
       const shipToCountry = this.shipment.ShipTo.COUNTRY;
+      this.shipment.HeaderInfo.IsDutiable = !(this.Original_LocationMasterData.eucountrylist.includes(shipFromCountry) && this.Original_LocationMasterData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+      this.shipment.HeaderInfo.InsuranceAmount = "";
+      this.shipment.HeaderInfo.InsuranceCurrency = "";
+      this.shipment.HeaderInfo.Currency = "";
+      this.shipment.HeaderInfo.Description = "";
+      this.shipment.HeaderInfo.Incoterm = "DDU";
+      this.shipment.HeaderInfo.Notes = "";
 
-      if (shipFromCountry && shipToCountry && shipFromCountry !== shipToCountry) {
+      if (this.shipment.HeaderInfo.IsDutiable) {
         // International shipment - add InternationalDetails to the payload
+        let CustomDecVal=0;
+        this.shipment.Packages[0].ItemsInfo.forEach(item => {
+          const quantity = parseFloat(item.Quantity);
+          const unitValue = parseFloat(item.UnitCost);
+          if (quantity && unitValue) {
+            CustomDecVal += quantity * unitValue;
+          }
+        });
         this.shipment.InternationalDetails = {
-          ItemInfo: this.shipment.Packages.map((pkg) => ({
-            HU: pkg.HU,
-            ItemNo: pkg.ItemsInfo[0].ItemNo,
-            ProductNo: pkg.ItemsInfo[0].ProductNo,
-            Description: pkg.ItemsInfo[0].Description,
-            IsDG: pkg.ItemsInfo[0].IsDG,
-            UnitCost: pkg.ItemsInfo[0].UnitCost || "",
-            UnitWeight: pkg.ItemsInfo[0].UnitWeight,
-            HTSCode: pkg.ItemsInfo[0].HTSCode || "",
-            ECCN: pkg.ItemsInfo[0].ECCN,
-            UN: pkg.ItemsInfo[0].UN,
-            Class: pkg.ItemsInfo[0].Class || this.defaultClassValue,
-            NMFC: pkg.ItemsInfo[0].NMFC,
-            Category: pkg.ItemsInfo[0].Category,
-            IsSerial: pkg.ItemsInfo[0].IsSerial,
-            IsBatch: pkg.ItemsInfo[0].IsBatch,
-            IsStackable: pkg.ItemsInfo[0].IsStackable,
-            IsActive: pkg.ItemsInfo[0].IsActive,
-            LocationId: pkg.ItemsInfo[0].LocationId,
-            id: pkg.ItemsInfo[0].id,
-            Sno: pkg.ItemsInfo[0].Sno,
-            Quantity: pkg.ItemsInfo[0].Quantity,
-            Partial: Number(pkg.ItemsInfo[0].Quantity),
-            Balance: pkg.ItemsInfo[0].Balance,
-            UOM: pkg.ItemsInfo[0].UOM || '',
-            Harmonized: pkg.ItemsInfo[0].HTSCode || "",
-            LicenseNo: "",
-            CountryOfMFR: shipFromCountry,
-            Currency: pkg.ItemsInfo[0].Currency || ""
-          })),
-          termsofShipment: "DDU",
-          reasonforExport: "SOLD",
-          customDecVal: payload.InternationalDetails.customDecVal || "",
-          iNTDutiesTaxes: "Recipient",
+          ItemInfo: this.shipment.Packages.map(item => {
+            return item.ItemsInfo.map((pkg , pkgIndex)=> ({
+              HU: pkg.HU,
+              ItemNo: pkg.ItemNo,
+              ProductNo: pkg.ProductNo,
+              Description: pkg.Description,
+              IsDG: pkg.IsDG,
+              UnitCost: pkg.UnitCost || "", 
+              UnitWeight: pkg.UnitWeight,
+              HTSCode: pkg.HTSCode || "",
+              ECCN: pkg.ECCN,
+              UN: pkg.UN,
+              Class: pkg.Class || this.defaultClassValue,
+              NMFC: pkg.NMFC,
+              Category: pkg.Category,
+              IsSerial: pkg.IsSerial,
+              IsBatch: pkg.IsBatch,
+              IsStackable: pkg.IsStackable,
+              IsActive: pkg.IsActive,
+              LocationId: pkg.LocationId,
+              id: pkgIndex + 1,
+              Sno: pkg.Sno,
+              Quantity: pkg.Quantity,
+              Partial: Number(pkg.Quantity),
+              Balance: pkg.Balance,
+              UOM: pkg.UOM || 'LB',
+              Harmonized: pkg.HTSCode || "",
+              LicenseNo: pkg.LicenseNo || "",
+              CountryOfMFR: pkg.CountryofOrigin || "",
+              Currency: pkg.Currency || ""
+            }));
+          }).flat(),
+        
+          TermsofShipment: "DDU",
+          dutiesAccountnumber: '',
+          B13AFilingOption: '',
+          Permitnumber: '',
+          ITN: '',
+          iNTDutiesTaxes: "RECIPIENT",
+          PayorZipCode: '',
+          ITNXTNSEDEEI: '',
+          ATLASMRN: '',
+          IncoTermLocation: '',
+          CustomDecValCurrency: '',
+          DutiesAccount: '',
+          payorCountryCode: '',
+          ShipFromTax: '',
+          bookingConfirmnumber: '',
+          ShipToTax: '',
+          ReasonforExport: "SOLD",
+          FreightForwarderTax: '',
+          Permit: '',
+          CustomDecVal: CustomDecVal.toFixed(3) ?? 0,
+          compliStatement: '',
+          documentsContentType: '',
+          InvoiceNumber: this.shipment.HeaderInfo.DocumentNumber || '',
         };
       }
+
+      this.shipment.ShipFrom.TAXID= '';
+      this.shipment.ShipFrom.VAT= '';
+      this.shipment.ShipFrom.EORI= '';
+      this.shipment.ShipFrom.LocationType= '';
+      this.shipment.ShipTo.TAXID= '';
+      this.shipment.ShipTo.VAT= '';
+      this.shipment.ShipTo.EORI= '';
+      this.shipment.ShipTo.LocationType= '';
+      this.shipment.SoldTo.TAXID= '';
+      this.shipment.SoldTo.VAT= '';
+      this.shipment.SoldTo.EORI= '';
+      this.shipment.SoldTo.LocationType= '';
+      this.shipment.Shipper.TAXID= '';
+      this.shipment.Shipper.VAT= '';
+      this.shipment.Shipper.EORI= '';
+      this.shipment.Shipper.LocationType= '';
 
       // Ensure dimensions are provided in Packages
       // this.shipment.Packages = this.shipment.Packages.map(pkg => {
