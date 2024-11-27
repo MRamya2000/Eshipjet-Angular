@@ -513,11 +513,11 @@
     </div>
     <div class="fieldItem">
       <label>Address Line 1</label>
-      <input type="text" pInputText [(ngModel)]="user['Address1']" />
+      <input type="text" pInputText [(ngModel)]="user['AddressLine1']" />
     </div>
     <div class="fieldItem">
       <label>Address Line 2</label>
-      <input type="text" pInputText [(ngModel)]="user['Address2']" />
+      <input type="text" pInputText [(ngModel)]="user['AddressLine2']" />
     </div>
     <div class="fieldItem">
       <label>City</label>
@@ -534,7 +534,7 @@
     <div class="fieldItem">
       <label for="country">Country</label>
       <p-dropdown optionValue="code" [(ngModel)]="user['Country']" [options]="countryList" id="country"
-        optionLabel="name" [filter]="true" #shipFromCountryDropdown
+        optionLabel="name" [filter]="true" #shipFromCountryDropdown  appendTo="body"
         (onHide)="shipFromCountryDropdown.filterValue=''"></p-dropdown>
     </div>
     <div class="fieldItem">
@@ -543,7 +543,7 @@
     </div>
     <div class="fieldItem">
       <label>Email</label>
-      <input type="text" pInputText [(ngModel)]="user['E-mail']" />
+      <input type="text" pInputText [(ngModel)]="user['Email']" />
     </div>
 
   </div>
