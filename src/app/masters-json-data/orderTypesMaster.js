@@ -1,5 +1,5 @@
 export const orderTypes = {
-    configKey: 'orderTypes',
+    configKey: 'ordertypes',
     isFilterAvail: true,
     loadBasedOnLocation: true,
     documentCountList :{

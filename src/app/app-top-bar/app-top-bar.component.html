@@ -48,7 +48,7 @@
             <span>
               Customize {{ getCustomizeLabel() }}
             </span>
-            
+
           </a>
         </li>
         <li role="menuitem" class="px-1">
@@ -196,9 +196,10 @@
                     Configuration</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/erp')"><span>ERP Configuration</span></a></li>
               <li role="menuitem"><a (click)="openDefaultConfig()"><span>Default
-                    Configuration</span></a></li>       
+                    Configuration</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/countrylist')"><span>Countries</span></a></li>
-              <li role="menuitem"  style="border: none !important;"><a (click)="reloadCurrentRoute('/home/EUCountrylist')"><span>EU Countries</span></a></li>
+              <li role="menuitem" style="border: none !important;"><a
+                  (click)="reloadCurrentRoute('/home/EUCountrylist')"><span>EU Countries</span></a></li>
             </ul>
           </div>
         </div>
@@ -490,8 +491,7 @@
   <p-panelMenu [model]="items" [style]="{'width':'300px'}"></p-panelMenu>
 </p-overlayPanel>
 
-<p-dialog [(visible)]="profileflag" showHeader="false" [style]="{ width: '60%' }" [modal]="true"
-  [draggable]="false">
+<p-dialog [(visible)]="profileflag" showHeader="false" [style]="{ width: '60%' }" [modal]="true" [draggable]="false">
   <div class="dialog-header">
     <div class="grid m-0">
       <div class="col-10 py-0">
@@ -509,45 +509,45 @@
     </div>
     <div class="fieldItem">
       <label>Last Name</label>
-      <input type="text" pInputText [(ngModel)]="user['LastName']" />  
+      <input type="text" pInputText [(ngModel)]="user['LastName']" />
     </div>
     <div class="fieldItem">
-      <label>Address1</label>
-      <input type="text" pInputText [(ngModel)]="user['Address1']" />
+      <label>Address Line 1</label>
+      <input type="text" pInputText [(ngModel)]="user['AddressLine1']" />
     </div>
     <div class="fieldItem">
-      <label>Address2</label>
-      <input type="text" pInputText [(ngModel)]="user['Address2']" />
+      <label>Address Line 2</label>
+      <input type="text" pInputText [(ngModel)]="user['AddressLine2']" />
     </div>
     <div class="fieldItem">
       <label>City</label>
       <input type="text" pInputText [(ngModel)]="user['City']" />
     </div>
     <div class="fieldItem">
-      <label>State</label>
+      <label>State / Province</label>
       <input type="text" pInputText [(ngModel)]="user['State']" />
     </div>
     <div class="fieldItem">
-      <label>Zip Code</label>
+      <label>Zip / Postal Code</label>
       <input type="text" pInputText [(ngModel)]="user['ZipCode']" />
     </div>
     <div class="fieldItem">
       <label for="country">Country</label>
-      <p-dropdown optionValue="code" [(ngModel)]="user['Country']"  [options]="countryList"
-      id="country" optionLabel="name"  [filter]="true" #shipFromCountryDropdown 
-       (onHide)="shipFromCountryDropdown.filterValue=''"></p-dropdown>
+      <p-dropdown optionValue="code" [(ngModel)]="user['Country']" [options]="countryList" id="country"
+        optionLabel="name" [filter]="true" #shipFromCountryDropdown  appendTo="body"
+        (onHide)="shipFromCountryDropdown.filterValue=''"></p-dropdown>
     </div>
     <div class="fieldItem">
-      <label>Phone</label>
+      <label>Phone No</label>
       <input type="text" phoneInput pInputText [(ngModel)]="user['Phone']" />
     </div>
     <div class="fieldItem">
-      <label>E-mail</label>
-      <input type="text" pInputText [(ngModel)]="user['E-mail']" />
+      <label>Email</label>
+      <input type="text" pInputText [(ngModel)]="user['Email']" />
     </div>
-   
+
   </div>
-  
+
   <ng-template pTemplate="footer">
     <div class="p-d-flex footer-save-btn cancelbtn">
       <button (click)="profileflag=false" class="defaultCancelBtn">Cancel</button>
@@ -590,8 +590,8 @@
           <label for="labelType">Auto Print</label>
         </div>
         <div class="theme-section right">
-          <p-dropdown id="labelType" [options]="labelTypes" [(ngModel)]="selectedLabelType"
-            appendTo="body" (onChange)="onDataChange($event)"></p-dropdown>
+          <p-dropdown id="labelType" [options]="labelTypes" [(ngModel)]="selectedLabelType" appendTo="body"
+            (onChange)="onDataChange($event)"></p-dropdown>
         </div>
       </div>
       <div class="horizonalLine"></div>
@@ -610,7 +610,7 @@
           <label for="language">Language</label>
         </div>
         <div class="theme-section right">
-          <p-dropdown id="language" [options]="languages" [(ngModel)]="selectedLanguage" appendTo="body" ></p-dropdown>
+          <p-dropdown id="language" [options]="languages" [(ngModel)]="selectedLanguage" appendTo="body"></p-dropdown>
         </div>
       </div>
       <div class="horizonalLine"></div>
@@ -620,7 +620,7 @@
           <label for="dateFormat">Date Format</label>
         </div>
         <div class="theme-section right">
-          <p-dropdown id="dateFormat" [options]="dateFormats" [(ngModel)]="selectedDateFormat" 
+          <p-dropdown id="dateFormat" [options]="dateFormats" [(ngModel)]="selectedDateFormat"
             appendTo="body"></p-dropdown>
         </div>
       </div>
@@ -632,7 +632,7 @@
         </div>
         <div class="theme-section right">
           <p-dropdown id="timeZone" [options]="timeZones" [(ngModel)]="selectedTimeZone"
-            [panelStyle]="{top:'10px', left:'10px'}" (ngOnchange) = "onDataChange1($event)" appendTo="body"></p-dropdown>
+            [panelStyle]="{top:'10px', left:'10px'}" (ngOnchange)="onDataChange1($event)" appendTo="body"></p-dropdown>
         </div>
       </div>
     </div>
@@ -657,22 +657,24 @@
       <div class="form-group col-12 px-2">
         <label for="erp">Connect To</label>
         <p-dropdown id="erp" [options]="erpOptions" class="dropDownCss" [(ngModel)]="configFormData.ConnectTo"
-          optionLabel="Name" appendTo="body" optionValue="Name" [filter]="true" #connectToDropdown  (onHide)="connectToDropdown.filterValue=''"></p-dropdown>
+          optionLabel="Name" appendTo="body" optionValue="Name" [filter]="true" #connectToDropdown
+          (onHide)="connectToDropdown.filterValue=''"></p-dropdown>
       </div>
     </div>
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
         <label for="orderType">Order Type</label>
         <p-dropdown id="orderType" [options]="orderTypeOptions" class="dropDownCss"
-          [(ngModel)]="configFormData.OrderType" optionLabel="Name" appendTo="body" optionValue="Name"
-          [filter]="true" #orderTypeDropdown  (onHide)="orderTypeDropdown.filterValue=''"></p-dropdown>
+          [(ngModel)]="configFormData.OrderType" optionLabel="Name" appendTo="body" optionValue="Name" [filter]="true"
+          #orderTypeDropdown (onHide)="orderTypeDropdown.filterValue=''"></p-dropdown>
       </div>
     </div>
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
         <label for="Carrier">Ship Method</label>
         <p-dropdown id="Carrier" [options]="carrierOptions" class="dropDownCss" [(ngModel)]="configFormData.ShipMethod"
-          optionLabel="CarrierName" appendTo="body" optionValue="CarrierName" [filter]="true" #shipMethodDropdown  (onHide)="shipMethodDropdown.filterValue=''"></p-dropdown>
+          optionLabel="CarrierName" appendTo="body" optionValue="CarrierName" [filter]="true" #shipMethodDropdown
+          (onHide)="shipMethodDropdown.filterValue=''"></p-dropdown>
       </div>
     </div>
   </div>
@@ -705,23 +707,29 @@
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
         <label for="currentPassword">Current Password</label>
-        <input pInputText minlength="6" maxlength="100" id="currentPassword" [type]="!showCurrentPassword ? 'password' : 'text'"  [(ngModel)]="changePasswordData.currentPassword">
-        <i class="pi eye-icon" [ngClass]="!showCurrentPassword ? 'pi-eye-slash' : 'pi-eye'" (click)="toggleCurrentPassword()"></i>
+        <input pInputText minlength="6" maxlength="100" id="currentPassword"
+          [type]="!showCurrentPassword ? 'password' : 'text'" [(ngModel)]="changePasswordData.currentPassword">
+        <i class="pi eye-icon" [ngClass]="!showCurrentPassword ? 'pi-eye-slash' : 'pi-eye'"
+          (click)="toggleCurrentPassword()"></i>
       </div>
     </div>
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
         <label for="newPassword">New Password</label>
-        <input pInputText minlength="6" maxlength="100" id="newPassword" [type]="!showNewPassword ? 'password' : 'text'"  [(ngModel)]="changePasswordData.newPassword">
-        <i class="pi eye-icon" [ngClass]="!showNewPassword ? 'pi-eye-slash' : 'pi-eye'" (click)="toggleNewPassword()"></i>
+        <input pInputText minlength="6" maxlength="100" id="newPassword" [type]="!showNewPassword ? 'password' : 'text'"
+          [(ngModel)]="changePasswordData.newPassword">
+        <i class="pi eye-icon" [ngClass]="!showNewPassword ? 'pi-eye-slash' : 'pi-eye'"
+          (click)="toggleNewPassword()"></i>
         <div *ngIf="passwordError" class="error">{{ passwordError }}</div>
       </div>
     </div>
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
         <label for="confirmPassword">Confirm Password</label>
-        <input pInputText minlength="6" maxlength="100" id="confirmPassword" [type]="!showConfirmPassword ? 'password' : 'text'"  [(ngModel)]="changePasswordData.confirmPassword">
-        <i class="pi eye-icon" [ngClass]="!showConfirmPassword ? 'pi-eye-slash' : 'pi-eye'" (click)="toggleConfirmPassword()"></i>
+        <input pInputText minlength="6" maxlength="100" id="confirmPassword"
+          [type]="!showConfirmPassword ? 'password' : 'text'" [(ngModel)]="changePasswordData.confirmPassword">
+        <i class="pi eye-icon" [ngClass]="!showConfirmPassword ? 'pi-eye-slash' : 'pi-eye'"
+          (click)="toggleConfirmPassword()"></i>
         <div *ngIf="passwordMatchError" class="error">{{ passwordMatchError }}</div>
       </div>
     </div>
