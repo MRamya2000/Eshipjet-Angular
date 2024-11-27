@@ -162,8 +162,8 @@ export const locationMaster = {
             masterFormFields: [
                 { name: "LocationId", type: "text", label: "Location Code", editDisable: true },
                 { name: "LocationName", type: "text", label: "Location Name"},
-                { name: "Contact", type: "text", label: "Contact Name" },
-                { name: "Phone", type: "phonenumber", label: "Phone No" },
+                { name: "Contact", type: "text", label: "Contact Name", maxLength: 35 },
+                { name: "Phone", type: "phonenumber", label: "Phone No", maxLength: 15 },
                 { name: "Email", type: "email", label: "Email",maxLength:50 },
             ],
         },
@@ -171,11 +171,11 @@ export const locationMaster = {
             img: "assets/images/ph_address-book-bold.png",
             label: "Address Info",
             masterFormFields: [
-                { name: "AddressLine1", type: "text", label: "Address Line 1" },
-                { name: "AddressLine2", type: "text", label: "Address Line 2" },
-                { name: "City", type: "text", label: "City" },
-                { name: "State", type: "text", label: "State / Province" },   
-                { name: "ZipCode", type: "text", label: "Zip / Postal Code" },
+                { name: "AddressLine1", type: "text", label: "Address Line 1", maxLength: '35' },
+                { name: "AddressLine2", type: "text", label: "Address Line 2", maxLength: '35'  },
+                { name: "City", type: "text", label: "City", maxLength: '35'  },
+                { name: "State", type: "text", label: "State / Province", maxLength: '3'  },   
+                { name: "ZipCode", type: "text", label: "Zip / Postal Code", maxLength: '10'  },
                 {
                     name: "Country",
                     label: "Country",
@@ -192,9 +192,9 @@ export const locationMaster = {
             img: "assets/images/ph_address-book-bold.png",
             label: "Mailroom Contact",
             masterFormFields: [
-                { name: "mailRoomContact", type: "text", label: "Contact Name" },
-                { name: "mailRoomPhone", type: "phonenumber", label: "Phone" },
-                { name: "mailRoomEmail", type: "email", label: "Email" },
+                { name: "mailRoomContact", type: "text", label: "Contact Name", maxLength: '35' },
+                { name: "mailRoomPhone", type: "phonenumber", label: "Phone", maxLength: '15' },
+                { name: "mailRoomEmail", type: "email", label: "Email", maxLength: '50' },
             ],
         },
         {
@@ -212,7 +212,7 @@ export const locationMaster = {
                     optionLabel: "name",
                     optionValue: "name",
                 },
-                { name: "Currency", type: "text", label: "Currency" },
+                { name: "Currency", type: "text", label: "Currency", maxLength: '3' },
                 {
                     name: "dimensionunit",
                     type: "dropdown",

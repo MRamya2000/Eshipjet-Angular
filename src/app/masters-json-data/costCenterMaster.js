@@ -144,13 +144,14 @@ export const costCenterMaster = {
             label: 'Manager Email',
             type: 'email',
             editDisable: true,
-            maxLength:50
+            maxLength: '50'
           },
           {
             name: "Phone",
             label: 'Manager Phone Number',
             type: 'phonenumber',
-            editDisable: true
+            editDisable: true,
+            maxLength: '15'
           },
           {
             name: "description",
