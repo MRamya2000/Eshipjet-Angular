@@ -163,8 +163,8 @@ export const locationMaster = {
                 { name: "LocationId", type: "text", label: "Location Code", editDisable: true },
                 { name: "LocationName", type: "text", label: "Location Name"},
                 { name: "Contact", type: "text", label: "Contact Name" },
-                { name: "Phone", type: "text", label: "Phone No" },
-                { name: "Email", type: "text", label: "Email" },
+                { name: "Phone", type: "phonenumber", label: "Phone No" },
+                { name: "Email", type: "email", label: "Email",maxLength:50 },
             ],
         },
         {
@@ -193,8 +193,8 @@ export const locationMaster = {
             label: "Mailroom Contact",
             masterFormFields: [
                 { name: "mailRoomContact", type: "text", label: "Contact Name" },
-                { name: "mailRoomPhone", type: "text", label: "Phone" },
-                { name: "mailRoomEmail", type: "text", label: "Email" },
+                { name: "mailRoomPhone", type: "phonenumber", label: "Phone" },
+                { name: "mailRoomEmail", type: "email", label: "Email" },
             ],
         },
         {
@@ -247,4 +247,7 @@ export const locationMaster = {
     popupAddFormHeader: "Add Location",
     popupEditFormHeader: "Update Location",
     pageTitle: "Locations",
+    payloadParams:{
+        DeleteLocation: false
+    }
 };

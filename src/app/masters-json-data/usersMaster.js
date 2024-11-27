@@ -241,12 +241,13 @@ export const userMaster = {
         {
           name: "Phone",
           label: 'Phone No',
-          type: 'text',
+          type: 'phonenumber',
         },
 		    {
           name: "Email",
           label: 'Email',
-          type: 'text',
+          type: 'email',
+          maxLength:50
         },
         {
           name: "Password",
