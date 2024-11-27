@@ -288,6 +288,44 @@ label{
   background-color: transparent !important;
 }
 
+button.close-btn {
+  background: linear-gradient(135deg, #ff4d4d, #ff6161); /* Red gradient for close button */
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 10px rgba(255, 97, 97, 0.4); /* Light red shadow for emphasis */
+  }
+  
+  button:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 4px 15px rgba(0, 188, 212, 0.6);
+  }
+
+  button:hover {
+    animation: _ngcontent-ng-c171503450_glow 1s infinite;
+}
+
+button {
+  // background: linear-gradient(135deg, #4CAF50, #00BCD4);
+  // color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 0.8rem 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 10px rgba(0, 188, 212, 0.4);
+}
+
+button.close-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 4px 15px rgba(0, 188, 212, 0.6);
+}
+
 
 // .chevron-icon {
 //   animation: pulse 1.5s infinite; /* Apply pulse animation */
