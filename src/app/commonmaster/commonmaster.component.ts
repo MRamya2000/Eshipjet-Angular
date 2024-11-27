@@ -576,6 +576,25 @@ currencyValidateInput(event: Event, fieldName) {
   this.masterFormData[fieldName]=inputValue.toUpperCase(); 
 }
 
+unitValidateInput(event: Event, fieldName: string) {
+  const inputElement = event.target as HTMLInputElement;
+  let inputValue = inputElement.value;
+  const pattern = /^[0-9]+(\.[0-9]+)?$/;
+  if (pattern.test(inputValue)) {
+    
+    this.masterFormData[fieldName] = inputValue;
+  } else {
+    inputValue = inputValue.replace(/[^0-9.]/g, '');  
+    const decimalCount = (inputValue.match(/\./g) || []).length;
+    if (decimalCount > 1) {
+      inputValue = inputValue.substring(0, inputValue.lastIndexOf('.'));  
+    }
+    inputElement.value = inputValue;
+    this.masterFormData[fieldName] = inputValue;
+  }
+}
+
+
 
 resetFilter(){
   this.filteredLocationId=this.xLocationId;
