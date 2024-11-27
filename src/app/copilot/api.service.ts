@@ -23,8 +23,8 @@ export class CopilotApiService {
     carrier_endpoint: carrierEndpoint, // Carrier endpoint
     'X-Token': token, // Token passed as part of the request body if needed
   };
-  // const url = `${environment.serviceapiUrl}/shippercopilotai/actions/user-selection/`;
-  const url = `http://localhost:3000/shippercopilotai/actions/user-selection`;
+  const url = `${environment.serviceapiUrl}/shippercopilotai/actions/user-selection/`;
+  // const url = `http://localhost:3000/shippercopilotai/actions/user-selection`;
 
   // Call the Node.js API (localhost) without a token
   return this.http.post<any>(url, body, { headers });
