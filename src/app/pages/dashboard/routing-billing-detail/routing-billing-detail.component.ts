@@ -10,6 +10,7 @@ import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
 import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
 import { ShippingChargesService } from 'src/app/services/shipping-charges.service';
 import { Subscription } from 'rxjs';
+import blueDartFields from "./additional-info-details-data/blueDartFields";
 
 @Component({
   selector: 'app-routing-billing-detail',
@@ -78,7 +79,8 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
       'FedEx': fedExFields,
       'USPS': uspsFields,
       'YRC': ltlGeneric,
-      'DHL':dhlFields
+      'DHL':dhlFields,
+      'Blue Dart':blueDartFields
     };
     this.popupValidation = {
       FedEx: fedExRequirePopupfields,
