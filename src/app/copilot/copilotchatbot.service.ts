@@ -647,8 +647,8 @@ export class CopilotchatbotService {
       carrier_endpoint: carrierEndpoint, // Carrier endpoint
       'X-Token': token, // Token passed as part of the request body if needed
     };
-    // const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
-    const url = `http://localhost:3000/shippercopilotai/execute-query`;
+     const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
+    //const url = `http://localhost:3000/shippercopilotai/execute-query`;
 
     // Call the Node.js API (localhost) without a token
     return this.http.post<any>(url, body, { headers });
@@ -1066,9 +1066,8 @@ export class CopilotchatbotService {
         formattedData = formattedData.map((item) => {
           return Object.keys(item).reduce((acc, key) => {
             const newKey = this.locationKeyMapping[key] || key; // Use the mapped key or fallback to the original key
-          
-            if (key === "CreatedDate" || key === "UpdatedDate") {
-              acc[newKey] = this.utilityService.formatDateToMMDDYYYY(item[key]);
+            if (["CreatedUser","UpdatedUser","CreatedDate","UpdatedDate","emailPriority","IsActive","RFIDTag"].includes(key)) {
+              return acc;
           } else {
               acc[newKey] = item[key];
           }
