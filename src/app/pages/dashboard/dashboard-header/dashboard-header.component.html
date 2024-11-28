@@ -1,4 +1,8 @@
 <app-warning-popup></app-warning-popup>
+<p-toast></p-toast>
+<p-toast position="top-left" key="tl"></p-toast>
+<p-toast position="top-center" key="tc"></p-toast>
+<p-toast position="bottom-center" key="bc"></p-toast>
 
 <form [formGroup]="form">
   <div class="main-dev-sec">
@@ -375,7 +379,7 @@
     
               
               <!-- First dropdown -->
-              <div class="col-md-3">
+              <!-- <div class="col-md-3">
                 <p-dropdown 
                 [(ngModel)]="selectedConnectionConsolidation" 
                 class="custom-dropdown attachment-dropdown" 
@@ -387,10 +391,10 @@
                   #connectionDropdown  
                   (onHide)="clearDropdownFilter(connectionDropdown)">
                 </p-dropdown>
-              </div>
+              </div> -->
               
               <!-- Second dropdown -->
-              <div class="col-md-3">
+              <!-- <div class="col-md-3">
                 <p-dropdown 
                   class="deliveryOrderCss"
                   id="selectedFilter"
@@ -401,7 +405,7 @@
                   placeholder="Select an option">
                 </p-dropdown>
               </div>
-          
+           -->
               <div class="col-md-3">
                 <div class="input-group">
                   <input 
@@ -422,6 +426,12 @@
                   class="btn btn-primary frieghtReviewBtn" 
                   (click)="getOpenOrders()">Get Details
                 </button>
+              </div>
+              <div *ngIf="consolidationShipRequests?.[0]?.ShipTo?.CONTACT" class="col-md-3 text-md-right">
+                <span class="consolidation-text">
+                  Consolidating for Name: {{ consolidationShipRequests?.[0]?.ShipTo?.CONTACT }}
+                </span>
+                
               </div>
             </div>
           </div>

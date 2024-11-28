@@ -181,11 +181,11 @@ export class InternationalDetailsComponent implements OnInit {
       for (let i = 0; i < internationalHU?.ItemInfo?.length; i++) {
         const newPackItem = {
           HU: internationalHU?.ItemInfo[i]?.HU ?? '',
-          licenseNo: internationalHU?.LicenseNo ?? '',
-          ecc: internationalHU?.ECCN ?? '',
-          uom: internationalHU?.UOM ?? '',
-          currency: internationalHU?.Currency ?? '',
-          countryOfMFR: internationalHU?.CountryOfMFR ?? '',
+          licenseNo: internationalHU?.ItemInfo[i]?.LicenseNo ?? '',
+          ecc: internationalHU?.ItemInfo[i]?.ECCN ?? '',
+          uom: internationalHU?.ItemInfo[i]?.UOM ?? '',
+          currency: internationalHU?.ItemInfo[i]?.Currency ?? '',
+          countryOfMFR: internationalHU?.ItemInfo[i]?.CountryOfMFR ?? '',
           harmonized: internationalHU?.ItemInfo[i]?.HTSCode ?? '',
           weight: internationalHU?.ItemInfo[i]?.UnitWeight ?? '',
           unitValue: internationalHU?.ItemInfo[i]?.UnitCost ?? '',
@@ -197,7 +197,7 @@ export class InternationalDetailsComponent implements OnInit {
           isSerial: internationalHU?.ItemInfo[i]?.IsSerial,
           partialQuantity: internationalHU?.ItemInfo[i]?.Partial,
           product: internationalHU?.ItemInfo[i]?.ProductNo,
-          totalQuantity: internationalHU?.ItemInfo[i]?.Quantity
+          totalQuantity: internationalHU?.ItemInfo[i]?.Quantity,
         };
         this.packedItems.push(newPackItem);
       }
@@ -207,7 +207,7 @@ export class InternationalDetailsComponent implements OnInit {
       if (this.shipment) {
         this.shipment = null;
       }
-      this.ngOnInit();
+      this.resetForm();
     }
   }
   getFormValues() {
@@ -264,7 +264,7 @@ export class InternationalDetailsComponent implements OnInit {
   loadLocationMasterData() {
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
-        this.EUCountriesList = data?.eucountrylist.map(item => item.code);
+        this.EUCountriesList = data?.eucountrylist?.map(item => item.code);
         const locationDetails = this.sharedService.getPlantedLocationDetail();
         this.InternationalAddInfo.CustomDecValCurrency = locationDetails?.Currency;
       }
@@ -291,26 +291,27 @@ export class InternationalDetailsComponent implements OnInit {
           // Prepare the new pack item based on the data received
           for (let j = 0; j < internationalHU?.length; j++) {
             idCount += 1;
-            for (let i = 0; i < internationalHU?.[j]?.orginalProductData.ItemsInfo.length; i++) {
+            for (let i = 0; i < internationalHU?.[j]?.ItemsInfo.length; i++) {
               const newPackItem = {
-                HU: internationalHU[j]?.orginalProductData?.HU ?? '',
-                licenseNo: internationalHU[j]?.orginalProductData?.licenseNo ?? '',
-                ecc: internationalHU[j]?.orginalProductData?.ecc ?? '',
-                uom: internationalHU[j]?.orginalProductData?.uom ?? '',
-                currency: internationalHU[j]?.orginalProductData?.currency ?? '',
-                countryOfMFR: internationalHU[j]?.orginalProductData?.countryOfMFR ?? '',
-                harmonized: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.HTSCode ?? '',
-                weight: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.unitWeight ?? '',
-                unitValue: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.unitCost ?? '',
-                balanceQuantity: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.balanceQuantity,
-                description: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.description,
-                dimensionvalue: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.dimensionvalue,
-                epc: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.epc,
-                isDG: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.isDG,
-                isSerial: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.isSerial,
-                partialQuantity: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.partialQuantity,
-                product: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.product,
-                totalQuantity: internationalHU[j]?.orginalProductData?.ItemsInfo[i]?.totalQuantity,
+                HU: internationalHU[j]?.HU ?? '',
+                licenseNo: internationalHU[j]?.ItemsInfo[i]?.LicenseNo ?? '',
+                ecc: internationalHU[j]?.ItemsInfo[i]?.ECCN ?? '',
+                uom: internationalHU[j]?.ItemsInfo[i]?.UOM ?? '',
+                currency: internationalHU[j]?.ItemsInfo[i]?.Currency ?? '',
+                countryOfMFR: internationalHU[j]?.ItemsInfo[i]?.CountryofOrigin ?? '',
+                harmonized: internationalHU[j]?.ItemsInfo[i]?.HTSCode ?? '',
+                weight: internationalHU[j]?.ItemsInfo[i]?.unitWeight ?? '',
+                unitValue: internationalHU[j]?.ItemsInfo[i]?.unitCost ?? '',
+                balanceQuantity: internationalHU[j]?.ItemsInfo[i]?.balanceQuantity,
+                description: internationalHU[j]?.ItemsInfo[i]?.description,
+                dimensionvalue: internationalHU[j]?.ItemsInfo[i]?.dimensionvalue,
+                dimension: internationalHU[j]?.ItemsInfo[i]?.dimension,
+                epc: internationalHU[j]?.ItemsInfo[i]?.epc,
+                isDG: internationalHU[j]?.ItemsInfo[i]?.isDG,
+                isSerial: internationalHU[j]?.ItemsInfo[i]?.isSerial,
+                partialQuantity: internationalHU[j]?.ItemsInfo[i]?.partialQuantity,
+                product: internationalHU[j]?.ItemsInfo[i]?.product,
+                totalQuantity: internationalHU[j]?.ItemsInfo[i]?.partialQuantity,
                 id: idCount,
               };
               this.packedItems.push(newPackItem);

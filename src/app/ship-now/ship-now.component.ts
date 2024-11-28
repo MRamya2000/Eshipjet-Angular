@@ -490,13 +490,11 @@ export class ShipNowComponent {
       this.warningPopup.showWarning('Enter Delivery/Shipment #');
       return false;
     }
-   
-    //   for (let i = 0; i < formValues.Packages.length; i++){
-    //   if (!formValues.Packages[i].Weight) {
-    //     this.warningPopup.showWarning('Enter Package Weight');
-    //     return false;
-    //   }
-    // }
+    if (formValues?.IsDutiable && type!='GetShippingRate') {
+      if (!this.validateInternationalForm(formValues)){
+        return false;
+      };
+    }
     return true;
   }
 
@@ -506,6 +504,8 @@ export class ShipNowComponent {
     const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
     const packNowData = this.shipNowPackComponent.getFormValues();
     const internationalData = this.internationalDetailsComponent.getFormValues();
+    const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
+    const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
 
     var res = {
       HeaderInfo: dashboardData,
@@ -514,7 +514,9 @@ export class ShipNowComponent {
       CarrierDetails: routingAndBillingData?.CarrierDetails,
       Items: packNowData?.Items,
       Packages: packNowData,
-      InternationalDetails:internationalData
+      InternationalDetails:internationalData,
+      AdditionalInfoData: additionalInfoData,
+      IsDutiable: IsDutiable
     };
     if (res) {
       this.showWarning = true;
@@ -562,6 +564,7 @@ export class ShipNowComponent {
     const packNowData = this.shipNowPackComponent.getFormValues();
     const internationalData = this.internationalDetailsComponent.getFormValues();
     const internationalAddInfoData = this.internationalDetailsComponent.InternationalAddInfo;
+    const additionalOptionsFormData = this.RoutingBillingComponent.additionalOptionsFormData;
 
     const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
     const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
@@ -572,8 +575,10 @@ export class ShipNowComponent {
     let ShipmentSpecialServiceTypes = [],
       ShipmentLevelSpecialServices:any = {},
       payload: any = {},
-      returnLabelPopupData = this?.additionalOptPopupData?.returnLabel || {},
+      returnLabelPopupData = this.additionalOptPopupData?.returnLabel || {},
       returnLableFlag = (this.additionalOptionsFormData?.returnLabel && Object.keys(returnLabelPopupData).length) ? true : false;
+      ShipmentLevelSpecialServices = {...additionalOptionsFormData};
+      delete ShipmentLevelSpecialServices.returnLabel;
     if ((routingBillCarrierName == "FedEx" || routingBillCarrierName == 'UPS') && Object.keys(this.returnLabel).length) {
 
       if (this.additionalOptionsFormData?.returnLabel) {
@@ -805,7 +810,7 @@ export class ShipNowComponent {
       ShipfromCountry: routingAndBillingData?.CarrierDetails?.ShipfromCountry ?? '',
       ShipToCountry: routingAndBillingData?.CarrierDetails?.ShipToCountry ?? '',
       ERPCarrierID: routingAndBillingData?.CarrierDetails?.ERPCarrierID ?? '',
-
+      MeterId: routingAndBillingData?.CarrierDetails?.MeterId ?? '',
     };
     let ShipFrom = returnLableFlag ? returnLabelPopupData : {
       COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
@@ -2041,4 +2046,48 @@ unmatchedArray:any = [];
     shipDate.setMilliseconds(currentTime.getMilliseconds());
     return shipDate;
   }
+
+  validateInternationalForm(formData: any): boolean {
+    if (!formData.AdditionalInfoData?.IncoTerm) {
+      this.warningPopup.showWarning('Please Enter IncoTerm');
+      return false;
+    }
+    for (let i = 0; i < formData.InternationalDetails.length; i++) {
+      if (!formData.InternationalDetails?.[i]?.uom) {
+        this.warningPopup.showWarning('Please Enter International Item UOM');
+        return false;
+      }
+      if (!formData.InternationalDetails?.[i]?.currency) {
+        this.warningPopup.showWarning('Please Enter International Item Currency');
+        return false;
+      }
+      if (!formData.InternationalDetails?.[i]?.description) {
+        this.warningPopup.showWarning('Please Enter International Item Description');
+        return false;
+      }
+      if (!formData.InternationalDetails?.[i]?.countryOfMFR) {
+        this.warningPopup.showWarning('Please Enter International Item Country of MFR');
+        return false;
+      }
+      if (!formData.InternationalDetails?.[i]?.harmonized) {
+        this.warningPopup.showWarning('Please Enter International Item Harmonize Code');
+        return false;
+      }
+      if (!formData.InternationalDetails?.[i]?.weight) {
+        this.warningPopup.showWarning('Please Enter International Item Weight');
+        return false;
+      }
+      if (!formData.InternationalDetails?.[i]?.totalQuantity) {
+        this.warningPopup.showWarning('Please Enter International Item Quantity');
+        return false;
+      }
+      if (!formData.InternationalDetails?.[i]?.unitValue) {
+        this.warningPopup.showWarning('Please Enter International Item Unit Value');
+        return false;
+      }
+    }
+    
+    return true
+  }
+
 }

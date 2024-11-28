@@ -19,7 +19,7 @@ interface AccessControlItem {
   name: string;
   selected: boolean;
   viewAccess: boolean;
-  readaccess: boolean;
+  writeaccess: boolean;
   orderFlow: number | null;
   children?: AccessControlItem[]; // Allow nested items
 }
@@ -108,6 +108,7 @@ export class UserRolesComponent implements OnInit {
   masterList: any[];
   moduleList: any[];
   xLocationId: any;
+  rolesRefreshFlag: boolean = false;
 
   constructor(private xfservice: ERPSHIPService,
     private userdata: UserDataService,
@@ -214,6 +215,7 @@ export class UserRolesComponent implements OnInit {
       this.isEditFlag = false
       this.zIndexService.setZIndex(true);
       this.resetForm()
+      this.rolesRefreshFlag= true;
       this.addRoleFlag = true;
       this.showSidebarOverlay = true;
     }
@@ -223,12 +225,14 @@ export class UserRolesComponent implements OnInit {
   handleSidebarHide() {
     this.showSidebarOverlay = false;
     this.addRoleFlag = false;
+    this.rolesRefreshFlag= false;
     this.zIndexService.setZIndex(false);
 
   }
   editRole(data) {
     this.isEditFlag = true
     this.zIndexService.setZIndex(true);
+    this.rolesRefreshFlag= true;
     this.addRoleFlag = true;
     this.showSidebarOverlay = true;
     this.roleFormData = JSON.parse(JSON.stringify(data));
@@ -285,99 +289,100 @@ export class UserRolesComponent implements OnInit {
       "Name": "",
       "IsActive": true,
       "masters": {
-        "location": {
-          'Locations': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 1 },
-          'AddressBook': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 2 },
-          'Carriers': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 3 },
-          'TrackingRange': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 4 },
-          'Dimensions': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 5 },
-          'PaymentTypes': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 6 },
-          'CostCenter': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 7 },
-          'ShipmentStatus': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 8 },
-          'ReturnAddresses': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 9 },
-          'Incoterms': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 10 },
-          'OrderTypes': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 11 },
-          'AdvancedRoutingGuide': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 12 },
-          'HandlingCharges': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 13 },
-          'ReasonsCodes': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 14 },
-          'LTLClasses': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 15 },
-          'NMFC': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 16 },
-          'TrackingURLS': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 17 },
-          'CommodityDescription': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 18 },
-          'Embargo': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 19 },
-          'MOT': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 20 },
-          'Surcharges': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 21 },
-          'DimensionFactor': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 22 },
-          'ACEAESDirect': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 23 },
-          'DGLicenseConfiguration': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 24 },
-          'Suppliers': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 25 },
-          'SupplierLocation': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 26 },
-          'SupplierUserRegistration': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 27 },
-          'SupplierAdvancedRoutingGuide': { 'viewAccess': false, 'readAccess': false, 'orderFlow': 28 }
-        }, 'allViewAccess': false, 'allReadAccess': false
+        //"location": {
+          'Locations': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 1 },
+          'AddressBook': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 2 },
+          'Carriers': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 3 },
+          'TrackingRange': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 4 },
+          'Dimensions': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 5 },
+          'PaymentTypes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 6 },
+          'CostCenter': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 7 },
+          'ShipmentStatus': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 8 },
+          'ReturnAddresses': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 9 },
+          'Incoterms': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 10 },
+          'OrderTypes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 11 },
+          'AdvancedRoutingGuide': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 12 },
+          'HandlingCharges': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 13 },
+          'ReasonsCodes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 14 },
+          'LTLClasses': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 15 },
+          'NMFC': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 16 },
+          'TrackingURLS': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 17 },
+          'CommodityDescription': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 18 },
+          'Embargo': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 19 },
+          'MOT': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 20 },
+          'Surcharges': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 21 },
+          'DimensionFactor': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 22 },
+          'ACEAESDirect': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 23 },
+          'DGLicenseConfiguration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 24 },
+          'Suppliers': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 25 },
+          'SupplierLocation': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 26 },
+          'SupplierUserRegistration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 27 },
+          'SupplierAdvancedRoutingGuide': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 28 }
+        //},
+        ,'allViewAccess': false, 'allWriteAccess': false
       },
       "modules": {
         "Orders": {
           "viewAccess": false,
-          "readAccess": false, 'orderFlow': 1
+          "writeAccess": false, 'orderFlow': 1
         },
-        "Ship Request": {
+        "ShipRequest": {
           "International Shipments": {
             "viewAccess": false,
-            "readAccess": false, 'orderFlow': ''
+            "writeAccess": false, 'orderFlow': ''
           },
-          "Get Ship Method": {
+          "GetShipMethod": {
             "viewAccess": false,
-            "readAccess": false, 'orderFlow': ''
+            "writeAccess": false, 'orderFlow': ''
           },
           "viewAccess": false,
-          "readAccess": false, 'orderFlow': 2,
-          'allViewAccess': false, 'allReadAccess': false
+          "writeAccess": false, 'orderFlow': 2,
+          'allViewAccess': false, 'allWriteAccess': false
         },
         "Ship": {
           "Consolidation": {
             "viewAccess": false,
-            "readAccess": false, 'orderFlow': ''
+            "writeAccess": false, 'orderFlow': ''
           },
           "International Shipments": {
             "viewAccess": false,
-            "readAccess": false, 'orderFlow': ''
+            "writeAccess": false, 'orderFlow': ''
           },
-          "Get Ship Method": {
+          "GetShipMethod": {
             "viewAccess": false,
-            "readAccess": false, 'orderFlow': ''
+            "writeAccess": false, 'orderFlow': ''
           },
           "viewAccess": false,
-          "readAccess": false, 'orderFlow': 3
-          , 'allViewAccess': false, 'allReadAccess': false
+          "writeAccess": false, 'orderFlow': 3
+          , 'allViewAccess': false, 'allWriteAccess': false
         },
         "Quote Now": {
           "viewAccess": false,
-          "readAccess": false, 'orderFlow': 4
+          "writeAccess": false, 'orderFlow': 4
         },
         "AES": {
           "viewAccess": false,
-          "readAccess": false, 'orderFlow': 5
+          "writeAccess": false, 'orderFlow': 5
         },
-        "Batch Ship": {
+        "BatchShip": {
           "viewAccess": false,
-          "readAccess": false, 'orderFlow': 6
-        }, 'allViewAccess': false, 'allReadAccess': false
+          "writeAccess": false, 'orderFlow': 6
+        }, 'allViewAccess': false, 'allWriteAccess': false
       },
       "reports":
       {
-        "Track Now": {
+        "TrackNow": {
           "viewAccess": false,
-          "readAccess": false, 'orderFlow': 1
+          "writeAccess": false, 'orderFlow': 1
         },
         "Manifest": {
           "viewAccess": false,
-          "readAccess": false, 'orderFlow': 2
+          "writeAccess": false, 'orderFlow': 2
         },
         "Analytics": {
           "viewAccess": false,
-          "readAccess": false, 'orderFlow': 3
-        }, 'allViewAccess': false, 'allReadAccess': false
+          "writeAccess": false, 'orderFlow': 3
+        }, 'allViewAccess': false, 'allWriteAccess': false
       },
       "CreatedUser": this.userContext.body.user_id,
       "UpdatedUser": this.userContext.body.user_id,
@@ -579,7 +584,7 @@ export class UserRolesComponent implements OnInit {
         if (this.roleFormData.modules.hasOwnProperty(key) && this.checkExcludeKey(key)) {
           const module = this.roleFormData.modules[key];  // Access the inner object
           module.viewAccess = accessType === 'viewAccess' ? isChecked : module.viewAccess;
-          module.readAccess = accessType === 'readAccess' ? isChecked : module.readAccess;
+          module.writeAccess = accessType === 'writeAccess' ? isChecked : module.writeAccess;
         }
       }
     } else if (list === 'modulesChildList') {
@@ -587,16 +592,16 @@ export class UserRolesComponent implements OnInit {
         if (array.hasOwnProperty(key) && this.checkExcludeKey(key)) {
           const module = array[key];  // Access the inner object
           module.viewAccess = accessType === 'viewAccess' ? isChecked : module.viewAccess;
-          module.readAccess = accessType === 'readAccess' ? isChecked : module.readAccess;
+          module.writeAccess = accessType === 'writeAccess' ? isChecked : module.writeAccess;
         }
       }
     }
     else if (list === 'mastersList') {
-      for (const key in this.roleFormData.masters.location) {
-        if (this.roleFormData.masters.location.hasOwnProperty(key) && this.checkExcludeKey(key)) {
-          const module = this.roleFormData.masters.location[key];  // Access the inner object
+      for (const key in this.roleFormData.masters) {
+        if (this.roleFormData.masters.hasOwnProperty(key) && this.checkExcludeKey(key)) {
+          const module = this.roleFormData.masters[key];  // Access the inner object
           module.viewAccess = accessType === 'viewAccess' ? isChecked : module.viewAccess;
-          module.readAccess = accessType === 'readAccess' ? isChecked : module.readAccess;
+          module.writeAccess = accessType === 'writeAccess' ? isChecked : module.writeAccess;
         }
       }
 
@@ -605,7 +610,7 @@ export class UserRolesComponent implements OnInit {
         if (this.roleFormData.reports.hasOwnProperty(key) && this.checkExcludeKey(key)) {
           const module = this.roleFormData.reports[key];  // Access the inner object
           module.viewAccess = accessType === 'viewAccess' ? isChecked : module.viewAccess;
-          module.readAccess = accessType === 'readAccess' ? isChecked : module.readAccess;
+          module.writeAccess = accessType === 'writeAccess' ? isChecked : module.writeAccess;
         }
       }
 
@@ -616,7 +621,7 @@ export class UserRolesComponent implements OnInit {
 
   moduleViewAccessOnChange() {
     for (const key in this.roleFormData.modules) {
-      if (this.roleFormData.modules.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allReadAccess') {
+      if (this.roleFormData.modules.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allWriteAccess') {
         const module = this.roleFormData.modules[key];  // Access the inner object
         if (!module.viewAccess) {
           this.roleFormData.modules.allViewAccess = false;
@@ -628,43 +633,43 @@ export class UserRolesComponent implements OnInit {
     }
   }
 
-  moduleReadAccessOnChange() {
+  moduleWriteAccessOnChange() {
     for (const key in this.roleFormData.modules) {
-      if (this.roleFormData.modules.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allReadAccess') {
+      if (this.roleFormData.modules.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allWriteAccess') {
         const module = this.roleFormData.modules[key];  // Access the inner object
-        if (!module.readAccess) {
-          this.roleFormData.modules.allReadAccess = false;
+        if (!module.writeAccess) {
+          this.roleFormData.modules.allWriteAccess = false;
           return;
         } else {
-          this.roleFormData.modules.allReadAccess = true;
+          this.roleFormData.modules.allWriteAccess = true;
         }
       }
     }
   }
 
   masterViewAccessOnChange() {
-    for (const key in this.roleFormData.masters.location) {
-      if (this.roleFormData.masters.location.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allReadAccess') {
-        const module = this.roleFormData.masters.location[key];  // Access the inner object
+    for (const key in this.roleFormData.masters) {
+      if (this.roleFormData.masters.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allWriteAccess') {
+        const module = this.roleFormData.masters[key];  // Access the inner object
         if (!module.viewAccess) {
-          this.roleFormData.masters.location.allViewAccess = false;
+          this.roleFormData.masters.allViewAccess = false;
           return;
         } else {
-          this.roleFormData.masters.location.allViewAccess = true;
+          this.roleFormData.masters.allViewAccess = true;
         }
       }
     }
   }
 
-  masterReadAccessOnChange() {
-    for (const key in this.roleFormData.masters.location) {
-      if (this.roleFormData.masters.location.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allReadAccess') {
-        const module = this.roleFormData.masters.location[key];  // Access the inner object
-        if (!module.readAccess) {
-          this.roleFormData.masters.location.allReadAccess = false;
+  masterWriteAccessOnChange() {
+    for (const key in this.roleFormData.masters) {
+      if (this.roleFormData.masters.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allWriteAccess') {
+        const module = this.roleFormData.masters[key];  // Access the inner object
+        if (!module.writeAccess) {
+          this.roleFormData.masters.allWriteAccess = false;
           return;
         } else {
-          this.roleFormData.masters.location.allReadAccess = true;
+          this.roleFormData.masters.allWriteAccess = true;
         }
       }
     }
@@ -672,7 +677,7 @@ export class UserRolesComponent implements OnInit {
 
   reportViewAccessOnChange() {
     for (const key in this.roleFormData.reports) {
-      if (this.roleFormData.reports.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allReadAccess') {
+      if (this.roleFormData.reports.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allWriteAccess') {
         const module = this.roleFormData.reports[key];  // Access the inner object
         if (!module.viewAccess) {
           this.roleFormData.reports.allViewAccess = false;
@@ -684,15 +689,15 @@ export class UserRolesComponent implements OnInit {
     }
   }
 
-  reportReadAccessOnChange() {
+  reportWriteAccessOnChange() {
     for (const key in this.roleFormData.reports) {
-      if (this.roleFormData.reports.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allReadAccess') {
+      if (this.roleFormData.reports.hasOwnProperty(key) && key != 'allViewAccess' && key != 'allWriteAccess') {
         const module = this.roleFormData.reports[key];  // Access the inner object
-        if (!module.readAccess) {
-          this.roleFormData.reports.allReadAccess = false;
+        if (!module.writeAccess) {
+          this.roleFormData.reports.allWriteAccess = false;
           return;
         } else {
-          this.roleFormData.reports.allReadAccess = true;
+          this.roleFormData.reports.allWriteAccess = true;
         }
       }
     }
@@ -710,9 +715,9 @@ export class UserRolesComponent implements OnInit {
   checkExcludeKey(Key: string): boolean {
     const excludedKeys = [
       'viewAccess',
-      'readAccess',
+      'writeAccess',
       'orderFlow',
-      'allReadAccess',
+      'allWriteAccess',
       'allViewAccess'
     ];
     return !excludedKeys.includes(Key);

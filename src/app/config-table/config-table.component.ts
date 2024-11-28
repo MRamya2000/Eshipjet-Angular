@@ -40,35 +40,35 @@ throw new Error('Method not implemented.');
   this.router.events.subscribe(() => {
     this.isQuickShipPage = this.router.url === '/home/quickShip';
   });
-  this.themeService.currentTheme$.subscribe((theme) => {
-    this.currentTheme = theme;
-    console.log("this.currentTheme",this.currentTheme);
+  // this.themeService.currentTheme$.subscribe((theme) => {
+  //   this.currentTheme = theme;
+  //   console.log("this.currentTheme",this.currentTheme);
 
-    if(this.currentTheme === "dark")
-    {
-      this.isDarkTheme = true;
-    }
-    else
-    {
-      this.isDarkTheme = false;
-    }
-    document.body.classList.toggle('dark-theme', theme === 'dark');
-    document.body.classList.toggle('light-theme', theme === 'light');
-    console.log("this.isDarkTheme",this.isDarkTheme);
+  //   if(this.currentTheme === "dark")
+  //   {
+  //     this.isDarkTheme = true;
+  //   }
+  //   else
+  //   {
+  //     this.isDarkTheme = false;
+  //   }
+  //   document.body.classList.toggle('dark-theme', theme === 'dark');
+  //   document.body.classList.toggle('light-theme', theme === 'light');
+  //   console.log("this.isDarkTheme",this.isDarkTheme);
 
-  });
-  if(this.router.url === '/home/quickShip')
-  {
-    console.log("came here");
-    this.isQuickShipPage = true;
-    this.themeService.setTheme("dark")
-  }
-  else if(this.router.url === '/home/quoteNow')
-  {
-    this.isQuickShipPage = true;
-    this.themeService.setTheme("dark")
-  }  
-  console.log(" this.this.router.url ", this.router.url);
+  // });
+  // if(this.router.url === '/home/quickShip')
+  // {
+  //   console.log("came here");
+  //   this.isQuickShipPage = true;
+  //   this.themeService.setTheme("dark")
+  // }
+  // else if(this.router.url === '/home/quoteNow')
+  // {
+  //   this.isQuickShipPage = true;
+  //   this.themeService.setTheme("dark")
+  // }  
+  // console.log(" this.this.router.url ", this.router.url);
 
  //this.setScrollHeight();
   // console.log(this.displayedArray);

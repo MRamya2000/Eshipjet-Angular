@@ -147,7 +147,7 @@ export const smtpConfigurationMaster = {
           {
             name: "email",
             label: 'Email',
-            type: 'text',
+            type: 'email',
           },
           {
             name: "UserId",

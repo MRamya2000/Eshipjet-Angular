@@ -18,8 +18,8 @@ export const userMaster = {
       "datatype": "string",
     },
     {
-      "header": "Contact Name",
-      "fieldName": "ContactName",
+      "header": "User ID",
+      "fieldName": "UserId",
       "fieldType": "Textbox",
       "editable": false,
       "visible": true,
@@ -33,7 +33,22 @@ export const userMaster = {
       "visible": true,
       "datatype": "string"
     },
-    
+    {
+      "header": "First Name",
+      "fieldName": "FirstName",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
+    {
+      "header": "Last Name",
+      "fieldName": "LastName",
+      "fieldType": "Textbox",
+      "editable": false,
+      "visible": true,
+      "datatype": "string"
+    },
     {
       "header": "Phone No",
       "fieldName": "Phone",
@@ -99,14 +114,6 @@ export const userMaster = {
       "datatype": "string"
     },
     {
-      "header": "User ID",
-      "fieldName": "UserId",
-      "fieldType": "Textbox",
-      "editable": false,
-      "visible": true,
-      "datatype": "string"
-    },
-    {
       "header": "Role",
       "fieldName": "Role",
       "fieldType": "Textbox",
@@ -126,13 +133,14 @@ export const userMaster = {
   
   mandatoryColumns: [
     'Location Name',
-    'Contact Name',
+    'First Name',
+    'Last Name',
     'Company Name',
     'Phone No',
     'Email',
     'Address Line 1',
     'User ID',
-    'Role Name',
+    'Role',
     'Status',
   ],
   thumbnailDetails: {
@@ -144,8 +152,9 @@ export const userMaster = {
   requiredMasterFormData: {
     UserId : "User ID",
     LocationId: "Location Name",
-    ContactName: "Contact Name",
     CompanyName: "Company Name",
+    FirstName: "First Name",
+    LastName: "Last Name",
     Phone: "Phone No",
     Email: "Email",
     AddressLine1: "Address Line 1",
@@ -164,7 +173,8 @@ export const userMaster = {
           name: "UserId",
           label: 'User ID',
           type: 'text',
-          editDisable: true
+          editDisable: true,
+          cls:'user-location-id-assignment-cls'
         },
         {
           name: "LocationId",
@@ -176,45 +186,57 @@ export const userMaster = {
           optionValue: 'LocationId',
           isActionable:true,
           bindData:false,
-          isOptionLabelMapToPayLoad:false
-        },
-        {
-          name: "ContactName",
-          label: 'Contact Name',
-          type: 'text',
+          isOptionLabelMapToPayLoad:false,
+          cls:'user-location-id-assignment-cls'
         },
         {
           name: "CompanyName",
           label: 'Company Name',
           type: 'text',
+          maxLength: '35'
         },
-        
+        {
+          name: "FirstName",
+          label: 'First Name',
+          type: 'text',
+          
+        },
+        {
+          name: "LastName",
+          label: 'Last Name',
+          type: 'text',
+        },
         {
           name: "AddressLine1",
           label: 'Address Line 1',
           type: 'text',
+          maxLength: '35',
         },
-		{
+		    {
           name: "AddressLine2",
           label: 'Address Line 2',
           type: 'text',
+          maxLength: '35'
         },
-		{
+		    {
           name: "City",
           label: 'City',
           type: 'text',
+          maxLength: '35'
         },
-		{
+		    {
           name: "State",
           label: 'State / Province',
           type: 'text',
+          maxLength: '3'
         },
-		{
+		    {
           name: "ZipCode",
           label: 'Zip / Postal Code',
           type: 'text',
+          maxLength: '10'
         },
-		{
+		    {
           name: "Country",
           label: 'Country',
           type: 'dropdown',
@@ -226,12 +248,14 @@ export const userMaster = {
         {
           name: "Phone",
           label: 'Phone No',
-          type: 'text',
+          type: 'phonenumber',
+          maxLength: '15'
         },
-		{
+		    {
           name: "Email",
           label: 'Email',
-          type: 'text',
+          type: 'email',
+          maxLength: '50'
         },
         {
           name: "Password",

@@ -151,36 +151,43 @@ export const thirdPartyMaster = {
           name: "ContactName",
           label: 'Contact Name',
           type: 'text',
+          maxLength: '35'
         },
         {
           name: "CompanyName",
           label: 'Company Name',
           type: 'text',
+          maxLength: '35'
         },
         {
           name: "AddressLine1",
           label: 'Address Line 1',
           type: 'text',
+          maxLength: '35'
         },
 		{
           name: "AddressLine2",
           label: 'Address Line 2',
           type: 'text',
+          maxLength: '35'
         },
 		{
           name: "City",
           label: 'City',
           type: 'text',
+          maxLength: '35'
         },
 		{
           name: "State",
           label: 'State / Province',
           type: 'text',
+          maxLength: '3'
         },
 		{
           name: "ZipCode",
           label: 'Zip / Postal Code',
           type: 'text',
+          maxLength: '10'
         },
 		{
           name: "Country",

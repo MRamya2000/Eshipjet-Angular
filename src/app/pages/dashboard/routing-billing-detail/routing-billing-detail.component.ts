@@ -10,6 +10,7 @@ import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
 import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
 import { ShippingChargesService } from 'src/app/services/shipping-charges.service';
 import { Subscription } from 'rxjs';
+import blueDartFields from "./additional-info-details-data/blueDartFields";
 
 @Component({
   selector: 'app-routing-billing-detail',
@@ -78,7 +79,8 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
       'FedEx': fedExFields,
       'USPS': uspsFields,
       'YRC': ltlGeneric,
-      'DHL':dhlFields
+      'DHL':dhlFields,
+      'Blue Dart':blueDartFields
     };
     this.popupValidation = {
       FedEx: fedExRequirePopupfields,
@@ -110,6 +112,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
                   "UserId": item?.UserId || '',
                   "Password": item?.Password || '',
                   "AccessKey": item?.AccessKey || '',
+                  "MeterId": item?.MeterId || '',
                   "IsActive": true,
                   "id":''
               })
@@ -217,7 +220,10 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         const carrierName = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod;
         const selectedCarrier = this.carrierData?.find(item =>
                 item?.CarrierName === carrierName);
-        this.shipment.CarrierDetails.Carrier=selectedCarrier; ;
+        this.shipment.CarrierDetails.Carrier=selectedCarrier;
+        this.additionalOptionsFormData= {
+          returnLabel: this?.returnLabel.visible ?? false
+        };
         this.onCarrierChange(this.shipment.CarrierDetails.Carrier);
         // this.cdr.detectChanges(); // Update view
     }
@@ -247,9 +253,9 @@ onCarrierChange(event) {
       this.selectedCarrier = CarrierName;
       this.selectedCarrierData = this.detailsData[CarrierName] || [];
       this.additionalOptionPopupData = { ...this.popupFieldActionItems[CarrierName], ...this.additionalOptionPopupData };
-
+      this.additionalOptionsFormData = this.selectedCarrier == 'Blue Dart' ? {...this.additionalOptionsFormData,origin:'HYD'}:this.additionalOptionsFormData;
       if (Object.keys(this.returnLabel).length && this.returnLabel && this.returnLabel?.name == "returnLabel") {
-        // this.additionalOptionsFormData.returnLabel = this.returnLabel?.visible;
+        this.additionalOptionsFormData.returnLabel = this.returnLabel?.visible;
         // this.onAdditionalInfoCheckbox({ name: "returnLabel" });
       }
       this.carrierServiceData=[];
@@ -275,6 +281,7 @@ onCarrierChange(event) {
         this.shipment.CarrierDetails.ShipfromCountry = carrierDetails?.ShipfromCountry || '';
         this.shipment.CarrierDetails.ERPCarrierID = carrierDetails?.ERPCarrierID || '';
         this.shipment.CarrierDetails.LocationId = carrierDetails?.LocationId || '';
+        this.shipment.CarrierDetails.MeterId = carrierDetails?.MeterId || '';
       }
       this.thirdPartyFlag = this.shipment.CarrierDetails.PaymentType?.value === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType?.value === "Receipient";
 

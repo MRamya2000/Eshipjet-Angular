@@ -20,7 +20,5 @@ export class ZIndexService {
     this.zIndexSubject.next(newZIndex);
     this.positionSubject.next(newPosition);
     
-    console.log('Z-Index updated to:', newZIndex); // Log the updated z-index value
-    console.log('Position updated to:', newPosition); // Log the updated position value
   }
 }

@@ -1100,4 +1100,35 @@ font-family: AvenirNextCyrMedium !important;
     color: #aeadb9;
     font-size: 22px;
   }
+
+  .profile-fields-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap:2.5%;
+    padding-right: 2px !important;
+    padding-left: 4px !important;
+  }
+
+  .fieldItem{
+    width:48%;
+    margin: 2px 2px 2px 2px;
+  }
+  
+  .profile-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #ca3231;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+  }
+  
+  .initials {
+    text-transform: uppercase;
+  }
   

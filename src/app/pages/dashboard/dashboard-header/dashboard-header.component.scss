@@ -911,3 +911,26 @@ gridclass {
 ::ng-deep .menu-dropdown-sec .custom-dropdown .p-dropdown-label {
   padding-right: 0px !important;
 }
+
+.consolidation-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.2rem;
+  color: #030E4C; /* PrimeNG theme color */
+  font-weight: bold;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(to right, #e0eafc, #cfdef3);
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid #b3c7e6;
+  display: inline-block;
+  margin: 10px 0;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease-in-out;
+  width: max-content !important;
+}
+
+.consolidation-text:hover {
+  background: linear-gradient(to right, #cfdef3, #e0eafc);
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.3);
+  transform: scale(1.05);
+}

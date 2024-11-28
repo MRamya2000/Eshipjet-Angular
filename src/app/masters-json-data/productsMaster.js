@@ -130,6 +130,14 @@ export const productsMaster = {
         "datatype": "string"
       },
       {
+        "header": "Country of Origin",
+        "fieldName": "CountryofOrigin",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": false,
+        "datatype": "string"
+      },
+      {
         "header": "Status",
         "fieldName": "IsActive",
         "fieldType": "inputSwitch",
@@ -150,6 +158,7 @@ export const productsMaster = {
       'Dimension',
       'HTSCode',
       'IsActive',
+      'CountryofOrigin'
     ],
     thumbnailDetails: {
       Title: 'Products',
@@ -160,7 +169,11 @@ export const productsMaster = {
     requiredMasterFormData: {
         'LocationId':"Location ID",
         'ItemNo': "Item No",
-        'Description': "Description"
+        'Description': "Description",
+        'CountryofOrigin': "Country of Origin",
+        'Currency': "Currency",
+        'LicenseNo': "License No",
+        'UOM': "UOM"
       },
     formFieldSections: [
       {
@@ -181,17 +194,19 @@ export const productsMaster = {
             name: "ItemNo",
             label: 'Item No',
             type: 'text',
+            maxLength: '15'
           },
           {
             name: "ProductNo",
             label: 'Product No',
             type: 'text',
+            maxLength: '15'
           },
           {
             name: "Description",
             label: 'Description',
             type: 'text',
-            maxLength: '50'
+            maxLength: '60'
           },
           {
             name: "Quantity",
@@ -202,11 +217,13 @@ export const productsMaster = {
             name: "UnitCost",
             label: 'Unit Cost',
             type: 'text',
+            onChangeFlag: true
           },
           {
             name: "UnitWeight",
             label: 'Unit Weight',
             type: 'text',
+            onChangeFlag: true
           },
           {
             name: "Dimension",
@@ -217,26 +234,31 @@ export const productsMaster = {
             name: "HTSCode",
             label: 'HTSCode',
             type: 'text',
+            maxLength: '10'
           },
           {
             name: "ECCN",
             label: 'ECCN',
             type: 'text',
+            maxLength: '10'
           },
           {
             name: "UN",
             label: 'UN No',
             type: 'text',
+            maxLength: '10'
           },
           {
             name: "Class",
             label: 'Class',
             type: 'text',
+            maxLength: '10'
           },
           {
             name: "NMFC",
             label: 'NMFC',
             type: 'text',
+            maxLength: '10'
           },
           // {
           //   name: "Category",
@@ -244,9 +266,31 @@ export const productsMaster = {
           //   type: 'text',
           // },
           {
+            name: "CountryofOrigin",
+            label: 'Country of Origin',
+            type: "dropdown",
+            options: [],
+            mappedOptionList: "countrylist",
+            optionLabel: "name",
+            optionValue: "code",
+          },
+          {
             name: "epc",
             label: 'EPC-RFID No',
-            type: 'text'
+            type: 'text',
+            maxLength: '30'
+          },
+          {
+            name: "Currency",
+            label: 'Currency',
+            type: 'text',
+            maxLength: '3',
+            onChangeFlag: true
+          },{
+            name: "LicenseNo",
+            label: 'License No ',
+            type: 'text',
+            maxLength: '15'
           },
           // {
           //   name: "StockItemUUID",
@@ -266,7 +310,10 @@ export const productsMaster = {
           {
             name: "UOM",
             label: 'UOM',
-            type: 'text'
+            options:[{ label: 'LBS', value: 'LB' }, { label: 'KGS', value: 'KG' }],
+            type: "dropdown",
+            optionLabel: "label",
+            optionValue: "value",
           },
           {
             name: "IsActive",

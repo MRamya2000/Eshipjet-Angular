@@ -223,9 +223,9 @@ const routes: Routes = [
       },
       {
         path: 'costcenter',
-        component: CostCenterComponent,
+        component: CommonMasterComponent,
         pathMatch: 'full',
-        data:{masterName: 'costcenter'}
+        data:{masterName: 'costCenterMaster'}
       },
       {
         path: 'users',
@@ -235,8 +235,9 @@ const routes: Routes = [
       },
       {
         path: 'addressbook',
-        component: AddressBookComponent,
+        component: CommonMasterComponent,
         pathMatch: 'full',
+        data:{masterName: 'addressBookMaster'}
       },
       {
         path: 'roles',

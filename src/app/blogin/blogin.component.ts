@@ -62,9 +62,9 @@ export class bLoginComponent implements OnInit {
       .subscribe((response) => {
         // response.headers.keys().map((key: any) => console.log(`${key}: ${response.headers.get(key)}`));
         // console.log('JWT : ' + response.headers.get('x-token'))
-        window.sessionStorage.setItem('X-Token', response.headers.get('x-token'))
+        window.sessionStorage.setItem('X-Token', response.body?.key)
         this.userContext.setEncryptedCookie('usercontext',response, 1);
-        const dtoken: any = JSON.stringify(JSON.parse(window.atob(response.headers.get('x-token').split('.')[1])))
+        const dtoken: any = JSON.stringify(JSON.parse(window.atob(response.body?.key.split('.')[1])))
         let date = new Date();
         date.setTime(date.getTime() + (1 * 24 * 60 * 60 * 1000));
         const expires = "expires=" + date.toUTCString();
@@ -75,7 +75,7 @@ export class bLoginComponent implements OnInit {
         this.isValid = false;
         if(error.error.status === false)
         {
-          this.warningPopup.showWarning('Failed to login.Please check username and password');
+          this.warningPopup.showWarning(error.error.message);
         }
 
       });

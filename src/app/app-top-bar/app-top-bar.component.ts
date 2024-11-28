@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild, ElementRef, HostListener, OnDestroy } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild, ElementRef, HostListener, OnDestroy, NgZone } from '@angular/core';
 import { AppComponent } from '../app.component';
 import { AppMainComponent } from '../app-main/app-main.component';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
@@ -15,7 +15,7 @@ import { LayoutService } from '../services/layout.service';
 import { SidenavService } from '../services/sidenav.service';
 import { ThemeService } from '../theme.service';
 import { Dropdown, DropdownChangeEvent } from 'primeng/dropdown'; 
-import { Subscription } from 'rxjs';
+import { BehaviorSubject, Subscription } from 'rxjs';
 import { UserProfileService } from '../services/ user-profile.service';
 import { CookieService } from 'ngx-cookie-service';
 import { Dialog } from 'primeng/dialog';
@@ -138,8 +138,11 @@ export class AppTopBarComponent implements OnDestroy {
   };
   passwordError: string = '';
   passwordMatchError: string = '';
+  existingThemes : any;
 
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+  countryList: any;
+  profileLogo: any;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -187,7 +190,7 @@ export class AppTopBarComponent implements OnDestroy {
     @ViewChild('dialogContainer') dialogContainer: Dialog;
     @ViewChild('themeDropdown') themeDropdown:Dropdown;
     closeDropdowns(){
-      console.log('onclose', this.themeDropdown)
+      // console.log('onclose', this.themeDropdown)
       this.themeDropdown.hide();
       const dialog = document.querySelector('#cp-mainDialog');
       if(dialog){
@@ -227,46 +230,55 @@ export class AppTopBarComponent implements OnDestroy {
     private cookieService: CookieService,
     private elementRef: ElementRef,
     private sharedService: SharedService,
-
+    private activatedRoute: ActivatedRoute,
+    private ngZone: NgZone
 
   ) {
+      // Centralized theme state
+  this.themeSubject = new BehaviorSubject<string>("light");
+
     let data = this.userContext.getDecryptedCookie('usercontext')
     this.user['Image'] =
       'iVBORw0KGgoAAAANSUhEUgAAAA4AAAAQCAIAAACp9tltAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAVSURBVChTY/hPNBhVOqp0gJX+/w8AsF2df6BLlVIAAAAASUVORK5CYII=';
-    // let cookies = document.cookie;
-    // let cparts = cookies.split('=');
-    this.udetails = data.body;
-
-    this.themeService.currentTheme$.subscribe(theme => {
-      this.selectedTheme = theme ?? 'light';  // Use 'light' if theme is undefined
-    });
+      this.udetails = data.body;
     
     this.xfservice
       .getUserProfile(this.udetails['user_id'])
       .subscribe((data: any) => {
+        if (data?.[0]?.details?.themes) {
+          this.handleThemeSetup(data?.[0].details?.themes);
+          this.router.events.subscribe((event) => {
+            if (event instanceof NavigationEnd) {
+              this.handleThemeSetup(this.existingThemes);
+            }
+          });
+        }
 
         if (data?.[0]?.details) {
-        this.userProfile.setProfileTheme(data?.[0]?.details)
-        
+
+          this.userProfile.setProfileTheme(data?.[0]?.details)
+
           // Clone details object to avoid mutating the original data
           const details = { ...data[0].details };
-          
+          this.existingThemes = data?.[0].details?.themes;
+          // console.log("existingThemes", this.existingThemes);
+
           // Remove unwanted fields
           delete details.Image;
           delete details.columnconfig;
-        
+
           // Store the cleaned details object in the encrypted cookie for 7 days
-          this.userData.setEncryptedCookie('details', details, 7);
+         // this.userData.setEncryptedCookie('details', details, 7);
         } else {
           console.error('No details found in data');
-        }        
-              
+        }
         if (data.length > 0) {
           this.columnConfigService.setProfileDetails(data);
+          this.profileLogo = data?.[0]?.details?.FirstName?.charAt(0).toUpperCase() + data?.[0]?.details?.LastName?.charAt(0).toUpperCase() || '';
+          this.user = data[0].details;
           if (data[0].details.Image) {
             this.profileImage =
               'data:image/png;base64,' + data[0].details.Image;
-            this.user = data[0].details;
             this.isDataLoaded = true;
           } else {
             this.profileImage =
@@ -280,81 +292,126 @@ export class AppTopBarComponent implements OnDestroy {
             'iVBORw0KGgoAAAANSUhEUgAAAA4AAAAQCAIAAACp9tltAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAVSURBVChTY/hPNBhVOqp0gJX+/w8AsF2df6BLlVIAAAAASUVORK5CYII=';
           this.isDataLoaded = true;
         }
+        this.checkCurrentRoute();
         this.resetForm();
       });
-
-    /* this.xfservice.getxForms().subscribe((data) => {
-       this.xforms = data;
-       this.xformItems = [
-         {
-           label: 'Options',
-           items: [],
-         },
-       ];
-       this.xforms.forEach((xf) => {
-         if (xf.details.isActive) {
-           let formdata = {
-             label: '',
-             icon: 'pi pi-times',
-             routerLink: ['formoperations', xf.details.id],
-           };
-           formdata.label = xf.details.formName;
-           this.xformItems[0].items.push(formdata);
-         
-         }
-       });
-     });*/
   }
+  private themeSubject: BehaviorSubject<string>;
 
+  handleThemeSetup(themes?: any): void {  
+    const moduleName = this.router.url; // Current route  
+    const fallbackTheme = "light"; // Default theme
+    const darkThemeAllowedRoutes = ["/home/copilot", "/home/quickShip", "/home/quoteNow"]; // Routes where dark theme is allowed
+  
+    // Determine the effective theme
+    const determineTheme = (): string => {
+      const apiTheme = themes?.[moduleName];
+      const localStorageTheme = window.localStorage.getItem("theme");
+  
+      // Validate and prioritize themes for the current route
+      if (darkThemeAllowedRoutes.includes(moduleName)) {
+        if (this.isValidTheme(apiTheme)) {
+          return apiTheme; // Use API-provided theme if valid
+        }
+        if (this.isValidTheme(localStorageTheme)) {
+          return localStorageTheme; // Use localStorage theme if valid
+        }
+      }
+  
+      return fallbackTheme; // Default to light for all other routes
+    };
+  
+    const effectiveTheme = determineTheme();
+    // console.log("Determined Theme:", effectiveTheme);
+  
+    // Apply theme only for the current route
+    if (darkThemeAllowedRoutes.includes(moduleName) || effectiveTheme === fallbackTheme) {
+      this.updateTheme(effectiveTheme, moduleName);
+    } else {
+      console.error(`Invalid theme application attempted for route: ${moduleName}`);
+      this.updateTheme(fallbackTheme, moduleName); // Ensure fallback if invalid
+    }
+  }
+  
+  private updateTheme(theme: string, moduleName: string): void {
+    if (this.selectedTheme === theme) {
+      // console.log("Theme is already applied:", theme);
+      return; // Skip redundant updates
+    }
+  
+    // console.log("Applying Theme:", theme, "for module:", moduleName);
+  
+    this.selectedTheme = theme; // Update internal state
+    window.localStorage.setItem("theme", theme); // Save to localStorage
+    this.themeService.setTheme(theme); // Apply via service
+    this.cdr.detectChanges(); // Trigger UI updates
+  }
+  
+  private isValidTheme(theme: string | null | undefined): boolean {
+    return theme === "light" || theme === "dark";
+  }
+  
   userId;
   dropdownClicked:boolean = false;
+  
   onThemeChange(event: any): void {
-    console.log( event.value);
-    // event.preventDefault();
-    // event.stopPropagation();
-    const theme = event.value; // Access event.value directly
-    this.themeService.setTheme(theme); // Update the theme in the service
-    window.sessionStorage.setItem('copilot-theme', theme);
-    let data = this.userContext.getDecryptedCookie('usercontext');
+    // console.log(event.value);
+  
+    const theme = event.value; // Access the selected theme
+    this.themeService.setTheme(theme); // Update the theme globally
+  
+    // Dynamically determine the current route (module name)
+    const moduleName = this.router.url;
+    // console.log("Current module name (URL):", moduleName);
+  
+    // Save the theme in sessionStorage
+    window.localStorage.setItem('theme', theme);
+  
+    // Extract user ID from the decrypted cookie
+    const data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
+  
+    // Retrieve existing themes from the user's profile (or create a new object if none exist)
+  // Safely retrieve existing themes or initialize as an empty object
+const existingThemes = this.existingThemes ? { ...this.existingThemes } : {};
+
+// Update only the specified module's theme
+const updatedThemes = {
+  ...existingThemes, // Spread the current themes
+  [moduleName]: theme, // Update the theme for the current module
+};
+
+// Debugging to verify that only the intended route is updated
+// console.log('Existing Themes:', existingThemes);
+// console.log('Updated Themes:', updatedThemes);
+
+// Assign the updated themes back to the source without altering unrelated routes
+this.existingThemes = updatedThemes;
+
     
+  
+    // Set the dropdownClicked flag to true (if needed for UI purposes)
     this.dropdownClicked = true;
-    this.themeService.postCopilotTheme(this.userId,"copilot" ,theme).subscribe(
+  
+    // Send the updated themes object to the backend
+    this.themeService.postCopilotTheme(this.userId, updatedThemes).subscribe(
       (response) => {
-        console.log(
-          'theme configuration posted successfully:',
-          response
-          
-        );
-        // this.userProfile.setProfileTheme(theme);
+        // // console.log(
+        //   `Theme configuration posted successfully for module: ${moduleName}`,
+        //   response
+        // );
       },
       (error) => {
-        console.error('Error posting default column configuration:', error);
+        console.error('Error posting theme configuration:', error);
       }
     );
-    
-    
   }
+  
+  
 
  url :any;
 
   ngOnInit() { 
-    const url = this.router.url;
-    console.log("this.url", this.url)
-    if (url === '/home/copilot' ) {
-      const copilotTheme = window.sessionStorage.getItem('copilot-theme');
-      console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
-      this.themeService.setTheme(copilotTheme);
-    } 
-    else if (url === '/home/quickShip' ) {
-      const copilotTheme = window.sessionStorage.getItem('copilot-theme');
-      console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
-      this.themeService.setTheme("dark");
-    } 
-    else {
-      this.themeService.setTheme('light');
-      console.log('theme set to light');
-    }
     this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.resetForm();
     const payload = {
@@ -376,28 +433,28 @@ export class AppTopBarComponent implements OnDestroy {
 
     this.zIndexService.zindexVisible$.subscribe((zIndex) =>  {
       this.zIndexValue = zIndex;
-      console.log('TopBar zIndex updated to:', this.zIndexValue); // Log the updated z-index value
-      const url = this.router.url;
+      // console.log('TopBar zIndex updated to:', this.zIndexValue); // Log the updated z-index value
+    //   const url = this.router.url;
       
-     if (url === '/home/copilot' ) {
-      const copilotTheme = window.sessionStorage.getItem('copilot-theme');
-      console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
-      this.themeService.setTheme(copilotTheme);
-      this.showCustomizeMenu = true;
+    //  if (url === '/home/copilot' ) {
+    //   const copilotTheme = window.sessionStorage.getItem('copilot-theme');
+    //   // console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
+    //   this.themeService.setTheme(copilotTheme);
+    //   this.showCustomizeMenu = true;
 
-    } 
-    else if (url === '/home/quickShip' ) {
-      const copilotTheme = window.sessionStorage.getItem('copilot-theme');
-      console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
-      this.showCustomizeMenu = true;
-      this.themeService.setTheme("dark");
-    } 
-    else {
-      this.themeService.setTheme('light');
-      console.log('theme set to light');
-      this.showCustomizeMenu = true;
+    // } 
+    // else if (url === '/home/quickShip' ) {
+    //   const copilotTheme = window.sessionStorage.getItem('copilot-theme');
+    //   // console.log(copilotTheme, this.profileCopilotTheme,'copilotTheme');
+    //   this.showCustomizeMenu = true;
+    //   this.themeService.setTheme("dark");
+    // } 
+    // else {
+    //   this.themeService.setTheme('light');
+    //   // console.log('theme set to light');
+    //   this.showCustomizeMenu = true;
 
-    }
+    // }
     });
 
     this.zIndexService.positionVisible$.subscribe((position) => {
@@ -439,66 +496,28 @@ export class AppTopBarComponent implements OnDestroy {
       },
     ];
     // this.themeService.setTheme('light');
-    this.checkCurrentRoute();
-    this.userProfile.profile$.subscribe(profile => {
-      if (profile?.themes) {
-        this.profileCopilotTheme = profile?.themes.copilot;
-        window.sessionStorage.setItem('copilot-theme', this.profileCopilotTheme);
-        if (this.url === '/home/copilot' || this.url === '/home/quickShip') {
-          console.log(this.profileCopilotTheme, 'profileCopilotTheme', 'copilot-theme ');
-          this.themeService.setTheme(this.profileCopilotTheme);
-          this.showCustomizeMenu = true;
-
-          
-        } else {
-          window.sessionStorage.setItem('copilot-theme', 'light');
-          this.themeService.setTheme('light');
-        }
-      } else {
-        // this.themeService.setTheme('light');
-        
-      }
-    });
-    
-    if(this.url !== '/home/copilot' && this.url != '/home/quickShip'){
-      this.themeService.setTheme('light');
-    }
-    this.router.events.subscribe(event => {
-      if (event instanceof NavigationEnd) {
-        // Set theme to light if the URL is not dark-theme-component
-        // this.themeService.setTheme(event.url === '/home/copilot' ? this.selectedTheme : 'light');
-        if (event.url === '/home/copilot' || this.url === '/home/quickShip') {
-          // const selectedTheme = window.sessionStorage.getItem('copilot-theme') || 'light';
-          this.themeService.setTheme(this.profileCopilotTheme);
-          window.sessionStorage.setItem('copilot-theme', this.profileCopilotTheme);
-          this.showCustomizeMenu = true;
-          this.cdr.detectChanges(); 
-        } 
-        else if (event.url === '/home/quickShip') {
-          // const selectedTheme = window.sessionStorage.getItem('copilot-theme') || 'light';
-          this.themeService.setTheme("dark");
-          window.sessionStorage.setItem('copilot-theme', this.profileCopilotTheme);
-          this.showCustomizeMenu = true;
-          this.cdr.detectChanges(); 
-        } 
-        else {
-          this.themeService.setTheme('light');
-          this.cdr.detectChanges(); 
-
-        }
-
-      }
-    });
-
-    this.routerSubscription = this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) {
-        // Check if the current route matches '/customize-shipper-copilot'
-        this.showCustomizeMenu = this.router.url === '/home/copilot';
-        this.showCustomizeMenu = this.router.url === '/home/quickShip';
-      }
-    });
+    // this.checkCurrentRoute();
+    // this.userProfile.profile$.subscribe(profile => {
+    //   if (profile?.themes) {
+    //     this.profileCopilotTheme = profile?.themes.copilot;
+    //     // console.log("this.profileCopilotTheme",this.profileCopilotTheme);
+    //     window.sessionStorage.setItem('theme', this.profileCopilotTheme);
+    //     this.themeService.setTheme(this.profileCopilotTheme);
+    //   } 
+    // });
+//     this.checkCurrentRoute();
+// this.userProfile.profile$.subscribe(profile => {
+//   if (profile?.themes) {
+//     this.profileCopilotTheme = profile?.themes.copilot;
+//     // console.log("this.profileCopilotTheme", this.profileCopilotTheme);
+//     window.sessionStorage.setItem('theme', this.profileCopilotTheme);
+//     this.themeService.setTheme(this.profileCopilotTheme);
+//   } else {
+//     // If no profile theme, default to 'light'
+//     this.setDefaultTheme();
+//   }
+// });
   }
-
 
   loadMaster() {
     const payload = {
@@ -512,7 +531,7 @@ export class AppTopBarComponent implements OnDestroy {
       this.configDataBackup = data.filter(item=> item.details.CreatedDate).map(item=> item.details)
       this.configDataBackup.sort((a, b) => b.CreatedDate.localeCompare(a.CreatedDate));
 
-      console.log(this.configDataBackup)
+      // console.log(this.configDataBackup)
      
 
       if(this.configDataBackup?.[0]) {
@@ -539,7 +558,7 @@ export class AppTopBarComponent implements OnDestroy {
     this.xfservice.postMasters(this.ConfigKey, this.configFormData).subscribe(
       (response) => {
 
-        console.log(response)
+        // console.log(response)
             this.handleConfigFormHide();
           }, 
           (error) => {
@@ -573,7 +592,7 @@ export class AppTopBarComponent implements OnDestroy {
     this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
     this.orderTypeOptions = [{ id: null, Name: 'Select' }, ...data?.ordertypes];
     this.erpOptions = [{ id: null, Name: 'Select' }, ...data?.erp]
-
+    this.countryList = [{ code: null, name: 'Select' }, ...data?.countrylist];
   }
 
 
@@ -647,7 +666,7 @@ export class AppTopBarComponent implements OnDestroy {
     this.hflag = !this.hflag;
   }
   getForms(): void {
-    // console.log("getform si calling");
+    // // console.log("getform si calling");
     this.xfservice.getxForms().subscribe((data: any) => {
       this.xforms = data;
       this.xformItems = [
@@ -841,7 +860,7 @@ export class AppTopBarComponent implements OnDestroy {
   
       this.xfservice.postPasswordMasters(payload).subscribe(
         (response) => {
-          console.log(response)
+          // console.log(response)
           this.handleChangePasswordFormHide();
         },
         (error) => {

@@ -41,9 +41,11 @@
 [style]="{'width': '45%','margin-top':'-5px !important'}" class="PackingSlipdialog" styleClass="p-fluid" (onHide)="onPdfDialogHide()">
 <div class="sidebar-header">
   <h3 class="ml-3">{{ contentType === 'Label' ? 'Carrier Label' : contentType}}</h3>
-  <div class="close-icon-container-small" (click)="onPdfDialogHide()">
+  <button type="button" pButton icon="pi pi-times" (click)="onPdfDialogHide()"
+      class="ui-button-secondary ui-button-sm hoverbtn close-btn mr-3"></button>
+  <!-- <div class="close-icon-container-small" (click)="onPdfDialogHide()">
     <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
-  </div> 
+  </div>  -->
   <!-- <button type="button" pButton icon="pi pi-times" (click)="onPdfDialogHide()"
     class="ui-button-secondary ui-button-sm close-button mr-3"></button> -->
 </div>

@@ -29,6 +29,8 @@ import { paymentTypesMaster } from '../masters-json-data/paymentTypesMaster';
 import {locationMaster} from '../masters-json-data/locationMaster';
 import {countriesMaster} from '../masters-json-data/countriesMaster';
 import {euCountriesMaster} from '../masters-json-data/euCountriesMaster';
+import {costCenterMaster} from '../masters-json-data/costCenterMaster';
+import {addressBookMaster} from '../masters-json-data/addressBookMaster';
 
 
 
@@ -63,6 +65,8 @@ export class CommonMasterComponent {
     locationMaster,
     countriesMaster,
     euCountriesMaster,
+    costCenterMaster,
+    addressBookMaster
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
@@ -189,7 +193,9 @@ export class CommonMasterComponent {
         "location",
         "countrylist",
         "carrierconfiguration",
-        "roles"
+        "roles",
+        "costcenter",
+        "eucountrylist"
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
@@ -562,6 +568,34 @@ dimensionValidateInput(event: Event, fieldName) {
  
 }
 
+
+currencyValidateInput(event: Event, fieldName) {
+  const inputElement = event.target as HTMLInputElement;
+  const inputValue = inputElement.value;
+  inputElement.value = inputValue.toUpperCase(); 
+  this.masterFormData[fieldName]=inputValue.toUpperCase(); 
+}
+
+unitValidateInput(event: Event, fieldName: string) {
+  const inputElement = event.target as HTMLInputElement;
+  let inputValue = inputElement.value;
+  const pattern = /^[0-9]+(\.[0-9]+)?$/;
+  if (pattern.test(inputValue)) {
+    
+    this.masterFormData[fieldName] = inputValue;
+  } else {
+    inputValue = inputValue.replace(/[^0-9.]/g, '');  
+    const decimalCount = (inputValue.match(/\./g) || []).length;
+    if (decimalCount > 1) {
+      inputValue = inputValue.substring(0, inputValue.lastIndexOf('.'));  
+    }
+    inputElement.value = inputValue;
+    this.masterFormData[fieldName] = inputValue;
+  }
+}
+
+
+
 resetFilter(){
   this.filteredLocationId=this.xLocationId;
 }
@@ -623,7 +657,12 @@ getMasterAPIService(payload){
         this.cdr.detectChanges();
   });
 }
-
-
+  onKeyDownField(field:any = {}){
+    if(field.type == 'text'){
+      let fieldValue = this.masterFormData[field.name];
+      fieldValue = fieldValue.replace(/\s+/g, ' ').trim();
+      this.masterFormData[field.name] = fieldValue;
+    }
+  }
 }
 

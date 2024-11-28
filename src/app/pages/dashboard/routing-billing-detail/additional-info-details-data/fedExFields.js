@@ -183,7 +183,7 @@ let fedExFields = [
             name: "Amount",
             type: "text",
             value: "",
-            mandatory: true,
+            mandatory: false,
             parentName: "cod",
           },
           {
@@ -232,7 +232,7 @@ let fedExFields = [
             name: "ContactName",
             type: "text",
             value: "",
-            mandatory: true,
+            mandatory: false,
             parentName: "cod",
           },
           {
@@ -248,7 +248,7 @@ let fedExFields = [
             name: "AddressLine1",
             type: "text",
             value: "",
-            mandatory: true,
+            mandatory: false,
             parentName: "cod",
           },
           {
@@ -264,7 +264,7 @@ let fedExFields = [
             type: "text",
             value: "",
             cls: "equalTwo",
-            mandatory: true,
+            mandatory: false,
             parentName: "cod",
           },
           {
@@ -273,7 +273,7 @@ let fedExFields = [
             type: "dropdown",
             value: "",
             cls: "equalTwo",
-            mandatory: true,
+            mandatory: false,
             options: [],
             parentName: "cod",
           },
@@ -284,7 +284,7 @@ let fedExFields = [
             type: "text",
             value: "",
             cls: "equalTwo",
-            mandatory: true,
+            mandatory: false,
             parentName: "cod",
           },
           {
@@ -293,7 +293,7 @@ let fedExFields = [
             type: "dropdown",
             value: "",
             options: countries,
-            mandatory: true,
+            mandatory: false,
             parentName: "cod",
             cls: "equalTwo",
 

@@ -69,6 +69,7 @@ export const motMaster = {
             name: "code",
             label: 'Mode',
             type: 'text',
+            maxLength: '10',
             editDisable: true
           }, 
           {
