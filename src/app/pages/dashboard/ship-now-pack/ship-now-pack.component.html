@@ -278,6 +278,68 @@
                     <td (click)="onRowClick(i)" style="text-align: center;"><input type="checkbox"
                         [(ngModel)]="product.isDG" /></td>
                   </ng-container>
+                  <ng-container *ngSwitchCase="'HTSCode'">
+                    <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+                      <p-cellEditor>
+                        <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input pInputText type="text" maxlength="15" [(ngModel)]="product.HTSCode" />
+                          </div>
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                          {{ product.HTSCode }}
+                        </ng-template>
+                      </p-cellEditor>
+                    </td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Currency'">
+                    <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+                      <p-cellEditor>
+                        <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input pInputText type="text" maxlength="3" [(ngModel)]="product.Currency" />
+                          </div>
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                          {{ product.Currency }}
+                        </ng-template>
+                      </p-cellEditor>
+                    </td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'CountryofOrigin'">
+                      <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+                        <p-cellEditor>
+                          <ng-template pTemplate="input">
+                            <div class="overflow-container">
+                                <p-dropdown  optionValue="value" [(ngModel)]="product.CountryofOrigin" 
+                                  [options]="countriesOptions" id="countryOfOrigin" optionLabel="label"  [filter]="true" appendTo="body"
+                                    #countryOfOriginDropdown  (onHide)="countryOfOriginDropdown.filterValue=''">
+                                </p-dropdown>
+                            </div>
+                          </ng-template>
+                          <ng-template pTemplate="output">
+                            {{ product.CountryofOrigin }}
+                          </ng-template>
+                        </p-cellEditor>
+                      </td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'UOM'">
+                      <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+                        <p-cellEditor>
+                          <ng-template pTemplate="input">
+                            <div class="overflow-container">
+                              <p-dropdown optionValue="value" [(ngModel)]="product.UOM" 
+                                [options]="UON_Options" id="UOM" optionLabel="label"  [filter]="true" appendTo="body"
+                                  #UOMDropdown  (onHide)="UOMDropdown.filterValue=''">
+                              </p-dropdown>
+                            </div>
+                          </ng-template>
+                          <ng-template pTemplate="output">
+                            {{ product.UOM }}
+                          </ng-template>
+                        </p-cellEditor>
+                      </td>
+                  </ng-container>
                   <ng-container *ngSwitchDefault>
                     <td pEditableColumn (click)="onRowClick(i)" class="align-right">
                       <p-cellEditor>

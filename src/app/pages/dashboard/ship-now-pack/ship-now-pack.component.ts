@@ -247,11 +247,11 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     { header: 'Is DG', fieldName: 'isDG', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Unit Weight', fieldName: 'unitWeight', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Unit Cost', fieldName: 'unitCost', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
-    { header: 'HTSCode', fieldName: 'HTSCode', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
-    { header: 'CountryofOrigin', fieldName: 'CountryofOrigin', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
+    { header: 'Harmonized Code', fieldName: 'HTSCode', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Country of MFR', fieldName: 'CountryofOrigin', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
     { header: 'UOM', fieldName: 'UOM', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Currency', fieldName: 'Currency', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
-    { header: 'LicenseNo', fieldName: 'LicenseNo', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
+    { header: 'License No', fieldName: 'LicenseNo', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
     { header: 'ECCN', fieldName: 'ECCN', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
 
   ]
@@ -279,6 +279,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   // showOverlay: boolean = false;
   @ViewChild('dt') dt: Table | undefined;
   productSelectedIndex: any;
+  UON_Options=[{label: 'Select', value: '',},{ label: 'LBS', value: 'LB' }, { label: 'KGS', value: 'KG' }];
+
 
   displayedArray: any[] = []; // Data to display in the table
   page: number = 0; // Current page index
@@ -290,6 +292,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   selectedTableArray: any;
   packFinalColumns: any;
   ProductFinalColumns: any;
+  countriesOptions: any;
   constructor(private ShipNowService: ShipNowService,
     private cookieService: CookieService,
     private storageService: StorageService,
@@ -327,7 +330,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           unitWeight: productItem[i]?.UnitWeight || '',
           unitCost: productItem[i]?.UnitCost || '',
           HTSCode: productItem[i]?.HTSCode || '',
-          CountryofOrigin: productItem[i]?.CountryofOrigin || '',
+          CountryofOrigin: productItem[i]?.CountryofOrigin || productItem[i]?.CountryOfMFR || '',
           UOM: productItem?.[i]?.UOM || '',
           Currency:  productItem?.[i]?.Currency || '',
           LicenseNo :  productItem?.[i]?.LicenseNo  || '',
@@ -355,7 +358,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             unitWeight: productItem[i]?.UnitWeight || '',
             unitCost: productItem[i]?.UnitCost || '',
             HTSCode: productItem[i]?.HTSCode || '',
-            CountryofOrigin:  productItem[i]?.CountryofOrigin || '',
+            CountryofOrigin:  productItem[i]?.CountryofOrigin || productItem[i]?.CountryOfMFR ||'',
             UOM: productItem?.[i]?.UOM || '',
             Currency:  productItem?.[i]?.Currency || '',
             LicenseNo :  productItem?.[i]?.LicenseNo  || '',
@@ -457,6 +460,18 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     // }
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
+        this.countriesOptions = data.countrylist.map((item: any) => ({
+          label: item.name,
+          value: item.code,
+          currency: item.currency,
+        }));
+        const defaultCountry = {
+          label: 'Select',
+          value: '',
+          currency: '',
+        };
+        this.countriesOptions.sort((a, b) => a.label.localeCompare(b.label));
+        this.countriesOptions.unshift(defaultCountry);
         this.locationData = data;
         this.Dimensions = data.dimensions;
         this.Dimensions.forEach(item => {

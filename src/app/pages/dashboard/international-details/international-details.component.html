@@ -156,9 +156,9 @@
             <th>Currency</th>
             <th>Country of MFR</th>
             <th>Harmonized Code</th>
-            <th>Weight</th>
-            <th>Quantity</th>
-            <th>Unit Value</th>
+            <th>Unit Weight</th>
+            <th>Qty</th>
+            <th>Unit Cost</th>
             <!-- <th>Action</th> -->
           </tr>
         </ng-template>
@@ -220,7 +220,10 @@
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.uom" class="textfieldstyling" />
+                    <p-dropdown optionValue="value" [(ngModel)]="item.uom" 
+                      [options]="UON_Options" id="UOM" optionLabel="label"  [filter]="true" appendTo="body"
+                       #UOMDropdown  (onHide)="UOMDropdown.filterValue=''">
+                    </p-dropdown>
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
@@ -232,7 +235,7 @@
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.currency" class="textfieldstyling" />
+                    <input pInputText [(ngModel)]="item.currency" maxlength="3" class="textfieldstyling" />
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
@@ -244,7 +247,10 @@
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.countryOfMFR" class="textfieldstyling" />
+                    <p-dropdown optionValue="value" [(ngModel)]="item.countryOfMFR"
+                    [options]="countriesOptions" id="countryOfOrigin" optionLabel="label"  [filter]="true" appendTo="body"
+                    #countryOfOriginDropdown  (onHide)="countryOfOriginDropdown.filterValue=''">
+                    </p-dropdown>
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
@@ -256,7 +262,7 @@
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.harmonized" class="textfieldstyling" />
+                    <input pInputText [(ngModel)]="item.harmonized" maxlength="15" class="textfieldstyling" />
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
