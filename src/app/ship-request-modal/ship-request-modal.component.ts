@@ -3961,17 +3961,29 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   mapItemFromPackage() {
-
-
     if (!(this.shipment?.Items)) {
       this.shipment.Items = []
     }
-
+    else{
+      //temporary fix for CountryOfMFR key mismatch
+      this.shipment.Items.forEach(item=>{
+        if(!item?.CountryofOrigin && item?.CountryOfMFR ){
+          item.CountryofOrigin=item.CountryOfMFR;
+          delete item.CountryOfMFR;
+        }
+      });
+    }
     if ((this.shipment?.Items.length == 0)) {
       const items = this.shipment.Packages.flatMap(pkg => pkg.ItemsInfo || []);
       this.shipment.Items = [...this.shipment?.Items, ...items];
+      //temporary fix for CountryOfMFR key mismatch
+      this.shipment.Items.forEach(item=>{
+        if(!item?.CountryofOrigin && item?.CountryOfMFR ){
+          item.CountryofOrigin=item.CountryOfMFR;
+          delete item.CountryOfMFR;
+        }
+      });
     }
-
   }
 
   loadShipRequest() {
@@ -3995,7 +4007,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.shipment.CarrierDetails.ServiceName=ServiceName;
         this.mapItemFromPackage();
         this.products = [...this.shipment.Items, ...this.products];
-
         if (this.parameterId.toString().startsWith('View')) {
           this.isFooterButtonEnable = false;
           this.docNoDisplayFlag = true;
