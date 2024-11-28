@@ -13,6 +13,7 @@ export class InternationalDetailsComponent implements OnInit {
   InternationalAddInfo: any;
   EUCountriesList: any;
   isInternationalFlag: boolean = false;
+  countriesOptions: any;
   constructor(private dataService: GetAllDataService, private sharedService: SharedService,
     private cdr: ChangeDetectorRef, private defaultLocationService: DefaultLocationService) { }
   @Input() shipment!: any;
@@ -84,6 +85,7 @@ export class InternationalDetailsComponent implements OnInit {
   showOverlay;
   selectedProduct;
   displayProductDetails;
+  UON_Options=[{label: 'Select', value: '',},{ label: 'LBS', value: 'LB' }, { label: 'KGS', value: 'KG' }];
 
   ngOnInit(): void {
     this.resetForm();
@@ -267,8 +269,19 @@ export class InternationalDetailsComponent implements OnInit {
         this.EUCountriesList = data?.eucountrylist?.map(item => item.code);
         const locationDetails = this.sharedService.getPlantedLocationDetail();
         this.InternationalAddInfo.CustomDecValCurrency = locationDetails?.Currency;
+        this.countriesOptions = data.countrylist.map((item: any) => ({
+          label: item.name,
+          value: item.code,
+          currency: item.currency,
+        }));
+        const defaultCountry = {
+          label: 'Select',
+          value: '',
+          currency: '',
+        };
+        this.countriesOptions.sort((a, b) => a.label.localeCompare(b.label));
+        this.countriesOptions.unshift(defaultCountry);
       }
-
     });
   }
 

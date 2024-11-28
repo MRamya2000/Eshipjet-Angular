@@ -2060,36 +2060,36 @@ unmatchedArray:any = [];
       return false;
     }
     for (let i = 0; i < formData.InternationalDetails.length; i++) {
+      if (!formData.InternationalDetails?.[i]?.description) {
+        this.warningPopup.showWarning(`Please Enter International Item Description  at row ${i+1}`);
+        return false;
+      }
       if (!formData.InternationalDetails?.[i]?.uom) {
         this.warningPopup.showWarning('Please Enter International Item UOM');
         return false;
       }
       if (!formData.InternationalDetails?.[i]?.currency) {
-        this.warningPopup.showWarning('Please Enter International Item Currency');
-        return false;
-      }
-      if (!formData.InternationalDetails?.[i]?.description) {
-        this.warningPopup.showWarning('Please Enter International Item Description');
+        this.warningPopup.showWarning(`Please Enter International Item Currency at row ${i+1}`);
         return false;
       }
       if (!formData.InternationalDetails?.[i]?.countryOfMFR) {
-        this.warningPopup.showWarning('Please Enter International Item Country of MFR');
+        this.warningPopup.showWarning(`Please Enter International Item Country of MFR  at row ${i+1}`);
         return false;
       }
       if (!formData.InternationalDetails?.[i]?.harmonized) {
-        this.warningPopup.showWarning('Please Enter International Item Harmonize Code');
+        this.warningPopup.showWarning(`Please Enter International Item Harmonized Code  at row ${i+1}`);
         return false;
       }
       if (!formData.InternationalDetails?.[i]?.weight) {
-        this.warningPopup.showWarning('Please Enter International Item Weight');
+        this.warningPopup.showWarning(`Please Enter International Item Weight at row ${i+1}`);
         return false;
       }
       if (!formData.InternationalDetails?.[i]?.totalQuantity) {
-        this.warningPopup.showWarning('Please Enter International Item Quantity');
+        this.warningPopup.showWarning(`Please Enter International Item Quantity  at row ${i+1}`);
         return false;
       }
       if (!formData.InternationalDetails?.[i]?.unitValue) {
-        this.warningPopup.showWarning('Please Enter International Item Unit Value');
+        this.warningPopup.showWarning(`Please Enter International Item Unit Value  at row ${i+1}`);
         return false;
       }
     }
