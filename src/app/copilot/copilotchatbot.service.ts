@@ -1066,9 +1066,8 @@ export class CopilotchatbotService {
         formattedData = formattedData.map((item) => {
           return Object.keys(item).reduce((acc, key) => {
             const newKey = this.locationKeyMapping[key] || key; // Use the mapped key or fallback to the original key
-          
-            if (key === "CreatedDate" || key === "UpdatedDate") {
-              acc[newKey] = this.utilityService.formatDateToMMDDYYYY(item[key]);
+            if (["CreatedUser","UpdatedUser","CreatedDate","UpdatedDate","emailPriority","IsActive","RFIDTag"].includes(key)) {
+              return acc;
           } else {
               acc[newKey] = item[key];
           }

@@ -2185,11 +2185,12 @@ body {
 }
 
 #image_gallery ::ng-deep gallery-image img {
-  padding: 1em 0 1em 0;
+  // padding: 1em 0 1em 0;
+  object-fit: fill;
 }
 
 #image_gallery {
-  width: 25vw !important;
+  width: 220px !important;
 }
 
 #image_gallery ::ng-deep .g-nav-next svg, 
