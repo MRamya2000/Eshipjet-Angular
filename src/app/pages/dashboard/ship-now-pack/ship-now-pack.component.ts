@@ -1420,6 +1420,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           Currency:  item?.Currency || '',
           LicenseNo :  item?.LicenseNo  || '',
           ECCN :  item?.ECCN  || '',
+          HTSCode: item?.HTSCode  || '',
+          unitCost: item?.unitCost  || '',
+          unitWeight: item?.unitWeight  || ''
         });
       }
     });
