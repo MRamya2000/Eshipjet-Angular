@@ -564,6 +564,7 @@ export class ShipNowComponent {
     const packNowData = this.shipNowPackComponent.getFormValues();
     const internationalData = this.internationalDetailsComponent.getFormValues();
     const internationalAddInfoData = this.internationalDetailsComponent.InternationalAddInfo;
+    const additionalOptionsFormData = this.RoutingBillingComponent.additionalOptionsFormData;
 
     const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
     const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
@@ -574,8 +575,10 @@ export class ShipNowComponent {
     let ShipmentSpecialServiceTypes = [],
       ShipmentLevelSpecialServices:any = {},
       payload: any = {},
-      returnLabelPopupData = this?.additionalOptPopupData?.returnLabel || {},
+      returnLabelPopupData = this.additionalOptPopupData?.returnLabel || {},
       returnLableFlag = (this.additionalOptionsFormData?.returnLabel && Object.keys(returnLabelPopupData).length) ? true : false;
+      ShipmentLevelSpecialServices = {...additionalOptionsFormData};
+      delete ShipmentLevelSpecialServices.returnLabel;
     if ((routingBillCarrierName == "FedEx" || routingBillCarrierName == 'UPS') && Object.keys(this.returnLabel).length) {
 
       if (this.additionalOptionsFormData?.returnLabel) {
@@ -807,7 +810,7 @@ export class ShipNowComponent {
       ShipfromCountry: routingAndBillingData?.CarrierDetails?.ShipfromCountry ?? '',
       ShipToCountry: routingAndBillingData?.CarrierDetails?.ShipToCountry ?? '',
       ERPCarrierID: routingAndBillingData?.CarrierDetails?.ERPCarrierID ?? '',
-
+      MeterId: routingAndBillingData?.CarrierDetails?.MeterId ?? '',
     };
     let ShipFrom = returnLableFlag ? returnLabelPopupData : {
       COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
@@ -2070,7 +2073,7 @@ unmatchedArray:any = [];
         return false;
       }
       if (!formData.InternationalDetails?.[i]?.countryOfMFR) {
-        this.warningPopup.showWarning('Please Enter International Item Country');
+        this.warningPopup.showWarning('Please Enter International Item Country of MFR');
         return false;
       }
       if (!formData.InternationalDetails?.[i]?.harmonized) {

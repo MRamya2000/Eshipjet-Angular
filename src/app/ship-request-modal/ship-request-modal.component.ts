@@ -912,20 +912,21 @@ export class ShipRequestModalComponent implements AfterContentInit {
         && item.LocationId == this.currentSelectedLocationid['LocationId']
       )
       this.shipment.CarrierDetails.CarrierType = filterCarrier?.CarrierType || '';
-      this.shipment.CarrierDetails.ShippingAccount = filterCarrier?.Account || ''
-      this.shipment.CarrierDetails.UserId = filterCarrier?.UserId || ''
-      this.shipment.CarrierDetails.Password = filterCarrier?.Password || ''
-      this.shipment.CarrierDetails.AccessKey =filterCarrier?.AccessKey || ''
-      this.shipment.CarrierDetails.ConnectionType = filterCarrier?.ConnectionType || ''
-      this.shipment.CarrierDetails.CostCenterName = filterCarrier?.CostCenterName || ''
-      this.shipment.CarrierDetails.ShipURL = filterCarrier?.ShipURL || ''
-      this.shipment.CarrierDetails.TrackURL = filterCarrier?.TrackURL || ''
-      this.shipment.CarrierDetails.RateURL = filterCarrier?.RateURL || ''
-      this.shipment.CarrierDetails.ShipToCountry = filterCarrier?.ShipToCountry || ''
-      this.shipment.CarrierDetails.VoidURL = filterCarrier?.VoidURL || ''
-      this.shipment.CarrierDetails.ShipfromCountry = filterCarrier?.ShipfromCountry || ''
-      this.shipment.CarrierDetails.ERPCarrierID = filterCarrier?.ERPCarrierID || ''
-      this.shipment.CarrierDetails.LocationId = filterCarrier?.LocationId || ''
+      this.shipment.CarrierDetails.ShippingAccount = filterCarrier?.Account || '';
+      this.shipment.CarrierDetails.UserId = filterCarrier?.UserId || '';
+      this.shipment.CarrierDetails.Password = filterCarrier?.Password || '';
+      this.shipment.CarrierDetails.AccessKey =filterCarrier?.AccessKey || '';
+      this.shipment.CarrierDetails.ConnectionType = filterCarrier?.ConnectionType || '';
+      this.shipment.CarrierDetails.CostCenterName = filterCarrier?.CostCenterName || '';
+      this.shipment.CarrierDetails.ShipURL = filterCarrier?.ShipURL || '';
+      this.shipment.CarrierDetails.TrackURL = filterCarrier?.TrackURL || '';
+      this.shipment.CarrierDetails.RateURL = filterCarrier?.RateURL || '';
+      this.shipment.CarrierDetails.ShipToCountry = filterCarrier?.ShipToCountry || '';
+      this.shipment.CarrierDetails.VoidURL = filterCarrier?.VoidURL || '';
+      this.shipment.CarrierDetails.ShipfromCountry = filterCarrier?.ShipfromCountry || '';
+      this.shipment.CarrierDetails.ERPCarrierID = filterCarrier?.ERPCarrierID || '';
+      this.shipment.CarrierDetails.LocationId = filterCarrier?.LocationId || '';
+      this.shipment.CarrierDetails.MeterId = filterCarrier?.MeterId || '';
 
       if(filterCarrier?.carrierServices){
         this.ServiceList= filterCarrier?.carrierServices.filter(service=> service.IsActive);
@@ -3010,6 +3011,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.Shipper.VAT= '';
       this.shipment.Shipper.EORI= '';
       this.shipment.Shipper.LocationType= '';
+      if(this.shipment.HeaderInfo.IsDutiable){
+        if (!this.validateInternationalForm(this.shipment)){
+          return
+        };
+      }
 
       // Ensure dimensions are provided in Packages
       // this.shipment.Packages = this.shipment.Packages.map(pkg => {
@@ -4092,4 +4098,48 @@ export class ShipRequestModalComponent implements AfterContentInit {
     shipDate.setMilliseconds(currentTime.getMilliseconds());
     return shipDate;
   }
+
+  validateInternationalForm(formData: any): boolean {
+    if (!formData.HeaderInfo.Incoterm) {
+      this.warningPopup.showWarning('Please Enter IncoTerm');
+      return false;
+    }
+    for (let i = 0; i < formData?.InternationalDetails?.ItemInfo.length; i++) {
+      if (!formData.InternationalDetails?.ItemInfo[i]?.UOM) {
+        this.warningPopup.showWarning('Please Enter Item UOM');
+        return false;
+      }
+      if (!formData.InternationalDetails?.ItemInfo[i]?.Currency) {
+        this.warningPopup.showWarning('Please Enter Item Currency');
+        return false;
+      }
+      if (!formData.InternationalDetails?.ItemInfo[i]?.Description) {
+        this.warningPopup.showWarning('Please Enter Item Description');
+        return false;
+      }
+      if (!formData.InternationalDetails?.ItemInfo[i]?.CountryOfMFR) {
+        this.warningPopup.showWarning('Please Enter Item Country of MFR');
+        return false;
+      }
+      if (!formData.InternationalDetails?.ItemInfo[i]?.Harmonized) {
+        this.warningPopup.showWarning('Please Enter Item Harmonize Code');
+        return false;
+      }
+      if (!formData.InternationalDetails?.ItemInfo[i]?.UnitWeight) {
+        this.warningPopup.showWarning('Please Enter Item Weight');
+        return false;
+      }
+      if (!formData.InternationalDetails?.ItemInfo[i]?.Quantity) {
+        this.warningPopup.showWarning('Please Enter Item Quantity');
+        return false;
+      }
+      if (!formData.InternationalDetails?.ItemInfo[i]?.UnitCost) {
+        this.warningPopup.showWarning('Please Enter Item Unit Cost');
+        return false;
+      }
+    }
+    
+    return true
+  }
+
   }

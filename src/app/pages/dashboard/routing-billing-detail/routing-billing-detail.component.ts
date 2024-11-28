@@ -112,6 +112,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
                   "UserId": item?.UserId || '',
                   "Password": item?.Password || '',
                   "AccessKey": item?.AccessKey || '',
+                  "MeterId": item?.MeterId || '',
                   "IsActive": true,
                   "id":''
               })
@@ -280,6 +281,7 @@ onCarrierChange(event) {
         this.shipment.CarrierDetails.ShipfromCountry = carrierDetails?.ShipfromCountry || '';
         this.shipment.CarrierDetails.ERPCarrierID = carrierDetails?.ERPCarrierID || '';
         this.shipment.CarrierDetails.LocationId = carrierDetails?.LocationId || '';
+        this.shipment.CarrierDetails.MeterId = carrierDetails?.MeterId || '';
       }
       this.thirdPartyFlag = this.shipment.CarrierDetails.PaymentType?.value === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType?.value === "Receipient";
 
