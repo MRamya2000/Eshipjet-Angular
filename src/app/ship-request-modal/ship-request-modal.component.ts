@@ -1344,6 +1344,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
           this.showError(`Quantity is required at row ${index + 1}.`);
           return false;
         }
+        if (!product.Description) {
+          this.showError(`Description is required at row ${index + 1}.`);
+          return false;
+        }
         if (!product.UnitWeight) {
           this.showError(`Unit Weight is required at row ${index + 1}.`);
           return false;
