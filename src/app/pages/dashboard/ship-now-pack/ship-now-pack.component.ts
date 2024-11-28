@@ -1412,17 +1412,14 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   getFormValues() {
     const processPackages = (packages, key) => {
       const response = structuredClone(packages);
-      
       const extractDimension = (dimension) => {
         if (dimension === 'Select') return '';
         return dimension?.match(/\(([^)]+)\)/)?.[1] || dimension;
       };
-  
       for (let i = 0; i < response.length; i++) {
         const currentResponse = response[i];
         const mainDimenValue = extractDimension(currentResponse[key]);
         currentResponse[key] = mainDimenValue;
-  
         const itemsInfo = currentResponse?.ItemsInfo;
         if (itemsInfo) {
           for (let j = 0; j < itemsInfo.length; j++) {
@@ -1431,7 +1428,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           }
         }
       }
-  
       return response;
     };
   
@@ -1442,7 +1438,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     }
   }
   
-
   updateBalanceAfterPacking(product: Product, packedQuantity: number): void {
     // Update the balance quantity after packing
     product.balanceQuantity = product.balanceQuantity - packedQuantity;
