@@ -164,6 +164,7 @@ export const userMaster = {
     ZipCode: "Zip / Postal Code",
     Country: "Country",
     Password: "Password",
+    Role: "Role",
     IsActive: "Status",
   },
   formFieldSections: [
@@ -185,15 +186,17 @@ export const userMaster = {
           optionLabel: 'LocationName',
           optionValue: 'LocationId',
           isActionable:true,
-          bindData:false,
+          bindData:true,
           isOptionLabelMapToPayLoad:false,
-          cls:'user-location-id-assignment-cls'
+          cls:'user-location-id-assignment-cls',
+          bindField: ["AddressLine1", "AddressLine2", "City", "State", "ZipCode", "Country"] 
         },
         {
           name: "CompanyName",
           label: 'Company Name',
           type: 'text',
-          maxLength: '35'
+          maxLength: '35',
+          
         },
         {
           name: "FirstName",

@@ -103,8 +103,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       fieldName: 'Dimension',
     },
     {
-      header: 'Country of Origin',
-      fieldName: 'CountryofOrigin',
+      header: 'Country of MFR',
+      fieldName: 'CountryofMFR',
     },
     {
       header: 'UOM',
@@ -247,11 +247,11 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     { header: 'Is DG', fieldName: 'isDG', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Unit Weight', fieldName: 'unitWeight', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Unit Cost', fieldName: 'unitCost', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
-    { header: 'HTSCode', fieldName: 'HTSCode', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
-    { header: 'CountryofOrigin', fieldName: 'CountryofOrigin', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
+    { header: 'Harmonized Code', fieldName: 'HTSCode', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Country of MFR', fieldName: 'CountryofMFR', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
     { header: 'UOM', fieldName: 'UOM', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Currency', fieldName: 'Currency', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
-    { header: 'LicenseNo', fieldName: 'LicenseNo', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
+    { header: 'License No', fieldName: 'LicenseNo', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
     { header: 'ECCN', fieldName: 'ECCN', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
 
   ]
@@ -279,6 +279,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   // showOverlay: boolean = false;
   @ViewChild('dt') dt: Table | undefined;
   productSelectedIndex: any;
+  UON_Options=[{label: 'Select', value: '',},{ label: 'LBS', value: 'LB' }, { label: 'KGS', value: 'KG' }];
+
 
   displayedArray: any[] = []; // Data to display in the table
   page: number = 0; // Current page index
@@ -290,6 +292,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   selectedTableArray: any;
   packFinalColumns: any;
   ProductFinalColumns: any;
+  countriesOptions: any;
   constructor(private ShipNowService: ShipNowService,
     private cookieService: CookieService,
     private storageService: StorageService,
@@ -327,7 +330,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           unitWeight: productItem[i]?.UnitWeight || '',
           unitCost: productItem[i]?.UnitCost || '',
           HTSCode: productItem[i]?.HTSCode || '',
-          CountryofOrigin: productItem[i]?.CountryofOrigin || '',
+          CountryofMFR: productItem[i]?.CountryofMFR || '',
           UOM: productItem?.[i]?.UOM || '',
           Currency:  productItem?.[i]?.Currency || '',
           LicenseNo :  productItem?.[i]?.LicenseNo  || '',
@@ -355,7 +358,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             unitWeight: productItem[i]?.UnitWeight || '',
             unitCost: productItem[i]?.UnitCost || '',
             HTSCode: productItem[i]?.HTSCode || '',
-            CountryofOrigin:  productItem[i]?.CountryofOrigin || '',
+            CountryofMFR:  productItem[i]?.CountryofMFR || '',
             UOM: productItem?.[i]?.UOM || '',
             Currency:  productItem?.[i]?.Currency || '',
             LicenseNo :  productItem?.[i]?.LicenseNo  || '',
@@ -457,6 +460,18 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     // }
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
+        this.countriesOptions = data.countrylist.map((item: any) => ({
+          label: item.name,
+          value: item.code,
+          currency: item.currency,
+        }));
+        const defaultCountry = {
+          label: 'Select',
+          value: '',
+          currency: '',
+        };
+        this.countriesOptions.sort((a, b) => a.label.localeCompare(b.label));
+        this.countriesOptions.unshift(defaultCountry);
         this.locationData = data;
         this.Dimensions = data.dimensions;
         this.Dimensions.forEach(item => {
@@ -546,11 +561,15 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             product.isDG = false;
             product.epc = '';
             product.dimension = '';
-            product.CountryofOrigin = '';
+            product.CountryofMFR = '';
             product.UOM = '';
             product.Currency = '';
             product.LicenseNo = '';
             product.ECCN = '';
+            product.s = '',
+            product.HTSCode  = '',
+            product.unitCost  = '',
+            product.unitWeight  = ''
           },
           () => {
             //handle if neccessary
@@ -679,7 +698,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         partialQuantity: item.Partial || 0,
         s: item.s || false,
         isDG: item.isDG || false,
-        CountryofOrigin:  item?.CountryofOrigin || '',
+        CountryofMFR:  item?.CountryofMFR || '',
         UOM:  item?.UOM || '',
         Currency:  item?.Currency || '',
         LicenseNo :  item?.LicenseNo  || '',
@@ -783,8 +802,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           // Remove the processed item from packedItems and update data service
           this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
           this.shipment.Packages=[]
-          this.dataService.setPackingInfoData(this.packedItems);
           this.packedItems = [];
+          this.dataService.setPackingInfoData(this.packedItems);
+          this.sharedService.updateinternationalHU(this.packedItems);
         },
         // this.alertService.showInfo('Deleted', 'All items deleted successfully.');
         () => {
@@ -1086,7 +1106,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       unitCost: product?.UnitCost || '',
       HTSCode: product?.HTSCode || '',
       dimension: product?.Dimension || '',
-      CountryofOrigin:  product?.CountryofOrigin || '',
+      CountryofMFR:  product?.CountryofOrigin || '',
       UOM:  product?.UOM || '',
       Currency:  product?.Currency || '',
       LicenseNo :  product?.LicenseNo  || '',
@@ -1382,7 +1402,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           partialQuantity: 0,
           s: item.s,
           isDG: item.isDG,
-          CountryofOrigin:  item?.CountryofOrigin ?? '',
+          CountryofMFR:  item?.CountryofMFR ?? '',
           UOM: item?.UOM || '',
           Currency:  item?.Currency || '',
           LicenseNo :  item?.LicenseNo  || '',
@@ -1400,11 +1420,14 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           partialQuantity: 0, // Ensure it's a number
           s: item.s,
           isDG: item.isDG,
-          CountryofOrigin:  item?.CountryofOrigin ?? '',
+          CountryofMFR:  item?.CountryofMFR ?? '',
           UOM: item?.UOM || '',
           Currency:  item?.Currency || '',
           LicenseNo :  item?.LicenseNo  || '',
           ECCN :  item?.ECCN  || '',
+          HTSCode: item?.HTSCode  || '',
+          unitCost: item?.unitCost  || '',
+          unitWeight: item?.unitWeight  || ''
         });
       }
     });
@@ -1605,6 +1628,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
         this.shipment.Packages = this.shipment?.Packages?.filter(packedItem => packedItem.HU !== item.HU);
         this.dataService.setPackingInfoData(this.packedItems);
+        this.sharedService.updateinternationalHU(this.packedItems);
       }
     );
     // this.confirmationService.confirm({

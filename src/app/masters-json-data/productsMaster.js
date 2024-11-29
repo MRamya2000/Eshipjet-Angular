@@ -74,7 +74,7 @@ export const productsMaster = {
         "datatype": "string"
       },
       {
-        "header": "HTS Code",
+        "header": "Harmonized Code",
         "fieldName": "HTSCode",
         "fieldType": "Textbox",
         "editable": false,
@@ -148,17 +148,16 @@ export const productsMaster = {
     ],
     
     mandatoryColumns: [
-      'LocationId',
-      'Name',
-      'ItemNo',
-      'ProductNo',
+      'Location Name',
+      'Item No',
+      'Product No',
       'Description',
-      'UnitCost',
-      'UnitWeight',
+      'Unit Cost',
+      'Unit Weight',
       'Dimension',
-      'HTSCode',
-      'IsActive',
-      'CountryofOrigin'
+      'Harmonized Code',
+      'Status',
+      'Country of Origin'
     ],
     thumbnailDetails: {
       Title: 'Products',
@@ -167,13 +166,19 @@ export const productsMaster = {
       splitBtnOptions:[{name:"importProducts",label:'Import Products'}]
     },
     requiredMasterFormData: {
-        'LocationId':"Location ID",
-        'ItemNo': "Item No",
-        'Description': "Description",
-        'CountryofOrigin': "Country of Origin",
-        'Currency': "Currency",
-        'LicenseNo': "License No",
-        'UOM': "UOM"
+        LocationId: "Location ID",
+        ItemNo: "Item No",
+        ProductNo: "Product No",
+        Description: "Description",
+        Quantity: "Quantity",
+        UnitCost: 'Unit Cost',
+        UnitWeight: 'Unit Weight',
+        Dimension: 'Dimension',
+        HTSCode: 'Harmonized Code',
+        CountryofOrigin: "Country of Origin",
+        Currency: "Currency",
+        UOM: "UOM",
+        IsActive: "Status"
       },
     formFieldSections: [
       {
@@ -212,6 +217,7 @@ export const productsMaster = {
             name: "Quantity",
             label: 'Quantity',
             type: 'number',
+            onChangeFlag: true, 
           },
           {
             name: "UnitCost",
@@ -231,7 +237,7 @@ export const productsMaster = {
             type: 'text',
           },
           {
-            name: "HTSCode",
+            name: "Harmonized Code",
             label: 'HTSCode',
             type: 'text',
             maxLength: '10'

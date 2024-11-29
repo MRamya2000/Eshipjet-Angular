@@ -726,7 +726,7 @@ export class ShipNowComponent {
           UOM: item?.uom ?? 'LB',
           Harmonized: item.harmonized,
           LicenseNo: item.licenseNo,
-          CountryOfMFR: item.countryOfMFR,
+          CountryofMFR: item.CountryofMFR,
           Currency: item?.currency ?? this.defaultLocationDeatils?.Currency,
         })) || [{
           HU: '',
@@ -756,7 +756,7 @@ export class ShipNowComponent {
           UOM: '',
           Harmonized: '',
           LicenseNo: '',
-          CountryOfMFR: '',
+          CountryofMFR: '',
           Currency: '',
         }],
         TermsofShipment: additionalInfoData?.IncoTerm ?? '',
@@ -2053,36 +2053,36 @@ unmatchedArray:any = [];
       return false;
     }
     for (let i = 0; i < formData.InternationalDetails.length; i++) {
+      if (!formData.InternationalDetails?.[i]?.description) {
+        this.warningPopup.showWarning(`Please Enter International Item Description  at row ${i+1}`);
+        return false;
+      }
       if (!formData.InternationalDetails?.[i]?.uom) {
-        this.warningPopup.showWarning('Please Enter International Item UOM');
+        this.warningPopup.showWarning(`Please Enter International Item UOM at row ${i+1}`);
         return false;
       }
       if (!formData.InternationalDetails?.[i]?.currency) {
-        this.warningPopup.showWarning('Please Enter International Item Currency');
+        this.warningPopup.showWarning(`Please Enter International Item Currency at row ${i+1}`);
         return false;
       }
-      if (!formData.InternationalDetails?.[i]?.description) {
-        this.warningPopup.showWarning('Please Enter International Item Description');
-        return false;
-      }
-      if (!formData.InternationalDetails?.[i]?.countryOfMFR) {
-        this.warningPopup.showWarning('Please Enter International Item Country of MFR');
+      if (!formData.InternationalDetails?.[i]?.CountryofMFR) {
+        this.warningPopup.showWarning(`Please Enter International Item Country of MFR  at row ${i+1}`);
         return false;
       }
       if (!formData.InternationalDetails?.[i]?.harmonized) {
-        this.warningPopup.showWarning('Please Enter International Item Harmonize Code');
+        this.warningPopup.showWarning(`Please Enter International Item Harmonized Code  at row ${i+1}`);
         return false;
       }
       if (!formData.InternationalDetails?.[i]?.weight) {
-        this.warningPopup.showWarning('Please Enter International Item Weight');
+        this.warningPopup.showWarning(`Please Enter International Item Weight at row ${i+1}`);
         return false;
       }
       if (!formData.InternationalDetails?.[i]?.totalQuantity) {
-        this.warningPopup.showWarning('Please Enter International Item Quantity');
+        this.warningPopup.showWarning(`Please Enter International Item Quantity  at row ${i+1}`);
         return false;
       }
       if (!formData.InternationalDetails?.[i]?.unitValue) {
-        this.warningPopup.showWarning('Please Enter International Item Unit Value');
+        this.warningPopup.showWarning(`Please Enter International Item Unit Value  at row ${i+1}`);
         return false;
       }
     }

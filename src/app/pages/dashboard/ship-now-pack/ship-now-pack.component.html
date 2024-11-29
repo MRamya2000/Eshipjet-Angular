@@ -101,12 +101,12 @@
     <div>
 
       <app-col-config [columns]="productColumns" [mandatoryColumns]="productMandatoryColumns"
-        style="position: absolute; right: 20px; top: 42px;" (finalColumns)="receiveProductConfigData($event)"
+        style="position: absolute; right: 4px; top: 52px;" (finalColumns)="receiveProductConfigData($event)"
         [ConfigKey]="'ProductGrid'"></app-col-config>
 
       <div class="productGrid">
-        <p-table [value]="products" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'400px'"
-          [style]="{'height':'25vh','overflow':'auto'}">
+        <p-table [value]="products" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'241px'"
+          [style]="{'height':'25vh'}">
           <ng-template pTemplate="header">
             <tr>
               <th style="width: 50px !important">#</th>
@@ -255,6 +255,34 @@
                       </p-cellEditor>
                     </td>
                   </ng-container>
+                  <ng-container *ngSwitchCase="'unitWeight'">
+                    <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+                      <p-cellEditor>
+                        <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input type="number" pInputText [(ngModel)]="product.unitWeight" readonly />
+                          </div>
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                          {{ product.unitWeight }}
+                        </ng-template>
+                      </p-cellEditor>
+                    </td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'unitCost'">
+                    <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+                      <p-cellEditor>
+                        <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input type="number"  pInputText [(ngModel)]="product.unitCost" readonly />
+                          </div>
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                          {{ product.unitCost }}
+                        </ng-template>
+                      </p-cellEditor>
+                    </td>
+                  </ng-container>
                   <ng-container *ngSwitchCase="'partialQuantity'">
                     <td pEditableColumn (click)="onRowClick(i)" class="align-right">
                       <p-cellEditor>
@@ -278,8 +306,70 @@
                     <td (click)="onRowClick(i)" style="text-align: center;"><input type="checkbox"
                         [(ngModel)]="product.isDG" /></td>
                   </ng-container>
+                  <ng-container *ngSwitchCase="'HTSCode'">
+                    <td pEditableColumn (click)="onRowClick(i)">
+                      <p-cellEditor>
+                        <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input pInputText type="text" maxlength="15" [(ngModel)]="product.HTSCode" />
+                          </div>
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                          {{ product.HTSCode }}
+                        </ng-template>
+                      </p-cellEditor>
+                    </td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Currency'">
+                    <td pEditableColumn (click)="onRowClick(i)">
+                      <p-cellEditor>
+                        <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input pInputText type="text" maxlength="3" [(ngModel)]="product.Currency" />
+                          </div>
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                          {{ product.Currency }}
+                        </ng-template>
+                      </p-cellEditor>
+                    </td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'CountryofMFR'">
+                      <td pEditableColumn (click)="onRowClick(i)">
+                        <p-cellEditor>
+                          <ng-template pTemplate="input">
+                            <div class="overflow-container">
+                                <p-dropdown  optionValue="value" [(ngModel)]="product.CountryofMFR" 
+                                  [options]="countriesOptions" id="CountryofMFR" optionLabel="label"  [filter]="true" appendTo="body"
+                                    #CountryofMFRDropdown  (onHide)="CountryofMFRDropdown.filterValue=''">
+                                </p-dropdown>
+                            </div>
+                          </ng-template>
+                          <ng-template pTemplate="output">
+                            {{ product.CountryofMFR }}
+                          </ng-template>
+                        </p-cellEditor>
+                      </td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'UOM'">
+                      <td pEditableColumn (click)="onRowClick(i)">
+                        <p-cellEditor>
+                          <ng-template pTemplate="input">
+                            <div class="overflow-container">
+                              <p-dropdown optionValue="value" [(ngModel)]="product.UOM" 
+                                [options]="UON_Options" id="UOM" optionLabel="label"  [filter]="true" appendTo="body"
+                                  #UOMDropdown  (onHide)="UOMDropdown.filterValue=''">
+                              </p-dropdown>
+                            </div>
+                          </ng-template>
+                          <ng-template pTemplate="output">
+                            {{ product.UOM }}
+                          </ng-template>
+                        </p-cellEditor>
+                      </td>
+                  </ng-container>
                   <ng-container *ngSwitchDefault>
-                    <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+                    <td pEditableColumn (click)="onRowClick(i)">
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
@@ -347,15 +437,15 @@
         </div>
 
 
-      </div>
-      <app-col-config [columns]="packColumns" [mandatoryColumns]="packMandatoryColumns"
-        style="position: absolute; right: 48px; bottom: 300px;" (finalColumns)="receiveData($event)"
-        [ConfigKey]="'PackGrid'"></app-col-config>
+      </div>      
 
       <div class="mt-1 packeditemsgrid">
-        <p-table [value]="packedItems" [responsiveLayout]="'scroll'" [style]="{'height':'15vh','overflow':'auto'}"
+        <app-col-config [columns]="packColumns" [mandatoryColumns]="packMandatoryColumns"
+        style="position: absolute; right: 4px; bottom: 225px;" (finalColumns)="receiveData($event)"
+        [ConfigKey]="'PackGrid'"></app-col-config>
+        <p-table [value]="packedItems" [responsiveLayout]="'scroll'" [style]="{'height':'21vh'}"
           class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
-          [scrollHeight]="'400px'" class="p-datatable-sm mt-3 mb-5">
+          [scrollHeight]="'195px'" class="p-datatable-sm mt-3 mb-5">
           <!-- Table Header -->
           <!-- Table Header -->
           <ng-template pTemplate="header">
@@ -539,14 +629,14 @@
 
 
         </p-table>
-        <div *ngIf="packedItems.length === 0" class="row text-center mt-5 mr-5">
+        <!-- <div *ngIf="packedItems.length === 0" class="row text-center mt-5 mr-5">
           <span class="text-center mr-5" style="color: #999;
       font-size: 18px;
       font-weight: 450;
       ">
             No data available.
           </span>
-        </div>
+        </div> -->
         <!-- No Data Template -->
 
       </div>

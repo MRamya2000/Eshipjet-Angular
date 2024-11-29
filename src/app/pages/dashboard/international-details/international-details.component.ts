@@ -13,6 +13,7 @@ export class InternationalDetailsComponent implements OnInit {
   InternationalAddInfo: any;
   EUCountriesList: any;
   isInternationalFlag: boolean = false;
+  countriesOptions: any;
   constructor(private dataService: GetAllDataService, private sharedService: SharedService,
     private cdr: ChangeDetectorRef, private defaultLocationService: DefaultLocationService) { }
   @Input() shipment!: any;
@@ -84,6 +85,7 @@ export class InternationalDetailsComponent implements OnInit {
   showOverlay;
   selectedProduct;
   displayProductDetails;
+  UON_Options=[{label: 'Select', value: '',},{ label: 'LBS', value: 'LB' }, { label: 'KGS', value: 'KG' }];
 
   ngOnInit(): void {
     this.resetForm();
@@ -185,7 +187,7 @@ export class InternationalDetailsComponent implements OnInit {
           ecc: internationalHU?.ItemInfo[i]?.ECCN ?? '',
           uom: internationalHU?.ItemInfo[i]?.UOM ?? '',
           currency: internationalHU?.ItemInfo[i]?.Currency ?? '',
-          countryOfMFR: internationalHU?.ItemInfo[i]?.CountryOfMFR ?? '',
+          CountryofMFR: internationalHU?.ItemInfo[i]?.CountryofMFR ?? '',
           harmonized: internationalHU?.ItemInfo[i]?.HTSCode ?? '',
           weight: internationalHU?.ItemInfo[i]?.UnitWeight ?? '',
           unitValue: internationalHU?.ItemInfo[i]?.UnitCost ?? '',
@@ -267,8 +269,19 @@ export class InternationalDetailsComponent implements OnInit {
         this.EUCountriesList = data?.eucountrylist?.map(item => item.code);
         const locationDetails = this.sharedService.getPlantedLocationDetail();
         this.InternationalAddInfo.CustomDecValCurrency = locationDetails?.Currency;
+        this.countriesOptions = data.countrylist.map((item: any) => ({
+          label: item.name,
+          value: item.code,
+          currency: item.currency,
+        }));
+        const defaultCountry = {
+          label: 'Select',
+          value: '',
+          currency: '',
+        };
+        this.countriesOptions.sort((a, b) => a.label.localeCompare(b.label));
+        this.countriesOptions.unshift(defaultCountry);
       }
-
     });
   }
 
@@ -287,18 +300,18 @@ export class InternationalDetailsComponent implements OnInit {
         // Assuming packedItems is initialized as an empty array
         this.packedItems = [];
         if (this.isInternationalFlag) {
-          let idCount = 0;
           // Prepare the new pack item based on the data received
+          let idCount = 0;
           for (let j = 0; j < internationalHU?.length; j++) {
-            idCount += 1;
             for (let i = 0; i < internationalHU?.[j]?.ItemsInfo.length; i++) {
+              idCount += 1;
               const newPackItem = {
                 HU: internationalHU[j]?.HU ?? '',
                 licenseNo: internationalHU[j]?.ItemsInfo[i]?.LicenseNo ?? '',
                 ecc: internationalHU[j]?.ItemsInfo[i]?.ECCN ?? '',
                 uom: internationalHU[j]?.ItemsInfo[i]?.UOM ?? '',
                 currency: internationalHU[j]?.ItemsInfo[i]?.Currency ?? '',
-                countryOfMFR: internationalHU[j]?.ItemsInfo[i]?.CountryofOrigin ?? '',
+                CountryofMFR: internationalHU[j]?.ItemsInfo[i]?.CountryofMFR ?? '',
                 harmonized: internationalHU[j]?.ItemsInfo[i]?.HTSCode ?? '',
                 weight: internationalHU[j]?.ItemsInfo[i]?.unitWeight ?? '',
                 unitValue: internationalHU[j]?.ItemsInfo[i]?.unitCost ?? '',

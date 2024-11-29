@@ -616,9 +616,24 @@
                                                         <input *ngSwitchCase="'Description'" pInputText maxlength="100"
                                                             [(ngModel)]="product[col.fieldName]"
                                                             style="text-align: left !important; width: 100%; box-sizing: border-box;" />
-                                                        <input *ngSwitchCase="'HTSCode'" pInputText maxlength="35"
+                                                        <input *ngSwitchCase="'HTSCode'" pInputText maxlength="15"
                                                             [(ngModel)]="product[col.fieldName]"
                                                             style="text-align: left !important; width: 100%; box-sizing: border-box;" />
+                                                            
+                                                        <input *ngSwitchCase="'Currency'" pInputText maxlength="3"
+                                                        [(ngModel)]="product[col.fieldName]"
+                                                        style="text-align: left !important; width: 100%; box-sizing: border-box;" />
+
+                                                        <p-dropdown  *ngSwitchCase="'CountryofMFR'" optionValue="value" [(ngModel)]="product[col.fieldName]" 
+                                                            [options]="countries" id="CountryofMFR" optionLabel="label"  [filter]="true" appendTo="body"
+                                                            [disabled]="isDisabled" #CountryofMFRDropdown  (onHide)="CountryofMFRDropdown.filterValue=''">
+                                                        </p-dropdown>
+
+                                                        <p-dropdown  *ngSwitchCase="'UOM'" optionValue="value" [(ngModel)]="product[col.fieldName]" 
+                                                        [options]="UON_Options" id="UOM" optionLabel="label"  [filter]="true" appendTo="body"
+                                                            [disabled]="isDisabled" #UOMDropdown  (onHide)="UOMDropdown.filterValue=''">
+                                                        </p-dropdown>
+
                                                         <div *ngSwitchDefault class="overflow-container">
                                                             <input pInputText [(ngModel)]="product[col.fieldName]"
                                                                 style="text-align: left !important; width: 100%; box-sizing: border-box;" />

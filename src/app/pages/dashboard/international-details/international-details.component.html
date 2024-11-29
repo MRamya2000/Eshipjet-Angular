@@ -156,9 +156,9 @@
             <th>Currency</th>
             <th>Country of MFR</th>
             <th>Harmonized Code</th>
-            <th>Weight</th>
-            <th>Quantity</th>
-            <th>Unit Value</th>
+            <th>Unit Weight</th>
+            <th>Qty</th>
+            <th>Unit Cost</th>
             <!-- <th>Action</th> -->
           </tr>
         </ng-template>
@@ -220,7 +220,10 @@
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.uom" class="textfieldstyling" />
+                    <p-dropdown optionValue="value" [(ngModel)]="item.uom" 
+                      [options]="UON_Options" id="UOM" optionLabel="label"  [filter]="true" appendTo="body"
+                       #UOMDropdown  (onHide)="UOMDropdown.filterValue=''">
+                    </p-dropdown>
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
@@ -232,7 +235,7 @@
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.currency" class="textfieldstyling" />
+                    <input pInputText [(ngModel)]="item.currency" maxlength="3" class="textfieldstyling" />
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
@@ -244,11 +247,14 @@
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.countryOfMFR" class="textfieldstyling" />
+                    <p-dropdown optionValue="value" [(ngModel)]="item.CountryofMFR"
+                    [options]="countriesOptions" id="countryOfOrigin" optionLabel="label"  [filter]="true" appendTo="body"
+                    #countryOfOriginDropdown  (onHide)="countryOfOriginDropdown.filterValue=''">
+                    </p-dropdown>
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
-                  {{item.countryOfMFR}}
+                  {{item.CountryofMFR}}
                 </ng-template>
               </p-cellEditor>
             </td>
@@ -256,7 +262,7 @@
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.harmonized" class="textfieldstyling" />
+                    <input pInputText [(ngModel)]="item.harmonized" maxlength="15" class="textfieldstyling" />
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
@@ -265,17 +271,43 @@
               </p-cellEditor>
             </td>
 
-            <td>
-              <!-- Input field for Weight -->
-              <input pInputText type="number" [(ngModel)]="item.weight" />
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <div class="overflow-container">
+                    <input pInputText type="number" [(ngModel)]="item.weight" />
+                  </div>
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ item.weight }}
+                </ng-template>
+              </p-cellEditor>
             </td>
-            <td>
-              <!-- Input field for Quantity -->
-              <input pInputText type="number" [(ngModel)]="item.totalQuantity" (input)="onChangeCustomDecVal()"/>
+
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <div class="overflow-container">
+                    <input pInputText type="number" [(ngModel)]="item.totalQuantity" (input)="onChangeCustomDecVal()"/>
+                  </div>
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ item.totalQuantity }}
+                </ng-template>
+              </p-cellEditor>
             </td>
-            <td>
-              <!-- Input field for Unit Value -->
-              <input pInputText type="number" [(ngModel)]="item.unitValue" (input)="onChangeCustomDecVal()" />
+
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <div class="overflow-container">
+                    <input pInputText type="number" [(ngModel)]="item.unitValue" (input)="onChangeCustomDecVal()" />
+                  </div>
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ item.unitValue }}
+                </ng-template>
+              </p-cellEditor>
             </td>
             <!-- <td>
             <img

@@ -230,14 +230,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "Product Code", fieldName: "ProductNo", fieldType: "Textbox", editable: true, visible: true },
     { header: "Description", fieldName: "Description", fieldType: "Textbox", editable: true, visible: true },
     { header: "Qty", fieldName: "Quantity", fieldType: "Textbox", editable: true, visible: true },
-    { header: "Balance", fieldName: "Balance", fieldType: "Textbox", editable: true, visible: false },
-    { header: "Partial", fieldName: "Partial", fieldType: "Textbox", editable: true, visible: false },
     { header: "DG", fieldName: "IsDG", fieldType: "Checkbox", editable: true, visible: false },
     { header: 'EPC-RFID No', fieldName: 'epc', fieldType: 'Textbox', editable: true, visible: true, datatype: 'text' },
     { header: "Unit Cost", fieldName: "UnitCost", fieldType: "Textbox", editable: true, visible: false },
     { header: "Unit Weight", fieldName: "UnitWeight", fieldType: "Textbox", editable: true, visible: true },
     { header: "Dimensions", fieldName: "Dimension", fieldType: "Textbox", editable: true, visible: true },
-    { header: "HTS", fieldName: "HTSCode", fieldType: "Textbox", editable: true, visible: false },
+    { header: "Harmonized Code", fieldName: "HTSCode", fieldType: "Textbox", editable: true, visible: false },
     { header: "ECCN", fieldName: "ECCN", fieldType: "Textbox", editable: true, visible: false },
     { header: "UN No", fieldName: "UN", fieldType: "Textbox", editable: true, visible: false },
     { header: "Class", fieldName: "Class", fieldType: "Textbox", editable: true, visible: false },
@@ -246,11 +244,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "Serial", fieldName: "IsSerial", fieldType: "Checkbox", editable: true, visible: false },
     { header: "Batch", fieldName: "IsBatch", fieldType: "Checkbox", editable: true, visible: false },
     { header: "Stackable", fieldName: "IsStackable", fieldType: "Checkbox", editable: true, visible: false },
-    { header: "Country of Origin", fieldName: "CountryofOrigin", fieldType: "Textbox", editable: true, visible: false },
+    { header: "Country of MFR", fieldName: "CountryofMFR", fieldType: "Textbox", editable: true, visible: false },
     { header: "Currency", fieldName: "Currency", fieldType: "Textbox", editable: true, visible: false },
     { header: "License No", fieldName: "LicenseNo", fieldType: "Textbox", editable: true, visible: false },
     { header: "UOM", fieldName: "UOM", fieldType: "Textbox", editable: true, visible: false },
   ];
+
+  UON_Options=[{label: 'Select', value: '',},{ label: 'LBS', value: 'LB' }, { label: 'KGS', value: 'KG' }];
   shipLabelConfirmPopUpVisible: boolean = false;
   shipLabelConfirmFieldsData: any = {};
   addressBook: any;
@@ -707,11 +707,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }));
     const defaultCountry = {
       label: 'Select',
-      value: 'Select',
-      currency: 'Select',
+      value: '',
+      currency: '',
     };
-    this.countries.unshift(defaultCountry);
     this.countries.sort((a, b) => a.label.localeCompare(b.label));
+    this.countries.unshift(defaultCountry);
     this.carriers = this.LocationMasterData.carrierconfiguration
       .filter(
         (item: any) => this.LocationMasterData.xLocationId === item.LocationId
@@ -1322,8 +1322,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     for (const [index, product] of this.products.entries()) {
       // Check if all fields in the row are filled
-      const isRowComplete =
-        product.ProductNo && product.Quantity && product.UnitWeight;
+      const isRowComplete = (product.ProductNo && product.Quantity && product.Description && product.UnitWeight);
 
       // If all fields are filled in this row, mark as having at least one complete row
       if (isRowComplete) {
@@ -1331,8 +1330,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       }
 
       // Check if the row has partial data (some fields are filled, but not all)
-      const hasPartialData =
-        product.ProductNo || product.Quantity || product.UnitWeight;
+      const hasPartialData = (product.ProductNo || product.Quantity || product.Description|| product.UnitWeight);
 
       // If there is partial data but the row isn't fully complete, return an error
       if (hasPartialData && !isRowComplete) {
@@ -1340,12 +1338,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
           this.showError(`Product Code is required at row ${index + 1}.`);
           return false;
         }
-        if (!product.Quantity) {
-          this.showError(`Quantity is required at row ${index + 1}.`);
-          return false;
-        }
         if (!product.Description) {
           this.showError(`Description is required at row ${index + 1}.`);
+          return false;
+        }
+        if (!product.Quantity) {
+          this.showError(`Quantity is required at row ${index + 1}.`);
           return false;
         }
         if (!product.UnitWeight) {
@@ -1585,21 +1583,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     if (!this.validateProducts()) {
       return false;
     }
-
-    const validProducts = this.products
-      .filter(product =>
-        product.product &&
-        product.totalQuantity > 0 &&
-        product.balanceQuantity >= 0 &&
-        product.partialQuantity >= 0
-      )
-      .map(product => {
-        // Update partialQuantity to balanceQuantity for payload
-        return {
-          ...product,
-          partialQuantity: product.balanceQuantity,
-        };
-      });
     // Convert weight to the common unit and calculate the total weight
     const totalWeight = this.products
       .filter(product => parseInt(product.Quantity) > 0) // Filter for items with a quantity greater than 0
@@ -1627,7 +1610,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       })),
       SpecialServices: {},
       Weight: totalWeight,
-      Weightunits: "LBS", // Set the total weight, rounded to 2 decimal places // Use dimension units from the first product
+      Weightunits: "LB", // Set the total weight, rounded to 2 decimal places // Use dimension units from the first product
       id: this.idforHU,
       IsInternal: true,
     };
@@ -1639,17 +1622,17 @@ export class ShipRequestModalComponent implements AfterContentInit {
         // Mapping ItemsInfo from response to package structure
         const newPackages = [{
           ItemsInfo: res.ItemsInfo.map(item => ({
-            ItemNo: item.ItemNo,
-            ProductNo: item.ProductNo,
-            Description: item.Description || '',
+            ItemNo: item?.ItemNo || '',
+            ProductNo: item?.ProductNo || '',
+            Description: item?.Description || '',
             IsDG: false,
-            UnitCost: item.UnitCost,  // Map UnitCost if needed
-            UnitWeight: item.UnitWeight,
-            Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension),
-            HTSCode: item.HTSCode,
+            UnitCost: item?.UnitCost || '',  // Map UnitCost if needed
+            UnitWeight: item?.UnitWeight || '',
+            Dimension: item?.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension),
+            HTSCode: item?.HTSCode || '',
             ECCN: item?.ECCN || '',
             UN: '',
-            Class: this.defaultClassValue,
+            Class: this.defaultClassValue || '',
             NMFC: '',
             Category: '',
             IsSerial: null,
@@ -1657,14 +1640,15 @@ export class ShipRequestModalComponent implements AfterContentInit {
             IsStackable: null,
             IsActive: true,
             LocationId: '',
-            id: item.id || 1,
+            id: item?.id || 1,
             Sno: 1,
-            Quantity: item.Quantity,
-            Partial: item.Quantity,
+            Quantity: item?.Quantity || '',
+            Partial: item?.Quantity || '',
             Balance: 0,
-            CountryofOrigin:  item?.CountryofOrigin || '',
+            CountryofMFR:  item?.CountryofMFR || '',
             Currency:  item?.Currency || '',
             LicenseNo:  item?.LicenseNo || '',
+            UOM: item?.UOM || '',
           })),
           SpecialServices: {},  // Retain special services if needed
           Weightunits: res.Weightunits || '',
@@ -1728,12 +1712,41 @@ export class ShipRequestModalComponent implements AfterContentInit {
       };
     }
     if (this.validateForm('save')) {
-      this.shipment.Items = this.products.filter(
-        (product) => product.ProductNo
-      );
-      this.shipment.Items.forEach(item => {
-        item.Dimension = item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension)
-      });
+      this.shipment.Items = [];
+      this.products.forEach(product=>{
+        if(product.ProductNo){
+          const mapped_product={
+            ItemNo: product?.ItemNo || '',
+            ProductNo: product?.ProductNo || '',
+            Description: product?.Description || '',
+            IsDG: product?.IsDG || '',
+            UnitCost: product?.UnitCost || "", 
+            UnitWeight: product?.UnitWeight,
+            HTSCode: product?.HTSCode || "",
+            ECCN: product?.ECCN || '',
+            UN: product?.UN || '',
+            Class: product?.Class || this.defaultClassValue,
+            NMFC: product?.NMFC || '',
+            Category: product?.Category || '',
+            IsSerial: product?.IsSerial || '',
+            IsBatch: product?.IsBatch || '',
+            IsStackable: product?.IsStackable || '',
+            IsActive: product?.IsActive || '',
+            LocationId: product?.LocationId || '',
+            Sno: product?.Sno || '',
+            Quantity: product?.Quantity || '',
+            Partial: Number(product?.Quantity) || '',
+            Balance: product?.Balance || '',
+            UOM: product?.UOM || '',
+            Harmonized: product.HTSCode || "",
+            LicenseNo: product?.LicenseNo || "",
+            CountryofMFR: product?.CountryofMFR || "",
+            Currency: product?.Currency || "",
+            Dimension: product?.Dimension === 'Select' ? '' : (product.Dimension?.match(/\(([^)]+)\)/)?.[1] || product.Dimension) || ''
+          }
+          this.shipment.Items.push(mapped_product)
+        }
+      })
       this.shipment.HeaderInfo.Status = 'Open';
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
       this.shipment.HeaderInfo.ShipDate = this.updateShipDate(this.shipment); // Assign the formatted date
@@ -1745,14 +1758,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
         } else {
           this.makeShipRequestUpdateCall();
         }
-
       }
       else {
         console.log(this.shipment);
         this.displaybuyPopup = true;
         this.showSidebarOverlay = true;
       }
-
     }
   }
 
@@ -1900,7 +1911,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         epc: product.epc || this.products[this.selectedRowIndex].epc,
         IsActive: product.IsActive !== undefined ? product.IsActive : this.products[this.selectedRowIndex].IsActive,
         id: product.id || this.products[this.selectedRowIndex].id,
-        CountryofOrigin: product.CountryofOrigin || this.products[this.selectedRowIndex].CountryofOrigin,
+        CountryofMFR: product.CountryofOrigin || this.products[this.selectedRowIndex].CountryofOrigin,
         Currency: product.Currency || this.products[this.selectedRowIndex].Currency,
         LicenseNo: product.LicenseNo || this.products[this.selectedRowIndex].LicenseNo
       };
@@ -1933,7 +1944,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         epc: product.epc,
         IsActive: product.IsActive,
         id: product.id,
-        CountryofOrigin: product.CountryofOrigin,
+        CountryofMFR: product.CountryofOrigin,
         Currency: product.Currency,
         LicenseNo: product.LicenseNo
       };
@@ -2914,9 +2925,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       }
 
       // Check if ShipFrom and ShipTo countries are different for International shipment
-      const shipFromCountry = this.shipment.ShipFrom.COUNTRY;
-      const shipToCountry = this.shipment.ShipTo.COUNTRY;
-      this.shipment.HeaderInfo.IsDutiable = !(this.Original_LocationMasterData.eucountrylist.includes(shipFromCountry) && this.Original_LocationMasterData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+      
       this.shipment.HeaderInfo.InsuranceAmount = "";
       this.shipment.HeaderInfo.InsuranceCurrency = "";
       this.shipment.HeaderInfo.Currency = "";
@@ -2937,34 +2946,34 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.shipment.InternationalDetails = {
           ItemInfo: this.shipment.Packages.map(item => {
             return item.ItemsInfo.map((pkg , pkgIndex)=> ({
-              HU: pkg.HU,
-              ItemNo: pkg.ItemNo,
-              ProductNo: pkg.ProductNo,
-              Description: pkg.Description,
-              IsDG: pkg.IsDG,
-              UnitCost: pkg.UnitCost || "", 
-              UnitWeight: pkg.UnitWeight,
-              HTSCode: pkg.HTSCode || "",
-              ECCN: pkg.ECCN,
-              UN: pkg.UN,
-              Class: pkg.Class || this.defaultClassValue,
-              NMFC: pkg.NMFC,
-              Category: pkg.Category,
-              IsSerial: pkg.IsSerial,
-              IsBatch: pkg.IsBatch,
-              IsStackable: pkg.IsStackable,
-              IsActive: pkg.IsActive,
-              LocationId: pkg.LocationId,
+              HU: pkg?.HU || '',
+              ItemNo: pkg?.ItemNo || '',
+              ProductNo: pkg?.ProductNo || '',
+              Description: pkg?.Description || '',
+              IsDG: pkg?.IsDG || '',
+              UnitCost: pkg?.UnitCost || "", 
+              UnitWeight: pkg?.UnitWeight,
+              HTSCode: pkg?.HTSCode || "",
+              ECCN: pkg?.ECCN || '',
+              UN: pkg?.UN || '',
+              Class: pkg?.Class || this.defaultClassValue,
+              NMFC: pkg?.NMFC || '',
+              Category: pkg?.Category || '',
+              IsSerial: pkg?.IsSerial || '',
+              IsBatch: pkg?.IsBatch || '',
+              IsStackable: pkg?.IsStackable || '',
+              IsActive: pkg?.IsActive || '',
+              LocationId: pkg?.LocationId || '',
               id: pkgIndex + 1,
-              Sno: pkg.Sno,
-              Quantity: pkg.Quantity,
-              Partial: Number(pkg.Quantity),
-              Balance: pkg.Balance,
-              UOM: pkg.UOM || 'LB',
-              Harmonized: pkg.HTSCode || "",
-              LicenseNo: pkg.LicenseNo || "",
-              CountryOfMFR: pkg.CountryofOrigin || "",
-              Currency: pkg.Currency || ""
+              Sno: pkg?.Sno || '',
+              Quantity: pkg?.Quantity || '',
+              Partial: Number(pkg?.Quantity) || '',
+              Balance: pkg?.Balance || '',
+              UOM: pkg?.UOM || "",
+              Harmonized: pkg?.HTSCode || "",
+              LicenseNo: pkg?.LicenseNo || "",
+              CountryofMFR: pkg?.CountryofMFR || "",
+              Currency: pkg?.Currency || ""
             }));
           }).flat(),
         
@@ -3010,12 +3019,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.Shipper.VAT= '';
       this.shipment.Shipper.EORI= '';
       this.shipment.Shipper.LocationType= '';
-      if(this.shipment.HeaderInfo.IsDutiable){
-        if (!this.validateInternationalForm(this.shipment)){
-          return
-        };
-      }
-
+     
       // Ensure dimensions are provided in Packages
       // this.shipment.Packages = this.shipment.Packages.map(pkg => {
       //   if (!pkg.Dimension || pkg.Dimension === "") {
@@ -3694,58 +3698,19 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.overlayPanel.hide();
   }
 
-  // SaveAndShip(): void {
-  //   // const isValid = this.validateProducts();
-  //   if (Object.keys(this.returnLabelpopUpSavedData).length && this.returnLabelChecked) {
-  //     this.shipment.ShipFrom = { ...this.returnLabelpopUpSavedData };
-  //     this.shipment.ShipmentSpecialServiceTyeps = ["RETURN"];
-  //     this.shipment.Shipper = { ...this.returnLabelpopUpSavedData };
-  //   }
-  //   if (this.validateForm()) {
-  //     this.shipment.Items = this.products.filter(
-  //       (product) => product.ProductNo
-  //     );
-  //     this.shipment.HeaderInfo.Status = 'Open';
-  //     this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
-
-  //     // Check if there are any packages
-  //     if (this.shipment.Packages && this.shipment.Packages.length > 0) {
-  //       // Clear the Items if there are any Packages
-  //       this.shipment.Items = [];
-  //     }
-  //     this.xfservice.saveShipRequest(this.shipment).subscribe(
-  //       {
-  //         next: (response) => {
-  //           this.triggerMail(response.DocumentNumber);
-  //           if (response) {
-  //             this.shipment.HeaderInfo.DocumentNumber = response.DocumentNumber;
-  //             console.log("Here");
-  //             // const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
-  //             // alertSound.play().catch(error => {
-  //             //     console.error("Error playing sound:", error);
-  //             // });
-  //             console.log(this.shipment);
-  //             this.packAllItems(this.shipment, "SaveAndShip")
-
-  //           } else {
-  //             this.warningPopup.showWarning('failed to save');
-  //           }
-
-
-  //         },
-  //         error: (err) => {
-  //           this.warningPopup.showWarning('failed to save');
-
-  //         },
-  //       });
-
-
-
-
-  //   }
-  // }
-
   SaveAndShip(): void {
+    const filterProducts = this.products.filter(product =>
+      (product?.ProductNo || product?.ItemNo) &&
+      product?.Description
+    )
+    const shipFromCountry = this.shipment.ShipFrom.COUNTRY;
+    const shipToCountry = this.shipment.ShipTo.COUNTRY;
+    this.shipment.HeaderInfo.IsDutiable = !(this.Original_LocationMasterData.eucountrylist.includes(shipFromCountry) && this.Original_LocationMasterData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+    if(this.shipment.HeaderInfo.IsDutiable){
+      if (!this.validateInternationalForm(filterProducts)){
+        return
+      };
+    }
     // Check if the carrier shipment failed previously
     if (this.carrierFailed) {
       console.log('Retrying carrier shipment...');
@@ -3991,17 +3956,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   mapItemFromPackage() {
-
-
     if (!(this.shipment?.Items)) {
       this.shipment.Items = []
     }
-
     if ((this.shipment?.Items.length == 0)) {
       const items = this.shipment.Packages.flatMap(pkg => pkg.ItemsInfo || []);
       this.shipment.Items = [...this.shipment?.Items, ...items];
     }
-
   }
 
   loadShipRequest() {
@@ -4025,7 +3986,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.shipment.CarrierDetails.ServiceName=ServiceName;
         this.mapItemFromPackage();
         this.products = [...this.shipment.Items, ...this.products];
-
         if (this.parameterId.toString().startsWith('View')) {
           this.isFooterButtonEnable = false;
           this.docNoDisplayFlag = true;
@@ -4099,41 +4059,37 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   validateInternationalForm(formData: any): boolean {
-    if (!formData.HeaderInfo.Incoterm) {
-      this.warningPopup.showWarning('Please Enter IncoTerm');
-      return false;
-    }
-    for (let i = 0; i < formData?.InternationalDetails?.ItemInfo.length; i++) {
-      if (!formData.InternationalDetails?.ItemInfo[i]?.UOM) {
-        this.warningPopup.showWarning('Please Enter Item UOM');
+    for (let i = 0; i < formData?.length; i++) {
+      if (!formData?.[i]?.Description) {
+        this.warningPopup.showWarning(`Please Enter Item Description at row ${i + 1}`);
         return false;
       }
-      if (!formData.InternationalDetails?.ItemInfo[i]?.Currency) {
-        this.warningPopup.showWarning('Please Enter Item Currency');
+      if (!formData?.[i]?.Quantity) {
+        this.warningPopup.showWarning(`Please Enter Item Quantity at row ${i + 1}`);
         return false;
       }
-      if (!formData.InternationalDetails?.ItemInfo[i]?.Description) {
-        this.warningPopup.showWarning('Please Enter Item Description');
+      if (!formData?.[i]?.UnitCost) {
+        this.warningPopup.showWarning(`Please Enter Item Unit Cost at row ${i + 1}`);
         return false;
       }
-      if (!formData.InternationalDetails?.ItemInfo[i]?.CountryOfMFR) {
-        this.warningPopup.showWarning('Please Enter Item Country of MFR');
+      if (!formData?.[i]?.UnitWeight) {
+        this.warningPopup.showWarning(`Please Enter Item Weight at row ${i + 1}`);
         return false;
       }
-      if (!formData.InternationalDetails?.ItemInfo[i]?.Harmonized) {
-        this.warningPopup.showWarning('Please Enter Item Harmonize Code');
+      if (!formData?.[i]?.HTSCode) {
+        this.warningPopup.showWarning(`Please Enter Item Harmonized Code at row ${i + 1}`);
         return false;
       }
-      if (!formData.InternationalDetails?.ItemInfo[i]?.UnitWeight) {
-        this.warningPopup.showWarning('Please Enter Item Weight');
+      if (!formData?.[i]?.CountryofMFR) {
+        this.warningPopup.showWarning(`Please Enter Item Country of MFR at row ${i + 1}`);
         return false;
       }
-      if (!formData.InternationalDetails?.ItemInfo[i]?.Quantity) {
-        this.warningPopup.showWarning('Please Enter Item Quantity');
+      if (!formData?.[i]?.Currency) {
+        this.warningPopup.showWarning(`Please Enter Item Currency at row ${i + 1}`);
         return false;
       }
-      if (!formData.InternationalDetails?.ItemInfo[i]?.UnitCost) {
-        this.warningPopup.showWarning('Please Enter Item Unit Cost');
+      if (!formData?.[i]?.UOM) {
+        this.warningPopup.showWarning(`Please Enter Item UOM at row ${i + 1}`);
         return false;
       }
     }

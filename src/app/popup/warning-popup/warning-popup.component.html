@@ -48,10 +48,10 @@
       </div>
       <div class="flex justify-content-center font-medium text-lg  mt-4 m-3">
         <i class="pi pi-info-circle text-lg mt-1 mr-2 p-confirm-dialog-icon warnicon"></i>
-        <div class="mt-0">{{ message }}</div>
+        <div class="mt-0 warningMessage">{{ message }}</div>
       </div>
       <hr />
-      <p-button label="OK"  class="custom-button btnbg" (click)="clearWarnings()" />
+      <button  class="btnWarning btnOk" (click)="clearWarnings()">OK</button>
     </div>
   </p-dialog>
 
