@@ -10,8 +10,12 @@
   align-items: center;
   width: 100%;
   padding: 6.5px;
+  padding-left: 0px;
+  padding-top: 18px;
 }
-
+::ng-deep .p-tieredmenu .p-menuitem-link:focus{
+  box-shadow: none !important;
+}
 .close-icon-container {
   position: absolute; 
   top: 0; 
@@ -20,6 +24,7 @@
   align-items: center;
   cursor: pointer; 
   padding: 22px;
+  height: 70px !important;
   border-left: 1px solid gray; 
   background-color: transparent; 
   transition: background-color 0.3s; 
@@ -39,7 +44,7 @@
 }
 
 .close-icon-tag {
-  padding-top: 8px !important;
+  padding-top: 18px !important;
 }
 
 ::ng-deep .p-datatable-thead>tr>th {
@@ -661,6 +666,8 @@ padding: 1rem;
 padding-top: 0.5rem;
 padding-bottom: 0.5rem;
 box-shadow: none !important;
+padding-left: 20px;
+    padding-right: 5px;
 }
 
 ::ng-deep .p-dropdown {
@@ -678,6 +685,7 @@ justify-content: space-between;
 padding: 0.5rem 1.5rem 1rem 2rem !important;
 margin: 0px !important;
 padding-bottom: 9px !important;
+padding-left: 20px !important;
 }
 
 ::ng-deep .p-fluid {

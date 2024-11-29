@@ -19,6 +19,9 @@
     table-layout: fixed !important; /* Ensures columns maintain equal width */
     width: 100% !important; /* Full width */
   }
+  ::ng-deep .businessPatnerGrid .p-datatable-wrapper{
+    height: 29vh !important;
+}
   .p-datatable-sm th:nth-child(1), .p-datatable-sm td:nth-child(1) { width: 5%; }
 
   .p-table .p-datatable-tbody > tr:first-child {
@@ -85,10 +88,6 @@
     background-color: #fff !important;
 }
 
-:host ::ng-deep .p-datatable-wrapper{
-  height: 78vh !important;
-}
-
 // @media screen and (min-width: 1200px) and (max-height: 800px) {
 //   :host ::ng-deep .p-datatable-wrapper{
 //     height: 100vh !important;
@@ -104,6 +103,3 @@
   z-index: 1000; /* Ensure it’s on top of other content */
 }
 
-::ng-deep .businessPatnerGrid.p-datatable-wrapper{
-    height: 29vh !important;
-}
