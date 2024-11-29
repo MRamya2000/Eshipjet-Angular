@@ -247,14 +247,14 @@
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <p-dropdown optionValue="value" [(ngModel)]="item.countryOfMFR"
+                    <p-dropdown optionValue="value" [(ngModel)]="item.CountryofMFR"
                     [options]="countriesOptions" id="countryOfOrigin" optionLabel="label"  [filter]="true" appendTo="body"
                     #countryOfOriginDropdown  (onHide)="countryOfOriginDropdown.filterValue=''">
                     </p-dropdown>
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
-                  {{item.countryOfMFR}}
+                  {{item.CountryofMFR}}
                 </ng-template>
               </p-cellEditor>
             </td>

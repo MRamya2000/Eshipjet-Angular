@@ -244,7 +244,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "Serial", fieldName: "IsSerial", fieldType: "Checkbox", editable: true, visible: false },
     { header: "Batch", fieldName: "IsBatch", fieldType: "Checkbox", editable: true, visible: false },
     { header: "Stackable", fieldName: "IsStackable", fieldType: "Checkbox", editable: true, visible: false },
-    { header: "Country of MFR", fieldName: "CountryofOrigin", fieldType: "Textbox", editable: true, visible: false },
+    { header: "Country of MFR", fieldName: "CountryofMFR", fieldType: "Textbox", editable: true, visible: false },
     { header: "Currency", fieldName: "Currency", fieldType: "Textbox", editable: true, visible: false },
     { header: "License No", fieldName: "LicenseNo", fieldType: "Textbox", editable: true, visible: false },
     { header: "UOM", fieldName: "UOM", fieldType: "Textbox", editable: true, visible: false },
@@ -1645,7 +1645,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
             Quantity: item?.Quantity || '',
             Partial: item?.Quantity || '',
             Balance: 0,
-            CountryofOrigin:  item?.CountryofOrigin || '',
+            CountryofMFR:  item?.CountryofMFR || '',
             Currency:  item?.Currency || '',
             LicenseNo:  item?.LicenseNo || '',
             UOM: item?.UOM || '',
@@ -1740,7 +1740,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
             UOM: product?.UOM || '',
             Harmonized: product.HTSCode || "",
             LicenseNo: product?.LicenseNo || "",
-            CountryOfMFR: product?.CountryofOrigin || "",
+            CountryofMFR: product?.CountryofMFR || "",
             Currency: product?.Currency || "",
             Dimension: product?.Dimension === 'Select' ? '' : (product.Dimension?.match(/\(([^)]+)\)/)?.[1] || product.Dimension) || ''
           }
@@ -1911,7 +1911,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         epc: product.epc || this.products[this.selectedRowIndex].epc,
         IsActive: product.IsActive !== undefined ? product.IsActive : this.products[this.selectedRowIndex].IsActive,
         id: product.id || this.products[this.selectedRowIndex].id,
-        CountryofOrigin: product.CountryofOrigin || this.products[this.selectedRowIndex].CountryofOrigin,
+        CountryofMFR: product.CountryofOrigin || this.products[this.selectedRowIndex].CountryofOrigin,
         Currency: product.Currency || this.products[this.selectedRowIndex].Currency,
         LicenseNo: product.LicenseNo || this.products[this.selectedRowIndex].LicenseNo
       };
@@ -1944,7 +1944,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         epc: product.epc,
         IsActive: product.IsActive,
         id: product.id,
-        CountryofOrigin: product.CountryofOrigin,
+        CountryofMFR: product.CountryofOrigin,
         Currency: product.Currency,
         LicenseNo: product.LicenseNo
       };
@@ -2977,7 +2977,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
               UOM: pkg?.UOM || "",
               Harmonized: pkg?.HTSCode || "",
               LicenseNo: pkg?.LicenseNo || "",
-              CountryOfMFR: pkg?.CountryofOrigin || "",
+              CountryofMFR: pkg?.CountryofMFR || "",
               Currency: pkg?.Currency || ""
             }));
           }).flat(),
@@ -3964,25 +3964,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
     if (!(this.shipment?.Items)) {
       this.shipment.Items = []
     }
-    else{
-      //temporary fix for CountryOfMFR key mismatch
-      this.shipment.Items.forEach(item=>{
-        if(!item?.CountryofOrigin && item?.CountryOfMFR ){
-          item.CountryofOrigin=item.CountryOfMFR;
-          delete item.CountryOfMFR;
-        }
-      });
-    }
     if ((this.shipment?.Items.length == 0)) {
       const items = this.shipment.Packages.flatMap(pkg => pkg.ItemsInfo || []);
       this.shipment.Items = [...this.shipment?.Items, ...items];
-      //temporary fix for CountryOfMFR key mismatch
-      this.shipment.Items.forEach(item=>{
-        if(!item?.CountryofOrigin && item?.CountryOfMFR ){
-          item.CountryofOrigin=item.CountryOfMFR;
-          delete item.CountryOfMFR;
-        }
-      });
     }
   }
 
@@ -4101,7 +4085,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.warningPopup.showWarning(`Please Enter Item Harmonized Code at row ${i + 1}`);
         return false;
       }
-      if (!formData?.[i]?.CountryofOrigin) {
+      if (!formData?.[i]?.CountryofMFR) {
         this.warningPopup.showWarning(`Please Enter Item Country of MFR at row ${i + 1}`);
         return false;
       }

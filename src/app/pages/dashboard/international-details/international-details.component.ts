@@ -187,7 +187,7 @@ export class InternationalDetailsComponent implements OnInit {
           ecc: internationalHU?.ItemInfo[i]?.ECCN ?? '',
           uom: internationalHU?.ItemInfo[i]?.UOM ?? '',
           currency: internationalHU?.ItemInfo[i]?.Currency ?? '',
-          countryOfMFR: internationalHU?.ItemInfo[i]?.CountryOfMFR ?? '',
+          CountryofMFR: internationalHU?.ItemInfo[i]?.CountryofMFR ?? '',
           harmonized: internationalHU?.ItemInfo[i]?.HTSCode ?? '',
           weight: internationalHU?.ItemInfo[i]?.UnitWeight ?? '',
           unitValue: internationalHU?.ItemInfo[i]?.UnitCost ?? '',
@@ -300,18 +300,18 @@ export class InternationalDetailsComponent implements OnInit {
         // Assuming packedItems is initialized as an empty array
         this.packedItems = [];
         if (this.isInternationalFlag) {
-          let idCount = 0;
           // Prepare the new pack item based on the data received
+          let idCount = 0;
           for (let j = 0; j < internationalHU?.length; j++) {
-            idCount += 1;
             for (let i = 0; i < internationalHU?.[j]?.ItemsInfo.length; i++) {
+              idCount += 1;
               const newPackItem = {
                 HU: internationalHU[j]?.HU ?? '',
                 licenseNo: internationalHU[j]?.ItemsInfo[i]?.LicenseNo ?? '',
                 ecc: internationalHU[j]?.ItemsInfo[i]?.ECCN ?? '',
                 uom: internationalHU[j]?.ItemsInfo[i]?.UOM ?? '',
                 currency: internationalHU[j]?.ItemsInfo[i]?.Currency ?? '',
-                countryOfMFR: internationalHU[j]?.ItemsInfo[i]?.CountryofOrigin ?? '',
+                CountryofMFR: internationalHU[j]?.ItemsInfo[i]?.CountryofMFR ?? '',
                 harmonized: internationalHU[j]?.ItemsInfo[i]?.HTSCode ?? '',
                 weight: internationalHU[j]?.ItemsInfo[i]?.unitWeight ?? '',
                 unitValue: internationalHU[j]?.ItemsInfo[i]?.unitCost ?? '',

@@ -306,19 +306,19 @@
                       </p-cellEditor>
                     </td>
                   </ng-container>
-                  <ng-container *ngSwitchCase="'CountryofOrigin'">
+                  <ng-container *ngSwitchCase="'CountryofMFR'">
                       <td pEditableColumn (click)="onRowClick(i)" class="align-right">
                         <p-cellEditor>
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
-                                <p-dropdown  optionValue="value" [(ngModel)]="product.CountryofOrigin" 
-                                  [options]="countriesOptions" id="countryOfOrigin" optionLabel="label"  [filter]="true" appendTo="body"
-                                    #countryOfOriginDropdown  (onHide)="countryOfOriginDropdown.filterValue=''">
+                                <p-dropdown  optionValue="value" [(ngModel)]="product.CountryofMFR" 
+                                  [options]="countriesOptions" id="CountryofMFR" optionLabel="label"  [filter]="true" appendTo="body"
+                                    #CountryofMFRDropdown  (onHide)="CountryofMFRDropdown.filterValue=''">
                                 </p-dropdown>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
-                            {{ product.CountryofOrigin }}
+                            {{ product.CountryofMFR }}
                           </ng-template>
                         </p-cellEditor>
                       </td>

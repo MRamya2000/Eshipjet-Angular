@@ -726,7 +726,7 @@ export class ShipNowComponent {
           UOM: item?.uom ?? 'LB',
           Harmonized: item.harmonized,
           LicenseNo: item.licenseNo,
-          CountryOfMFR: item.countryOfMFR,
+          CountryofMFR: item.CountryofMFR,
           Currency: item?.currency ?? this.defaultLocationDeatils?.Currency,
         })) || [{
           HU: '',
@@ -756,7 +756,7 @@ export class ShipNowComponent {
           UOM: '',
           Harmonized: '',
           LicenseNo: '',
-          CountryOfMFR: '',
+          CountryofMFR: '',
           Currency: '',
         }],
         TermsofShipment: additionalInfoData?.IncoTerm ?? '',
@@ -2065,14 +2065,14 @@ unmatchedArray:any = [];
         return false;
       }
       if (!formData.InternationalDetails?.[i]?.uom) {
-        this.warningPopup.showWarning('Please Enter International Item UOM');
+        this.warningPopup.showWarning(`Please Enter International Item UOM at row ${i+1}`);
         return false;
       }
       if (!formData.InternationalDetails?.[i]?.currency) {
         this.warningPopup.showWarning(`Please Enter International Item Currency at row ${i+1}`);
         return false;
       }
-      if (!formData.InternationalDetails?.[i]?.countryOfMFR) {
+      if (!formData.InternationalDetails?.[i]?.CountryofMFR) {
         this.warningPopup.showWarning(`Please Enter International Item Country of MFR  at row ${i+1}`);
         return false;
       }
