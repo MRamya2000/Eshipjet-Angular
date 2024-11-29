@@ -381,7 +381,7 @@ onDropdownChange(event,data:any = {}){
     }else{
       dropDownValObj[data?.optionValue]=event?.value;
     }
-    data?.bindField.push(data?.optionValue)
+    data?.bindField?.push(data?.optionValue)
     selectedOptData = data?.bindData ? this.mapObjectUsingFromFields(selectedOptData, data?.bindField) : {
                         ...dropDownValObj
                        };
