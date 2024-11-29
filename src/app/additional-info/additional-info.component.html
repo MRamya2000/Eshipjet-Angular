@@ -1,7 +1,7 @@
 <div class="additional-info-css">
     <div class="grid m-0 mb-3">
         <!-- Row 1 -->
-        <div class="col-3 pt-0">
+        <div class="col-3 pt-0 ps-0">
             <label for="po">PO No</label>
             <input pInputText id="po" [(ngModel)]="additionalInfo.PONo"/>
         </div>
@@ -13,7 +13,7 @@
             <label for="salesorder">SO No</label>
             <input pInputText id="salesorder" [(ngModel)]="additionalInfo.SONo"/>
         </div>
-        <div class="col-3 pt-0 pl-0">
+        <div class="col-3 pt-0 pe-0">
             <label for="references">References</label>
             <p-dropdown class="ngprime-dropdown" [options]="referenceOptions" [(ngModel)]="additionalInfo.References"
                 id="references" [style]="{ minWidth: '50px', width: '80%' }"></p-dropdown>
@@ -22,7 +22,7 @@
 <div class="grid m-0 mb-3">
    
 
-    <div class="col-3 pt-0">
+    <div class="col-3 pt-0 ps-0">
         <label for="prefix"> Prefix </label>
         <input pInputText id="prefix" [(ngModel)]="additionalInfo.Prefix"/>
     </div>
@@ -33,13 +33,13 @@
             id="transportationmode" [style]="{ minWidth: '50px', width: '80%' }"></p-dropdown>
     </div>
 
-    <div class="col-3 pt-0 pl-0">
+    <div class="col-3 pt-0">
         <label for="movecode">Move Code</label>
         <p-dropdown [options]="moveCodeOptions" [(ngModel)]="additionalInfo.MoveCode" id="movecode"
             [style]="{ minWidth: '50px', width: '80%' }"></p-dropdown>
     </div>
 
-    <div class="col-3 pt-0">
+    <div class="col-3 pt-0 pe-0">
         <label for="shipmentmethod">Shipment Method</label>
         <p-dropdown [options]="shipmentMethodOptions" [(ngModel)]="additionalInfo.ShipmentMethod" id="shipmentmethod"
             [style]="{ minWidth: '50px', width: '80%' }"></p-dropdown>
@@ -47,7 +47,7 @@
 </div>
 <div class="grid m-0 mb-3">
 
-    <div class="col-3 pt-0">
+    <div class="col-3 pt-0 ps-0">
         <label for="Refer">Refer</label>
         <p-dropdown [options]="referOptions" [(ngModel)]="additionalInfo.Refer" id="Refer"
             [style]="{ minWidth: '50px', width: '80%' }"></p-dropdown>
@@ -63,12 +63,13 @@
         <input pInputText id="InsuranceCurrency"  [(ngModel)]="additionalInfo.InsuranceCurrency"/>
     </div>
 
-    <div class="col-3 pt-0">
+    <div class="col-3 pt-0 pe-0">
         <label for="Currency"> Currency </label>
         <input pInputText id="Currency"  [(ngModel)]="additionalInfo.Currency"/>
     </div>
-
-    <div class="col-3 pt-0">
+</div>
+<div class="grid m-0 mb-3">
+    <div class="col-3 pt-0 ps-0">
         <label for="Description"> Description </label>
         <input pInputText id="Description" [(ngModel)]="additionalInfo.Description" />
     </div>
