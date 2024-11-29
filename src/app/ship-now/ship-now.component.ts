@@ -1689,15 +1689,16 @@ unmatchedArray:any = [];
       if (this.shipment) {
        await sendRateRequestPromise(freightShopPayload)
           .then((response: any) => {
-            const FreightShopResult=response?.RateServices;
-            if (FreightShopResult.length) {
-              FreightShopResult.forEach(item=>{
-                const filteredService=this.carrierServices.find(service=> service.CarrierName === item.Carrier 
-                  && service.ServiceCode === item.serviceCode);
+            const FreightShopResult=response?.RateServices || [];
+            if (FreightShopResult?.length) {
+              FreightShopResult?.forEach(item=>{
+                const filteredService=this.carrierServices.find(service=> service?.CarrierName === item?.Carrier 
+                  && service?.ServiceCode === item?.serviceCode);
                 if(filteredService){
-                  item.serviceName= filteredService.ServiceName;
+                  item.serviceName= filteredService?.ServiceName;
                   this.FreightShopResult.push(item)
                 }
+                item.transitDay=this.getTransitDays(item?.expectedDeliveryDate);
               });
             }
             if(this.FreightShopResult){
@@ -1722,7 +1723,7 @@ unmatchedArray:any = [];
               // this.selectedFreightProduct = null;
               console.log('No valid freight data available to select.');
             }
-          });
+          }); 
     }
   }
   minPublishedFreight
