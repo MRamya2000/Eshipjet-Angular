@@ -17,8 +17,8 @@
   height: 70px !important;
 }
 
-::ng-deep .p-component-overlay{
-  width: 45%;
+::ng-deep .sidebar-visible .p-component-overlay {
+  width: 45%; /* Adjust width when sidebar is open */
 }
 
 .filtercolor{
