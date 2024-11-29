@@ -255,6 +255,34 @@
                       </p-cellEditor>
                     </td>
                   </ng-container>
+                  <ng-container *ngSwitchCase="'unitWeight'">
+                    <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+                      <p-cellEditor>
+                        <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input type="number" pInputText [(ngModel)]="product.unitWeight" readonly />
+                          </div>
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                          {{ product.unitWeight }}
+                        </ng-template>
+                      </p-cellEditor>
+                    </td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'unitCost'">
+                    <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+                      <p-cellEditor>
+                        <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input type="number"  pInputText [(ngModel)]="product.unitCost" readonly />
+                          </div>
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                          {{ product.unitCost }}
+                        </ng-template>
+                      </p-cellEditor>
+                    </td>
+                  </ng-container>
                   <ng-container *ngSwitchCase="'partialQuantity'">
                     <td pEditableColumn (click)="onRowClick(i)" class="align-right">
                       <p-cellEditor>
@@ -279,7 +307,7 @@
                         [(ngModel)]="product.isDG" /></td>
                   </ng-container>
                   <ng-container *ngSwitchCase="'HTSCode'">
-                    <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+                    <td pEditableColumn (click)="onRowClick(i)">
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
@@ -293,7 +321,7 @@
                     </td>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Currency'">
-                    <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+                    <td pEditableColumn (click)="onRowClick(i)">
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
@@ -307,7 +335,7 @@
                     </td>
                   </ng-container>
                   <ng-container *ngSwitchCase="'CountryofMFR'">
-                      <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+                      <td pEditableColumn (click)="onRowClick(i)">
                         <p-cellEditor>
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
@@ -324,7 +352,7 @@
                       </td>
                   </ng-container>
                   <ng-container *ngSwitchCase="'UOM'">
-                      <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+                      <td pEditableColumn (click)="onRowClick(i)">
                         <p-cellEditor>
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
@@ -341,7 +369,7 @@
                       </td>
                   </ng-container>
                   <ng-container *ngSwitchDefault>
-                    <td pEditableColumn (click)="onRowClick(i)" class="align-right">
+                    <td pEditableColumn (click)="onRowClick(i)">
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
