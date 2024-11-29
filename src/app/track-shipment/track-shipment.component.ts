@@ -603,7 +603,7 @@ export class TrackShipmentComponent implements OnInit {
   closeSidebar() {
     this.displaySidebar = false;
     this.zIndexService.setZIndex(false);
-    // setTimeout(() => {
+    document.body.classList.remove('sidebar-visible');    // setTimeout(() => {
     //   this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
     // }, 1500); // 1500 milliseconds = 1.5 seconds
 
@@ -611,6 +611,7 @@ export class TrackShipmentComponent implements OnInit {
 
   OpenStatusbar = (shipRequest: any) => {
     this.zIndexService.setZIndex(true);
+     document.body.classList.add('sidebar-visible');
     // console.log(shipRequest);
     //
     this.selectedCarrierType = shipRequest.CarrierDetails['Carrier']?.toLocaleLowerCase();
