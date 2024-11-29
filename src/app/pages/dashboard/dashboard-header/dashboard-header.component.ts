@@ -31,7 +31,7 @@ import {
 } from '@angular/forms';
 import { ThisReceiver } from '@angular/compiler';
 
-import { filter, take } from 'rxjs/operators';
+import { filter, retry, take } from 'rxjs/operators';
 import { HistoryService } from 'src/app/services/ship-now/history.service';
 import { GetAllDataService } from 'src/app/services/ship-now/get-all-data.service';
 import { WarningPopupComponent } from 'src/app/popup/warning-popup/warning-popup.component';
@@ -129,19 +129,19 @@ export class DashboardHeaderComponent implements OnInit {
       fieldName: 'HeaderInfo.DocumentNumber',
     },
     {
-      header: 'Ship Date',
-      fieldName: 'HeaderInfo.ShipDate',
+      header: 'Company Name',
+      fieldName: 'ShipTo.COMPANY',
     },
     {
-      header: 'Ship Method',
-      fieldName: 'CarrierDetails.Carrier',
+      header: 'Address Line 1',
+      fieldName: 'ShipTo.ADDRESS_LINE1',
     },
     {
-      header: 'Service Name',
-      fieldName: 'Packages[0].ItemsInfo[0].Class',
+      header: 'Ship To City',
+      fieldName: 'ShipTo.CITY',
     },
     {
-      header: 'Ship To Contact',
+      header: 'Ship To State',
       fieldName: 'ShipTo.CONTACT',
     },
     {
@@ -154,7 +154,7 @@ export class DashboardHeaderComponent implements OnInit {
       fieldName: 'ShipTo.ZIPCODE',
     },
     {
-      header: 'Country',
+      header: 'Ship To Country',
       fieldName: 'ShipTo.COUNTRY',
     }
   ]
@@ -1461,6 +1461,11 @@ export class DashboardHeaderComponent implements OnInit {
 // }
 getOpenOrders() {
   const payload = this.additionalInfo;
+  if(this.additionalInfo === "")
+  {
+    this.warningPopup.showWarning('Please enter delivery number to consolidate.');
+    return;
+  }
 
   this.xfservice.getOpenOrders(payload).subscribe((data) => {
     const validData = data.filter((item: any) => {
@@ -1491,12 +1496,13 @@ getOpenOrders() {
         } else {
           details.isMismatched = true;
           this.sendFilteredData.push(details);
-          this.messageService.add({
-            key: 'tc',
-            severity: 'error',
-            summary: 'Consolidation Error',
-            detail: 'The ShipTo details do not match the base shipment, consolidation is not possible.',
-          });
+          // this.messageService.add({
+          //   key: 'tc',
+          //   severity: 'error',
+          //   summary: 'Consolidation Error',
+          //   detail: 'The ShipTo details do not match the base shipment, consolidation is not possible.',
+          // });
+          this.warningPopup.showWarning('The ShipTo details do not match the base shipment, consolidation is not possible..');
         }
       }
 
@@ -1513,12 +1519,12 @@ getOpenOrders() {
       this.isDataLoaded = true;
       this.cdr.detectChanges();
     } else {
-      this.messageService.add({
-        key: 'tc',
-        severity: 'error',
-        summary: 'Quick Ship',
-        detail: 'Invalid document number. Please enter a valid document number.',
-      });
+      // this.messageService.add({
+      //   key: 'tc',
+      //   severity: 'error',
+      //   summary: 'Quick Ship',
+      //   detail: 'Invalid document number. Please enter a valid document number.',
+      // });
       this.warningPopup.showWarning('Invalid document number. Please enter a valid document number.');
     }
   });
@@ -2794,5 +2800,114 @@ TableformatTime(input: string): string {
     this.filterForm.get('status').patchValue('Shipped');
 
   }
+
+  consolidate()
+  {
+    if(this.consolidationShipRequests.length <= 1)
+    {
+      this.warningPopup.showWarning('Cannot consolidate 1 order please more than order to consolidate');
+    }
+    // Transform Data
+const formattedData = this.transformDataConsolidate(this.consolidationShipRequests);
+console.log(JSON.stringify(formattedData, null, 2));
+this.warningPopup.showWarning('Payload construction successful,API Integration pending');
+
+  }
+
+
+  transformDataConsolidate(inputData) {
+    return inputData.map(data => ({
+        TotalRecords: inputData.length, // Set based on the number of records in input
+        Records: [
+            {
+                HeaderInfo: {
+                    FeederSystem: data.HeaderInfo.FeederSystem,
+                    DocumentType: data.HeaderInfo.DocumentType,
+                    ShipDate: data.HeaderInfo.ShipDate,
+                    CreatedDate: data.HeaderInfo.CreatedDate,
+                    DocumentNumber: data.HeaderInfo.DocumentNumber,
+                    Location: data.HeaderInfo.Location,
+                    ShipmentType: data.HeaderInfo.ShipmentType,
+                    Status: data.HeaderInfo.Status,
+                    Requester: data.HeaderInfo.Requester,
+                    category: data.HeaderInfo.category,
+                    CreatedUser: data.HeaderInfo.CreatedUser,
+                    IsConsolidation: false,
+                    ConsolidationId: ""
+                },
+                CarrierDetails: {
+                    Carrier: data.CarrierDetails.Carrier,
+                    ShippingAccount: data.CarrierDetails.ShippingAccount,
+                    PaymentType: data.CarrierDetails.PaymentType,
+                    BillingAccount: data.CarrierDetails.BillingAccount || "",
+                    BillingCountry: data.CarrierDetails.BillingCountry || "",
+                    BillingZipCode: data.CarrierDetails.BillingZipCode || "",
+                    Note: data.CarrierDetails.Note || "",
+                    Reference1: data.CarrierDetails.Reference1 || "",
+                    Reference2: data.CarrierDetails.Reference2 || "",
+                    Reference3: data.CarrierDetails.Reference3 || "",
+                    Reference4: data.CarrierDetails.Reference4 || "",
+                    ServiceName: data.CarrierDetails.ServiceName,
+                    costCenter: data.CarrierDetails.costCenter || "",
+                    PoNo: data.CarrierDetails.PoNo || "",
+                    InvoiceNo: data.CarrierDetails.InvoiceNo || ""
+                },
+                ShipFrom: {
+                    COMPANY: data.ShipFrom.COMPANY,
+                    CONTACT: data.ShipFrom.CONTACT,
+                    ADDRESS_LINE1: data.ShipFrom.ADDRESS_LINE1,
+                    ADDRESS_LINE2: data.ShipFrom.ADDRESS_LINE2 || "",
+                    ADDRESS_LINE3: data.ShipFrom.ADDRESS_LINE3 || "",
+                    CITY: data.ShipFrom.CITY,
+                    STATE: data.ShipFrom.STATE,
+                    ZIPCODE: data.ShipFrom.ZIPCODE,
+                    COUNTRY: data.ShipFrom.COUNTRY,
+                    PHONE: data.ShipFrom.PHONE,
+                    EMAIL: data.ShipFrom.EMAIL,
+                    AddressType: data.ShipFrom.AddressType || ""
+                },
+                ShipTo: {
+                    COMPANY: data.ShipTo.COMPANY,
+                    CONTACT: data.ShipTo.CONTACT,
+                    ADDRESS_LINE1: data.ShipTo.ADDRESS_LINE1,
+                    ADDRESS_LINE2: data.ShipTo.ADDRESS_LINE2 || "",
+                    CITY: data.ShipTo.CITY,
+                    STATE: data.ShipTo.STATE,
+                    ZIPCODE: data.ShipTo.ZIPCODE,
+                    COUNTRY: data.ShipTo.COUNTRY,
+                    PHONE: data.ShipTo.PHONE,
+                    AddressType: data.ShipTo.AddressType,
+                    EMAIL: data.ShipTo.EMAIL,
+                    IsActive: data.ShipTo.IsActive,
+                    id: data.ShipTo.id,
+                    LocationName: data.ShipTo.LocationName || null,
+                    AddressCategory: data.ShipTo.AddressCategory || "Billing Address",
+                    CostCenter: data.ShipTo.CostCenter || "CC1",
+                    UpdatedDate: data.ShipTo.UpdatedDate,
+                    UpdatedUser: data.ShipTo.UpdatedUser,
+                    description: data.ShipTo.description
+                },
+                InternationalDetails: {}, // Assuming it's empty in the new format
+                Items: data.Items.map(item => ({
+                    ItemNo: item.ItemNo,
+                    ProductNo: item.ProductNo,
+                    Description: item.Description,
+                    IsDG: item.IsDG || "",
+                    UnitCost: item.UnitCost,
+                    UnitWeight: item.UnitWeight,
+                    HTSCode: item.HTSCode,
+                    ECCN: item.ECCN,
+                    UN: item.UN || "",
+                    Class: item.Class,
+                    NMFC: item.NMFC || "",
+                    Category: item.Category || ""
+                }))
+            }
+        ],
+        id: null,
+        Status: "Open"
+    }));
+}
+
 
 }

@@ -491,8 +491,8 @@
   </ng-template> -->
   <ng-template pTemplate="footer">
     <div>
-      <button style="float: left;" class="frieghtCancelBtn">Cancel</button>
-      <button class="frieghtReviewBtn" (click)="showConsolidationDialog = false">Consolidate</button>
+      <button style="float: left;" (click)="showConsolidationDialog = false" class="frieghtCancelBtn">Cancel</button>
+      <button class="frieghtReviewBtn" (click)="consolidate()">Consolidate</button>
     </div>
   </ng-template>
   
