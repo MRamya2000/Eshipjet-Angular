@@ -101,12 +101,12 @@
     <div>
 
       <app-col-config [columns]="productColumns" [mandatoryColumns]="productMandatoryColumns"
-        style="position: absolute; right: 20px; top: 42px;" (finalColumns)="receiveProductConfigData($event)"
+        style="position: absolute; right: 4px; top: 52px;" (finalColumns)="receiveProductConfigData($event)"
         [ConfigKey]="'ProductGrid'"></app-col-config>
 
       <div class="productGrid">
-        <p-table [value]="products" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'400px'"
-          [style]="{'height':'25vh','overflow':'auto'}">
+        <p-table [value]="products" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'241px'"
+          [style]="{'height':'25vh'}">
           <ng-template pTemplate="header">
             <tr>
               <th style="width: 50px !important">#</th>
@@ -409,15 +409,15 @@
         </div>
 
 
-      </div>
-      <app-col-config [columns]="packColumns" [mandatoryColumns]="packMandatoryColumns"
-        style="position: absolute; right: 48px; bottom: 300px;" (finalColumns)="receiveData($event)"
-        [ConfigKey]="'PackGrid'"></app-col-config>
+      </div>      
 
       <div class="mt-1 packeditemsgrid">
-        <p-table [value]="packedItems" [responsiveLayout]="'scroll'" [style]="{'height':'15vh','overflow':'auto'}"
+        <app-col-config [columns]="packColumns" [mandatoryColumns]="packMandatoryColumns"
+        style="position: absolute; right: 4px; bottom: 225px;" (finalColumns)="receiveData($event)"
+        [ConfigKey]="'PackGrid'"></app-col-config>
+        <p-table [value]="packedItems" [responsiveLayout]="'scroll'" [style]="{'height':'15vh'}"
           class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
-          [scrollHeight]="'400px'" class="p-datatable-sm mt-3 mb-5">
+          [scrollHeight]="'135px'" class="p-datatable-sm mt-3 mb-5">
           <!-- Table Header -->
           <!-- Table Header -->
           <ng-template pTemplate="header">

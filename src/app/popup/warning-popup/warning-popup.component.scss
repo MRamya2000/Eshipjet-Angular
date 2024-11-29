@@ -24,17 +24,7 @@
     margin-top: 1rem; 
   }
   
-  .custom-button {
-    // border: 1px solid #393A3D !important;
-    background-color: #fff !important;
-    color: #393b3d !important;
-    border-radius: 4px;
-    padding: 0px !important;
-    font-family: AvenirNextCyrMedium !important;
-    transition: 0.2s !important;
-    margin: 0px 9rem;
-    margin-top: 10px !important;
-  }
+  
   ::ng-deep .p-dialog .p-dialog-content {
     padding-bottom: 10px !important;
   }
@@ -54,28 +44,31 @@
   right: 16px;
   position: relative;
 }
-
-  ::ng-deep .custom-button .p-button { 
-    height: 30px !important;
-    padding: 8px 12px !important;
-    width: 100% !important;
+ 
+  .warningMessage{
+    font-family: AvenirNextCyrMedium !important;
   }
-
-  ::ng-deep .custom-button .p-button .p-button-label {
-    color: #393b3d !important;
-    text-align: center;
-    font-size: 16px !important;
-    padding-bottom: 2px;
+  .btnOk{
+    padding: 5px;
+    color: #495057;
+    font-size: 15px;
+    font-weight: 600;
+    border:1px solid #898989;
+    border-radius: 5px;
+    background-color: #fff;
+    min-width: 55px;
+    margin: auto;
+    margin-top: 1vh;
+    font-family: AvenirNextCyrMedium !important;
   }
-
-  ::ng-deep .custom-button:hover {
+  .btnOk:hover{
     background-color: #4ea732 !important;
     color: #fff !important;
-    border-color: #4ea732 !important;    
+    border-color: #4ea732 !important;  
   }
-  ::ng-deep .custom-button .p-button-label:hover{
-    color: #fff !important;
-  } 
+  :host ::ng-deep .p-dialog .p-dialog-content{
+    padding-bottom: 5px !important;
+  }
   .messageCss{
     font-family:AvenirNextCyrMedium !important ;
   }
@@ -126,32 +119,3 @@
     position: relative;
     color: #ffa500;
   }
-
-  // .custom-button {
-  //   height: 28px !important;
-  //   width: 50px !important;
-  // }
-
-  .custom-button:hover {
-    color: #393b3d !important;
-    text-align: center;
-    font-size: 16px !important;
-    padding-bottom: 10px;
-    padding-right: 13px;
-}
-
-::ng-deep .custom-button {
-  border: 1px solid #393a3d !important;
-}
-
-::ng-deep .custom-button .p-button .p-button-label:hover {
-  color: #fff !important;
-}
-
-::ng-deep .custom-button .p-button:hover {
-  color: #fff !important;
-}
-
-::ng-deep .p-button {
-  color: #fff !important;
-}
