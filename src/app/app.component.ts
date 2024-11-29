@@ -58,9 +58,9 @@ export class AppComponent implements OnInit {
     this.loadingService.loaderText$.subscribe((text: string) => {
       this.loaderText = text;
     });
-    // this.themeService.theme$.subscribe((theme) => {
-    //   this.currentTheme = theme;
-    // });
+    this.themeService.currentTheme$.subscribe((theme) => {
+      this.currentTheme = theme;
+    });
   
   }
   get formattedLoaderText(): string {
