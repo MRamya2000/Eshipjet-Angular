@@ -2523,13 +2523,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
       if (this.shipment) {
         await sendRateRequestPromise(freightShopPayload)
           .then((response: any) => {
-            const FreightShopResult=response.RateServices;
-            if (FreightShopResult.length) {
+            const FreightShopResult=response?.RateServices || [];
+            if (FreightShopResult?.length) {
               FreightShopResult.forEach(item=>{
-                const filteredService=this.carrierServices.find(service=> service.CarrierName === item.Carrier 
-                  && service.ServiceCode === item.serviceCode);
+                const filteredService=this.carrierServices?.find(service=> service.CarrierName === item.Carrier 
+                  && service?.ServiceCode === item?.serviceCode);
                 if(filteredService){
-                  item.serviceName= filteredService.ServiceName;
+                  item.serviceName= filteredService?.ServiceName;
                   this.FreightShopResult.push(item)
                 }
                 item.transitDay=this.getTransitDays(item.expectedDeliveryDate);
@@ -2547,7 +2547,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
               this.updateMinFreight();; // Reset to 999 and fixed position
             }, 2500);
             // Handle error and still attempt to update minimum freight
-            if (this.FreightShopResult.length > 0) {
+            if (this.FreightShopResult?.length > 0) {
                 this.isFreightShopLastCarrierCall = true;
               setTimeout(() => {
                 this.updateMinFreight();; // Reset to 999 and fixed position
