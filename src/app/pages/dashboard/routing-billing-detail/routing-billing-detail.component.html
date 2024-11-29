@@ -2,9 +2,9 @@
   <form  style="min-height: 647px;" >
     <div class="tab-content-sec">
              <!-- Row for dropdowns and input fields -->
-    <div class="row mb-3">  
+    <div class="row m-0">  
       <!-- Ship Method Dropdown -->
-      <div class="col-md-3">
+      <div class="col-3 ps-0 pt-0">
         <div class="form-group">
           <label for="shipMethod">Ship Method</label>
           <p-dropdown id="shipMethod" [options]="carrierData" optionLabel="CarrierName"  [(ngModel)]="shipment.CarrierDetails.Carrier"  name='selectedCarrier' [filter]="true"
@@ -13,7 +13,7 @@
       </div>
   
       <!-- Service Type Dropdown -->
-      <div class="col-md-3">
+      <div class="col-3 pt-0">
         <div class="form-group">
           <label for="serviceType">Service Name</label>
           <p-dropdown id="serviceType" [options]="carrierServiceData"  optionLabel="ServiceName" optionValue="ServiceCode" [(ngModel)]="shipment.CarrierDetails.ServiceName" name='selectedCarrierService' [filter]="true"
@@ -22,7 +22,7 @@
       </div>
   
       <!-- Carrier ID Input -->
-      <div class="col-md-4">
+      <div class="col-4 pt-0">
         <div class="grid">
             <div class="col-9">
               <div class="form-group">
@@ -30,13 +30,13 @@
                 <input  id="carrierId" type="text" pInputText class="form-control" />
               </div>
             </div>
-            <div class="col-3 pr-0">
+            <div class="col-3 pt-0">
                <button type="button" class="btngetcarrier">Get Carrier</button>
             </div>
         </div>
       </div>
       <!-- Account Number Input -->
-      <div class="col-md-2">
+      <div class="col-2 pe-0 pt-0">
         <div class="form-group">
           <label for="accountNumber">Account No</label>
           <input id="accountNumber" type="text" pInputText [(ngModel)]="shipment.CarrierDetails.ShippingAccount" name="accountNumber" class="form-control" />
@@ -48,9 +48,9 @@
   
   
     <!-- Row for remaining dropdowns and inputs -->
-    <div *ngIf="!thirdPartyFlag" class="row mb-3">
+    <div *ngIf="!thirdPartyFlag" class="row mb-2 m-0">
       <!-- Payment Type Dropdown -->
-      <div class="col-md-3">
+      <div class="col-3 ps-0 pt-0">
         <div class="form-group">
           <label for="paymentType">Payment Type</label>
             <p-dropdown
@@ -66,7 +66,7 @@
         </div>
       </div>
       <!-- Cost Center Dropdown -->
-      <div class="col-md-3">
+      <div class="col-3 pt-0">
         <div class="form-group">
           <label for="costCenter">Cost Center</label>
           <p-dropdown id="costCenter" [options]="costCenter" [(ngModel)]="shipment.CarrierDetails.CostCenter"
@@ -75,7 +75,7 @@
       </div>
   
       <!-- PO Number Input -->
-      <div class="col-md-3">
+      <div class="col-3 pt-0">
         <div class="form-group">
           <label for="poNo">PO No</label>
           <input id="poNo" type="text" name="poNo" pInputText class="form-control" [(ngModel)]="shipment.CarrierDetails.Reference1"/>
@@ -83,7 +83,7 @@
       </div>
   
       <!-- Invoice Number Input -->
-      <div class="col-md-3">
+      <div class="col-3 pe-0 pt-0">
         <div class="form-group">
           <label for="invoiceNo">Invoice No</label>
           <input id="invoiceNo" type="text" pInputText name="invoiceNo" class="form-control" [(ngModel)]="shipment.CarrierDetails.Reference2"/>
@@ -91,9 +91,9 @@
       </div>
     </div>
 
-    <div *ngIf="thirdPartyFlag" class="row mb-3">
+    <div *ngIf="thirdPartyFlag" class="row mb-3 m-0">
       <!-- Payment Type Dropdown -->
-      <div  class="col-md-3 d-flex">
+      <div  class="col-3 d-flex pt-0">
           <div class="form-group px-2" style="width: 50%;">
             <label for="paymentType">Payment Type</label>
               <p-dropdown
@@ -112,7 +112,7 @@
         </div>
       </div>
 
-      <div  class="col-md-3 d-flex">
+      <div  class="col-3 d-flex pt-0">
         <div class="form-group px-2" style="width: 50%;">
           <label for="BillingZipCode">Zip / Postal Code
           </label>
@@ -129,7 +129,7 @@
 
     </div>
   
-    <div  class="col-md-3 d-flex">
+    <div  class="col-3 d-flex pt-0">
       <div class="form-group px-2" style="width: 50%;">
         <label for="costCenter">Cost Center</label>
           <p-dropdown id="costCenter" [options]="costCenter" [(ngModel)]="shipment.CarrierDetails.CostCenter"
@@ -143,7 +143,7 @@
 
   </div>
       <!-- Invoice Number Input -->
-      <div class="col-md-3">
+      <div class="col-3 pt-0">
         <div class="form-group">
           <label for="invoiceNo">Invoice No</label>
           <input id="invoiceNo" type="text" pInputText name="invoiceNo" class="form-control" [(ngModel)]="shipment.CarrierDetails.Reference2"/>
@@ -153,7 +153,7 @@
   
     <!-- Notes Textarea -->
     <div class="row">
-      <div class="col-12" style="padding-left:12px !important;padding-right:12px !important;">
+      <div class="col-12 mb-2 pt-0" style="padding-left:12px !important;padding-right:12px !important;">
         <div class="form-group">
           <label for="notes">Special Instructions</label>
           <textarea id="notes" rows="1" pInputTextarea name="notes"  [(ngModel)]="shipment.CarrierDetails.Note" name="notes"class="form-control"></textarea>
