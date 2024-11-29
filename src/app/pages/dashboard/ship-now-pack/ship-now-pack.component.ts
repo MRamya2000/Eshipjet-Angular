@@ -103,8 +103,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       fieldName: 'Dimension',
     },
     {
-      header: 'Country of Origin',
-      fieldName: 'CountryofOrigin',
+      header: 'Country of MFR',
+      fieldName: 'CountryofMFR',
     },
     {
       header: 'UOM',
@@ -248,7 +248,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     { header: 'Unit Weight', fieldName: 'unitWeight', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Unit Cost', fieldName: 'unitCost', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Harmonized Code', fieldName: 'HTSCode', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
-    { header: 'Country of MFR', fieldName: 'CountryofOrigin', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
+    { header: 'Country of MFR', fieldName: 'CountryofMFR', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
     { header: 'UOM', fieldName: 'UOM', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Currency', fieldName: 'Currency', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
     { header: 'License No', fieldName: 'LicenseNo', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
@@ -330,7 +330,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           unitWeight: productItem[i]?.UnitWeight || '',
           unitCost: productItem[i]?.UnitCost || '',
           HTSCode: productItem[i]?.HTSCode || '',
-          CountryofOrigin: productItem[i]?.CountryofOrigin || productItem[i]?.CountryOfMFR || '',
+          CountryofMFR: productItem[i]?.CountryofMFR || '',
           UOM: productItem?.[i]?.UOM || '',
           Currency:  productItem?.[i]?.Currency || '',
           LicenseNo :  productItem?.[i]?.LicenseNo  || '',
@@ -358,7 +358,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             unitWeight: productItem[i]?.UnitWeight || '',
             unitCost: productItem[i]?.UnitCost || '',
             HTSCode: productItem[i]?.HTSCode || '',
-            CountryofOrigin:  productItem[i]?.CountryofOrigin || productItem[i]?.CountryOfMFR ||'',
+            CountryofMFR:  productItem[i]?.CountryofMFR || '',
             UOM: productItem?.[i]?.UOM || '',
             Currency:  productItem?.[i]?.Currency || '',
             LicenseNo :  productItem?.[i]?.LicenseNo  || '',
@@ -561,11 +561,15 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             product.isDG = false;
             product.epc = '';
             product.dimension = '';
-            product.CountryofOrigin = '';
+            product.CountryofMFR = '';
             product.UOM = '';
             product.Currency = '';
             product.LicenseNo = '';
             product.ECCN = '';
+            product.s = '',
+            product.HTSCode  = '',
+            product.unitCost  = '',
+            product.unitWeight  = ''
           },
           () => {
             //handle if neccessary
@@ -694,7 +698,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         partialQuantity: item.Partial || 0,
         s: item.s || false,
         isDG: item.isDG || false,
-        CountryofOrigin:  item?.CountryofOrigin || '',
+        CountryofMFR:  item?.CountryofMFR || '',
         UOM:  item?.UOM || '',
         Currency:  item?.Currency || '',
         LicenseNo :  item?.LicenseNo  || '',
@@ -799,6 +803,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
           this.shipment.Packages=[]
           this.dataService.setPackingInfoData(this.packedItems);
+          this.sharedService.updateinternationalHU(this.packedItems);
           this.packedItems = [];
         },
         // this.alertService.showInfo('Deleted', 'All items deleted successfully.');
@@ -1101,7 +1106,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       unitCost: product?.UnitCost || '',
       HTSCode: product?.HTSCode || '',
       dimension: product?.Dimension || '',
-      CountryofOrigin:  product?.CountryofOrigin || '',
+      CountryofMFR:  product?.CountryofOrigin || '',
       UOM:  product?.UOM || '',
       Currency:  product?.Currency || '',
       LicenseNo :  product?.LicenseNo  || '',
@@ -1397,7 +1402,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           partialQuantity: 0,
           s: item.s,
           isDG: item.isDG,
-          CountryofOrigin:  item?.CountryofOrigin ?? '',
+          CountryofMFR:  item?.CountryofMFR ?? '',
           UOM: item?.UOM || '',
           Currency:  item?.Currency || '',
           LicenseNo :  item?.LicenseNo  || '',
@@ -1415,7 +1420,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           partialQuantity: 0, // Ensure it's a number
           s: item.s,
           isDG: item.isDG,
-          CountryofOrigin:  item?.CountryofOrigin ?? '',
+          CountryofMFR:  item?.CountryofMFR ?? '',
           UOM: item?.UOM || '',
           Currency:  item?.Currency || '',
           LicenseNo :  item?.LicenseNo  || '',
@@ -1623,6 +1628,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
         this.shipment.Packages = this.shipment?.Packages?.filter(packedItem => packedItem.HU !== item.HU);
         this.dataService.setPackingInfoData(this.packedItems);
+        this.sharedService.updateinternationalHU(this.packedItems);
       }
     );
     // this.confirmationService.confirm({

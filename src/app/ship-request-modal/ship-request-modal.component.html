@@ -624,9 +624,9 @@
                                                         [(ngModel)]="product[col.fieldName]"
                                                         style="text-align: left !important; width: 100%; box-sizing: border-box;" />
 
-                                                        <p-dropdown  *ngSwitchCase="'CountryofOrigin'" optionValue="value" [(ngModel)]="product[col.fieldName]" 
-                                                            [options]="countries" id="countryOfOrigin" optionLabel="label"  [filter]="true" appendTo="body"
-                                                            [disabled]="isDisabled" #countryOfOriginDropdown  (onHide)="countryOfOriginDropdown.filterValue=''">
+                                                        <p-dropdown  *ngSwitchCase="'CountryofMFR'" optionValue="value" [(ngModel)]="product[col.fieldName]" 
+                                                            [options]="countries" id="CountryofMFR" optionLabel="label"  [filter]="true" appendTo="body"
+                                                            [disabled]="isDisabled" #CountryofMFRDropdown  (onHide)="CountryofMFRDropdown.filterValue=''">
                                                         </p-dropdown>
 
                                                         <p-dropdown  *ngSwitchCase="'UOM'" optionValue="value" [(ngModel)]="product[col.fieldName]" 
