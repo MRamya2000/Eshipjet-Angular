@@ -370,6 +370,7 @@ filterByThumbnail(value){
     });
   }
 }
+
 onDropdownChange(event,data:any = {}){
   if(data?.isActionable){
     let dropDownValObj = {};
@@ -380,9 +381,11 @@ onDropdownChange(event,data:any = {}){
     }else{
       dropDownValObj[data?.optionValue]=event?.value;
     }
-    selectedOptData = data?.bindData ? selectedOptData : {
+    data?.bindField.push(data?.optionValue)
+    selectedOptData = data?.bindData ? this.mapObjectUsingFromFields(selectedOptData, data?.bindField) : {
                         ...dropDownValObj
                        };
+
     selectedOptData = selectedOptData || {};
     this.masterFormData = {
       ...this.masterFormData,
@@ -390,6 +393,13 @@ onDropdownChange(event,data:any = {}){
     }
   }
 }
+
+mapObjectUsingFromFields(data: any, fields: string[]): any {
+  return Object.fromEntries(
+    Object.entries(data).filter(([key]) => fields.includes(key))
+  );
+}
+
 ConfirmPopup = (data) => {
   this.confirmPopup.showConfirm(
     'Are you sure you want to delete this record?',
