@@ -172,7 +172,6 @@ export const productsMaster = {
         'Description': "Description",
         'CountryofOrigin': "Country of Origin",
         'Currency': "Currency",
-        'LicenseNo': "License No",
         'UOM': "UOM"
       },
     formFieldSections: [
