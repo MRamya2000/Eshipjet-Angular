@@ -2709,6 +2709,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
       UserId: xitem.UserId || data.UserId,
       Password: xitem.Password || data.Password,
       AccessKey: xitem.AccessKey || data.AccessKey,
+      LocationId: xitem.LocationId,
+      Account: xitem.Account
     };
   }
 
