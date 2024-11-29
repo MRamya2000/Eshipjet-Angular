@@ -164,6 +164,7 @@ export const userMaster = {
     ZipCode: "Zip / Postal Code",
     Country: "Country",
     Password: "Password",
+    Role: "Role",
     IsActive: "Status",
   },
   formFieldSections: [

@@ -67,9 +67,12 @@
               <input *ngIf = "!field.onChangeFlag && field.type == 'text' && field.name!= 'Dimension' && !(isEditFlag && field.name== 'Password')" type = {{field.type}} maxlength={{field.maxLength}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]" [disabled]="(field.editDisable && isEditFlag)"  (change) = 'onKeyDownField(field)' maxlength='35'/>
               <input *ngIf = "field.onChangeFlag && field.type== 'text' && (field.name== 'currency' || field.name== 'Currency' || field.name== 'code')" type = {{field.type}} maxlength={{field.maxLength}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]" (input)="currencyValidateInput($event,field.name)" [disabled]="(field.editDisable && isEditFlag)"  />
               <input *ngIf = "field.onChangeFlag && field.type== 'text' && (field.name== 'UnitCost' || field.name== 'UnitWeight')" type = {{field.type}} maxlength={{field.maxLength}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]" (input)="unitValidateInput($event,field.name)" [disabled]="(field.editDisable && isEditFlag)"  />
-
               <input *ngIf = "isEditFlag && field?.name== 'Password'" type = password maxlength={{field?.maxLength}} name={{field?.name}} pInputText [(ngModel)]="masterFormData[field?.name]" [disabled]="(field?.editDisable && isEditFlag)"  />
-              <input *ngIf = "field?.type == 'number'" type = {{field?.type}} name={{field?.name}} pInputText (input)="valueLimitOnInputChange(field?.name)" [(ngModel)]="masterFormData[field?.name]"/>
+              <input *ngIf = "!field.onChangeFlag && field?.type == 'number'" type = {{field?.type}} name={{field?.name}} pInputText (input)="valueLimitOnInputChange(field?.name)" [(ngModel)]="masterFormData[field?.name]"/>
+
+              <input *ngIf = "field.onChangeFlag && field.type== 'number' && field.name== 'Quantity'" min="0" type = {{field?.type}} name={{field?.name}} pInputText (input)="quantityInputChange($event,field?.name)" (keypress)="validateInput($event)" [(ngModel)]="masterFormData[field?.name]" />
+
+
               <input *ngIf = "field?.type == 'email'" type = {{field?.type}} maxlength={{field?.maxLength}} name={{field?.name}} pInputText  [(ngModel)]="masterFormData[field?.name]" emailInput/>
               <input *ngIf = "field?.type == 'phonenumber'" maxlength={{field?.maxLength}} name={{field?.name}} pInputText  [(ngModel)]="masterFormData[field?.name]" phoneInput/>
               <textarea  *ngIf = "field?.type == 'textarea'" name={{field?.name}} rows="5"cols="30" pInputTextarea [(ngModel)]="masterFormData[field?.name]" [ngClass]='field?.fieldCls'></textarea>
