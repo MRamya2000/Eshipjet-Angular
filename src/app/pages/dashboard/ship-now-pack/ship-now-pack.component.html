@@ -415,9 +415,9 @@
         <app-col-config [columns]="packColumns" [mandatoryColumns]="packMandatoryColumns"
         style="position: absolute; right: 4px; bottom: 225px;" (finalColumns)="receiveData($event)"
         [ConfigKey]="'PackGrid'"></app-col-config>
-        <p-table [value]="packedItems" [responsiveLayout]="'scroll'" [style]="{'height':'15vh'}"
+        <p-table [value]="packedItems" [responsiveLayout]="'scroll'" [style]="{'height':'21vh'}"
           class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
-          [scrollHeight]="'135px'" class="p-datatable-sm mt-3 mb-5">
+          [scrollHeight]="'195px'" class="p-datatable-sm mt-3 mb-5">
           <!-- Table Header -->
           <!-- Table Header -->
           <ng-template pTemplate="header">
@@ -601,14 +601,14 @@
 
 
         </p-table>
-        <div *ngIf="packedItems.length === 0" class="row text-center mt-5 mr-5">
+        <!-- <div *ngIf="packedItems.length === 0" class="row text-center mt-5 mr-5">
           <span class="text-center mr-5" style="color: #999;
       font-size: 18px;
       font-weight: 450;
       ">
             No data available.
           </span>
-        </div>
+        </div> -->
         <!-- No Data Template -->
 
       </div>
