@@ -381,7 +381,7 @@ onDropdownChange(event,data:any = {}){
     }else{
       dropDownValObj[data?.optionValue]=event?.value;
     }
-    data?.bindField.push(data?.optionValue)
+    data?.bindField?.push(data?.optionValue)
     selectedOptData = data?.bindData ? this.mapObjectUsingFromFields(selectedOptData, data?.bindField) : {
                         ...dropDownValObj
                        };
@@ -604,6 +604,25 @@ unitValidateInput(event: Event, fieldName: string) {
   }
 }
 
+
+quantityInputChange(event: Event, fieldName: string) {
+  const inputElement = event.target as HTMLInputElement;
+  const inputValue = inputElement.value;
+  
+  const pattern = /^[0-9Xx]*$/;
+ 
+  if(pattern.test(inputValue)) {
+    this.masterFormData[fieldName] = inputValue;
+  }
+}
+
+
+validateInput(event: KeyboardEvent) {
+  const inputChar = String.fromCharCode(event.charCode);
+  if (!/^[0-9]*$/.test(inputChar)) {
+    event.preventDefault();
+  }
+}
 
 
 resetFilter(){

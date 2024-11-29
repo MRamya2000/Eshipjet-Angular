@@ -802,9 +802,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           // Remove the processed item from packedItems and update data service
           this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
           this.shipment.Packages=[]
+          this.packedItems = [];
           this.dataService.setPackingInfoData(this.packedItems);
           this.sharedService.updateinternationalHU(this.packedItems);
-          this.packedItems = [];
         },
         // this.alertService.showInfo('Deleted', 'All items deleted successfully.');
         () => {
