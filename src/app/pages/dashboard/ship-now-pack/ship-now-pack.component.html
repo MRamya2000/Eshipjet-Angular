@@ -707,7 +707,7 @@
       </div>
     </div>
 
-    <div>
+    <div class="multipackdiv">
       <div class="multiPackProductGrid">
         <p-table [value]="multiPackProducts" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'400px'"
           [style]="{'height':'25vh','overflow':'auto'}">
@@ -851,8 +851,9 @@
         </p-table>
       </div>
 
-      <div class="row p-3 mr-5" style="background-color:#fff;">
-        <div class="col-4">
+      <div class="row mr-5" style="background-color:#fff;">
+        <div class="col"></div>
+        <div class="col">
           <div class="text-center mt-1">
             <button (click)="openBoxPackInfoDialog('Pack')" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
@@ -866,7 +867,7 @@
             </button>
           </div>
         </div>
-        <div class="col-4">
+        <div class="col">
           &nbsp;
         </div>
       </div>
@@ -1007,7 +1008,8 @@
       </div>
 
       <div class="row p-3 mr-5" style="background-color:#fff;">
-        <div class="col-4">
+        <div class="col">&nbsp;</div>
+        <div class="col">
           <div class="text-center mt-1">
             <button (click)="openPalletPackInfoDialog('Pack')" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
@@ -1021,7 +1023,7 @@
             </button>
           </div>
         </div>
-        <div class="col-4">
+        <div class="col">
           &nbsp;
         </div>
       </div>
@@ -1137,7 +1139,8 @@
       </div>
 
       <div class="row p-3 mr-5" style="background-color:#fff;">
-        <div class="col-4">
+        <div class="col">&nbsp;</div>
+        <div class="col">
           <div class="text-center mt-1">
             <button (click)="ContinuePalletPack()" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
@@ -1146,7 +1149,7 @@
             </button>
           </div>
         </div>
-        <div class="col-4">
+        <div class="col">
           &nbsp;
         </div>
       </div>
