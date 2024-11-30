@@ -263,7 +263,7 @@ export const userMaster = {
         {
           name: "Password",
           label: 'Password',
-          type: 'text',
+          type: 'password',
           editDisable: true
         },
         {
@@ -274,7 +274,7 @@ export const userMaster = {
           mappedOptionList: 'roles',
           optionLabel: 'Name',
           optionValue: 'code',
-          cls:'user-role-assignment-cls'
+          cls:'user-role-assignment-cls',
         },
         {
           name: "IsActive",
