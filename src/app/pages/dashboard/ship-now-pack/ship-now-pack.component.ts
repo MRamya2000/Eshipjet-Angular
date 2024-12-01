@@ -324,7 +324,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           dimension: productItem[i]['Dimension'],
           totalQuantity: productItem[i]['Quantity'] ?? 0,
           balanceQuantity: productItem[i]['Quantity'] ?? 0,
-          partialQuantity: productItem[i]['Partial'] ?? 0,
+          partialQuantity: 0,
           s: false,
           isDG: productItem[i]['IsDG'] ?? false,
           unitWeight: productItem[i]?.UnitWeight || '',
