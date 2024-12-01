@@ -920,12 +920,20 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       return;
     }
 
-
+    let  totalWeight = 0;
+    validProducts.forEach(product=>{
+      const quantity = parseInt(product.partialQuantity);
+      const unitWeight = parseFloat(product.unitWeight);
+      if(quantity > 0 && unitWeight > 0){
+        totalWeight += quantity *  unitWeight;
+      }
+      })
     // Prepare the payload
     const payload = {
       ItemsInfo: validProducts,
       SpecialServices: {},
       Weightunits: '',
+      Weight: totalWeight.toFixed(2),
       DimensionUnits: '',
       Sno: 1,
       IsInternal: true,
@@ -1521,10 +1529,19 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       // });
       return; // Stop execution if any partial quantity is greater than balance quantity
     }
+    let  totalWeight = 0;
+    validProducts.forEach(product=>{
+      const quantity = parseInt(product.partialQuantity);
+      const unitWeight = parseFloat(product.unitWeight);
+      if(quantity > 0 && unitWeight > 0){
+        totalWeight += quantity *  unitWeight;
+      }
+      })
     const payload = {
       ItemsInfo: validProducts,
       SpecialServices: {},
       Weightunits: '',
+      Weight: totalWeight.toFixed(2),
       DimensionUnits: '',
       Sno: 1,
       IsInternal: true,
