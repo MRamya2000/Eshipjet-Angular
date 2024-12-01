@@ -1583,25 +1583,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
     if (!this.validateProducts()) {
       return false;
     }
-    // Convert weight to the common unit and calculate the total weight
-    const totalWeight = this.products
-      .filter(product => parseInt(product.Quantity) > 0) // Filter for items with a quantity greater than 0
-      .reduce((sum, product) => {
-        const unitWeight = parseFloat(product.UnitWeight || 0);
-
-        // Log the details for debugging
-        console.log(`Product: ${product.ProductNo}, UnitWeight: ${unitWeight}`);
-
-        return sum + unitWeight; // Add only the unit weight to the sum
-      }, 0);
-
-    console.log(`Total Weight: ${totalWeight}`); // This will output the correct total weight
     // Prepare the payload
     const filterProducts = this.products
       .filter(product =>
         (product?.ProductNo || product?.ItemNo) &&
         product?.Description
       )
+    let  totalWeight = 0;
+    filterProducts.forEach(product=>{
+      const quantity = parseInt(product.Quantity);
+      const unitWeight = parseFloat(product.UnitWeight);
+      if(quantity > 0 && unitWeight > 0){
+        totalWeight += quantity *  unitWeight;
+      }
+      })
     const payload = {
       ItemsInfo: filterProducts.map(product => ({
         ...product,
@@ -1609,7 +1604,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         balanceQuantity: 0
       })),
       SpecialServices: {},
-      Weight: totalWeight,
+      Weight: totalWeight.toFixed(2),
       Weightunits: "LB", // Set the total weight, rounded to 2 decimal places // Use dimension units from the first product
       id: this.idforHU,
       IsInternal: true,

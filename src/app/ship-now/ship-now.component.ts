@@ -1000,12 +1000,14 @@ export class ShipNowComponent {
   packAllItems(shipmentData): void {
     if(shipmentData){
       this.products = shipmentData?.Items;
-    // Convert weight to the common unit and calculate the total weight
-    const totalWeight = this.products.reduce((sum, item) => {
-      const unitWeight = parseFloat(item.UnitWeight || '0');
-      return sum + unitWeight;
-    }, 0);
-
+    let  totalWeight = 0;
+    this.products.forEach(product=>{
+      const quantity = parseInt(product.partialQuantity);
+      const unitWeight = parseFloat(product.unitWeight);
+      if(quantity > 0 && unitWeight > 0){
+        totalWeight += quantity *  unitWeight;
+      }
+      })
     // Get dimension units from the first valid product, or default if not present
     const dimensionUnits =
       this.products.length > 0 ? this.products[0].UnitWeight : '';

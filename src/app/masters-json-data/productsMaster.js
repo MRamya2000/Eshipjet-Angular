@@ -232,8 +232,8 @@ export const productsMaster = {
             onChangeFlag: true
           },
           {
-            name: "Dimensions",
-            label: 'Dimension (Length X Width X Height)',
+            name: "Dimension",
+            label: 'Dimensions (Length X Width X Height)',
             type: 'text',
           },
           {
