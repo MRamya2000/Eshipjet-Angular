@@ -558,7 +558,8 @@ export class ShipNowComponent {
     //   routingAndBillingData,
     //   packNowData,
     // } = allData;
-    const dashboardData = this.dashboardHeaderComponent.getFormValues();
+    const dashboardData : any = this.dashboardHeaderComponent.getFormValues();
+    console.log("dashboardData",dashboardData);
     const shipToFromData = this.shipToFromComponent.getFormValues();
     const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
     const packNowData = this.shipNowPackComponent.getFormValues();
@@ -622,7 +623,11 @@ export class ShipNowComponent {
         InvoiceNumber: additionalInfoData?.InvoiceNo ?? '',
         SONumber: additionalInfoData?.SONo ?? '',
         PONumber: additionalInfoData?.PONo ?? '',
+        // Invoices : dashboardData?.Invoices ?? '',
+        // IsConsolidation : dashboardData?.IsConsolidation ?? false,
+        // ConsolidationId : dashboardData?.ConsolidationId ?? false,
       },
+      
       ShipTo: {
         COMPANY: shipToFromData?.ShipTo?.COMPANY ?? null,
         CONTACT: shipToFromData?.ShipTo?.CONTACT ?? null,
@@ -787,6 +792,20 @@ export class ShipNowComponent {
         InvoiceNumber: dashboardData?.DocumentNumber ?? '',
       },
     };
+    // Conditionally adding consolidation-related fields if they exist in dashboardData
+if (dashboardData?.Invoices) {
+  payload.HeaderInfo.Invoices = dashboardData.Invoices;
+}
+
+if (dashboardData?.IsConsolidation !== undefined) {
+  payload.HeaderInfo.IsConsolidation = dashboardData.IsConsolidation;
+}
+
+if (dashboardData?.ConsolidationId) {
+  payload.HeaderInfo.ConsolidationId = dashboardData.ConsolidationId;
+  payload.HeaderInfo.DocumentNumber = dashboardData.ConsolidationId;
+
+}
     const CarrierDetails = {
       Carrier: routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName ?? '',
       CarrierType: routingAndBillingData?.CarrierDetails?.Carrier?.CarrierType ?? '',

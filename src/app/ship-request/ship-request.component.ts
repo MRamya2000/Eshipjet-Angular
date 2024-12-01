@@ -104,6 +104,14 @@ export class ShipRequestComponent implements OnInit {
       datatype: 'string',
     },
     {
+      header: 'Consolidation ID',
+      fieldName: 'HeaderInfo.ConsolidationId',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
       header: 'Request ID / Label ID',
       fieldName: 'HeaderInfo.DocumentNumber',
       fieldType: 'Textbox',

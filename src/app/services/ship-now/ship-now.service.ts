@@ -606,4 +606,13 @@ export class ShipNowService {
   getLastBatchNumber(): Observable<any> {
     return this.http.get<any>(`${this.baseUrl}/batchshipment/getLastID`,);
   }
+
+
+  consolidationSave(payload:any): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}/consolidation/save`, payload);
+  }
+
+  consolidationUpdate(payload):Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}/consolidation/update`,payload);
+  }
 }
