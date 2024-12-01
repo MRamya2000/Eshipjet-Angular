@@ -6,7 +6,22 @@
     color: white !important;
     height: 40px;
   }
-
+  :host .chkbgColor{
+     height: 17px !important;
+     width: 17px !important;
+  }
+:host ::ng-deep .chkbgColor:focus{
+  border-color: green !important;
+  box-shadow: none !important;
+}
+:host ::ng-deep .chkbgColor.form-check-input:checked{
+  background-color: green !important;
+  border-color: green !important;
+}
+:host ::ng-deep .btnProduct{
+  margin-bottom: 10px !important;
+  margin-top: 0px !important;;
+}
   label{
 line-height: 40px;
 color: #8d8d8d !important;
