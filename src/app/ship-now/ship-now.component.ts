@@ -619,6 +619,9 @@ export class ShipNowComponent {
         Notes: additionalInfoData?.Notes ?? '',
         Description: additionalInfoData?.Description ?? '',
         IsDutiable: IsDutiable ?? false,
+        InvoiceNumber: additionalInfoData?.InvoiceNo ?? '',
+        SONumber: additionalInfoData?.SONo ?? '',
+        PONumber: additionalInfoData?.PONo ?? '',
       },
       ShipTo: {
         COMPANY: shipToFromData?.ShipTo?.COMPANY ?? null,

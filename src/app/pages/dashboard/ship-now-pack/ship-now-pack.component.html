@@ -124,6 +124,12 @@
                   <ng-container *ngSwitchCase="'Dimensions'">
                     <th style="width: 200px !important">Dimensions</th>
                   </ng-container>
+                  <ng-container *ngSwitchCase="'Harmonized Code'">
+                    <th style="width: 150px !important">Harmonized Code</th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Country of MFR'">
+                    <th style="width: 150px !important">Country of MFR</th>
+                  </ng-container>
                   <ng-container *ngSwitchCase="'Total Qty'">
                     <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Total Qty
                     </th>
@@ -136,8 +142,24 @@
                     <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Partial Qty
                     </th>
                   </ng-container>
+                  <ng-container *ngSwitchCase="'Is Serial'">
+                    <th  style="width: 120px !important; text-align: center; ">Is Serial
+                    </th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Is DG'">
+                    <th  style="width: 120px !important; text-align: center; ">Is DG
+                    </th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Unit Weight'">
+                    <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Unit Weight
+                    </th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Unit Cost'">
+                    <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Unit Cost
+                    </th>
+                  </ng-container>
                   <ng-container *ngSwitchDefault>
-                    <th style="width: 120px !important;text-align: center;">{{col.header}}</th>
+                    <th style="width: 120px !important;text-align: left;">{{col.header}}</th>
                   </ng-container>
                 </ng-container>
               </ng-container>
@@ -441,7 +463,7 @@
 
       <div class="mt-1 packeditemsgrid">
         <app-col-config [columns]="packColumns" [mandatoryColumns]="packMandatoryColumns"
-        style="position: absolute; right: 4px; bottom: 225px;" (finalColumns)="receiveData($event)"
+        style="position: absolute; right: 4px; bottom: 235px;" (finalColumns)="receiveData($event)"
         [ConfigKey]="'PackGrid'"></app-col-config>
         <p-table [value]="packedItems" [responsiveLayout]="'scroll'" [style]="{'height':'21vh'}"
           class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
@@ -450,7 +472,7 @@
           <!-- Table Header -->
           <ng-template pTemplate="header">
             <tr>
-              <th style="width: 5% !important">#</th>
+              <th style="width: 50px !important">#</th>
               <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
                 <ng-container [ngSwitch]="col.header">
                   <ng-container *ngSwitchCase="'H.U.'">
