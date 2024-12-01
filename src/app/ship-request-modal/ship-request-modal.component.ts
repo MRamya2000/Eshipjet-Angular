@@ -2934,6 +2934,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.HeaderInfo.Description = "";
       this.shipment.HeaderInfo.Incoterm = "DDU";
       this.shipment.HeaderInfo.Notes = "";
+      this.shipment.HeaderInfoInvoiceNumber = "";
+      this.shipment.HeaderInfoSONumber = "";
+      this.shipment.HeaderInfoPONumber = "";
 
       if (this.shipment.HeaderInfo.IsDutiable) {
         // International shipment - add InternationalDetails to the payload
