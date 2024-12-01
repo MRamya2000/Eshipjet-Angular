@@ -82,7 +82,7 @@
                                 <label class="lbl-css" for="ordertype"> Order Type</label>
                             </div>
                             <div class="col-8 pl-0 pr-0">
-                                <p-dropdown id="ordertype" [filter]="true" [options]="OrderTypes"
+                                <p-dropdown id="ordertype" [filter]="true" [options]="OrderTypes" optionLabel="value" optionValue="value"
                                     [(ngModel)]="shipment.HeaderInfo.DocumentType" #orderTypeDropdown  (onHide)="orderTypeDropdown.filterValue=''">
                                 </p-dropdown>
                             </div>

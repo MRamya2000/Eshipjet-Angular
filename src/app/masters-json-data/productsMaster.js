@@ -50,7 +50,7 @@ export const productsMaster = {
         "datatype": "number"
       },
       {
-        "header": "Unit Price",
+        "header": "Unit Cost",
         "fieldName": "UnitCost",
         "fieldType": "Textbox",
         "editable": false,
@@ -66,7 +66,7 @@ export const productsMaster = {
         "datatype": "string"
       },
       {
-        "header": "Dimension",
+        "header": "Dimensions",
         "fieldName": "Dimension",
         "fieldType": "Textbox",
         "editable": false,
@@ -130,7 +130,7 @@ export const productsMaster = {
         "datatype": "string"
       },
       {
-        "header": "Country of Origin",
+        "header": "Country of MFR",
         "fieldName": "CountryofOrigin",
         "fieldType": "Textbox",
         "editable": false,
@@ -154,10 +154,10 @@ export const productsMaster = {
       'Description',
       'Unit Cost',
       'Unit Weight',
-      'Dimension',
+      'Dimensions',
       'Harmonized Code',
       'Status',
-      'Country of Origin'
+      'Country of MFR'
     ],
     thumbnailDetails: {
       Title: 'Products',
@@ -173,9 +173,9 @@ export const productsMaster = {
         Quantity: "Quantity",
         UnitCost: 'Unit Cost',
         UnitWeight: 'Unit Weight',
-        Dimension: 'Dimension',
+        Dimension: 'Dimensions',
         HTSCode: 'Harmonized Code',
-        CountryofOrigin: "Country of Origin",
+        CountryofOrigin: "Country of MFR",
         Currency: "Currency",
         UOM: "UOM",
         IsActive: "Status"
@@ -232,13 +232,13 @@ export const productsMaster = {
             onChangeFlag: true
           },
           {
-            name: "Dimension",
+            name: "Dimensions",
             label: 'Dimension (Length X Width X Height)',
             type: 'text',
           },
           {
-            name: "Harmonized Code",
-            label: 'HTSCode',
+            name: 'HTSCode',
+            label: "Harmonized Code",
             type: 'text',
             maxLength: '10'
           },
@@ -273,7 +273,7 @@ export const productsMaster = {
           // },
           {
             name: "CountryofOrigin",
-            label: 'Country of Origin',
+            label: 'Country of MFR',
             type: "dropdown",
             options: [],
             mappedOptionList: "countrylist",
