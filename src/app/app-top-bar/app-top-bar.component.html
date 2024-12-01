@@ -158,14 +158,25 @@
       <ul class="fadeInDown mastersScreensCss menu-pannel">
         <div class="grid m-0" style="overflow: auto;">
           <div class="col pl-0">
-            <ul class="menu-items-css rightline" style="list-style-type: none;padding-left: 0px;">
+            <ul class="menu-items-css rightline" style="list-style-type: none; padding-left: 0px;">
+              <li role="menuitem" *ngFor="let master of masterMenuDetails | visibleColumns" class="menu-item">
+                <a (click)="reloadCurrentRoute(master)">
+                  <span>{{ master.header }}</span>
+                </a>
+                <div style="border-bottom: 1px solid #D9D9D9;"></div>
+              </li>
+            </ul>
+            <!-- <ul class="menu-items-css rightline" style="list-style-type: none;padding-left: 0px;">
+              <li role="menuitem" *ngFor="let master of masterMenuDetails | visibleColumns"><a (click)="reloadCurrentRoute(master.path)"><span>{{master.header}} </span></a></li>
+            </ul> -->
+          </div>
+            <!-- <ul class="menu-items-css rightline" style="list-style-type: none;padding-left: 0px;">
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/location')"><span>Locations </span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/addressbook')"><span>Address Book </span></a>
               </li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/users')"><span>Users</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/roles')"><span>Roles</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/carriercatalog')"><span>Carrier
-                    Catalog</span></a></li>
+              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/carriercatalog')"><span>Carrier Catalog</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/carrierconfiguration')"><span>Carrier Accounts
                   </span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/costcenter')"><span>Cost Centers</span></a></li>
@@ -201,7 +212,7 @@
               <li role="menuitem" style="border: none !important;"><a
                   (click)="reloadCurrentRoute('/home/EUCountrylist')"><span>EU Countries</span></a></li>
             </ul>
-          </div>
+          </div> -->
         </div>
       </ul>
     </li>

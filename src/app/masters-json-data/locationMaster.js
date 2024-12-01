@@ -245,6 +245,7 @@ export const locationMaster = {
         }
     ],
     popupAddFormHeader: "Add Location",
+    popupViewFormHeader: "View Location",
     popupEditFormHeader: "Update Location",
     pageTitle: "Locations",
     payloadParams:{

@@ -141,6 +141,16 @@
               </div>
             </ng-container>
           </td>
+          <td *ngIf="MasterFlag"
+            style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
+            <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label={{MasterButtonLabel}}
+              (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
+              [model]="shipRequest.buttonItem" text>
+              <ng-template pTemplate="dropdownicon">
+                <img class="chevron-icon actionDropdown" style="width: 11px !important;" src="../../assets/icon/chevrondown.png" alt="icon">
+            </ng-template>            
+            </p-splitButton>
+          </td>
           <td *ngIf="ConfigKey ==='roles' && ConfigKey != 'track' &&  ConfigKey != 'consolidate'  "
             style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
             <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="Edit"
@@ -151,7 +161,7 @@
             </ng-template>            
             </p-splitButton>
           </td>
-          <td *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles' && ConfigKey != 'batchship' && ConfigKey != 'quickShip' &&  ConfigKey != 'consolidate' "
+          <td *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles' && ConfigKey != 'batchship' && ConfigKey != 'quickShip' &&  ConfigKey != 'consolidate'  && !MasterFlag"
           style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
             <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="Edit"
               (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"

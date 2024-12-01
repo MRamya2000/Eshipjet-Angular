@@ -48,6 +48,7 @@ export class AppComponent implements OnInit {
   currentTheme: string;
 
   ngOnInit() {
+    console.log('hello from app component')
        // Listen for route changes to update ZIndexService
    this.router.events.subscribe(event => {
     if (event instanceof NavigationStart) {

@@ -168,6 +168,8 @@ export const dimensionsMaster = {
       }],
     popupAddFormHeader: "Add Dimensions",
     popupEditFormHeader: "Update Dimensions",
+    popupViewFormHeader: "View Dimensions",
+
     pageTitle: 'Dimensions',
 
     limitValues: [

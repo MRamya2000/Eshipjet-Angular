@@ -399,8 +399,9 @@
 
 .menu-items-css > li {
   cursor: pointer;
-  border-bottom: 1px solid #D9D9D9;
-  width: 90%;
+  // border-bottom: 1px solid #D9D9D9;
+  // width: 90%;
+  width: 112%;
   display: inline-block;
 }
 
@@ -411,7 +412,9 @@
 .mastersScreensCss {
   min-width: 650px !important;
   border-radius: 8px !important;
-  height: 402px;
+  // height: 402px;
+  height: auto;
+
 }
 
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a:hover {
@@ -876,7 +879,7 @@ font-family: AvenirNextCyrMedium !important;
   .rightline {
     padding-left: 0px;
     border-right: 1px solid #D9D9D9;
-    height: 376px;
+    // height: 376px;
   }
 
   ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a {
@@ -1135,3 +1138,23 @@ font-family: AvenirNextCyrMedium !important;
     text-transform: uppercase;
   }
   
+//   /* Style for the menu list */
+.menu-items-css {
+  display: grid;                  /* Use CSS Grid */
+  grid-template-columns: repeat(4, 1fr); /* 4 equal-width columns */
+  grid-gap: 15px;                 /* Space between items */
+  padding: 20px;
+}
+
+// /* Optional: Responsive adjustments (e.g., fewer columns on small screens) */
+@media (max-width: 768px) {
+  .menu-items-css {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on small screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-items-css {
+    grid-template-columns: 1fr; /* 1 column on very small screens */
+  }
+}

@@ -413,6 +413,7 @@ this.existingThemes = updatedThemes;
 
   ngOnInit() { 
     this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    this.MapMastersRolesData();
     this.resetForm();
     const payload = {
       "locationid": this.defaultLocationId,
@@ -790,15 +791,15 @@ this.existingThemes = updatedThemes;
     return false;
   }
   
-  reloadCurrentRoute(route: string) {
-    if (this.router.url === route) {
+  reloadCurrentRoute(master) {
+    if (this.router.url === master.path) {
       // Force reload of the current page
       this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
-        this.router.navigate([route]);
+        this.router.navigate([master.path], { state: { data: master } });
       });
     } else {
       // Navigate to the clicked route
-      this.router.navigate([route]);
+      this.router.navigate([master.path], { state: { data: master } });
     }
   }
 
@@ -892,4 +893,56 @@ this.existingThemes = updatedThemes;
   toggleConfirmPassword() {
     this.showConfirmPassword = !this.showConfirmPassword;
   }
+
+  MapMastersRolesData(){
+    const roleAccessData = this.sharedService.getPlantedLocationDetail();
+    const filteredMaster = roleAccessData.masters;
+    this.masterMenuDetails.forEach(item=>{
+      if( filteredMaster.hasOwnProperty(item.masterName)){
+          item.visible = filteredMaster[item.masterName].viewAccess;
+          item.viewAccess = filteredMaster[item.masterName].viewAccess;
+          item.writeAccess = filteredMaster[item.masterName].writeAccess;
+          item.orderFlow = filteredMaster[item.masterName].orderFlow;
+      }
+      else{
+        item.visible = false;
+        item.viewAccess = false;
+        item.writeAccess = false;
+        item.orderFlow = 0;
+      }
+      this.masterMenuDetails.sort((a, b) => a.orderFlow - b.orderFlow);
+    })
+  }
+
+  mapObjectUsingFromFields(data: any, fields: string[]): any {
+    return Object.fromEntries(
+      Object.entries(data).filter(([key]) => fields.includes(key))
+    );
+  }
+  
+  masterMenuDetails:any=[
+    {masterName: 'Locations', header:'Locations', path: '/home/location', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'AddressBook', header:'Address Book', path: '/home/addressbook', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'Users', header:'Users', path: '/home/users', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'Roles', header:'Roles', path: '/home/roles', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'Carriers', header:'Carrier Catalog', path: '/home/carriercatalog', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'Carriers', header:'Carrier Accounts', path: '/home/carrierconfiguration', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'CostCenter', header:'Cost Centers', path: '/home/costcenter', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'ShipmentStatus', header:'Statuses', path: '/home/shipmentstatus', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'Products', header:'Products', path: '/home/products', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'PackageTypes', header:'Package Types', path: '/home/packagetypes', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'ThirdParty', header:'Third Party', path: '/home/thirdparty', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'LTLClasses', header:'LTL Classes', path: '/home/ltlclass', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'NMFC', header:'NMFC', path: '/home/nmfc', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'MOT', header:'MOT', path: '/home/mot', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'OrderTypes', header:'Order Types', path: '/home/orderTypes', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'Incoterms', header:'Incoterms', path: '/home/incoterms', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'Dimensions', header:'Dimensions', path: '/home/dimensions', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'PaymentTypes' ,header:'Payment Types', path: '/home/paymenttypes', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'CompanySettings', header:'Company Settings', path: '', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'SMTPConfiguration', header:'SMTP Configuration', path: '/home/smtpconfiguration', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'ERPConfiguration', header:'ERP Configuration', path: '/home/erp', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'Countries', header:'Countries', path: '/home/countrylist', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'EUCountries', header:'EU Countries', path: '/home/EUCountrylist', visible: false,  viewAccess: false, writeAccess: false},
+  ]
 }

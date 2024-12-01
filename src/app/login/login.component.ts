@@ -7,13 +7,18 @@ import { RegisterCompanyService } from '../register-company.service';
 import { UserDataService } from '../services/user-data.service';
 import { MessageService } from 'primeng/api';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
+import { SharedService } from '../services/ship-now/shared.service';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
-  constructor(private router: Router, private xfservice: ERPSHIPService,private regcomservise:RegisterCompanyService,private userContext : UserDataService,private messageService:MessageService) { }
+  constructor(private router: Router, private xfservice: ERPSHIPService,
+    private regcomservise:RegisterCompanyService,
+    private userContext : UserDataService,
+    private messageService:MessageService,
+    private sharedService: SharedService) { }
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   loginForm: any;
   submitted = false;
@@ -64,6 +69,7 @@ payload={login: "", password: ""}
         // console.log('JWT : ' + response.headers.get('x-token'))
         window.sessionStorage.setItem('X-Token', response.body?.key)
         let datatoSend = response.body;
+        this.sharedService.setPlantedLocationDetail(datatoSend.ConfigureRoles); 
         delete datatoSend.ConfigureRoles;
         console.log("datatoSend", datatoSend);
         

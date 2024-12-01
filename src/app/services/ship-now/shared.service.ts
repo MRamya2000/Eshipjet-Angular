@@ -27,6 +27,8 @@ export class SharedService {
   fromUrlSubject$ = this.fromUrlSubject.asObservable();
   shipmentCountryDetail: any;
   plantedLocationDetail: any;
+  userRoleAccessDetail: any;
+
 
   updateShipment(shipment: any): void {
     this.shipmentSubject.next(shipment);
@@ -82,5 +84,17 @@ export class SharedService {
 
   clearShipmentCountryDetail() {
     this.shipmentCountryDetail = null;
+  }
+
+  setUserRoleAccessDetail(data: any) {
+    this.userRoleAccessDetail = data;
+  }
+  
+  getUserRoleAccessDetail() {
+    return this.userRoleAccessDetail;
+  }
+
+  clearUserRoleAccessDetail() {
+    this.userRoleAccessDetail = null;
   }
 }

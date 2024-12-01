@@ -4,7 +4,7 @@
 <p-toast position="bottom-center" key="bc"></p-toast>
 
 
-<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="masterSidebar.bind(this)"
+<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="masterSidebar.bind(this)" [addButtonVisible]="masterEditAccessFlag"
   [parentResponse]="thumbnailDetails" [sharedThumbnailFunction]="filterByThumbnail.bind(this)"></app-master-thumbnail>
 
 <div class="grid-dev-sec">
@@ -25,11 +25,8 @@
         </div>
     </div>
     </div>
-    <app-config-table *ngIf="isDataLoaded" [displayedData]="masterPageData" [columns]="finalColumns"
+    <app-config-table *ngIf="isDataLoaded" [displayedData]="masterPageData" [columns]="finalColumns" [MasterFlag]="masterEditAccessFlag" [MasterButtonLabel]="MasterButtonLabel"
       [sharedViewFunction]="editMasterPageData.bind(this)" [ConfigKey]="ConfigKey"></app-config-table>
-
-
- 
   </div>
 </div>
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
@@ -40,8 +37,9 @@
   <ng-template pTemplate="header">
     <div #sidebarContent>
       <div class="siderbar-header-container">
-        <div class="font-semibold text-xl header-sec" *ngIf="!isEditFlag">{{popupAddFormHeader}}</div>
-        <div class="font-semibold text-xl header-sec" *ngIf="isEditFlag">{{popupEditFormHeader}}</div>
+        <div class="font-semibold text-xl header-sec" *ngIf="!isEditFlag && masterEditAccessFlag">{{popupAddFormHeader}}</div>
+        <div class="font-semibold text-xl header-sec" *ngIf="isEditFlag && masterEditAccessFlag">{{popupEditFormHeader}}</div>
+        <div class="font-semibold text-xl header-sec" *ngIf="masterEditAccessFlag">{{popupViewFormHeader}}</div>
         <div class="close-icon-container" (click)="handleSidebarHide()">
           <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
         </div> 
@@ -93,7 +91,7 @@
     <div class="p-d-flex footer-save">
       <button (click)="handleSidebarHide()" class="frieghtCancelBtn">Cancel</button>
     </div>
-        <div class="p-d-flex footer-save">
+        <div class="p-d-flex footer-save" *ngIf="masterEditAccessFlag">
           <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="save()">Save</button>
           <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="edit()">Update</button>
         </div>

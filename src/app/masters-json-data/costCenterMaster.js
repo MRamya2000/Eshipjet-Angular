@@ -186,5 +186,6 @@ export const costCenterMaster = {
       }],
     popupAddFormHeader: "Add Cost Center",
     popupEditFormHeader: "Update Cost Center",
+    popupViewFormHeader: "View Cost Center",
     pageTitle: 'Cost Center',
   }

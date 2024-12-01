@@ -333,5 +333,6 @@ export const productsMaster = {
       }],
     popupAddFormHeader: "Add Product",
     popupEditFormHeader: "Update Product",
+    popupViewFormHeader: "View Product",
     pageTitle: 'Products',
   }

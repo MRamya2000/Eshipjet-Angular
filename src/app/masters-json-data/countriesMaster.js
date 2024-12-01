@@ -115,5 +115,6 @@ export const countriesMaster = {
       }],
     popupAddFormHeader: "Add Countries",
     popupEditFormHeader: "Update Countries",
+    popupViewFormHeader: "View Countries",
     pageTitle: 'Countries',
   }
