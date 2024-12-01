@@ -65,7 +65,6 @@ export const countriesMaster = {
     requiredMasterFormData: {
         'code':"Country Code",
         'name': "Country Description",
-        'region': 'Region',
         'currency': 'Currency',
         'IsActive':'Status',
       },
