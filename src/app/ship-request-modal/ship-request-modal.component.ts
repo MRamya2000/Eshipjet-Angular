@@ -24,6 +24,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ShipRequestToShipRequestModalService } from '../services/ship-now/shipRequestToShipRequestModal.service';
 import { ShipmentGeneratePDFService } from '../services/shipment_generate_PDF.service';
 import { ZIndexService } from '../services/zindex.service';
+import {makeFreightShopAPICall} from '../utils/Utility.js';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -456,6 +457,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   safePdfUrl: SafeResourceUrl | null = null;
   isFreightShopLastCarrierCall: boolean;
   isFreightShopResultLoaded: boolean;
+  frieghtShopParams:any = {};
 
   // modalContentHtml: string;
   // showModal: boolean;
@@ -1615,7 +1617,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       IsInternal: true,
     };
     console.log(payload);
-    this.shipNowService.packAllItems(payload).subscribe((response) => {
+    this.shipNowService.packAllItems(payload).subscribe(async (response) => {
       console.log(response);
       let res = response;
       if (res && res.ItemsInfo) {
@@ -1679,7 +1681,19 @@ export class ShipRequestModalComponent implements AfterContentInit {
           this.makeDirectAPICall(this.shipment, this.shipment.HeaderInfo.DocumentNumber);
         }
         else if (type === "shippingRates") {
-          this.makeFreightShopAPICall();
+          this.frieghtShopParams = {
+            Original_LocationMasterData:this.Original_LocationMasterData,
+            carrierAccounts:this.carrierAccounts,
+            shipment:this.shipment,
+            defaultClassValue : this.defaultClassValue,
+            shipNowService:this.shipNowService,
+            FreightShopResult:this.FreightShopResult,
+            carrierServices:this.carrierServices,
+            updateMinFreight:this.updateMinFreight,
+            isFreightShopLastCarrierCall:this.isFreightShopLastCarrierCall
+        };
+
+          await makeFreightShopAPICall(this.frieghtShopParams,this.FreightShopResult);
         }
         else if (type === 'packall') {
           this.makeShipRequestUpdateCall();
@@ -1695,6 +1709,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
     });
     return true;
 
+  }
+  isFreightShopLastCarrierCal(decision){
+    this.isFreightShopLastCarrierCall = decision;
   }
 
   Save(type: any): void {
@@ -2298,7 +2315,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
   matchedArray :any = [];
   unmatchedArray:any = [];
-
   async makeFreightShopAPICall() {
 
     //const allData = this.dataService.getAllData();
