@@ -1468,7 +1468,7 @@ unmatchedArray:any = [];
     const newDate = this.addDays(todayDate2, 2);
 
 // Convert the updated date to ISO string format
-    const shipDate2: string = newDate.toISOString(); // Convert to string when needed
+    const shipDate2: any = new Date(); // Convert to string when needed
     let location = this.Original_LocationMasterData,
       locationId = location?.xLocationId,
       fedExAcc = '',
@@ -1645,36 +1645,33 @@ unmatchedArray:any = [];
     freightShopPayload.HeaderInfo.ShipDate = this.updateShipDate(freightShopPayload); // Assign the formatted date
 
     for (let i = 0; i < CarrierDetails.length; i++) {
-      let ShipFrom = {
-        COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
-        CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
-        ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
-        ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
-        CITY: shipToFromData?.ShipFrom?.CITY ?? null,
-        STATE: shipToFromData?.ShipFrom?.STATE ?? null,
-        ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
-        COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
-        PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
-        EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
-      },
-        carrierName = CarrierDetails[i].Carrier;
-
-      if (CarrierDetails[i].Carrier == 'FedEx Freight') {
-        ShipFrom = { ...ShipFrom, ...shipFromAddr };
-        carrierName = 'FedExFreight';
-        CarrierDetails[i].BillingAccount = fedExAcc;
-      }
-
+        if (CarrierDetails[i].Carrier == 'FedEx Freight') {
+          CarrierDetails[i].BillingAccount = fedExAcc;
+        }
+    }
+    let ShipFrom = {
+      COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
+      CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
+      ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
+      ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
+      ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
+      CITY: shipToFromData?.ShipFrom?.CITY ?? null,
+      STATE: shipToFromData?.ShipFrom?.STATE ?? null,
+      ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
+      COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
+      PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
+      EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+    };
+    ShipFrom = { ...ShipFrom, ...shipFromAddr };
       freightShopPayload = {
         ...freightShopPayload,
-        CarrierDetails: CarrierDetails[i],
+        CarrierDetails: CarrierDetails,
         ShipFrom,
       };
 
-      const sendRateRequestPromise = (payload: any, carrier: string) => {
+      const sendRateRequestPromise = (payload: any) => {
         return new Promise((resolve, reject) => {
-          this.shipNowService.sendRateRequest(payload, carrier).subscribe({
+          this.shipNowService.sendFreightShopRequest(payload).subscribe({
             next: (response) => {
               if (response.status === 'Error') {
                 reject('Error occurred in response.');
@@ -1690,21 +1687,21 @@ unmatchedArray:any = [];
       };
 
       if (this.shipment) {
-       await sendRateRequestPromise(freightShopPayload, carrierName)
+       await sendRateRequestPromise(freightShopPayload)
           .then((response: any) => {
-            const FreightShopResult=response;
-            if (FreightShopResult.length) {
-              FreightShopResult.forEach(item=>{
-                const filteredService=this.carrierServices.find(service=> service.CarrierName === item.Carrier 
-                  && service.ServiceCode === item.serviceCode);
+            const FreightShopResult=response?.RateServices || [];
+            if (FreightShopResult?.length) {
+              FreightShopResult?.forEach(item=>{
+                const filteredService=this.carrierServices.find(service=> service?.CarrierName === item?.Carrier 
+                  && service?.ServiceCode === item?.serviceCode);
                 if(filteredService){
-                  item.serviceName= filteredService.ServiceName;
+                  item.serviceName= filteredService?.ServiceName;
                   this.FreightShopResult.push(item)
                 }
-                item.transitDay=this.getTransitDays(item.expectedDeliveryDate);
+                item.transitDay=this.getTransitDays(item?.expectedDeliveryDate);
               });
             }
-            if((CarrierDetails.length - 1) == i){
+            if(this.FreightShopResult){
               this.isFreightShopLastCarrierCall = true;
             }
 
@@ -1717,9 +1714,7 @@ unmatchedArray:any = [];
             }, 2500);
             // Handle error and still attempt to update minimum freight
             if (this.FreightShopResult.length > 0) {
-              if((CarrierDetails.length - 1) == i){
                 this.isFreightShopLastCarrierCall = true;
-              }
 
               setTimeout(() => {
                 this.updateMinFreight();; // Reset to 999 and fixed position
@@ -1728,8 +1723,7 @@ unmatchedArray:any = [];
               // this.selectedFreightProduct = null;
               console.log('No valid freight data available to select.');
             }
-          });
-      }
+          }); 
     }
   }
   minPublishedFreight

@@ -2478,36 +2478,34 @@ export class ShipRequestModalComponent implements AfterContentInit {
     console.log(freightShopPayload);
     this.isFreightShopLastCarrierCall = false;
     for (let i = 0; i < CarrierDetails.length; i++) {
-      let ShipFrom = {
-        COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
-        CONTACT: this.shipment?.ShipFrom?.CONTACT ?? null,
-        ADDRESS_LINE1: this.shipment?.ShipFrom?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: this.shipment?.ShipFrom?.ADDRESS_LINE2 ?? null,
-        ADDRESS_LINE3: this.shipment?.ShipFrom?.ADDRESS_LINE3 ?? null,
-        CITY: this.shipment?.ShipFrom?.CITY ?? null,
-        STATE: this.shipment?.ShipFrom?.STATE ?? null,
-        ZIPCODE: this.shipment?.ShipFrom?.ZIPCODE ?? null,
-        COUNTRY: this.shipment?.ShipFrom?.COUNTRY ?? null,
-        PHONE: this.shipment?.ShipFrom?.PHONE ?? null,
-        EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
-      },
-        carrierName = CarrierDetails[i].Carrier;
-
       if (CarrierDetails[i].Carrier == 'FedEx Freight') {
-        ShipFrom = { ...ShipFrom, ...shipFromAddr };
-        carrierName = 'FedExFreight';
         CarrierDetails[i].BillingAccount = fedExAcc;
       }
+    }
+    let ShipFrom = {
+      COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
+      CONTACT: this.shipment?.ShipFrom?.CONTACT ?? null,
+      ADDRESS_LINE1: this.shipment?.ShipFrom?.ADDRESS_LINE1 ?? null,
+      ADDRESS_LINE2: this.shipment?.ShipFrom?.ADDRESS_LINE2 ?? null,
+      ADDRESS_LINE3: this.shipment?.ShipFrom?.ADDRESS_LINE3 ?? null,
+      CITY: this.shipment?.ShipFrom?.CITY ?? null,
+      STATE: this.shipment?.ShipFrom?.STATE ?? null,
+      ZIPCODE: this.shipment?.ShipFrom?.ZIPCODE ?? null,
+      COUNTRY: this.shipment?.ShipFrom?.COUNTRY ?? null,
+      PHONE: this.shipment?.ShipFrom?.PHONE ?? null,
+      EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
+    };
+    ShipFrom = { ...ShipFrom, ...shipFromAddr };
 
       freightShopPayload = {
         ...freightShopPayload,
-        CarrierDetails: CarrierDetails[i],
+        CarrierDetails: CarrierDetails,
         ShipFrom,
       };
 
-      const sendRateRequestPromise = (payload: any, carrier: string) => {
+      const sendRateRequestPromise = (payload: any) => {
         return new Promise((resolve, reject) => {
-          this.shipNowService.sendRateRequest(payload, carrier).subscribe({
+          this.shipNowService.sendFreightShopRequest(payload).subscribe({
             next: (response) => {
               if (response.status === 'Error') {
                 reject('Error occurred in response.');
@@ -2523,21 +2521,21 @@ export class ShipRequestModalComponent implements AfterContentInit {
       };
 
       if (this.shipment) {
-        await sendRateRequestPromise(freightShopPayload, carrierName)
+        await sendRateRequestPromise(freightShopPayload)
           .then((response: any) => {
-            const FreightShopResult=response;
-            if (FreightShopResult.length) {
+            const FreightShopResult=response?.RateServices || [];
+            if (FreightShopResult?.length) {
               FreightShopResult.forEach(item=>{
-                const filteredService=this.carrierServices.find(service=> service.CarrierName === item.Carrier 
-                  && service.ServiceCode === item.serviceCode);
+                const filteredService=this.carrierServices?.find(service=> service.CarrierName === item.Carrier 
+                  && service?.ServiceCode === item?.serviceCode);
                 if(filteredService){
-                  item.serviceName= filteredService.ServiceName;
+                  item.serviceName= filteredService?.ServiceName;
                   this.FreightShopResult.push(item)
                 }
                 item.transitDay=this.getTransitDays(item.expectedDeliveryDate);
               });
             }
-            if((CarrierDetails.length - 1) == i){
+            if(this.FreightShopResult){
               this.isFreightShopLastCarrierCall = true;
             }
 
@@ -2549,10 +2547,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
               this.updateMinFreight();; // Reset to 999 and fixed position
             }, 2500);
             // Handle error and still attempt to update minimum freight
-            if (this.FreightShopResult.length > 0) {
-              if((CarrierDetails.length - 1) == i){
+            if (this.FreightShopResult?.length > 0) {
                 this.isFreightShopLastCarrierCall = true;
-              }
               setTimeout(() => {
                 this.updateMinFreight();; // Reset to 999 and fixed position
               }, 2500);
@@ -2562,7 +2558,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
             }
           });
       }
-    }
   }
 
   private updateMinFreight() {
@@ -2714,6 +2709,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
       UserId: xitem.UserId || data.UserId,
       Password: xitem.Password || data.Password,
       AccessKey: xitem.AccessKey || data.AccessKey,
+      LocationId: xitem.LocationId,
+      Account: xitem.Account
     };
   }
 
