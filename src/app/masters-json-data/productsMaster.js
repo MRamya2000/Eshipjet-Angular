@@ -237,8 +237,8 @@ export const productsMaster = {
             type: 'text',
           },
           {
-            name: 'HTSCode',
-            label: "Harmonized Code",
+            name: "HTSCode",
+            label: 'Harmonized Code',
             type: 'text',
             maxLength: '10'
           },
