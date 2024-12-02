@@ -63,7 +63,7 @@ export class DashboardHeaderComponent implements OnInit {
   @Output() triggerRefresh = new EventEmitter<void>();
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   showWarning: boolean = false;
-  @ViewChild('ot') overlayPanel: OverlayPanel;
+  @ViewChild('recentShipment') overlayPanel: OverlayPanel;
   @Input() refreshFlag: boolean = false;
   startRowCount=0;
   showConsolidationDialog : boolean = false;
@@ -125,7 +125,7 @@ export class DashboardHeaderComponent implements OnInit {
 
   columnsConsolidation = [
     {
-      header: 'Request ID / Label ID',
+      header: 'Shipment ID',
       fieldName: 'HeaderInfo.DocumentNumber',
     },
     {
@@ -880,12 +880,22 @@ export class DashboardHeaderComponent implements OnInit {
   }
 
   updateHeaderFormData(data) {
-    this.form.get('selectedFilter')?.setValue(data['HeaderInfo']['DocumentType']);
-    this.form.get('searchTerm')?.setValue(data['HeaderInfo']['DocumentNumber']);
-    this.form.get('selectedConnection')?.setValue(data['HeaderInfo']['FeederSystem']);
-    this.form.get('pickupDate')?.setValue(data['HeaderInfo']['ShipDate']);
+    if (!data || !data['HeaderInfo']) {
+      console.error('Invalid data format: Missing HeaderInfo');
+      return;
+    }
+  
+    const headerInfo = data['HeaderInfo'];
+  
+    this.form.get('selectedFilter')?.setValue(headerInfo['DocumentType']);
+    this.form.get('searchTerm')?.setValue(headerInfo['ConsolidationId'] || headerInfo['DocumentNumber']);
+    this.form.get('selectedConnection')?.setValue(headerInfo['FeederSystem']);
+    
+    // Set the pickupDate and shipDate if available, otherwise clear them
+    this.form.get('pickupDate')?.setValue(headerInfo['ShipDate'] ? new Date(headerInfo['ShipDate']) : null);
     this.form.get('shipDate')?.setValue(new Date());
   }
+  
 
   searchFilter() {
     // const searchTerm = !this.form.get('searchTerm')?.value
@@ -1067,13 +1077,69 @@ export class DashboardHeaderComponent implements OnInit {
     return path.split('.').reduce((acc, part) => acc && acc[part], obj);
   }
 
+  // getFormValues() {
+  //   let erp = this.form.get('selectedConnection').value;
+  //   let documentid: any = this.form.get('selectedFilter').value;
+  //   let shipdate = this.form.get('shipDate').value;
+  //   const date = new Date(shipdate);
+    
+  //   const constructPayload = {
+  //     FeederSystem: erp,
+  //     DocumentNumber: this.searchTerm || this.rowDataFromShipRequest.getData(),
+  //     DocumentType: documentid,
+  //     ShipDate: date?.toISOString(),
+  //     ShipmentType: erp || '', // If there's a form control for ShipmentType
+  //     Location: this.locationId, // If there's a form control for Location
+  //     ERP: erp,
+  //     TotalWeight: '020', // Default to "020" if not set
+  //   };
+  //   return constructPayload
+  // }
   getFormValues() {
+    // Check if consolidation data is available
+    if (this.consolidationShipRequests?.length > 0) {
+      // Take the base data from the first index
+      const baseObject = { ...this.consolidationShipRequests[0] };
+  
+      // Combine items from all requests into a single array
+      const combinedItems = this.consolidationShipRequests.reduce((acc, request) => {
+        if (Array.isArray(request.Items)) {
+          acc.push(...request.Items);
+        }
+        return acc;
+      }, []);
+  
+      // Combine document numbers into a comma-separated string
+      const combinedDocumentNumbers = this.consolidationShipRequests
+        .map((request) => request.HeaderInfo?.DocumentNumber)
+        .filter((docNumber) => !!docNumber) // Filter out undefined/null document numbers
+        .join(', ');
+  
+      // Add consolidation-specific fields
+      const consolidatedPayload = {
+        FeederSystem: baseObject.HeaderInfo?.FeederSystem || '',
+        DocumentNumber: combinedDocumentNumbers,
+        DocumentType: baseObject.HeaderInfo?.DocumentType || '',
+        ShipDate: baseObject.HeaderInfo?.ShipDate || '',
+        ShipmentType: baseObject.HeaderInfo?.ShipmentType || '',
+        Location: baseObject.HeaderInfo?.Location || '',
+        ERP: baseObject.HeaderInfo?.ERP || '',
+        TotalWeight: baseObject.HeaderInfo?.TotalWeight || '020',
+        Invoices: combinedDocumentNumbers,
+        IsConsolidation: true,
+        ConsolidationId: this.consolidatedID,
+      };
+  
+      return consolidatedPayload;
+    }
+  
+    // Default to form-based data
     let erp = this.form.get('selectedConnection').value;
     let documentid: any = this.form.get('selectedFilter').value;
     let shipdate = this.form.get('shipDate').value;
     const date = new Date(shipdate);
-    
-    const constructPayload = {
+  
+    const formBasedPayload = {
       FeederSystem: erp,
       DocumentNumber: this.searchTerm || this.rowDataFromShipRequest.getData(),
       DocumentType: documentid,
@@ -1083,8 +1149,10 @@ export class DashboardHeaderComponent implements OnInit {
       ERP: erp,
       TotalWeight: '020', // Default to "020" if not set
     };
-    return constructPayload
+  
+    return formBasedPayload;
   }
+  
   initializeForm() {
     const currentDate = new Date();
     const nextWeekDate = new Date();
@@ -1155,6 +1223,7 @@ export class DashboardHeaderComponent implements OnInit {
   }
 
   async mapShipment(data) {
+    console.log(data);
     this.shipment = []
     // Map ShipTo Address
     const shipTo = data.addresses.find(address => address.addressType === "ShipTo");
@@ -1459,10 +1528,81 @@ export class DashboardHeaderComponent implements OnInit {
 //         }
 //     });
 // }
+// getOpenOrders() {
+//   const payload = this.additionalInfo;
+//   if(this.additionalInfo === "")
+//   {
+//     this.warningPopup.showWarning('Please enter delivery number to consolidate.');
+//     return;
+//   }
+
+//   this.xfservice.getOpenOrders(payload).subscribe((data) => {
+//     const validData = data.filter((item: any) => {
+//       const details = item.details;
+//       return details && Object.keys(details).length > 1;
+//     });
+
+//     if (validData.length > 0) {
+//       this.additionalInfo = '';
+//       const details = validData[0].details;
+//       const currentShipTo = details.ShipTo;
+
+//       if (details.HeaderInfo.Status === 'Shipped') {
+//         this.warningPopup.showWarning('Order already shipped, consolidation is not possible.');
+//         return;
+//       }
+
+//       // Check and update baseShipToData
+//       if (!this.baseShipToData) {
+//         this.baseShipToData = currentShipTo;
+//         details.isMismatched = false;
+//         this.sendFilteredData = [details];
+//       } else {
+//         // Compare with baseShipToData
+//         if (this.isSameShipTo(currentShipTo, this.baseShipToData)) {
+//           details.isMismatched = false;
+//           this.sendFilteredData.push(details);
+//         } else {
+//           details.isMismatched = true;
+//           this.sendFilteredData.push(details);
+//           // this.messageService.add({
+//           //   key: 'tc',
+//           //   severity: 'error',
+//           //   summary: 'Consolidation Error',
+//           //   detail: 'The ShipTo details do not match the base shipment, consolidation is not possible.',
+//           // });
+//           this.warningPopup.showWarning('The ShipTo details do not match the base shipment, consolidation is not possible..');
+//         }
+//       }
+
+//       // Update consolidationShipRequests with unique and matched data only
+//       const uniqueData = this.sendFilteredData.filter(
+//         (newItem) =>
+//           !this.consolidationShipRequests.some((existingItem) => existingItem.id === newItem.id) &&
+//           !newItem.isMismatched
+//       );
+//       console.log('Updated uniqueData:', uniqueData);
+
+//       this.consolidationShipRequests = [...this.consolidationShipRequests, ...uniqueData];
+//       console.log('Updated consolidationShipRequests:', this.consolidationShipRequests);
+
+//       this.isDataLoaded = true;
+//       this.cdr.detectChanges();
+//     } else {
+//       // this.messageService.add({
+//       //   key: 'tc',
+//       //   severity: 'error',
+//       //   summary: 'Quick Ship',
+//       //   detail: 'Invalid document number. Please enter a valid document number.',
+//       // });
+//       this.warningPopup.showWarning('Invalid document number. Please enter a valid document number.');
+//     }
+//   });
+// }
 getOpenOrders() {
   const payload = this.additionalInfo;
-  if(this.additionalInfo === "")
-  {
+  
+  if (this.additionalInfo === "") {
     this.warningPopup.showWarning('Please enter delivery number to consolidate.');
     return;
   }
@@ -1496,13 +1636,7 @@ getOpenOrders() {
         } else {
           details.isMismatched = true;
           this.sendFilteredData.push(details);
-          // this.messageService.add({
-          //   key: 'tc',
-          //   severity: 'error',
-          //   summary: 'Consolidation Error',
-          //   detail: 'The ShipTo details do not match the base shipment, consolidation is not possible.',
-          // });
-          this.warningPopup.showWarning('The ShipTo details do not match the base shipment, consolidation is not possible..');
+          this.warningPopup.showWarning('The ShipTo details do not match the base shipment, consolidation is not possible.');
         }
       }
 
@@ -1513,21 +1647,26 @@ getOpenOrders() {
           !newItem.isMismatched
       );
 
+      // Log for debugging
+      console.log('Updated uniqueData:', uniqueData);
+
+      // Update consolidationShipRequests to add unique entries
       this.consolidationShipRequests = [...this.consolidationShipRequests, ...uniqueData];
       console.log('Updated consolidationShipRequests:', this.consolidationShipRequests);
 
       this.isDataLoaded = true;
       this.cdr.detectChanges();
     } else {
-      // this.messageService.add({
-      //   key: 'tc',
-      //   severity: 'error',
-      //   summary: 'Quick Ship',
-      //   detail: 'Invalid document number. Please enter a valid document number.',
-      // });
       this.warningPopup.showWarning('Invalid document number. Please enter a valid document number.');
     }
   });
+}
+
+clearData()
+{
+  this.consolidationShipRequests = [];
+  this.sendFilteredData= [];
+  this.consolidatedID = ""
 }
 
 
@@ -2801,112 +2940,342 @@ TableformatTime(input: string): string {
 
   }
 
+  consolidatedID : any = "";
+
   consolidate()
   {
     if(this.consolidationShipRequests.length <= 1)
     {
       this.warningPopup.showWarning('Cannot consolidate 1 order please more than order to consolidate');
+      return;
     }
     // Transform Data
 const formattedData = this.transformDataConsolidate(this.consolidationShipRequests);
-console.log(JSON.stringify(formattedData, null, 2));
-this.warningPopup.showWarning('Payload construction successful,API Integration pending');
+console.log(formattedData);
 
+this.shipNowService
+.consolidationSave(formattedData)
+.subscribe((data) => {
+  // this.shipment = data;
+  if(data.Status === "Success")
+  {
+    this.consolidatedID = data.id;
+    console.log("this.consolidatedID ",this.consolidatedID);
+    console.log("this.consolidationShipRequests ",this.consolidationShipRequests);
+
+
+    let formattedPayload = this.updateTransformConsolidate(this.consolidationShipRequests,this.consolidatedID);
+    console.log("formattedPayload",formattedPayload);
+    this.shipNowService
+.consolidationUpdate(formattedPayload)
+.subscribe((data) => {
+  console.log(data);
+// Check if the array has data
+if (this.consolidationShipRequests?.length > 0) {
+  // Take the base data from the first index
+  const baseObject = { ...this.consolidationShipRequests[0] };
+
+  // Combine items from all requests into a single array
+  const combinedItems = this.consolidationShipRequests.reduce((acc, request) => {
+      // Ensure Items exist and are an array before processing
+      if (Array.isArray(request.Items)) {
+          acc.push(...request.Items);
+      }
+      return acc;
+  }, []);
+
+  // Combine document numbers into a comma-separated string
+  const combinedDocumentNumbers = this.consolidationShipRequests
+      .map((request) => request.HeaderInfo?.DocumentNumber)
+      .filter((docNumber) => !!docNumber) // Filter out undefined/null document numbers
+      .join(', ');
+
+  // Add consolidation-specific fields
+  const newObject = {
+      ...baseObject,
+      Items: combinedItems, // Update items with the combined array
+      HeaderInfo: {
+          ...baseObject.HeaderInfo, // Preserve existing header fields
+          Invoices: combinedDocumentNumbers, // Add combined document numbers
+          IsConsolidation: true, // Mark as consolidated
+          ConsolidationId: this.consolidatedID, // Use the provided consolidated ID
+      },
+  };
+
+  console.log("New Consolidated Object:", newObject);
+  this.showConsolidationDialog = false;
+  console.log("this.shipments",this.shipment);
+  console.log("this.newObject",newObject);
+
+  this.shipment = newObject;
+  // this.populateDataConsolidation(newObject)
+  this.sharedService.updateTrackingStatus(this.shipment?.HeaderInfo?.Status);
+  this.sharedService.updateShipment(this.shipment);
+  this.sharedService.updatefromURL('shiprequest');
+
+  this.dataEmitter.emit(this.shipment);
+  this.updateHeaderFormData(this.shipment);
+  // this.shipments = newObject;
+} else {
+  console.error("No data available in the consolidationShipRequests array.");
+}
+
+});
+  }
+  else{
+    this.warningPopup.showWarning('Failed to Save the Consolidation');
   }
 
+});
 
-  transformDataConsolidate(inputData) {
-    return inputData.map(data => ({
+  }
+  updateConsolidationData(inputData, id) {
+    // Group all records together
+    const records = inputData.map(data => ({
+        HeaderInfo: {
+            FeederSystem: data.HeaderInfo.FeederSystem,
+            DocumentType: data.HeaderInfo.DocumentType,
+            ShipDate: data.HeaderInfo.ShipDate,
+            CreatedDate: data.HeaderInfo.CreatedDate,
+            DocumentNumber: data.HeaderInfo.DocumentNumber,
+            Location: data.HeaderInfo.Location,
+            ShipmentType: data.HeaderInfo.ShipmentType,
+            Status: data.HeaderInfo.Status,
+            Requester: data.HeaderInfo.Requester,
+            category: data.HeaderInfo.category,
+            CreatedUser: data.HeaderInfo.CreatedUser,
+            IsConsolidation: true,
+            ConsolidationId: id
+        },
+        CarrierDetails: {
+            Carrier: data.CarrierDetails.Carrier,
+            ShippingAccount: data.CarrierDetails.ShippingAccount,
+            PaymentType: data.CarrierDetails.PaymentType,
+            BillingAccount: data.CarrierDetails.BillingAccount || "",
+            BillingCountry: data.CarrierDetails.BillingCountry || "",
+            BillingZipCode: data.CarrierDetails.BillingZipCode || "",
+            Note: data.CarrierDetails.Note || "",
+            Reference1: data.CarrierDetails.Reference1 || "",
+            Reference2: data.CarrierDetails.Reference2 || "",
+            Reference3: data.CarrierDetails.Reference3 || "",
+            Reference4: data.CarrierDetails.Reference4 || "",
+            ServiceName: data.CarrierDetails.ServiceName,
+            costCenter: data.CarrierDetails.costCenter || "",
+            PoNo: data.CarrierDetails.PoNo || "",
+            InvoiceNo: data.CarrierDetails.InvoiceNo || ""
+        },
+        ShipFrom: {
+            COMPANY: data.ShipFrom.COMPANY,
+            CONTACT: data.ShipFrom.CONTACT,
+            ADDRESS_LINE1: data.ShipFrom.ADDRESS_LINE1,
+            ADDRESS_LINE2: data.ShipFrom.ADDRESS_LINE2 || "",
+            ADDRESS_LINE3: data.ShipFrom.ADDRESS_LINE3 || "",
+            CITY: data.ShipFrom.CITY,
+            STATE: data.ShipFrom.STATE,
+            ZIPCODE: data.ShipFrom.ZIPCODE,
+            COUNTRY: data.ShipFrom.COUNTRY,
+            PHONE: data.ShipFrom.PHONE,
+            EMAIL: data.ShipFrom.EMAIL,
+            AddressType: data.ShipFrom.AddressType || ""
+        },
+        ShipTo: {
+            COMPANY: data.ShipTo.COMPANY,
+            CONTACT: data.ShipTo.CONTACT,
+            ADDRESS_LINE1: data.ShipTo.ADDRESS_LINE1,
+            ADDRESS_LINE2: data.ShipTo.ADDRESS_LINE2 || "",
+            CITY: data.ShipTo.CITY,
+            STATE: data.ShipTo.STATE,
+            ZIPCODE: data.ShipTo.ZIPCODE,
+            COUNTRY: data.ShipTo.COUNTRY,
+            PHONE: data.ShipTo.PHONE,
+            AddressType: data.ShipTo.AddressType,
+            EMAIL: data.ShipTo.EMAIL,
+            IsActive: data.ShipTo.IsActive,
+            id: data.ShipTo.id,
+            LocationName: data.ShipTo.LocationName || null,
+            AddressCategory: data.ShipTo.AddressCategory || "Billing Address",
+            CostCenter: data.ShipTo.CostCenter || "CC1",
+            UpdatedDate: data.ShipTo.UpdatedDate,
+            UpdatedUser: data.ShipTo.UpdatedUser,
+            description: data.ShipTo.description
+        },
+        InternationalDetails: {}, // Assuming it's empty in the new format
+        Items: data.Items.map(item => ({
+            ItemNo: item.ItemNo,
+            ProductNo: item.ProductNo,
+            Description: item.Description,
+            IsDG: item.IsDG || "",
+            UnitCost: item.UnitCost,
+            UnitWeight: item.UnitWeight,
+            HTSCode: item.HTSCode,
+            ECCN: item.ECCN,
+            UN: item.UN || "",
+            Class: item.Class,
+            NMFC: item.NMFC || "",
+            Category: item.Category || ""
+        }))
+    }));
+
+    // Construct the final output
+    return [{
         TotalRecords: inputData.length, // Set based on the number of records in input
-        Records: [
-            {
-                HeaderInfo: {
-                    FeederSystem: data.HeaderInfo.FeederSystem,
-                    DocumentType: data.HeaderInfo.DocumentType,
-                    ShipDate: data.HeaderInfo.ShipDate,
-                    CreatedDate: data.HeaderInfo.CreatedDate,
-                    DocumentNumber: data.HeaderInfo.DocumentNumber,
-                    Location: data.HeaderInfo.Location,
-                    ShipmentType: data.HeaderInfo.ShipmentType,
-                    Status: data.HeaderInfo.Status,
-                    Requester: data.HeaderInfo.Requester,
-                    category: data.HeaderInfo.category,
-                    CreatedUser: data.HeaderInfo.CreatedUser,
-                    IsConsolidation: false,
-                    ConsolidationId: ""
-                },
-                CarrierDetails: {
-                    Carrier: data.CarrierDetails.Carrier,
-                    ShippingAccount: data.CarrierDetails.ShippingAccount,
-                    PaymentType: data.CarrierDetails.PaymentType,
-                    BillingAccount: data.CarrierDetails.BillingAccount || "",
-                    BillingCountry: data.CarrierDetails.BillingCountry || "",
-                    BillingZipCode: data.CarrierDetails.BillingZipCode || "",
-                    Note: data.CarrierDetails.Note || "",
-                    Reference1: data.CarrierDetails.Reference1 || "",
-                    Reference2: data.CarrierDetails.Reference2 || "",
-                    Reference3: data.CarrierDetails.Reference3 || "",
-                    Reference4: data.CarrierDetails.Reference4 || "",
-                    ServiceName: data.CarrierDetails.ServiceName,
-                    costCenter: data.CarrierDetails.costCenter || "",
-                    PoNo: data.CarrierDetails.PoNo || "",
-                    InvoiceNo: data.CarrierDetails.InvoiceNo || ""
-                },
-                ShipFrom: {
-                    COMPANY: data.ShipFrom.COMPANY,
-                    CONTACT: data.ShipFrom.CONTACT,
-                    ADDRESS_LINE1: data.ShipFrom.ADDRESS_LINE1,
-                    ADDRESS_LINE2: data.ShipFrom.ADDRESS_LINE2 || "",
-                    ADDRESS_LINE3: data.ShipFrom.ADDRESS_LINE3 || "",
-                    CITY: data.ShipFrom.CITY,
-                    STATE: data.ShipFrom.STATE,
-                    ZIPCODE: data.ShipFrom.ZIPCODE,
-                    COUNTRY: data.ShipFrom.COUNTRY,
-                    PHONE: data.ShipFrom.PHONE,
-                    EMAIL: data.ShipFrom.EMAIL,
-                    AddressType: data.ShipFrom.AddressType || ""
-                },
-                ShipTo: {
-                    COMPANY: data.ShipTo.COMPANY,
-                    CONTACT: data.ShipTo.CONTACT,
-                    ADDRESS_LINE1: data.ShipTo.ADDRESS_LINE1,
-                    ADDRESS_LINE2: data.ShipTo.ADDRESS_LINE2 || "",
-                    CITY: data.ShipTo.CITY,
-                    STATE: data.ShipTo.STATE,
-                    ZIPCODE: data.ShipTo.ZIPCODE,
-                    COUNTRY: data.ShipTo.COUNTRY,
-                    PHONE: data.ShipTo.PHONE,
-                    AddressType: data.ShipTo.AddressType,
-                    EMAIL: data.ShipTo.EMAIL,
-                    IsActive: data.ShipTo.IsActive,
-                    id: data.ShipTo.id,
-                    LocationName: data.ShipTo.LocationName || null,
-                    AddressCategory: data.ShipTo.AddressCategory || "Billing Address",
-                    CostCenter: data.ShipTo.CostCenter || "CC1",
-                    UpdatedDate: data.ShipTo.UpdatedDate,
-                    UpdatedUser: data.ShipTo.UpdatedUser,
-                    description: data.ShipTo.description
-                },
-                InternationalDetails: {}, // Assuming it's empty in the new format
-                Items: data.Items.map(item => ({
-                    ItemNo: item.ItemNo,
-                    ProductNo: item.ProductNo,
-                    Description: item.Description,
-                    IsDG: item.IsDG || "",
-                    UnitCost: item.UnitCost,
-                    UnitWeight: item.UnitWeight,
-                    HTSCode: item.HTSCode,
-                    ECCN: item.ECCN,
-                    UN: item.UN || "",
-                    Class: item.Class,
-                    NMFC: item.NMFC || "",
-                    Category: item.Category || ""
-                }))
-            }
-        ],
+        Records: records,
         id: null,
         Status: "Open"
-    }));
+    }];
+}
+
+transformDataConsolidate(inputData) {
+  return {
+      TotalRecords: inputData.length, // Total count of records
+      Records: inputData.map(data => ({
+          DocumentNumber: data.HeaderInfo.DocumentNumber || "",
+          Company: data.ShipFrom.COMPANY || "",
+          Contact: data.ShipFrom.CONTACT || "",
+          AddressLine1: data.ShipFrom.ADDRESS_LINE1 || "",
+          City: data.ShipFrom.CITY || "",
+          State: data.ShipFrom.STATE || "",
+          ZipCode: data.ShipFrom.ZIPCODE || "",
+          Country: data.ShipFrom.COUNTRY || ""
+      })),
+      id: null, // As per the sample JSON
+      Status: "Open" // Fixed status as per the sample JSON
+  };
+}
+
+
+updateTransformConsolidate(inputData,id) {
+  return {
+      TotalRecords: inputData.length, // Total count of records
+      Records: inputData.map(data => ({
+          DocumentNumber: data.HeaderInfo.DocumentNumber || "",
+          Company: data.ShipFrom.COMPANY || "",
+          Contact: data.ShipFrom.CONTACT || "",
+          AddressLine1: data.ShipFrom.ADDRESS_LINE1 || "",
+          City: data.ShipFrom.CITY || "",
+          State: data.ShipFrom.STATE || "",
+          ZipCode: data.ShipFrom.ZIPCODE || "",
+          Country: data.ShipFrom.COUNTRY || ""
+      })),
+      id: id, // As per the sample JSON
+      Status: "Open" // Fixed status as per the sample JSON
+  };
+}
+
+populateDataConsolidation(data) {
+  console.log("called");
+  let erp = this.form.get('selectedConnection').value;
+  let documentid: any = this.form.get('selectedFilter').value;
+  let shipdate = this.form.get('shipDate').value;
+  const date = new Date(shipdate);
+  
+  const constructPayload = {
+    FeederSystem: erp,
+    DocumentNumber: data.HeaderInfo.ConsolidationId,
+    DocumentType: documentid,
+    ShipDate: date?.toISOString(),
+    ShipmentType: erp || '', // If there's a form control for ShipmentType
+    Location: this.locationId, // If there's a form control for Location
+    ERP: erp,
+    TotalWeight: '020', // Default to "020" if not set
+  };
+  console.log(constructPayload);
+  this.dataService.setDashboardData(data.HeaderInfo);
+      this.mapShipmentConsolidation(data)
+}
+
+async mapShipmentConsolidation(data) {
+  console.log(data);
+  this.shipment = []
+  // Map ShipTo Address
+  const shipTo = data.ShipTo;
+  if (shipTo) {
+    this.shipment.ShipTo = {
+      id: '',
+      CITY: shipTo.city,
+      EMAIL: shipTo.email,
+      PHONE: shipTo.phone,
+      STATE: shipTo.state,
+      COMPANY: shipTo.company,
+      CONTACT: shipTo.contact,
+      COUNTRY: shipTo.country,
+      ZIPCODE: shipTo.zipCode,
+      IsActive: true,
+      AddressLine3: shipTo.streetLine3,
+      ADDRESS_LINE1: shipTo.streetLine1,
+      ADDRESS_LINE2: shipTo.streetLine2
+    };
+  }
+
+  // Map Items
+  this.shipment.Items = data.Items.map(item => ({
+    LocationId: '',
+    ItemNo: item.itemId,
+    ProductNo: item.itemId,
+    Description: item.itemDescription,
+    Quantity: item?.shippedQuantity || item?.totalQuantity,
+    UnitCost: item.unitPrice,
+    UnitWeight: item.unitWeight,
+    Dimension: '',
+    HTSCode: '',
+    epc: '',
+    IsActive: true,
+    id: ''
+  }));
+  // this.shipment.ItemToBePack=[]
+  // let formatDimension = (value: number) => value % 1 === 0 ? value.toFixed(0) : value.toString();
+  // data?.packages?.forEach((handlingUnit)=>{
+  //   if(handlingUnit?.length != null && handlingUnit?.width != null && handlingUnit?.height != null && 
+  //     handlingUnit.length > 0 && handlingUnit.width > 0 && handlingUnit.height > 0){
+  //     handlingUnit.dimension = `${formatDimension(Number(handlingUnit.length))}X${formatDimension(Number(handlingUnit.width))}X${formatDimension(Number(handlingUnit.height))}`;
+  //   }
+  //   const handlingUnitItem=data?.items?.filter((item)=>
+  //     handlingUnit?.huid==item?.huid
+  //   ).map(item => ({
+  //     LocationId: '',
+  //     ItemNo: item.itemId,
+  //     ProductNo: item.itemId,
+  //     Description: item.itemDescription,
+  //     Quantity: item?.shippedQuantity || item?.totalQuantity,
+  //     UnitCost: item.unitPrice,
+  //     UnitWeight: item.unitWeight,
+  //     Dimension: item?.dimension || handlingUnit?.dimension || '',
+  //     HTSCode: '',
+  //     epc: '',
+  //     IsActive: true,
+  //     id: '',
+  //     ERPHandlingUnit: handlingUnit?.huid,
+  //   }));
+  //   this.shipment?.ItemToBePack.push(handlingUnitItem);
+  // })
+
+  // await this.packAllItems(this.shipment?.ItemToBePack);
+
+  // Map Carrier Details
+  this.shipment.CarrierDetails = {
+    Carrier: data.CarrierDetails.carrier,
+    ServiceName: data.CarrierDetails.service,
+    PaymentType: data.CarrierDetails.freightPayorType,
+    ShippingAccount: data.CarrierDetails.freightPayorAccountNumber,
+    BillingAccount: "",
+    BillingCountry: "",
+    BillingZipCode: "",
+    Reference1: data.CarrierDetails.carrierReference1,
+    Reference2: data.CarrierDetails.carrierReference2,
+    Reference3: "",
+    Reference4: "",
+    Note: data.CarrierDetails.shippingNotes,
+    UserId: "",
+    Password: "",
+    AccessKey: ""
+  };
+  if (this.isFromShipNow) {
+    this.shipment.HeaderInfo = {};
+    this.shipment.HeaderInfo.ShipmentType = "Business";
+    this.shipment.HeaderInfo.DocumentNumber = data.deliveryNo;
+  }
+  delete this.shipment?.ItemToBePack;
+  this.dataEmitter.emit(this.shipment);
 }
 
 

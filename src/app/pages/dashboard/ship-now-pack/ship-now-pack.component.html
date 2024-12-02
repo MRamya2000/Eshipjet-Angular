@@ -105,7 +105,7 @@
         [ConfigKey]="'ProductGrid'"></app-col-config>
 
       <div class="productGrid">
-        <p-table [value]="products" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'241px'"
+        <p-table [value]="products" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'235px'"
           [style]="{'height':'25vh'}">
           <ng-template pTemplate="header">
             <tr>
@@ -282,7 +282,7 @@
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
-                            <input type="number" pInputText [(ngModel)]="product.unitWeight" readonly />
+                            <input type="number" pInputText [(ngModel)]="product.unitWeight" />
                           </div>
                         </ng-template>
                         <ng-template pTemplate="output">
@@ -296,7 +296,7 @@
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
-                            <input type="number"  pInputText [(ngModel)]="product.unitCost" readonly />
+                            <input type="number"  pInputText [(ngModel)]="product.unitCost" />
                           </div>
                         </ng-template>
                         <ng-template pTemplate="output">
@@ -321,11 +321,11 @@
                     </td>
                   </ng-container>
                   <ng-container *ngSwitchCase="'s'">
-                    <td (click)="onRowClick(i)" style="text-align: center;"><input type="checkbox"
+                    <td (click)="onRowClick(i)" style="text-align: center;"><input class="form-check-input chkbgColor" type="checkbox"
                         [(ngModel)]="product.s" /></td>
                   </ng-container>
                   <ng-container *ngSwitchCase="'isDG'">
-                    <td (click)="onRowClick(i)" style="text-align: center;"><input type="checkbox"
+                    <td (click)="onRowClick(i)" style="text-align: center;"><input class="form-check-input chkbgColor" type="checkbox"
                         [(ngModel)]="product.isDG" /></td>
                   </ng-container>
                   <ng-container *ngSwitchCase="'HTSCode'">
@@ -415,7 +415,7 @@
           </ng-template>
         </p-table>
 
-        <button type="button" (click)="searchProducts()" class="m-2 btn-addressbook">Add Product</button>
+        <button type="button" (click)="searchProducts()" class="m-2 btn-addressbook btnProduct">Add Product</button>
 
       </div>
       <div class="row p-3 mr-5" style="background-color:#fff;">

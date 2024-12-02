@@ -250,6 +250,31 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "UOM", fieldName: "UOM", fieldType: "Textbox", editable: true, visible: false },
   ];
 
+  productInformationcolumns = [
+    // { header: "S.no", fieldName: "Sno", fieldType: "Textbox", editable: false, visible: false },
+    { header: "Item No", fieldName: "ItemNo", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Product Code", fieldName: "ProductNo", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Description", fieldName: "Description", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Qty", fieldName: "Quantity", fieldType: "Textbox", editable: true, visible: true },
+    { header: "DG", fieldName: "IsDG", fieldType: "Checkbox", editable: true, visible: false },
+    { header: 'EPC-RFID No', fieldName: 'epc', fieldType: 'Textbox', editable: true, visible: true, datatype: 'text' },
+    { header: "Unit Cost", fieldName: "UnitCost", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Unit Weight", fieldName: "UnitWeight", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Dimensions", fieldName: "Dimension", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Harmonized Code", fieldName: "HTSCode", fieldType: "Textbox", editable: true, visible: true },
+    { header: "ECCN", fieldName: "ECCN", fieldType: "Textbox", editable: true, visible: true },
+    { header: "UN No", fieldName: "UN", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Class", fieldName: "Class", fieldType: "Textbox", editable: true, visible: true },
+    { header: "NMFC", fieldName: "NMFC", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Category", fieldName: "Category", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Serial", fieldName: "IsSerial", fieldType: "Checkbox", editable: true, visible: true },
+    { header: "Batch", fieldName: "IsBatch", fieldType: "Checkbox", editable: true, visible: true },
+    { header: "Stackable", fieldName: "IsStackable", fieldType: "Checkbox", editable: true, visible: true },
+    { header: "Country of MFR", fieldName: "CountryofOrigin", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Currency", fieldName: "Currency", fieldType: "Textbox", editable: true, visible: true },
+    { header: "License No", fieldName: "LicenseNo", fieldType: "Textbox", editable: true, visible: true },
+    { header: "UOM", fieldName: "UOM", fieldType: "Textbox", editable: true, visible: true },
+  ];
   UON_Options=[{label: 'Select', value: '',},{ label: 'LBS', value: 'LB' }, { label: 'KGS', value: 'KG' }];
   shipLabelConfirmPopUpVisible: boolean = false;
   shipLabelConfirmFieldsData: any = {};
@@ -608,6 +633,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     const res = structuredClone(data)
     this.finalColumns = res.map(col => ({ ...col }));
     this.allColumns = res.map(col => ({ ...col }));
+
   }
 
   closeShipScreen(): void {
@@ -1583,25 +1609,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
     if (!this.validateProducts()) {
       return false;
     }
-    // Convert weight to the common unit and calculate the total weight
-    const totalWeight = this.products
-      .filter(product => parseInt(product.Quantity) > 0) // Filter for items with a quantity greater than 0
-      .reduce((sum, product) => {
-        const unitWeight = parseFloat(product.UnitWeight || 0);
-
-        // Log the details for debugging
-        console.log(`Product: ${product.ProductNo}, UnitWeight: ${unitWeight}`);
-
-        return sum + unitWeight; // Add only the unit weight to the sum
-      }, 0);
-
-    console.log(`Total Weight: ${totalWeight}`); // This will output the correct total weight
     // Prepare the payload
     const filterProducts = this.products
       .filter(product =>
         (product?.ProductNo || product?.ItemNo) &&
         product?.Description
       )
+    let  totalWeight = 0;
+    filterProducts.forEach(product=>{
+      const quantity = parseInt(product.Quantity);
+      const unitWeight = parseFloat(product.UnitWeight);
+      if(quantity > 0 && unitWeight > 0){
+        totalWeight += quantity *  unitWeight;
+      }
+      })
     const payload = {
       ItemsInfo: filterProducts.map(product => ({
         ...product,
@@ -1609,7 +1630,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         balanceQuantity: 0
       })),
       SpecialServices: {},
-      Weight: totalWeight,
+      Weight: totalWeight.toFixed(2),
       Weightunits: "LB", // Set the total weight, rounded to 2 decimal places // Use dimension units from the first product
       id: this.idforHU,
       IsInternal: true,
@@ -2350,7 +2371,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         ShipmentType: this.shipment.HeaderInfo?.ShipmentType ?? '',
         Location: this.shipment.HeaderInfo?.Location ?? '',
         ERP: this.shipment.HeaderInfo?.ERP ?? '',
-        TotalWeight: this.shipment.HeaderInfo?.TotalWeight ?? '',
+        TotalWeight: this.shipment.Packages.reduce((sum, pack) => sum + parseFloat(pack.Weight), 0).toFixed(2),
       },
       Shipper: {
         COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
