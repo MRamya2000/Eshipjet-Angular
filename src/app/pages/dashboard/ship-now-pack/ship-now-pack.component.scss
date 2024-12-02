@@ -381,3 +381,17 @@ padding: 8px 12px 8px 12px !important;
   max-height: 780px !important;
   overflow-y: auto;
 }
+::ng-deep .multiPackProductGrid .p-datatable-scrollable>.p-datatable-wrapper {     
+  height: 24.1vh !important;
+  overflow: auto !important;
+}
+
+::ng-deep .boxGrid .p-datatable-scrollable>.p-datatable-wrapper {     
+  height: 24.1vh !important;
+  overflow: auto !important;
+}
+
+::ng-deep .palletGrid .p-datatable-scrollable>.p-datatable-wrapper {     
+  height: 24.1vh !important;
+  overflow: auto !important;
+}
