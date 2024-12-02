@@ -1463,6 +1463,12 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     };
   
     if (this.shipment?.Packages && this.shipment.Packages.length > 0) {
+      this.shipment.Packages.forEach(item=>{
+        let matchedItem = this.packedItems.find(pack=> item.HU == pack.HU);
+        if (matchedItem){
+          item.Dimension = matchedItem.dimension
+        }
+      })
       return processPackages(this.shipment.Packages, 'Dimension');
     } else {
       return processPackages(this.packedItems, 'dimension');

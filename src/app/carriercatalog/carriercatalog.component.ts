@@ -586,7 +586,7 @@ carrierId:number;
 saveCarrier() {
   const formData = this.carriercatalogdata.value;
   console.log(this.carriercatalogdata.value);
-
+  formData.CarrierId = this.carriercatalogdata.get('CarrierId').value;
 // Filter out services where all fields are empty
 const filteredServices = formData.carrierservices.filter(service => {
   return !(
@@ -728,7 +728,7 @@ if (invalidServices.length > 0 || hasInvalidServices) {
     },
     (error) => {
       console.error('Error saving carrier:', error);
-      this.warningPopup.showWarning(error?.error?.message);
+      this.warningPopup.showWarning(error?.error?.message || error?.error);
       // Handle error, e.g., show a toast or popup
     }
   );
@@ -855,6 +855,7 @@ closeDialog(){
   this.addcarriercatalogFlag = false;
   this.showSidebarOverlay = false;
   this.carrierservices.controls=[];
+  this.carrierId = null;
   this.addNewRow();
 }
 

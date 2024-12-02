@@ -282,7 +282,7 @@ export class CommonMasterComponent {
           
         },
         (error) => {
-          this.warningPopup.showWarning(error?.error?.message);
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       );
     }

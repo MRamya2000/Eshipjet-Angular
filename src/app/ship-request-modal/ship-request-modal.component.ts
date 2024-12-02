@@ -2371,7 +2371,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         ShipmentType: this.shipment.HeaderInfo?.ShipmentType ?? '',
         Location: this.shipment.HeaderInfo?.Location ?? '',
         ERP: this.shipment.HeaderInfo?.ERP ?? '',
-        TotalWeight: this.shipment.HeaderInfo?.TotalWeight ?? '',
+        TotalWeight: this.shipment.Packages.reduce((sum, pack) => sum + parseFloat(pack.Weight), 0).toFixed(2),
       },
       Shipper: {
         COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
