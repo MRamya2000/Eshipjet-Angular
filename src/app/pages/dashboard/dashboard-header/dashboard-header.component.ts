@@ -729,6 +729,7 @@ export class DashboardHeaderComponent implements OnInit {
       this.ngOnInit();
       this.form.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
       this.form.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
+      this.refreshTheUpdateddata();
     }
   }
   applyFilter(): void {
@@ -1883,6 +1884,7 @@ clearData()
   this.consolidationShipRequests = [];
   this.sendFilteredData= [];
   this.consolidatedID = ""
+  this.refreshTheUpdateddata()
 }
 
 
@@ -3342,6 +3344,36 @@ if (this.consolidationShipRequests?.length > 0) {
         id: null,
         Status: "Open"
     }];
+}
+
+refreshTheUpdateddata() {
+  this.consolidationShipRequests = [];
+  // delete this.shipment.Items;
+  // delete this.shipment.items;
+  // delete this.shipment.Packages;
+  // console.log("final", this.shipment);
+  const updatedShipment = { 
+    ...this.shipment,  // Keep other properties
+    Items: undefined,   // Remove or set properties as needed
+    items: undefined,
+    Packages: undefined,
+    HeaderInfo: {
+      ...this.shipment.HeaderInfo, // Preserve other properties in HeaderInfo
+      Invoices: [] // Set Invoices to an empty array
+    },
+    CarrierDetails: {
+      ...this.shipment.CarrierDetails, // Preserve other properties in HeaderInfo
+      Carrier: [] // Set Invoices to an empty array
+    }
+  };
+  console.log("final", updatedShipment);
+  this.shipment = updatedShipment;  
+  this.sharedService.updateTrackingStatus(this.shipment?.HeaderInfo?.Status);
+  this.sharedService.updateShipment(this.shipment);
+  this.sharedService.updatefromURL('shiprequest');
+
+  this.dataEmitter.emit(this.shipment);
+  this.updateHeaderFormData(this.shipment);
 }
 
 transformDataConsolidate(inputData) {
