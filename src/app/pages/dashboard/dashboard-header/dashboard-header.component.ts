@@ -3201,10 +3201,14 @@ if (this.consolidationShipRequests?.length > 0) {
   }, []);
 
   // Combine document numbers into a comma-separated string
+  // const combinedDocumentNumbers = this.consolidationShipRequests
+  //     .map((request) => request.HeaderInfo?.DocumentNumber)
+  //     .filter((docNumber) => !!docNumber) // Filter out undefined/null document numbers
+  //     .join(',');
   const combinedDocumentNumbers = this.consolidationShipRequests
-      .map((request) => request.HeaderInfo?.DocumentNumber)
-      .filter((docNumber) => !!docNumber) // Filter out undefined/null document numbers
-      .join(',');
+    .map((request) => request.HeaderInfo?.DocumentNumber?.trim()) // Trim spaces from each document number
+    .filter((docNumber) => !!docNumber) // Filter out undefined/null/empty document numbers
+    .join(',');
 
   // Add consolidation-specific fields
   const newObject = {

@@ -807,8 +807,8 @@ if (dashboardData?.ConsolidationId) {
 
 }
     const CarrierDetails = {
-      Carrier: routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName ?? '',
-      CarrierType: routingAndBillingData?.CarrierDetails?.Carrier?.CarrierType ?? '',
+      Carrier: routingAndBillingData?.CarrierDetails?.Carrier || routingAndBillingData?.CarrierDetails?.Carrier?.ERPCarrierID || '', 
+      CarrierType: routingAndBillingData?.CarrierDetails?.CarrierType ?? '',
       ServiceName: routingAndBillingData?.CarrierDetails?.ServiceName ?? '',
       PaymentType: routingAndBillingData?.CarrierDetails?.PaymentType?.value ?? '',
       ShippingAccount: shipAcc || routingAndBillingData?.CarrierDetails?.ShippingAccount || '',
@@ -881,7 +881,7 @@ if (dashboardData?.ConsolidationId) {
     if (this.validateData(payload)) {
       // If autoScan is enabled, call autoScan()
       // Make the first API call based on Carrier
-      let actionName = payload.CarrierDetails?.Carrier?.replace(/\s+/g, '');
+      let actionName = payload.CarrierDetails?.ERPCarrierID;
       payload.HeaderInfo.ShipDate = this.updateShipDate(payload); // Assign the formatted date
       if (payload.CarrierDetails?.Carrier === 'FedEx Freight') {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
@@ -891,6 +891,7 @@ if (dashboardData?.ConsolidationId) {
         payload.CarrierDetails.Password = filteredCarrier?.Password;
         payload.CarrierDetails.BillingAccount = payload?.CarrierDetails?.ShippingAccount;
         payload.CarrierDetails.ShippingAccount = filteredCarrier?.Account;
+        
       }
       else if (payload.CarrierDetails?.CarrierType?.toLowerCase() === 'generic') {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
