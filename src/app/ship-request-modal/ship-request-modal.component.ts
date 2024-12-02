@@ -2360,7 +2360,79 @@ export class ShipRequestModalComponent implements AfterContentInit {
       }
     });
     let freightShopPayload: any = {};
-
+    const shipFromCountry = this.shipment.ShipFrom.COUNTRY;
+    const shipToCountry = this.shipment.ShipTo.COUNTRY;
+    this.shipment.HeaderInfo.IsDutiable = !(this.Original_LocationMasterData.eucountrylist.includes(shipFromCountry) && this.Original_LocationMasterData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+      if (this.shipment.HeaderInfo.IsDutiable) {
+        // International shipment - add InternationalDetails to the payload
+        let CustomDecVal=0;
+        this.shipment.Packages[0].ItemsInfo.forEach(item => {
+          const quantity = parseFloat(item.Quantity);
+          const unitValue = parseFloat(item.UnitCost);
+          if (quantity && unitValue) {
+            CustomDecVal += quantity * unitValue;
+          }
+        });
+        this.shipment.InternationalDetails = {
+          ItemInfo: this.shipment.Packages.map(item => {
+            return item.ItemsInfo.map((pkg , pkgIndex)=> ({
+              HU: pkg?.HU || '',
+              ItemNo: pkg?.ItemNo || '',
+              ProductNo: pkg?.ProductNo || '',
+              Description: pkg?.Description || '',
+              IsDG: pkg?.IsDG || '',
+              UnitCost: pkg?.UnitCost || "", 
+              UnitWeight: pkg?.UnitWeight,
+              HTSCode: pkg?.HTSCode || "",
+              ECCN: pkg?.ECCN || '',
+              UN: pkg?.UN || '',
+              Class: pkg?.Class || this.defaultClassValue,
+              NMFC: pkg?.NMFC || '',
+              Category: pkg?.Category || '',
+              IsSerial: pkg?.IsSerial || '',
+              IsBatch: pkg?.IsBatch || '',
+              IsStackable: pkg?.IsStackable || '',
+              IsActive: pkg?.IsActive || '',
+              LocationId: pkg?.LocationId || '',
+              id: pkgIndex + 1,
+              Sno: pkg?.Sno || '',
+              Quantity: pkg?.Quantity || '',
+              Partial: Number(pkg?.Quantity) || '',
+              Balance: pkg?.Balance || '',
+              UOM: pkg?.UOM || "",
+              Harmonized: pkg?.HTSCode || "",
+              LicenseNo: pkg?.LicenseNo || "",
+              CountryofMFR: pkg?.CountryofMFR || "",
+              Currency: pkg?.Currency || ""
+            }));
+          }).flat(),
+        
+          TermsofShipment: "DDU",
+          dutiesAccountnumber: '',
+          B13AFilingOption: '',
+          Permitnumber: '',
+          ITN: '',
+          iNTDutiesTaxes: "RECIPIENT",
+          PayorZipCode: '',
+          ITNXTNSEDEEI: '',
+          ATLASMRN: '',
+          IncoTermLocation: '',
+          CustomDecValCurrency: '',
+          DutiesAccount: '',
+          payorCountryCode: '',
+          ShipFromTax: '',
+          bookingConfirmnumber: '',
+          ShipToTax: '',
+          ReasonforExport: "SOLD",
+          FreightForwarderTax: '',
+          Permit: '',
+          CustomDecVal: CustomDecVal.toFixed(3) ?? 0,
+          compliStatement: '',
+          documentsContentType: '',
+          InvoiceNumber: this.shipment.HeaderInfo.DocumentNumber || '',
+        };
+      }
+     
     freightShopPayload = {
       HeaderInfo: {
         FeederSystem: this.shipment.HeaderInfo?.FeederSystem ?? '',
@@ -2372,6 +2444,16 @@ export class ShipRequestModalComponent implements AfterContentInit {
         Location: this.shipment.HeaderInfo?.Location ?? '',
         ERP: this.shipment.HeaderInfo?.ERP ?? '',
         TotalWeight: this.shipment.Packages.reduce((sum, pack) => sum + parseFloat(pack.Weight), 0).toFixed(2),
+        InsuranceAmount: this.shipment.HeaderInfo.InsuranceAmount ?? '',
+        InsuranceCurrency: this.shipment.HeaderInfo.InsuranceCurrency ?? '',
+        Currency: this.shipment.HeaderInfo.Currency ?? '',
+        Incoterm: this.shipment.HeaderInfo.Incoterm ?? 'DDU',
+        Notes: this.shipment.HeaderInfo.Notes ?? '',
+        Description: this.shipment.HeaderInfo.Description ?? '',
+        IsDutiable: this.shipment.HeaderInfo.IsDutiable ?? false,
+        InvoiceNumber: this.shipment.HeaderInfoInvoiceNumber ?? '',
+        SONumber: this.shipment.HeaderInfoSONumber ?? '',
+        PONumber: this.shipment.HeaderInfoPONumber ?? '',
       },
       Shipper: {
         COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
@@ -2385,6 +2467,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
         COUNTRY: this.shipment?.ShipFrom?.COUNTRY ?? null,
         PHONE: this.shipment?.ShipFrom?.PHONE ?? null,
         EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
+        TAXID: this.shipment?.ShipFrom?.TAXID ?? null,
+        VAT: this.shipment?.ShipFrom?.VAT ?? null,
+        EORI: this.shipment?.ShipFrom?.EORI ?? null,
+        LocationType: this.shipment?.ShipFrom?.LocationType ?? null,
+
       },
       ShipTo: {
         COMPANY: this.shipment?.ShipTo?.COMPANY ?? null,
@@ -2399,6 +2486,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
         PHONE: this.shipment?.ShipTo?.PHONE ?? null,
         EMAIL: this.shipment?.ShipTo?.EMAIL ?? null,
         TAXID: this.shipment?.ShipTo?.TAXID ?? null,
+        VAT: this.shipment?.ShipFrom?.VAT ?? null,
+        EORI: this.shipment?.ShipFrom?.EORI ?? null,
+        LocationType: this.shipment?.ShipFrom?.LocationType ?? null,
       },
       SoldTo: {
         COMPANY: '',
@@ -2412,6 +2502,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
         COUNTRY: '',
         PHONE: '',
         EMAIL: '',
+        TAXID: this.shipment?.ShipFrom?.TAXID ?? null,
+        VAT: this.shipment?.ShipFrom?.VAT ?? null,
+        EORI: this.shipment?.ShipFrom?.EORI ?? null,
+        LocationType: this.shipment?.ShipFrom?.LocationType ?? null,
       },
       Packages: this.shipment.Packages?.map((pkg) => ({
         ItemsInfo: pkg.ItemsInfo?.map((item) => ({
@@ -2453,7 +2547,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       items: [],
       ShipmentSpecialServiceTyeps:
         this.shipment.Packages?.ShipmentSpecialServiceTyeps ?? [],
-      InternationalDetails: {
+      InternationalDetails: this.shipment.HeaderInfo.IsDutiable ? this.shipment?.InternationalDetails : {
         ItemInfo: [
           {
             ItemNo: '',
@@ -2515,6 +2609,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
       COUNTRY: this.shipment?.ShipFrom?.COUNTRY ?? null,
       PHONE: this.shipment?.ShipFrom?.PHONE ?? null,
       EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
+      TAXID: this.shipment?.ShipFrom?.TAXID ?? null,
+      VAT: this.shipment?.ShipFrom?.VAT ?? null,
+      EORI: this.shipment?.ShipFrom?.EORI ?? null,
+      LocationType: this.shipment?.ShipFrom?.LocationType ?? null,
     };
     ShipFrom = { ...ShipFrom, ...shipFromAddr };
 
