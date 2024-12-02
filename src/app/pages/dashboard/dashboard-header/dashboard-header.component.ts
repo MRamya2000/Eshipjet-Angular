@@ -63,7 +63,7 @@ export class DashboardHeaderComponent implements OnInit {
   @Output() triggerRefresh = new EventEmitter<void>();
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   showWarning: boolean = false;
-  @ViewChild('ot') overlayPanel: OverlayPanel;
+  @ViewChild('recentShipment') overlayPanel: OverlayPanel;
   @Input() refreshFlag: boolean = false;
   startRowCount=0;
   showConsolidationDialog : boolean = false;
@@ -995,14 +995,14 @@ export class DashboardHeaderComponent implements OnInit {
     return service ? service.ServiceName : ''; // Return a default value if not found
   }
   // Filtered shipments based on selectedShipmentType, sorted by ShipDate, and limited to the top 20 recent
-  // get filteredShipments() {
-  //   return this.shipments
-  //     .filter(shipment =>
-  //       shipment && shipment.details && shipment.details.HeaderInfo.Status === this.selectedShipmentType
-  //     )
-  //     .sort((a, b) => new Date(b.details.HeaderInfo.ShipDate).getTime() - new Date(a.details.HeaderInfo.ShipDate).getTime())
-  //     .slice(0, 20);  // Get only the top 20 recent shipments
-  // }
+  get filteredShipments() {
+    return this.shipments
+      .filter(shipment =>
+        shipment && shipment.details && shipment.details.HeaderInfo.Status === this.selectedShipmentType
+      )
+      .sort((a, b) => new Date(b.details.HeaderInfo.ShipDate).getTime() - new Date(a.details.HeaderInfo.ShipDate).getTime())
+      .slice(0, 20);  // Get only the top 20 recent shipments
+  }
 
 
   onShipmentTypeChange(event: any): void {

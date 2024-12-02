@@ -250,6 +250,31 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "UOM", fieldName: "UOM", fieldType: "Textbox", editable: true, visible: false },
   ];
 
+  productInformationcolumns = [
+    // { header: "S.no", fieldName: "Sno", fieldType: "Textbox", editable: false, visible: false },
+    { header: "Item No", fieldName: "ItemNo", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Product Code", fieldName: "ProductNo", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Description", fieldName: "Description", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Qty", fieldName: "Quantity", fieldType: "Textbox", editable: true, visible: true },
+    { header: "DG", fieldName: "IsDG", fieldType: "Checkbox", editable: true, visible: false },
+    { header: 'EPC-RFID No', fieldName: 'epc', fieldType: 'Textbox', editable: true, visible: true, datatype: 'text' },
+    { header: "Unit Cost", fieldName: "UnitCost", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Unit Weight", fieldName: "UnitWeight", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Dimensions", fieldName: "Dimension", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Harmonized Code", fieldName: "HTSCode", fieldType: "Textbox", editable: true, visible: true },
+    { header: "ECCN", fieldName: "ECCN", fieldType: "Textbox", editable: true, visible: true },
+    { header: "UN No", fieldName: "UN", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Class", fieldName: "Class", fieldType: "Textbox", editable: true, visible: true },
+    { header: "NMFC", fieldName: "NMFC", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Category", fieldName: "Category", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Serial", fieldName: "IsSerial", fieldType: "Checkbox", editable: true, visible: true },
+    { header: "Batch", fieldName: "IsBatch", fieldType: "Checkbox", editable: true, visible: true },
+    { header: "Stackable", fieldName: "IsStackable", fieldType: "Checkbox", editable: true, visible: true },
+    { header: "Country of MFR", fieldName: "CountryofOrigin", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Currency", fieldName: "Currency", fieldType: "Textbox", editable: true, visible: true },
+    { header: "License No", fieldName: "LicenseNo", fieldType: "Textbox", editable: true, visible: true },
+    { header: "UOM", fieldName: "UOM", fieldType: "Textbox", editable: true, visible: true },
+  ];
   UON_Options=[{label: 'Select', value: '',},{ label: 'LBS', value: 'LB' }, { label: 'KGS', value: 'KG' }];
   shipLabelConfirmPopUpVisible: boolean = false;
   shipLabelConfirmFieldsData: any = {};
@@ -608,6 +633,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     const res = structuredClone(data)
     this.finalColumns = res.map(col => ({ ...col }));
     this.allColumns = res.map(col => ({ ...col }));
+
   }
 
   closeShipScreen(): void {
