@@ -656,7 +656,7 @@ export class CopilotchatbotService {
   }
   conversationLabelLoad(bot, data, msg) {
       this.imagecode =
-          'data:application/pdf;base64,' +
+          'data:image/png;base64,' +
           data.label
 
     this.conversation.next([new Message(
@@ -1767,7 +1767,7 @@ export class CopilotchatbotService {
                   if (shippingDocument && shippingDocument.encodedLabel) {
                     this.imagecode =
                       this.sanitizer.bypassSecurityTrustResourceUrl(
-                        'data:application/pdf;base64,' +
+                        'data:' + (shippingDocument.docType === 'PDF' ? 'application/pdf' : 'image/png') + ';base64,' +
                           shippingDocument.encodedLabel
                       );
                     // this.conversation.next([

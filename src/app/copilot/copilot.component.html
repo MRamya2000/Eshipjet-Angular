@@ -25,7 +25,7 @@
             {{ message.content }}
           </div>
 
-
+          
           <!-- Custom Text Message -->
           <div *ngIf="message.type === 'custom-text'" class="custom-text-message"
             [ngClass]="{'detail-message-closed': isSidebarOpen, 'detail-message-open': !isSidebarOpen}">
@@ -56,6 +56,10 @@
                 <canvas #pdfCanvas></canvas>
                 <button (click)="downloadPdf()">Download PDF</button>
               </div> -->
+              <div class="download" (click)="downloadImage(message.content.content, (message.content.docType === 'PDF'? 'pdf':'image'))">
+                <img *ngIf="!isDarkTheme()" src="../../assets/images/iconoir_download.png" alt="image download">
+                <img *ngIf="isDarkTheme()" src="../../assets/images/backdarkDownload.png" alt="image download">
+              </div>
             </div>
           </div>
           <div *ngIf="message.type === 'copilot-json-array'" class="copilot-flex-container largeJsonArray"
