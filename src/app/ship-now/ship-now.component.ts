@@ -1540,7 +1540,7 @@ unmatchedArray:any = [];
         ShipmentType: dashboardData?.ShipmentType ?? '',
         Location: dashboardData?.Location ?? '',
         ERP: dashboardData?.ERP ?? '',
-        TotalWeight: dashboardData?.TotalWeight ?? '',
+        TotalWeight: packNowData.reduce((sum, pack) => sum + parseFloat(pack.Weight), 0).toFixed(2),
       },
       Shipper: {
         COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
