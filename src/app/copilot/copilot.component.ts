@@ -778,7 +778,8 @@ export class CopilotComponent
       panelClass: 'fullscreen',
     });
   }
-  downloadImage(blobUrl: any, filename: string) {
+  downloadImage(blobUrl: any, filename: string, event: Event) {
+    event.stopPropagation();
     const link = document.createElement('a');
     link.href = blobUrl;
     link.download = filename; // Specify the filename for download

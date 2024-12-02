@@ -56,7 +56,7 @@
                 <canvas #pdfCanvas></canvas>
                 <button (click)="downloadPdf()">Download PDF</button>
               </div> -->
-              <div class="download" (click)="downloadImage(message.content.content, (message.content.docType === 'PDF'? 'pdf':'image'))">
+              <div class="download" (click)="downloadImage(message.content.content, (message.content.docType === 'PDF'? 'pdf':'image'), $event)">
                 <img *ngIf="!isDarkTheme()" src="../../assets/images/iconoir_download.png" alt="image download">
                 <img *ngIf="isDarkTheme()" src="../../assets/images/backdarkDownload.png" alt="image download">
               </div>
