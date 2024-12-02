@@ -1969,6 +1969,24 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     this.palletFinalColumns = structuredClone(data);
   }
   openMultilevelPackInfoDialog(): void {
+    
+    const validProducts = this.products
+      .filter(product =>
+        product.product &&
+        product.totalQuantity > 0 &&
+        product.balanceQuantity >= 0
+      )
+      .map(product => {
+        // Update partialQuantity to balanceQuantity for payload
+        return {
+          ...product,
+          // partialQuantity: product.balanceQuantity,
+        };
+      });
+    if (validProducts.length === 0) {
+      this.warningPopup.showWarning('Please add quantity for at least one valid product.');
+      return;
+    }
     this.displayMultiLevelPackDialog = true;
     //this.addMultipackProductRow();
     this.multiPackProducts = this.products;
@@ -3158,29 +3176,49 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
             const newPackages = [{
               ItemsInfo: ite.ItemsInfo.map(item => ({
-                ItemNo: item.product,
-                ProductNo: item.product,
-                Description: item.description || '',
-                IsDG: false,
-                UnitCost: item.unitCost || item.UnitCost || '',  // Map UnitCost if needed
-                UnitWeight: item.unitWeight || '',
-                Dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
-                HTSCode: item.HTSCode || '',
-                ECCN: '',
-                UN: '',
-                Class: '50',
-                NMFC: '',
-                Category: '',
-                IsSerial: null,
-                IsBatch: null,
-                IsStackable: null,
-                IsActive: true,
-                LocationId: '',
-                id: item.id || 1,
-                Sno: 1,
-                Quantity: item.totalQuantity,
-                Partial: item.partialQuantity,
-                Balance: 0
+                
+          product: item.product,
+          description: item.description || '',
+          epc: '',//productItem[i]['epc'] ?? '',
+          dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
+          totalQuantity: item.totalQuantity,
+          balanceQuantity: item.balanceQuantity,
+          partialQuantity: item.partialQuantity,
+          s: false,
+          isDG: false,
+          unitWeight: item.unitWeight || '',
+          unitCost: item.unitCost || '',
+          HTSCode: item.HTSCode || '',
+          CountryofMFR: item.CountryofMFR || '',
+          UOM: item.UOM || '',
+          Currency:  item.Currency || '',
+          LicenseNo :  item.LicenseNo  || '',
+          ECCN :  item.ECCN || '',
+
+                //ItemNo: item.product,
+                //Product: item.product,
+                //ProductNo: item.product,
+                //Description: item.description || '',
+                //IsDG: false,
+                //UnitCost: item.unitCost || item.UnitCost || '',  // Map UnitCost if needed
+                //UnitWeight: item.unitWeight || '',
+                //Dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
+                //HTSCode: item.HTSCode || '',
+                //ECCN: '',
+                //UN: '',
+                //Class: '50',
+                //NMFC: '',
+                //Category: '',
+                //IsSerial: null,
+                //IsBatch: null,
+                //IsStackable: null,
+                //IsActive: true,
+                //LocationId: '',
+                //id: item.id || 1,
+                //Sno: 1,
+                //Quantity: item.totalQuantity,
+                //Partial: item.partialQuantity,
+                //Balance: 0
               })),
               SpecialServices: {},  // Retain special services if needed
               Weightunits: info.Weightunits || '',
