@@ -25,7 +25,7 @@
             {{ message.content }}
           </div>
 
-          
+
           <!-- Custom Text Message -->
           <div *ngIf="message.type === 'custom-text'" class="custom-text-message"
             [ngClass]="{'detail-message-closed': isSidebarOpen, 'detail-message-open': !isSidebarOpen}">
@@ -56,7 +56,7 @@
                 <canvas #pdfCanvas></canvas>
                 <button (click)="downloadPdf()">Download PDF</button>
               </div> -->
-              <div class="download" (click)="downloadImage(message.content.content, (message.content.docType === 'PDF'? 'pdf':'image'))">
+              <div class="download" (click)="downloadImage(message.content.content, (message.content.docType === 'PDF'? 'pdf':'image'), $event)">
                 <img *ngIf="!isDarkTheme()" src="../../assets/images/iconoir_download.png" alt="image download">
                 <img *ngIf="isDarkTheme()" src="../../assets/images/backdarkDownload.png" alt="image download">
               </div>
@@ -281,7 +281,7 @@
                 <span>Details found for - {{ message.content.copilotInputMsg }}</span>
               </div>
               <div class="selection-cards">
-                <div *ngFor="let item of message.content.content; let i = index" class="selection-card-content" (click)="selectOption(message.content.actualMsg,item)">
+                <div *ngFor="let item of message.content.content; let i = index" class="selection-card-content" [ngClass]="{'shadow-darktheme': currentTheme}"  (click)="selectOption(message.content.actualMsg,item)">
                   <div *ngFor="let key of message.content.keys" >
                         {{ key | titlecase }} : {{ item[key] || 'N/A' }}
                   </div>
