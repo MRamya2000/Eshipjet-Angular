@@ -4,3 +4,13 @@
 table tr.highlight-row {
     background-color: #ffdddd !important;
 }
+.table-container {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  
+  
+.p-datatable-scrollable > .p-datatable-wrapper {
+    height: 60.1vh !important;
+    overflow: auto !important;
+}

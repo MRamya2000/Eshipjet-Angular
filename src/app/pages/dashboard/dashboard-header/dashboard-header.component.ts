@@ -48,6 +48,8 @@ import { GetStatusPayload, GetStatusImageData, GetDateTimeFromNumber, formatTrac
 import * as QRCode from 'qrcode';
 import * as pdfMake from 'pdfmake/build/pdfMake';
 import * as pdfFonts from 'pdfmake/build/vfs_fonts';
+import * as XLSX from 'xlsx';
+
 
 (pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;import { lastValueFrom } from 'rxjs';
 
@@ -62,6 +64,8 @@ export class DashboardHeaderComponent implements OnInit {
   @ViewChild('cursorFocus') cursorFocus!: ElementRef;
   @Output() triggerRefresh = new EventEmitter<void>();
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+  @ViewChild('filterOverlayConsolidation') filterOverlayConsolidation: OverlayPanel;
+
   showWarning: boolean = false;
   @ViewChild('recentShipment') overlayPanel: OverlayPanel;
   @Input() refreshFlag: boolean = false;
@@ -123,41 +127,197 @@ export class DashboardHeaderComponent implements OnInit {
     }
   ]
 
-  columnsConsolidation = [
+  thumbnailStatusOptions: any;
+
+  // columnsConsolidation = 
+  
+  columnsConsolidation =  [
+    {
+      header: 'Location Name',
+      fieldName: 'HeaderInfo.LocationName',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Consolidation ID',
+      fieldName: 'HeaderInfo.ConsolidationId',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
     {
       header: 'Shipment ID',
       fieldName: 'HeaderInfo.DocumentNumber',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
     },
     {
-      header: 'Company Name',
-      fieldName: 'ShipTo.COMPANY',
+      header: 'Created Date',
+      fieldName: 'HeaderInfo.CreatedDate',
+      fieldType: 'Date',
+      editable: false,
+      visible: true,
+      datatype: 'date',
     },
     {
-      header: 'Address Line 1',
-      fieldName: 'ShipTo.ADDRESS_LINE1',
+      header: 'Ship Date',
+      fieldName: 'HeaderInfo.ShipDate',
+      fieldType: 'Date',
+      editable: false,
+      visible: true,
+      datatype: 'date',
     },
     {
-      header: 'Ship To City',
-      fieldName: 'ShipTo.CITY',
+      header: 'Shipment Type',
+      fieldName: 'HeaderInfo.ShipmentType',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
     },
     {
-      header: 'Ship To State',
+      header: 'Ship Method',
+      fieldName: 'CarrierDetails.Carrier',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Service Name',
+      fieldName: 'ServiceName',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Tracking Number',
+      fieldName: 'Packages[0].TrackingNumber',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Status',
+      fieldName: 'HeaderInfo.Status',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Ship To Contact',
       fieldName: 'ShipTo.CONTACT',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
     },
     {
       header: 'Ship To Company',
       fieldName: 'ShipTo.COMPANY',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
     },
 
     {
-      header: 'Ship To Zip / Postal Code',
+      header: 'Ship To Address Line 1',
+      fieldName: 'ShipTo.ADDRESS_LINE1',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Ship To State / Province',
+      fieldName: 'ShipTo.STATE',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Ship To City',
+      fieldName: 'ShipTo.CITY',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Ship To Zip / Postal code',
       fieldName: 'ShipTo.ZIPCODE',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
     },
     {
       header: 'Ship To Country',
       fieldName: 'ShipTo.COUNTRY',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Ship To Phone No',
+      fieldName: 'ShipTo.PHONE',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Ship To Email',
+      fieldName: 'ShipTo.EMAIL',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Requester Name',
+      fieldName: 'HeaderInfo.CreatedUser',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Connected To',
+      fieldName: 'HeaderInfo.FeederSystem',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Order Type',
+      fieldName: 'HeaderInfo.DocumentType',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'RFID',
+      fieldName: 'HeaderInfo.Rfid',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
     }
-  ]
+  ];
 
   //filters
   history_filters: any = {};
@@ -460,7 +620,57 @@ export class DashboardHeaderComponent implements OnInit {
   shipmentFromShip: any;
   searchId: number;
   ngOnInit() {
-    this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId
+    this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    
+    const payload = {
+      "locationid": this.locationId,
+      "defaultmodules": [
+        "location",
+        "erp",
+        "countrylist",
+        "shipmentstatuses",
+        "carrierconfiguration"
+      ]
+    }
+    const requiredStatuses = [
+      "Shipped",
+      "Open",
+      "Cancelled",
+    ];
+  
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+      console.log("data",data);
+      this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
+      this.thumbnailStatusOptions = [{ id: null, description: 'Select' }, ...this.thumbnailStatusOptions.filter(status =>
+        requiredStatuses.includes(status.description)
+      )];
+
+      this.thumbnailStatusOptions.push({
+        "id": 23,
+        "IsActive": true,
+        "LocationId": "1001",
+        "code": "TOL",
+        "description": "Total",
+        "colorpicker": "#1F98DE"
+          })
+      this.locationData = data;
+      console.log("this.locationMasterData",data);
+      data?.carrierconfiguration.forEach(item=>
+        {
+          
+            item.carrierServices.forEach(service=>{
+              service.CarrierName=item?.CarrierName
+            });
+          this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
+        }
+        )
+        console.log("this.carrierServices",this.carrierServices);
+
+      // if (this.locationData != undefined) {
+      //   this.resetFilter();
+      //   this.applyFilter();
+      // }
+    });
     this.initializeForm();
     this.resetHistoryForm();
     // Listen to changes in the location dropdown
@@ -505,6 +715,8 @@ export class DashboardHeaderComponent implements OnInit {
     if (dataFromShipRequest) {
       this.shipment = dataFromShipRequest;
     }
+
+
   }
   ngOnChanges(changes: SimpleChanges) {
     if(this.shipments)
@@ -1653,7 +1865,11 @@ getOpenOrders() {
       // Update consolidationShipRequests to add unique entries
       this.consolidationShipRequests = [...this.consolidationShipRequests, ...uniqueData];
       console.log('Updated consolidationShipRequests:', this.consolidationShipRequests);
-
+      localStorage.setItem('consolidationResponses', JSON.stringify(this.consolidationShipRequests));
+      localStorage.setItem('consolidationTimestamp', Date.now().toString());
+      this.initializeFilters();
+      this.loadStoredResponses();
+      this.cdr.detectChanges(); // Manually trigger change detection
       this.isDataLoaded = true;
       this.cdr.detectChanges();
     } else {
@@ -1670,7 +1886,7 @@ clearData()
 }
 
 
-
+y
 isInputValid(): boolean {
   return this.additionalInfo.length >= 5;  // Set minimum character length (e.g., 3)
 }
@@ -2988,7 +3204,7 @@ if (this.consolidationShipRequests?.length > 0) {
   const combinedDocumentNumbers = this.consolidationShipRequests
       .map((request) => request.HeaderInfo?.DocumentNumber)
       .filter((docNumber) => !!docNumber) // Filter out undefined/null document numbers
-      .join(', ');
+      .join(',');
 
   // Add consolidation-specific fields
   const newObject = {
@@ -3003,7 +3219,6 @@ if (this.consolidationShipRequests?.length > 0) {
   };
 
   console.log("New Consolidated Object:", newObject);
-  this.showConsolidationDialog = false;
   console.log("this.shipments",this.shipment);
   console.log("this.newObject",newObject);
 
@@ -3278,5 +3493,379 @@ async mapShipmentConsolidation(data) {
   this.dataEmitter.emit(this.shipment);
 }
 
+consolidation_dialog : boolean = false;
+openDialog()
+{
+  this.consolidation_dialog = true;
+  this.showOverlay = true;
+}
+
+close_consolidation_dialog()
+{
+  this.consolidation_dialog = false;
+  this.showOverlay = false;
+}
+exportToExcel(): void {
+  const worksheetData = this.createExcelData(this.finalColumnsConsolidation, this.consolidationShipRequests);
+  const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(worksheetData);
+  const wb: XLSX.WorkBook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Consolidation Data');
+  XLSX.writeFile(wb, 'consolidation_data.xlsx');
+}
+// Map the header data to the actual shipment data
+createExcelData(headers: any[], data: any[]): any[] {
+  const formattedData = [];
+
+  // Add header row to the Excel sheet
+  const headerRow = headers.map(header => header.header);
+  formattedData.push(headerRow);
+
+  // Loop through each shipment data and map it to the header field names
+  data.forEach((shipment) => {
+    const row = headers.map(header => {
+      const fields = header.fieldName.split('.');
+      let value = shipment;
+      fields.forEach(field => value = value ? value[field] : '');
+      return value;
+    });
+    formattedData.push(row);
+  });
+
+  return formattedData;
+}
+
+filterFields = [
+  {
+    id: 'locationName',
+    label: 'Location Name',
+    type: 'dropdown',
+    options: this.generateFilterOptions('LocationName'),
+    optionLabel: 'name',
+    optionValue: 'value',
+    selectedValue: null,
+  },
+  {
+    id: 'carrier',
+    label: 'Carrier',
+    type: 'dropdown',
+    options: this.generateFilterOptions('Carrier'),
+    optionLabel: 'name',
+    optionValue: 'value',
+    selectedValue: null,
+  },
+  {
+    id: 'status',
+    label: 'Status',
+    type: 'dropdown',
+    options: this.generateFilterOptions('Status'),
+    optionLabel: 'name',
+    optionValue: 'value',
+    selectedValue: null,
+  },
+  {
+    id: 'search',
+    label: 'Search',
+    type: 'text',
+    placeholder: 'Enter keyword',
+    selectedValue: '',
+  },
+];
+
+
+generateFilterOptions(fieldPath: string): any[] {
+  const resolveNested = (obj: any, path: string): any => {
+    return path.split('.').reduce((prev, curr) => prev && prev[curr], obj);
+  };
+
+  const uniqueValues = new Set(
+    this.consolidationShipRequests.map((request) =>
+      resolveNested(request, fieldPath)
+    )
+  );
+
+  return Array.from(uniqueValues).map((value) => ({
+    name: value || 'Unknown', // Handle null/undefined values
+    value: value,
+  }));
+}
+
+resetFilters() {
+  this.loadStoredResponses();
+  //this.filteredShipRequests = [...this.filteredShipRequests];
+}
+loadStoredResponses() {
+  const storedResponses = JSON.parse(localStorage.getItem('consolidationResponses') || '[]');
+  const storedTimestamp = localStorage.getItem('consolidationTimestamp');
+
+  // Check if the stored responses exist
+  if (storedResponses && storedTimestamp) {
+    const storedDate = new Date(Number(storedTimestamp));
+    const currentDate = new Date();
+
+    // Reset to 12 AM for both storedDate and currentDate
+    storedDate.setHours(0, 0, 0, 0);
+    currentDate.setHours(0, 0, 0, 0);
+
+    // Compare dates; if they are the same, show the stored responses
+    if (storedDate.getTime() === currentDate.getTime()) {
+      console.log('Stored responses:', storedResponses);
+      
+      // Loop through storedResponses and process each item
+      storedResponses.forEach((item: any) => {
+        const details = item;
+        console.log('Processing details:', details);
+    
+        // Handling Status and Open/Close logic
+        if (details?.HeaderInfo?.Status === 'Open') {
+          details.items = this.generateOpenItems(details);
+          details.isOpenStatus = true;
+          console.log('Status is Open:', details);
+        } else if (details?.HeaderInfo?.Status === 'Shipped') {
+          details.items = this.generateItems(details);
+          details.isOpenStatus = false;
+          console.log('Status is Shipped:', details);
+        } else if (details?.HeaderInfo?.Status === 'Cancelled') {
+          details.items = this.generateItems(details);
+          details.isOpenStatus = false;
+          console.log('Status is Cancelled:', details);
+        } else {
+          details.items = this.generateItems(details);
+          details.isOpenStatus = false;
+          console.log('Status is Other:', details);
+        }
+    
+        // Handling TrackingNumber
+        if (details?.Packages && details.Packages.length > 0) {
+          const trackingNumber = details.Packages.find(pkg => pkg.TrackingNumber)?.TrackingNumber;
+          details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
+          console.log('Tracking number:', details.TrackingNumber);
+        }
+    
+        // Handling CarrierDetails and ServiceName
+        if (details?.CarrierDetails) {
+          console.log('CarrierDetails found:', details.CarrierDetails);
+          const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
+          console.log('ServiceName to match:', serviceCodeToMatch);
+          console.log('ServiceName to match:', this.carrierServices);
+          // Iterate through the carrierservices array and update the matching object
+          this.carrierServices.forEach(service => {
+            if (
+                service.CarrierName === "RL" &&
+                service.ServiceName === "Standard" &&
+                service.ServiceCode === "STF"
+            ) {
+                service.ServiceCode = "STD"; // Update ServiceCode
+            }
+          });
+          const matchedService = this.carrierServices.find(service => service.ServiceCode === serviceCodeToMatch);
+          console.log('Matched service:', matchedService);
+    
+          if (matchedService) {
+            const serviceName = matchedService.ServiceName;
+            console.log('Matched Service:', matchedService);
+            console.log('Service name found:', serviceName);
+            
+            // Check if the item with the same TrackingNumber already exists in shipRequests
+            // const existingItem = this.shipRequests.find(req => req.HeaderInfo.DocumentNumber === details.HeaderInfo.DocumentNumber);
+            // if (!existingItem) {
+            //   // Push updated details to shipRequests only if not already present
+            //   this.shipRequests.push({
+            //       ...details,
+            //       TrackingNumber: details?.TrackingNumber,
+            //       ServiceName: serviceName,
+            //   });
+    
+            //   console.log('Updated shipRequests:', this.shipRequests);
+            // } else {
+            //   console.log('Duplicate item detected for TrackingNumber:', details.HeaderInfo.DocumentNumber);
+            // }
+            const existingItemIndex = this.consolidationShipRequests.findIndex(req => req.HeaderInfo.DocumentNumber === details.HeaderInfo.DocumentNumber);
+
+if (existingItemIndex === -1) {
+  // If no existing item is found, push the new item
+  this.consolidationShipRequests.push({
+    ...details,
+    TrackingNumber: details?.TrackingNumber,
+    ServiceName: serviceName,
+  });
+  console.log('Updated shipRequests:', this.consolidationShipRequests);
+} else {
+  // Update the existing item with new details
+  this.consolidationShipRequests[existingItemIndex] = {
+    ...this.consolidationShipRequests[existingItemIndex], // Keep existing properties
+    ...details, // Overwrite with new details
+    TrackingNumber: details?.TrackingNumber, // Explicitly set updated TrackingNumber
+    ServiceName: serviceName, // Explicitly set updated ServiceName
+  };
+  console.log('Updated existing item in shipRequests:', this.consolidationShipRequests[existingItemIndex]);
+}
+
+          } else {
+            console.log('No matched service found for:', details?.TrackingNumber);
+          }
+        } else {
+          console.log('No CarrierDetails found for:', details);
+        }
+      });
+      console.log("this.shipRequests", this.consolidationShipRequests);
+      
+      // After processing all items, update filteredShipRequests
+      this.consolidationShipRequests = [...this.consolidationShipRequests];
+      this.initializeFilters();
+       // Copy the updated shipRequests
+      this.cdr.detectChanges();
+      console.log('Updated filteredShipRequests:', this.consolidationShipRequests);
+    
+    } else {
+      // Clear old data if the stored date is not today
+      console.log('Stored date is not today, clearing old data');
+      localStorage.removeItem('consolidationResponses');
+      localStorage.removeItem('consolidationTimestamp');
+    }    
+    
+  }
+}
+
+applyFilters() {
+  // Make a snapshot of the original filtered data
+  const originalData = [...this.consolidationShipRequests];
+  console.log('Original Data Snapshot:', originalData); // Debugging to see the original data
+
+  const appliedFilters = this.filterFields.filter(filter => filter.selectedValue != null);
+  console.log('Applied Filters:', appliedFilters); // Debugging to check if filters are being collected properly
+
+  if (appliedFilters.length) {
+    // Apply the filters on the snapshot of data
+    this.consolidationShipRequests = originalData.filter(request => {
+      return appliedFilters.every(filter => {
+        const fieldPath = this.getFilterPath(filter.id);  // Map the field id to the correct path
+        const selectedValue = filter.selectedValue;
+        console.log(`Checking filter: ${fieldPath} with value: ${selectedValue}`); // Debugging the field and value
+
+        const requestValue = this.getNestedValue(request, fieldPath);
+        console.log(`Request value for ${fieldPath}: ${requestValue}`); // Debugging the value retrieved from the request
+
+        return selectedValue == null || requestValue === selectedValue;
+      });
+    });
+    console.log('Filtered Ship Requests:', this.consolidationShipRequests); // Debugging to check the filtered results
+  } else {
+    console.log('No filters selected.');
+    this.loadStoredResponses();
+  }
+}
+getFilterPath(filterId: string): string {
+  // Mapping filter ID to correct field path in the object
+  const filterPaths: { [key: string]: string } = {
+    "carrier": "CarrierDetails.Carrier",
+    "serviceName":"ServiceName",
+    "shiptocompany":"ShipTo.COMPANY",
+    "shiptocity": "ShipTo.CITY",
+    "shiptocontact" : "ShipTo.CONTACT",
+    "shiptocountry" : "ShipTo.COUNTRY",
+    "status" : "HeaderInfo.Status",
+    "shipmenttype" : "HeaderInfo.ShipmentType"
+    // Add more mappings here as needed
+  };
+
+  return filterPaths[filterId] || filterId; // Default to the provided filterId if no mapping found
+}
+getNestedValue(obj: any, path: string): any {
+  const pathParts = path.split('.');
+  let value = obj;
+  
+  for (let part of pathParts) {
+    if (value && value.hasOwnProperty(part)) {
+      value = value[part];
+    } else {
+      value = undefined;
+      break;
+    }
+  }
+
+  console.log(`getNestedValue for path ${path}: ${value}`); // Debugging to see the nested value being retrieved
+  return value;
+}
+carrierServices:any=[];
+
+initializeFilters() {
+  if (this.consolidationShipRequests?.length) {
+    this.filterFields = [
+      {
+        id: 'carrier',
+        label: 'Carrier',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null,name:"Select" }, ...this.generateFilterOptions('CarrierDetails.Carrier')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+      {
+        id: 'serviceName',
+        label: 'Service Name',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null ,name:"Select" }, ...this.generateFilterOptions('ServiceName')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+      {
+        id: 'shiptocompany',
+        label: 'Ship To Company',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null,name:"Select"  }, ...this.generateFilterOptions('ShipTo.COMPANY')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+      {
+        id: 'shiptocity',
+        label: 'Ship To City',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null ,name:"Select" }, ...this.generateFilterOptions('ShipTo.CITY')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+      {
+        id: 'shiptocontact',
+        label: 'Ship To Contact',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null,name:"Select"  }, ...this.generateFilterOptions('ShipTo.CONTACT')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+      {
+        id: 'shiptocountry',
+        label: 'Ship To Country',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null,name:"Select"  }, ...this.generateFilterOptions('ShipTo.COUNTRY')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+      {
+        id: 'status',
+        label: 'Status',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null,name:"Select"  }, ...this.generateFilterOptions('HeaderInfo.Status')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+      {
+        id: 'shipmenttype',
+        label: 'Shipment Type',
+        type: 'dropdown',
+        options: [{ label: 'Select', value: null,name:"Select"  }, ...this.generateFilterOptions('HeaderInfo.ShipmentType')],
+        optionLabel: 'name',
+        optionValue: 'value',
+        selectedValue: null,
+      },
+    ];
+  }
+  console.log("this.filterFields",this.filterFields);
+}
 
 }

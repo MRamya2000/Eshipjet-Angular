@@ -967,3 +967,102 @@ gridclass {
   outline-offset: 2px; /* Space between outline and button */
 }
 
+.search-icon {
+  cursor: pointer;
+}
+
+
+.filterPopupCss {
+  background-color: #f9f9f9 !important; /* Light background */
+  color: #333; /* Light text */
+}
+
+::ng-deep .footer-apply .p-button .p-button-label:hover{
+  background-color: #258f1d !important;
+  color: #fff !important;
+  border-color: 1px solid #258f1d !important;
+}
+::ng-deep .footer-reset .p-button .p-button-label {
+  float: right;
+  background: #ffffff;
+  border-radius: 20px;
+  color: #8d8d8d !important;
+  width: 90px;
+  height: 35px !important;
+  line-height: 20px !important;
+  padding: 6px;
+  outline-color: transparent;
+  box-shadow: none !important;
+  font-size: 14px !important;
+  border: 2px solid #ccc;
+  font-family: AvenirNextCyrMedium !important;
+}
+::ng-deep .footer-reset .p-button .p-button-label:hover{
+  background-color: #258f1d !important;
+  color: #fff !important;
+  border: 2px solid #258f1d !important;
+
+}
+
+
+:host ::ng-deep .p-ripple .footer-apply {
+  color: #ffffff !important;
+  display: block;
+}
+
+// Filter Popup Css Start
+
+::ng-deep .footer-apply .p-button .p-button-label {
+  float: right;
+  background: #4ea732;
+  border-radius: 20px;
+  color: #ffffff !important;
+  width: 90px;
+  height: 35px !important;
+  line-height: 25px !important;
+  padding: 6px;
+  outline-color: transparent;
+  box-shadow: none !important;
+  font-size: 14px !important;
+  font-family: AvenirNextCyrMedium !important;
+
+
+}
+
+::ng-deep .footer-apply .p-button .p-button-label:hover{
+  background-color: #258f1d !important;
+  color: #fff !important;
+  border-color: 1px solid #258f1d !important;
+}
+
+.filterPopup {
+  background: rgb(47, 47, 47) !important;
+  color: #495057;
+  border: 0 none;
+  border-radius: 4px;
+  box-shadow: 0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12);
+}
+
+.apply-div {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.grid-row {
+  display: contents; 
+}
+
+.grid-label, .grid-value {
+  padding: 10px;
+  background-color: #ffffff;
+}
+
+.grid-row:nth-child(odd) .grid-label,
+.grid-row:nth-child(odd) .grid-value {
+  background-color: #f9f9f9; 
+}
+
+.grid-row:nth-child(even) .grid-label,
+.grid-row:nth-child(even) .grid-value {
+  background-color: #ffffff; 
+}

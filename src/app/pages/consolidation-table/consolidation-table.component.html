@@ -16,48 +16,131 @@
           <th *ngFor="let col of columns | visibleColumns" pSortableColumn="{{col.fieldName}}">
             {{ col.header }}  <p-sortIcon field="{{col.fieldName}}"></p-sortIcon>
           </th>
-  
+<!--   
           <th style="position: sticky; right: 0; background: white; z-index: 1; text-align: end; padding-right: 5px;">Actions
-          </th>
+          </th> -->
   
         </tr>
       </ng-template>
 
       <ng-template pTemplate="body" let-shipRequest let-expanded="expanded" let-rowData let-columns="columns">
-        <tr [style.background-color]="rowData.isMismatched ? '#ffdddd !important' : ''">
-            <td hidden>{{ shipRequest.id }}</td>
-            <td *ngFor="let col of columns | visibleColumns">
-                <div *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+        <tr>
+          <td hidden>{{ shipRequest.id }}</td>
+          <td *ngFor="let col of columns | visibleColumns">
+  
+          
+            <ng-container *ngIf="col.fieldType === 'Textbox'">
+              <ng-container *ngIf="ConfigKey === 'shiprequest' || ConfigKey === 'consolidate' ">
+                <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
+                  <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <div *ngFor="let colour of shipmentState" 
                          [ngStyle]="{ 'color': pathValue === colour.description ? colour.colorpicker : undefined }">
-                        <ng-container *ngIf="pathValue === colour.description">
-                            {{col.fieldName }}
-                        </ng-container>
+                      <ng-container *ngIf="pathValue === colour.description">
+                        {{ pathValue }}
+                        
+                      </ng-container>
                     </div>
-                    <div *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages[0].TrackingNumber'">
-                        {{ getValueFromPath(rowData, col.fieldName) }}
-                    </div>
-                    <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber'" style="color: #039d97;" (click)="callParentOpenStatusbar(shipRequest)">
-                        <span style="font-size: 20px;">&#8942; </span>
-                        <span style="vertical-align: text-bottom;">{{ pathValue }}</span>
-                    </div>
+                  </ng-container>
                 </div>
-            </td>
-            <!-- Actions column here -->
-            <td
-            style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
-            <!-- <p-button 
-              
-              icon="pi pi-trash" 
-              class="p-button-rounded p-button-danger" 
-              (onClick)="deleteItem(shipRequest)" 
-             
-              tooltipPosition="top">
-            </p-button> -->
-            <img (click)="callParentShip(shipRequest)" class="btn-img" style="margin-left: 13px !important;" src="../../assets/icon/material-symbols_delete-outline.png">
+                
+                <div *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages[0].TrackingNumber'">
+                  {{ getValueFromPath(rowData, col.fieldName) }}
+                </div>
+                
+                <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber'" style="color: #039d97;" (click)="callParentOpenStatusbar(shipRequest)">
+                  <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+                    <span style="font-size: 20px;">&#8942; </span>
+                    <span style="vertical-align: text-bottom;">{{ pathValue }}</span>
+                  </ng-container>
+                </div>
+              </ng-container>
 
+
+
+
+
+            
+              <ng-container *ngIf="ConfigKey !== 'shiprequest' && ConfigKey !== 'consolidate' ">
+                <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
+                  <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+                    <div class="pe-auto text-success" *ngIf="ConfigKey !== 'orders'">
+                        <span 
+                            *ngIf="!shippingChargesTooltip(rowData)" 
+                            [ngClass]="{ 'cancelled-text': pathValue === 'Cancelled' }"
+                          >
+                            {{ pathValue }}
+                        </span>
+              
+                        <span *ngIf="shippingChargesTooltip(rowData)"
+                        [ngStyle]="{ 'color': shippingChargesTooltip(rowData) ? 'red' : 'inherit' }" 
+                        pTooltip="{{ shippingChargesTooltip(rowData) }}"  
+                        tooltipPosition="top" 
+                        tooltipStyleClass="custom-tooltip-text" 
+                        >
+                        {{ pathValue }}
+                      </span>
+                    </div>
+                    <div class="pe-auto text-success" *ngIf="ConfigKey === 'orders'">
+                      <span 
+                      [ngStyle]="{ 'color': 'rgb(0, 174, 255)' }" 
+                      >
+                      {{ pathValue }}
+                    </span>
+                    </div>
+                  </ng-container>
+                </div>
+                
+                <div *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages[0].TrackingNumber' && !(ConfigKey === 'shipmentstatuses' && col.fieldName === 'description')">
+                  {{ getValueFromPath(rowData, col.fieldName) }}
+                </div>
+                
+                <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber'" style="color: #039d97; " (click)="callParentOpenStatusbar(shipRequest)">
+                  <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+                    <span style="font-size: 20px;">&#8942; </span>
+                    {{ pathValue }}
+                  </ng-container>
+                </div>
+              </ng-container>
+            
+              <ng-container *ngIf="ConfigKey === 'shipmentstatuses' && col.fieldName === 'description'">
+                <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+                  <div [ngStyle]="{ 'color': getValueFromPath(rowData, 'colorpicker') }">
+                    {{ pathValue }}
+                  </div>
+                </ng-container>
+              </ng-container>
+              <ng-container *ngIf="col.fieldName === 'Notes'">
+                <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+                  <div [ngStyle]="{ 'color': getValueFromPath(rowData, 'colorpicker') }">
+                    <ng-container *ngIf="getValueFromPath(rowData, 'HeaderInfo.Status') as status">
+                      <!-- Display the appropriate icon based on the status -->
+                      <img (click)="viewNotes(rowData)" *ngIf="status === 'Open'" src="../../assets/icon/notes.png" alt="notes" />
+                      <img (click)="viewNotes(rowData)" *ngIf="status === 'Cancelled'" src="../../assets/icon/notesfailed.png" alt="notes" />
+                      <img (click)="viewNotes(rowData)" *ngIf="status === 'Shipped'" src="../../assets/icon/noteshipped.png" alt="notes" />
+                    </ng-container>
+                  </div>
+                </ng-container>
+              </ng-container>
+              
+            </ng-container>
+            <ng-container *ngIf="col.fieldType === 'Date'">
+              {{ getValueFromPath(rowData, col.fieldName) | date: 'MM/dd/yyyy' }}
+            </ng-container>
+            <!-- <ng-container *ngIf="col.fieldType === 'Button'">
+              <button (click)="callParentShip(rowData)">Ship</button>
+            </ng-container> -->
+            <ng-container *ngIf="col.fieldType === 'inputSwitch'">
+              <div  style="color: #039d97;">
+                <div class="p-col-12 custom-col">
+                  <div class="switch-container">
+                    <p-inputSwitch id="IsActive" [disabled]="true" [ngModel]="getValueFromPath(rowData, col.fieldName)">
+                    </p-inputSwitch>
+                  </div>
+                </div>
+  
+              </div>
+            </ng-container>
           </td>
-          
         </tr>
     </ng-template>
     
