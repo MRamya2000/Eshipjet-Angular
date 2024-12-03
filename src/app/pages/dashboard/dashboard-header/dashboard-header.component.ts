@@ -1073,7 +1073,6 @@ export class DashboardHeaderComponent implements OnInit {
           this.warningPopup.showWarning('Request ID not found');
           return;
         }
-
         if (this.isFromShipNow) {
           this.shipment.HeaderInfo.ShipmentType = "Business"
         }
@@ -1081,7 +1080,6 @@ export class DashboardHeaderComponent implements OnInit {
         this.searchTerm = this.shipment.HeaderInfo.DocumentNumber;
         this.dataEmitter.emit(this.shipment);
         this.updateHeaderFormData(this.shipment);
-
       },
       error: (err) => {
 
@@ -1267,6 +1265,9 @@ export class DashboardHeaderComponent implements OnInit {
     this.triggerRefresh.emit(); // Emit event to parent
     this.rowDataFromShipRequest.setData('');
     this.ngOnInit();
+    this.shipment=[];
+    console.log(this.searchTerm);
+    this.form.get('searchTerm')?.setValue('');
     this.form.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
     this.form.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
     // window.location.reload();

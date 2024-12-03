@@ -149,8 +149,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
     if ((changes['shipment'] && this.shipment && this.isConsLoaded) || changes['shipFromData']) {
         if (changes['shipment'] && this.shipment?.CarrierDetails?.Carrier!=undefined) {
             // Clone to update the reference
-            delete this.shipment.items
-            this.shipment = structuredClone(this.shipment);
+            this.shipment =  JSON.parse(JSON.stringify((this.shipment)));
             this.additionalOptionsFormData={...this.shipment.ShipmentLevelSpecialServices};
 
             // Process selected carrier details
