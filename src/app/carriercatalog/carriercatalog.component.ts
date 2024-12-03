@@ -781,19 +781,28 @@ showWarning(message: string) {
 
 removeService(index: number): void {
   // Ensure there is at least one empty row remaining
-  if (this.carrierservices.length > 1) {
-    this.carrierservices.removeAt(index);
-  } else {
-    // If the last service is being removed, clear the fields to keep an empty row
-    const emptyGroup = this.fb.group({
-      ServiceName: [''],
-      ServiceCode: [''],
-      ServiceCoverage: [null],
-      ConnectionType: [null],
-      IsActive: [false],
-    });
-    this.carrierservices.setControl(index, emptyGroup); // Replace with empty group
-  }
+  this.confirmPopup.showConfirm(
+    'Are you sure you want to delete this record?',
+    ()=>{
+      if (this.carrierservices.length > 1) {
+        this.carrierservices.removeAt(index);
+      } else {
+        // If the last service is being removed, clear the fields to keep an empty row
+        const emptyGroup = this.fb.group({
+          ServiceName: [''],
+          ServiceCode: [''],
+          ServiceCoverage: [null],
+          ConnectionType: [null],
+          IsActive: [false],
+        });
+        this.carrierservices.setControl(index, emptyGroup); // Replace with empty group
+      }
+    },
+    ()=>{
+
+    }
+  )
+ 
 }
 
 
