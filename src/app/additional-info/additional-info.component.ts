@@ -48,7 +48,7 @@ export class AdditionalInfoComponent {
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log(this.shipment);
-    this.additionalInfo.InvoiceNo = this.shipment?.HeaderInfo?.Invoices;
+    this.additionalInfo.InvoiceNo = this.shipment?.HeaderInfo.InvoiceNumber;
     console.log(this.additionalInfo.InvoiceNo);
 
    

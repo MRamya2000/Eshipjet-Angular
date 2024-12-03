@@ -1326,7 +1326,7 @@ export class DashboardHeaderComponent implements OnInit {
       const combinedDocumentNumbers = this.consolidationShipRequests
         .map((request) => request.HeaderInfo?.DocumentNumber)
         .filter((docNumber) => !!docNumber) // Filter out undefined/null document numbers
-        .join(', ');
+        .join(',');
   
       // Add consolidation-specific fields
       const consolidatedPayload = {
@@ -1337,7 +1337,7 @@ export class DashboardHeaderComponent implements OnInit {
         ShipmentType: baseObject.HeaderInfo?.ShipmentType || '',
         Location: baseObject.HeaderInfo?.Location || '',
         ERP: baseObject.HeaderInfo?.ERP || '',
-        TotalWeight: baseObject.HeaderInfo?.TotalWeight || '020',
+        TotalWeight: baseObject.HeaderInfo?.TotalWeight || '',
         Invoices: combinedDocumentNumbers,
         IsConsolidation: true,
         ConsolidationId: this.consolidatedID,
