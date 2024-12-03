@@ -120,7 +120,7 @@
            <div class="form-grid">
              <div class="form-group">
               <label for="locationName">Contact Name</label>
-              <input  pInputText id="displayName" maxlength="35" [(ngModel)]="shipment.ShipTo.CONTACT" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+              <input  pInputText id="displayName" maxlength="35" [(ngModel)]="shipment?.ShipTo.CONTACT" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
               
              </div>
              <div class="form-group">
