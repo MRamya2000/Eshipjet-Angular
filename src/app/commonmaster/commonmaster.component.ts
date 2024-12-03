@@ -617,7 +617,7 @@ quantityInputChange(event: Event, fieldName: string) {
 }
 
 
-validateInput(event: KeyboardEvent) {
+validateQuantityInput(event: KeyboardEvent) {
   const inputChar = String.fromCharCode(event.charCode);
   if (!/^[0-9]*$/.test(inputChar)) {
     event.preventDefault();
