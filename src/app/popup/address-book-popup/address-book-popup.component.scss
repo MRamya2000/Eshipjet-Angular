@@ -224,6 +224,11 @@
   overflow: auto !important; 
 }
 
+:host ::ng-deep .p-datatable-scrollable > .p-datatable-wrapper {
+  height: 77.1vh !important;
+  overflow: auto !important; 
+}
+
 .cancelReviewBtn {
   color: #030e4c !important;
   background-color: #fff !important;
@@ -290,7 +295,6 @@
   font-size: 16px !important;
   padding: 7px 30px !important;
 }
-
 
 // :host ::ng-deep .p-dialog {
 //   height: auto !important;
