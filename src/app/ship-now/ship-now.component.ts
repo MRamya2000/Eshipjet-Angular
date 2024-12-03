@@ -794,7 +794,7 @@ export class ShipNowComponent {
     };
     // Conditionally adding consolidation-related fields if they exist in dashboardData
 if (dashboardData?.Invoices) {
-  payload.HeaderInfo.Invoices = dashboardData.Invoices;
+  payload.HeaderInfo.InvoiceNumber = dashboardData.Invoices;
 }
 
 if (dashboardData?.IsConsolidation !== undefined) {
