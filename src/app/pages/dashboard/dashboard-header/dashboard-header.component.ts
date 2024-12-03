@@ -52,14 +52,18 @@ import * as XLSX from 'xlsx';
 
 
 (pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;import { lastValueFrom } from 'rxjs';
+import { ConfirmPopupComponent } from 'src/app/popup/confirm-popup/confirm-popup.component';
+import { DialogService } from 'primeng/dynamicdialog';
 
 @Component({
   selector: 'app-dashboard-header',
   templateUrl: './dashboard-header.component.html',
   styleUrls: ['./dashboard-header.component.scss'],
+  providers: [DialogService]
 })
 export class DashboardHeaderComponent implements OnInit {
   // Define an EventEmitter property with the @Output decorator
+  @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
   @Output() dataEmitter = new EventEmitter<string>();
   @ViewChild('cursorFocus') cursorFocus!: ElementRef;
   @Output() triggerRefresh = new EventEmitter<void>();
@@ -142,7 +146,7 @@ export class DashboardHeaderComponent implements OnInit {
     },
     {
       header: 'Consolidation ID',
-      fieldName: 'HeaderInfo.ConsolidationId',
+      fieldName: 'ConsolidationID',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -452,6 +456,7 @@ export class DashboardHeaderComponent implements OnInit {
   filterHistoryOrders: any;
   locationId: any;
   isFromShipNow: boolean = false;
+
   totalRecordsPaginator: any;
   constructor(
     private router: Router,
@@ -475,10 +480,7 @@ export class DashboardHeaderComponent implements OnInit {
     private zIndexService : ZIndexService,
     private sanitizer:DomSanitizer,
     private datePipe: DatePipe,
-    private cd: ChangeDetectorRef,
-
-
-
+    private cd: ChangeDetectorRef
   ) {
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
@@ -729,7 +731,8 @@ export class DashboardHeaderComponent implements OnInit {
       this.ngOnInit();
       this.form.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
       this.form.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
-      this.refreshTheUpdateddata();
+      this.searchTerm = '';
+     // this.refreshTheUpdateddata();
     }
   }
   applyFilter(): void {
@@ -1067,6 +1070,13 @@ export class DashboardHeaderComponent implements OnInit {
       next: (response: any) => {
         if (Array.isArray(response) && response.length > 0) {
           this.shipment = response[0].details;
+          if(this.shipment != undefined)
+          {
+            const splitData = this.splitByInvoiceNumber(this.shipment);
+            console.log("splitData",splitData);
+            this.maptoConsilidationTable(splitData);
+            ;
+          }
         }
         else {
           // this.dataEmitter.emit(this.shipment);
@@ -1269,6 +1279,9 @@ export class DashboardHeaderComponent implements OnInit {
     this.form.get('searchTerm')?.setValue('');
     this.form.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
     this.form.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
+    this.consolidationShipRequests = [];
+    this.consolidatedID ="";
+    this.sendFilteredData = [];
     // window.location.reload();
   }
 
@@ -1812,6 +1825,103 @@ export class DashboardHeaderComponent implements OnInit {
 //     }
 //   });
 // }
+disableBtnConsolidation : boolean = false;
+maptoConsilidationTable(data)
+{ 
+  let createData : any = [];
+  const validData = data;
+
+  if (validData?.[0]?.HeaderInfo.Status === 'Shipped') {
+    console.log("this.validData",validData);
+
+    this.consolidatedID = validData?.[0]?.HeaderInfo.ConsolidationId;
+    this.additionalInfo = validData?.[0]?.HeaderInfo.ConsolidationId;
+    this.disableBtnConsolidation = true;
+    // this.warningPopup.showWarning('Order already shipped, consolidation is not possible.');
+    // return;
+  }
+  validData.forEach((item: any) => {
+    const details = item;
+    console.log('Processing details:', details);
+
+    // Handling Status and Open/Close logic
+    if (details?.HeaderInfo?.Status === 'Open') {
+      details.items = this.generateOpenItems(details);
+      details.isOpenStatus = true;
+      console.log('Status is Open:', details);
+    } else if (details?.HeaderInfo?.Status === 'Shipped') {
+      details.items = this.generateItems(details);
+      details.isOpenStatus = false;
+      console.log('Status is Shipped:', details);
+    } else if (details?.HeaderInfo?.Status === 'Cancelled') {
+      details.items = this.generateItems(details);
+      details.isOpenStatus = false;
+      console.log('Status is Cancelled:', details);
+    } else {
+      details.items = this.generateItems(details);
+      details.isOpenStatus = false;
+      console.log('Status is Other:', details);
+    }
+
+    // Handling TrackingNumber
+    if (details?.Packages && details.Packages.length > 0) {
+      const trackingNumber = details.Packages.find(pkg => pkg.TrackingNumber)?.TrackingNumber;
+      details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
+      console.log('Tracking number:', details.TrackingNumber);
+    }
+
+    // Handling CarrierDetails and ServiceName
+    if (details?.CarrierDetails) {
+      console.log('CarrierDetails found:', details.CarrierDetails);
+      const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
+      console.log('ServiceName to match:', serviceCodeToMatch);
+      console.log('ServiceName to match:', this.carrierServices);
+      // Iterate through the carrierservices array and update the matching object
+      this.carrierServices.forEach(service => {
+        if (
+            service.CarrierName === "RL" &&
+            service.ServiceName === "Standard" &&
+            service.ServiceCode === "STF"
+        ) {
+            service.ServiceCode = "STD"; // Update ServiceCode
+        }
+      });
+      const matchedService = this.carrierServices.find(service => service.ServiceCode === serviceCodeToMatch);
+      console.log('Matched service:', matchedService);
+
+      if (matchedService) {
+        const serviceName = matchedService.ServiceName;
+        const invoice = details.HeaderInfo.InvoiceNumber;
+        const conid = details.HeaderInfo.DocumentNumber;
+        console.log('Matched invoice:', invoice);
+
+        console.log('Matched Service:', matchedService);
+        console.log('Service name found:', serviceName);
+        createData.push({
+          ...details,
+          HeaderInfo: {
+            ...details.HeaderInfo, // Preserve existing header fields
+            DocumentNumber: invoice, // Add fallback if InvoiceNumber is undefined
+          },
+          TrackingNumber: details?.TrackingNumber,
+          ServiceName: serviceName,
+          ConsolidationID : conid
+          });
+          this.cdr.detectChanges();
+      } else {
+        console.log('No matched service found for:', details?.TrackingNumber);
+      }
+    } else {
+      console.log('No CarrierDetails found for:', details);
+    }
+  });
+  this.cdr.detectChanges();
+  console.log("this.createData", createData);
+
+  this.consolidationShipRequests = createData;
+  
+} 
+
 getOpenOrders() {
   const payload = this.additionalInfo;
   
@@ -1883,8 +1993,9 @@ clearData()
 {
   this.consolidationShipRequests = [];
   this.sendFilteredData= [];
-  this.consolidatedID = ""
-  this.refreshTheUpdateddata()
+  this.consolidatedID = "";
+  this.additionalInfo = "";
+ // this.refreshTheUpdateddata()
 }
 
 
@@ -1895,12 +2006,7 @@ isInputValid(): boolean {
 isSameShipTo(shipTo1: any, shipTo2: any): boolean {
   // Compare relevant fields in ShipTo data
   return (
-    shipTo1.CITY === shipTo2.CITY &&
-    shipTo1.STATE === shipTo2.STATE &&
-    shipTo1.COUNTRY === shipTo2.COUNTRY &&
-    shipTo1.ZIPCODE === shipTo2.ZIPCODE &&
-    shipTo1.ADDRESS_LINE1 === shipTo2.ADDRESS_LINE1 &&
-    shipTo1.COMPANY === shipTo2.COMPANY
+    shipTo1.CONTACT === shipTo2.CONTACT
   );
 }
 onEnter(): void {
@@ -2150,29 +2256,39 @@ ship(shipRequest) {
 //   console.log("consolidationShipRequests after delete", this.consolidationShipRequests);
 // }
 deleteShipRequest(shipRequest: any): void {
-  console.log('Issue:', shipRequest);
-  console.log('consolidationShipRequests before delete:', this.consolidationShipRequests);
+  this.confirmPopup.showConfirm(
+    'Are you sure you want to delete this order?',
+    () => {
+      //Check if there are any existing products with valid product and description
+      console.log('Issue:', shipRequest);
+      console.log('consolidationShipRequests before delete:', this.consolidationShipRequests);
+    
+      // Remove the selected item
+      this.consolidationShipRequests = this.consolidationShipRequests.filter(
+        (request: any) => request.id !== shipRequest.id
+      );
+      this.sendFilteredData = this.sendFilteredData.filter(
+        (request: any) => request.id !== shipRequest.id
+      );
 
-  // Remove the selected item
-  this.consolidationShipRequests = this.consolidationShipRequests.filter(
-    (request: any) => request.id !== shipRequest.id
+      console.log('consolidationShipRequests after delete:', this.consolidationShipRequests);
+    
+      // Update the baseShipToData with the new 0th index (if any)
+      if (this.consolidationShipRequests.length > 0) {
+        this.baseShipToData = this.consolidationShipRequests[0].ShipTo;
+    
+        // Remove mismatched records
+        this.consolidationShipRequests = this.consolidationShipRequests.filter((request: any) =>
+          this.isSameShipTo(request.ShipTo, this.baseShipToData)
+        );
+      } else {
+        this.baseShipToData = null; // Reset if no data is left
+      }
+    
+      console.log('Filtered consolidationShipRequests:', this.consolidationShipRequests);
+    }
   );
-
-  console.log('consolidationShipRequests after delete:', this.consolidationShipRequests);
-
-  // Update the baseShipToData with the new 0th index (if any)
-  if (this.consolidationShipRequests.length > 0) {
-    this.baseShipToData = this.consolidationShipRequests[0].ShipTo;
-
-    // Remove mismatched records
-    this.consolidationShipRequests = this.consolidationShipRequests.filter((request: any) =>
-      this.isSameShipTo(request.ShipTo, this.baseShipToData)
-    );
-  } else {
-    this.baseShipToData = null; // Reset if no data is left
-  }
-
-  console.log('Filtered consolidationShipRequests:', this.consolidationShipRequests);
+ 
 }
 
 
@@ -3159,7 +3275,7 @@ TableformatTime(input: string): string {
   }
 
   consolidatedID : any = "";
-
+  dataToPopulate : any ;
   consolidate()
   {
     if(this.consolidationShipRequests.length <= 1)
@@ -3179,69 +3295,65 @@ this.shipNowService
   {
     this.consolidatedID = data.id;
     console.log("this.consolidatedID ",this.consolidatedID);
+    this.consolidationShipRequests = this.consolidationShipRequests.map(entry => ({
+      ...entry,
+      ConsolidationID: this.consolidatedID
+    }));
     console.log("this.consolidationShipRequests ",this.consolidationShipRequests);
-
-
     let formattedPayload = this.updateTransformConsolidate(this.consolidationShipRequests,this.consolidatedID);
     console.log("formattedPayload",formattedPayload);
-    this.shipNowService
-.consolidationUpdate(formattedPayload)
-.subscribe((data) => {
-  console.log(data);
-// Check if the array has data
-if (this.consolidationShipRequests?.length > 0) {
-  // Take the base data from the first index
-  const baseObject = { ...this.consolidationShipRequests[0] };
+    if (this.consolidationShipRequests?.length > 0) {
+      // Take the base data from the first index
+      const baseObject = { ...this.consolidationShipRequests[0] };
+    
+      // Combine items from all requests into a single array
+      const combinedItems = this.consolidationShipRequests.reduce((acc, request) => {
+          // Ensure Items exist and are an array before processing
+          if (Array.isArray(request.Items)) {
+              acc.push(...request.Items);
+          }
+          return acc;
+      }, []);
+    
+      // Combine document numbers into a comma-separated string
+      // const combinedDocumentNumbers = this.consolidationShipRequests
+      //     .map((request) => request.HeaderInfo?.DocumentNumber)
+      //     .filter((docNumber) => !!docNumber) // Filter out undefined/null document numbers
+      //     .join(',');
+      const combinedDocumentNumbers = this.consolidationShipRequests
+        .map((request) => request.HeaderInfo?.DocumentNumber?.trim()) // Trim spaces from each document number
+        .filter((docNumber) => !!docNumber) // Filter out undefined/null/empty document numbers
+        .join(',');
+    
+      // Add consolidation-specific fields
+      const newObject = {
+          ...baseObject,
+          Items: combinedItems, // Update items with the combined array
+          HeaderInfo: {
+              ...baseObject.HeaderInfo, // Preserve existing header fields
+              Invoices: combinedDocumentNumbers, // Add combined document numbers
+              IsConsolidation: true, // Mark as consolidated
+              ConsolidationId: this.consolidatedID, // Use the provided consolidated ID
+          },
+      };
+    
+      console.log("New Consolidated Object:", newObject);
+      console.log("this.shipments",this.shipment);
+      console.log("this.newObject",newObject);
+      this.dataToPopulate =newObject;
+     
+      // this.shipments = newObject;
+    } else {
+      console.error("No data available in the consolidationShipRequests array.");
+    }
+    
+    // this.shipNowService
+// .consolidationUpdate(formattedPayload)
+// .subscribe((data) => {
+//   console.log(data);
+// // Check if the array has data
 
-  // Combine items from all requests into a single array
-  const combinedItems = this.consolidationShipRequests.reduce((acc, request) => {
-      // Ensure Items exist and are an array before processing
-      if (Array.isArray(request.Items)) {
-          acc.push(...request.Items);
-      }
-      return acc;
-  }, []);
-
-  // Combine document numbers into a comma-separated string
-  // const combinedDocumentNumbers = this.consolidationShipRequests
-  //     .map((request) => request.HeaderInfo?.DocumentNumber)
-  //     .filter((docNumber) => !!docNumber) // Filter out undefined/null document numbers
-  //     .join(',');
-  const combinedDocumentNumbers = this.consolidationShipRequests
-    .map((request) => request.HeaderInfo?.DocumentNumber?.trim()) // Trim spaces from each document number
-    .filter((docNumber) => !!docNumber) // Filter out undefined/null/empty document numbers
-    .join(',');
-
-  // Add consolidation-specific fields
-  const newObject = {
-      ...baseObject,
-      Items: combinedItems, // Update items with the combined array
-      HeaderInfo: {
-          ...baseObject.HeaderInfo, // Preserve existing header fields
-          Invoices: combinedDocumentNumbers, // Add combined document numbers
-          IsConsolidation: true, // Mark as consolidated
-          ConsolidationId: this.consolidatedID, // Use the provided consolidated ID
-      },
-  };
-
-  console.log("New Consolidated Object:", newObject);
-  console.log("this.shipments",this.shipment);
-  console.log("this.newObject",newObject);
-
-  this.shipment = newObject;
-  // this.populateDataConsolidation(newObject)
-  this.sharedService.updateTrackingStatus(this.shipment?.HeaderInfo?.Status);
-  this.sharedService.updateShipment(this.shipment);
-  this.sharedService.updatefromURL('shiprequest');
-
-  this.dataEmitter.emit(this.shipment);
-  this.updateHeaderFormData(this.shipment);
-  // this.shipments = newObject;
-} else {
-  console.error("No data available in the consolidationShipRequests array.");
-}
-
-});
+// });
   }
   else{
     this.warningPopup.showWarning('Failed to Save the Consolidation');
@@ -3538,6 +3650,7 @@ openDialog()
 
 close_consolidation_dialog()
 {
+
   this.consolidation_dialog = false;
   this.showOverlay = false;
 }
@@ -3902,6 +4015,34 @@ initializeFilters() {
     ];
   }
   console.log("this.filterFields",this.filterFields);
+}
+
+closeAndMapData()
+{
+  console.log("this.dataToPopulate",this.dataToPopulate);
+  if(this.dataToPopulate  != undefined)
+  {
+    this.shipment = this.dataToPopulate;
+    // this.populateDataConsolidation(newObject)
+    this.sharedService.updateTrackingStatus(this.shipment?.HeaderInfo?.Status);
+    this.sharedService.updateShipment(this.shipment);
+    this.sharedService.updatefromURL('shiprequest');
+  
+    this.dataEmitter.emit(this.shipment);
+    this.updateHeaderFormData(this.shipment);
+    this.showConsolidationDialog = false;
+  }
+  this.showConsolidationDialog = false;
+}
+splitData : any;
+splitByInvoiceNumber(jsonData : any) {
+  console.log("jsonData",jsonData);
+  const invoiceNumbers = jsonData.HeaderInfo.InvoiceNumber.split(',');
+  return invoiceNumbers.map(invoice => {
+      const newObject = JSON.parse(JSON.stringify(jsonData)); // Deep copy
+      newObject.HeaderInfo.InvoiceNumber = invoice.trim(); // Set the specific invoice number
+      return newObject;
+  });
 }
 
 }

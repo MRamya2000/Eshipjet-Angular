@@ -198,6 +198,7 @@ import { EtradeDocumentComponent } from './masterdata/etrade-document/etrade-doc
 import { CarrierAccountConfigComponent } from './carrier-account-config/carrier-account-config.component';
 import { DefaultConfigurationComponent } from './default-configuration/default-configuration.component';
 import { ConsolidationTableComponent } from './pages/consolidation-table/consolidation-table.component';
+import { PdfViewerModule } from 'ng2-pdf-viewer';
 
 
 @NgModule({ 
@@ -379,6 +380,7 @@ import { ConsolidationTableComponent } from './pages/consolidation-table/consoli
         MatTableModule,
         MatTooltipModule,
         CopilotComponent,
+        PdfViewerModule,
         VirtualScrollerModule, MonacoEditorModule, ServiceWorkerModule.register('ngsw-worker.js', {
   enabled: !isDevMode(),
   // Register the ServiceWorker as soon as the application is stable
