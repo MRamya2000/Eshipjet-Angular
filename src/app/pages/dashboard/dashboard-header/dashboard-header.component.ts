@@ -1091,7 +1091,7 @@ export class DashboardHeaderComponent implements OnInit {
   }
 
   updateHeaderFormData(data) {
-    if (!data || !data['HeaderInfo']) {
+    if (!data || !data['HeaderInfo']['DocumentType'] || !data['HeaderInfo']['DocumentNumber'] || !data['HeaderInfo']['ShipDate']) {
       console.error('Invalid data format: Missing HeaderInfo');
       return;
     }
