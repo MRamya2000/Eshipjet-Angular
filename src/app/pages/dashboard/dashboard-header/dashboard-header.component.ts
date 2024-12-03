@@ -1266,7 +1266,6 @@ export class DashboardHeaderComponent implements OnInit {
     this.rowDataFromShipRequest.setData('');
     this.ngOnInit();
     this.shipment=[];
-    console.log(this.searchTerm);
     this.form.get('searchTerm')?.setValue('');
     this.form.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
     this.form.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
