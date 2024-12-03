@@ -54,7 +54,9 @@ export class CarrierAccountConfigComponent {
   displayColumnPopup: boolean = false;
   addcarrierAccountFlag: boolean = false;
   locationOptions: any = [];
-  RateShop: boolean = true;
+  RateShop: boolean = false;
+  EDOC: boolean = true;
+  ManualRates: boolean = true;
 
   environmentOptions=[
     {label:'Test', value:'Test'},
@@ -79,6 +81,13 @@ export class CarrierAccountConfigComponent {
   , { label: 'TL', value: 'TL' }
 
 ];
+
+labelTypeOptions=[
+  {label:'PDF', value:'PDF'},
+  {label:'PNG', value:'PNG'},
+  {label:'JPG', value:'JPG'},
+  {label:'ZPL', value:'ZPL'}
+]
   columns = [
     {
       header: 'Location Name',
@@ -185,6 +194,22 @@ export class CarrierAccountConfigComponent {
     {
       header: 'Rate Shop',
       fieldName: 'RateShop',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'EDOC',
+      fieldName: 'EDOC',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Manual Rates',
+      fieldName: 'ManualRates',
       fieldType: 'inputSwitch',
       editable: false,
       visible: false,
@@ -397,7 +422,6 @@ export class CarrierAccountConfigComponent {
       'AccessKey':'',
       'MeterId':'',
       'HubId':'',
-      'EDOC':'',
       'FuelCharges':'',
       'LabelType':'',
       'ConnectionType':'',
@@ -414,6 +438,8 @@ export class CarrierAccountConfigComponent {
       "CreatedDate": new Date(),
       "UpdatedDate": new Date(),
       "RateShop": true,
+      'EDOC': false,
+      "ManualRates": false,
       "ERPCarrierID": '',
     }
   }
