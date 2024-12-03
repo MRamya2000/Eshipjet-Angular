@@ -1467,6 +1467,11 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         let matchedItem = this.packedItems.find(pack=> item.HU == pack.HU);
         if (matchedItem){
           item.Dimension = matchedItem.dimension
+          item.Weight = matchedItem.Weight
+          item.dimensionUnits = matchedItem.dimensionUnits
+          item.tracking = matchedItem.tracking
+          item.class = matchedItem.class
+          item.WeightUnits = matchedItem.WeightUnits
         }
       })
       return processPackages(this.shipment.Packages, 'Dimension');
