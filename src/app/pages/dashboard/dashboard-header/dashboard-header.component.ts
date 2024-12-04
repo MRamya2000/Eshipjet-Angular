@@ -1073,6 +1073,10 @@ export class DashboardHeaderComponent implements OnInit {
           this.shipment = response[0].details;
           if(this.shipment != undefined)
           {
+            const value = this.form.get('selectedFilter')?.value;
+            this.searchTerm = this.shipment.HeaderInfo.DocumentNumber;
+            this.dataEmitter.emit(this.shipment);
+            this.updateHeaderFormData(this.shipment);
             const splitData = this.splitByInvoiceNumber(this.shipment);
             console.log("splitData",splitData);
             this.maptoConsilidationTable(splitData);
@@ -1087,10 +1091,7 @@ export class DashboardHeaderComponent implements OnInit {
         if (this.isFromShipNow) {
           this.shipment.HeaderInfo.ShipmentType = "Business"
         }
-        const value = this.form.get('selectedFilter')?.value;
-        this.searchTerm = this.shipment.HeaderInfo.DocumentNumber;
-        this.dataEmitter.emit(this.shipment);
-        this.updateHeaderFormData(this.shipment);
+
       },
       error: (err) => {
 
@@ -4036,14 +4037,23 @@ closeAndMapData()
   this.showConsolidationDialog = false;
 }
 splitData : any;
-splitByInvoiceNumber(jsonData : any) {
-  console.log("jsonData",jsonData);
+splitByInvoiceNumber(jsonData: any): any[] {
+  console.log("jsonData", jsonData);
+
+  // Validate jsonData and its properties
+  if (!jsonData || !jsonData.HeaderInfo || !jsonData.HeaderInfo.InvoiceNumber) {
+    console.error("Invalid jsonData or missing InvoiceNumber");
+    return [];
+  }
+
   const invoiceNumbers = jsonData.HeaderInfo.InvoiceNumber.split(',');
+  
   return invoiceNumbers.map(invoice => {
-      const newObject = JSON.parse(JSON.stringify(jsonData)); // Deep copy
-      newObject.HeaderInfo.InvoiceNumber = invoice.trim(); // Set the specific invoice number
-      return newObject;
+    const newObject = JSON.parse(JSON.stringify(jsonData)); // Deep copy
+    newObject.HeaderInfo.InvoiceNumber = invoice.trim(); // Set the specific invoice number
+    return newObject;
   });
 }
+
 
 }
