@@ -24,7 +24,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ShipRequestToShipRequestModalService } from '../services/ship-now/shipRequestToShipRequestModal.service';
 import { ShipmentGeneratePDFService } from '../services/shipment_generate_PDF.service';
 import { ZIndexService } from '../services/zindex.service';
-import {makeFreightShopAPICall} from '../utils/Utility.js';
+import {UtilityService} from '../utils/Utility';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -511,6 +511,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private ShipRequestDataConfigService: ShipRequestToShipRequestModalService,
     private shipmentGeneratePDFService: ShipmentGeneratePDFService,
     private zIndexService: ZIndexService,
+    private UtilityServices: UtilityService,
 
   ) {
 
@@ -1708,14 +1709,15 @@ export class ShipRequestModalComponent implements AfterContentInit {
             shipment:this.shipment,
             defaultClassValue : this.defaultClassValue,
             shipNowService:this.shipNowService,
-            FreightShopResult:this.FreightShopResult,
             carrierServices:this.carrierServices,
-            updateMinFreight:this.updateMinFreight,
-            isFreightShopLastCarrierCall:this.isFreightShopLastCarrierCall
         };
-
-          await makeFreightShopAPICall(this.frieghtShopParams,this.FreightShopResult);
-        }
+        this.isFreightShopLastCarrierCall = false;
+        await this.UtilityServices.makeFreightShopAPICall(this.frieghtShopParams);
+        let rateAllrResponse= this.UtilityServices.getRateAll();
+        this.FreightShopResult = rateAllrResponse.FreightShopResult;
+        this.isFreightShopLastCarrierCall = rateAllrResponse.isFreightShopLastCarrierCall;
+        this.updateMinFreight();
+      }
         else if (type === 'packall') {
           this.makeShipRequestUpdateCall();
         }
@@ -2887,6 +2889,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.processChange(data.Carrier);
     // console.log(Number(data.publishedFreight));
     this.FreightShop_dialog = false;
+    this.UtilityServices.clearRateAll()
     this.showSidebarOverlay = false;
     this.shipment.CarrierDetails.Carrier = data.Carrier;
     this.shipment.CarrierDetails.ServiceName = data.serviceName; // Set according to your logic
@@ -3455,6 +3458,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.shippingDocuments = data;
     this.shippingDocuments = this.shippingDocuments.filter(x => x.contentType === "LABEL")[0]
     this.FreightShop_dialog = false;
+    this.UtilityServices.clearRateAll()
     this.displaybuyPopup = false;
     console.log(this.shippingDocuments);
     this.displayLabel = true;
@@ -3600,6 +3604,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   closeFreightModal() {
     this.FreightShop_dialog = false;
+    this.UtilityServices.clearRateAll()
     this.showSidebarOverlay = false;
     this.FreightShopResult = [];
     this.isFreightShopResultLoaded = false;
@@ -3664,6 +3669,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     // Close the dialog and reset the results
     this.FreightShop_dialog = false;
+    this.UtilityServices.clearRateAll()
     this.showSidebarOverlay = false;
     this.FreightShopResult = [];
     this.isFreightShopResultLoaded = false;

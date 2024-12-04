@@ -1,80 +1,27 @@
-const createCarrierDetailsObject = (xitem, data)=> {
-    return {
-      Carrier: xitem.CarrierName,
-      ServiceName: '',
-      PaymentType: 'Sender',
-      ShippingAccount: xitem.Account,
-      BillingAccount: xitem.BillingAccount || data?.Account || '',
-      BillingCountry: xitem.BillingCountry,
-      BillingZipCode: '',
-      Reference1: '',
-      Reference2: '',
-      Reference3: '',
-      Reference4: '',
-      Note: '',
-      UserId: xitem.UserId || data.UserId,
-      Password: xitem.Password || data.Password,
-      AccessKey: xitem.AccessKey || data.AccessKey,
-      LocationId: xitem.LocationId,
-      Account: xitem.Account
-    };
-  };
-  const validateRateShopCarrier = (xitem, locationId)=> {
-    if (
-      ((xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS' || xitem.CarrierName == 'DHL' || xitem.CarrierName == 'USPS') || (xitem.Carrier == 'FedEx' || xitem.Carrier == 'UPS' || xitem.Carrier == 'DHL' || xitem.Carrier == 'USPS')) &&
-      xitem.Password &&
-      xitem.UserId &&
-      xitem.Account &&
-      xitem.LocationId == locationId
-    ) {
-      return true;
-    }
-    if (
-      (xitem.CarrierName == 'ABF' || xitem.Carrier == 'ABF') &&
-      xitem.Password &&
-      xitem.UserId &&
-      xitem.LocationId == locationId
-    ) {
-      return true;
-    }
-    if (
-      (xitem.CarrierName == 'RL' || xitem.Carrier == 'RL') &&
-      xitem.AccessKey &&
-      xitem.LocationId == locationId
-    ) {
-      return true;
-    }
-    if (xitem.CarrierName == 'FedEx Freight' || xitem.Carrier == 'FedEx Freight') {
-      return true;
-    }
-    return false;
-  };
-  const updateShipDate=(payload)=>{
-    let shipDate = new Date(payload.HeaderInfo.ShipDate);
-    let currentTime = new Date();
+import { Injectable } from '@angular/core';
 
-    // Set the time of the specific date to the current time
-    shipDate.setHours(currentTime.getHours());
-    shipDate.setMinutes(currentTime.getMinutes());
-    shipDate.setSeconds(currentTime.getSeconds());
-    shipDate.setMilliseconds(currentTime.getMilliseconds());
-    return shipDate;
+@Injectable({
+  providedIn: 'root'
+})
+export class UtilityService {
+  private rateAll:any;
+
+  constructor() {}
+  getRateAll(){
+    return this.rateAll;
   }
-  const getTransitDays = (expectedDeliveryDate) => {
-    const today = new Date();
-    const expectedDate = new Date(expectedDeliveryDate);
-    const timeDiff = expectedDate.getTime() - today.getTime(); // difference in milliseconds
-    const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)); // convert to days
-    return dayDiff > 0 ? dayDiff : 5; // return 0 if negative (past date)
+  clearRateAll(){
+    this.rateAll=null;
   }
-export async function makeFreightShopAPICall(params,freightShopResult,isFreightShopLastCarrierCal){
+
+  async makeFreightShopAPICall(params):Promise<any>{
 
     const todayDate = new Date().toISOString();
     let location = params.Original_LocationMasterData,
       locationId = location?.xLocationId,
       fedExAcc = '',
       CarrierDetails = [],
-      fedExCarrierData={},
+      fedExCarrierData:any={},
       shipFromAddr = {
         CITY: 'Harrison',
         STATE: 'AR',
@@ -94,11 +41,11 @@ export async function makeFreightShopAPICall(params,freightShopResult,isFreightS
         fedExCarrierData.CarrierName == 'FedEx'
       ) {
         CarrierDetails.push(
-          createCarrierDetailsObject(xitem, fedExCarrierData)
+          this.createCarrierDetailsObject(xitem, fedExCarrierData)
         );
       } else {
-        if (validateRateShopCarrier(xitem, locationId)) {
-          CarrierDetails.push(createCarrierDetailsObject(xitem, {}));
+        if (this.validateRateShopCarrier(xitem, locationId)) {
+          CarrierDetails.push(this.createCarrierDetailsObject(xitem, {}));
         }
       }
     });
@@ -109,7 +56,7 @@ export async function makeFreightShopAPICall(params,freightShopResult,isFreightS
         FeederSystem: params.shipment.HeaderInfo?.FeederSystem ?? '',
         DocumentNumber: params.shipment.HeaderInfo?.DocumentNumber ?? '',
         DocumentType: params.shipment.HeaderInfo?.DocumentType ?? '',
-        ShipDate:  updateShipDate(params.shipment),
+        ShipDate:  this.updateShipDate(params.shipment),
         CreatedDate: todayDate,
         ShipmentType: params.shipment.HeaderInfo?.ShipmentType ?? '',
         Location: params.shipment.HeaderInfo?.Location ?? '',
@@ -240,7 +187,6 @@ export async function makeFreightShopAPICall(params,freightShopResult,isFreightS
       },
     };
     console.log(freightShopPayload);
-    params.isFreightShopLastCarrierCall=false;
     for (let i = 0; i < CarrierDetails.length; i++) {
       if (CarrierDetails[i].Carrier == 'FedEx Freight') {
         CarrierDetails[i].BillingAccount = fedExAcc;
@@ -286,7 +232,7 @@ export async function makeFreightShopAPICall(params,freightShopResult,isFreightS
 
       if (params.shipment) {
         await sendRateRequestPromise(freightShopPayload)
-          .then((response) => {
+          .then((response:any) => {
             const FreightShopResult=response?.RateServices || [];
             if (FreightShopResult?.length) {
               FreightShopResult.forEach(item=>{
@@ -294,32 +240,88 @@ export async function makeFreightShopAPICall(params,freightShopResult,isFreightS
                   && service?.ServiceCode === item?.serviceCode);
                 if(filteredService){
                   item.serviceName= filteredService?.ServiceName;
-                  freightShopResult.push(item)
                 }
-                item.transitDay=getTransitDays(item.expectedDeliveryDate);
+                item.transitDay=this.getTransitDays(item.expectedDeliveryDate);
               });
             }
-            if(freightShopResult){
-                params.isFreightShopLastCarrierCall=true; 
+            if(FreightShopResult){
+              this.rateAll = {FreightShopResult,isFreightShopLastCarrierCall:true};
             }
-
-            params.updateMinFreight(); // Update minimum freight after successful response
           })
           .catch((err) => {
-            setTimeout(() => {
-              console.log("inside settime", freightShopResult);
-              params.updateMinFreight();; // Reset to 999 and fixed position
-            }, 2500);
-            // Handle error and still attempt to update minimum freight
-            if (freightShopResult?.length > 0) {
-                params.isFreightShopLastCarrierCall = true;
-              setTimeout(() => {
-                params.updateMinFreight();; // Reset to 999 and fixed position
-              }, 2500);
-            } else {
               params.selectedFreightProduct = null;
               console.log('No valid freight data available to select.');
-            }
           });
       }
   }
+
+   createCarrierDetailsObject (xitem, data) {
+    return {
+      Carrier: xitem.CarrierName,
+      ServiceName: '',
+      PaymentType: 'Sender',
+      ShippingAccount: xitem.Account,
+      BillingAccount: xitem.BillingAccount || data?.Account || '',
+      BillingCountry: xitem.BillingCountry,
+      BillingZipCode: '',
+      Reference1: '',
+      Reference2: '',
+      Reference3: '',
+      Reference4: '',
+      Note: '',
+      UserId: xitem.UserId || data.UserId,
+      Password: xitem.Password || data.Password,
+      AccessKey: xitem.AccessKey || data.AccessKey,
+      LocationId: xitem.LocationId,
+      Account: xitem.Account
+    };
+  };
+   validateRateShopCarrier (xitem, locationId) {
+    if (
+      ((xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS' || xitem.CarrierName == 'DHL' || xitem.CarrierName == 'USPS') || (xitem.Carrier == 'FedEx' || xitem.Carrier == 'UPS' || xitem.Carrier == 'DHL' || xitem.Carrier == 'USPS')) &&
+      xitem.Password &&
+      xitem.UserId &&
+      xitem.Account &&
+      xitem.LocationId == locationId
+    ) {
+      return true;
+    }
+    if (
+      (xitem.CarrierName == 'ABF' || xitem.Carrier == 'ABF') &&
+      xitem.Password &&
+      xitem.UserId &&
+      xitem.LocationId == locationId
+    ) {
+      return true;
+    }
+    if (
+      (xitem.CarrierName == 'RL' || xitem.Carrier == 'RL') &&
+      xitem.AccessKey &&
+      xitem.LocationId == locationId
+    ) {
+      return true;
+    }
+    if (xitem.CarrierName == 'FedEx Freight' || xitem.Carrier == 'FedEx Freight') {
+      return true;
+    }
+    return false;
+  };
+   updateShipDate(payload){
+    let shipDate = new Date(payload.HeaderInfo.ShipDate);
+    let currentTime = new Date();
+
+    // Set the time of the specific date to the current time
+    shipDate.setHours(currentTime.getHours());
+    shipDate.setMinutes(currentTime.getMinutes());
+    shipDate.setSeconds(currentTime.getSeconds());
+    shipDate.setMilliseconds(currentTime.getMilliseconds());
+    return shipDate;
+  }
+   getTransitDays(expectedDeliveryDate){
+    const today = new Date();
+    const expectedDate = new Date(expectedDeliveryDate);
+    const timeDiff = expectedDate.getTime() - today.getTime(); // difference in milliseconds
+    const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)); // convert to days
+    return dayDiff > 0 ? dayDiff : 5; // return 0 if negative (past date)
+  }
+}
