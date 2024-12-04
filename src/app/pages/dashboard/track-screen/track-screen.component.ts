@@ -253,6 +253,7 @@ export class TrackScreenComponent {
   ){}
  ngOnInit(): void {
   this.trackDetails = [];
+  this.isDataLoaded = false;
   this.defaultLocationService.defaultLocation$.subscribe((data) => {
     if (Object.keys(data).length > 0) {
       data?.carrierconfiguration.forEach(item=>
@@ -270,12 +271,14 @@ export class TrackScreenComponent {
 
  ngOnChanges(changes: SimpleChanges): void {
   if (changes['shipment'] && changes['shipment'].currentValue) { 
+    this.trackDetails = [];
     this.shipment.Packages.forEach(item=>{
       const data = JSON.parse(JSON.stringify((this.shipment)));
       data.Packages = item;
       this.trackDetails.push(data)
     })
     this.isDataLoaded = true;
+    this.cdr.detectChanges();
   }
   if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
     this.ngOnInit();

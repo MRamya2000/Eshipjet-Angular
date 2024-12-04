@@ -227,3 +227,7 @@ td[rowspan] {
     color: white !important;
     cursor: pointer;
 }
+
+:host .pi-plus:hover{
+    background-color: initial !important;
+}

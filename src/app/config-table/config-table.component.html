@@ -17,7 +17,7 @@
             {{ col.header }}  <p-sortIcon field="{{col.fieldName}}"></p-sortIcon>
           </th>
   
-          <th style="position: sticky; right: 0; background: white; z-index: 1; text-align: end; padding-right: 5px;">Actions
+          <th *ngIf="ConfigKey != 'ship-now-track'" style="position: sticky; right: 0; background: white; z-index: 1; text-align: end; padding-right: 5px;">Actions
           </th>
   
         </tr>
@@ -56,11 +56,10 @@
               </ng-container>
 
               <ng-container *ngIf="ConfigKey === 'ship-now-track'">                
-                <div *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages[0].TrackingNumber'">
+                <div *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages.TrackingNumber'">
                   {{ getValueFromPath(rowData, col.fieldName) }}
                 </div>
-                
-                <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber' || col.fieldName === 'HeaderInfo.Status'" style="color: #039d97;" 
+                <div *ngIf="col.fieldName === 'Packages.TrackingNumber' || col.fieldName === 'HeaderInfo.Status'" style="color: #039d97; width: auto;" 
                 (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <span style="font-size: 20px;">&#8942; </span>
@@ -69,11 +68,6 @@
                 </div>
               </ng-container>
 
-
-
-
-
-            
               <ng-container *ngIf="ConfigKey !== 'shiprequest' && ConfigKey !== 'consolidate' && ConfigKey !== 'ship-now-track' ">
                 <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
@@ -155,7 +149,7 @@
               </div>
             </ng-container>
           </td>
-          <td *ngIf="ConfigKey ==='roles' && ConfigKey != 'track' &&  ConfigKey != 'consolidate'  "
+          <td *ngIf="ConfigKey ==='roles' && ConfigKey != 'track' &&  ConfigKey != 'consolidate' && ConfigKey != 'ship-now-track' "
             style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
             <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="Edit"
               (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
@@ -165,7 +159,7 @@
             </ng-template>            
             </p-splitButton>
           </td>
-          <td *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles' && ConfigKey != 'batchship' && ConfigKey != 'quickShip' &&  ConfigKey != 'consolidate' "
+          <td *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles' && ConfigKey != 'batchship' && ConfigKey != 'quickShip' &&  ConfigKey != 'consolidate'  && ConfigKey != 'ship-now-track'"
           style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
             <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="Edit"
               (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
@@ -175,7 +169,7 @@
             </ng-template>            
             </p-splitButton>
           </td>
-          <td *ngIf="ConfigKey ==='shiprequest' || ConfigKey === 'batchship' || ConfigKey === 'consolidate' || ConfigKey === 'quickShip'"
+          <td *ngIf="(ConfigKey ==='shiprequest' || ConfigKey === 'batchship' || ConfigKey === 'consolidate' || ConfigKey === 'quickShip') && ConfigKey != 'ship-now-track'"
           class="actntbn" [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}">
             <p-splitButton *ngIf="shipRequest.isOpenStatus" class="bg-none actionbtn"  [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" [style]="{float:'right'}" outlined
               label="Ship Now" (onClick)="callParentShip(shipRequest)" styleClass="p-button-text" appendTo="body"
