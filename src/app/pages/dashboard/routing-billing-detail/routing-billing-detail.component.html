@@ -231,7 +231,7 @@
           </ng-template>
         </p-sidebar>
         <div class="routeBill">
-          <div class="item details-item" [ngClass]="field.cls" *ngFor = "let field of selectedCarrierData">
+          <div class="item details-item labelWidth" [ngClass]="field.cls" *ngFor = "let field of selectedCarrierData;">
             <label  *ngIf = "field.type !== 'checkbox'" for={{field.name}}>{{field.label}}</label>
             <input *ngIf = "field.type == 'text'" type = {{field.type}} name={{field.name}} pInputText [(ngModel)]="additionalOptionsFormData[field.name]" (change)="onAdditioanlOptInputChange($event,field)"/>
             <textarea  *ngIf = "field.type == 'textarea'" name="something" rows="5"cols="30" pInputTextarea [(ngModel)]="additionalOptionsFormData[field.name]"></textarea>

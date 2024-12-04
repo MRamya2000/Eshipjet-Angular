@@ -5,7 +5,7 @@
       [resizableColumns]="true" [rowHover]="true"
       currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" dataKey="id"
        responsiveLayout="stack"
-      styleClass="dynamicHeight p-datatable-sm p-datatable-gridlines p-datatable-striped"
+      styleClass="dynamicHeight p-datatable-sm p-datatable-gridlines p-datatable-striped consolidationGrid"
       [tableStyle]="{ 'min-width': '50rem'}"  scrollable="true" (onSort)="customSort($event)" >
   
    
@@ -16,9 +16,9 @@
           <th *ngFor="let col of columns | visibleColumns" pSortableColumn="{{col.fieldName}}">
             {{ col.header }}  <p-sortIcon field="{{col.fieldName}}"></p-sortIcon>
           </th>
-<!--   
+  
           <th style="position: sticky; right: 0; background: white; z-index: 1; text-align: end; padding-right: 5px;">Actions
-          </th> -->
+          </th>
   
         </tr>
       </ng-template>
@@ -73,9 +73,7 @@
               
                         <span *ngIf="shippingChargesTooltip(rowData)"
                         [ngStyle]="{ 'color': shippingChargesTooltip(rowData) ? 'red' : 'inherit' }" 
-                        pTooltip="{{ shippingChargesTooltip(rowData) }}"  
-                        tooltipPosition="top" 
-                        tooltipStyleClass="custom-tooltip-text" 
+                        
                         >
                         {{ pathValue }}
                       </span>
@@ -141,6 +139,19 @@
               </div>
             </ng-container>
           </td>
+          <td
+          style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
+          <!-- <p-button 
+            
+            icon="pi pi-trash" 
+            class="p-button-rounded p-button-danger" 
+            (onClick)="deleteItem(shipRequest)" 
+           
+            tooltipPosition="top">
+          </p-button> -->
+          <img (click)="callParentShip(shipRequest)" class="btn-img" style="margin-left: 13px !important;" src="../../assets/icon/material-symbols_delete-outline.png">
+
+        </td>
         </tr>
     </ng-template>
     

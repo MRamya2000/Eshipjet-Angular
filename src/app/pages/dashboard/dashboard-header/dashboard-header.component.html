@@ -3,6 +3,7 @@
 <p-toast position="top-left" key="tl"></p-toast>
 <p-toast position="top-center" key="tc"></p-toast>
 <p-toast position="bottom-center" key="bc"></p-toast>
+<app-confirm-popup></app-confirm-popup>
 
 <form [formGroup]="form">
   <div class="main-dev-sec">
@@ -333,7 +334,17 @@
 
 
 
-<p-dialog [(visible)]="showConsolidationDialog" header="Consolidation" [style]="{ width: '80vw', overflow: 'auto' }" [modal]="true" [closable]="true">
+<p-dialog [(visible)]="showConsolidationDialog" [style]="{ width: '80vw', overflow: 'auto' }" showHeader="false" [modal]="true" [closable]="false">
+  <div class="dialog-header">
+    <div class="grid m-0">
+        <div class="col-10 py-0">
+            <h4 class="mb-0">Consolidation</h4>
+        </div>
+        <div class="close-icon-container-small"  (click)="showConsolidationDialog = false">
+          <img src="../../../../assets/images/close-icon.png"  class="close-icon-tag"     />
+      </div>
+    </div>
+</div>
   <div class="p-3">
     <div class="card p-5">
         <div class="align-items-center flex-grow-0 ml-4">
@@ -482,7 +493,7 @@
                 <button 
                   [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
                   style="margin-right: 20px;"
-                  [disabled]="!isInputValid() && shipbtnDisable"
+                  [disabled]="disableBtnConsolidation"
                   class="btn btn-primary frieghtReviewBtn ml-4" 
                   (click)="getOpenOrders()">Get Details
                 </button>
@@ -609,15 +620,15 @@
   </ng-template> -->
   <ng-template pTemplate="footer">
     <div>
-      <button style="float: left;" (click)="showConsolidationDialog = false" class="frieghtCancelBtn">Close</button>
+      <button style="float: left;" (click)="closeAndMapData()" class="frieghtCancelBtn">Close</button>
       <button 
       [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
       style="border: 1px solid #DA4345 !important;background-color: #DA4345 !important;"
-      [disabled]="!isInputValid() && shipbtnDisable"
+      [disabled]="disableBtnConsolidation"
       class="btn btn-primary frieghtReviewBtn" 
       (click)="clearData()">Delete All
     </button>
-      <button class="frieghtReviewBtn" (click)="consolidate()">Create Consolidation</button>
+      <button [disabled]="disableBtnConsolidation" class="frieghtReviewBtn" (click)="consolidate()">Create Consolidation</button>
     </div>
   </ng-template>
   
