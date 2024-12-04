@@ -711,7 +711,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
 
   deleteAll() {
-    if (this.products.length <= 1) {
+    if (this.products.length < 1) {
       // Show error message if trying to delete when there is only one row
       this.warningPopup.showWarning('At least one item is required to proceed with the deletion.');
     } else {

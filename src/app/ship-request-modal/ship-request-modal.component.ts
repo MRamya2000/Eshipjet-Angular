@@ -4118,6 +4118,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         else if (this.parameterId.toString().startsWith('COPY')) {
           this.saveButtontitle = 'Save & New';
           this.shipment.HeaderInfo.CreatedDate = new Date();
+          this.shipment.HeaderInfo.ShipDate = this.datePipe.transform(this.shipment.HeaderInfo.ShipDate, 'MM/dd/yyyy');
           this.shipment.Packages = [];
           this.shipment.InternationalDetails = [];
           this.docNoDisplayFlag = false;
