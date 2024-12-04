@@ -13,6 +13,7 @@ import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.comp
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
+  pdfSrc = "https://eshipjetsatge.blob.core.windows.net/eshipjet-stage/yourfile.pdf"
   constructor(private router: Router, private xfservice: ERPSHIPService,private regcomservise:RegisterCompanyService,private userContext : UserDataService,private messageService:MessageService) { }
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   loginForm: any;
