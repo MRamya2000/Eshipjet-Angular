@@ -224,6 +224,7 @@ export class ShipToFromComponent {
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.ngOnInit();
+      this.sharedService.clearShipmentCountryDetail();
     }
   }
 
