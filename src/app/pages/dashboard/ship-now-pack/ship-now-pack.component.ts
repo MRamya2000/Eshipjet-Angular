@@ -324,7 +324,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           dimension: productItem[i]['Dimension'],
           totalQuantity: productItem[i]['Quantity'] ?? 0,
           balanceQuantity: productItem[i]['Quantity'] ?? 0,
-          partialQuantity: productItem[i]['Partial'] ?? 0,
+          partialQuantity: 0,
           s: false,
           isDG: productItem[i]['IsDG'] ?? false,
           unitWeight: productItem[i]?.UnitWeight || '',
@@ -920,12 +920,20 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       return;
     }
 
-
+    let  totalWeight = 0;
+    validProducts.forEach(product=>{
+      const quantity = parseInt(product.partialQuantity);
+      const unitWeight = parseFloat(product.unitWeight);
+      if(quantity > 0 && unitWeight > 0){
+        totalWeight += quantity *  unitWeight;
+      }
+      })
     // Prepare the payload
     const payload = {
       ItemsInfo: validProducts,
       SpecialServices: {},
       Weightunits: '',
+      Weight: totalWeight.toFixed(2),
       DimensionUnits: '',
       Sno: 1,
       IsInternal: true,
@@ -1455,6 +1463,17 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     };
   
     if (this.shipment?.Packages && this.shipment.Packages.length > 0) {
+      this.shipment.Packages.forEach(item=>{
+        let matchedItem = this.packedItems.find(pack=> item.HU == pack.HU);
+        if (matchedItem){
+          item.Dimension = matchedItem.dimension
+          item.Weight = matchedItem.Weight
+          item.dimensionUnits = matchedItem.dimensionUnits
+          item.tracking = matchedItem.tracking
+          item.class = matchedItem.class
+          item.WeightUnits = matchedItem.WeightUnits
+        }
+      })
       return processPackages(this.shipment.Packages, 'Dimension');
     } else {
       return processPackages(this.packedItems, 'dimension');
@@ -1521,10 +1540,19 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       // });
       return; // Stop execution if any partial quantity is greater than balance quantity
     }
+    let  totalWeight = 0;
+    validProducts.forEach(product=>{
+      const quantity = parseInt(product.partialQuantity);
+      const unitWeight = parseFloat(product.unitWeight);
+      if(quantity > 0 && unitWeight > 0){
+        totalWeight += quantity *  unitWeight;
+      }
+      })
     const payload = {
       ItemsInfo: validProducts,
       SpecialServices: {},
       Weightunits: '',
+      Weight: totalWeight.toFixed(2),
       DimensionUnits: '',
       Sno: 1,
       IsInternal: true,
@@ -1952,6 +1980,24 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     this.palletFinalColumns = structuredClone(data);
   }
   openMultilevelPackInfoDialog(): void {
+    
+    const validProducts = this.products
+      .filter(product =>
+        product.product &&
+        product.totalQuantity > 0 &&
+        product.balanceQuantity >= 0
+      )
+      .map(product => {
+        // Update partialQuantity to balanceQuantity for payload
+        return {
+          ...product,
+          // partialQuantity: product.balanceQuantity,
+        };
+      });
+    if (validProducts.length === 0) {
+      this.warningPopup.showWarning('Please add quantity for at least one valid product.');
+      return;
+    }
     this.displayMultiLevelPackDialog = true;
     //this.addMultipackProductRow();
     this.multiPackProducts = this.products;
@@ -3141,29 +3187,49 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
             const newPackages = [{
               ItemsInfo: ite.ItemsInfo.map(item => ({
-                ItemNo: item.product,
-                ProductNo: item.product,
-                Description: item.description || '',
-                IsDG: false,
-                UnitCost: item.unitCost || item.UnitCost || '',  // Map UnitCost if needed
-                UnitWeight: item.unitWeight || '',
-                Dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
-                HTSCode: item.HTSCode || '',
-                ECCN: '',
-                UN: '',
-                Class: '50',
-                NMFC: '',
-                Category: '',
-                IsSerial: null,
-                IsBatch: null,
-                IsStackable: null,
-                IsActive: true,
-                LocationId: '',
-                id: item.id || 1,
-                Sno: 1,
-                Quantity: item.totalQuantity,
-                Partial: item.partialQuantity,
-                Balance: 0
+                
+          product: item.product,
+          description: item.description || '',
+          epc: '',//productItem[i]['epc'] ?? '',
+          dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
+          totalQuantity: item.totalQuantity,
+          balanceQuantity: item.balanceQuantity,
+          partialQuantity: item.partialQuantity,
+          s: false,
+          isDG: false,
+          unitWeight: item.unitWeight || '',
+          unitCost: item.unitCost || '',
+          HTSCode: item.HTSCode || '',
+          CountryofMFR: item.CountryofMFR || '',
+          UOM: item.UOM || '',
+          Currency:  item.Currency || '',
+          LicenseNo :  item.LicenseNo  || '',
+          ECCN :  item.ECCN || '',
+
+                //ItemNo: item.product,
+                //Product: item.product,
+                //ProductNo: item.product,
+                //Description: item.description || '',
+                //IsDG: false,
+                //UnitCost: item.unitCost || item.UnitCost || '',  // Map UnitCost if needed
+                //UnitWeight: item.unitWeight || '',
+                //Dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
+                //HTSCode: item.HTSCode || '',
+                //ECCN: '',
+                //UN: '',
+                //Class: '50',
+                //NMFC: '',
+                //Category: '',
+                //IsSerial: null,
+                //IsBatch: null,
+                //IsStackable: null,
+                //IsActive: true,
+                //LocationId: '',
+                //id: item.id || 1,
+                //Sno: 1,
+                //Quantity: item.totalQuantity,
+                //Partial: item.partialQuantity,
+                //Balance: 0
               })),
               SpecialServices: {},  // Retain special services if needed
               Weightunits: info.Weightunits || '',

@@ -282,7 +282,7 @@ export class CommonMasterComponent {
           
         },
         (error) => {
-          this.warningPopup.showWarning(error?.error?.message);
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       );
     }
@@ -617,13 +617,61 @@ quantityInputChange(event: Event, fieldName: string) {
 }
 
 
-validateInput(event: KeyboardEvent) {
+validateQuantityInput(event: KeyboardEvent) {
   const inputChar = String.fromCharCode(event.charCode);
   if (!/^[0-9]*$/.test(inputChar)) {
     event.preventDefault();
   }
 }
 
+dimensionsLWHInputChange(event: Event, fieldName: string) {
+  const inputElement = event.target as HTMLInputElement;
+  const inputValue = inputElement.value;
+
+  const pattern = /^[1-9][0-9]*$/; 
+
+  if (pattern.test(inputValue)) {
+    const numericValue = parseInt(inputValue, 10);
+
+    if (numericValue < 1 || numericValue > 999) {
+      inputElement.value = ''; 
+      this.masterFormData[fieldName] = null; 
+    } else {
+      this.masterFormData[fieldName] = inputValue; 
+    }
+  } else {
+    inputElement.value = ''; 
+    this.masterFormData[fieldName] = null; 
+  }
+
+  this.valueLWHLimitOnInputChange(fieldName);
+} 
+
+
+validateDimensionLWHInput(event: KeyboardEvent) {
+  const inputChar = String.fromCharCode(event.charCode);
+  const inputField = event.target as HTMLInputElement;
+
+  if (inputChar === '0' && (event.target as HTMLInputElement).value === '') {
+    event.preventDefault(); 
+  }
+
+  if (!/^[0-9]$/.test(inputChar)) {
+    event.preventDefault();  
+  }
+
+  if (inputChar === '0' && inputField.value !== '' && !/^[1-9]/.test(inputField.value[0])) {
+    return; 
+  }
+
+}
+
+valueLWHLimitOnInputChange(field: string) {
+  const value = this.masterFormData[field];
+  if (value < 1 || value > 999) {
+    this.masterFormData[field] = null; // Reset the field if value is out of bounds
+  }
+}
 
 resetFilter(){
   this.filteredLocationId=this.xLocationId;

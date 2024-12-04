@@ -3,6 +3,7 @@
 <p-toast position="top-left" key="tl"></p-toast>
 <p-toast position="top-center" key="tc"></p-toast>
 <p-toast position="bottom-center" key="bc"></p-toast>
+<app-confirm-popup></app-confirm-popup>
 
 <form [formGroup]="form">
   <div class="main-dev-sec">
@@ -332,48 +333,21 @@
 
 
 
-<p-overlayPanel #ot header="Configure Fields" [showCloseIcon]="true" [style]="{ 'min-width': '300px', 'width': '450px' }"  [dismissable]="true">            
-  <div class="p-2">
-      <div class="sidebar-header">
-          <h5>Recent Shipments</h5>
+
+<p-dialog [(visible)]="showConsolidationDialog" [style]="{ width: '80vw', overflow: 'auto' }" showHeader="false" [modal]="true" [closable]="false">
+  <div class="dialog-header">
+    <div class="grid m-0">
+        <div class="col-10 py-0">
+            <h4 class="mb-0">Consolidation</h4>
+        </div>
+        <div class="close-icon-container-small"  (click)="showConsolidationDialog = false">
+          <img src="../../../../assets/images/close-icon.png"  class="close-icon-tag"     />
       </div>
-  </div>
-
-<div class="recent-ship-table">
-<p-table [value]="filteredShipments" responsiveLayout="stack">
-  <ng-template pTemplate="body" let-fielddata let-expanded="expanded">
-      <tr  [ngClass]="{'table-row-overlay': fielddata !== filteredShipments[filteredShipments.length - 1]}">
-          <td style="font-weight: bold; color: #4ea732; border: none;" (click)="filterHistoryShipment(fielddata.details.HeaderInfo.DocumentNumber)">
-              {{fielddata.details.HeaderInfo.DocumentNumber}}
-          </td>
-          <td style=" border: none;"> {{fielddata.details.HeaderInfo.CreatedDate | date:'MM/dd/yyyy'}}</td>
-          <td style=" border: none;">
-              {{fielddata.details.ShipTo.COMPANY}}
-          </td>
-          <td style=" border: none;">
-              {{fielddata.details.CarrierDetails.Carrier}}
-          </td>
-      </tr>
-  </ng-template>
-  <ng-template pTemplate="emptymessage">
-      <tr>
-          <td colspan="10" style=" border: none;">No data available</td>
-      </tr>
-  </ng-template>
-</p-table>
+    </div>
 </div>
-</p-overlayPanel>
-
-
-
-<p-dialog [(visible)]="showConsolidationDialog" header="Consolidation" [style]="{width: '70vw'}" [modal]="true" [closable]="true">
   <div class="p-3">
     <div class="card p-5">
         <div class="align-items-center flex-grow-0 ml-4">
-          <div class="text-center flex-grow-2">
-            <!-- <div class="pageTitle">Quick Ship</div> -->
-          </div>
-          <div class="container">
             <div class="row align-items-center">
               <!-- Input field -->
     
@@ -406,7 +380,7 @@
                 </p-dropdown>
               </div>
            -->
-              <div class="col-md-3">
+              <!-- <div class="col-md-3">
                 <div class="input-group">
                   <input 
                     type="text" 
@@ -417,15 +391,119 @@
                     (ngModelChange)="trimInput()"
                     (keyup.enter)="getOpenOrders()">
                 </div>
+              </div> -->
+              <div class="col-md-3">
+                <div class="input-group">
+                  <div class="search-container" style="width: 250px;">
+                    <!-- Search Input Field -->
+                    <input #cursorFocus type="text" (keyup.enter)="getOpenOrders()" (ngModelChange)="trimInput()" [(ngModel)]="additionalInfo" placeholder="Scan or Enter Shipment Order"
+                      class="p-inputtext p-component" (keyup.enter)="getOpenOrders()" />
+            
+                    <!-- Search Icon to Trigger Popup -->
+                    <i class="pi pi-search search-icon" (click)="openDialog()">
+                    </i>
+            
+                    <!-- test -->
+            
+                    <!-- HISTORY FILTER PANEL-->
+            
+            
+                    <p-overlayPanel #historyop [showCloseIcon]="true" [dismissable]="true" [style]="{width: '450px'}">
+            
+                      <div class="grid p-fluid">
+            
+
+                        <div class="field col-12 md:col-6">
+                          <span class="p-float-label">
+                            <p-calendar inputId="from"></p-calendar>
+                            <label for="from">From Date</label>
+            
+                          </span>
+                        </div>
+                        <div class="field col-12 md:col-6">
+                          <span class="p-float-label">
+                            <p-calendar inputId="to"></p-calendar>
+                            <label for="to">To Date</label>
+                          </span>
+                        </div>
+                      </div>
+                      <div class="grid p-fluid mt-1">
+                        <ng-template ngFor let-xf [ngForOf]="history_filter_xfields" let-i="index">
+                          <ng-template ngFor let-field [ngForOf]="xf.fields" let-j="index">
+                            <ng-template [ngIf]="field['filterField']==true && field['fieldName']!='ShipDate'">
+            
+                              <div class="field col-12 md:col-6">
+                                <span class="p-float-label">
+                                  <input type="text" id="inputtext" pInputText>
+                                  <label for="inputtext">{{ field.title }}</label>
+                                </span>
+            
+            
+                              </div>
+                            </ng-template>
+                          </ng-template>
+                        </ng-template>
+                      </div>
+            
+                      <!-- <div class="flex align-items-bottom-right"> -->
+                      <div class="grid p-fluid mt-1">
+                        <p-button label="Get Shipments" (click)="applyHistoryFilters('shipments',$event , historyop)"
+                          class="mr-1"></p-button>
+                        <p-button label="Get Open Orders" (click)="applyHistoryFilters('openorders', $event , historyop)"
+                          class="mr-1"></p-button>
+            
+                      </div>
+            
+            
+                    </p-overlayPanel>
+            
+            
+                    <!-- HISTORY FILTER PANEL END-->
+            
+                    <!-- HISTORY OPEN & MANIFEST LIST DIALOG  openorderloading-->
+                    <p-dialog [(visible)]="consolidation_dialog" [modal]="true"
+                    [style]="{'width': '77%', 'height': '81vh'}" showHeader="false"  styleClass="p-fluid shipHistoryPopup">
+                  
+                     <div class="dialog-header">
+                         <div class="grid m-0">
+                             <div class="col-10 py-0">
+                                 <h4 class="mb-0">Consolidation Details</h4>
+                             </div>
+                             <div class="close-icon-container-small"  (click)="close_consolidation_dialog()">
+                               <img src="../../../../assets/images/close-icon.png"  class="close-icon-tag"     />
+                           </div>
+                         </div>
+                     </div>
+
+
+                   <div id="shipnow-shipmenthistory" style="overflow-y: auto !important; height: 100%; overflow-x: hidden;">
+
+                          <div class="total-page-count" *ngIf="totalRecordsPaginator">
+                           <span> Total Consolidations: {{totalRecordsPaginator || 0}}</span>
+                          </div>
+                       
+                    </div>  
+                </p-dialog>                                       
               </div>
+                </div>
+              </div>
+              
               <!-- Button -->
-              <div class="col-md-3 text-md-right">
+              <div class="col-md-3 text-md-right" style="margin-left: -4rem;">
                 <button 
                   [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
-                  [disabled]="!isInputValid() && shipbtnDisable"
-                  class="btn btn-primary frieghtReviewBtn" 
+                  style="margin-right: 20px;"
+                  [disabled]="disableBtnConsolidation"
+                  class="btn btn-primary frieghtReviewBtn ml-4" 
                   (click)="getOpenOrders()">Get Details
                 </button>
+                <button 
+                [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
+                style="border: 1px solid #DA4345 !important;background-color: #DA4345 !important;"
+                [disabled]="!isInputValid() && shipbtnDisable"
+                class="btn btn-primary frieghtReviewBtn" 
+                (click)="clearData()">Clear
+              </button>
               </div>
               <div *ngIf="consolidationShipRequests?.[0]?.ShipTo?.CONTACT" class="col-md-3 text-md-right">
                 <span class="consolidation-text">
@@ -433,9 +511,13 @@
                 </span>
                 
               </div>
-            </div>
-          </div>
-          
+              <div *ngIf="consolidatedID != ''" class="col-md-3 text-md-right">
+                <span class="consolidation-text">
+                  Consolidation ID : {{ consolidatedID }}
+                </span>
+                
+              </div>
+            </div>          
         </div>
 
         <!-- <button [ngClass]="{'disabled-btn': !voidBtnEnable}" [disabled]="!voidBtnEnable"
@@ -448,7 +530,7 @@
       <div class="filterSec col-12 pl-0 pr-0">
         <div class="icon-container d-flex align-items-center">
           <div class="pl-0 pb-0">
-            <img class="filter-icon" src="assets/icon/filter.png" alt="filter" (click)="op.toggle($event)" />
+            <img class="filter-icon" src="assets/icon/filter.png" alt="filter" (click)="filterOverlayConsolidation.toggle($event)" />
           </div>
           <div style="width: 80px;"></div>
           <div class="ml-auto text-right pr-0 pb-0">
@@ -457,7 +539,7 @@
           </div>
         </div>
         <app-consolidation-table *ngIf="consolidationShipRequests" [displayedData]="consolidationShipRequests" [columns]="finalColumnsConsolidation"
-          [sharedViewFunction]="viewShipNow.bind(this)" [sharedShipFunction]="ship.bind(this)" [shipmentState]="progressDetails.shipmentState"
+          [sharedViewFunction]="viewShipNow.bind(this)" [sharedShipFunction]="ship.bind(this)" [shipmentState]="progressDetails.shipmentState"  [shipmentState]="thumbnailStatusOptions"
           [OpenStatusbar]="OpenStatusbar.bind(this)" [ConfigKey]="ConfigKey"></app-consolidation-table>            
       </div>
     </div>
@@ -465,22 +547,69 @@
   </div>
 
   <div class="filterPopup">
-    <p-overlayPanel #op [showCloseIcon]="true" class="filterPopupCss" [dismissable]="true" [style]="{width: '60%'}">
-      <!-- Filters Section -->
-      <div class="grid m-0 p-fluid pt-0">
-        <div class="col-12 md:col-3 pr-3">
+    <p-overlayPanel #filterOverlayConsolidation [showCloseIcon]="true"
+     class="filterPopupCss" [dismissable]="true"
+     [style]="{
+      width: '60%'
+    }">
+      <div *ngIf="consolidationShipRequests?.length === 0">
+        No Data Available to Filter
+      </div>
+      <div class="grid m-0 pt-0">
+        <ng-container *ngIf="consolidationShipRequests?.length > 0">
+
+        <div *ngFor="let filter of filterFields" class="col-12 md:col-3 pr-3">
           <div class="p-field">
-            <label for="locationName">Location Name</label>
-            <p-dropdown id="locationName" [options]="locationOptions" class="dropDownCss" [(ngModel)]="selectedLocation"
-              optionLabel="LocationName" optionValue="LocationId" (onChange)="onLocationChange($event)"></p-dropdown>
+            <div>
+              <label [for]="filter.id">{{ filter.label }}</label>
+            </div>
+            <div class="pt-2">
+              <ng-container [ngSwitch]="filter.type">
+                <p-dropdown
+                  *ngSwitchCase="'dropdown'"
+                  [id]="filter.id"
+                  [options]="filter.options"
+                  class="dropDownCss"
+                  [(ngModel)]="filter.selectedValue"
+                  [optionLabel]="filter.optionLabel"
+                  [optionValue]="filter.optionValue">
+                </p-dropdown>
+                <input
+                  *ngSwitchCase="'text'"
+                  [id]="filter.id"
+                  pInputText
+                  class="inputTextCss"
+                  [(ngModel)]="filter.selectedValue"
+                  [placeholder]="filter.placeholder" />
+                <p-calendar
+                  *ngSwitchCase="'calendar'"
+                  [(ngModel)]="filter.selectedValue"
+                  [dateFormat]="'dd/mm/yy'"
+                  [showIcon]="true"
+                  inputId="filter.id">
+                </p-calendar>
+              </ng-container>
+            </div>
           </div>
         </div>
-        <!-- Additional filters here -->
+                  
+      </ng-container>
+      
       </div>
-      <div class="d-flex p-fluid justify-content-end pr-3 pt-2">
-        <p-button styleClass="text-primary" label="Reset"></p-button>
-        <p-button label="Apply"></p-button> 
-      </div>
+      <!-- <div class="d-flex p-fluid justify-content-end pr-3 pt-2">
+        <div>
+          <p-button label="Reset" (click)="resetFilters()"></p-button>
+          <p-button label="Apply" (click)="applyFilters()"></p-button>
+        </div>
+      </div> -->
+      <div class="p-d-flex apply-div pr-3 pt-2">
+        <div class="footer-reset">
+            <p-button class="p-d-flex footer-cancel pr-4" (click)="resetFilters()" label="Reset"></p-button>
+        </div>
+        <div class="footer-apply">
+            <p-button label="Apply" (click)="applyFilters()"></p-button>
+        </div>
+    </div>
     </p-overlayPanel>
   </div>
   <!-- <ng-template pTemplate="footer">
@@ -491,9 +620,48 @@
   </ng-template> -->
   <ng-template pTemplate="footer">
     <div>
-      <button style="float: left;" (click)="showConsolidationDialog = false" class="frieghtCancelBtn">Cancel</button>
-      <button class="frieghtReviewBtn" (click)="consolidate()">Consolidate</button>
+      <button style="float: left;" (click)="closeAndMapData()" class="frieghtCancelBtn">Close</button>
+      <button 
+      [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
+      style="border: 1px solid #DA4345 !important;background-color: #DA4345 !important;"
+      [disabled]="disableBtnConsolidation"
+      class="btn btn-primary frieghtReviewBtn" 
+      (click)="clearData()">Delete All
+    </button>
+      <button [disabled]="disableBtnConsolidation" class="frieghtReviewBtn" (click)="consolidate()">Create Consolidation</button>
     </div>
   </ng-template>
   
 </p-dialog>
+
+<p-overlayPanel #recentShipment header="Configure Fields" [showCloseIcon]="true" [style]="{ 'min-width': '300px', 'width': '450px' }"  [dismissable]="true">            
+  <div class="p-2">
+      <div class="sidebar-header">
+          <h5>Recent Shipments</h5>
+      </div>
+  </div>
+
+<div class="recent-ship-table">
+<p-table [value]="filteredShipments" responsiveLayout="stack">
+  <ng-template pTemplate="body" let-fielddata let-expanded="expanded">
+      <tr  [ngClass]="{'table-row-overlay': fielddata !== filteredShipments[filteredShipments.length - 1]}">
+          <td style="font-weight: bold; color: #4ea732; border: none;" (click)="filterHistoryShipment(fielddata.details.HeaderInfo.DocumentNumber)">
+              {{fielddata.details.HeaderInfo.DocumentNumber}}
+          </td>
+          <td style=" border: none;"> {{fielddata.details.HeaderInfo.CreatedDate | date:'MM/dd/yyyy'}}</td>
+          <td style=" border: none;">
+              {{fielddata.details.ShipTo.COMPANY}}
+          </td>
+          <td style=" border: none;">
+              {{fielddata.details.CarrierDetails.Carrier}}
+          </td>
+      </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+      <tr>
+          <td colspan="10" style=" border: none;">No data available</td>
+      </tr>
+  </ng-template>
+</p-table>
+</div>
+</p-overlayPanel>

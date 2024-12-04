@@ -6,7 +6,22 @@
     color: white !important;
     height: 40px;
   }
-
+  :host .chkbgColor{
+     height: 17px !important;
+     width: 17px !important;
+  }
+:host ::ng-deep .chkbgColor:focus{
+  border-color: green !important;
+  box-shadow: none !important;
+}
+:host ::ng-deep .chkbgColor.form-check-input:checked{
+  background-color: green !important;
+  border-color: green !important;
+}
+:host ::ng-deep .btnProduct{
+  margin-bottom: 10px !important;
+  margin-top: 0px !important;;
+}
   label{
 line-height: 40px;
 color: #8d8d8d !important;
@@ -372,4 +387,26 @@ padding: 8px 12px 8px 12px !important;
 
 .close-icon-tag:hover {
   background-color: transparent !important;
+}
+
+.multipackdiv {
+  padding-top: 1.5rem !important;
+  padding-left: 20px !important;
+  padding-right: 15px !important;
+  max-height: 780px !important;
+  overflow-y: auto;
+}
+::ng-deep .multiPackProductGrid .p-datatable-scrollable>.p-datatable-wrapper {     
+  height: 24.1vh !important;
+  overflow: auto !important;
+}
+
+::ng-deep .boxGrid .p-datatable-scrollable>.p-datatable-wrapper {     
+  height: 24.1vh !important;
+  overflow: auto !important;
+}
+
+::ng-deep .palletGrid .p-datatable-scrollable>.p-datatable-wrapper {     
+  height: 24.1vh !important;
+  overflow: auto !important;
 }

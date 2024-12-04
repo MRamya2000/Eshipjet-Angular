@@ -75,12 +75,14 @@ throw new Error('Method not implemented.');
 
 
   this.loadHistoryNotes();
+
  }
 
  ngOnChanges(changes: SimpleChanges): void {
   if (changes['displayedData'] && this.displayedData) {
     this.updateDisplayedData()
     // console.log(this.displayedData)
+
   }
   
 }
@@ -141,7 +143,6 @@ this.zIndexService.setZIndex(true);
       this.displayedArray = this.displayedData.slice(start, end);
       this.totalRecords=this.displayedData.length;
     }
-
   }
 
   
@@ -155,6 +156,8 @@ this.zIndexService.setZIndex(true);
     this.pageRangeChangeToParent.emit(event);
   }
   callParentView(shipRequest: any) {
+    console.log("columns",this.columns);
+
     if (this.sharedViewFunction) {
       this.sharedViewFunction(shipRequest);
     }

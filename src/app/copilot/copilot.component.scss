@@ -1882,37 +1882,50 @@ body {
 }
 .selection-cards {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* Create 2 equal-width columns */
+  grid-template-columns: repeat(3, 1fr); /* Create 3 equal-width columns */
   gap: 20px; /* Add spacing between items */
   width: 100%; /* Full width container */
   margin-top: 20px; /* Top margin */
+  
+}
+
+@media screen and (max-width: 1200px) {
+  .selection-cards {
+    grid-template-columns: repeat(2, 1fr) !important; /* Create 2 equal-width columns */    
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .selection-cards {
+    grid-template-columns: repeat(1, 1fr) !important; /* Create 1 equal-width columns */    
+  }
 }
 
 .selection-card-content {
   border: 1px solid #d5d5d5;
-  padding: 20px;
+  padding: 5px 10px 5px 10px;
   border-radius: 10px;
-  height: 8vw; /* Set fixed height */
+  height: 20vh; /* Set fixed height */
   overflow-y: auto; /* Allow vertical scroll if needed */
   transition: box-shadow 0.3s;
 
   &:hover {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 8px 7px rgba(0, 0, 0, 0.2);
   }
 }
-.selection-cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr); /* Create 2 equal-width columns */
-  gap: 20px; /* Add spacing between items */
-  width: 100%; /* Full width container */
-  margin-top: 20px; /* Top margin */
-}
+// .selection-cards {
+//   display: grid;
+//   grid-template-columns: repeat(2, 1fr); /* Create 2 equal-width columns */
+//   gap: 20px; /* Add spacing between items */
+//   width: 100%; /* Full width container */
+//   margin-top: 20px; /* Top margin */
+// }
 
 .selection-card-content {
   border: 1px solid #d5d5d5;
-  padding: 20px;
+  padding: 5px 10px 5px 10px;
   border-radius: 10px;
-  height: 8vw; /* Set fixed height */
+  height: 20vh; /* Set fixed height */
   overflow-y: auto; /* Allow vertical scroll if needed */
   transition: box-shadow 0.3s;
   scrollbar-width: none;
@@ -1922,6 +1935,7 @@ body {
     scrollbar-color: lightgrey transparent;
     transition: scrollbar-color 0.3s;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
   }
 
   &:not(:hover)::-webkit-scrollbar-thumb {
@@ -1933,6 +1947,13 @@ body {
     opacity: 0;
   }
 }
+
+.shadow-darktheme {
+  &:hover {
+    box-shadow: 0 4px 8px rgba(128, 128, 128, 0.2);
+  }
+}
+
 // .selection-cards{
 //   display: flex;
 //   flex-direction: row;

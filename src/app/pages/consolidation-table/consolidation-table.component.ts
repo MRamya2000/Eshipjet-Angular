@@ -36,7 +36,6 @@ export class ConsolidationTableComponent {
   
    ngOnInit(){
    //this.setScrollHeight();
-    // console.log(this.displayedArray);
     this.loadHistoryNotes();
    }
 
@@ -50,6 +49,7 @@ export class ConsolidationTableComponent {
       console.log(this.displayedData);
      this.shipRequests = this.displayedData;
      console.log(this.shipRequests);
+     console.log("columns",this.columns);
 
       this.updateDisplayedData()
       this.cdr.detectChanges();

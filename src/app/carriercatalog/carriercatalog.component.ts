@@ -586,7 +586,7 @@ carrierId:number;
 saveCarrier() {
   const formData = this.carriercatalogdata.value;
   console.log(this.carriercatalogdata.value);
-
+  formData.CarrierId = this.carriercatalogdata.get('CarrierId').value;
 // Filter out services where all fields are empty
 const filteredServices = formData.carrierservices.filter(service => {
   return !(
@@ -728,7 +728,7 @@ if (invalidServices.length > 0 || hasInvalidServices) {
     },
     (error) => {
       console.error('Error saving carrier:', error);
-      this.warningPopup.showWarning(error?.error?.message);
+      this.warningPopup.showWarning(error?.error?.message || error?.error);
       // Handle error, e.g., show a toast or popup
     }
   );
@@ -781,19 +781,28 @@ showWarning(message: string) {
 
 removeService(index: number): void {
   // Ensure there is at least one empty row remaining
-  if (this.carrierservices.length > 1) {
-    this.carrierservices.removeAt(index);
-  } else {
-    // If the last service is being removed, clear the fields to keep an empty row
-    const emptyGroup = this.fb.group({
-      ServiceName: [''],
-      ServiceCode: [''],
-      ServiceCoverage: [null],
-      ConnectionType: [null],
-      IsActive: [false],
-    });
-    this.carrierservices.setControl(index, emptyGroup); // Replace with empty group
-  }
+  this.confirmPopup.showConfirm(
+    'Are you sure you want to delete this record?',
+    ()=>{
+      if (this.carrierservices.length > 1) {
+        this.carrierservices.removeAt(index);
+      } else {
+        // If the last service is being removed, clear the fields to keep an empty row
+        const emptyGroup = this.fb.group({
+          ServiceName: [''],
+          ServiceCode: [''],
+          ServiceCoverage: [null],
+          ConnectionType: [null],
+          IsActive: [false],
+        });
+        this.carrierservices.setControl(index, emptyGroup); // Replace with empty group
+      }
+    },
+    ()=>{
+
+    }
+  )
+ 
 }
 
 
@@ -855,6 +864,7 @@ closeDialog(){
   this.addcarriercatalogFlag = false;
   this.showSidebarOverlay = false;
   this.carrierservices.controls=[];
+  this.carrierId = null;
   this.addNewRow();
 }
 
