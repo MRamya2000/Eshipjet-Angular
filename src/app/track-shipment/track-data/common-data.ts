@@ -256,4 +256,139 @@ export const formatTrackingData = (apiResponse: any) => {
     return result;
 }
   
+export const TableformatTime = (input: string): string => {
+    const date = new Date(input);
+    const options: Intl.DateTimeFormatOptions = {
+      hour: 'numeric',
+      minute: 'numeric',
+      hour12: true,
+    };
+    return date.toLocaleTimeString('en-US', options);
+  }
   
+  
+  export const TableformatDate = (input: string): string => {
+    const date = new Date(input);
+    const options: Intl.DateTimeFormatOptions = {
+      year: '2-digit',
+      month: '2-digit',
+      day: '2-digit',
+    };
+    return date.toLocaleDateString('en-US', options).replace(/\//g, '/');
+  }
+  
+  
+  export const formatTime = (date: Date): string => {
+    return date.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
+  }
+  
+  export const  formatDate = (date: Date): string => {
+    const options: Intl.DateTimeFormatOptions = {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    };
+    return new Intl.DateTimeFormat('en-US', options).format(date);
+  }
+
+  export const  sortByTime = (details: any[]): any[] => {
+    return details.sort((a, b) => {
+      const timeA = convertTo24HourTime(a.time);
+      const timeB = convertTo24HourTime(b.time);
+      return timeA.getTime() - timeB.getTime();
+    });
+  }
+
+  export const convertTo24HourTime = (time: string): Date => {
+    const [timePart, period] = time.split(' ');
+    let [hours, minutes] = timePart.split(':').map(Number);
+  
+    if (period === 'PM' && hours !== 12) {
+      hours += 12;
+    }
+    if (period === 'AM' && hours === 12) {
+      hours = 0;
+    }
+  
+    return new Date(1970, 0, 1, hours, minutes);
+  }
+
+  export const groupByDate = (inputList: any[]): { [key: string]: any[] } => {
+    return inputList.reduce((acc, item) => {
+      if (!isISO8601Format(item.DateTime)) {
+        item.DateTime = convertToISO8601(item.DateTime);
+      }
+      const dateKey = new Date(item.DateTime).toISOString().split('T')[0]; // Group by date in YYYY-MM-DD format
+      if (!acc[dateKey]) {
+        acc[dateKey] = [];
+      }
+      acc[dateKey].push(item);
+      return acc;
+    }, {} as { [key: string]: any[] });
+  }
+
+  export const isISO8601Format = (dateStr):any => {
+    // Regular expression to check for ISO 8601 format
+    const iso8601Pattern =
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+\-]\d{2}:\d{2})$/;
+    return iso8601Pattern.test(dateStr);
+  }
+  
+  export const convertToISO8601 = (dateStr):any => {
+    // Parse the date and time string
+    const [datePart, timePart, period] = dateStr.split(/[\s:]+/);
+    const [month, day, year] = datePart.split('/').map(Number);
+    const [hours, minutes] = [parseInt(timePart, 10), parseInt(timePart, 10)];
+  
+    // Adjust hours for AM/PM
+    let hour24 = hours;
+    if (period === 'PM' && hour24 !== 12) {
+      hour24 += 12;
+    } else if (period === 'AM' && hour24 === 12) {
+      hour24 = 0;
+    }
+  
+    // Create a Date object
+    const date = new Date(year, month - 1, day, hour24, minutes);
+  
+    // Convert to ISO string
+    let isoString = date.toISOString();
+  
+    // Adjust to local time zone offset (replace with actual timezone if known)
+    const offset = new Date().getTimezoneOffset() * -1;
+    const offsetHours = String(Math.floor(offset / 60)).padStart(2, '0');
+    const offsetMinutes = String(offset % 60).padStart(2, '0');
+    const offsetSign = offset >= 0 ? '+' : '-';
+  
+    // Format ISO 8601 with timezone offset
+    isoString = isoString.replace(
+      'Z',
+      `${offsetSign}${offsetHours}:${offsetMinutes}`
+    );
+  
+    return isoString;
+  }
+
+ export const  transformDataList = (inputList: any[]): any[] => {
+    const filteredInputList = inputList.filter(
+      (item) => item.DateTime !== undefined
+    );
+    const groupedData = groupByDate(filteredInputList);
+
+    return Object.keys(groupedData)
+      .sort((a, b) => new Date(a).getTime() - new Date(b).getTime()) // Sort by date
+      .map((date) => ({
+        date: formatDate(new Date(date)),
+        details: sortByTime(
+          groupedData[date].map((entry) => ({
+            time: formatTime(new Date(entry.DateTime)),
+            location: entry.Location || '', // Handle optional location
+            status: entry.status,
+          }))
+        ),
+      }));
+  }

@@ -30,7 +30,7 @@
   
           
             <ng-container *ngIf="col.fieldType === 'Textbox'">
-              <ng-container *ngIf="ConfigKey === 'shiprequest' || ConfigKey === 'consolidate' ">
+              <ng-container *ngIf="ConfigKey === 'shiprequest' || ConfigKey === 'consolidate'" >
                 <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <div *ngFor="let colour of shipmentState" 
@@ -55,12 +55,26 @@
                 </div>
               </ng-container>
 
+              <ng-container *ngIf="ConfigKey === 'ship-now-track'">                
+                <div *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages[0].TrackingNumber'">
+                  {{ getValueFromPath(rowData, col.fieldName) }}
+                </div>
+                
+                <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber' || col.fieldName === 'HeaderInfo.Status'" style="color: #039d97;" 
+                (click)="callParentOpenStatusbar(shipRequest)">
+                  <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+                    <span style="font-size: 20px;">&#8942; </span>
+                    <span style="vertical-align: text-bottom;">{{ pathValue }}</span>
+                  </ng-container>
+                </div>
+              </ng-container>
+
 
 
 
 
             
-              <ng-container *ngIf="ConfigKey !== 'shiprequest' && ConfigKey !== 'consolidate' ">
+              <ng-container *ngIf="ConfigKey !== 'shiprequest' && ConfigKey !== 'consolidate' && ConfigKey !== 'ship-now-track' ">
                 <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <div class="pe-auto text-success" *ngIf="ConfigKey !== 'orders'">
