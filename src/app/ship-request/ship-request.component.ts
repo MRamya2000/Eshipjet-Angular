@@ -20,7 +20,10 @@ import {
   GetDateTimeFromNumber,
   GetStatusImageData,
   GetStatusPayload,
-} from '../track-shipment/track-data/common-data';
+  TableformatTime,
+  TableformatDate,
+  transformDataList
+} from 'src/app/track-shipment/track-data/common-data';
 import shippingStatus from '../track-shipment/track-data/shippingStatus.json';
 import * as pdfMake from 'pdfmake/build/pdfMake';
 import * as pdfFonts from 'pdfmake/build/vfs_fonts';
@@ -900,17 +903,17 @@ export class ShipRequestComponent implements OnInit {
       service: filteredService?.ServiceName,
       deliveredTo: shipRequest.ShipTo.COMPANY,
       shipDate: shipRequest.HeaderInfo.ShipDate
-        ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate)
+        ? TableformatDate(shipRequest.HeaderInfo.ShipDate)
         : '',
       standardTransit: shipRequest.HeaderInfo.ShipDate
-        ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate) +
+        ? TableformatDate(shipRequest.HeaderInfo.ShipDate) +
         ' before ' +
-        this.TableformatTime(shipRequest.HeaderInfo.ShipDate)
+        TableformatTime(shipRequest.HeaderInfo.ShipDate)
         : '',
       delivered: shipRequest.HeaderInfo.ShipDate
-        ? this.TableformatDate(shipRequest.HeaderInfo.ShipDate) +
+        ? TableformatDate(shipRequest.HeaderInfo.ShipDate) +
         ' at ' +
-        this.TableformatTime(shipRequest.HeaderInfo.ShipDate)
+        TableformatTime(shipRequest.HeaderInfo.ShipDate)
         : '',
       signedBy: shipRequest.ShipTo.CONTACT,
       status: 'Delivered',
@@ -937,7 +940,7 @@ export class ShipRequestComponent implements OnInit {
             }));
           // this.selectedShippingStatusData = data[0];
           this.shippingStatusData = shippingStatus;
-          this.filterEventData = this.transformDataList(
+          this.filterEventData = transformDataList(
             this.selectedShippingStatusData
           );
           this.displayTrackStatusArray = this.loadTableData('minus');
@@ -958,142 +961,6 @@ export class ShipRequestComponent implements OnInit {
         },
       });
   };
-
-  TableformatDate(input: string): string {
-    const date = new Date(input);
-    const options: Intl.DateTimeFormatOptions = {
-      year: '2-digit',
-      month: '2-digit',
-      day: '2-digit',
-    };
-    return date.toLocaleDateString('en-US', options).replace(/\//g, '/');
-  }
-
-  TableformatTime(input: string): string {
-    const date = new Date(input);
-    const options: Intl.DateTimeFormatOptions = {
-      hour: 'numeric',
-      minute: 'numeric',
-      hour12: true,
-    };
-    return date.toLocaleTimeString('en-US', options);
-  }
-
-  // Function to transform and sort data
-  transformDataList(inputList: any[]): any[] {
-    const filteredInputList = inputList.filter(
-      (item) => item.DateTime !== undefined
-    );
-    const groupedData = this.groupByDate(filteredInputList);
-
-    return Object.keys(groupedData)
-      .sort((a, b) => new Date(a).getTime() - new Date(b).getTime()) // Sort by date
-      .map((date) => ({
-        date: this.formatDate(new Date(date)),
-        details: this.sortByTime(
-          groupedData[date].map((entry) => ({
-            time: this.formatTime(new Date(entry.DateTime)),
-            location: entry.Location || '', // Handle optional location
-            status: entry.status,
-          }))
-        ),
-      }));
-  }
-
-  groupByDate(inputList: any[]): { [key: string]: any[] } {
-    return inputList.reduce((acc, item) => {
-      if (!this.isISO8601Format(item.DateTime)) {
-        item.DateTime = this.convertToISO8601(item.DateTime);
-      }
-      const dateKey = new Date(item.DateTime).toISOString().split('T')[0]; // Group by date in YYYY-MM-DD format
-      if (!acc[dateKey]) {
-        acc[dateKey] = [];
-      }
-      acc[dateKey].push(item);
-      return acc;
-    }, {} as { [key: string]: any[] });
-  }
-
-  convertTo24HourTime(time: string): Date {
-    const [timePart, period] = time.split(' ');
-    let [hours, minutes] = timePart.split(':').map(Number);
-
-    if (period === 'PM' && hours !== 12) {
-      hours += 12;
-    }
-    if (period === 'AM' && hours === 12) {
-      hours = 0;
-    }
-
-    return new Date(1970, 0, 1, hours, minutes);
-  }
-
-  sortByTime(details: any[]): any[] {
-    return details.sort((a, b) => {
-      const timeA = this.convertTo24HourTime(a.time);
-      const timeB = this.convertTo24HourTime(b.time);
-      return timeA.getTime() - timeB.getTime();
-    });
-  }
-
-  isISO8601Format(dateStr) {
-    // Regular expression to check for ISO 8601 format
-    const iso8601Pattern =
-      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+\-]\d{2}:\d{2})$/;
-    return iso8601Pattern.test(dateStr);
-  }
-
-  convertToISO8601(dateStr) {
-    // Parse the date and time string
-    const [datePart, timePart, period] = dateStr.split(/[\s:]+/);
-    const [month, day, year] = datePart.split('/').map(Number);
-    const [hours, minutes] = [parseInt(timePart, 10), parseInt(timePart, 10)];
-
-    // Adjust hours for AM/PM
-    let hour24 = hours;
-    if (period === 'PM' && hour24 !== 12) {
-      hour24 += 12;
-    } else if (period === 'AM' && hour24 === 12) {
-      hour24 = 0;
-    }
-
-    // Create a Date object
-    const date = new Date(year, month - 1, day, hour24, minutes);
-
-    // Convert to ISO string
-    let isoString = date.toISOString();
-
-    // Adjust to local time zone offset (replace with actual timezone if known)
-    const offset = new Date().getTimezoneOffset() * -1;
-    const offsetHours = String(Math.floor(offset / 60)).padStart(2, '0');
-    const offsetMinutes = String(offset % 60).padStart(2, '0');
-    const offsetSign = offset >= 0 ? '+' : '-';
-
-    // Format ISO 8601 with timezone offset
-    isoString = isoString.replace(
-      'Z',
-      `${offsetSign}${offsetHours}:${offsetMinutes}`
-    );
-
-    return isoString;
-  }
-
-  formatTime(date: Date): string {
-    return date.toLocaleTimeString('en-US', {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: true,
-    });
-  }
-
-  formatDate(date: Date): string {
-    const options: Intl.DateTimeFormatOptions = {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    };
-    return new Intl.DateTimeFormat('en-US', options).format(date);
-  }
 
   closeSidebar() {
     this.displaySidebar = false;
