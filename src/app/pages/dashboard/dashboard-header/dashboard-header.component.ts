@@ -729,7 +729,6 @@ export class DashboardHeaderComponent implements OnInit {
     // Check for changes in shipment or specifically the country
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.ngOnInit();
-      this.shipment = [];
       this.form.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
       this.form.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
       this.searchTerm = '';
@@ -1103,7 +1102,7 @@ export class DashboardHeaderComponent implements OnInit {
   }
 
   updateHeaderFormData(data) {
-    if (!data || !data['HeaderInfo']['DocumentType'] || !data['HeaderInfo']['DocumentNumber'] || !data['HeaderInfo']['ShipDate']) {
+    if (!data || !data['HeaderInfo']) {
       console.error('Invalid data format: Missing HeaderInfo');
       return;
     }
