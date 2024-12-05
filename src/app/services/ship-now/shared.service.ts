@@ -8,6 +8,9 @@ export class SharedService {
   private shipmentSubject = new BehaviorSubject<any>(null);
   shipment$ = this.shipmentSubject.asObservable();
 
+  private invoiceNumber = new BehaviorSubject<any>(null);
+  invoiceNumber$ = this.invoiceNumber.asObservable();
+
   private trackingStatusSubject = new BehaviorSubject<any>(null);
   trackingStatus$ = this.trackingStatusSubject.asObservable();
 
@@ -32,6 +35,10 @@ export class SharedService {
 
   updateShipment(shipment: any): void {
     this.shipmentSubject.next(shipment);
+  }
+
+  updateInvoiceNumber(shipment: any): void {
+    this.invoiceNumber.next(shipment);
   }
 
   updateTrackingStatus(trackingStatus: any): void {
