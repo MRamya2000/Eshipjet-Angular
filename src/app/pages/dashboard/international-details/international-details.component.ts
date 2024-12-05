@@ -357,4 +357,9 @@ export class InternationalDetailsComponent implements OnInit {
     this.InternationalAddInfo.CustomDecVal = this.InternationalAddInfo.CustomDecVal.toFixed(3);
   }
 
+  currencyInputUppercase(event: Event) {
+    const inputElement = event.target as HTMLInputElement;
+    const inputValue = inputElement.value;
+    inputElement.value = inputValue.toUpperCase(); 
+  }
 }

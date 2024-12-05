@@ -589,13 +589,19 @@ currencyValidateInput(event: Event, fieldName) {
 unitValidateInput(event: Event, fieldName: string) {
   const inputElement = event.target as HTMLInputElement;
   let inputValue = inputElement.value;
+
+  if (inputValue.startsWith(".")) {
+    inputValue = "0" + inputValue;  
+  }
+
   const pattern = /^[0-9]+(\.[0-9]+)?$/;
+
   if (pattern.test(inputValue)) {
-    
     this.masterFormData[fieldName] = inputValue;
   } else {
     inputValue = inputValue.replace(/[^0-9.]/g, '');  
     const decimalCount = (inputValue.match(/\./g) || []).length;
+
     if (decimalCount > 1) {
       inputValue = inputValue.substring(0, inputValue.lastIndexOf('.'));  
     }
