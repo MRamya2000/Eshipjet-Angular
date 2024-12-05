@@ -389,6 +389,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       this.packedItems = [];
       this.productDetails = [];
       this.shipment=[];
+      this.sharedService.updateinternationalHU(null);
       this.ngOnInit();
     }
 
