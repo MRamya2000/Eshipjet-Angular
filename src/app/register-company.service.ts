@@ -1,12 +1,16 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RegisterCompanyService {
-  sourceurl: string = 'http://localhost:3000';
+  // sourceurl: string = 'http://localhost:3000';
+
+  sourceurl: string = environment.serviceapiUrl;
+
 
   constructor(private http: HttpClient) {}
 

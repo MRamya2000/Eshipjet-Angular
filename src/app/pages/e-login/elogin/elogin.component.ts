@@ -143,7 +143,14 @@ payload={email: "", password: ""}
     if (registerForm.valid) {
       this.regcomservise.saveCompany(this.newcompany).subscribe(
         (data) => {
-          alert('Company Created');
+          if(data.responseCode === 1000)
+          {
+            this.warningPopup.showWarning("Company Created Succesfully")
+          }
+          else {
+            this.warningPopup.showWarning("Failed to Create Company")
+
+          }
         },
         (error) => {
           alert(error);
