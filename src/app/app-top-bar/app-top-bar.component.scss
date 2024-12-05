@@ -125,7 +125,7 @@
   justify-content: space-between;
   padding: 10px;
   padding-right: 12px !important;
-  height: 50px !important;
+  height: 57px !important;
 }
 
 .topbar-content {
@@ -456,6 +456,28 @@
   position: relative; /* Ensure the position context */
   padding-left: 15px; /* Add spacing between the avatar and the border */
   margin-top: 2px !important;
+}
+.hoverEffect1{
+  border-radius: 50%;
+  height: 33px;
+  width: 33px;
+  margin-top: 6px;
+  line-height: 35px !important;
+  font-size: 21px !important;
+}
+.hoverEffect1:hover{
+  background-color: #fff;
+}
+.hoverEffect2{
+  border-radius: 50%;
+  height: 33px;
+  width: 33px;
+  font-size: 22px !important;
+  margin-top: 8px;
+  line-height: 30px;
+}
+.hoverEffect2:hover{
+  background-color: #fff;
 }
 
 .user-profile::before {
@@ -1118,10 +1140,10 @@ font-family: AvenirNextCyrMedium !important;
   }
   
   .profile-logo {
-    width: 35px;
-    height: 35px;
+    width: 43px;
+    height: 43px;
     border-radius: 50%;
-    background-color: #ca3231;
+    background-color: #FF8001;
     display: flex;
     justify-content: center;
     align-items: center;
