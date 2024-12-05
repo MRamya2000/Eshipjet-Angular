@@ -51,8 +51,6 @@ export class ShipNowComponent {
   dashboardHeaderComponent: DashboardHeaderComponent;
   @ViewChild(InternationalDetailsComponent) internationalDetailsComponent: InternationalDetailsComponent;
   @ViewChild(AdditionalInfoComponent) AdditionalInfoComponent: AdditionalInfoComponent;
-
-
   @ViewChild('ot') overlayPanel: OverlayPanel;
 
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
@@ -569,6 +567,7 @@ export class ShipNowComponent {
 
     const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
     const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
+    const DashboardTableData = this.sharedService.getDashboardTableDetail();
     const todayDate = new Date().toISOString();
     let billingAcc = '',
       shipAcc = '',
@@ -646,17 +645,17 @@ export class ShipNowComponent {
         LocationType: null,
       },
       SoldTo: {
-        COMPANY: '',
-        CONTACT: '',
-        ADDRESS_LINE1: '',
-        ADDRESS_LINE2: '',
-        ADDRESS_LINE3: '',
-        CITY: '',
-        STATE: '',
-        ZIPCODE: '',
-        COUNTRY: '',
-        PHONE: '',
-        EMAIL: '',
+        COMPANY: shipToFromData?.ShipTo?.COMPANY ?? null,
+        CONTACT: shipToFromData?.ShipTo?.CONTACT ?? null,
+        ADDRESS_LINE1: shipToFromData?.ShipTo?.ADDRESS_LINE1 ?? null,
+        ADDRESS_LINE2: shipToFromData?.ShipTo?.ADDRESS_LINE2 ?? 'test',
+        ADDRESS_LINE3: shipToFromData?.ShipTo?.ADDRESS_LINE3 ?? null,
+        CITY: shipToFromData?.ShipTo?.CITY ?? null,
+        STATE: shipToFromData?.ShipTo?.STATE ?? null,
+        ZIPCODE: shipToFromData?.ShipTo?.ZIPCODE ?? null,
+        COUNTRY: shipToFromData?.ShipTo?.COUNTRY ?? null,
+        PHONE: shipToFromData?.ShipTo?.PHONE ?? null,
+        EMAIL: shipToFromData?.ShipTo?.EMAIL ?? null,
         TAXID: null,
         VAT: null,
         EORI: null,
@@ -815,8 +814,8 @@ if (dashboardData?.ConsolidationId) {
       BillingAccount: routingAndBillingData?.CarrierDetails?.BillingAccount || billingAcc,
       BillingCountry: routingAndBillingData?.CarrierDetails?.BillingCountry ?? '',
       BillingZipCode: routingAndBillingData?.CarrierDetails?.BillingZipCode ?? '',
-      Reference1: routingAndBillingData?.CarrierDetails?.Reference1 ?? '',
-      Reference2: routingAndBillingData?.CarrierDetails?.Reference2 ?? '',
+      Reference1: additionalInfoData?.InvoiceNo ?? '',
+      Reference2: additionalInfoData?.PONo ?? '',
       Reference3: routingAndBillingData?.CarrierDetails?.Reference3 ?? '',
       Reference4: routingAndBillingData?.CarrierDetails?.Reference4 ?? '',
       Note: routingAndBillingData?.CarrierDetails?.Note ?? '',
@@ -852,18 +851,20 @@ if (dashboardData?.ConsolidationId) {
       LocationType: null,
       
     }
+
+    const shipperData = DashboardTableData.find(item=> item.partnerType == 'Shipper');
     let Shipper = {
-      COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
-      CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
-      ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
-      ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? null,
-      ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
-      CITY: shipToFromData?.ShipFrom?.CITY ?? null,
-      STATE: shipToFromData?.ShipFrom?.STATE ?? null,
-      ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
-      COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
-      PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
-      EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+      COMPANY: shipperData?.company ?? null,
+      CONTACT: shipperData?.contact ?? null,
+      ADDRESS_LINE1: shipperData?.addressLine1 ?? null,
+      ADDRESS_LINE2: shipperData?.addressLine2 ?? null,
+      ADDRESS_LINE3: shipperData?.addressLine3 ?? null,
+      CITY: shipperData?.city ?? null,
+      STATE: shipperData?.state ?? null,
+      ZIPCODE: shipperData?.zipcode ?? null,
+      COUNTRY: shipperData?.country ?? null,
+      PHONE: shipperData?.phone ?? null,
+      EMAIL: shipperData?.email ?? null,
       TAXID: null,
       VAT: null,
       EORI: null,

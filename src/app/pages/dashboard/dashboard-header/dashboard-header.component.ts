@@ -1192,12 +1192,13 @@ export class DashboardHeaderComponent implements OnInit {
       this.showWarning = true;
       this.warningPopup.showWarning('Please Enter Document Number');
     } else {
-      const erp = this.form.get('selectedConnection').value
-      if (erp.startsWith('SAP')) {
+      const erp = this.form.get('selectedConnection').value;
+      if (erp.startsWith('SAP') || erp.startsWith('Acumatica')) {
         const selectedOrderName = this.form.get('selectedFilter').value
         const orderCode=this.filters.find(item=>item.Name==selectedOrderName)?.code;
+         const selectedERP = this.filteredERPOptions.find(item=> item.Name == erp);
         const param={
-          ErpName:'SAPS4Hana',
+          ErpName: selectedERP?.code,
           Environment:'Qa',
           Operation:'GetDeliveryInfo',
           DeliveryNo:searchTerm,

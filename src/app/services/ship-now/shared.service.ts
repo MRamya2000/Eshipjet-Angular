@@ -27,6 +27,8 @@ export class SharedService {
   fromUrlSubject$ = this.fromUrlSubject.asObservable();
   shipmentCountryDetail: any;
   plantedLocationDetail: any;
+  dashboardTablenDetail: any;
+
 
   updateShipment(shipment: any): void {
     this.shipmentSubject.next(shipment);
@@ -82,5 +84,13 @@ export class SharedService {
 
   clearShipmentCountryDetail() {
     this.shipmentCountryDetail = null;
+  }
+
+  setDashboardTableDetail(data: any) {
+    this.dashboardTablenDetail = data;
+  }
+
+  getDashboardTableDetail() {
+    return this.dashboardTablenDetail;
   }
 }
