@@ -26,6 +26,14 @@ export const erpMaster = {
         "datatype": "string"
       },
       {
+        "header": "ERP Code",
+        "fieldName": "code",
+        "fieldType": "Textbox",
+        "editable": false,
+        "visible": true,
+        "datatype": "string"
+      },
+      {
         "header": "Status",
         "fieldName": "IsActive",
         "fieldType": "inputSwitch",
@@ -38,6 +46,7 @@ export const erpMaster = {
     mandatoryColumns: [
       'Location Name',
       'ERP Name',
+      'ERP Code',
       'Status',
     ],
     thumbnailDetails: {
@@ -49,6 +58,7 @@ export const erpMaster = {
     requiredMasterFormData: {
         'LocationId':"Location ID",
         'Name': "ERP Name",
+        'code': "ERP Code",
         'IsActive':'Status',
       },
     formFieldSections: [
@@ -70,6 +80,11 @@ export const erpMaster = {
             label: 'ERP Name',
             type: 'text',
             editDisable: true
+          },
+          {
+            name: "code",
+            label: 'ERP Code',
+            type: 'text',
           },
           {
             name: "IsActive",
