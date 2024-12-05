@@ -1193,7 +1193,7 @@ export class DashboardHeaderComponent implements OnInit {
       this.warningPopup.showWarning('Please Enter Document Number');
     } else {
       const erp = this.form.get('selectedConnection').value;
-      if (erp.startsWith('SAP') || erp.startsWith('Acumatica')) {
+      if (!erp.startsWith('Ship Request') && ! erp.startsWith('Manual')) {
         const selectedOrderName = this.form.get('selectedFilter').value
         const orderCode=this.filters.find(item=>item.Name==selectedOrderName)?.code;
          const selectedERP = this.filteredERPOptions.find(item=> item.Name == erp);
@@ -2244,7 +2244,10 @@ resetData()
 
 y
 isInputValid(): boolean {
-  return this.additionalInfo.length >= 5;  // Set minimum character length (e.g., 3)
+  if (this.additionalInfo){
+    return this.additionalInfo.length >= 5;
+  }
+  return false;  // Set minimum character length (e.g., 3)
 }
 isSameShipTo(shipTo1: any, shipTo2: any): boolean {
   // Compare relevant fields in ShipTo data
@@ -4442,5 +4445,10 @@ private hasDataChanged(): boolean {
 // Update the flag whenever data changes
 private markAsChanged() {
   this.isDataChanged = this.hasDataChanged();
+}
+
+deliveryNoChange(){
+  const searchValue = this.form.get('searchTerm').value;
+  this.sharedService.updateInvoiceNumber(searchValue);
 }
 }

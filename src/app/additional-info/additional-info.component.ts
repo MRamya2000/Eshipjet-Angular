@@ -44,13 +44,19 @@ export class AdditionalInfoComponent {
   ngOnInit(){
       this.resetForm();
       this.loadLocationMasterData();
+      this.sharedService.invoiceNumber$.subscribe(number => {
+        if (number){
+          this.additionalInfo.InvoiceNo = number;
+        }
+
+      });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log(this.shipment);
     if(this.additionalInfo && this.additionalInfo.InvoiceNo != undefined)
     {
-      this.additionalInfo.InvoiceNo = this.shipment?.HeaderInfo.InvoiceNumber || this.shipment?.HeaderInfo.Invoices ||"" ;
+      this.additionalInfo.InvoiceNo = this.shipment?.HeaderInfo.InvoiceNumber || this.shipment?.HeaderInfo.Invoices || "";
       console.log(this.additionalInfo.InvoiceNo);
     }
     if (changes['shipment'] && this.shipment) {
