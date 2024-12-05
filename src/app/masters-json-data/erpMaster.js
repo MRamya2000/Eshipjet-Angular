@@ -79,11 +79,13 @@ export const erpMaster = {
             name: "Name",
             label: 'ERP Name',
             type: 'text',
+            maxLength: '60',
             editDisable: true
           },
           {
             name: "code",
             label: 'ERP Code',
+            maxLength: '20',
             type: 'text',
           },
           {
