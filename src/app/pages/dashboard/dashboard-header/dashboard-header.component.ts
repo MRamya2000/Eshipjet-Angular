@@ -1193,7 +1193,7 @@ export class DashboardHeaderComponent implements OnInit {
       this.warningPopup.showWarning('Please Enter Document Number');
     } else {
       const erp = this.form.get('selectedConnection').value;
-      if (!erp.startsWith('Ship Request') && ! erp.startsWith('Manual')) {
+      if (erp && !erp.startsWith('Ship Request') && ! erp.startsWith('Manual')) {
         const selectedOrderName = this.form.get('selectedFilter').value
         const orderCode=this.filters.find(item=>item.Name==selectedOrderName)?.code;
          const selectedERP = this.filteredERPOptions.find(item=> item.Name == erp);
