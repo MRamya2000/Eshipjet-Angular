@@ -61,7 +61,17 @@ export class UtilityService {
         ShipmentType: params.shipment.HeaderInfo?.ShipmentType ?? '',
         Location: params.shipment.HeaderInfo?.Location ?? '',
         ERP: params.shipment.HeaderInfo?.ERP ?? '',
-        TotalWeight: params.shipment.HeaderInfo?.TotalWeight ?? '',
+        TotalWeight: params.shipment.Packages.reduce((sum, pack) => sum + parseFloat(pack.Weight), 0).toFixed(2),
+        InsuranceAmount: params.shipment.HeaderInfo.InsuranceAmount ?? '',
+        InsuranceCurrency: params.shipment.HeaderInfo.InsuranceCurrency ?? '',
+        Currency: params.shipment.HeaderInfo.Currency ?? '',
+        Incoterm: params.shipment.HeaderInfo.Incoterm ?? 'DDU',
+        Notes: params.shipment.HeaderInfo.Notes ?? '',
+        Description: params.shipment.HeaderInfo.Description ?? '',
+        IsDutiable: params.shipment.HeaderInfo.IsDutiable ?? false,
+        InvoiceNumber: params.shipment.HeaderInfoInvoiceNumber ?? '',
+        SONumber: params.shipment.HeaderInfoSONumber ?? '',
+        PONumber: params.shipment.HeaderInfoPONumber ?? '',
       },
       Shipper: {
         COMPANY: params.shipment?.ShipFrom?.COMPANY ?? null,
@@ -75,6 +85,10 @@ export class UtilityService {
         COUNTRY: params.shipment?.ShipFrom?.COUNTRY ?? null,
         PHONE: params.shipment?.ShipFrom?.PHONE ?? null,
         EMAIL: params.shipment?.ShipFrom?.EMAIL ?? null,
+        TAXID: params.shipment?.ShipFrom?.TAXID ?? null,
+        VAT: params.shipment?.ShipFrom?.VAT ?? null,
+        EORI: params.shipment?.ShipFrom?.EORI ?? null,
+        LocationType: params.shipment?.ShipFrom?.LocationType ?? null,
       },
       ShipTo: {
         COMPANY: params.shipment?.ShipTo?.COMPANY ?? null,
@@ -89,6 +103,9 @@ export class UtilityService {
         PHONE: params.shipment?.ShipTo?.PHONE ?? null,
         EMAIL: params.shipment?.ShipTo?.EMAIL ?? null,
         TAXID: params.shipment?.ShipTo?.TAXID ?? null,
+        VAT: params.shipment?.ShipFrom?.VAT ?? null,
+        EORI: params.shipment?.ShipFrom?.EORI ?? null,
+        LocationType: params.shipment?.ShipFrom?.LocationType ?? null,
       },
       SoldTo: {
         COMPANY: '',
@@ -102,6 +119,10 @@ export class UtilityService {
         COUNTRY: '',
         PHONE: '',
         EMAIL: '',
+        TAXID: params.shipment?.ShipFrom?.TAXID ?? null,
+        VAT: params.shipment?.ShipFrom?.VAT ?? null,
+        EORI: params.shipment?.ShipFrom?.EORI ?? null,
+        LocationType: params.shipment?.ShipFrom?.LocationType ?? null,
       },
       Packages: params.shipment.Packages?.map((pkg) => ({
         ItemsInfo: pkg.ItemsInfo?.map((item) => ({
@@ -115,7 +136,7 @@ export class UtilityService {
           HTSCode: item?.HTSCode ?? '',
           ECCN: item?.ECCN ?? '',
           UN: item?.UN ?? '',
-          Class: item?.Class ?? params.defaultClassValue,
+          Class: item?.Class ?? (params.defaultClassValue || 50),
           NMFC: item?.NMFC ?? '',
           Category: item?.Category ?? '',
           IsSerial: item?.IsSerial ?? null,
@@ -143,7 +164,7 @@ export class UtilityService {
       items: [],
       ShipmentSpecialServiceTyeps:
         params.shipment.Packages?.ShipmentSpecialServiceTyeps ?? [],
-      InternationalDetails: {
+      InternationalDetails: params.shipment.HeaderInfo.IsDutiable ? params.shipment?.InternationalDetails : {
         ItemInfo: [
           {
             ItemNo: '',
@@ -172,18 +193,31 @@ export class UtilityService {
             UOM: null,
           },
         ],
-        termsofShipment: '',
+        TermsofShipment: '',
         reasonforExport: '',
         customDecVal: '',
-        documentsContentType: '',
-        iNTDutiesTaxes: '',
         dutiesAccountnumber: '',
-        bookingConfirmnumber: '',
         B13AFilingOption: '',
         Permitnumber: '',
         ITN: '',
-        compliStatement: '',
-        payorCountryCode: '',
+        iNTDutiesTaxes: params?.shipment?.internationalAddInfoData?.INTDutiesTaxes ?? '',
+        PayorZipCode: params?.shipment?.internationalAddInfoData?.PayorZipCode ?? '',
+        ITNXTNSEDEEI: params?.shipment?.internationalAddInfoData?.ITNXTNSEDEEI ?? '',
+        ATLASMRN: params?.shipment?.internationalAddInfoData?.ATLASMRN ?? '',
+        IncoTermLocation: params?.shipment?.internationalAddInfoData?.IncoTermLocation ?? '',
+        CustomDecValCurrency: params?.shipment?.internationalAddInfoData?.CustomDecValCurrency ?? '',
+        DutiesAccount: params?.shipment?.internationalAddInfoData?.DutiesAccount ?? '',
+        payorCountryCode: params?.shipment?.internationalAddInfoData?.PayorCountryCode ?? '',
+        ShipFromTax: params?.shipment?.internationalAddInfoData?.ShipFromTax ?? '',
+        bookingConfirmnumber: params?.shipment?.internationalAddInfoData?.BookingConfirm ?? '',
+        ShipToTax: params?.shipment?.internationalAddInfoData?.ShipToTax ?? '',
+        ReasonforExport: params?.shipment?.internationalAddInfoData?.ReasonForExport ?? '',
+        FreightForwarderTax: params?.shipment?.internationalAddInfoData?.FreightForwarderTax ?? '',
+        Permit: params?.shipment?.internationalAddInfoData?.Permit ?? '',
+        CustomDecVal: params?.shipment?.internationalAddInfoData?.CustomDecVal ?? '',
+        compliStatement: params?.shipment?.internationalAddInfoData?.CompliStatement ?? '',
+        documentsContentType: params?.shipment?.internationalAddInfoData?.DocumentsContentType ?? '',
+        InvoiceNumber: params.shipment.HeaderInfo?.DocumentNumber ?? '',
       },
     };
     console.log(freightShopPayload);
@@ -249,6 +283,7 @@ export class UtilityService {
             }
           })
           .catch((err) => {
+            this.rateAll={FreightShopResult:[],isFreightShopLastCarrierCall:false}
               params.selectedFreightProduct = null;
               console.log('No valid freight data available to select.');
           });

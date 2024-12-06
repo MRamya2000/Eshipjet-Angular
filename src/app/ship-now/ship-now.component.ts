@@ -27,6 +27,7 @@ import { Router } from '@angular/router';
 import { DefaultLocationService } from '../services/defaultLocation.service';
 import { ShippingChargesService } from '../services/shipping-charges.service';
 import { AdditionalInfoComponent } from '../additional-info/additional-info.component';
+import {UtilityService} from '../utils/Utility'
 
 @Component({
   selector: 'app-ship-now',
@@ -156,6 +157,7 @@ export class ShipNowComponent {
   showSidebarOverlay: boolean;
   isFreightShopLastCarrierCall: boolean;
   defaultLocationDeatils: any;
+  frieghtShopParams:any = {};
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -174,7 +176,8 @@ export class ShipNowComponent {
     private router: Router,
     private defaultLocationService: DefaultLocationService,
     private ngZone :NgZone,
-    private freightService : ShippingChargesService
+    private freightService : ShippingChargesService,
+    private UtilityServices : UtilityService
 
 
   ) { }
@@ -1433,13 +1436,16 @@ if (dashboardData?.ConsolidationId) {
     return autoPackTab ? autoPackTab.visible : false;
   }
 
-  onFreightShopClick() {
+  async onFreightShopClick() {
     const dashboardData = this.dashboardHeaderComponent.getFormValues();
     const shipToFromData = this.shipToFromComponent.getFormValues();
     const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
     const packNowData = this.shipNowPackComponent.getFormValues();
     const internationalData = this.internationalDetailsComponent.getFormValues();
 
+    const internationalAddInfoData = this.internationalDetailsComponent.InternationalAddInfo;
+    const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
+    const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
     var res = {
       HeaderInfo: dashboardData,
       ShipTo: shipToFromData?.ShipTo,
@@ -1456,8 +1462,36 @@ if (dashboardData?.ConsolidationId) {
       const isValid = this.validateForm(res,'GetShippingRate');
 
       if (isValid) {
+        this.frieghtShopParams = {
+          Original_LocationMasterData:this.Original_LocationMasterData,
+          carrierAccounts:this.carrierAccounts,
+          defaultClassValue : 50,
+          shipNowService:this.shipNowService,
+          carrierServices:this.carrierServices,
+          shipment:{
+            HeaderInfo:{
+              ...dashboardData,
+              ...additionalInfoData,
+              IsDutiable
+            },
+            HeaderInfoInvoiceNumber:additionalInfoData?.InvoiceNo,
+            HeaderInfoSONumber: additionalInfoData?.SONo ?? '',
+            HeaderInfoPONumber: additionalInfoData?.PONo ?? '',
+            ...shipToFromData,
+            Packages:[...packNowData],
+            InternationalDetails:internationalData,
+            internationalAddInfoData:internationalAddInfoData
+  
+          },
+          locationId:this.locationId,
+      };
+      this.isFreightShopLastCarrierCall = false;
         // If form values are valid, proceed with the API call
-        this.makeFreightShopAPICall();
+        await this.UtilityServices.makeFreightShopAPICall(this.frieghtShopParams);
+        let rateAllrResponse= this.UtilityServices.getRateAll();
+        this.FreightShopResult = rateAllrResponse?.FreightShopResult || [];
+        this.isFreightShopLastCarrierCall = rateAllrResponse.isFreightShopLastCarrierCall;
+        this.updateMinFreight();
       } else {
         // If form values are not valid, set showWarning to false
         this.showWarning = false;
