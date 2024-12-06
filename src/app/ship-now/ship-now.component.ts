@@ -1286,6 +1286,7 @@ if (dashboardData?.ConsolidationId) {
   {
     this.FreightShop_dialog = false;
     this.showSidebarOverlay = false;
+    this.UtilityServices.clearRateAll()
   }
 
   bindCarrierfromFreightShop() {
@@ -1299,6 +1300,7 @@ if (dashboardData?.ConsolidationId) {
     this.showSidebarOverlay = false;
     this.FreightShopResult = [];
     this.isFreightShopResultLoaded = false;
+    this.UtilityServices.clearRateAll();
 }
 
 
@@ -1463,10 +1465,8 @@ if (dashboardData?.ConsolidationId) {
 
       if (isValid) {
         this.frieghtShopParams = {
-          Original_LocationMasterData:this.Original_LocationMasterData,
+          locationId:this.locationId,
           carrierAccounts:this.carrierAccounts,
-          defaultClassValue : 50,
-          shipNowService:this.shipNowService,
           carrierServices:this.carrierServices,
           shipment:{
             HeaderInfo:{
@@ -1474,16 +1474,11 @@ if (dashboardData?.ConsolidationId) {
               ...additionalInfoData,
               IsDutiable
             },
-            HeaderInfoInvoiceNumber:additionalInfoData?.InvoiceNo,
-            HeaderInfoSONumber: additionalInfoData?.SONo ?? '',
-            HeaderInfoPONumber: additionalInfoData?.PONo ?? '',
             ...shipToFromData,
             Packages:[...packNowData],
             InternationalDetails:internationalData,
             internationalAddInfoData:internationalAddInfoData
-  
           },
-          locationId:this.locationId,
       };
       this.isFreightShopLastCarrierCall = false;
         // If form values are valid, proceed with the API call
@@ -2093,6 +2088,7 @@ unmatchedArray:any = [];
 
   closeFreightModal() {
     this.FreightShop_dialog = false;
+    this.UtilityServices.clearRateAll()
     this.showSidebarOverlay = false;
     this.FreightShopResult = [];
     this.isFreightShopResultLoaded = false;

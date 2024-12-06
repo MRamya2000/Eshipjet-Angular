@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { ShipNowService } from '../services/ship-now/ship-now.service';
 
 @Injectable({
   providedIn: 'root'
@@ -6,7 +7,7 @@ import { Injectable } from '@angular/core';
 export class UtilityService {
   private rateAll:any;
 
-  constructor() {}
+  constructor(private shipNowService: ShipNowService,) {}
   getRateAll(){
     return this.rateAll;
   }
@@ -17,8 +18,7 @@ export class UtilityService {
   async makeFreightShopAPICall(params):Promise<any>{
 
     const todayDate = new Date().toISOString();
-    let location = params.Original_LocationMasterData,
-      locationId = location?.xLocationId,
+    let locationId = params?.locationId,
       fedExAcc = '',
       CarrierDetails = [],
       fedExCarrierData:any={},
@@ -69,9 +69,6 @@ export class UtilityService {
         Notes: params.shipment.HeaderInfo.Notes ?? '',
         Description: params.shipment.HeaderInfo.Description ?? '',
         IsDutiable: params.shipment.HeaderInfo.IsDutiable ?? false,
-        InvoiceNumber: params.shipment.HeaderInfoInvoiceNumber ?? '',
-        SONumber: params.shipment.HeaderInfoSONumber ?? '',
-        PONumber: params.shipment.HeaderInfoPONumber ?? '',
       },
       Shipper: {
         COMPANY: params.shipment?.ShipFrom?.COMPANY ?? null,
@@ -136,7 +133,7 @@ export class UtilityService {
           HTSCode: item?.HTSCode ?? '',
           ECCN: item?.ECCN ?? '',
           UN: item?.UN ?? '',
-          Class: item?.Class ?? (params.defaultClassValue || 50),
+          Class: item?.Class ?? 50,
           NMFC: item?.NMFC ?? '',
           Category: item?.Category ?? '',
           IsSerial: item?.IsSerial ?? null,
@@ -249,7 +246,7 @@ export class UtilityService {
 
       const sendRateRequestPromise = (payload) => {
         return new Promise((resolve, reject) => {
-          params.shipNowService.sendFreightShopRequest(payload).subscribe({
+          this.shipNowService.sendFreightShopRequest(payload).subscribe({
             next: (response) => {
               if (response.status === 'Error') {
                 reject('Error occurred in response.');

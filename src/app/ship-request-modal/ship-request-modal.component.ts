@@ -1704,14 +1704,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
         }
         else if (type === "shippingRates") {
           this.frieghtShopParams = {
-            Original_LocationMasterData:this.Original_LocationMasterData,
+            locationId:this.locationId,
             carrierAccounts:this.carrierAccounts,
             shipment:this.shipment,
-            defaultClassValue : this.defaultClassValue,
-            shipNowService:this.shipNowService,
             carrierServices:this.carrierServices,
         };
-        this.isFreightShopLastCarrierCall = false;
+        this.isFreightShopLastCarrierCall = false; 
         await this.UtilityServices.makeFreightShopAPICall(this.frieghtShopParams);
         let rateAllrResponse= this.UtilityServices.getRateAll();
         this.FreightShopResult = rateAllrResponse.FreightShopResult;
