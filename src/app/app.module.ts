@@ -199,13 +199,9 @@ import { CarrierAccountConfigComponent } from './carrier-account-config/carrier-
 import { DefaultConfigurationComponent } from './default-configuration/default-configuration.component';
 import { ConsolidationTableComponent } from './pages/consolidation-table/consolidation-table.component';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
-<<<<<<< Updated upstream
 import { TrackScreenComponent } from './pages/dashboard/track-screen/track-screen.component';
 import { EloginComponent } from './pages/e-login/elogin/elogin.component';
 import { EDashboardComponent } from './pages/e-login/e-dashboard/e-dashboard.component';
-=======
-import { DecimalInputDirective } from './directive/decimal-input.directive';
->>>>>>> Stashed changes
 
 
 @NgModule({ 
@@ -281,7 +277,6 @@ import { DecimalInputDirective } from './directive/decimal-input.directive';
         BatchShippingComponent,
         PhoneInputDirective,
         EmailInputDirective,
-        DecimalInputDirective,
         QuickShipComponent,
         QuoteNowComponent,
         EtradeDocumentComponent,

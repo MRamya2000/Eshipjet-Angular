@@ -337,15 +337,14 @@ export class InternationalDetailsComponent implements OnInit {
             }
           }
         }
-        this.onChangeCustomDecVal(event);
+        this.onChangeCustomDecVal();
       }
 
     });
 
   }
 
-  onChangeCustomDecVal(event: Event) {
-    this.unitValidateInput(event)
+  onChangeCustomDecVal() {
     this.InternationalAddInfo.CustomDecVal = 0;
     this.packedItems.forEach(item => {
       const quantity = parseFloat(item.totalQuantity);
@@ -362,29 +361,5 @@ export class InternationalDetailsComponent implements OnInit {
     const inputElement = event.target as HTMLInputElement;
     const inputValue = inputElement.value;
     inputElement.value = inputValue.toUpperCase(); 
-  }
-
-  unitValidateInput(event: Event) {
-    const inputElement = event.target as HTMLInputElement;
-    let inputValue = inputElement.value;
-  
-    const pattern = /^[0-9]+(\.[0-9]{0,5})?$/;
-  
-    if (pattern.test(inputValue)) {
-      inputValue = inputElement.value;
-    } else {
-      inputValue = inputValue.replace(/[^0-9.]/g, '');  
-  
-      const decimalIndex = inputValue.indexOf('.');
-      if (decimalIndex !== -1) {
-        const decimalPart = inputValue.slice(decimalIndex + 1);
-        if (decimalPart.length > 5) {
-          inputValue = inputValue.slice(0, decimalIndex + 6); 
-        }
-      }
-  
-      inputElement.value = inputValue;
-      inputValue = inputElement.value;
-    }
   }
 }
