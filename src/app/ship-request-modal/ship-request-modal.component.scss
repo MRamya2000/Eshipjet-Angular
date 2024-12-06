@@ -717,7 +717,9 @@
   cursor: pointer;
   padding-top: 5px;
 }
-
+.pt-10{
+  padding-top: 10px !important;
+}
 .btn-get {
   font-size: 16px;
   font-weight: 400;
@@ -742,6 +744,9 @@
   background-color: #404040 !important;
   color:#fff !important;
   border:1px solid #fff !important;
+  animation: none !important;
+  transform: none !important;
+  box-shadow: none !important;
 }
 .special-txtbox {
   width: 645px;
@@ -815,6 +820,9 @@ label {
   background-color: #4ea732 !important;
   border: 1px solid #4ea732 !important;
   color: #fff !important;
+  animation: none !important;
+    transform: none !important;
+    box-shadow: none !important;
 }
 .attachment-icon-css {
   position: relative;
