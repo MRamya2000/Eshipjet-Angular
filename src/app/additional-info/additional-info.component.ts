@@ -36,6 +36,7 @@ export class AdditionalInfoComponent {
   ];
   additionalInfo:any;
   defaultLocationDetails: any;
+  invoiceNumberFromServiceFlag: boolean = false;
 
   constructor(
     private defaultLocationService: DefaultLocationService,
@@ -47,6 +48,7 @@ export class AdditionalInfoComponent {
       this.sharedService.invoiceNumber$.subscribe(number => {
         if (number){
           this.additionalInfo.InvoiceNo = number;
+          this.invoiceNumberFromServiceFlag = true;
         }
 
       });
@@ -54,10 +56,13 @@ export class AdditionalInfoComponent {
 
   ngOnChanges(changes: SimpleChanges): void {
     console.log(this.shipment);
-    if(this.additionalInfo && this.additionalInfo.InvoiceNo != undefined)
+    if(this.additionalInfo && this.additionalInfo.InvoiceNo != undefined && !this.invoiceNumberFromServiceFlag)
     {
       this.additionalInfo.InvoiceNo = this.shipment?.HeaderInfo.InvoiceNumber || this.shipment?.HeaderInfo.Invoices || "";
       console.log(this.additionalInfo.InvoiceNo);
+    }
+    else{
+      this.invoiceNumberFromServiceFlag = false;
     }
     if (changes['shipment'] && this.shipment) {
       this.additionalInfo.InsuranceAmount= this.shipment?.HeaderInfo?.InsuranceAmount ?? '';
@@ -69,6 +74,7 @@ export class AdditionalInfoComponent {
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.resetForm();
+      this.invoiceNumberFromServiceFlag = false;
     }
   }
 

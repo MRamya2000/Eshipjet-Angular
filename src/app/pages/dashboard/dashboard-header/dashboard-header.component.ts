@@ -632,7 +632,7 @@ export class DashboardHeaderComponent implements OnInit {
   searchId: number;
   ngOnInit() {
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
-    
+    this.sharedService.updateInvoiceNumber(null);
     const payload = {
       "locationid": this.locationId,
       "defaultmodules": [
@@ -1097,7 +1097,9 @@ export class DashboardHeaderComponent implements OnInit {
             const splitData = this.splitByInvoiceNumber(this.shipment);
             console.log("splitData",splitData);
             this.maptoConsilidationTable(splitData);
-            ;
+            if (this.shipment.HeaderInfo.Status == 'Open'){
+              this.deliveryNoChange();
+            }
           }
         }
         else {
@@ -1221,11 +1223,9 @@ export class DashboardHeaderComponent implements OnInit {
             this.warningPopup.showWarning(error.error.Message);
           }
         );
-
       } else {
         this.filterHistoryShipment(searchTerm);
       };
-
     }
   }
 
@@ -1342,6 +1342,7 @@ export class DashboardHeaderComponent implements OnInit {
   refreshForm() {
     this.triggerRefresh.emit(); // Emit event to parent
     this.rowDataFromShipRequest.setData('');
+    this.sharedService.updateInvoiceNumber(null);
     this.ngOnInit();
     this.shipment=[];
     this.form.get('searchTerm')?.setValue('');
@@ -4451,7 +4452,9 @@ private markAsChanged() {
 }
 
 deliveryNoChange(){
-  const searchValue = this.form.get('searchTerm').value;
-  this.sharedService.updateInvoiceNumber(searchValue);
+  if((this.shipment?.HeaderInfo?.Status != 'Shipped' && this.shipment?.HeaderInfo?.Status != 'Cancelled') && this.shipment){
+    const searchValue = this.form.get('searchTerm').value;
+    this.sharedService.updateInvoiceNumber(searchValue);
+  }
 }
 }
