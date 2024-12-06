@@ -62,7 +62,7 @@
                          <div class="search-container">
                            <!-- Search Input Field -->
                            <input #cursorFocus type="text" maxlength="40" formControlName="searchTerm" [(ngModel)]="searchTerm" placeholder="Search..."
-                             class="p-inputtext p-component" (keyup.enter)="searchFilter()" />
+                             class="p-inputtext p-component" (input)="deliveryNoChange()" (keyup.enter)="searchFilter()" />
                    
                            <!-- Search Icon to Trigger Popup -->
                            <i class="pi pi-search search-icon" (click)="openHistoryDialog()">
@@ -349,65 +349,16 @@
     <div class="card p-5">
         <div class="align-items-center flex-grow-0 ml-4">
             <div class="row align-items-center">
-              <!-- Input field -->
-    
-              
-              <!-- First dropdown -->
-              <!-- <div class="col-md-3">
-                <p-dropdown 
-                [(ngModel)]="selectedConnectionConsolidation" 
-                class="custom-dropdown attachment-dropdown" 
-                  [options]="connectionsConsolidations" 
-                  filter="true"
-                  placeholder="Select" 
-                  optionLabel="Name" 
-                  optionValue="Name" 
-                  #connectionDropdown  
-                  (onHide)="clearDropdownFilter(connectionDropdown)">
-                </p-dropdown>
-              </div> -->
-              
-              <!-- Second dropdown -->
-              <!-- <div class="col-md-3">
-                <p-dropdown 
-                  class="deliveryOrderCss"
-                  id="selectedFilter"
-                  [(ngModel)]="selectedFilterConsolidations" 
-                  [options]="filtersConsolidations"
-                  optionLabel="Name"
-                  optionValue="Name"
-                  placeholder="Select an option">
-                </p-dropdown>
-              </div>
-           -->
-              <!-- <div class="col-md-3">
-                <div class="input-group">
-                  <input 
-                    type="text" 
-                    class="form-control inputField" 
-                    [(ngModel)]="additionalInfo" 
-                    placeholder="Scan or Enter Shipment Order" 
-                    aria-label="Additional Info"
-                    (ngModelChange)="trimInput()"
-                    (keyup.enter)="getOpenOrders()">
-                </div>
-              </div> -->
               <div class="col-md-3">
                 <div class="input-group">
-                  <div class="search-container" style="width: 250px;">
+                  <div class="search-container" style="width: 310px;">
                     <!-- Search Input Field -->
-                    <input #cursorFocus type="text" (keyup.enter)="getOpenOrders()" (ngModelChange)="trimInput()" [(ngModel)]="additionalInfo" placeholder="Scan or Enter Shipment Order"
+                    <input #cursorFocus type="text" (keyup.enter)="getOpenOrders()" (ngModelChange)="trimInput()" [(ngModel)]="additionalInfo" placeholder="Scan or Enter Shipment ID or Cons ID"
                       class="p-inputtext p-component" (keyup.enter)="getOpenOrders()" />
             
                     <!-- Search Icon to Trigger Popup -->
                     <i class="pi pi-search search-icon" (click)="openDialog()">
                     </i>
-            
-                    <!-- test -->
-            
-                    <!-- HISTORY FILTER PANEL-->
-            
-            
                     <p-overlayPanel #historyop [showCloseIcon]="true" [dismissable]="true" [style]="{width: '450px'}">
             
                       <div class="grid p-fluid">
@@ -456,11 +407,6 @@
             
             
                     </p-overlayPanel>
-            
-            
-                    <!-- HISTORY FILTER PANEL END-->
-            
-                    <!-- HISTORY OPEN & MANIFEST LIST DIALOG  openorderloading-->
                     <p-dialog [(visible)]="consolidation_dialog" [modal]="true"
                     [style]="{'width': '77%', 'height': '81vh'}" showHeader="false"  styleClass="p-fluid shipHistoryPopup">
                   
@@ -490,20 +436,28 @@
               
               <!-- Button -->
               <div class="col-md-3 text-md-right" style="margin-left: -4rem;">
-                <button 
+                <button   
                   [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
                   style="margin-right: 20px;"
                   [disabled]="disableBtnConsolidation"
                   class="btn btn-primary frieghtReviewBtn ml-4" 
                   (click)="getOpenOrders()">Get Details
                 </button>
-                <button 
+                <button *ngIf="!isrecentShipmentsBtn"  
                 [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
                 style="border: 1px solid #DA4345 !important;background-color: #DA4345 !important;"
                 [disabled]="!isInputValid() && shipbtnDisable"
                 class="btn btn-primary frieghtReviewBtn" 
                 (click)="clearData()">Clear
               </button>
+              <button *ngIf="isrecentShipmentsBtn" 
+              [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
+              style="border: 1px solid #DA4345 !important;background-color: #DA4345 !important;"
+              [disabled]="!isInputValid() && shipbtnDisable"
+              class="btn btn-primary frieghtReviewBtn" 
+              (click)="resetData()">Reset
+            </button>
+             
               </div>
               <div *ngIf="consolidationShipRequests?.[0]?.ShipTo?.CONTACT" class="col-md-3 text-md-right">
                 <span class="consolidation-text">
@@ -511,17 +465,8 @@
                 </span>
                 
               </div>
-              <div *ngIf="consolidatedID != ''" class="col-md-3 text-md-right">
-                <span class="consolidation-text">
-                  Consolidation ID : {{ consolidatedID }}
-                </span>
-                
-              </div>
             </div>          
         </div>
-
-        <!-- <button [ngClass]="{'disabled-btn': !voidBtnEnable}" [disabled]="!voidBtnEnable"
-                class="frieghtReviewBtn" (click)="cancelShipment()">Void Now</button> -->
     </div>  
   </div>  
 
@@ -612,23 +557,24 @@
     </div>
     </p-overlayPanel>
   </div>
-  <!-- <ng-template pTemplate="footer">
-    <div class="p-d-flex footer-save">
-      <button  class="frieghtCancelBtn">Consolidate</button>
-      <button  class="frieghtCancelBtn">Cancel</button>
-    </div>
-  </ng-template> -->
   <ng-template pTemplate="footer">
     <div>
       <button style="float: left;" (click)="closeAndMapData()" class="frieghtCancelBtn">Close</button>
-      <button 
+      <button *ngIf="!isrecentShipmentsBtn" 
       [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
       style="border: 1px solid #DA4345 !important;background-color: #DA4345 !important;"
       [disabled]="disableBtnConsolidation"
       class="btn btn-primary frieghtReviewBtn" 
       (click)="clearData()">Delete All
-    </button>
-      <button [disabled]="disableBtnConsolidation" class="frieghtReviewBtn" (click)="consolidate()">Create Consolidation</button>
+      </button>
+      <button *ngIf="!isrecentShipmentsBtn" 
+  [disabled]="disableBtnConsolidation || isAPILoading"
+  class="frieghtReviewBtn"
+  (click)="isConsolidated ? updateConsolidationDataAPI() : consolidate()"
+>
+  {{ isConsolidated ? 'Update Consolidation' : 'Create Consolidation' }}
+</button>
+
     </div>
   </ng-template>
   

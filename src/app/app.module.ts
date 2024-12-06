@@ -199,6 +199,9 @@ import { CarrierAccountConfigComponent } from './carrier-account-config/carrier-
 import { DefaultConfigurationComponent } from './default-configuration/default-configuration.component';
 import { ConsolidationTableComponent } from './pages/consolidation-table/consolidation-table.component';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
+import { TrackScreenComponent } from './pages/dashboard/track-screen/track-screen.component';
+import { EloginComponent } from './pages/e-login/elogin/elogin.component';
+import { EDashboardComponent } from './pages/e-login/e-dashboard/e-dashboard.component';
 
 
 @NgModule({ 
@@ -280,6 +283,9 @@ import { PdfViewerModule } from 'ng2-pdf-viewer';
         CarrierAccountConfigComponent,
         ConsolidationTableComponent,
         DefaultConfigurationComponent,
+        TrackScreenComponent,
+        EloginComponent,
+        EDashboardComponent
     ],
     bootstrap: [AppComponent], 
     imports: [

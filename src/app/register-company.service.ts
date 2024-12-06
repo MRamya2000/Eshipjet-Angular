@@ -1,31 +1,43 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import {  HttpHeaders, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RegisterCompanyService {
-  sourceurl: string = 'http://localhost:5000';
+  // sourceurl: string = 'http://localhost:3000';
 
-  constructor(private http: HttpClient) {
+  sourceurl: string = environment.serviceapiUrl;
 
-   }
-   saveCompany(record:any):Observable<any>{
 
-    alert('request received : ' + record)
+  constructor(private http: HttpClient) {}
+
+  // Register company method
+  saveCompany(record: any): Observable<any> {
+    alert('Request received: ' + JSON.stringify(record));
     const headers = {
       'content-type': 'application/json',
-      //'X-CSRF-Token': 'Fetch',
     };
-    
+
     return this.http.post(
-      this.sourceurl + '/registercompany',
+      this.sourceurl + '/elogin/register',
       record,
-      {
-        headers,
-      })
-    }
-      
+      { headers }
+    );
+  }
+
+  // Login method
+  processLogin(credentials: any): Observable<any> {
+    const headers = {
+      'content-type': 'application/json',
+    };
+
+    return this.http.post(
+      this.sourceurl + '/elogin/login',
+      credentials,
+      { headers }
+    );
+  }
 }
