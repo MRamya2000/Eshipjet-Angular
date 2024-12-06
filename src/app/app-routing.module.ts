@@ -45,11 +45,17 @@ import { QuoteNowComponent } from './pages/dashboard/quote-now/quote-now.compone
 import { EtradeDocumentComponent } from './masterdata/etrade-document/etrade-document.component';
 import { CarrierAccountConfigComponent } from './carrier-account-config/carrier-account-config.component';
 import { DefaultConfigurationComponent } from './default-configuration/default-configuration.component';
+import { EloginComponent } from './pages/e-login/elogin/elogin.component';
+import { EDashboardComponent } from './pages/e-login/e-dashboard/e-dashboard.component';
 
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
-  { path: 'slogin', component: SloginComponent },
+  { path: 'slogin', component: SloginComponent },  { path: 'elogin', component: EloginComponent },      {
+    path: 'e-DashBoards',
+    component: EDashboardComponent,
+    pathMatch: 'full',
+  },
   { path: 'blogin', component: bLoginComponent },
   { path: 'payment', component: PaymentComponent },
   {
@@ -350,6 +356,7 @@ const routes: Routes = [
         pathMatch: 'full',
         data:{masterName: 'countriesMaster'}
       },
+
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,
