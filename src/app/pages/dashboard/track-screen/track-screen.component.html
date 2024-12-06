@@ -1,6 +1,6 @@
 <div class="grid-dev-sec">
 
-    <div  *ngIf="isDataLoaded">
+    <div  *ngIf="(trackDetails != undefined && trackDetails.length > 0 && isDataLoaded)">
             <div class="icon-container">
                 <div style="right: 5px; position: absolute; z-index: 10; top: 0px;">
                     <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
@@ -14,7 +14,7 @@
     </div>
 </div>
 
-<p class="mt-5" style="text-align: center;" *ngIf="(trackDetails != undefined && trackDetails.length === 0 && !isDataLoaded)">
+<p class="mt-5" style="text-align: center;" *ngIf="(trackDetails == undefined || trackDetails.length === 0)">
     <span class="text-center mr-5" style="color: #999;
     font-size: 18px;
     font-weight: 450;

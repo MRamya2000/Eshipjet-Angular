@@ -57,11 +57,11 @@ import * as QRCode from 'qrcode';
 import * as pdfMake from 'pdfmake/build/pdfMake';
 import * as pdfFonts from 'pdfmake/build/vfs_fonts';
 import * as XLSX from 'xlsx';
-
-
-(pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;import { lastValueFrom } from 'rxjs';
+import { lastValueFrom } from 'rxjs';
 import { ConfirmPopupComponent } from 'src/app/popup/confirm-popup/confirm-popup.component';
 import { DialogService } from 'primeng/dynamicdialog';
+
+(pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 
 @Component({
   selector: 'app-dashboard-header',
@@ -83,6 +83,7 @@ export class DashboardHeaderComponent implements OnInit {
   @Input() refreshFlag: boolean = false;
   startRowCount=0;
   showConsolidationDialog : boolean = false;
+  dataSourceFromShipRequestFlag: boolean = false;
   showConsolidationPopup()
   {
     if (this.connectionsConsolidations.length > 0) {
@@ -708,8 +709,10 @@ export class DashboardHeaderComponent implements OnInit {
     }
    
     if(this.searchId){
+      this.dataSourceFromShipRequestFlag = true;
       this.searchFilter();
-      this.rowDataFromShipRequest.setData('')
+      this.rowDataFromShipRequest.setData('');
+      this.dataSourceFromShipRequestFlag = false;
       }
     this.today = new Date();
     this.form.patchValue({
@@ -1193,7 +1196,7 @@ export class DashboardHeaderComponent implements OnInit {
       this.warningPopup.showWarning('Please Enter Document Number');
     } else {
       const erp = this.form.get('selectedConnection').value;
-      if (erp && !erp.startsWith('Ship Request') && ! erp.startsWith('Manual')) {
+      if (!this.dataSourceFromShipRequestFlag && !erp.startsWith('Ship Request') && ! erp.startsWith('Manual')) {
         const selectedOrderName = this.form.get('selectedFilter').value
         const orderCode=this.filters.find(item=>item.Name==selectedOrderName)?.code;
          const selectedERP = this.filteredERPOptions.find(item=> item.Name == erp);
