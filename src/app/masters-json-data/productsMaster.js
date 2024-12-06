@@ -222,13 +222,13 @@ export const productsMaster = {
           {
             name: "UnitCost",
             label: 'Unit Cost',
-            type: 'number',
+            type: 'text',
             onChangeFlag: true
           },
           {
             name: "UnitWeight",
             label: 'Unit Weight',
-            type: 'number',
+            type: 'text',
             onChangeFlag: true
           },
           {

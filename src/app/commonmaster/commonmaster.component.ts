@@ -590,54 +590,45 @@ unitValidateInput(event: Event, fieldName: string) {
   const inputElement = event.target as HTMLInputElement;
   let inputValue = inputElement.value;
 
-  // if (inputValue.startsWith(".")) {
-  //   inputValue = "0" + inputValue;  
-  // }
+  if (inputValue.startsWith(".")) {
+    inputValue = "0" + inputValue;  
+  }
 
-  const pattern = /^[0-9]+(\.[0-9]{0,5})?$/;
+  const pattern = /^[0-9]+(\.[0-9]+)?$/;
 
   if (pattern.test(inputValue)) {
     this.masterFormData[fieldName] = inputValue;
   } else {
     inputValue = inputValue.replace(/[^0-9.]/g, '');  
-    // const decimalCount = (inputValue.match(/\./g) || []).length;
+    const decimalCount = (inputValue.match(/\./g) || []).length;
 
-    // if (decimalCount > 1) {
-    //   inputValue = inputValue.substring(0, inputValue.lastIndexOf('.'));  
-    // }
-
-    const decimalIndex = inputValue.indexOf('.');
-    if (decimalIndex !== -1) {
-      const decimalPart = inputValue.slice(decimalIndex + 1);
-      if (decimalPart.length > 5) {
-        inputValue = inputValue.slice(0, decimalIndex + 6);  // Keep only up to 5 decimal places
-      }
+    if (decimalCount > 1) {
+      inputValue = inputValue.substring(0, inputValue.lastIndexOf('.'));  
     }
-
     inputElement.value = inputValue;
     this.masterFormData[fieldName] = inputValue;
   }
 }
 
 
-// quantityInputChange(event: Event, fieldName: string) {
-//   const inputElement = event.target as HTMLInputElement;
-//   const inputValue = inputElement.value;
+quantityInputChange(event: Event, fieldName: string) {
+  const inputElement = event.target as HTMLInputElement;
+  const inputValue = inputElement.value;
   
-//   const pattern = /^[0-9Xx]*$/;
+  const pattern = /^[0-9Xx]*$/;
  
-//   if(pattern.test(inputValue)) {
-//     this.masterFormData[fieldName] = inputValue;
-//   }
-// }
+  if(pattern.test(inputValue)) {
+    this.masterFormData[fieldName] = inputValue;
+  }
+}
 
 
-// validateQuantityInput(event: KeyboardEvent) {
-//   const inputChar = String.fromCharCode(event.charCode);
-//   if (!/^[0-9]*$/.test(inputChar)) {
-//     event.preventDefault();
-//   }
-// }
+validateQuantityInput(event: KeyboardEvent) {
+  const inputChar = String.fromCharCode(event.charCode);
+  if (!/^[0-9]*$/.test(inputChar)) {
+    event.preventDefault();
+  }
+}
 
 dimensionsLWHInputChange(event: Event, fieldName: string) {
   const inputElement = event.target as HTMLInputElement;

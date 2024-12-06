@@ -1887,43 +1887,11 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     };
     this.products.push(newRow);
   }
-  
   validateInput(event: KeyboardEvent) {
     const inputChar = String.fromCharCode(event.charCode);
     if (!/^[0-9]*$/.test(inputChar)) {
       event.preventDefault();
     }
-  }
-
-  unitValidateInput(event: Event) {
-    const inputElement = event.target as HTMLInputElement;
-    let inputValue = inputElement.value;
-  
-    const pattern = /^[0-9]+(\.[0-9]{0,5})?$/;
-  
-    if (pattern.test(inputValue)) {
-      inputValue = inputElement.value;
-    } else {
-      inputValue = inputValue.replace(/[^0-9.]/g, '');  
-  
-      const decimalIndex = inputValue.indexOf('.');
-      if (decimalIndex !== -1) {
-        const decimalPart = inputValue.slice(decimalIndex + 1);
-        if (decimalPart.length > 5) {
-          inputValue = inputValue.slice(0, decimalIndex + 6); 
-        }
-      }
-  
-      inputElement.value = inputValue;
-      inputValue = inputElement.value;
-    }
-  }
-
-
-  currencyInputUppercase(event: Event) {
-    const inputElement = event.target as HTMLInputElement;
-    const inputValue = inputElement.value;
-    inputElement.value = inputValue.toUpperCase(); 
   }
 
   dimensionValidateInput(event: Event, rowIndex, objectName) {
