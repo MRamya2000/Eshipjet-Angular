@@ -275,7 +275,7 @@
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText type="number" [(ngModel)]="item.weight" />
+                    <input pInputText type="number" [(ngModel)]="item.weight" step="0.1" (input)="unitValidateInput($event)" />
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
@@ -288,7 +288,7 @@
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText type="number" [(ngModel)]="item.totalQuantity" (input)="onChangeCustomDecVal()"/>
+                    <input pInputText type="number" [(ngModel)]="item.totalQuantity" step="0.1" (input)="onChangeCustomDecVal($event)"/>
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
@@ -301,7 +301,7 @@
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText type="number" [(ngModel)]="item.unitValue" (input)="onChangeCustomDecVal()" />
+                    <input pInputText type="number" [(ngModel)]="item.unitValue" step="0.1" (input)="onChangeCustomDecVal($event)" />
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
