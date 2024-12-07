@@ -388,27 +388,23 @@ export class UserRolesComponent implements OnInit {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 6
         },
-        "TrackNow": {
-          "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 6
-        },
-        "Manifest": {
-          "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 7
-        },"Scan&Ship": {
+        "scan&ship": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 8
-        },"RFIDNexus": {
+        },
+        "RFIDnexus": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 9
-        },"Reports": {
+        },
+        "reports": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 10
-        },"Returns": {
+        },
+        "returns": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 11
         },
-        "RoutingGuide": {
+        "routingguide": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 12
         },

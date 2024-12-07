@@ -190,20 +190,20 @@ export class AppTopBarComponent implements OnDestroy {
   ]
 
   sideMenuDetails:any=[
-    {Name: 'Orders', header:'Orders', path: '/home/orders', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/order_icon.png', icon: 'pi pi-bookmark'},
-    {Name: 'ShipRequest', header:'Ship Request / Label', path: '/home/shiprequest', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/shiprequest_icon.png', icon: 'pi pi-bookmark'},
-    {Name: 'Ship', header:'Ship Now', path: '/home/shipnow', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/shipnow_icon.png', icon: 'pi pi-bookmark'},
-    {Name: 'Quote Now', header:'Quote Now', path: '/home/quoteNow', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/quotenow.png', icon: 'pi pi-bookmark'},
-    {Name: 'Track Now', header:'Track Now', path: '/home/TrackShipment', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/track_icon.png', icon: 'pi pi-bookmark'},
-    {Name: 'Manifest', header:'Manifest', path: '/home/Manifest', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/track_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'orders', header:'Orders', path: '/home/orders', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/order_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'shiprequest', header:'Ship Request / Label', path: '/home/shiprequest', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/shiprequest_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'shipments', header:'Ship Now', path: '/home/shipnow', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/shipnow_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'quotenow', header:'Quote Now', path: '/home/quoteNow', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/quotenow.png', icon: 'pi pi-bookmark'},
+    {Name: 'tracknow', header:'Track Now', path: '/home/TrackShipment', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/track_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'manifest', header:'Manifest', path: '/home/Manifest', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/track_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'AES', header:'AES Direct', path: '/home/aesdirect', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/track_icon.png', icon: 'pi pi-bookmark'},
-    {Name: 'Scan & Ship', header:'Scan & Ship', path: '/home/quickShip', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/quickship_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'scan&ship', header:'Scan & Ship', path: '/home/quickShip', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/quickship_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'BatchShip', header:'Batch Ship', path: '/home/BatchShip', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/batchship_icon.png', icon: 'pi pi-bookmark'},
-    {Name: 'RFID Nexus', header:'RFID Nexus', path: '/home/rfid', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/RFID_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'RFIDnexus', header:'RFID Nexus', path: '/home/rfid', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/RFID_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'DashBoards', header:'Dashboard', path: '/home/DashBoards', visible: true, viewAccess: true, writeAccess: true, img: 'assets/images/dashboard_icon.png', icon: 'pi pi-bookmark'},
-    {Name: 'Reports', header:'Reports', path: '/home/Reports', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/dashboard_icon.png', icon: 'pi pi-bookmark'},
-    {Name: 'Returns', header:'Returns', path: '/home/returns', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
-    {Name: 'Routing Guide', header:'Routing Guide', path: '/home/routingguide', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'reports', header:'Reports', path: '/home/Reports', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/dashboard_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'returns', header:'Returns', path: '/home/returns', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'routingguide', header:'Routing Guide', path: '/home/routingguide', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
    ]
 
 
