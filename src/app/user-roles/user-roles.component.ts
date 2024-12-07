@@ -342,11 +342,11 @@ export class UserRolesComponent implements OnInit {
         ,'allViewAccess': false, 'allWriteAccess': false
       },
       "modules": {
-        "Orders": {
+        "orders": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 1
         },
-        "ShipRequest": {
+        "shiprequest": {
           "International Shipments": {
             "viewAccess": false,
             "writeAccess": false, 'orderFlow': ''
@@ -359,12 +359,12 @@ export class UserRolesComponent implements OnInit {
           "writeAccess": false, 'orderFlow': 2,
           'allViewAccess': false, 'allWriteAccess': false
         },
-        "Ship": {
+        "shipments": {
           "Consolidation": {
             "viewAccess": false,
             "writeAccess": false, 'orderFlow': ''
           },
-          "International Shipments": {
+          "InternationalShipments": {
             "viewAccess": false,
             "writeAccess": false, 'orderFlow': ''
           },
@@ -376,15 +376,15 @@ export class UserRolesComponent implements OnInit {
           "writeAccess": false, 'orderFlow': 3
           , 'allViewAccess': false, 'allWriteAccess': false
         },
-        "Quote Now": {
+        "quotenow": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 4
         },
-        "AES": {
+        "tracknow": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 5
         },
-        "BatchShip": {
+        "manifest": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 6
         },
@@ -421,14 +421,31 @@ export class UserRolesComponent implements OnInit {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 1
         },
-        "Manifest": {
+        "aes": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 2
+          "writeAccess": false, 'orderFlow': 7
         },
-        "Analytics": {
+        "scanship": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 3
-        }, 'allViewAccess': false, 'allWriteAccess': false
+          "writeAccess": false, 'orderFlow': 8
+        }, 
+        "batchship": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 9
+        },
+        "rfid": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 10
+        },
+        "reports": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 11
+        },
+        "returns": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 12
+        },
+        'allViewAccess': false, 'allWriteAccess': false
       },
       "CreatedUser": this.userContext.body.user_id,
       "UpdatedUser": this.userContext.body.user_id,

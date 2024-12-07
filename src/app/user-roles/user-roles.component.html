@@ -105,6 +105,8 @@
             </table>
 
             <p-accordion>
+
+              <!-- Modules Section -->
               <p-accordionTab header="">
                 <ng-template pTemplate="header">
                   <div class="header-content">
@@ -217,35 +219,6 @@
                 </table>
               </p-accordionTab>
 
-              <!-- Reports Section -->
-              <p-accordionTab header="">
-                <ng-template pTemplate="header">
-                  <div class="header-content">
-                    <span style="width: 13.5vw;">Reports</span>
-                    <p-checkbox (click)="$event.stopPropagation()" [style]="{'width': '9.4vw'}"
-                      [(ngModel)]="roleFormData.reports.allViewAccess"
-                      (onChange)="toggleSection('reportsList', 'viewAccess','', roleFormData.reports.allViewAccess)"
-                      binary="true"></p-checkbox>
-                    <p-checkbox (click)="$event.stopPropagation()" [(ngModel)]="roleFormData.reports.allWriteAccess"
-                      (onChange)="toggleSection('reportsList', 'writeAccess','', roleFormData.reports.allWriteAccess)"
-                      binary="true"></p-checkbox>
-                  </div>
-                </ng-template>
-                <table class="access-table accordion-table">
-                  <tbody>
-                    <ng-container *ngFor="let entry of roleFormData.reports | keyvalue">
-                      <tr *ngIf=" entry.key != 'allWriteAccess' && entry.key != 'allViewAccess'">
-                        <td style="text-align: left;">{{ entry.key }}</td>
-                        <td><p-checkbox [(ngModel)]="entry.value['viewAccess']" (onChange)="reportViewAccessOnChange()"
-                            binary="true"></p-checkbox></td>
-                        <td><p-checkbox [(ngModel)]="entry.value['writeAccess']" (onChange)="reportWriteAccessOnChange()"
-                            binary="true"></p-checkbox></td>
-                        <td><input pInputText [(ngModel)]="entry.value['orderFlow']" class="textfieldstyling" /></td>
-                      </tr>
-                    </ng-container>
-                  </tbody>
-                </table>
-              </p-accordionTab>
             </p-accordion>
           </div>
         </div>
