@@ -399,9 +399,7 @@
 
 .menu-items-css > li {
   cursor: pointer;
-  // border-bottom: 1px solid #D9D9D9;
-  // width: 90%;
-  width: 112%;
+  border-bottom: 1px solid #D9D9D9;
   display: inline-block;
 }
 
@@ -410,7 +408,7 @@
 }
 
 .mastersScreensCss {
-  min-width: 650px !important;
+  min-width: 700px !important;
   border-radius: 8px !important;
   // height: 402px;
   height: auto;
@@ -427,7 +425,7 @@
 
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul {
   top: 42px !important;
-  right: -21px !important;
+  right: -72px !important;
   padding: 3px 12px !important;
 }
 
@@ -1166,6 +1164,7 @@ font-family: AvenirNextCyrMedium !important;
   grid-template-columns: repeat(4, 1fr); /* 4 equal-width columns */
   grid-gap: 15px;                 /* Space between items */
   padding: 20px;
+  border-right: none;
 }
 
 // /* Optional: Responsive adjustments (e.g., fewer columns on small screens) */

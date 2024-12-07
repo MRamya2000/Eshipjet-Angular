@@ -249,7 +249,7 @@ labelTypeOptions=[
   costCenterCode:any;
   filteredLocationId: string;
   masterEditAccessFlag: any;
-  MasterButtonLabel: string;
+  MasterButtonLabel = 'View';
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -285,9 +285,8 @@ labelTypeOptions=[
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     const navigation = this.masterAccessData.getState();
-    if (navigation && navigation['data']) {
-      this.masterEditAccessFlag = navigation['data'].writeAccess;
-      console.log(navigation['data']);
+    if (navigation && navigation['roleData']) {
+      this.masterEditAccessFlag = navigation['roleData'].writeAccess;
     }
     this.resetForm();
     // this.locationData = this.storageService.getItem('data');

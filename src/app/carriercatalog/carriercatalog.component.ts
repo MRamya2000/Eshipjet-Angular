@@ -130,7 +130,7 @@ export class CarrierCatalogComponent {
   costCenterDetails: any;
   xLocationId: any;
   masterEditAccessFlag: any;
-  MasterButtonLabel: string;
+  MasterButtonLabel = 'View';
   constructor(
     private xfservice: ERPSHIPService,
     private zIndexService : ZIndexService,
@@ -180,9 +180,8 @@ export class CarrierCatalogComponent {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     const navigation = this.masterAccessData.getState();
-    if (navigation && navigation['data']) {
-      this.masterEditAccessFlag = navigation['data'].writeAccess;
-      console.log(navigation['data']);
+    if (navigation && navigation['roleData']) {
+      this.masterEditAccessFlag = navigation['roleData'].writeAccess;
     }
 
     const payload = {

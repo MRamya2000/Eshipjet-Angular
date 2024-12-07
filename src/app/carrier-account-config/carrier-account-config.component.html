@@ -26,7 +26,7 @@
                 </div>
             </div>
         </div>
-        <app-config-table *ngIf="isDataLoaded" [displayedData]="carrierAccountData" [columns]="finalColumns" [MasterFlag]="masterEditAccessFlag" [MasterButtonLabel]="MasterButtonLabel"
+        <app-config-table *ngIf="isDataLoaded" [displayedData]="carrierAccountData" [columns]="finalColumns" [MasterFlag]="true" [MasterButtonLabel]="MasterButtonLabel"
             [sharedViewFunction]="editcarrierAccount.bind(this)" [ConfigKey]="ConfigKey"></app-config-table>
 
 
@@ -40,7 +40,7 @@
             <div class="col-10 py-0">
                 <h4 class="mb-0" *ngIf="!isEditFlag && masterEditAccessFlag">Add Carrier Configuration</h4>
                 <h4 class="mb-0" *ngIf="isEditFlag && masterEditAccessFlag">Update Carrier Configuration</h4>
-                <h4 class="mb-0" *ngIf="masterEditAccessFlag">View Carrier Configuration</h4>
+                <h4 class="mb-0" *ngIf="!masterEditAccessFlag">View Carrier Configuration</h4>
 
             </div>
             <div class="close-icon-container-small" (click)="handleSidebarHide()">

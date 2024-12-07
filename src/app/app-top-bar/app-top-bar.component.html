@@ -150,7 +150,7 @@
     </li>
 
     <li #masters [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === masters}">
-      <a href="#" (click)="appMain.onTopbarItemClick($event,masters)">
+      <a href="#" (click)="appMain.onTopbarItemClick($event,masters)" *ngIf="masterAccessFlag">
         <i class="topbar-icon pi pi-cog hoverEffect1" styleClass="p-button-rounded p-button-text"
           [ngStyle]="isDarkTheme() ? { 'color': 'rgb(180 180 180)'}:{}"></i>
         <span class="topbar-item-name"></span>
@@ -163,56 +163,9 @@
                 <a (click)="reloadCurrentRoute(master)">
                   <span>{{ master.header }}</span>
                 </a>
-                <div style="border-bottom: 1px solid #D9D9D9;"></div>
               </li>
             </ul>
-            <!-- <ul class="menu-items-css rightline" style="list-style-type: none;padding-left: 0px;">
-              <li role="menuitem" *ngFor="let master of masterMenuDetails | visibleColumns"><a (click)="reloadCurrentRoute(master.path)"><span>{{master.header}} </span></a></li>
-            </ul> -->
           </div>
-            <!-- <ul class="menu-items-css rightline" style="list-style-type: none;padding-left: 0px;">
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/location')"><span>Locations </span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/addressbook')"><span>Address Book </span></a>
-              </li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/users')"><span>Users</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/roles')"><span>Roles</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/carriercatalog')"><span>Carrier Catalog</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/carrierconfiguration')"><span>Carrier Accounts
-                  </span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/costcenter')"><span>Cost Centers</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/shipmentstatus')"><span>Statuses</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/products')"><span>Products</span></a></li>
-              <li role="menuitem" style="border: none !important;"><a
-                  (click)="reloadCurrentRoute('/home/packagetypes')"><span>Package Types</span></a></li>
-            </ul>
-          </div>
-          <div class="col">
-            <ul class="menu-items-css rightline" style="list-style-type: none;padding-left: 0px; margin-left: 8px;">
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/thirdparty')"><span>Third Party</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/ltlclass')"><span>LTL Classes</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/nmfc')"><span>NMFC</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/mot')"><span>MOT</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/orderTypes')"><span>Order Types</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/incoterms')"><span>Incoterms</span></a></li>
-              <li role="menuitem"><a><span>Tracking Range</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/dimensions')"><span>Dimensions</span></a></li>
-              <li role="menuitem" style="border: none !important;"><a
-                  (click)="reloadCurrentRoute('/home/paymenttypes')"><span>Payment Types</span></a></li>
-            </ul>
-          </div>
-          <div class="col">
-            <ul class="menu-items-css" style="list-style-type: none;padding-left: 0px; margin-left: 8px;">
-              <li role="menuitem"><a><span>Company Settings</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/smtpconfiguration')"><span>SMTP
-                    Configuration</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/erp')"><span>ERP Configuration</span></a></li>
-              <li role="menuitem"><a (click)="openDefaultConfig()"><span>Default
-                    Configuration</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/countrylist')"><span>Countries</span></a></li>
-              <li role="menuitem" style="border: none !important;"><a
-                  (click)="reloadCurrentRoute('/home/EUCountrylist')"><span>EU Countries</span></a></li>
-            </ul>
-          </div> -->
         </div>
       </ul>
     </li>
@@ -239,232 +192,25 @@
       </div>
     </div>
     <div class="fields-container">
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/orders')"
-        routerLink='/home/orders'>
+      <ng-container *ngFor="let menu of sideMenuDetails | visibleColumns, let i = index">
+        <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute(menu)"
+        routerLink={{menu.path}}>
         <div class="d-flex">
           <div class="field-icon">
-            <img src="assets/images/order_icon.png" alt="Edit">
+            <img src={{menu.img}} alt="Edit">
           </div>
-          <div class="sidenav-title">Orders</div>
+          <div class="sidenav-title">{{menu.header}}</div>
         </div>
-        <i class="pi pi-bookmark"></i>
+        <i class={{menu.icon}}></i>
       </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/shiprequest')"
-        routerLink='/home/shiprequest'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/shiprequest_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Ship Request / Label</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-
-
-      <div class="wrap">
+      <div class="wrap" *ngIf="(i+1)%2==0">
         <div class="links">
           <div class="dot"></div>
           <div class="dot"></div>
           <div class="dot"></div>
         </div>
       </div>
-
-
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/shipnow')"
-        routerLink='/home/shipnow'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/shipnow_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Ship Now </div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quoteNow')"
-        routerLink='/home/quoteNow'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/quotenow.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Quote Now</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/TrackShipment')"
-        routerLink='/home/TrackShipment'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/track_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Track Now</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-
-      <div class="wrap">
-        <div class="links">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-        </div>
-      </div>
-
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/Manifest')"
-        routerLink='/home/Manifest'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/track_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Manifest</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/aesdirect')"
-        routerLink='/home/aesdirect'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/track_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">AES Direct</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="wrap">
-        <div class="links">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-        </div>
-      </div>
-      <!-- <div class="wrap">
-              <div class="links">
-                <div class="dot"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-              </div>
-            </div> -->
-
-
-
-
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quickShip')"
-        routerLink='/home/quickShip'>
-
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/quickship_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Scan & Ship</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/BatchShip')"
-        routerLink='/home/BatchShip'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/batchship_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Batch Ship</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-
-
-      <div class="wrap">
-        <div class="links">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-        </div>
-      </div>
-      <!-- <div class="wrap">
-              <div class="links">
-                <div class="dot"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-              </div>
-            </div> -->
-
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/rfid')"
-        routerLink='/home/rfid'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/RFID_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">RFID Nexus</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <!-- <div class="wrap">
-                  <div class="links">
-                    <div class="dot"></div>
-                    <div class="dot"></div>
-                    <div class="dot"></div>
-                  </div>
-                </div> -->
-      <div class="wrap">
-        <div class="links">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-        </div>
-      </div>
-
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/DashBoards')"
-        routerLink='/home/DashBoards'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/dashboard_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Dashboard</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/Reports')"
-        routerLink='/home/Reports'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/dashboard_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Reports</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="wrap">
-        <div class="links">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-        </div>
-      </div>
-      <!-- <div class="wrap">
-                  <div class="links">
-                    <div class="dot"></div>
-                    <div class="dot"></div>
-                    <div class="dot"></div>
-                  </div>
-                </div> -->
-
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/returns')"
-        routerLink='/home/returns'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/returns_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Returns</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="sidenav-field" style="display: none;" routerLinkActive="active-link"
-        (click)="reloadCurrentRoute('/home/routingguide')" routerLink='/home/routingguide'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/returns_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Routing Guide</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
+      </ng-container>
     </div>
   </div>
 </div>

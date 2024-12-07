@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import * as CryptoJS from 'crypto-js';
+
 
 @Injectable({
   providedIn: 'root'
@@ -28,6 +30,11 @@ export class SharedService {
 
   private fromUrlSubject = new BehaviorSubject<any>(null);
   fromUrlSubject$ = this.fromUrlSubject.asObservable();
+
+  private roleDetailsSubject = new BehaviorSubject<any>(null);
+  roleDetails$ = this.roleDetailsSubject.asObservable();
+
+
   shipmentCountryDetail: any;
   plantedLocationDetail: any;
   userRoleAccessDetail: any;
@@ -40,6 +47,10 @@ export class SharedService {
 
   updateInvoiceNumber(shipment: any): void {
     this.invoiceNumber.next(shipment);
+  }
+
+  updateRoleDetails(shipment: any): void {
+    this.roleDetailsSubject.next(shipment);
   }
 
   updateTrackingStatus(trackingStatus: any): void {
@@ -112,5 +123,44 @@ export class SharedService {
 
   getDashboardTableDetail() {
     return this.dashboardTablenDetail;
+  }
+
+
+  private encryptionKey = 'n6xEPeoH2gC3RQYZHL98nL5BHV8v0VqaHmpYFFh0DdQ=';
+
+   encryptArray(array: any[]): string {
+    const jsonString = JSON.stringify(array);
+    const encryptedData = CryptoJS.AES.encrypt(jsonString, this.encryptionKey).toString();
+    return encryptedData;
+  }
+
+  decryptArray(encryptedData: string) {
+    if(encryptedData){
+      const bytes = CryptoJS.AES.decrypt(encryptedData, this.encryptionKey);    
+      const decryptedString = bytes.toString(CryptoJS.enc.Utf8);      
+      if (decryptedString) {
+        return JSON.parse(decryptedString);
+      } else {
+        console.error('Decryption failed or the data is corrupted.');
+        return [];
+      }
+    }
+  }
+
+  private mappedRoleDetailsSubject = new BehaviorSubject<any>(this.getStoredRoleDetails());
+  mappedRoleDetails$ = this.mappedRoleDetailsSubject.asObservable();
+
+  private getStoredRoleDetails() {
+    const storedData = window.sessionStorage.getItem('roleAccessData');
+    return this.decryptArray(storedData)
+  }
+
+  private setStoredRoleDetails(data: any) {
+    window.sessionStorage.setItem('roleAccessData', this.encryptArray(data))
+  }
+
+  updateMappedRoleDetails(shipment: any): void {
+    this.setStoredRoleDetails(shipment);
+    this.mappedRoleDetailsSubject.next(shipment);
   }
 }

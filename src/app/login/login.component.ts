@@ -8,6 +8,8 @@ import { UserDataService } from '../services/user-data.service';
 import { MessageService } from 'primeng/api';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { SharedService } from '../services/ship-now/shared.service';
+import { lastValueFrom } from 'rxjs';
+import { CookieService } from 'ngx-cookie-service';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -15,7 +17,13 @@ import { SharedService } from '../services/ship-now/shared.service';
 })
 export class LoginComponent implements OnInit {
   pdfSrc = "https://eshipjetsatge.blob.core.windows.net/eshipjet-stage/yourfile.pdf"
-  constructor(private router: Router, private xfservice: ERPSHIPService,private regcomservise:RegisterCompanyService,private userContext : UserDataService,private messageService:MessageService, private sharedService: SharedService) { }
+  constructor(private router: Router, 
+    private xfservice: ERPSHIPService,
+    private regcomservise:RegisterCompanyService,
+    private userContext : UserDataService,
+    private messageService:MessageService, 
+    private sharedService: SharedService,
+    private cookieService: CookieService, ) { }
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   loginForm: any;
   submitted = false;
@@ -60,14 +68,16 @@ payload={login: "", password: ""}
     this.submitted = true;
     this.xfservice
       .processLogin(this.payload)
-      .subscribe((response) => {
+      .subscribe(async (response) => {
         console.log(response.body);
         // response.headers.keys().map((key: any) => console.log(`${key}: ${response.headers.get(key)}`));
         // console.log('JWT : ' + response.headers.get('x-token'))
         window.sessionStorage.setItem('X-Token', response.body?.key)
         let datatoSend = response.body;
-        this.sharedService.setPlantedLocationDetail(datatoSend.ConfigureRoles); 
-        delete datatoSend.ConfigureRoles;
+        if(!this.cookieService.get('role')){
+          const roleDetails = await lastValueFrom(this.xfservice.getRoleDetails({"Role":  response?.body?.Role}));
+          this.sharedService.updateRoleDetails(roleDetails); 
+        }
         console.log("datatoSend", datatoSend);
         
         // Update body to only include user_id

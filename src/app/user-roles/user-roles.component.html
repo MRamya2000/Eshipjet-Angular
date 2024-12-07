@@ -3,7 +3,7 @@
 <p-toast position="top-center" key="tc"></p-toast>
 <p-toast position="bottom-center" key="bc"></p-toast>
 
-<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="RoleSidebar.bind(this)"
+<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="RoleSidebar.bind(this)" [addButtonVisible]="masterEditAccessFlag"
   [parentResponse]="thumbnailDetails" [sharedThumbnailFunction]="filterByThumbnail.bind(this)"></app-master-thumbnail>
 
 <div class="grid-dev-sec">
@@ -21,7 +21,7 @@
         </div>
       </div>
     </div>
-    <app-config-table *ngIf="isDataLoaded" [displayedData]="roleData" [columns]="finalColumns"
+    <app-config-table *ngIf="isDataLoaded" [displayedData]="roleData" [columns]="finalColumns" [MasterFlag]="true" [MasterButtonLabel]="MasterButtonLabel"
       [sharedViewFunction]="editRole.bind(this)" [ConfigKey]="ConfigKey">
     </app-config-table>
 
@@ -36,8 +36,9 @@
   <ng-template pTemplate="header">
     <div #sidebarContent>
       <div class="siderbar-header-container">
-        <div class="font-semibold text-xl header-sec" *ngIf="!isEditFlag">Create Role</div>
-        <div class="font-semibold text-xl header-sec" *ngIf="isEditFlag">Update Role</div>
+        <div class="font-semibold text-xl header-sec" *ngIf="!isEditFlag && masterEditAccessFlag">Create Role</div>
+        <div class="font-semibold text-xl header-sec" *ngIf="isEditFlag && masterEditAccessFlag">Update Role</div>
+        <div class="font-semibold text-xl header-sec" *ngIf="!masterEditAccessFlag">Update Role</div>
         <div class="close-icon-container" (click)="handleSidebarHide()">
           <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
         </div>
@@ -97,7 +98,7 @@
                 <tr>
                   <th style="text-align: left;">Name</th>
                   <th style="text-align: left;">View Access</th>
-                  <th style="text-align: left;">Read Access</th>
+                  <th style="text-align: left;">Write Access</th>
                   <th style="text-align: left;">Order Flow</th>
                 </tr>
               </thead>
@@ -258,7 +259,7 @@
       <button (click)="handleSidebarHide()" class="frieghtCancelBtn">Cancel</button>
     </div>
 
-    <div class="p-d-flex footer-save">
+    <div class="p-d-flex footer-save" *ngIf="masterEditAccessFlag">
       <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="save()">Save</button>
       <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="edit()">Update</button>
     </div>

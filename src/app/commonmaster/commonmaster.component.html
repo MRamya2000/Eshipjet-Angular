@@ -25,7 +25,7 @@
         </div>
     </div>
     </div>
-    <app-config-table *ngIf="isDataLoaded" [displayedData]="masterPageData" [columns]="finalColumns" [MasterFlag]="masterEditAccessFlag" [MasterButtonLabel]="MasterButtonLabel"
+    <app-config-table *ngIf="isDataLoaded" [displayedData]="masterPageData" [columns]="finalColumns" [MasterFlag]="true" [MasterButtonLabel]="MasterButtonLabel"
       [sharedViewFunction]="editMasterPageData.bind(this)" [ConfigKey]="ConfigKey"></app-config-table>
   </div>
 </div>
@@ -39,7 +39,7 @@
       <div class="siderbar-header-container">
         <div class="font-semibold text-xl header-sec" *ngIf="!isEditFlag && masterEditAccessFlag">{{popupAddFormHeader}}</div>
         <div class="font-semibold text-xl header-sec" *ngIf="isEditFlag && masterEditAccessFlag">{{popupEditFormHeader}}</div>
-        <div class="font-semibold text-xl header-sec" *ngIf="masterEditAccessFlag">{{popupViewFormHeader}}</div>
+        <div class="font-semibold text-xl header-sec" *ngIf="!masterEditAccessFlag">{{popupViewFormHeader}}</div>
         <div class="close-icon-container" (click)="handleSidebarHide()">
           <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
         </div> 
