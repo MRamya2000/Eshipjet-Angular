@@ -143,7 +143,6 @@ export class UserRolesComponent implements OnInit {
       this.xLocationId = this.locationMasterData.xLocationId;
       this.loadData();
     });
-
   }
 
   loadData() {
@@ -244,7 +243,9 @@ export class UserRolesComponent implements OnInit {
     this.rolesRefreshFlag= true;
     this.addRoleFlag = true;
     this.showSidebarOverlay = true;
-    this.roleFormData = JSON.parse(JSON.stringify(data));
+    this.resetForm();
+    const formData = this.fillMissingProperties(JSON.parse(JSON.stringify(data)),this.roleFormData )
+    this.roleFormData = formData;
   }
 
   async save() {
@@ -298,7 +299,6 @@ export class UserRolesComponent implements OnInit {
       "Name": "",
       "IsActive": true,
       "masters": {
-        //"location": {
           'Locations': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 1 },
           'AddressBook': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 2 },
           'Users': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 3 },
@@ -337,8 +337,8 @@ export class UserRolesComponent implements OnInit {
           'Suppliers': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 37 },
           'SupplierLocation': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 38 },
           'SupplierUserRegistration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 39 },
-          'SupplierAdvancedRoutingGuide': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 40 }
-        //},
+          'SupplierAdvancedRoutingGuide': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 40 },
+          'DefaultConfiguration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 41 }
         ,'allViewAccess': false, 'allWriteAccess': false
       },
       "modules": {
@@ -437,6 +437,16 @@ export class UserRolesComponent implements OnInit {
     }
   }
 
+  fillMissingProperties(incoming: any, expected: any): any {
+    Object.keys(expected).forEach(key => {
+      if (incoming[key] === undefined || incoming[key] === null) {
+        incoming[key] = expected[key];
+      } else if (typeof expected[key] === 'object' && !Array.isArray(expected[key])) {
+        incoming[key] = this.fillMissingProperties(incoming[key], expected[key]);
+      }
+    });
+    return incoming;
+  }
 
   validform() {
     if (!this.roleFormData.code) {

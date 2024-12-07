@@ -1160,9 +1160,9 @@ font-family: AvenirNextCyrMedium !important;
   
 //   /* Style for the menu list */
 .menu-items-css {
-  display: grid;                  /* Use CSS Grid */
-  grid-template-columns: repeat(4, 1fr); /* 4 equal-width columns */
-  grid-gap: 15px;                 /* Space between items */
+  display: grid;                 
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 15px;
   padding: 20px;
   border-right: none;
 }
