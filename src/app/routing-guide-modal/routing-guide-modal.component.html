@@ -60,77 +60,111 @@
         <div >
             <div class="routing-header-form-sec">
                 <div class="routing-guide-header">
-                    <div class="grid m-0">
-                        <div class="col-3 pb-0 pt-0 header-item-width">
-                            <div class="grid m-0">
-                                <div class="col-4 pr-0 pb-0">
-                    <label for="applicableDays" class="lbl-css">Applicable Days</label> </div>
-                    <div class="col-8">
-                    <p-dropdown class="mx-3"
-                      id="applicableDays"
-                      [(ngModel)]="routingGuide.Header.applicableDays"
-                      optionLabel="label"
-                      [options]="" [filter]="true"
-                      name="applicableDays"
-                      placeholder="Select a Day"
-                    ></p-dropdown>
-                </div>
-                  </div>
-                  </div>
-                 
-                
-                  <!-- Priority Input (PrimeNG InputNumber) -->
-                  <div class="col-3 pb-0 pt-0 header-item-width">
-                    <div class="grid m-0">
+                  <div class="grid m-0">
+
+                    <!-- Routing Rule Name -->
+                    <div class="col-3 pb-0 pt-0 header-item-width">
+                      <div class="grid m-0">
                         <div class="col-4 pb-0">
-                    <label for="priority" class="lbl-css">Priority</label></div>
-                    <div class="col-8">
-                    <p-inputNumber
-                      id="priority"
-                      [(ngModel)]="routingGuide.Header.priority"
-                      name="priority"
-                      mode="decimal"
-                      [min]="1"
-                      [max]="100"
-                    ></p-inputNumber>
-                  </div>
-                </div>
-                  </div>
-                
-                
-                  <!-- Status/Rule Type Dropdown (PrimeNG Dropdown) -->
-                  <div class="col-3 pb-0 pt-0 header-item-width">
-                    <div class="grid m-0">
+                          <label for="RuleName" class="lbl-css">Rule Name</label>
+                        </div>
+                        <div class="col-8">
+                          <input pInputText maxlength="35" id="RuleName" [(ngModel)]="routingGuide.Header.RoutingRuleName"
+                                 class="addressline-txtbox" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-3 pb-0 pt-0 header-item-width">
+                      <div class="grid m-0">
                         <div class="col-4 pr-0 pb-0">
-                    <label for="statusRuleType" class="lbl-css">Status/Rule Type</label></div>
-                    <div class="col-8">
-                    <p-dropdown
-                      id="statusRuleType"
-                      [(ngModel)]="routingGuide.Header.statusRuleType"
-                      optionLabel="label"
-                      name="statusRuleType"
-                      placeholder="Select Status"
-                    ></p-dropdown>
-                  </div>
-                </div>
-                </div>
-                  <!-- Notes (PrimeNG Textarea) -->
-                  <div class="col-3 pb-0 pt-0 header-item-width">
-                    <div class="grid m-0">
+                          <label for="applicableDays" class="lbl-css">Applicable Days</label>
+                        </div>
+                        <div class="col-8">
+                          <p-dropdown class="mx-3"
+                                      id="applicableDays"
+                                      [(ngModel)]="routingGuide.Header.applicableDays"
+                                      optionLabel="label"
+                                      [options]="" [filter]="true"
+                                      name="applicableDays"
+                                      placeholder="Select a Day">
+                          </p-dropdown>
+                        </div>
+                      </div>
+                    </div>
+
+
+                    <!-- Priority Input (PrimeNG InputNumber) -->
+                    <div class="col-3 pb-0 pt-0 header-item-width">
+                      <div class="grid m-0">
                         <div class="col-4 pb-0">
-                    <label for="notes" class="lbl-css">Notes</label></div>
-                    <div class="col-8">
-                    <textarea
-                      id="notes"
-                      [(ngModel)]="routingGuide.Header.notes"
-                      name="notes"
-                      rows="1"
-                      class="p-inputtextarea textarea"
-                    ></textarea>
+                          <label for="priority" class="lbl-css">Priority</label>
+                        </div>
+                        <div class="col-8">
+                          <p-inputNumber id="priority"
+                                         [(ngModel)]="routingGuide.Header.priority"
+                                         name="priority"
+                                         mode="decimal"
+                                         [min]="1"
+                                         [max]="100"></p-inputNumber>
+                        </div>
+                      </div>
+                    </div>
+
+
+                    <!-- Status/Rule Type Dropdown (PrimeNG Dropdown) -->
+                    <div class="col-3 pb-0 pt-0 header-item-width">
+                      <div class="grid m-0">
+                        <div class="col-4 pr-0 pb-0">
+                          <label for="statusRuleType" class="lbl-css">Status</label>
+                        </div>
+                        <div class="col-8">
+                          <p-dropdown id="statusRuleType"
+                                      [(ngModel)]="routingGuide.Header.statusRuleType"
+                                      optionLabel="label"
+                                      name="statusRuleType"
+                                      placeholder="Select Status"></p-dropdown>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-3 pb-0 pt-0 header-item-width">
+                      <div class="grid m-0">
+                        <div class="col-4 pr-0 pb-0">
+                          <label for="statusRuleType" class="lbl-css">Active From</label>
+                        </div>
+                        <div class="col-8">
+                          <p-calendar formControlName="shipDate" [iconDisplay]="'input'" [showIcon]="true" [minDate]="today"
+                                      [dateFormat]="'mm/dd/yy'" inputId="icondisplay" />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-3 pb-0 pt-0 header-item-width">
+                      <div class="grid m-0">
+                        <div class="col-4 pr-0 pb-0">
+                          <label for="statusRuleType" class="lbl-css">Active To</label>
+                        </div>
+                        <div class="col-8">
+                          <p-calendar formControlName="shipDate" [iconDisplay]="'input'" [showIcon]="true" [minDate]="today"
+                                      [dateFormat]="'mm/dd/yy'" inputId="icondisplay" />
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Notes (PrimeNG Textarea) -->
+                    <div class="col-3 pb-0 pt-0 header-item-width">
+                      <div class="grid m-0">
+                        <div class="col-4 pb-0">
+                          <label for="notes" class="lbl-css">Notes</label>
+                        </div>
+                        <div class="col-8">
+                          <textarea id="notes"
+                                    [(ngModel)]="routingGuide.Header.notes"
+                                    name="notes"
+                                    rows="1"
+                                    class="p-inputtextarea textarea"></textarea>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                </div>
-                  </div>
-                </div>
             </div>
             <div class="shipment-deatils w-100">
                 <div class="ship w-100">
@@ -796,7 +830,7 @@
 
    
 </div>
-
+</div>
 <app-warning-popup></app-warning-popup>
 
 <script>
