@@ -133,19 +133,19 @@ export const dimensionsMaster = {
             name: "Length",
             label: 'Length (inch/cm)',
             type: 'number',
-                      
+            onChangeFlag: true         
           },
           {
             name: "Width",
             label: 'Width (inch/cm)',
             type: "number",
-            
+            onChangeFlag: true
           },
           {
             name: "Height",
             label: 'Height (inch/cm)',
             type: 'number',
-           
+            onChangeFlag: true
           },
           {
             name: "maxweight",

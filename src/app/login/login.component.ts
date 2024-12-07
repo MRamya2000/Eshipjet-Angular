@@ -14,11 +14,8 @@ import { SharedService } from '../services/ship-now/shared.service';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
-  constructor(private router: Router, private xfservice: ERPSHIPService,
-    private regcomservise:RegisterCompanyService,
-    private userContext : UserDataService,
-    private messageService:MessageService,
-    private sharedService: SharedService) { }
+  pdfSrc = "https://eshipjetsatge.blob.core.windows.net/eshipjet-stage/yourfile.pdf"
+  constructor(private router: Router, private xfservice: ERPSHIPService,private regcomservise:RegisterCompanyService,private userContext : UserDataService,private messageService:MessageService, private sharedService: SharedService) { }
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   loginForm: any;
   submitted = false;

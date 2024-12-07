@@ -250,6 +250,31 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "UOM", fieldName: "UOM", fieldType: "Textbox", editable: true, visible: false },
   ];
 
+  productInformationcolumns = [
+    // { header: "S.no", fieldName: "Sno", fieldType: "Textbox", editable: false, visible: false },
+    { header: "Item No", fieldName: "ItemNo", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Product Code", fieldName: "ProductNo", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Description", fieldName: "Description", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Qty", fieldName: "Quantity", fieldType: "Textbox", editable: true, visible: true },
+    { header: "DG", fieldName: "IsDG", fieldType: "Checkbox", editable: true, visible: false },
+    { header: 'EPC-RFID No', fieldName: 'epc', fieldType: 'Textbox', editable: true, visible: true, datatype: 'text' },
+    { header: "Unit Cost", fieldName: "UnitCost", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Unit Weight", fieldName: "UnitWeight", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Dimensions", fieldName: "Dimension", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Harmonized Code", fieldName: "HTSCode", fieldType: "Textbox", editable: true, visible: true },
+    { header: "ECCN", fieldName: "ECCN", fieldType: "Textbox", editable: true, visible: true },
+    { header: "UN No", fieldName: "UN", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Class", fieldName: "Class", fieldType: "Textbox", editable: true, visible: true },
+    { header: "NMFC", fieldName: "NMFC", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Category", fieldName: "Category", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Serial", fieldName: "IsSerial", fieldType: "Checkbox", editable: true, visible: true },
+    { header: "Batch", fieldName: "IsBatch", fieldType: "Checkbox", editable: true, visible: true },
+    { header: "Stackable", fieldName: "IsStackable", fieldType: "Checkbox", editable: true, visible: true },
+    { header: "Country of MFR", fieldName: "CountryofOrigin", fieldType: "Textbox", editable: true, visible: true },
+    { header: "Currency", fieldName: "Currency", fieldType: "Textbox", editable: true, visible: true },
+    { header: "License No", fieldName: "LicenseNo", fieldType: "Textbox", editable: true, visible: true },
+    { header: "UOM", fieldName: "UOM", fieldType: "Textbox", editable: true, visible: true },
+  ];
   UON_Options=[{label: 'Select', value: '',},{ label: 'LBS', value: 'LB' }, { label: 'KGS', value: 'KG' }];
   shipLabelConfirmPopUpVisible: boolean = false;
   shipLabelConfirmFieldsData: any = {};
@@ -309,7 +334,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       type: "text",
       value: "",
       name: "ADDRESS_LINE1",
-      cls: "AdressLine",
+      cls: "AdressLine mr-2",
       parentName: "returnLabel",
       maxlength: 35,
     },
@@ -317,7 +342,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       label: "Address Line 2",
       type: "text",
       value: "",
-      cls: "AdressLine",
+      cls: "AdressLine mr-2",
       name: "ADDRESS_LINE2",
       parentName: "returnLabel",
       maxlength: 35,
@@ -608,6 +633,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     const res = structuredClone(data)
     this.finalColumns = res.map(col => ({ ...col }));
     this.allColumns = res.map(col => ({ ...col }));
+
   }
 
   closeShipScreen(): void {
@@ -637,7 +663,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.saveButtontitle = 'Save';
     this.shipment.HeaderInfo.ShipmentType = 'Business';
     this.shipment.HeaderInfo.FeederSystem = 'Ship Request / Label';
-    this.shipment.HeaderInfo.DocumentType = 'Delivery Order';
+    this.shipment.HeaderInfo.DocumentType =  'Delivery Number';
     this.shipment.CarrierDetails.PaymentType = 'Sender';
     this.shipment.ShipFrom.COUNTRY = 'US';
     this.shipment.ShipTo.COUNTRY = 'US';
@@ -823,7 +849,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     // this.shipment.HeaderInfo.ShipDate = new Date();
     this.shipment.HeaderInfo.ShipmentType = 'Business';
     this.shipment.HeaderInfo.FeederSystem = 'Ship Request / Label';
-    this.shipment.HeaderInfo.DocumentType = 'Delivery Order';
+    this.shipment.HeaderInfo.DocumentType = "Delivery Number";
     this.shipment.CarrierDetails.PaymentType = 'Sender';
     this.shipment.ShipFrom.COUNTRY = 'US';
     this.shipment.ShipTo.COUNTRY = 'US';
@@ -1583,25 +1609,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
     if (!this.validateProducts()) {
       return false;
     }
-    // Convert weight to the common unit and calculate the total weight
-    const totalWeight = this.products
-      .filter(product => parseInt(product.Quantity) > 0) // Filter for items with a quantity greater than 0
-      .reduce((sum, product) => {
-        const unitWeight = parseFloat(product.UnitWeight || 0);
-
-        // Log the details for debugging
-        console.log(`Product: ${product.ProductNo}, UnitWeight: ${unitWeight}`);
-
-        return sum + unitWeight; // Add only the unit weight to the sum
-      }, 0);
-
-    console.log(`Total Weight: ${totalWeight}`); // This will output the correct total weight
     // Prepare the payload
     const filterProducts = this.products
       .filter(product =>
         (product?.ProductNo || product?.ItemNo) &&
         product?.Description
       )
+    let  totalWeight = 0;
+    filterProducts.forEach(product=>{
+      const quantity = parseInt(product.Quantity);
+      const unitWeight = parseFloat(product.UnitWeight);
+      if(quantity > 0 && unitWeight > 0){
+        totalWeight += quantity *  unitWeight;
+      }
+      })
     const payload = {
       ItemsInfo: filterProducts.map(product => ({
         ...product,
@@ -1609,7 +1630,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         balanceQuantity: 0
       })),
       SpecialServices: {},
-      Weight: totalWeight,
+      Weight: totalWeight.toFixed(2),
       Weightunits: "LB", // Set the total weight, rounded to 2 decimal places // Use dimension units from the first product
       id: this.idforHU,
       IsInternal: true,
@@ -2339,7 +2360,79 @@ export class ShipRequestModalComponent implements AfterContentInit {
       }
     });
     let freightShopPayload: any = {};
-
+    const shipFromCountry = this.shipment.ShipFrom.COUNTRY;
+    const shipToCountry = this.shipment.ShipTo.COUNTRY;
+    this.shipment.HeaderInfo.IsDutiable = !(this.Original_LocationMasterData.eucountrylist.includes(shipFromCountry) && this.Original_LocationMasterData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+      if (this.shipment.HeaderInfo.IsDutiable) {
+        // International shipment - add InternationalDetails to the payload
+        let CustomDecVal=0;
+        this.shipment.Packages[0].ItemsInfo.forEach(item => {
+          const quantity = parseFloat(item.Quantity);
+          const unitValue = parseFloat(item.UnitCost);
+          if (quantity && unitValue) {
+            CustomDecVal += quantity * unitValue;
+          }
+        });
+        this.shipment.InternationalDetails = {
+          ItemInfo: this.shipment.Packages.map(item => {
+            return item.ItemsInfo.map((pkg , pkgIndex)=> ({
+              HU: pkg?.HU || '',
+              ItemNo: pkg?.ItemNo || '',
+              ProductNo: pkg?.ProductNo || '',
+              Description: pkg?.Description || '',
+              IsDG: pkg?.IsDG || '',
+              UnitCost: pkg?.UnitCost || "", 
+              UnitWeight: pkg?.UnitWeight,
+              HTSCode: pkg?.HTSCode || "",
+              ECCN: pkg?.ECCN || '',
+              UN: pkg?.UN || '',
+              Class: pkg?.Class || this.defaultClassValue,
+              NMFC: pkg?.NMFC || '',
+              Category: pkg?.Category || '',
+              IsSerial: pkg?.IsSerial || '',
+              IsBatch: pkg?.IsBatch || '',
+              IsStackable: pkg?.IsStackable || '',
+              IsActive: pkg?.IsActive || '',
+              LocationId: pkg?.LocationId || '',
+              id: pkgIndex + 1,
+              Sno: pkg?.Sno || '',
+              Quantity: pkg?.Quantity || '',
+              Partial: Number(pkg?.Quantity) || '',
+              Balance: pkg?.Balance || '',
+              UOM: pkg?.UOM || "",
+              Harmonized: pkg?.HTSCode || "",
+              LicenseNo: pkg?.LicenseNo || "",
+              CountryofMFR: pkg?.CountryofMFR || "",
+              Currency: pkg?.Currency || ""
+            }));
+          }).flat(),
+        
+          TermsofShipment: "DDU",
+          dutiesAccountnumber: '',
+          B13AFilingOption: '',
+          Permitnumber: '',
+          ITN: '',
+          iNTDutiesTaxes: "RECIPIENT",
+          PayorZipCode: '',
+          ITNXTNSEDEEI: '',
+          ATLASMRN: '',
+          IncoTermLocation: '',
+          CustomDecValCurrency: '',
+          DutiesAccount: '',
+          payorCountryCode: '',
+          ShipFromTax: '',
+          bookingConfirmnumber: '',
+          ShipToTax: '',
+          ReasonforExport: "SOLD",
+          FreightForwarderTax: '',
+          Permit: '',
+          CustomDecVal: CustomDecVal.toFixed(3) ?? 0,
+          compliStatement: '',
+          documentsContentType: '',
+          InvoiceNumber: this.shipment.HeaderInfo.DocumentNumber || '',
+        };
+      }
+     
     freightShopPayload = {
       HeaderInfo: {
         FeederSystem: this.shipment.HeaderInfo?.FeederSystem ?? '',
@@ -2350,7 +2443,17 @@ export class ShipRequestModalComponent implements AfterContentInit {
         ShipmentType: this.shipment.HeaderInfo?.ShipmentType ?? '',
         Location: this.shipment.HeaderInfo?.Location ?? '',
         ERP: this.shipment.HeaderInfo?.ERP ?? '',
-        TotalWeight: this.shipment.HeaderInfo?.TotalWeight ?? '',
+        TotalWeight: this.shipment.Packages.reduce((sum, pack) => sum + parseFloat(pack.Weight), 0).toFixed(2),
+        InsuranceAmount: this.shipment.HeaderInfo.InsuranceAmount ?? '',
+        InsuranceCurrency: this.shipment.HeaderInfo.InsuranceCurrency ?? '',
+        Currency: this.shipment.HeaderInfo.Currency ?? '',
+        Incoterm: this.shipment.HeaderInfo.Incoterm ?? 'DDU',
+        Notes: this.shipment.HeaderInfo.Notes ?? '',
+        Description: this.shipment.HeaderInfo.Description ?? '',
+        IsDutiable: this.shipment.HeaderInfo.IsDutiable ?? false,
+        InvoiceNumber: this.shipment.HeaderInfoInvoiceNumber ?? '',
+        SONumber: this.shipment.HeaderInfoSONumber ?? '',
+        PONumber: this.shipment.HeaderInfoPONumber ?? '',
       },
       Shipper: {
         COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
@@ -2364,6 +2467,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
         COUNTRY: this.shipment?.ShipFrom?.COUNTRY ?? null,
         PHONE: this.shipment?.ShipFrom?.PHONE ?? null,
         EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
+        TAXID: this.shipment?.ShipFrom?.TAXID ?? null,
+        VAT: this.shipment?.ShipFrom?.VAT ?? null,
+        EORI: this.shipment?.ShipFrom?.EORI ?? null,
+        LocationType: this.shipment?.ShipFrom?.LocationType ?? null,
+
       },
       ShipTo: {
         COMPANY: this.shipment?.ShipTo?.COMPANY ?? null,
@@ -2378,6 +2486,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
         PHONE: this.shipment?.ShipTo?.PHONE ?? null,
         EMAIL: this.shipment?.ShipTo?.EMAIL ?? null,
         TAXID: this.shipment?.ShipTo?.TAXID ?? null,
+        VAT: this.shipment?.ShipFrom?.VAT ?? null,
+        EORI: this.shipment?.ShipFrom?.EORI ?? null,
+        LocationType: this.shipment?.ShipFrom?.LocationType ?? null,
       },
       SoldTo: {
         COMPANY: '',
@@ -2391,6 +2502,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
         COUNTRY: '',
         PHONE: '',
         EMAIL: '',
+        TAXID: this.shipment?.ShipFrom?.TAXID ?? null,
+        VAT: this.shipment?.ShipFrom?.VAT ?? null,
+        EORI: this.shipment?.ShipFrom?.EORI ?? null,
+        LocationType: this.shipment?.ShipFrom?.LocationType ?? null,
       },
       Packages: this.shipment.Packages?.map((pkg) => ({
         ItemsInfo: pkg.ItemsInfo?.map((item) => ({
@@ -2432,7 +2547,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       items: [],
       ShipmentSpecialServiceTyeps:
         this.shipment.Packages?.ShipmentSpecialServiceTyeps ?? [],
-      InternationalDetails: {
+      InternationalDetails: this.shipment.HeaderInfo.IsDutiable ? this.shipment?.InternationalDetails : {
         ItemInfo: [
           {
             ItemNo: '',
@@ -2478,36 +2593,38 @@ export class ShipRequestModalComponent implements AfterContentInit {
     console.log(freightShopPayload);
     this.isFreightShopLastCarrierCall = false;
     for (let i = 0; i < CarrierDetails.length; i++) {
-      let ShipFrom = {
-        COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
-        CONTACT: this.shipment?.ShipFrom?.CONTACT ?? null,
-        ADDRESS_LINE1: this.shipment?.ShipFrom?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: this.shipment?.ShipFrom?.ADDRESS_LINE2 ?? null,
-        ADDRESS_LINE3: this.shipment?.ShipFrom?.ADDRESS_LINE3 ?? null,
-        CITY: this.shipment?.ShipFrom?.CITY ?? null,
-        STATE: this.shipment?.ShipFrom?.STATE ?? null,
-        ZIPCODE: this.shipment?.ShipFrom?.ZIPCODE ?? null,
-        COUNTRY: this.shipment?.ShipFrom?.COUNTRY ?? null,
-        PHONE: this.shipment?.ShipFrom?.PHONE ?? null,
-        EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
-      },
-        carrierName = CarrierDetails[i].Carrier;
-
       if (CarrierDetails[i].Carrier == 'FedEx Freight') {
-        ShipFrom = { ...ShipFrom, ...shipFromAddr };
-        carrierName = 'FedExFreight';
         CarrierDetails[i].BillingAccount = fedExAcc;
       }
+    }
+    let ShipFrom = {
+      COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
+      CONTACT: this.shipment?.ShipFrom?.CONTACT ?? null,
+      ADDRESS_LINE1: this.shipment?.ShipFrom?.ADDRESS_LINE1 ?? null,
+      ADDRESS_LINE2: this.shipment?.ShipFrom?.ADDRESS_LINE2 ?? null,
+      ADDRESS_LINE3: this.shipment?.ShipFrom?.ADDRESS_LINE3 ?? null,
+      CITY: this.shipment?.ShipFrom?.CITY ?? null,
+      STATE: this.shipment?.ShipFrom?.STATE ?? null,
+      ZIPCODE: this.shipment?.ShipFrom?.ZIPCODE ?? null,
+      COUNTRY: this.shipment?.ShipFrom?.COUNTRY ?? null,
+      PHONE: this.shipment?.ShipFrom?.PHONE ?? null,
+      EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
+      TAXID: this.shipment?.ShipFrom?.TAXID ?? null,
+      VAT: this.shipment?.ShipFrom?.VAT ?? null,
+      EORI: this.shipment?.ShipFrom?.EORI ?? null,
+      LocationType: this.shipment?.ShipFrom?.LocationType ?? null,
+    };
+    ShipFrom = { ...ShipFrom, ...shipFromAddr };
 
       freightShopPayload = {
         ...freightShopPayload,
-        CarrierDetails: CarrierDetails[i],
+        CarrierDetails: CarrierDetails,
         ShipFrom,
       };
 
-      const sendRateRequestPromise = (payload: any, carrier: string) => {
+      const sendRateRequestPromise = (payload: any) => {
         return new Promise((resolve, reject) => {
-          this.shipNowService.sendRateRequest(payload, carrier).subscribe({
+          this.shipNowService.sendFreightShopRequest(payload).subscribe({
             next: (response) => {
               if (response.status === 'Error') {
                 reject('Error occurred in response.');
@@ -2523,21 +2640,21 @@ export class ShipRequestModalComponent implements AfterContentInit {
       };
 
       if (this.shipment) {
-        await sendRateRequestPromise(freightShopPayload, carrierName)
+        await sendRateRequestPromise(freightShopPayload)
           .then((response: any) => {
-            const FreightShopResult=response;
-            if (FreightShopResult.length) {
+            const FreightShopResult=response?.RateServices || [];
+            if (FreightShopResult?.length) {
               FreightShopResult.forEach(item=>{
-                const filteredService=this.carrierServices.find(service=> service.CarrierName === item.Carrier 
-                  && service.ServiceCode === item.serviceCode);
+                const filteredService=this.carrierServices?.find(service=> service.CarrierName === item.Carrier 
+                  && service?.ServiceCode === item?.serviceCode);
                 if(filteredService){
-                  item.serviceName= filteredService.ServiceName;
+                  item.serviceName= filteredService?.ServiceName;
                   this.FreightShopResult.push(item)
                 }
                 item.transitDay=this.getTransitDays(item.expectedDeliveryDate);
               });
             }
-            if((CarrierDetails.length - 1) == i){
+            if(this.FreightShopResult){
               this.isFreightShopLastCarrierCall = true;
             }
 
@@ -2549,10 +2666,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
               this.updateMinFreight();; // Reset to 999 and fixed position
             }, 2500);
             // Handle error and still attempt to update minimum freight
-            if (this.FreightShopResult.length > 0) {
-              if((CarrierDetails.length - 1) == i){
+            if (this.FreightShopResult?.length > 0) {
                 this.isFreightShopLastCarrierCall = true;
-              }
               setTimeout(() => {
                 this.updateMinFreight();; // Reset to 999 and fixed position
               }, 2500);
@@ -2562,7 +2677,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
             }
           });
       }
-    }
   }
 
   private updateMinFreight() {
@@ -2714,6 +2828,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
       UserId: xitem.UserId || data.UserId,
       Password: xitem.Password || data.Password,
       AccessKey: xitem.AccessKey || data.AccessKey,
+      LocationId: xitem.LocationId,
+      Account: xitem.Account
     };
   }
 
@@ -2937,6 +3053,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.HeaderInfo.Description = "";
       this.shipment.HeaderInfo.Incoterm = "DDU";
       this.shipment.HeaderInfo.Notes = "";
+      this.shipment.HeaderInfo.InvoiceNumber = "";
+      this.shipment.HeaderInfo.SONumber = "";
+      this.shipment.HeaderInfo.PONumber = "";
 
       if (this.shipment.HeaderInfo.IsDutiable) {
         // International shipment - add InternationalDetails to the payload
@@ -3999,6 +4118,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         else if (this.parameterId.toString().startsWith('COPY')) {
           this.saveButtontitle = 'Save & New';
           this.shipment.HeaderInfo.CreatedDate = new Date();
+          this.shipment.HeaderInfo.ShipDate = this.datePipe.transform(this.shipment.HeaderInfo.ShipDate, 'MM/dd/yyyy');
           this.shipment.Packages = [];
           this.shipment.InternationalDetails = [];
           this.docNoDisplayFlag = false;

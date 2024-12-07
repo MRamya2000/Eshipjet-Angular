@@ -324,7 +324,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           dimension: productItem[i]['Dimension'],
           totalQuantity: productItem[i]['Quantity'] ?? 0,
           balanceQuantity: productItem[i]['Quantity'] ?? 0,
-          partialQuantity: productItem[i]['Partial'] ?? 0,
+          partialQuantity: 0,
           s: false,
           isDG: productItem[i]['IsDG'] ?? false,
           unitWeight: productItem[i]?.UnitWeight || '',
@@ -389,6 +389,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       this.packedItems = [];
       this.productDetails = [];
       this.shipment=[];
+      this.sharedService.updateinternationalHU(null);
       this.ngOnInit();
     }
 
@@ -711,7 +712,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
 
   deleteAll() {
-    if (this.products.length <= 1) {
+    if (this.products.length < 1) {
       // Show error message if trying to delete when there is only one row
       this.warningPopup.showWarning('At least one item is required to proceed with the deletion.');
     } else {
@@ -904,7 +905,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         // Update partialQuantity to balanceQuantity for payload
         return {
           ...product,
-          partialQuantity: product.balanceQuantity,
+          partialQuantity: Number(product.totalQuantity),
+          balanceQuantity : 0,
+          totalQuantity : Number(product.totalQuantity),
           dimensionvalue: product.Dimension
         };
       });
@@ -920,19 +923,49 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       return;
     }
 
-
+    let  totalWeight = 0;
+    validProducts.forEach(product=>{
+      const quantity = parseInt(product.partialQuantity);
+      const unitWeight = parseFloat(product.unitWeight);
+      if(quantity > 0 && unitWeight > 0){
+        totalWeight += quantity *  unitWeight;
+      }
+      })
     // Prepare the payload
     const payload = {
       ItemsInfo: validProducts,
       SpecialServices: {},
       Weightunits: '',
+      Weight: totalWeight.toFixed(2),
       DimensionUnits: '',
       Sno: 1,
       IsInternal: true,
     };
 
     this.ShipNowService.packAllItems(payload).subscribe((response) => {
-      console.log(response);
+      console.log(response.ItemsInfo);
+      // response.ItemsInfo.forEach(item => {
+      //   const product = this.products.find(p => p.product === item.product);
+      //   console.log('product', product);
+
+      //   if (product) {
+      //     if (!product.deducted) {
+      //       product.deducted = true; // Mark as deducted for future saves
+      //     } else if (product.balanceQuantity >= item.partialQuantity) {
+      //       product.balanceQuantity -= item.partialQuantity;
+      //     } else {
+      //       console.log("from here packall");
+      //       this.warningPopup.showWarning('Balance quantity cannot be negative.');
+      //       // this.messageService.add({
+      //       //   severity: 'error',
+      //       //   summary: 'Error',
+      //       //   detail: 'Balance quantity cannot be negative.',
+      //       //   life: 3000
+      //       // });
+      //       return; // Stop further processing if any product is invalid
+      //     }
+      //   }
+      // });
 
       // updating this field for shipping rates 
       this.UpdatePackage(response, 'packall');
@@ -943,26 +976,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       console.log('Updated Shipment Data:', this.shipment);
       this.freightService.setShippingChargesData(this.shipment);
       // Process each item in the response
-      response.ItemsInfo.forEach(item => {
-        const product = this.products.find(p => p.product === item.product);
 
-        if (product) {
-          if (!product.deducted) {
-            product.deducted = true; // Mark as deducted for future saves
-          } else if (product.balanceQuantity >= item.partialQuantity) {
-            product.balanceQuantity -= item.partialQuantity;
-          } else {
-            this.warningPopup.showWarning('Balance quantity cannot be negative.');
-            // this.messageService.add({
-            //   severity: 'error',
-            //   summary: 'Error',
-            //   detail: 'Balance quantity cannot be negative.',
-            //   life: 3000
-            // });
-            return; // Stop further processing if any product is invalid
-          }
-        }
-      });
 
       // Check if there's already a packed item with the same ID
       let existingPackedItem = this.packedItems.find(packedItem => packedItem.HU === response.HU);
@@ -1379,59 +1393,95 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   }
 
   // Function to map and add products to the first index of this.products array
+  // mapDataToProducts(data: any): void {
+  //   console.log(data);
+  //   if( Array.isArray(data)){
+  //     data = data?.filter(item=> !item?.autopack);
+  //   }
+  //   const itemsInfo = (data?.[0]?.ItemsInfo || data?.ItemsInfo || []);
+
+  //   // Iterate over the items and add or update products
+  //   itemsInfo.forEach(item => {
+  //     // Check if the product already exists in the array
+  //     const existingProductIndex = this.products.findIndex(p => p.product === item.product);
+  //     if (existingProductIndex !== -1) {
+  //       // Update existing product
+  //       this.products[existingProductIndex] = {
+  //         product: item.product,
+  //         description: item.description,
+  //         epc: item.epc,
+  //         dimension: item.dimension,
+  //         totalQuantity: parseInt(item.totalQuantity, 10),
+  //         balanceQuantity: this.products[existingProductIndex].balanceQuantity + item.partialQuantity,
+  //         partialQuantity: 0,
+  //         s: item.s,
+  //         isDG: item.isDG,
+  //         CountryofMFR:  item?.CountryofMFR ?? '',
+  //         UOM: item?.UOM || '',
+  //         Currency:  item?.Currency || '',
+  //         LicenseNo :  item?.LicenseNo  || '',
+  //         ECCN :  item?.ECCN  || '',
+  //       };
+  //     } else {
+  //       // Add new product at the first index
+  //       this.products.unshift({
+  //         product: item.product,
+  //         description: item.description,
+  //         epc: item.epc,
+  //         dimension: item.dimension,
+  //         totalQuantity: parseInt(item.totalQuantity, 10), // Ensure it's a number
+  //         balanceQuantity: item.partialQuantity,
+  //         partialQuantity: 0, // Ensure it's a number
+  //         s: item.s,
+  //         isDG: item.isDG,
+  //         CountryofMFR:  item?.CountryofMFR ?? '',
+  //         UOM: item?.UOM || '',
+  //         Currency:  item?.Currency || '',
+  //         LicenseNo :  item?.LicenseNo  || '',
+  //         ECCN :  item?.ECCN  || '',
+  //         HTSCode: item?.HTSCode  || '',
+  //         unitCost: item?.unitCost  || '',
+  //         unitWeight: item?.unitWeight  || ''
+  //       });
+  //     }
+  //   });
+  // }
   mapDataToProducts(data: any): void {
     console.log(data);
-    if( Array.isArray(data)){
-      data = data?.filter(item=> !item?.autopack);
+    if (Array.isArray(data)) {
+      data = data?.filter(item => !item?.autopack);
     }
+    
     const itemsInfo = (data?.[0]?.ItemsInfo || data?.ItemsInfo || []);
-
-    // Iterate over the items and add or update products
+  
+    // Clear existing products if required or append directly
     itemsInfo.forEach(item => {
-      // Check if the product already exists in the array
-      const existingProductIndex = this.products.findIndex(p => p.product === item.product);
-      if (existingProductIndex !== -1) {
-        // Update existing product
-        this.products[existingProductIndex] = {
-          product: item.product,
-          description: item.description,
-          epc: item.epc,
-          dimension: item.dimension,
-          totalQuantity: parseInt(item.totalQuantity, 10),
-          balanceQuantity: this.products[existingProductIndex].balanceQuantity + item.partialQuantity,
-          partialQuantity: 0,
-          s: item.s,
-          isDG: item.isDG,
-          CountryofMFR:  item?.CountryofMFR ?? '',
-          UOM: item?.UOM || '',
-          Currency:  item?.Currency || '',
-          LicenseNo :  item?.LicenseNo  || '',
-          ECCN :  item?.ECCN  || '',
-        };
-      } else {
-        // Add new product at the first index
-        this.products.unshift({
-          product: item.product,
-          description: item.description,
-          epc: item.epc,
-          dimension: item.dimension,
-          totalQuantity: parseInt(item.totalQuantity, 10), // Ensure it's a number
-          balanceQuantity: item.partialQuantity,
-          partialQuantity: 0, // Ensure it's a number
-          s: item.s,
-          isDG: item.isDG,
-          CountryofMFR:  item?.CountryofMFR ?? '',
-          UOM: item?.UOM || '',
-          Currency:  item?.Currency || '',
-          LicenseNo :  item?.LicenseNo  || '',
-          ECCN :  item?.ECCN  || '',
-          HTSCode: item?.HTSCode  || '',
-          unitCost: item?.unitCost  || '',
-          unitWeight: item?.unitWeight  || ''
-        });
-      }
+      // Always add items as separate entries
+      this.products.unshift({
+        product: item.product,
+        description: item.description,
+        epc: item.epc,
+        dimension: item.dimension,
+        totalQuantity: parseInt(item.totalQuantity, 10), // Ensure it's a number
+        balanceQuantity: item.partialQuantity,          // Initialize with partial quantity
+        partialQuantity: 0,                             // Reset to 0
+        s: item.s,
+        isDG: item.isDG,
+        CountryofMFR: item?.CountryofMFR ?? '',
+        UOM: item?.UOM || '',
+        Currency: item?.Currency || '',
+        LicenseNo: item?.LicenseNo || '',
+        ECCN: item?.ECCN || '',
+        HTSCode: item?.HTSCode || '',
+        unitCost: item?.unitCost || '',
+        unitWeight: item?.unitWeight || ''
+      });
     });
+  
+    // Debugging output
+    console.log('Mapped Products:', this.products);
   }
+  
   getFormValues() {
     const processPackages = (packages, key) => {
       const response = structuredClone(packages);
@@ -1455,6 +1505,17 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     };
   
     if (this.shipment?.Packages && this.shipment.Packages.length > 0) {
+      this.shipment.Packages.forEach(item=>{
+        let matchedItem = this.packedItems.find(pack=> item.HU == pack.HU);
+        if (matchedItem){
+          item.Dimension = matchedItem.dimension
+          item.Weight = matchedItem.Weight
+          item.dimensionUnits = matchedItem.dimensionUnits
+          item.tracking = matchedItem.tracking
+          item.class = matchedItem.class
+          item.WeightUnits = matchedItem.WeightUnits
+        }
+      })
       return processPackages(this.shipment.Packages, 'Dimension');
     } else {
       return processPackages(this.packedItems, 'dimension');
@@ -1467,6 +1528,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     // Ensure balance is not negative
     if (product.balanceQuantity < 0) {
       product.balanceQuantity = 0;
+      console.log("from here updateBalanceAfterPacking");
+
       this.warningPopup.showWarning('Balance quantity cannot be negative.');
       // this.messageService.add({
       //   severity: 'error',
@@ -1521,10 +1584,19 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       // });
       return; // Stop execution if any partial quantity is greater than balance quantity
     }
+    let  totalWeight = 0;
+    validProducts.forEach(product=>{
+      const quantity = parseInt(product.partialQuantity);
+      const unitWeight = parseFloat(product.unitWeight);
+      if(quantity > 0 && unitWeight > 0){
+        totalWeight += quantity *  unitWeight;
+      }
+      })
     const payload = {
       ItemsInfo: validProducts,
       SpecialServices: {},
       Weightunits: '',
+      Weight: totalWeight.toFixed(2),
       DimensionUnits: '',
       Sno: 1,
       IsInternal: true,
@@ -1590,6 +1662,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   }
 
   deleteItem(item: PackedItem): void {
+    console.log("Delete Item",item);
     // Find the most recently added packed item (assuming the last item in packedItems is the most recent)
     // Proceed with deletion of the most recent packed item
     this.confirmPopup.showConfirm(
@@ -1814,11 +1887,43 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     };
     this.products.push(newRow);
   }
+  
   validateInput(event: KeyboardEvent) {
     const inputChar = String.fromCharCode(event.charCode);
     if (!/^[0-9]*$/.test(inputChar)) {
       event.preventDefault();
     }
+  }
+
+  unitValidateInput(event: Event) {
+    const inputElement = event.target as HTMLInputElement;
+    let inputValue = inputElement.value;
+  
+    const pattern = /^[0-9]+(\.[0-9]{0,5})?$/;
+  
+    if (pattern.test(inputValue)) {
+      inputValue = inputElement.value;
+    } else {
+      inputValue = inputValue.replace(/[^0-9.]/g, '');  
+  
+      const decimalIndex = inputValue.indexOf('.');
+      if (decimalIndex !== -1) {
+        const decimalPart = inputValue.slice(decimalIndex + 1);
+        if (decimalPart.length > 5) {
+          inputValue = inputValue.slice(0, decimalIndex + 6); 
+        }
+      }
+  
+      inputElement.value = inputValue;
+      inputValue = inputElement.value;
+    }
+  }
+
+
+  currencyInputUppercase(event: Event) {
+    const inputElement = event.target as HTMLInputElement;
+    const inputValue = inputElement.value;
+    inputElement.value = inputValue.toUpperCase(); 
   }
 
   dimensionValidateInput(event: Event, rowIndex, objectName) {
@@ -1952,6 +2057,24 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     this.palletFinalColumns = structuredClone(data);
   }
   openMultilevelPackInfoDialog(): void {
+    
+    const validProducts = this.products
+      .filter(product =>
+        product.product &&
+        product.totalQuantity > 0 &&
+        product.balanceQuantity >= 0
+      )
+      .map(product => {
+        // Update partialQuantity to balanceQuantity for payload
+        return {
+          ...product,
+          // partialQuantity: product.balanceQuantity,
+        };
+      });
+    if (validProducts.length === 0) {
+      this.warningPopup.showWarning('Please add quantity for at least one valid product.');
+      return;
+    }
     this.displayMultiLevelPackDialog = true;
     //this.addMultipackProductRow();
     this.multiPackProducts = this.products;
@@ -2310,6 +2433,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           } else if (product.balanceQuantity >= item.partialQuantity) {
             product.balanceQuantity -= item.partialQuantity;
           } else {
+            console.log("from here PackAllBoxItems");
+
             this.warningPopup.showWarning('Balance quantity cannot be negative.');
             // this.messageService.add({
             //   severity: 'error',
@@ -2845,6 +2970,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           } else if (product.balanceQuantity >= item.partialQuantity) {
             product.balanceQuantity -= item.partialQuantity;
           } else {
+            console.log("here from PackAllPalletItems");
             this.warningPopup.showWarning('Balance quantity cannot be negative.');
             // this.messageService.add({
             //   severity: 'error',
@@ -3141,29 +3267,49 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
             const newPackages = [{
               ItemsInfo: ite.ItemsInfo.map(item => ({
-                ItemNo: item.product,
-                ProductNo: item.product,
-                Description: item.description || '',
-                IsDG: false,
-                UnitCost: item.unitCost || item.UnitCost || '',  // Map UnitCost if needed
-                UnitWeight: item.unitWeight || '',
-                Dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
-                HTSCode: item.HTSCode || '',
-                ECCN: '',
-                UN: '',
-                Class: '50',
-                NMFC: '',
-                Category: '',
-                IsSerial: null,
-                IsBatch: null,
-                IsStackable: null,
-                IsActive: true,
-                LocationId: '',
-                id: item.id || 1,
-                Sno: 1,
-                Quantity: item.totalQuantity,
-                Partial: item.partialQuantity,
-                Balance: 0
+                
+          product: item.product,
+          description: item.description || '',
+          epc: '',//productItem[i]['epc'] ?? '',
+          dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
+          totalQuantity: item.totalQuantity,
+          balanceQuantity: item.balanceQuantity,
+          partialQuantity: item.partialQuantity,
+          s: false,
+          isDG: false,
+          unitWeight: item.unitWeight || '',
+          unitCost: item.unitCost || '',
+          HTSCode: item.HTSCode || '',
+          CountryofMFR: item.CountryofMFR || '',
+          UOM: item.UOM || '',
+          Currency:  item.Currency || '',
+          LicenseNo :  item.LicenseNo  || '',
+          ECCN :  item.ECCN || '',
+
+                //ItemNo: item.product,
+                //Product: item.product,
+                //ProductNo: item.product,
+                //Description: item.description || '',
+                //IsDG: false,
+                //UnitCost: item.unitCost || item.UnitCost || '',  // Map UnitCost if needed
+                //UnitWeight: item.unitWeight || '',
+                //Dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
+                //HTSCode: item.HTSCode || '',
+                //ECCN: '',
+                //UN: '',
+                //Class: '50',
+                //NMFC: '',
+                //Category: '',
+                //IsSerial: null,
+                //IsBatch: null,
+                //IsStackable: null,
+                //IsActive: true,
+                //LocationId: '',
+                //id: item.id || 1,
+                //Sno: 1,
+                //Quantity: item.totalQuantity,
+                //Partial: item.partialQuantity,
+                //Balance: 0
               })),
               SpecialServices: {},  // Retain special services if needed
               Weightunits: info.Weightunits || '',

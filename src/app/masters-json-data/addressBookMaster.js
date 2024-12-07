@@ -266,7 +266,7 @@ export const addressBookMaster = {
           maxLength: '35',
         },
         { name: "CITY", label: "City", type: "text", editDisable: false, maxLength: '35',},
-        { name: "STATE", label: "State / Province", type: "text", editDisable: false, maxLength: '3' },
+        { name: "STATE", label: "State / Province", type: "text", editDisable: false, maxLength: '3', onChangeFlag: true },
         { name: "ZIPCODE", label: "Zip / Postal Code", type: "text", editDisable: false, maxLength: '10' },
         {
           name: "COUNTRY",

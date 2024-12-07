@@ -82,7 +82,7 @@
                                 <label class="lbl-css" for="ordertype"> Order Type</label>
                             </div>
                             <div class="col-8 pl-0 pr-0">
-                                <p-dropdown id="ordertype" [filter]="true" [options]="OrderTypes"
+                                <p-dropdown id="ordertype" [filter]="true" [options]="OrderTypes" optionLabel="value" optionValue="value"
                                     [(ngModel)]="shipment.HeaderInfo.DocumentType" #orderTypeDropdown  (onHide)="orderTypeDropdown.filterValue=''">
                                 </p-dropdown>
                             </div>
@@ -686,7 +686,7 @@
 
 
                     <app-dialog-table *ngIf="dimensionOptionsTable.length > 0" [displayedData]="allProducts" [sharedViewFunction]="selectProduct.bind(this)"
-                        [snoFlag]="false" [dimensions]="dimensionOptionsTable" [columns]="finalColumns"></app-dialog-table>
+                        [snoFlag]="false" [dimensions]="dimensionOptionsTable" [columns]="productInformationcolumns"></app-dialog-table>
 
                 </p-dialog>
 
@@ -699,7 +699,7 @@
 
     <!-- Footer Seaction Starts here -->
     <div class="footer-dialog-css">
-        <div class="grid m-0 pt-12 pb-10" *ngIf="isFooterButtonEnable">
+        <div class="grid m-0 pt-10 pb-10" *ngIf="isFooterButtonEnable">
             <div class="col p-0">
                 <button type="button" class="ml-3 btn-get" (click)="clearShipScreen()"
                 label="Clear">Clear</button>
@@ -996,7 +996,9 @@
                     Back
                 </button>
                 <h1 class="pickTitle mb-0">Print Label</h1>
-                <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="refreshpage()" />
+                <button type="button" pButton icon="pi pi-times" (click)="refreshpage()"
+      class="ui-button-secondary ui-button-sm hoverbtn close-btn"></button>
+      
             </div>
         </div>
     </ng-template>
@@ -1041,7 +1043,7 @@
 
    <app-warning-popup></app-warning-popup>
    <app-confirm-popup></app-confirm-popup>
-   <p-dialog showHeader="false" class="notificationDialog" [(visible)]="shipLabelConfirmPopUpVisible" [modal]="true" [style]="{ width: '30%'}">
+   <p-dialog showHeader="false" class="notificationDialog" [(visible)]="shipLabelConfirmPopUpVisible" [modal]="true" [baseZIndex]="99999" [style]="{ width: '30%'}">
     <div class="dialog-header">
                                 <div class="grid m-0">
                                     <div class="col-10 py-0">

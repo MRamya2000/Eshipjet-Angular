@@ -211,7 +211,7 @@
                     <div class="row">
                         <div class="col-12 d-flex flex-wrap align-items-center pt-1 pb-0 px-2">
 
-                            <div class="form-group mb-3 me-4" style="width: 13%;">
+                            <!-- <div class="form-group mb-3 me-4" style="width: 13%;">
                                 <label for="EDOC">EDOC</label>
 
                                 <div class="pt-2 pr-0 ">
@@ -219,7 +219,7 @@
                                         class="textfieldstyling" />
 
                                 </div>
-                            </div>
+                            </div> -->
                             <div class="form-group mb-3 me-4" style="width: 13%;">
                                 <label for="FuelCharges">Fuel Charges</label>
 
@@ -231,11 +231,12 @@
                             </div>
                             <div class="form-group mb-3 me-4" style="width: 13%;">
                                 <label for="LabelType">Label Type</label>
-
                                 <div class="pt-2 pr-0">
-                                    <input pInputText [(ngModel)]="carrierAccountsFormData.LabelType"
-                                        class="textfieldstyling" />
-
+                                    <p-dropdown [options]="labelTypeOptions" optionLabel="label" optionValue="value"
+                                            [autoDisplayFirst]="false" [(ngModel)]="carrierAccountsFormData.LabelType"
+                                            id="location" [filter]="true" #labelTypeOptionsDropdown
+                                            (onHide)="labelTypeOptionsDropdown.filterValue=''" placeholder="Select">
+                                    </p-dropdown>
                                 </div>
                             </div>
                             <div class="form-group mb-3 me-4" style="width: 13%;">
@@ -260,6 +261,24 @@
                                         [(ngModel)]="carrierAccountsFormData.RateShop"></p-checkbox>
                                     <label class="col-9 p-0 pr-1 mb-2 ml-0 pl-3 pt-4" for="managername"
                                         style="margin-right: 10px;">Rate Shop</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-3 me-4" style="flex:1">
+                                <div class="switch-container col-3 pr-1 ps-0" style="padding-top: 1rem !important;">
+                                    <p-checkbox class="pb-3 pt-5 ps-0" id="EDOC" [binary]="true"
+                                        [(ngModel)]="carrierAccountsFormData.EDOC"></p-checkbox>
+                                    <label class="col-9 p-0 pr-1 mb-2 ml-0 pl-3 pt-4" for="EDOC"
+                                        style="margin-right: 10px;">EDOC</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-3 me-4" style="flex:1">
+                                <div class="switch-container col-3 pr-1 ps-0" style="padding-top: 1rem !important;">
+                                    <p-checkbox class="pb-3 pt-5 ps-0" id="ManualRates" [binary]="true"
+                                        [(ngModel)]="carrierAccountsFormData.ManualRates"></p-checkbox>
+                                    <label class="col-9 p-0 pr-1 mb-2 ml-0 pl-3 pt-4" for="ManualRates"
+                                        style="margin-right: 10px;">Manual Rates</label>
                                 </div>
                             </div>
 

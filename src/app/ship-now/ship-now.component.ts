@@ -51,8 +51,6 @@ export class ShipNowComponent {
   dashboardHeaderComponent: DashboardHeaderComponent;
   @ViewChild(InternationalDetailsComponent) internationalDetailsComponent: InternationalDetailsComponent;
   @ViewChild(AdditionalInfoComponent) AdditionalInfoComponent: AdditionalInfoComponent;
-
-
   @ViewChild('ot') overlayPanel: OverlayPanel;
 
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
@@ -558,7 +556,8 @@ export class ShipNowComponent {
     //   routingAndBillingData,
     //   packNowData,
     // } = allData;
-    const dashboardData = this.dashboardHeaderComponent.getFormValues();
+    const dashboardData : any = this.dashboardHeaderComponent.getFormValues();
+    console.log("dashboardData",dashboardData);
     const shipToFromData = this.shipToFromComponent.getFormValues();
     const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
     const packNowData = this.shipNowPackComponent.getFormValues();
@@ -568,6 +567,7 @@ export class ShipNowComponent {
 
     const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
     const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
+    const DashboardTableData = this.sharedService.getDashboardTableDetail();
     const todayDate = new Date().toISOString();
     let billingAcc = '',
       shipAcc = '',
@@ -619,7 +619,14 @@ export class ShipNowComponent {
         Notes: additionalInfoData?.Notes ?? '',
         Description: additionalInfoData?.Description ?? '',
         IsDutiable: IsDutiable ?? false,
+        InvoiceNumber: additionalInfoData?.InvoiceNo ?? '',
+        SONumber: additionalInfoData?.SONo ?? '',
+        PONumber: additionalInfoData?.PONo ?? '',
+        // Invoices : dashboardData?.Invoices ?? '',
+        // IsConsolidation : dashboardData?.IsConsolidation ?? false,
+        // ConsolidationId : dashboardData?.ConsolidationId ?? false,
       },
+      
       ShipTo: {
         COMPANY: shipToFromData?.ShipTo?.COMPANY ?? null,
         CONTACT: shipToFromData?.ShipTo?.CONTACT ?? null,
@@ -638,17 +645,17 @@ export class ShipNowComponent {
         LocationType: null,
       },
       SoldTo: {
-        COMPANY: '',
-        CONTACT: '',
-        ADDRESS_LINE1: '',
-        ADDRESS_LINE2: '',
-        ADDRESS_LINE3: '',
-        CITY: '',
-        STATE: '',
-        ZIPCODE: '',
-        COUNTRY: '',
-        PHONE: '',
-        EMAIL: '',
+        COMPANY: shipToFromData?.ShipTo?.COMPANY ?? null,
+        CONTACT: shipToFromData?.ShipTo?.CONTACT ?? null,
+        ADDRESS_LINE1: shipToFromData?.ShipTo?.ADDRESS_LINE1 ?? null,
+        ADDRESS_LINE2: shipToFromData?.ShipTo?.ADDRESS_LINE2 ?? 'test',
+        ADDRESS_LINE3: shipToFromData?.ShipTo?.ADDRESS_LINE3 ?? null,
+        CITY: shipToFromData?.ShipTo?.CITY ?? null,
+        STATE: shipToFromData?.ShipTo?.STATE ?? null,
+        ZIPCODE: shipToFromData?.ShipTo?.ZIPCODE ?? null,
+        COUNTRY: shipToFromData?.ShipTo?.COUNTRY ?? null,
+        PHONE: shipToFromData?.ShipTo?.PHONE ?? null,
+        EMAIL: shipToFromData?.ShipTo?.EMAIL ?? null,
         TAXID: null,
         VAT: null,
         EORI: null,
@@ -684,8 +691,8 @@ export class ShipNowComponent {
               Balance: item?.Balance || item?.balanceQuantity || '',
             })) ?? [],
           SpecialServices: pkg?.SpecialServices ?? {},
-          Weightunits: pkg?.Weightunits || 'LBS',
-          DimensionUnits: pkg?.DimensionUnits || 'IN' || '',
+          Weightunits: pkg?.WeightUnits || 'LBS',
+          DimensionUnits: pkg?.dimensionUnits || 'IN',
           Sno: pkg?.Sno ?? 1,
           HU: pkg?.HU ?? null,
           Weight: pkg?.Weight ?? '',
@@ -784,6 +791,20 @@ export class ShipNowComponent {
         InvoiceNumber: dashboardData?.DocumentNumber ?? '',
       },
     };
+    // Conditionally adding consolidation-related fields if they exist in dashboardData
+if (dashboardData?.Invoices) {
+  payload.HeaderInfo.InvoiceNumber = dashboardData.Invoices;
+}
+
+if (dashboardData?.IsConsolidation !== undefined) {
+  payload.HeaderInfo.IsConsolidation = dashboardData.IsConsolidation;
+}
+
+if (dashboardData?.ConsolidationId) {
+  payload.HeaderInfo.ConsolidationId = dashboardData.ConsolidationId;
+  payload.HeaderInfo.DocumentNumber = dashboardData.ConsolidationId;
+
+}
     const CarrierDetails = {
       Carrier: routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName ?? '',
       CarrierType: routingAndBillingData?.CarrierDetails?.Carrier?.CarrierType ?? '',
@@ -793,8 +814,8 @@ export class ShipNowComponent {
       BillingAccount: routingAndBillingData?.CarrierDetails?.BillingAccount || billingAcc,
       BillingCountry: routingAndBillingData?.CarrierDetails?.BillingCountry ?? '',
       BillingZipCode: routingAndBillingData?.CarrierDetails?.BillingZipCode ?? '',
-      Reference1: routingAndBillingData?.CarrierDetails?.Reference1 ?? '',
-      Reference2: routingAndBillingData?.CarrierDetails?.Reference2 ?? '',
+      Reference1: additionalInfoData?.InvoiceNo ?? '',
+      Reference2: additionalInfoData?.PONo ?? '',
       Reference3: routingAndBillingData?.CarrierDetails?.Reference3 ?? '',
       Reference4: routingAndBillingData?.CarrierDetails?.Reference4 ?? '',
       Note: routingAndBillingData?.CarrierDetails?.Note ?? '',
@@ -830,18 +851,20 @@ export class ShipNowComponent {
       LocationType: null,
       
     }
+
+    const shipperData = DashboardTableData.find(item=> item.partnerType == 'Shipper');
     let Shipper = {
-      COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
-      CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
-      ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
-      ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? null,
-      ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
-      CITY: shipToFromData?.ShipFrom?.CITY ?? null,
-      STATE: shipToFromData?.ShipFrom?.STATE ?? null,
-      ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
-      COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
-      PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
-      EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+      COMPANY: shipperData?.company ?? null,
+      CONTACT: shipperData?.contact ?? null,
+      ADDRESS_LINE1: shipperData?.addressLine1 ?? null,
+      ADDRESS_LINE2: shipperData?.addressLine2 ?? null,
+      ADDRESS_LINE3: shipperData?.addressLine3 ?? null,
+      CITY: shipperData?.city ?? null,
+      STATE: shipperData?.state ?? null,
+      ZIPCODE: shipperData?.zipcode ?? null,
+      COUNTRY: shipperData?.country ?? null,
+      PHONE: shipperData?.phone ?? null,
+      EMAIL: shipperData?.email ?? null,
       TAXID: null,
       VAT: null,
       EORI: null,
@@ -869,6 +892,7 @@ export class ShipNowComponent {
         payload.CarrierDetails.Password = filteredCarrier?.Password;
         payload.CarrierDetails.BillingAccount = payload?.CarrierDetails?.ShippingAccount;
         payload.CarrierDetails.ShippingAccount = filteredCarrier?.Account;
+        
       }
       else if (payload.CarrierDetails?.CarrierType?.toLowerCase() === 'generic') {
         payload.ShipFrom = { ...payload.ShipFrom, ...shipFromAddr };
@@ -997,12 +1021,14 @@ export class ShipNowComponent {
   packAllItems(shipmentData): void {
     if(shipmentData){
       this.products = shipmentData?.Items;
-    // Convert weight to the common unit and calculate the total weight
-    const totalWeight = this.products.reduce((sum, item) => {
-      const unitWeight = parseFloat(item.UnitWeight || '0');
-      return sum + unitWeight;
-    }, 0);
-
+    let  totalWeight = 0;
+    this.products.forEach(product=>{
+      const quantity = parseInt(product.partialQuantity);
+      const unitWeight = parseFloat(product.unitWeight);
+      if(quantity > 0 && unitWeight > 0){
+        totalWeight += quantity *  unitWeight;
+      }
+      })
     // Get dimension units from the first valid product, or default if not present
     const dimensionUnits =
       this.products.length > 0 ? this.products[0].UnitWeight : '';
@@ -1458,17 +1484,27 @@ unmatchedArray:any = [];
     const dashboardData = this.dashboardHeaderComponent.getFormValues();
     const shipToFromData = this.shipToFromComponent.getFormValues();
     const packNowData = this.shipNowPackComponent.getFormValues();
+
+    const internationalData = this.internationalDetailsComponent.getFormValues();
+    const internationalAddInfoData = this.internationalDetailsComponent.InternationalAddInfo;
+    const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
+    const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
+
     if(packNowData.length === 0)
     {
       this.warningPopup.showWarning('Please create package');
       return;
     }
+    const formvalue = {InternationalDetails:internationalData, AdditionalInfoData: additionalInfoData};
+    if (!this.validateInternationalForm(formvalue)){
+      return ;
+    };
     const todayDate = new Date().toISOString();
     const todayDate2 = new Date(); 
     const newDate = this.addDays(todayDate2, 2);
 
 // Convert the updated date to ISO string format
-    const shipDate2: string = newDate.toISOString(); // Convert to string when needed
+    const shipDate2: any = new Date(); // Convert to string when needed
     let location = this.Original_LocationMasterData,
       locationId = location?.xLocationId,
       fedExAcc = '',
@@ -1511,12 +1547,25 @@ unmatchedArray:any = [];
         FeederSystem: dashboardData?.FeederSystem ?? '',
         DocumentNumber: dashboardData?.DocumentNumber ?? '',
         DocumentType: dashboardData?.DocumentType ?? '',
-        ShipDate: shipDate2,
+        ShipDate: dashboardData?.ShipDate ?? '',
         CreatedDate: todayDate,
         ShipmentType: dashboardData?.ShipmentType ?? '',
         Location: dashboardData?.Location ?? '',
         ERP: dashboardData?.ERP ?? '',
-        TotalWeight: dashboardData?.TotalWeight ?? '',
+        TotalWeight: packNowData.reduce((sum, pack) => sum + parseFloat(pack.Weight), 0).toFixed(2),
+        InsuranceAmount: additionalInfoData?.InsuranceAmount ?? '',
+        InsuranceCurrency: additionalInfoData?.InsuranceCurrency ?? '',
+        Currency: additionalInfoData?.Currency ?? '',
+        Incoterm: additionalInfoData?.IncoTerm ?? '',
+        Notes: additionalInfoData?.Notes ?? '',
+        Description: additionalInfoData?.Description ?? '',
+        IsDutiable: IsDutiable ?? false,
+        InvoiceNumber: additionalInfoData?.InvoiceNo ?? '',
+        SONumber: additionalInfoData?.SONo ?? '',
+        PONumber: additionalInfoData?.PONo ?? '',
+        // Invoices : dashboardData?.Invoices ?? '',
+        // IsConsolidation : dashboardData?.IsConsolidation ?? false,
+        // ConsolidationId : dashboardData?.ConsolidationId ?? false,
       },
       Shipper: {
         COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
@@ -1543,7 +1592,10 @@ unmatchedArray:any = [];
         COUNTRY: shipToFromData?.ShipTo?.COUNTRY ?? null,
         PHONE: shipToFromData?.ShipTo?.PHONE ?? null,
         EMAIL: shipToFromData?.ShipTo?.EMAIL ?? null,
-        TAXID: shipToFromData?.ShipTo?.TAXID ?? null,
+        TAXID: null,
+        VAT: null,
+        EORI: null,
+        LocationType: null,
       },
       SoldTo: {
         COMPANY: '',
@@ -1557,87 +1609,137 @@ unmatchedArray:any = [];
         COUNTRY: '',
         PHONE: '',
         EMAIL: '',
+        TAXID: null,
+        VAT: null,
+        EORI: null,
+        LocationType: null,
       },
-      Packages: packNowData?.map((pkg) => ({
-        ItemsInfo: pkg.ItemsInfo?.map((item) => ({
-          ItemNo: item?.ItemNo ?? '',
-          ProductNo: item?.ProductNo ?? '',
-          Description: item?.Description ?? '',
-          IsDG: item?.IsDG ?? false,
-          UnitCost: item?.UnitCost ?? '',
-          UnitWeight: pkg?.Weight ?? '',
-          Dimension: pkg?.Dimension ?? '',
-          HTSCode: item?.HTSCode ?? '',
-          ECCN: item?.ECCN ?? '',
-          UN: item?.UN ?? '',
-          Class: item?.Class ?? this.staticLTLClass,
-          NMFC: item?.NMFC ?? '',
-          Category: item?.Category ?? '',
-          IsSerial: item?.IsSerial ?? null,
-          IsBatch: item?.IsBatch ?? null,
-          IsStackable: item?.IsStackable ?? null,
-          IsActive: item?.IsActive ?? true,
-          LocationId: item?.LocationId ?? '',
-          id: item?.id ?? 1,
-          Sno: item?.Sno ?? 1,
-          Quantity: item?.Quantity ?? '',
-          Partial: item?.Partial ?? '',
-          Balance: item?.Balance ?? ''
-        })) ?? [],
-        SpecialServices: pkg.SpecialServices ?? {},
-        Weightunits: pkg.Weightunits || 'LBS',
-        DimensionUnits: pkg.DimensionUnits || 'IN',
-        Sno: pkg.Sno ?? 1,
-        HU: pkg.HU ?? null,
-        Weight: pkg.Weight ?? '',
-        PackageSpecialServiceTyeps: pkg.PackageSpecialServiceTyeps ?? [],
-        Dimension: pkg?.Dimension ?? ''
-      })) ?? [],
       ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
       id: packNowData?.id ?? 86,
       items: [],
       ShipmentSpecialServiceTyeps: packNowData?.ShipmentSpecialServiceTyeps ?? [],
+      Packages:
+        packNowData?.map((pkg) => ({
+          ItemsInfo:
+            pkg?.ItemsInfo?.map((item) => ({
+              ItemNo: item?.ItemNo || item?.product || item?.ProductNo || '',
+              ProductNo: item?.product || item?.ProductNo || '',
+              Description: item?.description || item?.Description || '',
+              IsDG: item?.isDG ?? null,
+              UnitCost: item?.unitCost || item?.UnitCost || '',
+              UnitWeight: item?.unitWeight || pkg?.Weight || '',
+              Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
+              HTSCode: item?.HTSCode ?? '',
+              ECCN: item?.ECCN ?? '',
+              UN: item?.UN ?? '',
+              Class: item?.class || this.staticLTLClass,
+              NMFC: item?.NMFC ?? '',
+              Category: item?.Category ?? '',
+              IsSerial: item?.IsSerial ?? null,
+              IsBatch: item?.IsBatch ?? null,
+              IsStackable: item?.IsStackable ?? null,
+              IsActive: item?.IsActive ?? true,
+              LocationId: item?.LocationId ?? '',
+              id: item?.id ?? 1,
+              Sno: item?.Sno ?? 1,
+              Quantity: item?.Quantity || item?.totalQuantity ||  '',
+              Partial: item?.Partial || item?.partialQuantity || '',
+              Balance: item?.Balance || item?.balanceQuantity || '',
+            })) ?? [],
+          SpecialServices: pkg?.SpecialServices ?? {},
+          Weightunits: pkg?.Weightunits || 'LBS',
+          DimensionUnits: pkg?.DimensionUnits || 'IN' || '',
+          Sno: pkg?.Sno ?? 1,
+          HU: pkg?.HU ?? null,
+          Weight: pkg?.Weight ?? '',
+          Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
+          PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
+        })) ?? [],
       InternationalDetails: {
-        ItemInfo: [
-          {
-            ItemNo: '',
-            ProductNo: '',
-            Description: '',
-            IsDG: null,
-            UnitCost: '',
-            UnitWeight: '',
-            Dimension: '',
-            HTSCode: '',
-            ECCN: '',
-            UN: '',
-            Class: '',
-            NMFC: '',
-            Category: '',
-            IsSerial: null,
-            IsBatch: null,
-            IsStackable: null,
-            IsActive: true,
-            LocationId: this.locationId,
-            id: 1,
-            Sno: 1,
-            Quantity: null,
-            Partial: 1,
-            Balance: null,
-            UOM: null,
-          },
-        ],
-        termsofShipment: '',
-        reasonforExport: '',
-        customDecVal: '',
-        documentsContentType: '',
-        iNTDutiesTaxes: '',
+        ItemInfo: internationalData?.map((item) => ({
+          HU: item.HU,
+          ItemNo: item.product,
+          ProductNo: item.product,
+          Description: item.description,
+          IsDG: item.isDG,
+          UnitCost: item.unitValue,
+          UnitWeight: item.weight,
+          Dimension: item.dimension,
+          HTSCode: item.harmonized,
+          ECCN: item.ecc,
+          UN: '',
+          Class: '',
+          NMFC: '',
+          Category: '',
+          IsSerial: null,
+          IsBatch: null,
+          IsStackable: null,
+          IsActive: true,
+          LocationId: this.locationId,
+          id: item.id,
+          Sno: 1,
+          Quantity: item.totalQuantity,
+          Partial: item.partialQuantity,
+          Balance: item.balanceQuantity,
+          UOM: item?.uom ?? 'LB',
+          Harmonized: item.harmonized,
+          LicenseNo: item.licenseNo,
+          CountryofMFR: item.CountryofMFR,
+          Currency: item?.currency ?? this.defaultLocationDeatils?.Currency,
+        })) || [{
+          HU: '',
+          ItemNo: '',
+          ProductNo: '',
+          Description: '',
+          IsDG: '',
+          UnitCost: '',
+          UnitWeight: '',
+          Dimension: '',
+          HTSCode: '',
+          ECCN: '',
+          UN: '',
+          Class: '',
+          NMFC: '',
+          Category: '',
+          IsSerial: null,
+          IsBatch: null,
+          IsStackable: null,
+          IsActive: true,
+          LocationId: this.locationId,
+          id: 1,
+          Sno: 1,
+          Quantity: '',
+          Partial: '',
+          Balance: '',
+          UOM: '',
+          Harmonized: '',
+          LicenseNo: '',
+          CountryofMFR: '',
+          Currency: '',
+        }],
+        TermsofShipment: additionalInfoData?.IncoTerm ?? '',
         dutiesAccountnumber: '',
-        bookingConfirmnumber: '',
         B13AFilingOption: '',
         Permitnumber: '',
         ITN: '',
-        compliStatement: '',
-        payorCountryCode: '',
+        iNTDutiesTaxes: internationalAddInfoData?.INTDutiesTaxes ?? '',
+        PayorZipCode: internationalAddInfoData?.PayorZipCode ?? '',
+        ITNXTNSEDEEI: internationalAddInfoData?.ITNXTNSEDEEI ?? '',
+        ATLASMRN: internationalAddInfoData?.ATLASMRN ?? '',
+        IncoTermLocation: internationalAddInfoData?.IncoTermLocation ?? '',
+        CustomDecValCurrency: internationalAddInfoData?.CustomDecValCurrency ?? '',
+        DutiesAccount: internationalAddInfoData?.DutiesAccount ?? '',
+        payorCountryCode: internationalAddInfoData?.PayorCountryCode ?? '',
+        ShipFromTax: internationalAddInfoData?.ShipFromTax ?? '',
+        bookingConfirmnumber: internationalAddInfoData?.BookingConfirm ?? '',
+        ShipToTax: internationalAddInfoData?.ShipToTax ?? '',
+        ReasonforExport: internationalAddInfoData?.ReasonForExport ?? '',
+        FreightForwarderTax: internationalAddInfoData?.FreightForwarderTax ?? '',
+        Permit: internationalAddInfoData?.Permit ?? '',
+        CustomDecVal: internationalAddInfoData?.CustomDecVal ?? '',
+        compliStatement: internationalAddInfoData?.CompliStatement ?? '',
+        documentsContentType: internationalAddInfoData?.DocumentsContentType ?? '',
+        InvoiceNumber: dashboardData?.DocumentNumber ?? '',
       },
     };
     console.log(freightShopPayload);
@@ -1645,36 +1747,33 @@ unmatchedArray:any = [];
     freightShopPayload.HeaderInfo.ShipDate = this.updateShipDate(freightShopPayload); // Assign the formatted date
 
     for (let i = 0; i < CarrierDetails.length; i++) {
-      let ShipFrom = {
-        COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
-        CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
-        ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
-        ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
-        CITY: shipToFromData?.ShipFrom?.CITY ?? null,
-        STATE: shipToFromData?.ShipFrom?.STATE ?? null,
-        ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
-        COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
-        PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
-        EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
-      },
-        carrierName = CarrierDetails[i].Carrier;
-
-      if (CarrierDetails[i].Carrier == 'FedEx Freight') {
-        ShipFrom = { ...ShipFrom, ...shipFromAddr };
-        carrierName = 'FedExFreight';
-        CarrierDetails[i].BillingAccount = fedExAcc;
-      }
-
+        if (CarrierDetails[i].Carrier == 'FedEx Freight') {
+          CarrierDetails[i].BillingAccount = fedExAcc;
+        }
+    }
+    let ShipFrom = {
+      COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
+      CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
+      ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
+      ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
+      ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
+      CITY: shipToFromData?.ShipFrom?.CITY ?? null,
+      STATE: shipToFromData?.ShipFrom?.STATE ?? null,
+      ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
+      COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
+      PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
+      EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+    };
+    ShipFrom = { ...ShipFrom, ...shipFromAddr };
       freightShopPayload = {
         ...freightShopPayload,
-        CarrierDetails: CarrierDetails[i],
+        CarrierDetails: CarrierDetails,
         ShipFrom,
       };
 
-      const sendRateRequestPromise = (payload: any, carrier: string) => {
+      const sendRateRequestPromise = (payload: any) => {
         return new Promise((resolve, reject) => {
-          this.shipNowService.sendRateRequest(payload, carrier).subscribe({
+          this.shipNowService.sendFreightShopRequest(payload).subscribe({
             next: (response) => {
               if (response.status === 'Error') {
                 reject('Error occurred in response.');
@@ -1690,21 +1789,21 @@ unmatchedArray:any = [];
       };
 
       if (this.shipment) {
-       await sendRateRequestPromise(freightShopPayload, carrierName)
+       await sendRateRequestPromise(freightShopPayload)
           .then((response: any) => {
-            const FreightShopResult=response;
-            if (FreightShopResult.length) {
-              FreightShopResult.forEach(item=>{
-                const filteredService=this.carrierServices.find(service=> service.CarrierName === item.Carrier 
-                  && service.ServiceCode === item.serviceCode);
+            const FreightShopResult=response?.RateServices || [];
+            if (FreightShopResult?.length) {
+              FreightShopResult?.forEach(item=>{
+                const filteredService=this.carrierServices.find(service=> service?.CarrierName === item?.Carrier 
+                  && service?.ServiceCode === item?.serviceCode);
                 if(filteredService){
-                  item.serviceName= filteredService.ServiceName;
+                  item.serviceName= filteredService?.ServiceName;
                   this.FreightShopResult.push(item)
                 }
-                item.transitDay=this.getTransitDays(item.expectedDeliveryDate);
+                item.transitDay=this.getTransitDays(item?.expectedDeliveryDate);
               });
             }
-            if((CarrierDetails.length - 1) == i){
+            if(this.FreightShopResult){
               this.isFreightShopLastCarrierCall = true;
             }
 
@@ -1717,9 +1816,7 @@ unmatchedArray:any = [];
             }, 2500);
             // Handle error and still attempt to update minimum freight
             if (this.FreightShopResult.length > 0) {
-              if((CarrierDetails.length - 1) == i){
                 this.isFreightShopLastCarrierCall = true;
-              }
 
               setTimeout(() => {
                 this.updateMinFreight();; // Reset to 999 and fixed position
@@ -1728,8 +1825,7 @@ unmatchedArray:any = [];
               // this.selectedFreightProduct = null;
               console.log('No valid freight data available to select.');
             }
-          });
-      }
+          }); 
     }
   }
   minPublishedFreight

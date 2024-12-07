@@ -67,12 +67,12 @@
     </li>
     <li>
       <a>
-        <i class="fa-regular fa-bell" style="font-size: 22px;margin-top: 9px;"
+        <i class="fa-regular fa-bell hoverEffect2" 
           [ngStyle]="isDarkTheme() ? { 'color': 'rgb(180 180 180)'}:{}"></i>
       </a>
     </li>
 
-    <li #settings [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === settings}">
+    <li #settings [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === settings}" style="display: none;">
       <a href="#" (click)="appMain.onTopbarItemClick($event,settings)">
         <i class="topbar-icon pi pi-cog" style="font-size: 20px !important" [ngClass]="isDarkTheme() ? 'pi-cogDark': ''"
           styleClass="p-button-rounded p-button-text"></i>
@@ -133,7 +133,7 @@
 
 
 
-    <li #masterConfig2 [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === masterConfig2}">
+    <li #masterConfig2 [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === masterConfig2}" style="display: none;">
       <!-- <a href="#" (click)="appMain.onTopbarItemClick($event,masterConfig2)" (click)="locop.toggle($event)" (click)="getForms()">
         <i class="topbar-icon pi pi-plus"></i>
         <span class="topbar-item-name">Settings</span>
@@ -151,7 +151,7 @@
 
     <li #masters [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === masters}">
       <a href="#" (click)="appMain.onTopbarItemClick($event,masters)">
-        <i class="topbar-icon pi pi-plus" style="font-size: 20px !important" styleClass="p-button-rounded p-button-text"
+        <i class="topbar-icon pi pi-cog hoverEffect1" styleClass="p-button-rounded p-button-text"
           [ngStyle]="isDarkTheme() ? { 'color': 'rgb(180 180 180)'}:{}"></i>
         <span class="topbar-item-name"></span>
       </a>

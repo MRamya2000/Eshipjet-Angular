@@ -14,8 +14,8 @@
               <label>Quantity</label>
             </div>
             <div class="col-3">
-              <input pInputText formControlName="quantity" id="quantity" type="number" min="0"
-                (keypress)="validateInput($event)" class="form-control" />
+              <input pInputText formControlName="quantity" id="quantity" type="number" step="0.1" min="0"
+                (input)="unitValidateInput($event)"  class="form-control" />
             </div>
           </div>
         </div>
@@ -70,15 +70,15 @@
                     <div class="col-4">
                       <div class="grid">
                         <div class="col-5 pr-0">
-                          <input formControlName="package" pInputText type="number" min="0"
-                            (keypress)="validateInput($event)" />
+                          <input formControlName="package" pInputText type="number" min="0" step="0.1"
+                            (input)="unitValidateInput($event)" />
                         </div>
                         <div class="col-2">
                           <span style="font-size: 25px;">/</span>
                         </div>
                         <div class="col-5 pl-0">
-                          <input formControlName="weight" pInputText type="number" min="0"
-                            (keypress)="validateInput($event)" />
+                          <input formControlName="weight" pInputText type="number" min="0" step="0.1"
+                            (input)="unitValidateInput($event)" />
                         </div>
                       </div>
                     </div>
@@ -105,7 +105,7 @@
         [ConfigKey]="'ProductGrid'"></app-col-config>
 
       <div class="productGrid">
-        <p-table [value]="products" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'241px'"
+        <p-table [value]="products" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'235px'"
           [style]="{'height':'25vh'}">
           <ng-template pTemplate="header">
             <tr>
@@ -124,6 +124,12 @@
                   <ng-container *ngSwitchCase="'Dimensions'">
                     <th style="width: 200px !important">Dimensions</th>
                   </ng-container>
+                  <ng-container *ngSwitchCase="'Harmonized Code'">
+                    <th style="width: 150px !important">Harmonized Code</th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Country of MFR'">
+                    <th style="width: 150px !important">Country of MFR</th>
+                  </ng-container>
                   <ng-container *ngSwitchCase="'Total Qty'">
                     <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Total Qty
                     </th>
@@ -136,8 +142,24 @@
                     <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Partial Qty
                     </th>
                   </ng-container>
+                  <ng-container *ngSwitchCase="'Is Serial'">
+                    <th  style="width: 120px !important; text-align: center; ">Is Serial
+                    </th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Is DG'">
+                    <th  style="width: 120px !important; text-align: center; ">Is DG
+                    </th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Unit Weight'">
+                    <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Unit Weight
+                    </th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Unit Cost'">
+                    <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Unit Cost
+                    </th>
+                  </ng-container>
                   <ng-container *ngSwitchDefault>
-                    <th style="width: 120px !important;text-align: center;">{{col.header}}</th>
+                    <th style="width: 120px !important;text-align: left;">{{col.header}}</th>
                   </ng-container>
                 </ng-container>
               </ng-container>
@@ -230,7 +252,7 @@
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
-                            <input type="number" min="0" (keypress)="validateInput($event)" maxlength='10000' pInputText
+                            <input type="number" min="0" (input)="unitValidateInput($event)" step="0.1" maxlength='10000' pInputText
                               [(ngModel)]="product.totalQuantity" (input)="updateBalanceQuantity(product)" />
                           </div>
                         </ng-template>
@@ -260,7 +282,7 @@
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
-                            <input type="number" pInputText [(ngModel)]="product.unitWeight" readonly />
+                            <input type="number" pInputText [(ngModel)]="product.unitWeight" (input)="unitValidateInput($event)" step="0.1"/>
                           </div>
                         </ng-template>
                         <ng-template pTemplate="output">
@@ -274,7 +296,7 @@
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
-                            <input type="number"  pInputText [(ngModel)]="product.unitCost" readonly />
+                            <input type="number"  pInputText [(ngModel)]="product.unitCost" (input)="unitValidateInput($event)" step="0.1" />
                           </div>
                         </ng-template>
                         <ng-template pTemplate="output">
@@ -288,7 +310,7 @@
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
-                            <input type="number" min="0" (keypress)="validateInput($event)" pInputText
+                            <input type="number" min="0" (input)="unitValidateInput($event)" step="0.1" pInputText
                               [(ngModel)]="product.partialQuantity" />
                           </div>
                         </ng-template>
@@ -299,11 +321,11 @@
                     </td>
                   </ng-container>
                   <ng-container *ngSwitchCase="'s'">
-                    <td (click)="onRowClick(i)" style="text-align: center;"><input type="checkbox"
+                    <td (click)="onRowClick(i)" style="text-align: center;"><input class="form-check-input chkbgColor" type="checkbox"
                         [(ngModel)]="product.s" /></td>
                   </ng-container>
                   <ng-container *ngSwitchCase="'isDG'">
-                    <td (click)="onRowClick(i)" style="text-align: center;"><input type="checkbox"
+                    <td (click)="onRowClick(i)" style="text-align: center;"><input class="form-check-input chkbgColor" type="checkbox"
                         [(ngModel)]="product.isDG" /></td>
                   </ng-container>
                   <ng-container *ngSwitchCase="'HTSCode'">
@@ -325,7 +347,7 @@
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
-                            <input pInputText type="text" maxlength="3" [(ngModel)]="product.Currency" />
+                            <input pInputText type="text" maxlength="3" [(ngModel)]="product.Currency" (input)="currencyInputUppercase($event)" />
                           </div>
                         </ng-template>
                         <ng-template pTemplate="output">
@@ -393,7 +415,7 @@
           </ng-template>
         </p-table>
 
-        <button type="button" (click)="searchProducts()" class="m-2 btn-addressbook">Add Product</button>
+        <button type="button" (click)="searchProducts()" class="m-2 btn-addressbook btnProduct">Add Product</button>
 
       </div>
       <div class="row p-3 mr-5" style="background-color:#fff;">
@@ -441,7 +463,7 @@
 
       <div class="mt-1 packeditemsgrid">
         <app-col-config [columns]="packColumns" [mandatoryColumns]="packMandatoryColumns"
-        style="position: absolute; right: 4px; bottom: 225px;" (finalColumns)="receiveData($event)"
+        style="position: absolute; right: 4px; bottom: 235px;" (finalColumns)="receiveData($event)"
         [ConfigKey]="'PackGrid'"></app-col-config>
         <p-table [value]="packedItems" [responsiveLayout]="'scroll'" [style]="{'height':'21vh'}"
           class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
@@ -450,7 +472,7 @@
           <!-- Table Header -->
           <ng-template pTemplate="header">
             <tr>
-              <th style="width: 5% !important">#</th>
+              <th style="width: 50px !important">#</th>
               <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
                 <ng-container [ngSwitch]="col.header">
                   <ng-container *ngSwitchCase="'H.U.'">
@@ -513,7 +535,7 @@
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
-                            <input pInputText type="number" min="0" (keypress)="validateInput($event)"
+                            <input pInputText type="number" min="0" (input)="unitValidateInput($event)" step="0.1" 
                               [(ngModel)]="item.Weight" (ngModelChange)="onInputChange()">
                           </div>
                         </ng-template>
@@ -707,7 +729,7 @@
       </div>
     </div>
 
-    <div>
+    <div class="multipackdiv">
       <div class="multiPackProductGrid">
         <p-table [value]="multiPackProducts" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'400px'"
           [style]="{'height':'25vh','overflow':'auto'}">
@@ -802,7 +824,7 @@
                 <p-cellEditor>
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
-                      <input type="number" min="0" (keypress)="validateInput($event)" maxlength='10000' pInputText
+                      <input type="number" min="0" (input)="unitValidateInput($event)" step="0.1"  maxlength='10000' pInputText
                         [(ngModel)]="product.totalQuantity" (input)="updateBalanceQuantity(product)" />
                     </div>
                   </ng-template>
@@ -828,7 +850,7 @@
                 <p-cellEditor>
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
-                      <input type="number" min="0" (keypress)="validateInput($event)" pInputText
+                      <input type="number" min="0" (input)="unitValidateInput($event)" step="0.1"  pInputText
                         [(ngModel)]="product.partialQuantity" />
                     </div>
                   </ng-template>
@@ -852,7 +874,8 @@
       </div>
 
       <div class="row p-3 mr-5" style="background-color:#fff;">
-        <div class="col-4">
+        <div class="col"></div>
+        <div class="col">
           <div class="text-center mt-1">
             <button (click)="openBoxPackInfoDialog('Pack')" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
@@ -866,7 +889,7 @@
             </button>
           </div>
         </div>
-        <div class="col-4">
+        <div class="col">
           &nbsp;
         </div>
       </div>
@@ -1007,7 +1030,8 @@
       </div>
 
       <div class="row p-3 mr-5" style="background-color:#fff;">
-        <div class="col-4">
+        <div class="col">&nbsp;</div>
+        <div class="col">
           <div class="text-center mt-1">
             <button (click)="openPalletPackInfoDialog('Pack')" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
@@ -1021,7 +1045,7 @@
             </button>
           </div>
         </div>
-        <div class="col-4">
+        <div class="col">
           &nbsp;
         </div>
       </div>
@@ -1059,7 +1083,7 @@
                 <p-cellEditor>
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
-                      <input pInputText type="number" min="0" (keypress)="validateInput($event)"
+                      <input pInputText type="number" min="0" (input)="unitValidateInput($event)" step="0.1" 
                         [(ngModel)]="pallet.Weight" (ngModelChange)="onInputChange()">
                     </div>
                   </ng-template>
@@ -1136,8 +1160,9 @@
         </p-table>
       </div>
 
-      <div class="row p-3 mr-5" style="background-color:#fff;">
-        <div class="col-4">
+      <div class="row p-3 pb-0 mr-5" style="background-color:#fff;">
+        <div class="col">&nbsp;</div>
+        <div class="col">
           <div class="text-center mt-1">
             <button (click)="ContinuePalletPack()" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
@@ -1146,7 +1171,7 @@
             </button>
           </div>
         </div>
-        <div class="col-4">
+        <div class="col">
           &nbsp;
         </div>
       </div>
@@ -1177,13 +1202,13 @@
         (input)="isdimensionFormValid()" />
       <p *ngIf="dimensionNameFlag" style="color: red;">Dimension name already exist</p>
       <div class="dimensionform py-4">
-        <input id="length" type="number" min="0" max="999" pInputText [(ngModel)]="dimensionForm.Length" placeholder="L"
+        <input id="length" type="number" min="1" max="999" pInputText [(ngModel)]="dimensionForm.Length" placeholder="L"
           (input)="dimensionOnInputChange('Length')" (keypress)="validateInput($event)" />
 
-        <input id="width" type="number" min="0" max="999" pInputText [(ngModel)]="dimensionForm.Width" placeholder="W"
+        <input id="width" type="number" min="1" max="999" pInputText [(ngModel)]="dimensionForm.Width" placeholder="W"
           (input)="dimensionOnInputChange('Width')" (keypress)="validateInput($event)" />
 
-        <input id="height" type="number" min="0" max="999" pInputText [(ngModel)]="dimensionForm.Height" placeholder="H"
+        <input id="height" type="number" min="1" max="999" pInputText [(ngModel)]="dimensionForm.Height" placeholder="H"
           (input)="dimensionOnInputChange('Height')" (keypress)="validateInput($event)" />
       </div>
 

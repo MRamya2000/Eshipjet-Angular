@@ -88,6 +88,11 @@
             [shipment]="selectedOrder"
             *ngSwitchCase="'charges'"
           ></app-charges>
+          <app-track-screen
+          [refreshFlag]="refreshFlag"
+          [shipment]="selectedOrder"
+          *ngSwitchCase="'track'"
+        ></app-track-screen>
           <p *ngSwitchCase="'dg'">
             This tab includes Dangerous Goods (DG) details. This is some dummy
             text for the DG tab.
@@ -155,7 +160,7 @@
         </div>
     </ng-template>
 
-    <div class="row p-3 dynamicHeight">
+    <div class="row p-3 dynamicHeight" style="height: 85vh !important;">
         <!-- Loader and message -->
         <!-- Loader and message -->
         <div *ngIf="loading" class="loading-container"
@@ -234,7 +239,7 @@
 
     </div>
     
-    <div style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-7rem; padding: 10px; background-color: #fbfbfb !important;">
+    <div style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:0rem; padding: 10px;">
         <!-- Left aligned button -->
         <button (click)="closeFreightModal()" class="frieghtCancelBtn">Cancel
         </button>

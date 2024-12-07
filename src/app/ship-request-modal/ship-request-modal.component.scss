@@ -717,7 +717,9 @@
   cursor: pointer;
   padding-top: 5px;
 }
-
+.pt-10{
+  padding-top: 10px !important;
+}
 .btn-get {
   font-size: 16px;
   font-weight: 400;
@@ -742,6 +744,9 @@
   background-color: #404040 !important;
   color:#fff !important;
   border:1px solid #fff !important;
+  animation: none !important;
+  transform: none !important;
+  box-shadow: none !important;
 }
 .special-txtbox {
   width: 645px;
@@ -815,6 +820,9 @@ label {
   background-color: #4ea732 !important;
   border: 1px solid #4ea732 !important;
   color: #fff !important;
+  animation: none !important;
+    transform: none !important;
+    box-shadow: none !important;
 }
 .attachment-icon-css {
   position: relative;
@@ -1567,4 +1575,39 @@ hr {
 
 .notificationDialog{
   z-index: 1999 !important;
+}
+
+button.close-btn {
+  background: linear-gradient(135deg, #ff4d4d, #ff6161); /* Red gradient for close button */
+  color: #ffffff !important;
+  border: none;
+  border-radius: 6px;
+  padding: 5px;
+  padding-top: 6px !important;
+    padding-right: 3px !important;
+    padding-left: 4px !important;
+  height: 35px !important;
+  width: 35px !important;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 10px rgba(255, 97, 97, 0.4); /* Light red shadow for emphasis */
+  }
+  
+  button:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 4px 15px rgba(0, 188, 212, 0.6);
+  }
+
+  button:hover {
+    animation: _ngcontent-ng-c171503450_glow 1s infinite;
+}
+
+button.close-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 4px 15px rgba(0, 188, 212, 0.6);
+}
+
+span.p-button-icon.pi.pi-times {
+  font-size: 18px !important;
 }

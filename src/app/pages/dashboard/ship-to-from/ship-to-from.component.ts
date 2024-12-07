@@ -214,7 +214,11 @@ export class ShipToFromComponent {
   ngOnChanges(changes: SimpleChanges) {
     // Check for changes in shipment or specifically the country
     if (changes['shipment'] && changes['shipment'].currentValue) {
-      const data = structuredClone(this.shipment);
+      try{
+        var data = structuredClone(this.shipment);
+      }catch (error) {
+        var data = JSON.parse(JSON.stringify(this.shipment));
+      }
       this.shipment = data;
       if (!('ShipFrom' in this.shipment)) {
         this.shipment.ShipFrom = this.shipFromLocationBackup
@@ -224,6 +228,7 @@ export class ShipToFromComponent {
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.ngOnInit();
+      this.sharedService.clearShipmentCountryDetail();
     }
   }
 

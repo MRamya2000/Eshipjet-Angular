@@ -158,7 +158,8 @@ export const smtpConfigurationMaster = {
           {
             name: "password",
             label: 'Password',
-            type: 'text',
+            type: 'password',
+            isEditflag: true
           },
           {
             name: "emailPriority",

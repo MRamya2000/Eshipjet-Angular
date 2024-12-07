@@ -1,6 +1,6 @@
 <div class="international-sec">
 
-  <div class="row mb-3 m-0">
+  <div class="row mb-2 m-0">
     <div class="col-2 ps-0 pt-0">
       <label for="INTDutiesTaxes">INT Duties/Taxes</label>
       <p-dropdown id="INTDutiesTaxes" [(ngModel)]="InternationalAddInfo.INTDutiesTaxes" optionValue="value"
@@ -36,7 +36,7 @@
     </div>
   </div>
 
-  <div class="row mb-3 m-0">
+  <div class="row mb-2 m-0">
 
     <div class="col-2 ps-0 pt-0">
       <label for="PayorCountryCode">Payor Country Code</label>
@@ -71,7 +71,7 @@
     </div>
   </div>
 
-  <div class="row mb-3 m-0">
+  <div class="row mb-2 m-0">
 
     <div class="col-2 ps-0 pt-0">
       <label for="Permit">Permit No</label>
@@ -103,7 +103,7 @@
 
   </div>
 
-  <div class="titleCard mt-3">
+  <div class="titleCard mt-2">
     <div class="name">
       <!-- <div class="row">
       <div class="col-md-1">
@@ -156,9 +156,9 @@
             <th>Currency</th>
             <th>Country of MFR</th>
             <th>Harmonized Code</th>
-            <th>Unit Weight</th>
-            <th>Qty</th>
-            <th>Unit Cost</th>
+            <th class="align-right">Unit Weight</th>
+            <th class="align-right">Qty</th>
+            <th class="align-right">Unit Cost</th>
             <!-- <th>Action</th> -->
           </tr>
         </ng-template>
@@ -235,7 +235,7 @@
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.currency" maxlength="3" class="textfieldstyling" />
+                    <input pInputText [(ngModel)]="item.currency" maxlength="3" class="textfieldstyling"  (input)="currencyInputUppercase($event)"/>
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
@@ -271,11 +271,11 @@
               </p-cellEditor>
             </td>
 
-            <td pEditableColumn>
+            <td pEditableColumn class="align-right">
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText type="number" [(ngModel)]="item.weight" />
+                    <input pInputText type="number" [(ngModel)]="item.weight" step="0.1" (input)="unitValidateInput($event)" />
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
@@ -284,11 +284,11 @@
               </p-cellEditor>
             </td>
 
-            <td pEditableColumn>
+            <td pEditableColumn class="align-right">
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText type="number" [(ngModel)]="item.totalQuantity" (input)="onChangeCustomDecVal()"/>
+                    <input pInputText type="number" [(ngModel)]="item.totalQuantity" step="0.1" (input)="onChangeCustomDecVal($event)"/>
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
@@ -297,11 +297,11 @@
               </p-cellEditor>
             </td>
 
-            <td pEditableColumn>
+            <td pEditableColumn class="align-right">
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText type="number" [(ngModel)]="item.unitValue" (input)="onChangeCustomDecVal()" />
+                    <input pInputText type="number" [(ngModel)]="item.unitValue" step="0.1" (input)="onChangeCustomDecVal($event)" />
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">

@@ -63,7 +63,7 @@ export const locationMaster = {
             fieldType: "Textbox",
             editable: false,
             visible: false,
-            datatype: "string",
+            datatype: "string"
         },
         {
             header: "City",
@@ -174,7 +174,7 @@ export const locationMaster = {
                 { name: "AddressLine1", type: "text", label: "Address Line 1", maxLength: '35' },
                 { name: "AddressLine2", type: "text", label: "Address Line 2", maxLength: '35'  },
                 { name: "City", type: "text", label: "City", maxLength: '35'  },
-                { name: "State", type: "text", label: "State / Province", maxLength: '3'  },   
+                { name: "State", type: "text", label: "State / Province", maxLength: '3', onChangeFlag: true  },   
                 { name: "ZipCode", type: "text", label: "Zip / Postal Code", maxLength: '10'  },
                 {
                     name: "Country",
@@ -212,7 +212,7 @@ export const locationMaster = {
                     optionLabel: "name",
                     optionValue: "name",
                 },
-                { name: "Currency", type: "text", label: "Currency", maxLength: '3' },
+                { name: "Currency", type: "text", label: "Currency", maxLength: '3', onChangeFlag: true },
                 {
                     name: "dimensionunit",
                     type: "dropdown",
