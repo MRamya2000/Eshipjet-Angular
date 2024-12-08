@@ -416,6 +416,7 @@
 
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a:hover {
   background-color: #E5E7F0 !important;
+  cursor: pointer !important;
 }
 
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a:active {
@@ -543,7 +544,13 @@
   background-color: #258f1d !important;
   border: 1px solid #258f1d !important;
 }
-
+.btnSignOut{
+  border:1px solid #fff !important;
+}
+:host ::ng-deep .btnSignOut:hover{
+  border: 1px solid #258f1d !important;
+  color: #fff !important;
+}
 .profileSave {
   display: flex;
   justify-content: center !important;

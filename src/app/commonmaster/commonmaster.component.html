@@ -193,12 +193,12 @@
       <div>
           <label for="locationName">Location Name</label>
       </div>
-      <div class="pt-2">
+      <div class="pt-0">
           <p-dropdown id="locationName" [options]="locationMasterData.location" class="dropDownCss"
               [(ngModel)]="filteredLocationId" optionLabel="LocationName" optionValue="LocationId"></p-dropdown>
       </div>
 
-      <div class="d-flex p-fluid justify-content-end pr-3 pt-2">
+      <div class="d-flex p-fluid justify-content-end pr-0 pt-3">
           <div class="flex flex-end">
               <div class="p-d-flex footer-reset pr-4">
                   <p-button styleClass="text-primary" label="Reset" (click)="resetFilter()"></p-button>
