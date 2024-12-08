@@ -717,7 +717,7 @@
 
 
 
-  <p-dialog showHeader="false" [(visible)]="displayMultiLevelPackDialog" [modal]="true" [style]="{'width': '75%'}">
+  <p-dialog showHeader="false" [(visible)]="displayMultiLevelPackDialog" [modal]="true" [style]="{'width': '92%'}">
     <div class="dialog-header">
       <div class="grid m-0">
         <div class="col-10 py-0">
@@ -731,8 +731,9 @@
 
     <div class="multipackdiv">
       <div class="multiPackProductGrid">
-        <p-table [value]="multiPackProducts" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'400px'"
-          [style]="{'height':'25vh','overflow':'auto'}">
+        <p-table [value]="multiPackProducts"[responsiveLayout]="'scroll'" [style]="{'height':'18vh'}"
+        class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
+        [scrollHeight]="'195px'" class="p-datatable-sm mt-3 mb-5">
           <ng-template pTemplate="header">
             <tr>
               <th style="width: 5% !important">#</th>
@@ -895,8 +896,9 @@
       </div>
 
       <div class="boxGrid">
-        <p-table [value]="packedBoxItems" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'400px'"
-          [style]="{'height':'25vh','overflow':'auto'}">
+        <p-table [value]="packedBoxItems"[responsiveLayout]="'scroll'" [style]="{'height':'18vh'}"
+        class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
+        [scrollHeight]="'195px'" class="p-datatable-sm mt-3 mb-5">
           <ng-template pTemplate="header">
             <tr>
               <th style="width: 5% !important">#</th>
@@ -1051,8 +1053,9 @@
       </div>
 
       <div class="palletGrid">
-        <p-table [value]="packedPalletItems" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'400px'"
-          [style]="{'height':'25vh','overflow':'auto'}">
+        <p-table [value]="packedPalletItems" [responsiveLayout]="'scroll'" [style]="{'height':'18vh'}"
+        class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
+        [scrollHeight]="'195px'" class="p-datatable-sm mt-3 mb-5">
           <ng-template pTemplate="header">
             <tr>
               <th style="width: 5% !important">#</th>
