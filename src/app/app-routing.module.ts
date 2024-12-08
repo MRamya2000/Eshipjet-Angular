@@ -45,17 +45,15 @@ import { QuoteNowComponent } from './pages/dashboard/quote-now/quote-now.compone
 import { EtradeDocumentComponent } from './masterdata/etrade-document/etrade-document.component';
 import { CarrierAccountConfigComponent } from './carrier-account-config/carrier-account-config.component';
 import { DefaultConfigurationComponent } from './default-configuration/default-configuration.component';
-import { EloginComponent } from './pages/e-login/elogin/elogin.component';
-import { EDashboardComponent } from './pages/e-login/e-dashboard/e-dashboard.component';
+import { EloginComponent } from './eusersinterface/elogin/elogin.component';
+import { EDashboardComponent } from './eusersinterface/e-dashboard/e-dashboard.component';
+import { UploadComponent } from './indian-rate-config/upload/upload.component';
+import { ViewComponent } from './indian-rate-config/view/view.component';
 
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
-  { path: 'slogin', component: SloginComponent },  { path: 'elogin', component: EloginComponent },      {
-    path: 'e-DashBoards',
-    component: EDashboardComponent,
-    pathMatch: 'full',
-  },
+  { path: 'slogin', component: SloginComponent } , { path: 'upload', component: UploadComponent },   { path: 'view', component: ViewComponent },
   { path: 'blogin', component: bLoginComponent },
   { path: 'payment', component: PaymentComponent },
   {
@@ -364,6 +362,11 @@ const routes: Routes = [
       //  },
     ],
   },
+
+  { path: 'elogin', loadChildren: () => import('./eusersinterface/eusersinterface.module').then(m => m.EusersinterfaceModule) },
+  { path: 'indian-rate-config', loadChildren: () => import('./indian-rate-config/indian-rate-config.module').then(m => m.IndianRateConfigModule) },
+
+
   { path: '404', component: PageNotFoundComponent, data: { title: 'Page 404' } },
   { path: '**', redirectTo: '/404' }
 ];

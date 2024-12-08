@@ -12,7 +12,7 @@
     <div routerLink="/home/DashBoards" class="title"
       [ngStyle]="isDarkTheme() ? { 'color': '#b4b4b4' } : { 'color': '#727272' }">SAP ShipperCopilot 6.4</div>
   </div>
-  <ul class="topbar-menu fadeInDown" [ngClass]="{'topbar-menu-visible': appMain.topbarMenuActive}">
+  <ul *ngIf="!roles.includes('Ilogin')" class="topbar-menu fadeInDown" [ngClass]="{'topbar-menu-visible': appMain.topbarMenuActive}">
 
 
     <li #profile class="user-profile" *ngIf="app.profileMode==='popup'||appMain.isHorizontal()"
@@ -213,13 +213,21 @@
 
   <div class="sidenav-content mt-3">
 
-    <div class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/home/copilot')"
+    <div *ngIf="!roles.includes('Ilogin')" class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/home/copilot')"
       routerLinkActive="active-link" routerLink='/home/copilot'>
       <div class="copilot-icon">
         <img src="assets/images/copilot.png" alt="Edit">
       </div>
-      <div class="sidenav-title">SAP ShipperCopilot</div>
+      <div  class="sidenav-title">SAP ShipperCopilot</div>
     </div>
+    <div *ngIf="roles.includes('Ilogin')" class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/e-DashBoards')"
+      routerLinkActive="active-link" routerLink='/e-Dashboards'>
+      <div class="copilot-icon">
+        <img src="assets/images/copilot.png" alt="Edit">
+      </div>
+      <div  class="sidenav-title">ELogin ShipperCopilot</div>
+    </div>
+
     <div class="wrap">
       <div class="links">
         <div class="dot"></div>
@@ -227,7 +235,8 @@
         <div class="dot"></div>
       </div>
     </div>
-    <div class="fields-container">
+    <!-- // Normal User Side Nav bar -->
+    <div *ngIf="!roles.includes('Ilogin')" class="fields-container">
       <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/orders')"
         routerLink='/home/orders'>
         <div class="d-flex">
@@ -455,6 +464,48 @@
         <i class="pi pi-bookmark"></i>
       </div>
     </div>
+
+    <!-- Ilogin User Side Nav bar -->
+    <div *ngIf="roles.includes('Ilogin')" class="fields-container">
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/elogin/configuration')"
+        routerLink='/elogin/configuration'>
+        <div class="d-flex">
+          <div class="field-icon">
+            <img src="assets/images/order_icon.png" alt="Edit">
+          </div>
+          <div class="sidenav-title">Configuration</div>
+        </div>
+        <i class="pi pi-bookmark"></i>
+      </div>
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/shiprequest')"
+        routerLink='/home/shiprequest'>
+        <div class="d-flex">
+          <div class="field-icon">
+            <img src="assets/images/shiprequest_icon.png" alt="Edit">
+          </div>
+          <div class="sidenav-title">SSO Configuration</div>
+         </div>
+        <i class="pi pi-bookmark"></i>
+      </div>
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/shiprequest')"
+        routerLink='/home/shiprequest'>
+        <div class="d-flex">
+          <div class="field-icon">
+            <img src="assets/images/shiprequest_icon.png" alt="Edit">
+          </div>
+          <div class="sidenav-title">Color Configuration</div>
+         </div>
+        <i class="pi pi-bookmark"></i>
+      </div>
+
+      <div class="wrap">
+        <div class="links">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -485,7 +536,7 @@
     </div>
   </div>
 </div>
-<app-config></app-config>
+<!-- <app-config></app-config> -->
 
 <p-overlayPanel [showTransitionOptions]="'0ms'" [hideTransitionOptions]="'0ms'" #locop>
   <p-panelMenu [model]="items" [style]="{'width':'300px'}"></p-panelMenu>

@@ -1,0 +1,23 @@
+<div class="container">
+    <h3>Viewing: {{ fileName }}</h3>
+    <button (click)="displayExcelFile()">Load Excel File</button>
+    <p class="view-note">Note: This is just a view of the Excel file. No action can be performed here.</p>
+  </div>
+  
+  <div class="card p-4 mt-4 mb-4">
+    <div class="table-container p-4">
+      <table>
+        <thead>
+          <tr>
+            <th *ngFor="let header of displayData?.[0]">{{ header }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of displayData?.slice(1)" (click)="onRowClick($event.target)">
+            <td *ngFor="let cell of row">{{ cell }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  

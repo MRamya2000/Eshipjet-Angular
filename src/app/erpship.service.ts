@@ -897,5 +897,10 @@ export class ERPSHIPService {
       { headers }
     );
   }
+
+  getConsolidationOrdersbyID(order:any): Observable<any> {
+
+    return this.http.post<any>(this.sourceurl + '/consolidation/getdetailsbyid/',order);
+  }
   
 }

@@ -157,7 +157,6 @@ import { ShipRequestComponent } from './ship-request/ship-request.component';
 import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { AddressBookPopupComponent } from 'src/app/popup/address-book-popup/address-book-popup.component';
-import { WarningPopupComponent } from './popup/warning-popup/warning-popup.component';
 import { DocumentsComponent } from './pages/dashboard/documents/documents.component';
 import { ChargesComponent } from './pages/dashboard/charges/charges.component';
 import { ShipNowPackComponent } from './pages/dashboard/ship-now-pack/ship-now-pack.component';
@@ -200,8 +199,11 @@ import { DefaultConfigurationComponent } from './default-configuration/default-c
 import { ConsolidationTableComponent } from './pages/consolidation-table/consolidation-table.component';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { TrackScreenComponent } from './pages/dashboard/track-screen/track-screen.component';
-import { EloginComponent } from './pages/e-login/elogin/elogin.component';
-import { EDashboardComponent } from './pages/e-login/e-dashboard/e-dashboard.component';
+import { EloginComponent } from './eusersinterface/elogin/elogin.component';
+import { EDashboardComponent } from './eusersinterface/e-dashboard/e-dashboard.component';
+import { SharedModule } from './shared/shared.module';
+import { EusersinterfaceModule } from './eusersinterface/eusersinterface.module';
+import { IndianRateConfigModule } from './indian-rate-config/indian-rate-config.module';
 
 
 @NgModule({ 
@@ -210,7 +212,7 @@ import { EDashboardComponent } from './pages/e-login/e-dashboard/e-dashboard.com
         LoginComponent,
         bLoginComponent,
         AppMainComponent,
-        AppTopBarComponent,
+        // AppTopBarComponent,
         AppProfileComponent,
         AppMenuComponent,
         AppMenuitemComponent,
@@ -250,7 +252,6 @@ import { EDashboardComponent } from './pages/e-login/e-dashboard/e-dashboard.com
         DocumentsComponent,
         ChargesComponent,
         AddressBookPopupComponent,
-        WarningPopupComponent,
         SafePipe,
         VisibleColumnsPipe,
         PaginatorComponent,
@@ -283,14 +284,13 @@ import { EDashboardComponent } from './pages/e-login/e-dashboard/e-dashboard.com
         CarrierAccountConfigComponent,
         ConsolidationTableComponent,
         DefaultConfigurationComponent,
-        TrackScreenComponent,
-        EloginComponent,
-        EDashboardComponent
-    ],
+        TrackScreenComponent
+          ],
     bootstrap: [AppComponent], 
     imports: [
         RouterModule.forRoot([]),
         BrowserModule,
+        SharedModule,
         FormsModule,
         AppRoutingModule,
         BrowserAnimationsModule,
@@ -387,13 +387,16 @@ import { EDashboardComponent } from './pages/e-login/e-dashboard/e-dashboard.com
         MatTooltipModule,
         CopilotComponent,
         PdfViewerModule,
+        EusersinterfaceModule,
+        // SharedModule,
         VirtualScrollerModule, MonacoEditorModule, ServiceWorkerModule.register('ngsw-worker.js', {
   enabled: !isDevMode(),
   // Register the ServiceWorker as soon as the application is stable
   // or after 30 seconds (whichever comes first).
   registrationStrategy: 'registerWhenStable:30000'
-})], providers: [
+}), IndianRateConfigModule], providers: [
   MessageService,
+  AppMainComponent,
   ConfirmationService,
   DatePipe,
         { provide: MONACO_PATH, useValue: 'https://unpkg.com/monaco-editor@0.31.1/min/vs', },
