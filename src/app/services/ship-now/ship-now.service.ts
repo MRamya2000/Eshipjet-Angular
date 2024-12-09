@@ -609,10 +609,14 @@ export class ShipNowService {
 
 
   consolidationSave(payload:any): Observable<any> {
-    return this.http.post<any>(`${this.baseUrl}/consolidation/save`, payload);
+    return this.http.post<any>(`http://localhost:3000/consolidation/save`, payload);
   }
 
   consolidationUpdate(payload):Observable<any> {
-    return this.http.post<any>(`${this.baseUrl}/consolidation/update`,payload);
+    return this.http.post<any>(`http://localhost:3000/consolidation/update`,payload);
+  }
+
+  consolidationGetData():Observable<any> {
+    return this.http.get<any>(`http://localhost:3000/consolidation/getdata`);
   }
 }

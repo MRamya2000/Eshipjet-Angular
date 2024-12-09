@@ -9,7 +9,7 @@ import { environment } from 'src/environments/environment';
 export class RegisterCompanyService {
   // sourceurl: string = 'http://localhost:3000';
 
-  sourceurl: string = environment.serviceapiUrl;
+   sourceurl: string = environment.serviceapiUrl;
 
 
   constructor(private http: HttpClient) {}
@@ -38,6 +38,16 @@ export class RegisterCompanyService {
       this.sourceurl + '/elogin/login',
       credentials,
       { headers }
+    );
+  }
+
+  getCompanyData(): Observable<any> {
+    const headers = {
+      'content-type': 'application/json',
+    };
+
+    return this.http.get(
+      this.sourceurl + '/elogin/getCompanies',
     );
   }
 }

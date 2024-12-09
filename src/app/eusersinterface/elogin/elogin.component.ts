@@ -36,6 +36,17 @@ export class EloginComponent implements OnInit {
       .processLogin(this.loginForm.value)
       .subscribe((response) => {
         console.log(response);
+        let datatoSend = response.body;
+        console.log("datatoSend", datatoSend);
+        
+        // Update body to only include user_id
+        datatoSend.body = {
+          user_id: "0007" // Only assign the user_id to the body
+        };
+        
+        console.log("datatoSend with body:", datatoSend);        
+        
+        this.userContext.setEncryptedCookie('usercontext',datatoSend,7);
         // response.headers.keys().map((key: any) => console.log(`${key}: ${response.headers.get(key)}`));
         // console.log('JWT : ' + response.headers.get('x-token'))
         window.sessionStorage.setItem('X-Token', response.headers.get('x-token'))
@@ -45,7 +56,7 @@ export class EloginComponent implements OnInit {
         date.setTime(date.getTime() + (1 * 24 * 60 * 60 * 1000));
         const expires = "expires=" + date.toUTCString();
         document.cookie = 'role' + "=" + dtoken + "; " + expires + "; path=/";
-        this.router.navigate(['home/DashBoard'])
+        this.router.navigate(['elogin/DashBoard'])
       }, error => {
         //console.log("Error is : " + JSON.stringify(error));
         this.isValid = false;
@@ -99,10 +110,21 @@ payload={email: "", password: ""}
     (response) => {
       if(response.responseCode === 1000)
       {
-        console.log(response.body);
+        console.log(response);
+        let datatoSend = response;
+        console.log("datatoSend", datatoSend);
+        
+        // Update body to only include user_id
+        datatoSend.body = {
+          user_id: "0007" // Only assign the user_id to the body
+        };
+        
+        console.log("datatoSend with body:", datatoSend);        
+        
+        this.userContext.setEncryptedCookie('usercontext',datatoSend,7);
         // Save JWT token to sessionStorage
-        window.sessionStorage.setItem('X-Token', response.body?.key);
-        this.router.navigate(['/e-DashBoards']);
+        window.sessionStorage.setItem('X-Token', response.token);
+        this.router.navigate(['/elogin/DashBoard']);
        
       }
       else
