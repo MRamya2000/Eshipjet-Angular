@@ -2,6 +2,7 @@
 <p-toast position="top-left" key="tl"></p-toast>
 <p-toast position="top-center" key="tc"></p-toast>
 <p-toast position="bottom-center" key="bc"></p-toast>
+<app-warning-popup></app-warning-popup>
 
 <!-- <app-progress-status *ngIf="isProgressDataAvl"
   [parentResponse]="progressDetails" [sharedViewFunction]="modalOpenClick.bind(this)"
@@ -262,7 +263,6 @@
   [showCloseIcon]="false" 
   [modal]="false" 
   [(visible)]="batchShipment">
-  <app-warning-popup></app-warning-popup>
   <ng-template pTemplate="header">
       <span style="padding: 11px" class="font-semibold text-xl">Create New Batch</span>
       <button

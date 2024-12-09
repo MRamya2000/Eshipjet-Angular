@@ -767,7 +767,7 @@
     <ng-template pTemplate="header">
         <div #sidebarContent>
             <div class="siderbar-header-container">
-                <button class="cancel-button text-xl"
+                <button class="btn btnDefault text-xl"
                 style="cursor: pointer; background: none; border: none; color: #020101;"
                 (click)="closeDisplayBuyPopup()">
                 <i class="pi pi-chevron-left" style="margin-right: 5px;"></i>
@@ -861,8 +861,8 @@
         </div>
     </div> -->
     <div class="footer-section-container">
-        <button (click)="closeDisplayBuyPopup()" class="frieghtCancelBtn">Cancel</button>
-        <button (click)="pay()" class="frieghtReviewBtn">Buy and Print</button>
+        <button (click)="closeDisplayBuyPopup()" class="btn btnCancelCss">Cancel</button>
+        <button (click)="pay()" class="btn btnSaveCss">Buy and Print</button>
     </div>
 </p-sidebar>
 
@@ -872,7 +872,7 @@
     <ng-template pTemplate="header">
         <div #sidebarContent>
             <div class="siderbar-header-container">
-                <button class="cancel-button text-xl"
+                <button class="btn btnDefault text-xl"
                 style="cursor: pointer; background: none; border: none; color: #020101;"
                 (click)="closeFreightModal()">
                 <i class="pi pi-chevron-left" style="margin-right: 5px;"></i>
@@ -967,12 +967,12 @@
     
     <div style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-9px; padding: 10px; background-color: #fbfbfb !important;">
         <!-- Left aligned button -->
-        <button (click)="closeFreightModal()" class="frieghtCancelBtn">Cancel
+        <button (click)="closeFreightModal()" class="btn btnCancelCss">Cancel
         </button>
         <!-- Right aligned button -->
-        <button *ngIf="clicktype === 1" (click)="bindCarrierfromFreightShop()" class="frieghtReviewBtn">Submit
+        <button *ngIf="clicktype === 1" (click)="bindCarrierfromFreightShop()" class="btn btnSaveCss">Submit
         </button>
-        <button *ngIf="clicktype === 0" (click)="openSummaryPopup()" class="frieghtReviewBtn">Review and Buy
+        <button *ngIf="clicktype === 0" (click)="openSummaryPopup()" class="btn btnSaveCss">Review and Buy
         </button>
     </div>
 
@@ -1029,11 +1029,11 @@
 
         <!-- Left aligned button -->
 
-        <button (click)="refreshpage()" class="frieghtCancelBtn">Close
+        <button (click)="refreshpage()" class="btn btnCancelCss">Close
         </button>
 
         <!-- Right ali  <button (click)="printDocument(this.shippingDocuments?.encodedLabel)">Print</button>gned button -->
-        <button (click)="printDocument(this.shippingDocuments?.encodedLabel, this.shippingDocuments?.docType)" class="frieghtReviewBtn">Print
+        <button (click)="printDocument(this.shippingDocuments?.encodedLabel, this.shippingDocuments?.docType)" class="btn btnSaveCss">Print
         </button>
     </div>
 
@@ -1069,12 +1069,12 @@
     </div>
         <div class="flex justify-content-between flex-wrap" style="border-top: 1px solid #E0E0E0;  display: flex; justify-content: space-between; align-items: center;padding: 10px;padding-top: 15px;padding-left:20px !important;padding-right:20px !important">
         <div class="flex">
-            <button (click)="shipLabelconfirmCancel()"  class="frieghtCancelBtn">Cancel
+            <button (click)="shipLabelconfirmCancel()"  class="btn btnCancelCss">Cancel
             </button>
         </div>
         <div class="flex"></div>
         <div class="flex">
-            <button (click)="shipLableOrderConfirm()" class="frieghtReviewBtn">Send
+            <button (click)="shipLableOrderConfirm()" class="btn btnSaveCss frieghtReviewBtn">Send
             </button>
         </div>
     </div>
@@ -1171,10 +1171,10 @@
     </ng-template>
     <ng-template pTemplate="footer">
         <div class="p-d-flex footer-save">
-          <button (click)="onReturnLblPopupHide()" class="frieghtCancelBtn">Cancel</button>
+          <button (click)="onReturnLblPopupHide()" class="btn btnCancelCss">Cancel</button>
         </div>
         <div class="p-d-flex footer-save">
-          <button class="frieghtReviewBtn" (click)="onReturnLblPopUpSave()">Submit</button>
+          <button class="btn btnSaveCss" (click)="onReturnLblPopUpSave()">Submit</button>
         </div>
     </ng-template>
 </p-sidebar>

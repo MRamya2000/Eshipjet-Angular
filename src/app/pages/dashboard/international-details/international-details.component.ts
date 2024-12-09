@@ -296,7 +296,7 @@ export class InternationalDetailsComponent implements OnInit {
           var shipFromCountry = details?.shipFromCountry ?? "";
           var shipToCountry = details?.shipToCountry ?? "";
         }
-        this.isInternationalFlag = !(this.EUCountriesList.includes(shipFromCountry) && this.EUCountriesList.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+        this.isInternationalFlag = shipFromCountry && shipToCountry ? !(this.EUCountriesList.includes(shipFromCountry) && this.EUCountriesList.includes(shipToCountry)) && shipFromCountry !== shipToCountry : false;
         // Assuming packedItems is initialized as an empty array
         this.packedItems = [];
         if (this.isInternationalFlag) {
@@ -358,10 +358,24 @@ export class InternationalDetailsComponent implements OnInit {
     this.InternationalAddInfo.CustomDecVal = this.InternationalAddInfo.CustomDecVal.toFixed(3);
   }
 
-  currencyInputUppercase(event: Event) {
+  currencyHUInputUppercase(event: Event, index: number) {
     const inputElement = event.target as HTMLInputElement;
     const inputValue = inputElement.value;
+
     inputElement.value = inputValue.toUpperCase(); 
+    this.packedItems[index].currency = inputElement.value; 
+    console.log(this.packedItems[index])
+  }
+
+  currencyUpperCase(event: Event) {
+     const inputElement = event.target as HTMLInputElement;
+     const inputValue = inputElement.value;
+
+     inputElement.value = inputValue.toUpperCase();
+     this.InternationalAddInfo.CustomDecValCurrency = inputElement.value;
+
+     console.log( this.InternationalAddInfo.CustomDecValCurrency)
+
   }
 
   unitValidateInput(event: Event) {
@@ -372,8 +386,8 @@ export class InternationalDetailsComponent implements OnInit {
   
     if (pattern.test(inputValue)) {
       inputValue = inputElement.value;
-    } else {
-      inputValue = inputValue.replace(/[^0-9.]/g, '');  
+    } else if (inputValue) {
+      inputValue = inputValue?.replace(/[^0-9.]/g, '');  
   
       const decimalIndex = inputValue.indexOf('.');
       if (decimalIndex !== -1) {

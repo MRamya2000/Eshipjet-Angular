@@ -1530,7 +1530,43 @@ export class DashboardHeaderComponent implements OnInit {
         ADDRESS_LINE2: shipTo.streetLine2
       };
     }
+    const shipFrom = data.addresses.find(address => address.addressType === "ShipFrom");
+    if (shipFrom) {
+      this.shipment.ShipFrom = {
+        id: '',
+        CITY: shipFrom.city,
+        EMAIL: shipFrom.email,
+        PHONE: shipFrom.phone,
+        STATE: shipFrom.state,
+        COMPANY: shipFrom.company,
+        CONTACT: shipFrom.contact,
+        COUNTRY: shipFrom.country,
+        ZIPCODE: shipFrom.zipCode,
+        IsActive: true,
+        AddressLine3: shipFrom.streetLine3,
+        ADDRESS_LINE1: shipFrom.streetLine1,
+        ADDRESS_LINE2: shipFrom.streetLine2
+      };
+    }
+    else{
+      let rowdata = this.Original_LocationMasterData?.location?.find((item: any) =>
+        item.LocationId == this.locationId)
+      this.shipment.ShipFrom = {
+        LOCATIONID: rowdata.LocationId,
+        LOCATIONNAME: rowdata.LocationName,
+        COMPANY: rowdata.LocationName,
+        CONTACT: rowdata.Contact,
+        ADDRESS_LINE1: rowdata.AddressLine1,
+        ADDRESS_LINE2: rowdata.AddressLine2 || '',
+        CITY: rowdata.City,
+        STATE: rowdata.State,
+        ZIPCODE: rowdata.ZipCode,
+        COUNTRY: rowdata.Country,
+        PHONE: rowdata.Phone,
+        EMAIL: rowdata.Email
+      }
 
+    }
     // Map Items
     this.shipment.Items = data.items.filter(item=>!item?.huid).map(item => ({
       LocationId: '',

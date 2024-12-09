@@ -1066,3 +1066,39 @@ gridclass {
 .grid-row:nth-child(even) .grid-value {
   background-color: #ffffff; 
 }
+
+// 12/7/2024
+.btnSaveCss{
+  background-color: #258f1d !important;
+  color: #fff !important;
+  border-color: 1px solid #258f1d !important;
+  font-size: 16px;
+  font-family: AvenirNextCyrMedium !important;
+  transition: 0.5s !important;
+  height: 40px;
+  padding: 10px 30px;
+  line-height: 0px;
+}
+.btnSaveCss:hover{
+  background: #4ea732 !important;
+  border:1px solid #4ea732 !important;
+}
+.btnCancelCss{
+  font-size: 16px;
+  font-family: AvenirNextCyrMedium !important;
+  transition: 0.5s !important;
+  height: 40px;
+  border:1px solid #8d8d8d;
+  color: #000;
+  padding: 10px 30px;
+  line-height: 0px;
+}
+.btnCancelCss:hover{
+  color: #fff;
+  border: 1px solid #DA4345 !important;
+  background-color: #DA4345 !important;
+}
+.icon-container{
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}

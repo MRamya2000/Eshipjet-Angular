@@ -1,4 +1,4 @@
-<div class="table">
+<div class="table gridTableCss mt-2">
 
     <p-table #dt [value]="displayedArray"  [columns]="columns" id="track-grid"
       [paginator]="false" [rows]="10" [showCurrentPageReport]="true" [rowsPerPageOptions]="[10,25,50]"
@@ -17,7 +17,7 @@
             {{ col.header }}  <p-sortIcon field="{{col.fieldName}}"></p-sortIcon>
           </th>
   
-          <th style="position: sticky; right: 0; background: white; z-index: 1; text-align: end; padding-right: 5px;">Actions
+          <th style="position: sticky; right: 0; background: white; z-index: 1;border-right: 0;  padding-right: 5px;">Actions
           </th>
   
         </tr>

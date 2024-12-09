@@ -2741,8 +2741,8 @@ async makeAPICall(payload) {
               resolve(shipresponse);  // Return response on success
           },
           (error) => {
+            this.warningPopup.showWarning('Error processing Shipment. Please try again.');
               console.error("Shipment API call failed:", error);
-              this.warningPopup.showWarning('Error processing Shipment. Please try again.');
 
               reject(error);  // Reject on error
           }

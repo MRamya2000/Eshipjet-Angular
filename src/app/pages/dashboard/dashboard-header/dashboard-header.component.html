@@ -345,13 +345,11 @@
       </div>
     </div>
 </div>
-  <div class="p-3">
-    <div class="card p-5">
-        <div class="align-items-center flex-grow-0 ml-4">
+  <div class="p-4 pt-3 pb-2">
             <div class="row align-items-center">
               <div class="col-md-3">
                 <div class="input-group">
-                  <div class="search-container" style="width: 310px;">
+                  <div class="search-container w-100">
                     <!-- Search Input Field -->
                     <input #cursorFocus type="text" (keyup.enter)="getOpenOrders()" (ngModelChange)="trimInput()" [(ngModel)]="additionalInfo" placeholder="Scan or Enter Shipment ID or Cons ID"
                       class="p-inputtext p-component" (keyup.enter)="getOpenOrders()" />
@@ -435,26 +433,24 @@
               </div>
               
               <!-- Button -->
-              <div class="col-md-3 text-md-right" style="margin-left: -4rem;">
+              <div class="col-md-3">
                 <button   
                   [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
                   style="margin-right: 20px;"
                   [disabled]="disableBtnConsolidation"
-                  class="btn btn-primary frieghtReviewBtn ml-4" 
-                  (click)="getOpenOrders()">Get Details
+                  class="btn btnSaveCss" 
+                  (click)="getOpenOrders()">Get Details 
                 </button>
                 <button *ngIf="!isrecentShipmentsBtn"  
                 [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
-                style="border: 1px solid #DA4345 !important;background-color: #DA4345 !important;"
                 [disabled]="!isInputValid() && shipbtnDisable"
-                class="btn btn-primary frieghtReviewBtn" 
+                class="btn btnCancelCss" 
                 (click)="clearData()">Clear
               </button>
               <button *ngIf="isrecentShipmentsBtn" 
               [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
-              style="border: 1px solid #DA4345 !important;background-color: #DA4345 !important;"
               [disabled]="!isInputValid() && shipbtnDisable"
-              class="btn btn-primary frieghtReviewBtn" 
+              class="btn btnCancelCss" 
               (click)="resetData()">Reset
             </button>
              
@@ -465,13 +461,11 @@
                 </span>
                 
               </div>
-            </div>          
-        </div>
-    </div>  
+            </div> 
   </div>  
 
-  <div class="grid-dev-sec" style="margin-top:-45px">  
-    <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
+  <div class="grid-dev-sec pt-0">  
+    <div class="card gridCommonCss m-0 p-0" style="border:none !important" *ngIf="isDataLoaded">
       <div class="filterSec col-12 pl-0 pr-0">
         <div class="icon-container d-flex align-items-center">
           <div class="pl-0 pb-0">
@@ -558,18 +552,17 @@
     </p-overlayPanel>
   </div>
   <ng-template pTemplate="footer">
-    <div>
-      <button style="float: left;" (click)="closeAndMapData()" class="frieghtCancelBtn">Close</button>
+    <div class="pt-2 pb-1">
+      <button style="float: left;" (click)="closeAndMapData()" class=" btn btnCancelCss">Close</button>
       <button *ngIf="!isrecentShipmentsBtn" 
       [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
-      style="border: 1px solid #DA4345 !important;background-color: #DA4345 !important;"
       [disabled]="disableBtnConsolidation"
-      class="btn btn-primary frieghtReviewBtn" 
+      class="btn btnCancelCss me-4" 
       (click)="clearData()">Delete All
       </button>
       <button *ngIf="!isrecentShipmentsBtn" 
   [disabled]="disableBtnConsolidation || isAPILoading"
-  class="frieghtReviewBtn"
+  class="btn btnSaveCss me-0"
   (click)="isConsolidated ? updateConsolidationDataAPI() : consolidate()"
 >
   {{ isConsolidated ? 'Update Consolidation' : 'Create Consolidation' }}
