@@ -1,9 +1,10 @@
 <p-toast></p-toast>
+<app-warning-popup #outerWaringPopup></app-warning-popup>
 <p-toast position="top-left" key="tl"></p-toast>
 <p-toast position="top-center" key="tc"></p-toast>
 <p-toast position="bottom-center" key="bc"></p-toast>
 
-<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="RoleSidebar.bind(this)"
+<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="RoleSidebar.bind(this)" [addButtonVisible]="masterEditAccessFlag"
   [parentResponse]="thumbnailDetails" [sharedThumbnailFunction]="filterByThumbnail.bind(this)"></app-master-thumbnail>
 
 <div class="grid-dev-sec">
@@ -21,7 +22,7 @@
         </div>
       </div>
     </div>
-    <app-config-table *ngIf="isDataLoaded" [displayedData]="roleData" [columns]="finalColumns"
+    <app-config-table *ngIf="isDataLoaded" [displayedData]="roleData" [columns]="finalColumns" [MasterFlag]="true" [MasterButtonLabel]="MasterButtonLabel"
       [sharedViewFunction]="editRole.bind(this)" [ConfigKey]="ConfigKey">
     </app-config-table>
 
@@ -36,8 +37,9 @@
   <ng-template pTemplate="header">
     <div #sidebarContent>
       <div class="siderbar-header-container">
-        <div class="font-semibold text-xl header-sec" *ngIf="!isEditFlag">Create Role</div>
-        <div class="font-semibold text-xl header-sec" *ngIf="isEditFlag">Update Role</div>
+        <div class="font-semibold text-xl header-sec" *ngIf="!isEditFlag && masterEditAccessFlag">Create Role</div>
+        <div class="font-semibold text-xl header-sec" *ngIf="isEditFlag && masterEditAccessFlag">Update Role</div>
+        <div class="font-semibold text-xl header-sec" *ngIf="!masterEditAccessFlag">Update Role</div>
         <div class="close-icon-container" (click)="handleSidebarHide()">
           <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
         </div>
@@ -97,7 +99,7 @@
                 <tr>
                   <th style="text-align: left;">Name</th>
                   <th style="text-align: left;">View Access</th>
-                  <th style="text-align: left;">Read Access</th>
+                  <th style="text-align: left;">Write Access</th>
                   <th style="text-align: left;">Order Flow</th>
                 </tr>
               </thead>
@@ -126,7 +128,7 @@
                   <tbody>
                     <ng-container *ngFor="let entry of roleFormData.modules | keyvalue">
                       <tr *ngIf=" entry.key != 'allWriteAccess' && entry.key != 'allViewAccess'">
-                        <td style="text-align: left;">{{ entry.key }}</td>
+                        <td style="text-align: left;">{{ entry.value['headerName'] }}</td>
                         <td><p-checkbox [(ngModel)]="entry.value['viewAccess']" (onChange)="moduleViewAccessOnChange()"
                             binary="true"></p-checkbox></td>
                         <td><p-checkbox [(ngModel)]="entry.value['writeAccess']" (onChange)="moduleWriteAccessOnChange()"
@@ -142,7 +144,7 @@
                             <p-accordionTab [header]="">
                               <ng-template pTemplate="header">
                                 <div class="header-content">
-                                  <span style="width: 13.5vw;">{{entry.key}}</span>
+                                  <span style="width: 13.5vw;">{{entry.value['headerName']}}</span>
                                   <p-checkbox [style]="{'width': '9.4vw'}" [(ngModel)]="entry.value['allViewAccess']"
                                     (click)="$event.stopPropagation()"
                                     (onChange)="toggleSection('modulesChildList', 'viewAccess', entry.value ,entry.value['allViewAccess'])"
@@ -159,7 +161,7 @@
                                 <tbody>
                                   <ng-container *ngFor="let child of entry.value | keyvalue">
                                     <tr *ngIf="checkExcludeKey(child.key)">
-                                      <td style="text-align: left;">{{ child.key }}</td>
+                                      <td style="text-align: left;">{{ child.value['headerName'] }}</td>
                                       <td><p-checkbox [(ngModel)]="child.value['viewAccess']"
                                           binary="true"></p-checkbox></td>
                                       <td><p-checkbox [(ngModel)]="child.value['writeAccess']"
@@ -198,7 +200,7 @@
                   <tbody>
                     <ng-container *ngFor="let entry of roleFormData.masters | keyvalue">
                       <tr *ngIf=" entry.key != 'allWriteAccess' && entry.key != 'allViewAccess'">
-                        <td style="text-align: left;">{{ entry.key }}</td>
+                        <td style="text-align: left;">{{ entry.value['headerName'] }}</td>
                         <td>
                           <span style="margin-right: -20px !important;">
                             <p-checkbox [(ngModel)]="entry.value['viewAccess']" (onChange)="masterViewAccessOnChange()"
@@ -231,7 +233,7 @@
       <button (click)="handleSidebarHide()" class="frieghtCancelBtn">Cancel</button>
     </div>
 
-    <div class="p-d-flex footer-save">
+    <div class="p-d-flex footer-save" *ngIf="masterEditAccessFlag">
       <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="save()">Save</button>
       <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="edit()">Update</button>
     </div>
@@ -309,5 +311,4 @@
 </p-sidebar>
 
 
-<app-warning-popup></app-warning-popup>
 <app-confirm-popup></app-confirm-popup>

@@ -147,6 +147,69 @@ export class AppTopBarComponent implements OnDestroy {
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   countryList: any;
   profileLogo: any;
+  masterAccessFlag: boolean = false;
+
+  masterMenuDetails:any=[
+    {masterName: 'Locations', header:'Locations', path: '/home/location', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'AddressBook', header:'Address Book', path: '/home/addressbook', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'Users', header:'Users', path: '/home/users', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'Roles', header:'Roles', path: '/home/roles', visible: true,  viewAccess: true, writeAccess: true},
+    {masterName: 'CarrierCatalog', header:'Carrier Catalog', path: '/home/carriercatalog', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'CarrierAccounts', header:'Carrier Accounts', path: '/home/carrierconfiguration', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'CostCenter', header:'Cost Centers', path: '/home/costcenter', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'ShipmentStatus', header:'Statuses', path: '/home/shipmentstatus', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'Products', header:'Products', path: '/home/products', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'PackageTypes', header:'Package Types', path: '/home/packagetypes', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'ThirdParty', header:'Third Party', path: '/home/thirdparty', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'LTLClasses', header:'LTL Classes', path: '/home/ltlclass', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'NMFC', header:'NMFC', path: '/home/nmfc', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'MOT', header:'MOT', path: '/home/mot', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'OrderTypes', header:'Order Types', path: '/home/orderTypes', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'Incoterms', header:'Incoterms', path: '/home/incoterms', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'Dimensions', header:'Dimensions', path: '/home/dimensions', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'PaymentTypes' ,header:'Payment Types', path: '/home/paymenttypes', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'CompanySettings', header:'Company Settings', path: '', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'SMTPConfiguration', header:'SMTP Configuration', path: '/home/smtpconfiguration', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'ERPConfiguration', header:'ERP Configuration', path: '/home/erp', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'Countries', header:'Countries', path: '/home/countrylist', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'EUCountries', header:'EU Countries', path: '/home/EUCountrylist', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'ACEAESDirect', header:'ACEAES Direct', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'AdvancedRoutingGuide', header:'Advanced Routing Guide', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'CommodityDescription', header:'Commodity Description', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'DGLicenseConfiguration', header:'DG License Configuration', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'DimensionFactor', header:'DimensionFactor', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'Embargo', header:'Embargo', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'HandlingCharges', header:'Handling Charges', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'ReasonsCodes', header:'Reasons Codes', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'ReturnAddresses', header:'Return Addresses', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'SupplierAdvancedRoutingGuide', header:'Supplier Advanced Routing Guide', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'SupplierLocation', header:'Supplier Location', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'SupplierUserRegistration', header:'Supplier User Registration', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'Suppliers', header:'Suppliers', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'Surcharges', header:'Surcharges', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'TrackingRange', header:'Tracking Range', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'TrackingURLS', header:'Tracking URLS', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'DefaultConfiguration', header:'Default Configuration', path: '', visible: false, viewAccess: false, writeAccess: false},
+
+  ]
+
+  sideMenuDetails:any=[
+    {Name: 'orders', header:'Orders', path: '/home/orders', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/order_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'shiprequest', header:'Ship Request / Label', path: '/home/shiprequest', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/shiprequest_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'shipments', header:'Ship Now', path: '/home/shipnow', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/shipnow_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'quotenow', header:'Quote Now', path: '/home/quoteNow', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/quotenow.png', icon: 'pi pi-bookmark'},
+    {Name: 'tracknow', header:'Track Now', path: '/home/TrackShipment', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/track_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'manifest', header:'Manifest', path: '/home/Manifest', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/track_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'AES', header:'AES Direct', path: '/home/aesdirect', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/track_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'scan&ship', header:'Scan & Ship', path: '/home/quickShip', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/quickship_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'BatchShip', header:'Batch Ship', path: '/home/BatchShip', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/batchship_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'RFIDnexus', header:'RFID Nexus', path: '/home/rfid', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/RFID_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'DashBoards', header:'Dashboard', path: '/home/DashBoards', visible: true, viewAccess: true, writeAccess: true, img: 'assets/images/dashboard_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'reports', header:'Reports', path: '/home/Reports', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/dashboard_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'returns', header:'Returns', path: '/home/returns', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'routingguide', header:'Routing Guide', path: '/home/routingguide', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
+   ]
+
   openRegisterFormDialog: boolean = false;
   newcompany:any={};
   showPassword: boolean = false;
@@ -426,6 +489,7 @@ this.existingThemes = updatedThemes;
         console.log("roles",roles);
       });
     this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    this.MapRoleAccessDetails();
     this.resetForm();
     const payload = {
       "locationid": this.defaultLocationId,
@@ -723,6 +787,9 @@ this.existingThemes = updatedThemes;
 
   processLogout(): void {
     window.sessionStorage.removeItem('X-Token');
+    window.sessionStorage.removeItem('roleAccessData');
+    this.userContext.deleteCookie('usercontext');
+    this.userContext.deleteCookie('role');
     this.router.navigate(['']);
   }
 
@@ -808,15 +875,15 @@ this.existingThemes = updatedThemes;
     return false;
   }
   
-  reloadCurrentRoute(route: string) {
-    if (this.router.url === route) {
+  reloadCurrentRoute(master) {
+    if (this.router.url === master.path) {
       // Force reload of the current page
       this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
-        this.router.navigate([route]);
+        this.router.navigate([master.path], { state: { roleData: master } });
       });
     } else {
       // Navigate to the clicked route
-      this.router.navigate([route]);
+      this.router.navigate([master.path], { state: { roleData: master } });
     }
   }
 
@@ -890,7 +957,6 @@ this.existingThemes = updatedThemes;
         this.warningPopup.showWarning(error)
       }
     }
-    
   }
   
   
@@ -911,6 +977,54 @@ this.existingThemes = updatedThemes;
     this.showConfirmPassword = !this.showConfirmPassword;
   }
 
+  MapRoleAccessDetails(){
+    this.sharedService.roleDetails$.subscribe(roleAccessData => {
+      if(roleAccessData){
+        const filteredMaster = roleAccessData?.ConfigureRoles?.masters;
+        this.masterMenuDetails.forEach(item=>{
+          if( filteredMaster.hasOwnProperty(item.masterName)){
+              item.visible = filteredMaster[item.masterName].viewAccess;
+              item.viewAccess = filteredMaster[item.masterName].viewAccess;
+              item.writeAccess = filteredMaster[item.masterName].writeAccess;
+              item.orderFlow = filteredMaster[item.masterName].orderFlow;
+              this.masterAccessFlag = true;
+          }
+          else{
+            if(item.masterName!='Roles'){
+              item.visible = false;
+              item.viewAccess = false;
+              item.writeAccess = false;
+              item.orderFlow = 0;
+            }
+             
+          }
+        })
+        this.masterMenuDetails.sort((a, b) => a.orderFlow - b.orderFlow);
+
+        const sideMenuAcces = roleAccessData?.ConfigureRoles?.modules;
+        this.sideMenuDetails.forEach(item=>{
+          if( sideMenuAcces.hasOwnProperty(item.Name)){
+              item.visible = sideMenuAcces[item.Name].viewAccess;
+              item.viewAccess = sideMenuAcces[item.Name].viewAccess;
+              item.writeAccess = sideMenuAcces[item.Name].writeAccess;
+              item.orderFlow = sideMenuAcces[item.Name].orderFlow;
+          }
+          else{
+            if(item.Name!='DashBoards'){
+              item.visible = false;
+              item.viewAccess = false;
+              item.writeAccess = false;
+              item.orderFlow = 0;
+            }
+          }
+        })
+        this.sideMenuDetails.sort((a, b) => a.orderFlow - b.orderFlow);
+        const concatRoleAccessData = {'data':this.sideMenuDetails.concat(this.masterMenuDetails), 'token': window.sessionStorage.getItem('X-Token')} 
+        this.sharedService.updateMappedRoleDetails(concatRoleAccessData);
+      }
+    });
+   
+  }
   saveregister(registerForm: any) {
     if (registerForm.valid) {
       this.regcomservise.saveCompany(this.newcompany).subscribe(
@@ -933,4 +1047,7 @@ this.existingThemes = updatedThemes;
     }
   }
 
+  transform(columns: any[]): any[] {
+    return columns?.filter((col) => col.visible);
+  }
 }

@@ -898,6 +898,10 @@ export class ERPSHIPService {
     );
   }
 
+  getRoleDetails(payload:any): Observable<any> {
+    return this.http.post<any>(`${this.sourceurl}/dashboardconfig`,payload);
+  }
+  
   getConsolidationOrdersbyID(order:any): Observable<any> {
 
     return this.http.post<any>(this.sourceurl + '/consolidation/getdetailsbyid/',order);

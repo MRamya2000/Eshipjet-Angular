@@ -1,11 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { PrimeNGConfig } from 'primeng/api';
 import { LoadingService } from './services/loading-service.service';
-import { Observable } from 'rxjs';
+import { lastValueFrom, Observable } from 'rxjs';
 import { CopilotAuthService } from './services/copilot-auth.service';
 import { ThemeService } from './theme.service';
 import { NavigationStart, Router } from '@angular/router';
 import { ZIndexService } from './services/zindex.service';
+import { ERPSHIPService } from './erpship.service';
+import { CookieService } from 'ngx-cookie-service';
+import { SharedService } from './services/ship-now/shared.service';
 
 @Component({
   selector: 'app-root',
@@ -28,6 +31,9 @@ export class AppComponent implements OnInit {
     private themeService : ThemeService,
     private zIndexService: ZIndexService,
     private router: Router,
+    private xfservice: ERPSHIPService,
+    private cookieService: CookieService,
+    private sharedService: SharedService
   ) {
     this.isLoading$ = this.loadingService.loading$;
     this.loadingService.updateLoaderText(
@@ -61,9 +67,18 @@ export class AppComponent implements OnInit {
     this.themeService.currentTheme$.subscribe((theme) => {
       this.currentTheme = theme;
     });
-  
+    this.loadRoleDetails();
   }
   get formattedLoaderText(): string {
     return this.loaderText.replace(/\n/g, '<br>');
+  }
+
+  async loadRoleDetails(){
+    const role = JSON.parse(this.cookieService.get('role'))?.Role;
+    if (role){
+    const roleDetails = await lastValueFrom(this.xfservice.getRoleDetails({"Role":  role}));
+    this.sharedService.updateRoleDetails(roleDetails); 
+    }
+
   }
 }

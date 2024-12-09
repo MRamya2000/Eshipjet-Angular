@@ -373,5 +373,6 @@ export const addressBookMaster = {
 
   popupAddFormHeader: "Add Address Book",
   popupEditFormHeader: "Update Address Book",
+  popupViewFormHeader: "View Address Book",
   pageTitle: "Address Book",
 };

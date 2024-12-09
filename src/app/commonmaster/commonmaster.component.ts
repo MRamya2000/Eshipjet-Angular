@@ -1,4 +1,5 @@
 import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
+import { Location } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 import { OverlayPanel } from 'primeng/overlaypanel';
@@ -129,6 +130,9 @@ export class CommonMasterComponent {
   filteredLocationId: any;
   isFilterAvail: boolean;
   loadBasedOnLocation: any;
+  masterEditAccessFlag: any;
+  MasterButtonLabel = 'View';
+  popupViewFormHeader: any;
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -137,6 +141,7 @@ export class CommonMasterComponent {
     private route: ActivatedRoute,
     private cookieService: CookieService,
     private cdr: ChangeDetectorRef,
+    private masterAccessData: Location
 
   ) {
   }
@@ -167,6 +172,10 @@ export class CommonMasterComponent {
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    const navigation = this.masterAccessData.getState();
+    if (navigation && navigation['roleData']) {
+      this.masterEditAccessFlag = navigation['roleData'].writeAccess;
+    }
 
     this.resetForm()
    // this.locationData = this.storageService.getItem('data');
@@ -179,6 +188,7 @@ export class CommonMasterComponent {
       this.columns = this.currentMaster?.columns;
       this.mandatoryColumns = this.currentMaster?.mandatoryColumns;
       this.popupAddFormHeader = this.currentMaster?.popupAddFormHeader;
+      this.popupViewFormHeader = this.currentMaster?.popupViewFormHeader;
       this.popupEditFormHeader = this.currentMaster?.popupEditFormHeader;
       this.pageTitle = this.currentMaster?.pageTitle;
       this.formFieldSections = this.currentMaster?.formFieldSections;
@@ -713,8 +723,11 @@ getMasterAPIService(payload){
         {
       
           this.currentMasterDataBackup.forEach((item: any) => {
+            if(this.masterEditAccessFlag){
               item.buttonItem=this.generateItems(item);
-              const locationDetails= this.locationMasterData?.location?.find(location => location?.LocationId === item?.LocationId);
+              this.MasterButtonLabel='Edit';
+            }
+            const locationDetails= this.locationMasterData?.location?.find(location => location?.LocationId === item?.LocationId);
             item.LocationName=locationDetails?.LocationName||null;
             if(this.ConfigKey=='users'){
               const role= this.locationMasterData?.roles?.find(role => role?.code === item?.Role);

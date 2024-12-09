@@ -10,6 +10,8 @@ export class MasterThumbnailComponent {
   @Input() sharedThumbnailFunction!: (value) => void;
 
   @Input() parentResponse!: any;
+  @Input() addButtonVisible!: any;
+
   splitBtnOptions:any = [];
   selectedBar: any;
 

@@ -83,5 +83,6 @@ export const euCountriesMaster = {
       }],
     popupAddFormHeader: "Add EU Countries",
     popupEditFormHeader: "Update EU Countries",
+    popupViewFormHeader: "View EU Countries",
     pageTitle: 'EU Countries',
   }

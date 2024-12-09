@@ -13,6 +13,7 @@ import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.comp
 import * as XLSX from 'xlsx';
 import { CookieService } from 'ngx-cookie-service';
 import _ from 'lodash';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-carrier-account-config',
@@ -247,12 +248,15 @@ labelTypeOptions=[
   costCenter:any;
   costCenterCode:any;
   filteredLocationId: string;
+  masterEditAccessFlag: any;
+  MasterButtonLabel = 'View';
 
   constructor(
     private xfservice: ERPSHIPService,
     private userdata: UserDataService,
     private zIndexService: ZIndexService,
     private cookieService: CookieService,
+    private masterAccessData: Location
 
   ) {
   }
@@ -280,6 +284,10 @@ labelTypeOptions=[
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    const navigation = this.masterAccessData.getState();
+    if (navigation && navigation['roleData']) {
+      this.masterEditAccessFlag = navigation['roleData'].writeAccess;
+    }
     this.resetForm();
     // this.locationData = this.storageService.getItem('data');
 
@@ -665,7 +673,10 @@ labelTypeOptions=[
       this.carrierAccountDataBackup = data.map(item => item.details)
       if (this.carrierAccountDataBackup != undefined) {
         this.carrierAccountDataBackup.forEach((item: any) => {
-          item.buttonItem = this.generateItems(item);
+          if(this.masterEditAccessFlag){
+            item.buttonItem=this.generateItems(item);
+            this.MasterButtonLabel='Edit';
+          }
           const locationDetails = this.locationOptions.find(location => location.LocationId === item.LocationId);
           item.LocationName = locationDetails?.LocationName || null;
           const catalog_service=this.carrierCatalogOptions.find(catalog=>catalog.CarrierName==item.CarrierName)?.carrierservices||[]; 

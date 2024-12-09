@@ -3,7 +3,7 @@
 <p-toast position="top-center" key="tc"></p-toast>
 <p-toast position="bottom-center" key="bc"></p-toast>
 <app-warning-popup></app-warning-popup>
-<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="carriercatalogSidebar.bind(this)"
+<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="carriercatalogSidebar.bind(this)" [addButtonVisible]="masterEditAccessFlag"
 [parentResponse]="thumbnailDetails"  [sharedThumbnailFunction]="filterByThumbnail.bind(this)"
 ></app-master-thumbnail>
 
@@ -39,7 +39,7 @@
     <app-config-table *ngIf="isDataLoaded" 
     [displayedData]="carriercatalogDataBackup"
     [columns]="finalColumns" 
-    [sharedViewFunction]="editcarriercatalogSidebar.bind(this)" 
+    [sharedViewFunction]="editcarriercatalogSidebar.bind(this)" [MasterFlag]="true" [MasterButtonLabel]="MasterButtonLabel"
     [ConfigKey]="ConfigKey">
 </app-config-table>
 
@@ -52,8 +52,10 @@
 <div class="dialog-header">
     <div class="grid m-0">
       <div class="col-10 py-0">
-    <h4 class="mb-0" *ngIf="!isEditFlag">Add Carrier</h4>
-    <h4 class="mb-0" *ngIf="isEditFlag">Update Carrier</h4>
+    <h4 class="mb-0" *ngIf="!isEditFlag && masterEditAccessFlag">Add Carrier</h4>
+    <h4 class="mb-0" *ngIf="isEditFlag && masterEditAccessFlag">Update Carrier</h4>
+    <h4 class="mb-0" *ngIf="!masterEditAccessFlag">View Carrier</h4>
+
   </div>
     <div class="close-icon-container-small" (click)="closeDialog()">
       <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
@@ -154,7 +156,7 @@
               <button *ngIf="!isEditFlag" class="btn-default-css CancelBtn">Cancel</button>
           </div>
           <div class="col-6" style="display: flex; justify-content: flex-end">
-            <button class="btn-default-css btnSave" (click)="saveCarrier()">Save</button>
+            <button class="btn-default-css btnSave" (click)="saveCarrier()" *ngIf="masterEditAccessFlag">Save</button>
           </div>
       </div>
           </div>

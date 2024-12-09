@@ -136,5 +136,6 @@ export const packageTypesMaster = {
       }],
     popupAddFormHeader: "Add Package Type",
     popupEditFormHeader: "Update Package Type",
+    popupViewFormHeader: "View Package Type",
     pageTitle: 'Package Types',
   }

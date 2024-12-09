@@ -77,5 +77,6 @@ export const incotermsMaster = {
       }],
     popupAddFormHeader: "Add Incoterm",
     popupEditFormHeader: "Update Incoterm",
+    popupViewFormHeader: "View Incoterm",
     pageTitle: 'Incoterms',
   }
