@@ -230,6 +230,7 @@ const routes: Routes = [
       {
         path: 'orders',
         component: OrdersComponent,
+        canActivate: [RoleGuard],
         pathMatch: 'full',
       },
       {
