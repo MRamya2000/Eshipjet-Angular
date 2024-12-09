@@ -54,13 +54,13 @@ export class ColConfigComponent {
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
-    this.xfservice.processAuth().subscribe(
-      (data) => {},
-      (error) => {
-        console.log('No token found');
-        this.router.navigate(['']);
-      }
-    );
+    // this.xfservice.processAuth().subscribe(
+    //   (data) => {},
+    //   (error) => {
+    //     console.log('No token found');
+    //     this.router.navigate(['']);
+    //   }
+    // );
   }
 
   isDarktheme : boolean = false;

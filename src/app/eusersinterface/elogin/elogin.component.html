@@ -1,8 +1,8 @@
 
 <div class="login-container">
     <div class="companyTittleSec">
-        <!-- <h1 *ngIf="true">JPMorgan Chase & Co.</h1> -->
-        <img class="JPMorgan" src="assets/images/titlelogo.png" alt="jpmorganfont" style="height: inherit;" />
+        <h1 *ngIf="true">Eshipjet.ai Elogin Portal</h1>
+        <!-- <img class="JPMorgan" src="assets/images/titlelogo.png" alt="jpmorganfont" style="height: inherit;" /> -->
     </div>
 
     <div class="mid-section-css">
@@ -49,8 +49,7 @@
                             <hr style="width: 81%; text-align: center; margin-left: 62px; color:#ddd;">
                     
                             <div class="forgot-password">
-                                <a href="#" class="forgot">Forgot Password?</a>
-                               <a (click)="openRegister()" class="forgot">SignUp</a>
+                                <a (click)="openRegister()" class="forgot">Register Now</a>
                             </div>
                         </fieldset>
                     </div>
@@ -59,13 +58,13 @@
                 </div>
                            
             </div>
-                <div class="ssoLoginSec">
+                <!-- <div class="ssoLoginSec">
                     <h4><span>OR</span></h4>
                     
                 <button class="signIn-btn ssoBgcolor">
                     Log in with SSO
                 </button>
-                </div> 
+                </div>  -->
                 
         </div>
     </div>
@@ -167,7 +166,7 @@
                     </small>
                 </div>
             </div>
-            <button pButton label="Register" [disabled]="registerForm.invalid" type="submit"></button>
+            <button label="Register" class="buttonCreate" [disabled]="registerForm.invalid" type="submit">Create Company</button>
         </div>
     </form>
 </p-dialog>

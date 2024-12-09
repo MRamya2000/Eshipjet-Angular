@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, ViewChild, ElementRef, HostListener, OnDestroy, NgZone } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild, ElementRef, HostListener, OnDestroy, NgZone, input, Input, output, Output, EventEmitter } from '@angular/core';
 import { AppComponent } from '../app.component';
 import { AppMainComponent } from '../app-main/app-main.component';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
@@ -21,6 +21,8 @@ import { CookieService } from 'ngx-cookie-service';
 import { Dialog } from 'primeng/dialog';
 import { SharedService } from '../services/ship-now/shared.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
+import { RoleService } from '../services/role.service';
+import { RegisterCompanyService } from '../register-company.service';
 
 @Component({
   selector: 'app-topbar',
@@ -29,6 +31,8 @@ import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.comp
 })
 export class AppTopBarComponent implements OnDestroy {
   showNavbar: boolean = false;
+  @Input() roles: string[] = [];
+  @Output() sidebarToggled = new EventEmitter<boolean>(); // Event emitter to notify parent
   isOpen: boolean = false;
   excludedUrls = ['/home/shipnow', '/home/shiprequestmodal','home/copilot','/home/routingguidemodal', '/home/AddEEIPopup']; // URLs where sidenav should not work
   zIndexValue: number = 999;
@@ -206,6 +210,9 @@ export class AppTopBarComponent implements OnDestroy {
     {Name: 'routingguide', header:'Routing Guide', path: '/home/routingguide', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
    ]
 
+  openRegisterFormDialog: boolean = false;
+  newcompany:any={};
+  showPassword: boolean = false;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -294,7 +301,9 @@ export class AppTopBarComponent implements OnDestroy {
     private elementRef: ElementRef,
     private sharedService: SharedService,
     private activatedRoute: ActivatedRoute,
-    private ngZone: NgZone
+    private ngZone: NgZone,
+    private roleService : RoleService,
+    private regcomservise:RegisterCompanyService
 
   ) {
       // Centralized theme state
@@ -475,6 +484,10 @@ this.existingThemes = updatedThemes;
  url :any;
 
   ngOnInit() { 
+      this.roleService.roles$.subscribe((roles) => {
+        this.roles = roles;
+        console.log("roles",roles);
+      });
     this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.MapRoleAccessDetails();
     this.resetForm();
@@ -794,6 +807,11 @@ this.existingThemes = updatedThemes;
     this.defaultConfigflag = true;
   }
 
+  openCompanySettings(): void {
+    this.loadMaster();
+    this.openRegisterFormDialog = true;
+  }
+
   openSettings(): void {
     this.settingsFlag = true;
   }
@@ -827,7 +845,7 @@ this.existingThemes = updatedThemes;
 
    toggle() {
     this.isOpen = !this.isOpen; // Toggle the sidebar state
-
+    this.sidebarToggled.emit(this.isOpen); // Emit the sidebar state to parent
     // Get elements for content and topbar
     const contentWrapper = document.querySelector('.content-wrapper');
     const topbar = document.querySelector('.layout-topbar');
@@ -1007,4 +1025,26 @@ this.existingThemes = updatedThemes;
     });
    
   }
+  saveregister(registerForm: any) {
+    if (registerForm.valid) {
+      this.regcomservise.saveCompany(this.newcompany).subscribe(
+        (data) => {
+          if(data.responseCode === 1000)
+          {
+            this.warningPopup.showWarning("Company Created Succesfully")
+          }
+          else {
+            this.warningPopup.showWarning("Failed to Create Company")
+
+          }
+        },
+        (error) => {
+          alert(error);
+        }
+      );
+    } else {
+      alert('Please fill out all required fields correctly.');
+    }
+  }
+
 }
