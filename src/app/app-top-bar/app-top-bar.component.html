@@ -444,7 +444,7 @@
         </div>
         <i class="pi pi-bookmark"></i>
       </div>
-      <div class="sidenav-field" style="display: none;" routerLinkActive="active-link"
+      <div class="sidenav-field" routerLinkActive="active-link"
         (click)="reloadCurrentRoute('/home/routingguide')" routerLink='/home/routingguide'>
         <div class="d-flex">
           <div class="field-icon">
@@ -749,8 +749,6 @@
   <app-warning-popup></app-warning-popup>
 </p-dialog>
 
-
-
 <p-dialog [(visible)]="openRegisterFormDialog" [style]="{ width: '70%' }" header="Register" [modal]="true"
     styleClass="p-fluid">
     <p-header>Register</p-header>
@@ -843,5 +841,3 @@
     </form>
     <app-warning-popup></app-warning-popup>
 </p-dialog>
-
-

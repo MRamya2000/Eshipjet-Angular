@@ -53,7 +53,7 @@ export class RoutingGuideComponent {
 
   columns = [
     {
-      header: 'Request ID / Label ID',
+      header: 'Routing Rule Name',
       fieldName: 'HeaderInfo.DocumentNumber',
       fieldType: 'Textbox',
       editable: false,
@@ -69,23 +69,31 @@ export class RoutingGuideComponent {
       datatype: 'date',
     },
     {
-      header: 'Ship Date',
-      fieldName: 'HeaderInfo.ShipDate',
-      fieldType: 'Date',
+      header: 'Applicable Days',
+      fieldName: 'HeaderInfo.ApplicableDays',
+      fieldType: 'Textbox',
       editable: false,
       visible: true,
       datatype: 'date',
     },
     {
-      header: 'Shipment Type',
-      fieldName: 'HeaderInfo.ShipmentType',
-      fieldType: 'Textbox',
+      header: 'Active From Date',
+      fieldName: 'HeaderInfo.ActiveFromDate',
+      fieldType: 'Date',
       editable: false,
       visible: true,
       datatype: 'string',
     },
     {
-      header: 'Ship Method',
+      header: 'Active To Date',
+      fieldName: 'HeaderInfo.AtiveToDate',
+      fieldType: 'Date',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Carrier Name',
       fieldName: 'CarrierDetails.Carrier',
       fieldType: 'Textbox',
       editable: false,
@@ -101,8 +109,8 @@ export class RoutingGuideComponent {
       datatype: 'string',
     },
     {
-      header: 'Tracking Number',
-      fieldName: 'Packages[0].TrackingNumber',
+      header: 'Priority',
+      fieldName: 'HeaderInfo.Status',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -213,14 +221,6 @@ export class RoutingGuideComponent {
       editable: false,
       visible: false,
       datatype: 'string',
-    }, 
-    {
-      header: 'Priority Level',
-      fieldName: 'HeaderInfo.PriorityLevel',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
     }
   ];
   progressDetails: any = {
@@ -229,22 +229,21 @@ export class RoutingGuideComponent {
     isButtonAvl: true,
   };
   isProgressDataAvl: boolean = false;
-
+  
   postColumns: any[] = [];
   mandatoryColumns = [
-    'Request ID/Label ID',
+    'Routing Rule Name',
     'Created Date',
-    'Ship Date',
-    'Ship Method',
+    'Applicable Days',
+    'Active From Date',
+    'Active To Date',
+    'Carrier Name',
     'Service Name',
-    'Tracking Number',
-    'Status',
-    'Ship To Contact',
-    'Ship To Company',
-    
+    'Priority',
+    'Status'    
   ];
   finalColumns: any;
-  ConfigKey='shiprequest';
+  ConfigKey='routingguide';
 
 
   constructor(
@@ -366,7 +365,10 @@ export class RoutingGuideComponent {
   openRecordsCount
   cancelledRecordsCount
   shippedRecordsCount
-  documentCountList :any;
+  documentCountList :any;  
+  thumbnailDetails: any;
+  RoutingRules:any;
+  arrayData:any;
   ngOnInit(): void {
     console.log(this.userId);
    // this.locationData = this.storageService.getItem('data');
@@ -375,85 +377,113 @@ export class RoutingGuideComponent {
       this.progressDetails.shipmentState = data.shipmentstatuses;
       this.isProgressDataAvl = true;
       this.locationData = data;
+          const totalCount=0;
+          const activeCount = 0;
+          const inactiveCount = 0;
+      
+          const documentCountList = {
+            'totalRecords': totalCount|| 0,
+            'totalActive' : activeCount|| 0,
+            'totalInactive' : inactiveCount|| 0,
+          }
+          this.thumbnailDetails={
+            Title:'Routing Guide',
+            buttonName:'Create Routing Guide',
+            splitbuttonName: "Routing Guide",
+            documentCountList:documentCountList,
+            totalCountLabel: 'Total Routing Rules'
+
+          }
       if(this.locationData != undefined)
         {
-          this.xfservice
-          .getxFormRecordsByFromName('ShipRequest')
-          .subscribe((data: any) => {  
-            data.sort((a, b) => b.id - a.id);
-            const validData = data.filter((item: any) => {
-              const details = item.details;
-              return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
-            });
+          //this.xfservice
+          //.getxFormRecordsByFromName('ShipRequest')
+          //.subscribe((data: any) => {  
+          //  data.sort((a, b) => b.id - a.id);
+          //  const validData = data.filter((item: any) => {
+          //    const details = item.details;
+          //    return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
+          //  });
             // Initialize counters
             let openCount = 0;
             let shippedCount = 0;
             let cancelledCount = 0;
       
-            validData.forEach((item: any) => {
-              const details = item.details;
+            //validData.forEach((item: any) => {
+            //  const details = item.details;
       
               // Handling Status and Open/Close logic
-              if (details?.HeaderInfo?.Status === 'Open') {
-                details.items = this.generateOpenItems(details);
-                details.isOpenStatus = true;
-                openCount++; // Increment openCount if status is 'Open'
-              } else if (details?.HeaderInfo?.Status === 'Shipped') {
-                details.items = this.generateItems(details);
-                details.isOpenStatus = false;
-                shippedCount++; // Increment shippedCount if status is 'Shipped'
-              } 
-              else if(details?.HeaderInfo?.Status === 'Cancelled'){
-                details.items = this.generateItems(details);
-                details.isOpenStatus = false;
-                cancelledCount++; // Increment shippedCount if
-              }
-              else {
-                details.items = this.generateItems(details);
-                details.isOpenStatus = false;
-              }
+              //if (details?.HeaderInfo?.Status === 'Open') {
+              //  details.items = this.generateOpenItems(details);
+              //  details.isOpenStatus = true;
+              //  openCount++; // Increment openCount if status is 'Open'
+              //} else if (details?.HeaderInfo?.Status === 'Shipped') {
+              //  details.items = this.generateItems(details);
+              //  details.isOpenStatus = false;
+              //  shippedCount++; // Increment shippedCount if status is 'Shipped'
+              //} 
+              //else if(details?.HeaderInfo?.Status === 'Cancelled'){
+              //  details.items = this.generateItems(details);
+              //  details.isOpenStatus = false;
+              //  cancelledCount++; // Increment shippedCount if
+              //}
+              //else {
+              //  details.items = this.generateItems(details);
+              //  details.isOpenStatus = false;
+              //}
+              //
+              //if (details?.Packages && details?.Packages.length > 0) {
+              //  // Loop through all packages to find the tracking number
+              //  const trackingNumber = details.Packages.find(pkg => pkg.TrackingNumber)?.TrackingNumber;
+              //  details.TrackingNumber = trackingNumber || '';  // Default if no tracking number is found
+              //}
       
-              if (details?.Packages && details?.Packages.length > 0) {
-                // Loop through all packages to find the tracking number
-                const trackingNumber = details.Packages.find(pkg => pkg.TrackingNumber)?.TrackingNumber;
-                details.TrackingNumber = trackingNumber || '';  // Default if no tracking number is found
-              }
-      
-              if (details?.CarrierDetails) {
-                // Assuming details contains a ServiceCode you want to match dynamically
-                const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
-                // Find the matching service based on ServiceCode
-                const matchedService = this.locationData?.carrierservices.find(service => service.ServiceCode === serviceCodeToMatch);
-      
-                if (matchedService) {
-                  const serviceName = matchedService.ServiceName;
-                  // Push the details with the matched service name
-                  this.shipRequests.push({
-                    ...details,
-                    TrackingNumber: details?.TrackingNumber,
-                    ServiceName: serviceName // push the dynamically found ServiceName
-                  });
-                }
-        }
-      });
+              //if (details?.CarrierDetails) {
+              //  // Assuming details contains a ServiceCode you want to match dynamically
+              //  const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
+              //  // Find the matching service based on ServiceCode
+              //  const matchedService = this.locationData?.carrierservices.find(service => service.ServiceCode === serviceCodeToMatch);
+              //
+              //  if (matchedService) {
+              //    const serviceName = matchedService.ServiceName;
+              //    // Push the details with the matched service name
+              //    this.shipRequests.push({
+              //      ...details,
+              //      TrackingNumber: details?.TrackingNumber,
+              //      ServiceName: serviceName // push the dynamically found ServiceName
+              //    });
+              //  }
+              //}
+            //});
       
             // Store the counts in variables or use them as needed
-            this.totalRecords = validData.length;
+            this.totalRecords = 0;//validData.length;
             this.openRecordsCount = openCount; // Add this property to track open count
             this.shippedRecordsCount = shippedCount;
             this.cancelledRecordsCount = cancelledCount // Add this property to track shipped count
-            this.documentCountList = {
-              'totalRecords':  0,
-              'openRecords' :  0,
-              'shippedRecords' : 0,
-              'cancelledRecords':  0
-            }
+            //this.documentCountList = {
+            //  'totalRecords':  0,
+            //  'openRecords' :  0,
+            //  'shippedRecords' : 0,
+            //  'cancelledRecords':  0
+            //}
             this.isDataLoaded = true;
-          });
+         // });
         }
     });
   }
+  
+filterByThumbnail(value){
+  if(value=='totalRecords'){
+    this.arrayData=this.RoutingRules;
 
+  }else if(value=="totalActive"){
+    this.arrayData=this.RoutingRules.filter(item => item.IsActive);
+
+  }else if(value=="totalInactive"){
+    this.arrayData=this.RoutingRules.filter(item => !item.IsActive);
+  }
+}
   showSelectedRecords(): void {
     alert(this.selectedShipRequest.length);
   }
@@ -496,7 +526,7 @@ export class RoutingGuideComponent {
     return arr
       .map((row: any) =>
         row
-          .map((val: any) => (isNaN(val) ? JSON.stringify(val) : +val))
+          .map((val: any) => (isNaN(val) ? JSON.stringify(val) : +val)) 
           .join(',')
       )
       .join('\n');
@@ -514,6 +544,16 @@ export class RoutingGuideComponent {
 
   modalOpenClick() {
     this.router.navigate(['/home/routingguidemodal']);
+  }
+   AddSidebar(data){
+    console.log(data);
+    if(data === "Import")
+    {
+    }
+    else{
+      this.router.navigate(['/home/routingguidemodal']);
+    }
+
   }
  
 }
