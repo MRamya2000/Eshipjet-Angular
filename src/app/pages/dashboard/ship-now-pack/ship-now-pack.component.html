@@ -347,7 +347,7 @@
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
-                            <input pInputText type="text" maxlength="3" [(ngModel)]="product.Currency" (input)="currencyInputUppercase($event)" />
+                            <input pInputText type="text" maxlength="3" [(ngModel)]="product.Currency"  (input)="currencyInputUppercase($event, i)" />
                           </div>
                         </ng-template>
                         <ng-template pTemplate="output">

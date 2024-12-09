@@ -91,7 +91,7 @@
 
     <div class="col-2 pt-0">
       <label for="CustomDecValCurrency">Currency</label>
-      <input id="CustomDecValCurrency" type="text" pInputText [(ngModel)]="InternationalAddInfo.CustomDecValCurrency" />
+      <input id="CustomDecValCurrency" type="text" maxlength="3" pInputText [(ngModel)]="InternationalAddInfo.CustomDecValCurrency" (input)="currencyUpperCase($event)"/>
     </div>
 
     <div class="col-2 pt-0">
@@ -235,7 +235,7 @@
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.currency" maxlength="3" class="textfieldstyling"  (input)="currencyInputUppercase($event)"/>
+                    <input pInputText [(ngModel)]="item.currency" maxlength="3" class="textfieldstyling"  (input)="currencyHUInputUppercase($event, i)"/>
                   </div>
                 </ng-template>
                 <ng-template pTemplate="output">
