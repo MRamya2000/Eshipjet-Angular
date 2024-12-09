@@ -296,7 +296,7 @@ export class InternationalDetailsComponent implements OnInit {
           var shipFromCountry = details?.shipFromCountry ?? "";
           var shipToCountry = details?.shipToCountry ?? "";
         }
-        this.isInternationalFlag = !(this.EUCountriesList.includes(shipFromCountry) && this.EUCountriesList.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+        this.isInternationalFlag = shipFromCountry && shipToCountry ? !(this.EUCountriesList.includes(shipFromCountry) && this.EUCountriesList.includes(shipToCountry)) && shipFromCountry !== shipToCountry : false;
         // Assuming packedItems is initialized as an empty array
         this.packedItems = [];
         if (this.isInternationalFlag) {
@@ -372,8 +372,8 @@ export class InternationalDetailsComponent implements OnInit {
   
     if (pattern.test(inputValue)) {
       inputValue = inputElement.value;
-    } else {
-      inputValue = inputValue.replace(/[^0-9.]/g, '');  
+    } else if (inputValue) {
+      inputValue = inputValue?.replace(/[^0-9.]/g, '');  
   
       const decimalIndex = inputValue.indexOf('.');
       if (decimalIndex !== -1) {
