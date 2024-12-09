@@ -748,6 +748,49 @@
   transform: none !important;
   box-shadow: none !important;
 }
+
+.btnSaveCss{
+  background-color: #258f1d !important;
+  color: #fff !important;
+  border-color: 1px solid #258f1d !important;
+  font-size: 16px;
+  font-family: AvenirNextCyrMedium !important;
+  transition: 0.5s !important;
+  height: 40px;
+  padding: 10px 30px;
+  line-height: 0px;
+  animation: none !important;
+}
+.btnSaveCss:hover{
+  color: #fff;
+  background: #4ea732 !important;
+  border:1px solid #4ea732 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.btnDefault:hover{
+  box-shadow: none !important;
+  transform: none !important;
+  background-color: none !important;
+  border:none !important;
+}
+.btnCancelCss{
+  font-size: 16px;
+  font-family: AvenirNextCyrMedium !important;
+  transition: 0.5s !important;
+  height: 40px;
+  border:1px solid #8d8d8d;
+  color: #000;
+  padding: 10px 30px;
+  line-height: 0px;
+  animation: none !important;
+}
+.btnCancelCss:hover{
+  color: #fff;
+  border: 1px solid #DA4345 !important;
+  background-color: #DA4345 !important;  box-shadow: none !important;
+  transform: none !important;
+}
 .special-txtbox {
   width: 645px;
   height: 300px !important;
