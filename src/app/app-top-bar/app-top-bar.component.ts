@@ -21,6 +21,7 @@ import { CookieService } from 'ngx-cookie-service';
 import { Dialog } from 'primeng/dialog';
 import { SharedService } from '../services/ship-now/shared.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
+import { RegisterCompanyService } from '../register-company.service';
 
 @Component({
   selector: 'app-topbar',
@@ -143,6 +144,9 @@ export class AppTopBarComponent implements OnDestroy {
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   countryList: any;
   profileLogo: any;
+  openRegisterFormDialog: boolean = false;
+  newcompany:any={};
+  showPassword: boolean = false;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -231,7 +235,8 @@ export class AppTopBarComponent implements OnDestroy {
     private elementRef: ElementRef,
     private sharedService: SharedService,
     private activatedRoute: ActivatedRoute,
-    private ngZone: NgZone
+    private ngZone: NgZone,
+    private regcomservise:RegisterCompanyService
 
   ) {
       // Centralized theme state
@@ -727,6 +732,11 @@ this.existingThemes = updatedThemes;
     this.defaultConfigflag = true;
   }
 
+  openCompanySettings(): void {
+    this.loadMaster();
+    this.openRegisterFormDialog = true;
+  }
+
   openSettings(): void {
     this.settingsFlag = true;
   }
@@ -892,4 +902,27 @@ this.existingThemes = updatedThemes;
   toggleConfirmPassword() {
     this.showConfirmPassword = !this.showConfirmPassword;
   }
+
+  saveregister(registerForm: any) {
+    if (registerForm.valid) {
+      this.regcomservise.saveCompany(this.newcompany).subscribe(
+        (data) => {
+          if(data.responseCode === 1000)
+          {
+            this.warningPopup.showWarning("Company Created Succesfully")
+          }
+          else {
+            this.warningPopup.showWarning("Failed to Create Company")
+
+          }
+        },
+        (error) => {
+          alert(error);
+        }
+      );
+    } else {
+      alert('Please fill out all required fields correctly.');
+    }
+  }
+
 }
