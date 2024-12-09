@@ -14,7 +14,7 @@
   [ngClass]="{ 'quick-ship-styles': isQuickShipPage, 'default-styles': !isQuickShipPage }"
 >
   <span *ngIf="isQuickShipPage" class="left-label pagination-labels">
-    Total Shipped by {{ userDetails.FirstName }} {{ userDetails.LastName }} 
+    Total Shipped by {{ userDetails?.FirstName }} {{ userDetails?.LastName }} 
     <span class="records">{{ totalRecords }}</span>
   </span>
 
