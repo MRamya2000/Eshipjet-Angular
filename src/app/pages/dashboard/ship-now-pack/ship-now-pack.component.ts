@@ -355,14 +355,14 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             partialQuantity: packProduct[j]['Partial'] ?? 0,
             isSerial: packProduct[j]['IsSerial'] ?? false,
             isDG: packProduct[j]['IsDG'] ?? false,
-            unitWeight: productItem[i]?.UnitWeight || '',
-            unitCost: productItem[i]?.UnitCost || '',
-            HTSCode: productItem[i]?.HTSCode || '',
-            CountryofMFR:  productItem[i]?.CountryofMFR || '',
-            UOM: productItem?.[i]?.UOM || '',
-            Currency:  productItem?.[i]?.Currency || '',
-            LicenseNo :  productItem?.[i]?.LicenseNo  || '',
-            ECCN :  productItem?.[i]?.ECCN  || '',
+            unitWeight: packProduct[j]?.UnitWeight || '',
+            unitCost: packProduct[j]?.UnitCost || '',
+            HTSCode: packProduct[j]?.HTSCode || '',
+            CountryofMFR:  packProduct[j]?.CountryofMFR || '',
+            UOM: packProduct?.[j]?.UOM || '',
+            Currency:  packProduct?.[j]?.Currency || '',
+            LicenseNo :  packProduct?.[j]?.LicenseNo  || '',
+            ECCN :  packProduct?.[j]?.ECCN  || '',
           };
           packProductList.push(newPack);
         }
