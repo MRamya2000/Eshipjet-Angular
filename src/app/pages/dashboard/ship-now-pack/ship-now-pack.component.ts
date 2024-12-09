@@ -355,14 +355,14 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             partialQuantity: packProduct[j]['Partial'] ?? 0,
             isSerial: packProduct[j]['IsSerial'] ?? false,
             isDG: packProduct[j]['IsDG'] ?? false,
-            unitWeight: productItem[i]?.UnitWeight || '',
-            unitCost: productItem[i]?.UnitCost || '',
-            HTSCode: productItem[i]?.HTSCode || '',
-            CountryofMFR:  productItem[i]?.CountryofMFR || '',
-            UOM: productItem?.[i]?.UOM || '',
-            Currency:  productItem?.[i]?.Currency || '',
-            LicenseNo :  productItem?.[i]?.LicenseNo  || '',
-            ECCN :  productItem?.[i]?.ECCN  || '',
+            unitWeight: packProduct[j]?.UnitWeight || '',
+            unitCost: packProduct[j]?.UnitCost || '',
+            HTSCode: packProduct[j]?.HTSCode || '',
+            CountryofMFR:  packProduct[j]?.CountryofMFR || '',
+            UOM: packProduct?.[j]?.UOM || '',
+            Currency:  packProduct?.[j]?.Currency || '',
+            LicenseNo :  packProduct?.[j]?.LicenseNo  || '',
+            ECCN :  packProduct?.[j]?.ECCN  || '',
           };
           packProductList.push(newPack);
         }
@@ -1919,12 +1919,23 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     }
   }
 
+  
 
-  currencyInputUppercase(event: Event) {
+  currencyInputUppercase(event: Event, index: number) {
     const inputElement = event.target as HTMLInputElement;
-    const inputValue = inputElement.value;
-    inputElement.value = inputValue.toUpperCase(); 
+    let inputValue = inputElement.value;
+  
+    // Convert the input value to uppercase
+    inputElement.value = inputValue.toUpperCase();
+  
+    // Only update the Currency of the product at the given index
+    this.products[index].Currency = inputElement.value;
+  
+    // Optionally log the updated product
+    console.log(this.products[index]);
   }
+  
+  
 
   dimensionValidateInput(event: Event, rowIndex, objectName) {
     const inputElement = event.target as HTMLInputElement;

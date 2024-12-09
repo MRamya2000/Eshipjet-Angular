@@ -416,6 +416,7 @@
 
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a:hover {
   background-color: #E5E7F0 !important;
+  cursor: pointer !important;
 }
 
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a:active {
@@ -543,7 +544,13 @@
   background-color: #258f1d !important;
   border: 1px solid #258f1d !important;
 }
-
+.btnSignOut{
+  border:1px solid #fff !important;
+}
+:host ::ng-deep .btnSignOut:hover{
+  border: 1px solid #258f1d !important;
+  color: #fff !important;
+}
 .profileSave {
   display: flex;
   justify-content: center !important;
@@ -1157,3 +1164,26 @@ font-family: AvenirNextCyrMedium !important;
     text-transform: uppercase;
   }
   
+  .register-btn {
+    background-color: #ec9b1b;
+    box-shadow: none !important;
+  }
+  
+ .label {
+  color: #aeadb9 !important;
+ }
+
+
+
+  input {  
+    padding: 0px 13px;
+    border-radius: 8px !important;
+    font-size: 18px !important;
+    border: 1px solid #bdbdbd !important;
+    &:focus + label,
+      &:not(:placeholder-shown) + label {
+        font-size: 14px !important;
+        color: #030927 !important;
+        padding: 0px 9px;
+      }
+  }

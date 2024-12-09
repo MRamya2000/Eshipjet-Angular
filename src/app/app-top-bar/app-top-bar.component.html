@@ -191,7 +191,7 @@
           </div>
           <div class="col">
             <ul class="menu-items-css" style="list-style-type: none;padding-left: 0px; margin-left: 8px;">
-              <li role="menuitem"><a><span>Company Settings</span></a></li>
+              <li role="menuitem"><a (click)="openCompanySettings()"><span>Company Settings</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/smtpconfiguration')"><span>SMTP
                     Configuration</span></a></li>
               <li role="menuitem"><a (click)="reloadCurrentRoute('/home/erp')"><span>ERP Configuration</span></a></li>
@@ -453,7 +453,7 @@
         </div>
         <i class="pi pi-bookmark"></i>
       </div>
-      <div class="sidenav-field" style="display: none;" routerLinkActive="active-link"
+      <div class="sidenav-field" routerLinkActive="active-link"
         (click)="reloadCurrentRoute('/home/routingguide')" routerLink='/home/routingguide'>
         <div class="d-flex">
           <div class="field-icon">
@@ -553,54 +553,57 @@
       </div>
     </div>
   </div>
-  <div class="profile-fields-container">
-    <div class="fieldItem">
-      <label>First Name</label>
-      <input type="text" pInputText [(ngModel)]="user['FirstName']" />
+  <div class="row m-0">
+    <div class="col-6 ps-3 pe-0"> 
+        <div class="col-12">
+          <label>First Name</label>
+          <input type="text" pInputText [(ngModel)]="user['FirstName']" />
+        </div>
+        <div class="col-12">
+          <label>Address Line 1</label>
+          <input type="text" pInputText [(ngModel)]="user['AddressLine1']" />
+        </div>
+        <div class="col-12">
+          <label>City</label>
+          <input type="text" pInputText [(ngModel)]="user['City']" />
+        </div>
+        <div class="col-12">
+          <label>Zip / Postal Code</label>
+          <input type="text" pInputText [(ngModel)]="user['ZipCode']" />
+        </div>
+        <div class="col-12">
+          <label>Phone No</label>
+          <input type="text" phoneInput pInputText [(ngModel)]="user['Phone']" />
+        </div>
     </div>
-    <div class="fieldItem">
-      <label>Last Name</label>
-      <input type="text" pInputText [(ngModel)]="user['LastName']" />
+    <div class="col-6 pe-3">
+         <div class="col-12">
+          <label>Last Name</label>
+          <input type="text" pInputText [(ngModel)]="user['LastName']" />
+         </div>
+         <div class="col-12">
+          <label>Address Line 2</label>
+          <input type="text" pInputText [(ngModel)]="user['AddressLine2']" />
+         </div>
+         <div class="col-12">
+          <label>State / Province</label>
+          <input type="text" pInputText [(ngModel)]="user['State']" />
+         </div>
+         <div class="col-12">
+          <label for="country">Country</label>
+          <p-dropdown optionValue="code" [(ngModel)]="user['Country']" [options]="countryList" id="country"
+            optionLabel="name" [filter]="true" #shipFromCountryDropdown  appendTo="body"
+            (onHide)="shipFromCountryDropdown.filterValue=''"></p-dropdown>
+         </div>
+         <div class="col-12">
+          <label>Email</label>
+          <input type="text" pInputText [(ngModel)]="user['Email']" />
+         </div>         
     </div>
-    <div class="fieldItem">
-      <label>Address Line 1</label>
-      <input type="text" pInputText [(ngModel)]="user['AddressLine1']" />
-    </div>
-    <div class="fieldItem">
-      <label>Address Line 2</label>
-      <input type="text" pInputText [(ngModel)]="user['AddressLine2']" />
-    </div>
-    <div class="fieldItem">
-      <label>City</label>
-      <input type="text" pInputText [(ngModel)]="user['City']" />
-    </div>
-    <div class="fieldItem">
-      <label>State / Province</label>
-      <input type="text" pInputText [(ngModel)]="user['State']" />
-    </div>
-    <div class="fieldItem">
-      <label>Zip / Postal Code</label>
-      <input type="text" pInputText [(ngModel)]="user['ZipCode']" />
-    </div>
-    <div class="fieldItem">
-      <label for="country">Country</label>
-      <p-dropdown optionValue="code" [(ngModel)]="user['Country']" [options]="countryList" id="country"
-        optionLabel="name" [filter]="true" #shipFromCountryDropdown  appendTo="body"
-        (onHide)="shipFromCountryDropdown.filterValue=''"></p-dropdown>
-    </div>
-    <div class="fieldItem">
-      <label>Phone No</label>
-      <input type="text" phoneInput pInputText [(ngModel)]="user['Phone']" />
-    </div>
-    <div class="fieldItem">
-      <label>Email</label>
-      <input type="text" pInputText [(ngModel)]="user['Email']" />
-    </div>
-
   </div>
 
   <ng-template pTemplate="footer">
-    <div class="p-d-flex footer-save-btn cancelbtn">
+    <div class="p-d-flex footer-save-btn cancelbtn pt-2">
       <button (click)="profileflag=false" class="defaultCancelBtn">Cancel</button>
 
       <div class="p-d-flex footer-save">
@@ -761,7 +764,7 @@
         <input pInputText minlength="6" maxlength="100" id="currentPassword"
           [type]="!showCurrentPassword ? 'password' : 'text'" [(ngModel)]="changePasswordData.currentPassword">
         <i class="pi eye-icon" [ngClass]="!showCurrentPassword ? 'pi-eye-slash' : 'pi-eye'"
-          (click)="toggleCurrentPassword()"></i>
+          (click)="toggleCurrentPassword()" style="line-height: 38px !important;"></i>
       </div>
     </div>
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
@@ -770,7 +773,7 @@
         <input pInputText minlength="6" maxlength="100" id="newPassword" [type]="!showNewPassword ? 'password' : 'text'"
           [(ngModel)]="changePasswordData.newPassword">
         <i class="pi eye-icon" [ngClass]="!showNewPassword ? 'pi-eye-slash' : 'pi-eye'"
-          (click)="toggleNewPassword()"></i>
+          (click)="toggleNewPassword()" style="line-height: 38px !important;"></i>
         <div *ngIf="passwordError" class="error">{{ passwordError }}</div>
       </div>
     </div>
@@ -780,7 +783,7 @@
         <input pInputText minlength="6" maxlength="100" id="confirmPassword"
           [type]="!showConfirmPassword ? 'password' : 'text'" [(ngModel)]="changePasswordData.confirmPassword">
         <i class="pi eye-icon" [ngClass]="!showConfirmPassword ? 'pi-eye-slash' : 'pi-eye'"
-          (click)="toggleConfirmPassword()"></i>
+          (click)="toggleConfirmPassword()" style="line-height: 38px !important;"></i>
         <div *ngIf="passwordMatchError" class="error">{{ passwordMatchError }}</div>
       </div>
     </div>
@@ -795,4 +798,97 @@
     </div>
   </ng-template>
   <app-warning-popup></app-warning-popup>
+</p-dialog>
+
+<p-dialog [(visible)]="openRegisterFormDialog" [style]="{ width: '70%' }" header="Register" [modal]="true"
+    styleClass="p-fluid">
+    <p-header>Register</p-header>
+    <form #registerForm="ngForm" (ngSubmit)="saveregister(registerForm)" novalidate>
+        <div class="card">
+            <div class="grid p-fluid mt-3">
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="text" id="company" pInputText [(ngModel)]="newcompany.company_name"
+                            name="company" #company="ngModel" required>
+                        <label for="company">Company Name</label>
+                    </span>
+                    <small *ngIf="company.invalid && company.touched" class="p-error">Company Name is required.</small>
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="text" id="contact" pInputText [(ngModel)]="newcompany.first_name"
+                            name="firstname" #firstname="ngModel" required>
+                        <label for="contact">First Name</label>
+                    </span>
+                    <small *ngIf="firstname.invalid && firstname.touched" class="p-error">First Name is required.</small>
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="text" id="Addrln1" pInputText [(ngModel)]="newcompany.last_name"
+                            name="lastname" #lastname="ngModel" required>
+                        <label for="Addrln1">Last Name</label>
+                    </span>
+                    <small *ngIf="lastname.invalid && lastname.touched" class="p-error">Last Name is required.</small>
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="text" id="addrln2" pInputText [(ngModel)]="newcompany.job_title"
+                            name="jobtitile" #jobtitile="ngModel" required>
+                        <label for="addrln2">Job Title</label>
+                    </span>
+                    <small *ngIf="jobtitile.invalid && jobtitile.touched" class="p-error">Job Title is required.</small>
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="email" id="e-mail" pInputText [(ngModel)]="newcompany.email"
+                            name="email" #email="ngModel" required email>
+                        <label for="e-mail">E-mail</label>
+                    </span>
+                    <small *ngIf="email.invalid && email.touched" class="p-error">
+                        A valid Email is required.
+                    </small>
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="tel" id="phoneno" pInputText [(ngModel)]="newcompany.phone_number"
+                            name="phoneno" #phoneno="ngModel" required pattern="^[0-9]{10}$">
+                        <label for="phoneno">Phone Number</label>
+                    </span>
+                    <small *ngIf="phoneno.invalid && phoneno.touched" class="p-error">
+                        Phone Number must be 10 digits.
+                    </small>
+                </div>
+
+                <!-- <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="tel" id="phoneno" pInputText [(ngModel)]="newcompany.password"
+                            name="phoneno" #phoneno="ngModel" required pattern="^[0-9]{10}$">
+                        <label for="phoneno">Password</label>
+                    </span>
+                    <small *ngIf="phoneno.invalid && phoneno.touched" class="p-error">
+                        Password is required.
+                    </small>
+                </div> -->
+
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="number" id="country" pInputText [(ngModel)]="newcompany.warehouse_count"
+                            name="warehousecount" #warehousecount="ngModel" required min="1">
+                        <label for="country">Number of Plants/ Warehouses / Locations</label>
+                    </span>
+                    <small *ngIf="warehousecount.invalid && warehousecount.touched" class="p-error">
+                        Must be at least 1.
+                    </small>
+                </div>
+            </div>
+            <button class="register-btn" pButton label="Register" [disabled]="registerForm.invalid" type="submit"></button>
+        </div>
+    </form>
+    <app-warning-popup></app-warning-popup>
 </p-dialog>
