@@ -16,7 +16,7 @@ export class RoleGuard implements CanActivate {
   ): Observable<boolean> {
     return this.sharedService.mappedRoleDetails$.pipe(
       switchMap((roleAccessData) => {
-        if (!roleAccessData && roleAccessData.token != window.sessionStorage.getItem('X-Token') ) {
+        if (!roleAccessData && roleAccessData?.token != window.sessionStorage.getItem('X-Token') ) {
           this.router.navigate(['/unauthorized']);
           return of(false);
         }
