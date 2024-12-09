@@ -334,7 +334,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       type: "text",
       value: "",
       name: "ADDRESS_LINE1",
-      cls: "AdressLine",
+      cls: "AdressLine mr-2",
       parentName: "returnLabel",
       maxlength: 35,
     },
@@ -342,7 +342,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       label: "Address Line 2",
       type: "text",
       value: "",
-      cls: "AdressLine",
+      cls: "AdressLine mr-2",
       name: "ADDRESS_LINE2",
       parentName: "returnLabel",
       maxlength: 35,
@@ -3053,9 +3053,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.HeaderInfo.Description = "";
       this.shipment.HeaderInfo.Incoterm = "DDU";
       this.shipment.HeaderInfo.Notes = "";
-      this.shipment.HeaderInfoInvoiceNumber = "";
-      this.shipment.HeaderInfoSONumber = "";
-      this.shipment.HeaderInfoPONumber = "";
+      this.shipment.HeaderInfo.InvoiceNumber = "";
+      this.shipment.HeaderInfo.SONumber = "";
+      this.shipment.HeaderInfo.PONumber = "";
 
       if (this.shipment.HeaderInfo.IsDutiable) {
         // International shipment - add InternationalDetails to the payload

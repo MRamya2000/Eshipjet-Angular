@@ -272,7 +272,7 @@ export class TrackScreenComponent {
  ngOnChanges(changes: SimpleChanges): void {
   if (changes['shipment'] && changes['shipment'].currentValue) { 
     this.trackDetails = [];
-    this.shipment.Packages.forEach(item=>{
+    this.shipment?.Packages?.forEach(item=>{
       const data = JSON.parse(JSON.stringify((this.shipment)));
       data.Packages = item;
       this.trackDetails.push(data)

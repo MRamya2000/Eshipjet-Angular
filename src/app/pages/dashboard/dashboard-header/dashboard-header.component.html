@@ -62,7 +62,7 @@
                          <div class="search-container">
                            <!-- Search Input Field -->
                            <input #cursorFocus type="text" maxlength="40" formControlName="searchTerm" [(ngModel)]="searchTerm" placeholder="Search..."
-                             class="p-inputtext p-component" (keyup.enter)="searchFilter()" />
+                             class="p-inputtext p-component" (input)="deliveryNoChange()" (keyup.enter)="searchFilter()" />
                    
                            <!-- Search Icon to Trigger Popup -->
                            <i class="pi pi-search search-icon" (click)="openHistoryDialog()">
@@ -466,7 +466,7 @@
                 
               </div>
             </div>          
-        </div>>
+        </div>
     </div>  
   </div>  
 

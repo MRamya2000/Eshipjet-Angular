@@ -57,11 +57,11 @@ import * as QRCode from 'qrcode';
 import * as pdfMake from 'pdfmake/build/pdfMake';
 import * as pdfFonts from 'pdfmake/build/vfs_fonts';
 import * as XLSX from 'xlsx';
-
-
-(pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;import { lastValueFrom } from 'rxjs';
+import { lastValueFrom } from 'rxjs';
 import { ConfirmPopupComponent } from 'src/app/popup/confirm-popup/confirm-popup.component';
 import { DialogService } from 'primeng/dynamicdialog';
+
+(pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 
 @Component({
   selector: 'app-dashboard-header',
@@ -83,6 +83,7 @@ export class DashboardHeaderComponent implements OnInit {
   @Input() refreshFlag: boolean = false;
   startRowCount=0;
   showConsolidationDialog : boolean = false;
+  dataSourceFromShipRequestFlag: boolean = false;
   showConsolidationPopup()
   {
     if (this.connectionsConsolidations.length > 0) {
@@ -492,9 +493,49 @@ export class DashboardHeaderComponent implements OnInit {
   ) {
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
-
+        const requiredStatuses = [
+          "Shipped",
+          "Open",
+          "Cancelled",
+        ];
         data['paymentTypes'] = this.paymentTypes;
         this.LocationMasterData = data;
+        console.log("data",this.locationMasterData);
+        this.thumbnailStatusOptions = this.LocationMasterData.shipmentstatuses.sort((a, b) => a.id - b.id);
+        this.thumbnailStatusOptions = [{ id: null, description: 'Select' }, ...this.thumbnailStatusOptions.filter(status =>
+          requiredStatuses.includes(status.description)
+        )];
+  
+        this.thumbnailStatusOptions.push({
+          "id": 23,
+          "IsActive": true,
+          "LocationId": "1001",
+          "code": "TOL",
+          "description": "Total",
+          "colorpicker": "#1F98DE"
+            })
+        this.locationData = data;
+        console.log("this.locationMasterData",data);
+        this.consolidationShipRequests = [];
+        this.additionalInfo = "";
+        this.consolidatedID = "";
+        this.sendFilteredData = [];
+        this.unsavedData = [];
+        data?.carrierconfiguration.forEach(item=>
+          {
+            
+              item.carrierServices.forEach(service=>{
+                service.CarrierName=item?.CarrierName
+              });
+            this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
+          }
+          )
+          console.log("this.carrierServices",this.carrierServices);
+  
+        // if (this.locationData != undefined) {
+        //   this.resetFilter();
+        //   this.applyFilter();
+        // }
         this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
 
         Object.keys(this.Original_LocationMasterData).forEach((keyName) => {
@@ -631,61 +672,7 @@ export class DashboardHeaderComponent implements OnInit {
   searchId: number;
   ngOnInit() {
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
-    
-    const payload = {
-      "locationid": this.locationId,
-      "defaultmodules": [
-        "location",
-        "erp",
-        "countrylist",
-        "shipmentstatuses",
-        "carrierconfiguration"
-      ]
-    }
-    const requiredStatuses = [
-      "Shipped",
-      "Open",
-      "Cancelled",
-    ];
-  
-    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
-      console.log("data",data);
-      this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
-      this.thumbnailStatusOptions = [{ id: null, description: 'Select' }, ...this.thumbnailStatusOptions.filter(status =>
-        requiredStatuses.includes(status.description)
-      )];
-
-      this.thumbnailStatusOptions.push({
-        "id": 23,
-        "IsActive": true,
-        "LocationId": "1001",
-        "code": "TOL",
-        "description": "Total",
-        "colorpicker": "#1F98DE"
-          })
-      this.locationData = data;
-      console.log("this.locationMasterData",data);
-      this.consolidationShipRequests = [];
-      this.additionalInfo = "";
-      this.consolidatedID = "";
-      this.sendFilteredData = [];
-      this.unsavedData = [];
-      data?.carrierconfiguration.forEach(item=>
-        {
-          
-            item.carrierServices.forEach(service=>{
-              service.CarrierName=item?.CarrierName
-            });
-          this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
-        }
-        )
-        console.log("this.carrierServices",this.carrierServices);
-
-      // if (this.locationData != undefined) {
-      //   this.resetFilter();
-      //   this.applyFilter();
-      // }
-    });
+    this.sharedService.updateInvoiceNumber(null);  
     this.initializeForm();
     this.resetHistoryForm();
     // Listen to changes in the location dropdown
@@ -708,8 +695,10 @@ export class DashboardHeaderComponent implements OnInit {
     }
    
     if(this.searchId){
+      this.dataSourceFromShipRequestFlag = true;
       this.searchFilter();
-      this.rowDataFromShipRequest.setData('')
+      this.rowDataFromShipRequest.setData('');
+      this.dataSourceFromShipRequestFlag = false;
       }
     this.today = new Date();
     this.form.patchValue({
@@ -1094,7 +1083,9 @@ export class DashboardHeaderComponent implements OnInit {
             const splitData = this.splitByInvoiceNumber(this.shipment);
             console.log("splitData",splitData);
             this.maptoConsilidationTable(splitData);
-            ;
+            if (this.shipment.HeaderInfo.Status == 'Open'){
+              this.deliveryNoChange();
+            }
           }
         }
         else {
@@ -1192,12 +1183,13 @@ export class DashboardHeaderComponent implements OnInit {
       this.showWarning = true;
       this.warningPopup.showWarning('Please Enter Document Number');
     } else {
-      const erp = this.form.get('selectedConnection').value
-      if (erp.startsWith('SAP')) {
+      const erp = this.form.get('selectedConnection').value;
+      if (!this.dataSourceFromShipRequestFlag && !erp.startsWith('Ship Request') && ! erp.startsWith('Manual')) {
         const selectedOrderName = this.form.get('selectedFilter').value
         const orderCode=this.filters.find(item=>item.Name==selectedOrderName)?.code;
+         const selectedERP = this.filteredERPOptions.find(item=> item.Name == erp);
         const param={
-          ErpName:'SAPS4Hana',
+          ErpName: selectedERP?.code,
           Environment:'Qa',
           Operation:'GetDeliveryInfo',
           DeliveryNo:searchTerm,
@@ -1217,11 +1209,9 @@ export class DashboardHeaderComponent implements OnInit {
             this.warningPopup.showWarning(error.error.Message);
           }
         );
-
       } else {
         this.filterHistoryShipment(searchTerm);
       };
-
     }
   }
 
@@ -1338,6 +1328,7 @@ export class DashboardHeaderComponent implements OnInit {
   refreshForm() {
     this.triggerRefresh.emit(); // Emit event to parent
     this.rowDataFromShipRequest.setData('');
+    this.sharedService.updateInvoiceNumber(null);
     this.ngOnInit();
     this.shipment=[];
     this.form.get('searchTerm')?.setValue('');
@@ -2243,7 +2234,10 @@ resetData()
 
 y
 isInputValid(): boolean {
-  return this.additionalInfo.length >= 5;  // Set minimum character length (e.g., 3)
+  if (this.additionalInfo){
+    return this.additionalInfo.length >= 5;
+  }
+  return false;  // Set minimum character length (e.g., 3)
 }
 isSameShipTo(shipTo1: any, shipTo2: any): boolean {
   // Compare relevant fields in ShipTo data
@@ -4441,5 +4435,12 @@ private hasDataChanged(): boolean {
 // Update the flag whenever data changes
 private markAsChanged() {
   this.isDataChanged = this.hasDataChanged();
+}
+
+deliveryNoChange(){
+  if((this.shipment?.HeaderInfo?.Status != 'Shipped' && this.shipment?.HeaderInfo?.Status != 'Cancelled') && this.shipment){
+    const searchValue = this.form.get('searchTerm').value;
+    this.sharedService.updateInvoiceNumber(searchValue);
+  }
 }
 }
