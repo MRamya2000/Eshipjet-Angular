@@ -1047,4 +1047,7 @@ this.existingThemes = updatedThemes;
     }
   }
 
+  transform(columns: any[]): any[] {
+    return columns?.filter((col) => col.visible);
+  }
 }

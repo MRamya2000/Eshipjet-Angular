@@ -159,7 +159,7 @@
         <div class="grid m-0" style="overflow: auto;">
           <div class="col pl-0">
             <ul class="menu-items-css rightline" style="list-style-type: none; padding-left: 0px;">
-              <li role="menuitem" *ngFor="let master of masterMenuDetails | visibleColumns" class="menu-item">
+              <li role="menuitem" *ngFor="let master of transform(masterMenuDetails)" class="menu-item">
                 <a  *ngIf="master.masterName != 'DefaultConfiguration'" (click)="reloadCurrentRoute(master)">
                   <span>{{ master.header }}</span>
                 </a>
@@ -201,7 +201,7 @@
       </div>
     </div>
     <div class="fields-container">
-      <ng-container *ngFor="let menu of sideMenuDetails | visibleColumns, let i = index">
+      <ng-container *ngFor="let menu of transform(sideMenuDetails), let i = index">
         <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute(menu)"
         routerLink={{menu.path}}>
         <div class="d-flex">

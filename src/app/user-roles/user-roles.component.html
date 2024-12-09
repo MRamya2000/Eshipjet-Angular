@@ -1,4 +1,5 @@
 <p-toast></p-toast>
+<app-warning-popup #outerWaringPopup></app-warning-popup>
 <p-toast position="top-left" key="tl"></p-toast>
 <p-toast position="top-center" key="tc"></p-toast>
 <p-toast position="bottom-center" key="bc"></p-toast>
@@ -127,7 +128,7 @@
                   <tbody>
                     <ng-container *ngFor="let entry of roleFormData.modules | keyvalue">
                       <tr *ngIf=" entry.key != 'allWriteAccess' && entry.key != 'allViewAccess'">
-                        <td style="text-align: left;">{{ entry.key }}</td>
+                        <td style="text-align: left;">{{ entry.value['headerName'] }}</td>
                         <td><p-checkbox [(ngModel)]="entry.value['viewAccess']" (onChange)="moduleViewAccessOnChange()"
                             binary="true"></p-checkbox></td>
                         <td><p-checkbox [(ngModel)]="entry.value['writeAccess']" (onChange)="moduleWriteAccessOnChange()"
@@ -143,7 +144,7 @@
                             <p-accordionTab [header]="">
                               <ng-template pTemplate="header">
                                 <div class="header-content">
-                                  <span style="width: 13.5vw;">{{entry.key}}</span>
+                                  <span style="width: 13.5vw;">{{entry.value['headerName']}}</span>
                                   <p-checkbox [style]="{'width': '9.4vw'}" [(ngModel)]="entry.value['allViewAccess']"
                                     (click)="$event.stopPropagation()"
                                     (onChange)="toggleSection('modulesChildList', 'viewAccess', entry.value ,entry.value['allViewAccess'])"
@@ -160,7 +161,7 @@
                                 <tbody>
                                   <ng-container *ngFor="let child of entry.value | keyvalue">
                                     <tr *ngIf="checkExcludeKey(child.key)">
-                                      <td style="text-align: left;">{{ child.key }}</td>
+                                      <td style="text-align: left;">{{ child.value['headerName'] }}</td>
                                       <td><p-checkbox [(ngModel)]="child.value['viewAccess']"
                                           binary="true"></p-checkbox></td>
                                       <td><p-checkbox [(ngModel)]="child.value['writeAccess']"
@@ -199,7 +200,7 @@
                   <tbody>
                     <ng-container *ngFor="let entry of roleFormData.masters | keyvalue">
                       <tr *ngIf=" entry.key != 'allWriteAccess' && entry.key != 'allViewAccess'">
-                        <td style="text-align: left;">{{ entry.key }}</td>
+                        <td style="text-align: left;">{{ entry.value['headerName'] }}</td>
                         <td>
                           <span style="margin-right: -20px !important;">
                             <p-checkbox [(ngModel)]="entry.value['viewAccess']" (onChange)="masterViewAccessOnChange()"
@@ -310,5 +311,4 @@
 </p-sidebar>
 
 
-<app-warning-popup></app-warning-popup>
 <app-confirm-popup></app-confirm-popup>

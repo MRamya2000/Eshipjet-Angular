@@ -7,16 +7,21 @@ import { MessageService } from 'primeng/api';
 })
 export class WarningPopupComponent {
   title: any;
+  reloadFlag: any = false;
   constructor(private messageService: MessageService) {}
   isPopupVisible = false;
   message:any;
-  showWarning(message: any) {
+  showWarning(message: any, reloadFlag: boolean = false) {
     this.isPopupVisible = true;
     this.message=message;
+    this.reloadFlag = reloadFlag
   }
 
   clearWarnings() {
     this.messageService.clear();
     this.isPopupVisible = false;
+    if(this.reloadFlag){
+      window.location.reload();
+    }
   }
 }
