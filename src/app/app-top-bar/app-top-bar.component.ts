@@ -1019,7 +1019,7 @@ this.existingThemes = updatedThemes;
           }
         })
         this.sideMenuDetails.sort((a, b) => a.orderFlow - b.orderFlow);
-        const concatRoleAccessData = this.sideMenuDetails.concat(this.masterMenuDetails)
+        const concatRoleAccessData = {'data':this.sideMenuDetails.concat(this.masterMenuDetails), 'token': window.sessionStorage.getItem('X-Token')} 
         this.sharedService.updateMappedRoleDetails(concatRoleAccessData);
       }
     });

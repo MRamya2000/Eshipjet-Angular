@@ -16,13 +16,13 @@ export class RoleGuard implements CanActivate {
   ): Observable<boolean> {
     return this.sharedService.mappedRoleDetails$.pipe(
       switchMap((roleAccessData) => {
-        if (!roleAccessData) {
+        if (!roleAccessData && roleAccessData.token != window.sessionStorage.getItem('X-Token') ) {
           this.router.navigate(['/unauthorized']);
           return of(false);
         }
 
         const routePath = state.url;
-        const matchedPath = roleAccessData.find((item) => item.path === routePath);
+        const matchedPath = roleAccessData?.data?.find((item) => item.path === routePath);
 
         if (matchedPath && matchedPath.visible) {
           return of(true); // Allow access
