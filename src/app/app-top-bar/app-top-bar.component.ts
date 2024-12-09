@@ -239,7 +239,7 @@ export class AppTopBarComponent implements OnDestroy {
     private sharedService: SharedService,
     private activatedRoute: ActivatedRoute,
     private ngZone: NgZone,
-    private roleService : RoleService
+    private roleService : RoleService,
     private regcomservise:RegisterCompanyService
 
   ) {
