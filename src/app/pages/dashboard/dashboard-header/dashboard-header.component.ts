@@ -2229,7 +2229,7 @@ getOpenOrders() {
   }
 
   // Existing logic for other cases
-  this.xfservice.getConsolidationOrdersbyID(payload).subscribe((data) => {
+  this.xfservice.getOpenOrders(payload).subscribe((data) => {
     const validData = data.filter((item: any) => {
       const details = item.details;
       return details && Object.keys(details).length > 1;
@@ -4823,13 +4823,28 @@ mapShipmentId(invoiceNumbers: string): string {
     const validData = items;
     this.additionalInfo = items.HeaderInfo.ConsolidationId;
     this.consolidatedID = items.HeaderInfo.ConsolidationId;
-    this.shipment = validData;
-    const splitData = this.splitByInvoiceNumber(this.shipment);
-    console.log("splitData",splitData);
-    this.splitDataConsolidation = splitData;
-    this.maptoConsilidationTable(splitData);
-    this.consolidation_dialog = false;
-    this.isConsolidated = true;
+    let status = items.HeaderInfo.Status
+    if(status === "Shipped")
+    {
+      this.shipment = validData;
+      const splitData = this.splitByInvoiceNumberShipped(this.shipment);
+      console.log("splitData",splitData);
+      this.splitDataConsolidation = splitData;
+      this.maptoConsilidationTable(splitData);
+      this.consolidation_dialog = false;
+      this.isConsolidated = true;
+      this.isrecentShipmentsBtn = true;
+    }
+    else {
+      this.shipment = validData;
+      const splitData = this.splitByInvoiceNumber(this.shipment);
+      console.log("splitData",splitData);
+      this.splitDataConsolidation = splitData;
+      this.maptoConsilidationTable(splitData);
+      this.consolidation_dialog = false;
+      this.isConsolidated = true;
+    }
+
     // if (validData != undefined) {
     //   this.additionalInfo = '';
     //   const details = validData;
