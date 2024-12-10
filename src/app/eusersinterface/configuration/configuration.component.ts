@@ -25,9 +25,10 @@ export class ConfigurationComponent implements OnInit {
         (data) => {
           if(data.responseCode === 1000)
           {
-            this.companies = data.results;
-            console.log("this.companies",this.companies);
-          }
+            // this.companies = data.results;
+            this.companies = data.results.map((item: any) => item.details);
+            console.log("this.companies", this.companies);
+                      }
           else {
            //this.warningPopup.showWarning("Failed to get Company")
 

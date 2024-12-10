@@ -168,6 +168,8 @@ payload={email: "", password: ""}
           if(data.responseCode === 1000)
           {
             this.warningPopup.showWarning("Company Created Succesfully")
+            this.openRegisterFormDialog = false;
+            this.newcompany = {};
           }
           else {
             this.warningPopup.showWarning("Failed to Create Company")
