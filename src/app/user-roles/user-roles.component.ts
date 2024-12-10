@@ -134,6 +134,8 @@ export class UserRolesComponent implements OnInit {
     }
     const payload = {
       "locationid": this.xLocationId,
+      "formname":"roles",
+      "type":"masters",
       "defaultmodules": [
         "location",
       ]
@@ -302,36 +304,40 @@ export class UserRolesComponent implements OnInit {
       "Name": "",
       "IsActive": true,
       "masters": {
-          'Locations': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 1, 'headerName': 'Locations' },
-          'AddressBook': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 2, 'headerName': 'Address Book' },
-          'Users': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 3, 'headerName': 'Users' },
+          'location': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 1, 'headerName': 'Locations' },
+          'addressbook': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 2, 'headerName': 'Address Book' },
+          'users': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 3, 'headerName': 'Users' },
           'CarrierCatalog': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 4, 'headerName': 'Carrier Catalog' },
-          'CarrierAccounts': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 5, 'headerName': 'Carrier Accounts' },
-          'Products': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 6, 'headerName': 'Products' },
-          'PackageTypes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 7, 'headerName': 'Package Types' },
+          'carrierconfiguration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 5, 'headerName': 'Carrier Accounts' },
+          'products': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 6, 'headerName': 'Products' },
+          'packagetypes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 7, 'headerName': 'Package Types' },
           'ThirdParty': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 8, 'headerName': 'Third Party' },
           'CompanySettings': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 9, 'headerName': 'Company Settings' },
-          'SMTPConfiguration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 10, 'headerName': 'SMTP Configuration' },
-          'ERPConfiguration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 11, 'headerName': 'ERP Configuration' },
-          'Countries': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 12, 'headerName': 'Countries' },
-          'EUCountries': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 13, 'headerName': 'EU Countries' },
-          'TrackingRange': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 14, 'headerName': 'Tracking Range' },
-          'Dimensions': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 15, 'headerName': 'Dimensions' },
-          'PaymentTypes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 16, 'headerName': 'Payment Types' },
-          'CostCenter': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 17, 'headerName': 'Cost Center' },
-          'ShipmentStatus': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 18, 'headerName': 'Shipment Status' },
-          'Incoterms': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 19, 'headerName': 'Incoterms' },
-          'OrderTypes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 20, 'headerName': 'Order Types' },
-          'LTLClasses': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 21, 'headerName': 'LTL Classes' },
-          'NMFC': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 22, 'headerName': 'NMFC' },
-          'MOT': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 23, 'headerName': 'MOT' },
-          'DefaultConfiguration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 24, 'headerName': 'Default Configuration' }
+          'smtpconfiguration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 10, 'headerName': 'SMTP Configuration' },
+          'erp': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 11, 'headerName': 'ERP Configuration' },
+          'countries': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 12, 'headerName': 'Countries' },
+          'eucountries': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 13, 'headerName': 'EU Countries' },
+          'trackingrange': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 14, 'headerName': 'Tracking Range' },
+          'dimensions': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 15, 'headerName': 'Dimensions' },
+          'paymenttypes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 16, 'headerName': 'Payment Types' },
+          'costcenter': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 17, 'headerName': 'Cost Center' },
+          'shipmentstatuses': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 18, 'headerName': 'Shipment Status' },
+          'incoterms': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 19, 'headerName': 'Incoterms' },
+          'ordertypes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 20, 'headerName': 'Order Types' },
+          'ltlclass': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 21, 'headerName': 'LTL Classes' },
+          'nmfc': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 22, 'headerName': 'NMFC' },
+          'mot': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 23, 'headerName': 'MOT' },
+          'defaultconfiguration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 24, 'headerName': 'Default Configuration' }
         ,'allViewAccess': false, 'allWriteAccess': false
       },
       "modules": {
         "orders": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 1 , 'headerName': 'Orders'
+        },
+        "quickship": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 1 , 'headerName': 'Quick Ship'
         },
         "shiprequest": {
           "International Shipments": {
@@ -340,7 +346,7 @@ export class UserRolesComponent implements OnInit {
           },
           "GetShipMethod": {
             "viewAccess": false,
-            "writeAccess": false, 'orderFlow': '', 'headerName': 'GetShipMethod'
+            "writeAccess": false, 'orderFlow': '', 'headerName': 'Get Ship Method'
           },
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 2,
@@ -373,13 +379,13 @@ export class UserRolesComponent implements OnInit {
         },
         "manifest": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 6, 'headerName': 'Mani Fest'
+          "writeAccess": false, 'orderFlow': 6, 'headerName': 'Manifest'
         },
-        "scan&ship": {
+        "scanship": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 8, 'headerName': 'Scan & Ship'
         },
-        "RFIDnexus": {
+        "rfid": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 9, 'headerName': 'RFID Nexus'
         },
@@ -396,38 +402,6 @@ export class UserRolesComponent implements OnInit {
           "writeAccess": false, 'orderFlow': 12, 'headerName': 'Routing Guide'
         },
         
-        'allViewAccess': false, 'allWriteAccess': false
-      },
-      "reports":
-      {
-        "TrackNow": {
-          "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 1
-        },
-        "aes": {
-          "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 7
-        },
-        "scanship": {
-          "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 8
-        }, 
-        "batchship": {
-          "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 9
-        },
-        "rfid": {
-          "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 10
-        },
-        "reports": {
-          "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 11
-        },
-        "returns": {
-          "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 12
-        },
         'allViewAccess': false, 'allWriteAccess': false
       },
       "CreatedUser": this.userContext.body.user_id,

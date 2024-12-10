@@ -488,14 +488,13 @@ this.existingThemes = updatedThemes;
         this.roles = roles;
         console.log("roles",roles);
       });
-      if(this.defaultLocationId)
-      {
-        this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
-      }
+      this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.MapRoleAccessDetails();
     this.resetForm();
     const payload = {
       "locationid": this.defaultLocationId,
+      "formname": "profile",
+      "type":"modules",
       "defaultmodules": [
         "location",
         "ordertypes",

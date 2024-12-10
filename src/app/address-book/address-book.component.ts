@@ -309,6 +309,8 @@ export class AddressBookComponent {
 
    const payload = {
     "locationid": this.xLocationId,
+    "formname":"addressbook",
+    "type":"masters",
     "defaultmodules": [
       "location",
       "countrylist",

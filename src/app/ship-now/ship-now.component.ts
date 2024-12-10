@@ -2113,6 +2113,8 @@ unmatchedArray:any = [];
   async loadLocationMaster(){
     const payload = {
       "locationid": this.locationId,
+      "formname":"shipments",
+      "type":"modules",
       "defaultmodules": [
         "erp",
         "location",

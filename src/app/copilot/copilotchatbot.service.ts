@@ -1957,6 +1957,8 @@ export class CopilotchatbotService {
     const defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     const req = {
       "locationid": defaultLocationId,
+      "formname":"copilot",
+      "type":"modules",
       "defaultmodules": [
         "location",
         "carriers",

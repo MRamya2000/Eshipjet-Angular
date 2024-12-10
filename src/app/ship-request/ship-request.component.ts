@@ -430,6 +430,8 @@ export class ShipRequestComponent implements OnInit {
     // Call the service method to post the column conf
     const payload = {
       "locationid": this.defaultLocationId,
+      "formname":"shiprequest",
+      "type":"modules",
       "defaultmodules": [
         "location",
         "erp",
