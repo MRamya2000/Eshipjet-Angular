@@ -74,11 +74,20 @@ export class AppComponent implements OnInit {
   }
 
   async loadRoleDetails(){
-    const role = JSON.parse(this.cookieService.get('role'))?.Role;
-    if (role){
-    const roleDetails = await lastValueFrom(this.xfservice.getRoleDetails({"Role":  role}));
-    this.sharedService.updateRoleDetails(roleDetails); 
+    try {
+      const roleCookie = this.cookieService.get('role');
+      if (roleCookie) {
+        const parsedRole = JSON.parse(roleCookie);
+        if (parsedRole?.Role) {
+          const roleDetails = await lastValueFrom(this.xfservice.getRoleDetails({ "Role": parsedRole.Role }));
+          this.sharedService.updateRoleDetails(roleDetails); 
+        }
+      } else {
+        console.warn('Role cookie is empty or undefined');
+      }
+    } catch (error) {
+      console.error('Error parsing role cookie:', error);
     }
-
+    
   }
 }

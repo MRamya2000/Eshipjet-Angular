@@ -488,7 +488,10 @@ this.existingThemes = updatedThemes;
         this.roles = roles;
         console.log("roles",roles);
       });
-    this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+      if(this.defaultLocationId)
+      {
+        this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+      }
     this.MapRoleAccessDetails();
     this.resetForm();
     const payload = {
