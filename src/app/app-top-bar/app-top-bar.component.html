@@ -159,7 +159,8 @@
         <div class="grid m-0" style="overflow: auto;">
           <div class="col pl-0">
             <ul class="menu-items-css rightline" style="list-style-type: none; padding-left: 0px;">
-              <li role="menuitem" *ngFor="let master of transform(masterMenuDetails)" class="menu-item">
+              <li role="menuitem" *ngFor="let master of transform(masterMenuDetails); let i = index" class="menu-item">
+                <div class="vertical-line" *ngIf="i % 3 != 0"></div>
                 <a  *ngIf="master.masterName != 'DefaultConfiguration'" (click)="reloadCurrentRoute(master)">
                   <span>{{ master.header }}</span>
                 </a>
@@ -314,37 +315,37 @@
     <div class="col-6 ps-3 pe-0"> 
         <div class="col-12">
           <label>First Name</label>
-          <input type="text" pInputText [(ngModel)]="user['FirstName']" />
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['FirstName']" />
         </div>
         <div class="col-12">
           <label>Address Line 1</label>
-          <input type="text" pInputText [(ngModel)]="user['AddressLine1']" />
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['AddressLine1']" />
         </div>
         <div class="col-12">
           <label>City</label>
-          <input type="text" pInputText [(ngModel)]="user['City']" />
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['City']" />
         </div>
         <div class="col-12">
           <label>Zip / Postal Code</label>
-          <input type="text" pInputText [(ngModel)]="user['ZipCode']" />
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['ZipCode']" />
         </div>
         <div class="col-12">
           <label>Phone No</label>
-          <input type="text" phoneInput pInputText [(ngModel)]="user['Phone']" />
+          <input type="text" class='p-inputtext' phoneInput pInputText [(ngModel)]="user['Phone']" />
         </div>
     </div>
     <div class="col-6 pe-3">
          <div class="col-12">
           <label>Last Name</label>
-          <input type="text" pInputText [(ngModel)]="user['LastName']" />
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['LastName']" />
          </div>
          <div class="col-12">
           <label>Address Line 2</label>
-          <input type="text" pInputText [(ngModel)]="user['AddressLine2']" />
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['AddressLine2']" />
          </div>
          <div class="col-12">
           <label>State / Province</label>
-          <input type="text" pInputText [(ngModel)]="user['State']" />
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['State']" />
          </div>
          <div class="col-12">
           <label for="country">Country</label>
@@ -354,7 +355,7 @@
          </div>
          <div class="col-12">
           <label>Email</label>
-          <input type="text" pInputText [(ngModel)]="user['Email']" />
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['Email']" />
          </div>         
     </div>
   </div>
