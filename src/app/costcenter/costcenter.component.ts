@@ -191,6 +191,8 @@ export class CostCenterComponent {
 
    const payload = {
     "locationid": this.xLocationId,
+    "formname": this.ConfigKey,
+    "type":"masters",
     "defaultmodules": [
       "location",
     ]

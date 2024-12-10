@@ -1169,6 +1169,8 @@ export class QuickShipComponent implements AfterViewInit {
     // Call the service method to post the column conf
     const payload = {
       "locationid": this.defaultLocationId,
+      "formname":"quickship",
+      "type":"modules",
       "defaultmodules": [
         "costcenter",
         "location",

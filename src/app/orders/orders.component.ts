@@ -339,6 +339,8 @@ export class OrdersComponent {
     // Call the service method to post the column conf
     const payload = {
       "locationid": this.defaultLocationId,
+      "formname":"orders",
+      "type":"modules",
       "defaultmodules": [
         "shipmentstatuses",
         "erp",

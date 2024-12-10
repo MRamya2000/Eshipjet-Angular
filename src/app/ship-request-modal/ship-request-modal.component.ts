@@ -557,6 +557,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     const payload = {
       "locationid": this.locationId,
+      "formname":"shiprequest",
+      "type":"modules",
       "defaultmodules": [
         "costcenter",
         "dimensions",
@@ -2284,9 +2286,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
   refreshDimensionOptions() {
     const payload = {
       "locationid": this.locationId,
+      "formname":"shiprequest",
+      "type":"modules",
       "defaultmodules": [
         "dimensions"
-
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
