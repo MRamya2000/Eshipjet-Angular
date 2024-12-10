@@ -187,7 +187,7 @@ export class AppTopBarComponent implements OnDestroy {
     {masterName: 'SupplierUserRegistration', header:'Supplier User Registration', path: '', visible: false, viewAccess: false, writeAccess: false},
     {masterName: 'Suppliers', header:'Suppliers', path: '', visible: false, viewAccess: false, writeAccess: false},
     {masterName: 'Surcharges', header:'Surcharges', path: '', visible: false, viewAccess: false, writeAccess: false},
-    {masterName: 'TrackingRange', header:'Tracking Range', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'TrackingRange', header:'Tracking Range', path: '/home/trackingrange', visible: false, viewAccess: false, writeAccess: false},
     {masterName: 'TrackingURLS', header:'Tracking URLS', path: '', visible: false, viewAccess: false, writeAccess: false},
     {masterName: 'DefaultConfiguration', header:'Default Configuration', path: '', visible: false, viewAccess: false, writeAccess: false},
 

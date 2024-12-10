@@ -32,7 +32,7 @@ import {countriesMaster} from '../masters-json-data/countriesMaster';
 import {euCountriesMaster} from '../masters-json-data/euCountriesMaster';
 import {costCenterMaster} from '../masters-json-data/costCenterMaster';
 import {addressBookMaster} from '../masters-json-data/addressBookMaster';
-
+import {trackingRangeMaster} from '../masters-json-data/trackingRangeMaster'
 
 
 interface ModuleConfig {  
@@ -67,7 +67,8 @@ export class CommonMasterComponent {
     countriesMaster,
     euCountriesMaster,
     costCenterMaster,
-    addressBookMaster
+    addressBookMaster,
+    trackingRangeMaster,
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
@@ -402,6 +403,20 @@ onDropdownChange(event,data:any = {}){
       ...selectedOptData
     }
   }
+
+
+ if (this.ConfigKey === 'trackingrange' && data.name === 'LocationId' && data?.isActionable) {
+    
+  
+  const selectedLocationId = event.value;
+
+    const filteredCarriers = this.locationMasterData.carrierconfiguration.find(
+      (carrier) => carrier.LocationId === selectedLocationId
+    );
+
+    this.masterFormData.Carrier = filteredCarriers.CarrierName
+  
+}
 }
 
 mapObjectUsingFromFields(data: any, fields: string[]): any {
