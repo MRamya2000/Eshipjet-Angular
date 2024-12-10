@@ -28,7 +28,7 @@
         </div>
       </span>
 
-      <ul class="fadeInDown px-0" style="padding-left: 0px !important;padding-right: 0px !important;">
+      <ul class="fadeInDown px-0 profilePopup" style="padding-left: 0px !important;padding-right: 0px !important;right: 0px !important;">
         <li role="menuitem" class="px-1">
           <a href="#" class="ps-0" (click)="appMain.onTopbarSubItemClick($event)" (click)="openProfile()">
             <span><img src="../../assets/icon/Profile_Icon.png" class="picon_img" /></span>
@@ -520,7 +520,7 @@
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
         <label for="currentPassword">Current Password</label>
-        <input pInputText minlength="6" maxlength="100" id="currentPassword"
+        <input pInputText minlength="6" maxlength="100" id="currentPassword" class="w-100 txtClass"
           [type]="!showCurrentPassword ? 'password' : 'text'" [(ngModel)]="changePasswordData.currentPassword">
         <i class="pi eye-icon" [ngClass]="!showCurrentPassword ? 'pi-eye-slash' : 'pi-eye'"
           (click)="toggleCurrentPassword()" style="line-height: 38px !important;"></i>
@@ -529,7 +529,7 @@
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
         <label for="newPassword">New Password</label>
-        <input pInputText minlength="6" maxlength="100" id="newPassword" [type]="!showNewPassword ? 'password' : 'text'"
+        <input pInputText minlength="6" maxlength="100" id="newPassword" [type]="!showNewPassword ? 'password' : 'text'" class="w-100 txtClass"
           [(ngModel)]="changePasswordData.newPassword">
         <i class="pi eye-icon" [ngClass]="!showNewPassword ? 'pi-eye-slash' : 'pi-eye'"
           (click)="toggleNewPassword()" style="line-height: 38px !important;"></i>
@@ -539,7 +539,7 @@
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
         <label for="confirmPassword">Confirm Password</label>
-        <input pInputText minlength="6" maxlength="100" id="confirmPassword"
+        <input pInputText minlength="6" maxlength="100" id="confirmPassword" class="w-100 txtClass"
           [type]="!showConfirmPassword ? 'password' : 'text'" [(ngModel)]="changePasswordData.confirmPassword">
         <i class="pi eye-icon" [ngClass]="!showConfirmPassword ? 'pi-eye-slash' : 'pi-eye'"
           (click)="toggleConfirmPassword()" style="line-height: 38px !important;"></i>
