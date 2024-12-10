@@ -1524,7 +1524,7 @@ export class CopilotchatbotService {
           partialQuantity: product.balanceQuantity,
         })),
         SpecialServices: {},
-        Weightunits: totalWeight.toFixed(2), // Set the total weight, rounded to 2 decimal places
+        Weightunits: "LBS", // Set the total weight, rounded to 2 decimal places
         id: this.idforHU,
         IsInternal: true,
       };
@@ -1567,7 +1567,7 @@ export class CopilotchatbotService {
                 },
               ],
               SpecialServices: {},
-              Weightunits: item.UnitWeight || '',
+              Weightunits: res.Weightunits || '',
               DimensionUnits: res.DimensionUnits,
               Sno: 1,
               HU: res.HU, // Example HU, map as needed
@@ -1729,7 +1729,7 @@ export class CopilotchatbotService {
               this.xfservice
                 .BookShipment(
                   this.shiprequest,
-                  this.shiprequest.CarrierDetails.Carrier
+                  (this.shiprequest.CarrierDetails?.CarrierType?.toLowerCase() == "generic" ? 'generic' : this.shiprequest.CarrierDetails.Carrier)
                 )
                 .pipe(
                   catchError((error) => {
