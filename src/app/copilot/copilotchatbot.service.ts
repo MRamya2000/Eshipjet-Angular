@@ -1729,7 +1729,7 @@ export class CopilotchatbotService {
               this.xfservice
                 .BookShipment(
                   this.shiprequest,
-                  this.shiprequest.CarrierDetails.Carrier
+                  (this.shiprequest.CarrierDetails?.CarrierType?.toLowerCase() == "generic" ? 'generic' : this.shiprequest.CarrierDetails.Carrier)
                 )
                 .pipe(
                   catchError((error) => {
