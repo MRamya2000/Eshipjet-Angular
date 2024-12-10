@@ -73,8 +73,6 @@ module.exports = {
           ecma: 2020, // Specify ECMAScript version
           warnings: false, // Suppress warnings
           passes: 2, // Number of times to run compress
-          cache: true, // Enables caching
-          parallel: true, // Run in parallel threads
         },
         mangle: {
           safari10: true, // Workaround for Safari 10/11 bugs
