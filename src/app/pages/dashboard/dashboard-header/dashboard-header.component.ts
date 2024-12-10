@@ -894,6 +894,30 @@ export class DashboardHeaderComponent implements OnInit {
           this.isSSLoded = true;
         });
     }
+
+    let status = this.shipment.HeaderInfo.Status;
+            if(status === "Shipped")
+            {
+              // this.dataEmitter.emit(this.shipment);
+              // this.updateHeaderFormData(this.shipment);
+              const splitData = this.splitByInvoiceNumberShipped(this.shipment);
+              console.log("splitData",splitData);
+              this.maptoConsilidationTable(splitData);
+              // if (this.shipment.HeaderInfo.Status == 'Open'){
+              //   this.deliveryNoChange();
+              // }
+              this.isrecentShipmentsBtn = true;
+            }
+            else{
+              // this.dataEmitter.emit(this.shipment);
+              // this.updateHeaderFormData(this.shipment);
+              const splitData = this.splitByInvoiceNumber(this.shipment);
+              console.log("splitData",splitData);
+              this.maptoConsilidationTable(splitData);
+              // if (this.shipment.HeaderInfo.Status == 'Open'){
+              //   this.deliveryNoChange();
+              // }
+            }
     this.sharedService.updateTrackingStatus(this.shipment?.HeaderInfo?.Status);
     this.sharedService.updateShipment(this.shipment);
     this.sharedService.updatefromURL('shiprequest');
@@ -1085,14 +1109,30 @@ export class DashboardHeaderComponent implements OnInit {
           {
             const value = this.form.get('selectedFilter')?.value;
             this.searchTerm = this.shipment.HeaderInfo.DocumentNumber;
-            this.dataEmitter.emit(this.shipment);
-            this.updateHeaderFormData(this.shipment);
-            const splitData = this.splitByInvoiceNumber(this.shipment);
-            console.log("splitData",splitData);
-            this.maptoConsilidationTable(splitData);
-            if (this.shipment.HeaderInfo.Status == 'Open'){
-              this.deliveryNoChange();
+            let status = this.shipment.HeaderInfo.Status;
+            if(status === "Shipped")
+            {
+              this.dataEmitter.emit(this.shipment);
+              this.updateHeaderFormData(this.shipment);
+              const splitData = this.splitByInvoiceNumberShipped(this.shipment);
+              console.log("splitData",splitData);
+              this.maptoConsilidationTable(splitData);
+              if (this.shipment.HeaderInfo.Status == 'Open'){
+                this.deliveryNoChange();
+              }
+              this.isrecentShipmentsBtn = true;
             }
+            else{
+              this.dataEmitter.emit(this.shipment);
+              this.updateHeaderFormData(this.shipment);
+              const splitData = this.splitByInvoiceNumber(this.shipment);
+              console.log("splitData",splitData);
+              this.maptoConsilidationTable(splitData);
+              if (this.shipment.HeaderInfo.Status == 'Open'){
+                this.deliveryNoChange();
+              }
+            }
+          
           }
         }
         else {
