@@ -393,7 +393,13 @@ const routes: Routes = [
         canActivate: [RoleGuard],
         data:{masterName: 'countriesMaster'}
       },
-
+      {
+        path: 'trackingrange',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        canActivate: [RoleGuard],
+        data:{masterName: 'trackingRangeMaster'}
+      },
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,
