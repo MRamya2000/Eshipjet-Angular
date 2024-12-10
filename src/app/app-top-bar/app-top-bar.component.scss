@@ -400,8 +400,8 @@
 .menu-items-css > li {
   cursor: pointer;
   border-bottom: 1px solid #D9D9D9;
-  width: 90%;
   display: inline-block;
+  margin-right: 30px;
 }
 
 .menu-items-css > li:active {
@@ -409,13 +409,16 @@
 }
 
 .mastersScreensCss {
-  min-width: 650px !important;
+  min-width: 700px !important;
   border-radius: 8px !important;
-  height: 402px;
+  // height: 402px;
+  height: auto;
+
 }
 
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a:hover {
   background-color: #E5E7F0 !important;
+  cursor: pointer !important;
 }
 
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a:active {
@@ -424,7 +427,7 @@
 
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul {
   top: 42px !important;
-  right: -21px !important;
+  right: -72px !important;
   padding: 3px 12px !important;
 }
 
@@ -543,7 +546,13 @@
   background-color: #258f1d !important;
   border: 1px solid #258f1d !important;
 }
-
+.btnSignOut{
+  border:1px solid #fff !important;
+}
+:host ::ng-deep .btnSignOut:hover{
+  border: 1px solid #258f1d !important;
+  color: #fff !important;
+}
 .profileSave {
   display: flex;
   justify-content: center !important;
@@ -898,7 +907,7 @@ font-family: AvenirNextCyrMedium !important;
   .rightline {
     padding-left: 0px;
     border-right: 1px solid #D9D9D9;
-    height: 376px;
+    // height: 376px;
   }
 
   ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a {
@@ -1157,3 +1166,56 @@ font-family: AvenirNextCyrMedium !important;
     text-transform: uppercase;
   }
   
+//   /* Style for the menu list */
+.menu-items-css {
+  display: grid;                 
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 2px;
+  border-right: none;
+}
+
+// /* Optional: Responsive adjustments (e.g., fewer columns on small screens) */
+@media (max-width: 768px) {
+  .menu-items-css {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on small screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-items-css {
+    grid-template-columns: 1fr; /* 1 column on very small screens */
+  }
+}
+  .register-btn {
+    background-color: #ec9b1b;
+    box-shadow: none !important;
+  }
+  
+ .label {
+  color: #aeadb9 !important;
+ }
+
+
+
+  // input {  
+  //   padding: 0px 13px;
+  //   border-radius: 8px !important;
+  //   font-size: 18px !important;
+  //   border: 1px solid #bdbdbd !important;
+  //   &:focus + label,
+  //     &:not(:placeholder-shown) + label {
+  //       font-size: 14px !important;
+  //       color: #030927 !important;
+  //       padding: 0px 9px;
+  //     }
+  // }
+
+
+.menu-item .vertical-line {
+  position: absolute;
+  top: 0;
+  height: 95.5%;
+  border-right: 1px solid #D9D9D9;
+  margin-top: 10px; 
+  margin-left: -16px;
+}

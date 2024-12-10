@@ -41,6 +41,7 @@ export class RoutingGuideModalComponent {
   saveButtontitle = 'Save';
   showOverlayPopup: boolean;
   countryOptions: any;
+  today: Date;
 
   paymentTypes = [
     { label: 'Sender', value: 'Sender' },
@@ -111,6 +112,8 @@ export class RoutingGuideModalComponent {
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     
+    this.today = new Date();
+    
   }
   getTimelineData(): void {
     try {
@@ -173,7 +176,7 @@ export class RoutingGuideModalComponent {
       (data) => {})
   }
   
-  saveClose() {
+  saveClose() { 
     this.onSave();
     this.closeShipScreen();
   }

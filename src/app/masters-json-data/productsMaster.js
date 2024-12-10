@@ -222,13 +222,13 @@ export const productsMaster = {
           {
             name: "UnitCost",
             label: 'Unit Cost',
-            type: 'text',
+            type: 'number',
             onChangeFlag: true
           },
           {
             name: "UnitWeight",
             label: 'Unit Weight',
-            type: 'text',
+            type: 'number',
             onChangeFlag: true
           },
           {
@@ -333,5 +333,6 @@ export const productsMaster = {
       }],
     popupAddFormHeader: "Add Product",
     popupEditFormHeader: "Update Product",
+    popupViewFormHeader: "View Product",
     pageTitle: 'Products',
   }

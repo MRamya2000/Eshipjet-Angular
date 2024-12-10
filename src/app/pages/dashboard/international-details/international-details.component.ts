@@ -296,7 +296,7 @@ export class InternationalDetailsComponent implements OnInit {
           var shipFromCountry = details?.shipFromCountry ?? "";
           var shipToCountry = details?.shipToCountry ?? "";
         }
-        this.isInternationalFlag = !(this.EUCountriesList.includes(shipFromCountry) && this.EUCountriesList.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+        this.isInternationalFlag = shipFromCountry && shipToCountry ? !(this.EUCountriesList.includes(shipFromCountry) && this.EUCountriesList.includes(shipToCountry)) && shipFromCountry !== shipToCountry : false;
         // Assuming packedItems is initialized as an empty array
         this.packedItems = [];
         if (this.isInternationalFlag) {
@@ -337,14 +337,15 @@ export class InternationalDetailsComponent implements OnInit {
             }
           }
         }
-        this.onChangeCustomDecVal();
+        this.onChangeCustomDecVal(event);
       }
 
     });
 
   }
 
-  onChangeCustomDecVal() {
+  onChangeCustomDecVal(event: Event) {
+    this.unitValidateInput(event)
     this.InternationalAddInfo.CustomDecVal = 0;
     this.packedItems.forEach(item => {
       const quantity = parseFloat(item.totalQuantity);
@@ -357,9 +358,47 @@ export class InternationalDetailsComponent implements OnInit {
     this.InternationalAddInfo.CustomDecVal = this.InternationalAddInfo.CustomDecVal.toFixed(3);
   }
 
-  currencyInputUppercase(event: Event) {
+  currencyHUInputUppercase(event: Event, index: number) {
     const inputElement = event.target as HTMLInputElement;
     const inputValue = inputElement.value;
+
     inputElement.value = inputValue.toUpperCase(); 
+    this.packedItems[index].currency = inputElement.value; 
+    console.log(this.packedItems[index])
+  }
+
+  currencyUpperCase(event: Event) {
+     const inputElement = event.target as HTMLInputElement;
+     const inputValue = inputElement.value;
+
+     inputElement.value = inputValue.toUpperCase();
+     this.InternationalAddInfo.CustomDecValCurrency = inputElement.value;
+
+     console.log( this.InternationalAddInfo.CustomDecValCurrency)
+
+  }
+
+  unitValidateInput(event: Event) {
+    const inputElement = event.target as HTMLInputElement;
+    let inputValue = inputElement.value;
+  
+    const pattern = /^[0-9]+(\.[0-9]{0,5})?$/;
+  
+    if (pattern.test(inputValue)) {
+      inputValue = inputElement.value;
+    } else if (inputValue) {
+      inputValue = inputValue?.replace(/[^0-9.]/g, '');  
+  
+      const decimalIndex = inputValue.indexOf('.');
+      if (decimalIndex !== -1) {
+        const decimalPart = inputValue.slice(decimalIndex + 1);
+        if (decimalPart.length > 5) {
+          inputValue = inputValue.slice(0, decimalIndex + 6); 
+        }
+      }
+  
+      inputElement.value = inputValue;
+      inputValue = inputElement.value;
+    }
   }
 }

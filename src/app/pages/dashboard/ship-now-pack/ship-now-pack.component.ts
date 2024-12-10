@@ -355,14 +355,14 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             partialQuantity: packProduct[j]['Partial'] ?? 0,
             isSerial: packProduct[j]['IsSerial'] ?? false,
             isDG: packProduct[j]['IsDG'] ?? false,
-            unitWeight: productItem[i]?.UnitWeight || '',
-            unitCost: productItem[i]?.UnitCost || '',
-            HTSCode: productItem[i]?.HTSCode || '',
-            CountryofMFR:  productItem[i]?.CountryofMFR || '',
-            UOM: productItem?.[i]?.UOM || '',
-            Currency:  productItem?.[i]?.Currency || '',
-            LicenseNo :  productItem?.[i]?.LicenseNo  || '',
-            ECCN :  productItem?.[i]?.ECCN  || '',
+            unitWeight: packProduct[j]?.UnitWeight || '',
+            unitCost: packProduct[j]?.UnitCost || '',
+            HTSCode: packProduct[j]?.HTSCode || '',
+            CountryofMFR:  packProduct[j]?.CountryofMFR || '',
+            UOM: packProduct?.[j]?.UOM || '',
+            Currency:  packProduct?.[j]?.Currency || '',
+            LicenseNo :  packProduct?.[j]?.LicenseNo  || '',
+            ECCN :  packProduct?.[j]?.ECCN  || '',
           };
           packProductList.push(newPack);
         }
@@ -775,9 +775,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           if (!item.autopack) {
             if (checkProductExistFlag) {
               // If no valid products exist, map the new item to products
-              this.packedItems.forEach(item=> {
-                this.mapDataToProducts(item);
-              })
+             const package_item = this.packedItems.flatMap(pkg => pkg.ItemsInfo)
+             const processed_items = this.processProducts(package_item)
+            this.mapDataToProducts({ItemsInfo : processed_items});
             } else {
               // Process each item in ItemsInfo
               item?.[0]?.ItemsInfo.forEach(info => {
@@ -905,7 +905,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         // Update partialQuantity to balanceQuantity for payload
         return {
           ...product,
-          partialQuantity: Number(product.totalQuantity),
+          partialQuantity: Number(product.balanceQuantity),
           balanceQuantity : 0,
           totalQuantity : Number(product.totalQuantity),
           dimensionvalue: product.Dimension
@@ -1135,6 +1135,13 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
 
   getProducts(item) {
+    if (item.ItemsInfo) {
+      item.ItemsInfo.forEach(product => {
+        if (product.partialQuantity === null || product.partialQuantity === '' || product.partialQuantity === undefined) {
+          product.partialQuantity = product.totalQuantity;
+        }
+      });
+    }
     this.selectedProduct = item;
     this.displayProductDetails = true;
     // this.showOverlay=true;
@@ -1887,12 +1894,55 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     };
     this.products.push(newRow);
   }
+  
   validateInput(event: KeyboardEvent) {
     const inputChar = String.fromCharCode(event.charCode);
     if (!/^[0-9]*$/.test(inputChar)) {
       event.preventDefault();
     }
   }
+
+  unitValidateInput(event: Event) {
+    const inputElement = event.target as HTMLInputElement;
+    let inputValue = inputElement.value;
+  
+    const pattern = /^[0-9]+(\.[0-9]{0,5})?$/;
+  
+    if (pattern.test(inputValue)) {
+      inputValue = inputElement.value;
+    } else {
+      inputValue = inputValue.replace(/[^0-9.]/g, '');  
+  
+      const decimalIndex = inputValue.indexOf('.');
+      if (decimalIndex !== -1) {
+        const decimalPart = inputValue.slice(decimalIndex + 1);
+        if (decimalPart.length > 5) {
+          inputValue = inputValue.slice(0, decimalIndex + 6); 
+        }
+      }
+  
+      inputElement.value = inputValue;
+      inputValue = inputElement.value;
+    }
+  }
+
+  
+
+  currencyInputUppercase(event: Event, index: number) {
+    const inputElement = event.target as HTMLInputElement;
+    let inputValue = inputElement.value;
+  
+    // Convert the input value to uppercase
+    inputElement.value = inputValue.toUpperCase();
+  
+    // Only update the Currency of the product at the given index
+    this.products[index].Currency = inputElement.value;
+  
+    // Optionally log the updated product
+    console.log(this.products[index]);
+  }
+  
+  
 
   dimensionValidateInput(event: Event, rowIndex, objectName) {
     const inputElement = event.target as HTMLInputElement;
@@ -3320,6 +3370,19 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
   receiveProductConfigData(data: any) {
     this.ProductFinalColumns = structuredClone(data);
+  }
+
+  processProducts(products: any[]): any[] {
+    const result: any[] = [];
+    products.forEach(product => {
+      const existingProduct = result.find(p => p.product === product.product);
+      if (existingProduct) {
+        existingProduct.partialQuantity += product.partialQuantity;
+      } else {
+        result.push({ ...product });
+      }
+    });
+    return result;
   }
 
 

@@ -615,4 +615,8 @@ export class ShipNowService {
   consolidationUpdate(payload):Observable<any> {
     return this.http.post<any>(`${this.baseUrl}/consolidation/update`,payload);
   }
+
+  consolidationGetData():Observable<any> {
+    return this.http.get<any>(`${this.baseUrl}/consolidation/getdata`);
+  }
 }

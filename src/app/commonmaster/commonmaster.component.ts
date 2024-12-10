@@ -1,4 +1,5 @@
 import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
+import { Location } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 import { OverlayPanel } from 'primeng/overlaypanel';
@@ -31,7 +32,7 @@ import {countriesMaster} from '../masters-json-data/countriesMaster';
 import {euCountriesMaster} from '../masters-json-data/euCountriesMaster';
 import {costCenterMaster} from '../masters-json-data/costCenterMaster';
 import {addressBookMaster} from '../masters-json-data/addressBookMaster';
-
+import {trackingRangeMaster} from '../masters-json-data/trackingRangeMaster'
 
 
 interface ModuleConfig {  
@@ -66,7 +67,8 @@ export class CommonMasterComponent {
     countriesMaster,
     euCountriesMaster,
     costCenterMaster,
-    addressBookMaster
+    addressBookMaster,
+    trackingRangeMaster,
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
@@ -129,6 +131,9 @@ export class CommonMasterComponent {
   filteredLocationId: any;
   isFilterAvail: boolean;
   loadBasedOnLocation: any;
+  masterEditAccessFlag: any;
+  MasterButtonLabel = 'View';
+  popupViewFormHeader: any;
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -137,6 +142,7 @@ export class CommonMasterComponent {
     private route: ActivatedRoute,
     private cookieService: CookieService,
     private cdr: ChangeDetectorRef,
+    private masterAccessData: Location
 
   ) {
   }
@@ -167,6 +173,10 @@ export class CommonMasterComponent {
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    const navigation = this.masterAccessData.getState();
+    if (navigation && navigation['roleData']) {
+      this.masterEditAccessFlag = navigation['roleData'].writeAccess;
+    }
 
     this.resetForm()
    // this.locationData = this.storageService.getItem('data');
@@ -179,6 +189,7 @@ export class CommonMasterComponent {
       this.columns = this.currentMaster?.columns;
       this.mandatoryColumns = this.currentMaster?.mandatoryColumns;
       this.popupAddFormHeader = this.currentMaster?.popupAddFormHeader;
+      this.popupViewFormHeader = this.currentMaster?.popupViewFormHeader;
       this.popupEditFormHeader = this.currentMaster?.popupEditFormHeader;
       this.pageTitle = this.currentMaster?.pageTitle;
       this.formFieldSections = this.currentMaster?.formFieldSections;
@@ -392,6 +403,20 @@ onDropdownChange(event,data:any = {}){
       ...selectedOptData
     }
   }
+
+
+ if (this.ConfigKey === 'trackingrange' && data.name === 'LocationId' && data?.isActionable) {
+    
+  
+  const selectedLocationId = event.value;
+
+    const filteredCarriers = this.locationMasterData.carrierconfiguration.find(
+      (carrier) => carrier.LocationId === selectedLocationId
+    );
+
+    this.masterFormData.Carrier = filteredCarriers.CarrierName
+  
+}
 }
 
 mapObjectUsingFromFields(data: any, fields: string[]): any {
@@ -590,45 +615,54 @@ unitValidateInput(event: Event, fieldName: string) {
   const inputElement = event.target as HTMLInputElement;
   let inputValue = inputElement.value;
 
-  if (inputValue.startsWith(".")) {
-    inputValue = "0" + inputValue;  
-  }
+  // if (inputValue.startsWith(".")) {
+  //   inputValue = "0" + inputValue;  
+  // }
 
-  const pattern = /^[0-9]+(\.[0-9]+)?$/;
+  const pattern = /^[0-9]+(\.[0-9]{0,5})?$/;
 
   if (pattern.test(inputValue)) {
     this.masterFormData[fieldName] = inputValue;
   } else {
     inputValue = inputValue.replace(/[^0-9.]/g, '');  
-    const decimalCount = (inputValue.match(/\./g) || []).length;
+    // const decimalCount = (inputValue.match(/\./g) || []).length;
 
-    if (decimalCount > 1) {
-      inputValue = inputValue.substring(0, inputValue.lastIndexOf('.'));  
+    // if (decimalCount > 1) {
+    //   inputValue = inputValue.substring(0, inputValue.lastIndexOf('.'));  
+    // }
+
+    const decimalIndex = inputValue.indexOf('.');
+    if (decimalIndex !== -1) {
+      const decimalPart = inputValue.slice(decimalIndex + 1);
+      if (decimalPart.length > 5) {
+        inputValue = inputValue.slice(0, decimalIndex + 6);  // Keep only up to 5 decimal places
+      }
     }
+
     inputElement.value = inputValue;
     this.masterFormData[fieldName] = inputValue;
   }
 }
 
 
-quantityInputChange(event: Event, fieldName: string) {
-  const inputElement = event.target as HTMLInputElement;
-  const inputValue = inputElement.value;
+// quantityInputChange(event: Event, fieldName: string) {
+//   const inputElement = event.target as HTMLInputElement;
+//   const inputValue = inputElement.value;
   
-  const pattern = /^[0-9Xx]*$/;
+//   const pattern = /^[0-9Xx]*$/;
  
-  if(pattern.test(inputValue)) {
-    this.masterFormData[fieldName] = inputValue;
-  }
-}
+//   if(pattern.test(inputValue)) {
+//     this.masterFormData[fieldName] = inputValue;
+//   }
+// }
 
 
-validateQuantityInput(event: KeyboardEvent) {
-  const inputChar = String.fromCharCode(event.charCode);
-  if (!/^[0-9]*$/.test(inputChar)) {
-    event.preventDefault();
-  }
-}
+// validateQuantityInput(event: KeyboardEvent) {
+//   const inputChar = String.fromCharCode(event.charCode);
+//   if (!/^[0-9]*$/.test(inputChar)) {
+//     event.preventDefault();
+//   }
+// }
 
 dimensionsLWHInputChange(event: Event, fieldName: string) {
   const inputElement = event.target as HTMLInputElement;
@@ -704,8 +738,11 @@ getMasterAPIService(payload){
         {
       
           this.currentMasterDataBackup.forEach((item: any) => {
+            if(this.masterEditAccessFlag){
               item.buttonItem=this.generateItems(item);
-              const locationDetails= this.locationMasterData?.location?.find(location => location?.LocationId === item?.LocationId);
+              this.MasterButtonLabel='Edit';
+            }
+            const locationDetails= this.locationMasterData?.location?.find(location => location?.LocationId === item?.LocationId);
             item.LocationName=locationDetails?.LocationName||null;
             if(this.ConfigKey=='users'){
               const role= this.locationMasterData?.roles?.find(role => role?.code === item?.Role);

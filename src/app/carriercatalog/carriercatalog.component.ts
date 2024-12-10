@@ -14,6 +14,7 @@ import { LoqateService } from '../loqate.service';
 import * as XLSX from 'xlsx';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { CookieService } from 'ngx-cookie-service';
+import { Location } from '@angular/common';
 
 interface ModuleConfig {
   [key: string]: string[];
@@ -128,6 +129,8 @@ export class CarrierCatalogComponent {
   carrierImport: boolean = false;
   costCenterDetails: any;
   xLocationId: any;
+  masterEditAccessFlag: any;
+  MasterButtonLabel = 'View';
   constructor(
     private xfservice: ERPSHIPService,
     private zIndexService : ZIndexService,
@@ -135,7 +138,8 @@ export class CarrierCatalogComponent {
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef,
     private ngZone: NgZone,
-    private cookieService: CookieService
+    private cookieService: CookieService,
+    private masterAccessData: Location
   ) {
     this.carriercatalogdata = this.fb.group({
       CarrierId: [''],
@@ -175,6 +179,10 @@ export class CarrierCatalogComponent {
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    const navigation = this.masterAccessData.getState();
+    if (navigation && navigation['roleData']) {
+      this.masterEditAccessFlag = navigation['roleData'].writeAccess;
+    }
 
     const payload = {
       filters: {
@@ -196,8 +204,11 @@ export class CarrierCatalogComponent {
             IsActive: [item.IsActive],
           });
           this.carriercatalogDataBackup.forEach((item: any) => {
-            item.buttonItem=this.generateItems(item);
-        });
+            if(this.masterEditAccessFlag){
+              item.buttonItem=this.generateItems(item);
+              this.MasterButtonLabel='Edit';
+            }
+          });
           this.carrierservices.push(group); // Push the new group to the FormArray
           const totalCount=this.carriercatalogDataBackup.length;
           const activeCount = this.carriercatalogDataBackup.filter(item => item.IsActive).length;

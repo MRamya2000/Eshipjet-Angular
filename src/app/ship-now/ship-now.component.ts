@@ -537,6 +537,8 @@ export class ShipNowComponent {
 
   // collect ALl Data from Tabs
 
+  checkisConsolidation : boolean = false;
+
   makeAPICall() {
     if (this.trackingStatusFlag) {
       this.warningPopup.showWarning('Shipment is already proccessed for this order!!!');
@@ -800,6 +802,7 @@ if (dashboardData?.Invoices) {
 }
 
 if (dashboardData?.IsConsolidation !== undefined) {
+  this.checkisConsolidation = dashboardData.IsConsolidation;
   payload.HeaderInfo.IsConsolidation = dashboardData.IsConsolidation;
 }
 
@@ -973,6 +976,10 @@ if (dashboardData?.ConsolidationId) {
   // Helper function to prepare response and send the second API request
   prepareAndSendShipRequest(response: any, givenStatus = '') {
     console.log(response);
+    if(this.checkisConsolidation)
+    {
+      this.updateConsolidationDataShippped(response);
+    }
     if (response.HeaderInfo) {
       response.HeaderInfo.Status = givenStatus || 'Shipped';
       response.HeaderInfo.CreatedUser = this.userContext.body.user_id;
@@ -1161,6 +1168,25 @@ if (dashboardData?.ConsolidationId) {
       }
     );
     }
+  }
+
+
+  updateConsolidationDataShippped(payload)
+  {
+    payload.HeaderInfo.Status = "Shipped";
+    const consolidatedPayload = {
+      Consolidated: payload, // Assuming `payload` contains the entire object
+      ConsolidationID: payload.HeaderInfo.ConsolidationId, 
+      id : payload.HeaderInfo.ConsolidationId,
+      Status : "Shipped"// Use a unique identifier for the update
+    };
+    
+    this.shipNowService
+    .consolidationUpdate(consolidatedPayload)
+    .subscribe((data) => {
+    console.log(data);
+
+    });
   }
 
   autoScanItems(payload) {

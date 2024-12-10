@@ -338,20 +338,18 @@
   <div class="dialog-header">
     <div class="grid m-0">
         <div class="col-10 py-0">
-            <h4 class="mb-0">Consolidation</h4>
+            <h4 class="mb-0">Consolidation <span *ngIf="consolidatedID != ''">: {{consolidatedID}}</span></h4>
         </div>
         <div class="close-icon-container-small"  (click)="showConsolidationDialog = false">
           <img src="../../../../assets/images/close-icon.png"  class="close-icon-tag"     />
       </div>
     </div>
 </div>
-  <div class="p-3">
-    <div class="card p-5">
-        <div class="align-items-center flex-grow-0 ml-4">
+  <div class="p-4 pt-3 pb-2">
             <div class="row align-items-center">
               <div class="col-md-3">
                 <div class="input-group">
-                  <div class="search-container" style="width: 310px;">
+                  <div class="search-container w-100">
                     <!-- Search Input Field -->
                     <input #cursorFocus type="text" (keyup.enter)="getOpenOrders()" (ngModelChange)="trimInput()" [(ngModel)]="additionalInfo" placeholder="Scan or Enter Shipment ID or Cons ID"
                       class="p-inputtext p-component" (keyup.enter)="getOpenOrders()" />
@@ -420,8 +418,129 @@
                            </div>
                          </div>
                      </div>
+                     <div class="p-4 mt-4 mb-4">
+                      <p-table *ngIf="finalConsildatedDatatoMap" [value]="finalConsildatedDatatoMap" [paginator]="true" [rows]="10" [responsiveLayout]="'scroll'">
+                        <ng-template pTemplate="header">
+                          <tr>
+                            <!-- <th>Select</th> -->
+                            <th>Consolidation ID</th>
+                            <th>Shipment ID</th>
+                            <th>Created Date</th>
+                            <th>Ship Date</th>
+                            <th>Shipment Type</th>
+                            <th>Ship Method</th>
+                            <th>Service Name</th>
+                            <th>Tracking Number</th>
+                            <th>Status</th>
+                            <th>Ship To Contact</th>
+                            <th>Ship To Company</th>
+                            <th>Items</th>
+                          </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-rowData>
+                          <tr >
+                            <!-- <td><input type="checkbox" [(ngModel)]="rowData.selected" /></td> -->
+                            <td (click)="selectedConsolidation(rowData)">{{ rowData.ConsolidationID || rowData?.HeaderInfo?.ConsolidationId}}</td>
+                            <td (click)="openItemsPopup(rowData,'DocumentNumber')">{{ mapShipmentId(rowData?.HeaderInfo?.Invoices || rowData?.HeaderInfo?.InvoiceNumber) }}</td>
+                            <td (click)="selectedConsolidation(rowData)">{{ rowData?.HeaderInfo?.CreatedDate | date }}</td>
+                            <td (click)="selectedConsolidation(rowData)">{{ rowData?.HeaderInfo?.ShipDate | date }}</td>
+                            <td (click)="selectedConsolidation(rowData)">{{ rowData?.HeaderInfo?.ShipmentType }}</td>
+                            <td (click)="selectedConsolidation(rowData)">{{ rowData?.CarrierDetails?.Carrier }}</td>
+                            <td (click)="selectedConsolidation(rowData)">{{ rowData?.CarrierDetails?.Carrier }}</td>
+                            <td (click)="selectedConsolidation(rowData)">{{ rowData?.Packages?.[0]?.TrackingNumber || "" }}</td>
+                            <td (click)="selectedConsolidation(rowData)" [ngStyle]="{
+                              'color': getStatusColor(rowData?.HeaderInfo?.Status)
+                            }">
+                              {{ rowData?.HeaderInfo?.Status }}
+                            </td>                                                        <td>{{ rowData.ShipTo?.CONTACT }}</td>
+                            <td (click)="selectedConsolidation(rowData)">{{ rowData.ShipTo?.COMPANY }}</td>
+                            <td class="p-2">
+                              <!-- <button *ngIf="rowData?.HeaderInfo?.Status === 'Open'" class="btn" style="padding: 4px 10px !important;" (click)="openItemsPopup(rowData,'Items')"> -->
+                                <i (click)="openItemsPopup(rowData,'Items')" *ngIf="rowData?.HeaderInfo?.Status === 'Open'" class="pi pi-box"> View Items</i>
+                              <!-- </button> -->
+                              <!-- <button *ngIf="rowData?.HeaderInfo?.Status === 'Shipped'" class="btn btn-items frieghtReviewBtn" style="padding: 4px 10px !important;" (click)="openItemsPopup(rowData,'Items')"> -->
+                                <i (click)="openItemsPopup(rowData,'Items')" *ngIf="rowData?.HeaderInfo?.Status === 'Shipped'" class="pi pi-box">View Label</i> 
+                              <!-- </button> -->
+                            </td>
+                            
+                          </tr>
+                        </ng-template>
+                      </p-table>
+                     </div>
+        
+                    
+                    <!-- <p-dialog header="Items Details" [(visible)]="itemsPopupVisible" [modal]="true">
+                      <p-table [value]="selectedRowItems" [responsiveLayout]="'scroll'">
+                        <ng-template pTemplate="header">
+                          <tr>
+                            <th>Item Name</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                          </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-item>
+                          <tr>
+                            <td>{{ item.name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>{{ item.price }}</td>
+                          </tr>
+                        </ng-template>
+                      </p-table>
+                    </p-dialog> -->
+                    
+                    <p-dialog header="Details" [(visible)]="itemsPopupVisible" [modal]="true" [style]="{'width': '50%'}">
+                      <!-- Items Section -->
+                      <div class="p-4 mt-4 mb-4">
 
+                      <ng-container *ngIf="typeToShow === 'Items'">
+                        <p-table [value]="selectedRowItems" [responsiveLayout]="'scroll'">
+                          <ng-template pTemplate="header">
+                            <tr>
+                              <th>Item Name</th>
+                              <th>Quantity</th>
+                              <th>Price</th>
+                            </tr>
+                          </ng-template>
+                          <ng-template pTemplate="body" let-item>
+                            <tr>
+                              <td>{{ item.Description }}</td>
+                              <td>{{ item.Quantity }}</td>
+                              <td>{{ item.UnitCost }}</td>
+                            </tr>
+                          </ng-template>
+                        </p-table>
+                        
+                        <div class="document-card">
+                          <div class="card-content">
+                          <strong class="card-content">Total Items: {{ totalQuantity }}</strong> 
+                          </div>
+                        </div>
+                      </ng-container>
+                    
+                      <!-- Document Number Section -->
+                      <ng-container *ngIf="typeToShow === 'DocumentNumber'">
+                        <!-- <div class="total-items">
+                          <strong>Total Orders: {{ getDocumentNumbers().length }}</strong> 
+                        </div> -->
+                    
+                        <!-- Display document numbers as cards -->
+                        <div *ngIf="getDocumentNumbers().length > 0" class="document-cards">
+                          <div *ngFor="let docNumber of getDocumentNumbers()" class="document-card">
+                            <div class="card-content">
+                              <span class="doc-number">{{ docNumber.trim() }}</span>
+                            </div>
+                          </div>
+                        </div>
 
+                        <div class="document-card mt-5">
+                          <div class="card-content">
+                          <strong class="card-content">Total Orders: {{ getDocumentNumbers()?.length  }}</strong> 
+                          </div>
+                        </div>
+                      </ng-container>
+                    </div>
+                    </p-dialog>
+                    
                    <div id="shipnow-shipmenthistory" style="overflow-y: auto !important; height: 100%; overflow-x: hidden;">
 
                           <div class="total-page-count" *ngIf="totalRecordsPaginator">
@@ -435,26 +554,24 @@
               </div>
               
               <!-- Button -->
-              <div class="col-md-3 text-md-right" style="margin-left: -4rem;">
+              <div class="col-md-3">
                 <button   
                   [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
                   style="margin-right: 20px;"
                   [disabled]="disableBtnConsolidation"
-                  class="btn btn-primary frieghtReviewBtn ml-4" 
-                  (click)="getOpenOrders()">Get Details
+                  class="btn btnSaveCss" 
+                  (click)="getOpenOrders()">Get Details 
                 </button>
                 <button *ngIf="!isrecentShipmentsBtn"  
                 [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
-                style="border: 1px solid #DA4345 !important;background-color: #DA4345 !important;"
                 [disabled]="!isInputValid() && shipbtnDisable"
-                class="btn btn-primary frieghtReviewBtn" 
+                class="btn btnCancelCss" 
                 (click)="clearData()">Clear
               </button>
               <button *ngIf="isrecentShipmentsBtn" 
               [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
-              style="border: 1px solid #DA4345 !important;background-color: #DA4345 !important;"
               [disabled]="!isInputValid() && shipbtnDisable"
-              class="btn btn-primary frieghtReviewBtn" 
+              class="btn btnCancelCss" 
               (click)="resetData()">Reset
             </button>
              
@@ -465,13 +582,11 @@
                 </span>
                 
               </div>
-            </div>          
-        </div>
-    </div>  
+            </div> 
   </div>  
 
-  <div class="grid-dev-sec" style="margin-top:-45px">  
-    <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
+  <div class="grid-dev-sec pt-0">  
+    <div class="card gridCommonCss m-0 p-0" style="border:none !important" *ngIf="isDataLoaded">
       <div class="filterSec col-12 pl-0 pr-0">
         <div class="icon-container d-flex align-items-center">
           <div class="pl-0 pb-0">
@@ -558,18 +673,17 @@
     </p-overlayPanel>
   </div>
   <ng-template pTemplate="footer">
-    <div>
-      <button style="float: left;" (click)="closeAndMapData()" class="frieghtCancelBtn">Close</button>
+    <div class="pt-2 pb-1">
+      <button style="float: left;" (click)="closeAndMapData()" class=" btn btnCancelCss">Close</button>
       <button *ngIf="!isrecentShipmentsBtn" 
       [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
-      style="border: 1px solid #DA4345 !important;background-color: #DA4345 !important;"
       [disabled]="disableBtnConsolidation"
       class="btn btn-primary frieghtReviewBtn" 
-      (click)="clearData()">Delete All
+      (click)="deleletAllConsolidation()">Delete All
       </button>
       <button *ngIf="!isrecentShipmentsBtn" 
   [disabled]="disableBtnConsolidation || isAPILoading"
-  class="frieghtReviewBtn"
+  class="btn btnSaveCss me-0"
   (click)="isConsolidated ? updateConsolidationDataAPI() : consolidate()"
 >
   {{ isConsolidated ? 'Update Consolidation' : 'Create Consolidation' }}

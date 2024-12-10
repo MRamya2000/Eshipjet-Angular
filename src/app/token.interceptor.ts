@@ -6,6 +6,7 @@ import { LoadingService } from './services/loading-service.service';
 import { MessageService } from 'primeng/api';
 import { Router } from '@angular/router';
 import { environment } from 'src/environments/environment';
+import { UserDataService } from './services/user-data.service';
 
 @Injectable()
 export class TokenInterceptor implements HttpInterceptor {
@@ -16,7 +17,8 @@ export class TokenInterceptor implements HttpInterceptor {
   constructor(
     private loadingService: LoadingService,
     private messageService: MessageService,
-    private router: Router 
+    private router: Router,
+    private userContext : UserDataService,
   ) {}
 
   // intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
@@ -113,6 +115,9 @@ export class TokenInterceptor implements HttpInterceptor {
             this.loadingService.updateLoaderText('Please wait....');
             this.router.navigate(['/']);
             window.sessionStorage.removeItem('X-Token');
+            window.sessionStorage.removeItem('roleAccessData');
+            this.userContext.deleteCookie('usercontext');
+            this.userContext.deleteCookie('role');
           }
         }
   

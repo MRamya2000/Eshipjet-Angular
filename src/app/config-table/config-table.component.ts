@@ -20,6 +20,8 @@ throw new Error('Method not implemented.');
   @Input() columns: any[] = [];
   @Input() shipmentState:any;
   @Input() ConfigKey:any;
+  @Input() MasterFlag:any = false;
+  @Input() MasterButtonLabel:any = false;
   @Input() totalRecordsFilter:any;
   
   @Input() sharedViewFunction!: (data: any) => void;

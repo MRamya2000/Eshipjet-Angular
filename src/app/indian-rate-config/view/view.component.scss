@@ -1,0 +1,154 @@
+/* Table Container Wrapper */
+.table-container {
+    max-width: 100%; /* Restrict width */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+}
+
+/* Table Styles */
+table {
+    width: 100%;
+    height: auto; /* Adjust to content */
+    border-collapse: collapse;
+    font-size: 1rem;
+    text-align: left;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+/* Title Styling */
+h3 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Table Header */
+thead tr {
+    background-color: #4CAF50; /* Nice green color */
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-bottom: 2px solid #ddd;
+}
+
+thead th {
+    padding: 12px;
+    text-align: center;
+    white-space: nowrap; /* Prevent header text wrapping */
+}
+
+/* Table Body Rows */
+tbody tr {
+    border-bottom: 1px solid #ddd;
+    transition: background-color 0.3s ease;
+    cursor: pointer; /* Add pointer cursor */
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f2f2f2; /* Alternate row color */
+}
+
+tbody tr:hover {
+    background-color: #f1f1f1; /* Highlight on hover */
+}
+
+/* Row Zoom Effect */
+tbody tr.clicked {
+    transform: scale(1.05); /* Zoom effect */
+    transition: transform 0.2s ease-in-out;
+    background-color: #d1ffd6; /* Light green highlight on click */
+}
+
+/* Table Data Cells */
+tbody td {
+    padding: 15px 20px;
+    color: #555;
+    text-align: center;
+    white-space: nowrap; /* Prevent cell text wrapping */
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    table {
+        font-size: 0.9rem;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+    }
+}
+
+/* Button Styling */
+button {
+    padding: 12px 25px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+    background-color: #45a049; /* Slightly darker green */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    background-color: #3e8e41;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Adding a zoom effect when hovering over the rows */
+tbody tr:hover {
+    cursor: zoom-in; /* Show zoom cursor */
+}
+
+/* Additional styling for clickable rows */
+tbody tr.clicked {
+    background-color: #d1ffd6; /* Light green highlight on click */
+}
+
+/* Center the content */
+.container {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.view-note {
+    font-size: 14px;
+    color: #888;
+    margin-top: 10px;
+    text-align: center;
+  }
+  
+  tbody tr {
+    transition: transform 0.3s ease; /* Smooth transition for zoom effect */
+  }
+  
+  tbody tr.clicked {
+    transform: scale(1.1); /* Zoom in on the clicked row */
+    background-color: #f0f0f0; /* Optional: highlight the clicked row */
+  }
+  
+  tbody tr:hover {
+    cursor: pointer;
+    background-color: #f9f9f9; /* Hover effect */
+  }
+  

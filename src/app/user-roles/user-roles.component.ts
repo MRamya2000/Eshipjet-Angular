@@ -13,6 +13,8 @@ import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.comp
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import * as XLSX from 'xlsx';
 import { CookieService } from 'ngx-cookie-service';
+import { Location } from '@angular/common';
+
 
 // Define the AccessControlItem interface
 interface AccessControlItem {
@@ -46,6 +48,7 @@ export class UserRolesComponent implements OnInit {
 
   @ViewChild('ot') overlayPanel: OverlayPanel;
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+  @ViewChild(WarningPopupComponent) outerWaringPopup: WarningPopupComponent;
   @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
 
   isDataLoaded: boolean = false;
@@ -109,13 +112,15 @@ export class UserRolesComponent implements OnInit {
   moduleList: any[];
   xLocationId: any;
   rolesRefreshFlag: boolean = false;
-
+  masterEditAccessFlag: any;
+  MasterButtonLabel = 'View';
+  
   constructor(private xfservice: ERPSHIPService,
     private userdata: UserDataService,
     private zIndexService: ZIndexService,
     private cookieService: CookieService,
     private cdRef: ChangeDetectorRef,
-
+    private masterAccessData: Location
   ) {
   }
 
@@ -123,6 +128,10 @@ export class UserRolesComponent implements OnInit {
     this.masterList = masterList;
     this.moduleList = moduleList;
     this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    const navigation = this.masterAccessData.getState();
+    if (navigation && navigation['roleData']) {
+      this.masterEditAccessFlag = navigation['roleData'].writeAccess;
+    }
     const payload = {
       "locationid": this.xLocationId,
       "defaultmodules": [
@@ -135,7 +144,6 @@ export class UserRolesComponent implements OnInit {
       this.xLocationId = this.locationMasterData.xLocationId;
       this.loadData();
     });
-
   }
 
   loadData() {
@@ -156,6 +164,7 @@ export class UserRolesComponent implements OnInit {
 
         this.roleDataBackup.forEach((item: any) => {
           item.buttonItem = this.generateItems(item);
+          this.MasterButtonLabel='Edit';
         });
         const totalCount = this.roleDataBackup.length;
         const activeCount = this.roleDataBackup.filter(item => item.IsActive).length;
@@ -227,15 +236,18 @@ export class UserRolesComponent implements OnInit {
     this.addRoleFlag = false;
     this.rolesRefreshFlag= false;
     this.zIndexService.setZIndex(false);
-
   }
+
   editRole(data) {
     this.isEditFlag = true
     this.zIndexService.setZIndex(true);
     this.rolesRefreshFlag= true;
     this.addRoleFlag = true;
     this.showSidebarOverlay = true;
-    this.roleFormData = JSON.parse(JSON.stringify(data));
+    this.resetForm();
+    var formData = this.fillMissingProperties(JSON.parse(JSON.stringify(data)),this.roleFormData )
+    formData = this.cleanData(this.roleFormData, formData);
+    this.roleFormData = formData;
   }
 
   async save() {
@@ -263,9 +275,9 @@ export class UserRolesComponent implements OnInit {
       delete this.roleFormData?.buttonItem;
       this.xfservice.putMasters(this.ConfigKey, this.roleFormData).subscribe(
         (response) => {
-
           this.ngOnInit()
           this.handleSidebarHide()
+          this.outerWaringPopup.showWarning('Roles have been updated. We are refreshing the screen to reflect the changes.', true);
         },
         (error) => {
 
@@ -285,89 +297,106 @@ export class UserRolesComponent implements OnInit {
 
   resetForm() {
     this.roleFormData = {
+      "id": "",
       "code": "",
       "Name": "",
       "IsActive": true,
       "masters": {
-        //"location": {
-          'Locations': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 1 },
-          'AddressBook': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 2 },
-          'Carriers': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 3 },
-          'TrackingRange': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 4 },
-          'Dimensions': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 5 },
-          'PaymentTypes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 6 },
-          'CostCenter': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 7 },
-          'ShipmentStatus': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 8 },
-          'ReturnAddresses': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 9 },
-          'Incoterms': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 10 },
-          'OrderTypes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 11 },
-          'AdvancedRoutingGuide': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 12 },
-          'HandlingCharges': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 13 },
-          'ReasonsCodes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 14 },
-          'LTLClasses': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 15 },
-          'NMFC': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 16 },
-          'TrackingURLS': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 17 },
-          'CommodityDescription': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 18 },
-          'Embargo': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 19 },
-          'MOT': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 20 },
-          'Surcharges': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 21 },
-          'DimensionFactor': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 22 },
-          'ACEAESDirect': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 23 },
-          'DGLicenseConfiguration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 24 },
-          'Suppliers': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 25 },
-          'SupplierLocation': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 26 },
-          'SupplierUserRegistration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 27 },
-          'SupplierAdvancedRoutingGuide': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 28 }
-        //},
+          'Locations': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 1, 'headerName': 'Locations' },
+          'AddressBook': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 2, 'headerName': 'Address Book' },
+          'Users': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 3, 'headerName': 'Users' },
+          'CarrierCatalog': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 4, 'headerName': 'Carrier Catalog' },
+          'CarrierAccounts': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 5, 'headerName': 'Carrier Accounts' },
+          'Products': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 6, 'headerName': 'Products' },
+          'PackageTypes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 7, 'headerName': 'Package Types' },
+          'ThirdParty': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 8, 'headerName': 'Third Party' },
+          'CompanySettings': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 9, 'headerName': 'Company Settings' },
+          'SMTPConfiguration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 10, 'headerName': 'SMTP Configuration' },
+          'ERPConfiguration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 11, 'headerName': 'ERP Configuration' },
+          'Countries': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 12, 'headerName': 'Countries' },
+          'EUCountries': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 13, 'headerName': 'EU Countries' },
+          'TrackingRange': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 14, 'headerName': 'Tracking Range' },
+          'Dimensions': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 15, 'headerName': 'Dimensions' },
+          'PaymentTypes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 16, 'headerName': 'Payment Types' },
+          'CostCenter': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 17, 'headerName': 'Cost Center' },
+          'ShipmentStatus': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 18, 'headerName': 'Shipment Status' },
+          'Incoterms': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 19, 'headerName': 'Incoterms' },
+          'OrderTypes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 20, 'headerName': 'Order Types' },
+          'LTLClasses': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 21, 'headerName': 'LTL Classes' },
+          'NMFC': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 22, 'headerName': 'NMFC' },
+          'MOT': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 23, 'headerName': 'MOT' },
+          'DefaultConfiguration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 24, 'headerName': 'Default Configuration' }
         ,'allViewAccess': false, 'allWriteAccess': false
       },
       "modules": {
-        "Orders": {
+        "orders": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 1
+          "writeAccess": false, 'orderFlow': 1 , 'headerName': 'Orders'
         },
-        "ShipRequest": {
+        "shiprequest": {
           "International Shipments": {
             "viewAccess": false,
-            "writeAccess": false, 'orderFlow': ''
+            "writeAccess": false, 'orderFlow': '', 'headerName': 'International Shipments'
           },
           "GetShipMethod": {
             "viewAccess": false,
-            "writeAccess": false, 'orderFlow': ''
+            "writeAccess": false, 'orderFlow': '', 'headerName': 'GetShipMethod'
           },
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 2,
-          'allViewAccess': false, 'allWriteAccess': false
+          'allViewAccess': false, 'allWriteAccess': false, 'headerName': 'Ship Request'
         },
-        "Ship": {
+        "shipments": {
           "Consolidation": {
             "viewAccess": false,
-            "writeAccess": false, 'orderFlow': ''
+            "writeAccess": false, 'orderFlow': '', 'headerName': 'Consolidation'
           },
-          "International Shipments": {
+          "InternationalShipments": {
             "viewAccess": false,
-            "writeAccess": false, 'orderFlow': ''
+            "writeAccess": false, 'orderFlow': '', 'headerName': 'International Shipments'
           },
           "GetShipMethod": {
             "viewAccess": false,
-            "writeAccess": false, 'orderFlow': ''
+            "writeAccess": false, 'orderFlow': '', 'headerName': 'Get Ship Method'
           },
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 3
-          , 'allViewAccess': false, 'allWriteAccess': false
+          , 'allViewAccess': false, 'allWriteAccess': false, 'headerName': 'Ship Now'
         },
-        "Quote Now": {
+        "quotenow": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 4
+          "writeAccess": false, 'orderFlow': 4, 'headerName': 'Quote Now'
         },
-        "AES": {
+        "tracknow": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 5
+          "writeAccess": false, 'orderFlow': 5, 'headerName': 'Track Now' 
         },
-        "BatchShip": {
+        "manifest": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 6
-        }, 'allViewAccess': false, 'allWriteAccess': false
+          "writeAccess": false, 'orderFlow': 6, 'headerName': 'Mani Fest'
+        },
+        "scan&ship": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 8, 'headerName': 'Scan & Ship'
+        },
+        "RFIDnexus": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 9, 'headerName': 'RFID Nexus'
+        },
+        "reports": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 10, 'headerName': 'Reports'
+        },
+        "returns": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 11, 'headerName': 'Returns'
+        },
+        "routingguide": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 12, 'headerName': 'Routing Guide'
+        },
+        
+        'allViewAccess': false, 'allWriteAccess': false
       },
       "reports":
       {
@@ -375,14 +404,31 @@ export class UserRolesComponent implements OnInit {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 1
         },
-        "Manifest": {
+        "aes": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 2
+          "writeAccess": false, 'orderFlow': 7
         },
-        "Analytics": {
+        "scanship": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 3
-        }, 'allViewAccess': false, 'allWriteAccess': false
+          "writeAccess": false, 'orderFlow': 8
+        }, 
+        "batchship": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 9
+        },
+        "rfid": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 10
+        },
+        "reports": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 11
+        },
+        "returns": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 12
+        },
+        'allViewAccess': false, 'allWriteAccess': false
       },
       "CreatedUser": this.userContext.body.user_id,
       "UpdatedUser": this.userContext.body.user_id,
@@ -391,6 +437,34 @@ export class UserRolesComponent implements OnInit {
     }
   }
 
+  fillMissingProperties(incoming: any, expected: any): any {
+    Object.keys(expected).forEach(key => {
+      if (incoming[key] === undefined || incoming[key] === null) {
+        incoming[key] = expected[key];
+      } else if (typeof expected[key] === 'object' && !Array.isArray(expected[key])) {
+        incoming[key] = this.fillMissingProperties(incoming[key], expected[key]);
+      }
+    });
+    return incoming;
+  }
+
+  cleanData(target: any, source: any): any {
+    if (!source || typeof source !== 'object' || Array.isArray(source)) {
+      return source;
+    }
+
+    for (let key in source) {
+      if (!target.hasOwnProperty(key)) {
+        delete source[key]; 
+      } else {
+        if (typeof source[key] === 'object') {
+          source[key] = this.cleanData(target[key], source[key]);
+        }
+      }
+    }
+
+    return source;
+  }
 
   validform() {
     if (!this.roleFormData.code) {
@@ -399,7 +473,6 @@ export class UserRolesComponent implements OnInit {
     } else if (!this.roleFormData.Name) {
       this.warningPopup.showWarning('Role Description is required');
       return false
-
     }
     return true
   }

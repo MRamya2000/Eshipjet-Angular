@@ -12,7 +12,7 @@
     <div routerLink="/home/DashBoards" class="title"
       [ngStyle]="isDarkTheme() ? { 'color': '#b4b4b4' } : { 'color': '#727272' }">SAP ShipperCopilot 6.4</div>
   </div>
-  <ul class="topbar-menu fadeInDown" [ngClass]="{'topbar-menu-visible': appMain.topbarMenuActive}">
+  <ul *ngIf="!roles.includes('Ilogin')" class="topbar-menu fadeInDown" [ngClass]="{'topbar-menu-visible': appMain.topbarMenuActive}">
 
 
     <li #profile class="user-profile" *ngIf="app.profileMode==='popup'||appMain.isHorizontal()"
@@ -150,7 +150,7 @@
     </li>
 
     <li #masters [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === masters}">
-      <a href="#" (click)="appMain.onTopbarItemClick($event,masters)">
+      <a href="#" (click)="appMain.onTopbarItemClick($event,masters)" *ngIf="masterAccessFlag">
         <i class="topbar-icon pi pi-cog hoverEffect1" styleClass="p-button-rounded p-button-text"
           [ngStyle]="isDarkTheme() ? { 'color': 'rgb(180 180 180)'}:{}"></i>
         <span class="topbar-item-name"></span>
@@ -158,48 +158,15 @@
       <ul class="fadeInDown mastersScreensCss menu-pannel">
         <div class="grid m-0" style="overflow: auto;">
           <div class="col pl-0">
-            <ul class="menu-items-css rightline" style="list-style-type: none;padding-left: 0px;">
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/location')"><span>Locations </span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/addressbook')"><span>Address Book </span></a>
+            <ul class="menu-items-css rightline" style="list-style-type: none; padding-left: 0px;">
+              <li role="menuitem" *ngFor="let master of transform(masterMenuDetails); let i = index" class="menu-item">
+                <div class="vertical-line" *ngIf="i % 3 != 0"></div>
+                <a  *ngIf="master.masterName != 'DefaultConfiguration' && master.masterName != 'CompanySettings'" (click)="reloadCurrentRoute(master)">
+                  <span>{{ master.header }}</span>
+                </a>
+                <a *ngIf="master.masterName == 'DefaultConfiguration'" (click)="openDefaultConfig()"><span>{{master.header}}</span></a>
+                <a *ngIf="master.masterName == 'CompanySettings'" (click)="openCompanySettings()"><span>{{master.header}}</span></a>
               </li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/users')"><span>Users</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/roles')"><span>Roles</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/carriercatalog')"><span>Carrier
-                    Catalog</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/carrierconfiguration')"><span>Carrier Accounts
-                  </span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/costcenter')"><span>Cost Centers</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/shipmentstatus')"><span>Statuses</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/products')"><span>Products</span></a></li>
-              <li role="menuitem" style="border: none !important;"><a
-                  (click)="reloadCurrentRoute('/home/packagetypes')"><span>Package Types</span></a></li>
-            </ul>
-          </div>
-          <div class="col">
-            <ul class="menu-items-css rightline" style="list-style-type: none;padding-left: 0px; margin-left: 8px;">
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/thirdparty')"><span>Third Party</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/ltlclass')"><span>LTL Classes</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/nmfc')"><span>NMFC</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/mot')"><span>MOT</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/orderTypes')"><span>Order Types</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/incoterms')"><span>Incoterms</span></a></li>
-              <li role="menuitem"><a><span>Tracking Range</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/dimensions')"><span>Dimensions</span></a></li>
-              <li role="menuitem" style="border: none !important;"><a
-                  (click)="reloadCurrentRoute('/home/paymenttypes')"><span>Payment Types</span></a></li>
-            </ul>
-          </div>
-          <div class="col">
-            <ul class="menu-items-css" style="list-style-type: none;padding-left: 0px; margin-left: 8px;">
-              <li role="menuitem"><a><span>Company Settings</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/smtpconfiguration')"><span>SMTP
-                    Configuration</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/erp')"><span>ERP Configuration</span></a></li>
-              <li role="menuitem"><a (click)="openDefaultConfig()"><span>Default
-                    Configuration</span></a></li>
-              <li role="menuitem"><a (click)="reloadCurrentRoute('/home/countrylist')"><span>Countries</span></a></li>
-              <li role="menuitem" style="border: none !important;"><a
-                  (click)="reloadCurrentRoute('/home/EUCountrylist')"><span>EU Countries</span></a></li>
             </ul>
           </div>
         </div>
@@ -213,13 +180,21 @@
 
   <div class="sidenav-content mt-3">
 
-    <div class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/home/copilot')"
+    <div *ngIf="!roles.includes('Ilogin')" class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/home/copilot')"
       routerLinkActive="active-link" routerLink='/home/copilot'>
       <div class="copilot-icon">
         <img src="assets/images/copilot.png" alt="Edit">
       </div>
-      <div class="sidenav-title">SAP ShipperCopilot</div>
+      <div  class="sidenav-title">SAP ShipperCopilot</div>
     </div>
+    <div *ngIf="roles.includes('Ilogin')" class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/e-DashBoards')"
+      routerLinkActive="active-link" routerLink='/e-Dashboards'>
+      <div class="copilot-icon">
+        <img src="assets/images/copilot.png" alt="Edit">
+      </div>
+      <div  class="sidenav-title">ELogin ShipperCopilot</div>
+    </div>
+
     <div class="wrap">
       <div class="links">
         <div class="dot"></div>
@@ -228,13 +203,36 @@
       </div>
     </div>
     <div class="fields-container">
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/orders')"
-        routerLink='/home/orders'>
+      <ng-container *ngFor="let menu of transform(sideMenuDetails), let i = index">
+        <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute(menu)"
+        routerLink={{menu.path}}>
+        <div class="d-flex">
+          <div class="field-icon">
+            <img src={{menu.img}} alt="Edit">
+          </div>
+          <div class="sidenav-title">{{menu.header}}</div>
+        </div>
+        <i class={{menu.icon}}></i>
+      </div>
+      <div class="wrap" *ngIf="(i+1)%2==0">
+        <div class="links">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+      </ng-container>
+    </div>
+
+    <!-- Ilogin User Side Nav bar -->
+    <div *ngIf="roles.includes('Ilogin')" class="fields-container">
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/elogin/configuration')"
+        routerLink='/elogin/configuration'>
         <div class="d-flex">
           <div class="field-icon">
             <img src="assets/images/order_icon.png" alt="Edit">
           </div>
-          <div class="sidenav-title">Orders</div>
+          <div class="sidenav-title">Configuration</div>
         </div>
         <i class="pi pi-bookmark"></i>
       </div>
@@ -244,49 +242,18 @@
           <div class="field-icon">
             <img src="assets/images/shiprequest_icon.png" alt="Edit">
           </div>
-          <div class="sidenav-title">Ship Request / Label</div>
-        </div>
+          <div class="sidenav-title">SSO Configuration</div>
+         </div>
         <i class="pi pi-bookmark"></i>
       </div>
-
-
-      <div class="wrap">
-        <div class="links">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-        </div>
-      </div>
-
-
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/shipnow')"
-        routerLink='/home/shipnow'>
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/shiprequest')"
+        routerLink='/home/shiprequest'>
         <div class="d-flex">
           <div class="field-icon">
-            <img src="assets/images/shipnow_icon.png" alt="Edit">
+            <img src="assets/images/shiprequest_icon.png" alt="Edit">
           </div>
-          <div class="sidenav-title">Ship Now </div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quoteNow')"
-        routerLink='/home/quoteNow'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/quotenow.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Quote Now</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/TrackShipment')"
-        routerLink='/home/TrackShipment'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/track_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Track Now</div>
-        </div>
+          <div class="sidenav-title">Color Configuration</div>
+         </div>
         <i class="pi pi-bookmark"></i>
       </div>
 
@@ -296,163 +263,6 @@
           <div class="dot"></div>
           <div class="dot"></div>
         </div>
-      </div>
-
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/Manifest')"
-        routerLink='/home/Manifest'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/track_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Manifest</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/aesdirect')"
-        routerLink='/home/aesdirect'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/track_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">AES Direct</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="wrap">
-        <div class="links">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-        </div>
-      </div>
-      <!-- <div class="wrap">
-              <div class="links">
-                <div class="dot"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-              </div>
-            </div> -->
-
-
-
-
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/quickShip')"
-        routerLink='/home/quickShip'>
-
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/quickship_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Scan & Ship</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/BatchShip')"
-        routerLink='/home/BatchShip'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/batchship_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Batch Ship</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-
-
-      <div class="wrap">
-        <div class="links">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-        </div>
-      </div>
-      <!-- <div class="wrap">
-              <div class="links">
-                <div class="dot"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-              </div>
-            </div> -->
-
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/rfid')"
-        routerLink='/home/rfid'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/RFID_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">RFID Nexus</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <!-- <div class="wrap">
-                  <div class="links">
-                    <div class="dot"></div>
-                    <div class="dot"></div>
-                    <div class="dot"></div>
-                  </div>
-                </div> -->
-      <div class="wrap">
-        <div class="links">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-        </div>
-      </div>
-
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/DashBoards')"
-        routerLink='/home/DashBoards'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/dashboard_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Dashboard</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/Reports')"
-        routerLink='/home/Reports'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/dashboard_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Reports</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="wrap">
-        <div class="links">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-        </div>
-      </div>
-      <!-- <div class="wrap">
-                  <div class="links">
-                    <div class="dot"></div>
-                    <div class="dot"></div>
-                    <div class="dot"></div>
-                  </div>
-                </div> -->
-
-      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/returns')"
-        routerLink='/home/returns'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/returns_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Returns</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
-      </div>
-      <div class="sidenav-field" style="display: none;" routerLinkActive="active-link"
-        (click)="reloadCurrentRoute('/home/routingguide')" routerLink='/home/routingguide'>
-        <div class="d-flex">
-          <div class="field-icon">
-            <img src="assets/images/returns_icon.png" alt="Edit">
-          </div>
-          <div class="sidenav-title">Routing Guide</div>
-        </div>
-        <i class="pi pi-bookmark"></i>
       </div>
     </div>
   </div>
@@ -485,7 +295,7 @@
     </div>
   </div>
 </div>
-<app-config></app-config>
+<!-- <app-config></app-config> -->
 
 <p-overlayPanel [showTransitionOptions]="'0ms'" [hideTransitionOptions]="'0ms'" #locop>
   <p-panelMenu [model]="items" [style]="{'width':'300px'}"></p-panelMenu>
@@ -502,54 +312,57 @@
       </div>
     </div>
   </div>
-  <div class="profile-fields-container">
-    <div class="fieldItem">
-      <label>First Name</label>
-      <input type="text" pInputText [(ngModel)]="user['FirstName']" />
+  <div class="row m-0">
+    <div class="col-6 ps-3 pe-0"> 
+        <div class="col-12">
+          <label>First Name</label>
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['FirstName']" />
+        </div>
+        <div class="col-12">
+          <label>Address Line 1</label>
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['AddressLine1']" />
+        </div>
+        <div class="col-12">
+          <label>City</label>
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['City']" />
+        </div>
+        <div class="col-12">
+          <label>Zip / Postal Code</label>
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['ZipCode']" />
+        </div>
+        <div class="col-12">
+          <label>Phone No</label>
+          <input type="text" class='p-inputtext' phoneInput pInputText [(ngModel)]="user['Phone']" />
+        </div>
     </div>
-    <div class="fieldItem">
-      <label>Last Name</label>
-      <input type="text" pInputText [(ngModel)]="user['LastName']" />
+    <div class="col-6 pe-3">
+         <div class="col-12">
+          <label>Last Name</label>
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['LastName']" />
+         </div>
+         <div class="col-12">
+          <label>Address Line 2</label>
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['AddressLine2']" />
+         </div>
+         <div class="col-12">
+          <label>State / Province</label>
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['State']" />
+         </div>
+         <div class="col-12">
+          <label for="country">Country</label>
+          <p-dropdown optionValue="code" [(ngModel)]="user['Country']" [options]="countryList" id="country"
+            optionLabel="name" [filter]="true" #shipFromCountryDropdown  appendTo="body"
+            (onHide)="shipFromCountryDropdown.filterValue=''"></p-dropdown>
+         </div>
+         <div class="col-12">
+          <label>Email</label>
+          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['Email']" />
+         </div>         
     </div>
-    <div class="fieldItem">
-      <label>Address Line 1</label>
-      <input type="text" pInputText [(ngModel)]="user['AddressLine1']" />
-    </div>
-    <div class="fieldItem">
-      <label>Address Line 2</label>
-      <input type="text" pInputText [(ngModel)]="user['AddressLine2']" />
-    </div>
-    <div class="fieldItem">
-      <label>City</label>
-      <input type="text" pInputText [(ngModel)]="user['City']" />
-    </div>
-    <div class="fieldItem">
-      <label>State / Province</label>
-      <input type="text" pInputText [(ngModel)]="user['State']" />
-    </div>
-    <div class="fieldItem">
-      <label>Zip / Postal Code</label>
-      <input type="text" pInputText [(ngModel)]="user['ZipCode']" />
-    </div>
-    <div class="fieldItem">
-      <label for="country">Country</label>
-      <p-dropdown optionValue="code" [(ngModel)]="user['Country']" [options]="countryList" id="country"
-        optionLabel="name" [filter]="true" #shipFromCountryDropdown  appendTo="body"
-        (onHide)="shipFromCountryDropdown.filterValue=''"></p-dropdown>
-    </div>
-    <div class="fieldItem">
-      <label>Phone No</label>
-      <input type="text" phoneInput pInputText [(ngModel)]="user['Phone']" />
-    </div>
-    <div class="fieldItem">
-      <label>Email</label>
-      <input type="text" pInputText [(ngModel)]="user['Email']" />
-    </div>
-
   </div>
 
   <ng-template pTemplate="footer">
-    <div class="p-d-flex footer-save-btn cancelbtn">
+    <div class="p-d-flex footer-save-btn cancelbtn pt-2">
       <button (click)="profileflag=false" class="defaultCancelBtn">Cancel</button>
 
       <div class="p-d-flex footer-save">
@@ -710,7 +523,7 @@
         <input pInputText minlength="6" maxlength="100" id="currentPassword"
           [type]="!showCurrentPassword ? 'password' : 'text'" [(ngModel)]="changePasswordData.currentPassword">
         <i class="pi eye-icon" [ngClass]="!showCurrentPassword ? 'pi-eye-slash' : 'pi-eye'"
-          (click)="toggleCurrentPassword()"></i>
+          (click)="toggleCurrentPassword()" style="line-height: 38px !important;"></i>
       </div>
     </div>
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
@@ -719,7 +532,7 @@
         <input pInputText minlength="6" maxlength="100" id="newPassword" [type]="!showNewPassword ? 'password' : 'text'"
           [(ngModel)]="changePasswordData.newPassword">
         <i class="pi eye-icon" [ngClass]="!showNewPassword ? 'pi-eye-slash' : 'pi-eye'"
-          (click)="toggleNewPassword()"></i>
+          (click)="toggleNewPassword()" style="line-height: 38px !important;"></i>
         <div *ngIf="passwordError" class="error">{{ passwordError }}</div>
       </div>
     </div>
@@ -729,7 +542,7 @@
         <input pInputText minlength="6" maxlength="100" id="confirmPassword"
           [type]="!showConfirmPassword ? 'password' : 'text'" [(ngModel)]="changePasswordData.confirmPassword">
         <i class="pi eye-icon" [ngClass]="!showConfirmPassword ? 'pi-eye-slash' : 'pi-eye'"
-          (click)="toggleConfirmPassword()"></i>
+          (click)="toggleConfirmPassword()" style="line-height: 38px !important;"></i>
         <div *ngIf="passwordMatchError" class="error">{{ passwordMatchError }}</div>
       </div>
     </div>
@@ -744,4 +557,97 @@
     </div>
   </ng-template>
   <app-warning-popup></app-warning-popup>
+</p-dialog>
+
+<p-dialog [(visible)]="openRegisterFormDialog" [style]="{ width: '70%' }" header="Register" [modal]="true"
+    styleClass="p-fluid">
+    <p-header>Register</p-header>
+    <form #registerForm="ngForm" (ngSubmit)="saveregister(registerForm)" novalidate>
+        <div class="card">
+            <div class="grid p-fluid mt-3">
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="text" id="company" pInputText [(ngModel)]="newcompany.company_name"
+                            name="company" #company="ngModel" required>
+                        <label for="company">Company Name</label>
+                    </span>
+                    <small *ngIf="company.invalid && company.touched" class="p-error">Company Name is required.</small>
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="text" id="contact" pInputText [(ngModel)]="newcompany.first_name"
+                            name="firstname" #firstname="ngModel" required>
+                        <label for="contact">First Name</label>
+                    </span>
+                    <small *ngIf="firstname.invalid && firstname.touched" class="p-error">First Name is required.</small>
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="text" id="Addrln1" pInputText [(ngModel)]="newcompany.last_name"
+                            name="lastname" #lastname="ngModel" required>
+                        <label for="Addrln1">Last Name</label>
+                    </span>
+                    <small *ngIf="lastname.invalid && lastname.touched" class="p-error">Last Name is required.</small>
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="text" id="addrln2" pInputText [(ngModel)]="newcompany.job_title"
+                            name="jobtitile" #jobtitile="ngModel" required>
+                        <label for="addrln2">Job Title</label>
+                    </span>
+                    <small *ngIf="jobtitile.invalid && jobtitile.touched" class="p-error">Job Title is required.</small>
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="email" id="e-mail" pInputText [(ngModel)]="newcompany.email"
+                            name="email" #email="ngModel" required email>
+                        <label for="e-mail">E-mail</label>
+                    </span>
+                    <small *ngIf="email.invalid && email.touched" class="p-error">
+                        A valid Email is required.
+                    </small>
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="tel" id="phoneno" pInputText [(ngModel)]="newcompany.phone_number"
+                            name="phoneno" #phoneno="ngModel" required pattern="^[0-9]{10}$">
+                        <label for="phoneno">Phone Number</label>
+                    </span>
+                    <small *ngIf="phoneno.invalid && phoneno.touched" class="p-error">
+                        Phone Number must be 10 digits.
+                    </small>
+                </div>
+
+                <!-- <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="tel" id="phoneno" pInputText [(ngModel)]="newcompany.password"
+                            name="phoneno" #phoneno="ngModel" required pattern="^[0-9]{10}$">
+                        <label for="phoneno">Password</label>
+                    </span>
+                    <small *ngIf="phoneno.invalid && phoneno.touched" class="p-error">
+                        Password is required.
+                    </small>
+                </div> -->
+
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="number" id="country" pInputText [(ngModel)]="newcompany.warehouse_count"
+                            name="warehousecount" #warehousecount="ngModel" required min="1">
+                        <label for="country">Number of Plants/ Warehouses / Locations</label>
+                    </span>
+                    <small *ngIf="warehousecount.invalid && warehousecount.touched" class="p-error">
+                        Must be at least 1.
+                    </small>
+                </div>
+            </div>
+            <button class="register-btn" pButton label="Register" [disabled]="registerForm.invalid" type="submit"></button>
+        </div>
+    </form>
+    <app-warning-popup></app-warning-popup>
 </p-dialog>

@@ -99,5 +99,6 @@ export const paymentTypesMaster = {
       }],
     popupAddFormHeader: "Add Payment Types",
     popupEditFormHeader: "Update Payment Types",
+    popupViewFormHeader: "View Payment Types",
     pageTitle: 'Payment Types',
   }
