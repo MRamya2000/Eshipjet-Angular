@@ -775,9 +775,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           if (!item.autopack) {
             if (checkProductExistFlag) {
               // If no valid products exist, map the new item to products
-              this.packedItems.forEach(item=> {
-                this.mapDataToProducts(item);
-              })
+             const package_item = this.packedItems.flatMap(pkg => pkg.ItemsInfo)
+             const processed_items = this.processProducts(package_item)
+            this.mapDataToProducts({ItemsInfo : processed_items});
             } else {
               // Process each item in ItemsInfo
               item?.[0]?.ItemsInfo.forEach(info => {
@@ -905,7 +905,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         // Update partialQuantity to balanceQuantity for payload
         return {
           ...product,
-          partialQuantity: Number(product.totalQuantity),
+          partialQuantity: Number(product.balanceQuantity),
           balanceQuantity : 0,
           totalQuantity : Number(product.totalQuantity),
           dimensionvalue: product.Dimension
@@ -1135,6 +1135,13 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
 
   getProducts(item) {
+    if (item.ItemsInfo) {
+      item.ItemsInfo.forEach(product => {
+        if (product.partialQuantity === null || product.partialQuantity === '' || product.partialQuantity === undefined) {
+          product.partialQuantity = product.totalQuantity;
+        }
+      });
+    }
     this.selectedProduct = item;
     this.displayProductDetails = true;
     // this.showOverlay=true;
@@ -3363,6 +3370,19 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
   receiveProductConfigData(data: any) {
     this.ProductFinalColumns = structuredClone(data);
+  }
+
+  processProducts(products: any[]): any[] {
+    const result: any[] = [];
+    products.forEach(product => {
+      const existingProduct = result.find(p => p.product === product.product);
+      if (existingProduct) {
+        existingProduct.partialQuantity += product.partialQuantity;
+      } else {
+        result.push({ ...product });
+      }
+    });
+    return result;
   }
 
 
