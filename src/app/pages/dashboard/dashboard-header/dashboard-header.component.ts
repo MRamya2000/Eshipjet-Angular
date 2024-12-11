@@ -155,7 +155,7 @@ export class DashboardHeaderComponent implements OnInit {
     },
     {
       header: 'Consolidation ID',
-      fieldName: 'ConsolidationID',
+      fieldName: 'HeaderInfo.ConsolidationId',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -1460,7 +1460,7 @@ export class DashboardHeaderComponent implements OnInit {
         Location: baseObject.HeaderInfo?.Location || '',
         ERP: baseObject.HeaderInfo?.ERP || '',
         TotalWeight: baseObject.HeaderInfo?.TotalWeight || '',
-        Invoices: combinedDocumentNumbers,
+        InvoiceNo: combinedDocumentNumbers,
         IsConsolidation: true,
         ConsolidationId: this.consolidatedID,
       };
@@ -2036,7 +2036,7 @@ maptoConsilidationTable(data)
 
       if (matchedService) {
         const serviceName = matchedService.ServiceName;
-        const invoice = details.HeaderInfo.InvoiceNumber;
+        const invoice = details.HeaderInfo.InvoiceNo;
         const conid = details.HeaderInfo.DocumentNumber;
         console.log('Matched invoice:', invoice);
 
@@ -2046,7 +2046,7 @@ maptoConsilidationTable(data)
           ...details,
           HeaderInfo: {
             ...details.HeaderInfo, // Preserve existing header fields
-            DocumentNumber: invoice, // Add fallback if InvoiceNumber is undefined
+            DocumentNumber: invoice, // Add fallback if InvoiceNo is undefined
           },
           TrackingNumber: details?.TrackingNumber,
           ServiceName: serviceName,
@@ -3352,7 +3352,7 @@ getDocDefinition(shipRequest, qrCodeUrl: string) {
     },
   };
 }
-
+getLabel : any;
 showLabel(shipRequest)
 {
  this.zIndexService.setZIndex(true);
@@ -3610,7 +3610,7 @@ this.shipNowService
           Items: combinedItems, // Update items with the combined array
           HeaderInfo: {
               ...baseObject.HeaderInfo, // Preserve existing header fields
-              Invoices: combinedDocumentNumbers, // Add combined document numbers
+              InvoiceNo: combinedDocumentNumbers, // Add combined document numbers
               IsConsolidation: true, // Mark as consolidated
               ConsolidationId: this.consolidatedID, // Use the provided consolidated ID
           },
@@ -3643,16 +3643,24 @@ this.shipNowService
 // this.confirmPopup.showConfirm(
   // `Are you sure you want to update ${this.consolidatedID}?`,
   // () => {
-    if(this.consolidationShipRequests.length <= 1)
+    if(this.consolidationShipRequests && this.consolidationShipRequests?.[0]?.HeaderInfo.Status !== 'Shipped'  && this.consolidationShipRequests.length <= 1 && this.consolidationShipRequests.length !== 0)
       {
         this.warningPopup.showWarning('Cannot consolidate 1 order please add more than a order to consolidate');
         return;
       }
-      let data = this.dataToPopulate;
+      let data = this.dataToPopulate || this.consolidationShipRequests;
       console.log(data);
       if(data != undefined)
 {
-  let formattedPayload = this.updateConsolidationDataUpdateAPI(this.consolidationShipRequests,this.consolidatedID,data);
+  let formattedPayload: any = this.updateConsolidationDataUpdateAPI(this.consolidationShipRequests, this.consolidatedID, data);
+
+  // Check if the nested structure exists before attempting to delete properties
+  if (formattedPayload.Consolidated) {
+    delete formattedPayload.Consolidated.items; // Deletes 'items' from 'Consolidated'
+    delete formattedPayload.Consolidated.isMismatched;
+    delete formattedPayload.Consolidated.isOpenStatus;
+    delete formattedPayload.Consolidated.ShippingId;
+  }
   this.shipNowService
 .consolidationUpdate(formattedPayload)
 .subscribe((data) => {
@@ -3696,7 +3704,7 @@ if(data.Status === "Success")
          Items: combinedItems, // Update items with the combined array
          HeaderInfo: {
              ...baseObject.HeaderInfo, // Preserve existing header fields
-             Invoices: combinedDocumentNumbers, // Add combined document numbers
+             InvoiceNo: combinedDocumentNumbers, // Add combined document numbers
              IsConsolidation: true, // Mark as consolidated
              ConsolidationId: this.consolidatedID, // Use the provided consolidated ID
          },
@@ -3759,7 +3767,7 @@ if(data.Status === "Success")
             ServiceName: data.CarrierDetails?.ServiceName || "",
             costCenter: data.CarrierDetails?.costCenter || "",
             PoNo: data.CarrierDetails?.PoNo || "",
-            InvoiceNumber: data.CarrierDetails?.InvoiceNo || ""
+            InvoiceNo: data.CarrierDetails?.InvoiceNo || ""
         },
         ShipFrom: {
             COMPANY: data.ShipFrom?.COMPANY || "",
@@ -3962,7 +3970,7 @@ refreshTheUpdateddata() {
     Packages: undefined,
     HeaderInfo: {
       ...this.shipment.HeaderInfo, // Preserve other properties in HeaderInfo
-      Invoices: [] // Set Invoices to an empty array
+      InvoiceNo: [] // Set Invoices to an empty array
     },
     CarrierDetails: {
       ...this.shipment.CarrierDetails, // Preserve other properties in HeaderInfo
@@ -4524,7 +4532,8 @@ closeAndMapData()
 { 
   console.log("unsavedData",this.unsavedData);
   console.log("consolidationShipRequests",this.consolidationShipRequests);
-
+  if(this.consolidationShipRequests && this.consolidationShipRequests.length > 0)
+  {  
   if(this.unsavedData && this.unsavedData.length > 0)
   {
     this.confirmPopup.showConfirm(
@@ -4566,7 +4575,7 @@ closeAndMapData()
                   Items: combinedItems, // Update items with the combined array
                   HeaderInfo: {
                       ...baseObject.HeaderInfo, // Preserve existing header fields
-                      Invoices: combinedDocumentNumbers, // Add combined document numbers
+                      InvoiceNo: combinedDocumentNumbers, // Add combined document numbers
                       IsConsolidation: true, // Mark as consolidated
                       ConsolidationId: this.consolidatedID, // Use the provided consolidated ID
                   },
@@ -4636,7 +4645,7 @@ closeAndMapData()
           Items: combinedItems, // Update items with the combined array
           HeaderInfo: {
               ...baseObject.HeaderInfo, // Preserve existing header fields
-              Invoices: combinedDocumentNumbers, // Add combined document numbers
+              InvoiceNo: combinedDocumentNumbers, // Add combined document numbers
               IsConsolidation: true, // Mark as consolidated
               ConsolidationId: this.consolidatedID, // Use the provided consolidated ID
           },
@@ -4689,8 +4698,11 @@ closeAndMapData()
      
     }
   }
-  
-this.updateConsolidationDataAPI();
+  this.updateConsolidationDataAPI();
+}
+else{
+  this.showConsolidationDialog = false;
+}
 }
 splitData : any;
 // splitByInvoiceNumber(jsonData: any): any[] {
@@ -4698,7 +4710,7 @@ splitData : any;
 
 //   // Validate jsonData and its properties
 //   if (!jsonData || !jsonData.HeaderInfo ||  !jsonData.HeaderInfo.Invoices) {
-//     console.error("Invalid jsonData or missing InvoiceNumber");
+//     console.error("Invalid jsonData or missing InvoiceNo");
 //     return [];
 //   }
 
@@ -4706,7 +4718,7 @@ splitData : any;
   
 //   return invoiceNumbers.map(invoice => {
 //     const newObject = JSON.parse(JSON.stringify(jsonData)); // Deep copy
-//     newObject.HeaderInfo.InvoiceNumber = invoice.trim(); // Set the specific invoice number
+//     newObject.HeaderInfo.InvoiceNo = invoice.trim(); // Set the specific invoice number
 //     return newObject;
 //   });
 // }
@@ -4714,12 +4726,12 @@ splitByInvoiceNumber(jsonData: any): any[] {
   console.log("jsonData", jsonData);
 
   // Validate jsonData and its properties
-  if (!jsonData || !jsonData.HeaderInfo || !jsonData.HeaderInfo.Invoices || !jsonData.Items || jsonData.Items.length === 0) {
-    console.error("Invalid jsonData or missing InvoiceNumber/Items");
+  if (!jsonData || !jsonData.HeaderInfo || !jsonData.HeaderInfo.InvoiceNo || !jsonData.Items || jsonData.Items.length === 0) {
+    console.error("Invalid jsonData or missing InvoiceNo/Items");
     return [];
   }
 
-  const invoiceNumbers = jsonData.HeaderInfo.Invoices.split(',').map(invoice => invoice.trim());
+  const invoiceNumbers = jsonData.HeaderInfo.InvoiceNo.split(',').map(invoice => invoice.trim());
   const totalItems = jsonData.Items;
   
   // Calculate how many items each invoice should get
@@ -4734,7 +4746,7 @@ splitByInvoiceNumber(jsonData: any): any[] {
     const newObject = JSON.parse(JSON.stringify(jsonData)); // Deep copy
 
     // Assign the current invoice number
-    newObject.HeaderInfo.InvoiceNumber = invoiceNumbers[i];
+    newObject.HeaderInfo.InvoiceNo = invoiceNumbers[i];
     
     // Assign items to the current invoice
     newObject.Items = totalItems.slice(itemIndex, itemIndex + itemsPerInvoice);
@@ -4751,17 +4763,17 @@ splitByInvoiceNumberShipped(jsonData: any): any[] {
   console.log("jsonData", jsonData);
 
   // Validate jsonData and its properties
-  if (!jsonData || !jsonData.HeaderInfo) {
-    console.error("Invalid jsonData or missing InvoiceNumber/Items");
-    return [];
-  }
+  // if (!jsonData || !jsonData.HeaderInfo) {
+  //   console.error("Invalid jsonData or missing InvoiceNo/Items");
+  //   return [];
+  // }
   const result = [];
-  const invoiceNumbers = jsonData.HeaderInfo.InvoiceNumber.split(',').map(invoice => invoice.trim());
+  const invoiceNumbers = jsonData.HeaderInfo.InvoiceNo.split(',').map(invoice => invoice.trim());
   for (let i = 0; i < invoiceNumbers.length; i++) {
     const newObject = JSON.parse(JSON.stringify(jsonData)); // Deep copy
 
     // Assign the current invoice number
-    newObject.HeaderInfo.InvoiceNumber = invoiceNumbers[i];
+    newObject.HeaderInfo.InvoiceNo = invoiceNumbers[i];
     
     // Assign items to the current invoice
 
@@ -4830,12 +4842,33 @@ totalQuantity : any;
 typeToShow : any;
 openItemsPopup(items: any,type : any) {
   console.log(items);
+  this.typeToShow = type;
+
   if(type === 'DocumentNumber')
   {
-    this.typeToShow = type;
     this.selectedRowItems = items;
     this.itemsPopupVisible = true;
-  console.log(this.selectedRowItems?.HeaderInfo?.Invoices);
+  console.log(this.selectedRowItems?.HeaderInfo?.InvoiceNo);
+  }
+  else if (type === 'label') {
+    this.getLabel = items.shippingDocuments.filter(
+      x => x.contentType.toUpperCase() === 'LABEL'
+    )[0];
+    console.log(this.getLabel);
+  
+    // Set preview URL based on docType
+    if (this.getLabel?.docType === 'PDF') {
+      this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+        `data:application/pdf;base64,${this.getLabel.encodedLabel}`
+      );
+    } else {
+      // Assuming base64 encoding for images
+      this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+        `data:image/png;base64,${this.getLabel.encodedLabel}` // Adjust MIME type as needed (e.g., image/jpeg)
+      );
+    }
+    
+    this.itemsPopupVisible = true;
   }
   else{
     items = items.Items;
@@ -4849,7 +4882,7 @@ openItemsPopup(items: any,type : any) {
 }
 
 getDocumentNumbers() {
-  const invoices = this.selectedRowItems?.HeaderInfo?.Invoices;
+  const invoices = this.selectedRowItems?.HeaderInfo?.InvoiceNo;
   return invoices ? invoices.split(',') : [];
 }
 mapShipmentId(invoiceNumbers: string): string {
@@ -4866,9 +4899,10 @@ mapShipmentId(invoiceNumbers: string): string {
     let status = items.HeaderInfo.Status
     if(status === "Shipped")
     {
-      this.shipment = validData;
-      const splitData = this.splitByInvoiceNumberShipped(this.shipment);
+      const splitData = this.splitByInvoiceNumberShipped(validData);
       console.log("splitData",splitData);
+      this.shipment = validData;
+
       this.splitDataConsolidation = splitData;
       this.maptoConsilidationTable(splitData);
       this.consolidation_dialog = false;

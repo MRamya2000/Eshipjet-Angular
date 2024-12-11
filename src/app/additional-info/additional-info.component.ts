@@ -58,7 +58,7 @@ export class AdditionalInfoComponent {
     console.log(this.shipment);
     if(this.additionalInfo && this.additionalInfo.InvoiceNo != undefined && !this.invoiceNumberFromServiceFlag)
     {
-      this.additionalInfo.InvoiceNo = this.shipment?.HeaderInfo.InvoiceNumber || this.shipment?.HeaderInfo.Invoices || "";
+      this.additionalInfo.InvoiceNo = this.shipment?.HeaderInfo.InvoiceNo || "";
       console.log(this.additionalInfo.InvoiceNo);
     }
     else{
