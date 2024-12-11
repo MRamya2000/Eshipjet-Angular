@@ -481,6 +481,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   safePdfUrl: SafeResourceUrl | null = null;
   isFreightShopLastCarrierCall: boolean;
   isFreightShopResultLoaded: boolean;
+  carrierServiceInputFieldFlag: boolean = false;
 
   // modalContentHtml: string;
   // showModal: boolean;
@@ -991,6 +992,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.shipment.CarrierDetails.BillingZipCode = '';
         this.shipment.CarrierDetails.BillingCountry = '';
 
+      }
+      if (this.shipment.CarrierDetails?.Carrier.toLowerCase() == 'other'){
+        this.carrierServiceInputFieldFlag = true;
+      }else{
+        this.carrierServiceInputFieldFlag = false;
       }
     }
   }

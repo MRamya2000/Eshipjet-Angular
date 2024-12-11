@@ -422,16 +422,29 @@
                                             <p-dropdown id="shipMethod" [options]="carriers" (ngModelChange)="onFieldChange($event)" 
                                                 [(ngModel)]="shipment.CarrierDetails.Carrier" [filter]="true"
                                                 (onChange)="processChange(this.shipment.CarrierDetails['Carrier'])" #carriersDropdown  (onHide)="carriersDropdown.filterValue=''"></p-dropdown>
-
                                         </div>
                                         
-                                        <div class="form-group pt-3">
+                                        <ng-container *ngIf="carrierServiceInputFieldFlag">
+                                            <div  class="pt-2 pb-2" style="display: ruby;">
+                                                <div class="form-group pt-3 px-1" style="width: 50%;">
+                                                <label for="accountNumber" class="pt-2 pb-2">Account No</label>
+                                                <input id="accountNumber" type="text" pInputText maxlength="30" (ngModelChange)="onFieldChange($event)" 
+                                                    [(ngModel)]="shipment.CarrierDetails.ShippingAccount" /> 
+                                            </div>
+                                            <div class="form-group pt-3 px-1" style="width: 50%;">
+                                                <label for="Freight">Freight</label>
+                                                <input  id="Freight" type="number" (keypress)="validateInput($event)"  min="0" pInputText class="form-control" />
+                                              </div>
+                                            </div>
+                                            
+                                        </ng-container>
+
+                                        <div class="form-group pt-3" *ngIf="!carrierServiceInputFieldFlag">
                                             <label for="accountNumber" class="pt-2 pb-2">Account No</label>
                                             <input id="accountNumber" type="text" pInputText maxlength="30" (ngModelChange)="onFieldChange($event)" 
-                                                [(ngModel)]="shipment.CarrierDetails.ShippingAccount" />
-
-                                           
+                                                [(ngModel)]="shipment.CarrierDetails.ShippingAccount" /> 
                                         </div>
+                                       
                                         <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
                                             <label for="costCenter" class="pt-2 pb-2">Cost Center</label>
                                             <p-dropdown id="costCenter" [options]="costCenters"
@@ -455,12 +468,18 @@
                                         </div>
                                     </div>
                                     <div class="col-6 col-6 pt-0 pr-0 pb-2 pl-3">
-                                        <div class="form-group">
+                                        <div class="form-group" *ngIf="!carrierServiceInputFieldFlag">
                                             <label for="serviceType" class="pt-2 pb-2">Service Name</label>
                                             <p-dropdown id="serviceType" [options]="ServiceList"  optionLabel="ServiceName" optionValue="ServiceCode" [filter]="true"
                                                 [(ngModel)]="shipment.CarrierDetails.ServiceName" placeholder="Select" #serviceNameDropdown 
                                                  (onHide)="serviceNameDropdown.filterValue=''"></p-dropdown>
                                         </div>
+
+                                        <div class="form-group" *ngIf="carrierServiceInputFieldFlag">
+                                            <label for="serviceType">Service Name</label>
+                                            <input  id="serviceType" [(ngModel)]="shipment.CarrierDetails.ServiceName" name='selectedCarrierService'  type="text" pInputText class="form-control" />
+                                        </div>
+
                                         <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
                                             <label for="paymentType" class="pt-2 pb-2">Payment Type</label>
                                             <p-dropdown id="paymentType" [options]="paymentTypes" [filter]="true"
