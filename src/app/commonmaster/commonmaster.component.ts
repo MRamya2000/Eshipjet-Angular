@@ -688,7 +688,9 @@ dimensionsLWHInputChange(event: Event, fieldName: string) {
 
   this.valueLWHLimitOnInputChange(fieldName);
 } 
-
+public onEventLog(event: string, data: any): void {
+  console.log(event, data);
+}
 
 validateDimensionLWHInput(event: KeyboardEvent) {
   const inputChar = String.fromCharCode(event.charCode);
