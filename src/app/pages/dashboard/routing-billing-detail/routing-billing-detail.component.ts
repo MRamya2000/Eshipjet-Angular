@@ -257,7 +257,6 @@ onCarrierChange(event) {
       // this.shipment.CarrierDetails.ServiceName = null;
       const CarrierName = event?.value?.CarrierName || event?.CarrierName;
       const CarrierType = this.carrierData.find(item=>item.CarrierName)?.CarrierType;
-
       this.shipment.CarrierDetails.CarrierType= CarrierType;
       this.selectedCarrier = CarrierName;
       this.selectedCarrierData = this.detailsData[CarrierName] || [];
@@ -316,6 +315,7 @@ onCarrierChange(event) {
       this.cd.detectChanges();
       if (CarrierName.toLowerCase() == 'other'){
         this.carrierServiceInputFieldFlag = true;
+        this.shipment.CarrierDetails.ServiceName = '';
       }else{
         this.carrierServiceInputFieldFlag = false;
       }

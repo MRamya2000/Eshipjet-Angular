@@ -179,31 +179,25 @@
 <div *ngIf="isDataLoaded && shouldShowSidenav()" class="sidebar" [ngClass]="{'open': isOpen}">
 
   <div class="sidenav-content mt-3">
-
-    <div *ngIf="!roles.includes('Ilogin')" class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/home/copilot')"
-      routerLinkActive="active-link" routerLink='/home/copilot'>
-      <div class="copilot-icon">
-        <img src="assets/images/copilot.png" alt="Edit">
-      </div>
-      <div  class="sidenav-title">SAP ShipperCopilot</div>
-    </div>
-    <div *ngIf="roles.includes('Ilogin')" class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/e-DashBoards')"
-      routerLinkActive="active-link" routerLink='/e-Dashboards'>
-      <div class="copilot-icon">
-        <img src="assets/images/copilot.png" alt="Edit">
-      </div>
-      <div  class="sidenav-title">ELogin ShipperCopilot</div>
-    </div>
-
-    <div class="wrap">
-      <div class="links">
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-      </div>
-    </div>
     <div class="fields-container">
       <ng-container *ngFor="let menu of transform(sideMenuDetails), let i = index">
+      <ng-container *ngIf="menu.Name == 'Copilot'">
+        <div *ngIf="!roles.includes('Ilogin')" class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/home/copilot')"
+        routerLinkActive="active-link" routerLink='/home/copilot'>
+        <div class="copilot-icon">
+          <img src="assets/images/copilot.png" alt="Edit">
+        </div>
+        <div  class="sidenav-title">SAP ShipperCopilot</div>
+      </div>
+      <div *ngIf="roles.includes('Ilogin')" class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/e-DashBoards')"
+        routerLinkActive="active-link" routerLink='/e-Dashboards'>
+        <div class="copilot-icon">
+          <img src="assets/images/copilot.png" alt="Edit">
+        </div>
+        <div  class="sidenav-title">ELogin ShipperCopilot</div>
+      </div>
+      </ng-container>
+      <ng-container *ngIf="menu.Name != 'Copilot'">
         <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute(menu)"
         routerLink={{menu.path}}>
         <div class="d-flex">
@@ -214,7 +208,8 @@
         </div>
         <i class={{menu.icon}}></i>
       </div>
-      <div class="wrap" *ngIf="(i+1)%2==0">
+      </ng-container>
+      <div class="wrap" *ngIf="(i)%2==0">
         <div class="links">
           <div class="dot"></div>
           <div class="dot"></div>
