@@ -69,6 +69,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   carrierAccounts: any=[];
   carrierConfigurationData: any;
   xLocationId: any;
+  carrierServiceInputFieldFlag: boolean;
   constructor(private xfservice: ERPSHIPService, private dataService: GetAllDataService, private shipNowService: ShipNowService,private cdr: ChangeDetectorRef,
     private defaultLocationService: DefaultLocationService,private freightService : ShippingChargesService,private zone: NgZone,private cd: ChangeDetectorRef
 
@@ -174,8 +175,10 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
             this.onCarrierChange(selectedCarrier);
 
             // Update other fields
-            this.shipment.CarrierDetails.ServiceName = this.carrierServiceData
+            if (carrierName.toLowerCase() != 'other'){
+              this.shipment.CarrierDetails.ServiceName = this.carrierServiceData
                 .find(item => item.ServiceCode === this.shipment.CarrierDetails.ServiceName)?.ServiceCode;
+            }
             
             // Handle additional fields for UPS carrier
             if (selectedCarrier?.CarrierName === 'UPS' && this.thirdPartyFlag) {
@@ -205,6 +208,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
 
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
         // Reset CarrierDetails fields on refresh
+        this.carrierServiceInputFieldFlag = false;
         this.shipment.CarrierDetails = {
             Note: '',
             Reference2: '',
@@ -310,6 +314,11 @@ onCarrierChange(event) {
 
       // Manually trigger change detection to update the UI
       this.cd.detectChanges();
+      if (CarrierName.toLowerCase() == 'other'){
+        this.carrierServiceInputFieldFlag = true;
+      }else{
+        this.carrierServiceInputFieldFlag = false;
+      }
     }
   });
 }
@@ -520,5 +529,12 @@ onCarrierChange(event) {
     }
     !validFlag && warning && this.showWarning.emit(warning);
     return validFlag;
+  }
+
+  validateInput(event: KeyboardEvent) {
+    const inputChar = String.fromCharCode(event.charCode);
+    if (!/^[0-9]*$/.test(inputChar)) {
+      event.preventDefault();
+    }
   }
 }
