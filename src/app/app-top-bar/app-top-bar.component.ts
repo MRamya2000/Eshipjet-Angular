@@ -207,6 +207,7 @@ export class AppTopBarComponent implements OnDestroy {
     {Name: 'DashBoards', header:'Dashboard', path: '/home/DashBoards', visible: true, viewAccess: true, writeAccess: true, img: 'assets/images/dashboard_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'reports', header:'Reports', path: '/home/Reports', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/dashboard_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'returns', header:'Returns', path: '/home/returns', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'Copilot', header:'SAP ShipperCopilot', path: '/home/copilot', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/copilot.png', icon: 'pi pi-bookmark'},
     {Name: 'routingguide', header:'Routing Guide', path: '/home/routingguide', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
    ]
 

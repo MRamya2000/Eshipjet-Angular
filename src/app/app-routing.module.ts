@@ -225,6 +225,7 @@ const routes: Routes = [
       {
         path: 'copilot',
         component: CopilotComponent,
+        canActivate: [RoleGuard],
         pathMatch: 'full',
       },
       {
