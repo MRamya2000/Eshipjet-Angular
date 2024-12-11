@@ -339,10 +339,13 @@ export class UserRolesComponent implements OnInit {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 2 , 'headerName': 'Orders'
         },
-        
+        "batchshipments": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 3 , 'headerName': 'Batch ship'
+        },
         "quickship": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 3 , 'headerName': 'Quick Ship'
+          "writeAccess": false, 'orderFlow': 4 , 'headerName': 'Quick Ship'
         },
         "shiprequest": {
           "International Shipments": {

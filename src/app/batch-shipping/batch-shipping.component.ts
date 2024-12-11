@@ -36,6 +36,7 @@ import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.comp
 import { ShipNowService } from '../services/ship-now/ship-now.service';
 import { lastValueFrom } from 'rxjs';
 import { DomSanitizer } from '@angular/platform-browser';
+import { CookieService } from 'ngx-cookie-service';
 
 (pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 interface ModuleConfig {
@@ -330,6 +331,7 @@ export class BatchShippingComponent {
   ConfigKey = 'batchship';
   loadAllTackStatusFlag: boolean;
   displayTrackStatusArray: any;
+  carrierServices: any;
 
   constructor(
     private router: Router,
@@ -347,7 +349,8 @@ export class BatchShippingComponent {
     private loaderService : LoadingService,
     private ShipNowService:ShipNowService,
     private sanitizer:DomSanitizer,
-    private shipNowService : ShipNowService
+    private shipNowService : ShipNowService,
+    private cookieService: CookieService
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
@@ -388,7 +391,7 @@ export class BatchShippingComponent {
     //console.log('Shiprequest_log: ' + JSON.stringify(shipRequest));
     const serviceCodeToMatch = shipRequest.CarrierDetails.ServiceName;
     // Find the matching service based on ServiceCode
-    const matchedService = this.locationData?.carrierservices.find(
+    const matchedService = this.carrierServices.find(
       (service) => service.ServiceCode === serviceCodeToMatch
     );
 
@@ -1072,7 +1075,7 @@ export class BatchShippingComponent {
       this.statusOptions = [{ id: null, description: 'Select' },...this.statusOptions.filter(status => 
         requiredStatuses.includes(status.description)
       )];
-      this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carriers];
+      this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
       this.locationOptions = [{ id: null, LocationName: 'Select' }, ...data?.location];
       this.costCenterOptions = [{label:"Select", value: null},{ label: 'Cost Center 1', value: 'costcenter1' }];
       this.selectedCostCenter = null;
@@ -1112,11 +1115,28 @@ export class BatchShippingComponent {
     console.log(this.userId);
     // this.locationData = this.storageService.getItem('data');
     // Call the service method to post the column conf
-    this.xfservice.getLocationMasterData().subscribe((data) => {
+    const payload = {
+      "locationid": JSON.parse(this.cookieService.get('role'))?.LocationId,
+      "formname": "batchshipments",
+      "type":"modules",
+      "defaultmodules": [
+        "shipmentstatuses",
+        "carrierconfiguration",
+        "location"
+      ]
+    }
+
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
       this.updateFilterOptions(data);
       this.progressDetails.shipmentState = data.shipmentstatuses;
       this.isProgressDataAvl = true;
       this.locationData = data;
+      this.carrierServices = data.carrierconfiguration.flatMap(item => {
+        item.carrierServices.forEach(service => {
+          service.CarrierName = item?.CarrierName;
+        });
+        return item.carrierServices.filter(service=>service.IsActive);
+      });
       if (this.locationData != undefined) {
         this.xfservice
           .getxFormRecordsByFromName('ShipRequest')
@@ -1174,7 +1194,7 @@ export class BatchShippingComponent {
                 // Assuming details contains a ServiceCode you want to match dynamically
                 const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
                 // Find the matching service based on ServiceCode
-                const matchedService = this.locationData?.carrierservices.find(
+                const matchedService = this.carrierServices.find(
                   (service) => service.ServiceCode === serviceCodeToMatch
                 );
 
@@ -1297,7 +1317,7 @@ return (
           // Assuming details contains a ServiceCode you want to match dynamically
           const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
           // Find the matching service based on ServiceCode
-          const matchedService = this.locationData?.carrierservices.find(
+          const matchedService = this.carrierServices.find(
             (service) => service.ServiceCode === serviceCodeToMatch
           );
 
@@ -1726,7 +1746,7 @@ readExcelFile(file: File) {
 formatJsonPayload(sourceData: any): any {
   const currentDate = new Date();
   const formattedDate = currentDate.toISOString(); // Format to ISO string
-  const carrier = this.locationData?.carrieraccounts.find(service => service.CarrierName === sourceData.CARRIER);
+  const carrier = this.locationData?.carrierconfiguration.find(service => service.CarrierName === sourceData.CARRIER);
   console.log(carrier);
 
   const payload = {
@@ -2679,15 +2699,15 @@ async saveShippingRespone(payload) {
 
 async cancelShipment() {
   // Ensure both arrays have data before processing
-  if (this.filteredShipRequests && this.locationData && this.locationData.carrierservices) {
+  if (this.filteredShipRequests && this.locationData && this.carrierServices) {
     
     // Loop through each item in filteredShipRequests
     for (let request of this.filteredShipRequests) {
       
       // Check if carrier services are available and process them
-      if (this.locationData.carrierservices.length > 0) {
+      if (this.carrierServices.length > 0) {
         
-        for (let carrierService of this.locationData.carrierservices) {
+        for (let carrierService of this.carrierServices) {
           
           // Match the ServiceCode and ServiceName
           if (carrierService.ServiceCode === request.CarrierDetails.ServiceName) {
