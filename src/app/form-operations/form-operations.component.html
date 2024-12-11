@@ -133,7 +133,10 @@
             <div class="field col-12  {{ 'md:' + field.width }}  " [hidden]="field.fieldName === 'id'">
               <span class="p-float-label p-input-icon-{{ field.iconPosition }}">
                 <label>{{ field.fieldHeader }}</label>
-                <p-colorPicker [formControlName]="field.fieldName"  [inline]="true"></p-colorPicker>
+                <input class="color-picker-field" *ngIf = "field?.type == 'colorPicker'" 
+                 [style.background]="field.fieldName" [(colorPicker)]="field.fieldName" 
+                [formControlName]="field.fieldName"/>
+                <!-- <p-colorPicker [formControlName]="field.fieldName"  [inline]="true"></p-colorPicker> -->
                 <!-- <input [type]="field.datatype" pInputText [formControlName]="field.fieldName" /> -->
             
                 <ng-template [ngIf]="field.hasIcon == true">
