@@ -441,7 +441,13 @@
                           <tr >
                             <!-- <td><input type="checkbox" [(ngModel)]="rowData.selected" /></td> -->
                             <td (click)="selectedConsolidation(rowData)">{{rowData?.HeaderInfo?.ConsolidationId}}</td>
-                            <td (click)="openItemsPopup(rowData,'DocumentNumber')">{{ mapShipmentId(rowData?.HeaderInfo?.InvoiceNo) }}</td>
+                            <!-- <td (click)="openItemsPopup(rowData,'DocumentNumber')">{{ mapShipmentId(rowData?.HeaderInfo?.InvoiceNo) }}</td> -->
+                            <td (click)="selectedConsolidation(rowData)" pTooltip="{{ mapShipmentId(rowData?.HeaderInfo?.InvoiceNo) }}" 
+                            tooltipPosition="top">
+                          {{ mapShipmentId(rowData?.HeaderInfo?.InvoiceNo) }}
+                        </td>
+                        
+                        
                             <td (click)="selectedConsolidation(rowData)">{{ rowData?.HeaderInfo?.CreatedDate | date }}</td>
                             <td (click)="selectedConsolidation(rowData)">{{ rowData?.HeaderInfo?.ShipDate | date }}</td>
                             <td (click)="selectedConsolidation(rowData)">{{ rowData?.HeaderInfo?.ShipmentType }}</td>
