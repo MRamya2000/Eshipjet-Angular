@@ -331,6 +331,7 @@ export class BatchShippingComponent {
   ConfigKey = 'batchship';
   loadAllTackStatusFlag: boolean;
   displayTrackStatusArray: any;
+  carrierServices: any;
 
   constructor(
     private router: Router,
@@ -391,7 +392,7 @@ export class BatchShippingComponent {
     //console.log('Shiprequest_log: ' + JSON.stringify(shipRequest));
     const serviceCodeToMatch = shipRequest.CarrierDetails.ServiceName;
     // Find the matching service based on ServiceCode
-    const matchedService = this.locationData?.carrierservices.find(
+    const matchedService = this.carrierServices.find(
       (service) => service.ServiceCode === serviceCodeToMatch
     );
 
@@ -1126,7 +1127,6 @@ export class BatchShippingComponent {
     }
   }
   defaultLocationId : any;
-  carrierServices : any;
   onLocationChange(event: any): void {
     const selectedLocationId = event.value;
     this.updateCarrierOptions(selectedLocationId);
@@ -2815,15 +2815,15 @@ async saveShippingRespone(payload) {
 
 async cancelShipment() {
   // Ensure both arrays have data before processing
-  if (this.filteredShipRequests && this.locationData && this.locationData.carrierservices) {
+  if (this.filteredShipRequests && this.locationData && this.carrierServices) {
     
     // Loop through each item in filteredShipRequests
     for (let request of this.filteredShipRequests) {
       
       // Check if carrier services are available and process them
-      if (this.locationData.carrierservices.length > 0) {
+      if (this.carrierServices.length > 0) {
         
-        for (let carrierService of this.locationData.carrierservices) {
+        for (let carrierService of this.carrierServices) {
           
           // Match the ServiceCode and ServiceName
           if (carrierService.ServiceCode === request.CarrierDetails.ServiceName) {
