@@ -2841,7 +2841,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.selectedFreightProduct=data;
     if (this.shipment.HeaderInfo.ShipmentType === "Business") {
       if (this.minPublishedFreight != data.publishedFreight) {
-        this.zIndexService.setZIndex(false);
+        this.zIndexService.setZIndex(true);
         this.shipLabelConfirmPopUpVisible = true;
         this.shipLabelInvalidEmail = false;
         console.log(this.shipment);

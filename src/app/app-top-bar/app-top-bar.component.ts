@@ -202,7 +202,7 @@ export class AppTopBarComponent implements OnDestroy {
     {Name: 'manifest', header:'Manifest', path: '/home/Manifest', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/track_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'AES', header:'AES Direct', path: '/home/aesdirect', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/track_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'scan&ship', header:'Scan & Ship', path: '/home/quickShip', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/quickship_icon.png', icon: 'pi pi-bookmark'},
-    {Name: 'BatchShip', header:'Batch Ship', path: '/home/BatchShip', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/batchship_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'BatchShip', header:'Batch Ship', path: '/home/BatchShip', visible: false, viewAccess: true, writeAccess: true, img: 'assets/images/batchship_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'RFIDnexus', header:'RFID Nexus', path: '/home/rfid', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/RFID_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'DashBoards', header:'Dashboard', path: '/home/DashBoards', visible: true, viewAccess: true, writeAccess: true, img: 'assets/images/dashboard_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'reports', header:'Reports', path: '/home/Reports', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/dashboard_icon.png', icon: 'pi pi-bookmark'},
@@ -304,8 +304,7 @@ export class AppTopBarComponent implements OnDestroy {
     private activatedRoute: ActivatedRoute,
     private ngZone: NgZone,
     private roleService : RoleService,
-    private regcomservise:RegisterCompanyService
-
+    private regcomservise:RegisterCompanyService,
   ) {
       // Centralized theme state
   this.themeSubject = new BehaviorSubject<string>("light");
@@ -341,7 +340,8 @@ export class AppTopBarComponent implements OnDestroy {
           delete details.columnconfig;
 
           // Store the cleaned details object in the encrypted cookie for 7 days
-         // this.userData.setEncryptedCookie('details', details, 7);
+            this.userData.setEncryptedCookie('userdetails', details, 7);
+          // this.userData.setEncryptedCookie('role','Admin',7);
         } else {
           console.error('No details found in data');
         }
@@ -490,6 +490,7 @@ this.existingThemes = updatedThemes;
         console.log("roles",roles);
       });
       this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+      // console.log(" this.defaultLocationId", this.defaultLocationId);
     this.MapRoleAccessDetails();
     this.resetForm();
     const payload = {
@@ -1022,6 +1023,19 @@ this.existingThemes = updatedThemes;
           }
         })
         this.sideMenuDetails.sort((a, b) => a.orderFlow - b.orderFlow);
+//         // Assuming sideMenuDetails contains the given array
+// this.sideMenuDetails.forEach(menuItem => {
+//   if (menuItem.Name === "BatchShip") {
+//       menuItem.visible = true;
+//       menuItem.viewAccess = true;
+//       menuItem.writeAccess = true;
+//   }
+// });
+
+// console.log("Updated sideMenuDetails", this.sideMenuDetails);
+
+//         console.log("sideMenuDetails",this.sideMenuDetails);
+
         const concatRoleAccessData = {'data':this.sideMenuDetails.concat(this.masterMenuDetails), 'token': window.sessionStorage.getItem('X-Token')} 
         this.sharedService.updateMappedRoleDetails(concatRoleAccessData);
       }
