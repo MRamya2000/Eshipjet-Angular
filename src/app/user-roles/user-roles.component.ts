@@ -331,17 +331,18 @@ export class UserRolesComponent implements OnInit {
         ,'allViewAccess': false, 'allWriteAccess': false
       },
       "modules": {
-        "orders": {
-          "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 1 , 'headerName': 'Orders'
-        },
         "Copilot": {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 1 , 'headerName': 'SAP Shipper Copilot'
         },
+        "orders": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 2 , 'headerName': 'Orders'
+        },
+        
         "quickship": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 1 , 'headerName': 'Quick Ship'
+          "writeAccess": false, 'orderFlow': 3 , 'headerName': 'Quick Ship'
         },
         "shiprequest": {
           "International Shipments": {
