@@ -3577,8 +3577,12 @@ this.shipNowService
     console.log("this.consolidatedID ",this.consolidatedID);
     this.consolidationShipRequests = this.consolidationShipRequests.map(entry => ({
       ...entry,
-      ConsolidationID: this.consolidatedID
+      HeaderInfo: {
+        ...entry.HeaderInfo, // Preserve existing `HeaderInfo` properties, if any
+        ConsolidationId: this.consolidatedID // Add or override `ConsolidationId`
+      }
     }));
+    
     console.log("this.consolidationShipRequests ",this.consolidationShipRequests);
    
     if (this.consolidationShipRequests?.length > 0) {
@@ -3670,9 +3674,12 @@ if(data.Status === "Success")
    this.consolidatedID = data.id;
    console.log("this.consolidatedID ",this.consolidatedID);
    this.consolidationShipRequests = this.consolidationShipRequests.map(entry => ({
-     ...entry,
-     ConsolidationID: this.consolidatedID
-   }));
+    ...entry,
+    HeaderInfo: {
+      ...entry.HeaderInfo, // Preserve existing `HeaderInfo` properties, if any
+      ConsolidationId: this.consolidatedID // Add or override `ConsolidationId`
+    }
+  }));
    console.log("this.consolidationShipRequests ",this.consolidationShipRequests);
   
    if (this.consolidationShipRequests?.length > 0) {
@@ -4599,7 +4606,8 @@ closeAndMapData()
             this.sharedService.updateTrackingStatus(this.shipment?.HeaderInfo?.Status);
             this.sharedService.updateShipment(this.shipment);
             this.sharedService.updatefromURL('shiprequest');
-          
+            this.updateConsolidationDataAPI();
+
             this.dataEmitter.emit(this.shipment);
             //this.updateHeaderFormData(this.consolidationShipRequests);
             this.showConsolidationDialog = false;
@@ -4668,7 +4676,7 @@ closeAndMapData()
     this.sharedService.updateTrackingStatus(this.shipment?.HeaderInfo?.Status);
     this.sharedService.updateShipment(this.shipment);
     this.sharedService.updatefromURL('shiprequest');
-  
+    this.updateConsolidationDataAPI();
     this.dataEmitter.emit(this.shipment);
     //this.updateHeaderFormData(this.consolidationShipRequests);
     this.showConsolidationDialog = false;
@@ -4698,7 +4706,20 @@ closeAndMapData()
      
     }
   }
-  this.updateConsolidationDataAPI();
+}
+else if(this.consolidationShipRequests && this.consolidationShipRequests.length === 0 && this.consolidatedID != '')
+{
+  this.confirmPopup.showConfirm(
+    'Are you sure ? this will remove the created consolidated orders.ConsolidationID will not be removed you can add orders to existing consolodation ID',
+    () => {
+      // Log for debugging
+      this.showConsolidationDialog = false;
+      this.consolidationShipRequests = [];
+      this.unsavedData = [];
+      this.sendFilteredData = [];
+
+    }
+  );
 }
 else{
   this.showConsolidationDialog = false;
@@ -4815,6 +4836,12 @@ getConsolidationData() {
         console.log("Raw Data:", data.consolidationdata);
         console.log("Mapped Data:", this.consolidatedDetails);
         this.finalConsildatedDatatoMap = this.consolidatedDetails;
+        this.finalConsildatedDatatoMap = this.finalConsildatedDatatoMap.sort((a, b) => {
+          const idA = a?.HeaderInfo?.ConsolidationId || '';
+          const idB = b?.HeaderInfo?.ConsolidationId || '';
+          return idB.localeCompare(idA); // Sort in descending order
+        });
+        
       } else {
         console.warn("Failed to fetch data, response code:", data.responseCode);
       }

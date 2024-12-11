@@ -1166,3 +1166,26 @@ gridclass {
   padding-left: 10px !important;
   padding-right: 10px !important;
 }
+
+.hover-cell {
+  position: relative;
+  cursor: pointer;
+}
+
+.hover-cell::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: -5px;
+  left: 105%;
+  white-space: nowrap;
+  background: #333;
+  color: #fff;
+  padding: 5px;
+  border-radius: 4px;
+  font-size: 12px;
+  display: none;
+}
+
+.hover-cell:hover::after {
+  display: block;
+}
