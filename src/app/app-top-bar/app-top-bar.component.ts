@@ -150,29 +150,29 @@ export class AppTopBarComponent implements OnDestroy {
   masterAccessFlag: boolean = false;
 
   masterMenuDetails:any=[
-    {masterName: 'Locations', header:'Locations', path: '/home/location', visible: false, viewAccess: false, writeAccess: false},
-    {masterName: 'AddressBook', header:'Address Book', path: '/home/addressbook', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'Users', header:'Users', path: '/home/users', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'location', header:'Locations', path: '/home/location', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'addressbook', header:'Address Book', path: '/home/addressbook', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'users', header:'Users', path: '/home/users', visible: false,  viewAccess: false, writeAccess: false},
     {masterName: 'Roles', header:'Roles', path: '/home/roles', visible: true,  viewAccess: true, writeAccess: true},
     {masterName: 'CarrierCatalog', header:'Carrier Catalog', path: '/home/carriercatalog', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'CarrierAccounts', header:'Carrier Accounts', path: '/home/carrierconfiguration', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'CostCenter', header:'Cost Centers', path: '/home/costcenter', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'ShipmentStatus', header:'Statuses', path: '/home/shipmentstatus', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'Products', header:'Products', path: '/home/products', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'PackageTypes', header:'Package Types', path: '/home/packagetypes', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'carrierconfiguration', header:'Carrier Accounts', path: '/home/carrierconfiguration', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'costcenter', header:'Cost Centers', path: '/home/costcenter', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'shipmentstatuses', header:'Statuses', path: '/home/shipmentstatus', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'products', header:'Products', path: '/home/products', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'packagetypes', header:'Package Types', path: '/home/packagetypes', visible: false,  viewAccess: false, writeAccess: false},
     {masterName: 'ThirdParty', header:'Third Party', path: '/home/thirdparty', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'LTLClasses', header:'LTL Classes', path: '/home/ltlclass', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'NMFC', header:'NMFC', path: '/home/nmfc', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'MOT', header:'MOT', path: '/home/mot', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'OrderTypes', header:'Order Types', path: '/home/orderTypes', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'Incoterms', header:'Incoterms', path: '/home/incoterms', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'Dimensions', header:'Dimensions', path: '/home/dimensions', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'PaymentTypes' ,header:'Payment Types', path: '/home/paymenttypes', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'ltlclass', header:'LTL Classes', path: '/home/ltlclass', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'nmfc', header:'NMFC', path: '/home/nmfc', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'mot', header:'MOT', path: '/home/mot', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'ordertypes', header:'Order Types', path: '/home/orderTypes', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'incoterms', header:'Incoterms', path: '/home/incoterms', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'dimensions', header:'Dimensions', path: '/home/dimensions', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'paymenttypes' ,header:'Payment Types', path: '/home/paymenttypes', visible: false,  viewAccess: false, writeAccess: false},
     {masterName: 'CompanySettings', header:'Company Settings', path: '', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'SMTPConfiguration', header:'SMTP Configuration', path: '/home/smtpconfiguration', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'ERPConfiguration', header:'ERP Configuration', path: '/home/erp', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'Countries', header:'Countries', path: '/home/countrylist', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'EUCountries', header:'EU Countries', path: '/home/EUCountrylist', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'smtpconfiguration', header:'SMTP Configuration', path: '/home/smtpconfiguration', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'erp', header:'ERP Configuration', path: '/home/erp', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'countries', header:'Countries', path: '/home/countrylist', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'eucountries', header:'EU Countries', path: '/home/EUCountrylist', visible: false,  viewAccess: false, writeAccess: false},
     {masterName: 'ACEAESDirect', header:'ACEAES Direct', path: '', visible: false, viewAccess: false, writeAccess: false},
     {masterName: 'AdvancedRoutingGuide', header:'Advanced Routing Guide', path: '', visible: false, viewAccess: false, writeAccess: false},
     {masterName: 'CommodityDescription', header:'Commodity Description', path: '', visible: false, viewAccess: false, writeAccess: false},
@@ -187,9 +187,9 @@ export class AppTopBarComponent implements OnDestroy {
     {masterName: 'SupplierUserRegistration', header:'Supplier User Registration', path: '', visible: false, viewAccess: false, writeAccess: false},
     {masterName: 'Suppliers', header:'Suppliers', path: '', visible: false, viewAccess: false, writeAccess: false},
     {masterName: 'Surcharges', header:'Surcharges', path: '', visible: false, viewAccess: false, writeAccess: false},
-    {masterName: 'TrackingRange', header:'Tracking Range', path: '/home/trackingrange', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'trackingrange', header:'Tracking Range', path: '/home/trackingrange', visible: false, viewAccess: false, writeAccess: false},
     {masterName: 'TrackingURLS', header:'Tracking URLS', path: '', visible: false, viewAccess: false, writeAccess: false},
-    {masterName: 'DefaultConfiguration', header:'Default Configuration', path: '', visible: false, viewAccess: false, writeAccess: false},
+    {masterName: 'defaultconfiguration', header:'Default Configuration', path: '', visible: false, viewAccess: false, writeAccess: false},
 
   ]
 
@@ -488,14 +488,13 @@ this.existingThemes = updatedThemes;
         this.roles = roles;
         console.log("roles",roles);
       });
-      if(this.defaultLocationId)
-      {
-        this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
-      }
+      this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.MapRoleAccessDetails();
     this.resetForm();
     const payload = {
       "locationid": this.defaultLocationId,
+      "formname": "profile",
+      "type":"modules",
       "defaultmodules": [
         "location",
         "ordertypes",

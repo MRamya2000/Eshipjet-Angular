@@ -415,7 +415,24 @@
   height: auto;
 
 }
-
+.txtClass {
+  color: #514f4f !important;
+  font-size: 15px !important;
+  height: 40px !important;
+  border: 1px solid #8e9096 !important;
+  border-radius: 4px !important;
+  font-weight: 400 !important;
+  line-height: 25px !important;
+  text-align: left !important;
+  font-family: AvenirNextCyrMedium !important;
+}
+:host ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul:before, .layout-wrapper .layout-topbar .topbar-menu > li >  ul:after {
+  left: 228px !important;
+}
+.txtClass:focus{
+  outline: none !important;
+  box-shadow: none !important;
+}
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li > ul a:hover {
   background-color: #E5E7F0 !important;
   cursor: pointer !important;

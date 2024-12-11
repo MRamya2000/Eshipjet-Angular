@@ -241,6 +241,8 @@ export class LocationComponent {
 
     const payload = {
       "locationid": '',
+      "formname": this.ConfigKey,
+      "type":"masters",
       "defaultmodules": [
         "countrylist"
       ]

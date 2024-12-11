@@ -19,6 +19,7 @@ import { environment } from 'src/environments/environment';
 import { ImageItem } from '@ngx-gallery/core';
 import { UtilityService } from './utility.service';
 import { LoadingService } from '../services/loading-service.service';
+import { CookieService } from 'ngx-cookie-service';
 
 export class Message {
   constructor(
@@ -65,7 +66,8 @@ export class CopilotchatbotService {
     private ShipNowService: ShipNowService,
     private copilotAuthService: CopilotAuthService,
     private cdr: ChangeDetectorRef,
-    private utilityService: UtilityService
+    private utilityService: UtilityService,
+    private cookieService: CookieService,
   ) {}
 
   conversation = new Subject<Message[]>();
@@ -730,19 +732,21 @@ export class CopilotchatbotService {
     setTimeout(() => this.conversation.next([userMessage]), 200);
 
     if (msg.toLowerCase().includes('png')) return;
-    this.askQuestion(msg).subscribe({
-      next: (data) => {
-        if (
-          data.hasOwnProperty('type') &&
-          data.type === 'RATE' &&
-          !this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) &&
-          !this.containsKeywordShip(msg, ['SHIP', 'Ship', 'ship'])
-        ) {
-          this.processFreightShop(data.message);
-          this.checkspc = hasSpaces;
-        }
-      },
-    });
+
+    // this.askQuestion(msg).subscribe({
+    //   next: (data) => {
+    //     if (
+    //       data.hasOwnProperty('type') &&
+    //       data.type === 'RATE' &&
+    //       !this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship'])
+    //     ) {
+    //       this.processFreightShop(data.message);
+    //       this.checkspc = hasSpaces;
+    //     }
+        
+    //   },
+    // });
+
     if (msgwords[0].toLowerCase() === 'shipto') {
       // Normalize the message to check for spaces or formatting
       if (msg.toLowerCase().includes('ship to')) {
@@ -985,14 +989,19 @@ export class CopilotchatbotService {
   gridDataMsgValue;
   private callInferenceAPI(msg: string) {
     this.messages.push({ author: 'user', content: msg, type: 'text' });
-    if (
-      !this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) &&
-      !this.containsKeywordShip(msg, ['SHIP', 'Ship', 'ship']) &&
-      !this.containsKeywordShip(msg, ['SHIPTo', 'Shipto', 'shipto'])
-    ) {
+    const hasSpaces = msg.includes(' ');
+    if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship']) && !this.containsKeywordShip(msg, ['SHIPTo','Shipto','shipto'])) {
       this.askQuestion(msg).subscribe({
         next: (data) => {
           // Verify 'details' key exists and is an object
+          if (
+            data.hasOwnProperty('type') &&
+            data.type === 'RATE' &&
+            !this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship'])
+          ) {
+            this.processFreightShop(data.message);
+            this.checkspc = hasSpaces;
+          }
 
           if (data && data.length > 0) {
             if (
@@ -1521,7 +1530,7 @@ export class CopilotchatbotService {
           partialQuantity: product.balanceQuantity,
         })),
         SpecialServices: {},
-        Weightunits: totalWeight.toFixed(2), // Set the total weight, rounded to 2 decimal places
+        Weightunits: "LBS", // Set the total weight, rounded to 2 decimal places
         id: this.idforHU,
         IsInternal: true,
       };
@@ -1564,7 +1573,7 @@ export class CopilotchatbotService {
                 },
               ],
               SpecialServices: {},
-              Weightunits: item.UnitWeight || '',
+              Weightunits: res.Weightunits || '',
               DimensionUnits: res.DimensionUnits,
               Sno: 1,
               HU: res.HU, // Example HU, map as needed
@@ -1738,7 +1747,7 @@ export class CopilotchatbotService {
               this.xfservice
                 .BookShipment(
                   this.shiprequest,
-                  this.shiprequest.CarrierDetails.Carrier
+                  (this.shiprequest.CarrierDetails?.CarrierType?.toLowerCase() == "generic" ? 'generic' : this.shiprequest.CarrierDetails.Carrier)
                 )
                 .pipe(
                   catchError((error) => {
@@ -1967,7 +1976,18 @@ export class CopilotchatbotService {
 
   makeAPIcallFeight(shipment, msg): void {
     this.FreightShopResult = [];
-    this.xfservice.getLocationMasterData().subscribe((data) => {
+    const defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    const req = {
+      "locationid": defaultLocationId,
+      "formname":"copilot",
+      "type":"modules",
+      "defaultmodules": [
+        "location",
+        "carriers",
+        "carrieraccounts"
+      ]
+    }
+    this.xfservice.getLocationMasterDefaultData(req).subscribe((data) => {
       this.LocationMasterData = data;
 
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));

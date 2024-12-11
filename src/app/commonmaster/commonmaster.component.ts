@@ -200,6 +200,8 @@ export class CommonMasterComponent {
     let actionableDropdowns = [];
     const payload = {
       "locationid": this.xLocationId,
+      "formname": this.ConfigKey,
+      "type":"masters",
       "defaultmodules": [
         "location",
         "countrylist",

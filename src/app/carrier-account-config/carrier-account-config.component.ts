@@ -293,6 +293,8 @@ labelTypeOptions=[
 
     const payload = {
       "locationid": this.xLocationId,
+      "formname": this.ConfigKey,
+      "type":"masters",
       "defaultmodules": [
         "carriercatalog",
         "location",
