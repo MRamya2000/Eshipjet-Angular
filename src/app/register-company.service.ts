@@ -7,9 +7,9 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root'
 })
 export class RegisterCompanyService {
-   sourceurl: string = 'http://localhost:3000';
+   //sourceurl: string = 'http://localhost:3000';
 
-  // sourceurl: string = environment.serviceapiUrl;
+   sourceurl: string = environment.serviceapiUrl;
 
 
   constructor(private http: HttpClient) {}

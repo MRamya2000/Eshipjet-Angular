@@ -440,8 +440,8 @@
                         <ng-template pTemplate="body" let-rowData>
                           <tr >
                             <!-- <td><input type="checkbox" [(ngModel)]="rowData.selected" /></td> -->
-                            <td (click)="selectedConsolidation(rowData)">{{ rowData.ConsolidationID || rowData?.HeaderInfo?.ConsolidationId}}</td>
-                            <td (click)="openItemsPopup(rowData,'DocumentNumber')">{{ mapShipmentId(rowData?.HeaderInfo?.Invoices || rowData?.HeaderInfo?.InvoiceNumber) }}</td>
+                            <td (click)="selectedConsolidation(rowData)">{{rowData?.HeaderInfo?.ConsolidationId}}</td>
+                            <td (click)="openItemsPopup(rowData,'DocumentNumber')">{{ mapShipmentId(rowData?.HeaderInfo?.InvoiceNo) }}</td>
                             <td (click)="selectedConsolidation(rowData)">{{ rowData?.HeaderInfo?.CreatedDate | date }}</td>
                             <td (click)="selectedConsolidation(rowData)">{{ rowData?.HeaderInfo?.ShipDate | date }}</td>
                             <td (click)="selectedConsolidation(rowData)">{{ rowData?.HeaderInfo?.ShipmentType }}</td>
@@ -459,7 +459,7 @@
                                 <i (click)="openItemsPopup(rowData,'Items')" *ngIf="rowData?.HeaderInfo?.Status === 'Open'" class="pi pi-box"> View Items</i>
                               <!-- </button> -->
                               <!-- <button *ngIf="rowData?.HeaderInfo?.Status === 'Shipped'" class="btn btn-items frieghtReviewBtn" style="padding: 4px 10px !important;" (click)="openItemsPopup(rowData,'Items')"> -->
-                                <i (click)="openItemsPopup(rowData,'Items')" *ngIf="rowData?.HeaderInfo?.Status === 'Shipped'" class="pi pi-box">View Label</i> 
+                                <i (click)="openItemsPopup(rowData,'label')" *ngIf="rowData?.HeaderInfo?.Status === 'Shipped'" class="pi pi-box">View Label</i> 
                               <!-- </button> -->
                             </td>
                             
@@ -537,6 +537,21 @@
                           <strong class="card-content">Total Orders: {{ getDocumentNumbers()?.length  }}</strong> 
                           </div>
                         </div>
+                      </ng-container>
+
+                      <ng-container *ngIf="typeToShow === 'label'">
+                        <!-- <div class="total-items">
+                          <strong>Total Orders: {{ getDocumentNumbers().length }}</strong> 
+                        </div> -->
+                    
+                        <!-- Display document numbers as cards -->
+                        <img style="width: 98%" *ngIf="getLabel?.docType !== 'PDF'" class="carrierlabel-img" [src]="previewUrl" type="application/img"/>
+
+                        <!-- Show PDF in iframe if docType is PDF -->
+                        <iframe *ngIf="getLabel?.docType === 'PDF'"
+                          [src]="previewUrl" type="application/pdf" class="carrierlabel-img" 
+                        >
+                        </iframe>
                       </ng-container>
                     </div>
                     </p-dialog>

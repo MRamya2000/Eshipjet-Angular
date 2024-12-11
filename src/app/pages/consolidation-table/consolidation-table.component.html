@@ -140,7 +140,7 @@
             </ng-container>
           </td>
           <td
-          style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
+           *ngIf="shipRequest.HeaderInfo.Status != 'Shipped'"  style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
           <!-- <p-button 
             
             icon="pi pi-trash" 
