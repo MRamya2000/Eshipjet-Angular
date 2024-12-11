@@ -350,7 +350,8 @@ export class BatchShippingComponent {
     private ShipNowService:ShipNowService,
     private sanitizer:DomSanitizer,
     private shipNowService : ShipNowService,
-    private cookieService: CookieService
+    private cookieService: CookieService,
+
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
@@ -1063,9 +1064,39 @@ export class BatchShippingComponent {
   filters:any={};
   selectedCostCenter:any;
   costCenterOptions:any;
-  updateFilterOptions = (data)=>{
-      this.locationMasterData = data;
-      this.statusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
+  // updateFilterOptions = (data)=>{
+  //     this.locationMasterData = data;
+  //     this.statusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
+  //     const requiredStatuses = [
+  //       "Shipped",
+  //       "In-Transit",
+  //       "Delivered",
+  //       "Cancelled"
+  //     ];
+  //     this.statusOptions = [{ id: null, description: 'Select' },...this.statusOptions.filter(status => 
+  //       requiredStatuses.includes(status.description)
+  //     )];
+  //     this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carriers];
+  //     this.locationOptions = [{ id: null, LocationName: 'Select' }, ...data?.location];
+  //     this.costCenterOptions = [{label:"Select", value: null},{ label: 'Cost Center 1', value: 'costcenter1' }];
+  //     this.selectedCostCenter = null;
+  //     // this.serviceNames = [{ id: null, name: 'Select' }, ...data?.carrierservices];
+  //     this.selectedLocation = data?.xLocationId;
+  //     // Set the default date to be one week back from today
+  //   const currentDate = new Date();
+  //   const oneWeekBack = new Date();
+  //   oneWeekBack.setDate(currentDate.getDate() - 6);
+
+  //   this.filters['shipDateFrom'] = oneWeekBack;
+  //   this.filters['shipDateTo'] = currentDate;
+  //   this.selectedStatus = null;
+  //   this.selectedCarrier = null;
+  // }
+  updateFilterOptions(data){
+    // this.xfservice.getMasters(this.ConfigKey).subscribe((data) => {
+    //   this.configDataBackup = data.map(iten => item.details)
+    // })
+          this.statusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
       const requiredStatuses = [
         "Shipped",
         "In-Transit",
@@ -1075,21 +1106,11 @@ export class BatchShippingComponent {
       this.statusOptions = [{ id: null, description: 'Select' },...this.statusOptions.filter(status => 
         requiredStatuses.includes(status.description)
       )];
-      this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
-      this.locationOptions = [{ id: null, LocationName: 'Select' }, ...data?.location];
-      this.costCenterOptions = [{label:"Select", value: null},{ label: 'Cost Center 1', value: 'costcenter1' }];
-      this.selectedCostCenter = null;
-      // this.serviceNames = [{ id: null, name: 'Select' }, ...data?.carrierservices];
-      this.selectedLocation = data?.xLocationId;
-      // Set the default date to be one week back from today
-    const currentDate = new Date();
-    const oneWeekBack = new Date();
-    oneWeekBack.setDate(currentDate.getDate() - 6);
-
-    this.filters['shipDateFrom'] = oneWeekBack;
-    this.filters['shipDateTo'] = currentDate;
-    this.selectedStatus = null;
-    this.selectedCarrier = null;
+    this.locationMasterData = data;
+    this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
+    // this.orderTypeOptions = [{ id: null, Name: 'Select' }, ...data?.ordertypes];
+    // this.erpOptions = [{ id: null, Name: 'Select' }, ...data?.erp]
+    // this.countryList = [{ code: null, name: 'Select' }, ...data?.countrylist];
   }
   updateCarrierOptions(locationId: number): void {
     // Filter the carrier options based on the selected location
@@ -1105,6 +1126,7 @@ export class BatchShippingComponent {
       this.selectedLocation = null;
     }
   }
+  defaultLocationId : any;
   onLocationChange(event: any): void {
     const selectedLocationId = event.value;
     this.updateCarrierOptions(selectedLocationId);
@@ -1113,274 +1135,353 @@ export class BatchShippingComponent {
   ngOnInit(): void {
     this.getLastBatchID();
     console.log(this.userId);
+    this.defaultLocationId =  JSON.parse(this.cookieService.get('role'))?.LocationId;
+
     // this.locationData = this.storageService.getItem('data');
     // Call the service method to post the column conf
+    // this.xfservice.getLocationMasterData().subscribe((data) => {
+    //   this.updateFilterOptions(data);
+     
+    // });
+
     const payload = {
-      "locationid": JSON.parse(this.cookieService.get('role'))?.LocationId,
-      "formname": "batchshipments",
+      "locationid": this.defaultLocationId,
+      "formname": "profile",
       "type":"modules",
       "defaultmodules": [
+        "location",
+        "ordertypes",
+        "erp",
+        "countrylist",
         "shipmentstatuses",
         "carrierconfiguration",
-        "location"
       ]
     }
 
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
-      this.updateFilterOptions(data);
-      this.progressDetails.shipmentState = data.shipmentstatuses;
-      this.isProgressDataAvl = true;
-      this.locationData = data;
-      this.carrierServices = data.carrierconfiguration.flatMap(item => {
-        item.carrierServices.forEach(service => {
-          service.CarrierName = item?.CarrierName;
-        });
-        return item.carrierServices.filter(service=>service.IsActive);
-      });
-      if (this.locationData != undefined) {
-        this.xfservice
-          .getxFormRecordsByFromName('ShipRequest')
-          .subscribe((data: any) => {
-             // Filter out records that do not have a BatchID in HeaderInfo
-    const validData = data.filter((item: any) => {
-      const details = item.details;
-      return (
-        details &&
-        Object.keys(details).length > 1 && // Ensure 'details' has more than just 'id'
-        details.HeaderInfo?.BatchID // Ensure BatchID exists in HeaderInfo
-      );
-    });
-
-            // data.sort((a, b) => b.id - a.id);
-            // const validData = data.filter((item: any) => {
-            //   const details = item.details;
-            //   return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
-            // });
-            // Initialize counters
-            let openCount = 0;
-            let shippedCount = 0;
-            let cancelledCount = 0;
-
-            validData.forEach((item: any) => {
-              const details = item.details;
-
-              // Handling Status and Open/Close logic
-              if (details?.HeaderInfo?.Status === 'Open') {
-                details.items = this.generateOpenItems(details);
-                details.isOpenStatus = true;
-                openCount++; // Increment openCount if status is 'Open'
-              } else if (details?.HeaderInfo?.Status === 'Shipped') {
-                details.items = this.generateItems(details);
-                details.isOpenStatus = false;
-                shippedCount++; // Increment shippedCount if status is 'Shipped'
-              } else if (details?.HeaderInfo?.Status === 'Cancelled') {
-                details.items = this.generateItems(details);
-                details.isOpenStatus = false;
-                cancelledCount++; // Increment shippedCount if
-              } else {
-                details.items = this.generateItems(details);
-                details.isOpenStatus = false;
-              }
-
-              if (details?.Packages && details?.Packages.length > 0) {
-                // Loop through all packages to find the tracking number
-                const trackingNumber = details.Packages.find(
-                  (pkg) => pkg.TrackingNumber
-                )?.TrackingNumber;
-                details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
-              }
-
-              if (details?.CarrierDetails) {
-                // Assuming details contains a ServiceCode you want to match dynamically
-                const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
-                // Find the matching service based on ServiceCode
-                const matchedService = this.carrierServices.find(
-                  (service) => service.ServiceCode === serviceCodeToMatch
-                );
-
-                if (matchedService) {
-                  const serviceName = matchedService.ServiceName;
-                  // Push the details with the matched service name
-                  this.shipRequests.push({
-                    ...details,
-                    TrackingNumber: details?.TrackingNumber,
-                    ServiceName: serviceName, // push the dynamically found ServiceName
-                  });
-                } else {
-                  this.shipRequests.push({
-                    ...details,
-                    TrackingNumber: details?.TrackingNumber,
-                    ServiceName: details?.CarrierDetails.ServiceName, // push the dynamically found ServiceName
-                  });
-                }
-              }
-            });
-            // Create a Set to keep track of unique BatchIDs and Descriptions
-            const batchInfoMap = new Map<string, string>();
-
-            this.shipRequests.forEach(record => {
-              const batchID = record.HeaderInfo.BatchID;
-              const batchDescription = record.HeaderInfo.batchDescription;
-
-              // Add only unique BatchIDs with their description
-              if (!batchInfoMap.has(batchID)) {
-                batchInfoMap.set(batchID, batchDescription);
-              }
-            });
-
-            // Convert the Map into an array to use as dropdown options
-            this.batchShipDetailsDropdown = Array.from(batchInfoMap).map(([batchID, batchDescription]) => {
-              return {
-                label: `${batchID} - ${batchDescription}`,
-                value: batchID
-              };
-            });
-            // const batchIds = this.shipRequests.map(item => item.HeaderInfo.BatchID);  // Extract batch IDs
-            // this.batchShipDetailsDropdown = Array.from(new Set(batchIds)); // Remove duplicates
-            // this.batchShipDetailsDropdown = this.shipRequests;
-            // Store the counts in variables or use them as needed
-            console.log(this.batchShipDetailsDropdown);
-            this.selectedBatchID = this.batchShipDetailsDropdown?.[0]?.value; // Select the first BatchID by default
-        this.onBatchSelect({ value: this.selectedBatchID }); // Call the method to filter based on this selection
-            this.totalRecords = validData.length;
-            this.openRecordsCount = openCount; // Add this property to track open count
-            this.shippedRecordsCount = shippedCount;
-            this.cancelledRecordsCount = cancelledCount; // Add this property to track shipped count
-            // this.documentCountList = {
-            //   totalRecords: this.totalRecords || 0,
-            //   openRecords: this.openRecordsCount || 0,
-            //   shippedRecords: this.shippedRecordsCount || 0,
-            //   cancelledRecords: this.cancelledRecordsCount || 0,
-            // };
-            this.isDataLoaded = true;
-          });
-      }
-    });
-  }
-
-  updateDataonSave()
-  {
-    this.shipRequests = [];
-    this.xfservice
-    .getxFormRecordsByFromName('ShipRequest')
-    .subscribe((data: any) => {
-       // Filter out records that do not have a BatchID in HeaderInfo
-const validData = data.filter((item: any) => {
-const details = item.details;
-return (
-  details &&
-  Object.keys(details).length > 1 && // Ensure 'details' has more than just 'id'
-  details.HeaderInfo?.BatchID // Ensure BatchID exists in HeaderInfo
-);
-});
-
-      // data.sort((a, b) => b.id - a.id);
-      // const validData = data.filter((item: any) => {
-      //   const details = item.details;
-      //   return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
-      // });
-      // Initialize counters
-      let openCount = 0;
-      let shippedCount = 0;
-      let cancelledCount = 0;
-
-      validData.forEach((item: any) => {
-        const details = item.details;
-
-        // Handling Status and Open/Close logic
-        if (details?.HeaderInfo?.Status === 'Open') {
-          details.items = this.generateOpenItems(details);
-          details.isOpenStatus = true;
-          openCount++; // Increment openCount if status is 'Open'
-        } else if (details?.HeaderInfo?.Status === 'Shipped') {
-          details.items = this.generateItems(details);
-          details.isOpenStatus = false;
-          shippedCount++; // Increment shippedCount if status is 'Shipped'
-        } else if (details?.HeaderInfo?.Status === 'Cancelled') {
-          details.items = this.generateItems(details);
-          details.isOpenStatus = false;
-          cancelledCount++; // Increment shippedCount if
-        } else {
-          details.items = this.generateItems(details);
-          details.isOpenStatus = false;
-        }
-
-        if (details?.Packages && details?.Packages.length > 0) {
-          // Loop through all packages to find the tracking number
-          const trackingNumber = details.Packages.find(
-            (pkg) => pkg.TrackingNumber
-          )?.TrackingNumber;
-          details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
-        }
-
-        if (details?.CarrierDetails) {
-          // Assuming details contains a ServiceCode you want to match dynamically
-          const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
-          // Find the matching service based on ServiceCode
-          const matchedService = this.carrierServices.find(
-            (service) => service.ServiceCode === serviceCodeToMatch
-          );
-
-          if (matchedService) {
-            const serviceName = matchedService.ServiceName;
-            // Push the details with the matched service name
-            this.shipRequests.push({
-              ...details,
-              TrackingNumber: details?.TrackingNumber,
-              ServiceName: serviceName, // push the dynamically found ServiceName
-            });
-          } else {
-            this.shipRequests.push({
-              ...details,
-              TrackingNumber: details?.TrackingNumber,
-              ServiceName: details?.CarrierDetails.ServiceName, // push the dynamically found ServiceName
-            });
+        console.log(data);
+        this.updateFilterOptions(data);
+        this.progressDetails.shipmentState = data.shipmentstatuses;
+        this.isProgressDataAvl = true;
+        this.locationData = data;
+        this.carrierServices = data?.carrierconfiguration?.flatMap(item => item.carrierServices);
+        let limit = 50;
+        let page = 50;
+        this.locationData.carrierconfiguration.forEach(item=>
+          {
+            this.carrierAccounts.push({
+                  "LocationId": item?.LocationId,
+                  "CarrierName": item?.CarrierName,
+                  "RateShop": item?.RateShop,
+                  "Account": item?.Account || '',
+                  "UserId": item?.UserId || '',
+                  "Password": item?.Password || '',
+                  "AccessKey": item?.AccessKey || '',
+                  "IsActive": true,
+                  "id":''
+              })
+              // item.carrierServices.forEach(service=>{
+              //   service.CarrierName=item?.CarrierName
+              // });
+           // this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
           }
+          )
+          console.log("this.carrierAccounts",this.carrierAccounts);
+        if (this.locationData != undefined) {
+         this.getDropdownData();
         }
-      });
-      // Create a Set to keep track of unique BatchIDs and Descriptions
-      const batchInfoMap = new Map<string, string>();
+    })
+  }
 
-      this.shipRequests.forEach(record => {
-        const batchID = record.HeaderInfo.BatchID;
-        const batchDescription = record.HeaderInfo.batchDescription;
 
-        // Add only unique BatchIDs with their description
-        if (!batchInfoMap.has(batchID)) {
-          batchInfoMap.set(batchID, batchDescription);
-        }
-      });
+  getDropdownData()
+  {
+    this.xfservice
+    .getBatchShipmentDropdown()
+    .subscribe((data: any) => {
+    if(data.responseCode === 1000)
+    {
+      this.batchShipDetailsDropdown = data.results;
+      //this.selectedBatchID = this.batchShipDetailsDropdown[0];
+    //  console.log(" this.selectedBatchID ", this.selectedBatchID )
+     // this.getBatchshipmentDatabasedonID( this.selectedBatchID);
+    }
+       // Filter out records that do not have a BatchID in HeaderInfo
 
-      // Convert the Map into an array to use as dropdown options
-      this.batchShipDetailsDropdown = Array.from(batchInfoMap).map(([batchID, batchDescription]) => {
-        return {
-          label: `${batchID} - ${batchDescription}`,
-          value: batchID
-        };
-      });
-      // const batchIds = this.shipRequests.map(item => item.HeaderInfo.BatchID);  // Extract batch IDs
-      // this.batchShipDetailsDropdown = Array.from(new Set(batchIds)); // Remove duplicates
-      // this.batchShipDetailsDropdown = this.shipRequests;
-      // Store the counts in variables or use them as needed
-      console.log(this.batchShipDetailsDropdown);
-      this.selectedBatchID = this.selectedBatchID; // Select the first BatchID by default
-      console.log("selectedBatchID",this.selectedBatchID);
-
-  this.onBatchSelect({ value: this.selectedBatchID }); // Call the method to filter based on this selection
-  this.getLastBatchID();
-      // this.totalRecords = validData.length;
-      // this.openRecordsCount = openCount; // Add this property to track open count
-      // this.shippedRecordsCount = shippedCount;
-      // this.cancelledRecordsCount = cancelledCount; // Add this property to track shipped count
-      // this.documentCountList = {
-      //   totalRecords: this.totalRecords || 0,
-      //   openRecords: this.openRecordsCount || 0,
-      //   shippedRecords: this.shippedRecordsCount || 0,
-      //   cancelledRecords: this.cancelledRecordsCount || 0,
-      // };
-      this.isDataLoaded = true;
     });
   }
+
+  getUpdatedDropdownData()
+  {
+    this.xfservice
+    .getBatchShipmentDropdown()
+    .subscribe((data: any) => {
+    if(data.responseCode === 1000)
+    {
+      this.batchShipDetailsDropdown = data.results;
+      //this.selectedBatchID = this.batchShipDetailsDropdown[0];
+    //  console.log(" this.selectedBatchID ", this.selectedBatchID )
+    if (this.selectedBatchID) {
+      console.log("this.selectedBatchID",this.selectedBatchID);
+      this.getBatchshipmentDatabasedonID(this.selectedBatchID);
+      // this.selectedBatchID =  this.selectedBatchID.value;
+    }
+    }
+       // Filter out records that do not have a BatchID in HeaderInfo
+
+    });
+  }
+
+  getBatchshipmentDatabasedonID(batchid : any)
+  {
+    // console.log(this.batchId,"this.batchId");
+    // console.log(this.selectedBatchID,"this.selectedBatchID");
+
+    this.shipRequests = [];
+    this.filteredShipRequests = [];
+    // if(this.selectedBatchID === undefined || this.selectedBatchID === '')
+    // {
+    //   this.selectedBatchID = this.batchId;
+    // }
+    // else
+    // {
+    //   this.selectedBatchID =this.selectedBatchID.value;
+    // }
+    this.xfservice
+    .getBatchShippingByID(batchid)
+    .subscribe((data: any) => {
+    if(data.responseCode === 1000)
+    {
+      const validData = data.results.filter((item: any) => {
+        const details = item.details;
+        return (
+          details &&
+          Object.keys(details).length > 1 && // Ensure 'details' has more than just 'id'
+          details.HeaderInfo?.BatchID // Ensure BatchID exists in HeaderInfo
+        );
+      });
+              let openCount = 0;
+              let shippedCount = 0;
+              let cancelledCount = 0;
+  
+              validData.forEach((item: any) => {
+                const details = item.details;
+  
+                // Handling Status and Open/Close logic
+                if (details?.HeaderInfo?.Status === 'Open') {
+                  details.items = this.generateOpenItems(details);
+                  details.isOpenStatus = true;
+                  openCount++; // Increment openCount if status is 'Open'
+                } else if (details?.HeaderInfo?.Status === 'Shipped') {
+                  details.items = this.generateItems(details);
+                  details.isOpenStatus = false;
+                  shippedCount++; // Increment shippedCount if status is 'Shipped'
+                } else if (details?.HeaderInfo?.Status === 'Cancelled') {
+                  details.items = this.generateItems(details);
+                  details.isOpenStatus = false;
+                  cancelledCount++; // Increment shippedCount if
+                } else {
+                  details.items = this.generateItems(details);
+                  details.isOpenStatus = false;
+                }
+  
+                if (details?.Packages && details?.Packages.length > 0) {
+                  // Loop through all packages to find the tracking number
+                  const trackingNumber = details.Packages.find(
+                    (pkg) => pkg.TrackingNumber
+                  )?.TrackingNumber;
+                  details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
+                }
+  
+                if (details?.CarrierDetails) {
+                  // Assuming details contains a ServiceCode you want to match dynamically
+                  const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
+                  console.log("serviceCodeToMatch",serviceCodeToMatch);
+                  console.log("this.locationData?.carrierconfiguration",this.carrierServices);
+  
+                  // Find the matching service based on ServiceCode
+                  const matchedService = this.carrierServices.find(
+                    (service) => service.ServiceCode === serviceCodeToMatch
+                  );
+  
+                  if (matchedService) {
+                    const serviceName = matchedService.ServiceName;
+                    // Push the details with the matched service name
+                    this.shipRequests.push({
+                      ...details,
+                      TrackingNumber: details?.TrackingNumber,
+                      ServiceName: serviceName, // push the dynamically found ServiceName
+                    });
+                  } else {
+                    this.shipRequests.push({
+                      ...details,
+                      TrackingNumber: details?.TrackingNumber,
+                      ServiceName: details?.CarrierDetails.ServiceName, // push the dynamically found ServiceName
+                    });
+                  }
+                }
+              });
+              // Create a Set to keep track of unique BatchIDs and Descriptions
+              const batchInfoMap = new Map<string, string>();
+  
+              this.shipRequests.forEach(record => {
+                const batchID = record.HeaderInfo.BatchID;
+                const batchDescription = record.HeaderInfo.batchDescription;
+  
+                // Add only unique BatchIDs with their description
+                if (!batchInfoMap.has(batchID)) {
+                  batchInfoMap.set(batchID, batchDescription);
+                }
+              });
+             this.filteredShipRequests = this.shipRequests;
+             console.log(" this.filteredShipRequests", this.filteredShipRequests);
+
+             this.cdr.detectChanges();
+              // Convert the Map into an array to use as dropdown options
+              // this.batchShipDetailsDropdown = Array.from(batchInfoMap).map(([batchID, batchDescription]) => {
+              //   return {
+              //     label: `${batchID} - ${batchDescription}`,
+              //     value: batchID
+              //   };
+              // });
+              // console.log(this.batchShipDetailsDropdown);
+              //this.selectedBatchID = this.batchShipDetailsDropdown?.[0]?.value; // Select the first BatchID by default
+          // this.onBatchSelect({ value: this.selectedBatchID }); // Call the method to filter based on this selection
+              this.totalRecords = validData.length;
+              this.openRecordsCount = openCount; // Add this property to track open count
+              this.shippedRecordsCount = shippedCount;
+              this.cancelledRecordsCount = cancelledCount; // Add this property to track shipped count
+              this.isDataLoaded = true;
+    }
+       // Filter out records that do not have a BatchID in HeaderInfo
+
+    });
+   
+  }
+
+//   updateDataonSave()
+//   {
+//     this.shipRequests = [];
+//     this.xfservice
+//     .getxFormRecordsByFromName('ShipRequest')
+//     .subscribe((data: any) => {
+//        // Filter out records that do not have a BatchID in HeaderInfo
+// const validData = data.filter((item: any) => {
+// const details = item.details;
+// return (
+//   details &&
+//   Object.keys(details).length > 1 && // Ensure 'details' has more than just 'id'
+//   details.HeaderInfo?.BatchID // Ensure BatchID exists in HeaderInfo
+// );
+// });
+
+//       // data.sort((a, b) => b.id - a.id);
+//       // const validData = data.filter((item: any) => {
+//       //   const details = item.details;
+//       //   return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
+//       // });
+//       // Initialize counters
+//       let openCount = 0;
+//       let shippedCount = 0;
+//       let cancelledCount = 0;
+
+//       validData.forEach((item: any) => {
+//         const details = item.details;
+
+//         // Handling Status and Open/Close logic
+//         if (details?.HeaderInfo?.Status === 'Open') {
+//           details.items = this.generateOpenItems(details);
+//           details.isOpenStatus = true;
+//           openCount++; // Increment openCount if status is 'Open'
+//         } else if (details?.HeaderInfo?.Status === 'Shipped') {
+//           details.items = this.generateItems(details);
+//           details.isOpenStatus = false;
+//           shippedCount++; // Increment shippedCount if status is 'Shipped'
+//         } else if (details?.HeaderInfo?.Status === 'Cancelled') {
+//           details.items = this.generateItems(details);
+//           details.isOpenStatus = false;
+//           cancelledCount++; // Increment shippedCount if
+//         } else {
+//           details.items = this.generateItems(details);
+//           details.isOpenStatus = false;
+//         }
+
+//         if (details?.Packages && details?.Packages.length > 0) {
+//           // Loop through all packages to find the tracking number
+//           const trackingNumber = details.Packages.find(
+//             (pkg) => pkg.TrackingNumber
+//           )?.TrackingNumber;
+//           details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
+//         }
+
+//         if (details?.CarrierDetails) {
+//           // Assuming details contains a ServiceCode you want to match dynamically
+//           const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
+//           // Find the matching service based on ServiceCode
+//           const matchedService = this.locationData?.carrierservices.find(
+//             (service) => service.ServiceCode === serviceCodeToMatch
+//           );
+
+//           if (matchedService) {
+//             const serviceName = matchedService.ServiceName;
+//             // Push the details with the matched service name
+//             this.shipRequests.push({
+//               ...details,
+//               TrackingNumber: details?.TrackingNumber,
+//               ServiceName: serviceName, // push the dynamically found ServiceName
+//             });
+//           } else {
+//             this.shipRequests.push({
+//               ...details,
+//               TrackingNumber: details?.TrackingNumber,
+//               ServiceName: details?.CarrierDetails.ServiceName, // push the dynamically found ServiceName
+//             });
+//           }
+//         }
+//       });
+//       // Create a Set to keep track of unique BatchIDs and Descriptions
+//       const batchInfoMap = new Map<string, string>();
+
+//       this.shipRequests.forEach(record => {
+//         const batchID = record.HeaderInfo.BatchID;
+//         const batchDescription = record.HeaderInfo.batchDescription;
+
+//         // Add only unique BatchIDs with their description
+//         if (!batchInfoMap.has(batchID)) {
+//           batchInfoMap.set(batchID, batchDescription);
+//         }
+//       });
+
+//       // Convert the Map into an array to use as dropdown options
+//       this.batchShipDetailsDropdown = Array.from(batchInfoMap).map(([batchID, batchDescription]) => {
+//         return {
+//           label: `${batchID} - ${batchDescription}`,
+//           value: batchID
+//         };
+//       });
+//       // const batchIds = this.shipRequests.map(item => item.HeaderInfo.BatchID);  // Extract batch IDs
+//       // this.batchShipDetailsDropdown = Array.from(new Set(batchIds)); // Remove duplicates
+//       // this.batchShipDetailsDropdown = this.shipRequests;
+//       // Store the counts in variables or use them as needed
+//       console.log(this.batchShipDetailsDropdown);
+//       this.selectedBatchID = this.selectedBatchID; // Select the first BatchID by default
+//       console.log("selectedBatchID",this.selectedBatchID);
+
+//  //this.onBatchSelect({ value: this.selectedBatchID }); // Call the method to filter based on this selection
+//   this.getLastBatchID();
+//       // this.totalRecords = validData.length;
+//       // this.openRecordsCount = openCount; // Add this property to track open count
+//       // this.shippedRecordsCount = shippedCount;
+//       // this.cancelledRecordsCount = cancelledCount; // Add this property to track shipped count
+//       // this.documentCountList = {
+//       //   totalRecords: this.totalRecords || 0,
+//       //   openRecords: this.openRecordsCount || 0,
+//       //   shippedRecords: this.shippedRecordsCount || 0,
+//       //   cancelledRecords: this.cancelledRecordsCount || 0,
+//       // };
+//       this.isDataLoaded = true;
+//     });
+//   }
 
   showSelectedRecords(): void {
     alert(this.selectedShipRequest.length);
@@ -1725,7 +1826,7 @@ readExcelFile(file: File) {
         return rowData;
       });
 
-      this.userDetails = this.userdata.getDecryptedCookie('details');
+      this.userDetails = this.userdata.getDecryptedCookie('userdetails');
       console.log(this.userDetails);
       console.log('Structured JSON Data:', structuredData);
       
@@ -1743,10 +1844,14 @@ readExcelFile(file: File) {
 
   reader.readAsBinaryString(file);
 }
+carrierAccounts: any[] = [];
+
 formatJsonPayload(sourceData: any): any {
   const currentDate = new Date();
   const formattedDate = currentDate.toISOString(); // Format to ISO string
-  const carrier = this.locationData?.carrierconfiguration.find(service => service.CarrierName === sourceData.CARRIER);
+
+
+  const carrier = this.carrierAccounts.find(service => service.CarrierName === sourceData.CARRIER);
   console.log(carrier);
 
   const payload = {
@@ -1767,16 +1872,16 @@ formatJsonPayload(sourceData: any): any {
       },
       Shipper: {
         COMPANY: "Eshipjet Software Inc.",
-        CONTACT: `${this.userDetails.FirstName} ${this.userDetails.LastName}`, // From userDetails
-        ADDRESS_LINE1: this.userDetails.Address1, // From userDetails
-        ADDRESS_LINE2: this.userDetails.Address2, // From userDetails
+        CONTACT: `${this.userDetails.FirstName} ${this.userDetails.LastName} || ''`, // From userDetails
+        ADDRESS_LINE1: this.userDetails.Address1 || '', // From userDetails
+        ADDRESS_LINE2: this.userDetails.Address2 || '', // From userDetails
         ADDRESS_LINE3: "",
-        CITY: this.userDetails.City, // From userDetails
-        STATE: this.userDetails.State, // From userDetails
-        ZIPCODE: this.userDetails.ZipCode, // From userDetails
-        COUNTRY: this.userDetails.Country, // From userDetails
-        PHONE: this.userDetails.Phone.trim(), // From userDetails, trimming whitespace
-        EMAIL: this.userDetails.Email // From userDetails
+        CITY: this.userDetails.City  || '', // From userDetails
+        STATE: this.userDetails.State  || '', // From userDetails
+        ZIPCODE: this.userDetails.ZipCode  || '', // From userDetails
+        COUNTRY: this.userDetails.Country  || '', // From userDetails
+        PHONE: this.userDetails.Phone.trim()  || '', // From userDetails, trimming whitespace
+        EMAIL: this.userDetails.Email || '' // From userDetails
     },
       ShipTo: {
           COMPANY: sourceData.SHIPTOCOMPANY, // From source
@@ -1795,15 +1900,15 @@ formatJsonPayload(sourceData: any): any {
       ShipFrom: {
         COMPANY: "Eshipjet Software Inc.",
         CONTACT: `${this.userDetails.FirstName} ${this.userDetails.LastName}`, // From userDetails
-        ADDRESS_LINE1: this.userDetails.Address1, // From userDetails
-        ADDRESS_LINE2: this.userDetails.Address2, // From userDetails
+        ADDRESS_LINE1: this.userDetails.Address1  || '', // From userDetails
+        ADDRESS_LINE2: this.userDetails.Address2  || '', // From userDetails
         ADDRESS_LINE3: "",
-        CITY: this.userDetails.City, // From userDetails
-        STATE: this.userDetails.State, // From userDetails
-        ZIPCODE: this.userDetails.ZipCode, // From userDetails
-        COUNTRY: this.userDetails.Country, // From userDetails
-        PHONE: this.userDetails.Phone.trim(), // From userDetails, trimming whitespace
-        EMAIL: this.userId // From userDetails
+        CITY: this.userDetails.City  || '', // From userDetails
+        STATE: this.userDetails.State  || '', // From userDetails
+        ZIPCODE: this.userDetails.ZipCode  || '', // From userDetails
+        COUNTRY: this.userDetails.Country  || '', // From userDetails
+        PHONE: this.userDetails.Phone.trim()  || '', // From userDetails, trimming whitespace
+        EMAIL: this.userId  || '' // From userDetails
     },
       SoldTo: {
           COMPANY: "",
@@ -1901,7 +2006,9 @@ SaveBatchShipment(type:any,data:any){
                 this.batchShipment = false;
                 this.description = '';
                 this.selectedBatchID = this.batchId;
-                this.updateDataonSave();
+                console.log("this.selectedBatchID ",this.selectedBatchID );
+                this.getUpdatedDropdownData();
+              //  this.getBatchshipmentDatabasedonID(this.batchId);
                 // this.activeTabIndex = 1;
                 // this.closeShipScreen();
               }else{
@@ -2181,60 +2288,60 @@ validateProducts(): boolean {
   return true;
 }
   filteredShipRequests: any[] = []; // Filtered data array
-  selectedBatchID: string = ''; // To store selected BatchID
+  selectedBatchID: any = ''; // To store selected BatchID
   onBatchSelect(event: any) {
      this.selectedBatchID = event.value; // Get the selected BatchID
     console.log(this.selectedBatchID);
     console.log("selectedBatchID",this.shipRequests);
-
+    this.getBatchshipmentDatabasedonID(this.selectedBatchID);
     // Filter the shipRequests based on the selected BatchID
-    this.filteredShipRequests = this.shipRequests.filter(item => {
-      return item.HeaderInfo.BatchID === this.selectedBatchID;
-    });
+  //   this.filteredShipRequests = this.shipRequests.filter(item => {
+  //     return item.HeaderInfo.BatchID === this.selectedBatchID;
+  //   });
 
-   // this.shipRequests = this.filteredShipRequests;
-   let openCount = this.filteredShipRequests.filter(x => x.HeaderInfo?.Status === 'Open').length;
-   let shippedCount =this.filteredShipRequests.filter(x => x.HeaderInfo?.Status === 'Shipped').length;
+  //  // this.shipRequests = this.filteredShipRequests;
+  //  let openCount = this.filteredShipRequests.filter(x => x.HeaderInfo?.Status === 'Open').length;
+  //  let shippedCount =this.filteredShipRequests.filter(x => x.HeaderInfo?.Status === 'Shipped').length;
 
-   if(openCount == 0)
-    {
-     this.haveOpenOrders = true;
-     this.cdr.detectChanges();
-    }
-    if(openCount > 0)
-    {
-      this.haveOpenOrders = false;
-      this.cdr.detectChanges();
-    }
-   let cancelledCount = this.filteredShipRequests.filter(x => x.HeaderInfo?.Status === 'Cancelled').length;
-   if(openCount === 0 && shippedCount === 0 )
-    {
-      this.haveOpenOrders = false;
-      this.cdr.detectChanges();
-    }
-   this.totalRecords = this.filteredShipRequests.length;
-   this.openRecordsCount = openCount; // Add this property to track open count
-   this.shippedRecordsCount = shippedCount;
-   this.cancelledRecordsCount = cancelledCount; // Add this property to track shipped count
-   this.documentCountList = {
-     totalRecords: this.totalRecords || 0,
-     openRecords: this.openRecordsCount || 0,
-     shippedRecords: this.shippedRecordsCount || 0,
-     cancelledRecords: this.cancelledRecordsCount || 0,
-   };
+  //  if(openCount == 0)
+  //   {
+  //    this.haveOpenOrders = true;
+  //    this.cdr.detectChanges();
+  //   }
+  //   if(openCount > 0)
+  //   {
+  //     this.haveOpenOrders = false;
+  //     this.cdr.detectChanges();
+  //   }
+  //  let cancelledCount = this.filteredShipRequests.filter(x => x.HeaderInfo?.Status === 'Cancelled').length;
+  //  if(openCount === 0 && shippedCount === 0 )
+  //   {
+  //     this.haveOpenOrders = false;
+  //     this.cdr.detectChanges();
+  //   }
+  //  this.totalRecords = this.filteredShipRequests.length;
+  //  this.openRecordsCount = openCount; // Add this property to track open count
+  //  this.shippedRecordsCount = shippedCount;
+  //  this.cancelledRecordsCount = cancelledCount; // Add this property to track shipped count
+  //  this.documentCountList = {
+  //    totalRecords: this.totalRecords || 0,
+  //    openRecords: this.openRecordsCount || 0,
+  //    shippedRecords: this.shippedRecordsCount || 0,
+  //    cancelledRecords: this.cancelledRecordsCount || 0,
+  //  };
     // Log the filtered data to verify
   }
 
   // Call this method when your component loads data (already in your code)
-  loadData() {
-    this.xfservice.getxFormRecordsByFromName('ShipRequest').subscribe((data: any) => {
-      // Your existing data processing logic (filtering, mapping, etc.)
-      // Filter data and push to shipRequests array
+  // loadData() {
+  //   this.xfservice.getxFormRecordsByFromName('ShipRequest').subscribe((data: any) => {
+  //     // Your existing data processing logic (filtering, mapping, etc.)
+  //     // Filter data and push to shipRequests array
 
-      // Filter the shipRequests initially if needed
-      this.filteredShipRequests = [...this.shipRequests]; // Start with all data
-    });
-  }
+  //     // Filter the shipRequests initially if needed
+  //     this.filteredShipRequests = [...this.shipRequests]; // Start with all data
+  //   });
+  // }
 
   // async shipBatchNow() {
   //  // console.log(this.filteredShipRequests);
@@ -2393,7 +2500,16 @@ async shipBatchNow() {
           }
         }
         if (foundData) {
-          this.updateDataonSave(); // Call once after all iterations
+          // this.updateDataonSave(); // Call once after all iterations
+          try {
+            // Wait for getDropdownData to complete
+            await this.getUpdatedDropdownData();
+        
+            // After dropdown data is populated, make the second API call
+           
+          } catch (error) {
+            console.error('Error fetching data:', error);
+          }
         }
 
           if(getError.length > 0)
@@ -2740,7 +2856,7 @@ async cancelShipment() {
     }
     
     // Call updateDataonSave after the for loop completes
-    this.updateDataonSave();
+   // this.updateDataonSave();
 
   } else {
     console.log('No data available.');

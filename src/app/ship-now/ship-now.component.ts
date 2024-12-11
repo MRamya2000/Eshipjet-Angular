@@ -621,7 +621,7 @@ export class ShipNowComponent {
         Notes: additionalInfoData?.Notes ?? '',
         Description: additionalInfoData?.Description ?? '',
         IsDutiable: IsDutiable ?? false,
-        InvoiceNumber: additionalInfoData?.InvoiceNo ?? '',
+        InvoiceNo: additionalInfoData?.InvoiceNo ?? '',
         SONumber: additionalInfoData?.SONo ?? '',
         PONumber: additionalInfoData?.PONo ?? '',
         // Invoices : dashboardData?.Invoices ?? '',
@@ -790,12 +790,12 @@ export class ShipNowComponent {
         CustomDecVal: internationalAddInfoData?.CustomDecVal ?? '',
         compliStatement: internationalAddInfoData?.CompliStatement ?? '',
         documentsContentType: internationalAddInfoData?.DocumentsContentType ?? '',
-        InvoiceNumber: dashboardData?.DocumentNumber ?? '',
+        InvoiceNo: dashboardData?.DocumentNumber ?? '',
       },
     };
     // Conditionally adding consolidation-related fields if they exist in dashboardData
 if (dashboardData?.Invoices) {
-  payload.HeaderInfo.InvoiceNumber = dashboardData.Invoices;
+  payload.HeaderInfo.InvoiceNo = dashboardData.Invoices;
 }
 
 if (dashboardData?.IsConsolidation !== undefined) {
@@ -1586,7 +1586,7 @@ unmatchedArray:any = [];
         Notes: additionalInfoData?.Notes ?? '',
         Description: additionalInfoData?.Description ?? '',
         IsDutiable: IsDutiable ?? false,
-        InvoiceNumber: additionalInfoData?.InvoiceNo ?? '',
+        InvoiceNo: additionalInfoData?.InvoiceNo ?? '',
         SONumber: additionalInfoData?.SONo ?? '',
         PONumber: additionalInfoData?.PONo ?? '',
         // Invoices : dashboardData?.Invoices ?? '',
@@ -1765,7 +1765,7 @@ unmatchedArray:any = [];
         CustomDecVal: internationalAddInfoData?.CustomDecVal ?? '',
         compliStatement: internationalAddInfoData?.CompliStatement ?? '',
         documentsContentType: internationalAddInfoData?.DocumentsContentType ?? '',
-        InvoiceNumber: dashboardData?.DocumentNumber ?? '',
+        InvoiceNo: dashboardData?.DocumentNumber ?? '',
       },
     };
     console.log(freightShopPayload);

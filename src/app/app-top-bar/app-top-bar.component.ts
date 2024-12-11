@@ -304,8 +304,7 @@ export class AppTopBarComponent implements OnDestroy {
     private activatedRoute: ActivatedRoute,
     private ngZone: NgZone,
     private roleService : RoleService,
-    private regcomservise:RegisterCompanyService
-
+    private regcomservise:RegisterCompanyService,
   ) {
       // Centralized theme state
   this.themeSubject = new BehaviorSubject<string>("light");
@@ -341,7 +340,8 @@ export class AppTopBarComponent implements OnDestroy {
           delete details.columnconfig;
 
           // Store the cleaned details object in the encrypted cookie for 7 days
-         // this.userData.setEncryptedCookie('details', details, 7);
+            this.userData.setEncryptedCookie('userdetails', details, 7);
+          // this.userData.setEncryptedCookie('role','Admin',7);
         } else {
           console.error('No details found in data');
         }
@@ -490,6 +490,7 @@ this.existingThemes = updatedThemes;
         console.log("roles",roles);
       });
       this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+      // console.log(" this.defaultLocationId", this.defaultLocationId);
     this.MapRoleAccessDetails();
     this.resetForm();
     const payload = {
@@ -1022,6 +1023,19 @@ this.existingThemes = updatedThemes;
           }
         })
         this.sideMenuDetails.sort((a, b) => a.orderFlow - b.orderFlow);
+//         // Assuming sideMenuDetails contains the given array
+// this.sideMenuDetails.forEach(menuItem => {
+//   if (menuItem.Name === "BatchShip") {
+//       menuItem.visible = true;
+//       menuItem.viewAccess = true;
+//       menuItem.writeAccess = true;
+//   }
+// });
+
+// console.log("Updated sideMenuDetails", this.sideMenuDetails);
+
+//         console.log("sideMenuDetails",this.sideMenuDetails);
+
         const concatRoleAccessData = {'data':this.sideMenuDetails.concat(this.masterMenuDetails), 'token': window.sessionStorage.getItem('X-Token')} 
         this.sharedService.updateMappedRoleDetails(concatRoleAccessData);
       }
