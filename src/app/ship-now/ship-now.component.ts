@@ -673,7 +673,7 @@ export class ShipNowComponent {
               Description: item?.description || item?.Description || '',
               IsDG: item?.isDG ?? null,
               UnitCost: item?.unitCost || item?.UnitCost || '',
-              UnitWeight: item?.unitWeight || pkg?.Weight || '',
+              UnitWeight: item?.UnitWeight || '',
               Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
               HTSCode: item?.HTSCode ?? '',
               ECCN: item?.ECCN ?? '',
