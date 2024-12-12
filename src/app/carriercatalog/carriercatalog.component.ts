@@ -335,6 +335,7 @@ export class CarrierCatalogComponent {
         },
         (error) => {
           console.error('Error saving carrier:', error);
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       ); 
     }
@@ -352,7 +353,7 @@ export class CarrierCatalogComponent {
           this. handleSidebarHide()
         },
         (error) => {
-  
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       );
     }

@@ -260,7 +260,7 @@ export class CostCenterComponent {
           this. handleSidebarHide()
         },
         (error) => {
-  
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       );
     }
@@ -280,7 +280,7 @@ export class CostCenterComponent {
           this. handleSidebarHide()
         },
         (error) => {
-  
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       );
     }

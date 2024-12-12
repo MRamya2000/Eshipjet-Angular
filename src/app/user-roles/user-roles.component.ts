@@ -262,7 +262,7 @@ export class UserRolesComponent implements OnInit {
           this.handleSidebarHide()
         },
         (error) => {
-
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       );
     }
@@ -282,7 +282,7 @@ export class UserRolesComponent implements OnInit {
           this.outerWaringPopup.showWarning('Roles have been updated. We are refreshing the screen to reflect the changes.', true);
         },
         (error) => {
-
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       );
     }
@@ -450,7 +450,7 @@ export class UserRolesComponent implements OnInit {
 
   validform() {
     if (!this.roleFormData.code) {
-      this.warningPopup.showWarning('Role Code is required');
+      this.warningPopup.showWarning('Role Id is required');
       return false
     } else if (!this.roleFormData.Name) {
       this.warningPopup.showWarning('Role Description is required');
