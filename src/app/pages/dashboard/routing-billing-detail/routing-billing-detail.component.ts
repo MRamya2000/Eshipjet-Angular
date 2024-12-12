@@ -172,8 +172,9 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
             this.shipment.CarrierDetails.PaymentType = selectedPayment || this.paymentTypes[0];
 
             // Call additional functions
+            const serviceName = this.shipment?.CarrierDetails?.ServiceName;
             this.onCarrierChange(selectedCarrier);
-
+            this.shipment.CarrierDetails.ServiceName = serviceName;
             // Update other fields
             if (carrierName.toLowerCase() != 'other'){
               this.shipment.CarrierDetails.ServiceName = this.carrierServiceData
@@ -233,7 +234,9 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         this.additionalOptionsFormData= {
           returnLabel: this?.returnLabel.visible ?? false
         };
+        const serviceName = this.shipment?.CarrierDetails?.ServiceName;
         this.onCarrierChange(this.shipment.CarrierDetails.Carrier);
+        this.shipment.CarrierDetails.ServiceName = serviceName;
         // this.cdr.detectChanges(); // Update view
     }
 
@@ -244,7 +247,9 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         this.cdr.detectChanges(); // Ensure view updates
     }
     if (changes['shipRates'] && this.shipRates) {
-      this.onCarrierChange({CarrierName:this.shipRates.Carrier});
+      const serviceName = this.shipment?.CarrierDetails?.ServiceName;
+      this.onCarrierChange(this.shipment?.CarrierDetails?.Carrier);
+      this.shipment.CarrierDetails.ServiceName = serviceName;
       const carrier=this.carrierData.find(item=>item.CarrierName==this.shipRates.Carrier)
       this.shipment.CarrierDetails.Carrier = carrier; // Ensure data.Carrier exists
       this.shipment.CarrierDetails.ServiceName = this.shipRates.serviceCode; // Ensure data.serviceCode exists
