@@ -27,7 +27,7 @@ export const userMaster = {
     },
     {
       "header": "Company Name",
-      "fieldName": "CompanyName",
+      "fieldName": "LocationName",
       "fieldType": "Textbox",
       "editable": false,
       "visible": true,
@@ -152,7 +152,7 @@ export const userMaster = {
   requiredMasterFormData: {
     UserId : "User ID",
     LocationId: "Location Name",
-    CompanyName: "Company Name",
+    LocationName: "Company Name",
     FirstName: "First Name",
     LastName: "Last Name",
     Phone: "Phone No",
@@ -189,25 +189,26 @@ export const userMaster = {
           bindData:true,
           isOptionLabelMapToPayLoad:false,
           cls:'user-location-id-assignment-cls',
-          bindField: ["AddressLine1", "AddressLine2", "City", "State", "ZipCode", "Country"] 
+          bindField: ["LocationName","AddressLine1", "AddressLine2", "City", "State", "ZipCode", "Country"] 
         },
         {
-          name: "CompanyName",
+          name: "LocationName",
           label: 'Company Name',
           type: 'text',
           maxLength: '35',
-          
+          editDisable: true,
         },
         {
           name: "FirstName",
           label: 'First Name',
           type: 'text',
-          
+          maxLength: '35',
         },
         {
           name: "LastName",
           label: 'Last Name',
           type: 'text',
+          maxLength: '35',
         },
         {
           name: "AddressLine1",

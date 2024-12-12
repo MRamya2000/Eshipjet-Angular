@@ -388,6 +388,7 @@ onDropdownChange(event,data:any = {}){
   if(data?.isActionable){
     let dropDownValObj = {};
     let selectedOptData = data?.options?.find(rec=>event.value == rec[data.optionValue]) || {};
+    
     if(data?.isOptionLabelMapToPayLoad){
       dropDownValObj[data?.optionValue]=event?.value;
       dropDownValObj[data?.optionLabel]=selectedOptData[data?.optionLabel];
@@ -404,21 +405,46 @@ onDropdownChange(event,data:any = {}){
       ...this.masterFormData,
       ...selectedOptData
     }
+    console.log(this.masterFormData)
   }
 
 
- if (this.ConfigKey === 'trackingrange' && data.name === 'LocationId' && data?.isActionable) {
-    
-  
-  const selectedLocationId = event.value;
+  if (
+    this.ConfigKey === 'trackingrange' &&
+    data.name === 'LocationId' &&
+    data?.isActionable
+  ) {
+    const selectedOptData =
+      data?.options?.find((rec) => event.value === rec[data.optionValue]) || {};
 
-    const filteredCarriers = this.locationMasterData.carrierconfiguration.find(
-      (carrier) => carrier.LocationId === selectedLocationId
-    );
+    const payload = {
+      filters: {
+        locationid: selectedOptData[data.optionValue], // Assuming the dropdown value maps to LocationId
+        rowstart: 0,
+        rowend: 50,
+      },
+    };
 
-    this.masterFormData.Carrier = filteredCarriers.CarrierName
-  
-}
+    this.xfservice
+      .getMasters('carrierconfiguration', payload)
+      .subscribe((response) => {
+        (response.map((data) => {
+            console.log(data)
+            console.log(this.masterFormData.CarrierName)
+            if(data.details.LocationId === selectedOptData[data.optionValue]) {
+              let reqData = this.currentMaster?.requiredMasterFormData || {};
+              for(let fieldName in reqData){
+                  if(this.masterFormData?.[fieldName] === "Carrier") {
+                     data?.optionValue == data.details.CarrierName
+                  }
+              }
+              
+              // carrierFieldName = data.details.CarrierName; 
+              
+            } 
+        }))
+      });
+  }
 }
 
 mapObjectUsingFromFields(data: any, fields: string[]): any {

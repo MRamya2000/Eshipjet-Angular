@@ -84,10 +84,10 @@ export class CarrierAccountConfigComponent {
 ];
 
 labelTypeOptions=[
+  {label:'ZPLII', value:'ZPLII'},
+  {label:'EPL2', value:'EPL2'},
   {label:'PDF', value:'PDF'},
-  {label:'PNG', value:'PNG'},
-  {label:'JPG', value:'JPG'},
-  {label:'ZPL', value:'ZPL'}
+  {label:'PNG', value:'PNG'}
 ]
   columns = [
     {
