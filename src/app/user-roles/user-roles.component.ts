@@ -357,7 +357,7 @@ export class UserRolesComponent implements OnInit {
             "writeAccess": false, 'orderFlow': '', 'headerName': 'Get Ship Method'
           },
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 2,
+          "writeAccess": false, 'orderFlow': 5,
           'allViewAccess': false, 'allWriteAccess': false, 'headerName': 'Ship Request'
         },
         "shipments": {
@@ -374,40 +374,40 @@ export class UserRolesComponent implements OnInit {
             "writeAccess": false, 'orderFlow': '', 'headerName': 'Get Ship Method'
           },
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 3
+          "writeAccess": false, 'orderFlow': 6
           , 'allViewAccess': false, 'allWriteAccess': false, 'headerName': 'Ship Now'
         },
         "quotenow": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 4, 'headerName': 'Quote Now'
+          "writeAccess": false, 'orderFlow': 7, 'headerName': 'Quote Now'
         },
         "tracknow": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 5, 'headerName': 'Track Now' 
+          "writeAccess": false, 'orderFlow': 8, 'headerName': 'Track Now' 
         },
         "manifest": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 6, 'headerName': 'Manifest'
+          "writeAccess": false, 'orderFlow': 9, 'headerName': 'Manifest'
         },
         "scanship": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 8, 'headerName': 'Scan & Ship'
+          "writeAccess": false, 'orderFlow': 10, 'headerName': 'Scan & Ship'
         },
         "rfid": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 9, 'headerName': 'RFID Nexus'
+          "writeAccess": false, 'orderFlow': 11, 'headerName': 'RFID Nexus'
         },
         "reports": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 10, 'headerName': 'Reports'
+          "writeAccess": false, 'orderFlow': 12, 'headerName': 'Reports'
         },
         "returns": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 11, 'headerName': 'Returns'
+          "writeAccess": false, 'orderFlow': 13, 'headerName': 'Returns'
         },
         "routingguide": {
           "viewAccess": false,
-          "writeAccess": false, 'orderFlow': 12, 'headerName': 'Routing Guide'
+          "writeAccess": false, 'orderFlow': 14, 'headerName': 'Routing Guide'
         },
         
         'allViewAccess': false, 'allWriteAccess': false
