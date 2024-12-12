@@ -201,7 +201,7 @@ export class AppTopBarComponent implements OnDestroy {
     {Name: 'tracknow', header:'Track Now', path: '/home/TrackShipment', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/track_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'manifest', header:'Manifest', path: '/home/Manifest', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/track_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'AES', header:'AES Direct', path: '/home/aesdirect', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/track_icon.png', icon: 'pi pi-bookmark'},
-    {Name: 'scan&ship', header:'Scan & Ship', path: '/home/quickShip', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/quickship_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'scanship', header:'Scan & Ship', path: '/home/quickShip', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/quickship_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'batchshipments', header:'Batch Ship', path: '/home/BatchShip', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/batchship_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'RFIDnexus', header:'RFID Nexus', path: '/home/rfid', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/RFID_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'DashBoards', header:'Dashboard', path: '/home/DashBoards', visible: true, viewAccess: true, writeAccess: true, img: 'assets/images/dashboard_icon.png', icon: 'pi pi-bookmark'},
