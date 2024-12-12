@@ -82,7 +82,7 @@ export const trackingRangeMaster = {
             optionValue: 'LocationId',
             isActionable: true,
             bindData:false,
-            editDisable: true
+            editDisable: true,
           },
           {
             name: "Carrier",
