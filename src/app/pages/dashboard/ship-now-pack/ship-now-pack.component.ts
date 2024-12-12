@@ -2027,7 +2027,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           UnitWeight: item.unitWeight || '',
           Dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
           HTSCode: item.HTSCode || '',
-          ECCN: '',
           UN: '',
           Class: '50',
           NMFC: '',
@@ -2041,7 +2040,13 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           Sno: 1,
           Quantity: item.totalQuantity,
           Partial: type == 'pack' ? item.partialQuantity : item.balanceQuantity,
-          Balance: 0
+          Balance: 0,
+          CountryofMFR: item?.CountryofMFR,
+          Currency: item?.Currency,
+          ECCN: item?.ECCN,
+          LicenseNo: item?.LicenseNo,
+          UOM: item?.UOM,
+
         })),
         SpecialServices: {},  // Retain special services if needed
         Weightunits: response.Weightunits || '',

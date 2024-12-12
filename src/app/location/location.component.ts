@@ -353,6 +353,7 @@ export class LocationComponent {
               },
               (error) => {
                 console.error('Error saving location:', error);
+                this.warningPopup.showWarning(error?.error?.message || error?.error);
               }
             );            // Proceed to save the location
           // } else {
@@ -368,6 +369,7 @@ export class LocationComponent {
     },
     (error) => {
       console.error('Error validating addresses:', error);
+      this.warningPopup.showWarning(error?.error?.message || error?.error);
       // Handle error from the service
     }
   );

@@ -476,6 +476,7 @@ this.existingThemes = updatedThemes;
       },
       (error) => {
         console.error('Error posting theme configuration:', error);
+        this.warningPopup.showWarning(error?.error?.message || error?.error);
       }
     );
   }
@@ -643,7 +644,7 @@ this.existingThemes = updatedThemes;
             this.handleConfigFormHide();
           }, 
           (error) => {
-            
+            this.warningPopup.showWarning(error?.error?.message || error?.error);
           }
       )
   }
@@ -661,7 +662,7 @@ this.existingThemes = updatedThemes;
       this.handleConfigFormHide();
     }, 
   (error) => {
-
+    this.warningPopup.showWarning(error?.error?.message || error?.error);
   })
   }
 
@@ -954,6 +955,7 @@ this.existingThemes = updatedThemes;
         },
         (error) => {
           console.error('Current password validation failed', error);
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       );
     } else {
@@ -1057,6 +1059,7 @@ this.existingThemes = updatedThemes;
         },
         (error) => {
           alert(error);
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       );
     } else {

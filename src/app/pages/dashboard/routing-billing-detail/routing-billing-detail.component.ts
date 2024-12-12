@@ -313,7 +313,7 @@ onCarrierChange(event) {
 
       // Manually trigger change detection to update the UI
       this.cd.detectChanges();
-      if (CarrierName.toLowerCase() == 'other'){
+      if (CarrierName?.toLowerCase() == 'other'){
         this.carrierServiceInputFieldFlag = true;
         this.shipment.CarrierDetails.ServiceName = '';
       }else{
