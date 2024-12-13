@@ -1,6 +1,7 @@
 :host {
   font-family: "Inter", sans-serif;
 }
+
 .page-wrapper {
   display: flex;
   height: 100%;
@@ -1606,7 +1607,9 @@ body {
 .gallery-thumbnails {
   display: none !important;
 }
-
+.bot-response-message{
+  margin-top:20px;
+}
 .bot-response-title {
   display: flex;
   align-items: center;
@@ -1950,7 +1953,7 @@ body {
 
 .shadow-darktheme {
   &:hover {
-    box-shadow: 0 4px 8px rgba(128, 128, 128, 0.2);
+    box-shadow: 0 4px 15px rgba(244, 244, 244, 0.2);
   }
 }
 
