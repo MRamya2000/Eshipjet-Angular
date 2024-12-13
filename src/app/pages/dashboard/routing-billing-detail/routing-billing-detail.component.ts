@@ -52,7 +52,9 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   additionalOptionsFormData: any = {
     returnLabel: this?.returnLabel.visible ?? false
   };
-  additionalOptionPopupData: any = {};
+  additionalOptionPopupData: any = {
+    ...FedExPopupFieldActionItems
+  };
   isConsLoaded: boolean = false;
   costCenter: any = [];
   thirdPartyFlag: boolean;
@@ -199,6 +201,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
 
         if (changes['shipFromData'] && changes['shipFromData'].previousValue != null) {
             this.additionalOptionPopupData = {
+              ...this.additionalOptionPopupData,
                 returnLabel: structuredClone(this.shipFromData)
             };
             this.additionalOptPopupData.emit(this.additionalOptionPopupData);
