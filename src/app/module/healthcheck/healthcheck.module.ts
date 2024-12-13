@@ -7,6 +7,10 @@ import { DropdownModule } from 'primeng/dropdown';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TableModule } from 'primeng/table';
 import { PaginatorModule } from 'primeng/paginator';
+import { PrimeIcons } from 'primeng/api';
+import { ButtonModule } from 'primeng/button';
+import { DialogModule } from 'primeng/dialog';
+import { SidebarModule } from 'primeng/sidebar';
 
 
 @NgModule({
@@ -20,7 +24,10 @@ import { PaginatorModule } from 'primeng/paginator';
     FormsModule,
     TableModule,
     PaginatorModule,
-    HealthcheckRoutingModule
+    HealthcheckRoutingModule,
+    ButtonModule,
+    DialogModule,
+    SidebarModule
   ]
 })
 export class HealthcheckModule { }
