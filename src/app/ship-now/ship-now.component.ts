@@ -621,7 +621,7 @@ export class ShipNowComponent {
         Notes: additionalInfoData?.Notes ?? '',
         Description: additionalInfoData?.Description ?? '',
         IsDutiable: IsDutiable ?? false,
-        InvoiceNumber: additionalInfoData?.InvoiceNo ?? '',
+        InvoiceNo : additionalInfoData?.InvoiceNo ?? '',
         SONumber: additionalInfoData?.SONo ?? '',
         PONumber: additionalInfoData?.PONo ?? '',
         // Invoices : dashboardData?.Invoices ?? '',
@@ -795,6 +795,8 @@ export class ShipNowComponent {
         compliStatement: internationalAddInfoData?.CompliStatement ?? '',
         documentsContentType: internationalAddInfoData?.DocumentsContentType ?? '',
         InvoiceNo: dashboardData?.DocumentNumber ?? '',
+        InvoiceNumber: dashboardData?.DocumentNumber ?? '',
+
       },
     };
     // Conditionally adding consolidation-related fields if they exist in dashboardData
