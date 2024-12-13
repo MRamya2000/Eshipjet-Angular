@@ -363,6 +363,10 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             Currency:  packProduct?.[j]?.Currency || '',
             LicenseNo :  packProduct?.[j]?.LicenseNo  || '',
             ECCN :  packProduct?.[j]?.ECCN  || '',
+            Dimension: packProduct?.[j]?.Dimension  || packProduct?.[j]?.dimension || '',
+            Category:  packProduct?.[j]?.Category  || '',
+            Class:  packProduct?.[j]?.Class  || '',
+            NMFC:  packProduct?.[j]?.NMFC  || '',
           };
           packProductList.push(newPack);
         }
@@ -1468,7 +1472,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         product: item.product,
         description: item.description,
         epc: item.epc,
-        dimension: item.dimension,
+        dimension: item.dimension || item.Dimension,
         totalQuantity: parseInt(item.totalQuantity, 10), // Ensure it's a number
         balanceQuantity: item.partialQuantity,          // Initialize with partial quantity
         partialQuantity: 0,                             // Reset to 0
@@ -1481,7 +1485,10 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         ECCN: item?.ECCN || '',
         HTSCode: item?.HTSCode || '',
         unitCost: item?.unitCost || '',
-        unitWeight: item?.unitWeight || ''
+        unitWeight: item?.unitWeight || '',
+        Category:  item?.Category  || '',
+        Class:  item?.Class  || '',
+        NMFC:  item?.NMFC  || '',
       });
     });
   
