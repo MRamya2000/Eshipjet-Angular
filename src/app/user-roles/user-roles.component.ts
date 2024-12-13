@@ -112,7 +112,7 @@ export class UserRolesComponent implements OnInit {
   moduleList: any[];
   xLocationId: any;
   rolesRefreshFlag: boolean = false;
-  masterEditAccessFlag: any;
+  masterEditAccessFlag: any = true;
   MasterButtonLabel = 'View';
   
   constructor(private xfservice: ERPSHIPService,
@@ -130,7 +130,7 @@ export class UserRolesComponent implements OnInit {
     this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     const navigation = this.masterAccessData.getState();
     if (navigation && navigation['roleData']) {
-      this.masterEditAccessFlag = navigation['roleData'].writeAccess;
+      this.masterEditAccessFlag = true; //navigation['roleData'].writeAccess;
     }
     const payload = {
       "locationid": this.xLocationId,
