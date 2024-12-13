@@ -734,24 +734,6 @@ export class CopilotchatbotService {
     setTimeout(() => this.conversation.next([userMessage]), 200);
 
     if (msg.toLowerCase().includes('png')) return;
-<<<<<<< Updated upstream
-
-    // this.askQuestion(msg).subscribe({
-    //   next: (data) => {
-    //     if (
-    //       data.hasOwnProperty('type') &&
-    //       data.type === 'RATE' &&
-    //       !this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship'])
-    //     ) {
-    //       this.processFreightShop(data.message);
-    //       this.checkspc = hasSpaces;
-    //     }
-        
-    //   },
-    // });
-
-=======
->>>>>>> Stashed changes
     if (msgwords[0].toLowerCase() === 'shipto') {
       // Normalize the message to check for spaces or formatting
       if (msg.toLowerCase().includes('ship to')) {
