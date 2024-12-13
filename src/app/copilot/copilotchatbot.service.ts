@@ -632,6 +632,7 @@ export class CopilotchatbotService {
     const url = `${this.cubiscanUrl}/csMeasure`; // Replace with the actual endpoint route
     return this.http.get(url);
   }
+  labelId: string = '';
   ////////////////////////////End Paccurate Changes///////////////////////////////////
   askQuestion(question: string): Observable<any> {
     // Set headers
@@ -648,6 +649,7 @@ export class CopilotchatbotService {
       node_endpoint: nodeEndpoint, // Node endpoint
       carrier_endpoint: carrierEndpoint, // Carrier endpoint
       'X-Token': token, // Token passed as part of the request body if needed
+      document_number: this.labelId
     };
     // const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
     const url = `http://localhost:3000/shippercopilotai/execute-query`;
@@ -732,21 +734,6 @@ export class CopilotchatbotService {
     setTimeout(() => this.conversation.next([userMessage]), 200);
 
     if (msg.toLowerCase().includes('png')) return;
-
-    // this.askQuestion(msg).subscribe({
-    //   next: (data) => {
-    //     if (
-    //       data.hasOwnProperty('type') &&
-    //       data.type === 'RATE' &&
-    //       !this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship'])
-    //     ) {
-    //       this.processFreightShop(data.message);
-    //       this.checkspc = hasSpaces;
-    //     }
-        
-    //   },
-    // });
-
     if (msgwords[0].toLowerCase() === 'shipto') {
       // Normalize the message to check for spaces or formatting
       if (msg.toLowerCase().includes('ship to')) {
@@ -1196,7 +1183,11 @@ export class CopilotchatbotService {
                 'shipping-label'
               ),
             ]);
-          } else if (data.hasOwnProperty('type') && data.type === 'RATE') {
+          } else if (data.hasOwnProperty('type') && data.type === 'CANCEL') {
+            const content = data.message;
+            this.conversation.next([
+              new Message('bot', content, 'custom-text'),
+            ]);
             // do nothing as it is handled else where
           } else if (data.status === false) {
             const content = data.message;
