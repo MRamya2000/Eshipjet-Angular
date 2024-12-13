@@ -651,8 +651,8 @@ export class CopilotchatbotService {
       'X-Token': token, // Token passed as part of the request body if needed
       document_number: this.labelId
     };
-    // const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
-    const url = `http://localhost:3000/shippercopilotai/execute-query`;
+    const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
+    // const url = `http://localhost:3000/shippercopilotai/execute-query`;
 
     // Call the Node.js API (localhost) without a token
     return this.http.post<any>(url, body, { headers });
