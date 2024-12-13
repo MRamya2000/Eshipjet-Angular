@@ -161,10 +161,10 @@
             <ul class="menu-items-css rightline" style="list-style-type: none; padding-left: 0px;">
               <li role="menuitem" *ngFor="let master of transform(masterMenuDetails); let i = index" class="menu-item">
                 <div class="vertical-line" *ngIf="i % 3 != 0"></div>
-                <a  *ngIf="master.masterName != 'DefaultConfiguration' && master.masterName != 'CompanySettings'" (click)="reloadCurrentRoute(master)">
+                <a  *ngIf="master.masterName != 'defaultconfiguration' && master.masterName != 'CompanySettings'" (click)="reloadCurrentRoute(master)">
                   <span>{{ master.header }}</span>
                 </a>
-                <a *ngIf="master.masterName == 'DefaultConfiguration'" (click)="openDefaultConfig()"><span>{{master.header}}</span></a>
+                <a *ngIf="master.masterName == 'defaultconfiguration'" (click)="openDefaultConfig()"><span>{{master.header}}</span></a>
                 <a *ngIf="master.masterName == 'CompanySettings'" (click)="openCompanySettings()"><span>{{master.header}}</span></a>
               </li>
             </ul>

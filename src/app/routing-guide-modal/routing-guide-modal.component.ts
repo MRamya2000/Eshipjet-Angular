@@ -95,13 +95,24 @@ export class RoutingGuideModalComponent {
     
   ) {
     // Initialize with current date
-    this.xfservice.getLocationMasterData().subscribe((data) => {
 
+    const payload = {
+      "locationid": this.locationId,
+      "formname":"shiprequest",
+      "type":"modules",
+      "defaultmodules": [
+        "countrylist",
+        'carrierconfiguration'
+
+      ]
+    }
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+ 
       this.countryOptions = data.countrylist;
 
-      this.carrierData = data?.carriers.filter((x: any) => x.LocationId == data['xLocationId']);
+      this.carrierData = data?.carrierconfiguration.filter((x: any) => x.LocationId == data['xLocationId']);
       this.carrierData=this.sortByField(this.carrierData,'CarrierName');
-      this.allCarrierServicesData = data?.carrierservices.filter((x: any) => x.LocationId == data['xLocationId']);
+      this.allCarrierServicesData = data?.carrierconfiguration?.flatMap(item => item.carrierServices);
     
     });
       
