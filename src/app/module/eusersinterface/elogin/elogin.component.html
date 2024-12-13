@@ -1,0 +1,174 @@
+
+<div class="login-container">
+    <div class="companyTittleSec">
+        <h1 *ngIf="true">Eshipjet.ai Elogin Portal</h1>
+        <!-- <img class="JPMorgan" src="assets/images/titlelogo.png" alt="jpmorganfont" style="height: inherit;" /> -->
+    </div>
+
+    <div class="mid-section-css">
+        <div class="grid m-0">
+            <div class="col-6 pt-0 pb-0 pl-0 pr-0">
+        <div class="login-fields-container1">
+            <img src="assets/images/loginlogo.png" alt="ShipperCopilot Logo" class="copilotlogo">
+        </div>
+    </div>
+    <div class="col-6 pt-0 pb-0 pl-0 pr-0">
+        <div class="login-fields-container">
+            <div class="login-form-container">    
+                <div class="box">
+                    <!-- <fieldset class="fieldset-custom">
+                        <legend class="legend-custom">Ship Smart, Ship Secure</legend>
+                        <div class="fieldsdiv">
+                           
+                        </div>
+                    </fieldset> -->
+                    <div class="first">
+                        <fieldset class="fieldset-custom">
+                            <legend class="legend-custom">Ship Smart, Ship Secure</legend>
+                            <div class="fieldsdiv">
+                                <div class="flex flex-column gap-2">
+                                    <label for="username" class="userlabel">Email or Phone number</label>
+                                    <input pInputText id="username" aria-describedby="username-help" class="userfield" [(ngModel)]="payload.email" />
+                                </div>
+                                <div class="flex flex-column gap-2">
+                                    <label for="password" class="pwd">Password</label>
+                                    <input id="password" [(ngModel)]="payload.password" [type]="!showPassword ? 'password' : 'text'" placeholder=" " pInputText (keydown.enter)="processlogin()">
+                                    <i class="pi eye-icon" [ngClass]="!showPassword ? 'pi-eye-slash' : 'pi-eye'" (click)="togglePassword()"></i>
+                                </div>
+                            </div>
+                    
+                            <button class="signIn-btn" (click)="processlogin()">
+                                Log In
+                            </button>
+                    
+                            <div class="checkbox-container">
+                                <input type="checkbox" class="chk" id="rememberme">
+                                <label for="rememberme">Remember me</label>
+                            </div>
+                    
+                            <hr style="width: 81%; text-align: center; margin-left: 62px; color:#ddd;">
+                    
+                            <div class="forgot-password">
+                                <a (click)="openRegister()" class="forgot">Register Now</a>
+                            </div>
+                        </fieldset>
+                    </div>
+                    
+                    
+                </div>
+                           
+            </div>
+                <!-- <div class="ssoLoginSec">
+                    <h4><span>OR</span></h4>
+                    
+                <button class="signIn-btn ssoBgcolor">
+                    Log in with SSO
+                </button>
+                </div>  -->
+                
+        </div>
+    </div>
+    </div>
+    <div class="footer-container">
+        <div class="version" style="font-size: 11px;">Version: 6.4</div>
+        <div class="copyright-content">
+            &copy; 2024 eshipjet.ai, Inc. All rights reserved.
+        </div>     
+        <div><a href="#" class="privacy">Privacy</a>
+        <a href="#" class="unitedstates">United States</a></div>
+    </div>
+</div>
+
+<p-dialog [(visible)]="openRegisterFormDialog" [style]="{ width: '70%' }" header="Register" [modal]="true"
+    styleClass="p-fluid">
+    <p-header>Register</p-header>
+    <form #registerForm="ngForm" (ngSubmit)="saveregister(registerForm)" novalidate>
+        <div class="card">
+            <div class="grid p-fluid mt-3">
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="text" id="company" pInputText [(ngModel)]="newcompany.company_name"
+                            name="company" #company="ngModel" required>
+                        <label for="company">Company Name</label>
+                    </span>
+                    <small *ngIf="company.invalid && company.touched" class="p-error">Company Name is required.</small>
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="text" id="contact" pInputText [(ngModel)]="newcompany.first_name"
+                            name="firstname" #firstname="ngModel" required>
+                        <label for="contact">First Name</label>
+                    </span>
+                    <small *ngIf="firstname.invalid && firstname.touched" class="p-error">First Name is required.</small>
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="text" id="Addrln1" pInputText [(ngModel)]="newcompany.last_name"
+                            name="lastname" #lastname="ngModel" required>
+                        <label for="Addrln1">Last Name</label>
+                    </span>
+                    <small *ngIf="lastname.invalid && lastname.touched" class="p-error">Last Name is required.</small>
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="text" id="addrln2" pInputText [(ngModel)]="newcompany.job_title"
+                            name="jobtitile" #jobtitile="ngModel" required>
+                        <label for="addrln2">Job Title</label>
+                    </span>
+                    <small *ngIf="jobtitile.invalid && jobtitile.touched" class="p-error">Job Title is required.</small>
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="email" id="e-mail" pInputText [(ngModel)]="newcompany.email"
+                            name="email" #email="ngModel" required email>
+                        <label for="e-mail">E-mail</label>
+                    </span>
+                    <small *ngIf="email.invalid && email.touched" class="p-error">
+                        A valid Email is required.
+                    </small>
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="tel" id="phoneno" pInputText [(ngModel)]="newcompany.phone_number"
+                            name="phoneno" #phoneno="ngModel" required pattern="^[0-9]{10}$">
+                        <label for="phoneno">Phone Number</label>
+                    </span>
+                    <small *ngIf="phoneno.invalid && phoneno.touched" class="p-error">
+                        Phone Number must be 10 digits.
+                    </small>
+                </div>
+
+                <!-- <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="tel" id="phoneno" pInputText [(ngModel)]="newcompany.password"
+                            name="phoneno" #phoneno="ngModel" required pattern="^[0-9]{10}$">
+                        <label for="phoneno">Password</label>
+                    </span>
+                    <small *ngIf="phoneno.invalid && phoneno.touched" class="p-error">
+                        Password is required.
+                    </small>
+                </div> -->
+
+
+                <div class="field col-12 md:col-6">
+                    <span class="p-float-label">
+                        <input type="number" id="country" pInputText [(ngModel)]="newcompany.warehouse_count"
+                            name="warehousecount" #warehousecount="ngModel" required min="1">
+                        <label for="country">Number of Plants/ Warehouses / Locations</label>
+                    </span>
+                    <small *ngIf="warehousecount.invalid && warehousecount.touched" class="p-error">
+                        Must be at least 1.
+                    </small>
+                </div>
+            </div>
+            <button label="Register" class="buttonCreate" [disabled]="registerForm.invalid" type="submit">Create Company</button>
+        </div>
+    </form>
+</p-dialog>
+
+<app-warning-popup></app-warning-popup>

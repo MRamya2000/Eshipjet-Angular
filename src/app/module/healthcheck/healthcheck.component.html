@@ -1,0 +1,139 @@
+<div class="health-check-container">
+    <!-- Header Section -->
+    <div class="header-section">
+      <h1 class="page-title">Health Check</h1>
+      <div class="environment-selector">
+        <label for="environment">Environment:</label>
+        <p-dropdown
+          [options]="environments"
+          [(ngModel)]="selectedEnvironment"
+          (onChange)="loadCarriers()"
+          placeholder="Select Environment"
+          class="environment-dropdown"
+        ></p-dropdown>
+      </div>
+    </div>
+  
+    <!-- Cards for Status Summary -->
+    <div class="status-summary">
+      <div class="status-card failure-card">
+        <div class="card-content">
+          <h3 class="card-title">{{ totalFailures }}</h3>
+          <p class="card-subtitle">Failures</p>
+        </div>
+      </div>
+      <div class="status-card warning-card">
+        <div class="card-content">
+          <h3 class="card-title">{{ totalWarnings }}</h3>
+          <p class="card-subtitle">Warnings</p>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Filter Section -->
+    <div class="filter-section">
+      <div class="status-filter">
+        <label for="statusFilter">Status:</label>
+        <p-dropdown
+          [options]="statusOptions"
+          [(ngModel)]="selectedStatus"
+          placeholder="All"
+          (onChange)="filterByStatus()"
+          class="status-dropdown"
+        ></p-dropdown>
+      </div>
+      <button pButton type="button" label="Refresh All" class="refresh-button" (click)="refreshAll()"></button>
+    </div>
+  
+    <!-- Carrier Table -->
+    <div class="table-container">
+        <p-table
+          [value]="carriers"
+          [paginator]="true"
+          [rows]="5"
+          [responsiveLayout]="'scroll'"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th></th>
+              <th>Logo</th>
+              <th>Carrier Name</th>
+              <th>Status</th>
+              <th>Last Checked</th>
+              <th>Action</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-carrier>
+            <tr>
+              <!-- Expand/Collapse Button -->
+              <td>
+                <button
+                  pButton
+                  type="button"
+                  icon="pi"
+                  [ngClass]="{
+                    'pi-chevron-right': !carrier.expanded,
+                    'pi-chevron-down': carrier.expanded
+                  }"
+                  (click)="toggleCarrier(carrier)"
+                  class="expand-button"
+                ></button>
+              </td>
+              <td><img [src]="carrier.logo" alt="Logo" class="carrier-logo" /></td>
+              <td>{{ carrier.name }}</td>
+              <td>
+                <span
+                  [ngClass]="{
+                    'status-success': carrier.status === 'Success',
+                    'status-warning': carrier.status === 'Warning',
+                    'status-error': carrier.status === 'Error'
+                  }"
+                  class="status-badge"
+                >
+                  {{ carrier.status }}
+                </span>
+              </td>
+              <td>{{ carrier.lastChecked }}</td>
+              <td>
+                <button
+                  pButton
+                  type="button"
+                  icon="pi pi-refresh"
+                  class="retry-button"
+                  (click)="retryCarrier(carrier)"
+                ></button>
+              </td>
+            </tr>
+      
+            <tr *ngIf="carrier.expanded">
+                <ng-container *ngFor="let service of carrier.services">
+                  <tr>
+                      <div class="service-card">
+                        <div class="service-info">
+                          <h4 class="service-name">{{ service.name }}</h4>
+                          <p class="service-status">
+                            <span>Status:</span>
+                            <span [class]="service.status === 'Healthy' ? 'status-healthy' : 'status-warning'">
+                              {{ service.status }}
+                            </span>
+                          </p>
+                          <p class="service-checked">
+                            <span>Last Checked:</span> {{ service.lastChecked }}
+                          </p>
+                        </div>
+                        <div class="service-actions">
+                          <button class="btn-details">View Details</button>
+                          <button class="btn-recheck">Recheck</button>
+                        </div>
+                      </div>
+                  </tr>
+                </ng-container>
+              </tr>
+              
+              
+          </ng-template>
+        </p-table>
+      </div>
+      
+  </div>
+  
