@@ -1675,19 +1675,19 @@ export class CopilotchatbotService {
             // Mapping ItemsInfo from response to package structure
             const newPackages = [{
               ItemsInfo: res.ItemsInfo.map((item) => ({
-                ItemNo: '', // Update with your logic
-                ProductNo: item.product,
-                Description: item.Description || '', // Map Description if available
+                ItemNo: item?.ItemNo || '', // Update with your logic
+                ProductNo: item?.product,
+                Description: item?.Description || '', // Map Description if available
                 IsDG: false,
-                UnitCost: '', // Map UnitCost if needed
-                UnitWeight: item.UnitWeight || '',
+                UnitCost: item?.UnitCost || '', // Map UnitCost if needed
+                UnitWeight: item?.UnitWeight || '',
                 Dimension:
                   item.Dimension === 'Select'
                     ? ''
-                    : item.Dimension?.match(/\(([^)]+)\)/)?.[1] ||
-                    item.Dimension, // Map Dimension if available
-                HTSCode: '',
-                ECCN: '',
+                    : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] ||
+                      item.Dimension), // Map Dimension if available
+                HTSCode: item?.HTSCode || '',
+                ECCN: item?.ECCN || '',
                 UN: '',
                 Class: '50',
                 NMFC: '',
@@ -1699,9 +1699,13 @@ export class CopilotchatbotService {
                 LocationId: '',
                 id: 1,
                 Sno: 1,
-                Quantity: item.totalQuantity,
-                Partial: item.partialQuantity,
-                Balance: item.balanceQuantity,
+                Quantity: item?.totalQuantity,
+                Partial: item?.partialQuantity,
+                Balance: item?.balanceQuantity,
+                CountryofMFR: item?.CountryofMFR || '',
+                Currency: item?.Currency || '',
+                LicenseNo: item?.LicenseNo || '',
+                UOM: item?.UOM || '',
               })),
               SpecialServices: {},  // Retain special services if needed
               Weightunits: res?.Weightunits || 'LBS',
