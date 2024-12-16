@@ -107,18 +107,6 @@ let fedExFields = [
     cls: "",
   },
   {
-    name: "homeDelivery",
-    label: "Home Delivery",
-    type: "checkbox",
-    cls: "check-container",
-  },
-  {
-    name: "homeDeliveryDate",
-    label: "Home Delivery Date",
-    type: "date",
-    cls: "",
-  },
-  {
     name: "saturdayPickup",
     label: "Saturday Pickup",
     type: "checkbox",
@@ -153,12 +141,76 @@ let fedExFields = [
     label: "Alcohol",
     type: "checkbox",
     cls: "check-container",
+  },{
+    name: "homeDelivery",
+    label: "Home Delivery",
+    type: "checkbox",
+    cls: "check-container",
+    action: true,
+    actionCls: "icon-cls",
+    popupTitle: "homeDelivery",
+    popupCls: "holdlocPopUp",
+    popupFields: [
+      {
+        fields: [
+          {
+            label: "Phone number",
+            type: "text",
+            value: "",
+            name: "phoneNumber",
+            parentName: "homeDelivery",
+          },
+          {
+            label: "Delivery Date",
+            name: "deliveryDate",
+            type: "date",
+            value: "",
+            parentName: "homeDelivery",
+          },{
+            label: "Premium type",
+            name: "premiumType",
+            type: "dropdown",
+            value: "",
+            options: [
+              { label: "APPOINTMENT", value: "APPOINTMENT" },
+              { label: "DATE CERTAIN", value: "DATE_CERTAIN" },
+              { label: "EVENING", value: "EVENING" },
+            ],
+            parentName: "homeDelivery",
+          },
+        ],
+      },
+    ],
   },
   {
     name: "dryIceOnly",
-    label: "Dry Ice Only",
+    label: "Dry Ice",
     type: "checkbox",
     cls: "check-container",
+    action: true,
+    actionCls: "icon-cls",
+    popupTitle: "Dry Ice",
+    popupCls: "holdlocPopUp",
+    popupFields: [
+      {
+        fields: [
+          {
+            label: "Total Weight",
+            type: "text",
+            value: "",
+            name: "totalWeight",
+            parentName: "dryIceOnly",
+          },
+          {
+            label: "Total Number of Packages",
+            name: "totalPackages",
+            type: "text",
+            value: "",
+            parentName: "dryIceOnly",
+          }
+        ],
+      },
+    ],
   },
   {
     name: "cod",
@@ -216,8 +268,9 @@ let fedExFields = [
             value: "",
             options: [
               { label: "Any", value: "Any" },
-              { label: "Guarenteed Funds", value: "GuarenteedFunds" },
-              { label: "Cash", value: "Cash" },
+              { label: "GUARANTEED FUNDS", value: "GUARANTEED_FUNDS" },
+              { label: "COMPANY CHECK", value: "COMPANY_CHECK" },
+              { label: "PERSONAL CHECK", value: "PERSONAL_CHECK" },
             ],
             parentName: "cod",
           },
@@ -488,7 +541,7 @@ let fedExFields = [
             parentName: "brokerSelect",
           },
           {
-            label: " Tin Type",
+            label: "Tin Type",
             name: "TinType",
             type: "dropdown",
             value: "",
@@ -532,6 +585,22 @@ let fedExFields = [
             name: "companyName",
             type: "text",
             value: "",
+            parentName: "holdAtLocation",
+          },
+          {
+            label: "Location Type",
+            name: "locationType",
+            type: "dropdown",
+            value: "",
+            options: [
+              { label: "FEDEX AUTHORIZED SHIP CENTER", value: "FEDEX_AUTHORIZED_SHIP_CENTER" },
+              { label: "FEDEX OFFICE", value: "FEDEX_OFFICE" },
+              { label: "FEDEX SELF SERVICE LOCATION", value: "FEDEX_SELF_SERVICE_LOCATION" },
+              { label: "FEDEX STAFFED", value: "FEDEX_STAFFED" },
+              { label: "RETAIL ALLICANCE LOCATION", value: "RETAIL_ALLICANCE_LOCATION" },
+              { label: "FEDEX GROUND TERMINAL", value: "FEDEX_GROUND_TERMINAL" },
+              { label: "FEDEX ONSITE", value: "FEDEX_ONSITE" },
+            ],
             parentName: "holdAtLocation",
           },
 
@@ -789,11 +858,22 @@ export const fedExRequirePopupfields = {
     country: "Country",
     phoneNo: "Phone No",
   },
+  homeDelivery:{
+    phoneNumber:'Phone Number',
+    deliveryDate:'Delivery Date',
+    premiumType:'Premium Type'
+  },
+  dryIceOnly:{
+    totalWeight: "Total Weight",
+    totalPackages:"Total Number of Packages"
+  }
 };
 export const FedExPopupFieldActionItems={
   returnLabel:{},
   holdAtLocation:{},
   brokerSelect:{},
-  cod:{}
+  cod:{},
+  dryIceOnly:{},
+  homeDelivery:{}
 }
 export default fedExFields;
