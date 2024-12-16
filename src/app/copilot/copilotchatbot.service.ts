@@ -1659,10 +1659,12 @@ export class CopilotchatbotService {
           partialQuantity: product.balanceQuantity,
         })),
         SpecialServices: {},
-        Weightunits: 'LBS', // Set the total weight, rounded to 2 decimal places
-        DimensionUnits: dimensionUnits, // Use dimension units from the first product
+        Weight: totalWeight.toFixed(2), // Set the total weight, rounded to 2 decimal places
+        Weightunits: "LB",
         id: this.idforHU,
+        HU: this.idforHU,
         IsInternal: true,
+        DimensionUnits: dimensionUnits, // Use dimension units from the first product
       };
 
       this.ShipNowService.packAllItems(payload).subscribe(
@@ -1671,51 +1673,49 @@ export class CopilotchatbotService {
           let res = JSON.parse(response);
           if (res && res.ItemsInfo) {
             // Mapping ItemsInfo from response to package structure
-            const newPackages = res.ItemsInfo.map((item) => ({
-              ItemsInfo: [
-                {
-                  ItemNo: '', // Update with your logic
-                  ProductNo: item.product,
-                  Description: item.Description || '', // Map Description if available
-                  IsDG: false,
-                  UnitCost: '', // Map UnitCost if needed
-                  UnitWeight: item.UnitWeight || '',
-                  Dimension:
-                    item.Dimension === 'Select'
-                      ? ''
-                      : item.Dimension?.match(/\(([^)]+)\)/)?.[1] ||
-                        item.Dimension, // Map Dimension if available
-                  HTSCode: '',
-                  ECCN: '',
-                  UN: '',
-                  Class: '50',
-                  NMFC: '',
-                  Category: '',
-                  IsSerial: null,
-                  IsBatch: null,
-                  IsStackable: null,
-                  IsActive: true,
-                  LocationId: '',
-                  id: 1,
-                  Sno: 1,
-                  Quantity: item.totalQuantity,
-                  Partial: item.partialQuantity,
-                  Balance: item.balanceQuantity,
-                },
-              ],
-              SpecialServices: {},
+            const newPackages = [{
+              ItemsInfo: res.ItemsInfo.map((item) => ({
+                ItemNo: item?.ItemNo || '', // Update with your logic
+                ProductNo: item?.product,
+                Description: item?.Description || '', // Map Description if available
+                IsDG: false,
+                UnitCost: item?.UnitCost || '', // Map UnitCost if needed
+                UnitWeight: item?.UnitWeight || '',
+                Dimension:
+                  item.Dimension === 'Select'
+                    ? ''
+                    : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] ||
+                      item.Dimension), // Map Dimension if available
+                HTSCode: item?.HTSCode || '',
+                ECCN: item?.ECCN || '',
+                UN: '',
+                Class: '50',
+                NMFC: '',
+                Category: '',
+                IsSerial: null,
+                IsBatch: null,
+                IsStackable: null,
+                IsActive: true,
+                LocationId: '',
+                id: 1,
+                Sno: 1,
+                Quantity: item?.totalQuantity,
+                Partial: item?.partialQuantity,
+                Balance: item?.balanceQuantity,
+                CountryofMFR: item?.CountryofMFR || '',
+                Currency: item?.Currency || '',
+                LicenseNo: item?.LicenseNo || '',
+                UOM: item?.UOM || '',
+              })),
+              SpecialServices: {},  // Retain special services if needed
               Weightunits: res?.Weightunits || 'LBS',
-              DimensionUnits: res?.DimensionUnits || 'IN' || '',
-              Sno: 1,
-              HU: res.HU, // Example HU, map as needed
-              Weight: totalWeight.toString(),
-              Dimension:
-                res.ItemsInfo?.[0]?.Dimension === 'Select'
-                  ? ''
-                  : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] ||
-                    res.ItemsInfo?.[0]?.Dimension, // Add dimension from response if available
-              PackageSpecialServiceTyeps: [],
-            }));
+              DimensionUnits: res?.DimensionUnits || '',
+              Sno: 1,  // Adjust as needed
+              HU: res.HU || res.id || this.idforHU,
+              Weight: res.Weight ? (res.Weight.toString() || totalWeight.toString()) : '0',
+              Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension,
+              PackageSpecialServiceTyeps: []
+            }];
 
             // Copying current shipment data
             console.log(shipmentData);
