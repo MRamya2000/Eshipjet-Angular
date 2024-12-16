@@ -448,3 +448,15 @@
   width: 100% !important;
   margin-right: 12px;
 }
+
+
+.disable-custom-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70%;
+  background-color: transparent;
+  z-index: 1000;
+  margin-top: 9.5%;
+}

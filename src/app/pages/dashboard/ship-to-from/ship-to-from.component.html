@@ -56,7 +56,7 @@
               <div class="col-6 p-0">
                 <div class="form-group">
                   <label for="stateFrom">State / Province</label>             
-                  <input (ngModelChange)="onInputChange()" pInputText id="State" maxlength="3" [(ngModel)]="shipment.ShipFrom.STATE" />
+                  <input (ngModelChange)="onInputChange()" pInputText id="State" maxlength="3" [(ngModel)]="shipment.ShipFrom.STATE" [disabled]="isDisabled"/>
                 </div>
               </div>
             </div>
@@ -215,3 +215,5 @@
 
 <app-warning-popup></app-warning-popup>
 <div *ngIf="showOverlay" class="custom-overlay"></div>
+<div *ngIf="disabledOverlay" class="disable-custom-overlay"></div>
+

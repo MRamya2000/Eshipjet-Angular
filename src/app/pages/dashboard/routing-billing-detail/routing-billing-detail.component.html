@@ -51,7 +51,7 @@
           <div class="grid">
             <div class="form-group col-5">
               <label for="Freight">Freight</label>
-              <input  id="Freight" type="number" (keypress)="validateInput($event)"  min="0" pInputText class="form-control" />
+              <input  id="Freight" type="number" step="0.1" (keypress)="validateInput($event)"  min="0" pInputText class="form-control" />
             </div>
 
             <div class="form-group col-4">
@@ -283,6 +283,8 @@
 
 </div>
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
+<div *ngIf="disabledOverlay" class="disable-custom-overlay"></div>
+
 
 <!-- [(ngModel)]="[this.selectedCarrier+'ActionData'][field?.parentName][field?.name]" -->
 <!-- [(ngModel)]="additionalOptionPopupData?.[this.selectedCarrier][field?.parentName][field?.name]" -->

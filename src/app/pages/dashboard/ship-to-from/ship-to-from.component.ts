@@ -58,7 +58,7 @@ export class ShipToFromComponent {
   //   { label: 'Country 2', value: 'country2' },
   // ];
   countries: any;
-  isDisabled: boolean = false;
+  isDisabled: boolean = true;
 
   selectedValues: string[] = [];
 
@@ -99,6 +99,7 @@ export class ShipToFromComponent {
   addressBook: any;
   refreshDataFlag: boolean;
   shipFromLocationBackup: any;
+  disabledOverlay: any;
   constructor(
     private router: Router,
     private cdr: ChangeDetectorRef,
@@ -207,6 +208,7 @@ export class ShipToFromComponent {
     //   this.mapDatafromShipNow( this.shipment);
     //   this.cdr.detectChanges();
     // }
+    this.disabledOverlay = false;
 
   }
 
@@ -220,6 +222,11 @@ export class ShipToFromComponent {
         var data = JSON.parse(JSON.stringify(this.shipment));
       }
       this.shipment = data;
+      if(this.shipment.HeaderInfo.Status == 'Shipped' || this.shipment.HeaderInfo.Status == 'Cancelled' ){
+        this.disabledOverlay = true;
+      }else{
+        this.disabledOverlay = false;
+      }
       if (!('ShipFrom' in this.shipment)) {
         this.shipment.ShipFrom = this.shipFromLocationBackup
       }
