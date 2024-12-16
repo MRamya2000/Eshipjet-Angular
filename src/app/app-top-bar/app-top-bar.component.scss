@@ -1177,8 +1177,13 @@ font-family: AvenirNextCyrMedium !important;
     font-weight: bold;
     color: white;
     cursor: pointer;
+    transition: 0.5s;
   }
-  
+  .profile-logo:hover{
+    background-color: #fff;
+    color: #cd5941;
+    border:1px solid #cd5941;
+  }
   .initials {
     text-transform: uppercase;
   }

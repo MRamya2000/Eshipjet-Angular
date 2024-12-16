@@ -1193,6 +1193,10 @@ label {
     line-height: 3.5 !important;
   }
 }
+
+::ng-deep .freight-main-table > .p-datatable-scrollable > .p-datatable-wrapper{
+  height: 81.6vh !important;
+}
 .popTittle {
   font-size: 16px;
   color: #030927;
