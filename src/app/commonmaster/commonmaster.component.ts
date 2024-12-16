@@ -425,25 +425,39 @@ onDropdownChange(event,data:any = {}){
       },
     };
 
-    this.xfservice
-      .getMasters('carrierconfiguration', payload)
-      .subscribe((response) => {
-        (response.map((data) => {
-            console.log(data)
-            console.log(this.masterFormData.CarrierName)
-            if(data.details.LocationId === selectedOptData[data.optionValue]) {
-              let reqData = this.currentMaster?.requiredMasterFormData || {};
-              for(let fieldName in reqData){
-                  if(this.masterFormData?.[fieldName] === "Carrier") {
-                     data?.optionValue == data.details.CarrierName
-                  }
-              }
-              
-              // carrierFieldName = data.details.CarrierName; 
-              
-            } 
-        }))
-      });
+     this.xfservice.getMasters('carrierconfiguration', payload).subscribe(
+    (response) => {
+      console.log('API Response:', response);
+
+      const selectedLocationId = selectedOptData[data.optionValue];
+      console.log('Selected LocationId for Filtering:', selectedLocationId);
+
+      const filteredCarriers = response
+        .filter((item) => item.details?.LocationId === selectedLocationId)
+        .map((item) => ({
+          label: item.details.CarrierName,
+          value: item.details.CarrierName,
+        }));
+
+      console.log('Filtered Carriers by LocationId:', filteredCarriers);
+
+      const defaultOption = { label: '', value: '' };
+      const finalOptions = [defaultOption, ...filteredCarriers];
+      console.log('Final Options for Carrier Dropdown:', finalOptions);
+
+      const carrierField = this.formFieldSections[0].masterFormFields.find(
+        (field) => field.name === 'Carrier'
+      );
+      if (carrierField) {
+        carrierField.options = finalOptions;
+        console.log('Updated Carrier Field Options:', carrierField.options);
+      }
+      this.cdr.detectChanges();
+    },
+    (error) => {
+      console.error('Error fetching carriers:', error);
+    }
+  );
   }
 }
 
