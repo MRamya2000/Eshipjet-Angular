@@ -338,7 +338,7 @@ export const userMaster = {
   name: "allstatusActive",
   label: 'All Statuses',
   type: 'checkbox',
-  cls: 'btnSwitchCls',
+  cls: 'widthCss',
   valueType:'boolean'
 },
       ]
