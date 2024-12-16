@@ -27,6 +27,7 @@ import { Router } from '@angular/router';
 import { DefaultLocationService } from '../services/defaultLocation.service';
 import { ShippingChargesService } from '../services/shipping-charges.service';
 import { AdditionalInfoComponent } from '../additional-info/additional-info.component';
+import {UtilityService} from '../utils/Utility'
 
 @Component({
   selector: 'app-ship-now',
@@ -156,6 +157,7 @@ export class ShipNowComponent {
   showSidebarOverlay: boolean;
   isFreightShopLastCarrierCall: boolean;
   defaultLocationDeatils: any;
+  frieghtShopParams:any = {};
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -174,7 +176,8 @@ export class ShipNowComponent {
     private router: Router,
     private defaultLocationService: DefaultLocationService,
     private ngZone :NgZone,
-    private freightService : ShippingChargesService
+    private freightService : ShippingChargesService,
+    private UtilityServices : UtilityService
 
 
   ) { }
@@ -1315,6 +1318,7 @@ if (dashboardData?.ConsolidationId) {
   {
     this.FreightShop_dialog = false;
     this.showSidebarOverlay = false;
+    this.UtilityServices.clearRateAll()
   }
 
   bindCarrierfromFreightShop() {
@@ -1328,6 +1332,7 @@ if (dashboardData?.ConsolidationId) {
     this.showSidebarOverlay = false;
     this.FreightShopResult = [];
     this.isFreightShopResultLoaded = false;
+    this.UtilityServices.clearRateAll();
 }
 
 
@@ -1465,13 +1470,16 @@ if (dashboardData?.ConsolidationId) {
     return autoPackTab ? autoPackTab.visible : false;
   }
 
-  onFreightShopClick() {
+  async onFreightShopClick() {
     const dashboardData = this.dashboardHeaderComponent.getFormValues();
     const shipToFromData = this.shipToFromComponent.getFormValues();
     const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
     const packNowData = this.shipNowPackComponent.getFormValues();
     const internationalData = this.internationalDetailsComponent.getFormValues();
 
+    const internationalAddInfoData = this.internationalDetailsComponent.InternationalAddInfo;
+    const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
+    const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
     var res = {
       HeaderInfo: dashboardData,
       ShipTo: shipToFromData?.ShipTo,
@@ -1488,8 +1496,29 @@ if (dashboardData?.ConsolidationId) {
       const isValid = this.validateForm(res,'GetShippingRate');
 
       if (isValid) {
+        this.frieghtShopParams = {
+          locationId:this.locationId,
+          carrierAccounts:this.carrierAccounts,
+          carrierServices:this.carrierServices,
+          shipment:{
+            HeaderInfo:{
+              ...dashboardData,
+              ...additionalInfoData,
+              IsDutiable
+            },
+            ...shipToFromData,
+            Packages:[...packNowData],
+            InternationalDetails:internationalData,
+            internationalAddInfoData:internationalAddInfoData
+          },
+      };
+      this.isFreightShopLastCarrierCall = false;
         // If form values are valid, proceed with the API call
-        this.makeFreightShopAPICall();
+        await this.UtilityServices.makeFreightShopAPICall(this.frieghtShopParams);
+        let rateAllrResponse= this.UtilityServices.getRateAll();
+        this.FreightShopResult = rateAllrResponse?.FreightShopResult || [];
+        this.isFreightShopLastCarrierCall = rateAllrResponse.isFreightShopLastCarrierCall;
+        this.updateMinFreight();
       } else {
         // If form values are not valid, set showWarning to false
         this.showWarning = false;
@@ -2091,6 +2120,7 @@ unmatchedArray:any = [];
 
   closeFreightModal() {
     this.FreightShop_dialog = false;
+    this.UtilityServices.clearRateAll()
     this.showSidebarOverlay = false;
     this.FreightShopResult = [];
     this.isFreightShopResultLoaded = false;
