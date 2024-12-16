@@ -54,8 +54,6 @@ export const trackingRangeMaster = {
     mandatoryColumns: [
       'Location Name',
       'Carrier',
-      'Range From',
-      'Range To',
       'Status',
     ],
     thumbnailDetails: {
@@ -82,7 +80,7 @@ export const trackingRangeMaster = {
             optionValue: 'LocationId',
             isActionable: true,
             bindData:false,
-            editDisable: true
+            editDisable: true,
           },
           {
             name: "Carrier",
@@ -90,8 +88,8 @@ export const trackingRangeMaster = {
             type: 'dropdown',
             options: [],
             mappedOptionList: 'carrierconfiguration',
-            optionLabel: 'CarrierName',
-            optionValue: 'CarrierName',
+            optionLabel: 'label',
+            optionValue: 'value',
             isActionable: true,
             editDisable: true
           }, 

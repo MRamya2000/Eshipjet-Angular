@@ -31,19 +31,33 @@ let dhlFields = [
     cls: "check-container",
   },
   {
+    name: "ResidentialDelivery",
+    label: "Residential Delivery",
+    type: "checkbox",
+    cls: "check-container",
+  },
+  {
     name: "DryIce_value",
     label: "Dry Ice Value",
     type: "text",
-    cls: "check-container",
   },
   {
     name: "DryIce_units",
     label: "Dry Ice Units",
     type: "dropdown",
-    cls: "check-container",
     options: [ { label: "Select", value: "" },
       { label: "LBS", value: "LBS" },
       { label: "KGS", value: "KGS" }]
+  },
+  {
+    name: "Signature_optionType",
+    label: "Signature Option Type",
+    type: "dropdown",
+    options: [ { label: "Select", value: "" },
+      { label: "ADULT", value: "ADULT" },
+      { label: "DIRECT", value: "DIRECT" },
+      { label: "NO_SIGNATURE", value: "NO_SIGNATURE" }
+    ]
   },
 ];
 

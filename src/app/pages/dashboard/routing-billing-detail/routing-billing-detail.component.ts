@@ -52,7 +52,9 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   additionalOptionsFormData: any = {
     returnLabel: this?.returnLabel.visible ?? false
   };
-  additionalOptionPopupData: any = {};
+  additionalOptionPopupData: any = {
+    ...FedExPopupFieldActionItems
+  };
   isConsLoaded: boolean = false;
   costCenter: any = [];
   thirdPartyFlag: boolean;
@@ -69,6 +71,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   carrierAccounts: any=[];
   carrierConfigurationData: any;
   xLocationId: any;
+  carrierServiceInputFieldFlag: boolean;
   constructor(private xfservice: ERPSHIPService, private dataService: GetAllDataService, private shipNowService: ShipNowService,private cdr: ChangeDetectorRef,
     private defaultLocationService: DefaultLocationService,private freightService : ShippingChargesService,private zone: NgZone,private cd: ChangeDetectorRef
 
@@ -171,11 +174,14 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
             this.shipment.CarrierDetails.PaymentType = selectedPayment || this.paymentTypes[0];
 
             // Call additional functions
+            const serviceName = this.shipment?.CarrierDetails?.ServiceName;
             this.onCarrierChange(selectedCarrier);
-
+            this.shipment.CarrierDetails.ServiceName = serviceName;
             // Update other fields
-            this.shipment.CarrierDetails.ServiceName = this.carrierServiceData
+            if (carrierName.toLowerCase() != 'other'){
+              this.shipment.CarrierDetails.ServiceName = this.carrierServiceData
                 .find(item => item.ServiceCode === this.shipment.CarrierDetails.ServiceName)?.ServiceCode;
+            }
             
             // Handle additional fields for UPS carrier
             if (selectedCarrier?.CarrierName === 'UPS' && this.thirdPartyFlag) {
@@ -195,6 +201,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
 
         if (changes['shipFromData'] && changes['shipFromData'].previousValue != null) {
             this.additionalOptionPopupData = {
+              ...this.additionalOptionPopupData,
                 returnLabel: structuredClone(this.shipFromData)
             };
             this.additionalOptPopupData.emit(this.additionalOptionPopupData);
@@ -205,6 +212,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
 
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
         // Reset CarrierDetails fields on refresh
+        this.carrierServiceInputFieldFlag = false;
         this.shipment.CarrierDetails = {
             Note: '',
             Reference2: '',
@@ -229,7 +237,9 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         this.additionalOptionsFormData= {
           returnLabel: this?.returnLabel.visible ?? false
         };
+        const serviceName = this.shipment?.CarrierDetails?.ServiceName;
         this.onCarrierChange(this.shipment.CarrierDetails.Carrier);
+        this.shipment.CarrierDetails.ServiceName = serviceName;
         // this.cdr.detectChanges(); // Update view
     }
 
@@ -240,7 +250,9 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         this.cdr.detectChanges(); // Ensure view updates
     }
     if (changes['shipRates'] && this.shipRates) {
-      this.onCarrierChange({CarrierName:this.shipRates.Carrier});
+      const serviceName = this.shipment?.CarrierDetails?.ServiceName;
+      this.onCarrierChange(this.shipment?.CarrierDetails?.Carrier);
+      this.shipment.CarrierDetails.ServiceName = serviceName;
       const carrier=this.carrierData.find(item=>item.CarrierName==this.shipRates.Carrier)
       this.shipment.CarrierDetails.Carrier = carrier; // Ensure data.Carrier exists
       this.shipment.CarrierDetails.ServiceName = this.shipRates.serviceCode; // Ensure data.serviceCode exists
@@ -253,7 +265,6 @@ onCarrierChange(event) {
       // this.shipment.CarrierDetails.ServiceName = null;
       const CarrierName = event?.value?.CarrierName || event?.CarrierName;
       const CarrierType = this.carrierData.find(item=>item.CarrierName)?.CarrierType;
-
       this.shipment.CarrierDetails.CarrierType= CarrierType;
       this.selectedCarrier = CarrierName;
       this.selectedCarrierData = this.detailsData[CarrierName] || [];
@@ -310,6 +321,12 @@ onCarrierChange(event) {
 
       // Manually trigger change detection to update the UI
       this.cd.detectChanges();
+      if (CarrierName?.toLowerCase() == 'other'){
+        this.carrierServiceInputFieldFlag = true;
+        this.shipment.CarrierDetails.ServiceName = '';
+      }else{
+        this.carrierServiceInputFieldFlag = false;
+      }
     }
   });
 }
@@ -520,5 +537,12 @@ onCarrierChange(event) {
     }
     !validFlag && warning && this.showWarning.emit(warning);
     return validFlag;
+  }
+
+  validateInput(event: KeyboardEvent) {
+    const inputChar = String.fromCharCode(event.charCode);
+    if (!/^[0-9]*$/.test(inputChar)) {
+      event.preventDefault();
+    }
   }
 }

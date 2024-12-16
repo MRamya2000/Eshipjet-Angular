@@ -576,6 +576,9 @@ align-items: center;
   gap:5%;
   width: 12% !important;
 }
+.widthCss{
+  width: 100px !important;
+}
 
 // .switch-container label {
 //   margin-right: 10px;
@@ -1435,4 +1438,10 @@ width: 30% !important;
 
 .user-location-id-assignment-cls{
   width: 22.8% !important;
+}
+
+.color-picker-field{
+  height: 5rem;
+  color: transparent;
+  width: 5rem !important;
 }

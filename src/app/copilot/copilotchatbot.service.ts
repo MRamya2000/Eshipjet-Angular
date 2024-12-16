@@ -553,13 +553,13 @@ export class CopilotchatbotService {
               generateMarkup(svgs[index], box, boxes.length - 1, index)
             );
           });
-          // the below code is only for adjusting the scroll on the page 
+          // the below code is only for adjusting the scroll on the page
           this.conversation.next([
             new Message(
               'bot',
               {
                 content: '',
-                copilotInputMsg:'',
+                copilotInputMsg: '',
               },
               ''
             ),
@@ -632,6 +632,7 @@ export class CopilotchatbotService {
     const url = `${this.cubiscanUrl}/csMeasure`; // Replace with the actual endpoint route
     return this.http.get(url);
   }
+  labelId: string = '';
   ////////////////////////////End Paccurate Changes///////////////////////////////////
   askQuestion(question: string): Observable<any> {
     // Set headers
@@ -648,6 +649,7 @@ export class CopilotchatbotService {
       node_endpoint: nodeEndpoint, // Node endpoint
       carrier_endpoint: carrierEndpoint, // Carrier endpoint
       'X-Token': token, // Token passed as part of the request body if needed
+      document_number: this.labelId
     };
     const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
     // const url = `http://localhost:3000/shippercopilotai/execute-query`;
@@ -657,44 +659,44 @@ export class CopilotchatbotService {
     // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
   }
   conversationLabelLoad(bot, data, msg) {
-      this.imagecode =
-          'data:image/png;base64,' +
-          data.label
+    this.imagecode = 'data:image/png;base64,' + data.label;
 
-    this.conversation.next([new Message(
-      bot,
-      {
-        contentType: data.type, // The type is already 'LABEL'
-        docType: 'PNG', // Assuming the docType is PNG, adjust as needed
-        content: this.imagecode,
-        copilotInputMsg: msg,
-        successLabel: [
-          {
-            shippingDocuments: [
-              {
-                contentType: data.type, // The type is already 'LABEL'
-                docType: 'PNG', // Assuming the docType is PNG, adjust as needed
-                encodedLabel: data.label, // Use the base64-encoded string from the API
-              },
-            ],
-          },
-        ],
-      },
-      'image',
-      {
-        successLabel: [
-          {
-            shippingDocuments: [
-              {
-                contentType: data.type, // The type is already 'LABEL'
-                docType: 'PNG', // Assuming the docType is PNG, adjust as needed
-                encodedLabel: data.label, // Use the base64-encoded string from the API
-              },
-            ],
-          },
-        ],
-      }
-    )])
+    this.conversation.next([
+      new Message(
+        bot,
+        {
+          contentType: data.type, // The type is already 'LABEL'
+          docType: 'PNG', // Assuming the docType is PNG, adjust as needed
+          content: this.imagecode,
+          copilotInputMsg: msg,
+          successLabel: [
+            {
+              shippingDocuments: [
+                {
+                  contentType: data.type, // The type is already 'LABEL'
+                  docType: 'PNG', // Assuming the docType is PNG, adjust as needed
+                  encodedLabel: data.label, // Use the base64-encoded string from the API
+                },
+              ],
+            },
+          ],
+        },
+        'image',
+        {
+          successLabel: [
+            {
+              shippingDocuments: [
+                {
+                  contentType: data.type, // The type is already 'LABEL'
+                  docType: 'PNG', // Assuming the docType is PNG, adjust as needed
+                  encodedLabel: data.label, // Use the base64-encoded string from the API
+                },
+              ],
+            },
+          ],
+        }
+      ),
+    ]);
   }
   // copilotchatbot.service.ts
   updateConversation(gridData: any[], lastUserInput: string) {
@@ -732,19 +734,6 @@ export class CopilotchatbotService {
     setTimeout(() => this.conversation.next([userMessage]), 200);
 
     if (msg.toLowerCase().includes('png')) return;
-    // this.askQuestion(msg).subscribe({
-    //   next: (data) => {
-    //     if (
-    //       data.hasOwnProperty('type') &&
-    //       data.type === 'RATE' &&
-    //       !this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship'])
-    //     ) {
-    //       this.processFreightShop(data.message);
-    //       this.checkspc = hasSpaces;
-    //     }
-        
-    //   },
-    // });
     if (msgwords[0].toLowerCase() === 'shipto') {
       // Normalize the message to check for spaces or formatting
       if (msg.toLowerCase().includes('ship to')) {
@@ -963,28 +952,28 @@ export class CopilotchatbotService {
   };
   // Mapping of original keys to readable column names
   locationKeyMapping = {
-    "CreatedUser": "Created By",
-    "UpdatedUser": "Updated By",
-    "CreatedDate": "Date Created",
-    "UpdatedDate": "Date Updated",
-    "emailPriority": "Email Priority",
-    "IsActive": "Active Status",
-    "RFIDTag": "RFID Tag",
-    "CONTACT": "Contact Name",
-    "COMPANY": "Company Name",
-    "PHONE": "Phone Number",
-    "EMAIL": "Email Address",
-    "ADDRESS_LINE1": "Address Line 1",
-    "ADDRESS_LINE2": "Address Line 2",
-    "CITY": "City",
-    "STATE": "State",
-    "ZIPCODE": "Zip Code",
-    "COUNTRY": "Country",
-    "AddressCategory": "Address Category",
-    "AddressType": "Address Type",
-    "id": "Id"
+    CreatedUser: 'Created By',
+    UpdatedUser: 'Updated By',
+    CreatedDate: 'Date Created',
+    UpdatedDate: 'Date Updated',
+    emailPriority: 'Email Priority',
+    IsActive: 'Active Status',
+    RFIDTag: 'RFID Tag',
+    CONTACT: 'Contact Name',
+    COMPANY: 'Company Name',
+    PHONE: 'Phone Number',
+    EMAIL: 'Email Address',
+    ADDRESS_LINE1: 'Address Line 1',
+    ADDRESS_LINE2: 'Address Line 2',
+    CITY: 'City',
+    STATE: 'State',
+    ZIPCODE: 'Zip Code',
+    COUNTRY: 'Country',
+    AddressCategory: 'Address Category',
+    AddressType: 'Address Type',
+    id: 'Id',
   };
-  gridDataMsgValue
+  gridDataMsgValue;
   private callInferenceAPI(msg: string) {
     this.messages.push({ author: 'user', content: msg, type: 'text' });
     const hasSpaces = msg.includes(' ');
@@ -1073,6 +1062,7 @@ export class CopilotchatbotService {
             try {
               const dataMsg = data.message;
               // const keys = Object.keys(dataMsg.addressDetails[0][1]);
+              const botMessage = dataMsg.botMessage;
               const gridDataMsg = dataMsg.addressDetails; // Assuming this is the provided data
               this.gridDataMsgValue = dataMsg.addressDetails;
               let formattedData: any[] = [];
@@ -1090,21 +1080,28 @@ export class CopilotchatbotService {
               });
               // Original object
 
-
-        
-
-        // Replace keys using the mapping
-        formattedData = formattedData.map((item) => {
-          return Object.keys(item).reduce((acc, key) => {
-            const newKey = this.locationKeyMapping[key] || key; // Use the mapped key or fallback to the original key
-            if (["CreatedUser","UpdatedUser","CreatedDate","UpdatedDate","emailPriority","IsActive","RFIDTag"].includes(key)) {
-              return acc;
-          } else {
-              acc[newKey] = item[key];
-          }
-            return acc;
-          }, {});
-        });
+              // Replace keys using the mapping
+              formattedData = formattedData.map((item) => {
+                return Object.keys(item).reduce((acc, key) => {
+                  const newKey = this.locationKeyMapping[key] || key; // Use the mapped key or fallback to the original key
+                  if (
+                    [
+                      'CreatedUser',
+                      'UpdatedUser',
+                      'CreatedDate',
+                      'UpdatedDate',
+                      'emailPriority',
+                      'IsActive',
+                      'RFIDTag',
+                    ].includes(key)
+                  ) {
+                    return acc;
+                  } else {
+                    acc[newKey] = item[key];
+                  }
+                  return acc;
+                }, {});
+              });
               console.log(formattedData);
               const gridData = formattedData; // Assign the processed data to this.gridData
               const keys = Object.keys(gridData[0]);
@@ -1135,11 +1132,12 @@ export class CopilotchatbotService {
                   {
                     keys: keys,
                     content: gridData,
+                    botMessage: botMessage,
                     copilotInputMsg: msg,
                     columnWidths: columnWidth,
                     alignmentKeys: alignmentKeys,
                     firstFiveColumnWidth: firstFiveColumnWidth,
-                    actualMsg:dataMsg
+                    actualMsg: dataMsg,
                   },
                   'copilot-selection-json-array'
                 ),
@@ -1185,19 +1183,18 @@ export class CopilotchatbotService {
                 'shipping-label'
               ),
             ]);
-          } else if (data.hasOwnProperty('type') && data.type === 'RATE') {
-            // do nothing as it is handled else where
-          } else if(data.status === false){
+          } else if (data.hasOwnProperty('type') && data.type === 'CANCEL') {
             const content = data.message;
             this.conversation.next([
-              new Message(
-                'bot',
-                content,
-                'custom-text'
-              ),
+              new Message('bot', content, 'custom-text'),
             ]);
-            
-          }else{
+            // do nothing as it is handled else where
+          } else if (data.status === false) {
+            const content = data.message;
+            this.conversation.next([
+              new Message('bot', content, 'custom-text'),
+            ]);
+          } else {
             this.sendBotResponse('Sorry, I could not understand your query.');
           }
         },
@@ -1445,8 +1442,8 @@ export class CopilotchatbotService {
               // If it doesn't exist, add it to products
               this.products.push({
                 product: item.ProductNo,
-                Description:item.Description,
-                Dimension:item.Dimension,
+                Description: item.Description,
+                Dimension: item.Dimension,
                 totalQuantity: parseInt(item.Quantity),
                 balanceQuantity: 0,
                 partialQuantity: parseInt(item.Quantity), // Initialize partial quantity
@@ -1524,7 +1521,7 @@ export class CopilotchatbotService {
           partialQuantity: product.balanceQuantity,
         })),
         SpecialServices: {},
-        Weightunits: totalWeight.toFixed(2), // Set the total weight, rounded to 2 decimal places
+        Weightunits: "LBS", // Set the total weight, rounded to 2 decimal places
         id: this.idforHU,
         IsInternal: true,
       };
@@ -1567,7 +1564,7 @@ export class CopilotchatbotService {
                 },
               ],
               SpecialServices: {},
-              Weightunits: item.UnitWeight || '',
+              Weightunits: res.Weightunits || '',
               DimensionUnits: res.DimensionUnits,
               Sno: 1,
               HU: res.HU, // Example HU, map as needed
@@ -1649,7 +1646,11 @@ export class CopilotchatbotService {
 
       // Get dimension units from the first valid product, or default if not present
       const dimensionUnits =
-        this.products.length > 0 ? this.products[0].DimensionUnits?this.products[0].DimensionUnits :'' : '';
+        this.products.length > 0
+          ? this.products[0].DimensionUnits
+            ? this.products[0].DimensionUnits
+            : ''
+          : '';
 
       // Prepare the payload
       const payload = {
@@ -1658,10 +1659,12 @@ export class CopilotchatbotService {
           partialQuantity: product.balanceQuantity,
         })),
         SpecialServices: {},
-        Weightunits: "LBS", // Set the total weight, rounded to 2 decimal places
-        DimensionUnits: dimensionUnits, // Use dimension units from the first product
+        Weight: totalWeight.toFixed(2), // Set the total weight, rounded to 2 decimal places
+        Weightunits: "LB",
         id: this.idforHU,
+        HU: this.idforHU,
         IsInternal: true,
+        DimensionUnits: dimensionUnits, // Use dimension units from the first product
       };
 
       this.ShipNowService.packAllItems(payload).subscribe(
@@ -1670,43 +1673,49 @@ export class CopilotchatbotService {
           let res = JSON.parse(response);
           if (res && res.ItemsInfo) {
             // Mapping ItemsInfo from response to package structure
-            const newPackages = res.ItemsInfo.map((item) => ({
-              ItemsInfo: [
-                {
-                  ItemNo: '', // Update with your logic
-                  ProductNo: item.product,
-                  Description: item.Description || '', // Map Description if available
-                  IsDG: false,
-                  UnitCost: '', // Map UnitCost if needed
-                  UnitWeight: item.UnitWeight || '',
-                  Dimension: item.Dimension === 'Select' ? '' : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] || item.Dimension), // Map Dimension if available
-                  HTSCode: '',
-                  ECCN: '',
-                  UN: '',
-                  Class: '50',
-                  NMFC: '',
-                  Category: '',
-                  IsSerial: null,
-                  IsBatch: null,
-                  IsStackable: null,
-                  IsActive: true,
-                  LocationId: '',
-                  id: 1,
-                  Sno: 1,
-                  Quantity: item.totalQuantity,
-                  Partial: item.partialQuantity,
-                  Balance: item.balanceQuantity,
-                },
-              ],
-              SpecialServices: {},
-              Weightunits:  res?.Weightunits || 'LBS',
-              DimensionUnits: res?.DimensionUnits || 'IN' || '',
-              Sno: 1,
-              HU: res.HU, // Example HU, map as needed
-              Weight: totalWeight.toString(),
-              Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension, // Add dimension from response if available
-              PackageSpecialServiceTyeps: [],
-            }));
+            const newPackages = [{
+              ItemsInfo: res.ItemsInfo.map((item) => ({
+                ItemNo: item?.ItemNo || '', // Update with your logic
+                ProductNo: item?.product,
+                Description: item?.Description || '', // Map Description if available
+                IsDG: false,
+                UnitCost: item?.UnitCost || '', // Map UnitCost if needed
+                UnitWeight: item?.UnitWeight || '',
+                Dimension:
+                  item.Dimension === 'Select'
+                    ? ''
+                    : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] ||
+                      item.Dimension), // Map Dimension if available
+                HTSCode: item?.HTSCode || '',
+                ECCN: item?.ECCN || '',
+                UN: '',
+                Class: '50',
+                NMFC: '',
+                Category: '',
+                IsSerial: null,
+                IsBatch: null,
+                IsStackable: null,
+                IsActive: true,
+                LocationId: '',
+                id: 1,
+                Sno: 1,
+                Quantity: item?.totalQuantity,
+                Partial: item?.partialQuantity,
+                Balance: item?.balanceQuantity,
+                CountryofMFR: item?.CountryofMFR || '',
+                Currency: item?.Currency || '',
+                LicenseNo: item?.LicenseNo || '',
+                UOM: item?.UOM || '',
+              })),
+              SpecialServices: {},  // Retain special services if needed
+              Weightunits: res?.Weightunits || 'LBS',
+              DimensionUnits: res?.DimensionUnits || '',
+              Sno: 1,  // Adjust as needed
+              HU: res.HU || res.id || this.idforHU,
+              Weight: res.Weight ? (res.Weight.toString() || totalWeight.toString()) : '0',
+              Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension,
+              PackageSpecialServiceTyeps: []
+            }];
 
             // Copying current shipment data
             console.log(shipmentData);
@@ -1729,7 +1738,7 @@ export class CopilotchatbotService {
               this.xfservice
                 .BookShipment(
                   this.shiprequest,
-                  this.shiprequest.CarrierDetails.Carrier
+                  (this.shiprequest.CarrierDetails?.CarrierType?.toLowerCase() == "generic" ? 'generic' : this.shiprequest.CarrierDetails.Carrier)
                 )
                 .pipe(
                   catchError((error) => {
@@ -1778,7 +1787,11 @@ export class CopilotchatbotService {
                   if (shippingDocument && shippingDocument.encodedLabel) {
                     this.imagecode =
                       this.sanitizer.bypassSecurityTrustResourceUrl(
-                        'data:' + (shippingDocument.docType === 'PDF' ? 'application/pdf' : 'image/png') + ';base64,' +
+                        'data:' +
+                          (shippingDocument.docType === 'PDF'
+                            ? 'application/pdf'
+                            : 'image/png') +
+                          ';base64,' +
                           shippingDocument.encodedLabel
                       );
                     // this.conversation.next([
@@ -1957,6 +1970,8 @@ export class CopilotchatbotService {
     const defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     const req = {
       "locationid": defaultLocationId,
+      "formname":"copilot",
+      "type":"modules",
       "defaultmodules": [
         "location",
         "carriers",

@@ -84,10 +84,10 @@ export class CarrierAccountConfigComponent {
 ];
 
 labelTypeOptions=[
+  {label:'ZPLII', value:'ZPLII'},
+  {label:'EPL2', value:'EPL2'},
   {label:'PDF', value:'PDF'},
-  {label:'PNG', value:'PNG'},
-  {label:'JPG', value:'JPG'},
-  {label:'ZPL', value:'ZPL'}
+  {label:'PNG', value:'PNG'}
 ]
   columns = [
     {
@@ -293,6 +293,8 @@ labelTypeOptions=[
 
     const payload = {
       "locationid": this.xLocationId,
+      "formname": this.ConfigKey,
+      "type":"masters",
       "defaultmodules": [
         "carriercatalog",
         "location",
@@ -374,7 +376,7 @@ labelTypeOptions=[
           this.handleSidebarHide()
         },
         (error) => {
-
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       );
     }
@@ -395,7 +397,7 @@ labelTypeOptions=[
           this.handleSidebarHide()
         },
         (error) => {
-
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       );
     }

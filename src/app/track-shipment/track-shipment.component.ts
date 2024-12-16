@@ -401,6 +401,8 @@ export class TrackShipmentComponent implements OnInit {
 
     const payload = {
       "locationid": this.defaultLocationId,
+      "formname":"tracknow",
+      "type":"modules",
       "defaultmodules": [
         "location",
         "erp",

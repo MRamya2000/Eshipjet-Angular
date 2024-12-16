@@ -37,7 +37,7 @@ import { ChipsModule } from 'primeng/chips';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
-import { ColorPickerModule } from 'primeng/colorpicker';
+// import { ColorPickerModule } from 'primeng/colorpicker';
 import { ContextMenuModule } from 'primeng/contextmenu';
 import { DataViewModule } from 'primeng/dataview';
 import { DialogModule } from 'primeng/dialog';
@@ -199,12 +199,11 @@ import { DefaultConfigurationComponent } from './default-configuration/default-c
 import { ConsolidationTableComponent } from './pages/consolidation-table/consolidation-table.component';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { TrackScreenComponent } from './pages/dashboard/track-screen/track-screen.component';
-import { EloginComponent } from './eusersinterface/elogin/elogin.component';
-import { EDashboardComponent } from './eusersinterface/e-dashboard/e-dashboard.component';
 import { SharedModule } from './shared/shared.module';
-import { EusersinterfaceModule } from './eusersinterface/eusersinterface.module';
-import { IndianRateConfigModule } from './indian-rate-config/indian-rate-config.module';
 
+import { ColorPickerModule } from 'ngx-color-picker';
+import { EusersinterfaceModule } from './module/eusersinterface/eusersinterface.module';
+import { IndianRateConfigModule } from './module/indian-rate-config/indian-rate-config.module';
 
 @NgModule({ 
   declarations: [
@@ -388,6 +387,7 @@ import { IndianRateConfigModule } from './indian-rate-config/indian-rate-config.
         CopilotComponent,
         PdfViewerModule,
         EusersinterfaceModule,
+        ColorPickerModule,
         // SharedModule,
         VirtualScrollerModule, MonacoEditorModule, ServiceWorkerModule.register('ngsw-worker.js', {
   enabled: !isDevMode(),

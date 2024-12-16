@@ -483,7 +483,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   isFreightShopLastCarrierCall: boolean;
   isFreightShopResultLoaded: boolean;
   frieghtShopParams:any = {};
-
+  carrierServiceInputFieldFlag: boolean = false;
   // modalContentHtml: string;
   // showModal: boolean;
 
@@ -560,6 +560,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     const payload = {
       "locationid": this.locationId,
+      "formname":"shiprequest",
+      "type":"modules",
       "defaultmodules": [
         "costcenter",
         "dimensions",
@@ -992,6 +994,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.shipment.CarrierDetails.BillingZipCode = '';
         this.shipment.CarrierDetails.BillingCountry = '';
 
+      }
+      if (this.shipment.CarrierDetails?.Carrier.toLowerCase() == 'other'){
+        this.carrierServiceInputFieldFlag = true;
+      }else{
+        this.carrierServiceInputFieldFlag = false;
       }
     }
   }
@@ -2301,9 +2308,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
   refreshDimensionOptions() {
     const payload = {
       "locationid": this.locationId,
+      "formname":"shiprequest",
+      "type":"modules",
       "defaultmodules": [
         "dimensions"
-
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
@@ -2854,7 +2862,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.selectedFreightProduct=data;
     if (this.shipment.HeaderInfo.ShipmentType === "Business") {
       if (this.minPublishedFreight != data.publishedFreight) {
-        this.zIndexService.setZIndex(false);
+        this.zIndexService.setZIndex(true);
         this.shipLabelConfirmPopUpVisible = true;
         this.shipLabelInvalidEmail = false;
         console.log(this.shipment);

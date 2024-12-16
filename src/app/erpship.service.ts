@@ -906,5 +906,13 @@ export class ERPSHIPService {
 
     return this.http.post<any>(this.sourceurl + '/consolidation/getdetailsbyid/',order);
   }
+
+  getBatchShippingByID(id:any): Observable<any> {
+    return this.http.get<any>(`${this.sourceurl}/batchshipment/getBatchById?batchShipmentID=${id}`);
+  }
+
+  getBatchShipmentDropdown(): Observable<any> {
+    return this.http.get<any>(`${this.sourceurl}/batchshipment/getbatchshipmentdropdown`);
+  }
   
 }

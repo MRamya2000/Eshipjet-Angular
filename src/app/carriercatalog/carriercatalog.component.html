@@ -156,7 +156,7 @@
               <button *ngIf="!isEditFlag" class="btn-default-css CancelBtn">Cancel</button>
           </div>
           <div class="col-6" style="display: flex; justify-content: flex-end">
-            <button class="btn-default-css btnSave" (click)="saveCarrier()" *ngIf="masterEditAccessFlag">Save</button>
+            <button class="btn-default-css btnSave" (click)="saveCarrier()" *ngIf="masterEditAccessFlag">{{formSubmitLabel}}</button>
           </div>
       </div>
           </div>

@@ -280,6 +280,10 @@
 
                 <span>Details found for - {{ message.content.copilotInputMsg }}</span>
               </div>
+              <div class="bot-response-message">
+
+                <span>{{ message.content.botMessage }}</span>
+              </div>
               <div class="selection-cards">
                 <div *ngFor="let item of message.content.content; let i = index" class="selection-card-content" [ngClass]="{'shadow-darktheme': currentTheme}"  (click)="selectOption(message.content.actualMsg,item)">
                   <div *ngFor="let key of message.content.keys" >

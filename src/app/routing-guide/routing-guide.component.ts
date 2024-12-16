@@ -15,6 +15,7 @@ import { ColumnConfigService } from '../services/column-config-service';
 import { MessageService } from 'primeng/api';
 import { StorageService } from '../services/storage.service';
 import { UserDataService } from '../services/user-data.service';
+import { CookieService } from 'ngx-cookie-service';
 interface ModuleConfig {
   [key: string]: string[];
 }
@@ -254,7 +255,9 @@ export class RoutingGuideComponent {
     private columnConfigService: ColumnConfigService,
     private messageService: MessageService,
     private storageService : StorageService,
-    private userContext : UserDataService
+    private userContext : UserDataService,
+    private cookieService: CookieService,
+
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
@@ -373,7 +376,16 @@ export class RoutingGuideComponent {
     console.log(this.userId);
    // this.locationData = this.storageService.getItem('data');
     // Call the service method to post the column conf
-    this.xfservice.getLocationMasterData().subscribe((data) => {
+    const payload = {
+      "locationid": JSON.parse(this.cookieService.get('role'))?.LocationId,
+      "formname":"shiprequest",
+      "type":"modules",
+      "defaultmodules": [
+        'shipmentstatuses'
+
+      ]
+    }
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
       this.progressDetails.shipmentState = data.shipmentstatuses;
       this.isProgressDataAvl = true;
       this.locationData = data;

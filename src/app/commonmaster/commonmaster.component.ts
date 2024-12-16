@@ -200,6 +200,8 @@ export class CommonMasterComponent {
     let actionableDropdowns = [];
     const payload = {
       "locationid": this.xLocationId,
+      "formname": this.ConfigKey,
+      "type":"masters",
       "defaultmodules": [
         "location",
         "countrylist",
@@ -313,7 +315,7 @@ export class CommonMasterComponent {
           this. handleSidebarHide()
         },
         (error) => {
-  
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       );
     }
@@ -386,6 +388,7 @@ onDropdownChange(event,data:any = {}){
   if(data?.isActionable){
     let dropDownValObj = {};
     let selectedOptData = data?.options?.find(rec=>event.value == rec[data.optionValue]) || {};
+    
     if(data?.isOptionLabelMapToPayLoad){
       dropDownValObj[data?.optionValue]=event?.value;
       dropDownValObj[data?.optionLabel]=selectedOptData[data?.optionLabel];
@@ -402,21 +405,60 @@ onDropdownChange(event,data:any = {}){
       ...this.masterFormData,
       ...selectedOptData
     }
+    console.log(this.masterFormData)
   }
 
 
- if (this.ConfigKey === 'trackingrange' && data.name === 'LocationId' && data?.isActionable) {
-    
-  
-  const selectedLocationId = event.value;
+  if (
+    this.ConfigKey === 'trackingrange' &&
+    data.name === 'LocationId' &&
+    data?.isActionable
+  ) {
+    const selectedOptData =
+      data?.options?.find((rec) => event.value === rec[data.optionValue]) || {};
 
-    const filteredCarriers = this.locationMasterData.carrierconfiguration.find(
-      (carrier) => carrier.LocationId === selectedLocationId
-    );
+    const payload = {
+      filters: {
+        locationid: selectedOptData[data.optionValue], // Assuming the dropdown value maps to LocationId
+        rowstart: 0,
+        rowend: 50,
+      },
+    };
 
-    this.masterFormData.Carrier = filteredCarriers.CarrierName
-  
-}
+     this.xfservice.getMasters('carrierconfiguration', payload).subscribe(
+    (response) => {
+      console.log('API Response:', response);
+
+      const selectedLocationId = selectedOptData[data.optionValue];
+      console.log('Selected LocationId for Filtering:', selectedLocationId);
+
+      const filteredCarriers = response
+        .filter((item) => item.details?.LocationId === selectedLocationId)
+        .map((item) => ({
+          label: item.details.CarrierName,
+          value: item.details.CarrierName,
+        }));
+
+      console.log('Filtered Carriers by LocationId:', filteredCarriers);
+
+      const defaultOption = { label: '', value: '' };
+      const finalOptions = [defaultOption, ...filteredCarriers];
+      console.log('Final Options for Carrier Dropdown:', finalOptions);
+
+      const carrierField = this.formFieldSections[0].masterFormFields.find(
+        (field) => field.name === 'Carrier'
+      );
+      if (carrierField) {
+        carrierField.options = finalOptions;
+        console.log('Updated Carrier Field Options:', carrierField.options);
+      }
+      this.cdr.detectChanges();
+    },
+    (error) => {
+      console.error('Error fetching carriers:', error);
+    }
+  );
+  }
 }
 
 mapObjectUsingFromFields(data: any, fields: string[]): any {
@@ -686,7 +728,9 @@ dimensionsLWHInputChange(event: Event, fieldName: string) {
 
   this.valueLWHLimitOnInputChange(fieldName);
 } 
-
+public onEventLog(event: string, data: any): void {
+  console.log(event, data);
+}
 
 validateDimensionLWHInput(event: KeyboardEvent) {
   const inputChar = String.fromCharCode(event.charCode);

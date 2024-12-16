@@ -65,8 +65,6 @@
   padding-left: 15px !important;
   padding-right: 18px !important;
   }
-
-
 .p-inputgroup {
     position: relative; /* Allow positioning of the icon */
     display: flex;
@@ -190,11 +188,12 @@
   background-color: grey !important;
 }
 
-::ng-deep .p-sidebar-header {
+:host ::ng-deep .p-sidebar-header {
   // padding: 0px !important;
   // background-color: #f5f5f5 !important;
   font-family: AvenirNextCyrMedium !important;
   box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
+  padding: 1rem !important;
 }
 
 ::ng-deep .custom-paginator {

@@ -191,6 +191,8 @@ export class CostCenterComponent {
 
    const payload = {
     "locationid": this.xLocationId,
+    "formname": this.ConfigKey,
+    "type":"masters",
     "defaultmodules": [
       "location",
     ]
@@ -258,7 +260,7 @@ export class CostCenterComponent {
           this. handleSidebarHide()
         },
         (error) => {
-  
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       );
     }
@@ -278,7 +280,7 @@ export class CostCenterComponent {
           this. handleSidebarHide()
         },
         (error) => {
-  
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       );
     }

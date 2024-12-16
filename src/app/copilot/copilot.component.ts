@@ -132,7 +132,7 @@ export class CopilotComponent
   showConnect: boolean = false;
   popupPosition: any;
   clickCount = 0;
-  
+  labelID: string = '';
   selectOption(actualMsg, item) {
     // Object.keys(this.CopilotchatbotService.locationKeyMapping).forEach((key) => {
     //   item.reduce((acc, curr) => {
@@ -156,6 +156,7 @@ export class CopilotComponent
           console.log('API Response:', response);
 
           if (response.status === true) {
+            this.CopilotchatbotService.labelId =response.order_id;
             this.CopilotchatbotService.conversationLabelLoad('bot', response, "Label");
             this.clickCount = this.clickCount + 1;
           } else if (typeof response === 'string') {

@@ -624,7 +624,7 @@ export class ShipNowComponent {
         Notes: additionalInfoData?.Notes ?? '',
         Description: additionalInfoData?.Description ?? '',
         IsDutiable: IsDutiable ?? false,
-        InvoiceNumber: additionalInfoData?.InvoiceNo ?? '',
+        InvoiceNo : additionalInfoData?.InvoiceNo ?? '',
         SONumber: additionalInfoData?.SONo ?? '',
         PONumber: additionalInfoData?.PONo ?? '',
         // Invoices : dashboardData?.Invoices ?? '',
@@ -676,19 +676,23 @@ export class ShipNowComponent {
               Description: item?.description || item?.Description || '',
               IsDG: item?.isDG ?? null,
               UnitCost: item?.unitCost || item?.UnitCost || '',
-              UnitWeight: item?.unitWeight || pkg?.Weight || '',
+              UnitWeight: item?.UnitWeight || '',
               Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
               HTSCode: item?.HTSCode ?? '',
               ECCN: item?.ECCN ?? '',
               UN: item?.UN ?? '',
-              Class: item?.class || this.staticLTLClass,
+              Class: item?.Class || this.staticLTLClass,
               NMFC: item?.NMFC ?? '',
+              CountryofMFR: item?.CountryofMFR ?? '',
+              Currency: item?.Currency ?? '',
               Category: item?.Category ?? '',
+              LicenseNo: item?.LicenseNo ?? '',
               IsSerial: item?.IsSerial ?? null,
               IsBatch: item?.IsBatch ?? null,
               IsStackable: item?.IsStackable ?? null,
               IsActive: item?.IsActive ?? true,
               LocationId: item?.LocationId ?? '',
+              UOM: item?.UOM ?? 'LB',
               id: item?.id ?? 1,
               Sno: item?.Sno ?? 1,
               Quantity: item?.Quantity || item?.totalQuantity ||  '',
@@ -793,12 +797,14 @@ export class ShipNowComponent {
         CustomDecVal: internationalAddInfoData?.CustomDecVal ?? '',
         compliStatement: internationalAddInfoData?.CompliStatement ?? '',
         documentsContentType: internationalAddInfoData?.DocumentsContentType ?? '',
+        InvoiceNo: dashboardData?.DocumentNumber ?? '',
         InvoiceNumber: dashboardData?.DocumentNumber ?? '',
+
       },
     };
     // Conditionally adding consolidation-related fields if they exist in dashboardData
 if (dashboardData?.Invoices) {
-  payload.HeaderInfo.InvoiceNumber = dashboardData.Invoices;
+  payload.HeaderInfo.InvoiceNo = dashboardData.Invoices;
 }
 
 if (dashboardData?.IsConsolidation !== undefined) {
@@ -1615,7 +1621,7 @@ unmatchedArray:any = [];
         Notes: additionalInfoData?.Notes ?? '',
         Description: additionalInfoData?.Description ?? '',
         IsDutiable: IsDutiable ?? false,
-        InvoiceNumber: additionalInfoData?.InvoiceNo ?? '',
+        InvoiceNo: additionalInfoData?.InvoiceNo ?? '',
         SONumber: additionalInfoData?.SONo ?? '',
         PONumber: additionalInfoData?.PONo ?? '',
         // Invoices : dashboardData?.Invoices ?? '',
@@ -1794,7 +1800,7 @@ unmatchedArray:any = [];
         CustomDecVal: internationalAddInfoData?.CustomDecVal ?? '',
         compliStatement: internationalAddInfoData?.CompliStatement ?? '',
         documentsContentType: internationalAddInfoData?.DocumentsContentType ?? '',
-        InvoiceNumber: dashboardData?.DocumentNumber ?? '',
+        InvoiceNo: dashboardData?.DocumentNumber ?? '',
       },
     };
     console.log(freightShopPayload);
@@ -2143,6 +2149,8 @@ unmatchedArray:any = [];
   async loadLocationMaster(){
     const payload = {
       "locationid": this.locationId,
+      "formname":"shipments",
+      "type":"modules",
       "defaultmodules": [
         "erp",
         "location",

@@ -28,7 +28,7 @@
         </div>
       </span>
 
-      <ul class="fadeInDown px-0" style="padding-left: 0px !important;padding-right: 0px !important;">
+      <ul class="fadeInDown px-0 profilePopup" style="padding-left: 0px !important;padding-right: 0px !important;right: 0px !important;">
         <li role="menuitem" class="px-1">
           <a href="#" class="ps-0" (click)="appMain.onTopbarSubItemClick($event)" (click)="openProfile()">
             <span><img src="../../assets/icon/Profile_Icon.png" class="picon_img" /></span>
@@ -161,10 +161,10 @@
             <ul class="menu-items-css rightline" style="list-style-type: none; padding-left: 0px;">
               <li role="menuitem" *ngFor="let master of transform(masterMenuDetails); let i = index" class="menu-item">
                 <div class="vertical-line" *ngIf="i % 3 != 0"></div>
-                <a  *ngIf="master.masterName != 'DefaultConfiguration' && master.masterName != 'CompanySettings'" (click)="reloadCurrentRoute(master)">
+                <a  *ngIf="master.masterName != 'defaultconfiguration' && master.masterName != 'CompanySettings'" (click)="reloadCurrentRoute(master)">
                   <span>{{ master.header }}</span>
                 </a>
-                <a *ngIf="master.masterName == 'DefaultConfiguration'" (click)="openDefaultConfig()"><span>{{master.header}}</span></a>
+                <a *ngIf="master.masterName == 'defaultconfiguration'" (click)="openDefaultConfig()"><span>{{master.header}}</span></a>
                 <a *ngIf="master.masterName == 'CompanySettings'" (click)="openCompanySettings()"><span>{{master.header}}</span></a>
               </li>
             </ul>
@@ -179,31 +179,25 @@
 <div *ngIf="isDataLoaded && shouldShowSidenav()" class="sidebar" [ngClass]="{'open': isOpen}">
 
   <div class="sidenav-content mt-3">
-
-    <div *ngIf="!roles.includes('Ilogin')" class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/home/copilot')"
-      routerLinkActive="active-link" routerLink='/home/copilot'>
-      <div class="copilot-icon">
-        <img src="assets/images/copilot.png" alt="Edit">
-      </div>
-      <div  class="sidenav-title">SAP ShipperCopilot</div>
-    </div>
-    <div *ngIf="roles.includes('Ilogin')" class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/e-DashBoards')"
-      routerLinkActive="active-link" routerLink='/e-Dashboards'>
-      <div class="copilot-icon">
-        <img src="assets/images/copilot.png" alt="Edit">
-      </div>
-      <div  class="sidenav-title">ELogin ShipperCopilot</div>
-    </div>
-
-    <div class="wrap">
-      <div class="links">
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-      </div>
-    </div>
     <div class="fields-container">
       <ng-container *ngFor="let menu of transform(sideMenuDetails), let i = index">
+      <ng-container *ngIf="menu.Name == 'Copilot'">
+        <div *ngIf="!roles.includes('Ilogin')" class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/home/copilot')"
+        routerLinkActive="active-link" routerLink='/home/copilot'>
+        <div class="copilot-icon">
+          <img src="assets/images/copilot.png" alt="Edit">
+        </div>
+        <div  class="sidenav-title">SAP ShipperCopilot</div>
+      </div>
+      <div *ngIf="roles.includes('Ilogin')" class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/e-DashBoards')"
+        routerLinkActive="active-link" routerLink='/e-Dashboards'>
+        <div class="copilot-icon">
+          <img src="assets/images/copilot.png" alt="Edit">
+        </div>
+        <div  class="sidenav-title">ELogin ShipperCopilot</div>
+      </div>
+      </ng-container>
+      <ng-container *ngIf="menu.Name != 'Copilot'">
         <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute(menu)"
         routerLink={{menu.path}}>
         <div class="d-flex">
@@ -214,7 +208,8 @@
         </div>
         <i class={{menu.icon}}></i>
       </div>
-      <div class="wrap" *ngIf="(i+1)%2==0">
+      </ng-container>
+      <div class="wrap" *ngIf="(i)%2==0">
         <div class="links">
           <div class="dot"></div>
           <div class="dot"></div>
@@ -520,7 +515,7 @@
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
         <label for="currentPassword">Current Password</label>
-        <input pInputText minlength="6" maxlength="100" id="currentPassword"
+        <input pInputText minlength="6" maxlength="100" id="currentPassword" class="w-100 txtClass"
           [type]="!showCurrentPassword ? 'password' : 'text'" [(ngModel)]="changePasswordData.currentPassword">
         <i class="pi eye-icon" [ngClass]="!showCurrentPassword ? 'pi-eye-slash' : 'pi-eye'"
           (click)="toggleCurrentPassword()" style="line-height: 38px !important;"></i>
@@ -529,7 +524,7 @@
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
         <label for="newPassword">New Password</label>
-        <input pInputText minlength="6" maxlength="100" id="newPassword" [type]="!showNewPassword ? 'password' : 'text'"
+        <input pInputText minlength="6" maxlength="100" id="newPassword" [type]="!showNewPassword ? 'password' : 'text'" class="w-100 txtClass"
           [(ngModel)]="changePasswordData.newPassword">
         <i class="pi eye-icon" [ngClass]="!showNewPassword ? 'pi-eye-slash' : 'pi-eye'"
           (click)="toggleNewPassword()" style="line-height: 38px !important;"></i>
@@ -539,7 +534,7 @@
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
         <label for="confirmPassword">Confirm Password</label>
-        <input pInputText minlength="6" maxlength="100" id="confirmPassword"
+        <input pInputText minlength="6" maxlength="100" id="confirmPassword" class="w-100 txtClass"
           [type]="!showConfirmPassword ? 'password' : 'text'" [(ngModel)]="changePasswordData.confirmPassword">
         <i class="pi eye-icon" [ngClass]="!showConfirmPassword ? 'pi-eye-slash' : 'pi-eye'"
           (click)="toggleConfirmPassword()" style="line-height: 38px !important;"></i>
@@ -646,7 +641,7 @@
                     </small>
                 </div>
             </div>
-            <button class="register-btn" pButton label="Register" [disabled]="registerForm.invalid" type="submit"></button>
+            <button class="register-btn" label="Register" [disabled]="registerForm.invalid" type="submit">Register</button>
         </div>
     </form>
     <app-warning-popup></app-warning-popup>

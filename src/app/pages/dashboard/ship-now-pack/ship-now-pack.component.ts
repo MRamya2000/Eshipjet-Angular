@@ -363,6 +363,10 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             Currency:  packProduct?.[j]?.Currency || '',
             LicenseNo :  packProduct?.[j]?.LicenseNo  || '',
             ECCN :  packProduct?.[j]?.ECCN  || '',
+            Dimension: packProduct?.[j]?.Dimension  || packProduct?.[j]?.dimension || '',
+            Category:  packProduct?.[j]?.Category  || '',
+            Class:  packProduct?.[j]?.Class  || '',
+            NMFC:  packProduct?.[j]?.NMFC  || '',
           };
           packProductList.push(newPack);
         }
@@ -1468,7 +1472,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         product: item.product,
         description: item.description,
         epc: item.epc,
-        dimension: item.dimension,
+        dimension: item.dimension || item.Dimension,
         totalQuantity: parseInt(item.totalQuantity, 10), // Ensure it's a number
         balanceQuantity: item.partialQuantity,          // Initialize with partial quantity
         partialQuantity: 0,                             // Reset to 0
@@ -1481,7 +1485,10 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         ECCN: item?.ECCN || '',
         HTSCode: item?.HTSCode || '',
         unitCost: item?.unitCost || '',
-        unitWeight: item?.unitWeight || ''
+        unitWeight: item?.unitWeight || '',
+        Category:  item?.Category  || '',
+        Class:  item?.Class  || '',
+        NMFC:  item?.NMFC  || '',
       });
     });
   
@@ -1902,30 +1909,45 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     }
   }
 
+  // unitValidateInput(event: Event) {
+  //   const inputElement = event.target as HTMLInputElement;
+  //   let inputValue = inputElement.value;
+  
+  //   const pattern = /^[0-9]+(\.[0-9]{0,5})?$/;
+  
+  //   if (pattern.test(inputValue)) {
+  //     inputValue = inputElement.value;
+  //   } else {
+  //     inputValue = inputValue.replace(/[^0-9.]/g, '');  
+  
+  //     const decimalIndex = inputValue.indexOf('.');
+  //     if (decimalIndex !== -1) {
+  //       const decimalPart = inputValue.slice(decimalIndex + 1);
+  //       if (decimalPart.length > 5) {
+  //         inputValue = inputValue.slice(0, decimalIndex + 6); 
+  //       }
+  //     }
+  
+  //     inputElement.value = inputValue;
+  //     inputValue = inputElement.value;
+  //   }
+  // }
+
   unitValidateInput(event: Event) {
     const inputElement = event.target as HTMLInputElement;
     let inputValue = inputElement.value;
   
-    const pattern = /^[0-9]+(\.[0-9]{0,5})?$/;
+    // Remove any non-numeric characters
+    inputValue = inputValue.replace(/[^0-9]/g, ''); 
   
-    if (pattern.test(inputValue)) {
-      inputValue = inputElement.value;
-    } else {
-      inputValue = inputValue.replace(/[^0-9.]/g, '');  
-  
-      const decimalIndex = inputValue.indexOf('.');
-      if (decimalIndex !== -1) {
-        const decimalPart = inputValue.slice(decimalIndex + 1);
-        if (decimalPart.length > 5) {
-          inputValue = inputValue.slice(0, decimalIndex + 6); 
-        }
-      }
-  
-      inputElement.value = inputValue;
-      inputValue = inputElement.value;
+    // If the input value is greater than the allowed value (e.g., 10000), we reset it
+    if (parseFloat(inputValue) > 10000) {
+      inputValue = '10000'; // or any max value you want to set
     }
+  
+    // Update the value in the input field
+    inputElement.value = inputValue;
   }
-
   
 
   currencyInputUppercase(event: Event, index: number) {
@@ -2027,7 +2049,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           UnitWeight: item.unitWeight || '',
           Dimension: item.dimension === 'Select' ? '' : (item.dimension?.match(/\(([^)]+)\)/)?.[1] || item.dimension),
           HTSCode: item.HTSCode || '',
-          ECCN: '',
           UN: '',
           Class: '50',
           NMFC: '',
@@ -2041,7 +2062,13 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           Sno: 1,
           Quantity: item.totalQuantity,
           Partial: type == 'pack' ? item.partialQuantity : item.balanceQuantity,
-          Balance: 0
+          Balance: 0,
+          CountryofMFR: item?.CountryofMFR,
+          Currency: item?.Currency,
+          ECCN: item?.ECCN,
+          LicenseNo: item?.LicenseNo,
+          UOM: item?.UOM,
+
         })),
         SpecialServices: {},  // Retain special services if needed
         Weightunits: response.Weightunits || '',

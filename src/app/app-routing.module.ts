@@ -47,15 +47,17 @@ import { CarrierAccountConfigComponent } from './carrier-account-config/carrier-
 import { DefaultConfigurationComponent } from './default-configuration/default-configuration.component';
 import { RoleGuard } from './services/role.guard';
 import { PageAccessDeniedComponent } from './pages/page-access-denied/page-access-denied.component';
-import { EloginComponent } from './eusersinterface/elogin/elogin.component';
-import { EDashboardComponent } from './eusersinterface/e-dashboard/e-dashboard.component';
-import { UploadComponent } from './indian-rate-config/upload/upload.component';
-import { ViewComponent } from './indian-rate-config/view/view.component';
+import { UploadComponent } from './module/indian-rate-config/upload/upload.component';
+import { ViewComponent } from './module/indian-rate-config/view/view.component';
+
 
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
-  { path: 'slogin', component: SloginComponent } , { path: 'upload', component: UploadComponent },   { path: 'view', component: ViewComponent },
+  { path: 'slogin', component: SloginComponent }, 
+  { path: 'upload', component: UploadComponent }, 
+  { path: 'view', component: ViewComponent },
+  { path: 'healthcheck', loadChildren: () => import('./module/healthcheck/healthcheck.module').then(m => m.HealthcheckModule) },
   { path: 'blogin', component: bLoginComponent },
   { path: 'payment', component: PaymentComponent },
   {
@@ -112,7 +114,8 @@ const routes: Routes = [
         component: ShipNowComponent,
         pathMatch: 'full',
       },
-      { path: 'Manifest',
+      {
+        path: 'Manifest',
         component: ManifestComponent,
         canActivate: [RoleGuard],
         pathMatch: 'full'
@@ -144,7 +147,7 @@ const routes: Routes = [
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'locationMaster'}
+        data: { masterName: 'locationMaster' }
       },
       {
         path: 'carriercatalog',
@@ -201,10 +204,11 @@ const routes: Routes = [
         component: NewroutingruleComponent,
         pathMatch: 'full',
       },
-      { path: 'shipnow', 
+      {
+        path: 'shipnow',
         component: ShipNowComponent,
         canActivate: [RoleGuard],
-        pathMatch: 'full' 
+        pathMatch: 'full'
       },
       {
         path: 'shiprequestmodal',
@@ -225,6 +229,7 @@ const routes: Routes = [
       {
         path: 'copilot',
         component: CopilotComponent,
+        canActivate: [RoleGuard],
         pathMatch: 'full',
       },
       {
@@ -249,21 +254,21 @@ const routes: Routes = [
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'costCenterMaster'}
+        data: { masterName: 'costCenterMaster' }
       },
       {
         path: 'users',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'userMaster'}
+        data: { masterName: 'userMaster' }
       },
       {
         path: 'addressbook',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'addressBookMaster'}
+        data: { masterName: 'addressBookMaster' }
       },
       {
         path: 'roles',
@@ -281,98 +286,98 @@ const routes: Routes = [
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'orderTypes'}
+        data: { masterName: 'orderTypes' }
       },
       {
         path: 'erp',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'erpMaster'}
+        data: { masterName: 'erpMaster' }
       },
       {
         path: 'shipmentstatus',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'shipmentStatusMaster'}
+        data: { masterName: 'shipmentStatusMaster' }
       },
       {
         path: 'products',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'productsMaster'}
+        data: { masterName: 'productsMaster' }
       },
       {
         path: 'thirdparty',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'thirdPartyMaster'}
+        data: { masterName: 'thirdPartyMaster' }
       },
       {
         path: 'orderTypes',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'orderTypesMaster'}
+        data: { masterName: 'orderTypesMaster' }
       },
       {
         path: 'ltlclass',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'ltlMaster'}
+        data: { masterName: 'ltlMaster' }
       },
       {
         path: 'nmfc',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'nmfcMaster'}
+        data: { masterName: 'nmfcMaster' }
       },
       {
         path: 'mot',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'motMaster'}
+        data: { masterName: 'motMaster' }
       },
       {
         path: 'packagetypes',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'packageTypesMaster'}
+        data: { masterName: 'packageTypesMaster' }
       },
       {
         path: 'smtpconfiguration',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'smtpConfigurationMaster'}
+        data: { masterName: 'smtpConfigurationMaster' }
       },
       {
         path: 'incoterms',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'incotermsMaster'}
+        data: { masterName: 'incotermsMaster' }
       },
       {
         path: 'dimensions',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'dimensionsMaster'}
+        data: { masterName: 'dimensionsMaster' }
       },
       {
         path: 'paymenttypes',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'paymentTypesMaster'}
+        data: { masterName: 'paymentTypesMaster' }
       },
       {
         path: 'defaultconfiguration',
@@ -384,21 +389,21 @@ const routes: Routes = [
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'euCountriesMaster'}
+        data: { masterName: 'euCountriesMaster' }
       },
       {
         path: 'countrylist',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'countriesMaster'}
+        data: { masterName: 'countriesMaster' }
       },
       {
         path: 'trackingrange',
         component: CommonMasterComponent,
         pathMatch: 'full',
         canActivate: [RoleGuard],
-        data:{masterName: 'trackingRangeMaster'}
+        data: { masterName: 'trackingRangeMaster' }
       },
       //  {
       //    path: 'Editor',SpecialService
@@ -408,12 +413,13 @@ const routes: Routes = [
     ],
   },
 
-  { path: 'elogin', loadChildren: () => import('./eusersinterface/eusersinterface.module').then(m => m.EusersinterfaceModule) },
-  { path: 'indian-rate-config', loadChildren: () => import('./indian-rate-config/indian-rate-config.module').then(m => m.IndianRateConfigModule) },
+  { path: 'elogin', loadChildren: () => import('./module/eusersinterface/eusersinterface.module').then(m => m.EusersinterfaceModule) },
+  { path: 'indian-rate-config', loadChildren: () => import('./module/indian-rate-config/indian-rate-config.module').then(m => m.IndianRateConfigModule) },
 
 
   { path: '404', component: PageNotFoundComponent, data: { title: 'Page 404' } },
   { path: 'unauthorized', component: PageAccessDeniedComponent, data: { title: 'Page 401' } },
+  { path: 'healthcheck', loadChildren: () => import('./module/healthcheck/healthcheck.module').then(m => m.HealthcheckModule) },
 
   { path: '**', redirectTo: '/404' }
 ];
@@ -423,4 +429,4 @@ const routes: Routes = [
   exports: [RouterModule],
   providers: [ProductService],
 })
-export class AppRoutingModule {}
+export class AppRoutingModule { }

@@ -131,6 +131,7 @@ export class CarrierCatalogComponent {
   xLocationId: any;
   masterEditAccessFlag: any;
   MasterButtonLabel = 'View';
+  formSubmitLabel: string;
   constructor(
     private xfservice: ERPSHIPService,
     private zIndexService : ZIndexService,
@@ -275,6 +276,7 @@ export class CarrierCatalogComponent {
       this.isEditcarriercatalog=false;
       this.zIndexService.setZIndex(true);
       this.addcarriercatalogFlag=true;
+      this.formSubmitLabel = 'Save';
       this.showSidebarOverlay = true;
       console.log(data);
       this.addEmptyServiceRow(); 
@@ -315,6 +317,7 @@ export class CarrierCatalogComponent {
     });
 
     // Open the dialog
+    this.formSubmitLabel = 'Update'
     this.addcarriercatalogFlag = true;
   }
   
@@ -332,6 +335,7 @@ export class CarrierCatalogComponent {
         },
         (error) => {
           console.error('Error saving carrier:', error);
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       ); 
     }
@@ -349,7 +353,7 @@ export class CarrierCatalogComponent {
           this. handleSidebarHide()
         },
         (error) => {
-  
+          this.warningPopup.showWarning(error?.error?.message || error?.error);
         }
       );
     }
@@ -598,120 +602,124 @@ saveCarrier() {
   const formData = this.carriercatalogdata.value;
   console.log(this.carriercatalogdata.value);
   formData.CarrierId = this.carriercatalogdata.get('CarrierId').value;
-// Filter out services where all fields are empty
-const filteredServices = formData.carrierservices.filter(service => {
-  return !(
-    !service.ServiceName &&
-    !service.ServiceCode &&
-    !service.ServiceCoverage &&
-    !service.ConnectionType
-  );
-});
-
-console.log('Filtered Services:', filteredServices);
-
-// Check if any services are filtered out
-if (filteredServices.length === 0) {
-  // this.ngZone.run(() => {
-  //   this.warningPopup.showWarning('Please enter the Ship Method ID');
-  // });
-  if (filteredServices.CarrierId === null) {
-    this.ngZone.run(() => {
-      this.warningPopup.showWarning('Please enter the Carrier ID.');
-    });
-    return;
-  }
-  
-  if (!filteredServices.CarrierName) {
-    this.ngZone.run(() => {
-      this.warningPopup.showWarning('Please enter the Carrier Name.');
-    });
-    return;
-  }
-  
-  if (!filteredServices.CarrierType) {
-    this.ngZone.run(() => {
-      this.warningPopup.showWarning('Please select the Carrier Type.');
-    });
-    return;
-  }
-  
-  if (!filteredServices.CarrierCoverage) {
-    this.ngZone.run(() => {
-      this.warningPopup.showWarning('Please select the Carrier Coverage.');
-    });
-    return;
-  }
-  
-  if (filteredServices.carrierservices.length === 0 || 
-      !filteredServices.carrierservices.some(service => service.IsActive)) {
-    this.ngZone.run(() => {
-      this.warningPopup.showWarning('Please add at least one active Carrier Service.');
-    });
-    return;
-  }
-  
-  return;
+// // Filter out services where all fields are empty
+const filteredServices = formData.carrierservices
+// .filter(service => {
+//   return !(
+//     !service.ServiceName &&
+//     !service.ServiceCode &&
+//     !service.ServiceCoverage &&
+//     !service.ConnectionType
+//   );
+// });
+if(!this.validateCarrierForm(formData)){
+  return
 }
 
-// Initialize an array to hold invalid services
-const invalidServices = [];
+// console.log('Filtered Services:', filteredServices);
 
-// Check each filtered service
-filteredServices.forEach(service => {
-  console.log('Checking service:', service);
+// // Check if any services are filtered out
+// // if (filteredServices.length === 0) {
+// //   // this.ngZone.run(() => {
+// //   //   this.warningPopup.showWarning('Please enter the Ship Method ID');
+// //   // });
+// //   if (filteredServices.CarrierId === null) {
+// //     this.ngZone.run(() => {
+// //       this.warningPopup.showWarning('Please enter the Carrier ID.');
+// //     });
+// //     return;
+// //   }
   
-  // Check if the service is completely empty
-  const isCompletelyEmpty = 
-      (!service.ServiceName || service.ServiceName.trim() === "") &&
-      (!service.ServiceCode || service.ServiceCode.trim() === "") &&
-      (service.ServiceCoverage === null || service.ServiceCoverage === "") && 
-      (service.ConnectionType === null || service.ConnectionType === "");
+// //   if (!filteredServices.CarrierName) {
+// //     this.ngZone.run(() => {
+// //       this.warningPopup.showWarning('Please enter the Carrier Name.');
+// //     });
+// //     return;
+// //   }
+  
+// //   if (!filteredServices.CarrierType) {
+// //     this.ngZone.run(() => {
+// //       this.warningPopup.showWarning('Please select the Carrier Type.');
+// //     });
+// //     return;
+// //   }
+  
+// //   if (!filteredServices.CarrierCoverage) {
+// //     this.ngZone.run(() => {
+// //       this.warningPopup.showWarning('Please select the Carrier Coverage.');
+// //     });
+// //     return;
+// //   }
+  
+// //   if (filteredServices.carrierservices.length === 0 || 
+// //       !filteredServices.carrierservices.some(service => service.IsActive)) {
+// //     this.ngZone.run(() => {
+// //       this.warningPopup.showWarning('Please add at least one active Carrier Service.');
+// //     });
+// //     return;
+// //   }
+  
+// //   return;
+// // }
 
-  // Check for partial data where at least one required field is filled but not all required fields are filled
-  const hasPartialData = 
-      (service.ServiceName && service.ServiceName.trim() !== "" && 
-        (!service.ServiceCode || service.ServiceCode.trim() === "") || 
-        !service.ServiceCoverage || 
-        !service.ConnectionType) ||
+// // Initialize an array to hold invalid services
+// const invalidServices = [];
+
+// // Check each filtered service
+// filteredServices.forEach(service => {
+//   console.log('Checking service:', service);
+  
+//   // Check if the service is completely empty
+//   const isCompletelyEmpty = 
+//       (!service.ServiceName || service.ServiceName.trim() === "") &&
+//       (!service.ServiceCode || service.ServiceCode.trim() === "") &&
+//       (service.ServiceCoverage === null || service.ServiceCoverage === "") && 
+//       (service.ConnectionType === null || service.ConnectionType === "");
+
+//   // Check for partial data where at least one required field is filled but not all required fields are filled
+//   const hasPartialData = 
+//       (service.ServiceName && service.ServiceName.trim() !== "" && 
+//         (!service.ServiceCode || service.ServiceCode.trim() === "") || 
+//         !service.ServiceCoverage || 
+//         !service.ConnectionType) ||
       
-      (service.ServiceCode && service.ServiceCode.trim() !== "" && 
-        (!service.ServiceName || 
-        !service.ServiceCoverage || 
-        !service.ConnectionType)) ||
+//       (service.ServiceCode && service.ServiceCode.trim() !== "" && 
+//         (!service.ServiceName || 
+//         !service.ServiceCoverage || 
+//         !service.ConnectionType)) ||
       
-      (service.ServiceCoverage && 
-        (!service.ServiceName || !service.ServiceCode || 
-        !service.ConnectionType)) ||
+//       (service.ServiceCoverage && 
+//         (!service.ServiceName || !service.ServiceCode || 
+//         !service.ConnectionType)) ||
       
-      (service.ConnectionType && 
-        (!service.ServiceName || !service.ServiceCode || 
-        !service.ServiceCoverage));
+//       (service.ConnectionType && 
+//         (!service.ServiceName || !service.ServiceCode || 
+//         !service.ServiceCoverage));
 
-  console.log('Is service completely empty?', isCompletelyEmpty);
-  console.log('Does service have partial data?', hasPartialData);
+//   console.log('Is service completely empty?', isCompletelyEmpty);
+//   console.log('Does service have partial data?', hasPartialData);
 
-  // If the service is either completely empty or has partial data, add it to the invalid services list
-  if (isCompletelyEmpty || hasPartialData) {
-      invalidServices.push(service);
-  }
-});
+//   // If the service is either completely empty or has partial data, add it to the invalid services list
+//   if (isCompletelyEmpty || hasPartialData) {
+//       invalidServices.push(service);
+//   }
+// });
 
-// Determine if there are any invalid services
-const hasInvalidServices = invalidServices.length > 0;
+// // Determine if there are any invalid services
+// const hasInvalidServices = invalidServices.length > 0;
 
-// Log the result
-console.log('Invalid services found:', hasInvalidServices);
-console.log('List of invalid services:', invalidServices);
+// // Log the result
+// console.log('Invalid services found:', hasInvalidServices);
+// console.log('List of invalid services:', invalidServices);
 
-// Combine results
-if (invalidServices.length > 0 || hasInvalidServices) {
-  this.warningPopup.showWarning('Please fill the details');
-  return;
-  console.error('Validation Error: Invalid data found.', {
+// // Combine results
+// if (invalidServices.length > 0 || hasInvalidServices) {
+//   this.warningPopup.showWarning('Please fill the details');
+//   return;
+//   console.error('Validation Error: Invalid data found.', {
    
-  });
-}
+//   });
+// }
   // Prepare the data to save, appending the id for updates
   const carrierDataToSave = {
     ...formData,
@@ -877,6 +885,26 @@ closeDialog(){
   this.carrierservices.controls=[];
   this.carrierId = null;
   this.addNewRow();
+}
+
+validateCarrierForm(formData){
+  if (!formData.CarrierId) {
+    this.warningPopup.showWarning('Ship Method Id is required');
+    return false
+  }
+  else if (!formData.CarrierName) {
+    this.warningPopup.showWarning('Ship Method is required');
+    return false
+  }
+  else if (!formData.CarrierType) {
+    this.warningPopup.showWarning('Ship Method Type is required');
+    return false
+  }
+  else if (!formData.CarrierCoverage) {
+    this.warningPopup.showWarning('Ship Method Coverage is required');
+    return false
+  }
+  return true
 }
 
 }

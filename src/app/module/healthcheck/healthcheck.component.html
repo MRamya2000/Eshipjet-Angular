@@ -1,0 +1,215 @@
+<div class="health-check-container">
+    <!-- Header Section -->
+    <div class="header-section">
+      <div class="d-flex" style="align-items: end;">
+        <h1 class="page-title mr-5 align-items-center">Health Check Report Generator : {{this.selectedEnvironment.toUpperCase()}} Environment</h1>
+    
+      </div>
+
+
+      <div class="status-summary">
+        <div class="status-card success-cardTop">
+          <div class="card-content">
+            <h3 class="card-title">{{ totalSuccess }}</h3>
+            <p class="card-subtitle">Success</p>
+          </div>
+        </div>
+        <div class="status-card failure-card">
+          <div class="card-content">
+            <h3 class="card-title">{{ totalFailures }}</h3>
+            <p class="card-subtitle">Failures</p>
+          </div>
+        </div>
+        <div class="status-card warning-cardTop">
+          <div class="card-content">
+            <h3 class="card-title">{{ totalWarnings }}</h3>
+            <p class="card-subtitle">Warnings</p>
+          </div>
+        </div>
+      </div>
+      
+    
+    </div>
+  
+    <!-- Cards for Status Summary -->
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+    
+      <div class="d-flex" style="align-items: end;">
+        <div class="status-filter" style="width: 15vw;">
+          <label for="statusFilter">Status:</label>
+          <p-dropdown
+            [options]="statusOptions"
+            [(ngModel)]="selectedStatus"
+            placeholder="All"
+            (onChange)="filterByStatus()"
+            class="status-dropdown"
+          ></p-dropdown>
+        </div>
+        <div class="environment-selector ml-5">
+          <label for="environment">Environment:</label>
+          <p-dropdown
+            [options]="environments"
+            [(ngModel)]="selectedEnvironment"
+            (ngModelChange)="onEnvironmentChange($event)"
+            placeholder="Select Environment"
+            class="environment-dropdown"
+          ></p-dropdown>
+        </div>
+        <button (click)="refreshAll()" class="btn btnViewCss ml-3">Start Health Check
+        </button>
+      </div>
+    </div>
+  
+    <!-- Carrier Table -->
+    <div class="table-container p-3" *ngIf="carriers?.[0]?.HealthCheckstatus !== undefined">
+        <p-table
+          [value]="carriers"
+          [responsiveLayout]="'scroll'"
+        >
+          <ng-template pTemplate="header">
+            <tr >
+              <th style="text-align: left !important;">Carrier Name</th>
+              <th>Status</th>
+              <th>Last Checked</th>
+              <th>Action</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-carrier>
+            <tr  style="text-align: center !important;">
+              <td>
+                <div class="carrier-profile">
+                  <!-- Profile Picture -->
+                  <img [src]="carrier.logo" alt="Logo" class="carrier-logo" />
+                  <img class="notification" *ngIf="carrier.HealthCheckstatus === 'Success'" 
+                  src="../../../assets/logo/icons8-success.gif" 
+                  alt="Active" 
+                   />
+             <img class="notification" *ngIf="carrier.HealthCheckstatus !== 'Success'" 
+                  src="../../../assets/logo/failed.png" 
+                  alt="Inactive" 
+                />
+                  <!-- Carrier Name and Checkmark -->
+                  <div class="carrier-name-status">
+                    <span >{{ carrier.CarrierName }}</span>
+                  
+                  </div>
+                </div>
+              </td>
+              
+              <td>
+                <span
+                  [ngClass]="{
+                    'status-success': carrier.HealthCheckstatus === 'Success',
+                    'status-warning': carrier.HealthCheckstatus === 'Warning',
+                    'status-error': carrier.HealthCheckstatus === 'Failed'
+                  }"
+                  class="status-badge"
+                >
+                  {{ carrier.HealthCheckstatus }}
+                </span>
+              </td>
+              <td>{{ carrier.lastChecked | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+              <td>
+                <!-- <button
+                style="color: white !important;"
+                  pButton
+                  type="button"
+                  icon="pi pi-refresh"
+                  class="retry-button"
+                  (click)="retryCarrier(carrier)"
+                ></button> -->
+                <button
+                style="color: white !important;margin-left: 20px;"
+                  pButton
+                  type="button"
+                  icon="pi pi-eye"
+                  class="retry-button"
+                  (click)="showCarrierDetails(carrier)" 
+                >
+              </button>
+              </td>
+            </tr>
+    
+              
+              
+          </ng-template>
+        </p-table>
+      </div>
+      <div class="label-footer" *ngIf="carriers?.[0]?.HealthCheckstatus !== undefined">
+
+        <!-- Left aligned button -->
+
+        <button (click)="loadCarriers()" class="btn btnCancelCss">Reset
+        </button>
+
+        <!-- Right ali  <button (click)="printDocument(this.shippingDocuments?.encodedLabel)">Print</button>gned button -->
+        <button (click)="viewPDF()" class="btn btnSaveCss">Print/Download
+        </button>
+    </div>
+    <div class="table-container p-3" *ngIf="carriers?.[0]?.HealthCheckstatus === undefined">
+      <span class="mt-5 p-3 text">
+        Please generate the health check report to see the data.
+      </span>
+</div>
+  </div>
+            
+  <p-dialog
+  *ngIf="isDialogVisible"
+  [(visible)]="isDialogVisible"
+  [header]="selectedCarrier?.CarrierName + ' - Carrier Details'"
+  [modal]="true"
+  [closable]="true"
+  [style]="{ width: '75%',height:'75vh',overflow :'auto' }"
+>
+<ng-container *ngFor="let service of selectedCarrier?.carrierServices">
+  <div>
+    <div 
+      class="service-card" 
+      [ngClass]="{
+        'success-card': service.HealthCheckstatus === 'Success',
+        'error-card': service.HealthCheckstatus === 'Failed',
+        'warning-card': service.HealthCheckstatus === 'Warning'
+      }"
+      @fadeIn>
+      <div class="service-info">
+        <h4 class="service-name">{{ service.ServiceName }}</h4>
+        <p class="service-status">
+          <span>Status:</span>
+          <span [ngClass]="{
+            'status-healthy': service.HealthCheckstatus === 'Success',
+            'status-warning': service.HealthCheckstatus === 'Warning',
+            'status-errorCard': service.HealthCheckstatus === 'Failed'
+          }">
+            {{ service?.HealthCheckstatus }}
+          </span>
+        </p>
+        <p class="service-checked">
+          <span>Last Checked:</span> {{ service.lastChecked | date: 'dd/MM/yyyy HH:mm:ss' }}
+        </p>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+</p-dialog>
+
+
+<p-sidebar id="mainfestSideBar" [(visible)]="displaySidebar" position="right"  [dismissible]="false" [style]="{'width': '45%', 'height': '100vh',}"  [showCloseIcon]="false" showheader="false" [modal]="false" styleClass="ui-sidebar-lg">
+  <ng-template pTemplate="header">
+      <span style="padding: 11px;padding-top: 20px;" class="font-semibold text-xl">Health Check Report Print/Download</span>
+      <div class="close-icon-container" style="float: right;" (click)="displaySidebar = false">
+        <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+      </div> 
+  </ng-template>    <iframe *ngIf="pdfSrc" [src]="pdfSrc" width="100%" height="100%"></iframe>
+  <ng-template pTemplate="footer">
+      <div class="p-d-flex footer-save">
+        <button class="btnCancelCss">Close</button>
+      </div>
+      <div class="p-d-flex footer-save">
+        
+        <button class="btn-default-css btnSave" >Print/Download</button>
+      </div>
+  </ng-template>
+</p-sidebar>
