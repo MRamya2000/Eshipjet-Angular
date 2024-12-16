@@ -14,7 +14,7 @@
               <label>Quantity</label>
             </div>
             <div class="col-3">
-              <input pInputText formControlName="quantity" id="quantity" type="number" step="0.1" min="0"
+              <input pInputText formControlName="quantity" id="quantity" type="number"  min="0"
                 (input)="unitValidateInput($event)"  class="form-control" />
             </div>
           </div>
@@ -70,14 +70,14 @@
                     <div class="col-4">
                       <div class="grid">
                         <div class="col-5 pr-0">
-                          <input formControlName="package" pInputText type="number" min="0" step="0.1"
+                          <input formControlName="package" pInputText type="number" min="0" 
                             (input)="unitValidateInput($event)" />
                         </div>
                         <div class="col-2">
                           <span style="font-size: 25px;">/</span>
                         </div>
                         <div class="col-5 pl-0">
-                          <input formControlName="weight" pInputText type="number" min="0" step="0.1"
+                          <input formControlName="weight" pInputText type="number" min="0" 
                             (input)="unitValidateInput($event)" />
                         </div>
                       </div>
@@ -252,7 +252,7 @@
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
-                            <input type="number" min="0" (input)="unitValidateInput($event)" step="0.1" maxlength='10000' pInputText
+                            <input  type="number" min="0" (input)="unitValidateInput($event)" maxlength='10000' pInputText
                               [(ngModel)]="product.totalQuantity" (input)="updateBalanceQuantity(product)" />
                           </div>
                         </ng-template>
@@ -282,7 +282,7 @@
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
-                            <input type="number" pInputText [(ngModel)]="product.unitWeight" (input)="unitValidateInput($event)" step="0.1"/>
+                            <input type="number" pInputText [(ngModel)]="product.unitWeight" (input)="unitValidateInput($event)" />
                           </div>
                         </ng-template>
                         <ng-template pTemplate="output">
@@ -296,7 +296,7 @@
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
-                            <input type="number"  pInputText [(ngModel)]="product.unitCost" (input)="unitValidateInput($event)" step="0.1" />
+                            <input type="number"  pInputText [(ngModel)]="product.unitCost" (input)="unitValidateInput($event)"  />
                           </div>
                         </ng-template>
                         <ng-template pTemplate="output">
@@ -310,7 +310,7 @@
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
-                            <input type="number" min="0" (input)="unitValidateInput($event)" step="0.1" pInputText
+                            <input type="number" min="0" (input)="unitValidateInput($event)"  pInputText
                               [(ngModel)]="product.partialQuantity" />
                           </div>
                         </ng-template>
@@ -535,7 +535,7 @@
                       <p-cellEditor>
                         <ng-template pTemplate="input">
                           <div class="overflow-container">
-                            <input pInputText type="number" min="0" (input)="unitValidateInput($event)" step="0.1" 
+                            <input pInputText type="number" min="0" (input)="unitValidateInput($event)"  
                               [(ngModel)]="item.Weight" (ngModelChange)="onInputChange()">
                           </div>
                         </ng-template>
@@ -825,7 +825,7 @@
                 <p-cellEditor>
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
-                      <input type="number" min="0" (input)="unitValidateInput($event)" step="0.1"  maxlength='10000' pInputText
+                      <input type="number" min="0" (input)="unitValidateInput($event)"   maxlength='10000' pInputText
                         [(ngModel)]="product.totalQuantity" (input)="updateBalanceQuantity(product)" />
                     </div>
                   </ng-template>
@@ -851,7 +851,7 @@
                 <p-cellEditor>
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
-                      <input type="number" min="0" (input)="unitValidateInput($event)" step="0.1"  pInputText
+                      <input type="number" min="0" (input)="unitValidateInput($event)"   pInputText
                         [(ngModel)]="product.partialQuantity" />
                     </div>
                   </ng-template>
@@ -1086,7 +1086,7 @@
                 <p-cellEditor>
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
-                      <input pInputText type="number" min="0" (input)="unitValidateInput($event)" step="0.1" 
+                      <input pInputText type="number" min="0" (input)="unitValidateInput($event)"  
                         [(ngModel)]="pallet.Weight" (ngModelChange)="onInputChange()">
                     </div>
                   </ng-template>
