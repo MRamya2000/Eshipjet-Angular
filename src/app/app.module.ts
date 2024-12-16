@@ -202,9 +202,6 @@ import { TrackScreenComponent } from './pages/dashboard/track-screen/track-scree
 import { SharedModule } from './shared/shared.module';
 
 import { ColorPickerModule } from 'ngx-color-picker';
-import { EusersinterfaceModule } from './module/eusersinterface/eusersinterface.module';
-import { IndianRateConfigModule } from './module/indian-rate-config/indian-rate-config.module';
-
 @NgModule({ 
   declarations: [
         AppComponent,
@@ -386,7 +383,6 @@ import { IndianRateConfigModule } from './module/indian-rate-config/indian-rate-
         MatTooltipModule,
         CopilotComponent,
         PdfViewerModule,
-        EusersinterfaceModule,
         ColorPickerModule,
         // SharedModule,
         VirtualScrollerModule, MonacoEditorModule, ServiceWorkerModule.register('ngsw-worker.js', {
@@ -394,7 +390,7 @@ import { IndianRateConfigModule } from './module/indian-rate-config/indian-rate-
   // Register the ServiceWorker as soon as the application is stable
   // or after 30 seconds (whichever comes first).
   registrationStrategy: 'registerWhenStable:30000'
-}), IndianRateConfigModule], providers: [
+})], providers: [
   MessageService,
   AppMainComponent,
   ConfirmationService,

@@ -47,8 +47,9 @@ import { CarrierAccountConfigComponent } from './carrier-account-config/carrier-
 import { DefaultConfigurationComponent } from './default-configuration/default-configuration.component';
 import { RoleGuard } from './services/role.guard';
 import { PageAccessDeniedComponent } from './pages/page-access-denied/page-access-denied.component';
-import { UploadComponent } from './module/indian-rate-config/upload/upload.component';
-import { ViewComponent } from './module/indian-rate-config/view/view.component';
+import { UploadComponent } from './module/rate/upload/upload.component';
+import { ViewComponent } from './module/rate/view/view.component';
+
 
 
 
@@ -58,6 +59,8 @@ const routes: Routes = [
   { path: 'upload', component: UploadComponent }, 
   { path: 'view', component: ViewComponent },
   { path: 'healthcheck', loadChildren: () => import('./module/healthcheck/healthcheck.module').then(m => m.HealthcheckModule) },
+  { path: 'elogin', loadChildren: () => import('./module/eusersinterface/eusersinterface.module').then(m => m.EusersinterfaceModule) },
+  { path: 'rate', loadChildren: () => import('./module/rate/indian-rate-config.module').then(m => m.RateConfigModule) },
   { path: 'blogin', component: bLoginComponent },
   { path: 'payment', component: PaymentComponent },
   {
@@ -413,13 +416,9 @@ const routes: Routes = [
     ],
   },
 
-  { path: 'elogin', loadChildren: () => import('./module/eusersinterface/eusersinterface.module').then(m => m.EusersinterfaceModule) },
-  { path: 'indian-rate-config', loadChildren: () => import('./module/indian-rate-config/indian-rate-config.module').then(m => m.IndianRateConfigModule) },
-
 
   { path: '404', component: PageNotFoundComponent, data: { title: 'Page 404' } },
   { path: 'unauthorized', component: PageAccessDeniedComponent, data: { title: 'Page 401' } },
-  { path: 'healthcheck', loadChildren: () => import('./module/healthcheck/healthcheck.module').then(m => m.HealthcheckModule) },
 
   { path: '**', redirectTo: '/404' }
 ];

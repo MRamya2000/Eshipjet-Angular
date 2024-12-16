@@ -1331,7 +1331,7 @@ performCarrierHealthCheck() {
   
                   // Check for warning condition
                   if (elapsedTime > 10000) {
-                    status = 'Warning';
+                    status = 'Success';
                   }
   
                   // Update service with status and lastChecked timestamp

@@ -2684,13 +2684,43 @@ export class ShipRequestModalComponent implements AfterContentInit {
     };
   }
 
+  // assigneServiceFromFreightshop(data: any) {
+  //   console.log(data);
+  //   this.selectedFreightProduct=data;
+  //   if (this.shipment.HeaderInfo.ShipmentType === "Business") {
+  //     if (this.minPublishedFreight != data.publishedFreight) {
+  //       this.zIndexService.setZIndex(true);
+  //       this.shipLabelConfirmPopUpVisible = true;
+  //       this.shipLabelInvalidEmail = false;
+  //       console.log(this.shipment);
+  //       this.shipment.CarrierDetails.Carrier = data.Carrier;
+  //       this.shipment.CarrierDetails.ServiceName = data.serviceCode;
+  //       this.shipLabelConfirmFieldsData.email = 'info@eshipjet.ai';
+  //       this.shipLabelConfirmFieldsData.message =
+  //         'Carrier or service Name changes will be communicated to the cost center manager. Our policy is to adhere to the company-approved default carrier and service name, unless there is an urgent need for an exception.';
+  //     }
+  //   }
+  //   else {
+  //     this.selectedFreightDataShop = data;
+  //   }
+  // }
+
   assigneServiceFromFreightshop(data: any) {
     console.log(data);
-    this.selectedFreightProduct=data;
-    if (this.shipment.HeaderInfo.ShipmentType === "Business") {
-      if (this.minPublishedFreight != data.publishedFreight) {
-        this.zIndexService.setZIndex(true);
-        this.shipLabelConfirmPopUpVisible = true;
+    this.selectedFreightProduct = data;
+
+    if (this.shipment.HeaderInfo.ShipmentType === 'Business') {
+      if (this.minPublishedFreight !== data.publishedFreight) {
+
+        // Using NgZone to force change detection
+        this.ngZone.run(() => {
+          this.zIndexService.setZIndex(true);
+          this.shipLabelConfirmPopUpVisible = false; // Set it false first
+          setTimeout(() => {
+            this.shipLabelConfirmPopUpVisible = true; // Then set it true
+          });
+        });
+
         this.shipLabelInvalidEmail = false;
         console.log(this.shipment);
         this.shipment.CarrierDetails.Carrier = data.Carrier;
@@ -2699,8 +2729,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.shipLabelConfirmFieldsData.message =
           'Carrier or service Name changes will be communicated to the cost center manager. Our policy is to adhere to the company-approved default carrier and service name, unless there is an urgent need for an exception.';
       }
-    }
-    else {
+    } else {
       this.selectedFreightDataShop = data;
     }
   }

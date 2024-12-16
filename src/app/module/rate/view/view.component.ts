@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { BlobServiceClient } from '@azure/storage-blob';
 import * as XLSX from 'xlsx';
 
@@ -10,7 +11,7 @@ import * as XLSX from 'xlsx';
 export class ViewComponent {
   displayData ; any;
   fileName: string = 'Sample Excel File'; // Set the Excel file name
- constructor()
+ constructor(private router:Router)
  {
   this.displayExcelFile();
  }
@@ -58,4 +59,9 @@ export class ViewComponent {
     });
     row.classList.add('clicked');
   }
+
+    // Navigate to view the uploaded Excel data
+    viewExcelData() {
+      this.router.navigateByUrl('/rate/upload');
+    }
 }

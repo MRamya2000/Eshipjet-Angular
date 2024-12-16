@@ -1,11 +1,12 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
-import { IndianRateConfigRoutingModule } from './indian-rate-config-routing.module';
+import { RateConfigRoutingModule } from './rate-config-routing.module';
 import { IndianRateConfigComponent } from './indian-rate-config.component';
 import { RouterModule } from '@angular/router';
 import { UploadComponent } from './upload/upload.component';
 import { ViewComponent } from './view/view.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 
 @NgModule({
@@ -17,8 +18,9 @@ import { ViewComponent } from './view/view.component';
   imports: [
     CommonModule,
     RouterModule ,
-    IndianRateConfigRoutingModule,
-    
+    RateConfigRoutingModule,
+    FormsModule,
+    ReactiveFormsModule
   ]
 })
-export class IndianRateConfigModule { }
+export class RateConfigModule { }
