@@ -12,6 +12,7 @@ import {
   SimpleChanges,
   ChangeDetectorRef,
   Input,
+  NgZone,
 } from '@angular/core';
 import { Table } from 'primeng/table';
 import { HttpClient, withJsonpSupport } from '@angular/common/http';
@@ -489,7 +490,8 @@ export class DashboardHeaderComponent implements OnInit {
     private zIndexService : ZIndexService,
     private sanitizer:DomSanitizer,
     private datePipe: DatePipe,
-    private cd: ChangeDetectorRef
+    private cd: ChangeDetectorRef,
+    private ngZone : NgZone
   ) {
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
@@ -3634,7 +3636,15 @@ this.shipNowService
 
   }
   else{
-    this.warningPopup.showWarning('Failed to Save the Consolidation');
+    this.ngZone.run(() => {
+      this.zIndexService.setZIndex(false);
+      setTimeout(() => {
+        this.zIndexService.setZIndex(true);
+        this.warningPopup.showWarning('Failed to Save the Consolidation');
+
+      });
+    });
+
   }
 
 });

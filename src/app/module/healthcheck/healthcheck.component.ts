@@ -46,6 +46,7 @@ export class HealthcheckComponent implements OnInit {
    initialData : any;
   ngOnInit(): void {
     this.initialData = this.carriers;
+    this.reset();
 // Assume 'carrierHealthCheckResponses' is stored in localStorage
 this.loadCarriers();
 

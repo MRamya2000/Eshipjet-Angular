@@ -29,8 +29,10 @@
   showHeader="false"
     [(visible)]="isPopupVisible"
     modal="modal"
-    [baseZIndex]="999999999999999"
-    (onHide)="clearWarnings()">
+    [baseZIndex]="100000"
+    (onHide)="clearWarnings()"
+    class="always-on-top-dialog"
+    >
 
     <div class="dialog-header">
       <div class="grid m-0">
