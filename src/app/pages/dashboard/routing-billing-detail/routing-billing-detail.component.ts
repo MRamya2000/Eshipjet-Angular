@@ -250,10 +250,8 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         this.cdr.detectChanges(); // Ensure view updates
     }
     if (changes['shipRates'] && this.shipRates) {
-      const serviceName = this.shipment?.CarrierDetails?.ServiceName;
-      this.onCarrierChange(this.shipment?.CarrierDetails?.Carrier);
-      this.shipment.CarrierDetails.ServiceName = serviceName;
       const carrier=this.carrierData.find(item=>item.CarrierName==this.shipRates.Carrier)
+      this.onCarrierChange(carrier);
       this.shipment.CarrierDetails.Carrier = carrier; // Ensure data.Carrier exists
       this.shipment.CarrierDetails.ServiceName = this.shipRates.serviceCode; // Ensure data.serviceCode exists
   }
