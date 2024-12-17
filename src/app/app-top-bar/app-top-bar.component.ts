@@ -341,6 +341,7 @@ export class AppTopBarComponent implements OnDestroy {
 
           // Store the cleaned details object in the encrypted cookie for 7 days
             this.userData.setEncryptedCookie('userdetails', details, 7);
+            this.userData.setEncryptedCookie('details', details, 7);
           // this.userData.setEncryptedCookie('role','Admin',7);
         } else {
           console.error('No details found in data');

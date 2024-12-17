@@ -1,3 +1,4 @@
+<app-warning-popup></app-warning-popup>
 
 <div class="transfromNew">
 
@@ -751,7 +752,6 @@
  [isDisabled]="isDisabled" [countries]="addressBookCountries" [headerTitle]="addAddressBookTitle"
  (onClose)="handlePopupClose()"></app-ship-to>
 
-<app-warning-popup></app-warning-popup>
 
 <p-overlayPanel #adddimension (onHide)="restDimensionForm()" [showCloseIcon]="true" [dismissable]="true"
     [style]="{ width: '300px' }" [baseZIndex]="1000">
@@ -1060,7 +1060,6 @@
 
 </p-sidebar>
 
-   <app-warning-popup></app-warning-popup>
    <app-confirm-popup></app-confirm-popup>
    <p-dialog showHeader="false" class="notificationDialog" [(visible)]="shipLabelConfirmPopUpVisible" [modal]="true" [baseZIndex]="99999" [style]="{ width: '30%'}">
     <div class="dialog-header">
