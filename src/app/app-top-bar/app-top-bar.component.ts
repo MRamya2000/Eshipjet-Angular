@@ -23,6 +23,9 @@ import { SharedService } from '../services/ship-now/shared.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { RoleService } from '../services/role.service';
 import { RegisterCompanyService } from '../register-company.service';
+import { ImageCroppedEvent } from '../image-cropper/image-cropper.component';
+import { BlobServiceClient } from '@azure/storage-blob';
+
 
 @Component({
   selector: 'app-topbar',
@@ -214,6 +217,9 @@ export class AppTopBarComponent implements OnDestroy {
   openRegisterFormDialog: boolean = false;
   newcompany:any={};
   showPassword: boolean = false;
+  cropImaged: any;
+  imageFile: any;
+  croppedImage: any;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -643,6 +649,7 @@ this.existingThemes = updatedThemes;
 
         // console.log(response)
             this.handleConfigFormHide();
+            this.uploadFile();
           }, 
           (error) => {
             this.warningPopup.showWarning(error?.error?.message || error?.error);
@@ -653,6 +660,7 @@ this.existingThemes = updatedThemes;
 
   handleConfigFormHide(){
     this.defaultConfigflag = false;
+    this.imageFile = {};
   }
 
   
@@ -661,7 +669,8 @@ this.existingThemes = updatedThemes;
     this.configFormData.UpdatedUser=this.udetails.user_id;
     this.xfservice.putMasters(this.ConfigKey, this.configFormData).subscribe((response) => {
       this.handleConfigFormHide();
-    }, 
+      this.uploadFile();
+    },
   (error) => {
     this.warningPopup.showWarning(error?.error?.message || error?.error);
   })
@@ -1070,5 +1079,41 @@ this.existingThemes = updatedThemes;
 
   transform(columns: any[]): any[] {
     return columns?.filter((col) => col.visible);
+  }
+
+  onSelect(e: any) {
+    console.log('FileUploadEvent', e);
+    this.imageFile = e.files[0];
+  }
+
+  imageCropped(e: ImageCroppedEvent) {
+    this.cropImaged = e;
+  }
+
+  async uploadFile() {
+    if (!this.cropImaged.file) {
+      console.error('No file selected for upload.');
+      return;
+    }
+
+    const sasUrl = 'https://eshipjetsatge.blob.core.windows.net?sv=2022-11-02&ss=bfqt&srt=sco&sp=rwdlacupiytfx&se=2025-12-06T18:01:02Z&st=2024-12-07T10:01:02Z&spr=https&sig=DkamrpjwQcJhMJw4v%2FW6wXZ50DfR4KCJ8eg74c4mvmI%3D';
+    const containerName = 'indian-rate-excel'; 
+    try {
+      const blobServiceClient = new BlobServiceClient(sasUrl);
+      const containerClient = blobServiceClient.getContainerClient(containerName);
+
+      const blobName = 'companylog';
+      const blockBlobClient = containerClient.getBlockBlobClient(blobName);
+
+      const uploadResponse = await blockBlobClient.uploadBrowserData(this.cropImaged.file, {
+        blobHTTPHeaders: { blobContentType: this.cropImaged.file.type },
+      });
+
+      console.log('Upload Response:', uploadResponse);
+     
+    } catch (error) {
+      console.error('Error during upload:', error);
+   
+    }
   }
 }
