@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-
+import * as pdfjsLib from 'pdfjs-dist';
 
 
 @Injectable({
@@ -7,7 +7,7 @@ import { Injectable } from '@angular/core';
 })
 export class UtilityService {
   constructor() {
-    
+    (pdfjsLib as any).GlobalWorkerOptions.workerSrc = '/assets/pdf.worker.min.mjs';
   }
   public containerWidth: number = 0; 
   setContainerWidth(width: number): void {
@@ -346,6 +346,29 @@ export class UtilityService {
 
 //     return columnWidths;
 // }
+
+  async convertPdfToImages(base64Pdf: string): Promise<string[]> {
+    const images: string[] = [];
+    const pdfData = atob(base64Pdf);
+    const pdfBuffer = new Uint8Array(pdfData.length);
+    for (let i = 0; i < pdfData.length; i++) {
+      pdfBuffer[i] = pdfData.charCodeAt(i);
+    }
+    const pdf = await pdfjsLib.getDocument({ data: pdfBuffer }).promise;
+    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+      const page = await pdf.getPage(pageNum);
+      const viewport = page.getViewport({ scale: 2 });
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d')!;
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      await page.render({ canvasContext: context, viewport }).promise;
+      const imgDataUrl = canvas.toDataURL('image/png');
+      images.push(imgDataUrl);
+    }
+
+    return images;
+  }
 
   private getTextWidth(text: string, fontSizeRem: number = 1, fontFamily: string = 'Inter'): number {
     const fontSizePx = fontSizeRem * 16;

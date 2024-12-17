@@ -1463,6 +1463,35 @@ export class CopilotchatbotService {
     });
     return messagereturn;
   }
+
+  images: string[] = [];
+  async loadPdf(label: string): Promise<void> {
+    try {
+      // Call the utility service to convert the Base64 PDF into image(s)
+      this.images = await this.utilityService.convertPdfToImages(label);
+      
+      if (this.images.length > 0) {
+        console.log('PDF converted to images:', this.images);
+        this.imagecode = this.images[0];
+        const userMessage = new Message(
+          'bot',
+          {
+            docType: 'PNG',
+            content: this.imagecode,
+          },
+          'image'
+        );
+        setTimeout(() => {
+          this.conversation.next([userMessage]);
+        }, 100);
+      } else {
+        console.warn('No images were generated from the PDF.');
+      }
+    } catch (error) {
+      console.error('Error converting PDF to images:', error);
+    }
+  }
+
   products: any = [];
   packedItems: any = [];
   messagereturn: string = '';
@@ -1785,39 +1814,23 @@ export class CopilotchatbotService {
                       doc.contentType === 'LABEL' || doc.contentType === 'Label'
                   );
                   if (shippingDocument && shippingDocument.encodedLabel) {
-                    this.imagecode =
-                      this.sanitizer.bypassSecurityTrustResourceUrl(
-                        'data:' +
-                          (shippingDocument.docType === 'PDF'
-                            ? 'application/pdf'
-                            : 'image/png') +
-                          ';base64,' +
-                          shippingDocument.encodedLabel
+                    if (shippingDocument.docType === 'PDF') { 
+                      this.loadPdf(shippingDocument.encodedLabel) 
+                    }
+                    else if (shippingDocument.docType !== 'PDF') {
+                      this.imagecode = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/png;base64,' + shippingDocument.encodedLabel);
+                      const userMessage = new Message(
+                        'bot',
+                        {
+                          docType: 'PNG',
+                          content: this.imagecode,
+                        },
+                        'image'
                       );
-                    // this.conversation.next([
-                    //   new Message(
-                    //     'bot',
-                    //     {
-                    //       contentType: shippingDocument.contentType, // The type is already 'LABEL'
-                    //       status: shipresponse.status,
-                    //       docType: shippingDocument.docType, // Assuming the docType is PNG, adjust as needed
-                    //       encodedLabel: shippingDocument.encodedLabel, // Use the base64-encoded string from the API
-                    //       copilotInputMsg: msg,
-                    //     },
-                    //     'shipping-label'
-                    //   ),
-                    // ]);
-                    const userMessage = new Message(
-                      'bot',
-                      {
-                        docType: shippingDocument.docType,
-                        content: this.imagecode,
-                      },
-                      'image'
-                    );
-                    setTimeout(() => {
-                      this.conversation.next([userMessage]);
-                    }, 200);
+                      setTimeout(() => {
+                        this.conversation.next([userMessage]);
+                      }, 200);
+                    }
                   }
                   if (shipresponse.status == 'Error') {
                     shipresponse.Errors.forEach((err: any) => {
