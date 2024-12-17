@@ -532,7 +532,7 @@ export class CopilotComponent
       const objdata = val;
       this.respusername = objdata[0].details?.FirstName;
       this.timeOfDay = this.getTimeOfDay();
-      // this.utilityService.details = objdata[0].details;
+      this.utilityService.locationId = objdata[0].details.LocationId;
     });
     // this.CopilotchatbotService.data$.subscribe((transformedData) => {
     //   this.processResponseData(transformedData);
