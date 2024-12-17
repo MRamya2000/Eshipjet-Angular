@@ -538,7 +538,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.rfIdShipFrom = true;
     this.rfIdShipTO = false;
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
-    this.userDetails = this.userdata.getDecryptedCookie('details')
+    this.userDetails = this.userdata.getDecryptedCookie('userdetails');
+    console.log("userdetails", this.userDetails);
     console.log(this.userDetails);
     this.activeTabIndex = 1;
     this.selectedFilter = this.filters[0];
