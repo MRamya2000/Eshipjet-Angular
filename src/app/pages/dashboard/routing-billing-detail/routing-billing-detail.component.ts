@@ -254,6 +254,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
       this.onCarrierChange(carrier);
       this.shipment.CarrierDetails.Carrier = carrier; // Ensure data.Carrier exists
       this.shipment.CarrierDetails.ServiceName = this.shipRates.serviceCode; // Ensure data.serviceCode exists
+      this.cdr.detectChanges();
   }
 }
 onCarrierChange(event) {

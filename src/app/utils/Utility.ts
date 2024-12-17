@@ -44,9 +44,7 @@ export class UtilityService {
           this.createCarrierDetailsObject(xitem, fedExCarrierData)
         );
       } else {
-        if (this.validateRateShopCarrier(xitem, locationId)) {
-          CarrierDetails.push(this.createCarrierDetailsObject(xitem, {}));
-        }
+        CarrierDetails.push(this.createCarrierDetailsObject(xitem, {}));
       }
     });
     let freightShopPayload:any = {};
@@ -147,20 +145,20 @@ export class UtilityService {
           Partial: item?.Partial ?? '',
           Balance: item?.Balance ?? ''
         })) ?? [],
-        SpecialServices: pkg.SpecialServices ?? {},
-        Weightunits: pkg.Weightunits || 'LBS',
-        DimensionUnits: pkg.DimensionUnits || 'IN',
-        Sno: pkg.Sno ?? 1,
-        HU: pkg.HU ?? null,
-        Weight: pkg.Weight ?? '',
-        Dimension: pkg.Dimension ?? '',
-        PackageSpecialServiceTyeps: pkg.PackageSpecialServiceTyeps ?? []
+        SpecialServices: pkg?.SpecialServices ?? {},
+        Weightunits: pkg?.Weightunits || 'LBS',
+        DimensionUnits: pkg?.DimensionUnits || 'IN',
+        Sno: pkg?.Sno ?? 1,
+        HU: pkg?.HU ?? null,
+        Weight: pkg?.Weight ?? '',
+        Dimension: pkg?.Dimension ?? '',
+        PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? []
       })) ?? [],
-      ShipmentLevelServices: params.shipment.Packages?.ShipmentLevelServices ?? {},
-      id: params.shipment.Packages?.id ?? 86,
+      ShipmentLevelServices: params.shipment?.Packages?.ShipmentLevelServices ?? {},
+      id: params.shipment?.Packages?.id ?? 86,
       items: [],
       ShipmentSpecialServiceTyeps:
-        params.shipment.Packages?.ShipmentSpecialServiceTyeps ?? [],
+        params.shipment?.Packages?.ShipmentSpecialServiceTyeps ?? [],
       InternationalDetails:params.shipment?.InternationalDetails || {}
     };
     console.log(freightShopPayload);
@@ -210,15 +208,16 @@ export class UtilityService {
       if (params.shipment) {
         await sendRateRequestPromise(freightShopPayload)
           .then((response:any) => {
-            const FreightShopResult=response?.RateServices || [];
-            if (FreightShopResult?.length) {
-              FreightShopResult.forEach(item=>{
+            const FreightShopResult= [];
+            if (response?.RateServices?.length) {
+              response?.RateServices?.forEach(item=>{
                 const filteredService=params.carrierServices?.find(service=> service.CarrierName === item.Carrier 
                   && service?.ServiceCode === item?.serviceCode);
                 if(filteredService){
                   item.serviceName= filteredService?.ServiceName;
+                  FreightShopResult.push(item)
                 }
-                item.transitDay=this.getTransitDays(item.expectedDeliveryDate);
+                item.transitDay=this.getTransitDays(item?.expectedDeliveryDate);
               });
             }
             if(FreightShopResult){
@@ -238,54 +237,24 @@ export class UtilityService {
       Carrier: xitem.CarrierName,
       ServiceName: '',
       PaymentType: 'Sender',
-      ShippingAccount: xitem.Account,
-      BillingAccount: xitem.BillingAccount || data?.Account || '',
-      BillingCountry: xitem.BillingCountry,
+      ShippingAccount: xitem?.Account,
+      BillingAccount: xitem?.BillingAccount || data?.Account || '',
+      BillingCountry: xitem?.BillingCountry,
       BillingZipCode: '',
       Reference1: '',
       Reference2: '',
       Reference3: '',
       Reference4: '',
       Note: '',
-      UserId: xitem.UserId || data.UserId,
-      Password: xitem.Password || data.Password,
-      AccessKey: xitem.AccessKey || data.AccessKey,
-      LocationId: xitem.LocationId,
-      Account: xitem.Account
+      UserId: xitem?.UserId || data?.UserId,
+      Password: xitem?.Password || data?.Password,
+      AccessKey: xitem?.AccessKey || data?.AccessKey,
+      LocationId: xitem?.LocationId,
+      Account: xitem?.Account
     };
   };
-   validateRateShopCarrier (xitem, locationId) {
-    if (
-      ((xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS' || xitem.CarrierName == 'DHL' || xitem.CarrierName == 'USPS') || (xitem.Carrier == 'FedEx' || xitem.Carrier == 'UPS' || xitem.Carrier == 'DHL' || xitem.Carrier == 'USPS')) &&
-      xitem.Password &&
-      xitem.UserId &&
-      xitem.Account &&
-      xitem.LocationId == locationId
-    ) {
-      return true;
-    }
-    if (
-      (xitem.CarrierName == 'ABF' || xitem.Carrier == 'ABF') &&
-      xitem.Password &&
-      xitem.UserId &&
-      xitem.LocationId == locationId
-    ) {
-      return true;
-    }
-    if (
-      (xitem.CarrierName == 'RL' || xitem.Carrier == 'RL') &&
-      xitem.AccessKey &&
-      xitem.LocationId == locationId
-    ) {
-      return true;
-    }
-    if (xitem.CarrierName == 'FedEx Freight' || xitem.Carrier == 'FedEx Freight') {
-      return true;
-    }
-    return false;
-  };
    updateShipDate(payload){
-    let shipDate = new Date(payload.HeaderInfo.ShipDate);
+    let shipDate = new Date(payload?.HeaderInfo?.ShipDate);
     let currentTime = new Date();
 
     // Set the time of the specific date to the current time
