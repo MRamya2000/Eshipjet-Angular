@@ -1284,3 +1284,13 @@ font-family: AvenirNextCyrMedium !important;
     padding: 0px 9px;
   }
 }
+
+
+::ng-deep .company-logo .p-fileupload-choose:not(.p-disabled):hover {
+  background: #4ea732;
+  color: #fff !important;
+}
+
+::ng-deep .company-logo .p-fileupload-choose{
+  color: #8d8d8d !important;
+}
