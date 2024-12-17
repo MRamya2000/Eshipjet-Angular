@@ -1414,12 +1414,13 @@ if (dashboardData?.ConsolidationId) {
           carrierAccounts:this.carrierAccounts,
           carrierServices:this.carrierServices,
           shipment:{
+            ...shipToFromData,
             HeaderInfo:{
               ...dashboardData,
               ...additionalInfoData,
               IsDutiable
             },
-            ...shipToFromData,
+            
             Packages:[...packNowData],
             InternationalDetails: IsDutiable ? this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}):{},
           },

@@ -1455,7 +1455,7 @@ export class DashboardHeaderComponent implements OnInit {
         FeederSystem: baseObject.HeaderInfo?.FeederSystem || '',
         DocumentNumber: combinedDocumentNumbers,
         DocumentType: baseObject.HeaderInfo?.DocumentType || '',
-        ShipDate: baseObject.HeaderInfo?.ShipDate || '',
+        ShipDate: this.form.get('shipDate').value || baseObject.HeaderInfo?.ShipDate || '',
         ShipmentType: baseObject.HeaderInfo?.ShipmentType || '',
         Location: baseObject.HeaderInfo?.Location || '',
         ERP: baseObject.HeaderInfo?.ERP || '',
