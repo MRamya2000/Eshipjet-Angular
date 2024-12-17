@@ -4,7 +4,7 @@
             Business Partners
         </span>
     </div>
-    <p-table [value]="products" class="businessPatnerGrid"  [scrollable]="true"  [scrollHeight]="scrollHeight" responsiveLayout="stack" [style]="{'backgroundColor':'#fff'}">
+    <p-table [value]="products" class="businessPatnerGrid"  [scrollable]="true"  [scrollHeight]="scrollHeight" responsiveLayout="stack" [style]="{'backgroundColor':'#fff'}" >
         <ng-template  pTemplate="header">
             <tr>
                 <th style="width: 60px;"></th>
@@ -40,7 +40,7 @@
                     <p-cellEditor>
                         <ng-template pTemplate="input">
                             <div class="overflow-container">
-                                <input pInputText [(ngModel)]="product.partnerType" class="textfieldstyling" />
+                                <input pInputText [(ngModel)]="product.partnerType" class="textfieldstyling" disabled="true"/>
                             </div>
                         </ng-template>
                         <ng-template pTemplate="output">

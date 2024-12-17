@@ -4799,8 +4799,8 @@ splitByInvoiceNumberShipped(jsonData: any): any[] {
   //   return [];
   // }
   const result = [];
-  const invoiceNumbers = jsonData.HeaderInfo.InvoiceNo.split(',').map(invoice => invoice.trim());
-  for (let i = 0; i < invoiceNumbers.length; i++) {
+  const invoiceNumbers = jsonData?.HeaderInfo?.InvoiceNo?.split(',').map(invoice => invoice.trim());
+  for (let i = 0; i < invoiceNumbers?.length; i++) {
     const newObject = JSON.parse(JSON.stringify(jsonData)); // Deep copy
 
     // Assign the current invoice number
