@@ -49,7 +49,7 @@ export class UtilityService {
         }
       }
     });
-    let freightShopPayload = {};
+    let freightShopPayload:any = {};
 
     freightShopPayload = {
       HeaderInfo: {
@@ -161,61 +161,7 @@ export class UtilityService {
       items: [],
       ShipmentSpecialServiceTyeps:
         params.shipment.Packages?.ShipmentSpecialServiceTyeps ?? [],
-      InternationalDetails: params.shipment.HeaderInfo.IsDutiable ? params.shipment?.InternationalDetails : {
-        ItemInfo: [
-          {
-            ItemNo: '',
-            ProductNo: '',
-            Description: '',
-            IsDG: null,
-            UnitCost: '',
-            UnitWeight: '',
-            Dimension: '',
-            HTSCode: '',
-            ECCN: '',
-            UN: '',
-            Class: '',
-            NMFC: '',
-            Category: '',
-            IsSerial: null,
-            IsBatch: null,
-            IsStackable: null,
-            IsActive: true,
-            LocationId: params.locationId,
-            id: 1,
-            Sno: 1,
-            Quantity: null,
-            Partial: 1,
-            Balance: null,
-            UOM: null,
-          },
-        ],
-        TermsofShipment: '',
-        reasonforExport: '',
-        customDecVal: '',
-        dutiesAccountnumber: '',
-        B13AFilingOption: '',
-        Permitnumber: '',
-        ITN: '',
-        iNTDutiesTaxes: params?.shipment?.internationalAddInfoData?.INTDutiesTaxes ?? '',
-        PayorZipCode: params?.shipment?.internationalAddInfoData?.PayorZipCode ?? '',
-        ITNXTNSEDEEI: params?.shipment?.internationalAddInfoData?.ITNXTNSEDEEI ?? '',
-        ATLASMRN: params?.shipment?.internationalAddInfoData?.ATLASMRN ?? '',
-        IncoTermLocation: params?.shipment?.internationalAddInfoData?.IncoTermLocation ?? '',
-        CustomDecValCurrency: params?.shipment?.internationalAddInfoData?.CustomDecValCurrency ?? '',
-        DutiesAccount: params?.shipment?.internationalAddInfoData?.DutiesAccount ?? '',
-        payorCountryCode: params?.shipment?.internationalAddInfoData?.PayorCountryCode ?? '',
-        ShipFromTax: params?.shipment?.internationalAddInfoData?.ShipFromTax ?? '',
-        bookingConfirmnumber: params?.shipment?.internationalAddInfoData?.BookingConfirm ?? '',
-        ShipToTax: params?.shipment?.internationalAddInfoData?.ShipToTax ?? '',
-        ReasonforExport: params?.shipment?.internationalAddInfoData?.ReasonForExport ?? '',
-        FreightForwarderTax: params?.shipment?.internationalAddInfoData?.FreightForwarderTax ?? '',
-        Permit: params?.shipment?.internationalAddInfoData?.Permit ?? '',
-        CustomDecVal: params?.shipment?.internationalAddInfoData?.CustomDecVal ?? '',
-        compliStatement: params?.shipment?.internationalAddInfoData?.CompliStatement ?? '',
-        documentsContentType: params?.shipment?.internationalAddInfoData?.DocumentsContentType ?? '',
-        InvoiceNumber: params.shipment.HeaderInfo?.DocumentNumber ?? '',
-      },
+      InternationalDetails:params.shipment?.InternationalDetails || {}
     };
     console.log(freightShopPayload);
     for (let i = 0; i < CarrierDetails.length; i++) {
