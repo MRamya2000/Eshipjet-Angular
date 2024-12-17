@@ -665,7 +665,8 @@ export class CopilotchatbotService {
       node_endpoint: nodeEndpoint, // Node endpoint
       carrier_endpoint: carrierEndpoint, // Carrier endpoint
       'X-Token': token, // Token passed as part of the request body if needed
-      document_number: this.labelId
+      document_number: this.labelId,
+      "location_id":this.utilityService.locationId
     };
     const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
     // const url = `http://localhost:3000/shippercopilotai/execute-query`;
@@ -1074,6 +1075,7 @@ export class CopilotchatbotService {
             }
           } else if (data.hasOwnProperty('type') && data.type === 'MULTIPLE') {
             try {
+              this.utilityService.reuse_info = data.reuse_info;
               const dataMsg = data.message;
               // const keys = Object.keys(dataMsg.addressDetails[0][1]);
               const botMessage = dataMsg.botMessage;
@@ -1522,7 +1524,6 @@ export class CopilotchatbotService {
     });
     return messagereturn;
   }
-
   images: string[] = [];
   async loadPdf(label: string): Promise<void> {
     try {
@@ -1550,7 +1551,6 @@ export class CopilotchatbotService {
       console.error('Error converting PDF to images:', error);
     }
   }
-
   products: any = [];
   packedItems: any = [];
   messagereturn: string = '';
@@ -1896,7 +1896,7 @@ export class CopilotchatbotService {
               this.xfservice
                 .BookShipment(
                   this.shiprequest,
-                  (this.shiprequest.CarrierDetails?.CarrierType?.toLowerCase() == "generic" ? 'generic' : this.shiprequest.CarrierDetails.Carrier)
+                  (this.shiprequest.CarrierDetails?.CarrierType?.toLowerCase() == "generic" ? 'generic' : this.shiprequest.CarrierDetails.Carrier.replace(/\s+/g, ""))
                 )
                 .pipe(
                   catchError((error) => {
@@ -1934,14 +1934,10 @@ export class CopilotchatbotService {
                 )
                 .subscribe((shipresponse) => {
                   // Existing BookShipment logic
-                  console.log(
-                    'Shipment_Response: ' + JSON.stringify(shipresponse)
-                  );
+                  console.log('Shipment_Response: ' + JSON.stringify(shipresponse));
                   let error = '';
-                  const shippingDocument = shipresponse.shippingDocuments?.find(
-                    (doc: any) =>
-                      doc.contentType === 'LABEL' || doc.contentType === 'Label'
-                  );
+                  const shippingDocument = shipresponse.shippingDocuments?.find((doc: any) => doc.contentType === 'LABEL' || doc.contentType === 'Label');
+                  
                   if (shippingDocument && shippingDocument.encodedLabel) {
                     if (shippingDocument.docType === 'PDF') { 
                       this.loadPdf(shippingDocument.encodedLabel) 

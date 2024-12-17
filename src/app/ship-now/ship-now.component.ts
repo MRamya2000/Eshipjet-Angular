@@ -713,94 +713,7 @@ export class ShipNowComponent {
       ShipmentSpecialServiceTypes:
         packNowData?.ShipmentSpecialServiceTyeps || ShipmentSpecialServiceTypes,
       ShipmentLevelSpecialServices: packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
-      InternationalDetails: {
-        ItemInfo: internationalData?.map((item) => ({
-          HU: item.HU,
-          ItemNo: item.product,
-          ProductNo: item.product,
-          Description: item.description,
-          IsDG: item.isDG,
-          UnitCost: item.unitValue,
-          UnitWeight: item.weight,
-          Dimension: item.dimension,
-          HTSCode: item.harmonized,
-          ECCN: item.ecc,
-          UN: '',
-          Class: '',
-          NMFC: '',
-          Category: '',
-          IsSerial: null,
-          IsBatch: null,
-          IsStackable: null,
-          IsActive: true,
-          LocationId: this.locationId,
-          id: item.id,
-          Sno: 1,
-          Quantity: item.totalQuantity,
-          Partial: item.partialQuantity,
-          Balance: item.balanceQuantity,
-          UOM: item?.uom ?? 'LB',
-          Harmonized: item.harmonized,
-          LicenseNo: item.licenseNo,
-          CountryofMFR: item.CountryofMFR,
-          Currency: item?.currency ?? this.defaultLocationDeatils?.Currency,
-        })) || [{
-          HU: '',
-          ItemNo: '',
-          ProductNo: '',
-          Description: '',
-          IsDG: '',
-          UnitCost: '',
-          UnitWeight: '',
-          Dimension: '',
-          HTSCode: '',
-          ECCN: '',
-          UN: '',
-          Class: '',
-          NMFC: '',
-          Category: '',
-          IsSerial: null,
-          IsBatch: null,
-          IsStackable: null,
-          IsActive: true,
-          LocationId: this.locationId,
-          id: 1,
-          Sno: 1,
-          Quantity: '',
-          Partial: '',
-          Balance: '',
-          UOM: '',
-          Harmonized: '',
-          LicenseNo: '',
-          CountryofMFR: '',
-          Currency: '',
-        }],
-        TermsofShipment: additionalInfoData?.IncoTerm ?? '',
-        dutiesAccountnumber: '',
-        B13AFilingOption: '',
-        Permitnumber: '',
-        ITN: '',
-        iNTDutiesTaxes: internationalAddInfoData?.INTDutiesTaxes ?? '',
-        PayorZipCode: internationalAddInfoData?.PayorZipCode ?? '',
-        ITNXTNSEDEEI: internationalAddInfoData?.ITNXTNSEDEEI ?? '',
-        ATLASMRN: internationalAddInfoData?.ATLASMRN ?? '',
-        IncoTermLocation: internationalAddInfoData?.IncoTermLocation ?? '',
-        CustomDecValCurrency: internationalAddInfoData?.CustomDecValCurrency ?? '',
-        DutiesAccount: internationalAddInfoData?.DutiesAccount ?? '',
-        payorCountryCode: internationalAddInfoData?.PayorCountryCode ?? '',
-        ShipFromTax: internationalAddInfoData?.ShipFromTax ?? '',
-        bookingConfirmnumber: internationalAddInfoData?.BookingConfirm ?? '',
-        ShipToTax: internationalAddInfoData?.ShipToTax ?? '',
-        ReasonforExport: internationalAddInfoData?.ReasonForExport ?? '',
-        FreightForwarderTax: internationalAddInfoData?.FreightForwarderTax ?? '',
-        Permit: internationalAddInfoData?.Permit ?? '',
-        CustomDecVal: internationalAddInfoData?.CustomDecVal ?? '',
-        compliStatement: internationalAddInfoData?.CompliStatement ?? '',
-        documentsContentType: internationalAddInfoData?.DocumentsContentType ?? '',
-        InvoiceNo: dashboardData?.DocumentNumber ?? '',
-        InvoiceNumber: dashboardData?.DocumentNumber ?? '',
-
-      },
+      InternationalDetails: this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}),
     };
     // Conditionally adding consolidation-related fields if they exist in dashboardData
 if (dashboardData?.Invoices) {
@@ -1501,17 +1414,21 @@ if (dashboardData?.ConsolidationId) {
           carrierAccounts:this.carrierAccounts,
           carrierServices:this.carrierServices,
           shipment:{
+            ...shipToFromData,
             HeaderInfo:{
               ...dashboardData,
               ...additionalInfoData,
               IsDutiable
             },
-            ...shipToFromData,
+            
             Packages:[...packNowData],
-            InternationalDetails:internationalData,
-            internationalAddInfoData:internationalAddInfoData
+            InternationalDetails: IsDutiable ? this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}):{},
           },
       };
+      if(this.frieghtShopParams.shipment.Packages.length === 0) {
+          this.warningPopup.showWarning('Please create package');
+          return;
+        }
       this.isFreightShopLastCarrierCall = false;
         // If form values are valid, proceed with the API call
         await this.UtilityServices.makeFreightShopAPICall(this.frieghtShopParams);
@@ -1551,11 +1468,6 @@ unmatchedArray:any = [];
     const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
     const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
 
-    if(packNowData.length === 0)
-    {
-      this.warningPopup.showWarning('Please create package');
-      return;
-    }
     const formvalue = {InternationalDetails:internationalData, AdditionalInfoData: additionalInfoData};
     if (!this.validateInternationalForm(formvalue)){
       return ;
@@ -2255,6 +2167,99 @@ unmatchedArray:any = [];
     }
     
     return true
+  }
+  mapInternationDetails(intData:any={}){
+    let {internationalData,additionalInfoData,internationalAddInfoData,dashboardData} = intData;
+
+    let internationalDetails:any =  {
+      ItemInfo: internationalData?.map((item) => ({
+        HU: item.HU,
+        ItemNo: item.product,
+        ProductNo: item.product,
+        Description: item.description,
+        IsDG: item.isDG,
+        UnitCost: item.unitValue,
+        UnitWeight: item.weight,
+        Dimension: item.dimension,
+        HTSCode: item.harmonized,
+        ECCN: item.ecc,
+        UN: '',
+        Class: '',
+        NMFC: '',
+        Category: '',
+        IsSerial: null,
+        IsBatch: null,
+        IsStackable: null,
+        IsActive: true,
+        LocationId: this.locationId,
+        id: item.id,
+        Sno: 1,
+        Quantity: item.totalQuantity,
+        Partial: item.partialQuantity,
+        Balance: item.balanceQuantity,
+        UOM: item?.uom ?? 'LB',
+        Harmonized: item.harmonized,
+        LicenseNo: item.licenseNo,
+        CountryofMFR: item.CountryofMFR,
+        Currency: item?.currency ?? this.defaultLocationDeatils?.Currency,
+      })) || [{
+        HU: '',
+        ItemNo: '',
+        ProductNo: '',
+        Description: '',
+        IsDG: '',
+        UnitCost: '',
+        UnitWeight: '',
+        Dimension: '',
+        HTSCode: '',
+        ECCN: '',
+        UN: '',
+        Class: '',
+        NMFC: '',
+        Category: '',
+        IsSerial: null,
+        IsBatch: null,
+        IsStackable: null,
+        IsActive: true,
+        LocationId: this.locationId,
+        id: 1,
+        Sno: 1,
+        Quantity: '',
+        Partial: '',
+        Balance: '',
+        UOM: '',
+        Harmonized: '',
+        LicenseNo: '',
+        CountryofMFR: '',
+        Currency: '',
+      }],
+      TermsofShipment: additionalInfoData?.IncoTerm ?? '',
+      dutiesAccountnumber: '',
+      B13AFilingOption: '',
+      Permitnumber: '',
+      ITN: '',
+      iNTDutiesTaxes: internationalAddInfoData?.INTDutiesTaxes ?? '',
+      PayorZipCode: internationalAddInfoData?.PayorZipCode ?? '',
+      ITNXTNSEDEEI: internationalAddInfoData?.ITNXTNSEDEEI ?? '',
+      ATLASMRN: internationalAddInfoData?.ATLASMRN ?? '',
+      IncoTermLocation: internationalAddInfoData?.IncoTermLocation ?? '',
+      CustomDecValCurrency: internationalAddInfoData?.CustomDecValCurrency ?? '',
+      DutiesAccount: internationalAddInfoData?.DutiesAccount ?? '',
+      payorCountryCode: internationalAddInfoData?.PayorCountryCode ?? '',
+      ShipFromTax: internationalAddInfoData?.ShipFromTax ?? '',
+      bookingConfirmnumber: internationalAddInfoData?.BookingConfirm ?? '',
+      ShipToTax: internationalAddInfoData?.ShipToTax ?? '',
+      ReasonforExport: internationalAddInfoData?.ReasonForExport ?? '',
+      FreightForwarderTax: internationalAddInfoData?.FreightForwarderTax ?? '',
+      Permit: internationalAddInfoData?.Permit ?? '',
+      CustomDecVal: internationalAddInfoData?.CustomDecVal ?? '',
+      compliStatement: internationalAddInfoData?.CompliStatement ?? '',
+      documentsContentType: internationalAddInfoData?.DocumentsContentType ?? '',
+      InvoiceNo: dashboardData?.DocumentNumber ?? '',
+      InvoiceNumber: dashboardData?.DocumentNumber ?? '',
+
+    };
+    return internationalDetails;
   }
 
 }

@@ -486,6 +486,19 @@
       </div>
     </div>
   </div>
+  <div class="company-logo pt-0 pb-0 pr-0 pl-4">
+  <p-fileUpload  mode="basic" chooseLabel="Upload Company Logo" name="demo[]" (onSelect)="onSelect($event)"></p-fileUpload>
+  </div>
+  <div *ngIf="imageFile">
+    <image-cropper
+    [imageFileChanged]="imageFile"
+    [maintainAspectRatio]="true"
+    [aspectRatio]="2 / 0.5"
+    format="png"
+    (imageCropped)="imageCropped($event)"
+    ></image-cropper>
+  </div>
+ 
   <ng-template pTemplate="footer">
     <div class="p-d-flex footer-save-btn cancelbtn">
       <button (click)="handleConfigFormHide()" class="defaultCancelBtn">Cancel</button>
