@@ -1425,6 +1425,10 @@ if (dashboardData?.ConsolidationId) {
             InternationalDetails: IsDutiable ? this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}):{},
           },
       };
+      if(this.frieghtShopParams.shipment.Packages.length === 0) {
+          this.warningPopup.showWarning('Please create package');
+          return;
+        }
       this.isFreightShopLastCarrierCall = false;
         // If form values are valid, proceed with the API call
         await this.UtilityServices.makeFreightShopAPICall(this.frieghtShopParams);
@@ -1464,11 +1468,6 @@ unmatchedArray:any = [];
     const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
     const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
 
-    if(packNowData.length === 0)
-    {
-      this.warningPopup.showWarning('Please create package');
-      return;
-    }
     const formvalue = {InternationalDetails:internationalData, AdditionalInfoData: additionalInfoData};
     if (!this.validateInternationalForm(formvalue)){
       return ;
