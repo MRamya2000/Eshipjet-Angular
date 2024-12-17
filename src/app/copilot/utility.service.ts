@@ -14,7 +14,7 @@ export class UtilityService {
   setContainerWidth(width: number): void {
     this.containerWidth = width;
   }
-  
+  public locationId;
   getCopilotColumns() {
     return [
       {
