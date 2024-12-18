@@ -202,10 +202,10 @@
       
      </div>  
    </div>
-   <app-address-book-popup #popup [refreshFlag]="refreshDataFlag" (onSelect)="handleAddressSelect($event)" (onClose)="handlePopupClose()">
+   <app-address-book-popup  #popup [refreshFlag]="refreshDataFlag" (onSelect)="handleAddressSelect($event)" (onClose)="handlePopupClose()">
   
    </app-address-book-popup>
-   <app-ship-to #shipToPopup (formError)="AddAddressBookError($event)" [shipment]="addressBook" [addressTypes]="addressTypes" [isDisabled]="isDisabled" [countries]="countries" (onClose)="handlePopupClose()"></app-ship-to>
+   <app-ship-to  #shipToPopup (formError)="AddAddressBookError($event)" [shipment]="addressBook" [addressTypes]="addressTypes" [isDisabled]="isDisabled" [countries]="countries" (onClose)="handlePopupClose()"></app-ship-to>
 
   </div>
   <div class="row">
@@ -215,5 +215,4 @@
 
 <app-warning-popup></app-warning-popup>
 <div *ngIf="showOverlay" class="custom-overlay"></div>
-<div *ngIf="disabledOverlay" class="disable-custom-overlay"></div>
 

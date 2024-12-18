@@ -293,7 +293,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   packFinalColumns: any;
   ProductFinalColumns: any;
   countriesOptions: any;
-  disabledOverlay: boolean;
+  disableFieldsFlag: boolean;
   constructor(private ShipNowService: ShipNowService,
     private cookieService: CookieService,
     private storageService: StorageService,
@@ -317,10 +317,18 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       this.packedItems = [];
       // Process shipment items
       if(this.shipment.HeaderInfo.Status == 'Shipped' || this.shipment.HeaderInfo.Status == 'Cancelled' ){
-        this.disabledOverlay = true;
+        this.disableFieldsFlag = true;
+        this.form.get('scanProduct').disable();
+        this.form.get('quantity').disable();
+        this.form.get('package').disable();
+        this.form.get('weight').disable();
       }
       else{
-        this.disabledOverlay = false;
+        this.disableFieldsFlag = false;
+        this.form.get('scanProduct').enable();
+        this.form.get('quantity').enable();
+        this.form.get('package').enable();
+        this.form.get('weight').enable();
       }
       const productItem = this.shipment.Items || [];
       for (let i = 0; i < productItem.length; i++) {
@@ -401,7 +409,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       this.productDetails = [];
       this.shipment=[];
       this.sharedService.updateinternationalHU(null);
-      this.disabledOverlay = false;
+      this.disableFieldsFlag = false;
       this.ngOnInit();
     }
 
@@ -553,7 +561,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   // }
 
   deleteProduct(index: number) {
-    if(!this.disabledOverlay){
+    if(!this.disableFieldsFlag){
       if (this.products.length === 1) {
         const product = this.products[0];
   
@@ -665,7 +673,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
 
   deleteAll() {
-    if(!this.disabledOverlay){
+    if(!this.disableFieldsFlag){
       if (this.products.length < 1) {
         // Show error message if trying to delete when there is only one row
         this.warningPopup.showWarning('At least one item is required to proceed with the deletion.');
@@ -685,7 +693,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   }
 
   deleteAllHU() {
-    if(!this.disabledOverlay){
+    if(!this.disableFieldsFlag){
       if (this.packedItems.length === 0) {
         // Show error message if trying to delete when there is only one row
         this.warningPopup.showWarning('At least one H.U. is required to proceed with the deletion.');
@@ -1049,7 +1057,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
   }
   getScaleweight(rowIndex: number) {
-if(!this.disabledOverlay){
+if(!this.disableFieldsFlag){
   this.ShipNowService.triggerMeasurement().subscribe(
     (response) => {
       // Step 1: Convert raw response to string if necessary
@@ -1575,7 +1583,7 @@ if(!this.disabledOverlay){
   }
 
   deleteItem(item: PackedItem): void {
-    if(!this.disabledOverlay){
+    if(!this.disableFieldsFlag){
       console.log("Delete Item",item);
       // Find the most recently added packed item (assuming the last item in packedItems is the most recent)
       // Proceed with deletion of the most recent packed item

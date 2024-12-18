@@ -8,13 +8,13 @@
               <label>Scan Product</label>
             </div>
             <div class="col-4">
-              <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control" />
+              <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control"  [disabled]="disableFieldsFlag" />
             </div>
             <div class="col-2">
               <label>Quantity</label>
             </div>
             <div class="col-3">
-              <input pInputText formControlName="quantity" id="quantity" type="number" step="0.1" min="0"
+              <input pInputText formControlName="quantity" id="quantity" type="number" step="0.1" min="0"  [disabled]="disableFieldsFlag"
                 (input)="unitValidateInput($event)"  class="form-control" />
             </div>
           </div>
@@ -29,7 +29,7 @@
                       <label>Package Type</label>
                     </div>
                     <div class="col-3 pr-0">
-                      <p-dropdown formControlName="packingOptions" [options]="packagetypes" optionValue="code"
+                      <p-dropdown formControlName="packingOptions" [options]="packagetypes" optionValue="code"  [disabled]="disableFieldsFlag"
                         optionLabel="Name" placeholder="Select" [filter]="true" #packageTypeDropdown
                         (onHide)="packageTypeDropdown.filterValue=''"></p-dropdown>
                     </div>
@@ -38,7 +38,7 @@
                     </div>
                     <div class="col-3 pr-0">
                       <p-dropdown formControlName="dimensions" placeholder="Select"
-                        (onChange)="onDimensionChange($event)" optionValue="diaplayValue" optionLabel="diaplayValue"
+                        (onChange)="onDimensionChange($event)" optionValue="diaplayValue" optionLabel="diaplayValue"  [disabled]="disableFieldsFlag"
                         placeholder="Select" [options]="Dimensions" [filter]="true" #dimensionsDropdown
                         (onHide)="dimensionsDropdown.filterValue=''"></p-dropdown>
                     </div>
@@ -70,20 +70,20 @@
                     <div class="col-4">
                       <div class="grid">
                         <div class="col-5 pr-0">
-                          <input formControlName="package" pInputText type="number" min="0" step="0.1"
+                          <input formControlName="package" pInputText type="number" min="0" step="0.1"  [disabled]="disableFieldsFlag"
                             (input)="unitValidateInput($event)" />
                         </div>
                         <div class="col-2">
                           <span style="font-size: 25px;">/</span>
                         </div>
                         <div class="col-5 pl-0">
-                          <input formControlName="weight" pInputText type="number" min="0" step="0.1"
+                          <input formControlName="weight" pInputText type="number" min="0" step="0.1"  [disabled]="disableFieldsFlag"
                             (input)="unitValidateInput($event)" />
                         </div>
                       </div>
                     </div>
                     <div class="col-4">
-                      <button class="btn-default-css btnAutoPack" (click)="autoPack()">Auto Pack</button>
+                      <button class="btn-default-css btnAutoPack" (click)="autoPack()"  [disabled]="disableFieldsFlag">Auto Pack</button>
                     </div>
                   </div>
                 </div>
@@ -172,7 +172,7 @@
           <ng-template pTemplate="body" let-product let-i="rowIndex">
             <tr>
               <td>{{ i + 1 }}</td>
-              <ng-container *ngIf="!disabledOverlay">
+              <ng-container *ngIf="!disableFieldsFlag">
                 <ng-container *ngFor="let col of ProductFinalColumns | visibleColumns">
                   <ng-container [ngSwitch]="col.fieldName">
   
@@ -408,7 +408,7 @@
                   </ng-container>
                 </ng-container>
               </ng-container>
-              <ng-container *ngIf="disabledOverlay">
+              <ng-container *ngIf="disableFieldsFlag">
                 <ng-container *ngFor="let col of ProductFinalColumns | visibleColumns">
                   <ng-container [ngSwitch]="col.fieldName">
   
@@ -460,11 +460,11 @@
                     </ng-container>
                     <ng-container *ngSwitchCase="'s'">
                       <td (click)="onRowClick(i)" style="text-align: center;"><input class="form-check-input chkbgColor" type="checkbox"
-                          [(ngModel)]="product.s" [disabled]="disabledOverlay" /></td>
+                          [(ngModel)]="product.s" [disabled]="disableFieldsFlag" /></td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'isDG'">
                       <td (click)="onRowClick(i)" style="text-align: center;"><input class="form-check-input chkbgColor" type="checkbox"
-                          [(ngModel)]="product.isDG" [disabled]="disabledOverlay"/></td>
+                          [(ngModel)]="product.isDG" [disabled]="disableFieldsFlag"/></td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'HTSCode'">
                       <td  (click)="onRowClick(i)">
@@ -506,7 +506,7 @@
           </ng-template>
         </p-table>
 
-        <button type="button" (click)="searchProducts()" class="m-2 btn-addressbook btnProduct">Add Product</button>
+        <button type="button" (click)="searchProducts()" class="m-2 btn-addressbook btnProduct"  [disabled]="disableFieldsFlag">Add Product</button>
 
       </div>
       <div class="row p-3 mr-5" style="background-color:#fff;">
@@ -516,26 +516,26 @@
               <label>Scan Handling Unit</label>
             </div>
             <div class="col-6" [formGroup]="form">
-              <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control" />
+              <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control"  [disabled]="disableFieldsFlag" />
             </div>
           </div>
         </div>
         <div class="col-4">
           <div class="text-center mt-1">
-            <button (click)="openPackInfoDialog('Pack')" class="btn-default-css btnPack mr-3">
+            <button (click)="openPackInfoDialog('Pack')"  [disabled]="disableFieldsFlag" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
                 <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
                 Pack
               </span>
             </button>
             <!-- (click)="packAllItems()" -->
-            <button (click)="openPackInfoDialog('PackAll')" class="btn-default-css btnPackall mr-3">
+            <button (click)="openPackInfoDialog('PackAll')"  [disabled]="disableFieldsFlag" class="btn-default-css btnPackall mr-3">
               <span class="d-flex align-items-center">
                 <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
                 Pack All
               </span>
             </button>
-            <button (click)="openMultilevelPackInfoDialog()" class="btn-default-css MultiLevelPack mr-3">
+            <button (click)="openMultilevelPackInfoDialog()"  [disabled]="disableFieldsFlag" class="btn-default-css MultiLevelPack mr-3">
               <span class="d-flex align-items-center">
                 Multi Level Pack
               </span>
@@ -610,7 +610,7 @@
             <tr *ngIf="packedItems.length > 0">
               <td>{{ i + 1 }}</td>
 
-              <ng-container *ngIf="!disabledOverlay">
+              <ng-container *ngIf="!disableFieldsFlag">
                 <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
                   <ng-container [ngSwitch]="col.fieldName">
   
@@ -733,7 +733,7 @@
                 </ng-container>
               </ng-container>
 
-              <ng-container *ngIf="disabledOverlay">
+              <ng-container *ngIf="disableFieldsFlag">
                 <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
                   <ng-container [ngSwitch]="col.fieldName">
   

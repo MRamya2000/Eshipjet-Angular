@@ -61,10 +61,16 @@
                 </div>
                 <div *ngIf="col.fieldName === 'Packages.TrackingNumber' || col.fieldName === 'HeaderInfo.Status'" style="color: #039d97; width: auto;" 
                 (click)="callParentOpenStatusbar(shipRequest)">
-                  <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+                <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+                  <ng-container *ngIf="col.fieldName === 'Packages.TrackingNumber'">
                     <span style="font-size: 20px;">&#8942; </span>
                     <span style="vertical-align: text-bottom;">{{ pathValue }}</span>
                   </ng-container>
+                
+                  <ng-container *ngIf="col.fieldName === 'HeaderInfo.Status'">
+                    {{ pathValue }}
+                  </ng-container>
+                </ng-container>
                 </div>
               </ng-container>
 
@@ -159,7 +165,7 @@
             </ng-template>            
             </p-splitButton>
           </td> -->
-          <td *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles' && ConfigKey != 'batchship' && ConfigKey != 'quickShip' &&  ConfigKey != 'consolidate' && !MasterFlag"
+          <td *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles' && ConfigKey != 'batchship' && ConfigKey != 'quickShip' &&  ConfigKey != 'consolidate' && !MasterFlag && ConfigKey != 'ship-now-track'"
           style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
             <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="Edit"
               (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
@@ -190,7 +196,7 @@
             </p-splitButton>
   
           </td>
-          <td *ngIf="MasterFlag" class="actntbn" [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}">
+          <td *ngIf="MasterFlag && ConfigKey != 'ship-now-track'" class="actntbn" [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}">
 
             <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label= {{MasterButtonLabel}}
             (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"

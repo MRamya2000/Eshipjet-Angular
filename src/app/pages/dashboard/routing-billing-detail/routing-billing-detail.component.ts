@@ -70,7 +70,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   carrierConfigurationData: any;
   xLocationId: any;
   carrierServiceInputFieldFlag: boolean;
-  disabledOverlay: boolean;
+  disableFieldsFlag: boolean;
   constructor(private xfservice: ERPSHIPService, private dataService: GetAllDataService, private shipNowService: ShipNowService,private cdr: ChangeDetectorRef,
     private defaultLocationService: DefaultLocationService,private freightService : ShippingChargesService,private zone: NgZone,private cd: ChangeDetectorRef
 
@@ -158,10 +158,10 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
             }
             this.additionalOptionsFormData={...this.shipment.ShipmentLevelSpecialServices};
             if(this.shipment.HeaderInfo.Status == 'Shipped' || this.shipment.HeaderInfo.Status == 'Cancelled' ){
-              this.disabledOverlay = true;
+              this.disableFieldsFlag = true;
             }
             else{
-              this.disabledOverlay = false;
+              this.disableFieldsFlag = false;
             }
             // Process selected carrier details
             const carrierName = this.shipment['CarrierDetails']?.['Carrier'];
@@ -233,7 +233,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         this.selectedCarrierData = [];
         this.carrierServiceData = [];
         this.thirdPartyFlag = false;
-        this.disabledOverlay = false;
+        this.disableFieldsFlag = false;
         const carrierName = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod;
         const selectedCarrier = this.carrierData?.find(item =>
                 item?.CarrierName === carrierName);

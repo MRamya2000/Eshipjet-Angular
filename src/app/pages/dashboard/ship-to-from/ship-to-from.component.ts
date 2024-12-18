@@ -58,7 +58,7 @@ export class ShipToFromComponent {
   //   { label: 'Country 2', value: 'country2' },
   // ];
   countries: any;
-  isDisabled: boolean = true;
+  isDisabled: boolean = false;
 
   selectedValues: string[] = [];
 
@@ -99,7 +99,6 @@ export class ShipToFromComponent {
   addressBook: any;
   refreshDataFlag: boolean;
   shipFromLocationBackup: any;
-  disabledOverlay: any;
   constructor(
     private router: Router,
     private cdr: ChangeDetectorRef,
@@ -208,8 +207,6 @@ export class ShipToFromComponent {
     //   this.mapDatafromShipNow( this.shipment);
     //   this.cdr.detectChanges();
     // }
-    this.disabledOverlay = false;
-
   }
 
 
@@ -223,9 +220,9 @@ export class ShipToFromComponent {
       }
       this.shipment = data;
       if(this.shipment.HeaderInfo.Status == 'Shipped' || this.shipment.HeaderInfo.Status == 'Cancelled' ){
-        this.disabledOverlay = true;
+        this.isDisabled = true;
       }else{
-        this.disabledOverlay = false;
+        this.isDisabled = false;
       }
       if (!('ShipFrom' in this.shipment)) {
         this.shipment.ShipFrom = this.shipFromLocationBackup
@@ -235,6 +232,7 @@ export class ShipToFromComponent {
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.ngOnInit();
+      this.isDisabled = false;
       this.sharedService.clearShipmentCountryDetail();
     }
   }
@@ -396,16 +394,22 @@ export class ShipToFromComponent {
   }
 
   showPopup(type) {
-    this.popup.display = true;
-    this.showOverlay = true;
-    this.formType = type;
-    this.refreshDataFlag = true;
+    if(!this.isDisabled){
+      this.popup.display = true;
+      this.showOverlay = true;
+      this.formType = type;
+      this.refreshDataFlag = true;
+    }
+   
   };
   showPopupShipTo(): void {
-    this.shipToPopup.showPopUp = true;
-    // this.showOverlay = true;
-    this.addressBook = this.shipment.ShipTo
-    this.refreshDataFlag = false
+    if(!this.isDisabled){
+      this.shipToPopup.showPopUp = true;
+      // this.showOverlay = true;
+      this.addressBook = this.shipment.ShipTo
+      this.refreshDataFlag = false
+    }
+   
   }
   handlePopupClose() {
     this.showOverlay = false;

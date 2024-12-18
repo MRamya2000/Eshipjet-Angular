@@ -14,7 +14,7 @@ export class InternationalDetailsComponent implements OnInit {
   EUCountriesList: any;
   isInternationalFlag: boolean = false;
   countriesOptions: any;
-  disabledOverlay: boolean;
+  disableFieldsFlag: boolean;
   constructor(private dataService: GetAllDataService, private sharedService: SharedService,
     private cdr: ChangeDetectorRef, private defaultLocationService: DefaultLocationService) { }
   @Input() shipment!: any;
@@ -160,9 +160,9 @@ export class InternationalDetailsComponent implements OnInit {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['shipment'] && this.shipment) {
       if(this.shipment.HeaderInfo.Status == 'Shipped' || this.shipment.HeaderInfo.Status == 'Cancelled' ){
-        this.disabledOverlay = true;
+        this.disableFieldsFlag = true;
       }else{
-        this.disabledOverlay = false;
+        this.disableFieldsFlag = false;
       }
       console.log(this.shipment);
       this.packedItems = []; // Reset packedItems
@@ -215,7 +215,7 @@ export class InternationalDetailsComponent implements OnInit {
       if (this.shipment) {
         this.shipment = null;
       }
-      this.disabledOverlay = false;
+      this.disableFieldsFlag = false;
       this.resetForm();
     }
   }
