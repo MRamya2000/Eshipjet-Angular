@@ -587,6 +587,13 @@ export class ShipNowComponent {
       returnLableFlag = (this.additionalOptionsFormData?.returnLabel && Object.keys(returnLabelPopupData).length) ? true : false;
       ShipmentLevelSpecialServices = {...additionalOptionsFormData};
       delete ShipmentLevelSpecialServices.returnLabel;
+      let popupsData = this.additionalOptPopupData;
+      let requiredSpecServices = {};
+      Object.keys(popupsData).length && Object.keys(popupsData).forEach(rec=>{
+        if(this.additionalOptionsFormData[rec]){
+          requiredSpecServices[rec] = popupsData[rec];
+        }
+      });
     if ((routingBillCarrierName == "FedEx" || routingBillCarrierName == 'UPS') && Object.keys(this.returnLabel).length) {
 
       if (this.additionalOptionsFormData?.returnLabel) {
@@ -608,7 +615,7 @@ export class ShipNowComponent {
       ShipmentLevelSpecialServices = {...this.additionalOptionsFormData};
       delete ShipmentLevelSpecialServices.returnLabel;
     }
-
+    ShipmentLevelSpecialServices = {...ShipmentLevelSpecialServices,...requiredSpecServices};
     payload = {
       HeaderInfo: {
         FeederSystem: dashboardData?.FeederSystem ?? '',
