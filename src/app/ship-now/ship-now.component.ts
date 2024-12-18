@@ -716,7 +716,7 @@ export class ShipNowComponent {
       ShipmentSpecialServiceTypes:
         packNowData?.ShipmentSpecialServiceTyeps || ShipmentSpecialServiceTypes,
       ShipmentLevelSpecialServices: packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
-      InternationalDetails: this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}),
+      InternationalDetails:  IsDutiable ? this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}) : {},
     };
     // Conditionally adding consolidation-related fields if they exist in dashboardData
 if (dashboardData?.Invoices) {

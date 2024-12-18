@@ -10,6 +10,7 @@ import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.comp
 import { SharedService } from '../services/ship-now/shared.service';
 import { lastValueFrom } from 'rxjs';
 import { CookieService } from 'ngx-cookie-service';
+import { RuntimeConfigService } from '../services/runtime-config.service';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -17,13 +18,15 @@ import { CookieService } from 'ngx-cookie-service';
 })
 export class LoginComponent implements OnInit {
   pdfSrc = "https://eshipjetsatge.blob.core.windows.net/eshipjet-stage/yourfile.pdf"
+  companyLogo: string;
   constructor(private router: Router, 
     private xfservice: ERPSHIPService,
     private regcomservise:RegisterCompanyService,
     private userContext : UserDataService,
     private messageService:MessageService, 
     private sharedService: SharedService,
-    private cookieService: CookieService, ) { }
+    private cookieService: CookieService,
+    private runtimeConfigService: RuntimeConfigService) {  }
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   loginForm: any;
   submitted = false;
@@ -32,11 +35,19 @@ export class LoginComponent implements OnInit {
   isValid:boolean = true;
   showPassword: boolean = false;
 
-  ngOnInit() {
+  async ngOnInit() {
     this.loginForm = new FormGroup({
       'login': new FormControl('', Validators.required),
       'password': new FormControl('', Validators.required)
     });
+
+    var config = await lastValueFrom(this.runtimeConfigService.loadConfig());
+    if(config.environment == 'Demo'){
+      var containerName = 'company-logo-demo'; 
+    }else{
+      var containerName = 'company-logo-dev'; 
+    }
+    this.companyLogo = `https://eshipjetsatge.blob.core.windows.net/${containerName}/companylog?sv=2022-11-02&ss=bfqt&srt=sco&sp=rwdlacupiytfx&se=2025-12-06T18:01:02Z&st=2024-12-07T10:01:02Z&spr=https&sig=DkamrpjwQcJhMJw4v%2FW6wXZ50DfR4KCJ8eg74c4mvmI%3D`
   }
 
 

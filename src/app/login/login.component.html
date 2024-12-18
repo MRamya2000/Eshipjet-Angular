@@ -3,8 +3,8 @@
     <div class="companyTittleSec">
         <!-- <h1 *ngIf="true">JPMorgan Chase & Co.</h1> -->
         <!-- <img class="JPMorgan" src="assets/images/jpmorganfontheight.png" alt="jpmorganfont" style="height: 20px; width: 240px; top:30px; left: -19px; position: relative;" /> -->
-        <img class="companylogo" src="https://eshipjetsatge.blob.core.windows.net/indian-rate-excel/companylog?sv=2022-11-02&ss=bfqt&srt=sco&sp=rwdlacupiytfx&se=2025-12-06T18:01:02Z&st=2024-12-07T10:01:02Z&spr=https&sig=DkamrpjwQcJhMJw4v%2FW6wXZ50DfR4KCJ8eg74c4mvmI%3D" 
-        alt="companylogo" style="height: 85px; width: 250px; top: -5px; left: -12px; position: relative;" />
+        <img *ngIf="companyLogo" class="companylogo" src={{companyLogo}} 
+        alt="companylogo" style="height: 85px; width: 250px; position: relative;" />
     </div>
 
     <div class="mid-section-css">
