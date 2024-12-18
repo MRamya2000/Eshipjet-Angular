@@ -12,5 +12,6 @@ export const routingguideMaster = {
     Title: "Rouing Guide",
     buttonName: "Create Routing Guide",
     totalCountLabel: "Total Routing Rules",
+    splitBtnOptions: [{ name: "imporRoutingGuide", label: "Import Routing Guide" }],
   },
 };
