@@ -1916,45 +1916,55 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     }
   }
 
-  // unitValidateInput(event: Event) {
-  //   const inputElement = event.target as HTMLInputElement;
-  //   let inputValue = inputElement.value;
+  validateInputWithoutDecimals(event: KeyboardEvent) {
+    const charCode = event.key;
   
-  //   const pattern = /^[0-9]+(\.[0-9]{0,5})?$/;
+    // Check if the entered character is not a digit
+    if (!/^[0-9]$/.test(charCode)) {
+      event.preventDefault(); // Prevent invalid input
+    }
+  }
   
-  //   if (pattern.test(inputValue)) {
-  //     inputValue = inputElement.value;
-  //   } else {
-  //     inputValue = inputValue.replace(/[^0-9.]/g, '');  
-  
-  //     const decimalIndex = inputValue.indexOf('.');
-  //     if (decimalIndex !== -1) {
-  //       const decimalPart = inputValue.slice(decimalIndex + 1);
-  //       if (decimalPart.length > 5) {
-  //         inputValue = inputValue.slice(0, decimalIndex + 6); 
-  //       }
-  //     }
-  
-  //     inputElement.value = inputValue;
-  //     inputValue = inputElement.value;
-  //   }
-  // }
 
   unitValidateInput(event: Event) {
     const inputElement = event.target as HTMLInputElement;
     let inputValue = inputElement.value;
   
-    // Remove any non-numeric characters
-    inputValue = inputValue.replace(/[^0-9]/g, ''); 
+    const pattern = /^[0-9]+(\.[0-9]{0,5})?$/;
   
-    // If the input value is greater than the allowed value (e.g., 10000), we reset it
-    if (parseFloat(inputValue) > 10000) {
-      inputValue = '10000'; // or any max value you want to set
+    if (pattern.test(inputValue)) {
+      inputValue = inputElement.value;
+    } else {
+      inputValue = inputValue.replace(/[^0-9.]/g, '');  
+  
+      const decimalIndex = inputValue.indexOf('.');
+      if (decimalIndex !== -1) {
+        const decimalPart = inputValue.slice(decimalIndex + 1);
+        if (decimalPart.length > 5) {
+          inputValue = inputValue.slice(0, decimalIndex + 6); 
+        }
+      }
+  
+      inputElement.value = inputValue;
+      inputValue = inputElement.value;
     }
-  
-    // Update the value in the input field
-    inputElement.value = inputValue;
   }
+
+  // unitValidateInput(event: Event) {
+  //   const inputElement = event.target as HTMLInputElement;
+  //   let inputValue = inputElement.value;
+  
+  //   // Remove any non-numeric characters
+  //   inputValue = inputValue.replace(/[^0-9]/g, ''); 
+  
+  //   // If the input value is greater than the allowed value (e.g., 10000), we reset it
+  //   if (parseFloat(inputValue) > 10000) {
+  //     inputValue = '10000'; // or any max value you want to set
+  //   }
+  
+  //   // Update the value in the input field
+  //   inputElement.value = inputValue;
+  // }
   
 
   currencyInputUppercase(event: Event, index: number) {
