@@ -15,6 +15,8 @@ export class DashboardTableComponent implements OnChanges {
   @Input() shipment!: any;
   @ViewChild(AddressBookPopupComponent) popup: AddressBookPopupComponent;
   @Input() refreshFlag: boolean = false;
+  disableFieldsFlag: boolean = false;
+
   selectedProduct: any;
   selectedProductIndex: number | null = null;
   showOverlay: boolean = false;
@@ -29,6 +31,11 @@ export class DashboardTableComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['shipment'] && this.shipment && !changes['shipment'].firstChange ) {
       this.updateProductDate(this.shipment.ShipFrom, 0);
+      if(this.shipment.HeaderInfo.Status == 'Shipped' || this.shipment.HeaderInfo.Status == 'Cancelled' ){
+        this.disableFieldsFlag = true;
+      }else{
+        this.disableFieldsFlag = false;
+      }
       // Ensure 'ShipFrom' is defined and is an array
       // if (Array.isArray(this.shipment.ShipFrom)) {
       //   if (this.shipment.ShipFrom[0]) {
@@ -42,15 +49,18 @@ export class DashboardTableComponent implements OnChanges {
       // }
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
+      this.disableFieldsFlag = false;
       this.ngOnInit();
     }
   }
   
   
   showPopup( index: number) {
-    this.selectedProductIndex = index; // Store the index of the product
-    this.popup.display = true;
-    this.showOverlay=true;
+    if(!this.disableFieldsFlag){
+      this.selectedProductIndex = index; // Store the index of the product
+      this.popup.display = true;
+      this.showOverlay=true;
+    }
   };
 
   handleAddressSelect(address: any) {

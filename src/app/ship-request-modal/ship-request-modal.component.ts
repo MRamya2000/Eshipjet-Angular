@@ -2180,7 +2180,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   validateInput(event: KeyboardEvent) {
     const inputChar = String.fromCharCode(event.charCode);
-    if (!/^[0-9]*$/.test(inputChar)) {
+    if (!/^[0-9.]*$/.test(inputChar)) {
       event.preventDefault();
     }
   }
