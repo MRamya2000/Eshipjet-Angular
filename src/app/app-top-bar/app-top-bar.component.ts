@@ -1109,7 +1109,6 @@ this.existingThemes = updatedThemes;
       }else{
         var containerName = 'company-logo-dev'; 
       }
-      var containerName = 'company-logo-dev'; 
       const blobServiceClient = new BlobServiceClient(sasUrl);
       const containerClient = blobServiceClient.getContainerClient(containerName);
 
