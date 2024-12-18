@@ -724,7 +724,7 @@ p-dialog {
     width: 250px;
   }
  .theme-section.right {
-    justify-content: end;
+    justify-content: flex-end;
   }
  .themeFirstOne {
     margin-top: 14px !important;
@@ -1177,8 +1177,13 @@ font-family: AvenirNextCyrMedium !important;
     font-weight: bold;
     color: white;
     cursor: pointer;
+    transition: 0.5s;
   }
-  
+  .profile-logo:hover{
+    background-color: #fff;
+    color: #cd5941;
+    border:1px solid #cd5941;
+  }
   .initials {
     text-transform: uppercase;
   }
@@ -1283,4 +1288,14 @@ font-family: AvenirNextCyrMedium !important;
     color: #030927 !important;
     padding: 0px 9px;
   }
+}
+
+
+::ng-deep .company-logo .p-fileupload-choose:not(.p-disabled):hover {
+  background: #4ea732;
+  color: #fff !important;
+}
+
+::ng-deep .company-logo .p-fileupload-choose{
+  color: #8d8d8d !important;
 }

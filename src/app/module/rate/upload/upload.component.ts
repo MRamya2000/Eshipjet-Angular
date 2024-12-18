@@ -232,6 +232,6 @@ export class UploadComponent {
 
   // Navigate to view the uploaded Excel data
   viewExcelData() {
-    this.router.navigateByUrl('/indian-rate-config/view');
+    this.router.navigateByUrl('/rate/view');
   }
 }

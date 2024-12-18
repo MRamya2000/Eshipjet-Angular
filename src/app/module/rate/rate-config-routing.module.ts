@@ -4,7 +4,7 @@ import { UploadComponent } from './upload/upload.component';
 import { ViewComponent } from './view/view.component';
 
 const routes: Routes = [
-  { path: 'indian-rate-config', redirectTo: '/upload', pathMatch: 'full' },
+  { path: '', redirectTo: '/upload', pathMatch: 'full' },
   { path: 'upload', component: UploadComponent },
   { path: 'view', component: ViewComponent },
 
@@ -15,4 +15,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class IndianRateConfigRoutingModule { }
+export class RateConfigRoutingModule { }

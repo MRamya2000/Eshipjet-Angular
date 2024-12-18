@@ -199,13 +199,9 @@ import { DefaultConfigurationComponent } from './default-configuration/default-c
 import { ConsolidationTableComponent } from './pages/consolidation-table/consolidation-table.component';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { TrackScreenComponent } from './pages/dashboard/track-screen/track-screen.component';
-import { EloginComponent } from './eusersinterface/elogin/elogin.component';
-import { EDashboardComponent } from './eusersinterface/e-dashboard/e-dashboard.component';
 import { SharedModule } from './shared/shared.module';
-import { EusersinterfaceModule } from './eusersinterface/eusersinterface.module';
-import { IndianRateConfigModule } from './indian-rate-config/indian-rate-config.module';
-import { ColorPickerModule } from 'ngx-color-picker';
 
+import { ColorPickerModule } from 'ngx-color-picker';
 @NgModule({ 
   declarations: [
         AppComponent,
@@ -387,7 +383,6 @@ import { ColorPickerModule } from 'ngx-color-picker';
         MatTooltipModule,
         CopilotComponent,
         PdfViewerModule,
-        EusersinterfaceModule,
         ColorPickerModule,
         // SharedModule,
         VirtualScrollerModule, MonacoEditorModule, ServiceWorkerModule.register('ngsw-worker.js', {
@@ -395,7 +390,7 @@ import { ColorPickerModule } from 'ngx-color-picker';
   // Register the ServiceWorker as soon as the application is stable
   // or after 30 seconds (whichever comes first).
   registrationStrategy: 'registerWhenStable:30000'
-}), IndianRateConfigModule], providers: [
+})], providers: [
   MessageService,
   AppMainComponent,
   ConfirmationService,

@@ -6,7 +6,7 @@ import { EusersinterfaceComponent } from './euserinterface.component';
 import { ConfigurationComponent } from './configuration/configuration.component';
 const routes: Routes = [
   // Redirect 'elogin' to 'login' without a component
-  { path: 'elogin', redirectTo: '/elogin/login', pathMatch: 'full' },
+  { path: '', redirectTo: '/elogin/login', pathMatch: 'full' },
   { path: 'login', component: EloginComponent },
   { path: 'configuration', component: ConfigurationComponent },
   { path: 'DashBoard', component: EDashboardComponent },

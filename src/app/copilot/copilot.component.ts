@@ -158,6 +158,7 @@ export class CopilotComponent
           if (response.status === true) {
             this.CopilotchatbotService.labelId =response.order_id;
             this.CopilotchatbotService.conversationLabelLoad('bot', response, "Label");
+            
             this.clickCount = this.clickCount + 1;
           } else if (typeof response === 'string') {
             this.messages.push({
@@ -531,6 +532,7 @@ export class CopilotComponent
       const objdata = val;
       this.respusername = objdata[0].details?.FirstName;
       this.timeOfDay = this.getTimeOfDay();
+      this.utilityService.locationId = objdata[0].details.LocationId;
     });
     // this.CopilotchatbotService.data$.subscribe((transformedData) => {
     //   this.processResponseData(transformedData);

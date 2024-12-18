@@ -24,6 +24,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ShipRequestToShipRequestModalService } from '../services/ship-now/shipRequestToShipRequestModal.service';
 import { ShipmentGeneratePDFService } from '../services/shipment_generate_PDF.service';
 import { ZIndexService } from '../services/zindex.service';
+import {UtilityService} from '../utils/Utility';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -481,8 +482,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
   safePdfUrl: SafeResourceUrl | null = null;
   isFreightShopLastCarrierCall: boolean;
   isFreightShopResultLoaded: boolean;
+  frieghtShopParams:any = {};
   carrierServiceInputFieldFlag: boolean = false;
-
+  matchedArray :any = [];
+  unmatchedArray:any = [];
   // modalContentHtml: string;
   // showModal: boolean;
 
@@ -510,6 +513,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private ShipRequestDataConfigService: ShipRequestToShipRequestModalService,
     private shipmentGeneratePDFService: ShipmentGeneratePDFService,
     private zIndexService: ZIndexService,
+    private UtilityServices: UtilityService,
 
   ) {
 
@@ -536,7 +540,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.rfIdShipFrom = true;
     this.rfIdShipTO = false;
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
-    this.userDetails = this.userdata.getDecryptedCookie('details')
+    this.userDetails = this.userdata.getDecryptedCookie('userdetails');
+    console.log("userdetails", this.userDetails);
     console.log(this.userDetails);
     this.activeTabIndex = 1;
     this.selectedFilter = this.filters[0];
@@ -1476,107 +1481,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
   }
 
-  // simulateSave()
-  // {
-  //   this.shipment ={
-  //     "HeaderInfo": {
-  //         "FeederSystem": "Ship Request",
-  //         "DocumentNumber": "",
-  //         "DocumentType": "Delivery Order",
-  //         "ShipDate": "09/23/2024",
-  //         "ShipmentType": "Business",
-  //         "CreatedDate": "2024-09-23T13:31:11.657Z",
-  //         "Location": "1001",
-  //         "Status": "Open",
-  //         "CreatedUser": "info@eshipjet.ai"
-  //     },
-  //     "Shipper": {
-  //         "COMPANY": "Eshipjet Software Inc.",
-  //         "CONTACT": "Steve Marsh",
-  //         "ADDRESS_LINE1": "5717 Legacy",
-  //         "ADDRESS_LINE2": "Suite 250",
-  //         "ADDRESS_LINE3": "",
-  //         "CITY": "Plano",
-  //         "STATE": "TX",
-  //         "ZIPCODE": "75024",
-  //         "COUNTRY": "US",
-  //         "PHONE": "(888) 464 2360",
-  //         "EMAIL": "info@eshipjet.ai"
-  //     },
-  //     "ShipTo": {
-  //         "COMPANY": "ATT",
-  //         "CONTACT": "John Williams",
-  //         "ADDRESS_LINE1": "2600 N Cernter Express pkwy",
-  //         "ADDRESS_LINE2": "Suit 300",
-  //         "CITY": "Richardson",
-  //         "STATE": "TX",
-  //         "ZIPCODE": "75090",
-  //         "COUNTRY": "US",
-  //         "PHONE": "8888888888",
-  //         "EMAIL": "att@gmail.com",
-  //         "IsActive": true,
-  //         "id": 2
-  //     },
-  //     "ShipFrom": {
-  //         "COMPANY": "Eshipjet Software Inc.",
-  //         "CONTACT": "Steve Marsh",
-  //         "ADDRESS_LINE1": "5717 Legacy",
-  //         "ADDRESS_LINE2": "Suite 250",
-  //         "ADDRESS_LINE3": "",
-  //         "CITY": "Plano",
-  //         "STATE": "TX",
-  //         "ZIPCODE": "75024",
-  //         "COUNTRY": "US",
-  //         "PHONE": "(888) 464 2360",
-  //         "EMAIL": "info@eshipjet.ai"
-  //     },
-  //     "SoldTo": {
-  //         "COMPANY": "",
-  //         "CONTACT": "",
-  //         "ADDRESS_LINE1": "",
-  //         "ADDRESS_LINE2": "",
-  //         "ADDRESS_LINE3": "",
-  //         "CITY": "",
-  //         "STATE": "",
-  //         "ZIPCODE": "",
-  //         "COUNTRY": "",
-  //         "PHONE": "",
-  //         "EMAIL": ""
-  //     },
-  //     "CarrierDetails": {
-  //         "Carrier": "FedEx",
-  //         "ServiceName": "FEDEX_INTERNATIONAL_PRIORITY_EXPRESS",
-  //         "PaymentType": "Sender",
-  //         "ShippingAccount": "740561073",
-  //         "BillingAccount": "",
-  //         "BillingCountry": "",
-  //         "BillingZipCode": "",
-  //         "Reference1": "",
-  //         "Reference2": "",
-  //         "Reference3": "",
-  //         "Reference4": "",
-  //         "Note": "",
-  //         "UserId": "l70c717f3eaf284dc9af42169e93874b6e",
-  //         "Password": "7f271bf486084e8f8073945bb7e6a020",
-  //         "AccessKey": null,
-  //         "CostCenter": "Packing"
-  //     },
-  //     "Items": [
-  //         {
-  //             "ProductNo": "PRD0002",
-  //             "Description": "IT0002 DESCRIPTION",
-  //             "epc": "E2004703EA906823802A0110",
-  //             "Quantity": "4",
-  //             "UnitWeight": "1.02",
-  //             "Dimension": "10X5X5"
-  //         }
-  //     ],
-  //     "Packages": [],
-  //     "ShipmentLevelServices": {},
-  //     "InternationalDetails": {}
-  // }
-  // this.displaybuyPopup = true;
-  // }
   clicktype: number;
   shippingRates() {
     this.clicktype = 1;
@@ -1644,7 +1548,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       IsInternal: true,
     };
     console.log(payload);
-    this.shipNowService.packAllItems(payload).subscribe((response) => {
+    this.shipNowService.packAllItems(payload).subscribe(async (response) => {
       console.log(response);
       let res = response;
       if (res && res.ItemsInfo) {
@@ -1702,14 +1606,26 @@ export class ShipRequestModalComponent implements AfterContentInit {
         console.log('Updated Shipment Data:', this.shipment);
         // Call BookShipment as before
         //  this.makeAPIcallFeight(this.shipment)
+        this.mapInternationDetails();
 
         console.log(this.shipment);
         if (type === "SaveAndShip") {
           this.makeDirectAPICall(this.shipment, this.shipment.HeaderInfo.DocumentNumber);
         }
         else if (type === "shippingRates") {
-          this.makeFreightShopAPICall();
-        }
+          this.frieghtShopParams = {
+            locationId:this.locationId,
+            carrierAccounts:this.carrierAccounts,
+            shipment:this.shipment,
+            carrierServices:this.carrierServices,
+        };
+        this.isFreightShopLastCarrierCall = false; 
+        await this.UtilityServices.makeFreightShopAPICall(this.frieghtShopParams);
+        let rateAllrResponse= this.UtilityServices.getRateAll();
+        this.FreightShopResult = rateAllrResponse.FreightShopResult;
+        this.isFreightShopLastCarrierCall = rateAllrResponse.isFreightShopLastCarrierCall;
+        this.updateMinFreight();
+      }
         else if (type === 'packall') {
           this.makeShipRequestUpdateCall();
         }
@@ -1724,6 +1640,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
     });
     return true;
 
+  }
+  isFreightShopLastCarrierCal(decision){
+    this.isFreightShopLastCarrierCall = decision;
   }
 
   Save(type: any): void {
@@ -2326,367 +2245,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.selectedProductRow = i
     }
   }
-  matchedArray :any = [];
-  unmatchedArray:any = [];
-
-  async makeFreightShopAPICall() {
-
-    //const allData = this.dataService.getAllData();
-    // Extract data from the service
-    console.log("in Freight API", this.shipment);
-
-    const todayDate = new Date().toISOString();
-    let location = this.Original_LocationMasterData,
-      locationId = location?.xLocationId,
-      fedExAcc = '',
-      CarrierDetails = [],
-      fedExCarrierData: any = {},
-      shipFromAddr = {
-        CITY: 'Harrison',
-        STATE: 'AR',
-        ZIPCODE: '72601',
-      };
-    console.log("this.carrierAccounts", this.carrierAccounts);
-    const filterRateShopCarrier= this.carrierAccounts.filter(item=> item.RateShop)
-    filterRateShopCarrier.forEach((xitem) => {
-      if (xitem.CarrierName == 'FedEx Freight') {
-        fedExAcc = xitem.Account;
-      }
-      if (xitem.CarrierName == 'FedEx') {
-        fedExCarrierData = { ...xitem };
-      }
-      if (
-        xitem.CarrierName == 'FedEx Freight' &&
-        fedExCarrierData.CarrierName == 'FedEx'
-      ) {
-        CarrierDetails.push(
-          this.createCarrierDetailsObject(xitem, fedExCarrierData)
-        );
-      } else {
-        if (this.validateRateShopCarrier(xitem, locationId)) {
-          CarrierDetails.push(this.createCarrierDetailsObject(xitem, {}));
-        }
-      }
-    });
-    let freightShopPayload: any = {};
-    const shipFromCountry = this.shipment.ShipFrom.COUNTRY;
-    const shipToCountry = this.shipment.ShipTo.COUNTRY;
-    this.shipment.HeaderInfo.IsDutiable = !(this.Original_LocationMasterData.eucountrylist.includes(shipFromCountry) && this.Original_LocationMasterData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
-      if (this.shipment.HeaderInfo.IsDutiable) {
-        // International shipment - add InternationalDetails to the payload
-        let CustomDecVal=0;
-        this.shipment.Packages[0].ItemsInfo.forEach(item => {
-          const quantity = parseFloat(item.Quantity);
-          const unitValue = parseFloat(item.UnitCost);
-          if (quantity && unitValue) {
-            CustomDecVal += quantity * unitValue;
-          }
-        });
-        this.shipment.InternationalDetails = {
-          ItemInfo: this.shipment.Packages.map(item => {
-            return item.ItemsInfo.map((pkg , pkgIndex)=> ({
-              HU: pkg?.HU || '',
-              ItemNo: pkg?.ItemNo || '',
-              ProductNo: pkg?.ProductNo || '',
-              Description: pkg?.Description || '',
-              IsDG: pkg?.IsDG || '',
-              UnitCost: pkg?.UnitCost || "", 
-              UnitWeight: pkg?.UnitWeight,
-              HTSCode: pkg?.HTSCode || "",
-              ECCN: pkg?.ECCN || '',
-              UN: pkg?.UN || '',
-              Class: pkg?.Class || this.defaultClassValue,
-              NMFC: pkg?.NMFC || '',
-              Category: pkg?.Category || '',
-              IsSerial: pkg?.IsSerial || '',
-              IsBatch: pkg?.IsBatch || '',
-              IsStackable: pkg?.IsStackable || '',
-              IsActive: pkg?.IsActive || '',
-              LocationId: pkg?.LocationId || '',
-              id: pkgIndex + 1,
-              Sno: pkg?.Sno || '',
-              Quantity: pkg?.Quantity || '',
-              Partial: Number(pkg?.Quantity) || '',
-              Balance: pkg?.Balance || '',
-              UOM: pkg?.UOM || "",
-              Harmonized: pkg?.HTSCode || "",
-              LicenseNo: pkg?.LicenseNo || "",
-              CountryofMFR: pkg?.CountryofMFR || "",
-              Currency: pkg?.Currency || ""
-            }));
-          }).flat(),
-        
-          TermsofShipment: "DDU",
-          dutiesAccountnumber: '',
-          B13AFilingOption: '',
-          Permitnumber: '',
-          ITN: '',
-          iNTDutiesTaxes: "RECIPIENT",
-          PayorZipCode: '',
-          ITNXTNSEDEEI: '',
-          ATLASMRN: '',
-          IncoTermLocation: '',
-          CustomDecValCurrency: '',
-          DutiesAccount: '',
-          payorCountryCode: '',
-          ShipFromTax: '',
-          bookingConfirmnumber: '',
-          ShipToTax: '',
-          ReasonforExport: "SOLD",
-          FreightForwarderTax: '',
-          Permit: '',
-          CustomDecVal: CustomDecVal.toFixed(3) ?? 0,
-          compliStatement: '',
-          documentsContentType: '',
-          InvoiceNumber: this.shipment.HeaderInfo.DocumentNumber || '',
-        };
-      }
-     
-    freightShopPayload = {
-      HeaderInfo: {
-        FeederSystem: this.shipment.HeaderInfo?.FeederSystem ?? '',
-        DocumentNumber: this.shipment.HeaderInfo?.DocumentNumber ?? '',
-        DocumentType: this.shipment.HeaderInfo?.DocumentType ?? '',
-        ShipDate:  this.updateShipDate(this.shipment),
-        CreatedDate: todayDate,
-        ShipmentType: this.shipment.HeaderInfo?.ShipmentType ?? '',
-        Location: this.shipment.HeaderInfo?.Location ?? '',
-        ERP: this.shipment.HeaderInfo?.ERP ?? '',
-        TotalWeight: this.shipment.Packages.reduce((sum, pack) => sum + parseFloat(pack.Weight), 0).toFixed(2),
-        InsuranceAmount: this.shipment.HeaderInfo.InsuranceAmount ?? '',
-        InsuranceCurrency: this.shipment.HeaderInfo.InsuranceCurrency ?? '',
-        Currency: this.shipment.HeaderInfo.Currency ?? '',
-        Incoterm: this.shipment.HeaderInfo.Incoterm ?? 'DDU',
-        Notes: this.shipment.HeaderInfo.Notes ?? '',
-        Description: this.shipment.HeaderInfo.Description ?? '',
-        IsDutiable: this.shipment.HeaderInfo.IsDutiable ?? false,
-        InvoiceNumber: this.shipment.HeaderInfoInvoiceNumber ?? '',
-        SONumber: this.shipment.HeaderInfoSONumber ?? '',
-        PONumber: this.shipment.HeaderInfoPONumber ?? '',
-      },
-      Shipper: {
-        COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
-        CONTACT: this.shipment?.ShipFrom?.CONTACT ?? null,
-        ADDRESS_LINE1: this.shipment?.ShipFrom?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: this.shipment?.ShipFrom?.ADDRESS_LINE2 ?? null,
-        ADDRESS_LINE3: this.shipment?.ShipFrom?.ADDRESS_LINE3 ?? null,
-        CITY: this.shipment?.ShipFrom?.CITY ?? null,
-        STATE: this.shipment?.ShipFrom?.STATE ?? null,
-        ZIPCODE: this.shipment?.ShipFrom?.ZIPCODE ?? null,
-        COUNTRY: this.shipment?.ShipFrom?.COUNTRY ?? null,
-        PHONE: this.shipment?.ShipFrom?.PHONE ?? null,
-        EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
-        TAXID: this.shipment?.ShipFrom?.TAXID ?? null,
-        VAT: this.shipment?.ShipFrom?.VAT ?? null,
-        EORI: this.shipment?.ShipFrom?.EORI ?? null,
-        LocationType: this.shipment?.ShipFrom?.LocationType ?? null,
-
-      },
-      ShipTo: {
-        COMPANY: this.shipment?.ShipTo?.COMPANY ?? null,
-        CONTACT: this.shipment?.ShipTo?.CONTACT ?? null,
-        ADDRESS_LINE1: this.shipment?.ShipTo?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: this.shipment?.ShipTo?.ADDRESS_LINE2 ?? null,
-        ADDRESS_LINE3: this.shipment?.ShipTo?.ADDRESS_LINE3 ?? null,
-        CITY: this.shipment?.ShipTo?.CITY ?? null,
-        STATE: this.shipment?.ShipTo?.STATE ?? null,
-        ZIPCODE: this.shipment?.ShipTo?.ZIPCODE ?? null,
-        COUNTRY: this.shipment?.ShipTo?.COUNTRY ?? null,
-        PHONE: this.shipment?.ShipTo?.PHONE ?? null,
-        EMAIL: this.shipment?.ShipTo?.EMAIL ?? null,
-        TAXID: this.shipment?.ShipTo?.TAXID ?? null,
-        VAT: this.shipment?.ShipFrom?.VAT ?? null,
-        EORI: this.shipment?.ShipFrom?.EORI ?? null,
-        LocationType: this.shipment?.ShipFrom?.LocationType ?? null,
-      },
-      SoldTo: {
-        COMPANY: '',
-        CONTACT: '',
-        ADDRESS_LINE1: '',
-        ADDRESS_LINE2: '',
-        ADDRESS_LINE3: '',
-        CITY: '',
-        STATE: '',
-        ZIPCODE: '',
-        COUNTRY: '',
-        PHONE: '',
-        EMAIL: '',
-        TAXID: this.shipment?.ShipFrom?.TAXID ?? null,
-        VAT: this.shipment?.ShipFrom?.VAT ?? null,
-        EORI: this.shipment?.ShipFrom?.EORI ?? null,
-        LocationType: this.shipment?.ShipFrom?.LocationType ?? null,
-      },
-      Packages: this.shipment.Packages?.map((pkg) => ({
-        ItemsInfo: pkg.ItemsInfo?.map((item) => ({
-          ItemNo: item?.ItemNo ?? '',
-          ProductNo: item?.ProductNo ?? '',
-          Description: item?.Description ?? '',
-          IsDG: item?.IsDG ?? false,
-          UnitCost: item?.UnitCost ?? '',
-          UnitWeight: pkg?.Weight ?? '',
-          Dimension: pkg.Dimension ?? '',
-          HTSCode: item?.HTSCode ?? '',
-          ECCN: item?.ECCN ?? '',
-          UN: item?.UN ?? '',
-          Class: item?.Class ?? this.defaultClassValue,
-          NMFC: item?.NMFC ?? '',
-          Category: item?.Category ?? '',
-          IsSerial: item?.IsSerial ?? null,
-          IsBatch: item?.IsBatch ?? null,
-          IsStackable: item?.IsStackable ?? null,
-          IsActive: item?.IsActive ?? true,
-          LocationId: item?.LocationId ?? '',
-          id: item?.id ?? 1,
-          Sno: item?.Sno ?? 1,
-          Quantity: item?.Quantity ?? '',
-          Partial: item?.Partial ?? '',
-          Balance: item?.Balance ?? ''
-        })) ?? [],
-        SpecialServices: pkg.SpecialServices ?? {},
-        Weightunits: pkg.Weightunits || 'LBS',
-        DimensionUnits: pkg.DimensionUnits || 'IN',
-        Sno: pkg.Sno ?? 1,
-        HU: pkg.HU ?? null,
-        Weight: pkg.Weight ?? '',
-        Dimension: pkg.Dimension ?? '',
-        PackageSpecialServiceTyeps: pkg.PackageSpecialServiceTyeps ?? []
-      })) ?? [],
-      ShipmentLevelServices: this.shipment.Packages?.ShipmentLevelServices ?? {},
-      id: this.shipment.Packages?.id ?? 86,
-      items: [],
-      ShipmentSpecialServiceTyeps:
-        this.shipment.Packages?.ShipmentSpecialServiceTyeps ?? [],
-      InternationalDetails: this.shipment.HeaderInfo.IsDutiable ? this.shipment?.InternationalDetails : {
-        ItemInfo: [
-          {
-            ItemNo: '',
-            ProductNo: '',
-            Description: '',
-            IsDG: null,
-            UnitCost: '',
-            UnitWeight: '',
-            Dimension: '',
-            HTSCode: '',
-            ECCN: '',
-            UN: '',
-            Class: '',
-            NMFC: '',
-            Category: '',
-            IsSerial: null,
-            IsBatch: null,
-            IsStackable: null,
-            IsActive: true,
-            LocationId: this.locationId,
-            id: 1,
-            Sno: 1,
-            Quantity: null,
-            Partial: 1,
-            Balance: null,
-            UOM: null,
-          },
-        ],
-        termsofShipment: '',
-        reasonforExport: '',
-        customDecVal: '',
-        documentsContentType: '',
-        iNTDutiesTaxes: '',
-        dutiesAccountnumber: '',
-        bookingConfirmnumber: '',
-        B13AFilingOption: '',
-        Permitnumber: '',
-        ITN: '',
-        compliStatement: '',
-        payorCountryCode: '',
-      },
-    };
-    console.log(freightShopPayload);
-    this.isFreightShopLastCarrierCall = false;
-    for (let i = 0; i < CarrierDetails.length; i++) {
-      if (CarrierDetails[i].Carrier == 'FedEx Freight') {
-        CarrierDetails[i].BillingAccount = fedExAcc;
-      }
-    }
-    let ShipFrom = {
-      COMPANY: this.shipment?.ShipFrom?.COMPANY ?? null,
-      CONTACT: this.shipment?.ShipFrom?.CONTACT ?? null,
-      ADDRESS_LINE1: this.shipment?.ShipFrom?.ADDRESS_LINE1 ?? null,
-      ADDRESS_LINE2: this.shipment?.ShipFrom?.ADDRESS_LINE2 ?? null,
-      ADDRESS_LINE3: this.shipment?.ShipFrom?.ADDRESS_LINE3 ?? null,
-      CITY: this.shipment?.ShipFrom?.CITY ?? null,
-      STATE: this.shipment?.ShipFrom?.STATE ?? null,
-      ZIPCODE: this.shipment?.ShipFrom?.ZIPCODE ?? null,
-      COUNTRY: this.shipment?.ShipFrom?.COUNTRY ?? null,
-      PHONE: this.shipment?.ShipFrom?.PHONE ?? null,
-      EMAIL: this.shipment?.ShipFrom?.EMAIL ?? null,
-      TAXID: this.shipment?.ShipFrom?.TAXID ?? null,
-      VAT: this.shipment?.ShipFrom?.VAT ?? null,
-      EORI: this.shipment?.ShipFrom?.EORI ?? null,
-      LocationType: this.shipment?.ShipFrom?.LocationType ?? null,
-    };
-    ShipFrom = { ...ShipFrom, ...shipFromAddr };
-
-      freightShopPayload = {
-        ...freightShopPayload,
-        CarrierDetails: CarrierDetails,
-        ShipFrom,
-      };
-
-      const sendRateRequestPromise = (payload: any) => {
-        return new Promise((resolve, reject) => {
-          this.shipNowService.sendFreightShopRequest(payload).subscribe({
-            next: (response) => {
-              if (response.status === 'Error') {
-                reject('Error occurred in response.');
-              } else {
-                resolve(response);
-              }
-            },
-            error: (err) => {
-              reject(`Error in API call: ${err}`);
-            }
-          });
-        });
-      };
-
-      if (this.shipment) {
-        await sendRateRequestPromise(freightShopPayload)
-          .then((response: any) => {
-            const FreightShopResult=response?.RateServices || [];
-            if (FreightShopResult?.length) {
-              FreightShopResult.forEach(item=>{
-                const filteredService=this.carrierServices?.find(service=> service.CarrierName === item.Carrier 
-                  && service?.ServiceCode === item?.serviceCode);
-                if(filteredService){
-                  item.serviceName= filteredService?.ServiceName;
-                  this.FreightShopResult.push(item)
-                }
-                item.transitDay=this.getTransitDays(item.expectedDeliveryDate);
-              });
-            }
-            if(this.FreightShopResult){
-              this.isFreightShopLastCarrierCall = true;
-            }
-
-            this.updateMinFreight(); // Update minimum freight after successful response
-          })
-          .catch((err) => {
-            setTimeout(() => {
-              console.log("inside settime", this.FreightShopResult);
-              this.updateMinFreight();; // Reset to 999 and fixed position
-            }, 2500);
-            // Handle error and still attempt to update minimum freight
-            if (this.FreightShopResult?.length > 0) {
-                this.isFreightShopLastCarrierCall = true;
-              setTimeout(() => {
-                this.updateMinFreight();; // Reset to 999 and fixed position
-              }, 2500);
-            } else {
-              this.selectedFreightProduct = null;
-              console.log('No valid freight data available to select.');
-            }
-          });
-      }
-  }
 
   private updateMinFreight() {
     if (this.FreightShopResult.length > 0) {
@@ -2789,37 +2347,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     return true;
   }
 
-  validateRateShopCarrier(xitem: any, locationId?) {
-    if (
-      ((xitem.CarrierName == 'FedEx' || xitem.CarrierName == 'UPS' || xitem.CarrierName == 'DHL' || xitem.CarrierName == 'USPS') || (xitem.Carrier == 'FedEx' || xitem.Carrier == 'UPS' || xitem.Carrier == 'DHL' || xitem.Carrier == 'USPS')) &&
-      xitem.Password &&
-      xitem.UserId &&
-      xitem.Account &&
-      xitem.LocationId == locationId
-    ) {
-      return true;
-    }
-    if (
-      (xitem.CarrierName == 'ABF' || xitem.Carrier == 'ABF') &&
-      xitem.Password &&
-      xitem.UserId &&
-      xitem.LocationId == locationId
-    ) {
-      return true;
-    }
-    if (
-      (xitem.CarrierName == 'RL' || xitem.Carrier == 'RL') &&
-      xitem.AccessKey &&
-      xitem.LocationId == locationId
-    ) {
-      return true;
-    }
-    if (xitem.CarrierName == 'FedEx Freight' || xitem.Carrier == 'FedEx Freight') {
-      return true;
-    }
-    return false;
-  }
-
   createCarrierDetailsObject(xitem, data) {
     return {
       Carrier: xitem.CarrierName,
@@ -2842,13 +2369,43 @@ export class ShipRequestModalComponent implements AfterContentInit {
     };
   }
 
+  // assigneServiceFromFreightshop(data: any) {
+  //   console.log(data);
+  //   this.selectedFreightProduct=data;
+  //   if (this.shipment.HeaderInfo.ShipmentType === "Business") {
+  //     if (this.minPublishedFreight != data.publishedFreight) {
+  //       this.zIndexService.setZIndex(true);
+  //       this.shipLabelConfirmPopUpVisible = true;
+  //       this.shipLabelInvalidEmail = false;
+  //       console.log(this.shipment);
+  //       this.shipment.CarrierDetails.Carrier = data.Carrier;
+  //       this.shipment.CarrierDetails.ServiceName = data.serviceCode;
+  //       this.shipLabelConfirmFieldsData.email = 'info@eshipjet.ai';
+  //       this.shipLabelConfirmFieldsData.message =
+  //         'Carrier or service Name changes will be communicated to the cost center manager. Our policy is to adhere to the company-approved default carrier and service name, unless there is an urgent need for an exception.';
+  //     }
+  //   }
+  //   else {
+  //     this.selectedFreightDataShop = data;
+  //   }
+  // }
+
   assigneServiceFromFreightshop(data: any) {
     console.log(data);
-    this.selectedFreightProduct=data;
-    if (this.shipment.HeaderInfo.ShipmentType === "Business") {
-      if (this.minPublishedFreight != data.publishedFreight) {
-        this.zIndexService.setZIndex(true);
-        this.shipLabelConfirmPopUpVisible = true;
+    this.selectedFreightProduct = data;
+
+    if (this.shipment.HeaderInfo.ShipmentType === 'Business') {
+      if (this.minPublishedFreight !== data.publishedFreight) {
+
+        // Using NgZone to force change detection
+        this.ngZone.run(() => {
+          this.zIndexService.setZIndex(true);
+          this.shipLabelConfirmPopUpVisible = false; // Set it false first
+          setTimeout(() => {
+            this.shipLabelConfirmPopUpVisible = true; // Then set it true
+          });
+        });
+
         this.shipLabelInvalidEmail = false;
         console.log(this.shipment);
         this.shipment.CarrierDetails.Carrier = data.Carrier;
@@ -2857,8 +2414,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.shipLabelConfirmFieldsData.message =
           'Carrier or service Name changes will be communicated to the cost center manager. Our policy is to adhere to the company-approved default carrier and service name, unless there is an urgent need for an exception.';
       }
-    }
-    else {
+    } else {
       this.selectedFreightDataShop = data;
     }
   }
@@ -2880,6 +2436,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.processChange(data.Carrier);
     // console.log(Number(data.publishedFreight));
     this.FreightShop_dialog = false;
+    this.UtilityServices.clearRateAll()
     this.showSidebarOverlay = false;
     this.shipment.CarrierDetails.Carrier = data.Carrier;
     this.shipment.CarrierDetails.ServiceName = data.serviceName; // Set according to your logic
@@ -3065,76 +2622,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.HeaderInfo.InvoiceNumber = "";
       this.shipment.HeaderInfo.SONumber = "";
       this.shipment.HeaderInfo.PONumber = "";
-
-      if (this.shipment.HeaderInfo.IsDutiable) {
-        // International shipment - add InternationalDetails to the payload
-        let CustomDecVal=0;
-        this.shipment.Packages[0].ItemsInfo.forEach(item => {
-          const quantity = parseFloat(item.Quantity);
-          const unitValue = parseFloat(item.UnitCost);
-          if (quantity && unitValue) {
-            CustomDecVal += quantity * unitValue;
-          }
-        });
-        this.shipment.InternationalDetails = {
-          ItemInfo: this.shipment.Packages.map(item => {
-            return item.ItemsInfo.map((pkg , pkgIndex)=> ({
-              HU: pkg?.HU || '',
-              ItemNo: pkg?.ItemNo || '',
-              ProductNo: pkg?.ProductNo || '',
-              Description: pkg?.Description || '',
-              IsDG: pkg?.IsDG || '',
-              UnitCost: pkg?.UnitCost || "", 
-              UnitWeight: pkg?.UnitWeight,
-              HTSCode: pkg?.HTSCode || "",
-              ECCN: pkg?.ECCN || '',
-              UN: pkg?.UN || '',
-              Class: pkg?.Class || this.defaultClassValue,
-              NMFC: pkg?.NMFC || '',
-              Category: pkg?.Category || '',
-              IsSerial: pkg?.IsSerial || '',
-              IsBatch: pkg?.IsBatch || '',
-              IsStackable: pkg?.IsStackable || '',
-              IsActive: pkg?.IsActive || '',
-              LocationId: pkg?.LocationId || '',
-              id: pkgIndex + 1,
-              Sno: pkg?.Sno || '',
-              Quantity: pkg?.Quantity || '',
-              Partial: Number(pkg?.Quantity) || '',
-              Balance: pkg?.Balance || '',
-              UOM: pkg?.UOM || "",
-              Harmonized: pkg?.HTSCode || "",
-              LicenseNo: pkg?.LicenseNo || "",
-              CountryofMFR: pkg?.CountryofMFR || "",
-              Currency: pkg?.Currency || ""
-            }));
-          }).flat(),
-        
-          TermsofShipment: "DDU",
-          dutiesAccountnumber: '',
-          B13AFilingOption: '',
-          Permitnumber: '',
-          ITN: '',
-          iNTDutiesTaxes: "RECIPIENT",
-          PayorZipCode: '',
-          ITNXTNSEDEEI: '',
-          ATLASMRN: '',
-          IncoTermLocation: '',
-          CustomDecValCurrency: '',
-          DutiesAccount: '',
-          payorCountryCode: '',
-          ShipFromTax: '',
-          bookingConfirmnumber: '',
-          ShipToTax: '',
-          ReasonforExport: "SOLD",
-          FreightForwarderTax: '',
-          Permit: '',
-          CustomDecVal: CustomDecVal.toFixed(3) ?? 0,
-          compliStatement: '',
-          documentsContentType: '',
-          InvoiceNumber: this.shipment.HeaderInfo.DocumentNumber || '',
-        };
-      }
 
       this.shipment.ShipFrom.TAXID= '';
       this.shipment.ShipFrom.VAT= '';
@@ -3448,6 +2935,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.shippingDocuments = data;
     this.shippingDocuments = this.shippingDocuments.filter(x => x.contentType === "LABEL")[0]
     this.FreightShop_dialog = false;
+    this.UtilityServices.clearRateAll()
     this.displaybuyPopup = false;
     console.log(this.shippingDocuments);
     this.displayLabel = true;
@@ -3593,6 +3081,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   closeFreightModal() {
     this.FreightShop_dialog = false;
+    this.UtilityServices.clearRateAll()
     this.showSidebarOverlay = false;
     this.FreightShopResult = [];
     this.isFreightShopResultLoaded = false;
@@ -3657,6 +3146,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     // Close the dialog and reset the results
     this.FreightShop_dialog = false;
+    this.UtilityServices.clearRateAll()
     this.showSidebarOverlay = false;
     this.FreightShopResult = [];
     this.isFreightShopResultLoaded = false;
@@ -4229,6 +3719,81 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
     
     return true
+  }
+
+  mapInternationDetails(){
+    const shipFromCountry = this.shipment.ShipFrom.COUNTRY;
+    const shipToCountry = this.shipment.ShipTo.COUNTRY;
+    this.shipment.HeaderInfo.IsDutiable = !(this.Original_LocationMasterData.eucountrylist.includes(shipFromCountry) && this.Original_LocationMasterData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+      if (this.shipment.HeaderInfo.IsDutiable) {
+        // International shipment - add InternationalDetails to the payload
+        let CustomDecVal=0;
+        this.shipment.Packages[0].ItemsInfo.forEach(item => {
+          const quantity = parseFloat(item.Quantity);
+          const unitValue = parseFloat(item.UnitCost);
+          if (quantity && unitValue) {
+            CustomDecVal += quantity * unitValue;
+          }
+        });
+        this.shipment.InternationalDetails = {
+          ItemInfo: this.shipment.Packages.map(item => {
+            return item.ItemsInfo.map((pkg , pkgIndex)=> ({
+              HU: item?.HU || '',
+              ItemNo: pkg?.ItemNo || '',
+              ProductNo: pkg?.ProductNo || '',
+              Description: pkg?.Description || '',
+              IsDG: pkg?.IsDG || '',
+              UnitCost: pkg?.UnitCost || "", 
+              UnitWeight: pkg?.UnitWeight,
+              HTSCode: pkg?.HTSCode || "",
+              ECCN: pkg?.ECCN || '',
+              UN: pkg?.UN || '',
+              Class: pkg?.Class || this.defaultClassValue,
+              NMFC: pkg?.NMFC || '',
+              Category: pkg?.Category || '',
+              IsSerial: pkg?.IsSerial || '',
+              IsBatch: pkg?.IsBatch || '',
+              IsStackable: pkg?.IsStackable || '',
+              IsActive: pkg?.IsActive || '',
+              LocationId: pkg?.LocationId || '',
+              id: pkgIndex + 1,
+              Sno: pkg?.Sno || '',
+              Quantity: pkg?.Quantity || '',
+              Partial: Number(pkg?.Quantity) || '',
+              Balance: pkg?.Balance || '',
+              UOM: pkg?.UOM || "",
+              Harmonized: pkg?.HTSCode || "",
+              LicenseNo: pkg?.LicenseNo || "",
+              CountryofMFR: pkg?.CountryofMFR || "",
+              Currency: pkg?.Currency || ""
+            }));
+          }).flat(),
+        
+          TermsofShipment: "DDU",
+          dutiesAccountnumber: '',
+          B13AFilingOption: '',
+          Permitnumber: '',
+          ITN: '',
+          iNTDutiesTaxes: "RECIPIENT",
+          PayorZipCode: '',
+          ITNXTNSEDEEI: '',
+          ATLASMRN: '',
+          IncoTermLocation: '',
+          CustomDecValCurrency: '',
+          DutiesAccount: '',
+          payorCountryCode: '',
+          ShipFromTax: '',
+          bookingConfirmnumber: '',
+          ShipToTax: '',
+          ReasonforExport: "SOLD",
+          FreightForwarderTax: '',
+          Permit: '',
+          CustomDecVal: CustomDecVal.toFixed(3) ?? 0,
+          compliStatement: '',
+          documentsContentType: '',
+          InvoiceNumber: this.shipment.HeaderInfo.DocumentNumber || '',
+        };
+      }
   }
 
   }

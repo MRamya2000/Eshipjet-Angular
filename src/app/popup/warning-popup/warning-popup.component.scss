@@ -119,3 +119,9 @@
     position: relative;
     color: #ffa500;
   }
+
+  .ui-dialog.always-on-top-dialog {
+    position: fixed !important;
+    z-index: 999999999999999 !important;
+  }
+  

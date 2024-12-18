@@ -55,6 +55,7 @@ export class CopilotchatbotService {
   >([{}, '']);
   // columnWidths$ = this.columnWidthsSubject.asObservable();
   messages: Message[] = [];
+  defaultData: any;
 
   constructor(
     private loadingService: LoadingService,
@@ -68,7 +69,22 @@ export class CopilotchatbotService {
     private cdr: ChangeDetectorRef,
     private utilityService: UtilityService,
     private cookieService: CookieService,
-  ) {}
+  ) {
+    let defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    const payload = {
+      "locationid": defaultLocationId,
+      "formname": "profile",
+      "type":"modules",
+      "defaultmodules": [
+        "eucountrylist"
+      ]
+    }
+
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+      this.defaultData = JSON.parse(JSON.stringify(data));
+      console.log('this.defaultData',this.defaultData);
+    })
+  }
 
   conversation = new Subject<Message[]>();
   image = new Subject<any>();
@@ -649,7 +665,8 @@ export class CopilotchatbotService {
       node_endpoint: nodeEndpoint, // Node endpoint
       carrier_endpoint: carrierEndpoint, // Carrier endpoint
       'X-Token': token, // Token passed as part of the request body if needed
-      document_number: this.labelId
+      document_number: this.labelId,
+      "location_id":this.utilityService.locationId
     };
     const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
     // const url = `http://localhost:3000/shippercopilotai/execute-query`;
@@ -988,9 +1005,7 @@ export class CopilotchatbotService {
           ) {
             this.processFreightShop(data.message);
             this.checkspc = hasSpaces;
-          }
-
-          if (data && data.length > 0) {
+          } else if (data && data.length > 0) {
             if (
               data[0].hasOwnProperty('details') &&
               typeof data[0].details === 'object'
@@ -1060,6 +1075,7 @@ export class CopilotchatbotService {
             }
           } else if (data.hasOwnProperty('type') && data.type === 'MULTIPLE') {
             try {
+              this.utilityService.reuse_info = data.reuse_info;
               const dataMsg = data.message;
               // const keys = Object.keys(dataMsg.addressDetails[0][1]);
               const botMessage = dataMsg.botMessage;
@@ -1411,6 +1427,29 @@ export class CopilotchatbotService {
                 deducted: false, // Add any other necessary fields
                 Quantity: item.Quantity,
                 UnitWeight: item.UnitWeight,
+                Description: item.Description,
+                Dimension: item.Dimension,
+                LocationId: item.LocationId,
+                ItemNo: item.ItemNo,
+                ProductNo: item.ProductNo,
+                UnitCost: item.UnitCost,
+                HTSCode: item.HTSCode,
+                ECCN: item.ECCN,
+                UN: item.UN,
+                Class: item.Class,
+                NMFC: item.NMFC,
+                Category: item.Category,
+                IsSerial: item.IsSerial,
+                IsDG: item.IsDG,
+                IsBatch: item.IsBatch,
+                IsStackable: item.IsStackable,
+                BatchNo: item.BatchNo,
+                UOM: item.UOM,
+                IsActive: item.IsActive,
+                id: item.id,
+                CountryofMFR: item.CountryofMFR,
+                Currency: item.Currency,
+                LicenseNo: item.LicenseNo
               });
             });
             // this.packAllItems(this.shiprequest, 'SHIP', msg);
@@ -1450,7 +1489,29 @@ export class CopilotchatbotService {
                 deducted: false, // Add any other necessary fields
                 Quantity: item.Quantity,
                 UnitWeight: item.UnitWeight,
+                LocationId: item.LocationId,
+                ItemNo: item.ItemNo,
+                ProductNo: item.ProductNo,
+                UnitCost: item.UnitCost,
+                HTSCode: item.HTSCode,
+                ECCN: item.ECCN,
+                UN: item.UN,
+                Class: item.Class,
+                NMFC: item.NMFC,
+                Category: item.Category,
+                IsSerial: item.IsSerial,
+                IsDG: item.IsDG,
+                IsBatch: item.IsBatch,
+                IsStackable: item.IsStackable,
+                BatchNo: item.BatchNo,
+                UOM: item.UOM,
+                IsActive: item.IsActive,
+                id: item.id,
+                CountryofMFR: item.CountryofMFR,
+                Currency: item.Currency,
+                LicenseNo: item.LicenseNo
               });
+
             });
             this.packAllItems(this.shiprequest, 'SHIP', msg);
           }
@@ -1462,6 +1523,33 @@ export class CopilotchatbotService {
       }
     });
     return messagereturn;
+  }
+  images: string[] = [];
+  async loadPdf(label: string): Promise<void> {
+    try {
+      // Call the utility service to convert the Base64 PDF into image(s)
+      this.images = await this.utilityService.convertPdfToImages(label);
+      
+      if (this.images.length > 0) {
+        console.log('PDF converted to images:', this.images);
+        this.imagecode = this.images[0];
+        const userMessage = new Message(
+          'bot',
+          {
+            docType: 'PNG',
+            content: this.imagecode,
+          },
+          'image'
+        );
+        setTimeout(() => {
+          this.conversation.next([userMessage]);
+        }, 100);
+      } else {
+        console.warn('No images were generated from the PDF.');
+      }
+    } catch (error) {
+      console.error('Error converting PDF to images:', error);
+    }
   }
   products: any = [];
   packedItems: any = [];
@@ -1518,7 +1606,7 @@ export class CopilotchatbotService {
       const payload = {
         ItemsInfo: this.products.map((product) => ({
           ...product,
-          partialQuantity: product.balanceQuantity,
+          //partialQuantity: product.balanceQuantity,
         })),
         SpecialServices: {},
         Weightunits: "LBS", // Set the total weight, rounded to 2 decimal places
@@ -1656,13 +1744,15 @@ export class CopilotchatbotService {
       const payload = {
         ItemsInfo: this.products.map((product) => ({
           ...product,
-          partialQuantity: product.balanceQuantity,
+          // partialQuantity: product.balanceQuantity,
         })),
         SpecialServices: {},
-        Weightunits: 'LBS', // Set the total weight, rounded to 2 decimal places
-        DimensionUnits: dimensionUnits, // Use dimension units from the first product
+        Weight: totalWeight.toFixed(2), // Set the total weight, rounded to 2 decimal places
+        Weightunits: "LB",
         id: this.idforHU,
+        HU: this.idforHU,
         IsInternal: true,
+        DimensionUnits: dimensionUnits, // Use dimension units from the first product
       };
 
       this.ShipNowService.packAllItems(payload).subscribe(
@@ -1671,51 +1761,119 @@ export class CopilotchatbotService {
           let res = JSON.parse(response);
           if (res && res.ItemsInfo) {
             // Mapping ItemsInfo from response to package structure
-            const newPackages = res.ItemsInfo.map((item) => ({
-              ItemsInfo: [
-                {
-                  ItemNo: '', // Update with your logic
-                  ProductNo: item.product,
-                  Description: item.Description || '', // Map Description if available
-                  IsDG: false,
-                  UnitCost: '', // Map UnitCost if needed
-                  UnitWeight: item.UnitWeight || '',
-                  Dimension:
-                    item.Dimension === 'Select'
-                      ? ''
-                      : item.Dimension?.match(/\(([^)]+)\)/)?.[1] ||
-                        item.Dimension, // Map Dimension if available
-                  HTSCode: '',
-                  ECCN: '',
+            const newPackages = [{
+              ItemsInfo: res.ItemsInfo.map((item) => ({
+                ItemNo: item?.ItemNo || '', // Update with your logic
+                ProductNo: item?.product,
+                Description: item?.Description || '', // Map Description if available
+                IsDG: false,
+                UnitCost: item?.UnitCost || '', // Map UnitCost if needed
+                UnitWeight: item?.UnitWeight || '',
+                Dimension:
+                  item.Dimension === 'Select'
+                    ? ''
+                    : (item.Dimension?.match(/\(([^)]+)\)/)?.[1] ||
+                      item.Dimension), // Map Dimension if available
+                HTSCode: item?.HTSCode || '',
+                ECCN: item?.ECCN || '',
+                UN: '',
+                Class: '50',
+                NMFC: '',
+                Category: '',
+                IsSerial: null,
+                IsBatch: null,
+                IsStackable: null,
+                IsActive: true,
+                LocationId: '',
+                id: 1,
+                Sno: 1,
+                Quantity: item?.totalQuantity,
+                Partial: item?.partialQuantity,
+                Balance: item?.balanceQuantity,
+                CountryofMFR: item?.CountryofMFR || '',
+                Currency: item?.Currency || '',
+                LicenseNo: item?.LicenseNo || '',
+                UOM: item?.UOM || '',
+              })),
+              SpecialServices: {},  // Retain special services if needed
+              Weightunits: res?.Weightunits || 'LBS',
+              DimensionUnits: res?.DimensionUnits || '',
+              Sno: 1,  // Adjust as needed
+              HU: res.HU || res.id || this.idforHU,
+              Weight: res.Weight ? (res.Weight.toString() || totalWeight.toString()) : '0',
+              Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension,
+              PackageSpecialServiceTyeps: []
+            }];
+            const shipFromCountry = shipmentData.ShipFrom.COUNTRY;
+            const shipToCountry = shipmentData.ShipTo.COUNTRY;
+            const euCountryCheck = !(this.defaultData.eucountrylist.includes(shipFromCountry) && this.defaultData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+            if(shipmentData.HeaderInfo.IsDutiable && euCountryCheck) {
+              let CustomDecVal = 0;
+              shipmentData?.Items.forEach(item => {
+                const quantity = parseFloat(item.Quantity);
+                const unitValue = parseFloat(item.UnitCost);
+                if (quantity && unitValue) {
+                  CustomDecVal += quantity * unitValue;
+                }
+              });
+              const internationalDetails = {
+                ItemInfo: res.ItemsInfo.map((item) => ({
+                  HU: res?.HU,
+                  ItemNo: item?.ItemNo || '',
+                  ProductNo: item?.product,
+                  Description: item?.Description || '',
+                  IsDG: "",
+                  UnitCost: item?.UnitCost || '',
+                  UnitWeight: item?.UnitWeight || '',
+                  HTSCode: item?.HTSCode || '',
+                  ECCN: item?.ECCN || '',
                   UN: '',
                   Class: '50',
                   NMFC: '',
                   Category: '',
-                  IsSerial: null,
-                  IsBatch: null,
-                  IsStackable: null,
+                  IsSerial: '',
+                  IsBatch: '',
+                  IsStackable: '',
                   IsActive: true,
                   LocationId: '',
                   id: 1,
                   Sno: 1,
-                  Quantity: item.totalQuantity,
-                  Partial: item.partialQuantity,
-                  Balance: item.balanceQuantity,
-                },
-              ],
-              SpecialServices: {},
-              Weightunits: res?.Weightunits || 'LBS',
-              DimensionUnits: res?.DimensionUnits || 'IN' || '',
-              Sno: 1,
-              HU: res.HU, // Example HU, map as needed
-              Weight: totalWeight.toString(),
-              Dimension:
-                res.ItemsInfo?.[0]?.Dimension === 'Select'
-                  ? ''
-                  : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] ||
-                    res.ItemsInfo?.[0]?.Dimension, // Add dimension from response if available
-              PackageSpecialServiceTyeps: [],
-            }));
+                  Quantity: item?.totalQuantity,
+                  Partial: item?.partialQuantity,
+                  Balance: item?.balanceQuantity,
+                  UOM: item?.UOM || '',
+                  Harmonized: item?.HTSCode || '',
+                  LicenseNo: item?.LicenseNo || '',
+                  CountryofMFR: item?.CountryofMFR || '',
+                  Currency: item?.Currency || '',
+                })),
+                TermsofShipment: "DDU",
+                dutiesAccountnumber: '',
+                B13AFilingOption: '',
+                Permitnumber: '',
+                ITN: '',
+                iNTDutiesTaxes: "RECIPIENT",
+                PayorZipCode: '',
+                ITNXTNSEDEEI: '',
+                ATLASMRN: '',
+                IncoTermLocation: '',
+                CustomDecValCurrency: '',
+                DutiesAccount: '',
+                payorCountryCode: '',
+                ShipFromTax: '',
+                bookingConfirmnumber: '',
+                ShipToTax: '',
+                ReasonforExport: "SOLD",
+                FreightForwarderTax: '',
+                Permit: '',
+                CustomDecVal: CustomDecVal.toFixed(3) ?? 0,
+                compliStatement: '',
+                documentsContentType: '',
+                InvoiceNumber: shipmentData.HeaderInfo.DocumentNumber || msg || ''
+              }
+              console.log('internationalDetails',internationalDetails);
+              shipmentData.InternationalDetails = internationalDetails;
+            } 
 
             // Copying current shipment data
             console.log(shipmentData);
@@ -1738,7 +1896,7 @@ export class CopilotchatbotService {
               this.xfservice
                 .BookShipment(
                   this.shiprequest,
-                  (this.shiprequest.CarrierDetails?.CarrierType?.toLowerCase() == "generic" ? 'generic' : this.shiprequest.CarrierDetails.Carrier)
+                  (this.shiprequest.CarrierDetails?.CarrierType?.toLowerCase() == "generic" ? 'generic' : this.shiprequest.CarrierDetails.Carrier.replace(/\s+/g, ""))
                 )
                 .pipe(
                   catchError((error) => {
@@ -1776,48 +1934,28 @@ export class CopilotchatbotService {
                 )
                 .subscribe((shipresponse) => {
                   // Existing BookShipment logic
-                  console.log(
-                    'Shipment_Response: ' + JSON.stringify(shipresponse)
-                  );
+                  console.log('Shipment_Response: ' + JSON.stringify(shipresponse));
                   let error = '';
-                  const shippingDocument = shipresponse.shippingDocuments?.find(
-                    (doc: any) =>
-                      doc.contentType === 'LABEL' || doc.contentType === 'Label'
-                  );
+                  const shippingDocument = shipresponse.shippingDocuments?.find((doc: any) => doc.contentType === 'LABEL' || doc.contentType === 'Label');
+                  
                   if (shippingDocument && shippingDocument.encodedLabel) {
-                    this.imagecode =
-                      this.sanitizer.bypassSecurityTrustResourceUrl(
-                        'data:' +
-                          (shippingDocument.docType === 'PDF'
-                            ? 'application/pdf'
-                            : 'image/png') +
-                          ';base64,' +
-                          shippingDocument.encodedLabel
+                    if (shippingDocument.docType === 'PDF') { 
+                      this.loadPdf(shippingDocument.encodedLabel) 
+                    }
+                    else if (shippingDocument.docType !== 'PDF') {
+                      this.imagecode = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/png;base64,' + shippingDocument.encodedLabel);
+                      const userMessage = new Message(
+                        'bot',
+                        {
+                          docType: 'PNG',
+                          content: this.imagecode,
+                        },
+                        'image'
                       );
-                    // this.conversation.next([
-                    //   new Message(
-                    //     'bot',
-                    //     {
-                    //       contentType: shippingDocument.contentType, // The type is already 'LABEL'
-                    //       status: shipresponse.status,
-                    //       docType: shippingDocument.docType, // Assuming the docType is PNG, adjust as needed
-                    //       encodedLabel: shippingDocument.encodedLabel, // Use the base64-encoded string from the API
-                    //       copilotInputMsg: msg,
-                    //     },
-                    //     'shipping-label'
-                    //   ),
-                    // ]);
-                    const userMessage = new Message(
-                      'bot',
-                      {
-                        docType: shippingDocument.docType,
-                        content: this.imagecode,
-                      },
-                      'image'
-                    );
-                    setTimeout(() => {
-                      this.conversation.next([userMessage]);
-                    }, 200);
+                      setTimeout(() => {
+                        this.conversation.next([userMessage]);
+                      }, 200);
+                    }
                   }
                   if (shipresponse.status == 'Error') {
                     shipresponse.Errors.forEach((err: any) => {
@@ -1954,6 +2092,28 @@ export class CopilotchatbotService {
             Quantity: item.Quantity,
             UnitWeight: item.UnitWeight,
             Dimension: item.Dimension,
+            Description: item.Description,
+            LocationId: item.LocationId,
+            ItemNo: item.ItemNo,
+            ProductNo: item.ProductNo,
+            UnitCost: item.UnitCost,
+            HTSCode: item.HTSCode,
+            ECCN: item.ECCN,
+            UN: item.UN,
+            Class: item.Class,
+            NMFC: item.NMFC,
+            Category: item.Category,
+            IsSerial: item.IsSerial,
+            IsDG: item.IsDG,
+            IsBatch: item.IsBatch,
+            IsStackable: item.IsStackable,
+            BatchNo: item.BatchNo,
+            UOM: item.UOM,
+            IsActive: item.IsActive,
+            id: item.id,
+            CountryofMFR: item.CountryofMFR,
+            Currency: item.Currency,
+            LicenseNo: item.LicenseNo
           });
         });
         if (docdata[0]?.details.Packages.length !== 0) {

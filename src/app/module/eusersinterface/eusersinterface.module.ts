@@ -6,11 +6,11 @@ import { EDashboardComponent } from './e-dashboard/e-dashboard.component';
 import { EloginComponent } from './elogin/elogin.component';
 import { DialogModule } from 'primeng/dialog';
 import { FormsModule } from '@angular/forms';
-import { SharedModule } from '../shared/shared.module';
 import { EusersinterfaceComponent } from './euserinterface.component';
 import { InputText, InputTextModule } from 'primeng/inputtext';
 import { ConfigurationComponent } from './configuration/configuration.component';
 import { DropdownModule } from 'primeng/dropdown';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 
 @NgModule({

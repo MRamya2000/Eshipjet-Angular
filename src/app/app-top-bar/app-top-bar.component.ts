@@ -15,7 +15,7 @@ import { LayoutService } from '../services/layout.service';
 import { SidenavService } from '../services/sidenav.service';
 import { ThemeService } from '../theme.service';
 import { Dropdown, DropdownChangeEvent } from 'primeng/dropdown'; 
-import { BehaviorSubject, Subscription } from 'rxjs';
+import { BehaviorSubject, lastValueFrom, Subscription } from 'rxjs';
 import { UserProfileService } from '../services/ user-profile.service';
 import { CookieService } from 'ngx-cookie-service';
 import { Dialog } from 'primeng/dialog';
@@ -23,6 +23,10 @@ import { SharedService } from '../services/ship-now/shared.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { RoleService } from '../services/role.service';
 import { RegisterCompanyService } from '../register-company.service';
+import { ImageCroppedEvent } from '../image-cropper/image-cropper.component';
+import { BlobServiceClient } from '@azure/storage-blob';
+import { RuntimeConfigService } from '../services/runtime-config.service';
+
 
 @Component({
   selector: 'app-topbar',
@@ -214,6 +218,10 @@ export class AppTopBarComponent implements OnDestroy {
   openRegisterFormDialog: boolean = false;
   newcompany:any={};
   showPassword: boolean = false;
+  cropImaged: any;
+  imageFile: any;
+  croppedImage: any;
+  companyLogoFileReset: boolean;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -305,6 +313,7 @@ export class AppTopBarComponent implements OnDestroy {
     private ngZone: NgZone,
     private roleService : RoleService,
     private regcomservise:RegisterCompanyService,
+    private runtimeConfigService: RuntimeConfigService
   ) {
       // Centralized theme state
   this.themeSubject = new BehaviorSubject<string>("light");
@@ -341,6 +350,7 @@ export class AppTopBarComponent implements OnDestroy {
 
           // Store the cleaned details object in the encrypted cookie for 7 days
             this.userData.setEncryptedCookie('userdetails', details, 7);
+            this.userData.setEncryptedCookie('details', details, 7);
           // this.userData.setEncryptedCookie('role','Admin',7);
         } else {
           console.error('No details found in data');
@@ -642,6 +652,7 @@ this.existingThemes = updatedThemes;
 
         // console.log(response)
             this.handleConfigFormHide();
+            this.uploadFile();
           }, 
           (error) => {
             this.warningPopup.showWarning(error?.error?.message || error?.error);
@@ -652,6 +663,8 @@ this.existingThemes = updatedThemes;
 
   handleConfigFormHide(){
     this.defaultConfigflag = false;
+    this.imageFile = {};
+    this.companyLogoFileReset = false;
   }
 
   
@@ -660,7 +673,8 @@ this.existingThemes = updatedThemes;
     this.configFormData.UpdatedUser=this.udetails.user_id;
     this.xfservice.putMasters(this.ConfigKey, this.configFormData).subscribe((response) => {
       this.handleConfigFormHide();
-    }, 
+      this.uploadFile();
+    },
   (error) => {
     this.warningPopup.showWarning(error?.error?.message || error?.error);
   })
@@ -810,6 +824,7 @@ this.existingThemes = updatedThemes;
   openDefaultConfig(): void {
     this.loadMaster();
     this.defaultConfigflag = true;
+    this.companyLogoFileReset = true;
   }
 
   openCompanySettings(): void {
@@ -1069,5 +1084,46 @@ this.existingThemes = updatedThemes;
 
   transform(columns: any[]): any[] {
     return columns?.filter((col) => col.visible);
+  }
+
+  onSelectCompanyLogo(e: any ) {
+    console.log('FileUploadEvent', e);
+    this.imageFile = e.files[0];
+  }
+
+  imageCropped(e: ImageCroppedEvent) {
+    this.cropImaged = e;
+  }
+
+  async uploadFile() {
+    if (!this.cropImaged.file) {
+      console.error('No file selected for upload.');
+      return;
+    }
+    var config = await lastValueFrom(this.runtimeConfigService.loadConfig());
+
+    const sasUrl = 'https://eshipjetsatge.blob.core.windows.net?sv=2022-11-02&ss=bfqt&srt=sco&sp=rwdlacupiytfx&se=2025-12-06T18:01:02Z&st=2024-12-07T10:01:02Z&spr=https&sig=DkamrpjwQcJhMJw4v%2FW6wXZ50DfR4KCJ8eg74c4mvmI%3D';
+    try {
+      if(config.environment == 'Demo'){
+        var containerName = 'company-logo-demo'; 
+      }else{
+        var containerName = 'company-logo-dev'; 
+      }
+      const blobServiceClient = new BlobServiceClient(sasUrl);
+      const containerClient = blobServiceClient.getContainerClient(containerName);
+
+      const blobName = 'companylog';
+      const blockBlobClient = containerClient.getBlockBlobClient(blobName);
+
+      const uploadResponse = await blockBlobClient.uploadBrowserData(this.cropImaged.file, {
+        blobHTTPHeaders: { blobContentType: this.cropImaged.file.type },
+      });
+
+      console.log('Upload Response:', uploadResponse);
+     
+    } catch (error) {
+      console.error('Error during upload:', error);
+   
+    }
   }
 }

@@ -1407,8 +1407,15 @@ if(!this.disableFieldsFlag){
     const processPackages = (packages, key) => {
       const response = structuredClone(packages);
       const extractDimension = (dimension) => {
-        if (dimension === 'Select') return '';
-        return dimension?.match(/\(([^)]+)\)/)?.[1] || dimension;
+        if(dimension) {
+          if (dimension === 'Select') {
+            return '';
+          } else if (dimension.toString().endsWith(')')) {
+            return dimension?.match(/\(([^)]+)\)/)?.[1] || dimension;
+          } else {
+            return dimension;
+          }
+        }
       };
       for (let i = 0; i < response.length; i++) {
         const currentResponse = response[i];
@@ -1734,7 +1741,7 @@ if(!this.disableFieldsFlag){
   }
 
   onRowClick(rowIndex: number): void {
-    if (rowIndex === this.products.length - 1 && this.products[rowIndex].product) {
+   if (rowIndex === this.products.length - 1 && this.products[rowIndex].product) {
       // If it's the last row, add a new row
       this.addNewRow();
     }
@@ -1757,6 +1764,16 @@ if(!this.disableFieldsFlag){
       event.preventDefault();
     }
   }
+
+  validateInputWithoutDecimals(event: KeyboardEvent) {
+    const charCode = event.key;
+  
+    // Check if the entered character is not a digit
+    if (!/^[0-9]$/.test(charCode)) {
+      event.preventDefault(); // Prevent invalid input
+    }
+  }
+  
 
   unitValidateInput(event: Event) {
     const inputElement = event.target as HTMLInputElement;
@@ -1782,6 +1799,21 @@ if(!this.disableFieldsFlag){
     }
   }
 
+  // unitValidateInput(event: Event) {
+  //   const inputElement = event.target as HTMLInputElement;
+  //   let inputValue = inputElement.value;
+  
+  //   // Remove any non-numeric characters
+  //   inputValue = inputValue.replace(/[^0-9]/g, ''); 
+  
+  //   // If the input value is greater than the allowed value (e.g., 10000), we reset it
+  //   if (parseFloat(inputValue) > 10000) {
+  //     inputValue = '10000'; // or any max value you want to set
+  //   }
+  
+  //   // Update the value in the input field
+  //   inputElement.value = inputValue;
+  // }
   
 
   currencyInputUppercase(event: Event, index: number) {
@@ -3245,6 +3277,30 @@ if(!this.disableFieldsFlag){
     });
     return result;
   }
+  activeEditors: Set<number> = new Set();
 
+  // Activate row editing mode
 
+  // Focus handler to keep the row active
+  onFocus(index: number): void {
+    this.activeEditors.add(index);
+  }
+
+  // Blur handler to deactivate based on selection
+  onBlur(index: number, event: FocusEvent): void {
+    const input = event.target as HTMLInputElement;
+    const selection = document.getSelection()?.toString();
+
+    if (selection) {
+      input.focus(); // Retain focus
+    } else {
+      this.activeEditors.delete(index); // Remove editor mode
+    }
+  }
+
+  // Check if a row is in editing mode
+  isEditing(index: number): boolean {
+    const isActive = this.activeEditors.has(index);
+    return isActive;
+  }
 }

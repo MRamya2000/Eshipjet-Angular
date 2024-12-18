@@ -189,6 +189,7 @@ export class InternationalDetailsComponent implements OnInit {
       for (let i = 0; i < internationalHU?.ItemInfo?.length; i++) {
         const newPackItem = {
           HU: internationalHU?.ItemInfo[i]?.HU ?? '',
+          id: internationalHU?.ItemInfo[i]?.id ?? '',
           licenseNo: internationalHU?.ItemInfo[i]?.LicenseNo ?? '',
           ecc: internationalHU?.ItemInfo[i]?.ECCN ?? '',
           uom: internationalHU?.ItemInfo[i]?.UOM ?? '',
@@ -209,6 +210,7 @@ export class InternationalDetailsComponent implements OnInit {
         };
         this.packedItems.push(newPackItem);
       }
+     this.checkInternational();
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.packedItems = []
@@ -295,15 +297,7 @@ export class InternationalDetailsComponent implements OnInit {
   loadInternationalPackData() {
     this.sharedService.internationalHU$.subscribe(internationalHU => {
       if (internationalHU) {
-        if (this.shipment) {
-          var shipFromCountry = this.shipment?.ShipFrom?.COUNTRY ?? "";
-          var shipToCountry = this.shipment?.ShipTo?.COUNTRY ?? "";
-        } else {
-          const details = this.sharedService.getShipmentCountryDetail()
-          var shipFromCountry = details?.shipFromCountry ?? "";
-          var shipToCountry = details?.shipToCountry ?? "";
-        }
-        this.isInternationalFlag = shipFromCountry && shipToCountry ? !(this.EUCountriesList.includes(shipFromCountry) && this.EUCountriesList.includes(shipToCountry)) && shipFromCountry !== shipToCountry : false;
+        this.checkInternational();
         // Assuming packedItems is initialized as an empty array
         this.packedItems = [];
         if (this.isInternationalFlag) {
@@ -407,5 +401,17 @@ export class InternationalDetailsComponent implements OnInit {
       inputElement.value = inputValue;
       inputValue = inputElement.value;
     }
+  }
+
+  checkInternational(){
+    if (this.shipment) {
+      var shipFromCountry = this.shipment?.ShipFrom?.COUNTRY ?? "";
+      var shipToCountry = this.shipment?.ShipTo?.COUNTRY ?? "";
+    } else {
+      const details = this.sharedService.getShipmentCountryDetail()
+      var shipFromCountry = details?.shipFromCountry ?? "";
+      var shipToCountry = details?.shipToCountry ?? "";
+    }
+    this.isInternationalFlag = shipFromCountry && shipToCountry ? !(this.EUCountriesList.includes(shipFromCountry) && this.EUCountriesList.includes(shipToCountry)) && shipFromCountry !== shipToCountry : false;
   }
 }
