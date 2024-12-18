@@ -590,7 +590,7 @@ export class ShipNowComponent {
       let popupsData = this.additionalOptPopupData;
       let requiredSpecServices = {};
       Object.keys(popupsData).length && Object.keys(popupsData).forEach(rec=>{
-        if(this.additionalOptionsFormData[rec]){
+        if(this.additionalOptionsFormData?.[rec]){
           requiredSpecServices[rec] = popupsData[rec];
         }
       });
