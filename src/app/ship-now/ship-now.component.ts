@@ -627,7 +627,6 @@ export class ShipNowComponent {
         Notes: additionalInfoData?.Notes ?? '',
         Description: additionalInfoData?.Description ?? '',
         IsDutiable: IsDutiable ?? false,
-        InvoiceNo : additionalInfoData?.InvoiceNo ?? '',
         SONumber: additionalInfoData?.SONo ?? '',
         PONumber: additionalInfoData?.PONo ?? '',
         // Invoices : dashboardData?.Invoices ?? '',
@@ -720,7 +719,7 @@ export class ShipNowComponent {
     };
     // Conditionally adding consolidation-related fields if they exist in dashboardData
 if (dashboardData?.Invoices) {
-  payload.HeaderInfo.InvoiceNo = dashboardData.Invoices;
+  payload.HeaderInfo.InvoiceNumber = dashboardData.Invoices;
 }
 
 if (dashboardData?.IsConsolidation !== undefined) {
@@ -1881,7 +1880,6 @@ private updateMinFreight() {
       CustomDecVal: internationalAddInfoData?.CustomDecVal ?? '',
       compliStatement: internationalAddInfoData?.CompliStatement ?? '',
       documentsContentType: internationalAddInfoData?.DocumentsContentType ?? '',
-      InvoiceNo: dashboardData?.DocumentNumber ?? '',
       InvoiceNumber: dashboardData?.DocumentNumber ?? '',
 
     };
