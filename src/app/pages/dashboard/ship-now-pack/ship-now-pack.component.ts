@@ -1885,7 +1885,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   }
 
   onRowClick(rowIndex: number): void {
-    if (rowIndex === this.products.length - 1 && this.products[rowIndex].product) {
+   if (rowIndex === this.products.length - 1 && this.products[rowIndex].product) {
       // If it's the last row, add a new row
       this.addNewRow();
     }
@@ -3411,6 +3411,30 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     });
     return result;
   }
+  activeEditors: Set<number> = new Set();
 
+  // Activate row editing mode
 
+  // Focus handler to keep the row active
+  onFocus(index: number): void {
+    this.activeEditors.add(index);
+  }
+
+  // Blur handler to deactivate based on selection
+  onBlur(index: number, event: FocusEvent): void {
+    const input = event.target as HTMLInputElement;
+    const selection = document.getSelection()?.toString();
+
+    if (selection) {
+      input.focus(); // Retain focus
+    } else {
+      this.activeEditors.delete(index); // Remove editor mode
+    }
+  }
+
+  // Check if a row is in editing mode
+  isEditing(index: number): boolean {
+    const isActive = this.activeEditors.has(index);
+    return isActive;
+  }
 }

@@ -183,6 +183,7 @@ export class InternationalDetailsComponent implements OnInit {
       for (let i = 0; i < internationalHU?.ItemInfo?.length; i++) {
         const newPackItem = {
           HU: internationalHU?.ItemInfo[i]?.HU ?? '',
+          id: internationalHU?.ItemInfo[i]?.id ?? '',
           licenseNo: internationalHU?.ItemInfo[i]?.LicenseNo ?? '',
           ecc: internationalHU?.ItemInfo[i]?.ECCN ?? '',
           uom: internationalHU?.ItemInfo[i]?.UOM ?? '',
