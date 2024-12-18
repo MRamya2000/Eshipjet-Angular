@@ -262,3 +262,16 @@
   :host ::ng-deep  .table>:not(caption)>*>* {
      padding: 0 !important; 
   }
+
+.RoutingGuideBtn {
+  border: 1px solid #393b3d !important;
+  background-color: #fff !important;
+  color: #393A3D !important;
+  float:right;
+}
+
+.RoutingGuideBtn:hover {
+  background-color: #4ea732 !important;
+  border: 1px solid #4ea732 !important;
+  color: #fff !important;
+}
