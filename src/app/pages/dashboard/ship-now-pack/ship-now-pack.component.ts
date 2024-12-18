@@ -1500,8 +1500,15 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     const processPackages = (packages, key) => {
       const response = structuredClone(packages);
       const extractDimension = (dimension) => {
-        if (dimension === 'Select') return '';
-        return dimension?.match(/\(([^)]+)\)/)?.[1] || dimension;
+        if(dimension) {
+          if (dimension === 'Select') {
+            return '';
+          } else if (dimension.toString().endsWith(')')) {
+            return dimension?.match(/\(([^)]+)\)/)?.[1] || dimension;
+          } else {
+            return dimension;
+          }
+        }
       };
       for (let i = 0; i < response.length; i++) {
         const currentResponse = response[i];
