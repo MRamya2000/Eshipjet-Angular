@@ -448,3 +448,10 @@
   width: 100% !important;
   margin-right: 12px;
 }
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+  background-color: initial !important;
+  opacity: 0.6 !important;
+}

@@ -211,8 +211,8 @@ export class UtilityService {
             const FreightShopResult= [];
             if (response?.RateServices?.length) {
               response?.RateServices?.forEach(item=>{
-                const filteredService=params.carrierServices?.find(service=> service.CarrierName === item.Carrier 
-                  && service?.ServiceCode === item?.serviceCode);
+                const filteredAccount = params.carrierAccounts?.find(account=> account.CarrierName === item.Carrier);
+                const filteredService = filteredAccount.carrierServices?.find(service=> service?.ServiceCode === item?.serviceCode) 
                 if(filteredService){
                   item.serviceName= filteredService?.ServiceName;
                   FreightShopResult.push(item)

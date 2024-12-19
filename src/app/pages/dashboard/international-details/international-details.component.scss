@@ -189,14 +189,9 @@ text-align: left;
   text-align: right !important;
 }
 
-
-.disable-custom-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 70%;
-  background-color: transparent;
-  z-index: 1000;
-  margin-top: 9.5%;
+input:disabled,
+textarea:disabled,
+select:disabled {
+  background-color: initial !important;
+  opacity: 0.6 !important;
 }
