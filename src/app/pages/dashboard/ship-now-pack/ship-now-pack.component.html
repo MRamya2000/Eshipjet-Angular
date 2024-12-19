@@ -183,7 +183,7 @@
                             <div class="overflow-container">
                               <input pInputText (focus)="setFocus(i)" [(ngModel)]="product.product" name="product{{ i }}"
                                 (input)="manageRows(i)" maxlength="30" ngClass="" #productInput="ngModel" required
-                                placeholder="Product Name" />
+                                placeholder="" />
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -199,7 +199,7 @@
                             <div class="overflow-container">
                               <input pInputText [(ngModel)]="product.description" name="description{{ i }}"
                                 (input)="manageRows(i)" maxlength="200" #descriptionInput="ngModel" required
-                                placeholder="Description" />
+                                placeholder="" />
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -215,7 +215,7 @@
                             <div class="overflow-container">
                               <input pInputText [(ngModel)]="product.epc" name="description{{ i }}"
                                 (input)="manageRows(i)" maxlength="200" #descriptionInput="ngModel" required
-                                placeholder="Description" />
+                                placeholder="" />
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
