@@ -1420,7 +1420,7 @@ if (dashboardData?.ConsolidationId) {
       if (isValid) {
         this.frieghtShopParams = {
           locationId:this.locationId,
-          carrierAccounts: this.Original_LocationMasterData.carrierconfiguration,
+          carrierAccounts: this.Original_LocationMasterData?.carrierconfiguration,
           shipment:{
             ...shipToFromData,
             HeaderInfo:{
