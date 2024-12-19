@@ -1665,6 +1665,77 @@ export class CopilotchatbotService {
               PackageSpecialServiceTyeps: [],
             }));
 
+            const shipFromCountry = shipmentData.ShipFrom.COUNTRY;
+            const shipToCountry = shipmentData.ShipTo.COUNTRY;
+            const countryCheck = !(this.defaultData.eucountrylist.includes(shipFromCountry) && this.defaultData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+            if(countryCheck) {
+              let CustomDecVal = 0;
+              shipmentData?.Items.forEach(item => {
+                const quantity = parseFloat(item.Quantity);
+                const unitValue = parseFloat(item.UnitCost);
+                if (quantity && unitValue) {
+                  CustomDecVal += quantity * unitValue;
+                }
+              });
+              const internationalDetails = {
+                ItemInfo: res.ItemsInfo.map((item) => ({
+                  HU: res?.HU,
+                  ItemNo: item?.ItemNo || '',
+                  ProductNo: item?.product,
+                  Description: item?.Description || '',
+                  IsDG: "",
+                  UnitCost: item?.UnitCost || '',
+                  UnitWeight: item?.UnitWeight || '',
+                  HTSCode: item?.HTSCode || '',
+                  ECCN: item?.ECCN || '',
+                  UN: '',
+                  Class: '50',
+                  NMFC: '',
+                  Category: '',
+                  IsSerial: '',
+                  IsBatch: '',
+                  IsStackable: '',
+                  IsActive: true,
+                  LocationId: '',
+                  id: 1,
+                  Sno: 1,
+                  Quantity: item?.totalQuantity,
+                  Partial: item?.partialQuantity,
+                  Balance: item?.balanceQuantity,
+                  UOM: item?.UOM || '',
+                  Harmonized: item?.HTSCode || '',
+                  LicenseNo: item?.LicenseNo || '',
+                  CountryofMFR: item?.CountryofMFR || '',
+                  Currency: item?.Currency || '',
+                })),
+                TermsofShipment: "DDU",
+                dutiesAccountnumber: '',
+                B13AFilingOption: '',
+                Permitnumber: '',
+                ITN: '',
+                iNTDutiesTaxes: "RECIPIENT",
+                PayorZipCode: '',
+                ITNXTNSEDEEI: '',
+                ATLASMRN: '',
+                IncoTermLocation: '',
+                CustomDecValCurrency: '',
+                DutiesAccount: '',
+                payorCountryCode: '',
+                ShipFromTax: '',
+                bookingConfirmnumber: '',
+                ShipToTax: '',
+                ReasonforExport: "SOLD",
+                FreightForwarderTax: '',
+                Permit: '',
+                CustomDecVal: CustomDecVal.toFixed(3) ?? 0,
+                compliStatement: '',
+                documentsContentType: '',
+                InvoiceNumber: shipmentData.HeaderInfo.DocumentNumber || msg || ''
+              }
+              console.log('internationalDetails',internationalDetails);
+              shipmentData.InternationalDetails = internationalDetails;
+            }
+
             // Copying current shipment data
             console.log(shipmentData);
             // Append the new packages to the existing Packages
@@ -1806,8 +1877,8 @@ export class CopilotchatbotService {
             }];
             const shipFromCountry = shipmentData.ShipFrom.COUNTRY;
             const shipToCountry = shipmentData.ShipTo.COUNTRY;
-            const euCountryCheck = !(this.defaultData.eucountrylist.includes(shipFromCountry) && this.defaultData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
-            if(shipmentData.HeaderInfo.IsDutiable && euCountryCheck) {
+            const countryCheck = !(this.defaultData.eucountrylist.includes(shipFromCountry) && this.defaultData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+            if(countryCheck) {
               let CustomDecVal = 0;
               shipmentData?.Items.forEach(item => {
                 const quantity = parseFloat(item.Quantity);
