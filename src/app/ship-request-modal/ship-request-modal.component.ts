@@ -1615,15 +1615,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
         else if (type === "shippingRates") {
           this.frieghtShopParams = {
             locationId:this.locationId,
-            carrierAccounts:this.carrierAccounts,
+            carrierAccounts: this.LocationMasterData?.carrierconfiguration,
             shipment:this.shipment,
-            carrierServices:this.carrierServices,
         };
         this.isFreightShopLastCarrierCall = false; 
         await this.UtilityServices.makeFreightShopAPICall(this.frieghtShopParams);
         let rateAllrResponse= this.UtilityServices.getRateAll();
-        this.FreightShopResult = rateAllrResponse.FreightShopResult;
-        this.isFreightShopLastCarrierCall = rateAllrResponse.isFreightShopLastCarrierCall;
+        this.FreightShopResult = rateAllrResponse?.FreightShopResult;
+        this.isFreightShopLastCarrierCall = rateAllrResponse?.isFreightShopLastCarrierCall;
         this.updateMinFreight();
       }
         else if (type === 'packall') {
