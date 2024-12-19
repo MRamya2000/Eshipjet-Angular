@@ -293,6 +293,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   packFinalColumns: any;
   ProductFinalColumns: any;
   countriesOptions: any;
+  disableFieldsFlag: boolean;
   constructor(private ShipNowService: ShipNowService,
     private cookieService: CookieService,
     private storageService: StorageService,
@@ -315,6 +316,20 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       this.products = [];
       this.packedItems = [];
       // Process shipment items
+      if(this.shipment.HeaderInfo.Status == 'Shipped' || this.shipment.HeaderInfo.Status == 'Cancelled' ){
+        this.disableFieldsFlag = true;
+        this.form.get('scanProduct').disable();
+        this.form.get('quantity').disable();
+        this.form.get('package').disable();
+        this.form.get('weight').disable();
+      }
+      else{
+        this.disableFieldsFlag = false;
+        this.form.get('scanProduct').enable();
+        this.form.get('quantity').enable();
+        this.form.get('package').enable();
+        this.form.get('weight').enable();
+      }
       const productItem = this.shipment.Items || [];
       for (let i = 0; i < productItem.length; i++) {
         const newProduct = {
@@ -394,6 +409,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       this.productDetails = [];
       this.shipment=[];
       this.sharedService.updateinternationalHU(null);
+      this.disableFieldsFlag = false;
       this.ngOnInit();
     }
 
@@ -545,119 +561,60 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   // }
 
   deleteProduct(index: number) {
-    if (this.products.length === 1) {
-      const product = this.products[0];
-
-      // Check if the product has no data (all fields are empty or zero)
-      if (!product.product && !product.description && product.totalQuantity === 0 && product.balanceQuantity === 0 && product.partialQuantity === 0) {
-        // Show a warning message if there is no data
-        this.warningPopup.showWarning('At least one item is required to proceed with the deletion.');
-      } else {
+    if(!this.disableFieldsFlag){
+      if (this.products.length === 1) {
+        const product = this.products[0];
+  
+        // Check if the product has no data (all fields are empty or zero)
+        if (!product.product && !product.description && product.totalQuantity === 0 && product.balanceQuantity === 0 && product.partialQuantity === 0) {
+          // Show a warning message if there is no data
+          this.warningPopup.showWarning('At least one item is required to proceed with the deletion.');
+        } else {
+          this.confirmPopup.showConfirm(
+            'Are you sure you want to delete this product?',
+            () => {
+              // Proceed with the deletion if confirmed
+              product.product = '';
+              product.description = '';
+              product.totalQuantity = 0;
+              product.balanceQuantity = 0;
+              product.partialQuantity = 0;
+              product.isSerial = false;
+              product.isDG = false;
+              product.epc = '';
+              product.dimension = '';
+              product.CountryofMFR = '';
+              product.UOM = '';
+              product.Currency = '';
+              product.LicenseNo = '';
+              product.ECCN = '';
+              product.s = '',
+              product.HTSCode  = '',
+              product.unitCost  = '',
+              product.unitWeight  = ''
+            },
+            () => {
+              //handle if neccessary
+            },
+          );
+        }
+      }
+      else {
         this.confirmPopup.showConfirm(
           'Are you sure you want to delete this product?',
           () => {
             // Proceed with the deletion if confirmed
-            product.product = '';
-            product.description = '';
-            product.totalQuantity = 0;
-            product.balanceQuantity = 0;
-            product.partialQuantity = 0;
-            product.isSerial = false;
-            product.isDG = false;
-            product.epc = '';
-            product.dimension = '';
-            product.CountryofMFR = '';
-            product.UOM = '';
-            product.Currency = '';
-            product.LicenseNo = '';
-            product.ECCN = '';
-            product.s = '',
-            product.HTSCode  = '',
-            product.unitCost  = '',
-            product.unitWeight  = ''
+            this.products.splice(index, 1);
+            //handle success message if neccessary
           },
           () => {
             //handle if neccessary
-          },
+          }
         );
-        // this.confirmationService.confirm({
-
-        //   icon: 'pi pi-info-circle',
-        //   message: `
-        //   <div>
-        //     <p>Are you sure you want to delete this product?</p>
-        //     <hr />
-        //   </div>`,
-        //   header: 'Confirmation',
-        //   acceptButtonStyleClass: 'p-button-danger p-button-text',
-        //   rejectButtonStyleClass: 'p-button-text p-button-text',
-        //   acceptIcon: 'none',
-        //   rejectIcon: 'none',
-        //   accept: () => {
-        //     // Proceed with the deletion if confirmed
-        //     product.product = '';
-        //     product.description = '';
-        //     product.totalQuantity = 0;
-        //     product.balanceQuantity = 0;
-        //     product.partialQuantity = 0;
-        //     product.isSerial = false;
-        //     product.isDG = false;
-        //     // this.messageService.add({
-        //     //   severity: 'success',
-        //     //   summary: 'Deleted',
-        //     //   detail: 'Product deleted successfully.',
-        //     //   life: 3000
-        //     // });
-        //   },
-        //   reject: () => {
-        //     // Handle rejection if necessary
-        //   },
-        //   key: 'positionDialog'
-        // });
-        // Proceed with the deletion or other logic if data exists
       }
+  
     }
-    else {
-      this.confirmPopup.showConfirm(
-        'Are you sure you want to delete this product?',
-        () => {
-          // Proceed with the deletion if confirmed
-          this.products.splice(index, 1);
-          //handle success message if neccessary
-        },
-        () => {
-          //handle if neccessary
-        }
-      );
-      // this.confirmationService.confirm({
-      //   icon: 'pi pi-info-circle',
-      //   message: `
-      //   <div>
-      //     <p>Are you sure you want to delete this product?</p>
-      //     <hr />
-      //   </div>`,
-      //   header: 'Confirmation',
-      //   acceptButtonStyleClass: 'p-button-danger p-button-text',
-      //   rejectButtonStyleClass: 'p-button-text p-button-text',
-      //   acceptIcon: 'none',
-      //   rejectIcon: 'none',
-      //   accept: () => {
-      //     // Proceed with the deletion if confirmed
-      //     this.products.splice(index, 1);
-      //     // this.messageService.add({
-      //     //   severity: 'success',
-      //     //   summary: 'Deleted',
-      //     //   detail: 'Product deleted successfully.',
-      //     //   life: 3000
-      //     // });
-      //   },
-      //   reject: () => {
-      //     // Handle rejection if necessary
-      //   },
-      //   key: 'positionDialog'
-      // });
-    }
-  }
+     }
 
 
   deleteProductHU(i: number, hu: number | string) {
@@ -716,137 +673,85 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
 
   deleteAll() {
-    if (this.products.length < 1) {
-      // Show error message if trying to delete when there is only one row
-      this.warningPopup.showWarning('At least one item is required to proceed with the deletion.');
-    } else {
-      this.confirmPopup.showConfirm(
-        'Are you sure you want to delete all the product?',
-        () => {
-          this.products = [];
-          this.addProductRow();
-          //handle if required alert is neccessary.
-        }
-      )
-      // this.confirmationService.confirm({
-      //   icon: 'pi pi-info-circle',
-      //   message: `
-      //   <div>
-      //     <p>Are you sure you want to delete all the product?</p>
-      //     <hr />
-      //   </div>`,
-      //   header: 'Confirmation',
-      //   acceptButtonStyleClass: 'p-button-danger p-button-text',
-      //   rejectButtonStyleClass: 'p-button-text p-button-text',
-      //   acceptIcon: 'none',
-      //   rejectIcon: 'none',
-      //   accept: () => {
-      //     // Proceed with the deletion if confirmed
-      //     this.products = [];
-      //     this.addProductRow();
-      //     // this.messageService.add({
-      //     //   severity: 'success',
-      //     //   summary: 'Deleted',
-      //     //   detail: 'Product deleted successfully.',
-      //     //   life: 3000
-      //     // });
-      //   },
-      //   reject: () => {
-      //     // Handle rejection if necessary
-      //   },
-      //   key: 'positionDialog'
-      // });
-      // Clear all products and add one new row
-
+    if(!this.disableFieldsFlag){
+      if (this.products.length < 1) {
+        // Show error message if trying to delete when there is only one row
+        this.warningPopup.showWarning('At least one item is required to proceed with the deletion.');
+      } else {
+        this.confirmPopup.showConfirm(
+          'Are you sure you want to delete all the product?',
+          () => {
+            this.products = [];
+            this.addProductRow();
+            //handle if required alert is neccessary.
+          }
+        )
+  
+      }
     }
+   
   }
 
   deleteAllHU() {
-    if (this.packedItems.length === 0) {
-      // Show error message if trying to delete when there is only one row
-      this.warningPopup.showWarning('At least one H.U. is required to proceed with the deletion.');
-    } else {
-      this.confirmPopup.showConfirm(
-        'Are you sure you want to delete this item?',
-        () => {
-          // Proceed with the deletion if confirmed
-          // this.packedItems = [];
-          let item: any = this.packedItems
-            ;
-          console.log(item);
-          const checkProducts = this.products.filter(x => x.product !== '' && x.description !== '');
-          const checkProductExistFlag = checkProducts.length === 0;
-          if (!item.autopack) {
-            if (checkProductExistFlag) {
-              // If no valid products exist, map the new item to products
-             const package_item = this.packedItems.flatMap(pkg => pkg.ItemsInfo)
-             const processed_items = this.processProducts(package_item)
-            this.mapDataToProducts({ItemsInfo : processed_items});
-            } else {
-              // Process each item in ItemsInfo
-              item?.[0]?.ItemsInfo.forEach(info => {
-                const product = this.products.find(p => p.product === info.product);
-
-                if (product) {
-                  // Update quantities for an existing product
-                  product.balanceQuantity += info.partialQuantity;
-                  product.partialQuantity -= info.partialQuantity;
-                  // Ensure balanceQuantity does not exceed totalQuantity
-                  product.balanceQuantity = Math.min(product.balanceQuantity, product.totalQuantity);
-                  // Ensure partialQuantity does not go below zero
-                  product.partialQuantity = Math.max(product.partialQuantity, 0);
-                  // Map the updated product data
-                  this.mapDataToProducts(product);
-                } else {
-                  // If the product is not found, map the new item to products
-                  this.mapDataToProducts(item);
-                }
-              });
+    if(!this.disableFieldsFlag){
+      if (this.packedItems.length === 0) {
+        // Show error message if trying to delete when there is only one row
+        this.warningPopup.showWarning('At least one H.U. is required to proceed with the deletion.');
+      } else {
+        this.confirmPopup.showConfirm(
+          'Are you sure you want to delete this item?',
+          () => {
+            // Proceed with the deletion if confirmed
+            // this.packedItems = [];
+            let item: any = this.packedItems
+              ;
+            console.log(item);
+            const checkProducts = this.products.filter(x => x.product !== '' && x.description !== '');
+            const checkProductExistFlag = checkProducts.length === 0;
+            if (!item.autopack) {
+              if (checkProductExistFlag) {
+                // If no valid products exist, map the new item to products
+               const package_item = this.packedItems.flatMap(pkg => pkg.ItemsInfo)
+               const processed_items = this.processProducts(package_item)
+              this.mapDataToProducts({ItemsInfo : processed_items});
+              } else {
+                // Process each item in ItemsInfo
+                item?.[0]?.ItemsInfo.forEach(info => {
+                  const product = this.products.find(p => p.product === info.product);
+  
+                  if (product) {
+                    // Update quantities for an existing product
+                    product.balanceQuantity += info.partialQuantity;
+                    product.partialQuantity -= info.partialQuantity;
+                    // Ensure balanceQuantity does not exceed totalQuantity
+                    product.balanceQuantity = Math.min(product.balanceQuantity, product.totalQuantity);
+                    // Ensure partialQuantity does not go below zero
+                    product.partialQuantity = Math.max(product.partialQuantity, 0);
+                    // Map the updated product data
+                    this.mapDataToProducts(product);
+                  } else {
+                    // If the product is not found, map the new item to products
+                    this.mapDataToProducts(item);
+                  }
+                });
+              }
             }
+            // Remove the processed item from packedItems and update data service
+            this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
+            this.shipment.Packages=[]
+            this.packedItems = [];
+            this.dataService.setPackingInfoData(this.packedItems);
+            this.sharedService.updateinternationalHU(this.packedItems);
+          },
+          // this.alertService.showInfo('Deleted', 'All items deleted successfully.');
+          () => {
+            // this.alertService.showInfo('Cancelled', 'Delete action cancelled.');
           }
-          // Remove the processed item from packedItems and update data service
-          this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
-          this.shipment.Packages=[]
-          this.packedItems = [];
-          this.dataService.setPackingInfoData(this.packedItems);
-          this.sharedService.updateinternationalHU(this.packedItems);
-        },
-        // this.alertService.showInfo('Deleted', 'All items deleted successfully.');
-        () => {
-          // this.alertService.showInfo('Cancelled', 'Delete action cancelled.');
-        }
-      );
-      // this.confirmationService.confirm({
-
-      //   icon: 'pi pi-info-circle',
-      //   message: `
-      //   <div>
-      //     <p>Are you sure you want to delete all the handling units?</p>
-      //     <hr />
-      //   </div>`,
-      //   header: 'Confirmation',
-      //   acceptButtonStyleClass: 'p-button-danger p-button-text',
-      //   rejectButtonStyleClass: 'p-button-text p-button-text',
-      //   acceptIcon: 'none',
-      //   rejectIcon: 'none',
-      //   accept: () => {
-      //     // Proceed with the deletion if confirmed
-      //     this.packedItems = [];
-      //     // this.messageService.add({
-      //     //   severity: 'success',
-      //     //   summary: 'Deleted',
-      //     //   detail: 'Product deleted successfully.',
-      //     //   life: 3000
-      //     // });
-      //   },
-      //   reject: () => {
-      //     // Handle rejection if necessary
-      //   },
-      //   key: 'positionDialog'
-      // });
-      // Clear all products and add one new row
-
+        );
+  
+      }
     }
+    
   }
   selectedDimension: any;
 
@@ -1152,49 +1057,51 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
   }
   getScaleweight(rowIndex: number) {
+if(!this.disableFieldsFlag){
+  this.ShipNowService.triggerMeasurement().subscribe(
+    (response) => {
+      // Step 1: Convert raw response to string if necessary
+      const responseStr = response.toString();
 
-    this.ShipNowService.triggerMeasurement().subscribe(
-      (response) => {
-        // Step 1: Convert raw response to string if necessary
-        const responseStr = response.toString();
+      // Step 2: Remove special characters (STX, ETX, CR, LF)
+      const cleanedResponse = responseStr.replace(/<STX>|<ETX>|<CR>|<LF>/g, '');
 
-        // Step 2: Remove special characters (STX, ETX, CR, LF)
-        const cleanedResponse = responseStr.replace(/<STX>|<ETX>|<CR>|<LF>/g, '');
+      try {
+        // Step 3: Parse the cleaned response as JSON
+        const jsonResponse = JSON.parse(cleanedResponse);
 
-        try {
-          // Step 3: Parse the cleaned response as JSON
-          const jsonResponse = JSON.parse(cleanedResponse);
+        // Step 4: Extract the measurement data (weight, dimensions, etc.)
+        const measurement = jsonResponse.measurement;
 
-          // Step 4: Extract the measurement data (weight, dimensions, etc.)
-          const measurement = jsonResponse.measurement;
-
-          // Append the extracted data to the grid
-          const weight = measurement.weight;
-          const length = measurement.length;
-          const width = measurement.width;
-          const height = measurement.height;
-
-
-          // Update the specific row in the gridData array
-          this.packedItems[rowIndex].weight = weight;
-          this.packedItems[rowIndex].weight_units = measurement.weight_units;
-          this.packedItems[rowIndex].dimensions = length + "X" + width + "X" + height;
-          this.packedItems[rowIndex].dimension_units = measurement.dimensional_units;
+        // Append the extracted data to the grid
+        const weight = measurement.weight;
+        const length = measurement.length;
+        const width = measurement.width;
+        const height = measurement.height;
 
 
-          this.dataService.setPackingInfoData(this.packedItems);
+        // Update the specific row in the gridData array
+        this.packedItems[rowIndex].weight = weight;
+        this.packedItems[rowIndex].weight_units = measurement.weight_units;
+        this.packedItems[rowIndex].dimensions = length + "X" + width + "X" + height;
+        this.packedItems[rowIndex].dimension_units = measurement.dimensional_units;
 
-          // Step 5: Update the grid data array
-          //this.gridData.push({ weight, length, width, height });
-        } catch (error) {
-          console.error('Error parsing Cubiscan response:', error);
-        }
-        console.log('Measurement triggered:', response);
-      },
-      (error) => {
-        console.error('Error triggering measurement:', error);
+
+        this.dataService.setPackingInfoData(this.packedItems);
+
+        // Step 5: Update the grid data array
+        //this.gridData.push({ weight, length, width, height });
+      } catch (error) {
+        console.error('Error parsing Cubiscan response:', error);
       }
-    );
+      console.log('Measurement triggered:', response);
+    },
+    (error) => {
+      console.error('Error triggering measurement:', error);
+    }
+  );
+}
+ 
   }
   productDetailsClose() {
     // this.showOverlay=false;
@@ -1500,8 +1407,15 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     const processPackages = (packages, key) => {
       const response = structuredClone(packages);
       const extractDimension = (dimension) => {
-        if (dimension === 'Select') return '';
-        return dimension?.match(/\(([^)]+)\)/)?.[1] || dimension;
+        if(dimension) {
+          if (dimension === 'Select') {
+            return '';
+          } else if (dimension.toString().endsWith(')')) {
+            return dimension?.match(/\(([^)]+)\)/)?.[1] || dimension;
+          } else {
+            return dimension;
+          }
+        }
       };
       for (let i = 0; i < response.length; i++) {
         const currentResponse = response[i];
@@ -1676,109 +1590,51 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   }
 
   deleteItem(item: PackedItem): void {
-    console.log("Delete Item",item);
-    // Find the most recently added packed item (assuming the last item in packedItems is the most recent)
-    // Proceed with deletion of the most recent packed item
-    this.confirmPopup.showConfirm(
-      'Are you sure you want to delete this packed item?',
-      () => {
-        //Check if there are any existing products with valid product and description
-        const checkProducts = this.products.filter(x => x.product !== '' && x.description !== '');
-        const checkProductExistFlag = checkProducts.length === 0;
-        if (!item.autopack) {
-          if (checkProductExistFlag) {
-            // If no valid products exist, map the new item to products
-            this.mapDataToProducts(item);
-          } else {
-            // Process each item in ItemsInfo
-            item.ItemsInfo.forEach(info => {
-              const product = this.products.find(p => p.product === info.product);
-
-              if (product) {
-                // Update quantities for an existing product
-                product.balanceQuantity += info.partialQuantity;
-                product.partialQuantity -= info.partialQuantity;
-                // Ensure balanceQuantity does not exceed totalQuantity
-                product.balanceQuantity = Math.min(product.balanceQuantity, product.totalQuantity);
-                // Ensure partialQuantity does not go below zero
-                product.partialQuantity = Math.max(product.partialQuantity, 0);
-                // Map the updated product data
-                this.mapDataToProducts(product);
-              } else {
-                // If the product is not found, map the new item to products
-                this.mapDataToProducts(item);
-              }
-            });
+    if(!this.disableFieldsFlag){
+      console.log("Delete Item",item);
+      // Find the most recently added packed item (assuming the last item in packedItems is the most recent)
+      // Proceed with deletion of the most recent packed item
+      this.confirmPopup.showConfirm(
+        'Are you sure you want to delete this packed item?',
+        () => {
+          //Check if there are any existing products with valid product and description
+          const checkProducts = this.products.filter(x => x.product !== '' && x.description !== '');
+          const checkProductExistFlag = checkProducts.length === 0;
+          if (!item.autopack) {
+            if (checkProductExistFlag) {
+              // If no valid products exist, map the new item to products
+              this.mapDataToProducts(item);
+            } else {
+              // Process each item in ItemsInfo
+              item.ItemsInfo.forEach(info => {
+                const product = this.products.find(p => p.product === info.product);
+  
+                if (product) {
+                  // Update quantities for an existing product
+                  product.balanceQuantity += info.partialQuantity;
+                  product.partialQuantity -= info.partialQuantity;
+                  // Ensure balanceQuantity does not exceed totalQuantity
+                  product.balanceQuantity = Math.min(product.balanceQuantity, product.totalQuantity);
+                  // Ensure partialQuantity does not go below zero
+                  product.partialQuantity = Math.max(product.partialQuantity, 0);
+                  // Map the updated product data
+                  this.mapDataToProducts(product);
+                } else {
+                  // If the product is not found, map the new item to products
+                  this.mapDataToProducts(item);
+                }
+              });
+            }
           }
+          // Remove the processed item from packedItems and update data service
+          this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
+          this.shipment.Packages = this.shipment?.Packages?.filter(packedItem => packedItem.HU !== item.HU);
+          this.dataService.setPackingInfoData(this.packedItems);
+          this.sharedService.updateinternationalHU(this.packedItems);
         }
-        // Remove the processed item from packedItems and update data service
-        this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
-        this.shipment.Packages = this.shipment?.Packages?.filter(packedItem => packedItem.HU !== item.HU);
-        this.dataService.setPackingInfoData(this.packedItems);
-        this.sharedService.updateinternationalHU(this.packedItems);
-      }
-    );
-    // this.confirmationService.confirm({
-    //   icon: 'pi pi-info-circle',
-    //   message: `
-    //   <div>
-    //     <p>Are you sure you want to delete this packed item?</p>
-    //     <hr />
-    //   </div>`,
-    //   header: 'Confirmation',
-    //   acceptButtonStyleClass: 'p-button-danger p-button-text',
-    //   rejectButtonStyleClass: 'p-button-text p-button-text',
-    //   acceptIcon: 'none',
-    //   rejectIcon: 'none',
-    //   accept: () => {
-    //     // Check if there are any existing products with valid product and description
-    //     const checkProducts = this.products.filter(x => x.product !== '' && x.description !== '');
-    //     const checkProductExistFlag = checkProducts.length === 0;
-
-    //     if(item.autopack)
-    //     {
-    //     }
-    //     else
-    //     {
-    //       if (checkProductExistFlag) {
-    //         // If no valid products exist, map the new item to products
-    //         this.mapDataToProducts(item);
-    //       } else {
-    //         // Process each item in ItemsInfo
-    //         item.ItemsInfo.forEach(info => {
-    //           const product = this.products.find(p => p.product === info.product);
-
-    //           if (product) {
-    //             // Update quantities for an existing product
-    //             product.balanceQuantity += info.partialQuantity;
-    //             product.partialQuantity -= info.partialQuantity;
-
-    //             // Ensure balanceQuantity does not exceed totalQuantity
-    //             product.balanceQuantity = Math.min(product.balanceQuantity, product.totalQuantity);
-
-    //             // Ensure partialQuantity does not go below zero
-    //             product.partialQuantity = Math.max(product.partialQuantity, 0);
-
-    //             // Map the updated product data
-    //             this.mapDataToProducts(product);
-    //           } else {
-    //             // If the product is not found, map the new item to products
-    //             this.mapDataToProducts(item);
-    //           }
-    //         });
-    //       }
-    //     }
-
-
-
-    //     // Remove the processed item from packedItems and update data service
-    //     this.packedItems = this.packedItems.filter(packedItem => packedItem !== item);
-    //     this.dataService.setPackingInfoData(this.packedItems);
-    //   },      
-    //   reject: () => {
-    //     // Handle rejection, if necessary
-    //   },
-    //   key: 'positionDialog'    });
+      );
+    }
+   
   }
 
   updateBalanceQuantity(product: any): void {
@@ -1885,7 +1741,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   }
 
   onRowClick(rowIndex: number): void {
-    if (rowIndex === this.products.length - 1 && this.products[rowIndex].product) {
+   if (rowIndex === this.products.length - 1 && this.products[rowIndex].product) {
       // If it's the last row, add a new row
       this.addNewRow();
     }
@@ -1909,45 +1765,55 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     }
   }
 
-  // unitValidateInput(event: Event) {
-  //   const inputElement = event.target as HTMLInputElement;
-  //   let inputValue = inputElement.value;
+  validateInputWithoutDecimals(event: KeyboardEvent) {
+    const charCode = event.key;
   
-  //   const pattern = /^[0-9]+(\.[0-9]{0,5})?$/;
+    // Check if the entered character is not a digit
+    if (!/^[0-9]$/.test(charCode)) {
+      event.preventDefault(); // Prevent invalid input
+    }
+  }
   
-  //   if (pattern.test(inputValue)) {
-  //     inputValue = inputElement.value;
-  //   } else {
-  //     inputValue = inputValue.replace(/[^0-9.]/g, '');  
-  
-  //     const decimalIndex = inputValue.indexOf('.');
-  //     if (decimalIndex !== -1) {
-  //       const decimalPart = inputValue.slice(decimalIndex + 1);
-  //       if (decimalPart.length > 5) {
-  //         inputValue = inputValue.slice(0, decimalIndex + 6); 
-  //       }
-  //     }
-  
-  //     inputElement.value = inputValue;
-  //     inputValue = inputElement.value;
-  //   }
-  // }
 
   unitValidateInput(event: Event) {
     const inputElement = event.target as HTMLInputElement;
     let inputValue = inputElement.value;
   
-    // Remove any non-numeric characters
-    inputValue = inputValue.replace(/[^0-9]/g, ''); 
+    const pattern = /^[0-9]+(\.[0-9]{0,5})?$/;
   
-    // If the input value is greater than the allowed value (e.g., 10000), we reset it
-    if (parseFloat(inputValue) > 10000) {
-      inputValue = '10000'; // or any max value you want to set
+    if (pattern.test(inputValue)) {
+      inputValue = inputElement.value;
+    } else {
+      inputValue = inputValue.replace(/[^0-9.]/g, '');  
+  
+      const decimalIndex = inputValue.indexOf('.');
+      if (decimalIndex !== -1) {
+        const decimalPart = inputValue.slice(decimalIndex + 1);
+        if (decimalPart.length > 5) {
+          inputValue = inputValue.slice(0, decimalIndex + 6); 
+        }
+      }
+  
+      inputElement.value = inputValue;
+      inputValue = inputElement.value;
     }
-  
-    // Update the value in the input field
-    inputElement.value = inputValue;
   }
+
+  // unitValidateInput(event: Event) {
+  //   const inputElement = event.target as HTMLInputElement;
+  //   let inputValue = inputElement.value;
+  
+  //   // Remove any non-numeric characters
+  //   inputValue = inputValue.replace(/[^0-9]/g, ''); 
+  
+  //   // If the input value is greater than the allowed value (e.g., 10000), we reset it
+  //   if (parseFloat(inputValue) > 10000) {
+  //     inputValue = '10000'; // or any max value you want to set
+  //   }
+  
+  //   // Update the value in the input field
+  //   inputElement.value = inputValue;
+  // }
   
 
   currencyInputUppercase(event: Event, index: number) {
@@ -3411,6 +3277,30 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     });
     return result;
   }
+  activeEditors: Set<number> = new Set();
 
+  // Activate row editing mode
 
+  // Focus handler to keep the row active
+  onFocus(index: number): void {
+    this.activeEditors.add(index);
+  }
+
+  // Blur handler to deactivate based on selection
+  onBlur(index: number, event: FocusEvent): void {
+    const input = event.target as HTMLInputElement;
+    const selection = document.getSelection()?.toString();
+
+    if (selection) {
+      input.focus(); // Retain focus
+    } else {
+      this.activeEditors.delete(index); // Remove editor mode
+    }
+  }
+
+  // Check if a row is in editing mode
+  isEditing(index: number): boolean {
+    const isActive = this.activeEditors.has(index);
+    return isActive;
+  }
 }

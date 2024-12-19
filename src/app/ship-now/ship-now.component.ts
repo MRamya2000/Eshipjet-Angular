@@ -587,6 +587,13 @@ export class ShipNowComponent {
       returnLableFlag = (this.additionalOptionsFormData?.returnLabel && Object.keys(returnLabelPopupData).length) ? true : false;
       ShipmentLevelSpecialServices = {...additionalOptionsFormData};
       delete ShipmentLevelSpecialServices.returnLabel;
+      let popupsData = this.additionalOptPopupData;
+      let requiredSpecServices = {};
+      Object.keys(popupsData).length && Object.keys(popupsData).forEach(rec=>{
+        if(this.additionalOptionsFormData?.[rec]){
+          requiredSpecServices[rec] = popupsData[rec];
+        }
+      });
     if ((routingBillCarrierName == "FedEx" || routingBillCarrierName == 'UPS') && Object.keys(this.returnLabel).length) {
 
       if (this.additionalOptionsFormData?.returnLabel) {
@@ -608,7 +615,7 @@ export class ShipNowComponent {
       ShipmentLevelSpecialServices = {...this.additionalOptionsFormData};
       delete ShipmentLevelSpecialServices.returnLabel;
     }
-
+    ShipmentLevelSpecialServices = {...ShipmentLevelSpecialServices,...requiredSpecServices};
     payload = {
       HeaderInfo: {
         FeederSystem: dashboardData?.FeederSystem ?? '',
@@ -627,7 +634,6 @@ export class ShipNowComponent {
         Notes: additionalInfoData?.Notes ?? '',
         Description: additionalInfoData?.Description ?? '',
         IsDutiable: IsDutiable ?? false,
-        InvoiceNo : additionalInfoData?.InvoiceNo ?? '',
         SONumber: additionalInfoData?.SONo ?? '',
         PONumber: additionalInfoData?.PONo ?? '',
         // Invoices : dashboardData?.Invoices ?? '',
@@ -716,11 +722,11 @@ export class ShipNowComponent {
       ShipmentSpecialServiceTypes:
         packNowData?.ShipmentSpecialServiceTyeps || ShipmentSpecialServiceTypes,
       ShipmentLevelSpecialServices: packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
-      InternationalDetails: this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}),
+      InternationalDetails:  IsDutiable ? this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}) : {},
     };
     // Conditionally adding consolidation-related fields if they exist in dashboardData
 if (dashboardData?.Invoices) {
-  payload.HeaderInfo.InvoiceNo = dashboardData.Invoices;
+  payload.HeaderInfo.InvoiceNumber = dashboardData.Invoices;
 }
 
 if (dashboardData?.IsConsolidation !== undefined) {
@@ -1881,7 +1887,6 @@ private updateMinFreight() {
       CustomDecVal: internationalAddInfoData?.CustomDecVal ?? '',
       compliStatement: internationalAddInfoData?.CompliStatement ?? '',
       documentsContentType: internationalAddInfoData?.DocumentsContentType ?? '',
-      InvoiceNo: dashboardData?.DocumentNumber ?? '',
       InvoiceNumber: dashboardData?.DocumentNumber ?? '',
 
     };

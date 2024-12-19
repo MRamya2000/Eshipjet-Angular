@@ -72,6 +72,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   carrierConfigurationData: any;
   xLocationId: any;
   carrierServiceInputFieldFlag: boolean;
+  disableFieldsFlag: boolean;
   constructor(private xfservice: ERPSHIPService, private dataService: GetAllDataService, private shipNowService: ShipNowService,private cdr: ChangeDetectorRef,
     private defaultLocationService: DefaultLocationService,private freightService : ShippingChargesService,private zone: NgZone,private cd: ChangeDetectorRef
 
@@ -158,7 +159,12 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
               this.shipment = JSON.parse(JSON.stringify(this.shipment));
             }
             this.additionalOptionsFormData={...this.shipment.ShipmentLevelSpecialServices};
-
+            if(this.shipment.HeaderInfo.Status == 'Shipped' || this.shipment.HeaderInfo.Status == 'Cancelled' ){
+              this.disableFieldsFlag = true;
+            }
+            else{
+              this.disableFieldsFlag = false;
+            }
             // Process selected carrier details
             const carrierName = this.shipment['CarrierDetails']?.['Carrier'];
             const selectedCarrier = this.carrierData.find(item =>
@@ -230,6 +236,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         this.selectedCarrierData = [];
         this.carrierServiceData = [];
         this.thirdPartyFlag = false;
+        this.disableFieldsFlag = false;
         const carrierName = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod;
         const selectedCarrier = this.carrierData?.find(item =>
                 item?.CarrierName === carrierName);
@@ -540,7 +547,7 @@ onCarrierChange(event) {
 
   validateInput(event: KeyboardEvent) {
     const inputChar = String.fromCharCode(event.charCode);
-    if (!/^[0-9]*$/.test(inputChar)) {
+    if (!/^[0-9.]*$/.test(inputChar)) {
       event.preventDefault();
     }
   }

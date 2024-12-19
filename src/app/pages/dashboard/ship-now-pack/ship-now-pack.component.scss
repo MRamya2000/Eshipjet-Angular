@@ -410,3 +410,14 @@ padding: 8px 12px 8px 12px !important;
   height: 24.1vh !important;
   overflow: auto !important;
 }
+
+.disable-custom-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70%;
+  background-color: transparent;
+  z-index: 1000;
+  margin-top: 9.5%;
+}

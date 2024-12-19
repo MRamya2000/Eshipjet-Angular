@@ -3,36 +3,36 @@
   <div class="row mb-2 m-0">
     <div class="col-2 ps-0 pt-0">
       <label for="INTDutiesTaxes">INT Duties/Taxes</label>
-      <p-dropdown id="INTDutiesTaxes" [(ngModel)]="InternationalAddInfo.INTDutiesTaxes" optionValue="value"
+      <p-dropdown id="INTDutiesTaxes" [(ngModel)]="InternationalAddInfo.INTDutiesTaxes" optionValue="value" [disabled]="disableFieldsFlag"
         optionLabel="label" [options]="INTDutiesTaxes" [filter]="true" #INTDutiesTaxesDropdown
         (onHide)="INTDutiesTaxesDropdown.filterValue=''"></p-dropdown>
     </div>
 
     <div class="col-2 pt-0">
       <label for="PayorZipCode">Payor Zip Code</label>
-      <input id="PayorZipCode" type="text" pInputText [(ngModel)]="InternationalAddInfo.PayorZipCode" />
+      <input id="PayorZipCode" type="text" pInputText [(ngModel)]="InternationalAddInfo.PayorZipCode"  [disabled]="disableFieldsFlag" />
     </div>
 
     <div class="col-2 pt-0">
       <label for="ITNXTNSEDEEI">ITN/XTN (SED/EEI)</label>
-      <input id="ITNXTNSEDEEI" type="text" pInputText [(ngModel)]="InternationalAddInfo.ITNXTNSEDEEI" />
+      <input id="ITNXTNSEDEEI" type="text" pInputText [(ngModel)]="InternationalAddInfo.ITNXTNSEDEEI"  [disabled]="disableFieldsFlag" />
     </div>
 
     <div class="col-2 pt-0">
       <label for="ATLASMRN">ATLAS MRN No</label>
-      <input id="ATLASMRN" type="text" pInputText [(ngModel)]="InternationalAddInfo.ATLASMRN" />
+      <input id="ATLASMRN" type="text" pInputText [(ngModel)]="InternationalAddInfo.ATLASMRN"  [disabled]="disableFieldsFlag"/>
     </div>
 
     <div class="col-2 pt-0">
       <label for="DocumentsContentType">Documents Content Type</label>
-      <p-dropdown id="DocumentsContentType" [options]="DocumentsContentType"
+      <p-dropdown id="DocumentsContentType" [options]="DocumentsContentType"  [disabled]="disableFieldsFlag"
         [(ngModel)]="InternationalAddInfo.DocumentsContentType" [filter]="true" #docContentTypeDropdown
         (onHide)="docContentTypeDropdown.filterValue=''"></p-dropdown>
     </div>
 
     <div class="col-2 pe-0 pt-0">
       <label for="DutiesAccount">Duties Account No</label>
-      <input id="DutiesAccount" type="text" pInputText [(ngModel)]="InternationalAddInfo.DutiesAccount" />
+      <input id="DutiesAccount" type="text" pInputText [(ngModel)]="InternationalAddInfo.DutiesAccount"  [disabled]="disableFieldsFlag"/>
     </div>
   </div>
 
@@ -40,34 +40,34 @@
 
     <div class="col-2 ps-0 pt-0">
       <label for="PayorCountryCode">Payor Country Code</label>
-      <input id="PayorCountryCode" type="text" pInputText [(ngModel)]="InternationalAddInfo.PayorCountryCode" />
+      <input id="PayorCountryCode" type="text" pInputText [(ngModel)]="InternationalAddInfo.PayorCountryCode"  [disabled]="disableFieldsFlag" />
     </div>
 
     <div class="col-2 pt-0">
       <label for="ShipFromTax">Ship From Tax No</label>
-      <input id="ShipFromTax" type="text" pInputText [(ngModel)]="InternationalAddInfo.ShipFromTax" />
+      <input id="ShipFromTax" type="text" pInputText [(ngModel)]="InternationalAddInfo.ShipFromTax"  [disabled]="disableFieldsFlag" />
     </div>
 
     <div class="col-2 pt-0">
       <label for="BookingConfirm">Booking Confirm No</label>
-      <input id="BookingConfirm" type="text" pInputText [(ngModel)]="InternationalAddInfo.BookingConfirm" />
+      <input id="BookingConfirm" type="text" pInputText [(ngModel)]="InternationalAddInfo.BookingConfirm"  [disabled]="disableFieldsFlag" />
     </div>
 
     <div class="col-2 pt-0">
       <label for="ShipToTax">Ship To Tax No</label>
-      <input id="ShipToTax" type="text" pInputText [(ngModel)]="InternationalAddInfo.ShipToTax" />
+      <input id="ShipToTax" type="text" pInputText [(ngModel)]="InternationalAddInfo.ShipToTax"  [disabled]="disableFieldsFlag" />
     </div>
 
     <div class="col-2 pt-0">
       <label for="ReasonForExport">Reason for Export</label>
-      <p-dropdown id="ReasonForExport" [options]="ReasonForExport" optionValue="value" optionLabel="label"
+      <p-dropdown id="ReasonForExport" [options]="ReasonForExport" optionValue="value" optionLabel="label"  [disabled]="disableFieldsFlag"
         [(ngModel)]="InternationalAddInfo.ReasonForExport" [filter]="true" #reasonForExportDropdown
         (onHide)="reasonForExportDropdown.filterValue=''"></p-dropdown>
     </div>
 
     <div class="col-2 pe-0 pt-0">
       <label for="FreightForwarderTax">Freight Forwarder Tax No</label>
-      <input id="FreightForwarderTax" type="text" pInputText [(ngModel)]="InternationalAddInfo.FreightForwarderTax" />
+      <input id="FreightForwarderTax" type="text" pInputText [(ngModel)]="InternationalAddInfo.FreightForwarderTax"  [disabled]="disableFieldsFlag" />
     </div>
   </div>
 
@@ -75,12 +75,12 @@
 
     <div class="col-2 ps-0 pt-0">
       <label for="Permit">Permit No</label>
-      <input id="Permit" type="text" pInputText [(ngModel)]="InternationalAddInfo.Permit" />
+      <input id="Permit" type="text" pInputText [(ngModel)]="InternationalAddInfo.Permit" [disabled]="disableFieldsFlag" />
     </div>
 
     <div class="col-2 pt-0">
       <label for="B13AFilingOption">B13A Filing Option</label>
-      <p-dropdown id="B13AFilingOption" [options]="B13AFilingOption" [(ngModel)]="InternationalAddInfo.B13AFilingOption"
+      <p-dropdown id="B13AFilingOption" [options]="B13AFilingOption" [(ngModel)]="InternationalAddInfo.B13AFilingOption"  [disabled]="disableFieldsFlag"
         [filter]="true" #fillingOptionDropdown (onHide)="fillingOptionDropdown.filterValue=''"></p-dropdown>
     </div>
 
@@ -91,12 +91,12 @@
 
     <div class="col-2 pt-0">
       <label for="CustomDecValCurrency">Currency</label>
-      <input id="CustomDecValCurrency" type="text" maxlength="3" pInputText [(ngModel)]="InternationalAddInfo.CustomDecValCurrency" (input)="currencyUpperCase($event)"/>
+      <input id="CustomDecValCurrency" type="text" maxlength="3" pInputText [(ngModel)]="InternationalAddInfo.CustomDecValCurrency"  [disabled]="disableFieldsFlag" (input)="currencyUpperCase($event)"/>
     </div>
 
     <div class="col-2 pt-0">
       <label for="CompliStatement">Compli. Statement</label>
-      <input id="CompliStatement" type="text" pInputText [(ngModel)]="InternationalAddInfo.CompliStatement" />
+      <input id="CompliStatement" type="text" pInputText [(ngModel)]="InternationalAddInfo.CompliStatement"  [disabled]="disableFieldsFlag" />
     </div>
 
     
@@ -164,160 +164,179 @@
         </ng-template>
 
         <!-- Updated Table Body with Data -->
-        <ng-template pTemplate="body" let-item let-i="rowIndex">
-          <tr>
-            <td>{{ item.HU }}</td>
-            <td pEditableColumn>
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.product" class="textfieldstyling" />
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{ item.product }}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-            <td pEditableColumn>
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.licenseNo" class="textfieldstyling" />
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{ item.licenseNo }}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-
-            <td pEditableColumn>
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.ecc" class="textfieldstyling" />
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{item.ecc }}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-            <td pEditableColumn>
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.description" class="textfieldstyling" />
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{item.description }}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-            <td pEditableColumn>
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <p-dropdown optionValue="value" [(ngModel)]="item.uom" 
-                      [options]="UON_Options" id="UOM" optionLabel="label"  [filter]="true" appendTo="body"
-                       #UOMDropdown  (onHide)="UOMDropdown.filterValue=''">
-                    </p-dropdown>
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{item.uom}}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-            <td pEditableColumn>
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.currency" maxlength="3" class="textfieldstyling"  (input)="currencyHUInputUppercase($event, i)"/>
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{item.currency}}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-            <td pEditableColumn>
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <p-dropdown optionValue="value" [(ngModel)]="item.CountryofMFR"
-                    [options]="countriesOptions" id="countryOfOrigin" optionLabel="label"  [filter]="true" appendTo="body"
-                    #countryOfOriginDropdown  (onHide)="countryOfOriginDropdown.filterValue=''">
-                    </p-dropdown>
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{item.CountryofMFR}}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-            <td pEditableColumn>
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <input pInputText [(ngModel)]="item.harmonized" maxlength="15" class="textfieldstyling" />
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{item.harmonized}}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-
-            <td pEditableColumn class="align-right">
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <input pInputText type="number" [(ngModel)]="item.weight" step="0.1" (input)="unitValidateInput($event)" />
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{ item.weight }}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-
-            <td pEditableColumn class="align-right">
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <input pInputText type="number" [(ngModel)]="item.totalQuantity" step="0.1" (input)="onChangeCustomDecVal($event)"/>
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{ item.totalQuantity }}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-
-            <td pEditableColumn class="align-right">
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <input pInputText type="number" [(ngModel)]="item.unitValue" step="0.1" (input)="onChangeCustomDecVal($event)" />
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{ item.unitValue }}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-            <!-- <td>
-            <img
-              (click)="deleteProductHU(i, item.HU)"
-              class="btn-img ml-3"
-              src="../../assets/icon/material-symbols_delete-outline.png"
-            />
-          </td> -->
-          </tr>
-        </ng-template>
+         
+          <ng-template pTemplate="body" let-item let-i="rowIndex">
+            <ng-container *ngIf="!disableFieldsFlag">
+              <tr>
+                <td>{{ item.HU }}</td>
+                <td pEditableColumn>
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <div class="overflow-container">
+                        <input pInputText [(ngModel)]="item.product" class="textfieldstyling" />
+                      </div>
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      {{ item.product }}
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td pEditableColumn>
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <div class="overflow-container">
+                        <input pInputText [(ngModel)]="item.licenseNo" class="textfieldstyling" />
+                      </div>
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      {{ item.licenseNo }}
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+    
+                <td pEditableColumn>
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <div class="overflow-container">
+                        <input pInputText [(ngModel)]="item.ecc" class="textfieldstyling" />
+                      </div>
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      {{item.ecc }}
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td pEditableColumn>
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <div class="overflow-container">
+                        <input pInputText [(ngModel)]="item.description" class="textfieldstyling" />
+                      </div>
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      {{item.description }}
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td pEditableColumn>
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <div class="overflow-container">
+                        <p-dropdown optionValue="value" [(ngModel)]="item.uom" 
+                          [options]="UON_Options" id="UOM" optionLabel="label"  [filter]="true" appendTo="body"
+                           #UOMDropdown  (onHide)="UOMDropdown.filterValue=''">
+                        </p-dropdown>
+                      </div>
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      {{item.uom}}
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td pEditableColumn>
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <div class="overflow-container">
+                        <input pInputText [(ngModel)]="item.currency" maxlength="3" class="textfieldstyling"  (input)="currencyHUInputUppercase($event, i)"/>
+                      </div>
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      {{item.currency}}
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td pEditableColumn>
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <div class="overflow-container">
+                        <p-dropdown optionValue="value" [(ngModel)]="item.CountryofMFR"
+                        [options]="countriesOptions" id="countryOfOrigin" optionLabel="label"  [filter]="true" appendTo="body"
+                        #countryOfOriginDropdown  (onHide)="countryOfOriginDropdown.filterValue=''">
+                        </p-dropdown>
+                      </div>
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      {{item.CountryofMFR}}
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td pEditableColumn>
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <div class="overflow-container">
+                        <input pInputText [(ngModel)]="item.harmonized" maxlength="15" class="textfieldstyling" />
+                      </div>
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      {{item.harmonized}}
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+    
+                <td pEditableColumn class="align-right">
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <div class="overflow-container">
+                        <input pInputText type="number" [(ngModel)]="item.weight" step="0.1" (input)="unitValidateInput($event)" />
+                      </div>
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      {{ item.weight }}
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+    
+                <td pEditableColumn class="align-right">
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <div class="overflow-container">
+                        <input pInputText type="number" [(ngModel)]="item.totalQuantity" step="0.1" (input)="onChangeCustomDecVal($event)"/>
+                      </div>
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      {{ item.totalQuantity }}
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+    
+                <td pEditableColumn class="align-right">
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <div class="overflow-container">
+                        <input pInputText type="number" [(ngModel)]="item.unitValue" step="0.1" (input)="onChangeCustomDecVal($event)" />
+                      </div>
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      {{ item.unitValue }}
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <!-- <td>
+                <img
+                  (click)="deleteProductHU(i, item.HU)"
+                  class="btn-img ml-3"
+                  src="../../assets/icon/material-symbols_delete-outline.png"
+                />
+              </td> -->
+              </tr>
+            </ng-container>
+            <ng-container *ngIf="disableFieldsFlag">
+              <tr>
+                <td>{{ item.HU }}</td>
+                <td> {{ item.product }} </td>
+                <td> {{ item.licenseNo }} </td>
+                <td> {{item.ecc }} </td>
+                <td> {{item.description }} </td>
+                <td> {{item.uom}} </td>
+                <td> {{item.currency}} </td>
+                <td> {{item.CountryofMFR}} </td>
+                <td> {{item.harmonized}} </td>
+                <td class="align-right"> {{ item.weight }} </td>
+                <td class="align-right"> {{ item.totalQuantity }} </td>
+                <td class="align-right"> {{ item.unitValue }} </td>
+              </tr>
+             </ng-container>  
+          </ng-template> 
       </p-table>
 
       <div *ngIf="(packedItems!= undefined && packedItems.length === 0)" class="row text-center mt-5 mr-5">

@@ -3,93 +3,102 @@
         <!-- Row 1 -->
         <div class="col-3 pt-0 ps-0">
             <label for="po">PO No</label>
-            <input pInputText id="po" [(ngModel)]="additionalInfo.PONo"/>
+            <input pInputText id="po" [(ngModel)]="additionalInfo.PONo" [disabled]="disableFieldsFlag" />
         </div>
         <div class="col-3 pt-0">
             <label for="invoice">Invoice No</label>
-            <input id="invoice" type="text" pInputText [(ngModel)]="additionalInfo.InvoiceNo" />
+            <input id="invoice" type="text" pInputText [(ngModel)]="additionalInfo.InvoiceNo"
+                [disabled]="disableFieldsFlag" />
         </div>
         <div class="col-3 pt-0">
             <label for="salesorder">SO No</label>
-            <input pInputText id="salesorder" [(ngModel)]="additionalInfo.SONo"/>
+            <input pInputText id="salesorder" [(ngModel)]="additionalInfo.SONo" [disabled]="disableFieldsFlag" />
         </div>
         <div class="col-3 pt-0 pe-0">
             <label for="references">References</label>
             <p-dropdown class="ngprime-dropdown" [options]="referenceOptions" [(ngModel)]="additionalInfo.References"
-                id="references" [style]="{ minWidth: '50px', width: '80%' }"></p-dropdown>
+                [disabled]="disableFieldsFlag" id="references"
+                [style]="{ minWidth: '50px', width: '80%' }"></p-dropdown>
         </div>
-</div>
-<div class="grid m-0 mb-2">
-   
-
-    <div class="col-3 pt-0 ps-0">
-        <label for="prefix"> Prefix </label>
-        <input pInputText id="prefix" [(ngModel)]="additionalInfo.Prefix"/>
     </div>
-    
-    <div class="col-3 pt-0">
-        <label for="transportationmode">Transportation Mode</label>
-        <p-dropdown [options]="transportationModeOptions" [(ngModel)]="additionalInfo.TransportationMode"
-            id="transportationmode" [style]="{ minWidth: '50px', width: '80%' }"></p-dropdown>
-    </div>
+    <div class="grid m-0 mb-2">
 
-    <div class="col-3 pt-0">
-        <label for="movecode">Move Code</label>
-        <p-dropdown [options]="moveCodeOptions" [(ngModel)]="additionalInfo.MoveCode" id="movecode"
-            [style]="{ minWidth: '50px', width: '80%' }"></p-dropdown>
-    </div>
 
-    <div class="col-3 pt-0 pe-0">
-        <label for="shipmentmethod">Shipment Method</label>
-        <p-dropdown [options]="shipmentMethodOptions" [(ngModel)]="additionalInfo.ShipmentMethod" id="shipmentmethod"
-            [style]="{ minWidth: '50px', width: '80%' }"></p-dropdown>
-    </div>
-</div>
-<div class="grid m-0 mb-2">
-
-    <div class="col-3 pt-0 ps-0">
-        <label for="Refer">Refer</label>
-        <p-dropdown [options]="referOptions" [(ngModel)]="additionalInfo.Refer" id="Refer"
-            [style]="{ minWidth: '50px', width: '80%' }"></p-dropdown>
-    </div>
-
-    <div class="col-3 pt-0">
-        <label for="InsuranceAmount"> Insurance Amount </label>
-        <input pInputText id="InsuranceAmount" [(ngModel)]="additionalInfo.InsuranceAmount" />
-    </div>
-
-    <div class="col-3 pt-0">
-        <label for="InsuranceCurrency"> Insurance Currency </label>
-        <input pInputText id="InsuranceCurrency"  [(ngModel)]="additionalInfo.InsuranceCurrency"/>
-    </div>
-
-    <div class="col-3 pt-0 pe-0">
-        <label for="Currency"> Currency </label>
-        <input pInputText id="Currency"  [(ngModel)]="additionalInfo.Currency"/>
-    </div>
-</div>
-<div class="grid m-0 mb-2">
-    <div class="col-3 pt-0 ps-0">
-        <label for="Description"> Description </label>
-        <input pInputText id="Description" [(ngModel)]="additionalInfo.Description" />
-    </div>
-
-    <div class="col-3 pt-0">
-          <label for="TermsOfShipment">IncoTerm</label>
-          <p-dropdown id="TermsOfShipment" [options]="TermsOfShipment" [(ngModel)]="additionalInfo.IncoTerm"
-           [filter]="true" #termsOfShipmentDropdown  (onHide)="termsOfShipmentDropdown.filterValue=''"></p-dropdown>
-      </div>
-
-      <div class="col-3 pt-0">
-          <label for="IncoTermLocation">IncoTerm Location</label>
-          <input id="IncoTermLocation" type="text" pInputText class="form-control" [(ngModel)]="additionalInfo.IncoTermLocation" />
-      </div>
-
-</div>  
-
-        <div class="field col-12 p-0">
-            <label for="notes">Notes</label>
-            <textarea id="notes" type="text" rows="4" [(ngModel)]="additionalInfo.Notes"
-                class="text-base text-color surface-overlay p-2 border-1 border-solid surface-border border-round appearance-none outline-none focus:border-primary w-full inputColor p-inputtext"></textarea>
+        <div class="col-3 pt-0 ps-0">
+            <label for="prefix"> Prefix </label>
+            <input pInputText id="prefix" [(ngModel)]="additionalInfo.Prefix" [disabled]="disableFieldsFlag" />
         </div>
-     </div>
+
+        <div class="col-3 pt-0">
+            <label for="transportationmode">Transportation Mode</label>
+            <p-dropdown [options]="transportationModeOptions" [(ngModel)]="additionalInfo.TransportationMode"
+                [disabled]="disableFieldsFlag" id="transportationmode"
+                [style]="{ minWidth: '50px', width: '80%' }"></p-dropdown>
+        </div>
+
+        <div class="col-3 pt-0">
+            <label for="movecode">Move Code</label>
+            <p-dropdown [options]="moveCodeOptions" [(ngModel)]="additionalInfo.MoveCode" id="movecode"
+                [disabled]="disableFieldsFlag" [style]="{ minWidth: '50px', width: '80%' }"></p-dropdown>
+        </div>
+
+        <div class="col-3 pt-0 pe-0">
+            <label for="shipmentmethod">Shipment Method</label>
+            <p-dropdown [options]="shipmentMethodOptions" [(ngModel)]="additionalInfo.ShipmentMethod"
+                id="shipmentmethod" [disabled]="disableFieldsFlag"
+                [style]="{ minWidth: '50px', width: '80%' }"></p-dropdown>
+        </div>
+    </div>
+    <div class="grid m-0 mb-2">
+
+        <div class="col-3 pt-0 ps-0">
+            <label for="Refer">Refer</label>
+            <p-dropdown [options]="referOptions" [(ngModel)]="additionalInfo.Refer" id="Refer"
+                [disabled]="disableFieldsFlag" [style]="{ minWidth: '50px', width: '80%' }"></p-dropdown>
+        </div>
+
+        <div class="col-3 pt-0">
+            <label for="InsuranceAmount"> Insurance Amount </label>
+            <input pInputText id="InsuranceAmount" [(ngModel)]="additionalInfo.InsuranceAmount"
+                [disabled]="disableFieldsFlag" />
+        </div>
+
+        <div class="col-3 pt-0">
+            <label for="InsuranceCurrency"> Insurance Currency </label>
+            <input pInputText id="InsuranceCurrency" [(ngModel)]="additionalInfo.InsuranceCurrency"
+                [disabled]="disableFieldsFlag" />
+        </div>
+
+        <div class="col-3 pt-0 pe-0">
+            <label for="Currency"> Currency </label>
+            <input pInputText id="Currency" [(ngModel)]="additionalInfo.Currency" [disabled]="disableFieldsFlag" />
+        </div>
+    </div>
+    <div class="grid m-0 mb-2">
+        <div class="col-3 pt-0 ps-0">
+            <label for="Description"> Description </label>
+            <input pInputText id="Description" [(ngModel)]="additionalInfo.Description"
+                [disabled]="disableFieldsFlag" />
+        </div>
+
+        <div class="col-3 pt-0">
+            <label for="TermsOfShipment">IncoTerm</label>
+            <p-dropdown id="TermsOfShipment" [options]="TermsOfShipment" [(ngModel)]="additionalInfo.IncoTerm"
+                [disabled]="disableFieldsFlag" [filter]="true" #termsOfShipmentDropdown
+                (onHide)="termsOfShipmentDropdown.filterValue=''"></p-dropdown>
+        </div>
+
+        <div class="col-3 pt-0">
+            <label for="IncoTermLocation">IncoTerm Location</label>
+            <input id="IncoTermLocation" type="text" pInputText class="form-control"
+                [(ngModel)]="additionalInfo.IncoTermLocation" [disabled]="disableFieldsFlag" />
+        </div>
+
+    </div>
+
+    <div class="field col-12 p-0">
+        <label for="notes">Notes</label>
+        <textarea id="notes" type="text" rows="4" [(ngModel)]="additionalInfo.Notes" [disabled]="disableFieldsFlag"
+            class="text-base text-color surface-overlay p-2 border-1 border-solid surface-border border-round appearance-none outline-none focus:border-primary w-full inputColor p-inputtext"></textarea>
+    </div>
+</div>

@@ -39,3 +39,15 @@ label {
     height: 82.5vh;
   }
 }
+
+
+.disable-custom-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70%;
+  background-color: transparent;
+  z-index: 1000;
+  margin-top: 9.5%;
+}

@@ -15,7 +15,7 @@ import { LayoutService } from '../services/layout.service';
 import { SidenavService } from '../services/sidenav.service';
 import { ThemeService } from '../theme.service';
 import { Dropdown, DropdownChangeEvent } from 'primeng/dropdown'; 
-import { BehaviorSubject, Subscription } from 'rxjs';
+import { BehaviorSubject, lastValueFrom, Subscription } from 'rxjs';
 import { UserProfileService } from '../services/ user-profile.service';
 import { CookieService } from 'ngx-cookie-service';
 import { Dialog } from 'primeng/dialog';
@@ -25,6 +25,7 @@ import { RoleService } from '../services/role.service';
 import { RegisterCompanyService } from '../register-company.service';
 import { ImageCroppedEvent } from '../image-cropper/image-cropper.component';
 import { BlobServiceClient } from '@azure/storage-blob';
+import { RuntimeConfigService } from '../services/runtime-config.service';
 
 
 @Component({
@@ -220,6 +221,7 @@ export class AppTopBarComponent implements OnDestroy {
   cropImaged: any;
   imageFile: any;
   croppedImage: any;
+  companyLogoFileReset: boolean;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -311,6 +313,7 @@ export class AppTopBarComponent implements OnDestroy {
     private ngZone: NgZone,
     private roleService : RoleService,
     private regcomservise:RegisterCompanyService,
+    private runtimeConfigService: RuntimeConfigService
   ) {
       // Centralized theme state
   this.themeSubject = new BehaviorSubject<string>("light");
@@ -661,6 +664,7 @@ this.existingThemes = updatedThemes;
   handleConfigFormHide(){
     this.defaultConfigflag = false;
     this.imageFile = {};
+    this.companyLogoFileReset = false;
   }
 
   
@@ -820,6 +824,7 @@ this.existingThemes = updatedThemes;
   openDefaultConfig(): void {
     this.loadMaster();
     this.defaultConfigflag = true;
+    this.companyLogoFileReset = true;
   }
 
   openCompanySettings(): void {
@@ -1081,7 +1086,7 @@ this.existingThemes = updatedThemes;
     return columns?.filter((col) => col.visible);
   }
 
-  onSelect(e: any) {
+  onSelectCompanyLogo(e: any ) {
     console.log('FileUploadEvent', e);
     this.imageFile = e.files[0];
   }
@@ -1095,10 +1100,15 @@ this.existingThemes = updatedThemes;
       console.error('No file selected for upload.');
       return;
     }
+    var config = await lastValueFrom(this.runtimeConfigService.loadConfig());
 
     const sasUrl = 'https://eshipjetsatge.blob.core.windows.net?sv=2022-11-02&ss=bfqt&srt=sco&sp=rwdlacupiytfx&se=2025-12-06T18:01:02Z&st=2024-12-07T10:01:02Z&spr=https&sig=DkamrpjwQcJhMJw4v%2FW6wXZ50DfR4KCJ8eg74c4mvmI%3D';
-    const containerName = 'indian-rate-excel'; 
     try {
+      if(config.environment == 'Demo'){
+        var containerName = 'company-logo-demo'; 
+      }else{
+        var containerName = 'company-logo-dev'; 
+      }
       const blobServiceClient = new BlobServiceClient(sasUrl);
       const containerClient = blobServiceClient.getContainerClient(containerName);
 

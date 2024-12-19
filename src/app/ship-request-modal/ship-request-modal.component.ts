@@ -2180,7 +2180,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   validateInput(event: KeyboardEvent) {
     const inputChar = String.fromCharCode(event.charCode);
-    if (!/^[0-9]*$/.test(inputChar)) {
+    if (!/^[0-9.]*$/.test(inputChar)) {
       event.preventDefault();
     }
   }
@@ -3738,7 +3738,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.shipment.InternationalDetails = {
           ItemInfo: this.shipment.Packages.map(item => {
             return item.ItemsInfo.map((pkg , pkgIndex)=> ({
-              HU: pkg?.HU || '',
+              HU: item?.HU || '',
               ItemNo: pkg?.ItemNo || '',
               ProductNo: pkg?.ProductNo || '',
               Description: pkg?.Description || '',

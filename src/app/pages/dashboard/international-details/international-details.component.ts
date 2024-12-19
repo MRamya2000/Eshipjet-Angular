@@ -14,6 +14,7 @@ export class InternationalDetailsComponent implements OnInit {
   EUCountriesList: any;
   isInternationalFlag: boolean = false;
   countriesOptions: any;
+  disableFieldsFlag: boolean;
   constructor(private dataService: GetAllDataService, private sharedService: SharedService,
     private cdr: ChangeDetectorRef, private defaultLocationService: DefaultLocationService) { }
   @Input() shipment!: any;
@@ -158,6 +159,11 @@ export class InternationalDetailsComponent implements OnInit {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['shipment'] && this.shipment) {
+      if(this.shipment.HeaderInfo.Status == 'Shipped' || this.shipment.HeaderInfo.Status == 'Cancelled' ){
+        this.disableFieldsFlag = true;
+      }else{
+        this.disableFieldsFlag = false;
+      }
       console.log(this.shipment);
       this.packedItems = []; // Reset packedItems
       const internationalHU = this.shipment?.InternationalDetails;
@@ -183,6 +189,7 @@ export class InternationalDetailsComponent implements OnInit {
       for (let i = 0; i < internationalHU?.ItemInfo?.length; i++) {
         const newPackItem = {
           HU: internationalHU?.ItemInfo[i]?.HU ?? '',
+          id: internationalHU?.ItemInfo[i]?.id ?? '',
           licenseNo: internationalHU?.ItemInfo[i]?.LicenseNo ?? '',
           ecc: internationalHU?.ItemInfo[i]?.ECCN ?? '',
           uom: internationalHU?.ItemInfo[i]?.UOM ?? '',
@@ -210,6 +217,7 @@ export class InternationalDetailsComponent implements OnInit {
       if (this.shipment) {
         this.shipment = null;
       }
+      this.disableFieldsFlag = false;
       this.resetForm();
     }
   }

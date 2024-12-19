@@ -37,6 +37,7 @@ export class AdditionalInfoComponent {
   additionalInfo:any;
   defaultLocationDetails: any;
   invoiceNumberFromServiceFlag: boolean = false;
+  disableFieldsFlag: boolean;
 
   constructor(
     private defaultLocationService: DefaultLocationService,
@@ -65,6 +66,12 @@ export class AdditionalInfoComponent {
       this.invoiceNumberFromServiceFlag = false;
     }
     if (changes['shipment'] && this.shipment) {
+      if(this.shipment.HeaderInfo.Status == 'Shipped' || this.shipment.HeaderInfo.Status == 'Cancelled' ){
+        this.disableFieldsFlag = true;
+      }
+      else{
+        this.disableFieldsFlag = false;
+      }
       this.additionalInfo.InsuranceAmount= this.shipment?.HeaderInfo?.InsuranceAmount ?? '';
       this.additionalInfo.InsuranceCurrency= this.shipment?.HeaderInfo?.InsuranceCurrency ?? '';
       this.additionalInfo.Currency= this.shipment?.HeaderInfo?.Currency ?? this.defaultLocationDetails?.Currency;;
@@ -75,6 +82,7 @@ export class AdditionalInfoComponent {
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.resetForm();
       this.invoiceNumberFromServiceFlag = false;
+      this.disableFieldsFlag = false;
     }
   }
 
