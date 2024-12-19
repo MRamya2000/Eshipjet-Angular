@@ -478,7 +478,7 @@
 
                                         <div class="form-group" *ngIf="carrierServiceInputFieldFlag">
                                             <label for="serviceType" class="pt-2 pb-2">Service Name</label>
-                                            <input  id="serviceType" [(ngModel)]="shipment.CarrierDetails.ServiceName" name='selectedCarrierService'  type="text" pInputText class="form-control" />
+                                            <input  id="serviceType" [(ngModel)]="shipment.CarrierDetails.ServiceName" name='selectedCarrierService'  type="text" pInputText class="form-control" maxlength="50"/>
                                         </div>
 
                                         <div *ngIf="!thirdPartyFlag" class="form-group pt-3">

@@ -42,7 +42,7 @@
         <div class="col-3 pt-0" >
           <div class="form-group">
             <label for="serviceType">Service Name</label>
-            <input  id="serviceType" [(ngModel)]="shipment.CarrierDetails.ServiceName" name='selectedCarrierService'  type="text" pInputText class="form-control" [disabled]="disableFieldsFlag" />
+            <input  id="serviceType" [(ngModel)]="shipment.CarrierDetails.ServiceName" name='selectedCarrierService'  type="text" pInputText class="form-control" [disabled]="disableFieldsFlag" maxlength="50"/>
           </div>
         </div>
 
