@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { PrimeNGConfig } from 'primeng/api';
 import { LoadingService } from './services/loading-service.service';
 import { lastValueFrom, Observable } from 'rxjs';
@@ -33,12 +33,17 @@ export class AppComponent implements OnInit {
     private router: Router,
     private xfservice: ERPSHIPService,
     private cookieService: CookieService,
-    private sharedService: SharedService
+    private sharedService: SharedService,
+    private cdr: ChangeDetectorRef
   ) {
-    this.isLoading$ = this.loadingService.loading$;
+    setTimeout(() => {
+      this.isLoading$ = this.loadingService.loading$;
     this.loadingService.updateLoaderText(
       'Please wait....'
     );
+    this.cdr.detectChanges();
+    }, 100);
+  
     try {
       var config: any = localStorage.getItem('configuration');
       var configSettings: any = JSON.parse(config);
