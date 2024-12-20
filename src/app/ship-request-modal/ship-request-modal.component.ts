@@ -491,6 +491,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   // contentHtml: string;
 
+  disableAllFieldsFlag: boolean = false;
+  disableOrderTypeFlag: boolean = false;
+  isClearButtonEnable: boolean = false;
+
 
   constructor(
     private confirmationService: ConfirmationService,
@@ -3611,6 +3615,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
         if (this.parameterId.toString().startsWith('View')) {
           this.isFooterButtonEnable = false;
           this.docNoDisplayFlag = true;
+          this.disableAllFieldsFlag = true;
+          this.isClearButtonEnable = true;
 
         }
         else if (this.parameterId.toString().startsWith('COPY')) {
@@ -3629,6 +3635,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         else if (this.parameterId > -1) {
           this.saveButtontitle = 'Update'
           this.docNoDisplayFlag = true;
+          this.disableOrderTypeFlag = true;
         }
         this.isDataLoaded = true;
       });

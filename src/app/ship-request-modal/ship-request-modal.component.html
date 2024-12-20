@@ -71,7 +71,7 @@
                             <div class="attachment-icon-css">
                                 <img src="../../assets/images/attchment-icon.png" class="attachmentimagecss" />
                                 <p-dropdown class="vertical-align-middle attachment-dropdown"
-                                    [(ngModel)]="shipment.HeaderInfo.FeederSystem" [options]="ErpList" [filter]="true" #erpListDropdown  (onHide)="erpListDropdown.filterValue=''">
+                                    [(ngModel)]="shipment.HeaderInfo.FeederSystem" [options]="ErpList" [filter]="true" #erpListDropdown  (onHide)="erpListDropdown.filterValue=''" [disabled]="disableAllFieldsFlag">
                                 </p-dropdown>
                             </div>
                         </div>
@@ -84,7 +84,7 @@
                             </div>
                             <div class="col-8 pl-0 pr-0">
                                 <p-dropdown id="ordertype" [filter]="true" [options]="OrderTypes" optionLabel="value" optionValue="value"
-                                    [(ngModel)]="shipment.HeaderInfo.DocumentType" #orderTypeDropdown  (onHide)="orderTypeDropdown.filterValue=''">
+                                    [(ngModel)]="shipment.HeaderInfo.DocumentType" #orderTypeDropdown  (onHide)="orderTypeDropdown.filterValue=''" [disabled]="disableAllFieldsFlag || disableOrderTypeFlag">
                                 </p-dropdown>
                             </div>
                         </div>
@@ -100,7 +100,7 @@
                             </div>
                             <div class="col-7 pl-0 pr-0">
                                 <p-dropdown id="shipmenttype" [options]="ShipmentTypes" [filter]="true"
-                                    [(ngModel)]="shipment.HeaderInfo.ShipmentType" (onChange)="onShipmentType()" #shipmentTypeDropdown  (onHide)="shipmentTypeDropdown.filterValue=''">
+                                    [(ngModel)]="shipment.HeaderInfo.ShipmentType" (onChange)="onShipmentType()" #shipmentTypeDropdown  (onHide)="shipmentTypeDropdown.filterValue=''" [disabled]="disableAllFieldsFlag">
                                 </p-dropdown>
                             </div>
                         </div>
@@ -112,7 +112,7 @@
                             </div>
                             <div class="col-8 pl-0 pr-0">
                                 <p-dropdown id="shipmenttype" [options]="categoryOptions" [filter]="true"
-                                    [(ngModel)]="shipment.HeaderInfo.category" #categoryTypeDropdown  (onHide)="categoryTypeDropdown.filterValue=''">
+                                    [(ngModel)]="shipment.HeaderInfo.category" #categoryTypeDropdown  (onHide)="categoryTypeDropdown.filterValue=''" [disabled]="disableAllFieldsFlag">
                                 </p-dropdown>
                             </div>
                         </div>
@@ -129,7 +129,7 @@
                             </div>
                             <div class="col-6 pl-0 pr-0 shipmentdatediv">
                                 <p-calendar class="calendar-sec" [(ngModel)]="shipment.HeaderInfo.ShipDate"
-                                    showIcon="true" />
+                                    showIcon="true" [disabled]="disableAllFieldsFlag"/>
                             </div>
                         </div>
                     </div>
@@ -140,7 +140,7 @@
                             </div>
                             <div class="col-8 pr-0">
                                 <p-dropdown id="requester" [options]="requesterValues" [filter]="true"
-                                [(ngModel)]="shipment.HeaderInfo.Requester" (onChange)="requesterOnChange($event.value)" #requesterDropdown  (onHide)="requesterDropdown.filterValue=''">
+                                [(ngModel)]="shipment.HeaderInfo.Requester" (onChange)="requesterOnChange($event.value)" #requesterDropdown  (onHide)="requesterDropdown.filterValue=''" [disabled]="disableAllFieldsFlag">
                             </p-dropdown>
                             </div>
                                 </div>
@@ -154,8 +154,8 @@
                             </div>
                             <div class="col-4 pr-0 pl-0" style="margin-top: 8px;"> 
                                 <p-checkbox name="RETURN" [(ngModel)]="returnLabelChecked" [binary]="true" id = "returnlabel" [value]="returnLabelChecked" 
-                                    (onChange)="returnLabelCheckbox($event)" ></p-checkbox>                   
-                                <i class="fa fa-2x fa-pencil-square-o" [ngClass]="returnLabelActionCls" (click)="onReturnLblIconClick($event)"></i>
+                                    (onChange)="returnLabelCheckbox($event)" [disabled]="disableAllFieldsFlag"></p-checkbox>                   
+                                <i class="fa fa-2x fa-pencil-square-o" [ngClass]="returnLabelActionCls" (click)="disableAllFieldsFlag ? null : onReturnLblIconClick($event)"></i>
                             
                         </div>
                         </div>
@@ -172,7 +172,7 @@
                     <div class="col-6 pt-0 pb-0 pl-0 pr-0">
                         <!-- Ship from  -->
                          <div class="tab-icon">
-                        <i (click)="showPopupShipTo('ShipTo')" class="fa-regular fa-plus" style="cursor: pointer; margin-left: 10px; font-size: 20px;"></i>
+                        <i (click)="disableAllFieldsFlag ? null : showPopupShipTo('ShipTo')" class="fa-regular fa-plus" style="cursor: pointer; margin-left: 10px; font-size: 20px;"></i>
                          </div>
                         <p-tabView class="shipto-sec" [(activeIndex)]="activeTabIndex">
                             <p-tabPanel header="Ship From">
@@ -184,7 +184,7 @@
                                                 <i class="pi pi-search" style="cursor: pointer;"
                                                     (click)="showPopup('ShipFrom')"></i>
                                                     <input pInputText id="contact" maxlength="35"
-                                                    [(ngModel)]="shipment.ShipFrom.CONTACT" />
+                                                    [(ngModel)]="shipment.ShipFrom.CONTACT" [disabled]="disableAllFieldsFlag"/>
                                             </div>
                                             
                                         </div>
@@ -192,21 +192,21 @@
                                             <label for="addressLine1" class="pt-2 pb-2">Address Line 1</label>
                                             <input pInputText maxlength="35" id="addressLine1"
                                                 class="addressline-txtbox"
-                                                [(ngModel)]="shipment.ShipFrom.ADDRESS_LINE1" />
+                                                [(ngModel)]="shipment.ShipFrom.ADDRESS_LINE1" [disabled]="disableAllFieldsFlag"/>
                                         </div>
                                         <div class="grid m-0 pt-3">
                                             <div class="col-6 pl-0 pt-0">
                                                 <div class="form-group">
                                                     <label for="city" class="pt-2 pb-2">City</label>
                                                     <input pInputText maxlength="35" id="city"
-                                                        [(ngModel)]="shipment.ShipFrom.CITY" />
+                                                        [(ngModel)]="shipment.ShipFrom.CITY" [disabled]="disableAllFieldsFlag"/>
                                                 </div>
                                             </div>
                                             <div class="col-6 pr-0 pl-3 pt-0">
                                                 <div class="form-group">
                                                     <label for="stateFrom" class="pt-2 pb-2">State / Province</label>
                                                     <input pInputText maxlength="3" id="stateFrom"
-                                                        [(ngModel)]="shipment.ShipFrom.STATE" />
+                                                        [(ngModel)]="shipment.ShipFrom.STATE" [disabled]="disableAllFieldsFlag"/>
                                                    
                                                 </div>
                                             </div>
@@ -216,7 +216,7 @@
                                                 <div class="form-group">
                                                     <label for="phone" class="pt-2 pb-2">Phone No</label>
                                                     <input phoneInput pInputText id="phone" maxlength="20"
-                                                        [(ngModel)]="shipment.ShipFrom.PHONE" />
+                                                        [(ngModel)]="shipment.ShipFrom.PHONE" [disabled]="disableAllFieldsFlag"/>
                                                    
                                                 </div>
                                             </div>
@@ -224,7 +224,7 @@
                                                 <div class="form-group">
                                                     <label for="email" class="pt-2 pb-2">Email</label>
                                                     <input emailInput pInputText maxlength="50" id="email"
-                                                        [(ngModel)]="shipment.ShipFrom.EMAIL" />
+                                                        [(ngModel)]="shipment.ShipFrom.EMAIL" [disabled]="disableAllFieldsFlag"/>
                                                 </div>
                                             </div>
                                         </div>
@@ -237,7 +237,7 @@
                                                 <i class="pi pi-search" style="cursor: pointer;"
                                                     (click)="showPopup('ShipFrom')"></i>
                                                 <input maxlength="35" pInputText id="locationFrom"
-                                                    [(ngModel)]="shipment.ShipFrom.COMPANY" />
+                                                    [(ngModel)]="shipment.ShipFrom.COMPANY" [disabled]="disableAllFieldsFlag"/>
                                             </div>
                                             
                                         </div>
@@ -246,21 +246,21 @@
                                             <label for="addressLine2" class="pt-2 pb-2">Address Line 2</label>
                                             <input pInputText id="addressLine2" maxlength="35"
                                                 class="addressline-txtbox"
-                                                [(ngModel)]="shipment.ShipFrom.ADDRESS_LINE2" />
+                                                [(ngModel)]="shipment.ShipFrom.ADDRESS_LINE2" [disabled]="disableAllFieldsFlag"/>
                                         </div>
                                         <div class="grid m-0 pt-3">
                                             <div class="col-6 pl-0 pt-0">
                                                 <div class="form-group">
                                                     <label for="Zipcode" class="pt-2 pb-2">Zip / Postal Code</label>
                                                     <input pInputText id="Zipcode" maxlength="15"
-                                                        [(ngModel)]="shipment.ShipFrom.ZIPCODE" />
+                                                        [(ngModel)]="shipment.ShipFrom.ZIPCODE" [disabled]="disableAllFieldsFlag"/>
                                                 </div>
                                             </div>
                                             <div class="col-6 pr-0 pt-0 pl-3">
                                                 <div class="form-group">
                                                     <label for="countryFrom" class="pt-2 pb-2">Country</label>
                                                     <p-dropdown [options]="countries" [filter]="true"
-                                                        [(ngModel)]="shipment.ShipFrom.COUNTRY" #countryFromDropdown  (onHide)="countryFromDropdown.filterValue=''"></p-dropdown>
+                                                        [(ngModel)]="shipment.ShipFrom.COUNTRY" #countryFromDropdown  (onHide)="countryFromDropdown.filterValue=''" [disabled]="disableAllFieldsFlag"></p-dropdown>
                                                 </div>
                                             </div>
                                         </div>
@@ -270,7 +270,7 @@
                                                     <label for="addressTypeFrom" class="pt-2 pb-2">Address Type</label>
                                                     <p-dropdown [options]="addressTypes" optionLabel="label"
                                                         optionValue="value" [filter]="true"
-                                                        [(ngModel)]="shipment.ShipFrom.AddressType" #addressTypeFromDropdown  (onHide)="addressTypeFromDropdown.filterValue=''"></p-dropdown>
+                                                        [(ngModel)]="shipment.ShipFrom.AddressType" #addressTypeFromDropdown  (onHide)="addressTypeFromDropdown.filterValue=''" [disabled]="disableAllFieldsFlag"></p-dropdown>
                                                 </div>
                                             </div>
                                             <div class="col-3 pt-0 pr-0 pl-2">
@@ -278,7 +278,7 @@
                                                     <label for="RFID Tag" class="pt-2 pb-2">RFID</label>
 
                                                     <label class="rfidcheckbox">
-                                                        <input type="checkbox" [(ngModel)]="rfIdShipFrom">
+                                                        <input type="checkbox" [(ngModel)]="rfIdShipFrom" [disabled]="disableAllFieldsFlag">
                                                         <span class="checkmark"></span>
                                                     </label>
                                                 </div>
@@ -297,7 +297,7 @@
                                                     <i class="pi pi-search" style="cursor: pointer;"
                                                         (click)="showPopup('ShipTo')"></i>
                                                         <input pInputText id="displayName" maxlength="35"
-                                                        [(ngModel)]="shipment.ShipTo.CONTACT" (ngModelChange)="onFieldChange($event)" />
+                                                        [(ngModel)]="shipment.ShipTo.CONTACT" (ngModelChange)="onFieldChange($event)" [disabled]="disableAllFieldsFlag"/>
                                                 </div>
                                         </div>
                                         <div class="form-group pt-3">
@@ -305,21 +305,21 @@
                                             </label>
                                             <input pInputText maxlength="35" (ngModelChange)="onFieldChange($event)"  id="addressLine1"
                                                 class="addressline-txtbox"
-                                                [(ngModel)]="shipment.ShipTo.ADDRESS_LINE1" />
+                                                [(ngModel)]="shipment.ShipTo.ADDRESS_LINE1" [disabled]="disableAllFieldsFlag"/>
                                         </div>
                                         <div class="grid m-0 pt-3">
                                             <div class="col-6 pl-0 pt-0 ">
                                                 <div class="form-group">
                                                     <label class="shipto_labels pt-2 pb-2" for="city">City </label>
                                                     <input pInputText maxlength="35" id="city" (ngModelChange)="onFieldChange($event)" 
-                                                        [(ngModel)]="shipment.ShipTo.CITY" />
+                                                        [(ngModel)]="shipment.ShipTo.CITY" [disabled]="disableAllFieldsFlag"/>
                                                 </div>
                                             </div>
                                             <div class="col-6  pr-0 pt-0 pl-3">
                                                 <div class="form-group">
                                                     <label class="shipto_labels pt-2 pb-2" for="stateTo">State / Province </label>
                                                     <input pInputText maxlength="3" id="stateTo" (ngModelChange)="onFieldChange($event)" 
-                                                        [(ngModel)]="shipment.ShipTo.STATE" />
+                                                        [(ngModel)]="shipment.ShipTo.STATE" [disabled]="disableAllFieldsFlag"/>
                                                    
                                                 </div>
                                             </div>
@@ -330,14 +330,14 @@
                                                 <div class="form-group">
                                                     <label class="shipto_labels pt-2 pb-2" for="phone">Phone No </label>
                                                     <input phoneInput pInputText id="phone" maxlength="20" (ngModelChange)="onFieldChange($event)" 
-                                                        [(ngModel)]="shipment.ShipTo.PHONE" />
+                                                        [(ngModel)]="shipment.ShipTo.PHONE" [disabled]="disableAllFieldsFlag"/>
                                                 </div>
                                             </div>
                                             <div class="col-6 pr-0 pt-0 pl-3">
                                                 <div class="form-group">
                                                     <label class="shipto_labels pt-2 pb-2" for="email">Email </label>
                                                     <input emailInput pInputText id="email" maxlength="50" (ngModelChange)="onFieldChange($event)" 
-                                                        [(ngModel)]="shipment.ShipTo.EMAIL" />
+                                                        [(ngModel)]="shipment.ShipTo.EMAIL" [disabled]="disableAllFieldsFlag"/>
                                                   
                                                 </div>
                                             </div>
@@ -353,7 +353,7 @@
                                                 <i class="pi pi-search" style="cursor: pointer;"
                                                     (click)="showPopup('ShipTo')"></i>
                                                 <input pInputText maxlength="35" id="companyNameTo" (ngModelChange)="onFieldChange($event)" 
-                                                    [(ngModel)]="shipment.ShipTo.COMPANY" />
+                                                    [(ngModel)]="shipment.ShipTo.COMPANY" [disabled]="disableAllFieldsFlag"/>
                                             </div>
                                         </div>
                                         
@@ -362,7 +362,7 @@
                                             </label>
                                             <input pInputText id="addressLine2" maxlength="35" (ngModelChange)="onFieldChange($event)" 
                                                 class="addressline-txtbox"
-                                                [(ngModel)]="shipment.ShipTo.ADDRESS_LINE2" />
+                                                [(ngModel)]="shipment.ShipTo.ADDRESS_LINE2" [disabled]="disableAllFieldsFlag"/>
                                         </div>
                                         <!--  -->
                                         <div class="grid m-0 pt-3">
@@ -371,7 +371,7 @@
                                                     <label class="shipto_labels pt-2 pb-2" for="Zipcode">Zip / Postal Code
                                                     </label>
                                                     <input pInputText id="Zipcode" maxlength="15" (ngModelChange)="onFieldChange($event)" 
-                                                        [(ngModel)]="shipment.ShipTo.ZIPCODE" />
+                                                        [(ngModel)]="shipment.ShipTo.ZIPCODE" [disabled]="disableAllFieldsFlag"/>
                                                 </div>
 
                                             </div>
@@ -380,7 +380,7 @@
                                                     <label class="shipto_labels pt-2 pb-2" for="countryTo">Country
                                                     </label>
                                                     <p-dropdown [options]="countries" (ngModelChange)="onFieldChange($event)"  [filter]="true"
-                                                        [(ngModel)]="shipment.ShipTo.COUNTRY" #countryToDropdown  (onHide)="countryToDropdown.filterValue=''"></p-dropdown>
+                                                        [(ngModel)]="shipment.ShipTo.COUNTRY" #countryToDropdown  (onHide)="countryToDropdown.filterValue=''" [disabled]="disableAllFieldsFlag"></p-dropdown>
                                                 </div>
                                             </div>
                                         </div>
@@ -391,14 +391,14 @@
                                                     <label class="shipto_labels pt-2 pb-2" for="addressTypeFrom">Address Type</label>
                                                     <p-dropdown [options]="addressTypes" optionLabel="label" (ngModelChange)="onFieldChange($event)" 
                                                         optionValue="value" [filter]="true"
-                                                        [(ngModel)]="shipment.ShipTo.AddressType" #addressTypeToDropdown  (onHide)="addressTypeToDropdown.filterValue=''"></p-dropdown>
+                                                        [(ngModel)]="shipment.ShipTo.AddressType" #addressTypeToDropdown  (onHide)="addressTypeToDropdown.filterValue=''" [disabled]="disableAllFieldsFlag"></p-dropdown>
                                                 </div>
                                             </div>
                                             <div class="col-3 pt-0 pr-0 pl-2">
                                                 <div class="form-group">
                                                     <label for="RFID Tag" class="pt-2 pb-2">RFID</label>
                                                     <label class="rfidcheckbox">
-                                                        <input type="checkbox" [(ngModel)]="rfIdShipTO" (ngModelChange)="onFieldChange($event)" >
+                                                        <input type="checkbox" [(ngModel)]="rfIdShipTO" (ngModelChange)="onFieldChange($event)" [disabled]="disableAllFieldsFlag">
                                                         <span class="checkmark"></span>
                                                     </label>
                                                 </div>
@@ -422,7 +422,7 @@
                                             <label for="shipMethod" class="pt-2 pb-2">Ship Method</label>
                                             <p-dropdown id="shipMethod" [options]="carriers" (ngModelChange)="onFieldChange($event)" 
                                                 [(ngModel)]="shipment.CarrierDetails.Carrier" [filter]="true"
-                                                (onChange)="processChange(this.shipment.CarrierDetails['Carrier'])" #carriersDropdown  (onHide)="carriersDropdown.filterValue=''"></p-dropdown>
+                                                (onChange)="processChange(this.shipment.CarrierDetails['Carrier'])" #carriersDropdown  (onHide)="carriersDropdown.filterValue=''" [disabled]="disableAllFieldsFlag"></p-dropdown>
                                         </div>
                                         
                                         <ng-container *ngIf="carrierServiceInputFieldFlag">
@@ -430,11 +430,11 @@
                                                 <div class="form-group pt-3 px-1" style="width: 50%;">
                                                 <label for="accountNumber" class="pt-2 pb-2">Account No</label>
                                                 <input id="accountNumber" type="text" pInputText maxlength="30" (ngModelChange)="onFieldChange($event)" 
-                                                    [(ngModel)]="shipment.CarrierDetails.ShippingAccount" /> 
+                                                    [(ngModel)]="shipment.CarrierDetails.ShippingAccount" [disabled]="disableAllFieldsFlag"/> 
                                             </div>
                                             <div class="form-group pt-3 px-1" style="width: 50%;">
                                                 <label for="Freight">Freight</label>
-                                                <input  id="Freight" type="number" step="0.1" (keypress)="validateInput($event)"  min="0" pInputText class="form-control" />
+                                                <input  id="Freight" type="number" step="0.1" (keypress)="validateInput($event)"  min="0" pInputText class="form-control" [disabled]="disableAllFieldsFlag"/>
                                               </div>
                                             </div>
                                             
@@ -443,14 +443,14 @@
                                         <div class="form-group pt-3" *ngIf="!carrierServiceInputFieldFlag">
                                             <label for="accountNumber" class="pt-2 pb-2">Account No</label>
                                             <input id="accountNumber" type="text" pInputText maxlength="30" (ngModelChange)="onFieldChange($event)" 
-                                                [(ngModel)]="shipment.CarrierDetails.ShippingAccount" /> 
+                                                [(ngModel)]="shipment.CarrierDetails.ShippingAccount" [disabled]="disableAllFieldsFlag"/> 
                                         </div>
                                        
                                         <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
                                             <label for="costCenter" class="pt-2 pb-2">Cost Center</label>
                                             <p-dropdown id="costCenter" [options]="costCenters"
                                                 optionValue="description" optionLabel="description" [filter]="true"
-                                                [(ngModel)]="shipment.CarrierDetails.CostCenter" #costCenterDropdown  (onHide)="costCenterDropdown.filterValue=''"></p-dropdown>
+                                                [(ngModel)]="shipment.CarrierDetails.CostCenter" #costCenterDropdown  (onHide)="costCenterDropdown.filterValue=''" [disabled]="disableAllFieldsFlag"></p-dropdown>
                                         </div>
                                        
                                         <div *ngIf="thirdPartyFlag" class="pt-2 pb-2" style="display: ruby;">
@@ -458,12 +458,12 @@
                                                 <label for="costCenter" class="pt-2 pb-2">Cost Center</label>
                                                 <p-dropdown id="costCenter" [options]="costCenters"
                                                     optionValue="description" optionLabel="description" [filter]="true"
-                                                    [(ngModel)]="shipment.CarrierDetails.CostCenter" #costCenterDropdown  (onHide)="costCenterDropdown.filterValue=''"></p-dropdown>
+                                                    [(ngModel)]="shipment.CarrierDetails.CostCenter" #costCenterDropdown  (onHide)="costCenterDropdown.filterValue=''" [disabled]="disableAllFieldsFlag"></p-dropdown>
                                             </div>
                                             <div class="pt-3 px-1" style="width: 50%;">
                                                 <label for="poNo" class="pt-2 pb-2">PO No</label>
                                                 <input id="poNo" type="text" pInputText maxlength="50"
-                                                    [(ngModel)]="shipment.CarrierDetails.PoNo" />
+                                                    [(ngModel)]="shipment.CarrierDetails.PoNo" [disabled]="disableAllFieldsFlag"/>
                                             </div>
                                                 
                                         </div>
@@ -473,51 +473,51 @@
                                             <label for="serviceType" class="pt-2 pb-2">Service Name</label>
                                             <p-dropdown id="serviceType" [options]="ServiceList"  optionLabel="ServiceName" optionValue="ServiceCode" [filter]="true"
                                                 [(ngModel)]="shipment.CarrierDetails.ServiceName" placeholder="Select" #serviceNameDropdown 
-                                                 (onHide)="serviceNameDropdown.filterValue=''"></p-dropdown>
+                                                 (onHide)="serviceNameDropdown.filterValue=''" [disabled]="disableAllFieldsFlag"></p-dropdown>
                                         </div>
 
                                         <div class="form-group" *ngIf="carrierServiceInputFieldFlag">
                                             <label for="serviceType" class="pt-2 pb-2">Service Name</label>
-                                            <input  id="serviceType" [(ngModel)]="shipment.CarrierDetails.ServiceName" name='selectedCarrierService'  type="text" pInputText class="form-control" maxlength="50"/>
+                                            <input  id="serviceType" [(ngModel)]="shipment.CarrierDetails.ServiceName" name='selectedCarrierService'  type="text" pInputText class="form-control" maxlength="50" [disabled]="disableAllFieldsFlag"/>
                                         </div>
 
                                         <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
                                             <label for="paymentType" class="pt-2 pb-2">Payment Type</label>
                                             <p-dropdown id="paymentType" [options]="paymentTypes" [filter]="true"
-                                                [(ngModel)]="shipment.CarrierDetails.PaymentType" (onChange)=paymentTypeOnChange($event.value) #paymentTypeDropdown  (onHide)="paymentTypeDropdown.filterValue=''"></p-dropdown>
+                                                [(ngModel)]="shipment.CarrierDetails.PaymentType" (onChange)=paymentTypeOnChange($event.value) #paymentTypeDropdown  (onHide)="paymentTypeDropdown.filterValue=''" [disabled]="disableAllFieldsFlag"></p-dropdown>
                                         </div>
                                         
                                         <div *ngIf="thirdPartyFlag" class="form-group pt-3" style="display: ruby;">
                                             <div class="pt-3 px-1" style="width: 50%;">
                                                 <label for="paymentType" class="pt-2 pb-2">Payment Type</label>
                                             <p-dropdown id="paymentType" [options]="paymentTypes" [filter]="true"
-                                                [(ngModel)]="shipment.CarrierDetails.PaymentType" (onChange)=paymentTypeOnChange($event.value)></p-dropdown>
+                                                [(ngModel)]="shipment.CarrierDetails.PaymentType" (onChange)=paymentTypeOnChange($event.value) [disabled]="disableAllFieldsFlag"></p-dropdown>
                                             </div>
                                             <div class="pt-3 px-1" style="width: 50%;">
                                                 <label for="BillingAccount" class="pt-2 pb-2">Billing Account No</label>
                                                 <input id="BillingAccount" type="text" pInputText maxlength="30"
-                                                    [(ngModel)]="shipment.CarrierDetails.BillingAccount" />
+                                                    [(ngModel)]="shipment.CarrierDetails.BillingAccount" [disabled]="disableAllFieldsFlag"/>
                                             </div>
                                                 
                                         </div>
                                         <div *ngIf="!thirdPartyFlag" class="form-group pt-3">
                                             <label for="poNo" class="pt-2 pb-2">PO No</label>
                                             <input id="poNo" type="text" pInputText maxlength="50"
-                                                [(ngModel)]="shipment.CarrierDetails.PoNo" />
+                                                [(ngModel)]="shipment.CarrierDetails.PoNo" [disabled]="disableAllFieldsFlag"/>
                                         </div>
                                         <div *ngIf="thirdPartyFlag" class="form-group pt-3" style="display: ruby;">
                                             <div class="pt-3 px-1" style="width: 50%;">
                                                 <label class="shipto_labels pt-2 pb-2" for="Zipcode">Zip / Postal Code
                                                 </label>
                                                 <input pInputText id="Zipcode" maxlength="15"
-                                                    [(ngModel)]="shipment.CarrierDetails.BillingZipCode " />
+                                                    [(ngModel)]="shipment.CarrierDetails.BillingZipCode " [disabled]="disableAllFieldsFlag"/>
                                             </div>
                                        
                                             <div class="pt-3 px-1" style="width: 50%;">
                                                 <label class="shipto_labels pt-2 pb-2" for="countryTo">Country
                                                 </label>
                                                 <p-dropdown [options]="countries"
-                                                    [(ngModel)]="shipment.CarrierDetails.BillingCountry"></p-dropdown>
+                                                    [(ngModel)]="shipment.CarrierDetails.BillingCountry" [disabled]="disableAllFieldsFlag"></p-dropdown>
                                             </div>
                                         </div>
                                     </div>
@@ -526,7 +526,7 @@
                                     <div class="form-group">
                                         <label for="notes" class="pt-0 pb-2">Special Instructions</label>
                                         <textarea maxlength="200" id="notes" rows="4" class="special-txtbox"
-                                            pInputTextarea [(ngModel)]="shipment.CarrierDetails.Note"></textarea>
+                                            pInputTextarea [(ngModel)]="shipment.CarrierDetails.Note" [disabled]="disableAllFieldsFlag"></textarea>
                                     </div>
                                 </div>
                             </p-tabPanel>
@@ -603,7 +603,7 @@
                                                             <div class="dimensionDropdown"><p-dropdown
                                                                     [(ngModel)]="product[col.fieldName]"
                                                                     [options]="dimensionOptionsTable" [editable]="true"
-                                                                    appendTo="body" (input)="dimensionValidateInput($event,rowIndex)"
+                                                                    appendTo="body" (input)="dimensionValidateInput($event,rowIndex)" [disabled]="disableAllFieldsFlag"
                                                                     placeholder="Select / Add Dimensions" optionLabel="diaplayValue" optionValue="diaplayValue">
                                                                 </p-dropdown>
                                                                 <i class="pi pi-plus"
@@ -617,46 +617,46 @@
                                                         <input *ngSwitchCase="'Quantity'" pInputText type="number"
                                                             min="0" (keypress)="validateInput($event)"
                                                             [(ngModel)]="product[col.fieldName]"
-                                                            style="text-align: right !important; width: 100%; box-sizing: border-box;" />
+                                                            style="text-align: right !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag" />
                                                         <input *ngSwitchCase="'UnitCost'" pInputText type="number" min="0" step="0.01"
                                                         (keypress)="validateInputWeight($event)" [(ngModel)]="product[col.fieldName]"
-                                                        style="text-align: right !important; width: 100%; box-sizing: border-box;" />
+                                                        style="text-align: right !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag"/>
                                                         <input *ngSwitchCase="'UnitWeight'" pInputText type="number" min="0" step="0.01"
                                                             (keypress)="validateInputWeight($event)" [(ngModel)]="product[col.fieldName]"
-                                                            style="text-align: right !important; width: 100%; box-sizing: border-box;" />
+                                                            style="text-align: right !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag"/>
                                                         <input *ngSwitchCase="'Balance'" pInputText type="number" min="0"
                                                         (keypress)="validateInputWeight($event)" [(ngModel)]="product[col.fieldName]"
-                                                        style="text-align: right !important; width: 100%; box-sizing: border-box;" />
+                                                        style="text-align: right !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag" />
                                                         <input *ngSwitchCase="'Partial'" pInputText type="number" min="0" step="0.01"
                                                         (keypress)="validateInputWeight($event)" [(ngModel)]="product[col.fieldName]"
-                                                            style="text-align: right !important; width: 100%; box-sizing: border-box;" />
+                                                            style="text-align: right !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag"/>
                                                         <input *ngSwitchCase="'ProductNo'" pInputText maxlength="30"
                                                             [(ngModel)]="product[col.fieldName]"
-                                                            style="text-align: left !important; width: 100%; box-sizing: border-box;" />
+                                                            style="text-align: left !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag"/>
                                                         <input *ngSwitchCase="'Description'" pInputText maxlength="100"
                                                             [(ngModel)]="product[col.fieldName]"
-                                                            style="text-align: left !important; width: 100%; box-sizing: border-box;" />
+                                                            style="text-align: left !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag"/>
                                                         <input *ngSwitchCase="'HTSCode'" pInputText maxlength="15"
                                                             [(ngModel)]="product[col.fieldName]"
-                                                            style="text-align: left !important; width: 100%; box-sizing: border-box;" />
+                                                            style="text-align: left !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag"/>
                                                             
                                                         <input *ngSwitchCase="'Currency'" pInputText maxlength="3"
                                                         [(ngModel)]="product[col.fieldName]"
-                                                        style="text-align: left !important; width: 100%; box-sizing: border-box;" />
+                                                        style="text-align: left !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag"/>
 
                                                         <p-dropdown  *ngSwitchCase="'CountryofMFR'" optionValue="value" [(ngModel)]="product[col.fieldName]" 
                                                             [options]="countries" id="CountryofMFR" optionLabel="label"  [filter]="true" appendTo="body"
-                                                            [disabled]="isDisabled" #CountryofMFRDropdown  (onHide)="CountryofMFRDropdown.filterValue=''">
+                                                            [disabled]="isDisabled" #CountryofMFRDropdown  (onHide)="CountryofMFRDropdown.filterValue=''" [disabled]="disableAllFieldsFlag">
                                                         </p-dropdown>
 
                                                         <p-dropdown  *ngSwitchCase="'UOM'" optionValue="value" [(ngModel)]="product[col.fieldName]" 
                                                         [options]="UON_Options" id="UOM" optionLabel="label"  [filter]="true" appendTo="body"
-                                                            [disabled]="isDisabled" #UOMDropdown  (onHide)="UOMDropdown.filterValue=''">
+                                                            [disabled]="isDisabled" #UOMDropdown  (onHide)="UOMDropdown.filterValue=''" [disabled]="disableAllFieldsFlag">
                                                         </p-dropdown>
 
                                                         <div *ngSwitchDefault class="overflow-container">
                                                             <input pInputText [(ngModel)]="product[col.fieldName]"
-                                                                style="text-align: left !important; width: 100%; box-sizing: border-box;" />
+                                                                style="text-align: left !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag"/>
                                                         </div>
                                                     </ng-container>
                                                 </ng-template>
@@ -668,8 +668,8 @@
                                     </ng-container>
 
                                     <!-- Actions Column -->
-                                    <td [ngStyle]="{ 'width': '80px'}">
-                                        <img (click)="confirmDelete(rowIndex)" class="btn-img"
+                                    <td [ngStyle]="{ 'width': '80px'}" [class.disabled]="disableAllFieldsFlag">
+                                        <img (click)="disableAllFieldsFlag ? null : confirmDelete(rowIndex)" class="btn-img" 
                                             src="../../assets/icon/material-symbols_delete-outline.png">
                                     </td>
                                 </tr>
@@ -678,7 +678,7 @@
                     </div>
                 </div>
                 <div class="col-12 pl-3">
-                    <button class="btn-addressbook" (click)="openProductDialog()"> Add Product </button>
+                    <button class="btn-addressbook" (click)="disableAllFieldsFlag ? null : openProductDialog()"> Add Product </button>
                 </div>
                 <!-- Product Information Dialog -->
                 <p-dialog showHeader="false" [(visible)]="displayProductDialog" [modal]="true" [style]="{width: '60vw'}"
