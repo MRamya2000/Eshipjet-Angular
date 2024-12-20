@@ -76,7 +76,8 @@ export class CopilotchatbotService {
       "formname": "profile",
       "type":"modules",
       "defaultmodules": [
-        "eucountrylist"
+        "eucountrylist",
+        "location"
       ]
     }
 
@@ -670,7 +671,6 @@ export class CopilotchatbotService {
     };
     const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
     // const url = `http://localhost:3000/shippercopilotai/execute-query`;
-
     // Call the Node.js API (localhost) without a token
     return this.http.post<any>(url, body, { headers });
     // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
@@ -1278,6 +1278,19 @@ export class CopilotchatbotService {
               Address: ${data[0].details.ShipTo.ADDRESS_LINE1}, ${data[0].details.ShipTo.CITY}, ${data[0].details.ShipTo.STATE}, ${data[0].details.ShipTo.COUNTRY}, ${data[0].details.ShipTo.ZIPCODE}
               Email: ${data[0].details.ShipTo.EMAIL}
               Phone: ${data[0].details.ShipTo.PHONE}`;
+          const soldTo = `
+              SoldTo :
+              CITY: ${data[0].details.ShipTo.CITY},
+              EMAIL: ${data[0].details.ShipTo.EMAIL},
+              PHONE: ${data[0].details.ShipTo.PHONE},
+              STATE: ${data[0].details.ShipTo.STATE},
+              COMPANY: ${data[0].details.ShipTo.COMPANY},
+              CONTACT: ${data[0].details.ShipTo.CONTACT},
+              COUNTRY: ${data[0].details.ShipTo.COUNTRY},
+              ZIPCODE: ${data[0].details.ShipTo.ZIPCODE},
+              ADDRESS_LINE1: ${data[0].details.ShipTo.ADDRESS_LINE1},
+              ADDRESS_LINE2: ${data[0].details.ShipTo.CITY},
+              ADDRESS_LINE3: ""`;
 
           const shipFrom = `
               Ship From:
@@ -1301,7 +1314,7 @@ export class CopilotchatbotService {
               Product No: ${pkg.ItemsInfo[0].ProductNo}
               Quantity: ${pkg.ItemsInfo[0].Quantity}\n`;
           });
-
+          
           let resmsg = `Order Status: Shipped\n
               ${shipTo}\n
               ${shipFrom}\n
@@ -1609,7 +1622,7 @@ export class CopilotchatbotService {
           //partialQuantity: product.balanceQuantity,
         })),
         SpecialServices: {},
-        Weightunits: "LBS", // Set the total weight, rounded to 2 decimal places
+        Weightunits: "LB", // Set the total weight, rounded to 2 decimal places
         id: this.idforHU,
         IsInternal: true,
       };
@@ -1664,13 +1677,13 @@ export class CopilotchatbotService {
                     res.ItemsInfo?.[0]?.Dimension, // Add dimension from response if available
               PackageSpecialServiceTyeps: [],
             }));
-
             const shipFromCountry = shipmentData.ShipFrom.COUNTRY;
             const shipToCountry = shipmentData.ShipTo.COUNTRY;
             const countryCheck = !(this.defaultData.eucountrylist.includes(shipFromCountry) && this.defaultData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
             if(countryCheck) {
               let CustomDecVal = 0;
-              shipmentData?.Items.forEach(item => {
+              let items = (shipmentData?.Items || shipmentData?.Packages[0]?.ItemsInfo);
+              items.forEach(item => {
                 const quantity = parseFloat(item.Quantity);
                 const unitValue = parseFloat(item.UnitCost);
                 if (quantity && unitValue) {
@@ -1734,8 +1747,23 @@ export class CopilotchatbotService {
               }
               console.log('internationalDetails',internationalDetails);
               shipmentData.InternationalDetails = internationalDetails;
+              shipmentData.HeaderInfo.IsDutiable = true;
             }
-
+            const currencyArr = this.defaultData.location.map((item)=>{
+              if(item.Country === shipToCountry){
+                return item.Currency;
+              }  
+            })
+            shipmentData.HeaderInfo.Currency = currencyArr[0];
+            shipmentData.HeaderInfo.ERP = "Ship Request / Label";
+            shipmentData.HeaderInfo.TotalWeight = totalWeight.toFixed(2);
+            shipmentData.HeaderInfo.InsuranceAmount = "";
+            shipmentData.HeaderInfo.InsuranceCurrency = "";
+            shipmentData.HeaderInfo.Incoterm = "DDU";
+            shipmentData.HeaderInfo.Notes =  "";
+            shipmentData.HeaderInfo.Description = "";
+            shipmentData.HeaderInfo.SONumber = "";
+            shipmentData.HeaderInfo.PONumber = "",
             // Copying current shipment data
             console.log(shipmentData);
             // Append the new packages to the existing Packages
@@ -1819,7 +1847,7 @@ export class CopilotchatbotService {
         })),
         SpecialServices: {},
         Weight: totalWeight.toFixed(2), // Set the total weight, rounded to 2 decimal places
-        Weightunits: "LB",
+        Weightunits: "LBS",
         id: this.idforHU,
         HU: this.idforHU,
         IsInternal: true,
@@ -1875,12 +1903,15 @@ export class CopilotchatbotService {
               Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension,
               PackageSpecialServiceTyeps: []
             }];
+            
             const shipFromCountry = shipmentData.ShipFrom.COUNTRY;
             const shipToCountry = shipmentData.ShipTo.COUNTRY;
             const countryCheck = !(this.defaultData.eucountrylist.includes(shipFromCountry) && this.defaultData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
             if(countryCheck) {
               let CustomDecVal = 0;
-              shipmentData?.Items.forEach(item => {
+              //res.HU
+              let items = (shipmentData?.Items || shipmentData?.Packages[0]?.ItemsInfo);
+              items.forEach(item => {
                 const quantity = parseFloat(item.Quantity);
                 const unitValue = parseFloat(item.UnitCost);
                 if (quantity && unitValue) {
@@ -1937,15 +1968,30 @@ export class CopilotchatbotService {
                 ReasonforExport: "SOLD",
                 FreightForwarderTax: '',
                 Permit: '',
-                CustomDecVal: CustomDecVal.toFixed(3) ?? 0,
+                CustomDecVal: CustomDecVal?.toFixed(3) ?? 0,
                 compliStatement: '',
                 documentsContentType: '',
-                InvoiceNumber: shipmentData.HeaderInfo.DocumentNumber || msg || ''
+                InvoiceNumber: shipmentData?.HeaderInfo?.DocumentNumber || msg || ''
               }
               console.log('internationalDetails',internationalDetails);
               shipmentData.InternationalDetails = internationalDetails;
-            } 
-
+              shipmentData.HeaderInfo.IsDutiable = true;
+            }
+            const currencyArr = this.defaultData.location.map((item)=>{
+              if(item.Country === shipToCountry){
+                return item.Currency;
+              }  
+            })
+            shipmentData.HeaderInfo.Currency = currencyArr[0];
+            shipmentData.HeaderInfo.ERP = "Ship Request / Label";
+            shipmentData.HeaderInfo.TotalWeight = totalWeight.toFixed(2);
+            shipmentData.HeaderInfo.InsuranceAmount = "";
+            shipmentData.HeaderInfo.InsuranceCurrency = "";
+            shipmentData.HeaderInfo.Incoterm = "DDU";
+            shipmentData.HeaderInfo.Notes =  "";
+            shipmentData.HeaderInfo.Description = "";
+            shipmentData.HeaderInfo.SONumber = "";
+            shipmentData.HeaderInfo.PONumber = "",
             // Copying current shipment data
             console.log(shipmentData);
             // Append the new packages to the existing Packages
@@ -2209,6 +2255,7 @@ export class CopilotchatbotService {
         "carrieraccounts"
       ]
     }
+    
     this.xfservice.getLocationMasterDefaultData(req).subscribe((data) => {
       this.LocationMasterData = data;
 
@@ -2292,6 +2339,10 @@ export class CopilotchatbotService {
                   : account.CarrierName;
 
               // Create a customized `rateRequest` for each carrier
+              if(shipment?.HeaderInfo?.Status.toLowerCase() === 'shipped'){
+                delete rateRequest[0].shippingCharges;
+                delete rateRequest[0].shippingDocuments;
+              }
               const request = {
                 ...rateRequest[0], // Clone the base request object
                 CarrierDetails: {
@@ -2387,135 +2438,17 @@ export class CopilotchatbotService {
                     ),
                   ]);
 
-                  // const updateJsonArr = this.FreightShopResult
-                  // const keys = Object.keys(updateJsonArr[1]);
-
-                  // const alignmentKeys = keys.reduce((acc, key) => {
-                  //   // Check if all values for this key are numeric
-                  //   const isNumeric = updateJsonArr.every((item) =>
-                  //     this.isNumber(item[key])
-                  //   );
-                  //   if (isNumeric) {
-                  //     acc[key] = true; // Store alignment as 'right' for numeric keys
-                  //   } else {
-                  //     acc[key] = false; // Default to 'left' alignment for non-numeric keys
-                  //   }
-                  //   return acc;
-                  // }, {});
-
-                  // this.calculateWidthsAndEmit(updateJsonArr,'copilot-simple-json-array');
-                  // const columnWidth = this.utilityService.calculateColumnWidths(updateJsonArr);
-                  // // Calculate the width of the first five columns, or fewer if not available
-                  // // const firstFiveColumnWidth = keys.slice(0, 5).reduce((totalWidth, key) => {
-                  // //   return totalWidth + (columnWidth[key] || 0); // Only add width if it exists
-                  // // }, 0);
-                  // const botMessage = new Message(
-                  //   'bot',
-                  //   {
-                  //     keys: keys,
-                  //     content: updateJsonArr,
-                  //     copilotInputMsg: 'Rate Response',
-                  //     columnWidths: columnWidth,
-                  //     alignmentKeys: alignmentKeys,
-                  //     // firstFiveColumnWidth: firstFiveColumnWidth
-                  //   },
-                  //   'copilot-simple-json-array'
-                  // );
-                  // setTimeout(() => {
-                  //   this.conversation.next([botMessage]);
-                  // }, 1000);
+                  
                 }, 0);
                 console.log('Combined Responses:', this.FreightShopResult);
 
-                // Further processing for matched and unmatched items
-                // this.FreightShopResult = this.FreightShopResult.filter((item) => {
-                //     const isMatched = this.carrierServices.some(
-                //         (carrier) =>
-                //             carrier.CarrierName === item.Carrier &&
-                //             carrier.ServiceCode === item.serviceCode
-                //     );
-
-                //     if (isMatched) {
-                //         this.matchedArray.push(item);
-                //     } else {
-                //         this.unmatchedArray.push(item);
-                //     }
-
-                //     return isMatched; // Keep only matched items in FreightShopResult
-                // });
-
-                // console.log("Matched Array:", this.matchedArray);
-                // console.log("Unmatched Array:", this.unmatchedArray);
-
-                // Update minimum freight after successful response
-                // this.updateMinFreight();
+                
               })
               .catch((error) => {
                 console.error('Error in processing rate requests:', error);
                 // Handle error here if necessary
               });
-            //     Promise.all(rateRequests).then((responses: any[]) => {
-            //     // Flatten the array of arrays into a single array
-            //     this.FreightShopResult = responses.reduce((acc, response) => acc.concat(response), []);
-            //     console.log('Combined Responses:', this.FreightShopResult);
-
-            //     // Filter and separate matched and unmatched responses
-            //     // this.FreightShopResult = this.FreightShopResult.filter((item) => {
-            //     //     const isMatched = this.carrierServices.some(
-            //     //         (carrier) =>
-            //     //             carrier.CarrierName === item.Carrier &&
-            //     //             carrier.ServiceCode === item.serviceCode
-            //     //     );
-
-            //     //     if (isMatched) {
-            //     //         this.matchedArray.push(item);
-            //     //     } else {
-            //     //         this.unmatchedArray.push(item);
-            //     //     }
-
-            //     //     return isMatched; // Keep only matched items in FreightShopResult
-            //     // });
-
-            //     // console.log("Matched Array:", this.matchedArray);
-            //     // console.log("Unmatched Array:", this.unmatchedArray);
-
-            //     // // Update minimum freight after successful response
-            //     // this.updateMinFreight();
-            // })
-            // .catch((error) => {
-            //     console.error('Error in processing rate requests:', error);
-
-            //     setTimeout(() => {
-            //         console.log('inside setTimeout', rateRequest[0]);
-            //         this.FreightShopResult = this.FreightShopResult.filter((item) => {
-            //             // Process unmatched items if necessary
-            //             // const isMatched = this.carrierServices.some(
-            //             //     (carrier) =>
-            //             //         carrier.CarrierName === item.Carrier &&
-            //             //         carrier.ServiceCode === item.serviceCode
-            //             // );
-
-            //             // if (isMatched) {
-            //             //     this.matchedArray.push(item);
-            //             // } else {
-            //             //     this.unmatchedArray.push(item);
-            //             // }
-
-            //             // return isMatched; // Return true if matched to keep in the filtered result
-            //         });
-
-            //         // console.log("Matched Array after error:", this.matchedArray);
-            //         // console.log("Unmatched Array after error:", this.unmatchedArray);
-
-            //         // // Attempt to update minimum freight if data is available
-            //         // if (this.FreightShopResult.length > 0) {
-            //         //     this.updateMinFreight();
-            //         // } else {
-            //         //     this.selectedFreightProduct = null;
-            //         //     console.log('No valid freight data available to select.');
-            //         // }
-            //     }, 2500);
-            //   });
+            
           }
           forkJoin(rateResponse).subscribe(
             (res) => {
