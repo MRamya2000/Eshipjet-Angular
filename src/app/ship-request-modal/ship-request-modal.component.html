@@ -737,6 +737,10 @@
 
             </div>
         </div>
+        <div class="col p-0 pt-10" *ngIf="isClearButtonEnable">
+            <button type="button" class="ml-3 btn-get" (click)="unclearShipScreen()"
+            label="Clear">Clear</button>
+        </div>
     </div>
 </div>
 

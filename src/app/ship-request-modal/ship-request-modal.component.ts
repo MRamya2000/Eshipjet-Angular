@@ -695,6 +695,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
     window.history.replaceState({}, '', updatedUrl);
     this.ServiceList = [];
   }
+  
+  unclearShipScreen(): void {
+    this.disableAllFieldsFlag = false;
+    this.disableOrderTypeFlag = false;
+    this.clearShipScreen();
+  }
 
   // Filtered shipments based on selectedShipmentType, sorted by ShipDate, and limited to the top 20 recent
   get filteredShipments() {
