@@ -253,7 +253,7 @@
                         <p-cellEditor>
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
-                              <input type="number" min="0" (input)="unitValidateInput($event)" step="0.1" maxlength='10000' pInputText
+                              <input type="number" min="0"   (keypress)="validateInputWithoutDecimals($event)" step="0.1" maxlength='10000' pInputText
                                 [(ngModel)]="product.totalQuantity" (input)="updateBalanceQuantity(product)" />
                             </div>
                           </ng-template>
@@ -639,7 +639,7 @@
                     </ng-container>
                     <ng-container *ngSwitchCase="'getScaleweight'">
                       <td *ngIf="packedItems.length > 0" style="cursor: pointer;position: relative;right: 5px;"
-                        (click)="getScaleweight(i)" pEditableColumn class="align-right">
+                        (click)="triggerWeightScaleAPI(i)" pEditableColumn class="align-right">
                         <i class="pi pi-box" style="color: #888;"></i>
                       </td>
                     </ng-container>
