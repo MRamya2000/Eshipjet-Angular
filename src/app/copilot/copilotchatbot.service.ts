@@ -76,7 +76,8 @@ export class CopilotchatbotService {
       "formname": "profile",
       "type":"modules",
       "defaultmodules": [
-        "eucountrylist"
+        "eucountrylist",
+        "location"
       ]
     }
 
@@ -1566,27 +1567,8 @@ export class CopilotchatbotService {
   products: any = [];
   packedItems: any = [];
   messagereturn: string = '';
-  getDefaultData(){
-    const defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
-    const req = {
-      "locationid": defaultLocationId,
-      "formname":"copilot",
-      "type":"modules",
-      "defaultmodules": [
-        "location",
-        "carriers",
-        "carrieraccounts"
-      ]
-    }
-    this.xfservice.getLocationMasterDefaultData(req).subscribe((data) => {
-      this.LocationMasterData = data;
-
-      this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
-    })
-  }
   packAllItems(shipmentData, type, msg): void {
     // Prepare valid products by updating partialQuantity to balanceQuantity
-    this.getDefaultData();
     if (type === 'RATE') {
       const validProducts = this.products
         .filter(
@@ -1695,23 +1677,13 @@ export class CopilotchatbotService {
                     res.ItemsInfo?.[0]?.Dimension, // Add dimension from response if available
               PackageSpecialServiceTyeps: [],
             }));
-//             "ERP": "Ship Request / Label",
-// "TotalWeight": "020",
-// "InsuranceAmount": "",
-// "InsuranceCurrency": "",
-// "Currency": "USD",
-// "Incoterm": "DDU",
-// "Notes": "",
-// "Description": "",
-// "IsDutiable": true,
-// "SONumber": "",
-// "PONumber": "",
             const shipFromCountry = shipmentData.ShipFrom.COUNTRY;
             const shipToCountry = shipmentData.ShipTo.COUNTRY;
             const countryCheck = !(this.defaultData.eucountrylist.includes(shipFromCountry) && this.defaultData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
             if(countryCheck) {
               let CustomDecVal = 0;
-              shipmentData?.Items.forEach(item => {
+              let items = (shipmentData?.Items || shipmentData?.Packages[0]?.ItemsInfo);
+              items.forEach(item => {
                 const quantity = parseFloat(item.Quantity);
                 const unitValue = parseFloat(item.UnitCost);
                 if (quantity && unitValue) {
@@ -1775,8 +1747,23 @@ export class CopilotchatbotService {
               }
               console.log('internationalDetails',internationalDetails);
               shipmentData.InternationalDetails = internationalDetails;
+              shipmentData.HeaderInfo.IsDutiable = true;
             }
-
+            const currencyArr = this.defaultData.location.map((item)=>{
+              if(item.Country === shipToCountry){
+                return item.Currency;
+              }  
+            })
+            shipmentData.HeaderInfo.Currency = currencyArr[0];
+            shipmentData.HeaderInfo.ERP = "Ship Request / Label";
+            shipmentData.HeaderInfo.TotalWeight = totalWeight.toFixed(2);
+            shipmentData.HeaderInfo.InsuranceAmount = "";
+            shipmentData.HeaderInfo.InsuranceCurrency = "";
+            shipmentData.HeaderInfo.Incoterm = "DDU";
+            shipmentData.HeaderInfo.Notes =  "";
+            shipmentData.HeaderInfo.Description = "";
+            shipmentData.HeaderInfo.SONumber = "";
+            shipmentData.HeaderInfo.PONumber = "",
             // Copying current shipment data
             console.log(shipmentData);
             // Append the new packages to the existing Packages
@@ -1922,7 +1909,9 @@ export class CopilotchatbotService {
             const countryCheck = !(this.defaultData.eucountrylist.includes(shipFromCountry) && this.defaultData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
             if(countryCheck) {
               let CustomDecVal = 0;
-              shipmentData?.Items.forEach(item => {
+              //res.HU
+              let items = (shipmentData?.Items || shipmentData?.Packages[0]?.ItemsInfo);
+              items.forEach(item => {
                 const quantity = parseFloat(item.Quantity);
                 const unitValue = parseFloat(item.UnitCost);
                 if (quantity && unitValue) {
@@ -1979,16 +1968,16 @@ export class CopilotchatbotService {
                 ReasonforExport: "SOLD",
                 FreightForwarderTax: '',
                 Permit: '',
-                CustomDecVal: CustomDecVal.toFixed(3) ?? 0,
+                CustomDecVal: CustomDecVal?.toFixed(3) ?? 0,
                 compliStatement: '',
                 documentsContentType: '',
-                InvoiceNumber: shipmentData.HeaderInfo.DocumentNumber || msg || ''
+                InvoiceNumber: shipmentData?.HeaderInfo?.DocumentNumber || msg || ''
               }
               console.log('internationalDetails',internationalDetails);
               shipmentData.InternationalDetails = internationalDetails;
               shipmentData.HeaderInfo.IsDutiable = true;
-            } 
-            const currencyArr = this.LocationMasterData.location.map((item)=>{
+            }
+            const currencyArr = this.defaultData.location.map((item)=>{
               if(item.Country === shipToCountry){
                 return item.Currency;
               }  
@@ -2350,6 +2339,10 @@ export class CopilotchatbotService {
                   : account.CarrierName;
 
               // Create a customized `rateRequest` for each carrier
+              if(shipment?.HeaderInfo?.Status.toLowerCase() === 'shipped'){
+                delete rateRequest[0].shippingCharges;
+                delete rateRequest[0].shippingDocuments;
+              }
               const request = {
                 ...rateRequest[0], // Clone the base request object
                 CarrierDetails: {
