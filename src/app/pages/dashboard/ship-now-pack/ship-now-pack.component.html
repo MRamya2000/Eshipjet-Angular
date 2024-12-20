@@ -253,7 +253,7 @@
                         <p-cellEditor>
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
-                              <input type="number" min="0"   (keypress)="validateInputWithoutDecimals($event)" step="0.1" maxlength='10000' pInputText
+                              <input type="number" min="0"   (keypress)="validateInputWithoutDecimals($event)" maxlength='10000' pInputText
                                 [(ngModel)]="product.totalQuantity" (input)="updateBalanceQuantity(product)" />
                             </div>
                           </ng-template>
