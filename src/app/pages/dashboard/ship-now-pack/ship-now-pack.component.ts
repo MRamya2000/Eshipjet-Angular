@@ -1056,6 +1056,39 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     // this.showOverlay=true;
 
   }
+
+
+  triggerWeightScaleAPI(rowIndex) {
+    this.ShipNowService.triggerWeightScale().subscribe(
+      (response: any) => {
+        try {
+          const jsonResponse: any = response;
+          const measurement = jsonResponse.measuredObjects;
+  
+          // Extract and map the values
+          const weight = response.weight;
+          const length = measurement?.[0]?.length;
+          const width = measurement?.[0]?.width;
+          const height = measurement?.[0]?.height;
+  
+          // Update the specific row in the packedItems array
+          this.packedItems[rowIndex].Weight = weight;
+          this.packedItems[rowIndex].dimension = `${length}X${width}X${height}`;
+  
+          // Ensure data service is updated
+          this.dataService.setPackingInfoData(this.packedItems);
+  
+          console.log('Updated packedItems:', this.packedItems);
+        } catch (error) {
+          console.error('Error parsing Cubiscan response:', error);
+        }
+      },
+      (error) => {
+        console.error('Error triggering measurement:', error);
+      }
+    );
+  }
+  
   getScaleweight(rowIndex: number) {
 if(!this.disableFieldsFlag){
   this.ShipNowService.triggerMeasurement().subscribe(

@@ -16,6 +16,8 @@ import { LayoutService } from '../services/layout.service';
 import { Color, ScaleType } from '@swimlane/ngx-charts';
 import { SidenavService } from '../services/sidenav.service';
 import { Subscription } from 'rxjs';
+import { DefaultLocationService } from '../services/defaultLocation.service';
+import { CookieService } from 'ngx-cookie-service';
 
 declare var $: any;
 @Component({
@@ -81,18 +83,54 @@ export class ReportsComponent implements AfterViewInit {
     private dialogService: DialogService,
     private layoutService: LayoutService,
     private sidenavService: SidenavService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private defaultLocationService: DefaultLocationService,
+    private cookieService : CookieService
+    
   ) {
     this.setViewSize();
   }
-
+  defaultLocationId : string = '';
   ngOnInit() {
-    this.xfservice.getLocationMasterData().subscribe((data) => {
-      this.locationOptions = data?.location;
-      this.onloadlocationId = data?.location[0].LocationId;
-      this.selectedLocation = this.onloadlocationId;
-      this.processDashBoardrequest();
-    });
+
+    this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    const payload = {
+      "locationid": this.defaultLocationId,
+      "formname": "profile",
+      "type":"modules",
+      "defaultmodules": [
+        "location",
+        "ordertypes",
+        "erp",
+        "countrylist",
+        "shipmentstatuses",
+        "carrierconfiguration",
+      ]
+    }
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+        
+      if (data.xLocationId) {
+        this.onloadlocationId = data?.xLocationId;
+        this.selectedLocation = this.onloadlocationId;
+        this.processDashBoardrequest();
+      }
+  })
+
+    // this.xfservice.getLocationMasterData().subscribe((data) => {
+    //   this.locationOptions = data?.location;
+    //   this.onloadlocationId = data?.location[0].LocationId;
+    //   this.selectedLocation = this.onloadlocationId;
+    //   this.processDashBoardrequest();
+    // });
+    // this.defaultLocationService.defaultLocation$.subscribe((data) => {
+    //   console.log(data);
+    //   if (data.locationid) {
+    //     this.onloadlocationId = data?.locationid;
+    //     this.selectedLocation = this.onloadlocationId;
+    //     this.processDashBoardrequest();
+    //   }
+
+    // });
 
     this.dashboardList = [
       {
@@ -132,6 +170,8 @@ export class ReportsComponent implements AfterViewInit {
       this.footerHeight = height;
       this.setTableHeight();
     });
+
+
   }
   requestDateRange = {
     fromdate: new Date(new Date().setMonth(new Date().getMonth() - 3)),

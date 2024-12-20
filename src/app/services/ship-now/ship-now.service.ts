@@ -117,11 +117,26 @@ export class ShipNowService {
     }
 
     private cubiscanUrl = 'http://10.1.100.100';
+    private phdsolutionsAUrl = "https://api.ece.phdsolutions.ca/api/remotetrigger/measure?";
+    private  deviceReference = "ABCD2345";
+    private transactionReference = "ORD1234"
+
 
     // Method to trigger the measurement
     triggerMeasurement(): Observable<any> {
     const url = `${this.cubiscanUrl}/csMeasure`; // Replace with the actual endpoint route
     return this.http.get(url);
+    }
+
+    triggerWeightScale() {
+      const url = `${this.phdsolutionsAUrl}deviceReference=${this.deviceReference}&transactionReference=${this.transactionReference}`;
+      const token = 'G2AC|004AC11CA5A2F19555BFD9C17C84CD44E94EEF7C4197AF8E3743B3F5CBBF77F9'; // Replace with your actual token
+  
+      const headers = new HttpHeaders({
+        'Authorization': `Bearer ${token}`
+      });
+  
+      return this.http.get(url, { headers });
     }
 
     // Method to stop a process or interact with other Cubiscan endpoints
