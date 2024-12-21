@@ -311,7 +311,7 @@
                         <p-cellEditor>
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
-                              <input type="number" min="0" (input)="unitValidateInput($event)" step="0.1" pInputText
+                              <input type="number" min="0" (keypress)="validateInputWithoutDecimals($event)" pInputText
                                 [(ngModel)]="product.partialQuantity" />
                             </div>
                           </ng-template>
