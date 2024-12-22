@@ -535,9 +535,9 @@
                 Pack All
               </span>
             </button>
-            <button (click)="openMultilevelPackInfoDialog()"  [disabled]="disableFieldsFlag" class="btn-default-css MultiLevelPack mr-3">
+            <button *ngIf="PalletGridFlag" (click)="openMultilevelPackInfoDialog()"  [disabled]="disableFieldsFlag" class="btn-default-css MultiLevelPack mr-3">
               <span class="d-flex align-items-center">
-                Multi Level Pack
+                Pallet Packing
               </span>
             </button>
             <!-- <span class="total-bal mr-5">
@@ -553,13 +553,14 @@
       </div>      
 
       <div class="mt-1 packeditemsgrid">
-        <app-col-config [columns]="packColumns" [mandatoryColumns]="packMandatoryColumns"
-        style="position: absolute; right: 4px; bottom: 235px;" (finalColumns)="receiveData($event)"
-        [ConfigKey]="'PackGrid'"></app-col-config>
-        <p-table [value]="packedItems" [responsiveLayout]="'scroll'" [style]="{'height':'21vh'}"
-          class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
-          [scrollHeight]="'195px'" class="p-datatable-sm mt-3 mb-5">
-          <!-- Table Header -->
+        <ng-container *ngIf = "!PalletGridFlag">
+          <app-col-config [columns]="packColumns" [mandatoryColumns]="packMandatoryColumns"
+          style="position: absolute; right: 4px; bottom: 210px;" (finalColumns)="receiveData($event)"
+          [ConfigKey]="'PackGrid'"></app-col-config>
+          <p-table [value]="packedItems" [responsiveLayout]="'scroll'" [style]="{'height':'21vh'}"
+            class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
+            [scrollHeight]="'195px'" class="p-datatable-sm mt-3 mb-5">
+             <!-- Table Header -->
           <!-- Table Header -->
           <ng-template pTemplate="header">
             <tr>
@@ -736,7 +737,6 @@
               <ng-container *ngIf="disableFieldsFlag">
                 <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
                   <ng-container [ngSwitch]="col.fieldName">
-  
                     <ng-container *ngSwitchCase="'HU'">
                       <td>
                         <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] }}</a>
@@ -746,10 +746,7 @@
                       <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] }}</a></td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'Weight'">
-                      <td pEditableColumn class="align-right">
-                       
-                            {{ item.Weight }}
-                      </td>
+                      <td class="align-right">{{ item.Weight }}</td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'getScaleweight'">
                       <td *ngIf="packedItems.length > 0" style="cursor: pointer;position: relative;right: 5px;"
@@ -757,38 +754,8 @@
                         <i class="pi pi-box" style="color: #888;"></i>
                       </td>
                     </ng-container>
-                    <ng-container *ngSwitchCase="'WeightUnits'">
-                      <td pEditableColumn>
-                       
-                            {{ item.WeightUnits }}
-                        
-                      </td>
-                    </ng-container>
-                    <ng-container *ngSwitchCase="'dimension'">
-                      <td >
-                        
-                            {{item.dimension}}
-                      </td>
-                    </ng-container>
-                    <ng-container *ngSwitchCase="'dimensionUnits'">
-                      <td >
-                        
-                            {{ item.dimensionUnits }}
-                        
-                      </td>
-  
-                    </ng-container>
-                    <ng-container *ngSwitchCase="'class'">
-                      <td >
-                        
-                            {{ item.class }}
-                      </td>
-                    </ng-container>
-                    <ng-container *ngSwitchCase="'tracking'">
-                      <td >
-          
-                            {{ item.tracking }}
-                      </td>
+                    <ng-container *ngSwitchDefault>
+                      <td>{{ item[col.fieldName] }}</td>
                     </ng-container>
                   </ng-container>
                 </ng-container>
@@ -802,19 +769,226 @@
               </td> -->
             </tr>
           </ng-template>
-
-
         </p-table>
-        <!-- <div *ngIf="packedItems.length === 0" class="row text-center mt-5 mr-5">
-          <span class="text-center mr-5" style="color: #999;
-      font-size: 18px;
-      font-weight: 450;
-      ">
-            No data available.
-          </span>
-        </div> -->
-        <!-- No Data Template -->
+        </ng-container>
+        <ng-container *ngIf = "PalletGridFlag">
+          <app-col-config [columns]="palletColumns" [mandatoryColumns]="palletMandatoryColumns"
+          style="position: absolute; right: 4px; bottom: 210px;" (finalColumns)="receiveColumnConfigpalletData($event)"
+          [ConfigKey]="'PalletGrid'"></app-col-config>
+          <p-table [value]="packedPalletItems" [responsiveLayout]="'scroll'" [style]="{'height':'21vh'}"
+            class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
+            [scrollHeight]="'195px'" class="p-datatable-sm mt-3 mb-5">
+             <!-- Table Header -->
+          <!-- Table Header -->
+          <ng-template pTemplate="header">
+            <tr>
+              <th style="width: 50px !important">#</th>
+              <ng-container *ngFor="let col of palletGridFinalColumns | visibleColumns">
+                <ng-container [ngSwitch]="col.header">
+                  <ng-container *ngSwitchCase="'Pallet Id'">
+                    <th style="width: 150px !important">{{col.header}}</th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'ERP Handling Unit'">
+                    <th style="width: 150px !important">{{col.header}}</th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Weight'">
+                    <th style="width: 120px !important; text-align: right; padding-right: 10px !important;">{{col.header}}</th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Scale Weight'">
+                    <th *ngIf="packedItems.length > 0" style="width: 40px !important"></th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Weight Units'">
+                    <th style="width: 120px !important">{{col.header}}</th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Dimensions'">
+                    <th style="width: 250px !important">{{col.header}}</th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Dimension Units'">
+                    <th style="width: 250px !important">{{col.header}}</th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Class'">
+                    <th style="width: 150px !important">{{col.header}}</th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Tracking'">
+                    <th>Tracking#</th>
+                  </ng-container>
+                  <ng-container *ngSwitchDefault>
+                    <th>{{col.header}}</th>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </tr>
+          </ng-template>
 
+          <!-- Table Body with Data -->
+          <ng-template pTemplate="body" let-item let-i="rowIndex">
+            <tr *ngIf="packedPalletItems.length > 0">
+              <td>{{ i + 1 }}</td>
+              <ng-container *ngIf="!disableFieldsFlag">
+                <ng-container *ngFor="let col of palletGridFinalColumns | visibleColumns">
+                  <ng-container [ngSwitch]="col.fieldName">
+                    <ng-container *ngSwitchCase="'HU'">
+                      <td>
+                        <a href="javascript:void(0)" (click)="displayMultiLevelPackDialog = true"> {{ item[col.fieldName] }}</a>
+                      </td>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="'ERPHandlingUnit'">
+                      <td> <a href="javascript:void(0)" (click)="displayMultiLevelPackDialog = true"> {{ item[col.fieldName] }}</a></td>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="'Weight'">
+                      <td pEditableColumn class="align-right">
+                        <p-cellEditor>
+                          <ng-template pTemplate="input">
+                            <div class="overflow-container">
+                              <input pInputText type="number" min="0" (input)="unitValidateInput($event)" step="0.1" 
+                                [(ngModel)]="item.Weight" (ngModelChange)="onInputChange()">
+                            </div>
+                          </ng-template>
+                          <ng-template pTemplate="output">
+                            {{ item.Weight }}
+                          </ng-template>
+                        </p-cellEditor>
+                      </td>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="'getScaleweight'">
+                      <td *ngIf="packedItems.length > 0" style="cursor: pointer;position: relative;right: 5px;"
+                        (click)="triggerWeightScaleAPI(i)" pEditableColumn class="align-right">
+                        <i class="pi pi-box" style="color: #888;"></i>
+                      </td>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="'WeightUnits'">
+                      <td pEditableColumn>
+                        <p-cellEditor>
+                          <ng-template pTemplate="input">
+                            <div class="overflow-container">
+                              <input pInputText maxlength="3" type="text" [(ngModel)]="item.WeightUnits"
+                                (ngModelChange)="onInputChange()">
+                            </div>
+                          </ng-template>
+                          <ng-template pTemplate="output">
+                            {{ item.WeightUnits }}
+                          </ng-template>
+                        </p-cellEditor>
+                      </td>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="'dimension'">
+                      <td pEditableColumn>
+                        <p-cellEditor>
+                          <ng-template pTemplate="input">
+                            <div class="dimensionDropdown">
+                              <p-dropdown optionLabel="diaplayValue" placeholder="Select"
+                                (input)="dimensionValidateInput($event,i,'packedItems')" editable="true"
+                                [options]="Dimensions" optionValue="diaplayValue" [(ngModel)]="item.dimension"
+                                appendTo="body">
+                              </p-dropdown>
+                              <i class="pi pi-plus" (click)="addDimensionOpen($event,i,'packedItems')"
+                                style="cursor: pointer; color:gray; padding-top: 12px;"></i>
+                            </div>
+  
+                          </ng-template>
+                          <ng-template pTemplate="output">
+                            {{item.dimension}}
+                          </ng-template>
+                        </p-cellEditor>
+                      </td>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="'dimensionUnits'">
+                      <td pEditableColumn>
+                        <p-cellEditor>
+                          <ng-template pTemplate="input">
+                            <div class="overflow-container">
+                              <input pInputText type="text" maxlength="2" [(ngModel)]="item.dimensionUnits"
+                                (ngModelChange)="onInputChange()">
+                            </div>
+                          </ng-template>
+                          <ng-template pTemplate="output">
+                            {{ item.dimensionUnits }}
+                          </ng-template>
+                        </p-cellEditor>
+                      </td>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="'class'">
+                      <td pEditableColumn>
+                        <p-cellEditor>
+                          <ng-template pTemplate="input">
+                            <div class="overflow-container">
+                              <p-dropdown  optionValue="code" [(ngModel)]="item.class" 
+                                [options]="filteredLTLClass" id="class" optionLabel="code"  appendTo="body">
+                              </p-dropdown>
+                            </div>
+                          </ng-template>
+                          <ng-template pTemplate="output">
+                            {{ item.class }}
+                          </ng-template>
+                        </p-cellEditor>
+                      </td>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="'tracking'">
+                      <td pEditableColumn>
+                        <p-cellEditor>
+                          <ng-template pTemplate="input">
+                            <div class="overflow-container">
+                              <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="item.tracking"
+                                (ngModelChange)="onInputChange()">
+  
+                            </div>
+                          </ng-template>
+                          <ng-template pTemplate="output">
+                            {{ item.tracking }}
+                          </ng-template>
+                        </p-cellEditor>
+                      </td>
+                    </ng-container>
+                    <ng-container *ngSwitchDefault>
+                      <td pEditableColumn>
+                        <p-cellEditor>
+                          <ng-template pTemplate="input">
+                            <div class="overflow-container">
+                              <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="item[col.fieldName]"
+                                (ngModelChange)="onInputChange()">
+                            </div>
+                          </ng-template>
+                          <ng-template pTemplate="output">
+                            {{ item[col.fieldName]}}
+                          </ng-template>
+                        </p-cellEditor>
+                      </td>
+                    </ng-container>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+
+              <ng-container *ngIf="disableFieldsFlag">
+                <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
+                  <ng-container [ngSwitch]="col.fieldName">
+                    <ng-container *ngSwitchCase="'HU'">
+                      <td>
+                        <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] }}</a>
+                      </td>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="'ERPHandlingUnit'">
+                      <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] }}</a></td>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="'Weight'">
+                      <td class="align-right">{{ item.Weight }}</td>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="'getScaleweight'">
+                      <td *ngIf="packedItems.length > 0" style="cursor: pointer;position: relative;right: 5px;"
+                        (click)="getScaleweight(i)" pEditableColumn class="align-right">
+                        <i class="pi pi-box" style="color: #888;"></i>
+                      </td>
+                    </ng-container>
+                    <ng-container *ngSwitchDefault>
+                      <td>{{ item[col.fieldName] }}</td>
+                    </ng-container>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </tr>
+          </ng-template>
+        </p-table>
+        </ng-container>
+       
       </div>
 
       <p-dialog showHeader="false" [(visible)]="displayDialog" [modal]="true" [style]="{'width': '75%'}">
@@ -857,25 +1031,17 @@
         <app-dialog-table [displayedData]="selectedProduct.ItemsInfo" [snoFlag]="false"
           [columns]="selectedProductColumns"></app-dialog-table>
       </p-dialog>
-
-
-
       <!-- Delete All Button -->
       <!-- Table ends  -->
 
     </div>
   </div>
 
-
-
-
-
-
   <p-dialog showHeader="false" [(visible)]="displayMultiLevelPackDialog" [modal]="true" [style]="{'width': '92%'}">
     <div class="dialog-header">
       <div class="grid m-0">
         <div class="col-10 py-0">
-          <h4 class="mb-0">Multi Level Pack</h4>
+          <h4 class="mb-0">Pallet Packing</h4>
         </div>
         <div class="close-icon-container-small" (click)="this.displayMultiLevelPackDialog = false">
           <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
@@ -885,7 +1051,7 @@
 
     <div class="multipackdiv">
       <div class="multiPackProductGrid">
-        <p-table [value]="multiPackProducts"[responsiveLayout]="'scroll'" [style]="{'height':'18vh'}"
+        <p-table [value]="products"[responsiveLayout]="'scroll'" [style]="{'height':'18vh'}"
         class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
         [scrollHeight]="'195px'" class="p-datatable-sm mt-3 mb-5">
           <ng-template pTemplate="header">
@@ -902,7 +1068,7 @@
               <th style="width: 120px !important;text-align: center;">Is DG</th>
               <th
                 style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
-                <img (click)="deleteAllMultilevelProducts()" class="btn-img"
+                <img (click)="deleteAll()" class="btn-img"
                   src="../../assets/icon/material-symbols_delete-outline.png">
               </th>
             </tr>
@@ -1020,7 +1186,7 @@
                   [(ngModel)]="product.isDG" /></td>
               <td
                 style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
-                <img (click)="deleteMultilevelProduct(i)" class="btn-img"
+                <img (click)="deleteAll()" class="btn-img"
                   src="../../assets/icon/material-symbols_delete-outline.png">
               </td>
             </tr>
@@ -1032,12 +1198,12 @@
         <div class="col"></div>
         <div class="col">
           <div class="text-center mt-1">
-            <button (click)="openBoxPackInfoDialog('Pack')" class="btn-default-css btnPack mr-3">
+            <button (click)="openPackInfoDialog('Pack')" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
                 Pack
               </span>
             </button>
-            <button (click)="openBoxPackInfoDialog('PackAll')" class="btn-default-css btnPackall mr-3">
+            <button (click)="openPackInfoDialog('PackAll')" class="btn-default-css btnPackall mr-3">
               <span class="d-flex align-items-center">
                 Pack All
               </span>
@@ -1050,22 +1216,17 @@
       </div>
 
       <div class="boxGrid">
-        <p-table [value]="packedBoxItems"[responsiveLayout]="'scroll'" [style]="{'height':'18vh'}"
+        <p-table [value]="packedItems"[responsiveLayout]="'scroll'" [style]="{'height':'18vh'}"
         class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
         [scrollHeight]="'195px'" class="p-datatable-sm mt-3 mb-5">
           <ng-template pTemplate="header">
             <tr>
               <th style="width: 5% !important">#</th>
               <th style="width: 120px !important;text-align: center;">Select Row(s)</th>
-              <th style="width: 250px !important">Box</th>
+              <th style="width: 250px !important">H.U.</th>
               <th style="width: 250px !important">Description</th>
               <th style="width: 250px !important">Weight</th>
               <th style="width: 150px !important">Dimensions</th>
-              <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Total Box(s)</th>
-              <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Balance Box(s)
-              </th>
-              <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Partial Box(s)
-              </th>
               <th style="width: 120px !important;text-align: center;">Is Serial</th>
               <th style="width: 120px !important;text-align: center;">Is DG</th>
               <th
@@ -1078,12 +1239,12 @@
           <ng-template pTemplate="body" let-box let-i="rowIndex">
             <tr>
               <td>{{ i + 1 }}</td>
-              <td (click)="onBoxRowClick(i)" style="text-align: center;"><input type="checkbox"
+              <td  style="text-align: center;"><input type="checkbox"
                   [(ngModel)]="box.selectRow" /></td>
-              <td (click)="onBoxRowClick(i)" pEditableColumn>
+              <td pEditableColumn>
                 <a href="javascript:void(0)" (click)="getProducts(box)"> {{ box.HU }}</a>
               </td>
-              <td (click)="onBoxRowClick(i)" pEditableColumn>
+              <td  pEditableColumn>
                 <p-cellEditor>
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
@@ -1098,7 +1259,7 @@
                 </p-cellEditor>
               </td>
 
-              <td pEditableColumn (click)="onBoxRowClick(i)" class="align-right">
+              <td pEditableColumn  class="align-right">
                 <p-cellEditor>
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
@@ -1112,7 +1273,7 @@
                 </p-cellEditor>
               </td>
 
-              <td (click)="onBoxRowClick(i)" pEditableColumn>
+              <td  pEditableColumn>
                 <p-cellEditor>
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
@@ -1132,48 +1293,9 @@
                   </ng-template>
                 </p-cellEditor>
               </td>
-              <td pEditableColumn (click)="onBoxRowClick(i)" class="align-right">
-                <p-cellEditor>
-                  <ng-template pTemplate="input">
-                    <div class="overflow-container">
-                      <input type="number" min="0" (keypress)="validateInput($event)" maxlength='10000' pInputText
-                        [(ngModel)]="box.totalQuantity" (input)="updateBalanceQuantity(box)" />
-                    </div>
-                  </ng-template>
-                  <ng-template pTemplate="output">
-                    {{ box.totalQuantity }}
-                  </ng-template>
-                </p-cellEditor>
+              <td  style="text-align: center;"><input type="checkbox" [(ngModel)]="box.s" />
               </td>
-              <td pEditableColumn (click)="onBoxRowClick(i)" class="align-right">
-                <p-cellEditor>
-                  <ng-template pTemplate="input">
-                    <div class="overflow-container">
-                      <input type="number" min="0" (keypress)="validateInput($event)" pInputText
-                        [(ngModel)]="box.balanceQuantity" readonly />
-                    </div>
-                  </ng-template>
-                  <ng-template pTemplate="output">
-                    {{ box.balanceQuantity }}
-                  </ng-template>
-                </p-cellEditor>
-              </td>
-              <td pEditableColumn (click)="onBoxRowClick(i)" class="align-right">
-                <p-cellEditor>
-                  <ng-template pTemplate="input">
-                    <div class="overflow-container">
-                      <input type="number" min="0" (keypress)="validateInput($event)" pInputText
-                        [(ngModel)]="box.partialQuantity" />
-                    </div>
-                  </ng-template>
-                  <ng-template pTemplate="output">
-                    {{ box.partialQuantity }}
-                  </ng-template>
-                </p-cellEditor>
-              </td>
-              <td (click)="onBoxRowClick(i)" style="text-align: center;"><input type="checkbox" [(ngModel)]="box.s" />
-              </td>
-              <td (click)="onBoxRowClick(i)" style="text-align: center;"><input type="checkbox"
+              <td style="text-align: center;"><input type="checkbox"
                   [(ngModel)]="box.isDG" /></td>
               <td
                 style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
@@ -1189,12 +1311,12 @@
         <div class="col">&nbsp;</div>
         <div class="col">
           <div class="text-center mt-1">
-            <button (click)="openPalletPackInfoDialog('Pack')" class="btn-default-css btnPack mr-3">
+            <button (click)="openPalletPackInfoDialog('PackPallet')" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
                 Pallet Pack
               </span>
             </button>
-            <button (click)="openPalletPackInfoDialog('PackAll')" class="btn-default-css btnPackall mr-3">
+            <button (click)="openPalletPackInfoDialog('PackAllPallet')" class="btn-default-css btnPackall mr-3">
               <span class="d-flex align-items-center">
                 Pallet Pack All
               </span>
@@ -1213,13 +1335,16 @@
           <ng-template pTemplate="header">
             <tr>
               <th style="width: 5% !important">#</th>
-              <th style="width: 250px !important">H.U.</th>
-              <th style="width: 250px !important">ERP Handling Unit</th>
+              <th style="width: 150px !important">Pallet Id</th>
+              <th style="width: 150px !important">ERP Handling Unit</th>
               <th style="width: 150px !important">Weight</th>
               <th style="width: 150px !important">Weight Units</th>
               <th style="width: 150px !important">Dimensions</th>
               <th style="width: 150px !important">Dimension Units</th>
               <th style="width: 150px !important">Tracking #</th>
+              <th style="width: 150px !important">Class</th>
+              <th style="width: 150px !important">NMFC</th>
+              <th style="width: 150px !important">Number of Boxes</th>
               <th
                 style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
                 <img (click)="deleteAllPalletHU()" class="btn-img"
@@ -1304,6 +1429,46 @@
                   </ng-template>
                   <ng-template pTemplate="output">
                     {{ pallet.tracking }}
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td pEditableColumn class="align-right">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <div class="overflow-container">                     
+                      <p-dropdown  optionValue="code" [(ngModel)]="pallet.class" 
+                        [options]="filteredLTLClass" id="class" optionLabel="code"  appendTo="body">
+                      </p-dropdown>
+                    </div>
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    {{ pallet.class }}
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td pEditableColumn class="align-right">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <div class="overflow-container">
+                      <input pInputText maxlength="50" type="text" [(ngModel)]="pallet.NMFC"
+                        (ngModelChange)="onInputChange()">
+                    </div>
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    {{ pallet.NMFC }}
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td pEditableColumn class="align-right">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <div class="overflow-container">
+                      <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="pallet.NumberofBoxes"
+                        (ngModelChange)="onInputChange()">
+                    </div>
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    {{ pallet.NumberofBoxes }}
                   </ng-template>
                 </p-cellEditor>
               </td>
