@@ -2051,6 +2051,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       );
       this.shipment.HeaderInfo.Status = 'Open';
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
+      this.shipment.CompanyId = this.userContext?.companyId;
       this.xfservice.saveShipRequest(this.shipment).subscribe((data) => {
         // this.messageService.add({
         //   key: 'tc',
@@ -2081,6 +2082,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.Save('save');
     this.closeShipScreen();
     // this.router.navigate(['/home/shiprequestmodal', 'COPY-' + shipRequest.id]);
+    this.shipment.CompanyId = this.userContext?.companyId;
   }
 
   showPopup(type) {
@@ -2223,6 +2225,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     const payload = {
       "locationid": this.locationId,
       "formname":"shiprequest",
+      "companyId": this.userContext?.CompanyId,
       "type":"modules",
       "defaultmodules": [
         "dimensions"
@@ -3333,6 +3336,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   SaveAndShip(): void {
+    this.shipment.CompanyId = this.userContext?.CompanyId
     const filterProducts = this.products.filter(product =>
       (product?.ProductNo || product?.ItemNo) &&
       product?.Description
@@ -3586,6 +3590,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         EMAIL: '',
       },
       ShipmentLevelServices: {},
+      CompanyId: this.userContext?.CompanyId,
     };
   }
 
