@@ -141,16 +141,7 @@ export class CarrierCatalogComponent {
     private ngZone: NgZone,
     private cookieService: CookieService,
     private masterAccessData: Location
-  ) {
-    this.carriercatalogdata = this.fb.group({
-      CarrierId: [''],
-      CarrierName: [''],
-      CarrierType: [''],
-      CarrierCoverage: [''],
-      IsActive: [false],
-      carrierservices: this.fb.array([]) // Initialize carrierservices here
-    });
-  }
+  ) {}
   
   addCarrierPopUp(): void {
     this.displayDialog = true;
@@ -180,6 +171,15 @@ export class CarrierCatalogComponent {
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+    this.carriercatalogdata = this.fb.group({
+      CarrierId: [''],
+      CarrierName: [''],
+      CarrierType: [''],
+      CarrierCoverage: [''],
+      IsActive: [false],
+      CompanyId: [ this.userContext?.CompanyId],
+      carrierservices: this.fb.array([]) // Initialize carrierservices here
+    });
     const navigation = this.masterAccessData.getState();
     if (navigation && navigation['roleData']) {
       this.masterEditAccessFlag = navigation['roleData'].writeAccess;
@@ -187,7 +187,8 @@ export class CarrierCatalogComponent {
 
     const payload = {
       filters: {
-        "locationid":'',
+        "locationid": this.xLocationId,
+        "companyid": this.userContext?.CompanyId,
         "rowstart": 0,
         "rowend": 50,
       },
