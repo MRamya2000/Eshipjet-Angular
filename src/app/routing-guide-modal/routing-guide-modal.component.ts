@@ -217,7 +217,29 @@ export class RoutingGuideModalComponent {
     this.showOverlayPopup = false;
   }
 
-  resetform(){
+  resetform() {
+    this.routingGuide = {
+      ruleName: '', applicableDays: '', priority: '', statusRuleType: '', activeFromDate: '', activeToDate: '', notes: '',
+      
+       fromCity: '', fromRegion: '', fromState: '', fromMinZip: '', fromMaxZip: '', fromCountry: '',
+       toCity: '', toRegion: '', toState: '', toMinZip: '', toMaxZip: '', toCountry: '' ,
+      
+      shippingPoint: '', shipToPlantId:'', vendorId: '', customerId: '', serviceLevel: '', hazmatFlag: '', FTZFlag: '',
+        maxWeight: '', minWeight: '', minLength: '', maxLength: '', minWidth: '', maxWidth: '', minHeight: '', maxHeight: '', minGirthHeight: '',
+        maxGirthHeight: '', minVolume: '', maxVolume: '', incoTerms: '', orderType: '',      
+      
+        primaryCarrier: '', primaryServiceLevel: '', primaryTransitTime: '', paymentType: '', firstLegCarrier: '',
+        firstLegServiceLevel: '', firstLegTransitTime: '', freightAccNum: '', exportBroker: '', exportBrokerService: '', exportBrokerTransitTime: '',
+        primaryMOT: '', importBroker: '', importBrokerServiceLevel: '', importBrokerTransitTime: '', primaryDimfactory: '', lastLegCarrier: '',
+        lastLegServiceLevel: '', lastLegCarrierTransitTime: '',      
+      
+        billToContact: '', billToAddress1: '', billToAddress2: '', billToCity: '', billToState: '', billToCountry: '',
+        billToZip: '', billToPhone: '', billToCompany: ''
+      
+    }
+  }
+
+  resetform1(){
     this.routingGuide={
       Header: { applicableDays: '', priority: '', statusRuleType: '', shipFrom: '', shipTo: '', notes: '' },
       ShipFrom: { fromCity: '', fromRegion: '', fromState: '', fromMinZip: '', fromMaxZip: '', fromCountry: '' },
