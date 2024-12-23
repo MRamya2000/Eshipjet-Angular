@@ -317,7 +317,7 @@ export class UserRolesComponent implements OnInit {
           'smtpconfiguration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 10, 'headerName': 'SMTP Configuration' },
           'erp': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 11, 'headerName': 'ERP Configuration' },
           'countries': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 12, 'headerName': 'Countries' },
-          'eucountries': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 13, 'headerName': 'EU Countries' },
+          'eucountrylist': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 13, 'headerName': 'EU Countries' },
           'trackingrange': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 14, 'headerName': 'Tracking Range' },
           'dimensions': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 15, 'headerName': 'Dimensions' },
           'paymenttypes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 16, 'headerName': 'Payment Types' },
