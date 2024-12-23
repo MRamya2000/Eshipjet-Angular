@@ -1707,7 +1707,8 @@ private updateMinFreight() {
         "packagetypes",
         'carrierconfiguration',
         'defaultconfiguration',
-        'eucountrylist'
+        'eucountrylist',
+        'ltlclass'
       ]
     }
     const data= await lastValueFrom(this.xfservice.getLocationMasterDefaultData(payload));
