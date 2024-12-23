@@ -455,3 +455,9 @@ select:disabled {
   background-color: initial !important;
   opacity: 0.6 !important;
 }
+.total-width{
+  width:100%;
+}
+.total-width.popupitem span.p-calendar-w-btn{
+  width:100% !important;
+}
