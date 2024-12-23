@@ -5,7 +5,7 @@ import { ChangeDetectorRef } from '@angular/core';
 import { saveAs } from 'file-saver-es';
 import {
   FormGroup,
-  FormControl,
+  FormControl, 
   ValidatorFn,
   Validators,
 } from '@angular/forms';
@@ -17,7 +17,7 @@ import { StorageService } from '../services/storage.service';
 import { UserDataService } from '../services/user-data.service';
 import { CookieService } from 'ngx-cookie-service';
 interface ModuleConfig {
-  [key: string]: string[];
+  [key: string]: string[]; 
 }
 @Component({
   selector: 'app-routing-guide',
