@@ -248,13 +248,27 @@
                         </p-cellEditor>
                       </td>
                     </ng-container>
+                   
                     <ng-container *ngSwitchCase="'totalQuantity'">
                       <td pEditableColumn (click)="onRowClick(i)" class="align-right">
                         <p-cellEditor>
                           <ng-template pTemplate="input">
-                            <div class="overflow-container">
-                              <input type="number" min="0"   (keypress)="validateInputWithoutDecimals($event)" maxlength='10000' pInputText
-                                [(ngModel)]="product.totalQuantity" (input)="updateBalanceQuantity(product)" />
+                            <div
+                              class="overflow-container"
+                              (mousedown)="onMouseDown($event)"
+                              (mouseup)="onMouseUp($event)"
+                            >
+                              <input
+                                type="number"
+                                min="0"
+                                (keypress)="validateInputWithoutDecimals($event)"
+                                maxlength="10000"
+                                pInputText
+                                [(ngModel)]="product.totalQuantity"
+                                (input)="updateBalanceQuantity(product)"
+                                (blur)="onInputBlur($event)"
+                                (focus)="highlightInput($event)"
+                              />
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -263,6 +277,10 @@
                         </p-cellEditor>
                       </td>
                     </ng-container>
+                    
+
+
+
                     <ng-container *ngSwitchCase="'balanceQuantity'">
                       <td pEditableColumn (click)="onRowClick(i)" class="align-right">
                         <p-cellEditor>

@@ -2454,4 +2454,26 @@ if(!this.disableFieldsFlag){
      
     });
   }
+
+  highlightInput(event: FocusEvent) {
+    const inputElement = event.target as HTMLInputElement;
+    inputElement.select();
+  }
+   // Define the onMouseDown method
+   onMouseDown(event: MouseEvent): void {
+    console.log('Mouse Down', event);
+    // Your logic here
+  }
+
+  // Define the onMouseUp method
+  onMouseUp(event: MouseEvent): void {
+    console.log('Mouse Up', event);
+    // Your logic here
+  }
+
+  // Define the onInputBlur method
+  onInputBlur(event: FocusEvent): void {
+    console.log('Input Lost Focus', event);
+    // Your logic here
+  }
 }
