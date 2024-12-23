@@ -134,6 +134,7 @@ export class UserRolesComponent implements OnInit {
     }
     const payload = {
       "locationid": this.xLocationId,
+      "companyid": this.userContext?.CompanyId,
       "formname":"roles",
       "type":"masters",
       "defaultmodules": [
@@ -416,6 +417,7 @@ export class UserRolesComponent implements OnInit {
       "UpdatedUser": this.userContext.body.user_id,
       "CreatedDate": new Date(),
       "UpdatedDate": new Date(),
+      "CompanyId": this.userContext?.CompanyId
     }
   }
 

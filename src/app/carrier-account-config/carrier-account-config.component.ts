@@ -293,6 +293,7 @@ labelTypeOptions=[
 
     const payload = {
       "locationid": this.xLocationId,
+      "companyid":  this.userContext?.CompanyId,
       "formname": this.ConfigKey,
       "type":"masters",
       "defaultmodules": [
@@ -388,6 +389,7 @@ labelTypeOptions=[
     if (this.validform()) {
       this.carrierAccountsFormData.UpdatedDate = new Date();
       this.carrierAccountsFormData.UpdatedUser = this.userContext.body.user_id;
+      this.carrierAccountsFormData.CompanyId=this.userContext?.CompanyId;
       delete this.carrierAccountsFormData?.buttonItem;
       delete this.carrierAccountsFormData?.IsupdatedFlag;
       this.xfservice.putMasters(this.ConfigKey, this.carrierAccountsFormData).subscribe(
@@ -451,6 +453,7 @@ labelTypeOptions=[
       'EDOC': false,
       "ManualRates": false,
       "ERPCarrierID": '',
+      "CompanyId": this.userContext?.CompanyId
     }
   }
 
