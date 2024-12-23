@@ -494,6 +494,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   disableAllFieldsFlag: boolean = false;
   disableOrderTypeFlag: boolean = false;
   isClearButtonEnable: boolean = false;
+  EuCountryList = [];
 
 
   constructor(
@@ -831,6 +832,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     });
     // console.log("Received Local Master Data & Location id is : " + this.currentSelectedLocationid)
     this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
+    this.EuCountryList = this.Original_LocationMasterData.eucountrylist.map(item=> item.code)
 
     let rowdata = this.Original_LocationMasterData.location.filter(
       (item: any) => item.LocationId == data['xLocationId']
@@ -3337,7 +3339,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     )
     const shipFromCountry = this.shipment.ShipFrom.COUNTRY;
     const shipToCountry = this.shipment.ShipTo.COUNTRY;
-    this.shipment.HeaderInfo.IsDutiable = !(this.Original_LocationMasterData.eucountrylist.includes(shipFromCountry) && this.Original_LocationMasterData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+    this.shipment.HeaderInfo.IsDutiable = !(this.EuCountryList.includes(shipFromCountry) && this.EuCountryList.includes(shipToCountry)) && shipFromCountry != shipToCountry;
     if(this.shipment.HeaderInfo.IsDutiable){
       if (!this.validateInternationalForm(filterProducts)){
         return
@@ -3736,7 +3738,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   mapInternationDetails(){
     const shipFromCountry = this.shipment.ShipFrom.COUNTRY;
     const shipToCountry = this.shipment.ShipTo.COUNTRY;
-    this.shipment.HeaderInfo.IsDutiable = !(this.Original_LocationMasterData.eucountrylist.includes(shipFromCountry) && this.Original_LocationMasterData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+    this.shipment.HeaderInfo.IsDutiable = !(this.EuCountryList.includes(shipFromCountry) && this.EuCountryList.includes(shipToCountry)) && shipFromCountry != shipToCountry;
       if (this.shipment.HeaderInfo.IsDutiable) {
         // International shipment - add InternationalDetails to the payload
         let CustomDecVal=0;
