@@ -226,7 +226,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   box: any = [];
   packedPalletItems: any = [];
   pallet: any = [];
-  displayMultiLevelPackDialog: boolean = false;
+  displayPalletPackDialog: boolean = false;
   palletFinalColumns: any;
   displayDialog: boolean = false;
   displayDialogbox: boolean = false;
@@ -258,6 +258,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   palletGridFinalColumns: any;
   PalletGridFlag: boolean = false;
   filteredLTLClass: any = [];
+  filteredPackageType: any = [];
+
   constructor(private ShipNowService: ShipNowService,
     private cookieService: CookieService,
     private storageService: StorageService,
@@ -1987,7 +1989,7 @@ if(!this.disableFieldsFlag){
           // partialQuantity: product.balanceQuantity,
         };
       });
-    this.displayMultiLevelPackDialog = true;
+    this.displayPalletPackDialog = true;
   }
 
   UpdateBox(response, type) {
@@ -2394,7 +2396,7 @@ if(!this.disableFieldsFlag){
   }
  
   ContinuePalletPack() {
-    this.displayMultiLevelPackDialog = false;
+    this.displayPalletPackDialog = false;
   }  
   // Pallet Logic ends here //
 
@@ -2447,6 +2449,7 @@ if(!this.disableFieldsFlag){
         if( carrier?.CarrierType == 'LTL'){
           this.PalletGridFlag = true;
         this.filteredLTLClass = this.locationData.ltlclass.filter(item=>item.carrierName == carrier.CarrierName);
+        this.filteredPackageType = this.locationData.packagetypes.filter(item=>item.CarrierName == carrier.CarrierName);
         }else{
           this.PalletGridFlag = false;
         }
