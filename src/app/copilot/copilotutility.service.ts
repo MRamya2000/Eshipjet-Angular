@@ -5,7 +5,7 @@ import * as pdfjsLib from 'pdfjs-dist';
 @Injectable({
   providedIn: 'root',
 })
-export class UtilityService {
+export class CopilotUtilityService {
   constructor() {
     (pdfjsLib as any).GlobalWorkerOptions.workerSrc = '/assets/pdf.worker.min.mjs';    
   }
@@ -398,15 +398,15 @@ async convertPdfToImages(base64Pdf: string): Promise<string[]> {
       }
     }, item);
   }
-  public buildDataArray = (data: any[], utilityService: UtilityService) => {
-    const columns = utilityService.getCopilotColumns();
+  public buildDataArray = (data: any[], copilotUtilityService: CopilotUtilityService) => {
+    const columns = copilotUtilityService.getCopilotColumns();
   
     // Array to store the final transformed data
     const transformedData = data.map(item => {
       // Build each row based on the defined columns
       const row = {};
       columns.forEach(column => {
-        let fieldValue = utilityService.getNestedValue(item, column.fieldName);
+        let fieldValue = copilotUtilityService.getNestedValue(item, column.fieldName);
   
         // If the field type is 'Date', format the date to 'MM/dd/yyyy'
         if (column.fieldType === 'Date' && fieldValue) {

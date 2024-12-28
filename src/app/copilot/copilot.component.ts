@@ -48,10 +48,10 @@ import { QueryService } from '../services/query.service';
 import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
 import { ThemeService } from '../theme.service';
-import { UtilityService } from './utility.service';
 import { TableModule } from 'primeng/table';
 import { Subject } from 'rxjs';
 import { CopilotApiService } from './api.service';
+import { CopilotUtilityService } from './copilotutility.service';
 
 @Component({
   selector: 'app-copilot',
@@ -487,7 +487,7 @@ export class CopilotComponent
     private queryService: QueryService,
     private cdr: ChangeDetectorRef,
     private themeService: ThemeService,
-    private utilityService: UtilityService,
+    private copilotUtilityService: CopilotUtilityService,
     private copilotApiService: CopilotApiService,
     private resolver: ComponentFactoryResolver
   ) {
@@ -532,7 +532,7 @@ export class CopilotComponent
       const objdata = val;
       this.respusername = objdata[0].details?.FirstName;
       this.timeOfDay = this.getTimeOfDay();
-      this.utilityService.locationId = objdata[0].details.LocationId;
+      this.copilotUtilityService.locationId = objdata[0].details.LocationId;
     });
     // this.CopilotchatbotService.data$.subscribe((transformedData) => {
     //   this.processResponseData(transformedData);
@@ -701,8 +701,8 @@ export class CopilotComponent
       this.scrollToBottom();
       // this.CopilotchatbotService.messages = this.messages;
     });
-    this.copilotColumns = this.utilityService.getCopilotColumns();
-    this.rateColumns = this.utilityService.getRateColumns();
+    this.copilotColumns = this.copilotUtilityService.getCopilotColumns();
+    this.rateColumns = this.copilotUtilityService.getRateColumns();
     this.columns = [
       { header: 'Carrier', alias: 'Carrier', align: 'left' },
       { header: 'serviceName', alias: 'Service Name', align: 'left' },
@@ -767,7 +767,7 @@ export class CopilotComponent
   // ngAfterViewInit(): void {}
 
   getValue(item: any, fieldName: string): any {
-    return this.utilityService.getNestedValue(item, fieldName);
+    return this.copilotUtilityService.getNestedValue(item, fieldName);
   }
   isNumber(value: any): boolean {
     const identifyDataType = !isNaN(parseFloat(value)) && isFinite(value);
