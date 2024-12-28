@@ -11,6 +11,7 @@ import { DefaultLocationService } from 'src/app/services/defaultLocation.service
 import { ShippingChargesService } from 'src/app/services/shipping-charges.service';
 import { Subscription } from 'rxjs';
 import blueDartFields from "./additional-info-details-data/blueDartFields";
+import { SharedService } from 'src/app/services/ship-now/shared.service';
 
 @Component({
   selector: 'app-routing-billing-detail',
@@ -74,7 +75,8 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   carrierServiceInputFieldFlag: boolean;
   disableFieldsFlag: boolean;
   constructor(private xfservice: ERPSHIPService, private dataService: GetAllDataService, private shipNowService: ShipNowService,private cdr: ChangeDetectorRef,
-    private defaultLocationService: DefaultLocationService,private freightService : ShippingChargesService,private zone: NgZone,private cd: ChangeDetectorRef
+    private defaultLocationService: DefaultLocationService,private freightService : ShippingChargesService,private zone: NgZone,private cd: ChangeDetectorRef,
+    private sharedService: SharedService
 
   ) {
     this.todayDate = new Date();
@@ -118,7 +120,9 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
                   "AccessKey": item?.AccessKey || '',
                   "MeterId": item?.MeterId || '',
                   "IsActive": true,
-                  "id":''
+                  "id":'',
+                  "CarrierType": item?.CarrierType || '',
+
               })
               item.carrierServices.forEach(service=>{
                 service.CarrierName=item?.CarrierName
@@ -286,7 +290,7 @@ onCarrierChange(event) {
       const carrierDetails = this.carrierAccounts.find(item =>
         item.CarrierName == CarrierName && item.LocationId == this.xLocationId
       );
-
+      this.sharedService.updateCarrierDetails(carrierDetails);
       if (carrierDetails) {
         this.shipment.CarrierDetails.CarrierType = carrierDetails?.CarrierType || '';
         this.shipment.CarrierDetails.ShippingAccount = carrierDetails?.Account || '';

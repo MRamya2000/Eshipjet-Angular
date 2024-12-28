@@ -522,7 +522,8 @@
 .productstable td {
   /* Adjust based on your needs */
   max-width: 300px;
-  min-width: 50px;
+  min-width: 100px;
+  text-align: start !important;
   white-space: nowrap;
   padding-right: 10px !important;
   /* Prevents text from wrapping */

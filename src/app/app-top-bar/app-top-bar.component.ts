@@ -176,7 +176,7 @@ export class AppTopBarComponent implements OnDestroy {
     {masterName: 'smtpconfiguration', header:'SMTP Configuration', path: '/home/smtpconfiguration', visible: false,  viewAccess: false, writeAccess: false},
     {masterName: 'erp', header:'ERP Configuration', path: '/home/erp', visible: false,  viewAccess: false, writeAccess: false},
     {masterName: 'countries', header:'Countries', path: '/home/countrylist', visible: false,  viewAccess: false, writeAccess: false},
-    {masterName: 'eucountries', header:'EU Countries', path: '/home/EUCountrylist', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'eucountrylist', header:'EU Countries', path: '/home/EUCountrylist', visible: false,  viewAccess: false, writeAccess: false},
     {masterName: 'ACEAESDirect', header:'ACEAES Direct', path: '', visible: false, viewAccess: false, writeAccess: false},
     {masterName: 'AdvancedRoutingGuide', header:'Advanced Routing Guide', path: '', visible: false, viewAccess: false, writeAccess: false},
     {masterName: 'CommodityDescription', header:'Commodity Description', path: '', visible: false, viewAccess: false, writeAccess: false},

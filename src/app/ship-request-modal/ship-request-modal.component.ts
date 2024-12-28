@@ -494,6 +494,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   disableAllFieldsFlag: boolean = false;
   disableOrderTypeFlag: boolean = false;
   isClearButtonEnable: boolean = false;
+  EuCountryList = [];
 
 
   constructor(
@@ -831,6 +832,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     });
     // console.log("Received Local Master Data & Location id is : " + this.currentSelectedLocationid)
     this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
+    this.EuCountryList = this.Original_LocationMasterData.eucountrylist.map(item=> item.code)
 
     let rowdata = this.Original_LocationMasterData.location.filter(
       (item: any) => item.LocationId == data['xLocationId']
@@ -2049,6 +2051,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       );
       this.shipment.HeaderInfo.Status = 'Open';
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
+      this.shipment.CompanyId = this.userContext?.companyId;
       this.xfservice.saveShipRequest(this.shipment).subscribe((data) => {
         // this.messageService.add({
         //   key: 'tc',
@@ -2079,6 +2082,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.Save('save');
     this.closeShipScreen();
     // this.router.navigate(['/home/shiprequestmodal', 'COPY-' + shipRequest.id]);
+    this.shipment.CompanyId = this.userContext?.companyId;
   }
 
   showPopup(type) {
@@ -2221,6 +2225,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     const payload = {
       "locationid": this.locationId,
       "formname":"shiprequest",
+      "companyId": this.userContext?.CompanyId,
       "type":"modules",
       "defaultmodules": [
         "dimensions"
@@ -3331,13 +3336,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   SaveAndShip(): void {
+    this.shipment.CompanyId = this.userContext?.CompanyId
     const filterProducts = this.products.filter(product =>
       (product?.ProductNo || product?.ItemNo) &&
       product?.Description
     )
     const shipFromCountry = this.shipment.ShipFrom.COUNTRY;
     const shipToCountry = this.shipment.ShipTo.COUNTRY;
-    this.shipment.HeaderInfo.IsDutiable = !(this.Original_LocationMasterData.eucountrylist.includes(shipFromCountry) && this.Original_LocationMasterData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+    this.shipment.HeaderInfo.IsDutiable = !(this.EuCountryList.includes(shipFromCountry) && this.EuCountryList.includes(shipToCountry)) && shipFromCountry != shipToCountry;
     if(this.shipment.HeaderInfo.IsDutiable){
       if (!this.validateInternationalForm(filterProducts)){
         return
@@ -3584,6 +3590,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         EMAIL: '',
       },
       ShipmentLevelServices: {},
+      CompanyId: this.userContext?.CompanyId,
     };
   }
 
@@ -3736,7 +3743,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   mapInternationDetails(){
     const shipFromCountry = this.shipment.ShipFrom.COUNTRY;
     const shipToCountry = this.shipment.ShipTo.COUNTRY;
-    this.shipment.HeaderInfo.IsDutiable = !(this.Original_LocationMasterData.eucountrylist.includes(shipFromCountry) && this.Original_LocationMasterData.eucountrylist.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+    this.shipment.HeaderInfo.IsDutiable = !(this.EuCountryList.includes(shipFromCountry) && this.EuCountryList.includes(shipToCountry)) && shipFromCountry != shipToCountry;
       if (this.shipment.HeaderInfo.IsDutiable) {
         // International shipment - add InternationalDetails to the payload
         let CustomDecVal=0;

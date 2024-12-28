@@ -142,7 +142,7 @@ export class CommonMasterComponent {
     private route: ActivatedRoute,
     private cookieService: CookieService,
     private cdr: ChangeDetectorRef,
-    private masterAccessData: Location
+    private masterAccessData: Location,
 
   ) {
   }
@@ -200,6 +200,7 @@ export class CommonMasterComponent {
     let actionableDropdowns = [];
     const payload = {
       "locationid": this.xLocationId,
+      "companyid": this.userContext?.CompanyId,
       "formname": this.ConfigKey,
       "type":"masters",
       "defaultmodules": [
@@ -307,6 +308,7 @@ export class CommonMasterComponent {
     if(this.validform()){
       this.masterFormData.UpdatedDate=new Date();
       this.masterFormData.UpdatedUser=this.userContext.body.user_id;
+      this.masterFormData.CompanyId=this.userContext?.CompanyId;
       delete this.masterFormData?.buttonItem;
       this.xfservice.putMasters(this.ConfigKey,this.masterFormData).subscribe(
         (response) => {
@@ -339,6 +341,7 @@ this.masterFormData={
   "CreatedDate":new Date(),
   "UpdatedDate":new Date(),
   "emailPriority": "Low",
+  "CompanyId": this.userContext?.CompanyId,
 }
 }
 

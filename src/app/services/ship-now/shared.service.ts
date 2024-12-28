@@ -34,6 +34,8 @@ export class SharedService {
   private roleDetailsSubject = new BehaviorSubject<any>(null);
   roleDetails$ = this.roleDetailsSubject.asObservable();
 
+  private carrierChangeSubject = new BehaviorSubject<any>(null);
+  carrierDetails$ = this.carrierChangeSubject.asObservable();
 
   shipmentCountryDetail: any;
   plantedLocationDetail: any;
@@ -51,6 +53,10 @@ export class SharedService {
 
   updateRoleDetails(shipment: any): void {
     this.roleDetailsSubject.next(shipment);
+  }
+
+  updateCarrierDetails(shipment: any): void {
+    this.carrierChangeSubject.next(shipment);
   }
 
   updateTrackingStatus(trackingStatus: any): void {

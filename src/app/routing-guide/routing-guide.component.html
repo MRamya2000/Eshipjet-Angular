@@ -6,12 +6,12 @@
 <!--<app-progress-status *ngIf="isProgressDataAvl"
                      [parentResponse]="progressDetails" [documentsCount]="documentCountList"
                      [sharedViewFunction]="modalOpenClick.bind(this)"></app-progress-status>-->
-<button (click)="RoutingGuideModelDialog()" class="btn-default-css RoutingGuideBtn mr-3">
+<!--<button (click)="RoutingGuideModelDialog()" class="btn-default-css RoutingGuideBtn mr-3">
   <span class="d-flex align-items-center">
     Create Routing Rule
   </span>
-</button>
-<app-master-thumbnail *ngIf='isDataLoaded' [sharedViewFunction]="RoutingGuideSidebar.bind(this)"
+</button>-->
+<app-master-thumbnail *ngIf='isDataLoaded' [addButtonVisible]="true" [sharedViewFunction]="RoutingGuideSidebar.bind(this)"
                       [parentResponse]="thumbnailDetails" [sharedThumbnailFunction]="filterByThumbnail.bind(this)">
 </app-master-thumbnail>
 
