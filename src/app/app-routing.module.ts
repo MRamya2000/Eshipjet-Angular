@@ -49,6 +49,7 @@ import { RoleGuard } from './services/role.guard';
 import { PageAccessDeniedComponent } from './pages/page-access-denied/page-access-denied.component';
 import { UploadComponent } from './module/rate/upload/upload.component';
 import { ViewComponent } from './module/rate/view/view.component';
+import { InvoiceAuditComponent } from './invoice-audit/invoice-audit.component';
 
 
 
@@ -408,6 +409,11 @@ const routes: Routes = [
         canActivate: [RoleGuard],
         data: { masterName: 'trackingRangeMaster' }
       },
+      { path: 'EFA', 
+        component: InvoiceAuditComponent,
+        pathMatch: 'full',
+       },
+
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,
