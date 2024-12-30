@@ -485,6 +485,14 @@
           (onHide)="shipMethodDropdown.filterValue=''"></p-dropdown>
       </div>
     </div>
+    <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
+      <div class="form-group col-12 px-2">
+        <label for="costCenter">Cost Center</label>
+        <p-dropdown id="costCenter" [options]="costCenterOptions" class="dropDownCss" [(ngModel)]="configFormData.CostCenter"
+          optionLabel="code" appendTo="body" optionValue="code" [filter]="true" #costCenterMethodDropdown
+          (onHide)="costCenterMethodDropdown.filterValue=''"></p-dropdown>
+      </div>
+    </div>
   </div>
   <div class="company-logo pt-0 pb-0 pr-0 pl-4">
   <p-fileUpload  *ngIf="companyLogoFileReset" mode="basic" chooseLabel="Upload Company Logo" name="demo[]" (onSelect)="onSelectCompanyLogo($event)"></p-fileUpload>
