@@ -202,6 +202,7 @@ import { TrackScreenComponent } from './pages/dashboard/track-screen/track-scree
 import { SharedModule } from './shared/shared.module';
 
 import { ColorPickerModule } from 'ngx-color-picker';
+import { InvoiceAuditComponent } from './invoice-audit/invoice-audit.component';
 @NgModule({ 
   declarations: [
         AppComponent,
@@ -280,7 +281,8 @@ import { ColorPickerModule } from 'ngx-color-picker';
         CarrierAccountConfigComponent,
         ConsolidationTableComponent,
         DefaultConfigurationComponent,
-        TrackScreenComponent
+        TrackScreenComponent,
+        InvoiceAuditComponent
           ],
     bootstrap: [AppComponent], 
     imports: [
