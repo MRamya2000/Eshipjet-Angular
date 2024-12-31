@@ -223,6 +223,7 @@ export class AppTopBarComponent implements OnDestroy {
   imageFile: any;
   croppedImage: any;
   companyLogoFileReset: boolean;
+  costCenterOptions: any;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -516,6 +517,7 @@ this.existingThemes = updatedThemes;
         "countrylist",
         "shipmentstatuses",
         "carrierconfiguration",
+        "costcenter"
       ]
     }
 
@@ -633,6 +635,7 @@ this.existingThemes = updatedThemes;
           ConnectTo: this.configDataBackup?.[0]?.ConnectTo,
           OrderType: this.configDataBackup?.[0]?.OrderType,
           ShipMethod: this.configDataBackup?.[0]?.ShipMethod,
+          CostCenter: this.configDataBackup?.[0]?.CostCenter,
           "CreatedUser":  this.configDataBackup?.[0]?.CreatedUser,
           "UpdatedUser":  this.udetails?.user_id,
           "CreatedDate": this.configDataBackup?.[0]?.CreatedDate,
@@ -690,6 +693,7 @@ this.existingThemes = updatedThemes;
     this.orderTypeOptions = [{ id: null, Name: 'Select' }, ...data?.ordertypes];
     this.erpOptions = [{ id: null, Name: 'Select' }, ...data?.erp]
     this.countryList = [{ code: null, name: 'Select' }, ...data?.countrylist];
+    this.costCenterOptions = [{ id: null, code: 'Select' }, ...data?.costcenter];
   }
 
 
@@ -914,6 +918,7 @@ this.existingThemes = updatedThemes;
       ConnectTo: "Select",
       OrderType: "Select",
       ShipMethod: "Select",
+      CostCenter: "Select",
       "CreatedUser":  this.udetails.user_id,
       "UpdatedUser":  this.udetails.user_id,
       "CreatedDate":new Date(),
