@@ -79,7 +79,8 @@ export class CopilotchatbotService {
       "type":"modules",
       "defaultmodules": [
         "eucountrylist",
-        "location"
+        "location",
+        "carrierconfiguration"
       ]
     }
 
@@ -1012,6 +1013,37 @@ export class CopilotchatbotService {
               data[0].hasOwnProperty('details') &&
               typeof data[0].details === 'object'
             ) {
+              if (data.length > 0) {
+                // Create a map for carrier configuration lookup
+                const carrierMap = new Map(
+                  this.defaultData.carrierconfiguration.map(carr => [
+                    carr.CarrierName,
+                    carr.carrierServices.reduce((acc, service) => {
+                      acc[service.ServiceCode] = service.ServiceName;
+                      return acc;
+                    }, {})
+                  ])
+                );
+
+                // Iterate through the data and update service name
+                data.forEach((item: any) => {
+                  let detail = item.details;
+                  const carrierDetails = detail?.CarrierDetails;
+
+                  if (carrierDetails) {
+                    const carrierName = carrierDetails.Carrier;
+                    const serviceCode = carrierDetails.ServiceName;
+
+                    // Check if carrier exists in the map and if service code is valid
+                    if (carrierMap.has(carrierName) && carrierMap.get(carrierName)[serviceCode]) {
+                      // Update the service name
+                      carrierDetails.ServiceName = carrierMap.get(carrierName)[serviceCode];
+                    }
+                  }
+
+                  item.details = detail;
+                });
+              }
               this.gridData = data;
               this.copilotColumns = this.copilotUtilityService.getCopilotColumns();
               // const widths = this.copilotUtilityService.calculateColumnWidths(data, this.copilotColumns);
