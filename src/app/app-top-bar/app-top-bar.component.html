@@ -489,7 +489,7 @@
       <div class="form-group col-12 px-2">
         <label for="costCenter">Cost Center</label>
         <p-dropdown id="costCenter" [options]="costCenterOptions" class="dropDownCss" [(ngModel)]="configFormData.CostCenter"
-          optionLabel="code" appendTo="body" optionValue="code" [filter]="true" #costCenterMethodDropdown
+          optionLabel="description" appendTo="body" optionValue="description" [filter]="true" #costCenterMethodDropdown
           (onHide)="costCenterMethodDropdown.filterValue=''"></p-dropdown>
       </div>
     </div>
