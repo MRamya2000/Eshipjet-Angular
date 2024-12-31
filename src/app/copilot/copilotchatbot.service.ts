@@ -2357,9 +2357,9 @@ export class CopilotchatbotService {
             shipment: this.shipment
           };
 
-          await this.UtilityServices.makeFreightShopAPICall(frieghtShopParams);
-          let rateAllrResponse = this.UtilityServices.getRateAll();
-          this.FreightShopResult = rateAllrResponse?.FreightShopResult || [];
+          await this.UtilityServices.makeFreightShopAPICall(frieghtShopParams).then(rateAllrResponse => {
+            this.FreightShopResult = rateAllrResponse?.FreightShopResult || [];
+          });        
 
           if (this.shipment) {  
             console.log('Combined Responses:', this.FreightShopResult);

@@ -8,12 +8,6 @@ export class UtilityService {
   private rateAll:any;
 
   constructor(private shipNowService: ShipNowService,) {}
-  getRateAll(){
-    return this.rateAll;
-  }
-  clearRateAll(){
-    this.rateAll=null;
-  }
 
   async makeFreightShopAPICall(params):Promise<any>{
 
@@ -206,29 +200,23 @@ export class UtilityService {
       };
 
       if (params.shipment) {
-        await sendRateRequestPromise(freightShopPayload)
-          .then((response:any) => {
-            const FreightShopResult= [];
-            if (response?.RateServices?.length) {
-              response?.RateServices?.forEach(item=>{
-                const filteredAccount = params.carrierAccounts?.find(account=> account.CarrierName === item.Carrier);
-                const filteredService = filteredAccount.carrierServices?.find(service=> service?.ServiceCode === item?.serviceCode) 
-                if(filteredService){
-                  item.serviceName= filteredService?.ServiceName;
-                  FreightShopResult.push(item)
-                }
-                item.transitDay=this.getTransitDays(item?.expectedDeliveryDate);
-              });
+        const response: any = await sendRateRequestPromise(freightShopPayload);
+        const FreightShopResult= [];
+        if (response?.RateServices?.length) {
+          response?.RateServices?.forEach(item=>{
+            const filteredAccount = params?.carrierAccounts?.find(account=> account.CarrierName === item.Carrier);
+            const filteredService = filteredAccount?.carrierServices?.find(service=> service?.ServiceCode === item?.serviceCode) 
+            if(filteredService){
+              item.serviceName= filteredService?.ServiceName;
+              FreightShopResult.push(item)
             }
-            if(FreightShopResult){
-              this.rateAll = {FreightShopResult,isFreightShopLastCarrierCall:true};
-            }
-          })
-          .catch((err) => {
-            this.rateAll={FreightShopResult:[],isFreightShopLastCarrierCall:false}
-              params.selectedFreightProduct = null;
-              console.log('No valid freight data available to select.');
+            item.transitDay=this.getTransitDays(item?.expectedDeliveryDate);
           });
+        }
+        if(FreightShopResult){
+          this.rateAll = {FreightShopResult,isFreightShopLastCarrierCall:true};
+          return this.rateAll
+        }
       }
   }
 
