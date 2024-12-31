@@ -84,6 +84,7 @@ export class ReportsComponent implements AfterViewInit {
     private layoutService: LayoutService,
     private sidenavService: SidenavService,
     private cdr: ChangeDetectorRef,
+    
     private defaultLocationService: DefaultLocationService,
     private cookieService : CookieService
     
@@ -91,8 +92,8 @@ export class ReportsComponent implements AfterViewInit {
     this.setViewSize();
   }
   defaultLocationId : string = '';
-  ngOnInit() {
 
+  ngOnInit() {
     this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     const payload = {
       "locationid": this.defaultLocationId,
@@ -114,23 +115,7 @@ export class ReportsComponent implements AfterViewInit {
         this.selectedLocation = this.onloadlocationId;
         this.processDashBoardrequest();
       }
-  })
-
-    // this.xfservice.getLocationMasterData().subscribe((data) => {
-    //   this.locationOptions = data?.location;
-    //   this.onloadlocationId = data?.location[0].LocationId;
-    //   this.selectedLocation = this.onloadlocationId;
-    //   this.processDashBoardrequest();
-    // });
-    // this.defaultLocationService.defaultLocation$.subscribe((data) => {
-    //   console.log(data);
-    //   if (data.locationid) {
-    //     this.onloadlocationId = data?.locationid;
-    //     this.selectedLocation = this.onloadlocationId;
-    //     this.processDashBoardrequest();
-    //   }
-
-    // });
+  });
 
     this.dashboardList = [
       {
@@ -170,8 +155,6 @@ export class ReportsComponent implements AfterViewInit {
       this.footerHeight = height;
       this.setTableHeight();
     });
-
-
   }
   requestDateRange = {
     fromdate: new Date(new Date().setMonth(new Date().getMonth() - 3)),
@@ -317,6 +300,7 @@ export class ReportsComponent implements AfterViewInit {
   ];
   dataSource = new MatTableDataSource<any>();
   transformResponse(response: any) {
+    console.log(response);
     const transformedData = [];
 
     // Iterate through each carrier in the response and create table rows

@@ -1132,6 +1132,7 @@ export class BatchShippingComponent {
     this.updateCarrierOptions(selectedLocationId);
   }
   batchShipDetailsDropdown : any;
+  shipfromLocationData : any;
   ngOnInit(): void {
     this.getLastBatchID();
     console.log(this.userId);
@@ -1186,6 +1187,14 @@ export class BatchShippingComponent {
            // this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
           }
           )
+
+          let locationData =   this.locationData.location.filter(x => x.LocationId === this.locationData.xLocationId)
+          if(locationData != undefined)
+          {
+            this.shipfromLocationData = locationData?.[0];
+            console.log("this.locationData",this.shipfromLocationData);
+
+          }
           console.log("this.carrierAccounts",this.carrierAccounts);
         if (this.locationData != undefined) {
          this.getDropdownData();
@@ -1871,17 +1880,17 @@ formatJsonPayload(sourceData: any): any {
           batchDescription : this.description
       },
       Shipper: {
-        COMPANY: "Eshipjet Software Inc.",
-        CONTACT: `${this.userDetails.FirstName} ${this.userDetails.LastName} || ''`, // From userDetails
-        ADDRESS_LINE1: this.userDetails.Address1 || '', // From userDetails
-        ADDRESS_LINE2: this.userDetails.Address2 || '', // From userDetails
+        COMPANY: this.shipfromLocationData.LocationName,
+        CONTACT: `${this.shipfromLocationData.FirstName} ${this.shipfromLocationData.LastName} || ''`, // From userDetails
+        ADDRESS_LINE1: this.shipfromLocationData.AddressLine1 || '', // From userDetails
+        ADDRESS_LINE2: this.shipfromLocationData.AddressLine2 || '', // From userDetails
         ADDRESS_LINE3: "",
-        CITY: this.userDetails.City  || '', // From userDetails
-        STATE: this.userDetails.State  || '', // From userDetails
-        ZIPCODE: this.userDetails.ZipCode  || '', // From userDetails
-        COUNTRY: this.userDetails.Country  || '', // From userDetails
-        PHONE: this.userDetails.Phone.trim()  || '', // From userDetails, trimming whitespace
-        EMAIL: this.userDetails.Email || '' // From userDetails
+        CITY: this.shipfromLocationData.City  || '', // From userDetails
+        STATE: this.shipfromLocationData.State  || '', // From userDetails
+        ZIPCODE: this.shipfromLocationData.ZipCode  || '', // From userDetails
+        COUNTRY: this.shipfromLocationData.Country  || '', // From userDetails
+        PHONE: this.shipfromLocationData.Phone.trim()  || '', // From userDetails, trimming whitespace
+        EMAIL: this.shipfromLocationData.Email || '' // From userDetails
     },
       ShipTo: {
           COMPANY: sourceData.SHIPTOCOMPANY, // From source
@@ -1898,16 +1907,16 @@ formatJsonPayload(sourceData: any): any {
           id: 23 // Assuming this is a static ID
       },
       ShipFrom: {
-        COMPANY: "Eshipjet Software Inc.",
-        CONTACT: `${this.userDetails.FirstName} ${this.userDetails.LastName}`, // From userDetails
-        ADDRESS_LINE1: this.userDetails.Address1  || '', // From userDetails
-        ADDRESS_LINE2: this.userDetails.Address2  || '', // From userDetails
+        COMPANY: this.shipfromLocationData.LocationName,
+        CONTACT: `${this.shipfromLocationData.FirstName} ${this.shipfromLocationData.LastName}`, // From userDetails
+        ADDRESS_LINE1: this.shipfromLocationData.AddressLine1  || '', // From userDetails
+        ADDRESS_LINE2: this.shipfromLocationData.AddressLine2  || '', // From userDetails
         ADDRESS_LINE3: "",
-        CITY: this.userDetails.City  || '', // From userDetails
-        STATE: this.userDetails.State  || '', // From userDetails
-        ZIPCODE: this.userDetails.ZipCode  || '', // From userDetails
-        COUNTRY: this.userDetails.Country  || '', // From userDetails
-        PHONE: this.userDetails.Phone.trim()  || '', // From userDetails, trimming whitespace
+        CITY: this.shipfromLocationData.City  || '', // From userDetails
+        STATE: this.shipfromLocationData.State  || '', // From userDetails
+        ZIPCODE: this.shipfromLocationData.ZipCode  || '', // From userDetails
+        COUNTRY: this.shipfromLocationData.Country  || '', // From userDetails
+        PHONE: this.shipfromLocationData.Phone.trim()  || '', // From userDetails, trimming whitespace
         EMAIL: this.userId  || '' // From userDetails
     },
       SoldTo: {
