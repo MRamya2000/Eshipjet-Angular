@@ -1,6 +1,6 @@
 export const environment = {
     production: false,
-    currentEnv: 'Dev', // Default environment, overridden at runtime
+    currentEnv: 'Demo', // Default environment, overridden at runtime
     config: {
       Dev: {
         serviceapiUrl: 'https://eshipjet-stg-srvn-breabmhkhehcedd5.francecentral-01.azurewebsites.net',
