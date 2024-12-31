@@ -1241,7 +1241,6 @@ if (dashboardData?.ConsolidationId) {
   {
     this.FreightShop_dialog = false;
     this.showSidebarOverlay = false;
-    this.UtilityServices.clearRateAll()
   }
 
   bindCarrierfromFreightShop() {
@@ -1255,7 +1254,6 @@ if (dashboardData?.ConsolidationId) {
     this.showSidebarOverlay = false;
     this.FreightShopResult = [];
     this.isFreightShopResultLoaded = false;
-    this.UtilityServices.clearRateAll();
 }
 
 
@@ -1438,13 +1436,12 @@ if (dashboardData?.ConsolidationId) {
           this.warningPopup.showWarning('Please create package');
           return;
         }
-      this.isFreightShopLastCarrierCall = false;
-        // If form values are valid, proceed with the API call
-        await this.UtilityServices.makeFreightShopAPICall(this.frieghtShopParams);
-        let rateAllrResponse= this.UtilityServices.getRateAll();
-        this.FreightShopResult = rateAllrResponse?.FreightShopResult || [];
-        this.isFreightShopLastCarrierCall = rateAllrResponse.isFreightShopLastCarrierCall;
-        this.updateMinFreight();
+        this.isFreightShopLastCarrierCall = false;
+        await this.UtilityServices.makeFreightShopAPICall(this.frieghtShopParams).then(rateAllrResponse => {
+          this.FreightShopResult = rateAllrResponse?.FreightShopResult || [];
+          this.isFreightShopLastCarrierCall = rateAllrResponse.isFreightShopLastCarrierCall;
+          this.updateMinFreight();
+        });        
       } else {
         // If form values are not valid, set showWarning to false
         this.showWarning = false;
@@ -1664,7 +1661,6 @@ private updateMinFreight() {
 
   closeFreightModal() {
     this.FreightShop_dialog = false;
-    this.UtilityServices.clearRateAll()
     this.showSidebarOverlay = false;
     this.FreightShopResult = [];
     this.isFreightShopResultLoaded = false;
