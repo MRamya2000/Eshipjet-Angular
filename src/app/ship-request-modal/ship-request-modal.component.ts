@@ -2147,6 +2147,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment = {
         ...this.shipment,
         ShipFrom: structuredClone(address),
+        Shipper: structuredClone(address),
       };
     }
     // this.checkAddressIsValid(address);
