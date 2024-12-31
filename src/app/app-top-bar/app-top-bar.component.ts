@@ -213,6 +213,7 @@ export class AppTopBarComponent implements OnDestroy {
     {Name: 'returns', header:'Returns', path: '/home/returns', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'Copilot', header:'SAP ShipperCopilot', path: '/home/copilot', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/copilot.png', icon: 'pi pi-bookmark'},
     {Name: 'routingguide', header:'Routing Guide', path: '/home/routingguide', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'FeightAudit', header:'Feight Audit / Analysis', path: '/home/EFA', visible: true, viewAccess: true, writeAccess: true, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
     ]
 
   openRegisterFormDialog: boolean = false;
@@ -222,6 +223,7 @@ export class AppTopBarComponent implements OnDestroy {
   imageFile: any;
   croppedImage: any;
   companyLogoFileReset: boolean;
+  costCenterOptions: any;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -515,6 +517,7 @@ this.existingThemes = updatedThemes;
         "countrylist",
         "shipmentstatuses",
         "carrierconfiguration",
+        "costcenter"
       ]
     }
 
@@ -632,6 +635,7 @@ this.existingThemes = updatedThemes;
           ConnectTo: this.configDataBackup?.[0]?.ConnectTo,
           OrderType: this.configDataBackup?.[0]?.OrderType,
           ShipMethod: this.configDataBackup?.[0]?.ShipMethod,
+          CostCenter: this.configDataBackup?.[0]?.CostCenter,
           "CreatedUser":  this.configDataBackup?.[0]?.CreatedUser,
           "UpdatedUser":  this.udetails?.user_id,
           "CreatedDate": this.configDataBackup?.[0]?.CreatedDate,
@@ -689,6 +693,7 @@ this.existingThemes = updatedThemes;
     this.orderTypeOptions = [{ id: null, Name: 'Select' }, ...data?.ordertypes];
     this.erpOptions = [{ id: null, Name: 'Select' }, ...data?.erp]
     this.countryList = [{ code: null, name: 'Select' }, ...data?.countrylist];
+    this.costCenterOptions = [{ id: null, code: 'Select' }, ...data?.costcenter];
   }
 
 
@@ -913,6 +918,7 @@ this.existingThemes = updatedThemes;
       ConnectTo: "Select",
       OrderType: "Select",
       ShipMethod: "Select",
+      CostCenter: "Select",
       "CreatedUser":  this.udetails.user_id,
       "UpdatedUser":  this.udetails.user_id,
       "CreatedDate":new Date(),
@@ -1031,7 +1037,7 @@ this.existingThemes = updatedThemes;
               item.orderFlow = sideMenuAcces[item.Name].orderFlow;
           }
           else{
-            if(item.Name!='DashBoards'){
+            if(item.Name!='DashBoards' && item.Name!='FeightAudit'){
               item.visible = false;
               item.viewAccess = false;
               item.writeAccess = false;

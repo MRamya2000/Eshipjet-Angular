@@ -17,9 +17,10 @@ import { ShipNowService } from '../services/ship-now/ship-now.service';
 import { CopilotAuthService } from '../services/copilot-auth.service';
 import { environment } from 'src/environments/environment';
 import { ImageItem } from '@ngx-gallery/core';
-import { UtilityService } from './utility.service';
+import { CopilotUtilityService } from './copilotutility.service';
 import { LoadingService } from '../services/loading-service.service';
 import { CookieService } from 'ngx-cookie-service';
+import { UtilityService } from '../utils/Utility'
 
 export class Message {
   constructor(
@@ -67,8 +68,9 @@ export class CopilotchatbotService {
     private ShipNowService: ShipNowService,
     private copilotAuthService: CopilotAuthService,
     private cdr: ChangeDetectorRef,
-    private utilityService: UtilityService,
+    private copilotUtilityService: CopilotUtilityService,
     private cookieService: CookieService,
+    private UtilityServices : UtilityService
   ) {
     let defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     const payload = {
@@ -668,7 +670,7 @@ export class CopilotchatbotService {
       carrier_endpoint: carrierEndpoint, // Carrier endpoint
       'X-Token': token, // Token passed as part of the request body if needed
       document_number: this.labelId,
-      "location_id":this.utilityService.locationId
+      "location_id":this.copilotUtilityService.locationId
     };
     const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
     // const url = `http://localhost:3000/shippercopilotai/execute-query`;
@@ -732,7 +734,7 @@ export class CopilotchatbotService {
   gridData: any;
   // private calculateWidthsAndEmit(data: any[], columnType: any[], elementType: string) {
   //   this.copilotColumns = columnType;
-  //   const widths = this.utilityService.calculateColumnWidths(data);
+  //   const widths = this.copilotUtilityService.calculateColumnWidths(data);
   //   console.log('Calculated column widths:', widths);
   //   this.columnWidthsSubject.next([widths, elementType]); // Emit widths
   // }
@@ -877,7 +879,7 @@ export class CopilotchatbotService {
             const selectedCarrierType =
               getShipStatus.CarrierDetails['Carrier']?.toLocaleLowerCase();
             const payload =
-              this.utilityService.GetStatusPayload(selectedCarrierType);
+              this.copilotUtilityService.GetStatusPayload(selectedCarrierType);
             this.xfservice
               .getTrackShippingStatus(payload, selectedCarrierType)
               .subscribe({
@@ -888,9 +890,9 @@ export class CopilotchatbotService {
                   this.gridData = this.gridData.filter(
                     (item) => item.TrackingNumber
                   );
-                  // const transfromedData = this.buildDataArray(data, this.utilityService);
+                  // const transfromedData = this.buildDataArray(data, this.copilotUtilityService);
                   this.gridData.forEach((element) => {
-                    element.DateTime = this.utilityService.formatDateToMMDDYYYY(
+                    element.DateTime = this.copilotUtilityService.formatDateToMMDDYYYY(
                       element.DateTime
                     );
                   });
@@ -909,7 +911,7 @@ export class CopilotchatbotService {
                   // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
 
                   const columnWidth =
-                    this.utilityService.calculateColumnWidths(data);
+                    this.copilotUtilityService.calculateColumnWidths(data);
                   this.conversation.next([
                     new Message(
                       'bot',
@@ -942,15 +944,15 @@ export class CopilotchatbotService {
   }
   copilotColumns;
   // Step 1: Extract data based on columns
-  buildDataArray = (data: any[], utilityService: UtilityService) => {
-    const columns = utilityService.getCopilotColumns();
+  buildDataArray = (data: any[], copilotUtilityService: CopilotUtilityService) => {
+    const columns = copilotUtilityService.getCopilotColumns();
 
     // Array to store the final transformed data
     const transformedData = data.map((item) => {
       // Build each row based on the defined columns
       const row = {};
       columns.forEach((column) => {
-        let fieldValue = utilityService.getNestedValue(item, column.fieldName);
+        let fieldValue = copilotUtilityService.getNestedValue(item, column.fieldName);
 
         // If the field type is 'Date', format the date to 'MM/dd/yyyy'
         if (column.fieldType === 'Date' && fieldValue) {
@@ -1043,15 +1045,15 @@ export class CopilotchatbotService {
                 });
               }
               this.gridData = data;
-              this.copilotColumns = this.utilityService.getCopilotColumns();
-              // const widths = this.utilityService.calculateColumnWidths(data, this.copilotColumns);
+              this.copilotColumns = this.copilotUtilityService.getCopilotColumns();
+              // const widths = this.copilotUtilityService.calculateColumnWidths(data, this.copilotColumns);
               const transformedData = this.buildDataArray(
                 data,
-                this.utilityService
+                this.copilotUtilityService
               );
               // this.calculateWidthsAndEmit(transformedData, this.copilotColumns, 'copilot-json-array');
               const columnWidth =
-                this.utilityService.calculateColumnWidths(transformedData);
+                this.copilotUtilityService.calculateColumnWidths(transformedData);
               const firstFiveColumnWidth =
                 columnWidth['Request ID'] +
                 columnWidth['Created Date'] +
@@ -1089,7 +1091,7 @@ export class CopilotchatbotService {
               }, {});
               // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
               const columnWidth =
-                this.utilityService.calculateColumnWidths(data);
+                this.copilotUtilityService.calculateColumnWidths(data);
               this.conversation.next([
                 new Message(
                   'bot',
@@ -1107,7 +1109,7 @@ export class CopilotchatbotService {
             }
           } else if (data.hasOwnProperty('type') && data.type === 'MULTIPLE') {
             try {
-              this.utilityService.reuse_info = data.reuse_info;
+              this.copilotUtilityService.reuse_info = data.reuse_info;
               const dataMsg = data.message;
               // const keys = Object.keys(dataMsg.addressDetails[0][1]);
               const botMessage = dataMsg.botMessage;
@@ -1167,7 +1169,7 @@ export class CopilotchatbotService {
               }, {});
               // this.calculateWidthsAndEmit(this.gridData, 'copilot-simple-json-array')
               const columnWidth =
-                this.utilityService.calculateColumnWidths(gridData);
+                this.copilotUtilityService.calculateColumnWidths(gridData);
               const firstFiveColumnWidth =
                 columnWidth[keys[0]] +
                 columnWidth[keys[1]] +
@@ -1573,7 +1575,7 @@ export class CopilotchatbotService {
   async loadPdf(label: string): Promise<void> {
     try {
       // Call the utility service to convert the Base64 PDF into image(s)
-      this.images = await this.utilityService.convertPdfToImages(label);
+      this.images = await this.copilotUtilityService.convertPdfToImages(label);
       
       if (this.images.length > 0) {
         console.log('PDF converted to images:', this.images);
@@ -1625,7 +1627,7 @@ export class CopilotchatbotService {
         .filter((product) => product.product && product.totalQuantity > 0)
         .reduce((sum, product) => {
           const unitWeight = parseFloat(product.UnitWeight || 0);
-
+          const quantity = parseInt(product.Quantity);
           // Convert to common unit (e.g., kg) if needed
           if (
             product.WeightUnits &&
@@ -1639,7 +1641,7 @@ export class CopilotchatbotService {
             // Convert kg to lbs if the common unit is lbs
             return commonUnit === 'lbs'
               ? sum + unitWeight * conversionFactor
-              : sum + unitWeight;
+              : sum + (quantity *  unitWeight);
           }
         }, 0);
 
@@ -1655,6 +1657,7 @@ export class CopilotchatbotService {
         })),
         SpecialServices: {},
         Weightunits: "LB", // Set the total weight, rounded to 2 decimal places
+        Weight: totalWeight.toFixed(2),
         id: this.idforHU,
         IsInternal: true,
       };
@@ -1667,19 +1670,19 @@ export class CopilotchatbotService {
             const newPackages = res.ItemsInfo.map((item) => ({
               ItemsInfo: [
                 {
-                  ItemNo: '', // Update with your logic
+                  ItemNo: item.product, // Update with your logic
                   ProductNo: item.product,
                   Description: item.Description || '', // Map Description if available
                   IsDG: false,
-                  UnitCost: '', // Map UnitCost if needed
+                  UnitCost: item.UnitCost || '', // Map UnitCost if needed
                   UnitWeight: item.UnitWeight,
                   Dimension:
                     item.Dimension === 'Select'
                       ? ''
                       : item.Dimension?.match(/\(([^)]+)\)/)?.[1] ||
                         item.Dimension, // Map Dimension if available
-                  HTSCode: '',
-                  ECCN: '',
+                  HTSCode: item.HTSCode || '',
+                  ECCN: item.ECCN || '',
                   UN: '',
                   Class: '50',
                   NMFC: '',
@@ -1692,7 +1695,7 @@ export class CopilotchatbotService {
                   id: 1,
                   Sno: 1,
                   Quantity: item.totalQuantity,
-                  Partial: item.partialQuantity,
+                  Partial: item.balanceQuantity,
                   Balance: item.balanceQuantity,
                 },
               ],
@@ -1700,7 +1703,7 @@ export class CopilotchatbotService {
               Weightunits: res.Weightunits || '',
               DimensionUnits: res.DimensionUnits,
               Sno: 1,
-              HU: res.HU, // Example HU, map as needed
+              HU: res.HU || res.id, // Example HU, map as needed
               Weight: totalWeight.toString(),
               Dimension:
                 res.ItemsInfo?.[0]?.Dimension === 'Select'
@@ -1724,7 +1727,7 @@ export class CopilotchatbotService {
               });
               const internationalDetails = {
                 ItemInfo: res.ItemsInfo.map((item) => ({
-                  HU: res?.HU,
+                  HU: res?.HU || res.id,
                   ItemNo: item?.ItemNo || '',
                   ProductNo: item?.product,
                   Description: item?.Description || '',
@@ -1845,6 +1848,7 @@ export class CopilotchatbotService {
         .filter((product) => product.product && product.totalQuantity > 0)
         .reduce((sum, product) => {
           const unitWeight = parseFloat(product.UnitWeight || 0);
+          const quantity = parseInt(product.Quantity);
 
           // Convert to common unit (e.g., kg) if needed
           if (
@@ -1859,7 +1863,7 @@ export class CopilotchatbotService {
             // Convert kg to lbs if the common unit is lbs
             return commonUnit === 'lbs'
               ? sum + unitWeight * conversionFactor
-              : sum + unitWeight;
+              : sum + (quantity *  unitWeight);
           }
         }, 0);
 
@@ -2284,11 +2288,12 @@ export class CopilotchatbotService {
       "defaultmodules": [
         "location",
         "carriers",
-        "carrieraccounts"
+        "carrieraccounts",
+        "carrierconfiguration"
       ]
     }
     
-    this.xfservice.getLocationMasterDefaultData(req).subscribe((data) => {
+    this.xfservice.getLocationMasterDefaultData(req).subscribe(async (data) => {
       this.LocationMasterData = data;
 
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
@@ -2346,171 +2351,66 @@ export class CopilotchatbotService {
 
           //rateResponse.push(this.xfservice.processRateShop(rateRequest[index], rateRequest[index].CarrierDetails['Carrier'] + 'Rate'))
 
-          const sendRateRequestPromise = (payload: any, carrier: string) => {
-            return new Promise((resolve, reject) => {
-              this.ShipNowService.sendRateRequest(payload, carrier).subscribe({
-                next: (response) => {
-                  if (response.status === 'Error') {
-                    reject('Error occurred in response.');
-                  } else {
-                    resolve(response);
-                  }
-                },
-                error: (err) => {
-                  reject(`Error in API call: ${err}`);
-                },
-              });
-            });
+          let frieghtShopParams = {
+            locationId: defaultLocationId,
+            carrierAccounts: this.Original_LocationMasterData?.carrierconfiguration,
+            shipment: this.shipment
           };
 
-          if (this.shipment) {
-            const rateRequests = activeCarrierAccounts.map(async (account) => {
-              const carrierName =
-                account.CarrierName === 'FedEx Freight'
-                  ? 'FedExFreight'
-                  : account.CarrierName;
+          await this.UtilityServices.makeFreightShopAPICall(frieghtShopParams);
+          let rateAllrResponse = this.UtilityServices.getRateAll();
+          this.FreightShopResult = rateAllrResponse?.FreightShopResult || [];
 
-              // Create a customized `rateRequest` for each carrier
-              if(shipment?.HeaderInfo?.Status.toLowerCase() === 'shipped'){
-                delete rateRequest[0].shippingCharges;
-                delete rateRequest[0].shippingDocuments;
-              }
-              const request = {
-                ...rateRequest[0], // Clone the base request object
-                CarrierDetails: {
-                  ...rateRequest[0].CarrierDetails,
-                  Carrier: carrierName,
-                  UserId: account.UserId,
-                  Password: account.Password,
-                  ShippingAccount: account.Account,
-                  AccessKey: account.AccessKey,
-                },
+          if (this.shipment) {  
+            console.log('Combined Responses:', this.FreightShopResult);
+            const rateData = this.FreightShopResult;
+            const formattedData = rateData.map((item) => {
+              const publishedFreight = Number(
+                item.publishedFreight
+              ).toFixed(2);
+              const discountFreight = Number(
+                item.discountFreight * 0.7
+              ).toFixed(2);
+              return {
+                Carrier: item.Carrier,
+                serviceName: item.serviceName,
+                publishedFreight: `$${publishedFreight}`,
+                discountFreight: `$${discountFreight}`,
+                expectedDeliveryDate:
+                  this.copilotUtilityService.formatDateToMMDDYYYYWithDay(
+                    item.expectedDeliveryDate
+                  ),
+                transitDays: this.copilotUtilityService.getTransitDays(
+                  item.expectedDeliveryDate
+                ),
               };
-
-              try {
-                // Await `sendRateRequestPromise` to ensure it completes before moving on
-                const response = await sendRateRequestPromise(
-                  request,
-                  carrierName
-                );
-                console.log(`Response for ${carrierName}:`, response); // Log each response
-                return response; // Return the resolved response for `Promise.allSettled`
-              } catch (error) {
-                console.error(`Error for ${carrierName}:`, error);
-                return []; // Return an empty array or handle the error as needed
-              }
             });
-
-            // Combine all responses using Promise.all
-            Promise.allSettled(rateRequests)
-              .then((results) => {
-                // Process each fulfilled or rejected result
-                setTimeout(() => {
-                  results.forEach((result, index) => {
-                    if (
-                      result.status === 'fulfilled' &&
-                      Array.isArray(result.value)
-                    ) {
-                      // Successful responses are in `result.value`
-                      console.log(`Result ${index} fulfilled:`, result.value);
-                      this.FreightShopResult.push(...result.value); // Assuming `result.value` is an array
-                    } else {
-                      // Rejected responses are in `result.reason`
-                      console.error(
-                        `Result ${index} rejected:`,
-                        result || 'No reason provided'
-                      );
-                    }
-                  });
-                  console.log('Combined Responses:', this.FreightShopResult);
-                  const rateData = this.FreightShopResult;
-                  const formattedData = rateData.map((item) => {
-                    const publishedFreight = Number(
-                      item.publishedFreight
-                    ).toFixed(2);
-                    const discountFreight = Number(
-                      item.discountFreight * 0.7
-                    ).toFixed(2);
-                    return {
-                      Carrier: item.Carrier,
-                      serviceName: item.serviceName,
-                      publishedFreight: `$${publishedFreight}`,
-                      discountFreight: `$${discountFreight}`,
-                      expectedDeliveryDate:
-                        this.utilityService.formatDateToMMDDYYYYWithDay(
-                          item.expectedDeliveryDate
-                        ),
-                      transitDays: this.utilityService.getTransitDays(
-                        item.expectedDeliveryDate
-                      ),
-                    };
-                  });
-                  const rateColumns = this.utilityService.getRateColumns();
-                  // const widths = this.utilityService.calculateColumnWidths(data, this.copilotColumns);
-                  // const transformedData = this.buildDataArray( rateData,this.utilityService);
-                  // this.calculateWidthsAndEmit(rateData, rateColumns,'copilot-rate-json-array');
-                  const columnWidth =
-                    this.utilityService.calculateColumnWidths(formattedData);
-                  const firstFiveColumnWidth =
-                    columnWidth['Carrier'] +
-                    columnWidth['serviceName'] +
-                    columnWidth['publishedFreight'] +
-                    columnWidth['discountFreight'] +
-                    columnWidth['expectedDeliveryDate'];
-                  this.conversation.next([
-                    new Message(
-                      'bot',
-                      {
-                        content: formattedData,
-                        copilotInputMsg: msg,
-                        columnWidths: columnWidth,
-                        firstFiveColumnWidth: firstFiveColumnWidth,
-                      },
-                      'copilot-rate-json-array'
-                    ),
-                  ]);
-
-                  
-                }, 0);
-                console.log('Combined Responses:', this.FreightShopResult);
-
-                
-              })
-              .catch((error) => {
-                console.error('Error in processing rate requests:', error);
-                // Handle error here if necessary
-              });
-            
+            const rateColumns = this.copilotUtilityService.getRateColumns();
+            // const widths = this.copilotUtilityService.calculateColumnWidths(data, this.copilotColumns);
+            // const transformedData = this.buildDataArray( rateData,this.copilotUtilityService);
+            // this.calculateWidthsAndEmit(rateData, rateColumns,'copilot-rate-json-array');
+            const columnWidth =
+              this.copilotUtilityService.calculateColumnWidths(formattedData);
+            const firstFiveColumnWidth =
+              columnWidth['Carrier'] +
+              columnWidth['serviceName'] +
+              columnWidth['publishedFreight'] +
+              columnWidth['discountFreight'] +
+              columnWidth['expectedDeliveryDate'];
+            this.conversation.next([
+              new Message(
+                'bot',
+                {
+                  content: formattedData,
+                  copilotInputMsg: msg,
+                  columnWidths: columnWidth,
+                  firstFiveColumnWidth: firstFiveColumnWidth,
+                },
+                'copilot-rate-json-array'
+              ),
+            ]);
+            console.log('Combined Responses:', this.FreightShopResult);
           }
-          forkJoin(rateResponse).subscribe(
-            (res) => {
-              this.FreightShopResult = [];
-              res.forEach((rateres) => {
-                this.FreightShopResult = this.FreightShopResult.concat(rateres);
-              });
-              //console.log(this.handleMissingTransitDays(this.FreightShopResult));
-
-              // this.FreightShopResult = this.FreightShopResult.map((item) => {
-              //   return {
-              //     ...item, // Spread the original properties
-              //     expectedDeliveryDate: item.expectedDeliveryDate.replace('T', ' ') // Replace "T" with a space
-              //   };
-              // });
-              // console.log(this.FreightShopResult);
-              const jsonarr: Array<{}> = this.handleMissingTransitDays(
-                this.FreightShopResult
-              );
-              //const finaljsonarr: Array<{}> = this.formatDateTime(jsonarr);
-
-              const botMessage = new Message('bot', jsonarr, 'json-array');
-              setTimeout(() => {
-                this.conversation.next([botMessage]);
-              }, 1000);
-            },
-            (error) => {
-              // alert('An error occurred:' + error);
-            }
-          );
         }
       }
       this.products = [];

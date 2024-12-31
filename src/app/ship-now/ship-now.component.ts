@@ -641,7 +641,7 @@ export class ShipNowComponent {
         // IsConsolidation : dashboardData?.IsConsolidation ?? false,
         // ConsolidationId : dashboardData?.ConsolidationId ?? false,
       },
-      companyId: this.userContext?.CompanyId,
+      CompanyId: this.userContext?.CompanyId,
       ShipTo: {
         COMPANY: shipToFromData?.ShipTo?.COMPANY ?? null,
         CONTACT: shipToFromData?.ShipTo?.CONTACT ?? null,

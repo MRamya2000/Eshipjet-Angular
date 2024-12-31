@@ -128,4 +128,30 @@ payload={login: "", password: ""}
   togglePassword() {
     this.showPassword = !this.showPassword;
   }
+
+  openForgotPasswordDialog: boolean = false;
+
+  forgotPasswordData = {
+    email: '',
+    password: '',
+    confirmPassword: '',
+  };
+
+  resetPassword() {
+    if (this.forgotPasswordData.password !== this.forgotPasswordData.confirmPassword) {
+      alert('Passwords do not match');
+      return;
+    }
+
+    // Call your API to reset password
+    const payload = {
+      email: this.forgotPasswordData.email,
+      password: this.forgotPasswordData.password,
+    };
+
+    console.log('Reset Password Payload:', payload);
+
+    // Call the service and handle response
+    // Example: this.authService.resetPassword(payload).subscribe(...)
+  }
 }

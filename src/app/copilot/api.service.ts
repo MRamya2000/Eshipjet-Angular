@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
-import { UtilityService } from './utility.service';
+import { CopilotUtilityService } from './copilotutility.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CopilotApiService {
-  constructor(private http: HttpClient, private utilityService: UtilityService) {}
+  constructor(private http: HttpClient, private copilotUtilityService: CopilotUtilityService) {}
   sendSelectedOption(message: string) {
   // Set headers
   const headers = new HttpHeaders({
@@ -17,7 +17,7 @@ export class CopilotApiService {
   const nodeEndpoint: string = `${environment.serviceapiUrl}/`;
   const carrierEndpoint: string = `${environment.scpapiurl}/`;
   const token: any = window.sessionStorage.getItem('X-Token');
-  const reuse_info = this.utilityService.reuse_info
+  const reuse_info = this.copilotUtilityService.reuse_info
   const body = {
     message,
     node_endpoint: nodeEndpoint, // Node endpoint

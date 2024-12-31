@@ -49,6 +49,7 @@ import { RoleGuard } from './services/role.guard';
 import { PageAccessDeniedComponent } from './pages/page-access-denied/page-access-denied.component';
 import { UploadComponent } from './module/rate/upload/upload.component';
 import { ViewComponent } from './module/rate/view/view.component';
+import { InvoiceAuditComponent } from './invoice-audit/invoice-audit.component';
 
 
 
@@ -76,7 +77,7 @@ const routes: Routes = [
       {
         path: 'Reports',
         component: ReportsComponent,
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         pathMatch: 'full',
       },
       {
@@ -98,13 +99,13 @@ const routes: Routes = [
       {
         path: 'quickShip',
         component: QuickShipComponent,
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         pathMatch: 'full',
       },
       {
         path: 'quoteNow',
         component: QuoteNowComponent,
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         pathMatch: 'full',
       },
       {
@@ -120,19 +121,19 @@ const routes: Routes = [
       {
         path: 'Manifest',
         component: ManifestComponent,
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         pathMatch: 'full'
       },
       {
         path: 'BatchShip',
         component: BatchShippingComponent,
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         pathMatch: 'full',
       },
       {
         path: 'shiprequest',
         component: ShipRequestComponent,
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         pathMatch: 'full',
       },
       {
@@ -149,7 +150,7 @@ const routes: Routes = [
         path: 'location',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'locationMaster' }
       },
       {
@@ -210,7 +211,7 @@ const routes: Routes = [
       {
         path: 'shipnow',
         component: ShipNowComponent,
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         pathMatch: 'full'
       },
       {
@@ -221,7 +222,7 @@ const routes: Routes = [
       {
         path: 'TrackShipment',
         component: TrackShipmentComponent,
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         pathMatch: 'full',
       },
       {
@@ -232,19 +233,19 @@ const routes: Routes = [
       {
         path: 'copilot',
         component: CopilotComponent,
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         pathMatch: 'full',
       },
       {
         path: 'orders',
         component: OrdersComponent,
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         pathMatch: 'full',
       },
       {
         path: 'aesdirect',
         component: AESDirectComponent,
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         pathMatch: 'full',
       },
       {
@@ -256,27 +257,27 @@ const routes: Routes = [
         path: 'costcenter',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'costCenterMaster' }
       },
       {
         path: 'users',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'userMaster' }
       },
       {
         path: 'addressbook',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'addressBookMaster' }
       },
       {
         path: 'roles',
         component: UserRolesComponent,
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         pathMatch: 'full',
       },
       {
@@ -288,98 +289,98 @@ const routes: Routes = [
         path: 'orderTypes',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'orderTypes' }
       },
       {
         path: 'erp',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'erpMaster' }
       },
       {
         path: 'shipmentstatus',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'shipmentStatusMaster' }
       },
       {
         path: 'products',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'productsMaster' }
       },
       {
         path: 'thirdparty',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'thirdPartyMaster' }
       },
       {
         path: 'orderTypes',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'orderTypesMaster' }
       },
       {
         path: 'ltlclass',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'ltlMaster' }
       },
       {
         path: 'nmfc',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'nmfcMaster' }
       },
       {
         path: 'mot',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'motMaster' }
       },
       {
         path: 'packagetypes',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'packageTypesMaster' }
       },
       {
         path: 'smtpconfiguration',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'smtpConfigurationMaster' }
       },
       {
         path: 'incoterms',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'incotermsMaster' }
       },
       {
         path: 'dimensions',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'dimensionsMaster' }
       },
       {
         path: 'paymenttypes',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'paymentTypesMaster' }
       },
       {
@@ -391,23 +392,28 @@ const routes: Routes = [
         path: 'EUCountrylist',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'euCountriesMaster' }
       },
       {
         path: 'countrylist',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'countriesMaster' }
       },
       {
         path: 'trackingrange',
         component: CommonMasterComponent,
         pathMatch: 'full',
-        canActivate: [RoleGuard],
+        // canActivate: [RoleGuard],
         data: { masterName: 'trackingRangeMaster' }
       },
+      { path: 'EFA', 
+        component: InvoiceAuditComponent,
+        pathMatch: 'full',
+       },
+
       //  {
       //    path: 'Editor',SpecialService
       //    component: EditorComponent,

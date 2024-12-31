@@ -903,6 +903,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.shipment.ShipFrom.COMPANY = rowdata[0].LocationName;
     this.shipment.ShipFrom.CONTACT = rowdata[0].Contact;
     this.shipment.ShipFrom.ADDRESS_LINE1 = rowdata[0].AddressLine1;
+    console.log(" this.shipment.ShipFrom.ADDRESS_LINE1", this.shipment.ShipFrom.ADDRESS_LINE1);
     this.shipment.ShipFrom.ADDRESS_LINE2 = rowdata[0].AddressLine2;
     this.shipment.ShipFrom.CITY = rowdata[0].City;
     this.shipment.ShipFrom.STATE = rowdata[0].State;
