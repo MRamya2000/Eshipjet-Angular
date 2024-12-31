@@ -59,7 +59,7 @@ export class UtilityService {
       },
       {
         header: 'Service Level',
-        fieldName: 'details.ServiceName',
+        fieldName: 'details.CarrierDetails.ServiceName',
         fieldType: 'Textbox',
         editable: false,
         visible: true,
