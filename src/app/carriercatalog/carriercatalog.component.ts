@@ -187,8 +187,6 @@ export class CarrierCatalogComponent {
 
     const payload = {
       filters: {
-        "locationid": this.xLocationId,
-        "companyid": this.userContext?.CompanyId,
         "rowstart": 0,
         "rowend": 50,
       },
