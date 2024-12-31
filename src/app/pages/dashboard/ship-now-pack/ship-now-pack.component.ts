@@ -281,6 +281,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       // Clear existing data
       this.products = [];
       this.packedItems = [];
+      this.packedPalletItems = [];
       // Process shipment items
       if(this.shipment.HeaderInfo.Status == 'Shipped' || this.shipment.HeaderInfo.Status == 'Cancelled' ){
         this.disableFieldsFlag = true;
@@ -366,6 +367,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         this.packedItems.push(newPack);
       }
       this.dataService.setPackingInfoData(this.shipment.Packages);
+      if ( this.shipment?.CarrierDetails?.CarrierType == 'LTL' && this.packedItems?.length > 0){
+        this.openPalletPackInfoDialog('PackAllPallet')
+      }
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.packedPalletItems = [];
