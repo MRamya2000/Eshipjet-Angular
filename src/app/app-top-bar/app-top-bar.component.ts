@@ -693,7 +693,7 @@ this.existingThemes = updatedThemes;
     this.orderTypeOptions = [{ id: null, Name: 'Select' }, ...data?.ordertypes];
     this.erpOptions = [{ id: null, Name: 'Select' }, ...data?.erp]
     this.countryList = [{ code: null, name: 'Select' }, ...data?.countrylist];
-    this.costCenterOptions = [{ id: null, code: 'Select' }, ...data?.costcenter];
+    this.costCenterOptions = [{ id: null, description: 'Select' }, ...data?.costcenter];
   }
 
 
