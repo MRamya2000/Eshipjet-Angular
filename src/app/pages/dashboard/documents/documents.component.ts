@@ -16,6 +16,7 @@ export class DocumentsComponent implements OnInit {
   ];
   @Input() shipment!: any;
   @Input() refreshFlag: boolean = false;
+  baseUrl: string = 'https://eshipjetsatge.blob.core.windows.net/shipping-labels/';
 
   shippingDocuments:any[] = [];
   ngOnInit(): void {
@@ -132,17 +133,39 @@ export class DocumentsComponent implements OnInit {
 //   this.previewVisible = true;
 // }
 contentType :any;
-previewDocument(encodedDocument: string, docType: string,contentType :any) {
-  // Decode the document if necessary
-  this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${encodedDocument}`); // Assuming base64 encoding
+// previewDocument(encodedDocument: string, docType: string,contentType :any) {
+//   // Decode the document if necessary
+//   this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${encodedDocument}`); // Assuming base64 encoding
+//   this.contentType = contentType;
+//   if (docType === 'PDF') {
+//     this.isPdfDialogVisible = true;
+//     this.isImageDialogVisible = false;
+//   } else if (docType === 'PNG' || docType === 'GIF' || docType === undefined) {
+//     this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:image/png;base64,${encodedDocument}`); // Modify as per image type (e.g., png, jpeg)
+//     this.isImageDialogVisible = true;
+//     this.isPdfDialogVisible = false;
+//   }
+// }
+
+ /**
+   * Preview the document based on type.
+   * @param encodedDocument Base64-encoded document content.
+   * @param docType The type of the document (PDF, PNG, etc.).
+   * @param contentType Additional content type metadata.
+   */
+ previewDocument(docLabel: string, docType: string, contentType: string): void {
   this.contentType = contentType;
+
+  const documentUrl = `${this.baseUrl}${docLabel}`;
+  console.log("documentUrl",documentUrl);
   if (docType === 'PDF') {
+    this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(documentUrl);
     this.isPdfDialogVisible = true;
-    this.isImageDialogVisible = false;
-  } else if (docType === 'PNG' || docType === 'GIF' || docType === undefined) {
-    this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:image/png;base64,${encodedDocument}`); // Modify as per image type (e.g., png, jpeg)
-    this.isImageDialogVisible = true;
-    this.isPdfDialogVisible = false;
+  } else if (docType === 'PNG' || docType === 'GIF') {
+    this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(documentUrl);
+    this.isPdfDialogVisible = true; // Assuming you want the same dialog
+  } else {
+    console.error('Unsupported document type:', docType);
   }
 }
 
