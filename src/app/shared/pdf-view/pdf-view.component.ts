@@ -6,7 +6,7 @@ import { Component, Input, OnChanges, SimpleChanges, OnInit } from '@angular/cor
   styleUrls: ['./pdf-view.component.scss'],
 })
 export class PdfViewerComponent implements OnInit, OnChanges {
-  @Input() src: string | null = null;
+  @Input() src: any | null = null;
 
   constructor() {}
 

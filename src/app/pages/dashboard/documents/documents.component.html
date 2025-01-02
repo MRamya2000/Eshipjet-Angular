@@ -55,7 +55,7 @@
         [show-all]="true"
         style="display: block; width: 100%; height: 80vh;">
     </pdf-viewer> -->
-    <app-pdf-viewer *ngIf="previewUrl" [src]="previewUrl"></app-pdf-viewer>
+    <app-pdf-viewer *ngIf="isPdfDialogVisible && previewUrl" [src]="pdfUrl"></app-pdf-viewer>
   </div>
 </p-dialog>
 

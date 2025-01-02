@@ -22,9 +22,9 @@ export class DocumentsComponent implements OnInit {
   shippingDocuments:any[] = [];
   pdfUrl : any;
   ngOnInit(): void {
-   
+    
     const data:any = this.storageService.getItem('shipmentData');
-    console.log(data);
+    console.log("data",data);
     if(data)
     {
      this.shippingDocuments = data.shippingDocuments;
@@ -169,22 +169,22 @@ contentType :any;
    * @param docType The type of the document (PDF, PNG, etc.).
    * @param contentType Additional content type metadata.
    */
- previewDocument(docLabel: string, docType: string, contentType: string): void {
-  this.contentType = contentType;
+  previewDocument(docLabel: string, docType: string, contentType: string): void {
+    this.contentType = contentType;
 
-  const documentUrl = `${this.baseUrl}${docLabel}`;
-  console.log('documentUrl', documentUrl);
+    const documentUrl = `${this.baseUrl}${docLabel}`;
+    console.log('documentUrl', documentUrl);
 
-  if (docType === 'PDF') {
-    this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(documentUrl);
-    this.isPdfDialogVisible = true;  // Show the PDF dialog
-  } else if (docType === 'PNG' || docType === 'GIF') {
-    this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(documentUrl);
-    this.isPdfDialogVisible = true;  // Assuming you want the same dialog for images
-  } else {
-    console.error('Unsupported document type:', docType);
+    if (docType === 'PDF') {
+      this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(documentUrl);
+      this.isPdfDialogVisible = true;  // Show the PDF dialog
+    } else if (docType === 'PNG' || docType === 'GIF') {
+      this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(documentUrl);
+      this.isPdfDialogVisible = true;  // Assuming you want the same dialog for images
+    } else {
+      console.error('Unsupported document type:', docType);
+    }
   }
-}
 
 downloadDocument(encodedLabel: string, description: string, docType: string) {
   const mimeType = docType === 'PDF' ? 'application/pdf' : 'image/png';
