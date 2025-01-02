@@ -1441,6 +1441,9 @@ if (dashboardData?.ConsolidationId) {
           this.FreightShopResult = rateAllrResponse?.FreightShopResult || [];
           this.isFreightShopLastCarrierCall = rateAllrResponse.isFreightShopLastCarrierCall;
           this.updateMinFreight();
+          if(this.FreightShopResult.length == 0){
+            this.warningPopup.showWarning('No shipping rates available for the provided details.');
+          }
         });        
       } else {
         // If form values are not valid, set showWarning to false

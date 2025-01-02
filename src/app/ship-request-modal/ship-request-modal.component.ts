@@ -1634,8 +1634,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.isFreightShopLastCarrierCall = false; 
         await this.UtilityServices.makeFreightShopAPICall(this.frieghtShopParams).then(rateAllrResponse => {
           this.FreightShopResult = rateAllrResponse?.FreightShopResult || [];
-          this.isFreightShopLastCarrierCall = rateAllrResponse.isFreightShopLastCarrierCall;
           this.updateMinFreight();
+          this.isFreightShopLastCarrierCall = rateAllrResponse.isFreightShopLastCarrierCall;
+          if(this.FreightShopResult.length == 0){
+            this.warningPopup.showWarning('No shipping rates available for the provided details.');
+          }
         });        
       }
         else if (type === 'packall') {
