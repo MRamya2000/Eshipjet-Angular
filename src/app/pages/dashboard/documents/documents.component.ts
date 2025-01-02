@@ -2,6 +2,7 @@ import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { saveAs } from 'file-saver-es';
 import { StorageService } from 'src/app/services/storage.service';
+import { SharedPdfService } from 'src/app/shared/shared-pdf.service';
 
 @Component({
   selector: 'app-documents',
@@ -9,7 +10,7 @@ import { StorageService } from 'src/app/services/storage.service';
   styleUrl: './documents.component.scss'
 })
 export class DocumentsComponent implements OnInit {
-  constructor(private sanitizer: DomSanitizer,private storageService: StorageService){}
+  constructor(private sanitizer: DomSanitizer,private storageService: StorageService,private sharedPdfService: SharedPdfService){}
   actionOptions: any[] = [
     { label: 'Preview', value: 'preview', icon: 'pi pi-eye' },
     { label: 'Download', value: 'download', icon: 'pi pi-download' }
@@ -19,15 +20,30 @@ export class DocumentsComponent implements OnInit {
   baseUrl: string = 'https://eshipjetsatge.blob.core.windows.net/shipping-labels/';
 
   shippingDocuments:any[] = [];
+  pdfUrl : any;
   ngOnInit(): void {
    
     const data:any = this.storageService.getItem('shipmentData');
+    console.log(data);
     if(data)
     {
      this.shippingDocuments = data.shippingDocuments;
      this.mapSplitBtn();
      
     }
+  }
+  fetchDocuments(): void {
+    this.sharedPdfService.configureUrl('https://eshipjetsatge.blob.core.windows.net/shipping-labels/');
+    this.sharedPdfService.fetchPdfData('/get-pdf-data').subscribe(
+      (data) => {
+        const doc = data[0];  // Assuming you want to fetch the first document URL from the array
+        this.pdfUrl = this.sharedPdfService.getDocumentUrl(doc.docLabel);  // Get the full URL for the document
+        console.log('Fetched PDF URL:', this.pdfUrl);  // Debugging log
+      },
+      (error) => {
+        console.error('Failed to load PDF documents', error);
+      }
+    );
   }
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['shipment'] && this.shipment) {
@@ -157,13 +173,14 @@ contentType :any;
   this.contentType = contentType;
 
   const documentUrl = `${this.baseUrl}${docLabel}`;
-  console.log("documentUrl",documentUrl);
+  console.log('documentUrl', documentUrl);
+
   if (docType === 'PDF') {
     this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(documentUrl);
-    this.isPdfDialogVisible = true;
+    this.isPdfDialogVisible = true;  // Show the PDF dialog
   } else if (docType === 'PNG' || docType === 'GIF') {
     this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(documentUrl);
-    this.isPdfDialogVisible = true; // Assuming you want the same dialog
+    this.isPdfDialogVisible = true;  // Assuming you want the same dialog for images
   } else {
     console.error('Unsupported document type:', docType);
   }

@@ -1,18 +1,23 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { SharedPdfService } from '../shared-pdf.service';
+import { Component, Input, OnChanges, SimpleChanges, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-pdf-viewer',
   templateUrl: './pdf-view.component.html',
   styleUrls: ['./pdf-view.component.scss'],
-  template: `
-  <iframe 
-    *ngIf="src"
-    [src]="src" 
-    style="width: 100%; height: 100%; border: none;">
-  </iframe>
-`,
 })
-export class PdfViewerComponent {
-  @Input() src: any | null = null;
+export class PdfViewerComponent implements OnInit, OnChanges {
+  @Input() src: string | null = null;
+
+  constructor() {}
+
+  ngOnInit(): void {
+    console.log('PdfViewerComponent Initialized');
+    console.log('Initial src value:', this.src);
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['src']) {
+      console.log('src Input Changed:', changes['src'].currentValue);
+    }
+  }
 }

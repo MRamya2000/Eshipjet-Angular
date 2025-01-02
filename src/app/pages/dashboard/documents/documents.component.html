@@ -49,12 +49,13 @@
   </div>
   <div *ngIf="isPdfDialogVisible">
     <!-- Pass previewUrl to child component -->
-    <pdf-viewer 
+    <!-- <pdf-viewer 
         src="https://eshipjetsatge.blob.core.windows.net/shipping-labels/JD014600004994887071.pdf" 
         [render-text]="true" 
         [show-all]="true"
         style="display: block; width: 100%; height: 80vh;">
-    </pdf-viewer>
+    </pdf-viewer> -->
+    <app-pdf-viewer *ngIf="previewUrl" [src]="previewUrl"></app-pdf-viewer>
   </div>
 </p-dialog>
 
