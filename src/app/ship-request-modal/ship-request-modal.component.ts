@@ -2777,9 +2777,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     // Create a safe URL if the document is a PDF
     if (this.shippingDocuments?.docType === 'PDF' && this.shippingDocuments.encodedLabel) {
-      this.safePdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        'data:application/pdf;base64,' + this.shippingDocuments.encodedLabel
-      );
+      this.safePdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.shippingDocuments?.docLabel);
     }
 
     this.ngZone.run(() => {
