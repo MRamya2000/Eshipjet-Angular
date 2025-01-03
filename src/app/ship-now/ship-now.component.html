@@ -161,11 +161,6 @@
         </div>
     </ng-template>
 
-    <div style="color: #030927 !important; padding-top: 20px;">
-      <app-col-config style=" color: #030927 !important" class="p-button-rounded p-button-text tab-settings-icon-overlay settings-icon" [columns]="rateShoptabs" [mandatoryColumns]="rateShopMandatoryTabs"
-      (finalColumns)="recieveRateAllColumns($event)" [ConfigKey]="RateALlConfigKey"></app-col-config>
-    </div>
-
     <div class="row p-3 dynamicHeight" style="height: 85vh !important;">
         <!-- Loader and message -->
         <!-- Loader and message -->
@@ -221,6 +216,10 @@
                 </ng-container>
               </ng-container>
           </ng-container>
+          <div style="color: #030927 !important;">
+            <app-col-config style=" color: #030927 !important" class="p-button-rounded p-button-text tab-settings-icon-overlay settings-icon" [columns]="rateShoptabs" [mandatoryColumns]="rateShopMandatoryTabs"
+            (finalColumns)="recieveRateAllColumns($event)" [ConfigKey]="RateALlConfigKey"></app-col-config>
+          </div>
         </tr>
     </ng-template>
 
