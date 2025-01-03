@@ -936,50 +936,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   setFocus(i) {
 
   }
-  // deleteItem(item: any): void {
-  //   console.log(item);
-  //   // Prepare the payload for the DELETE request
-  //   const deletePayload = {
-  //     hideAddressBlock: false,
-  //     hideCarrierBlock: true,
-  //     defaultWorkCentre: "Y921",
-  //     defaultStorageBin: "GI-YDO1",
-  //     defaultwarehouse: "1710",
-  //     user: "venkat",
-  //     id: 10,  // Ensure this ID is dynamically set if needed
-  //     DocumntNo: "80000702",  // Ensure this document number is dynamically set if needed
-  //     HU: item.hu,  // Adjust as per your data structure
-  //     StockItemUUID: item.stockItemUUID,  // Adjust as per your data structure
-  //     Quantity: item.quantity || 1,  // Default quantity if not provided
-  //     AlternativeUnit: "PC",
-  //     HUCreateCount: 1,
-  //     DeleteQuantity: item.deleteQuantity || 6  // Default delete quantity if not provided
-  //   };
-
-  //   this.ShipNowService.deleteItems(deletePayload).subscribe((data) => {
-  //     const product = this.products.find(p => p.product === item.class);
-  //     console.log(product);
-  //     this.mapDataToProducts(item);
-  //     if (product) {
-  //       product.partialQuantity = 0;
-  //       // Update the balance quantity
-  //       product.balanceQuantity = (product.totalQuantity - (product.partialQuantity || 0));
-
-  //       // Reset the partial quantity
-  //     }
-
-  //     // Remove the item from packedItems
-  //     this.packedItems = this.packedItems.filter(p => p !== item);
-
-  //     // Optionally show a notification
-  //     this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Item deleted successfully!' });
-  //   }, (error) => {
-  //     // Show error toast
-  //     this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Failed to pack items. Please try again.', life: 3000 });
-  //   });
-
-  // }
-
+  
   selectProduct(product: any, i: number): void {
     console.log(product);
     // this.showOverlay = false;

@@ -1496,7 +1496,7 @@ export class DashboardHeaderComponent implements OnInit {
     nextWeekDate.setDate(currentDate.getDate() - 6);
 
     this.filterForm = this.fb.group({
-      locationid: [''],  // Default to id '1' (Venkat Inc)
+      locationid: [''],
       carrier: [''],
       fromdate: [nextWeekDate],
       todate: [currentDate],
