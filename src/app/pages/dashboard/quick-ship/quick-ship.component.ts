@@ -1024,8 +1024,8 @@ export class QuickShipComponent implements AfterViewInit {
       this.isImageDialogVisible = false;
   
       // Setting the base64 PDF data
-      this.previewUrl = `data:application/pdf;base64,${getLabel.encodedLabel}`;
-      this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${getLabel.encodedLabel}`);
+       this.previewUrl = this.getLabel?.docLabel;
+       this.isImageDialogVisible = true;
     } else {
       console.log(getLabel);
       this.isPdfDialogVisible = false;
@@ -1035,7 +1035,7 @@ export class QuickShipComponent implements AfterViewInit {
       this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:image/png;base64,${getLabel.encodedLabel}`);
     }
   }
-  
+  getLabel : any;
 
   downloadTemplate() {
     const link = document.createElement('a');

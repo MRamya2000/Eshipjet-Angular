@@ -54,6 +54,8 @@ export const trackingRangeMaster = {
     mandatoryColumns: [
       'Location Name',
       'Carrier',
+      "Range From",
+      "Range To",
       'Status',
     ],
     thumbnailDetails: {
@@ -65,6 +67,8 @@ export const trackingRangeMaster = {
     requiredMasterFormData: {
         LocationId: "Location Name",
         Carrier: "Carrier",
+        fromrange: "Range From",
+        torange: "Range To",
         IsActive: "Status"
     },
     formFieldSections: [
@@ -80,7 +84,7 @@ export const trackingRangeMaster = {
             optionValue: 'LocationId',
             isActionable: true,
             bindData:false,
-            editDisable: true,
+            editDisable: false,
           },
           {
             name: "Carrier",
@@ -91,20 +95,22 @@ export const trackingRangeMaster = {
             optionLabel: 'label',
             optionValue: 'value',
             isActionable: true,
-            editDisable: true
+            editDisable: false
           }, 
           {
             name: "fromrange",
             label: 'Range From',
-            type: 'text',
-            maxLength: '20',
+            type: 'number',
+            onChangeFlag: true,
+            
             editDisable: true
           },
           {
             name: "torange",
             label: 'Range To',
-            type: 'text',
-            maxLength: '20',
+            type: 'number',
+            onChangeFlag: true,
+            
             editDisable: true
           },
           {

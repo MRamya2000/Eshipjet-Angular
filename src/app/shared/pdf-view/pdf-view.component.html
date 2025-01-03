@@ -1,0 +1,15 @@
+<!-- Loader to display while the PDF is loading -->
+<div *ngIf="isLoading" class="loader">
+  <p>Loading...</p>
+  <!-- You can replace the text with a spinner or any other custom loader -->
+  <div class="spinner"></div>
+</div>
+
+<!-- PDF Viewer -->
+<pdf-viewer *ngIf="isPdfDialogVisible"
+            [src]="previewUrl"
+            [render-text]="true"
+            [original-size]="false"
+            style="width: 100%; height: 80vh;"
+            (after-load-complete)="onPdfLoaded()">
+</pdf-viewer>

@@ -6,11 +6,13 @@ export const environment = {
       serviceapiUrl: 'https://eshipjet-stg-srvn-breabmhkhehcedd5.francecentral-01.azurewebsites.net',
       erpapiurl: 'https://eshipjet-stg-erp-fjeya6gbdzaqczdp.francecentral-01.azurewebsites.net',
       scpapiurl: 'https://eshipjet-stg-scpn-byargfehdgdtf8f3.francecentral-01.azurewebsites.net',
+      pdfBaseUrl: 'https://eshipjetsatge.blob.core.windows.net/shipping-labels/',
     },
     Demo: {
       serviceapiUrl: 'https://eshipjet-demo-srv-hvacbxf0fqapdpgd.francecentral-01.azurewebsites.net',
       erpapiurl: 'https://eshipjet-demo-erp-f9hjghb6cdcwahf5.francecentral-01.azurewebsites.net',
       scpapiurl: 'https://eshipjet-demo-scpn-drb3g2b5etb0e8hz.francecentral-01.azurewebsites.net',
+      pdfBaseUrl: 'https://eshipjetsatge.blob.core.windows.net/shipping-labels/',
     },
   },
   get serviceapiUrl() {
@@ -21,5 +23,8 @@ export const environment = {
   },
   get scpapiurl() {
     return this.config[this.currentEnv].scpapiurl;
+  },
+  get pdfBaseUrl() {
+    return this.config[this.currentEnv].pdfBaseUrl; // Access pdfBaseUrl dynamically
   },
 };

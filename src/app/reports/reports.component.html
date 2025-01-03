@@ -8,16 +8,14 @@
         </div>
         <div class="fromcalendar">
           <p-dropdown
-            id="ddlLocation"
-            [options]="locationOptions"
-            [(ngModel)]="selectedLocation"
-            [filter]="true"
-            [showClear]="true"
-            placeholder="Select Location"
-            optionLabel="LocationName"
-            optionValue="LocationId"
-          >
-          </p-dropdown>
+          id="ddlLocation"
+          [options]="locationOptions"
+          [(ngModel)]="selectedLocation"
+          placeholder="Select Location"
+          optionLabel="LocationName"   
+          optionValue="LocationId"   
+        >
+        </p-dropdown>
         </div>
       </div>
 
@@ -116,12 +114,12 @@
     </div>
     <div class="table-container" #tableRef>
       <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
-        <ng-container matColumnDef="location">
+        <!-- <ng-container matColumnDef="location">
           <th mat-header-cell *matHeaderCellDef>Location</th>
           <td mat-cell *matCellDef="let element" class="align-center">
             {{ element.location }}
           </td>
-        </ng-container>
+        </ng-container> -->
 
         <ng-container matColumnDef="locationname">
           <th mat-header-cell *matHeaderCellDef>Location Name</th>
@@ -139,35 +137,35 @@
 
         <ng-container matColumnDef="totalweight">
           <th mat-header-cell *matHeaderCellDef>Total Weight(LBS)</th>
-          <td mat-cell *matCellDef="let element" class="right-align">
+          <td mat-cell *matCellDef="let element" class="align-center">
             {{ element.totalweight }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="totalpackages">
           <th mat-header-cell *matHeaderCellDef>Total Packages</th>
-          <td mat-cell *matCellDef="let element" class="right-align">
+          <td mat-cell *matCellDef="let element" class="align-center">
             {{ element.totalpackages }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="totalfreight">
           <th mat-header-cell *matHeaderCellDef>Total Freight Cost</th>
-          <td mat-cell *matCellDef="let element" class="right-align">
+          <td mat-cell *matCellDef="let element" class="align-center">
             {{ element.totalfreight }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="totaldiscountfreight">
           <th mat-header-cell *matHeaderCellDef>Discounted Freight</th>
-          <td mat-cell *matCellDef="let element" class="right-align">
+          <td mat-cell *matCellDef="let element" class="align-center">
             {{ element.totaldiscountfreight }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="averagefreight">
           <th mat-header-cell *matHeaderCellDef>Average Freight Cost</th>
-          <td mat-cell *matCellDef="let element" class="right-align">
+          <td mat-cell *matCellDef="let element" class="align-center">
             {{ element.averagefreight }}
           </td>
         </ng-container>

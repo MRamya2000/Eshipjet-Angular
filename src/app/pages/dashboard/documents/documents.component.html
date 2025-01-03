@@ -1,80 +1,84 @@
+<!-- <app-pdf-viewer></app-pdf-viewer> -->
 <ng-container *ngIf="(shippingDocuments != undefined && shippingDocuments.length > 0)">
 
-<p-table [value]="shippingDocuments" class="p-datatable-sm mt-3">
-    <ng-template pTemplate="header">
-      <tr>
-        <th style="width: 5% !important;">#</th>
-        <th>Document Provider</th>
-        <th>Document Type</th>
-        <th>Description</th>
-        <th style="width:25% !important;text-align:center !important;">Action</th>
-      </tr>
-    </ng-template>
-    <ng-template pTemplate="body" let-product let-i="rowIndex">
-      <tr>
-        <td>{{ i + 1 }}</td>
-        <td>{{ product.contentType.toUpperCase() === 'LABEL'  ? 'Label' : 'Report'| titlecase }} </td>
-        <td>{{ product.docType | uppercase  }}</td>
-        <td>{{ product.contentType.toUpperCase() === 'LABEL'  ? 'Carrier Label' : product.contentType| titlecase }}</td>
-        <td>
-          <span style="display: flex;align-items: center;justify-content: center;">
-            <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="View"
-            (onClick)="previewDocument(product.encodedLabel, product.docType, product.contentType)"
-            styleClass="p-button-text" appendTo="body"
-            [model]="product.buttonItem" text>
-            <ng-template pTemplate="dropdownicon">
-                <img class="chevron-icon" style="width: 12px !important;" src="../../assets/icon/chevrondown.png" alt="icon">
-            </ng-template>
-           </p-splitButton>
-        
-            <!-- <img src="/assets/images/ph_eye-bold.png" class="fa-icon fa-icon-white mr-2" (click)="previewDocument(product.encodedLabel, product.docType,product.contentType)">
-            <img src="/assets/images/material-symbols_download.png" class="fa-icon fa-icon-white mr-2" (click)="downloadDocument(product.encodedLabel, product.description, product.docType)">
-            <img src="/assets/images/uil_print.png" class="fa-icon fa-icon-white mr-2" (click)="printDocument(product.encodedLabel, product.docType)"> -->
-        </span>
-        </td>
-      </tr>
-    </ng-template> 
-  </p-table>
-  
-<!-- Dialog for PDF Preview -->
-<p-dialog [(visible)]="isPdfDialogVisible" showHeader="false" [modal]="true"
-[style]="{'width': '45%','margin-top':'-5px !important'}" class="PackingSlipdialog" styleClass="p-fluid" (onHide)="onPdfDialogHide()">
-<div class="sidebar-header">
-  <h3 class="ml-3">{{ contentType === 'Label' ? 'Carrier Label' : contentType}}</h3>
-  <button type="button" pButton icon="pi pi-times" (click)="onPdfDialogHide()"
-      class="ui-button-secondary ui-button-sm hoverbtn close-btn mr-3"></button>
-  <!-- <div class="close-icon-container-small" (click)="onPdfDialogHide()">
-    <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
-  </div>  -->
-  <!-- <button type="button" pButton icon="pi pi-times" (click)="onPdfDialogHide()"
-    class="ui-button-secondary ui-button-sm close-button mr-3"></button> -->
-</div>
-    <div>
-      <iframe *ngIf="isPdfDialogVisible" [src]="previewUrl" style="width: 100%; height:90vh"></iframe>
-    </div>
-  </p-dialog>
-  <!-- Dialog for Image Preview -->
-  <p-dialog  [(visible)]="isImageDialogVisible" showHeader="false" [modal]="true" 
-  [style]="{'width': '30%','margin-top':'-5px !important'}" styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
+  <p-table [value]="shippingDocuments" class="p-datatable-sm mt-3">
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width: 5% !important;">#</th>
+          <th>Document Provider</th>
+          <th>Document Type</th>
+          <th>Description</th>
+          <th style="width:25% !important;text-align:center !important;">Action</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-product let-i="rowIndex">
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ product.contentType.toUpperCase() === 'LABEL'  ? 'Label' : 'Report'| titlecase }} </td>
+          <td>{{ product.docType | uppercase  }}</td>
+          <td>{{ product.contentType.toUpperCase() === 'LABEL'  ? 'Carrier Label' : product.contentType| titlecase }}</td>
+          <td>
+            <span style="display: flex;align-items: center;justify-content: center;">
+              <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="View"
+              (onClick)="previewDocument(product.docLabel, product.docType, product.contentType)"
+              styleClass="p-button-text" appendTo="body"
+              [model]="product.buttonItem" text>
+              <ng-template pTemplate="dropdownicon">
+                  <img class="chevron-icon" style="width: 12px !important;" src="../../assets/icon/chevrondown.png" alt="icon">
+              </ng-template>
+             </p-splitButton>
+          
+              <!-- <img src="/assets/images/ph_eye-bold.png" class="fa-icon fa-icon-white mr-2" (click)="previewDocument(product.encodedLabel, product.docType,product.contentType)">
+              <img src="/assets/images/material-symbols_download.png" class="fa-icon fa-icon-white mr-2" (click)="downloadDocument(product.encodedLabel, product.description, product.docType)">
+              <img src="/assets/images/uil_print.png" class="fa-icon fa-icon-white mr-2" (click)="printDocument(product.encodedLabel, product.docType)"> -->
+          </span>
+          </td>
+        </tr>
+      </ng-template> 
+    </p-table>
+    
+  <!-- Dialog for PDF Preview -->
+  <p-dialog [(visible)]="isPdfDialogVisible" showHeader="false" [modal]="true"
+  [style]="{'width': '45%','margin-top':'-5px !important'}" class="PackingSlipdialog" styleClass="p-fluid" (onHide)="onPdfDialogHide()">
   <div class="sidebar-header">
     <h3 class="ml-3">{{ contentType === 'Label' ? 'Carrier Label' : contentType}}</h3>
-    <button type="button" pButton icon="pi pi-times" (click)="onImageDialogHide()"
-      class="ui-button-secondary ui-button-sm hoverbtn close-btn mr-3"></button>
-    <!-- <div class="close-icon-container-small" (click)="onImageDialogHide()">
+    <button type="button" pButton icon="pi pi-times" (click)="onPdfDialogHide()"
+        class="ui-button-secondary ui-button-sm hoverbtn close-btn mr-3"></button>
+    <!-- <div class="close-icon-container-small" (click)="onPdfDialogHide()">
       <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
     </div>  -->
-  </div> 
-  <div style="width: 100%; display: flex; align-items: center; justify-content: center;">
-      <img *ngIf="isImageDialogVisible" [src]="previewUrl" style="width: 53vh; object-fit: contain;" />
-    </div>
-  </p-dialog>
-</ng-container>
+    <!-- <button type="button" pButton icon="pi pi-times" (click)="onPdfDialogHide()"
+      class="ui-button-secondary ui-button-sm close-button mr-3"></button> -->
+  </div>
+      <div>
+        <!-- <iframe *ngIf="isPdfDialogVisible" [src]="previewUrl" style="width: 100%; height:90vh"></iframe> -->
+        <app-pdf-viewer *ngIf="isPdfDialogVisible" [src]="previewUrl"></app-pdf-viewer>
+
+      </div>
+    </p-dialog>
+    <!-- Dialog for Image Preview -->
+    <p-dialog  [(visible)]="isImageDialogVisible" showHeader="false" [modal]="true" 
+    [style]="{'width': '30%','margin-top':'-5px !important'}" styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
+    <div class="sidebar-header">
+      <h3 class="ml-3">{{ contentType === 'Label' ? 'Carrier Label' : contentType}}</h3>
+      <button type="button" pButton icon="pi pi-times" (click)="onImageDialogHide()"
+        class="ui-button-secondary ui-button-sm hoverbtn close-btn mr-3"></button>
+      <!-- <div class="close-icon-container-small" (click)="onImageDialogHide()">
+        <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+      </div>  -->
+    </div> 
+    <div style="width: 100%; display: flex; align-items: center; justify-content: center;">
+        <img *ngIf="isImageDialogVisible" [src]="previewUrl" style="width: 53vh; object-fit: contain;" />
+      </div>
+    </p-dialog>
+  </ng-container>
+    
+    <p class="mt-5" style="text-align: center;" *ngIf="(shippingDocuments != undefined && shippingDocuments.length === 0)">
+      <span class="text-center mr-5" style="color: #999;
+      font-size: 18px;
+      font-weight: 450;
+      ">
+      No Documents available.
+      </span>
+      </p>
   
-  <p class="mt-5" style="text-align: center;" *ngIf="(shippingDocuments != undefined && shippingDocuments.length === 0)">
-    <span class="text-center mr-5" style="color: #999;
-    font-size: 18px;
-    font-weight: 450;
-    ">
-    No Documents available.
-    </span>
-    </p>
