@@ -848,3 +848,9 @@ td[rowspan] {
     background-color: rgba(0, 0, 0, 0.5);
     z-index: 1000;
   }
+
+  .iconsdiv {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+  }
