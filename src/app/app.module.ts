@@ -203,6 +203,8 @@ import { SharedModule } from './shared/shared.module';
 
 import { ColorPickerModule } from 'ngx-color-picker';
 import { InvoiceAuditComponent } from './invoice-audit/invoice-audit.component';
+import { PdfViewerComponent } from './shared/pdf-view/pdf-view.component';
+import { SharedPdfService } from './shared/shared-pdf.service';
 @NgModule({ 
   declarations: [
         AppComponent,
@@ -282,7 +284,8 @@ import { InvoiceAuditComponent } from './invoice-audit/invoice-audit.component';
         ConsolidationTableComponent,
         DefaultConfigurationComponent,
         TrackScreenComponent,
-        InvoiceAuditComponent
+        InvoiceAuditComponent,
+        PdfViewerComponent
           ],
     bootstrap: [AppComponent], 
     imports: [
@@ -386,6 +389,7 @@ import { InvoiceAuditComponent } from './invoice-audit/invoice-audit.component';
         CopilotComponent,
         PdfViewerModule,
         ColorPickerModule,
+        // SharedPdfService,
         // SharedModule,
         VirtualScrollerModule, MonacoEditorModule, ServiceWorkerModule.register('ngsw-worker.js', {
   enabled: !isDevMode(),

@@ -40,6 +40,7 @@ import { OrderService } from '../services/order/order.service';
 import { ShippingChargesService } from '../services/shipping-charges.service';
 import { ShipRequestToShipRequestModalService } from '../services/ship-now/shipRequestToShipRequestModal.service';
 import { ShipmentGeneratePDFService } from '../services/shipment_generate_PDF.service';
+import { SharedPdfService } from '../shared/shared-pdf.service';
 (pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 interface ModuleConfig {
   [key: string]: string[];
@@ -359,6 +360,7 @@ export class ShipRequestComponent implements OnInit {
     private sanitizer:DomSanitizer,
     private freightService : ShippingChargesService,
     private orderService: OrderService,
+    private sharedPdfService : SharedPdfService
 
 
   ) {
@@ -495,6 +497,24 @@ export class ShipRequestComponent implements OnInit {
     // )
     // : {};
   }
+  
+
+  // fetchDocuments(url): void {
+  //   console.log(url);
+  //   this.sharedPdfService.configureUrl('https://eshipjetsatge.blob.core.windows.net/shipping-labels/');
+
+  //   // Then, fetch the PDF data
+  //   this.sharedPdfService.fetchPdfData(url).subscribe(
+  //     (response) => {
+  //       // Handle the response - set the PDF URL or data
+  //       this.previewUrl = response; // Assuming response is the URL or PDF data
+  //      // this.isPdfDialogVisible = true; // Show the dialog
+  //     },
+  //     (error) => {
+  //       console.error('Error fetching PDF data:', error);
+  //     }
+  //   );
+  // }
 
   returnLabel(shipRequest) {
     console.log('returnLabelClick', shipRequest);
@@ -673,18 +693,26 @@ export class ShipRequestComponent implements OnInit {
     return actionItems;
   };
   getLabel:any;
-  showLabel(shipRequest)
-  {
-   console.log(shipRequest.shippingDocuments);
-   this.zIndexService.setZIndex(true);
-    this.getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
-   console.log(this.getLabel);
-   this.isImageDialogVisible = true;
-   this.showSidebarOverlay = true;
-   this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${this.getLabel?.encodedLabel}`); // Assuming base64 encoding
-   console.log("shippingDocuments",this.getLabel);
 
+  showLabel(shipRequest) {
+    console.log("shippingDocuments array", shipRequest.shippingDocuments);
+    this.zIndexService.setZIndex(true);
+    
+    // Filter the correct label from the shipping documents
+    this.getLabel = shipRequest.shippingDocuments.filter(
+      x => x.contentType === 'LABEL' || x.contentType === 'Label'
+    )[0];
+    console.log("getLabel", this.getLabel);
+  
+    if (this.getLabel) {
+       this.previewUrl = this.getLabel?.docLabel;
+       this.isImageDialogVisible = true;
+       this.showSidebarOverlay = true;
+    } else {
+      console.error("No valid label found!");
+    }
   }
+  
 
   onImageDialogHide()
   {
