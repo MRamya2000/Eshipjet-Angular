@@ -20,4 +20,14 @@
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
   }
+  .textLayer .highlight {
+    background-color: yellow;
+    border-radius: 3px;
+    padding: 2px 4px;
+  }
+  
+  .textLayer .current-result {
+    border: 2px solid orange;
+    border-radius: 3px;
+  }
   

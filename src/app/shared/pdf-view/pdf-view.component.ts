@@ -1,43 +1,94 @@
-import { Component, Input, SimpleChanges } from '@angular/core';
+import { Component, Input, SimpleChanges, ViewChild } from '@angular/core';
+import { PdfViewerComponent } from 'ng2-pdf-viewer';
 import { SharedPdfService } from '../shared-pdf.service';
 
 @Component({
   selector: 'app-pdf-viewer',
   templateUrl: './pdf-view.component.html',
-  styleUrls: ['./pdf-view.component.scss']
+  styleUrls: ['./pdf-view.component.scss'],
 })
-export class PdfViewerComponent {
+export class CustomPdfViewerComponent {
   @Input() src: any | null = null;
+  @ViewChild(PdfViewerComponent) private pdfComponent: PdfViewerComponent;
+
   previewUrl: string = '';
   isPdfDialogVisible: boolean = false;
-  isLoading: boolean = false;  // To control loader visibility
+  isLoading: boolean = false;
+  zoomLevel: number = 1;
+  currentPage: number = 1;
+  totalPages: number = 0;
+  searchQuery: string = '';
 
   constructor(private sharedPdfService: SharedPdfService) {}
+
   ngOnChanges(changes: SimpleChanges): void {
-    // If the input source (src) changes, refetch the document
     if (changes['src'] && this.src) {
-      this.fetchDocuments();
+      if (this.isBase64(this.src)) {
+        // If the src is base64, use it directly and skip the API call
+        this.previewUrl = this.src;
+        this.isPdfDialogVisible = true;
+      } else {
+        // If it's not base64, call fetchDocuments (API call)
+        this.fetchDocuments();
+      }
+    }
+  }
+  
+  // Helper function to check if a string is base64
+  isBase64(str: string): boolean {
+    const base64Regex = /^data:(.+?);base64,/; // Basic base64 detection for data URLs
+    return base64Regex.test(str);
+  }
+  
+  // The fetchDocuments method will now only be triggered for URL-based src, not base64.
+  fetchDocuments(): void {
+    this.isLoading = true;
+    const baseUrl = this.sharedPdfService.getBaseUrl();
+    this.previewUrl = `${baseUrl}${this.src}`;
+    this.isPdfDialogVisible = true;
+  }
+  
+
+  onPdfLoaded(pdf: any): void {
+    this.isLoading = false;
+    this.totalPages = pdf.numPages;
+  }
+
+  onSearchQueryChange(): void {
+    if (this.searchQuery.trim()) {
+      this.search(this.searchQuery);
     }
   }
 
-  fetchDocuments(): void {
-    console.log('Fetching document from URL:', this.src);
-
-    // Show the loader before fetching the document
-    this.isLoading = true;
-
-    // Get the configured base URL from the service
-    const baseUrl = this.sharedPdfService.getBaseUrl();
-    this.previewUrl = `${baseUrl}${this.src}`;  // Concatenate the base URL with the file name
-    
-    console.log(this.previewUrl);  // For debugging
-
-    // Show the PDF dialog
-    this.isPdfDialogVisible = true;
+  search(stringToSearch: string) {
+    this.pdfComponent.eventBus.dispatch('find', {
+      query: stringToSearch, type: 'again', caseSensitive: false, findPrevious: undefined, highlightAll: true, phraseSearch: true
+    });
   }
 
-  onPdfLoaded(): void {
-    // Hide the loader once the PDF is loaded
-    this.isLoading = false;
+  zoomIn(): void {
+    this.zoomLevel += 0.1;
+  }
+
+  zoomOut(): void {
+    if (this.zoomLevel > 0.1) {
+      this.zoomLevel -= 0.1;
+    }
+  }
+
+  resetZoom(): void {
+    this.zoomLevel = 1;
+  }
+
+  previousPage() {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+    }
+  }
+
+  nextPage() {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+    }
   }
 }

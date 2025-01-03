@@ -4781,7 +4781,7 @@ splitByInvoiceNumber(jsonData: any): any[] {
     
     // Assign items to the current invoice
     newObject.Items = totalItems.slice(itemIndex, itemIndex + itemsPerInvoice);
-    itemIndex += itemsPerInvoice;
+  itemIndex += itemsPerInvoice;
 
     result.push(newObject);
   }
