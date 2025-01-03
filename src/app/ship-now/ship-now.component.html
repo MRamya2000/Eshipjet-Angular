@@ -161,6 +161,11 @@
         </div>
     </ng-template>
 
+    <div style="color: #030927 !important; padding-top: 20px;">
+      <app-col-config style=" color: #030927 !important" class="p-button-rounded p-button-text tab-settings-icon-overlay settings-icon" [columns]="rateShoptabs" [mandatoryColumns]="rateShopMandatoryTabs"
+      (finalColumns)="recieveRateAllColumns($event)" [ConfigKey]="RateALlConfigKey"></app-col-config>
+    </div>
+
     <div class="row p-3 dynamicHeight" style="height: 85vh !important;">
         <!-- Loader and message -->
         <!-- Loader and message -->
@@ -174,61 +179,93 @@
 
 
         <!-- Display table only if data is available -->
-        <p-table *ngIf="!loading && FreightShopResult.length && isFreightShopResultLoaded" #fsdt [value]="FreightShopResult"
+    <p-table *ngIf="!loading && FreightShopResult.length && isFreightShopResultLoaded" #fsdt [value]="FreightShopResult"
     [style]="{ width: '100%' }" [scrollable]="true" responsiveLayout="stack" selectionMode="single"
     [(selection)]="selectedFreightProduct" dataKey="serviceCode" [paginator]="false"
     [metaKeySelection]="false" class="freight-main-table">
-
+    
     <ng-template pTemplate="header" let-columns>
-        <tr>
+        <tr class="header-border">
             <th style="width: 5%;"></th>
-            <th style="color: #030927 !important" pSortableColumn="Carrier">
-                Carrier<p-sortIcon field="Carrier"></p-sortIcon>
-            </th>
-            <th style=" color: #030927 !important" pSortableColumn="serviceName">
-                Service Name<p-sortIcon field="serviceName"></p-sortIcon>
-            </th>
-            <th style="color: #030927 !important; text-align: right;" pSortableColumn="publishedFreight">
-                Published Rate $<p-sortIcon field="publishedFreight"></p-sortIcon>
-            </th>
-            <th style=" color: #030927 !important; text-align: right;" pSortableColumn="discountFreight">
-                Discount Rate $<p-sortIcon field="discountFreight"></p-sortIcon>
-            </th>
-            <th style=" color: #030927 !important; text-align: right;" pSortableColumn="expectedDeliveryDate">
-                Estimated Arrival<p-sortIcon field="expectedDeliveryDate"></p-sortIcon>
-            </th>
-            <th style=" color: #030927 !important; text-align: right;padding-right:15px !important;" pSortableColumn="transitDay">
-              Transit Days<p-sortIcon field="transitDay"></p-sortIcon>
-            </th>
+            <ng-container *ngFor="let col of rateAllfinalColumns | visibleColumns">
+              <ng-container [ngSwitch]="col.header">
+                <ng-container *ngSwitchCase="'Carrier'">
+                  <th style="color: #030927 !important" pSortableColumn="Carrier" >
+                      Carrier<p-sortIcon field="Carrier"></p-sortIcon>
+                  </th>
+                </ng-container> 
+                <ng-container *ngSwitchCase="'Service Name'">
+                  <th style="color: #030927 !important; width: 23%" pSortableColumn="serviceName" >
+                      Service Name<p-sortIcon field="serviceName"></p-sortIcon>
+                  </th>
+                </ng-container>
+                <ng-container *ngSwitchCase="'Published Rate $'">
+                  <th style="color: #030927 !important; text-align: right;" pSortableColumn="publishedFreight" >
+                      Published Rate $<p-sortIcon field="publishedFreight"></p-sortIcon>
+                  </th>
+                </ng-container>
+                <ng-container *ngSwitchCase="'Discount Rate $'">
+                  <th style=" color: #030927 !important; text-align: right;" pSortableColumn="discountFreight"  >
+                      Discount Rate $<p-sortIcon field="discountFreight"></p-sortIcon>
+                  </th>
+                </ng-container>
+                <ng-container *ngSwitchCase="'Estimated Arrival'">
+                  <th style=" color: #030927 !important; text-align: right;" pSortableColumn="expectedDeliveryDate"  >
+                      Estimated Arrival<p-sortIcon field="expectedDeliveryDate"></p-sortIcon>
+                  </th>
+                </ng-container>
+                <ng-container *ngSwitchCase="'Transit Days'">
+                  <th style=" color: #030927 !important; text-align: right;padding-right:15px !important;" pSortableColumn="transitDay"  >
+                    Transit Days<p-sortIcon field="transitDay"></p-sortIcon>
+                  </th>
+                </ng-container>
+              </ng-container>
+          </ng-container>
         </tr>
     </ng-template>
 
     <ng-template pTemplate="body" let-rowData let-i="rowIndex">
         <tr [ngClass]="{'alt-row': i % 2 === 0, 'highlight-row': rowData['publishedFreight'] === minPublishedFreight}"
-            style="height:60px !important" (click)="assigneServiceFromFreightshop(rowData)">
+            style="height:40px !important" (click)="assigneServiceFromFreightshop(rowData)" class="table-row-border">
             <td>
                 <p-radioButton [value]="rowData" name="freightOptions" [(ngModel)]="selectedFreightProduct">
                 </p-radioButton>
             </td>
-            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["Carrier"] }}</td>
-            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["serviceName"] || rowData["serviceCode"] }}</td>
-            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
-                <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
-                    <i *ngIf="rowData['publishedFreight'].toString() === minPublishedFreight" class="pi pi-star" style="color: red; margin-left: 5px;"></i>
-                    {{ rowData["publishedFreight"] | currency : rowData["currency"] }}
-                </span>
-            </td>
-            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
-                <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
-                    {{ (rowData["discountFreight"] * 0.7) | currency : rowData["currency"] }}
-                </span>
-            </td>
-            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;">
-                {{ rowData["expectedDeliveryDate"] | date: 'M/d/yy (EEE)' }}
-            </td>
-            <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;padding-right:15px !important;">
-                {{ rowData["transitDay"] }}
-            </td>
+            <ng-container *ngFor="let col of rateAllfinalColumns | visibleColumns">
+              <ng-container  [ngSwitch]="col.header">
+                <ng-container *ngSwitchCase="'Carrier'">
+                  <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["Carrier"] }}</td>
+                </ng-container>
+                <ng-container *ngSwitchCase="'Service Name'">
+                  <td style="font-size: 14px;color:#5A5C68;font-weight: 500">{{ rowData["serviceName"] || rowData["serviceCode"] }}</td>
+                </ng-container>
+                <ng-container *ngSwitchCase="'Published Rate $'">
+                  <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
+                      <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
+                          <i *ngIf="rowData['publishedFreight'].toString() === minPublishedFreight" class="pi pi-star" style="color: red; margin-left: 5px;"></i>
+                          {{ rowData["publishedFreight"] | currency : rowData["currency"] }}
+                      </span>
+                  </td>
+                </ng-container>
+                <ng-container *ngSwitchCase="'Discount Rate $'">
+                  <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
+                      <span class="output-text-red" style="font-size: 13px;color:#5A5C68;font-weight: 500;">
+                          {{ (rowData["discountFreight"] * 0.7) | currency : rowData["currency"] }}
+                      </span>
+                  </td>
+                </ng-container>
+                <ng-container *ngSwitchCase="'Estimated Arrival'">
+                  <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: center;">
+                      {{ rowData["expectedDeliveryDate"] | date: 'M/d/yy (EEE)' }}
+                  </td>
+                </ng-container>
+                <ng-container  *ngSwitchCase="'Transit Days'">
+                  <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;padding-right:15px !important;">
+                      {{ rowData["transitDay"] }}
+                  </td>
+                </ng-container>
+            </ng-container>
+          </ng-container>
         </tr>
     </ng-template>
 </p-table>
