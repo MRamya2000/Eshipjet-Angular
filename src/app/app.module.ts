@@ -203,7 +203,7 @@ import { SharedModule } from './shared/shared.module';
 
 import { ColorPickerModule } from 'ngx-color-picker';
 import { InvoiceAuditComponent } from './invoice-audit/invoice-audit.component';
-import { PdfViewerComponent } from './shared/pdf-view/pdf-view.component';
+import { CustomPdfViewerComponent } from './shared/pdf-view/pdf-view.component';
 import { SharedPdfService } from './shared/shared-pdf.service';
 @NgModule({ 
   declarations: [
@@ -285,7 +285,7 @@ import { SharedPdfService } from './shared/shared-pdf.service';
         DefaultConfigurationComponent,
         TrackScreenComponent,
         InvoiceAuditComponent,
-        PdfViewerComponent
+        CustomPdfViewerComponent
           ],
     bootstrap: [AppComponent], 
     imports: [

@@ -14,20 +14,30 @@
       <ng-template pTemplate="body" let-product let-i="rowIndex">
         <tr>
           <td>{{ i + 1 }}</td>
-          <td>{{ product.contentType.toUpperCase() === 'LABEL'  ? 'Label' : 'Report'| titlecase }} </td>
+          <td>{{ product.docProvider ? product.docProvider.toUpperCase() : 'LABEL' }}</td>
           <td>{{ product.docType | uppercase  }}</td>
           <td>{{ product.contentType.toUpperCase() === 'LABEL'  ? 'Carrier Label' : product.contentType| titlecase }}</td>
           <td>
             <span style="display: flex;align-items: center;justify-content: center;">
-              <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="View"
-              (onClick)="previewDocument(product.docLabel, product.docType, product.contentType)"
-              styleClass="p-button-text" appendTo="body"
-              [model]="product.buttonItem" text>
+              <p-splitButton 
+              class="bg-none actionbtn" 
+              [style]="{float:'right'}" 
+              outlined 
+              label="View"
+              (onClick)="previewDocument(product)" 
+              styleClass="p-button-text" 
+              appendTo="body" 
+              [model]="product.buttonItem" 
+              text>
               <ng-template pTemplate="dropdownicon">
-                  <img class="chevron-icon" style="width: 12px !important;" src="../../assets/icon/chevrondown.png" alt="icon">
+                <img 
+                  class="chevron-icon" 
+                  style="width: 12px !important;" 
+                  src="../../assets/icon/chevrondown.png" 
+                  alt="icon">
               </ng-template>
-             </p-splitButton>
-          
+            </p-splitButton>
+            
               <!-- <img src="/assets/images/ph_eye-bold.png" class="fa-icon fa-icon-white mr-2" (click)="previewDocument(product.encodedLabel, product.docType,product.contentType)">
               <img src="/assets/images/material-symbols_download.png" class="fa-icon fa-icon-white mr-2" (click)="downloadDocument(product.encodedLabel, product.description, product.docType)">
               <img src="/assets/images/uil_print.png" class="fa-icon fa-icon-white mr-2" (click)="printDocument(product.encodedLabel, product.docType)"> -->
@@ -39,7 +49,7 @@
     
   <!-- Dialog for PDF Preview -->
   <p-dialog [(visible)]="isPdfDialogVisible" showHeader="false" [modal]="true"
-  [style]="{'width': '45%','margin-top':'-5px !important'}" class="PackingSlipdialog" styleClass="p-fluid" (onHide)="onPdfDialogHide()">
+  [style]="{'width': '30%','margin-top':'-5px !important'}" styleClass="p-fluid" class="labeldialog" (onHide)="onPdfDialogHide()">
   <div class="sidebar-header">
     <h3 class="ml-3">{{ contentType === 'Label' ? 'Carrier Label' : contentType}}</h3>
     <button type="button" pButton icon="pi pi-times" (click)="onPdfDialogHide()"
@@ -51,8 +61,14 @@
       class="ui-button-secondary ui-button-sm close-button mr-3"></button> -->
   </div>
       <div>
+        <div style="width: 100%; display: flex; align-items: center; justify-content: center;margin-top: -10px;">
+          <img *ngIf="isImageDialogVisible" [src]="previewUrl" />
+          <div style="width: 60vh; object-fit: contain;" >
+            <app-pdf-viewer *ngIf="isPdfDialogVisible" [src]="previewUrl"></app-pdf-viewer>
+          </div>
+        </div>
         <!-- <iframe *ngIf="isPdfDialogVisible" [src]="previewUrl" style="width: 100%; height:90vh"></iframe> -->
-        <app-pdf-viewer *ngIf="isPdfDialogVisible" [src]="previewUrl"></app-pdf-viewer>
+       
 
       </div>
     </p-dialog>
