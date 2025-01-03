@@ -95,21 +95,18 @@ export class AESDirectComponent implements OnInit{
               }
       
               if (details?.CarrierDetails) {
-                // Assuming details contains a ServiceCode you want to match dynamically
+                const carrier = this.locationData?.carrierconfiguration.find(item => item.CarrierName == details?.CarrierDetails?.Carrier)
                 const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
-                // Find the matching service based on ServiceCode
-                const matchedService = this.locationData?.carrierservices.find(service => service.ServiceCode === serviceCodeToMatch);
-      
+                const matchedService = carrier?.carrierServices.find(
+                  (service) => service.ServiceCode === serviceCodeToMatch
+                );
+        
                 if (matchedService) {
                   const serviceName = matchedService.ServiceName;
-                  // Push the details with the matched service name
-                  this.shipRequests.push({
-                    ...details,
-                    TrackingNumber: details?.TrackingNumber,
-                    ServiceName: serviceName // push the dynamically found ServiceName
-                  });
-                }
-        }
+                  details.CarrierDetails.ServiceName = serviceName;
+                } 
+                this.shipRequests.push(details);
+              }
       });
       
             // Store the counts in variables or use them as needed
