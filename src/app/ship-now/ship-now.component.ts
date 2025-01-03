@@ -155,6 +155,59 @@ export class ShipNowComponent {
     { header: 'Cartonization', label: 'Cartonization', content: 'Cartonization', visible: false, default: false },
     { header: 'Return Label', label: 'ReturnLabel', content: 'ReturnLabel', visible: false, default: false },
   ];
+
+  RateALlConfigKey = 'rateall';
+  rateShopMandatoryTabs = ['Carrier', 'Service Name', 'Published Rate $', 'Discount Rate $', 'Estimated Arrival', 'Transit Days']
+  rateShoptabs = [
+    {
+      header: 'Carrier',
+      label: 'Carrier',
+      content: 'rate-shop-carriers',
+      visible: true,
+      default: true,
+    },
+    {
+      header: 'Service Name',
+      label: 'Service Name',
+      content: 'rate-shop-serviceName',
+      visible: true,
+      default: true,
+    },
+    {
+      header: 'Published Rate $',
+      label: 'Published Rate $',
+      content: 'publishedFreight',
+      visible: true,
+      default: true,
+    },
+    {
+      header: 'Discount Rate $',
+      label: 'Discount Rate $',
+      content: 'discountFreight',
+      visible: true,
+      default: true,
+    },
+    {
+      header: 'Estimated Arrival',
+      label: 'Estimated Arrival',
+      content: 'expectedDeliveryDate',
+      visible: true,
+      default: true,
+    },
+    {
+      header: 'Transit Days',
+      label: 'Transit Days',
+      content: 'transitDay',
+      visible: true,
+      default: true,
+    }
+  ]
+  rateAllfinalColumns: any;
+
+  recieveRateAllColumns(rateAllData) {
+    this.rateAllfinalColumns = structuredClone(rateAllData);
+  }
+  
   showSidebarOverlay: boolean;
   isFreightShopLastCarrierCall: boolean;
   defaultLocationDeatils: any;

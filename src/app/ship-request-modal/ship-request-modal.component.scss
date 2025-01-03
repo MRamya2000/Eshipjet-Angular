@@ -294,6 +294,21 @@
  background-color: #fff !important;
  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
 }
+
+.header-border {
+  border-bottom: 3px solid #E0E0E0; 
+  background-color: #f9f9f9; 
+  padding: 10px; 
+}
+  
+
+.table-row-border {
+  border-bottom: 1px solid #E0E0E0;
+}
+
+.table-row-border:last-child {
+  border-bottom: none;
+}
 @media screen and (min-width: 1200px) and (max-height: 800px) {
   .footer-dialog-css {
     position: relative;
