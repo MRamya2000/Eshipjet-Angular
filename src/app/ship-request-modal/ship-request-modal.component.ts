@@ -1634,8 +1634,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.isFreightShopLastCarrierCall = false; 
         await this.UtilityServices.makeFreightShopAPICall(this.frieghtShopParams).then(rateAllrResponse => {
           this.FreightShopResult = rateAllrResponse?.FreightShopResult || [];
-          this.updateMinFreight();
           this.isFreightShopLastCarrierCall = rateAllrResponse.isFreightShopLastCarrierCall;
+          this.updateMinFreight();
           if(this.FreightShopResult.length == 0){
             this.warningPopup.showWarning('No shipping rates available for the provided details.');
           }
@@ -2777,9 +2777,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     // Create a safe URL if the document is a PDF
     if (this.shippingDocuments?.docType === 'PDF' && this.shippingDocuments.encodedLabel) {
-      this.safePdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
-        'data:application/pdf;base64,' + this.shippingDocuments.encodedLabel
-      );
+      this.safePdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.shippingDocuments?.docLabel);
     }
 
     this.ngZone.run(() => {

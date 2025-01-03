@@ -43,7 +43,7 @@ export class ReportsComponent implements AfterViewInit {
   todate: Date = new Date();
   fromdate: Date = new Date();
   locationOptions: any[] = [];
-  selectedLocation: string | null = null;
+  selectedLocation: any | null = null;
   onloadlocationId: string = '';
   barPadding = 40;
 
@@ -113,6 +113,10 @@ export class ReportsComponent implements AfterViewInit {
       if (data.xLocationId) {
         this.onloadlocationId = data?.xLocationId;
         this.selectedLocation = this.onloadlocationId;
+        this.locationOptions = data?.location || []; // Ensure it's an array, even if data.location is undefined or null
+        // if (this.locationOptions.length > 0) {
+        //   this.selectedLocation = this.locationOptions[0]; // Assign the first location as the selected one
+        // }        
         this.processDashBoardrequest();
       }
   });
@@ -157,8 +161,8 @@ export class ReportsComponent implements AfterViewInit {
     });
   }
   requestDateRange = {
-    fromdate: new Date(new Date().setMonth(new Date().getMonth() - 3)),
-    todate: new Date(),
+    fromdate: new Date(new Date().setDate(new Date().getDate() - 7)), // 7 days before today
+    todate: new Date(), // Today    
     locationid: this.selectedLocation,
   };
   processDashBoardrequest() {
@@ -289,7 +293,6 @@ export class ReportsComponent implements AfterViewInit {
   };
 
   displayedColumns: string[] = [
-    'location',
     'locationname',
     'carrier',
     'totalweight',
@@ -302,13 +305,19 @@ export class ReportsComponent implements AfterViewInit {
   transformResponse(response: any) {
     console.log(response);
     const transformedData = [];
-
+  
     // Iterate through each carrier in the response and create table rows
     response.carriers.forEach((carrier: string) => {
       const dataset = response.datasets[carrier];
+  
+      // Map locationname using locationOptions
+      const locationOption = this.locationOptions.find(
+        (option: any) => option.LocationId === dataset[1]
+      );
+  
       const row = {
         location: dataset[0],
-        locationname: dataset[1],
+        locationname: locationOption ? locationOption.LocationName : 'Unknown Location', // Default if not found
         carrier: dataset[2],
         totalweight: dataset[3],
         totalpackages: dataset[4],
@@ -318,9 +327,11 @@ export class ReportsComponent implements AfterViewInit {
       };
       transformedData.push(row);
     });
+  
     this.dataSource = new MatTableDataSource(transformedData);
     // return transformedData;
   }
+  
 
   // ELEMENT_DATA = [
   //   {

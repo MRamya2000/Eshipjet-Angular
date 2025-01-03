@@ -719,7 +719,8 @@ export class ShipNowComponent {
           PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
         })) ?? [],
       ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
-      id: packNowData?.id ?? 86,
+      id: packNowData?.id ?? '',
+      shiprequest_id: this.selectedOrder?.shiprequest_id ?? '',
       ShipmentSpecialServiceTypes:
         packNowData?.ShipmentSpecialServiceTyeps || ShipmentSpecialServiceTypes,
       ShipmentLevelSpecialServices: packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,

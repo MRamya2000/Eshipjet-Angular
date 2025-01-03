@@ -140,7 +140,7 @@ export const thirdPartyMaster = {
           optionValue: 'LocationId',
           isActionable:true,
           bindData:false,
-          isOptionLabelMapToPayLoad:false
+          isOptionLabelMapToPayLoad:false,
         },
         {
           name: "Account",

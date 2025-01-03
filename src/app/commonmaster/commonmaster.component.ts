@@ -167,6 +167,17 @@ export class CommonMasterComponent {
     ];
   };
 
+  generateItemForTrackingRange = (record) => {
+    return [
+      {
+        label: 'Delete',
+        command: () => {
+          this.ConfirmPopupTrackingRange(record);
+        }
+      }
+    ]
+  }
+
   ngOnDestroy() {
     this.dataFromRoute.unsubscribe();
   }
@@ -242,6 +253,7 @@ export class CommonMasterComponent {
     this.getMasterAPIService(payload);
    this.resetFilter();
   }
+
   masterSidebar(data,clickedBtn:any = {}){
     // this.isEditFlag=false
     this.clickedSplitBtn = clickedBtn?.label || "Import Users";
@@ -253,13 +265,19 @@ export class CommonMasterComponent {
     }
     else{
       this.zIndexService.setZIndex(true);
-    this.resetForm();
+    // this.resetForm();
     this.addCostCenterFlag=true;
     this.showSidebarOverlay = true;
-    this.actionableDropdowns.forEach(rec=>this.onDropdownChange(
+   if(data == "Add") 
+    {this.actionableDropdowns.forEach(rec=>this.onDropdownChange(
       { value: this.locationMasterData.xLocationId },
       rec
-    ));
+    ))} else if(data == 'Edit') {
+      this.actionableDropdowns.forEach(rec=>this.onDropdownChange(
+        { value: this.masterFormData.LocationId },
+        rec
+      ))
+    };
     this.booleanTypeFields.forEach(field=>{
       if(field?.valueType == 'boolean'){
         this.masterFormData[field?.name] = (field?.name?.toLowerCase() == this.currentMaster?.thumbNailFilter?.toLowerCase()) ? true : false;
@@ -267,8 +285,8 @@ export class CommonMasterComponent {
     });
 
     }
-
   }
+
   handleSidebarHide(){
     this.isEditFlag = false;
     this.showSidebarOverlay = false;
@@ -276,16 +294,26 @@ export class CommonMasterComponent {
     this.zIndexService.setZIndex(false);
 
   }
+
   editMasterPageData(data){
-    this.isEditFlag=true
-    this.masterSidebar('Add')
+    this.isEditFlag=true  
     this.masterFormData=JSON.parse(JSON.stringify(data));
+    this.masterSidebar('Edit')
   }
+
   downloadFile(): void {
     alert('DOWNLAOD STARTED');
   }
 
   save(){
+    const fromrange = this.masterFormData['fromrange'];
+    const torange = this.masterFormData['torange'];
+
+    if (torange <= fromrange) {
+      this.warningPopup.showWarning('The "to range" value must be greater than the "from range" value.');
+      return; 
+    }
+
     if(this.validform()){
       this.xfservice.postMasters(this.ConfigKey,this.masterFormData).subscribe(
         (response) => {
@@ -312,9 +340,8 @@ export class CommonMasterComponent {
       delete this.masterFormData?.buttonItem;
       this.xfservice.putMasters(this.ConfigKey,this.masterFormData).subscribe(
         (response) => {
-          
           this.ngOnInit()
-          this. handleSidebarHide()
+          this. handleSidebarHide()  
         },
         (error) => {
           this.warningPopup.showWarning(error?.error?.message || error?.error);
@@ -411,6 +438,11 @@ onDropdownChange(event,data:any = {}){
     console.log(this.masterFormData)
   }
 
+  this.dropdownMapTrackingRange(event, data);
+  
+}
+
+dropdownMapTrackingRange(event, data:any = {}) {
 
   if (
     this.ConfigKey === 'trackingrange' &&
@@ -480,6 +512,14 @@ ConfirmPopup = (data) => {
     }
   )
 }
+
+ConfirmPopupTrackingRange = (data) => {
+    this.warningPopup.showWarning(
+      "You cannot delete this record."
+    )
+}
+
+
 closeSidebar()
 {
   this.costCenterImport = false;
@@ -760,6 +800,24 @@ valueLWHLimitOnInputChange(field: string) {
   }
 }
 
+fromToRangeValidation(event: Event, fieldName: string) {
+  const target = event.target as HTMLInputElement;
+  let value = target.value;
+
+
+  const validWholeNumberPattern = /^[+]?\d+$/; 
+
+  if (!validWholeNumberPattern.test(value)) {
+    target.value = '';  
+    return; 
+  }
+
+  if (value.length > 20) {
+    target.value = value.slice(0, 20);  
+  }
+ 
+}
+
 resetFilter(){
   this.filteredLocationId=this.xLocationId;
 }
@@ -788,6 +846,9 @@ getMasterAPIService(payload){
             if(this.masterEditAccessFlag){
               item.buttonItem=this.generateItems(item);
               this.MasterButtonLabel='Edit';
+            }
+            if(this.ConfigKey == 'trackingrange') {
+              item.buttonItem= this.generateItemForTrackingRange(item);
             }
             const locationDetails= this.locationMasterData?.location?.find(location => location?.LocationId === item?.LocationId);
             item.LocationName=locationDetails?.LocationName||null;

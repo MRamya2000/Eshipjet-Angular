@@ -1036,10 +1036,7 @@
   [src]="'data:image/png;base64,' + shippingDocuments.encodedLabel" alt="Label"
   style="max-width: 22vw; height: auto;" />
 
-<!-- Display PDF if the document type is PDF, using safe URL -->
-<iframe *ngIf="shippingDocuments.docType === 'PDF' && safePdfUrl"
-     [src]="safePdfUrl" type="application/pdf"
-     width="100%" height="750px"></iframe>
+<app-pdf-viewer *ngIf="shippingDocuments.docType === 'PDF' && safePdfUrl" [src]="safePdfUrl"></app-pdf-viewer>
 
 
 </div>
