@@ -60,7 +60,8 @@
       <div class="pl-0 pb-0">
       <img class="filter-icon" src="assets/icon/filter.png" alt="download"  style="font-size: 18px; vertical-align: middle;" (click)="filterOverlay.toggle($event)" />
       </div>
-      <div class="text-right pr-0 pb-0">
+      <div class="iconsdiv text-right pr-0 pb-0">
+        <i class="fa fa-refresh download-icon" aria-hidden="true" style="font-size: 22px; margin-right: 6px; vertical-align: middle;"></i>
         <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
         <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
         (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
