@@ -60,21 +60,39 @@
       <div class="pl-0 pb-0">
       <img class="filter-icon" src="assets/icon/filter.png" alt="download"  style="font-size: 18px; vertical-align: middle;" (click)="filterOverlay.toggle($event)" />
       </div>
-      <div class="iconsdiv text-right pr-0 pb-0">
-        <i class="fa fa-refresh download-icon" aria-hidden="true" style="font-size: 22px; margin-right: 6px; vertical-align: middle;"></i>
-        <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
-        <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
-        (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
+    </div>
+    <div class=" col-8 flex">
+      <div class="col-2 p-0">
+        <div class="menu-dropdown-sec">                          
+        <p-dropdown class="custom-dropdown attachment-dropdown" filter="true" [options]="feederSystemOptions"
+        placeholder="Select" optionLabel="Name" optionValue="Name" #connectionDropdown >
+      </p-dropdown>
+        </div>
       </div>
-  </div>                
+      <div class="col-2 p-0 px-2">
+        <p-dropdown class="deliveryOrderCss" id="selectedFilter" [options]="filters"
+        optionLabel="Name" optionValue="Name" placeholder="Select an option"></p-dropdown>
+      </div>
+      <div class="col-2 p-0">
+        <div class="search-container">
+          <input #cursorFocus type="text" maxlength="40" placeholder="Search..."
+            class="p-inputtext p-component" />   
+        </div>
+      </div>
+      <div class="col-1 pt-0 pb-0">
+        <button type="button" class="btn-default-css shipheadergetbutton">Get</button>
+      </div>
+    </div>
+     
+      <div class="text-right pr-0 pb-0">
+        <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 40px; vertical-align: middle;" />
+        <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns" style="top: 11px; position: absolute; right: 20px;"
+        (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
+      </div>            
 </div>
-  <!-- <p-dialog header="Configure Fields" [(visible)]="displayDialog" [modal]="true" [draggable]="true"
-  [resizable]="false" [style]="{width: '350px'}" [baseZIndex]="1000" appendTo="body"> -->
  
-
-
 <app-config-table *ngIf="isDataLoaded" [displayedData]="shipRequests"  (pageRangeChangeToParent)="handlePageRangeChange($event)"
-[columns]="finalColumns" [sharedShipFunction]="viewShipNow.bind(this)"  [totalRecordsFilter]="totalRecordsPaginator"
+[columns]="finalColumns" [sharedViewFunction]="viewShipNow.bind(this)" [sharedShipFunction] = "viewShipNow.bind(this)" [totalRecordsFilter]="totalRecordsPaginator"
 [shipmentState]="statusOptions" [ConfigKey]="ConfigKey"></app-config-table>
 <div class="filterPopup">
 
@@ -142,7 +160,7 @@
         </div>
       </div>
 
-      <!-- <div class="col-12 md:col-4 pr-3">
+      <div class="col-12 md:col-4 pr-3">
         <div class="p-field">
           <div>
             <label for="Status">Status</label>
@@ -152,7 +170,7 @@
             ></p-dropdown>
           </div>
         </div>
-      </div> -->
+      </div>
 
       <div class="col-12 md:col-4 pr-3">
         <div class="p-field">

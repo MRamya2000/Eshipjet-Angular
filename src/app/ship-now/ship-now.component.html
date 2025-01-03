@@ -125,6 +125,7 @@
               </div>
               <div class="col p-0">
                 <button (click)="onSubmit()" class="btn-default-css btnshpnow">Ship Now</button>
+                <button (click)="saveShipment()" *ngIf = "checkStatus == 'Open' || !checkStatus" class="btn-default-css btnshpnow">{{saveShipmentBtnName}}</button>
               </div>
 
           </div>
