@@ -64,21 +64,21 @@
           <div class="menu-dropdown-sec">
             <span><img src="../../assets/images/attchment-icon.png" class="attachmentimagecss" /></span>
             <p-dropdown class="custom-dropdown attachment-dropdown" filter="true" [options]="feederSystemOptions"
-              placeholder="Select" optionLabel="Name" optionValue="Name" #connectionDropdown>
+             [(ngModel)]="gridFeederSystem" placeholder="Select" optionLabel="Name" optionValue="Name" #connectionDropdown>
             </p-dropdown>
           </div>
         </div>
         <div class="col-2 p-0 px-2">
           <p-dropdown class="deliveryOrderCss" id="selectedFilter" [options]="filters" optionLabel="Name"
-            optionValue="Name" placeholder="Select an option"></p-dropdown>
+          [(ngModel)]="gridFilter" optionValue="Name" placeholder="Select an option"></p-dropdown>
         </div>
         <div class="col-2 p-0 px-2">
           <div class="search-container">
-            <input #cursorFocus type="text" maxlength="40" placeholder="Search..." class="p-inputtext p-component" />
+            <input #cursorFocus [(ngModel)]="gridDocumentNo" type="text" maxlength="40" placeholder="Search..." class="p-inputtext p-component" />
           </div>
         </div>
         <div class="col-1 p-0 px-2">
-          <button type="button" class="btn-default-css shipheadergetbutton">Get</button>
+          <button type="button" (click)="searchFilter()" class="btn-default-css shipheadergetbutton">Get</button>
         </div>
       </div>
       <div class="text-right pr-0 pb-0">

@@ -266,8 +266,13 @@ export class OrdersComponent {
   travelHistory: { data: { dateTime: string; }; children: any; }[];
   columnConfig: any;
   userId: any;
-
-
+  gridFeederSystem: any;
+  gridFilter: any;
+  gridDocumentNo: any;
+  selectedCarrierType: string;
+  shippingStatusData: any = [];
+  carrierServices:any=[];
+  
   constructor(
     private router: Router,
     private xfservice: ERPSHIPService,
@@ -281,17 +286,12 @@ export class OrdersComponent {
   ) {
     this.xfservice.processAuth().subscribe(
       (data) => {
-
       },
       (error) => {
         console.log('No token found');
         this.router.navigate(['']);
       }
     );
-  }
-  viewShipRequest(shipRequest) {
-    this.router.navigate(['/home/shiprequestmodal', 'View-' + shipRequest.id]);
-
   }
 
   viewShipNow(shipRequest) {
@@ -335,15 +335,12 @@ export class OrdersComponent {
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
-      data?.carrierconfiguration.forEach(item=>
-        {
-          
-            item.carrierServices.forEach(service=>{
-              service.CarrierName=item?.CarrierName
-            });
+      data?.carrierconfiguration.forEach(item=>{
+          item.carrierServices.forEach(service=>{
+            service.CarrierName=item?.CarrierName
+          });
           this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
-        }
-        )
+        })
       this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
       const requiredStatuses = [
         "Shipped",
@@ -375,7 +372,6 @@ export class OrdersComponent {
         this.resetFilter();
         this.applyFilter();
       }
-
     });
   }
 
@@ -383,18 +379,13 @@ export class OrdersComponent {
     this.router.navigate(['/home/shipRequest']);
   }
 
-  editShipRequest(data: any): void { }
-
   downloadFile(): void {
     alert('DOWNLAOD STARTED');
     console.log(this.toCsv(this.pivot(this.shipRequests)));
   }
 
-  //DOWNLOAD NESTED OBJECT S
-
   pivot(arr: any) {
     var mp = new Map();
-
     function setValue(a: any, path: any, val: any) {
       if (Object(val) !== val) {
         // primitive value
@@ -406,10 +397,8 @@ export class OrdersComponent {
           setValue(a, key == '0' ? path : path.concat(key), val[key]);
         }
       }
-
       return a;
     }
-
     var result = arr.map((obj: any) => setValue([], [], obj));
     return [[...mp.keys()], ...result];
   }
@@ -429,10 +418,10 @@ export class OrdersComponent {
       this.filterOverlayPanel.show(event);
     }
   }
+
   closeFilterOverlay() {
     this.filterOverlayPanel.hide();
   }
-
 
   receiveData(data: any) {
     this.finalColumns = structuredClone(data);
@@ -577,42 +566,7 @@ export class OrdersComponent {
       return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
     });
     validData.forEach((item: any) => {
-      const details = item?.details;
-      const locationDetails = this.locationData?.location.find(location => location.LocationId === details?.HeaderInfo?.Location);
-      if(details.HeaderInfo){
-      details.HeaderInfo.LocationName = locationDetails?.LocationName || null;
-      }
-
-      // Handling Status and Open/Close logic
-      if (details?.HeaderInfo?.Status === 'Open') {
-        details.items = this.generateOpenItems(details);
-        details.isOpenStatus = true;
-      } else {
-        details.items = this.generateItems(details);
-        details.isOpenStatus = false;
-      }
-
-      if (details?.Packages && details?.Packages.length > 0) {
-        // Loop through all packages to find the tracking number
-        const trackingNumber = details.Packages.find(
-          (pkg) => pkg.TrackingNumber
-        )?.TrackingNumber;
-        details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
-      }
-
-      if (details?.CarrierDetails) {
-        const carrier = this.locationData?.carrierconfiguration.find(item => item.CarrierName == details?.CarrierDetails?.Carrier)
-        const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
-        const matchedService = carrier?.carrierServices.find(
-          (service) => service.ServiceCode === serviceCodeToMatch
-        );
-
-        if (matchedService) {
-          const serviceName = matchedService.ServiceName;
-          details.CarrierDetails.ServiceName = serviceName;
-        } 
-        this.shipRequests.push(details);
-      }
+      this.shipRequests.push(this.loadShipmentData(item?.details));
     });
     const Shipped = data?.thumbnailcount?.find(item => item.StatusDesc === 'Shipped')
     const Cancelled = data?.thumbnailcount?.find(item => item.StatusDesc === 'Cancelled')
@@ -721,14 +675,11 @@ export class OrdersComponent {
       AccessKey: ""
     };
     processedData.HeaderInfo = {Status:'Open',
-      'FeederSystem': this.feederSystem,
-      'DocumentType': this.selectedOrderType,
-      'DocumentNumber': this.selectedDeliveryNo
+      'FeederSystem': this.gridFeederSystem,
+      'DocumentType': this.gridFilter,
+      'DocumentNumber': this.gridDocumentNo
     };
-    const res={
-      data: [{details: processedData}] 
-    }
-    return res
+    return processedData
   }
 
   generateOpenItems = (shipRequest) => {
@@ -906,11 +857,6 @@ returnLabel(shipRequest) {
     })
   }
 }
-selectedCarrierType: string;
-shippingStatusData: any = [];
-carrierServices:any=[];
-
-
 
 OpenStatusbar = (shipRequest: any) => {
   // console.log(shipRequest);
@@ -1059,6 +1005,103 @@ closeSidebar() {
   this.displaySidebar = false;
   this.showSidebarOverlay=false;
   this.zIndexService.setZIndex(false);
+}
+
+searchFilter() {
+  let searchTerm = this.gridDocumentNo;
+  searchTerm = typeof searchTerm == 'string' ? searchTerm.trim() : searchTerm;
+  if (!searchTerm) {
+    this.warningPopup.showWarning('Please Enter Document Number');
+  } else {
+    if(this.gridFeederSystem){
+      if (!this.gridFeederSystem.startsWith('Ship Request') && ! this.gridFeederSystem.startsWith('Manual')) {
+        const orderCode=this.filters.find(item=>item.Name==this.gridFilter)?.code;
+         const selectedERP = this.feederSystemOptions.find(item=> item.Name == this.gridFeederSystem);
+        const param={
+          ErpName: selectedERP?.code,
+          Environment:'Qa',
+          Operation:'GetDeliveryInfo',
+          DeliveryNo:searchTerm,
+          OrderType: orderCode
+        }
+        
+        this.orderService.getOrderAcumaticaData(param).subscribe(
+          (data) => {
+            if (data) {
+              let res = this.mapAcuamaticData(data)
+              if(res){
+                this.shipRequests = [];
+                this.shipRequests.push(this.loadShipmentData(res));
+              }
+            }
+            else {
+              this.warningPopup.showWarning('Request ID not found');
+            }
+          },
+          (error) => {
+            this.warningPopup.showWarning(error.error.Message);
+          }
+        );
+      }
+    }
+    else {
+      this.filterHistoryShipment(searchTerm);
+    };
+  }
+}
+
+filterHistoryShipment(search) {
+  this.xfservice.getShippedShipmentByDocumentNo(search).subscribe({
+    next: (response: any) => {
+      if (Array.isArray(response) && response.length > 0) {
+        this.shipRequests = [];
+        this.shipRequests.push(this.loadShipmentData(response[0].details));
+      }
+      else {
+        this.warningPopup.showWarning('Request ID not found');
+        return;
+      }
+    },
+    error: (err) => {
+
+    },
+  });
+  if(this.overlayPanel){
+  this.overlayPanel.hide();
+  }
+}
+
+loadShipmentData(details){
+  const locationDetails = this.locationData?.location.find(location => location.LocationId === details?.HeaderInfo?.Location);
+  if(details.HeaderInfo){
+  details.HeaderInfo.LocationName = locationDetails?.LocationName || null;
+  }
+  if (details?.HeaderInfo?.Status === 'Open') {
+    details.items = this.generateOpenItems(details);
+    details.isOpenStatus = true;
+  } else {
+    details.items = this.generateItems(details);
+    details.isOpenStatus = false;
+  }
+
+  if (details?.Packages && details?.Packages.length > 0) {
+    const trackingNumber = details.Packages.find(
+      (pkg) => pkg.TrackingNumber
+    )?.TrackingNumber;
+    details.TrackingNumber = trackingNumber || '';
+  }
+  if (details?.CarrierDetails) {
+    const carrier = this.locationData?.carrierconfiguration.find(item => item.CarrierName == details?.CarrierDetails?.Carrier)
+    const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
+    const matchedService = carrier?.carrierServices.find(
+      (service) => service.ServiceCode === serviceCodeToMatch
+    );
+    if (matchedService) {
+      const serviceName = matchedService.ServiceName;
+      details.CarrierDetails.ServiceName = serviceName;
+    } 
+    return details;
+  }
 }
 
 }

@@ -390,7 +390,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   ngOnInit(): void {
     this.retrieveStoredItem();
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
-
     this.sharedService.getShipmentData().subscribe(data => {
       if (data) {
         this.shipment = data;
@@ -416,7 +415,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             Id: response[i].id  // Store the ID for future reference
           });
         }
-
         this.products = [];
         this.addProductRow();
       }
@@ -477,9 +475,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         if (!exists) {
           this.Dimensions.unshift(defaultDimension);
         }
-        
         this.packagetypes = data.packagetypes;
-
         if (this.selectedProductRow == -1) {
           this.form.get('dimensions')?.setValue(value);
         }
@@ -1456,6 +1452,38 @@ if(!this.disableFieldsFlag){
     }
   }
   
+  getItemsValues() {
+    const validProducts = this.products
+      .filter(product =>
+        product.product &&
+        product.totalQuantity > 0 &&
+        product.description
+      )
+    let mappedProducts = [];
+    for (let i = 0; i < validProducts.length; i++) {
+      const newProduct = {
+        ProductNo: validProducts[i]['product'] ?? '',
+        Description: validProducts[i]['description'] ?? '',
+        epc: validProducts[i]['epc'] ?? '',
+        Dimension: validProducts[i]['dimension'],
+        Quantity: validProducts[i]['totalQuantity'] ?? 0,
+        partialQuantity: 0,
+        s: false,
+        IsDG: validProducts[i]['isDG'] ?? false,
+        UnitWeight: validProducts[i]?.unitWeight || '',
+        UnitCost: validProducts[i]?.unitCost || '',
+        HTSCode: validProducts[i]?.HTSCode || '',
+        CountryofMFR: validProducts[i]?.CountryofMFR || '',
+        UOM: validProducts?.[i]?.UOM || '',
+        Currency:  validProducts?.[i]?.Currency || '',
+        LicenseNo :  validProducts?.[i]?.LicenseNo  || '',
+        ECCN :  validProducts?.[i]?.ECCN  || '',
+      };
+      mappedProducts.push(newProduct);
+      }
+    return  mappedProducts;
+  }
+
   updateBalanceAfterPacking(product: Product, packedQuantity: number): void {
     // Update the balance quantity after packing
     product.balanceQuantity = product.balanceQuantity - packedQuantity;
