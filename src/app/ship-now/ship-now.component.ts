@@ -1638,7 +1638,7 @@ private updateMinFreight() {
     return internationalDetails;
   }
 
-  makePayload(){
+  makePayload(saveShipmentFlag:boolean = false){
     let dataFromShipRequest = this.rowDataFromShipRequest.getShipFromData();
     let packageClass = '',
       accessKey = '';
@@ -1893,7 +1893,7 @@ if (dashboardData?.ConsolidationId) {
       LocationType: null,
     }
     payload = { ...payload, CarrierDetails, ShipFrom,Shipper };
-    if (this.autoPackEnabled) {
+    if (this.autoPackEnabled && !saveShipmentFlag) {
       if (dataFromShipRequest?.Packages.length === 0) {
         this.packAllItems(dataFromShipRequest);
       }
@@ -1902,7 +1902,7 @@ if (dashboardData?.ConsolidationId) {
   }
 
   saveShipment(){
-   let  payload = this.makePayload();
+   let  payload = this.makePayload(true);
    if (this.validateForm(payload, 'saveShipment')){
    this.prepareAndSendShipRequest(payload, 'Open')
    }

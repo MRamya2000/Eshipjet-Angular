@@ -14,6 +14,17 @@ import { ZIndexService } from '../services/zindex.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
 import { ShipNowService } from '../services/ship-now/ship-now.service';
+import {
+  formatTrackingData,
+  GetDateTimeFromNumber,
+  GetStatusImageData,
+  GetStatusPayload,
+  TableformatTime,
+  TableformatDate,
+  transformDataList
+} from 'src/app/track-shipment/track-data/common-data';
+import shippingStatus from '../track-shipment/track-data/shippingStatus.json';
+
 @Component({
   selector: 'app-orders',
   templateUrl: './orders.component.html',
@@ -244,6 +255,18 @@ export class OrdersComponent {
   previewUrl: any;
   baseImgUrl: string;
   returnLableSidebar: boolean;
+  getLabel:any;
+  isImageDialogVisible : boolean = false;
+  selectedShippingStatusData: any;
+  filterShipment: { carrierName: any; trackingNumber: any; service: any; deliveredTo: any; shipDate: string; standardTransit: string; delivered: string; signedBy: any; status: string; };
+  loadAllTackStatusFlag: boolean;
+  displayTrackStatusArray: any;
+  filterEventData: any;
+  displaySidebar: boolean;
+  travelHistory: { data: { dateTime: string; }; children: any; }[];
+  columnConfig: any;
+  userId: any;
+
 
   constructor(
     private router: Router,
@@ -252,7 +275,6 @@ export class OrdersComponent {
     private rowDataService: ShipRequestToShipNowService,
     private orderService: OrderService,
     public messageService: MessageService,
-    private storageService: StorageService,
     private zIndexService: ZIndexService,
     private sanitizer:DomSanitizer,
     private shipNowService: ShipNowService,
@@ -289,25 +311,7 @@ export class OrdersComponent {
       state: { data: JSON.stringify(shipRequest) },
     });
   }
-  //Action from Table
-  copy(shipRequest) {
-    this.router.navigate(['/home/shiprequestmodal', 'COPY-' + shipRequest.id]);
-  }
-  print(shipRequest) {
-    console.log('delete functionality ');
-  }
-
-  ship(shipRequest) {
-    this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
-    this.rowDataService.setShipFromData(shipRequest);
-    this.router.navigate(['/home/shipnow'], {
-      state: { data: JSON.stringify(shipRequest) },
-    });
-  }
-
-  columnConfig: any;
-  userId: any;
-
+  
   ngOnInit(): void {
     // this.locationData = this.storageService.getItem('data');
     const dtoken: any = JSON.stringify(
@@ -326,12 +330,20 @@ export class OrdersComponent {
         "shipmentstatuses",
         "erp",
         "location",
-        "carrierservices",
         "carrierconfiguration",
         'ordertypes'
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+      data?.carrierconfiguration.forEach(item=>
+        {
+          
+            item.carrierServices.forEach(service=>{
+              service.CarrierName=item?.CarrierName
+            });
+          this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
+        }
+        )
       this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
       const requiredStatuses = [
         "Shipped",
@@ -341,7 +353,7 @@ export class OrdersComponent {
       this.thumbnailStatusOptions = [{ id: null, description: 'Select' }, ...this.thumbnailStatusOptions.filter(status =>
         requiredStatuses.includes(status.description)
       )];
-      this.statusOptions = this.thumbnailStatusOptions;
+      this.statusOptions = structuredClone(this.thumbnailStatusOptions);
 
       this.thumbnailStatusOptions.unshift({
         "id": 23,
@@ -351,10 +363,11 @@ export class OrdersComponent {
         "description": "Total",
         "colorpicker": "#1F98DE"
       })
-      this.feederSystemOptions = data.erp;
+      this.feederSystemOptions = [{'Name': 'Select'}, ... data.erp];
       this.locationOption = data.location;
       this.locationData = data;
-      this.filters = data.ordertypes.sort((a, b) => a.Name - b.Name);
+      const sortFilter =data.ordertypes.sort((a, b) => a.Name - b.Name);
+      this.filters =[{'Name': 'Select'}, ... sortFilter];
       let rowdata = data.location.filter((item: any) =>
         item.LocationId == data['xLocationId'])
       this.locationName = rowdata[0];
@@ -426,19 +439,19 @@ export class OrdersComponent {
   }
 
   async applyFilter() {
-    if(this.feederSystem.startsWith('SAP')){
-      let res= await this.fetchAcumaticaData();
-      if(res){
-       const data = this.mapAcuamaticData(res);
-      this.loadData(data,'SAP')
-      }
-    }
-    else{ 
+    // if(this.feederSystem.startsWith('SAP')){
+    //   let res= await this.fetchAcumaticaData();
+    //   if(res){
+    //    const data = this.mapAcuamaticData(res);
+    //   this.loadData(data,'SAP')
+    //   }
+    // }
+    // else{ 
     let res = await this.fetchDafaultOrderData();
     if(res){
      this.loadData(res,'default')
      }
-    }
+    // }
     this.cdr.detectChanges();
     if(this.filterOverlayPanel){
       this.filterOverlayPanel.hide();
@@ -508,7 +521,7 @@ export class OrdersComponent {
     const oneWeekBack = new Date();
     oneWeekBack.setDate(currentDate.getDate() - 6);
     this.selectedStatus = 'Select';
-    this.feederSystem = 'Ship Request / Label';
+    this.feederSystem = 'Select';
     this.selectedOrderType = '';
     this.selectedDeliveryNo = '';
     this.shipToDate = currentDate;
@@ -540,7 +553,7 @@ export class OrdersComponent {
           "locationid": this.defaultLocationId,
           "fromdate": this.shipFromDate,
           "todate": this.shipToDate,
-          "feedersystem": this.feederSystem || null,
+          "feedersystem": this.feederSystem !== 'Select' ? this.feederSystem : null,
           "status": this.selectedStatus !== 'Select' && this.selectedStatus !== 'Total' ? this.selectedStatus : null,
           "deliveryno": this.selectedDeliveryNo || null,
           "ordertype": orderCode || null,
@@ -719,51 +732,27 @@ export class OrdersComponent {
   }
 
   generateOpenItems = (shipRequest) => {
-    // this.cdr.detectChanges();
-    // return [
-      
-    //   {
-    //     label: 'Edit',
-    //     command: () => {
-    //       this.edit(shipRequest);
-    //     },
-    //   },
-    //   {
-    //     label: 'Copy',
-    //     command: () => {
-    //       this.copy(shipRequest);
-    //     },
-    //   },
-    //   {
-    //     label: 'Delete',
-    //     command: () => {
-    //       this.delete(shipRequest);
-    //     },
-    //   },
-    //   {
-    //     label: 'Ship Request',
-    //     command: () => {
-    //       this.print(shipRequest);
-    //     },
-    //   },
-    // ];
+    return [
+      {
+        label: 'Edit',
+        command: () => {
+          this.viewShipNow(shipRequest);
+        },
+      },
+      {
+        label: 'Copy',
+        command: () => {
+          this.viewShipNow(shipRequest);
+        },
+      },
+    
+    ];
   };
 
   generateItems = (shipRequest) => {
     // this.cdr.detectChanges();
     let actionItems = [
-      {
-        label: 'Copy',
-        command: () => {
-          this.copy(shipRequest);
-        },
-      },
-      {
-        label: 'Ship Request',
-        command: () => {
-          this.print(shipRequest);
-        },
-      },
+     
       {
         label: 'Carrier Label',
         command: () => {
@@ -783,32 +772,19 @@ export class OrdersComponent {
           },
         });
       }
-      if (shipFromCountry == shipToCountry && Status == "Shipped") {
-        actionItems.push({
-          label: 'Return Label',
-          command: () => {
-            this.returnLabel(shipRequest);
-          },
-        });
-      }
-
     }
     return actionItems;
   };
-  getLabel:any;
-  isImageDialogVisible : boolean = false;
-
-  showLabel(shipRequest)
-  {
-   console.log(shipRequest.shippingDocuments);
-   this.zIndexService.setZIndex(true);
+ 
+  showLabel(shipRequest){
+    console.log(shipRequest.shippingDocuments);
+    this.zIndexService.setZIndex(true);
     this.getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
-   console.log(this.getLabel);
-   this.isImageDialogVisible = true;
-   this.showSidebarOverlay = true;
-   this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${this.getLabel?.encodedLabel}`); // Assuming base64 encoding
-   console.log("shippingDocuments",this.getLabel);
-
+    console.log(this.getLabel);
+    this.isImageDialogVisible = true;
+    this.showSidebarOverlay = true;
+    this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${this.getLabel?.encodedLabel}`); // Assuming base64 encoding
+    console.log("shippingDocuments",this.getLabel);
   }
 
   onImageDialogHide()
@@ -929,6 +905,160 @@ returnLabel(shipRequest) {
       }
     })
   }
+}
+selectedCarrierType: string;
+shippingStatusData: any = [];
+carrierServices:any=[];
+
+
+
+OpenStatusbar = (shipRequest: any) => {
+  // console.log(shipRequest);
+  //
+  this.zIndexService.setZIndex(true);
+  this.selectedCarrierType =
+    shipRequest.CarrierDetails['Carrier']?.toLocaleLowerCase();
+  //
+  const payload = GetStatusPayload(this.selectedCarrierType);
+  const filteredService=this.carrierServices.find(item=>item.ServiceCode==shipRequest.CarrierDetails.ServiceName)
+  this.filterShipment = {
+    carrierName: shipRequest.CarrierDetails.Carrier,
+    trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
+    service: filteredService?.ServiceName,
+    deliveredTo: shipRequest.ShipTo.COMPANY,
+    shipDate: shipRequest.HeaderInfo.ShipDate
+      ? TableformatDate(shipRequest.HeaderInfo.ShipDate)
+      : '',
+    standardTransit: shipRequest.HeaderInfo.ShipDate
+      ? TableformatDate(shipRequest.HeaderInfo.ShipDate) +
+      ' before ' +
+      TableformatTime(shipRequest.HeaderInfo.ShipDate)
+      : '',
+    delivered: shipRequest.HeaderInfo.ShipDate
+      ? TableformatDate(shipRequest.HeaderInfo.ShipDate) +
+      ' at ' +
+      TableformatTime(shipRequest.HeaderInfo.ShipDate)
+      : '',
+    signedBy: shipRequest.ShipTo.CONTACT,
+    status: 'Delivered',
+  };
+  this.xfservice
+    .getTrackShippingStatus(payload, this.selectedCarrierType)
+    .subscribe({
+      next: (data: any) => {
+        const dataResult = data[0].length > 0 ? data[0] : data;
+        this.selectedShippingStatusData =
+          dataResult &&
+          dataResult.length > 0 &&
+          dataResult.map((record: any) => ({
+            ...record,
+            documentNumber: shipRequest.HeaderInfo?.DocumentNumber,
+            trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
+            carrierDetails: shipRequest.CarrierDetails,
+            shipFrom: shipRequest.ShipFrom,
+            shipTo: shipRequest.ShipFrom,
+            shipperContact: shipRequest.Shipper['CONTACT'],
+            shipDate: shipRequest.HeaderInfo['ShipDate'],
+            statusImgData: GetStatusImageData(record.StatusCode),
+            DateTime: GetDateTimeFromNumber(record.DateTime), // Update the 'date' column
+          }));
+        // this.selectedShippingStatusData = data[0];
+        this.shippingStatusData = shippingStatus;
+        this.filterEventData = transformDataList(
+          this.selectedShippingStatusData
+        );
+        this.displayTrackStatusArray = this.loadTableData('minus');
+        if (this.selectedShippingStatusData.length > 0) {
+          //
+          Promise.resolve(
+            formatTrackingData(this.selectedShippingStatusData)
+          ).then((x) => {
+            this.travelHistory = x;
+            this.cdr.markForCheck();
+          });
+        }
+        this.showSidebarOverlay=true;
+        this.displaySidebar = true;
+      },
+      error: (err) => {
+        console.error('Error fetching shipping status:', err);
+      },
+    });
+};
+
+loadTableData(value) {
+  if (value == 'plus') {
+    this.loadAllTackStatusFlag = true;
+    this.displayTrackStatusArray = this.filterEventData;
+  }
+  else {
+    this.loadAllTackStatusFlag = false;
+    this.displayTrackStatusArray = this.getLatestRecords(this.filterEventData);
+  }
+
+  return this.displayTrackStatusArray;
+}
+
+getLatestRecords(data) {
+  return data.map(function (entry) {
+    const allSameTime = entry.details.every(function (detail) {
+      return detail.time === entry.details[0].time;
+    });
+
+    if (allSameTime) {
+      // If all records have the same time, return the first one
+      return {
+        date: entry.date,
+        details: [entry.details[0]]
+      };
+    } else {
+      // Otherwise, find the latest detail
+      const latestDetail = entry.details.reduce(function (latest, current) {
+        const latestTime = new Date(`1970-01-01T${latest.time}`);
+        const currentTime = new Date(`1970-01-01T${current.time}`);
+        return currentTime > latestTime ? current : latest;
+      });
+      return {
+        date: entry.date,
+        details: [latestDetail]
+      };
+    }
+  });
+}
+colorCache: { [key: string]: string } = {};
+lastDate: string | null = null;
+useAlternateColor: boolean = false;
+trackingSteps = [
+  { status: 'Cancelled', image: 'assets/images/statusProgress.png' }, // Arrow images for each status
+  { status: 'Delivered', image: 'assets/images/statusProgress.png' },
+  { status: 'In-Transit', image: 'assets/images/statusProgress.png' },
+  { status: 'Shipped', image: 'assets/images/statusProgress.png' },
+];
+
+
+
+getRowBackgroundColor(date: string): string {
+  if (!this.colorCache[date]) {
+    if (this.lastDate !== date) {
+      this.useAlternateColor = !this.useAlternateColor;
+      this.lastDate = date;
+    }
+    this.colorCache[date] = this.useAlternateColor ? '#f0f0f0' : '#ffffff';
+  }
+  return this.colorCache[date];
+}
+
+getCurrentStepImage(status): string {
+  const currentStep = this.trackingSteps.find(
+    (step) => step.status === status
+  );
+  return currentStep ? currentStep.image : '';
+}
+
+closeSidebar() {
+  this.displaySidebar = false;
+  this.showSidebarOverlay=false;
+  this.zIndexService.setZIndex(false);
 }
 
 }
