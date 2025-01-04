@@ -994,6 +994,7 @@ export class ShipNowComponent {
     this.isShippedRecord = false;
     this.checkStatus='';
     this.migrateTab("Ship From / To");
+    this.saveShipmentBtnName = 'Save';
   }
   displayErrorsSequentially(messages: string[]): void {
     if (messages.length === 0) return;
@@ -1693,16 +1694,7 @@ private updateMinFreight() {
 
   makePayload(saveShipmentFlag:boolean = false){
     let dataFromShipRequest = this.rowDataFromShipRequest.getShipFromData();
-    let packageClass = '',
-      accessKey = '';
-      
-    // Extract data from the service
-    // const {
-    //   dashboardData,
-    //   shipToFromData,
-    //   routingAndBillingData,
-    //   packNowData,
-    // } = allData;
+    let packageClass = '', accessKey = '';
     const dashboardData : any = this.dashboardHeaderComponent.getFormValues();
     console.log("dashboardData",dashboardData);
     const shipToFromData = this.shipToFromComponent.getFormValues();
@@ -1711,7 +1703,7 @@ private updateMinFreight() {
     const internationalData = this.internationalDetailsComponent.getFormValues();
     const internationalAddInfoData = this.internationalDetailsComponent.InternationalAddInfo;
     const additionalOptionsFormData = this.RoutingBillingComponent.additionalOptionsFormData;
-
+    const ItemsData = this.shipNowPackComponent.getItemsValues();
     const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
     const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
     const DashboardTableData = this.sharedService.getDashboardTableDetail();
@@ -1950,6 +1942,9 @@ if (dashboardData?.ConsolidationId) {
       if (dataFromShipRequest?.Packages.length === 0) {
         this.packAllItems(dataFromShipRequest);
       }
+    }
+    if(saveShipmentFlag && ItemsData.length>0){
+      payload.Items = ItemsData
     }
    return payload
   }

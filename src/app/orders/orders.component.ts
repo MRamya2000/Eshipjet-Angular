@@ -37,7 +37,7 @@ export class OrdersComponent {
   @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
   scrollHeight = '400px';
   isDataLoaded: boolean = false;
-  shipRequests: any[] = [];
+  shipments: any[] = [];
   selectedShipRequest: any[] = [];
   items: any[] = [];
   totalRecords = 0;
@@ -266,8 +266,13 @@ export class OrdersComponent {
   travelHistory: { data: { dateTime: string; }; children: any; }[];
   columnConfig: any;
   userId: any;
-
-
+  gridFeederSystem: any;
+  gridFilter: any;
+  gridDocumentNo: any;
+  selectedCarrierType: string;
+  shippingStatusData: any = [];
+  carrierServices:any=[];
+  
   constructor(
     private router: Router,
     private xfservice: ERPSHIPService,
@@ -281,7 +286,6 @@ export class OrdersComponent {
   ) {
     this.xfservice.processAuth().subscribe(
       (data) => {
-
       },
       (error) => {
         console.log('No token found');
@@ -289,26 +293,22 @@ export class OrdersComponent {
       }
     );
   }
-  viewShipRequest(shipRequest) {
-    this.router.navigate(['/home/shiprequestmodal', 'View-' + shipRequest.id]);
 
-  }
-
-  viewShipNow(shipRequest) {
-    shipRequest.isFooterEnabled = false;
-    if(shipRequest.HeaderInfo.DocumentType.startsWith('SAP')){
+  viewShipNow(shipment) {
+    shipment.isFooterEnabled = false;
+    if(shipment.HeaderInfo.DocumentType.startsWith('SAP')){
       this.rowDataService.setData(
-        {'orderType':shipRequest.HeaderInfo.DocumentType,
-          'FeederSystem': shipRequest.HeaderInfo.FeederSystem,
-          'docNo': shipRequest.HeaderInfo.DocumentNumber
+        {'orderType':shipment.HeaderInfo.DocumentType,
+          'FeederSystem': shipment.HeaderInfo.FeederSystem,
+          'docNo': shipment.HeaderInfo.DocumentNumber
         }
       );
     }else{
-    this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
+    this.rowDataService.setData(shipment.HeaderInfo.DocumentNumber);
     }
-    this.rowDataService.setShipFromData(shipRequest);
+    this.rowDataService.setShipFromData(shipment);
     this.router.navigate(['/home/shipnow'], {
-      state: { data: JSON.stringify(shipRequest) },
+      state: { data: JSON.stringify(shipment) },
     });
   }
   
@@ -335,15 +335,12 @@ export class OrdersComponent {
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
-      data?.carrierconfiguration.forEach(item=>
-        {
-          
-            item.carrierServices.forEach(service=>{
-              service.CarrierName=item?.CarrierName
-            });
+      data?.carrierconfiguration.forEach(item=>{
+          item.carrierServices.forEach(service=>{
+            service.CarrierName=item?.CarrierName
+          });
           this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
-        }
-        )
+        })
       this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
       const requiredStatuses = [
         "Shipped",
@@ -375,26 +372,16 @@ export class OrdersComponent {
         this.resetFilter();
         this.applyFilter();
       }
-
     });
   }
 
-  openNewShipRequest(): void {
-    this.router.navigate(['/home/shipRequest']);
-  }
-
-  editShipRequest(data: any): void { }
-
   downloadFile(): void {
     alert('DOWNLAOD STARTED');
-    console.log(this.toCsv(this.pivot(this.shipRequests)));
+    console.log(this.toCsv(this.pivot(this.shipments)));
   }
-
-  //DOWNLOAD NESTED OBJECT S
 
   pivot(arr: any) {
     var mp = new Map();
-
     function setValue(a: any, path: any, val: any) {
       if (Object(val) !== val) {
         // primitive value
@@ -406,10 +393,8 @@ export class OrdersComponent {
           setValue(a, key == '0' ? path : path.concat(key), val[key]);
         }
       }
-
       return a;
     }
-
     var result = arr.map((obj: any) => setValue([], [], obj));
     return [[...mp.keys()], ...result];
   }
@@ -429,10 +414,10 @@ export class OrdersComponent {
       this.filterOverlayPanel.show(event);
     }
   }
+
   closeFilterOverlay() {
     this.filterOverlayPanel.hide();
   }
-
 
   receiveData(data: any) {
     this.finalColumns = structuredClone(data);
@@ -570,49 +555,14 @@ export class OrdersComponent {
     }
 
   loadData(data, type){
-    this.shipRequests = [];
+    this.shipments = [];
     
     const validData = data.data.filter((item: any) => {
       const details = item.details;
       return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
     });
     validData.forEach((item: any) => {
-      const details = item?.details;
-      const locationDetails = this.locationData?.location.find(location => location.LocationId === details?.HeaderInfo?.Location);
-      if(details.HeaderInfo){
-      details.HeaderInfo.LocationName = locationDetails?.LocationName || null;
-      }
-
-      // Handling Status and Open/Close logic
-      if (details?.HeaderInfo?.Status === 'Open') {
-        details.items = this.generateOpenItems(details);
-        details.isOpenStatus = true;
-      } else {
-        details.items = this.generateItems(details);
-        details.isOpenStatus = false;
-      }
-
-      if (details?.Packages && details?.Packages.length > 0) {
-        // Loop through all packages to find the tracking number
-        const trackingNumber = details.Packages.find(
-          (pkg) => pkg.TrackingNumber
-        )?.TrackingNumber;
-        details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
-      }
-
-      if (details?.CarrierDetails) {
-        const carrier = this.locationData?.carrierconfiguration.find(item => item.CarrierName == details?.CarrierDetails?.Carrier)
-        const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
-        const matchedService = carrier?.carrierServices.find(
-          (service) => service.ServiceCode === serviceCodeToMatch
-        );
-
-        if (matchedService) {
-          const serviceName = matchedService.ServiceName;
-          details.CarrierDetails.ServiceName = serviceName;
-        } 
-        this.shipRequests.push(details);
-      }
+      this.shipments.push(this.loadShipmentData(item?.details));
     });
     const Shipped = data?.thumbnailcount?.find(item => item.StatusDesc === 'Shipped')
     const Cancelled = data?.thumbnailcount?.find(item => item.StatusDesc === 'Cancelled')
@@ -721,54 +671,49 @@ export class OrdersComponent {
       AccessKey: ""
     };
     processedData.HeaderInfo = {Status:'Open',
-      'FeederSystem': this.feederSystem,
-      'DocumentType': this.selectedOrderType,
-      'DocumentNumber': this.selectedDeliveryNo
+      'FeederSystem': this.gridFeederSystem,
+      'DocumentType': this.gridFilter,
+      'DocumentNumber': this.gridDocumentNo
     };
-    const res={
-      data: [{details: processedData}] 
-    }
-    return res
+    return processedData
   }
 
-  generateOpenItems = (shipRequest) => {
+  generateOpenItems = (shipment) => {
     return [
       {
         label: 'Edit',
         command: () => {
-          this.viewShipNow(shipRequest);
+          this.viewShipNow(shipment);
         },
       },
       {
         label: 'Copy',
         command: () => {
-          this.viewShipNow(shipRequest);
+          this.viewShipNow(shipment);
         },
       },
     
     ];
   };
 
-  generateItems = (shipRequest) => {
+  generateItems = (shipment) => {
     // this.cdr.detectChanges();
     let actionItems = [
      
       {
         label: 'Carrier Label',
         command: () => {
-          this.showLabel(shipRequest);
+          this.showLabel(shipment);
         },
       }
     ];
-    if (shipRequest) {
-      let shipFromCountry = shipRequest?.ShipFrom?.COUNTRY,
-        shipToCountry = shipRequest?.ShipTo?.COUNTRY,
-        Status = shipRequest?.HeaderInfo.Status;
+    if (shipment) {
+       let Status = shipment?.HeaderInfo.Status;
       if (Status == "Shipped") {
         actionItems.push({
           label: 'Void',
           command: () => {
-            this.ConfirmPopup(shipRequest);
+            this.ConfirmPopup(shipment);
           },
         });
       }
@@ -776,10 +721,10 @@ export class OrdersComponent {
     return actionItems;
   };
  
-  showLabel(shipRequest){
-    console.log(shipRequest.shippingDocuments);
+  showLabel(shipment){
+    console.log(shipment.shippingDocuments);
     this.zIndexService.setZIndex(true);
-    this.getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
+    this.getLabel = shipment.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
     console.log(this.getLabel);
     this.isImageDialogVisible = true;
     this.showSidebarOverlay = true;
@@ -793,11 +738,11 @@ export class OrdersComponent {
     this.showSidebarOverlay = false;
   }
 
-  ConfirmPopup = (shipRequest) =>{
+  ConfirmPopup = (shipment) =>{
     this.confirmPopup?.showConfirm(
       'Are you sure. You want to cancel the Order ?',
     () => {
-      this.sendVoidShipment(shipRequest);
+      this.sendVoidShipment(shipment);
     },
     () => {
 
@@ -807,27 +752,19 @@ export class OrdersComponent {
 
 
 
-sendVoidShipment(shipRequest) {
-  const voidShipmentPayL = { "DocumentNumber": shipRequest?.HeaderInfo?.DocumentNumber, "Status": "Cancelled" }
+sendVoidShipment(shipment) {
+  const voidShipmentPayL = { "DocumentNumber": shipment?.HeaderInfo?.DocumentNumber, "Status": "Cancelled" }
   this.shipNowService.sendVoidShipment(voidShipmentPayL).subscribe({
     next: (data) => {
-      // this.triggerRefresh()
       this.applyFilter();
-      // if (data?.HeaderInfo?.Status == 'Shipped') {
-      //   shipRequest.updateAcumaticaData(data.HeaderInfo.Status, 'Cancelled').subscribe(
-      //     (data) => {
-                  
-      //      });
-          
-      // }
     }
   })
 }
 
-returnLabel(shipRequest) {
-  console.log('returnLabelClick', shipRequest);
-  if (shipRequest?.isOpenStatus === false) {
-    let carrierName = shipRequest?.CarrierDetails?.Carrier || "",
+returnLabel(shipment) {
+  console.log('returnLabelClick', shipment);
+  if (shipment?.isOpenStatus === false) {
+    let carrierName = shipment?.CarrierDetails?.Carrier || "",
       endPoint = carrierName + "Return",
       ShipmentLevelSpecialServices = {},
       ShipmentSpecialServiceTypes = [];
@@ -844,7 +781,7 @@ returnLabel(shipRequest) {
       ShipmentSpecialServiceTypes = ['RETURN'];
     }
     let payload = {
-      ...shipRequest,
+      ...shipment,
       ShipmentLevelSpecialServices,
       ShipmentSpecialServiceTypes
     }
@@ -906,40 +843,31 @@ returnLabel(shipRequest) {
     })
   }
 }
-selectedCarrierType: string;
-shippingStatusData: any = [];
-carrierServices:any=[];
 
-
-
-OpenStatusbar = (shipRequest: any) => {
-  // console.log(shipRequest);
-  //
+OpenStatusbar = (shipment: any) => {
   this.zIndexService.setZIndex(true);
-  this.selectedCarrierType =
-    shipRequest.CarrierDetails['Carrier']?.toLocaleLowerCase();
-  //
+  this.selectedCarrierType = shipment.CarrierDetails['Carrier']?.toLocaleLowerCase();
   const payload = GetStatusPayload(this.selectedCarrierType);
-  const filteredService=this.carrierServices.find(item=>item.ServiceCode==shipRequest.CarrierDetails.ServiceName)
+  const filteredService=this.carrierServices.find(item=>item.ServiceCode==shipment.CarrierDetails.ServiceName)
   this.filterShipment = {
-    carrierName: shipRequest.CarrierDetails.Carrier,
-    trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
+    carrierName: shipment.CarrierDetails.Carrier,
+    trackingNumber: shipment.Packages[0]?.TrackingNumber,
     service: filteredService?.ServiceName,
-    deliveredTo: shipRequest.ShipTo.COMPANY,
-    shipDate: shipRequest.HeaderInfo.ShipDate
-      ? TableformatDate(shipRequest.HeaderInfo.ShipDate)
+    deliveredTo: shipment.ShipTo.COMPANY,
+    shipDate: shipment.HeaderInfo.ShipDate
+      ? TableformatDate(shipment.HeaderInfo.ShipDate)
       : '',
-    standardTransit: shipRequest.HeaderInfo.ShipDate
-      ? TableformatDate(shipRequest.HeaderInfo.ShipDate) +
+    standardTransit: shipment.HeaderInfo.ShipDate
+      ? TableformatDate(shipment.HeaderInfo.ShipDate) +
       ' before ' +
-      TableformatTime(shipRequest.HeaderInfo.ShipDate)
+      TableformatTime(shipment.HeaderInfo.ShipDate)
       : '',
-    delivered: shipRequest.HeaderInfo.ShipDate
-      ? TableformatDate(shipRequest.HeaderInfo.ShipDate) +
+    delivered: shipment.HeaderInfo.ShipDate
+      ? TableformatDate(shipment.HeaderInfo.ShipDate) +
       ' at ' +
-      TableformatTime(shipRequest.HeaderInfo.ShipDate)
+      TableformatTime(shipment.HeaderInfo.ShipDate)
       : '',
-    signedBy: shipRequest.ShipTo.CONTACT,
+    signedBy: shipment.ShipTo.CONTACT,
     status: 'Delivered',
   };
   this.xfservice
@@ -952,13 +880,13 @@ OpenStatusbar = (shipRequest: any) => {
           dataResult.length > 0 &&
           dataResult.map((record: any) => ({
             ...record,
-            documentNumber: shipRequest.HeaderInfo?.DocumentNumber,
-            trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
-            carrierDetails: shipRequest.CarrierDetails,
-            shipFrom: shipRequest.ShipFrom,
-            shipTo: shipRequest.ShipFrom,
-            shipperContact: shipRequest.Shipper['CONTACT'],
-            shipDate: shipRequest.HeaderInfo['ShipDate'],
+            documentNumber: shipment.HeaderInfo?.DocumentNumber,
+            trackingNumber: shipment.Packages[0]?.TrackingNumber,
+            carrierDetails: shipment.CarrierDetails,
+            shipFrom: shipment.ShipFrom,
+            shipTo: shipment.ShipFrom,
+            shipperContact: shipment.Shipper['CONTACT'],
+            shipDate: shipment.HeaderInfo['ShipDate'],
             statusImgData: GetStatusImageData(record.StatusCode),
             DateTime: GetDateTimeFromNumber(record.DateTime), // Update the 'date' column
           }));
@@ -1059,6 +987,103 @@ closeSidebar() {
   this.displaySidebar = false;
   this.showSidebarOverlay=false;
   this.zIndexService.setZIndex(false);
+}
+
+searchFilter() {
+  let searchTerm = this.gridDocumentNo;
+  searchTerm = typeof searchTerm == 'string' ? searchTerm.trim() : searchTerm;
+  if (!searchTerm) {
+    this.warningPopup.showWarning('Please Enter Document Number');
+  } else {
+    if(this.gridFeederSystem){
+      if (!this.gridFeederSystem.startsWith('Ship Request') && ! this.gridFeederSystem.startsWith('Manual')) {
+        const orderCode=this.filters.find(item=>item.Name==this.gridFilter)?.code;
+         const selectedERP = this.feederSystemOptions.find(item=> item.Name == this.gridFeederSystem);
+        const param={
+          ErpName: selectedERP?.code,
+          Environment:'Qa',
+          Operation:'GetDeliveryInfo',
+          DeliveryNo:searchTerm,
+          OrderType: orderCode
+        }
+        
+        this.orderService.getOrderAcumaticaData(param).subscribe(
+          (data) => {
+            if (data) {
+              let res = this.mapAcuamaticData(data)
+              if(res){
+                this.shipments = [];
+                this.shipments.push(this.loadShipmentData(res));
+              }
+            }
+            else {
+              this.warningPopup.showWarning('Request ID not found');
+            }
+          },
+          (error) => {
+            this.warningPopup.showWarning(error.error.Message);
+          }
+        );
+      }
+    }
+    else {
+      this.filterHistoryShipment(searchTerm);
+    };
+  }
+}
+
+filterHistoryShipment(search) {
+  this.xfservice.getShippedShipmentByDocumentNo(search).subscribe({
+    next: (response: any) => {
+      if (Array.isArray(response) && response.length > 0) {
+        this.shipments = [];
+        this.shipments.push(this.loadShipmentData(response[0].details));
+      }
+      else {
+        this.warningPopup.showWarning('Request ID not found');
+        return;
+      }
+    },
+    error: (err) => {
+
+    },
+  });
+  if(this.overlayPanel){
+  this.overlayPanel.hide();
+  }
+}
+
+loadShipmentData(details){
+  const locationDetails = this.locationData?.location.find(location => location.LocationId === details?.HeaderInfo?.Location);
+  if(details.HeaderInfo){
+  details.HeaderInfo.LocationName = locationDetails?.LocationName || null;
+  }
+  if (details?.HeaderInfo?.Status === 'Open') {
+    details.items = this.generateOpenItems(details);
+    details.isOpenStatus = true;
+  } else {
+    details.items = this.generateItems(details);
+    details.isOpenStatus = false;
+  }
+
+  if (details?.Packages && details?.Packages.length > 0) {
+    const trackingNumber = details.Packages.find(
+      (pkg) => pkg.TrackingNumber
+    )?.TrackingNumber;
+    details.TrackingNumber = trackingNumber || '';
+  }
+  if (details?.CarrierDetails) {
+    const carrier = this.locationData?.carrierconfiguration.find(item => item.CarrierName == details?.CarrierDetails?.Carrier)
+    const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
+    const matchedService = carrier?.carrierServices.find(
+      (service) => service.ServiceCode === serviceCodeToMatch
+    );
+    if (matchedService) {
+      const serviceName = matchedService.ServiceName;
+      details.CarrierDetails.ServiceName = serviceName;
+    } 
+    return details;
+  }
 }
 
 }
