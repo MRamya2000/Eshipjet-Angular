@@ -959,7 +959,7 @@ label{
 
 .icon-container {
   display: flex;
-  justify-content: flex-end; 
+  justify-content: flex-end !important; 
   align-items: center;
  }
 
@@ -1395,4 +1395,8 @@ z-index: 1000;
   padding: 7px 30px !important;
 }
 
-
+.iconsdiv {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+}

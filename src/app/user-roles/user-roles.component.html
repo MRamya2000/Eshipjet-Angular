@@ -10,10 +10,11 @@
 <div class="grid-dev-sec">
 
   <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
-    <div class="filterSec">
-      <div class="grid m-0 pt-1 pb-0">
+    <div class="filterSec col-12 pl-0 pr-0 pt-0">
+      <div class="col icon-container">
 
-        <div class="col text-right pr-0 pb-0">
+        <div class="iconsdiv text-right pr-0 pb-0">
+          <i class="fa fa-refresh refresh-icon" aria-hidden="true" style="font-size: 22px; margin-right: 5px; padding: 4px; vertical-align: middle;"></i>
           <img class="download-icon" src="assets/icon/download.png" alt="download"
             style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
           <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns" (finalColumns)="receiveData($event)"
