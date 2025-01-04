@@ -704,11 +704,12 @@ export class ShipRequestComponent implements OnInit {
     )[0];
     console.log("getLabel", this.getLabel);
   
-    if (this.getLabel) {
-       this.previewUrl = this.getLabel?.docLabel;
+    if (this.getLabel.docName) {
+       this.previewUrl = this.getLabel?.docName;
        this.isImageDialogVisible = true;
        this.showSidebarOverlay = true;
     } else {
+      this.previewUrl = `data:${this.getLabel.contentType};base64,${this.getLabel.encodedLabel}`;
       console.error("No valid label found!");
     }
   }

@@ -2807,8 +2807,91 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   // Helper function to prepare response and send the second API request
+  // prepareAndSendShipRequest(response: any, givenStatus = '') {
+  //   console.log(response);
+  //   // Update HeaderInfo
+  //   if (response.HeaderInfo) {
+  //     response.HeaderInfo.Status = givenStatus || 'Shipped';
+  //     response.HeaderInfo.CreatedUser = this.userContext.body.user_id;
+  //   } else {
+  //     response.HeaderInfo = {
+  //       Status: givenStatus || 'Shipped',
+  //       CreatedUser: this.userContext.body.user_id,
+  //     };
+  //   }
+
+  //   // Filter shipping documents
+  //   this.shippingDocuments = response.shippingDocuments.filter(x => x.contentType === "LABEL" || x.contentType === "Label")[0];
+  //   this.shippingDocuments = response.shippingDocuments.find(
+  //     doc => doc.contentType.toLowerCase() === 'label'
+  //   );
+
+  //   // Create a safe URL if the document is a PDF
+  //   if (this.shippingDocuments?.docType === 'PDF' && this.shippingDocuments.encodedLabel) {
+  //     this.safePdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.shippingDocuments?.docLabel);
+  //   }
+
+  //   this.ngZone.run(() => {
+  //     this.displaybuyPopup = false;
+  //     this.displayLabel = true;
+  //     this.showSidebarOverlay = true;
+  //   });
+
+
+  //   console.log(this.shippingDocuments);
+
+  //   // Use NgZone to ensure change detection is triggered
+  //   this.ngZone.run(() => {
+  //     this.displaybuyPopup = false;
+  //     this.displayLabel = true;
+  //     this.showSidebarOverlay = true;
+  //   });
+
+  //   // Send the ship request
+  //   // this.shipNowService.sendShipRequestCarrier(response).subscribe({
+  //   //   next: (shipRequestResponse) => {
+  //   //     console.log(shipRequestResponse);
+  //   //     this.loading$.next(false);
+  //   //     this.loaderService.updateLoaderText(
+  //   //       'Please wait....'
+  //   //     );
+  //   //     // Optionally show a success message or handle the response
+  //   //     // this.warningPopup.showWarning('Shipment processed successfully!');
+  //   //   },
+  //   //   error: (err) => {
+  //   //     console.error('Error in Ship Request API call:', err);
+  //   //     this.loading$.next(false);
+  //   //     this.loaderService.updateLoaderText(
+  //   //       'Please wait....'
+  //   //     );
+
+  //   //     this.warningPopup.showWarning('Error processing ship request. Please try again.');
+  //   //   },
+  //   // });
+  //   this.shipNowService.sendShipRequestCarrier(response).subscribe({
+  //     next: (shipRequestResponse) => {
+  //       this.zone.run(() => {
+  //         console.log(shipRequestResponse);
+  //         this.loading$.next(false);
+  //         this.loaderService.hide(); // End loading inside NgZone to trigger change detection
+  //         this.loaderService.updateLoaderText('Please wait....');
+  //         // Optionally show a success message or handle the response
+  //         // this.warningPopup.showWarning('Shipment processed successfully!');
+  //       });
+  //     },
+  //     error: (err) => {
+  //       this.zone.run(() => {
+  //         console.error('Error in Ship Request API call:', err);
+  //         this.loading$.next(false); // End loading inside NgZone
+  //         this.loaderService.updateLoaderText('Please wait....');
+  //         this.warningPopup.showWarning('Error processing ship request. Please try again.');
+  //       });
+  //     },
+  //   });
+  // }
   prepareAndSendShipRequest(response: any, givenStatus = '') {
-    console.log(response);
+    console.log('Ship Request Response:', response);
+  
     // Update HeaderInfo
     if (response.HeaderInfo) {
       response.HeaderInfo.Status = givenStatus || 'Shipped';
@@ -2819,77 +2902,75 @@ export class ShipRequestModalComponent implements AfterContentInit {
         CreatedUser: this.userContext.body.user_id,
       };
     }
-
+  
     // Filter shipping documents
-    this.shippingDocuments = response.shippingDocuments.filter(x => x.contentType === "LABEL" || x.contentType === "Label")[0];
-    this.shippingDocuments = response.shippingDocuments.find(
-      doc => doc.contentType.toLowerCase() === 'label'
+    const document = response.shippingDocuments?.find(
+      doc => doc.contentType?.toLowerCase() === 'label'
     );
-
-    // Create a safe URL if the document is a PDF
-    if (this.shippingDocuments?.docType === 'PDF' && this.shippingDocuments.encodedLabel) {
-      this.safePdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.shippingDocuments?.docLabel);
+    if (!document) {
+      console.error('No label document found in response');
+      return;
     }
-
+    this.shippingDocuments = document;
+  
+    // Handle document types
+    const { docType, docLabel, docName, contentType,encodedLabel } = this.shippingDocuments;
+  
+    if (docType === 'PDF') {
+      this.handlePdfDocument(encodedLabel, docLabel, contentType,docName);
+    } else if (['PNG', 'GIF', 'JPG'].includes(docType)) {
+      this.handleImageDocument(docName, contentType,encodedLabel);
+    } else {
+      console.error('Unsupported document type:', docType);
+    }
+  
+    // Trigger UI updates
     this.ngZone.run(() => {
       this.displaybuyPopup = false;
       this.displayLabel = true;
       this.showSidebarOverlay = true;
     });
-
-
-    console.log(this.shippingDocuments);
-
-    // Use NgZone to ensure change detection is triggered
-    this.ngZone.run(() => {
-      this.displaybuyPopup = false;
-      this.displayLabel = true;
-      this.showSidebarOverlay = true;
-    });
-
+  
     // Send the ship request
-    // this.shipNowService.sendShipRequestCarrier(response).subscribe({
-    //   next: (shipRequestResponse) => {
-    //     console.log(shipRequestResponse);
-    //     this.loading$.next(false);
-    //     this.loaderService.updateLoaderText(
-    //       'Please wait....'
-    //     );
-    //     // Optionally show a success message or handle the response
-    //     // this.warningPopup.showWarning('Shipment processed successfully!');
-    //   },
-    //   error: (err) => {
-    //     console.error('Error in Ship Request API call:', err);
-    //     this.loading$.next(false);
-    //     this.loaderService.updateLoaderText(
-    //       'Please wait....'
-    //     );
-
-    //     this.warningPopup.showWarning('Error processing ship request. Please try again.');
-    //   },
-    // });
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
       next: (shipRequestResponse) => {
-        this.zone.run(() => {
-          console.log(shipRequestResponse);
+        this.ngZone.run(() => {
+          console.log('Ship Request API Response:', shipRequestResponse);
           this.loading$.next(false);
-          this.loaderService.hide(); // End loading inside NgZone to trigger change detection
+          this.loaderService.hide();
           this.loaderService.updateLoaderText('Please wait....');
-          // Optionally show a success message or handle the response
-          // this.warningPopup.showWarning('Shipment processed successfully!');
+          // Optionally, show a success message
         });
       },
       error: (err) => {
-        this.zone.run(() => {
+        this.ngZone.run(() => {
           console.error('Error in Ship Request API call:', err);
-          this.loading$.next(false); // End loading inside NgZone
+          this.loading$.next(false);
           this.loaderService.updateLoaderText('Please wait....');
           this.warningPopup.showWarning('Error processing ship request. Please try again.');
         });
       },
     });
-  }
+  }      //this.handlePdfDocument(encodedLabel, docLabel, contentType,docName);
 
+  private handlePdfDocument(encodedLabel: any, docLabel: any, contentType: any,docName) {
+    if (docName) {
+      this.safePdfUrl = docName;
+     // this.safePdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(docName);
+    } else {
+      this.safePdfUrl = `data:${contentType};base64,${encodedLabel}`;
+    }
+    this.displayLabel = true;
+  }
+  
+  private handleImageDocument(docName: string, contentType: string,encodedLabel) {
+    if (docName) {
+      this.safePdfUrl = docName;
+    } else {
+      this.safePdfUrl = `data:${contentType};base64,${encodedLabel}`;
+    }
+    this.displayLabel = true;
+  }
   onShipmentType() {
     if (this.shipment.HeaderInfo.ShipmentType == "Business") {
       this.businessCls = false;
