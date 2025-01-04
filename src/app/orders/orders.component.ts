@@ -37,7 +37,7 @@ export class OrdersComponent {
   @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
   scrollHeight = '400px';
   isDataLoaded: boolean = false;
-  shipRequests: any[] = [];
+  shipments: any[] = [];
   selectedShipRequest: any[] = [];
   items: any[] = [];
   totalRecords = 0;
@@ -294,21 +294,21 @@ export class OrdersComponent {
     );
   }
 
-  viewShipNow(shipRequest) {
-    shipRequest.isFooterEnabled = false;
-    if(shipRequest.HeaderInfo.DocumentType.startsWith('SAP')){
+  viewShipNow(shipment) {
+    shipment.isFooterEnabled = false;
+    if(shipment.HeaderInfo.DocumentType.startsWith('SAP')){
       this.rowDataService.setData(
-        {'orderType':shipRequest.HeaderInfo.DocumentType,
-          'FeederSystem': shipRequest.HeaderInfo.FeederSystem,
-          'docNo': shipRequest.HeaderInfo.DocumentNumber
+        {'orderType':shipment.HeaderInfo.DocumentType,
+          'FeederSystem': shipment.HeaderInfo.FeederSystem,
+          'docNo': shipment.HeaderInfo.DocumentNumber
         }
       );
     }else{
-    this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
+    this.rowDataService.setData(shipment.HeaderInfo.DocumentNumber);
     }
-    this.rowDataService.setShipFromData(shipRequest);
+    this.rowDataService.setShipFromData(shipment);
     this.router.navigate(['/home/shipnow'], {
-      state: { data: JSON.stringify(shipRequest) },
+      state: { data: JSON.stringify(shipment) },
     });
   }
   
@@ -375,13 +375,9 @@ export class OrdersComponent {
     });
   }
 
-  openNewShipRequest(): void {
-    this.router.navigate(['/home/shipRequest']);
-  }
-
   downloadFile(): void {
     alert('DOWNLAOD STARTED');
-    console.log(this.toCsv(this.pivot(this.shipRequests)));
+    console.log(this.toCsv(this.pivot(this.shipments)));
   }
 
   pivot(arr: any) {
@@ -559,14 +555,14 @@ export class OrdersComponent {
     }
 
   loadData(data, type){
-    this.shipRequests = [];
+    this.shipments = [];
     
     const validData = data.data.filter((item: any) => {
       const details = item.details;
       return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
     });
     validData.forEach((item: any) => {
-      this.shipRequests.push(this.loadShipmentData(item?.details));
+      this.shipments.push(this.loadShipmentData(item?.details));
     });
     const Shipped = data?.thumbnailcount?.find(item => item.StatusDesc === 'Shipped')
     const Cancelled = data?.thumbnailcount?.find(item => item.StatusDesc === 'Cancelled')
@@ -682,44 +678,42 @@ export class OrdersComponent {
     return processedData
   }
 
-  generateOpenItems = (shipRequest) => {
+  generateOpenItems = (shipment) => {
     return [
       {
         label: 'Edit',
         command: () => {
-          this.viewShipNow(shipRequest);
+          this.viewShipNow(shipment);
         },
       },
       {
         label: 'Copy',
         command: () => {
-          this.viewShipNow(shipRequest);
+          this.viewShipNow(shipment);
         },
       },
     
     ];
   };
 
-  generateItems = (shipRequest) => {
+  generateItems = (shipment) => {
     // this.cdr.detectChanges();
     let actionItems = [
      
       {
         label: 'Carrier Label',
         command: () => {
-          this.showLabel(shipRequest);
+          this.showLabel(shipment);
         },
       }
     ];
-    if (shipRequest) {
-      let shipFromCountry = shipRequest?.ShipFrom?.COUNTRY,
-        shipToCountry = shipRequest?.ShipTo?.COUNTRY,
-        Status = shipRequest?.HeaderInfo.Status;
+    if (shipment) {
+       let Status = shipment?.HeaderInfo.Status;
       if (Status == "Shipped") {
         actionItems.push({
           label: 'Void',
           command: () => {
-            this.ConfirmPopup(shipRequest);
+            this.ConfirmPopup(shipment);
           },
         });
       }
@@ -727,10 +721,10 @@ export class OrdersComponent {
     return actionItems;
   };
  
-  showLabel(shipRequest){
-    console.log(shipRequest.shippingDocuments);
+  showLabel(shipment){
+    console.log(shipment.shippingDocuments);
     this.zIndexService.setZIndex(true);
-    this.getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
+    this.getLabel = shipment.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
     console.log(this.getLabel);
     this.isImageDialogVisible = true;
     this.showSidebarOverlay = true;
@@ -744,11 +738,11 @@ export class OrdersComponent {
     this.showSidebarOverlay = false;
   }
 
-  ConfirmPopup = (shipRequest) =>{
+  ConfirmPopup = (shipment) =>{
     this.confirmPopup?.showConfirm(
       'Are you sure. You want to cancel the Order ?',
     () => {
-      this.sendVoidShipment(shipRequest);
+      this.sendVoidShipment(shipment);
     },
     () => {
 
@@ -758,27 +752,19 @@ export class OrdersComponent {
 
 
 
-sendVoidShipment(shipRequest) {
-  const voidShipmentPayL = { "DocumentNumber": shipRequest?.HeaderInfo?.DocumentNumber, "Status": "Cancelled" }
+sendVoidShipment(shipment) {
+  const voidShipmentPayL = { "DocumentNumber": shipment?.HeaderInfo?.DocumentNumber, "Status": "Cancelled" }
   this.shipNowService.sendVoidShipment(voidShipmentPayL).subscribe({
     next: (data) => {
-      // this.triggerRefresh()
       this.applyFilter();
-      // if (data?.HeaderInfo?.Status == 'Shipped') {
-      //   shipRequest.updateAcumaticaData(data.HeaderInfo.Status, 'Cancelled').subscribe(
-      //     (data) => {
-                  
-      //      });
-          
-      // }
     }
   })
 }
 
-returnLabel(shipRequest) {
-  console.log('returnLabelClick', shipRequest);
-  if (shipRequest?.isOpenStatus === false) {
-    let carrierName = shipRequest?.CarrierDetails?.Carrier || "",
+returnLabel(shipment) {
+  console.log('returnLabelClick', shipment);
+  if (shipment?.isOpenStatus === false) {
+    let carrierName = shipment?.CarrierDetails?.Carrier || "",
       endPoint = carrierName + "Return",
       ShipmentLevelSpecialServices = {},
       ShipmentSpecialServiceTypes = [];
@@ -795,7 +781,7 @@ returnLabel(shipRequest) {
       ShipmentSpecialServiceTypes = ['RETURN'];
     }
     let payload = {
-      ...shipRequest,
+      ...shipment,
       ShipmentLevelSpecialServices,
       ShipmentSpecialServiceTypes
     }
@@ -858,34 +844,30 @@ returnLabel(shipRequest) {
   }
 }
 
-OpenStatusbar = (shipRequest: any) => {
-  // console.log(shipRequest);
-  //
+OpenStatusbar = (shipment: any) => {
   this.zIndexService.setZIndex(true);
-  this.selectedCarrierType =
-    shipRequest.CarrierDetails['Carrier']?.toLocaleLowerCase();
-  //
+  this.selectedCarrierType = shipment.CarrierDetails['Carrier']?.toLocaleLowerCase();
   const payload = GetStatusPayload(this.selectedCarrierType);
-  const filteredService=this.carrierServices.find(item=>item.ServiceCode==shipRequest.CarrierDetails.ServiceName)
+  const filteredService=this.carrierServices.find(item=>item.ServiceCode==shipment.CarrierDetails.ServiceName)
   this.filterShipment = {
-    carrierName: shipRequest.CarrierDetails.Carrier,
-    trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
+    carrierName: shipment.CarrierDetails.Carrier,
+    trackingNumber: shipment.Packages[0]?.TrackingNumber,
     service: filteredService?.ServiceName,
-    deliveredTo: shipRequest.ShipTo.COMPANY,
-    shipDate: shipRequest.HeaderInfo.ShipDate
-      ? TableformatDate(shipRequest.HeaderInfo.ShipDate)
+    deliveredTo: shipment.ShipTo.COMPANY,
+    shipDate: shipment.HeaderInfo.ShipDate
+      ? TableformatDate(shipment.HeaderInfo.ShipDate)
       : '',
-    standardTransit: shipRequest.HeaderInfo.ShipDate
-      ? TableformatDate(shipRequest.HeaderInfo.ShipDate) +
+    standardTransit: shipment.HeaderInfo.ShipDate
+      ? TableformatDate(shipment.HeaderInfo.ShipDate) +
       ' before ' +
-      TableformatTime(shipRequest.HeaderInfo.ShipDate)
+      TableformatTime(shipment.HeaderInfo.ShipDate)
       : '',
-    delivered: shipRequest.HeaderInfo.ShipDate
-      ? TableformatDate(shipRequest.HeaderInfo.ShipDate) +
+    delivered: shipment.HeaderInfo.ShipDate
+      ? TableformatDate(shipment.HeaderInfo.ShipDate) +
       ' at ' +
-      TableformatTime(shipRequest.HeaderInfo.ShipDate)
+      TableformatTime(shipment.HeaderInfo.ShipDate)
       : '',
-    signedBy: shipRequest.ShipTo.CONTACT,
+    signedBy: shipment.ShipTo.CONTACT,
     status: 'Delivered',
   };
   this.xfservice
@@ -898,13 +880,13 @@ OpenStatusbar = (shipRequest: any) => {
           dataResult.length > 0 &&
           dataResult.map((record: any) => ({
             ...record,
-            documentNumber: shipRequest.HeaderInfo?.DocumentNumber,
-            trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
-            carrierDetails: shipRequest.CarrierDetails,
-            shipFrom: shipRequest.ShipFrom,
-            shipTo: shipRequest.ShipFrom,
-            shipperContact: shipRequest.Shipper['CONTACT'],
-            shipDate: shipRequest.HeaderInfo['ShipDate'],
+            documentNumber: shipment.HeaderInfo?.DocumentNumber,
+            trackingNumber: shipment.Packages[0]?.TrackingNumber,
+            carrierDetails: shipment.CarrierDetails,
+            shipFrom: shipment.ShipFrom,
+            shipTo: shipment.ShipFrom,
+            shipperContact: shipment.Shipper['CONTACT'],
+            shipDate: shipment.HeaderInfo['ShipDate'],
             statusImgData: GetStatusImageData(record.StatusCode),
             DateTime: GetDateTimeFromNumber(record.DateTime), // Update the 'date' column
           }));
@@ -1030,8 +1012,8 @@ searchFilter() {
             if (data) {
               let res = this.mapAcuamaticData(data)
               if(res){
-                this.shipRequests = [];
-                this.shipRequests.push(this.loadShipmentData(res));
+                this.shipments = [];
+                this.shipments.push(this.loadShipmentData(res));
               }
             }
             else {
@@ -1054,8 +1036,8 @@ filterHistoryShipment(search) {
   this.xfservice.getShippedShipmentByDocumentNo(search).subscribe({
     next: (response: any) => {
       if (Array.isArray(response) && response.length > 0) {
-        this.shipRequests = [];
-        this.shipRequests.push(this.loadShipmentData(response[0].details));
+        this.shipments = [];
+        this.shipments.push(this.loadShipmentData(response[0].details));
       }
       else {
         this.warningPopup.showWarning('Request ID not found');

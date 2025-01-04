@@ -94,7 +94,7 @@
 
   </div>
 
-  <app-config-table *ngIf="isDataLoaded" [displayedData]="shipRequests"
+  <app-config-table *ngIf="isDataLoaded" [displayedData]="shipments"
     (pageRangeChangeToParent)="handlePageRangeChange($event)" [columns]="finalColumns"
     [sharedViewFunction]="viewShipNow.bind(this)" [sharedShipFunction]="viewShipNow.bind(this)"
     [totalRecordsFilter]="totalRecordsPaginator" [OpenStatusbar]="OpenStatusbar.bind(this)"

@@ -941,6 +941,7 @@ export class ShipNowComponent {
     this.isShippedRecord = false;
     this.checkStatus='';
     this.migrateTab("Ship From / To");
+    this.saveShipmentBtnName = 'Save';
   }
   displayErrorsSequentially(messages: string[]): void {
     if (messages.length === 0) return;
