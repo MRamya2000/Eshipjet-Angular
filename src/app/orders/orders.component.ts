@@ -10,6 +10,21 @@ import { MessageService } from 'primeng/api';
 import { StorageService } from '../services/storage.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { lastValueFrom } from 'rxjs';
+import { ZIndexService } from '../services/zindex.service';
+import { DomSanitizer } from '@angular/platform-browser';
+import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
+import { ShipNowService } from '../services/ship-now/ship-now.service';
+import {
+  formatTrackingData,
+  GetDateTimeFromNumber,
+  GetStatusImageData,
+  GetStatusPayload,
+  TableformatTime,
+  TableformatDate,
+  transformDataList
+} from 'src/app/track-shipment/track-data/common-data';
+import shippingStatus from '../track-shipment/track-data/shippingStatus.json';
+
 @Component({
   selector: 'app-orders',
   templateUrl: './orders.component.html',
@@ -19,9 +34,10 @@ export class OrdersComponent {
   @ViewChild('ot') overlayPanel: OverlayPanel;
   @ViewChild('filterOverlay') filterOverlayPanel: OverlayPanel;
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+  @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
   scrollHeight = '400px';
   isDataLoaded: boolean = false;
-  shipRequests: any[] = [];
+  shipments: any[] = [];
   selectedShipRequest: any[] = [];
   items: any[] = [];
   totalRecords = 0;
@@ -235,7 +251,28 @@ export class OrdersComponent {
   statusOptions: any[];
   selectedDeliveryNo: any;
   selectedOrderType: string;
-
+  showSidebarOverlay: boolean;
+  previewUrl: any;
+  baseImgUrl: string;
+  returnLableSidebar: boolean;
+  getLabel:any;
+  isImageDialogVisible : boolean = false;
+  selectedShippingStatusData: any;
+  filterShipment: { carrierName: any; trackingNumber: any; service: any; deliveredTo: any; shipDate: string; standardTransit: string; delivered: string; signedBy: any; status: string; };
+  loadAllTackStatusFlag: boolean;
+  displayTrackStatusArray: any;
+  filterEventData: any;
+  displaySidebar: boolean;
+  travelHistory: { data: { dateTime: string; }; children: any; }[];
+  columnConfig: any;
+  userId: any;
+  gridFeederSystem: any;
+  gridFilter: any;
+  gridDocumentNo: any;
+  selectedCarrierType: string;
+  shippingStatusData: any = [];
+  carrierServices:any=[];
+  
   constructor(
     private router: Router,
     private xfservice: ERPSHIPService,
@@ -243,12 +280,12 @@ export class OrdersComponent {
     private rowDataService: ShipRequestToShipNowService,
     private orderService: OrderService,
     public messageService: MessageService,
-    private storageService: StorageService
-
+    private zIndexService: ZIndexService,
+    private sanitizer:DomSanitizer,
+    private shipNowService: ShipNowService,
   ) {
     this.xfservice.processAuth().subscribe(
       (data) => {
-
       },
       (error) => {
         console.log('No token found');
@@ -256,77 +293,25 @@ export class OrdersComponent {
       }
     );
   }
-  viewShipRequest(shipRequest) {
-    this.router.navigate(['/home/shiprequestmodal', 'View-' + shipRequest.id]);
 
-  }
-
-  viewShipNow(shipRequest) {
-    shipRequest.isFooterEnabled = false;
-    if(shipRequest.HeaderInfo.DocumentType.startsWith('SAP')){
+  viewShipNow(shipment) {
+    shipment.isFooterEnabled = false;
+    if(shipment.HeaderInfo.DocumentType.startsWith('SAP')){
       this.rowDataService.setData(
-        {'orderType':shipRequest.HeaderInfo.DocumentType,
-          'FeederSystem': shipRequest.HeaderInfo.FeederSystem,
-          'docNo': shipRequest.HeaderInfo.DocumentNumber
+        {'orderType':shipment.HeaderInfo.DocumentType,
+          'FeederSystem': shipment.HeaderInfo.FeederSystem,
+          'docNo': shipment.HeaderInfo.DocumentNumber
         }
       );
     }else{
-    this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
+    this.rowDataService.setData(shipment.HeaderInfo.DocumentNumber);
     }
-    this.rowDataService.setShipFromData(shipRequest);
+    this.rowDataService.setShipFromData(shipment);
     this.router.navigate(['/home/shipnow'], {
-      state: { data: JSON.stringify(shipRequest) },
+      state: { data: JSON.stringify(shipment) },
     });
   }
-  //Action from Table
-  copy(shipRequest) {
-    this.router.navigate(['/home/shiprequestmodal', 'COPY-' + shipRequest.id]);
-  }
-  print(shipRequest) {
-    console.log('delete functionality ');
-  }
-
-  ship(shipRequest) {
-    this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
-    this.rowDataService.setShipFromData(shipRequest);
-    this.router.navigate(['/home/shipnow'], {
-      state: { data: JSON.stringify(shipRequest) },
-    });
-  }
-
-  generateOpenItems = (shipRequest) => {
-    // this.cdr.detectChanges();
-    return [
-      {
-        label: 'View',
-        command: () => {
-          this.viewShipRequest(shipRequest);
-        },
-      }
-    ];
-  };
-
-  generateItems = (shipRequest) => {
-    // this.cdr.detectChanges();
-    return [
-
-      {
-        label: 'Copy',
-        command: () => {
-          this.copy(shipRequest);
-        },
-      },
-      {
-        label: 'Print',
-        command: () => {
-          this.print(shipRequest);
-        },
-      },
-    ];
-  }
-  columnConfig: any;
-  userId: any;
-
+  
   ngOnInit(): void {
     // this.locationData = this.storageService.getItem('data');
     const dtoken: any = JSON.stringify(
@@ -345,12 +330,17 @@ export class OrdersComponent {
         "shipmentstatuses",
         "erp",
         "location",
-        "carrierservices",
         "carrierconfiguration",
         'ordertypes'
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+      data?.carrierconfiguration.forEach(item=>{
+          item.carrierServices.forEach(service=>{
+            service.CarrierName=item?.CarrierName
+          });
+          this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
+        })
       this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
       const requiredStatuses = [
         "Shipped",
@@ -360,7 +350,7 @@ export class OrdersComponent {
       this.thumbnailStatusOptions = [{ id: null, description: 'Select' }, ...this.thumbnailStatusOptions.filter(status =>
         requiredStatuses.includes(status.description)
       )];
-      this.statusOptions = this.thumbnailStatusOptions;
+      this.statusOptions = structuredClone(this.thumbnailStatusOptions);
 
       this.thumbnailStatusOptions.unshift({
         "id": 23,
@@ -370,10 +360,11 @@ export class OrdersComponent {
         "description": "Total",
         "colorpicker": "#1F98DE"
       })
-      this.feederSystemOptions = data.erp;
+      this.feederSystemOptions = [{'Name': 'Select'}, ... data.erp];
       this.locationOption = data.location;
       this.locationData = data;
-      this.filters = data.ordertypes.sort((a, b) => a.Name - b.Name);
+      const sortFilter =data.ordertypes.sort((a, b) => a.Name - b.Name);
+      this.filters =[{'Name': 'Select'}, ... sortFilter];
       let rowdata = data.location.filter((item: any) =>
         item.LocationId == data['xLocationId'])
       this.locationName = rowdata[0];
@@ -381,26 +372,16 @@ export class OrdersComponent {
         this.resetFilter();
         this.applyFilter();
       }
-
     });
   }
 
-  openNewShipRequest(): void {
-    this.router.navigate(['/home/shipRequest']);
-  }
-
-  editShipRequest(data: any): void { }
-
   downloadFile(): void {
     alert('DOWNLAOD STARTED');
-    console.log(this.toCsv(this.pivot(this.shipRequests)));
+    console.log(this.toCsv(this.pivot(this.shipments)));
   }
-
-  //DOWNLOAD NESTED OBJECT S
 
   pivot(arr: any) {
     var mp = new Map();
-
     function setValue(a: any, path: any, val: any) {
       if (Object(val) !== val) {
         // primitive value
@@ -412,10 +393,8 @@ export class OrdersComponent {
           setValue(a, key == '0' ? path : path.concat(key), val[key]);
         }
       }
-
       return a;
     }
-
     var result = arr.map((obj: any) => setValue([], [], obj));
     return [[...mp.keys()], ...result];
   }
@@ -435,29 +414,29 @@ export class OrdersComponent {
       this.filterOverlayPanel.show(event);
     }
   }
+
   closeFilterOverlay() {
     this.filterOverlayPanel.hide();
   }
-
 
   receiveData(data: any) {
     this.finalColumns = structuredClone(data);
   }
 
   async applyFilter() {
-    if(this.feederSystem.startsWith('SAP')){
-      let res= await this.fetchAcumaticaData();
-      if(res){
-       const data = this.mapAcuamaticData(res);
-      this.loadData(data,'SAP')
-      }
-    }
-    else{ 
+    // if(this.feederSystem.startsWith('SAP')){
+    //   let res= await this.fetchAcumaticaData();
+    //   if(res){
+    //    const data = this.mapAcuamaticData(res);
+    //   this.loadData(data,'SAP')
+    //   }
+    // }
+    // else{ 
     let res = await this.fetchDafaultOrderData();
     if(res){
      this.loadData(res,'default')
      }
-    }
+    // }
     this.cdr.detectChanges();
     if(this.filterOverlayPanel){
       this.filterOverlayPanel.hide();
@@ -527,7 +506,7 @@ export class OrdersComponent {
     const oneWeekBack = new Date();
     oneWeekBack.setDate(currentDate.getDate() - 6);
     this.selectedStatus = 'Select';
-    this.feederSystem = 'Ship Request / Label';
+    this.feederSystem = 'Select';
     this.selectedOrderType = '';
     this.selectedDeliveryNo = '';
     this.shipToDate = currentDate;
@@ -559,8 +538,8 @@ export class OrdersComponent {
           "locationid": this.defaultLocationId,
           "fromdate": this.shipFromDate,
           "todate": this.shipToDate,
-          "feedersystem": this.feederSystem || null,
-          "status": 'Open',
+          "feedersystem": this.feederSystem !== 'Select' ? this.feederSystem : null,
+          "status": this.selectedStatus !== 'Select' && this.selectedStatus !== 'Total' ? this.selectedStatus : null,
           "deliveryno": this.selectedDeliveryNo || null,
           "ordertype": orderCode || null,
           "rowstart": this.startRow == 0 ? this.startRow : this.startRow - 1,
@@ -576,67 +555,20 @@ export class OrdersComponent {
     }
 
   loadData(data, type){
-    this.shipRequests = [];
+    this.shipments = [];
     
     const validData = data.data.filter((item: any) => {
       const details = item.details;
       return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
     });
     validData.forEach((item: any) => {
-      const details = item?.details;
-      const locationDetails = this.locationData?.location.find(location => location.LocationId === details?.HeaderInfo?.Location);
-      if(details.HeaderInfo){
-      details.HeaderInfo.LocationName = locationDetails?.LocationName || null;
-      }
-
-      // Handling Status and Open/Close logic
-      if (details?.HeaderInfo?.Status === 'Open') {
-        details.items = this.generateOpenItems(details);
-        details.isOpenStatus = true;
-      } else {
-        details.items = this.generateItems(details);
-        details.isOpenStatus = false;
-      }
-
-      if (details?.Packages && details?.Packages.length > 0) {
-        // Loop through all packages to find the tracking number
-        const trackingNumber = details.Packages.find(
-          (pkg) => pkg.TrackingNumber
-        )?.TrackingNumber;
-        details.TrackingNumber = trackingNumber || ''; // Default if no tracking number is found
-      }
-
-      if (details?.CarrierDetails) {
-        // Assuming details contains a ServiceCode you want to match dynamically
-        const carrier = this.locationData?.carrierconfiguration.find(item => item.CarrierName == details?.CarrierDetails?.Carrier)
-        const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
-        // Find the matching service based on ServiceCode
-        const matchedService = carrier?.carrierServices.find(
-          (service) => service.ServiceCode === serviceCodeToMatch
-        );
-
-        if (matchedService) {
-          const serviceName = matchedService.ServiceName;
-          // Push the details with the matched service name
-          this.shipRequests.push({
-            ...details,
-            TrackingNumber: details?.TrackingNumber,
-            ServiceName: serviceName, // push the dynamically found ServiceName
-          });
-        } else {
-          this.shipRequests.push({
-            ...details,
-            TrackingNumber: details?.TrackingNumber,
-            ServiceName: details?.CarrierDetails.ServiceName, // push the dynamically found ServiceName
-          });
-        }
-      }
+      this.shipments.push(this.loadShipmentData(item?.details));
     });
     const Shipped = data?.thumbnailcount?.find(item => item.StatusDesc === 'Shipped')
     const Cancelled = data?.thumbnailcount?.find(item => item.StatusDesc === 'Cancelled')
     const Open = data?.thumbnailcount?.find(item => item.StatusDesc === 'Open')
    
-    if (type == "default") {
+    if (type == "default" && (this.selectedStatus == 'Select' || this.selectedStatus == 'Total')) {
       if (Cancelled) {
         const borderColor = this.darkenColor(Cancelled?.StatusColor, 30)
         document.documentElement.style.setProperty('--cancelProgress-border-color', borderColor);
@@ -652,7 +584,7 @@ export class OrdersComponent {
       const borderColor = this.darkenColor(this.thumbnailStatusOptions.find(item => item.description == 'Total').colorpicker, 30)
       document.documentElement.style.setProperty('--totalProgress-border-color', borderColor);
 
-      this.totalRecordsPaginator = Open.Count;
+      this.totalRecordsPaginator = Open?.Count + Cancelled?.Count + Shipped?.Count ;
       this.totalRecordsTile = this.totalRecordsPaginator;
       const countsMap = {
         "Total": this.totalRecordsPaginator,
@@ -676,8 +608,8 @@ export class OrdersComponent {
       });
       this.loadAllDataFlag = true;
     }
-    // this.thumbnailStatusOptions = this.thumbnailStatusOptions.sort((a, b) => (b.count ?? 0) - (a.count ?? 0));
-    this.thumbnailStatusOptions = this.thumbnailStatusOptions.filter(item=> item.code=='TOL');
+    this.thumbnailStatusOptions = this.thumbnailStatusOptions.sort((a, b) => (b.count ?? 0) - (a.count ?? 0));
+    // this.thumbnailStatusOptions = this.thumbnailStatusOptions.filter(item=> item.code=='TOL');
 
     this.isDataLoaded = true;
   }
@@ -739,13 +671,419 @@ export class OrdersComponent {
       AccessKey: ""
     };
     processedData.HeaderInfo = {Status:'Open',
-      'FeederSystem': this.feederSystem,
-      'DocumentType': this.selectedOrderType,
-      'DocumentNumber': this.selectedDeliveryNo
+      'FeederSystem': this.gridFeederSystem,
+      'DocumentType': this.gridFilter,
+      'DocumentNumber': this.gridDocumentNo
     };
-    const res={
-      data: [{details: processedData}] 
+    return processedData
+  }
+
+  generateOpenItems = (shipment) => {
+    return [
+      {
+        label: 'Edit',
+        command: () => {
+          this.viewShipNow(shipment);
+        },
+      },
+      {
+        label: 'Copy',
+        command: () => {
+          this.viewShipNow(shipment);
+        },
+      },
+    
+    ];
+  };
+
+  generateItems = (shipment) => {
+    // this.cdr.detectChanges();
+    let actionItems = [
+     
+      {
+        label: 'Carrier Label',
+        command: () => {
+          this.showLabel(shipment);
+        },
+      }
+    ];
+    if (shipment) {
+       let Status = shipment?.HeaderInfo.Status;
+      if (Status == "Shipped") {
+        actionItems.push({
+          label: 'Void',
+          command: () => {
+            this.ConfirmPopup(shipment);
+          },
+        });
+      }
     }
-    return res
+    return actionItems;
+  };
+ 
+  showLabel(shipment){
+    console.log(shipment.shippingDocuments);
+    this.zIndexService.setZIndex(true);
+    this.getLabel = shipment.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
+    console.log(this.getLabel);
+    this.isImageDialogVisible = true;
+    this.showSidebarOverlay = true;
+    this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${this.getLabel?.encodedLabel}`); // Assuming base64 encoding
+    console.log("shippingDocuments",this.getLabel);
   }
+
+  onImageDialogHide()
+  {
+    this.isImageDialogVisible = false;
+    this.showSidebarOverlay = false;
   }
+
+  ConfirmPopup = (shipment) =>{
+    this.confirmPopup?.showConfirm(
+      'Are you sure. You want to cancel the Order ?',
+    () => {
+      this.sendVoidShipment(shipment);
+    },
+    () => {
+
+    }
+    )
+}
+
+
+
+sendVoidShipment(shipment) {
+  const voidShipmentPayL = { "DocumentNumber": shipment?.HeaderInfo?.DocumentNumber, "Status": "Cancelled" }
+  this.shipNowService.sendVoidShipment(voidShipmentPayL).subscribe({
+    next: (data) => {
+      this.applyFilter();
+    }
+  })
+}
+
+returnLabel(shipment) {
+  console.log('returnLabelClick', shipment);
+  if (shipment?.isOpenStatus === false) {
+    let carrierName = shipment?.CarrierDetails?.Carrier || "",
+      endPoint = carrierName + "Return",
+      ShipmentLevelSpecialServices = {},
+      ShipmentSpecialServiceTypes = [];
+
+    if (carrierName == 'FedEx' || carrierName == 'UPS') {
+      ShipmentLevelSpecialServices = {
+        RETURN_SHIPMENT_merchantPhoneNumber: '9999999999',
+        RETURN_SHIPMENT_allowedSpecialService: 'SATURDAY_DELIVERY',
+        RETURN_SHIPMENT_reason: '111',
+        RETURN_SHIPMENT_shipDatestamp: '111',
+        RETURN_SHIPMENT_trackingNumber: '',
+        RETURN_SHIPMENT_returnType: 'PRINT_RETURN_LABEL',
+      };
+      ShipmentSpecialServiceTypes = ['RETURN'];
+    }
+    let payload = {
+      ...shipment,
+      ShipmentLevelSpecialServices,
+      ShipmentSpecialServiceTypes
+    }
+    let returnLbl;
+    if (payload?.shippingDocuments?.length) {
+      returnLbl = payload?.shippingDocuments.find(rec => rec?.contentType == 'Return Label');
+      if (returnLbl) {
+        this.baseImgUrl = ("data:image/png;base64," + returnLbl?.encodedLabel);
+        this.returnLableSidebar = true;
+        this.showSidebarOverlay = true;
+        this.zIndexService.setZIndex(true);
+        return;
+      }
+    }
+    this.shipNowService?.sendCarrierRequest(payload, endPoint).subscribe({
+      next: (response) => {
+        // Check if the status is 'Error'
+        let responses = Array.isArray(response) ? response[0] : response;
+        if (responses.status === 'Error') {
+          const errorMessage = responses.Errors
+            ? responses.Errors.join(', ')
+            : 'Unknown error occurred.';
+          this.warningPopup.showWarning(errorMessage);
+          return; // Exit the function without making the second API call
+        }
+        this.returnLableSidebar = true;
+        this.showSidebarOverlay = true;
+        this.zIndexService.setZIndex(true);
+
+        let shipDoc = responses?.shippingDocuments || [],
+          returnLbl = shipDoc.find(rec => rec?.contentType == 'Return Label');
+        this.baseImgUrl = ("data:image/png;base64," + returnLbl?.encodedLabel) || "";
+        payload.shippingDocuments = [...payload?.shippingDocuments,...shipDoc ];
+        let updateReturnPayload = {
+          "DocumentNumber": responses?.HeaderInfo?.DocumentNumber,
+          "id": responses?.id,
+          "shippingDocuments": payload?.shippingDocuments
+        }
+        this.shipNowService?.updateReturnLabel(updateReturnPayload).subscribe({
+          next: (response) => {
+            // Check if the status is 'Error'
+            let responses = Array.isArray(response) ? response[0] : response;
+            if (responses.status === 'Error') {
+              const errorMessage = responses.Errors
+                ? responses.Errors.join(', ')
+                : 'Unknown error occurred.';
+              this.warningPopup.showWarning(errorMessage);
+              return; // Exit the function without making the second API call
+            }
+          },
+          error: (err) => {
+            console.error('Error in updateReturnLabel API call:', err);
+          }
+        })
+      },
+      error: (err) => {
+        console.error('Error in ' + endPoint + ' API call:', err);
+      }
+    })
+  }
+}
+
+OpenStatusbar = (shipment: any) => {
+  this.zIndexService.setZIndex(true);
+  this.selectedCarrierType = shipment.CarrierDetails['Carrier']?.toLocaleLowerCase();
+  const payload = GetStatusPayload(this.selectedCarrierType);
+  const filteredService=this.carrierServices.find(item=>item.ServiceCode==shipment.CarrierDetails.ServiceName)
+  this.filterShipment = {
+    carrierName: shipment.CarrierDetails.Carrier,
+    trackingNumber: shipment.Packages[0]?.TrackingNumber,
+    service: filteredService?.ServiceName,
+    deliveredTo: shipment.ShipTo.COMPANY,
+    shipDate: shipment.HeaderInfo.ShipDate
+      ? TableformatDate(shipment.HeaderInfo.ShipDate)
+      : '',
+    standardTransit: shipment.HeaderInfo.ShipDate
+      ? TableformatDate(shipment.HeaderInfo.ShipDate) +
+      ' before ' +
+      TableformatTime(shipment.HeaderInfo.ShipDate)
+      : '',
+    delivered: shipment.HeaderInfo.ShipDate
+      ? TableformatDate(shipment.HeaderInfo.ShipDate) +
+      ' at ' +
+      TableformatTime(shipment.HeaderInfo.ShipDate)
+      : '',
+    signedBy: shipment.ShipTo.CONTACT,
+    status: 'Delivered',
+  };
+  this.xfservice
+    .getTrackShippingStatus(payload, this.selectedCarrierType)
+    .subscribe({
+      next: (data: any) => {
+        const dataResult = data[0].length > 0 ? data[0] : data;
+        this.selectedShippingStatusData =
+          dataResult &&
+          dataResult.length > 0 &&
+          dataResult.map((record: any) => ({
+            ...record,
+            documentNumber: shipment.HeaderInfo?.DocumentNumber,
+            trackingNumber: shipment.Packages[0]?.TrackingNumber,
+            carrierDetails: shipment.CarrierDetails,
+            shipFrom: shipment.ShipFrom,
+            shipTo: shipment.ShipFrom,
+            shipperContact: shipment.Shipper['CONTACT'],
+            shipDate: shipment.HeaderInfo['ShipDate'],
+            statusImgData: GetStatusImageData(record.StatusCode),
+            DateTime: GetDateTimeFromNumber(record.DateTime), // Update the 'date' column
+          }));
+        // this.selectedShippingStatusData = data[0];
+        this.shippingStatusData = shippingStatus;
+        this.filterEventData = transformDataList(
+          this.selectedShippingStatusData
+        );
+        this.displayTrackStatusArray = this.loadTableData('minus');
+        if (this.selectedShippingStatusData.length > 0) {
+          //
+          Promise.resolve(
+            formatTrackingData(this.selectedShippingStatusData)
+          ).then((x) => {
+            this.travelHistory = x;
+            this.cdr.markForCheck();
+          });
+        }
+        this.showSidebarOverlay=true;
+        this.displaySidebar = true;
+      },
+      error: (err) => {
+        console.error('Error fetching shipping status:', err);
+      },
+    });
+};
+
+loadTableData(value) {
+  if (value == 'plus') {
+    this.loadAllTackStatusFlag = true;
+    this.displayTrackStatusArray = this.filterEventData;
+  }
+  else {
+    this.loadAllTackStatusFlag = false;
+    this.displayTrackStatusArray = this.getLatestRecords(this.filterEventData);
+  }
+
+  return this.displayTrackStatusArray;
+}
+
+getLatestRecords(data) {
+  return data.map(function (entry) {
+    const allSameTime = entry.details.every(function (detail) {
+      return detail.time === entry.details[0].time;
+    });
+
+    if (allSameTime) {
+      // If all records have the same time, return the first one
+      return {
+        date: entry.date,
+        details: [entry.details[0]]
+      };
+    } else {
+      // Otherwise, find the latest detail
+      const latestDetail = entry.details.reduce(function (latest, current) {
+        const latestTime = new Date(`1970-01-01T${latest.time}`);
+        const currentTime = new Date(`1970-01-01T${current.time}`);
+        return currentTime > latestTime ? current : latest;
+      });
+      return {
+        date: entry.date,
+        details: [latestDetail]
+      };
+    }
+  });
+}
+colorCache: { [key: string]: string } = {};
+lastDate: string | null = null;
+useAlternateColor: boolean = false;
+trackingSteps = [
+  { status: 'Cancelled', image: 'assets/images/statusProgress.png' }, // Arrow images for each status
+  { status: 'Delivered', image: 'assets/images/statusProgress.png' },
+  { status: 'In-Transit', image: 'assets/images/statusProgress.png' },
+  { status: 'Shipped', image: 'assets/images/statusProgress.png' },
+];
+
+
+
+getRowBackgroundColor(date: string): string {
+  if (!this.colorCache[date]) {
+    if (this.lastDate !== date) {
+      this.useAlternateColor = !this.useAlternateColor;
+      this.lastDate = date;
+    }
+    this.colorCache[date] = this.useAlternateColor ? '#f0f0f0' : '#ffffff';
+  }
+  return this.colorCache[date];
+}
+
+getCurrentStepImage(status): string {
+  const currentStep = this.trackingSteps.find(
+    (step) => step.status === status
+  );
+  return currentStep ? currentStep.image : '';
+}
+
+closeSidebar() {
+  this.displaySidebar = false;
+  this.showSidebarOverlay=false;
+  this.zIndexService.setZIndex(false);
+}
+
+searchFilter() {
+  let searchTerm = this.gridDocumentNo;
+  searchTerm = typeof searchTerm == 'string' ? searchTerm.trim() : searchTerm;
+  if (!searchTerm) {
+    this.warningPopup.showWarning('Please Enter Document Number');
+  } else {
+    if(this.gridFeederSystem){
+      if (!this.gridFeederSystem.startsWith('Ship Request') && ! this.gridFeederSystem.startsWith('Manual')) {
+        const orderCode=this.filters.find(item=>item.Name==this.gridFilter)?.code;
+         const selectedERP = this.feederSystemOptions.find(item=> item.Name == this.gridFeederSystem);
+        const param={
+          ErpName: selectedERP?.code,
+          Environment:'Qa',
+          Operation:'GetDeliveryInfo',
+          DeliveryNo:searchTerm,
+          OrderType: orderCode
+        }
+        
+        this.orderService.getOrderAcumaticaData(param).subscribe(
+          (data) => {
+            if (data) {
+              let res = this.mapAcuamaticData(data)
+              if(res){
+                this.shipments = [];
+                this.shipments.push(this.loadShipmentData(res));
+              }
+            }
+            else {
+              this.warningPopup.showWarning('Request ID not found');
+            }
+          },
+          (error) => {
+            this.warningPopup.showWarning(error.error.Message);
+          }
+        );
+      }
+    }
+    else {
+      this.filterHistoryShipment(searchTerm);
+    };
+  }
+}
+
+filterHistoryShipment(search) {
+  this.xfservice.getShippedShipmentByDocumentNo(search).subscribe({
+    next: (response: any) => {
+      if (Array.isArray(response) && response.length > 0) {
+        this.shipments = [];
+        this.shipments.push(this.loadShipmentData(response[0].details));
+      }
+      else {
+        this.warningPopup.showWarning('Request ID not found');
+        return;
+      }
+    },
+    error: (err) => {
+
+    },
+  });
+  if(this.overlayPanel){
+  this.overlayPanel.hide();
+  }
+}
+
+loadShipmentData(details){
+  const locationDetails = this.locationData?.location.find(location => location.LocationId === details?.HeaderInfo?.Location);
+  if(details.HeaderInfo){
+  details.HeaderInfo.LocationName = locationDetails?.LocationName || null;
+  }
+  if (details?.HeaderInfo?.Status === 'Open') {
+    details.items = this.generateOpenItems(details);
+    details.isOpenStatus = true;
+  } else {
+    details.items = this.generateItems(details);
+    details.isOpenStatus = false;
+  }
+
+  if (details?.Packages && details?.Packages.length > 0) {
+    const trackingNumber = details.Packages.find(
+      (pkg) => pkg.TrackingNumber
+    )?.TrackingNumber;
+    details.TrackingNumber = trackingNumber || '';
+  }
+  if (details?.CarrierDetails) {
+    const carrier = this.locationData?.carrierconfiguration.find(item => item.CarrierName == details?.CarrierDetails?.Carrier)
+    const serviceCodeToMatch = details?.CarrierDetails.ServiceName;
+    const matchedService = carrier?.carrierServices.find(
+      (service) => service.ServiceCode === serviceCodeToMatch
+    );
+    if (matchedService) {
+      const serviceName = matchedService.ServiceName;
+      details.CarrierDetails.ServiceName = serviceName;
+    } 
+    return details;
+  }
+}
+
+}

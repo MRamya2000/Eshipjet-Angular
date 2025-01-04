@@ -55,18 +55,42 @@ contentType :any;
    * @param docType The type of the document (PDF, PNG, etc.).
    * @param contentType Additional content type metadata.
    */
-previewDocument(docLabel: string, docType: string,contentType: string): void {
-  this.contentType = docType;
+ previewDocument(product: any): void {
+  const docLabel = product.docType === 'PDF' ? product.docLabel : product.encodedLabel;
+  const docType = product.docType;
+  const contentType = product.contentType;
+  const encodedLabel =  product.encodedLabel;
+
+  this.contentType = contentType;
+
   if (docType === 'PDF') {
-    this.previewUrl = docLabel; // Concatenate the base URL with the file name
-    this.isPdfDialogVisible = true;  // Show the PDF dialog
-  } else if (docType === 'PNG' || docType === 'GIF') {
-    this.previewUrl = docLabel;  // For images, pass the URL
-    this.isPdfDialogVisible = true;
+    if(docLabel !== undefined)
+    {
+      this.previewUrl = docLabel; // PDF file URL
+      this.isPdfDialogVisible = true; // Show the PDF dialog
+    }
+    else
+    {
+      this.previewUrl = `data:${contentType};base64,${encodedLabel}`;
+      this.isPdfDialogVisible = true; // Show the PDF dialog
+    }
+
+  } else if (docType === 'PNG' || docType === 'GIF' || docType === 'JPG') {
+    if (docLabel.startsWith('data:image')) {
+      // If the docLabel is a base64 string, assign it directly
+      this.isImageDialogVisible = true;
+      this.previewUrl = docLabel;
+    } else {
+      // Otherwise, format as base64
+      this.previewUrl = `data:${contentType};base64,${docLabel}`;
+      this.isImageDialogVisible = true;
+
+    }
   } else {
     console.error('Unsupported document type:', docType);
   }
 }
+
 
 
 downloadDocument(encodedLabel: string, description: string, docType: string) {

@@ -112,7 +112,8 @@ export class ShipNowComponent {
   checkStatus : any;
   selectedShippingRate: any;
   selectedTabIndex = 0;
-  ConfigKey = 'shipnow'
+  ConfigKey = 'shipnow';
+  saveShipmentBtnName = 'Save';
 
   mandatoryTabs = ['Ship From / To', 'Routing & Billing Details', 'Pack', 'Additional Info', 'International Details', 'Charges', 'Documents', 'Track']
   tabs = [
@@ -154,6 +155,59 @@ export class ShipNowComponent {
     { header: 'Cartonization', label: 'Cartonization', content: 'Cartonization', visible: false, default: false },
     { header: 'Return Label', label: 'ReturnLabel', content: 'ReturnLabel', visible: false, default: false },
   ];
+
+  RateALlConfigKey = 'rateall';
+  rateShopMandatoryTabs = ['Carrier', 'Service Name', 'Published Rate $', 'Discount Rate $', 'Estimated Arrival', 'Transit Days']
+  rateShoptabs = [
+    {
+      header: 'Carrier',
+      label: 'Carrier',
+      content: 'rate-shop-carriers',
+      visible: true,
+      default: true,
+    },
+    {
+      header: 'Service Name',
+      label: 'Service Name',
+      content: 'rate-shop-serviceName',
+      visible: true,
+      default: true,
+    },
+    {
+      header: 'Published Rate $',
+      label: 'Published Rate $',
+      content: 'publishedFreight',
+      visible: true,
+      default: true,
+    },
+    {
+      header: 'Discount Rate $',
+      label: 'Discount Rate $',
+      content: 'discountFreight',
+      visible: true,
+      default: true,
+    },
+    {
+      header: 'Estimated Arrival',
+      label: 'Estimated Arrival',
+      content: 'expectedDeliveryDate',
+      visible: true,
+      default: true,
+    },
+    {
+      header: 'Transit Days',
+      label: 'Transit Days',
+      content: 'transitDay',
+      visible: true,
+      default: true,
+    }
+  ]
+  rateAllfinalColumns: any;
+
+  recieveRateAllColumns(rateAllData) {
+    this.rateAllfinalColumns = structuredClone(rateAllData);
+  }
+  
   showSidebarOverlay: boolean;
   isFreightShopLastCarrierCall: boolean;
   defaultLocationDeatils: any;
@@ -434,6 +488,9 @@ export class ShipNowComponent {
   // Method to handle the data received from the child component
   receiveData(data: any) {
     this.selectedOrder = data;
+    if(this.selectedOrder?.shipment_id && this.selectedOrder?.shipment_id != ''){
+      this.saveShipmentBtnName = 'Update';
+    }
     try {
       let carrierDetails = data?.CarrierDetails || {},
         packages = data?.Packages,
@@ -478,15 +535,15 @@ export class ShipNowComponent {
       this.warningPopup.showWarning('Please Enter Company Name');
       return false;
     }
-    if (!formValues?.CarrierDetails?.Carrier && type!='GetShippingRate') {
+    if (!formValues?.CarrierDetails?.Carrier && type!='GetShippingRate' && type!='saveShipment') {
       this.warningPopup.showWarning('Please select Ship Method');
       return false;
     }
-    if (!formValues?.CarrierDetails?.ServiceName && type!='GetShippingRate') {
+    if (!formValues?.CarrierDetails?.ServiceName && type!='GetShippingRate' && type!='saveShipment') {
       this.warningPopup.showWarning('Please select Service Name');
       return false;
     }
-    if (!formValues?.CarrierDetails?.PaymentType && type!='GetShippingRate') {
+    if (!formValues?.CarrierDetails?.PaymentType && type!='GetShippingRate' && type!='saveShipment') {
       this.warningPopup.showWarning('Please select Payment Type');
       return false;
     }
@@ -494,7 +551,7 @@ export class ShipNowComponent {
       this.warningPopup.showWarning('Enter Delivery/Shipment #');
       return false;
     }
-    if (formValues?.IsDutiable && type!='GetShippingRate') {
+    if (formValues?.IsDutiable && type!='GetShippingRate' && type!='saveShipment') {
       if (!this.validateInternationalForm(formValues)){
         return false;
       };
@@ -547,273 +604,13 @@ export class ShipNowComponent {
       this.warningPopup.showWarning('Shipment is already proccessed for this order!!!');
       return;
     }
-    // const allData = this.dataService.getAllData();
-    // console.log(allData);
-    let dataFromShipRequest = this.rowDataFromShipRequest.getShipFromData();
-    let packageClass = '',
-      accessKey = '',
-      shipFromAddr = {
-        CITY: 'Harrison',
-        STATE: 'AR',
-        ZIPCODE: '72601',
-      };
-    // Extract data from the service
-    // const {
-    //   dashboardData,
-    //   shipToFromData,
-    //   routingAndBillingData,
-    //   packNowData,
-    // } = allData;
-    const dashboardData : any = this.dashboardHeaderComponent.getFormValues();
-    console.log("dashboardData",dashboardData);
-    const shipToFromData = this.shipToFromComponent.getFormValues();
-    const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
-    const packNowData = this.shipNowPackComponent.getFormValues();
-    const internationalData = this.internationalDetailsComponent.getFormValues();
-    const internationalAddInfoData = this.internationalDetailsComponent.InternationalAddInfo;
-    const additionalOptionsFormData = this.RoutingBillingComponent.additionalOptionsFormData;
-
-    const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
-    const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
-    const DashboardTableData = this.sharedService.getDashboardTableDetail();
-    const todayDate = new Date().toISOString();
-    let billingAcc = '',
-      shipAcc = '',
-      routingBillCarrierName = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName;
-    let ShipmentSpecialServiceTypes = [],
-      ShipmentLevelSpecialServices:any = {},
-      payload: any = {},
-      returnLabelPopupData = this.additionalOptPopupData?.returnLabel || {},
-      returnLableFlag = (this.additionalOptionsFormData?.returnLabel && Object.keys(returnLabelPopupData).length) ? true : false;
-      ShipmentLevelSpecialServices = {...additionalOptionsFormData};
-      delete ShipmentLevelSpecialServices.returnLabel;
-      let popupsData = this.additionalOptPopupData;
-      let requiredSpecServices = {},reqAdditionalOptFormData = {...this.additionalOptionsFormData};
-      Object.keys(popupsData).length && Object.keys(popupsData).forEach(rec=>{
-        if(this.additionalOptionsFormData?.[rec]){
-          requiredSpecServices[rec] = popupsData[rec];
-          delete reqAdditionalOptFormData[rec];
-        }
-      });
-    if ((routingBillCarrierName == "FedEx" || routingBillCarrierName == 'UPS') && Object.keys(this.returnLabel).length) {
-
-      if (this.additionalOptionsFormData?.returnLabel) {
-        ShipmentSpecialServiceTypes = ['RETURN'];
-        ShipmentLevelSpecialServices = {
-          "RETURN_SHIPMENT_merchantPhoneNumber": "9999999999",
-          "RETURN_SHIPMENT_allowedSpecialService": "SATURDAY_DELIVERY",
-          "RETURN_SHIPMENT_reason": "111",
-          "RETURN_SHIPMENT_shipDatestamp": "111",
-          "RETURN_SHIPMENT_trackingNumber": "",
-          "RETURN_SHIPMENT_returnType": "PRINT_RETURN_LABEL"
-        }
-      } else {
-        ShipmentSpecialServiceTypes = [];
-        ShipmentLevelSpecialServices = {}
-      }
-    }
-    if(routingBillCarrierName == 'DHL'){
-      ShipmentLevelSpecialServices = {...this.additionalOptionsFormData};
-      delete ShipmentLevelSpecialServices.returnLabel;
-    }
-    ShipmentLevelSpecialServices = {...ShipmentLevelSpecialServices,...reqAdditionalOptFormData,...requiredSpecServices};
-    payload = {
-      HeaderInfo: {
-        FeederSystem: dashboardData?.FeederSystem ?? '',
-        DocumentNumber: dashboardData?.DocumentNumber ?? '',
-        DocumentType: dashboardData?.DocumentType ?? '',
-        ShipDate: dashboardData?.ShipDate ?? '',
-        CreatedDate: todayDate,
-        ShipmentType: dashboardData?.ShipmentType ?? '',
-        Location: dashboardData?.Location ?? '',
-        ERP: dashboardData?.ERP ?? '',
-        TotalWeight: dashboardData?.TotalWeight ?? '',
-        InsuranceAmount: additionalInfoData?.InsuranceAmount ?? '',
-        InsuranceCurrency: additionalInfoData?.InsuranceCurrency ?? '',
-        Currency: additionalInfoData?.Currency ?? '',
-        Incoterm: additionalInfoData?.IncoTerm ?? '',
-        Notes: additionalInfoData?.Notes ?? '',
-        Description: additionalInfoData?.Description ?? '',
-        IsDutiable: IsDutiable ?? false,
-        SONumber: additionalInfoData?.SONo ?? '',
-        PONumber: additionalInfoData?.PONo ?? '',
-        // Invoices : dashboardData?.Invoices ?? '',
-        // IsConsolidation : dashboardData?.IsConsolidation ?? false,
-        // ConsolidationId : dashboardData?.ConsolidationId ?? false,
-      },
-      CompanyId: this.userContext?.CompanyId,
-      ShipTo: {
-        COMPANY: shipToFromData?.ShipTo?.COMPANY ?? null,
-        CONTACT: shipToFromData?.ShipTo?.CONTACT ?? null,
-        ADDRESS_LINE1: shipToFromData?.ShipTo?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: shipToFromData?.ShipTo?.ADDRESS_LINE2 ?? 'test',
-        ADDRESS_LINE3: shipToFromData?.ShipTo?.ADDRESS_LINE3 ?? null,
-        CITY: shipToFromData?.ShipTo?.CITY ?? null,
-        STATE: shipToFromData?.ShipTo?.STATE ?? null,
-        ZIPCODE: shipToFromData?.ShipTo?.ZIPCODE ?? null,
-        COUNTRY: shipToFromData?.ShipTo?.COUNTRY ?? null,
-        PHONE: shipToFromData?.ShipTo?.PHONE ?? null,
-        EMAIL: shipToFromData?.ShipTo?.EMAIL ?? null,
-        TAXID: null,
-        VAT: null,
-        EORI: null,
-        LocationType: null,
-      },
-      SoldTo: {
-        COMPANY: shipToFromData?.ShipTo?.COMPANY ?? null,
-        CONTACT: shipToFromData?.ShipTo?.CONTACT ?? null,
-        ADDRESS_LINE1: shipToFromData?.ShipTo?.ADDRESS_LINE1 ?? null,
-        ADDRESS_LINE2: shipToFromData?.ShipTo?.ADDRESS_LINE2 ?? 'test',
-        ADDRESS_LINE3: shipToFromData?.ShipTo?.ADDRESS_LINE3 ?? null,
-        CITY: shipToFromData?.ShipTo?.CITY ?? null,
-        STATE: shipToFromData?.ShipTo?.STATE ?? null,
-        ZIPCODE: shipToFromData?.ShipTo?.ZIPCODE ?? null,
-        COUNTRY: shipToFromData?.ShipTo?.COUNTRY ?? null,
-        PHONE: shipToFromData?.ShipTo?.PHONE ?? null,
-        EMAIL: shipToFromData?.ShipTo?.EMAIL ?? null,
-        TAXID: null,
-        VAT: null,
-        EORI: null,
-        LocationType: null,
-      },
-      Items: dataFromShipRequest?.Items,
-      Packages:
-        packNowData?.map((pkg) => ({
-          ItemsInfo:
-            pkg?.ItemsInfo?.map((item) => ({
-              ItemNo: item?.ItemNo || item?.product || item?.ProductNo || '',
-              ProductNo: item?.product || item?.ProductNo || '',
-              Description: item?.description || item?.Description || '',
-              IsDG: item?.isDG ?? null,
-              UnitCost: item?.unitCost || item?.UnitCost || '',
-              UnitWeight: item?.UnitWeight || '',
-              Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
-              HTSCode: item?.HTSCode ?? '',
-              ECCN: item?.ECCN ?? '',
-              UN: item?.UN ?? '',
-              Class: item?.Class || this.staticLTLClass,
-              NMFC: item?.NMFC ?? '',
-              CountryofMFR: item?.CountryofMFR ?? '',
-              Currency: item?.Currency ?? '',
-              Category: item?.Category ?? '',
-              LicenseNo: item?.LicenseNo ?? '',
-              IsSerial: item?.IsSerial ?? null,
-              IsBatch: item?.IsBatch ?? null,
-              IsStackable: item?.IsStackable ?? null,
-              IsActive: item?.IsActive ?? true,
-              LocationId: item?.LocationId ?? '',
-              UOM: item?.UOM ?? 'LB',
-              id: item?.id ?? 1,
-              Sno: item?.Sno ?? 1,
-              Quantity: item?.Quantity || item?.totalQuantity ||  '',
-              Partial: item?.Partial || item?.partialQuantity || '',
-              Balance: item?.Balance || item?.balanceQuantity || '',
-            })) ?? [],
-          SpecialServices: pkg?.SpecialServices ?? {},
-          Weightunits: pkg?.WeightUnits || 'LBS',
-          DimensionUnits: pkg?.dimensionUnits || 'IN',
-          Sno: pkg?.Sno ?? 1,
-          HU: pkg?.HU ?? null,
-          Weight: pkg?.Weight ?? '',
-          Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
-          PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
-        })) ?? [],
-      ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
-      id: packNowData?.id ?? '',
-      shiprequest_id: this.selectedOrder?.shiprequest_id ?? '',
-      ShipmentSpecialServiceTypes:
-        packNowData?.ShipmentSpecialServiceTyeps || ShipmentSpecialServiceTypes,
-      ShipmentLevelSpecialServices: packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
-      InternationalDetails:  IsDutiable ? this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}) : {},
+    
+    let shipFromAddr = {
+      CITY: 'Harrison',
+      STATE: 'AR',
+      ZIPCODE: '72601',
     };
-    // Conditionally adding consolidation-related fields if they exist in dashboardData
-if (dashboardData?.Invoices) {
-  payload.HeaderInfo.InvoiceNumber = dashboardData.Invoices;
-}
-
-if (dashboardData?.IsConsolidation !== undefined) {
-  this.checkisConsolidation = dashboardData.IsConsolidation;
-  payload.HeaderInfo.IsConsolidation = dashboardData.IsConsolidation;
-}
-
-if (dashboardData?.ConsolidationId) {
-  payload.HeaderInfo.ConsolidationId = dashboardData.ConsolidationId;
-  payload.HeaderInfo.DocumentNumber = dashboardData.ConsolidationId;
-
-}
-    const CarrierDetails = {
-      Carrier: routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName ?? '',
-      CarrierType: routingAndBillingData?.CarrierDetails?.Carrier?.CarrierType ?? '',
-      ServiceName: routingAndBillingData?.CarrierDetails?.ServiceName ?? '',
-      PaymentType: routingAndBillingData?.CarrierDetails?.PaymentType?.value ?? '',
-      ShippingAccount: shipAcc || routingAndBillingData?.CarrierDetails?.ShippingAccount || '',
-      BillingAccount: routingAndBillingData?.CarrierDetails?.BillingAccount || billingAcc,
-      BillingCountry: routingAndBillingData?.CarrierDetails?.BillingCountry ?? '',
-      BillingZipCode: routingAndBillingData?.CarrierDetails?.BillingZipCode ?? '',
-      Reference1: additionalInfoData?.InvoiceNo ?? '',
-      Reference2: additionalInfoData?.PONo ?? '',
-      Reference3: routingAndBillingData?.CarrierDetails?.Reference3 ?? '',
-      Reference4: routingAndBillingData?.CarrierDetails?.Reference4 ?? '',
-      Note: routingAndBillingData?.CarrierDetails?.Note ?? '',
-      UserId: routingAndBillingData?.CarrierDetails?.UserId ?? '',
-      Password: routingAndBillingData?.CarrierDetails?.Password ?? '',
-      AccessKey: routingAndBillingData?.CarrierDetails?.AccessKey || accessKey,
-      ConnectionType: routingAndBillingData?.CarrierDetails?.ConnectionType ?? '',
-      CostCenterName: routingAndBillingData?.CarrierDetails?.CostCenterName ?? '',
-      ShipURL: routingAndBillingData?.CarrierDetails?.ShipURL ?? '',
-      TrackURL: routingAndBillingData?.CarrierDetails?.TrackURL ?? '',
-      RateURL: routingAndBillingData?.CarrierDetails?.RateURL ?? '',
-      VoidURL: routingAndBillingData?.CarrierDetails?.VoidURL ?? '',
-      ShipfromCountry: routingAndBillingData?.CarrierDetails?.ShipfromCountry ?? '',
-      ShipToCountry: routingAndBillingData?.CarrierDetails?.ShipToCountry ?? '',
-      ERPCarrierID: routingAndBillingData?.CarrierDetails?.ERPCarrierID ?? '',
-      MeterId: routingAndBillingData?.CarrierDetails?.MeterId ?? '',
-    };
-    let ShipFrom = returnLableFlag ? returnLabelPopupData : {
-      COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
-      CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
-      ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
-      ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
-      ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
-      CITY: shipToFromData?.ShipFrom?.CITY ?? null,
-      STATE: shipToFromData?.ShipFrom?.STATE ?? null,
-      ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
-      COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
-      PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
-      EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
-      TAXID: null,
-      VAT: null,
-      EORI: null,
-      LocationType: null,
-      
-    }
-
-    const shipperData = DashboardTableData.find(item=> item.partnerType == 'Shipper');
-    let Shipper = {
-      COMPANY: shipperData?.company ?? null,
-      CONTACT: shipperData?.contact ?? null,
-      ADDRESS_LINE1: shipperData?.addressLine1 ?? null,
-      ADDRESS_LINE2: shipperData?.addressLine2 ?? null,
-      ADDRESS_LINE3: shipperData?.addressLine3 ?? null,
-      CITY: shipperData?.city ?? null,
-      STATE: shipperData?.state ?? null,
-      ZIPCODE: shipperData?.zipcode ?? null,
-      COUNTRY: shipperData?.country ?? null,
-      PHONE: shipperData?.phone ?? null,
-      EMAIL: shipperData?.email ?? null,
-      TAXID: null,
-      VAT: null,
-      EORI: null,
-      LocationType: null,
-    }
-    payload = { ...payload, CarrierDetails, ShipFrom,Shipper };
-    if (this.autoPackEnabled) {
-      if (dataFromShipRequest?.Packages.length === 0) {
-        this.packAllItems(dataFromShipRequest);
-
-        return;
-      }
-    }
+    let payload = this.makePayload();
     // If both aut    console.log(this.autoPackEnabled);
     if (this.validateData(payload)) {
       // If autoScan is enabled, call autoScan()
@@ -1197,6 +994,7 @@ if (dashboardData?.ConsolidationId) {
     this.isShippedRecord = false;
     this.checkStatus='';
     this.migrateTab("Ship From / To");
+    this.saveShipmentBtnName = 'Save';
   }
   displayErrorsSequentially(messages: string[]): void {
     if (messages.length === 0) return;
@@ -1894,4 +1692,267 @@ private updateMinFreight() {
     return internationalDetails;
   }
 
+  makePayload(saveShipmentFlag:boolean = false){
+    let dataFromShipRequest = this.rowDataFromShipRequest.getShipFromData();
+    let packageClass = '', accessKey = '';
+    const dashboardData : any = this.dashboardHeaderComponent.getFormValues();
+    console.log("dashboardData",dashboardData);
+    const shipToFromData = this.shipToFromComponent.getFormValues();
+    const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
+    const packNowData = this.shipNowPackComponent.getFormValues();
+    const internationalData = this.internationalDetailsComponent.getFormValues();
+    const internationalAddInfoData = this.internationalDetailsComponent.InternationalAddInfo;
+    const additionalOptionsFormData = this.RoutingBillingComponent.additionalOptionsFormData;
+    const ItemsData = this.shipNowPackComponent.getItemsValues();
+    const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
+    const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
+    const DashboardTableData = this.sharedService.getDashboardTableDetail();
+    const todayDate = new Date().toISOString();
+    let billingAcc = '',
+      shipAcc = '',
+      routingBillCarrierName = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName;
+    let ShipmentSpecialServiceTypes = [],
+      ShipmentLevelSpecialServices:any = {},
+      payload: any = {},
+      returnLabelPopupData = this.additionalOptPopupData?.returnLabel || {},
+      returnLableFlag = (this.additionalOptionsFormData?.returnLabel && Object.keys(returnLabelPopupData).length) ? true : false;
+      ShipmentLevelSpecialServices = {...additionalOptionsFormData};
+      delete ShipmentLevelSpecialServices.returnLabel;
+      let popupsData = this.additionalOptPopupData;
+      let requiredSpecServices = {},reqAdditionalOptFormData = {...this.additionalOptionsFormData};
+      Object.keys(popupsData).length && Object.keys(popupsData).forEach(rec=>{
+        if(this.additionalOptionsFormData?.[rec]){
+          requiredSpecServices[rec] = popupsData[rec];
+          delete reqAdditionalOptFormData[rec];
+        }
+      });
+    if ((routingBillCarrierName == "FedEx" || routingBillCarrierName == 'UPS') && Object.keys(this.returnLabel).length) {
+
+      if (this.additionalOptionsFormData?.returnLabel) {
+        ShipmentSpecialServiceTypes = ['RETURN'];
+        ShipmentLevelSpecialServices = {
+          "RETURN_SHIPMENT_merchantPhoneNumber": "9999999999",
+          "RETURN_SHIPMENT_allowedSpecialService": "SATURDAY_DELIVERY",
+          "RETURN_SHIPMENT_reason": "111",
+          "RETURN_SHIPMENT_shipDatestamp": "111",
+          "RETURN_SHIPMENT_trackingNumber": "",
+          "RETURN_SHIPMENT_returnType": "PRINT_RETURN_LABEL"
+        }
+      } else {
+        ShipmentSpecialServiceTypes = [];
+        ShipmentLevelSpecialServices = {}
+      }
+    }
+    if(routingBillCarrierName == 'DHL'){
+      ShipmentLevelSpecialServices = {...this.additionalOptionsFormData};
+      delete ShipmentLevelSpecialServices.returnLabel;
+    }
+    ShipmentLevelSpecialServices = {...ShipmentLevelSpecialServices,...reqAdditionalOptFormData,...requiredSpecServices};
+    payload = {
+      HeaderInfo: {
+        FeederSystem: dashboardData?.FeederSystem ?? '',
+        DocumentNumber: dashboardData?.DocumentNumber ?? '',
+        DocumentType: dashboardData?.DocumentType ?? '',
+        ShipDate: dashboardData?.ShipDate ?? '',
+        CreatedDate: todayDate,
+        ShipmentType: dashboardData?.ShipmentType ?? '',
+        Location: dashboardData?.Location ?? '',
+        ERP: dashboardData?.ERP ?? '',
+        TotalWeight: dashboardData?.TotalWeight ?? '',
+        InsuranceAmount: additionalInfoData?.InsuranceAmount ?? '',
+        InsuranceCurrency: additionalInfoData?.InsuranceCurrency ?? '',
+        Currency: additionalInfoData?.Currency ?? '',
+        Incoterm: additionalInfoData?.IncoTerm ?? '',
+        Notes: additionalInfoData?.Notes ?? '',
+        Description: additionalInfoData?.Description ?? '',
+        IsDutiable: IsDutiable ?? false,
+        SONumber: additionalInfoData?.SONo ?? '',
+        PONumber: additionalInfoData?.PONo ?? '',
+        // Invoices : dashboardData?.Invoices ?? '',
+        // IsConsolidation : dashboardData?.IsConsolidation ?? false,
+        // ConsolidationId : dashboardData?.ConsolidationId ?? false,
+      },
+      CompanyId: this.userContext?.CompanyId,
+      ShipTo: {
+        COMPANY: shipToFromData?.ShipTo?.COMPANY ?? null,
+        CONTACT: shipToFromData?.ShipTo?.CONTACT ?? null,
+        ADDRESS_LINE1: shipToFromData?.ShipTo?.ADDRESS_LINE1 ?? null,
+        ADDRESS_LINE2: shipToFromData?.ShipTo?.ADDRESS_LINE2 ?? 'test',
+        ADDRESS_LINE3: shipToFromData?.ShipTo?.ADDRESS_LINE3 ?? null,
+        CITY: shipToFromData?.ShipTo?.CITY ?? null,
+        STATE: shipToFromData?.ShipTo?.STATE ?? null,
+        ZIPCODE: shipToFromData?.ShipTo?.ZIPCODE ?? null,
+        COUNTRY: shipToFromData?.ShipTo?.COUNTRY ?? null,
+        PHONE: shipToFromData?.ShipTo?.PHONE ?? null,
+        EMAIL: shipToFromData?.ShipTo?.EMAIL ?? null,
+        TAXID: null,
+        VAT: null,
+        EORI: null,
+        LocationType: null,
+      },
+      SoldTo: {
+        COMPANY: shipToFromData?.ShipTo?.COMPANY ?? null,
+        CONTACT: shipToFromData?.ShipTo?.CONTACT ?? null,
+        ADDRESS_LINE1: shipToFromData?.ShipTo?.ADDRESS_LINE1 ?? null,
+        ADDRESS_LINE2: shipToFromData?.ShipTo?.ADDRESS_LINE2 ?? 'test',
+        ADDRESS_LINE3: shipToFromData?.ShipTo?.ADDRESS_LINE3 ?? null,
+        CITY: shipToFromData?.ShipTo?.CITY ?? null,
+        STATE: shipToFromData?.ShipTo?.STATE ?? null,
+        ZIPCODE: shipToFromData?.ShipTo?.ZIPCODE ?? null,
+        COUNTRY: shipToFromData?.ShipTo?.COUNTRY ?? null,
+        PHONE: shipToFromData?.ShipTo?.PHONE ?? null,
+        EMAIL: shipToFromData?.ShipTo?.EMAIL ?? null,
+        TAXID: null,
+        VAT: null,
+        EORI: null,
+        LocationType: null,
+      },
+      Items: dataFromShipRequest?.Items,
+      Packages:
+        packNowData?.map((pkg) => ({
+          ItemsInfo:
+            pkg?.ItemsInfo?.map((item) => ({
+              ItemNo: item?.ItemNo || item?.product || item?.ProductNo || '',
+              ProductNo: item?.product || item?.ProductNo || '',
+              Description: item?.description || item?.Description || '',
+              IsDG: item?.isDG ?? null,
+              UnitCost: item?.unitCost || item?.UnitCost || '',
+              UnitWeight: item?.UnitWeight || '',
+              Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
+              HTSCode: item?.HTSCode ?? '',
+              ECCN: item?.ECCN ?? '',
+              UN: item?.UN ?? '',
+              Class: item?.Class || this.staticLTLClass,
+              NMFC: item?.NMFC ?? '',
+              CountryofMFR: item?.CountryofMFR ?? '',
+              Currency: item?.Currency ?? '',
+              Category: item?.Category ?? '',
+              LicenseNo: item?.LicenseNo ?? '',
+              IsSerial: item?.IsSerial ?? null,
+              IsBatch: item?.IsBatch ?? null,
+              IsStackable: item?.IsStackable ?? null,
+              IsActive: item?.IsActive ?? true,
+              LocationId: item?.LocationId ?? '',
+              UOM: item?.UOM ?? 'LB',
+              id: item?.id ?? 1,
+              Sno: item?.Sno ?? 1,
+              Quantity: item?.Quantity || item?.totalQuantity ||  '',
+              Partial: item?.Partial || item?.partialQuantity || '',
+              Balance: item?.Balance || item?.balanceQuantity || '',
+            })) ?? [],
+          SpecialServices: pkg?.SpecialServices ?? {},
+          Weightunits: pkg?.WeightUnits || 'LBS',
+          DimensionUnits: pkg?.dimensionUnits || 'IN',
+          Sno: pkg?.Sno ?? 1,
+          HU: pkg?.HU ?? null,
+          Weight: pkg?.Weight ?? '',
+          Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
+          PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
+        })) ?? [],
+      ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
+      id: packNowData?.id ?? '',
+      shiprequest_id: this.selectedOrder?.shiprequest_id ?? '',
+      ShipmentSpecialServiceTypes:
+        packNowData?.ShipmentSpecialServiceTyeps || ShipmentSpecialServiceTypes,
+      ShipmentLevelSpecialServices: packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
+      InternationalDetails:  IsDutiable ? this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}) : {},
+    };
+    // Conditionally adding consolidation-related fields if they exist in dashboardData
+if (dashboardData?.Invoices) {
+  payload.HeaderInfo.InvoiceNumber = dashboardData.Invoices;
+}
+
+if (dashboardData?.IsConsolidation !== undefined) {
+  this.checkisConsolidation = dashboardData.IsConsolidation;
+  payload.HeaderInfo.IsConsolidation = dashboardData.IsConsolidation;
+}
+
+if (dashboardData?.ConsolidationId) {
+  payload.HeaderInfo.ConsolidationId = dashboardData.ConsolidationId;
+  payload.HeaderInfo.DocumentNumber = dashboardData.ConsolidationId;
+
+}
+    const CarrierDetails = {
+      Carrier: routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName ?? '',
+      CarrierType: routingAndBillingData?.CarrierDetails?.Carrier?.CarrierType ?? '',
+      ServiceName: routingAndBillingData?.CarrierDetails?.ServiceName ?? '',
+      PaymentType: routingAndBillingData?.CarrierDetails?.PaymentType?.value ?? '',
+      ShippingAccount: shipAcc || routingAndBillingData?.CarrierDetails?.ShippingAccount || '',
+      BillingAccount: routingAndBillingData?.CarrierDetails?.BillingAccount || billingAcc,
+      BillingCountry: routingAndBillingData?.CarrierDetails?.BillingCountry ?? '',
+      BillingZipCode: routingAndBillingData?.CarrierDetails?.BillingZipCode ?? '',
+      Reference1: additionalInfoData?.InvoiceNo ?? '',
+      Reference2: additionalInfoData?.PONo ?? '',
+      Reference3: routingAndBillingData?.CarrierDetails?.Reference3 ?? '',
+      Reference4: routingAndBillingData?.CarrierDetails?.Reference4 ?? '',
+      Note: routingAndBillingData?.CarrierDetails?.Note ?? '',
+      UserId: routingAndBillingData?.CarrierDetails?.UserId ?? '',
+      Password: routingAndBillingData?.CarrierDetails?.Password ?? '',
+      AccessKey: routingAndBillingData?.CarrierDetails?.AccessKey || accessKey,
+      ConnectionType: routingAndBillingData?.CarrierDetails?.ConnectionType ?? '',
+      CostCenterName: routingAndBillingData?.CarrierDetails?.CostCenterName ?? '',
+      ShipURL: routingAndBillingData?.CarrierDetails?.ShipURL ?? '',
+      TrackURL: routingAndBillingData?.CarrierDetails?.TrackURL ?? '',
+      RateURL: routingAndBillingData?.CarrierDetails?.RateURL ?? '',
+      VoidURL: routingAndBillingData?.CarrierDetails?.VoidURL ?? '',
+      ShipfromCountry: routingAndBillingData?.CarrierDetails?.ShipfromCountry ?? '',
+      ShipToCountry: routingAndBillingData?.CarrierDetails?.ShipToCountry ?? '',
+      ERPCarrierID: routingAndBillingData?.CarrierDetails?.ERPCarrierID ?? '',
+      MeterId: routingAndBillingData?.CarrierDetails?.MeterId ?? '',
+    };
+    let ShipFrom = returnLableFlag ? returnLabelPopupData : {
+      COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
+      CONTACT: shipToFromData?.ShipFrom?.CONTACT ?? null,
+      ADDRESS_LINE1: shipToFromData?.ShipFrom?.ADDRESS_LINE1 ?? null,
+      ADDRESS_LINE2: shipToFromData?.ShipFrom?.ADDRESS_LINE2 ?? 'test',
+      ADDRESS_LINE3: shipToFromData?.ShipFrom?.ADDRESS_LINE3 ?? null,
+      CITY: shipToFromData?.ShipFrom?.CITY ?? null,
+      STATE: shipToFromData?.ShipFrom?.STATE ?? null,
+      ZIPCODE: shipToFromData?.ShipFrom?.ZIPCODE ?? null,
+      COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
+      PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
+      EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+      TAXID: null,
+      VAT: null,
+      EORI: null,
+      LocationType: null,
+      
+    }
+
+    const shipperData = DashboardTableData.find(item=> item.partnerType == 'Shipper');
+    let Shipper = {
+      COMPANY: shipperData?.company ?? null,
+      CONTACT: shipperData?.contact ?? null,
+      ADDRESS_LINE1: shipperData?.addressLine1 ?? null,
+      ADDRESS_LINE2: shipperData?.addressLine2 ?? null,
+      ADDRESS_LINE3: shipperData?.addressLine3 ?? null,
+      CITY: shipperData?.city ?? null,
+      STATE: shipperData?.state ?? null,
+      ZIPCODE: shipperData?.zipcode ?? null,
+      COUNTRY: shipperData?.country ?? null,
+      PHONE: shipperData?.phone ?? null,
+      EMAIL: shipperData?.email ?? null,
+      TAXID: null,
+      VAT: null,
+      EORI: null,
+      LocationType: null,
+    }
+    payload = { ...payload, CarrierDetails, ShipFrom,Shipper };
+    if (this.autoPackEnabled && !saveShipmentFlag) {
+      if (dataFromShipRequest?.Packages.length === 0) {
+        this.packAllItems(dataFromShipRequest);
+      }
+    }
+    if(saveShipmentFlag && ItemsData.length>0){
+      payload.Items = ItemsData
+    }
+   return payload
+  }
+
+  saveShipment(){
+   let  payload = this.makePayload(true);
+   if (this.validateForm(payload, 'saveShipment')){
+   this.prepareAndSendShipRequest(payload, 'Open')
+   }
+  }
 }

@@ -1496,7 +1496,7 @@ export class DashboardHeaderComponent implements OnInit {
     nextWeekDate.setDate(currentDate.getDate() - 6);
 
     this.filterForm = this.fb.group({
-      locationid: [''],  // Default to id '1' (Venkat Inc)
+      locationid: [''],
       carrier: [''],
       fromdate: [nextWeekDate],
       todate: [currentDate],
@@ -4781,7 +4781,7 @@ splitByInvoiceNumber(jsonData: any): any[] {
     
     // Assign items to the current invoice
     newObject.Items = totalItems.slice(itemIndex, itemIndex + itemsPerInvoice);
-    itemIndex += itemsPerInvoice;
+  itemIndex += itemsPerInvoice;
 
     result.push(newObject);
   }

@@ -390,7 +390,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   ngOnInit(): void {
     this.retrieveStoredItem();
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
-
     this.sharedService.getShipmentData().subscribe(data => {
       if (data) {
         this.shipment = data;
@@ -416,7 +415,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             Id: response[i].id  // Store the ID for future reference
           });
         }
-
         this.products = [];
         this.addProductRow();
       }
@@ -477,9 +475,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         if (!exists) {
           this.Dimensions.unshift(defaultDimension);
         }
-        
         this.packagetypes = data.packagetypes;
-
         if (this.selectedProductRow == -1) {
           this.form.get('dimensions')?.setValue(value);
         }
@@ -936,50 +932,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   setFocus(i) {
 
   }
-  // deleteItem(item: any): void {
-  //   console.log(item);
-  //   // Prepare the payload for the DELETE request
-  //   const deletePayload = {
-  //     hideAddressBlock: false,
-  //     hideCarrierBlock: true,
-  //     defaultWorkCentre: "Y921",
-  //     defaultStorageBin: "GI-YDO1",
-  //     defaultwarehouse: "1710",
-  //     user: "venkat",
-  //     id: 10,  // Ensure this ID is dynamically set if needed
-  //     DocumntNo: "80000702",  // Ensure this document number is dynamically set if needed
-  //     HU: item.hu,  // Adjust as per your data structure
-  //     StockItemUUID: item.stockItemUUID,  // Adjust as per your data structure
-  //     Quantity: item.quantity || 1,  // Default quantity if not provided
-  //     AlternativeUnit: "PC",
-  //     HUCreateCount: 1,
-  //     DeleteQuantity: item.deleteQuantity || 6  // Default delete quantity if not provided
-  //   };
-
-  //   this.ShipNowService.deleteItems(deletePayload).subscribe((data) => {
-  //     const product = this.products.find(p => p.product === item.class);
-  //     console.log(product);
-  //     this.mapDataToProducts(item);
-  //     if (product) {
-  //       product.partialQuantity = 0;
-  //       // Update the balance quantity
-  //       product.balanceQuantity = (product.totalQuantity - (product.partialQuantity || 0));
-
-  //       // Reset the partial quantity
-  //     }
-
-  //     // Remove the item from packedItems
-  //     this.packedItems = this.packedItems.filter(p => p !== item);
-
-  //     // Optionally show a notification
-  //     this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Item deleted successfully!' });
-  //   }, (error) => {
-  //     // Show error toast
-  //     this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Failed to pack items. Please try again.', life: 3000 });
-  //   });
-
-  // }
-
+  
   selectProduct(product: any, i: number): void {
     console.log(product);
     // this.showOverlay = false;
@@ -1456,6 +1409,38 @@ if(!this.disableFieldsFlag){
     }
   }
   
+  getItemsValues() {
+    const validProducts = this.products
+      .filter(product =>
+        product.product &&
+        product.totalQuantity > 0 &&
+        product.description
+      )
+    let mappedProducts = [];
+    for (let i = 0; i < validProducts.length; i++) {
+      const newProduct = {
+        ProductNo: validProducts[i]['product'] ?? '',
+        Description: validProducts[i]['description'] ?? '',
+        epc: validProducts[i]['epc'] ?? '',
+        Dimension: validProducts[i]['dimension'],
+        Quantity: validProducts[i]['totalQuantity'] ?? 0,
+        partialQuantity: 0,
+        s: false,
+        IsDG: validProducts[i]['isDG'] ?? false,
+        UnitWeight: validProducts[i]?.unitWeight || '',
+        UnitCost: validProducts[i]?.unitCost || '',
+        HTSCode: validProducts[i]?.HTSCode || '',
+        CountryofMFR: validProducts[i]?.CountryofMFR || '',
+        UOM: validProducts?.[i]?.UOM || '',
+        Currency:  validProducts?.[i]?.Currency || '',
+        LicenseNo :  validProducts?.[i]?.LicenseNo  || '',
+        ECCN :  validProducts?.[i]?.ECCN  || '',
+      };
+      mappedProducts.push(newProduct);
+      }
+    return  mappedProducts;
+  }
+
   updateBalanceAfterPacking(product: Product, packedQuantity: number): void {
     // Update the balance quantity after packing
     product.balanceQuantity = product.balanceQuantity - packedQuantity;
