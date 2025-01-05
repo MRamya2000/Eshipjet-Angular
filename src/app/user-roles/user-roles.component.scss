@@ -1561,3 +1561,14 @@ z-index: 1000;
 .checkbox-container p-checkbox {
   margin-right: 10px; /* Adjust margin as necessary */
 }
+
+.iconsdiv {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+}
+
+.refresh-icon:hover{
+  border-radius: 22px !important;
+  padding: 4px !important;
+}

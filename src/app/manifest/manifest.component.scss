@@ -394,3 +394,40 @@ svg.p-icon {
   :host ::ng-deep  .table>:not(caption)>*>* {
     padding: 0 !important; 
  }
+
+ .iconsdiv {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+  }
+  
+  .refresh-icon:hover{
+    border-radius: 22px !important;
+    padding: 4px !important;
+  }
+  
+  .icon-containers {
+   display: flex;
+   justify-content: space-between !important;
+  }
+  
+  .download-icon{
+  padding: 4px !important;
+  }
+  
+  .download-icon:hover{
+  border-radius: 22px !important;
+  padding: 4px !important;
+  }
+  
+  .icon-container img {
+  padding: 4px;
+  border-radius: 22px;
+  display: inline-block;
+  }
+  
+  .filter-icon:hover {
+  background-color:#e9ecef; 
+  border-radius: 22px !important;
+  padding: 4px !important;
+  }
