@@ -2187,9 +2187,8 @@ if(!this.disableFieldsFlag){
         });
       
         this.UpdatePallet(response, 'pack');
-        //this.sharedService.updateinternationalHU(this.packedPalletItems);
         this.dataService.setPackingPalletInfoData(this.packedPalletItems);
-        this.sharedService.updateinternationalHU(this.packedPalletItems);
+        // this.sharedService.updateinternationalHU(this.packedPalletItems);
         validBox.forEach(box=>{
          this.packedItems = this.packedItems.filter(item=>item.HU != box.HU )
         })
@@ -2264,7 +2263,7 @@ if(!this.disableFieldsFlag){
       }
       this.packedItems = [];
       this.dataService.setPackingPalletInfoData(this.packedPalletItems);
-      this.sharedService.updateinternationalHU(this.packedPalletItems);     
+      // this.sharedService.updateinternationalHU(this.packedPalletItems);     
     }, (error) => {
       // Show error toast
       this.warningPopup.showWarning('Failed to pack items. Please try again.');
