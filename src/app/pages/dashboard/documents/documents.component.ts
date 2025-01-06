@@ -60,37 +60,38 @@ contentType :any;
   const docType = product.docType;
   const contentType = product.contentType;
   const encodedLabel =  product.encodedLabel;
+  const docName =  product.docName;
+
 
   this.contentType = contentType;
 
   if (docType === 'PDF') {
-    if(docLabel !== undefined)
-    {
-      this.previewUrl = docLabel; // PDF file URL
-      this.isPdfDialogVisible = true; // Show the PDF dialog
-    }
-    else
-    {
-      this.previewUrl = `data:${contentType};base64,${encodedLabel}`;
-      this.isPdfDialogVisible = true; // Show the PDF dialog
-    }
-
-  } else if (docType === 'PNG' || docType === 'GIF' || docType === 'JPG') {
-    if (docLabel.startsWith('data:image')) {
-      // If the docLabel is a base64 string, assign it directly
-      this.isImageDialogVisible = true;
-      this.previewUrl = docLabel;
-    } else {
-      // Otherwise, format as base64
-      this.previewUrl = `data:${contentType};base64,${docLabel}`;
-      this.isImageDialogVisible = true;
-
-    }
+    this.handlePdfDocument(encodedLabel, docLabel, contentType,docName);
+  } else if (['PNG', 'GIF', 'JPG'].includes(docType)) {
+    this.handleImageDocument(docName, contentType,encodedLabel);
   } else {
     console.error('Unsupported document type:', docType);
   }
 }
 
+private handlePdfDocument(encodedLabel: any, docLabel: any, contentType: any,docName) {
+  if (docName) {
+    this.previewUrl = docName;
+   // this.safePdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(docName);
+  } else {
+    this.previewUrl = `data:${contentType};base64,${encodedLabel}`;
+  }
+  this.isImageDialogVisible = true;
+}
+
+private handleImageDocument(docName: string, contentType: string,encodedLabel) {
+  if (docName) {
+    this.previewUrl = docName;
+  } else {
+    this.previewUrl = `data:${contentType};base64,${encodedLabel}`;
+  }
+  this.isImageDialogVisible = true;
+}
 
 
 downloadDocument(encodedLabel: string, description: string, docType: string) {
