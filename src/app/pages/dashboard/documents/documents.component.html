@@ -48,30 +48,6 @@
     </p-table>
     
   <!-- Dialog for PDF Preview -->
-  <p-dialog [(visible)]="isPdfDialogVisible" showHeader="false" [modal]="true"
-  [style]="{'width': '30%','margin-top':'-5px !important'}" styleClass="p-fluid" class="labeldialog" (onHide)="onPdfDialogHide()">
-  <div class="sidebar-header">
-    <h3 class="ml-3">{{ contentType === 'Label' ? 'Carrier Label' : contentType}}</h3>
-    <button type="button" pButton icon="pi pi-times" (click)="onPdfDialogHide()"
-        class="ui-button-secondary ui-button-sm hoverbtn close-btn mr-3"></button>
-    <!-- <div class="close-icon-container-small" (click)="onPdfDialogHide()">
-      <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
-    </div>  -->
-    <!-- <button type="button" pButton icon="pi pi-times" (click)="onPdfDialogHide()"
-      class="ui-button-secondary ui-button-sm close-button mr-3"></button> -->
-  </div>
-      <div>
-        <div style="width: 100%; display: flex; align-items: center; justify-content: center;margin-top: -10px;">
-          <img *ngIf="isImageDialogVisible" [src]="previewUrl" />
-          <div style="width: 60vh; object-fit: contain;" >
-            <app-pdf-viewer *ngIf="isPdfDialogVisible" [src]="previewUrl"></app-pdf-viewer>
-          </div>
-        </div>
-        <!-- <iframe *ngIf="isPdfDialogVisible" [src]="previewUrl" style="width: 100%; height:90vh"></iframe> -->
-       
-
-      </div>
-    </p-dialog>
     <!-- Dialog for Image Preview -->
     <p-dialog  [(visible)]="isImageDialogVisible" showHeader="false" [modal]="true" 
     [style]="{'width': '30%','margin-top':'-5px !important'}" styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
@@ -83,9 +59,9 @@
         <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
       </div>  -->
     </div> 
-    <div style="width: 100%; display: flex; align-items: center; justify-content: center;">
-        <img *ngIf="isImageDialogVisible" [src]="previewUrl" style="width: 53vh; object-fit: contain;" />
-      </div>
+    <div>
+      <app-pdf-viewer *ngIf="previewUrl" [src]="previewUrl"></app-pdf-viewer>
+    </div>
     </p-dialog>
   </ng-container>
     
