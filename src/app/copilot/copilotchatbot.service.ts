@@ -679,7 +679,7 @@ export class CopilotchatbotService {
     // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
   }
   conversationLabelLoad(bot, data, msg) {
-    this.imagecode = 'data:image/png;base64,' + data.label;
+    //this.imagecode = 'data:image/png;base64,' + data.label;
 
     this.conversation.next([
       new Message(
@@ -687,9 +687,9 @@ export class CopilotchatbotService {
         {
           contentType: data.type, // The type is already 'LABEL'
           docType: 'PNG', // Assuming the docType is PNG, adjust as needed
-          content: this.imagecode,
+          content: data.label,
           copilotInputMsg: msg,
-          
+          previewUrl: data.label,
           successLabel: [
             {
               shippingDocuments: [
@@ -1213,6 +1213,7 @@ export class CopilotchatbotService {
                           contentType: data.type, // The type is already 'LABEL'
                           docType: 'PNG', // Assuming the docType is PNG, adjust as needed
                           encodedLabel: data.label, // Use the base64-encoded string from the API
+                          previewUrl: data.docName
                         },
                       ],
                     },
@@ -1232,6 +1233,7 @@ export class CopilotchatbotService {
                   docType: 'PNG', // Assuming the docType is PNG, adjust as needed
                   encodedLabel: data.label, // Use the base64-encoded string from the API
                   copilotInputMsg: msg,
+                  previewUrl: data.docName
                 },
                 'shipping-label'
               ),

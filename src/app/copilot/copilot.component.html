@@ -38,26 +38,13 @@
           <!-- Image Message -->
           <div *ngIf="message.type === 'image'" class="image-message"
             [ngClass]="{'image-message-closed': !isSidebarOpen, 'image-message-open': isSidebarOpen}"
-            (click)="openDetailImage(message.content)">
+            (click)="message.content.docType !== 'PDF' && openDetailImage(message.content)">
             <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type != 'text')}">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
-            <!-- <img [src]="message.content" alt="Chatbot Image" /> -->
             <div>
-              <!-- Show image if docType is not PDF -->
-              <img *ngIf="message.content.docType !== 'PDF'" class="carrierlabel-img" [src]="message.content.content"
-                type="application/img" [ngStyle]="{ 'max-width': '45vw', 'max-height': '14vw' }" />
-                <shared-label-view *ngIf="message.content.previewUrl" [src]="message.content.previewUrl"></shared-label-view>
-                <!-- <shared-label-view *ngIf="message.content.docType && message.content.previewUrl" [src]="message.content.previewUrl"></shared-label-view> -->
-              <!-- Show PDF in iframe if docType is PDF -->
-              <iframe *ngIf="message.content.docType === 'PDF'" [src]="message.content.content" type="application/pdf" [ngStyle]="{ 'max-width': '45vw', 'max-height': '14vw', 'border': 'none' }"
-                class="carrierlabel-img">
-              </iframe>
-              <!-- <div *ngIf="message.content.docType === 'PDF'" class="pdf-container">
-                <canvas #pdfCanvas></canvas>
-                <button (click)="downloadPdf()">Download PDF</button>
-              </div> -->
-              <div class="download" (click)="downloadImage(message.content.content, (message.content.docType === 'PDF'? 'pdf':'image'), $event)">
+              <shared-label-view *ngIf="message.content.previewUrl" [src]="message.content.previewUrl"></shared-label-view>
+              <div class="download" *ngIf="message.content.docType !== 'PDF'" (click)="downloadImage(message.content.previewUrl, 'image', $event)">
                 <img *ngIf="!isDarkTheme()" src="../../assets/images/iconoir_download.png" alt="image download">
                 <img *ngIf="isDarkTheme()" src="../../assets/images/backdarkDownload.png" alt="image download">
               </div>
@@ -578,10 +565,10 @@
       <div class="ship-image" *ngIf="shipImageContent?.docType === 'PNG' || shipImageContent?.docType === 'GIF'">
         <img [src]="shipImageContent.content" alt="Chatbot Image" />
       </div>
-      <div class="ship-image" *ngIf="shipImageContent?.docType === 'PDF'">
+      <!-- <div class="ship-image" *ngIf="shipImageContent?.docType === 'PDF'">
         <iframe [src]="shipImageContent.content" type="application/pdf" class="carrierlabel-img"
           style="width: 100%; height: 100%; border: none; overflow: hidden;">
         </iframe>
-      </div>
+      </div> -->
     </div>
   </p-dialog>

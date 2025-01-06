@@ -1030,7 +1030,7 @@ body {
 }
 ::ng-deep .labelviewer{
   height:fit-content !important;
-  border:2px solid red;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 // .message-container-open {
 //   margin-bottom: 10px; /* Adds some space between messages */
