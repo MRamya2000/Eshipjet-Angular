@@ -854,3 +854,9 @@ td[rowspan] {
     align-items: center !important;
     justify-content: flex-end !important;
   }
+
+  .filter-icon:hover {
+    background-color: #e9ecef;
+    border-radius: 22px !important;
+    padding: 4px !important;
+}
