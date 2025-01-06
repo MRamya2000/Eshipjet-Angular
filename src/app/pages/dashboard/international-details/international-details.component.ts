@@ -166,7 +166,9 @@ export class InternationalDetailsComponent implements OnInit {
       }
       console.log(this.shipment);
       this.packedItems = []; // Reset packedItems
-      const internationalHU = this.shipment?.InternationalDetails;
+      const internationalHU = this.shipment?.InternationalDetails,
+            shipFrom = this.shipment.ShipFrom,
+            shipTo = this.shipment.ShipTo;
       this.InternationalAddInfo.INTDutiesTaxes = internationalHU?.INTDutiesTaxes ?? 'RECIPIENT';
       this.InternationalAddInfo.PayorZipCode = internationalHU?.PayorZipCode ?? '';
       this.InternationalAddInfo.ITNXTNSEDEEI = internationalHU?.ITNXTNSEDEEI ?? '';
@@ -185,6 +187,17 @@ export class InternationalDetailsComponent implements OnInit {
       this.InternationalAddInfo.CustomDecVal = internationalHU?.CustomDecVal ?? '';
       this.InternationalAddInfo.CompliStatement = internationalHU?.CompliStatement ?? '';
       this.InternationalAddInfo.DocumentsContentType = internationalHU?.DocumentsContentType ?? '';
+      if(shipFrom.COUNTRY !=shipTo.COUNTRY){
+        this.InternationalAddInfo.isDutiable = true;
+        this.isInternationalFlag = true;
+          if(this.EUCountriesList?.length && this.EUCountriesList?.includes(shipTo.COUNTRY) && this.EUCountriesList?.includes(shipFrom.COUNTRY)) {
+            this.InternationalAddInfo.isDutiable = false;
+            this.isInternationalFlag = false;
+          }
+      }else{
+        this.InternationalAddInfo.isDutiable = false;
+        this.isInternationalFlag = false;
+      }
 
       for (let i = 0; i < internationalHU?.ItemInfo?.length; i++) {
         const newPackItem = {

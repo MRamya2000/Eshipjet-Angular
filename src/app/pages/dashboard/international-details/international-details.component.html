@@ -99,6 +99,10 @@
       <input id="CompliStatement" type="text" pInputText [(ngModel)]="InternationalAddInfo.CompliStatement"  [disabled]="disableFieldsFlag" />
     </div>
 
+    <div class="field col-12 md:col-1">
+      <p-checkbox [binary]="true" inputId="isDutiable" [(ngModel)]="InternationalAddInfo.isDutiable"></p-checkbox>
+      <label for="isDutiable" class="mr-2">Dutiable</label>
+    </div>
     
 
   </div>
