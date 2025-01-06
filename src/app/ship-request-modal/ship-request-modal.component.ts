@@ -733,7 +733,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.shipment.CarrierDetails.PaymentType = 'Sender';
     this.shipment.ShipFrom.COUNTRY = 'US';
     this.shipment.ShipTo.COUNTRY = 'US';
-    //this.shipment.HeaderInfo.ShipDate = '';
     this.shipment.HeaderInfo.CreatedDate = new Date();
     this.shipment.HeaderInfo.category = 'P1';
     this.shipment.HeaderInfo.Requester = 'Myself';
@@ -926,7 +925,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.shipment.CarrierDetails.PaymentType = 'Sender';
     this.shipment.ShipFrom.COUNTRY = 'US';
     this.shipment.ShipTo.COUNTRY = 'US';
-    //this.shipment.HeaderInfo.ShipDate = '';
     this.shipment.HeaderInfo.CreatedDate = new Date();
     this.shipment.HeaderInfo.category = 'P1';
     this.shipment.HeaderInfo.Requester = 'Myself';
@@ -935,7 +933,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   clear() {
     this.shipment = this.clearShip;
-    //this.shipment.HeaderInfo.ShipDate = '';
     const currentDate = new Date();
     this.shipment.HeaderInfo.ShipDate = this.datePipe.transform(currentDate, 'MM/dd/yyyy') || '';
     this.shipment.HeaderInfo.CreatedDate = new Date();
@@ -1071,12 +1068,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       }
     }
   }
-
-  //clear() {
-  //  this.shipment = this.clearShip;
-  //  this.shipment.HeaderInfo.ShipDate = new Date();
-  //  this.isdis = false;
-  //}
 
   //Save Ship Request Start
   validateFormshippingLabel() {
@@ -3758,25 +3749,23 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.shipment.CarrierDetails.ServiceName=ServiceName;
         this.mapItemFromPackage();
         this.products = [...this.shipment.Items, ...this.products];
+        this.shipment.HeaderInfo.ShipDate = this.datePipe.transform(this.shipment.HeaderInfo.ShipDate, 'MM/dd/yyyy');
         if (this.parameterId.toString().startsWith('View')) {
           this.isFooterButtonEnable = false;
           this.docNoDisplayFlag = true;
           this.disableAllFieldsFlag = true;
           this.isClearButtonEnable = true;
-
         }
         else if (this.parameterId.toString().startsWith('COPY')) {
           this.saveButtontitle = 'Save & New';
           this.shipment.HeaderInfo.CreatedDate = new Date();
-          this.shipment.HeaderInfo.ShipDate = this.datePipe.transform(this.shipment.HeaderInfo.ShipDate, 'MM/dd/yyyy');
           this.shipment.Packages = [];
           this.shipment.InternationalDetails = [];
           this.docNoDisplayFlag = false;
           delete this.shipment?.id;
           delete this.shipment?.HeaderInfo?.DocumentNumber;
           delete this.shipment?.shippingCharges;
-          delete this.shipment?.shippingDocuments;
-          
+          delete this.shipment?.shippingDocuments; 
         }
         else if (this.parameterId > -1) {
           this.saveButtontitle = 'Update'
