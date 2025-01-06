@@ -54,13 +54,13 @@
 
 <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
   <div class="filterSec col-12 pl-0 pr-0">
-    <div class="col icon-containers">
-      <div class="pl-0 pb-0">
+    <div class="icon-containers">
+      <div class="pl-0 pb-0 filtertop">
         <img class="filter-icon" src="assets/icon/filter.png" alt="download"
-          style="font-size: 18px; vertical-align: middle;" (click)="filterOverlay.toggle($event)" />
+          style="font-size: 18px; padding: 4px; vertical-align: middle;" (click)="filterOverlay.toggle($event)" />
       </div>
       <div class="col-8 flex" style="margin-right: 25%;">
-        <div class="col-2 p-0">
+        <div class="col-3 p-0">
           <div class="menu-dropdown-sec">
             <span><img src="../../assets/images/attchment-icon.png" class="attachmentimagecss" /></span>
             <p-dropdown class="custom-dropdown attachment-dropdown" filter="true" [options]="feederSystemOptions"
@@ -83,15 +83,12 @@
       </div>
       <div class="iconsdiv text-right pr-0 pb-0">
         <i class="fa fa-refresh refresh-icon" aria-hidden="true" style="font-size: 22px; margin-right: 6px; padding: 4px; vertical-align: middle;"></i>
-        <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
+        <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; padding: 4px; vertical-align: middle;" />
         <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
-          style="top: 18px; position: absolute; right: 20px;" (finalColumns)="receiveData($event)"
+           (finalColumns)="receiveData($event)"
           [ConfigKey]="ConfigKey"></app-col-config>
       </div>
     </div>
-
-
-
   </div>
 
   <app-config-table *ngIf="isDataLoaded" [displayedData]="shipments"

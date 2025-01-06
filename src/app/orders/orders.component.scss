@@ -263,7 +263,7 @@ label{
   border-radius: 4px 4px 4px 4px;
   margin-right: 17px !important;
   background: #ffffff !important;
-  height: 200px;
+  height: 182px;
 }
 
 
@@ -299,7 +299,7 @@ td.sticky-action {
 }
 
 :host ::ng-deep .p-datatable-wrapper{
-  height: 58vh;
+  height: 55vh;
 }
 
 :host ::ng-deep .p-overlaypanel .p-overlaypanel-content {
@@ -326,7 +326,7 @@ td.sticky-action {
   //   height: 100vh;
   // }
   :host ::ng-deep .p-datatable-wrapper{
-    height: 51vh;
+    height: 55vh;
   }
   ::ng-deep .gridCommonCss {
     border-radius: 4px !important;
@@ -861,7 +861,7 @@ td[rowspan] {
   
   .attachmentimagecss{
     position: absolute;
-    top: 6px;
+    top: 11px;
     left: 7px;
     z-index: 1;
   }
@@ -927,4 +927,7 @@ td[rowspan] {
   background-color:#e9ecef; 
   border-radius: 22px !important;
   padding: 4px !important;
+}
+.filtertop {
+  margin-top: 8px;
 }
