@@ -498,6 +498,10 @@ export class ShipNowComponent {
       this.warningPopup.showWarning('Enter Delivery/Shipment #');
       return false;
     }
+    if (!formValues?.Packages && type=='GetShippingRate') {
+      this.warningPopup.showWarning('Please create a package in the packs tab.');
+      return false;
+    }
     if (formValues?.IsDutiable && type!='GetShippingRate' && type!='saveShipment') {
       if (!this.validateInternationalForm(formValues)){
         return false;
