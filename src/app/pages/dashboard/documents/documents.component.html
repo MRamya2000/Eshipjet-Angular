@@ -1,4 +1,4 @@
-<!-- <app-pdf-viewer></app-pdf-viewer> -->
+<!-- <shared-label-view></shared-label-view> -->
 <ng-container *ngIf="(shippingDocuments != undefined && shippingDocuments.length > 0)">
 
   <p-table [value]="shippingDocuments" class="p-datatable-sm mt-3">
@@ -60,7 +60,7 @@
       </div>  -->
     </div> 
     <div>
-      <app-pdf-viewer *ngIf="previewUrl" [src]="previewUrl"></app-pdf-viewer>
+      <shared-label-view *ngIf="previewUrl" [src]="previewUrl"></shared-label-view>
     </div>
     </p-dialog>
   </ng-container>

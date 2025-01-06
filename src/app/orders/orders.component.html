@@ -219,7 +219,7 @@
       <div class="form-section py-0">
         <div class="carrier-info-card">
           <div>
-            <app-pdf-viewer *ngIf="(shippingDocuments && shippingDocuments.docType) && previewUrl" [src]="previewUrl"></app-pdf-viewer>
+            <shared-label-view *ngIf="(shippingDocuments && shippingDocuments.docType) && previewUrl" [src]="previewUrl"></shared-label-view>
           </div>
         </div>
       </div>

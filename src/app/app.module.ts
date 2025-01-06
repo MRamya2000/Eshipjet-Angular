@@ -203,7 +203,7 @@ import { SharedModule } from './shared/shared.module';
 
 import { ColorPickerModule } from 'ngx-color-picker';
 import { InvoiceAuditComponent } from './invoice-audit/invoice-audit.component';
-import { CustomPdfViewerComponent } from './shared/pdf-view/pdf-view.component';
+import { CustomPdfViewerComponent } from './shared/shared-label-view/shared-label-view.component';
 import { SharedPdfService } from './shared/shared-pdf.service';
 @NgModule({ 
   declarations: [
