@@ -476,11 +476,17 @@ td {
   border-radius:22px;
   display: inline-block;
 }
-
+.filter-icon{
+  padding: 4px;
+  border-radius: 22px;
+}
 .filter-icon:hover {
   background-color:#e9ecef; 
 }
-
+.download-icon{
+  padding: 4px;
+  border-radius: 22px;
+}
 .download-icon:hover {
   background-color: #e9ecef;
 }

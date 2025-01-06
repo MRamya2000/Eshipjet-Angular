@@ -80,7 +80,7 @@
                                 
                         <div class="grid m-0">
                             <div class="col-4 pb-0 pl-0 pr-0">
-                                <label class="lbl-css" for="ordertype"> Order Type</label>
+                                <label class="lbl-css float-end" for="ordertype"> Order Type</label>
                             </div>
                             <div class="col-8 pl-0 pr-0">
                                 <p-dropdown id="ordertype" [filter]="true" [options]="OrderTypes" optionLabel="value" optionValue="value"
@@ -108,7 +108,7 @@
                             <div class="col-6 pb-0 pt-0">
                         <div class="grid m-0">
                             <div class="col-4 pb-0 pl-0">
-                                <label class="lbl-css" for="shipmenttype">Category</label>
+                                <label class="lbl-css float-end" for="shipmenttype">Category</label>
                             </div>
                             <div class="col-8 pl-0 pr-0">
                                 <p-dropdown id="shipmenttype" [options]="categoryOptions" [filter]="true"
@@ -703,7 +703,7 @@
                             </div>
                         </div>
                     </div>
-
+                    <div style="clear: both;"></div>
 
                     <app-dialog-table *ngIf="dimensionOptionsTable.length > 0" [displayedData]="allProducts" [sharedViewFunction]="selectProduct.bind(this)"
                         [snoFlag]="false" [dimensions]="dimensionOptionsTable" [columns]="productInformationcolumns"></app-dialog-table>

@@ -247,9 +247,12 @@
 .popupitem{
   display: flex;
   flex-direction: column;
-  margin-top: 12px;
+  margin-top: 9px;
   width:49%;
   padding-left: 0 !important;
+}
+::ng-deep .hdDateFiled > .p-element > .p-calendar{
+  width: 100% !important;
 }
 .equalTwo{
   width:49%;
@@ -375,7 +378,9 @@
   padding-bottom: 0.5rem;
   box-shadow: none !important;
 }
-
+.addinfo{
+  margin-top: -10px !important;
+}
 .poup-content {
     background: #fff !important;
     border-radius: 4px !important;
