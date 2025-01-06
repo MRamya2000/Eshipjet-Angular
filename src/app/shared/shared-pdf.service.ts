@@ -9,7 +9,7 @@ export class SharedPdfService {
 
   constructor() { 
     // Set the base URL from the environment configuration
-    this.pdfBaseUrl = environment.pdfBaseUrl;
+    this.pdfBaseUrl = environment.shippingLabelBaseUrl;
   }
 
   // Method to get the base URL

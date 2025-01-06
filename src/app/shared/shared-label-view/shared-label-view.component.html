@@ -47,6 +47,14 @@
       <i class="pi pi-search-plus" style="cursor: pointer; margin-right: 10px;" (click)="zoomIn()" title="Zoom In"></i>
       <i class="pi pi-search-minus" style="cursor: pointer; margin-right: 10px;" (click)="zoomOut()" title="Zoom Out"></i>
       <i class="pi pi-refresh" style="cursor: pointer; margin-right: 10px;" (click)="resetZoom()" title="Reset Zoom"></i>
+      <i class="pi pi-download" 
+      style="cursor: pointer; margin-right: 10px;" 
+      (click)="downloadPdf(previewUrl)" 
+      title="Download PDF"></i>
+      <i class="pi pi-print" 
+      style="cursor: pointer; margin-right: 10px;" 
+      (click)="printPdf()" 
+      title="Print PDF"></i>
     </div>
     <div>
       <input type="text" class="p-inputtext p-component" [(ngModel)]="searchQuery" (ngModelChange)="onSearchQueryChange()" placeholder="Search keyword" style="width: 200px;" />
@@ -74,7 +82,7 @@
     </div>
   </ng-template>
 
-  <div *ngIf="getFileExtension(previewUrl) === 'pdf' && showToolbar" style="display: flex; justify-content: center; padding: 10px; background: #f0f0f0; border-top: 1px solid #ddd; margin-top: -12px; align-items: center;">
+  <div *ngIf="getFileExtension(previewUrl) === 'pdf' && showToolbar" style="display: flex; justify-content: center; padding: 10px; background: #f0f0f0; border-top: 1px solid #ddd; margin-top: -2rem; align-items: center;position: sticky;">
     <i class="pi pi-angle-left" style="cursor: pointer; margin-right: 10px;" (click)="previousPage()" title="Previous Page"></i>
     <span style="margin: 0 10px;">Page {{ currentPage }} of {{ totalPages }}</span>
     <i class="pi pi-angle-right" style="cursor: pointer; margin-left: 10px;" (click)="nextPage()" title="Next Page"></i>
