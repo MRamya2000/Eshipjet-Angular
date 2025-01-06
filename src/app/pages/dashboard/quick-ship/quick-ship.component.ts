@@ -1012,30 +1012,78 @@ export class QuickShipComponent implements AfterViewInit {
   isImageDialogVisible : boolean = false;
   previewUrl :any;
   isPdfDialogVisible : boolean = false;
+  shippingDocuments : any;
   showLabel(shipRequest) {
     this.zIndexService.setZIndex(true);
     console.log(shipRequest.shippingDocuments);
     
-    let getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' || x.contentType === 'Label')[0];
-    
-    if (getLabel.docType === "PDF") {
-      console.log("here");
-      this.isPdfDialogVisible = true;
-      this.isImageDialogVisible = false;
-  
-      // Setting the base64 PDF data
-       this.previewUrl = this.getLabel?.docLabel;
-       this.isImageDialogVisible = true;
-    } else {
-      console.log(getLabel);
-      this.isPdfDialogVisible = false;
-      this.isImageDialogVisible = true;
-  
-      // Handle image case if needed
-      this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:image/png;base64,${getLabel.encodedLabel}`);
+   // let getLabel = shipRequest.shippingDocuments.filter(x => x.contentType === 'LABEL' || x.contentType === 'Label')[0];
+     // Filter shipping documents
+     const document = shipRequest.shippingDocuments?.find(
+      doc => doc.contentType?.toLowerCase() === 'label'
+    );
+    if (!document) {
+      console.error('No label document found in response');
+      return;
     }
+    this.shippingDocuments = document;
+  
+    // Handle document types
+    const { docType, docLabel, docName, contentType,encodedLabel } = this.shippingDocuments;
+  
+    if (docType === 'PDF') {
+      this.handlePdfDocument(encodedLabel, docLabel, contentType,docName);
+    } else if (['PNG', 'GIF', 'JPG'].includes(docType)) {
+      this.handleImageDocument(docName, contentType,encodedLabel);
+    } else {
+      console.error('Unsupported document type:', docType);
+    }
+  
+    // Trigger UI updates
+    // this.ngZone.run(() => {
+    //   this.displaybuyPopup = false;
+    //   this.displayLabel = true;
+    //   this.showSidebarOverlay = true;
+    // });
+  
+    
+    // if (getLabel.docType === "PDF") {
+    //   console.log("here");
+    //   this.isPdfDialogVisible = true;
+    //   this.isImageDialogVisible = false;
+  
+    //   // Setting the base64 PDF data
+    //    this.previewUrl = this.getLabel?.docLabel;
+    //    this.isImageDialogVisible = true;
+    // } else {
+    //   console.log(getLabel);
+    //   this.isPdfDialogVisible = false;
+    //   this.isImageDialogVisible = true;
+  
+    //   // Handle image case if needed
+    //   this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:image/png;base64,${getLabel.encodedLabel}`);
+    // }
   }
   getLabel : any;
+
+  private handlePdfDocument(encodedLabel: any, docLabel: any, contentType: any,docName) {
+    if (docName) {
+      this.previewUrl = docName;
+     // this.safePdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(docName);
+    } else {
+      this.previewUrl = `data:${contentType};base64,${encodedLabel}`;
+    }
+    this.isImageDialogVisible = true;
+  }
+  
+  private handleImageDocument(docName: string, contentType: string,encodedLabel) {
+    if (docName) {
+      this.previewUrl = docName;
+    } else {
+      this.previewUrl = `data:${contentType};base64,${encodedLabel}`;
+    }
+    this.isImageDialogVisible = true;
+  }
 
   downloadTemplate() {
     const link = document.createElement('a');

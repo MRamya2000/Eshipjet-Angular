@@ -720,16 +720,54 @@ export class OrdersComponent {
     }
     return actionItems;
   };
- 
+  shippingDocuments : any;
   showLabel(shipment){
     console.log(shipment.shippingDocuments);
     this.zIndexService.setZIndex(true);
-    this.getLabel = shipment.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0]
-    console.log(this.getLabel);
+    //this.getLabel = shipment.shippingDocuments.filter(x => x.contentType === 'LABEL' ||  x.contentType === 'Label')[0];
+    const document = shipment.shippingDocuments?.find(
+      doc => doc.contentType?.toLowerCase() === 'label'
+    );
+    if (!document) {
+      console.error('No label document found in response');
+      return;
+    }
+    this.shippingDocuments = document;
+  
+    // Handle document types
+    const { docType, docLabel, docName, contentType,encodedLabel } = this.shippingDocuments;
+  
+    if (docType === 'PDF') {
+      this.handlePdfDocument(encodedLabel, docLabel, contentType,docName);
+    } else if (['PNG', 'GIF', 'JPG'].includes(docType)) {
+      this.handleImageDocument(docName, contentType,encodedLabel);
+    } else {
+      console.error('Unsupported document type:', docType);
+    }
+  
+    // console.log(this.getLabel);
+    // this.isImageDialogVisible = true;
+    // this.showSidebarOverlay = true;
+    // this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${this.getLabel?.encodedLabel}`); // Assuming base64 encoding
+    // console.log("shippingDocuments",this.getLabel);
+  }
+  private handlePdfDocument(encodedLabel: any, docLabel: any, contentType: any,docName) {
+    if (docName) {
+      this.previewUrl = docName;
+     // this.safePdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(docName);
+    } else {
+      this.previewUrl = `data:${contentType};base64,${encodedLabel}`;
+    }
     this.isImageDialogVisible = true;
-    this.showSidebarOverlay = true;
-    this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(`data:application/pdf;base64,${this.getLabel?.encodedLabel}`); // Assuming base64 encoding
-    console.log("shippingDocuments",this.getLabel);
+  }
+  
+  private handleImageDocument(docName: string, contentType: string,encodedLabel) {
+    if (docName) {
+      this.previewUrl = docName;
+    } else {
+      this.previewUrl = `data:${contentType};base64,${encodedLabel}`;
+    }
+    this.isImageDialogVisible = true;
   }
 
   onImageDialogHide()
