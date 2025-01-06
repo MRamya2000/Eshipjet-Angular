@@ -427,4 +427,7 @@ export class InternationalDetailsComponent implements OnInit {
     }
     this.isInternationalFlag = shipFromCountry && shipToCountry ? !(this.EUCountriesList.includes(shipFromCountry) && this.EUCountriesList.includes(shipToCountry)) && shipFromCountry !== shipToCountry : false;
   }
+  dutiableChange(val){
+    this.isInternationalFlag = val;
+  }
 }

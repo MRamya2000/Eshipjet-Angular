@@ -100,7 +100,8 @@
     </div>
 
     <div class="field col-12 md:col-1">
-      <p-checkbox [binary]="true" inputId="isDutiable" [(ngModel)]="InternationalAddInfo.isDutiable"></p-checkbox>
+      <p-checkbox [binary]="true" inputId="isDutiable" [(ngModel)]="InternationalAddInfo.isDutiable"
+        (onChange)="dutiableChange(InternationalAddInfo.isDutiable)"></p-checkbox>
       <label for="isDutiable" class="mr-2">Dutiable</label>
     </div>
     
