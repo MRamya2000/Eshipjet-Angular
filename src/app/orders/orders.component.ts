@@ -331,7 +331,8 @@ export class OrdersComponent {
         "erp",
         "location",
         "carrierconfiguration",
-        'ordertypes'
+        "ordertypes",
+        "defaultconfiguration"
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
@@ -364,6 +365,8 @@ export class OrdersComponent {
       this.locationOption = data.location;
       this.locationData = data;
       const sortFilter =data.ordertypes.sort((a, b) => a.Name - b.Name);
+      this.gridFeederSystem = data?.defaultconfiguration?.[0]?.ConnectTo || '';
+      this.gridFilter = data?.defaultconfiguration?.[0]?.OrderType || '';
       this.filters =[{'Name': 'Select'}, ... sortFilter];
       let rowdata = data.location.filter((item: any) =>
         item.LocationId == data['xLocationId'])
