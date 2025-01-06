@@ -325,7 +325,7 @@ td {
 
 .icon-container {
   display: flex !important;
-  justify-content: space-between !important; /* Spreads items between both sides */
+  justify-content: flex-end !important; /* Spreads items between both sides */
   align-items: center !important;
 }
 
@@ -568,4 +568,15 @@ padding: 8px !important;
 }
 .p-inputswitch.p-focus .p-inputswitch-slider{
   box-shadow: none !important;
+}
+
+.refresh-icon:hover {
+  background-color: #e9ecef;
+  border-radius: 20px !important;
+  padding: 4px !important;
+}
+
+.icon-containers {
+  display: flex;
+  justify-content: space-between !important;
 }

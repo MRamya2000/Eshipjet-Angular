@@ -693,27 +693,65 @@ export class ShipRequestComponent implements OnInit {
     return actionItems;
   };
   getLabel:any;
-
+  shippingDocuments : any;
   showLabel(shipRequest) {
     console.log("shippingDocuments array", shipRequest.shippingDocuments);
     this.zIndexService.setZIndex(true);
     
     // Filter the correct label from the shipping documents
-    this.getLabel = shipRequest.shippingDocuments.filter(
-      x => x.contentType === 'LABEL' || x.contentType === 'Label'
-    )[0];
-    console.log("getLabel", this.getLabel);
-  
-    if (this.getLabel) {
-       this.previewUrl = this.getLabel?.docLabel;
-       this.isImageDialogVisible = true;
-       this.showSidebarOverlay = true;
-    } else {
-      console.error("No valid label found!");
+    // this.getLabel = shipRequest.shippingDocuments.filter(
+    //   x => x.contentType === 'LABEL' || x.contentType === 'Label'
+    // )[0];
+    const document = shipRequest.shippingDocuments?.find(
+      doc => doc.contentType?.toLowerCase() === 'label'
+    );
+    if (!document) {
+      console.error('No label document found in response');
+      return;
     }
+    this.shippingDocuments = document;
+  
+    // Handle document types
+    const { docType, docLabel, docName, contentType,encodedLabel } = this.shippingDocuments;
+  
+    if (docType === 'PDF') {
+      this.handlePdfDocument(encodedLabel, docLabel, contentType,docName);
+    } else if (['PNG', 'GIF', 'JPG'].includes(docType)) {
+      this.handleImageDocument(docName, contentType,encodedLabel);
+    } else {
+      console.error('Unsupported document type:', docType);
+    }
+  
+    // console.log("getLabel", this.getLabel);
+  
+    // if (this.getLabel.docName) {
+    //    this.previewUrl = this.getLabel?.docName;
+    //    this.isImageDialogVisible = true;
+    //    this.showSidebarOverlay = true;
+    // } else {
+    //   this.previewUrl = `data:${this.getLabel.contentType};base64,${this.getLabel.encodedLabel}`;
+    //   console.error("No valid label found!");
+    // }
   }
   
-
+  private handlePdfDocument(encodedLabel: any, docLabel: any, contentType: any,docName) {
+    if (docName) {
+      this.previewUrl = docName;
+     // this.safePdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(docName);
+    } else {
+      this.previewUrl = `data:${contentType};base64,${encodedLabel}`;
+    }
+    this.isImageDialogVisible = true;
+  }
+  
+  private handleImageDocument(docName: string, contentType: string,encodedLabel) {
+    if (docName) {
+      this.previewUrl = docName;
+    } else {
+      this.previewUrl = `data:${contentType};base64,${encodedLabel}`;
+    }
+    this.isImageDialogVisible = true;
+  }
   onImageDialogHide()
   {
     this.isImageDialogVisible = false;

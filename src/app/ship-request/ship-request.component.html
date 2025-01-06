@@ -63,12 +63,12 @@
 
   <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
     <div class="filterSec col-12 pl-0 pr-0">
-      <div class="icon-container">
+      <div class="icon-containers">
           <div class="pl-0 pb-0">
-            <img class="filter-icon" src="assets/icon/filter.png" alt="download"  style="font-size: 18px; vertical-align: middle;" (click)="filterOverlay.toggle($event)" />
+            <img class="filter-icon" src="assets/icon/filter.png" alt="download"  style="font-size: 18px; padding: 4px; vertical-align: middle;" (click)="filterOverlay.toggle($event)" />
           </div>
-          <div class="iconsdiv pr-0 pb-0">
-            <i class="fa fa-refresh download-icon" aria-hidden="true" style="font-size: 22px; margin-right: 6px; vertical-align: middle;"></i>
+          <div class="iconsdiv text-right pr-0 pb-0">
+            <i class="fa fa-refresh refresh-icon" aria-hidden="true" style="font-size: 22px; margin-right: 6px; padding: 4px; vertical-align: middle;"></i>
             <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
             <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
             (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config> 
@@ -374,20 +374,7 @@
 
   <div class="p-fluid custom-form-container pt-1">
     <div class="form-section py-0">
-      <div class="carrier-info-card">
-        <p-card class="titleTypoh3">
-          <div>
-            <!-- Show image if docType is not PDF -->
-            <img *ngIf="getLabel?.docType !== 'PDF'" class="carrierlabel-img" [src]="previewUrl" type="application/img"/>
-        
-            <!-- Show PDF in iframe if docType is PDF -->
-            <!-- <app-pdf-viewer [src]="previewUrl"></app-pdf-viewer> -->
-            <app-pdf-viewer *ngIf="previewUrl && getLabel?.docType === 'PDF'" [src]="previewUrl"></app-pdf-viewer>
-
-          </div>
-        </p-card>
-        
-        </div>
+      <shared-label-view *ngIf="previewUrl" [src]="previewUrl"></shared-label-view>
         </div>
         </div>
 

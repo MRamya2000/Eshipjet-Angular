@@ -1065,14 +1065,11 @@
     <div class="row p-4 dynamicHeightLabel text-center" style="overflow:hidden !important;border-bottom: 1px solid #E0E0E0;  ">
  
  
- <div class="row p-4 dynamicHeightLabel text-center" style="overflow:hidden !important; border-bottom: 1px solid #E0E0E0;">
+ <div class="row p-1 dynamicHeightLabel text-center" style="overflow:hidden !important; border-bottom: 1px solid #E0E0E0;">
 <div *ngIf="shippingDocuments">
-<!-- Display image if the document is a label in PNG format -->
-<img *ngIf="(shippingDocuments.docType === 'PNG' || shippingDocuments.docType === 'GIF') && shippingDocuments.encodedLabel" 
-  [src]="'data:image/png;base64,' + shippingDocuments.encodedLabel" alt="Label"
-  style="max-width: 22vw; height: auto;" />
 
-<app-pdf-viewer *ngIf="shippingDocuments.docType === 'PDF' && safePdfUrl" [src]="safePdfUrl"></app-pdf-viewer>
+
+<shared-label-view *ngIf="shippingDocuments.docType && safePdfUrl" [src]="safePdfUrl"></shared-label-view>
 
 
 </div>
