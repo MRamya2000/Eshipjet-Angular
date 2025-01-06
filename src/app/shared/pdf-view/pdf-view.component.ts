@@ -53,7 +53,7 @@ export class CustomPdfViewerComponent implements OnInit {
          //  console.log('Source is a URL, fetching document');
           this.fetchDocuments();
         }
-      } else if (fileExtension === 'png') {
+      } else if (fileExtension === 'png' || fileExtension === 'gif') {
        //  console.log('Handling PNG file');
         if (this.isBase64(this.src)) {
          //  console.log('Source is base64 encoded');
@@ -64,8 +64,8 @@ export class CustomPdfViewerComponent implements OnInit {
           this.fetchDocuments();
         }
       } else {
-        console.error('Unsupported file type:', fileExtension);
-      }
+        this.previewUrl = this.src;
+        this.isPdfDialogVisible = true;      }
     }
   }
 
