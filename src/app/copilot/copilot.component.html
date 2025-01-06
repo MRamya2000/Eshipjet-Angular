@@ -52,6 +52,8 @@
               <iframe *ngIf="message.content.docType === 'PDF'" [src]="message.content.content" type="application/pdf" [ngStyle]="{ 'max-width': '45vw', 'max-height': '14vw', 'border': 'none' }"
                 class="carrierlabel-img">
               </iframe>
+
+              <shared-label-view *ngIf="previewUrl" [src]="previewUrl"></shared-label-view>
               <!-- <div *ngIf="message.content.docType === 'PDF'" class="pdf-container">
                 <canvas #pdfCanvas></canvas>
                 <button (click)="downloadPdf()">Download PDF</button>
