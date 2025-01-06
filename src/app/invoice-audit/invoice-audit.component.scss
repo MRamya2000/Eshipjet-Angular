@@ -13,6 +13,16 @@
   background-color: #030e4c !important;
 }
 
+.filter-icon:hover{
+  border-radius: 22px;
+}
+.download-icon:hover{
+ border-radius: 22px;
+}
+.timeLineImg{
+ border-radius: 22px;
+}
+
 ::ng-deep .timeLineImg:hover {
   background-color: #e9ecef !important;
   line-height: 1 !important;

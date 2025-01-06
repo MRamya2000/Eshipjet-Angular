@@ -11,14 +11,17 @@
 
   <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
     <div class="filterSec">
-      <div class="grid m-0 pt-1 pb-0">
-
-        <div class="col text-right pr-0 pb-0">
-          <img class="download-icon" src="assets/icon/download.png" alt="download"
-            style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
-          <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns" (finalColumns)="receiveData($event)"
-            [ConfigKey]="ConfigKey">
-          </app-col-config>
+      <div class="grid m-0 pt-1 pb-0" style="float: right;">
+        <div class="row m-0">
+          <div class="col pr-0 pb-0">
+            <img class="download-icon" src="assets/icon/download.png" alt="download"
+              style="font-size: 18px; margin-right: 0px; vertical-align: middle;" />
+          </div>
+          <div class="col pr-0">
+            <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns" (finalColumns)="receiveData($event)"
+              [ConfigKey]="ConfigKey">
+            </app-col-config>
+          </div>
         </div>
       </div>
     </div>
