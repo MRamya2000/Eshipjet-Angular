@@ -51,6 +51,12 @@
     }
   }
   
+  .filter-icon:hover{
+     border-radius: 22px;
+  }
+  .download-icon:hover{
+    border-radius: 22px;
+  }
   :host ::ng-deep .p-button .p-button-label {
     font-size: 12px !important;
   }

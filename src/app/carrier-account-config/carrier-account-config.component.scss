@@ -4,8 +4,12 @@
     overflow: auto !important;
   }
   
-  
-  
+  .filter-icon:hover{
+    border-radius:22px !important;
+  }
+  .download-icon:hover{
+    border-radius:22px !important;
+  }
   ::ng-deep .p-datatable-thead>tr>th {
     padding: 7px 7px !important;
     background-color: #030e4c !important;
