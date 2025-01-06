@@ -675,6 +675,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.HeaderInfo.FeederSystem = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo || 'Ship Request / Label';
       this.shipment.HeaderInfo.DocumentType = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Number';
       this.shipment.CarrierDetails.Carrier = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod ||'';
+      if(this.shipment?.CarrierDetails?.Carrier!=''){
+        this.processChange(this.shipment.CarrierDetails.Carrier)
+      }
       this.updateShipFrom();
       var cchip = JSON.stringify(this.shipment);
       this.global_history_xcolumns = this.getKeys(this.shipment);
@@ -740,10 +743,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.shipment.HeaderInfo['Location'] = this.defaultLocationId;
     const currentDate = new Date();
     this.shipment.HeaderInfo.ShipDate = this.datePipe.transform(currentDate, 'MM/dd/yyyy') || '';
-    this.shipment.CarrierDetails.CostCenter = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.CostCenter ||'';
-    this.shipment.HeaderInfo.FeederSystem = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo || 'Ship Request / Label';
-    this.shipment.HeaderInfo.DocumentType = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Number';
-    this.shipment.CarrierDetails.Carrier = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod ||'';
     this.updateShipFrom();
 
     // Remove "COPY-638" from the URL without reloading
@@ -751,6 +750,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
     const updatedUrl = currentUrl.replace(/\/COPY-\d+/, ''); // Adjust regex if the pattern changes
     window.history.replaceState({}, '', updatedUrl);
     this.ServiceList = [];
+    this.shipment.CarrierDetails.CostCenter = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.CostCenter ||'';
+    this.shipment.HeaderInfo.FeederSystem = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo || 'Ship Request / Label';
+    this.shipment.HeaderInfo.DocumentType = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Number';
+    this.shipment.CarrierDetails.Carrier = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod ||'';
+    if(this.shipment?.CarrierDetails?.Carrier!=''){
+      this.processChange(this.shipment.CarrierDetails.Carrier)
+    }
     this.disableAllFieldsFlag = false;
     this.disableOrderTypeFlag = false;
   }
