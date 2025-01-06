@@ -168,16 +168,16 @@ let fedExFields = [
             type: "text",
             value: "",
             name: "PHONE",
-            cls: "total-width",
             parentName: "HomeDelivery",
+            cls:"pe-2 ps-2",
           },
           {
             label: "Delivery Date",
             name: "DeliveryDate",
             type: "date",
             value: "",
-            cls: "total-width",
             parentName: "HomeDelivery",
+            cls: "hdDateFiled",
           },{
             label: "Premium type",
             name: "PremiumType",
@@ -188,7 +188,7 @@ let fedExFields = [
               { label: "DATE CERTAIN", value: "DATE_CERTAIN" },
               { label: "EVENING", value: "EVENING" },
             ],
-            cls: "total-width",
+            cls: "total-width pe-2 ps-2",
             parentName: "HomeDelivery",
           },
         ],
@@ -504,6 +504,7 @@ let fedExFields = [
       },
       {
         label: "Additional Info",
+        cls:"addinfo",
         labelIcon: "assets/images/ph_address-book-bold.png",
         fields: [{
           label: "Tin Number",
