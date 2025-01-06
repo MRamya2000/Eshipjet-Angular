@@ -52,6 +52,7 @@ import { TableModule } from 'primeng/table';
 import { Subject } from 'rxjs';
 import { CopilotApiService } from './api.service';
 import { CopilotUtilityService } from './copilotutility.service';
+import { SharedModule } from '../shared/shared.module';
 
 @Component({
   selector: 'app-copilot',
@@ -64,6 +65,7 @@ import { CopilotUtilityService } from './copilotutility.service';
     GalleryModule,
     LightboxModule,
     GalleriaModule,
+    SharedModule,
     TableModule,
   ],
   templateUrl: './copilot.component.html',
@@ -328,7 +330,7 @@ export class CopilotComponent
       icon: 'assets/images/oracle.png',
     },
   ];
-
+  previewUrl : any;
   // Additional logic to handle chat input and communication with the backend
 
   messages: Message[] = [];

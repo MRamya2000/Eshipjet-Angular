@@ -197,13 +197,12 @@ import { EtradeDocumentComponent } from './masterdata/etrade-document/etrade-doc
 import { CarrierAccountConfigComponent } from './carrier-account-config/carrier-account-config.component';
 import { DefaultConfigurationComponent } from './default-configuration/default-configuration.component';
 import { ConsolidationTableComponent } from './pages/consolidation-table/consolidation-table.component';
-import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { TrackScreenComponent } from './pages/dashboard/track-screen/track-screen.component';
 import { SharedModule } from './shared/shared.module';
 
 import { ColorPickerModule } from 'ngx-color-picker';
 import { InvoiceAuditComponent } from './invoice-audit/invoice-audit.component';
-import { CustomPdfViewerComponent } from './shared/shared-label-view/shared-label-view.component';
+// import { CustomPdfViewerComponent } from './shared/shared-label-view/shared-label-view.component';
 import { SharedPdfService } from './shared/shared-pdf.service';
 @NgModule({ 
   declarations: [
@@ -285,7 +284,7 @@ import { SharedPdfService } from './shared/shared-pdf.service';
         DefaultConfigurationComponent,
         TrackScreenComponent,
         InvoiceAuditComponent,
-        CustomPdfViewerComponent
+        // CustomPdfViewerComponent
           ],
     bootstrap: [AppComponent], 
     imports: [
@@ -387,7 +386,6 @@ import { SharedPdfService } from './shared/shared-pdf.service';
         MatTableModule,
         MatTooltipModule,
         CopilotComponent,
-        PdfViewerModule,
         ColorPickerModule,
         // SharedPdfService,
         // SharedModule,
