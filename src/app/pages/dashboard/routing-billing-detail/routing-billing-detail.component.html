@@ -101,7 +101,7 @@
         <div class="form-group">
           <label for="costCenter">Cost Center</label>
           <p-dropdown id="costCenter" [options]="costCenter" [(ngModel)]="shipment.CarrierDetails.CostCenter" [disabled]="disableFieldsFlag"
-            optionLabel="name" optionValue="name" name="costcenter" [filter]="true" #costCenterDropdown  (onHide)="costCenterDropdown.filterValue=''" placeholder="Cost Center">></p-dropdown>
+            optionLabel="description" optionValue="description" name="costcenter" [filter]="true" #costCenterDropdown  (onHide)="costCenterDropdown.filterValue=''" placeholder="Cost Center">></p-dropdown>
         </div>
       </div>
   

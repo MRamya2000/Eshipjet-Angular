@@ -109,6 +109,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         this.carrierData = this.sortByField(this.carrierData, 'CarrierName')
         this.costCenter = this.Original_LocationMasterData?.costcenter;
         this.allCarrierServicesData=[];
+        this.shipment.CarrierDetails.CostCenter = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.CostCenter ||'';
         this.carrierConfigurationData.forEach(item=>
           {
             this.carrierAccounts.push({
@@ -162,8 +163,8 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
             }catch (error) {
               this.shipment = JSON.parse(JSON.stringify(this.shipment));
             }
-            this.additionalOptionsFormData={...this.shipment.ShipmentLevelSpecialServices};
-            if(this.shipment.HeaderInfo.Status == 'Shipped' || this.shipment.HeaderInfo.Status == 'Cancelled' ){
+            this.additionalOptionsFormData={...this.shipment?.ShipmentLevelSpecialServices};
+            if(this.shipment?.HeaderInfo?.Status == 'Shipped' || this.shipment?.HeaderInfo?.Status == 'Cancelled' ){
               this.disableFieldsFlag = true;
             }
             else{
@@ -245,6 +246,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
         const selectedCarrier = this.carrierData?.find(item =>
                 item?.CarrierName === carrierName);
         this.shipment.CarrierDetails.Carrier=selectedCarrier;
+        this.shipment.CarrierDetails.CostCenter = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.CostCenter ||'';
         this.additionalOptionsFormData= {
           returnLabel: this?.returnLabel.visible ?? false
         };

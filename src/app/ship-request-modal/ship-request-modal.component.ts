@@ -631,8 +631,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
         'addressbook',
         "products",
         'carrierconfiguration',
-        'eucountrylist'
-
+        'eucountrylist',
+        "defaultconfiguration"
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
@@ -671,6 +671,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.HeaderInfo['Location'] = this.defaultLocationId;
       const currentDate = new Date();
       this.shipment.HeaderInfo.ShipDate = this.datePipe.transform(currentDate, 'MM/dd/yyyy') || '';
+      this.shipment.CarrierDetails.CostCenter = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.CostCenter ||'';
+      this.shipment.HeaderInfo.FeederSystem = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo || 'Ship Request / Label';
+      this.shipment.HeaderInfo.DocumentType = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Number';
+      this.shipment.CarrierDetails.Carrier = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod ||'';
       this.updateShipFrom();
       var cchip = JSON.stringify(this.shipment);
       this.global_history_xcolumns = this.getKeys(this.shipment);
@@ -726,8 +730,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.docNoDisplayFlag =false;
     this.saveButtontitle = 'Save';
     this.shipment.HeaderInfo.ShipmentType = 'Business';
-    this.shipment.HeaderInfo.FeederSystem = 'Ship Request / Label';
-    this.shipment.HeaderInfo.DocumentType =  'Delivery Number';
     this.shipment.CarrierDetails.PaymentType = 'Sender';
     this.shipment.ShipFrom.COUNTRY = 'US';
     this.shipment.ShipTo.COUNTRY = 'US';
@@ -739,6 +741,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.shipment.HeaderInfo['Location'] = this.defaultLocationId;
     const currentDate = new Date();
     this.shipment.HeaderInfo.ShipDate = this.datePipe.transform(currentDate, 'MM/dd/yyyy') || '';
+    this.shipment.CarrierDetails.CostCenter = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.CostCenter ||'';
+    this.shipment.HeaderInfo.FeederSystem = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo || 'Ship Request / Label';
+    this.shipment.HeaderInfo.DocumentType = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Number';
+    this.shipment.CarrierDetails.Carrier = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod ||'';
     this.updateShipFrom();
 
     // Remove "COPY-638" from the URL without reloading
@@ -746,12 +752,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     const updatedUrl = currentUrl.replace(/\/COPY-\d+/, ''); // Adjust regex if the pattern changes
     window.history.replaceState({}, '', updatedUrl);
     this.ServiceList = [];
-  }
-  
-  unclearShipScreen(): void {
     this.disableAllFieldsFlag = false;
     this.disableOrderTypeFlag = false;
-    this.clearShipScreen();
   }
 
   // Filtered shipments based on selectedShipmentType, sorted by ShipDate, and limited to the top 20 recent
