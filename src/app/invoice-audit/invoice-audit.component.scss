@@ -22,6 +22,11 @@
 .timeLineImg{
  border-radius: 22px;
 }
+.refreshIcon:hover{
+  cursor: pointer;
+  border-radius: 22px;
+  background-color: #e9ecef;
+}
 
 ::ng-deep .timeLineImg:hover {
   background-color: #e9ecef !important;
