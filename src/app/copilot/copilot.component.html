@@ -47,13 +47,12 @@
               <!-- Show image if docType is not PDF -->
               <img *ngIf="message.content.docType !== 'PDF'" class="carrierlabel-img" [src]="message.content.content"
                 type="application/img" [ngStyle]="{ 'max-width': '45vw', 'max-height': '14vw' }" />
-
+                <shared-label-view *ngIf="message.content.previewUrl" [src]="message.content.previewUrl"></shared-label-view>
+                <!-- <shared-label-view *ngIf="message.content.docType && message.content.previewUrl" [src]="message.content.previewUrl"></shared-label-view> -->
               <!-- Show PDF in iframe if docType is PDF -->
               <iframe *ngIf="message.content.docType === 'PDF'" [src]="message.content.content" type="application/pdf" [ngStyle]="{ 'max-width': '45vw', 'max-height': '14vw', 'border': 'none' }"
                 class="carrierlabel-img">
               </iframe>
-
-              <shared-label-view *ngIf="previewUrl" [src]="previewUrl"></shared-label-view>
               <!-- <div *ngIf="message.content.docType === 'PDF'" class="pdf-container">
                 <canvas #pdfCanvas></canvas>
                 <button (click)="downloadPdf()">Download PDF</button>

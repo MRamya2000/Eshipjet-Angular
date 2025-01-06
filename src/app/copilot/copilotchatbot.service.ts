@@ -689,6 +689,7 @@ export class CopilotchatbotService {
           docType: 'PNG', // Assuming the docType is PNG, adjust as needed
           content: this.imagecode,
           copilotInputMsg: msg,
+          
           successLabel: [
             {
               shippingDocuments: [
@@ -696,6 +697,7 @@ export class CopilotchatbotService {
                   contentType: data.type, // The type is already 'LABEL'
                   docType: 'PNG', // Assuming the docType is PNG, adjust as needed
                   encodedLabel: data.label, // Use the base64-encoded string from the API
+                  previewUrl:data.docName,
                 },
               ],
             },
@@ -710,6 +712,7 @@ export class CopilotchatbotService {
                   contentType: data.type, // The type is already 'LABEL'
                   docType: 'PNG', // Assuming the docType is PNG, adjust as needed
                   encodedLabel: data.label, // Use the base64-encoded string from the API
+                  previewUrl:data.docName,
                 },
               ],
             },
@@ -2091,17 +2094,28 @@ export class CopilotchatbotService {
                   let error = '';
                   const shippingDocument = shipresponse.shippingDocuments?.find((doc: any) => doc.contentType === 'LABEL' || doc.contentType === 'Label');
                   
-                  if (shippingDocument && shippingDocument.encodedLabel) {
+                  if (shippingDocument && shippingDocument.docName) {
                     if (shippingDocument.docType === 'PDF') { 
-                      this.loadPdf(shippingDocument.encodedLabel) 
+                      // this.loadPdf(shippingDocument.encodedLabel) 
+                      const userMessage = new Message(
+                        'bot',
+                        {
+                          docType: 'PDF',
+                          previewUrl: shippingDocument.docName,
+                        },
+                        'image'
+                      );
+                      setTimeout(() => {
+                        this.conversation.next([userMessage]);
+                      }, 200);
                     }
                     else if (shippingDocument.docType !== 'PDF') {
-                      this.imagecode = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/png;base64,' + shippingDocument.encodedLabel);
+                      // this.imagecode = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/png;base64,' + shippingDocument.encodedLabel);
                       const userMessage = new Message(
                         'bot',
                         {
                           docType: 'PNG',
-                          content: this.imagecode,
+                          previewUrl: shippingDocument.docName,
                         },
                         'image'
                       );
