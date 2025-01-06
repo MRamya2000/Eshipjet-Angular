@@ -65,23 +65,32 @@
 <div class="grid-dev-sec">  
 
   <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
-    <div class="filterSec col-12 pl-0">
-      <div class="row mt-0 w-100">
-        <div class="col-11 pb-0 ps-2 pt-0">
+    <div class="filterSec col-12 pl-0 pr-3">
+      <div class="row mt-0">
+        <div class="col-10 pb-0 ps-2 pt-0">
             <img class="filter-icon" src="assets/icon/filter.png" alt="download"  style="font-size: 18px; vertical-align: middle;padding: 4px;" (click)="filterOverlay.toggle($event)" />
         </div>
-        <div class="col-1 pr-0 pt-0 ps-0 pb-0 text-right">
+        <div class="col-2 pr-0 pt-0 ps-0 pb-0 text-right">
             <div class="row mt-0">
-               <div class="col-8 p-0">
-                <img class="download-icon" src="assets/icon/download.png" alt="download"  style="font-size: 18px; margin-right: 2px;padding: 4px; vertical-align: middle;" />
-               </div>
-               <div class="col-2 p-0 pt-1">
-                <img src="assets/icon/timeline.png" class="timeLineImg" alt="refresh" (click)="applyFilter()" style="font-size: 18px; margin-right: 5px;padding: 4px; vertical-align: middle;"/>
-               </div>
-               <div class="col-2 p-0">
-                <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
-                (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
-               </div>
+              <div class="col-7">
+                    &nbsp;
+              </div>
+              <div class="col-5">
+                  <div class="row m-0">
+                    <div class="col-4 pt-1 pr-0">  
+                        <!-- <img src="assets/icon/refreshIcon.png" class="refreshIcon" style="padding: 4px;"/> -->
+                    </div>
+                    <div class="col-4 p-0">         
+                      <img class="download-icon" src="assets/icon/download.png" alt="download"  style="font-size: 18px; margin-right: 2px;padding: 4px; vertical-align: middle;" />
+                    </div>
+                    <div class="col-4 p-0">
+                      <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
+                      (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
+                    </div>
+                  </div>
+              </div>
+
+              
             </div> 
           </div>
       </div>

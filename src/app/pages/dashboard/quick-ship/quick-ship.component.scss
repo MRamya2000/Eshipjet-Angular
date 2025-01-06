@@ -57,6 +57,11 @@
   .download-icon:hover{
     border-radius: 22px;
   }
+  .refreshIcon:hover{
+    cursor: pointer;
+    border-radius: 22px;
+    background-color: #e9ecef;
+  }
   :host ::ng-deep .p-button .p-button-label {
     font-size: 12px !important;
   }
