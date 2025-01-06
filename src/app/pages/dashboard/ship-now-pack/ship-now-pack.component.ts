@@ -367,9 +367,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         this.packedItems.push(newPack);
       }
       this.dataService.setPackingInfoData(this.shipment.Packages);
-      if ( this.shipment?.CarrierDetails?.CarrierType == 'LTL' && this.packedItems?.length > 0){
-        this.openPalletPackInfoDialog('PackAllPallet')
-      }
+      // if ( this.shipment?.CarrierDetails?.CarrierType == 'LTL' && this.packedItems?.length > 0){
+      //   this.openPalletPackInfoDialog('PackAllPallet')
+      // }
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.packedPalletItems = [];
@@ -1399,14 +1399,7 @@ if(!this.disableFieldsFlag){
         }
       })
       return processPackages(this.shipment.Packages, 'Dimension');
-    } else {
-      if(this.PalletGridFlag){
-        return processPackages(this.packedPalletItems, 'dimension');
-      }
-      else{
-        return processPackages(this.packedItems, 'dimension');
-      }
-    }
+    } 
   }
   
   getItemsValues() {
@@ -2435,7 +2428,7 @@ if(!this.disableFieldsFlag){
     this.sharedService.carrierDetails$.subscribe(carrier => {
       if(carrier){
         if( carrier?.CarrierType == 'LTL'){
-          this.PalletGridFlag = true;
+          // this.PalletGridFlag = true;
         this.filteredLTLClass = this.locationData.ltlclass.filter(item=>item.carrierName == carrier.CarrierName);
         this.filteredPackageType = this.locationData.packagetypes.filter(item=>item.CarrierName == carrier.CarrierName);
         }else{
