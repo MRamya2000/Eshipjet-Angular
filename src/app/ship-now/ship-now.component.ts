@@ -157,7 +157,7 @@ export class ShipNowComponent {
   ];
 
   RateALlConfigKey = 'rateall';
-  rateShopMandatoryTabs = ['Carrier', 'Service Name', 'Published Rate $', 'Discount Rate $', 'Estimated Arrival', 'Transit Days']
+  rateShopMandatoryTabs = ['Carrier', 'Service Name']
   rateShoptabs = [
     {
       header: 'Carrier',

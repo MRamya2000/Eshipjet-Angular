@@ -3,7 +3,8 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { saveAs } from 'file-saver-es';
 import { StorageService } from 'src/app/services/storage.service';
 import { SharedPdfService } from 'src/app/shared/shared-pdf.service';
-
+import * as pdfjsLib from 'pdfjs-dist';
+import * as PDFJS from 'pdfjs-dist';
 
 @Component({
   selector: 'app-documents',
@@ -11,7 +12,14 @@ import { SharedPdfService } from 'src/app/shared/shared-pdf.service';
   styleUrl: './documents.component.scss'
 })
 export class DocumentsComponent implements OnInit {
-  constructor(private sanitizer: DomSanitizer,private storageService: StorageService,private sharedPdfService: SharedPdfService){}
+  constructor(private sanitizer: DomSanitizer,private storageService: StorageService,private sharedPdfService: SharedPdfService,
+    
+
+
+  ){
+        pdfjsLib.GlobalWorkerOptions.workerSrc =  `//cdnjs.cloudflare.com/ajax/libs/pdf.js/3.3.122/pdf.worker.js`;
+
+  }
   actionOptions: any[] = [
     { label: 'Preview', value: 'preview', icon: 'pi pi-eye' },
     { label: 'Download', value: 'download', icon: 'pi pi-download' }
@@ -94,12 +102,39 @@ private handleImageDocument(docName: string, contentType: string,encodedLabel) {
 }
 
 
-downloadDocument(encodedLabel: string, description: string, docType: string) {
-  const mimeType = docType === 'PDF' ? 'application/pdf' : 'image/png';
-  const blob = this.b64toBlob(encodedLabel, mimeType);
-  saveAs(blob, `${description}.${docType.toLowerCase()}`); // Use file extension based on docType
-}
+// downloadDocument(encodedLabel: string, description: string, docType: string) {
+//   const mimeType = docType === 'PDF' ? 'application/pdf' : 'image/png';
+//   const blob = this.b64toBlob(encodedLabel, mimeType);
+//   saveAs(blob, `${description}.${docType.toLowerCase()}`); // Use file extension based on docType
+// }
+downloadDocument(pdfUrl: any): void {
+  console.log(pdfUrl);
+  const baseUrl = this.sharedPdfService.getBaseUrl();
+  let finalUrl =  `${baseUrl}${pdfUrl.docName}`
+  const isBase64 = finalUrl.startsWith('data:application/pdf;base64,');
+  
+  if (isBase64) {
+    // Convert Base64 to Blob for download
+    const byteCharacters = atob(finalUrl.split(',')[1]);
+    const byteNumbers = new Array(byteCharacters.length).fill(0).map((_, i) => byteCharacters.charCodeAt(i));
+    const byteArray = new Uint8Array(byteNumbers);
+    const blob = new Blob([byteArray], { type: 'application/pdf' });
+    const blobUrl = URL.createObjectURL(blob);
 
+    // Create a temporary link and trigger download
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = 'document.pdf';
+    link.click();
+    URL.revokeObjectURL(blobUrl); // Clean up
+  } else {
+    // Handle direct URL download
+    const link = document.createElement('a');
+    link.href = finalUrl;
+    link.download = finalUrl.split('/').pop() || 'document.pdf'; // Extract filename or default to 'document.pdf'
+    link.click();
+  }
+}
 b64toBlob(base64: string, contentType: string) {
   const sliceSize = 512;
   const byteCharacters = atob(base64);
@@ -139,53 +174,36 @@ onImageDialogHide() {
 isPdfDialogVisible: boolean = false; // Controls the visibility of the PDF dialog
 isImageDialogVisible: boolean = false; // Controls the visibility of the image dialog
 
-printDocument(encodedDocument: string, docType: string) {
-  if (docType === 'PDF') {
-    // Open PDF in a new tab
-    const pdfWindow = window.open("");
+printDocument() {
+  // const pdfData = this.sharedPdfService.getPdfData();
+}
 
-    if (pdfWindow) {
-      pdfWindow.document.open();
-      pdfWindow.document.write(`
-        <html>
-          <head>
-            <title>Print PDF</title>
-          </head>
-          <body>
-            <iframe id="pdfIframe" width='100%' height='100%' src='data:application/pdf;base64,${encodedDocument}' style="border: none;"></iframe>
-            
-          </body>
-        </html>
-      `);
-      pdfWindow.document.close();
-      pdfWindow.focus();
-    }
-  } else if (docType === 'PNG' || docType === 'GIF') {
-    // Show a message indicating that printing is not supported for images
-    const imageWindow = window.open("");
+async printPDF(pdfUrlData) {
+  console.log(pdfUrlData);
+  const baseUrl = this.sharedPdfService.getBaseUrl();
+  let finalUrl =  `${baseUrl}${pdfUrlData.docName}`
+  const pdfUrl = finalUrl; // Replace with your PDF URL
+  const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
 
-    if (imageWindow) {
-      imageWindow.document.open();
-      imageWindow.document.write(`
-        <html>
-          <head>
-            <title>Print Image</title>
-          </head>
-          <body style="text-align: center;">
-            <img src="data:image/png;base64,${encodedDocument}" style="width: 100%; height:800px;" />
-            <script>
-              window.onload = function() {
-                window.print(); // Trigger the print dialog
-              };
-            </script>
-          </body>
-        </html>
-      `);
-      imageWindow.document.close();
-      imageWindow.focus();
-    }
-  } else {
-    console.warn("Unsupported document type for printing");
+  // Create a canvas element to render the PDF pages
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d');
+
+  if (pdf.numPages > 0) {
+    const page = await pdf.getPage(1);
+    const viewport = page.getViewport({ scale: 1 });
+
+    canvas.height = viewport.height;
+    canvas.width = viewport.width;
+
+    await page.render({
+      canvasContext: context!,
+      viewport,
+    }).promise;
+
+    const imgData = canvas.toDataURL();
+    const printWindow = window.open('', '_blank');
+    printWindow?.document.write(`<img src="${imgData}" onload="window.print()">`);
   }
 }
 
@@ -196,13 +214,13 @@ generateItems = (product) => {
     {
       label: 'Download',
       command: () => {
-        this.downloadDocument(product.encodedLabel, product.description, product.docType);
+        this.downloadDocument(product);
       },
     },
     {
       label: 'Print',
       command: () => {
-        this.printDocument(product.encodedLabel, product.docType);
+        this.printPDF(product);
       },
     },
   ];

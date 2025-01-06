@@ -18,17 +18,22 @@
 
 <div class="grid-dev-sec">
 
-  <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
+  <div class="card gridCommonCss m-3 p-3 pt-0 pr-0" *ngIf="isDataLoaded">
     <div class="filterSec col-12 pl-0 pr-0">
-      <div class="icon-containers">
-        <div class="pl-0 pb-0">
-          <img class="filter-icon" src="assets/icon/filter.png" alt="download" style="font-size: 18px; padding: 4px; vertical-align: middle;" (click)="op.toggle($event)" />
+      <div class="row mt-0 w-100">
+        <div class="col-10 pb-0 ps-2 pt-0">
+          <img class="filter-icon" src="assets/icon/filter.png" alt="download" style="font-size: 18px; vertical-align: middle;padding: 4px;" (click)="op.toggle($event)" />
         </div>
-        <div class="text-right iconsdiv pr-0 pb-0">
-          <i class="fa fa-refresh refresh-icon" aria-hidden="true" style="font-size: 22px; margin-right: 6px; padding: 4px; vertical-align: middle;"></i>
-          <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
-          <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
-                          (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
+        <div class="col-2 pr-0 pt-0 ps-0 pb-0 text-right">
+          <div class="row m-0">
+            <div class="col-10 pt-0 pr-0">
+               <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 0px; vertical-align: middle;padding: 4px;" />
+            </div>
+          <div class="col-2 p-0">                                                       
+            <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
+            (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
+          </div>
+          </div>
         </div>
       </div>
       <app-config-table *ngIf="isDataLoaded" [displayedData]="[]"

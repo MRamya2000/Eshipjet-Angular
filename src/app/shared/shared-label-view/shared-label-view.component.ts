@@ -2,15 +2,17 @@ import { Component, Input, OnInit, SimpleChanges, ViewChild } from '@angular/cor
 import { PdfViewerComponent } from 'ng2-pdf-viewer';
 import { SharedPdfService } from '../shared-pdf.service';
 import { ActivatedRoute } from '@angular/router';
+import { PDFDocumentProxy } from 'ng2-pdf-viewer';
 
 @Component({
-  selector: 'app-pdf-viewer',
-  templateUrl: './pdf-view.component.html',
-  styleUrls: ['./pdf-view.component.scss'],
+  selector: 'shared-label-view',
+  templateUrl: './shared-label-view.component.html',
+  styleUrls: ['./shared-label-view.component.scss'],
 })
 export class CustomPdfViewerComponent implements OnInit {
   @Input() src: any | null = null;
   @ViewChild(PdfViewerComponent) private pdfComponent: PdfViewerComponent;
+  private pdf: PDFDocumentProxy;
 
   previewUrl: string = '';
   isPdfDialogVisible: boolean = false;
@@ -22,7 +24,7 @@ export class CustomPdfViewerComponent implements OnInit {
   isPdf: boolean = false;
   isImage: boolean = false;
   showToolbar: boolean = true;
-
+  isPdfLoaded = false;
   constructor(private sharedPdfService: SharedPdfService,private activatedRoute: ActivatedRoute) {}
 
   ngOnInit(): void {
@@ -36,7 +38,10 @@ export class CustomPdfViewerComponent implements OnInit {
     }
   }
 
-
+  onLoaded(pdf: PDFDocumentProxy) {
+    this.pdf = pdf;
+    this.isPdfLoaded = true;
+  }
   ngOnChanges(changes: SimpleChanges): void {
    //  console.log('ngOnChanges triggered:', changes);
     if (changes['src'] && this.src) {
@@ -99,6 +104,8 @@ export class CustomPdfViewerComponent implements OnInit {
    //  console.log('PDF loaded:', pdf);
     this.isLoading = false;
     this.totalPages = pdf.numPages;
+    this.pdf = pdf;
+
    //  console.log('Total pages in PDF:', this.totalPages);
   }
 
@@ -155,5 +162,45 @@ export class CustomPdfViewerComponent implements OnInit {
       this.currentPage++;
      //  console.log('Current page:', this.currentPage);
     }
+  }
+  downloadPdf(pdfUrl: string): void {
+    const isBase64 = pdfUrl.startsWith('data:application/pdf;base64,');
+    
+    if (isBase64) {
+      // Convert Base64 to Blob for download
+      const byteCharacters = atob(pdfUrl.split(',')[1]);
+      const byteNumbers = new Array(byteCharacters.length).fill(0).map((_, i) => byteCharacters.charCodeAt(i));
+      const byteArray = new Uint8Array(byteNumbers);
+      const blob = new Blob([byteArray], { type: 'application/pdf' });
+      const blobUrl = URL.createObjectURL(blob);
+  
+      // Create a temporary link and trigger download
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = 'document.pdf';
+      link.click();
+      URL.revokeObjectURL(blobUrl); // Clean up
+    } else {
+      // Handle direct URL download
+      const link = document.createElement('a');
+      link.href = pdfUrl;
+      link.download = pdfUrl.split('/').pop() || 'document.pdf'; // Extract filename or default to 'document.pdf'
+      link.click();
+    }
+  }
+
+  printPdf() {
+    this.pdf.getData().then((u8) => {
+        let blob = new Blob([u8.buffer], {
+            type: 'application/pdf'
+        });
+
+        const blobUrl = window.URL.createObjectURL((blob));
+        const iframe = document.createElement('iframe');
+        iframe.style.display = 'none';
+        iframe.src = blobUrl;
+        document.body.appendChild(iframe);
+        iframe.contentWindow.print();
+    });
   }
 }

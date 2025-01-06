@@ -484,7 +484,10 @@ td {
 .download-icon:hover {
   background-color: #e9ecef;
 }
-
+.setting-icon{
+  padding: 4px !important;
+  border-radius: 22px !important;
+}
 .setting-icon:hover {
   background-color: #e9ecef; 
   line-height: 1;
