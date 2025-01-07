@@ -3454,6 +3454,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         const serviceName = this.shipment.CarrierDetails.ServiceName;
         this.processChange(this.shipment.CarrierDetails['Carrier']);
         this.shipment.CarrierDetails.ServiceName = serviceName;
+        this.shipment.HeaderInfo.ShipDate = this.datePipe.transform(this.shipment.HeaderInfo.ShipDate, 'MM/dd/yyyy');
         this.isFooterButtonEnable=true;
         this.saveButtontitle = 'Update'
         this.docNoDisplayFlag=true;
