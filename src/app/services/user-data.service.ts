@@ -36,4 +36,9 @@ export class UserDataService {
   deleteCookie(key: string): void {
     this.cookieService.delete(key, '/');
   }
+
+    // Method to delete all cookies
+    deleteAllCookies(): void {
+      this.cookieService.deleteAll('/');
+    }
 }

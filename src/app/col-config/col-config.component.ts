@@ -52,8 +52,20 @@ export class ColConfigComponent {
     private userContext: UserDataService,
     private themeService : ThemeService
   ) {
-    let data = this.userContext.getDecryptedCookie('usercontext');
+    const data = this.userContext.getDecryptedCookie('usercontext');
+
+    if (!data || !data.body) {
+      this.handleInvalidUserContext();
+      return;
+    }
+
     this.userId = data.body.user_id;
+  } catch (error) {
+    console.error('Error initializing AppTopBarComponent:', error);
+    this.handleInvalidUserContext();
+  }
+    // let data = this.userContext.getDecryptedCookie('usercontext');
+    // this.userId = data.body.user_id;
     // this.xfservice.processAuth().subscribe(
     //   (data) => {},
     //   (error) => {
@@ -61,7 +73,6 @@ export class ColConfigComponent {
     //     this.router.navigate(['']);
     //   }
     // );
-  }
 
   isDarktheme : boolean = false;
 
@@ -83,7 +94,20 @@ export class ColConfigComponent {
     // this.locationData = this.storageService.getItem('data');
     this.getColumnConfiguration();
   }
+  private handleInvalidUserContext(): void {
+    // Clear cookies
+    this.userContext.deleteAllCookies();
 
+    // Show error toast
+    this.messageService.add({
+      severity: 'error',
+      summary: 'Session Expired',
+      detail: 'Your session has expired. Please log in again.',
+    });
+
+    // Redirect to login page
+    this.router.navigate(['/']);
+  }
   getColumnConfiguration() {
     this.xfservice.getUserProfile(this.userId).subscribe((item) => {
       if (item && item?.[0]?.details) {
