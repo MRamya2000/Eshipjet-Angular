@@ -2902,7 +2902,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
       };
     }
   
-    // Filter shipping documents
+    
+  
+    // Send the ship request
+    this.shipNowService.sendShipRequestCarrier(response).subscribe({
+      next: (shipRequestResponse) => {
+        // Filter shipping documents
     const document = response.shippingDocuments?.find(
       doc => doc.contentType?.toLowerCase() === 'label'
     );
@@ -2929,10 +2934,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.displayLabel = true;
       this.showSidebarOverlay = true;
     });
-  
-    // Send the ship request
-    this.shipNowService.sendShipRequestCarrier(response).subscribe({
-      next: (shipRequestResponse) => {
         this.ngZone.run(() => {
           console.log('Ship Request API Response:', shipRequestResponse);
           this.loading$.next(false);
