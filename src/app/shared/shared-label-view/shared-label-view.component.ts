@@ -37,7 +37,9 @@ export class CustomPdfViewerComponent implements OnInit {
       this.showToolbar = false;
     }
   }
-
+  ngAfterViewInit():void{
+    this.isLoading = false;
+  }
   onLoaded(pdf: PDFDocumentProxy) {
     this.pdf = pdf;
     this.isPdfLoaded = true;

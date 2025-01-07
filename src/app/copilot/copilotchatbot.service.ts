@@ -679,7 +679,7 @@ export class CopilotchatbotService {
     // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
   }
   conversationLabelLoad(bot, data, msg) {
-    this.imagecode = 'data:image/png;base64,' + data.label;
+    //this.imagecode = 'data:image/png;base64,' + data.label;
 
     this.conversation.next([
       new Message(
@@ -687,8 +687,9 @@ export class CopilotchatbotService {
         {
           contentType: data.type, // The type is already 'LABEL'
           docType: 'PNG', // Assuming the docType is PNG, adjust as needed
-          content: this.imagecode,
+          content: data.label,
           copilotInputMsg: msg,
+          previewUrl: data.label,
           successLabel: [
             {
               shippingDocuments: [
@@ -696,6 +697,7 @@ export class CopilotchatbotService {
                   contentType: data.type, // The type is already 'LABEL'
                   docType: 'PNG', // Assuming the docType is PNG, adjust as needed
                   encodedLabel: data.label, // Use the base64-encoded string from the API
+                  previewUrl:data.docName,
                 },
               ],
             },
@@ -710,6 +712,7 @@ export class CopilotchatbotService {
                   contentType: data.type, // The type is already 'LABEL'
                   docType: 'PNG', // Assuming the docType is PNG, adjust as needed
                   encodedLabel: data.label, // Use the base64-encoded string from the API
+                  previewUrl:data.docName,
                 },
               ],
             },
@@ -1210,6 +1213,7 @@ export class CopilotchatbotService {
                           contentType: data.type, // The type is already 'LABEL'
                           docType: 'PNG', // Assuming the docType is PNG, adjust as needed
                           encodedLabel: data.label, // Use the base64-encoded string from the API
+                          previewUrl: data.docName
                         },
                       ],
                     },
@@ -1229,8 +1233,9 @@ export class CopilotchatbotService {
                   docType: 'PNG', // Assuming the docType is PNG, adjust as needed
                   encodedLabel: data.label, // Use the base64-encoded string from the API
                   copilotInputMsg: msg,
+                  previewUrl: data.label
                 },
-                'shipping-label'
+                'image'
               ),
             ]);
           } else if (data.hasOwnProperty('type') && data.type === 'CANCEL') {
@@ -2091,17 +2096,28 @@ export class CopilotchatbotService {
                   let error = '';
                   const shippingDocument = shipresponse.shippingDocuments?.find((doc: any) => doc.contentType === 'LABEL' || doc.contentType === 'Label');
                   
-                  if (shippingDocument && shippingDocument.encodedLabel) {
+                  if (shippingDocument && shippingDocument.docName) {
                     if (shippingDocument.docType === 'PDF') { 
-                      this.loadPdf(shippingDocument.encodedLabel) 
+                      // this.loadPdf(shippingDocument.encodedLabel) 
+                      const userMessage = new Message(
+                        'bot',
+                        {
+                          docType: 'PDF',
+                          previewUrl: shippingDocument.docName,
+                        },
+                        'image'
+                      );
+                      setTimeout(() => {
+                        this.conversation.next([userMessage]);
+                      }, 200);
                     }
                     else if (shippingDocument.docType !== 'PDF') {
-                      this.imagecode = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/png;base64,' + shippingDocument.encodedLabel);
+                      // this.imagecode = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/png;base64,' + shippingDocument.encodedLabel);
                       const userMessage = new Message(
                         'bot',
                         {
                           docType: 'PNG',
-                          content: this.imagecode,
+                          previewUrl: shippingDocument.docName,
                         },
                         'image'
                       );

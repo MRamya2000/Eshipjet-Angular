@@ -53,6 +53,7 @@ import { Subject } from 'rxjs';
 import { CopilotApiService } from './api.service';
 import { CopilotUtilityService } from './copilotutility.service';
 import { SharedModule } from '../shared/shared.module';
+import { SharedPdfService } from '../shared/shared-pdf.service';
 
 @Component({
   selector: 'app-copilot',
@@ -473,6 +474,7 @@ export class CopilotComponent
   //   saveAs(data, `${fileName}.xlsx`);
   // }
   currentTheme: string = 'light'; // Default theme
+  baseUrl: any;
   constructor(
     public CopilotchatbotService: CopilotchatbotService,
     private xfservice: ERPSHIPService,
@@ -491,9 +493,11 @@ export class CopilotComponent
     private themeService: ThemeService,
     private copilotUtilityService: CopilotUtilityService,
     private copilotApiService: CopilotApiService,
-    private resolver: ComponentFactoryResolver
+    private resolver: ComponentFactoryResolver,
+    private sharedPdfService: SharedPdfService
   ) {
     this.userData = this.userContext.getDecryptedCookie('usercontext');
+    this.baseUrl = this.sharedPdfService.getBaseUrl();
   }
 
   get logoState() {
@@ -783,10 +787,10 @@ export class CopilotComponent
       panelClass: 'fullscreen',
     });
   }
-  downloadImage(blobUrl: any, filename: string, event: Event) {
+  downloadImage(previewUrl: any, filename: string, event: Event) {
     event.stopPropagation();
     const link = document.createElement('a');
-    link.href = blobUrl;
+    link.href = `${this.baseUrl}${previewUrl}`;
     link.download = filename; // Specify the filename for download
     link.click();
   }
@@ -1090,7 +1094,7 @@ export class CopilotComponent
   openDetailImage(content: any): void {
     this.openImageDialog = true;
     this.shipImageContent = {
-      ...content,
+      content: `${this.baseUrl}${content.previewUrl}`,
       docType: content.docType?.trim(), // Remove whitespace
     };
   }
