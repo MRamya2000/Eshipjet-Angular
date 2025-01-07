@@ -315,15 +315,32 @@ export class AppTopBarComponent implements OnDestroy {
     private ngZone: NgZone,
     private roleService : RoleService,
     private regcomservise:RegisterCompanyService,
-    private runtimeConfigService: RuntimeConfigService
+    private runtimeConfigService: RuntimeConfigService,
+    private messageService: MessageService
   ) {
       // Centralized theme state
   this.themeSubject = new BehaviorSubject<string>("light");
 
-    let data = this.userContext.getDecryptedCookie('usercontext')
+  try {
+    const data = this.userContext.getDecryptedCookie('usercontext');
+
+    if (!data || !data.body) {
+      this.handleInvalidUserContext();
+      return;
+    }
+
     this.user['Image'] =
       'iVBORw0KGgoAAAANSUhEUgAAAA4AAAAQCAIAAACp9tltAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAVSURBVChTY/hPNBhVOqp0gJX+/w8AsF2df6BLlVIAAAAASUVORK5CYII=';
-      this.udetails = data.body;
+    this.udetails = data.body;
+  } catch (error) {
+    console.error('Error initializing AppTopBarComponent:', error);
+    this.handleInvalidUserContext();
+  }
+
+    // let data = this.userContext.getDecryptedCookie('usercontext')
+    // this.user['Image'] =
+    //   'iVBORw0KGgoAAAANSUhEUgAAAA4AAAAQCAIAAACp9tltAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAVSURBVChTY/hPNBhVOqp0gJX+/w8AsF2df6BLlVIAAAAASUVORK5CYII=';
+    //   this.udetails = data.body;
     
     this.xfservice
       .getUserProfile(this.udetails['user_id'])
@@ -382,7 +399,20 @@ export class AppTopBarComponent implements OnDestroy {
       });
   }
   private themeSubject: BehaviorSubject<string>;
+  private handleInvalidUserContext(): void {
+    // Clear cookies
+    this.userContext.deleteAllCookies();
 
+    // Show error toast
+    this.messageService.add({
+      severity: 'error',
+      summary: 'Session Expired',
+      detail: 'Your session has expired. Please log in again.',
+    });
+
+    // Redirect to login page
+    this.router.navigate(['/login']);
+  }
   handleThemeSetup(themes?: any): void {  
     const moduleName = this.router.url; // Current route  
     const fallbackTheme = "light"; // Default theme
