@@ -411,7 +411,7 @@ export class AppTopBarComponent implements OnDestroy {
     });
 
     // Redirect to login page
-    this.router.navigate(['/login']);
+    this.router.navigate(['/']);
   }
   handleThemeSetup(themes?: any): void {  
     const moduleName = this.router.url; // Current route  
