@@ -26,8 +26,8 @@ export class CopilotApiService {
     
     "reuse_info": reuse_info 
   };
-  const url = `${environment.serviceapiUrl}/shippercopilotai/actions/user-selection/`;
-  // const url = `http://localhost:3000/shippercopilotai/actions/user-selection`;
+  // const url = `${environment.serviceapiUrl}/shippercopilotai/actions/user-selection/`;
+  const url = `http://localhost:3000/shippercopilotai/actions/user-selection`;
 
   // Call the Node.js API (localhost) without a token
   return this.http.post<any>(url, body, { headers });

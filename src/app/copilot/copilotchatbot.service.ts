@@ -1233,9 +1233,9 @@ export class CopilotchatbotService {
                   docType: 'PNG', // Assuming the docType is PNG, adjust as needed
                   encodedLabel: data.label, // Use the base64-encoded string from the API
                   copilotInputMsg: msg,
-                  previewUrl: data.docName
+                  previewUrl: data.label
                 },
-                'shipping-label'
+                'image'
               ),
             ]);
           } else if (data.hasOwnProperty('type') && data.type === 'CANCEL') {

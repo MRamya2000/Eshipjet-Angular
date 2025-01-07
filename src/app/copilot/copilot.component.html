@@ -446,29 +446,6 @@
 
           </div>
 
-          <div *ngIf="message.type === 'shipping-label'" class="shipping-label-array-container">
-            <ng-container *ngIf="message.content.status">
-              <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type != 'text')}">
-                <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
-              </div>
-              <div id="image_gallery" *ngIf="message.content.status"
-                [ngClass]="{'shipping-label-array-closed': isSidebarOpen, 'shipping-label-array-open': !isSidebarOpen}">
-
-                <!-- <gallery gallerize   [items]="galleryImages" ></gallery> -->
-                <!-- Gallery Section -->
-                <gallery gallerize [items]="message.content.galleryImages" [thumb]="false"></gallery>
-
-                <!-- <img [src]="message.content.galleryImages[0].data.src" alt="Shipping Label" /> -->
-                <!-- Feedback and Download All section -->
-                <div *ngIf="message.content.status" class="action-icons" style="margin-top: 20px;">
-                  <i style="font-size: 22px; margin-right: 20px;" class="pi pi-download" (click)="downloadAll()"></i>
-                  <i style="font-size: 22px; margin-right: 20px;" class="pi pi-print" (click)="printAll()"></i>
-
-                </div>
-              </div>
-            </ng-container>
-          </div>
-
         </div>
 
         <!-- <div class="input-group-wrapper" 
