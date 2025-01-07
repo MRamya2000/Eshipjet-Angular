@@ -1843,6 +1843,7 @@ private updateMinFreight() {
               Quantity: item?.Quantity || item?.totalQuantity ||  '',
               Partial: item?.Partial || item?.partialQuantity || '',
               Balance: item?.Balance || item?.balanceQuantity || '',
+              epc: item?.epc || '',
             })) ?? [],
           SpecialServices: pkg?.SpecialServices ?? {},
           Weightunits: pkg?.WeightUnits || 'LBS',

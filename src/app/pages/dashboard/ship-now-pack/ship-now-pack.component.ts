@@ -349,6 +349,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             Category:  packProduct?.[j]?.Category  || '',
             Class:  packProduct?.[j]?.Class  || '',
             NMFC:  packProduct?.[j]?.NMFC  || '',
+            epc: packProduct?.[j]?.epc || '',
           };
           packProductList.push(newPack);
         }
@@ -1924,7 +1925,7 @@ if(!this.disableFieldsFlag){
           ECCN: item?.ECCN,
           LicenseNo: item?.LicenseNo,
           UOM: item?.UOM,
-
+          epc: item?.epc,
         })),
         SpecialServices: {},  // Retain special services if needed
         Weightunits: response.Weightunits || '',
