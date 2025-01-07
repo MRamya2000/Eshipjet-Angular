@@ -91,7 +91,7 @@
     </div>
   </div>
 
-  <app-config-table *ngIf="isDataLoaded" [displayedData]="shipments"
+  <app-config-table *ngIf="isDataLoaded && refreshpaginatorFlag" [displayedData]="shipments" [refreshPaginator]='refreshpaginatorFlag'
     (pageRangeChangeToParent)="handlePageRangeChange($event)" [columns]="finalColumns"
     [sharedViewFunction]="viewShipNow.bind(this)" [sharedShipFunction]="viewShipNow.bind(this)"
     [totalRecordsFilter]="totalRecordsPaginator" [OpenStatusbar]="OpenStatusbar.bind(this)"
@@ -192,7 +192,7 @@
             <p-button type="button" label="Reset" (click)="resetFilter()"></p-button>
           </div>
           <div class="footer-apply">
-            <p-button type="button" label="Apply" (click)="applyFilter()"></p-button>
+            <p-button type="button" label="Apply" (click)="applyFilter(true)"></p-button>
           </div>
         </div>
       </div>

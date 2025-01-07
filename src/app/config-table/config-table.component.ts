@@ -23,6 +23,7 @@ throw new Error('Method not implemented.');
   @Input() MasterFlag:any = false;
   @Input() MasterButtonLabel:any = false;
   @Input() totalRecordsFilter:any;
+  @Input() refreshPaginator: boolean = true;
   
   @Input() sharedViewFunction!: (data: any) => void;
   @Input() OpenStatusbar!:(shipRequest: any)=> void;

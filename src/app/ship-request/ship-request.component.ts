@@ -340,6 +340,7 @@ export class ShipRequestComponent implements OnInit {
     { status: 'Shipped', image: 'assets/images/statusProgress.png' },
   ];
   carrierServices:any=[];
+  refreshpaginatorFlag: boolean = true;
 
   constructor(
     private router: Router,
@@ -1087,8 +1088,16 @@ export class ShipRequestComponent implements OnInit {
   }
   safePdfUrl: SafeResourceUrl | null = null; 
   
-  applyFilter() {
-      
+  applyFilter(defaultFlag:boolean = false) {
+    if(defaultFlag){
+      this.refreshpaginatorFlag = false;
+      this.start = 0;
+      this.end = 50;
+      this.cdr.detectChanges();
+      this.refreshpaginatorFlag = true;
+      this.cdr.detectChanges();
+
+    }
     const payload = {
       "user_id": this.userId,
       "filters": {
@@ -1257,12 +1266,12 @@ export class ShipRequestComponent implements OnInit {
       status.active = 'active'
       // Implement your change status logic here
       this.selectedStatus = status.description;
-      this.applyFilter();
+      this.applyFilter(true);
       this.loadAllDataFlag = true;
     }
     else if (!status && this.loadAllDataFlag) {
       this.selectedStatus = null;
-      this.applyFilter();
+      this.applyFilter(true);
       this.loadAllDataFlag = false
 
     }
