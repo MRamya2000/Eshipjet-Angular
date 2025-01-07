@@ -71,7 +71,7 @@
             <img class="filter-icon" src="assets/icon/filter.png" alt="download"  style="font-size: 18px; padding: 4px; vertical-align: middle;" (click)="filterOverlay.toggle($event)" />
           </div>
           <div class="iconsdiv text-right pr-0 pb-0">
-            <img src="../../assets/icon/refreshIcon.png" class="img-responsive refreshIcon"/>
+            <img src="../../assets/icon/refreshIcon.png" alt="refresh" (click)="applyFilter()" class="img-responsive refreshIcon"/>
             <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 5px; vertical-align: middle;" />
             <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
             (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config> 
