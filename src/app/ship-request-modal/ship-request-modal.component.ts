@@ -1755,6 +1755,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
             LicenseNo: product?.LicenseNo || "",
             CountryofMFR: product?.CountryofMFR || "",
             Currency: product?.Currency || "",
+            epc : product?.epc || "",
             Dimension: product?.Dimension === 'Select' ? '' : (product.Dimension?.match(/\(([^)]+)\)/)?.[1] || product.Dimension) || ''
           }
           this.shipment.Items.push(mapped_product)
