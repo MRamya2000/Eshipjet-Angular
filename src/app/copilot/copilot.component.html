@@ -43,11 +43,15 @@
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
             <div>
-              <shared-label-view *ngIf="message.content.previewUrl" [src]="message.content.previewUrl"></shared-label-view>
-              <div class="download" *ngIf="message.content.docType !== 'PDF'" (click)="downloadImage(message.content.previewUrl, 'image', $event)">
-                <img *ngIf="!isDarkTheme()" src="../../assets/images/iconoir_download.png" alt="image download">
-                <img *ngIf="isDarkTheme()" src="../../assets/images/backdarkDownload.png" alt="image download">
+              <div class="content-container">
+                <shared-label-view *ngIf="message.content.previewUrl" [src]="message.content.previewUrl"></shared-label-view>
+                
+                <div class="download" *ngIf="message.content.docType !== 'PDF'" (click)="downloadImage(message.content.previewUrl, 'image', $event)">
+                  <img *ngIf="!isDarkTheme()" src="../../assets/images/iconoir_download.png" alt="image download">
+                  <img *ngIf="isDarkTheme()" src="../../assets/images/backdarkDownload.png" alt="image download">
+                </div>
               </div>
+              
             </div>
           </div>
           <div *ngIf="message.type === 'copilot-json-array'" class="copilot-flex-container largeJsonArray"
