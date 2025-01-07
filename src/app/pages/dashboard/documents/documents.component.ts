@@ -184,7 +184,6 @@ async printPDF(pdfUrlData) {
   let finalUrl = `${baseUrl}${pdfUrlData.docName}`;
   const fileExtension = finalUrl.split('.').pop()?.toLowerCase();
 
-  const printWindow = window.open('', '_blank');
   
   // Check if the file is PDF or an image
   if (fileExtension === 'pdf') {
@@ -209,11 +208,13 @@ async printPDF(pdfUrlData) {
       }).promise;
 
       const imgData = canvas.toDataURL();
+      const printWindow = window.open('', '_blank');
 
       // Write the image to the print window
       printWindow?.document.write(`<img src="${imgData}" onload="window.print()">`);
     }
   } else if (['png', 'jpg', 'jpeg', 'gif'].includes(fileExtension)) {
+    const printWindow = window.open('', '_blank');
     // If it's an image (PNG, JPG, GIF, etc.), directly show it
     printWindow?.document.write(`
       <html>
