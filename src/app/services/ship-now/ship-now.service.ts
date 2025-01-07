@@ -118,7 +118,7 @@ export class ShipNowService {
 
     private cubiscanUrl = 'http://10.1.100.100';
     private phdsolutionsAUrl = "https://api.ece.phdsolutions.ca/api/remotetrigger/measure?";
-    private  deviceReference = "ABCD2345";
+    private  deviceReference = "NK9GBM7G";
     private transactionReference = "ORD1234"
 
 
