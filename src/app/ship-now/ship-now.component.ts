@@ -739,7 +739,7 @@ export class ShipNowComponent {
         // this.warningPopup.showWarning('Shipment processed successfully!');
         // window.location.reload(); // Refresh the component or reload the page
         if (response?.HeaderInfo?.ERP.startsWith('SAP')) {
-          this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber, shipRequestResponse?.[0]?.id).subscribe(
+          this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber, shipRequestResponse?.shipment_id).subscribe(
             (data) => { });
         }
         this.triggerRefresh()
