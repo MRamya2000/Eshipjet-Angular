@@ -181,31 +181,67 @@ printDocument() {
 async printPDF(pdfUrlData) {
   console.log(pdfUrlData);
   const baseUrl = this.sharedPdfService.getBaseUrl();
-  let finalUrl =  `${baseUrl}${pdfUrlData.docName}`
-  const pdfUrl = finalUrl; // Replace with your PDF URL
-  const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+  let finalUrl = `${baseUrl}${pdfUrlData.docName}`;
+  const fileExtension = finalUrl.split('.').pop()?.toLowerCase();
 
-  // Create a canvas element to render the PDF pages
-  const canvas = document.createElement('canvas');
-  const context = canvas.getContext('2d');
+  
+  // Check if the file is PDF or an image
+  if (fileExtension === 'pdf') {
+    // If it's a PDF file, process it as before
+    const pdfUrl = finalUrl;
+    const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
 
-  if (pdf.numPages > 0) {
-    const page = await pdf.getPage(1);
-    const viewport = page.getViewport({ scale: 1 });
+    // Create a canvas element to render the PDF pages
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
 
-    canvas.height = viewport.height;
-    canvas.width = viewport.width;
+    if (pdf.numPages > 0) {
+      const page = await pdf.getPage(1);
+      const viewport = page.getViewport({ scale: 1 });
 
-    await page.render({
-      canvasContext: context!,
-      viewport,
-    }).promise;
+      canvas.height = viewport.height;
+      canvas.width = viewport.width;
 
-    const imgData = canvas.toDataURL();
+      await page.render({
+        canvasContext: context!,
+        viewport,
+      }).promise;
+
+      const imgData = canvas.toDataURL();
+      const printWindow = window.open('', '_blank');
+
+      // Write the image to the print window
+      printWindow?.document.write(`<img src="${imgData}" onload="window.print()">`);
+    }
+  } else if (['png', 'jpg', 'jpeg', 'gif'].includes(fileExtension)) {
     const printWindow = window.open('', '_blank');
-    printWindow?.document.write(`<img src="${imgData}" onload="window.print()">`);
+    // If it's an image (PNG, JPG, GIF, etc.), directly show it
+    printWindow?.document.write(`
+      <html>
+        <head>
+          <style>
+            body, html {
+              margin: 0;
+              padding: 0;
+              height: 100%;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              overflow: hidden;
+            }
+          </style>
+        </head>
+        <body>
+          <img src="${finalUrl}" onload="window.print()">
+        </body>
+      </html>
+    `);
+  } else {
+    console.error('Unsupported file format');
   }
 }
+
+
 
 generateItems = (product) => {
   // this.cdr.detectChanges();
