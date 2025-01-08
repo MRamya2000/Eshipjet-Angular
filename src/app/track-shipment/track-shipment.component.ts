@@ -329,6 +329,7 @@ export class TrackShipmentComponent implements OnInit {
     { status: 'Shipped', image: 'assets/images/statusProgress.png' }
   ];
   carrierServices: any=[];
+  refreshpaginatorFlag: boolean = true;
 
   constructor(private router: Router, public messageService: MessageService, private cdr: ChangeDetectorRef, private zIndexService: ZIndexService,
     private columnConfigService: ColumnConfigService
@@ -566,12 +567,12 @@ export class TrackShipmentComponent implements OnInit {
       status.active = 'active'
       // Implement your change status logic here
       this.selectedStatus = status.description;
-      this.applyFilters();
+      this.applyFilters(true);
       this.loadAllDataFlag = true;
     }
     else if (!status && this.loadAllDataFlag) {
       this.selectedStatus = null;
-      this.applyFilters();
+      this.applyFilters(true);
       this.loadAllDataFlag = false
 
     }
@@ -756,7 +757,16 @@ export class TrackShipmentComponent implements OnInit {
     this.applyFilters();
   }
 
-  applyFilters() {
+  applyFilters(defaultFlag:boolean = false) {
+    if(defaultFlag){
+      this.refreshpaginatorFlag = false;
+      this.start = 0;
+      this.end = 50;
+      this.cdr.detectChanges();
+      this.refreshpaginatorFlag = true;
+      this.cdr.detectChanges();
+
+    }
     this.conditions = {
       "user_id": this.selectedUserId ? this.selectedUserId : null,
       "filters": {

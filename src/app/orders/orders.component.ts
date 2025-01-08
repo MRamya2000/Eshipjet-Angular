@@ -272,6 +272,7 @@ export class OrdersComponent {
   selectedCarrierType: string;
   shippingStatusData: any = [];
   carrierServices:any=[];
+  refreshpaginatorFlag: boolean = true;
   
   constructor(
     private router: Router,
@@ -426,15 +427,15 @@ export class OrdersComponent {
     this.finalColumns = structuredClone(data);
   }
 
-  async applyFilter() {
-    // if(this.feederSystem.startsWith('SAP')){
-    //   let res= await this.fetchAcumaticaData();
-    //   if(res){
-    //    const data = this.mapAcuamaticData(res);
-    //   this.loadData(data,'SAP')
-    //   }
-    // }
-    // else{ 
+  async applyFilter(defaultFlag:boolean = false) {
+    if(defaultFlag){
+      this.refreshpaginatorFlag = false;
+      this.startRow = 0;
+      this.endRow = 50;
+      this.cdr.detectChanges();
+      this.refreshpaginatorFlag = true;
+      this.cdr.detectChanges();
+    }
     let res = await this.fetchDafaultOrderData();
     if(res){
      this.loadData(res,'default')
@@ -486,12 +487,12 @@ export class OrdersComponent {
       status.active = 'active'
       // Implement your change status logic here
       this.selectedStatus = status.description;
-      this.applyFilter();
+      this.applyFilter(true);
       this.loadAllDataFlag = true;
     }
     else if (!status && this.loadAllDataFlag) {
       this.selectedStatus = null;
-      this.applyFilter();
+      this.applyFilter(true);
       this.loadAllDataFlag = false
 
     }
