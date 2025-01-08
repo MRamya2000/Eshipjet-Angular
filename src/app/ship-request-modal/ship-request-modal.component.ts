@@ -2478,8 +2478,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
         this.shipLabelInvalidEmail = false;
         console.log(this.shipment);
-        this.shipment.CarrierDetails.Carrier = data.Carrier;
-        this.shipment.CarrierDetails.ServiceName = data.serviceCode;
+        // this.shipment.CarrierDetails.Carrier = data.Carrier;
+        // this.shipment.CarrierDetails.ServiceName = data.serviceCode;
         this.shipLabelConfirmFieldsData.email = 'info@eshipjet.ai';
         this.shipLabelConfirmFieldsData.message =
           'Carrier or service Name changes will be communicated to the cost center manager. Our policy is to adhere to the company-approved default carrier and service name, unless there is an urgent need for an exception.';
