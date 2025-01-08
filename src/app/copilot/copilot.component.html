@@ -44,7 +44,7 @@
             </div>
             <div>
               <div class="content-container">
-                <shared-label-view *ngIf="message.content.previewUrl" [src]="message.content.previewUrl"></shared-label-view>
+                <copilot-label-view *ngIf="message.content.previewUrl" [src]="message.content.previewUrl"></copilot-label-view>
                 
                 <div class="download" *ngIf="message.content.docType !== 'PDF'" (click)="downloadImage(message.content.previewUrl, 'image', $event)">
                   <img *ngIf="!isDarkTheme()" src="../../assets/images/iconoir_download.png" alt="image download">
