@@ -14,12 +14,13 @@ import { ImageCropperModule } from "../image-cropper/image-cropper.module";
 import { FileUploadModule } from 'primeng/fileupload';
 import { CustomPdfViewerComponent } from "./shared-label-view/shared-label-view.component";
 import { PdfViewerModule } from 'ng2-pdf-viewer';
+import { CopilotPdfViewerComponent } from "./copilot-label-view/copilot-label-view.component";
 
 @NgModule({
-  declarations: [WarningPopupComponent,AppTopBarComponent,CustomPdfViewerComponent],  // Declare it here
+  declarations: [WarningPopupComponent,AppTopBarComponent,CustomPdfViewerComponent, CopilotPdfViewerComponent],  // Declare it here
   imports: [CommonModule,DialogModule,FormsModule,ReactiveFormsModule,OverlayModule,OverlayPanelModule,DropdownModule,PanelMenuModule,ButtonModule,
     ImageCropperModule, FileUploadModule,PdfViewerModule
   ],  // Import CommonModule to use ngIf, etc.
-  exports: [WarningPopupComponent,AppTopBarComponent,CustomPdfViewerComponent]  // Export it so other modules can use it
+  exports: [WarningPopupComponent,AppTopBarComponent,CustomPdfViewerComponent, CopilotPdfViewerComponent]  // Export it so other modules can use it
 })
 export class SharedModule { }
