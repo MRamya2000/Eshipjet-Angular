@@ -981,7 +981,7 @@
                         <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["Carrier"] }}</td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'Service Name'">
-                        <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["serviceName"] || rowData["serviceCode"] }}</td>
+                        <td style="font-size: 14px;color:#5A5C68;font-weight: 500; max-width: max-content;">{{ rowData["serviceName"] || rowData["serviceCode"] }}</td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'Published Rate $'">  
                         <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
