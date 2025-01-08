@@ -15,6 +15,8 @@ export class InternationalDetailsComponent implements OnInit {
   isInternationalFlag: boolean = false;
   countriesOptions: any;
   disableFieldsFlag: boolean;
+  updatedFromCountry: any;
+  updatedToCountry: any;
   constructor(private dataService: GetAllDataService, private sharedService: SharedService,
     private cdr: ChangeDetectorRef, private defaultLocationService: DefaultLocationService) { }
   @Input() shipment!: any;
@@ -94,8 +96,17 @@ export class InternationalDetailsComponent implements OnInit {
     this.sharedService.shipment$.subscribe(updatedShipment => {
       if (updatedShipment) {
         this.shipment = updatedShipment;
+        this.updatedFromCountry = this.shipment?.ShipFrom?.COUNTRY;
+        this.updatedToCountry = this.shipment?.ShipTo?.COUNTRY;
         // Log the received shipment data
         this.loadInternationalPackData();
+        if(this.updatedToCountry && this.updatedFromCountry && (this.updatedToCountry != this.updatedFromCountry) && !(this.EUCountriesList.includes(this.updatedToCountry) && this.EUCountriesList.includes(this.updatedFromCountry))){
+          this.InternationalAddInfo.isDutiable = true;
+          this.isInternationalFlag = true;
+        }else{
+          this.InternationalAddInfo.isDutiable = false;
+          this.isInternationalFlag = false;
+        }
       }
     });
   }
