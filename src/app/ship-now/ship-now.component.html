@@ -216,8 +216,8 @@
                 </ng-container>
               </ng-container>
           </ng-container>
-          <div style="color: #030927 !important;">
-            <app-col-config style=" color: #030927 !important" class="p-button-rounded p-button-text tab-settings-icon-overlay settings-icon" [columns]="rateShoptabs" [mandatoryColumns]="rateShopMandatoryTabs"
+          <div style="color: #030927 !important;background-color: #fff;">
+            <app-col-config style=" color: #030927 !important;left: 10%;top:0px" class="p-button-rounded p-button-text tab-settings-icon-overlay settings-icon" [columns]="rateShoptabs" [mandatoryColumns]="rateShopMandatoryTabs"
             (finalColumns)="recieveRateAllColumns($event)" [ConfigKey]="RateALlConfigKey"></app-col-config>
           </div>
         </tr>
@@ -225,7 +225,7 @@
 
     <ng-template pTemplate="body" let-rowData let-i="rowIndex">
         <tr [ngClass]="{'alt-row': i % 2 === 0, 'highlight-row': rowData['publishedFreight'] === minPublishedFreight}"
-            style="height:40px !important" (click)="assigneServiceFromFreightshop(rowData)" class="table-row-border">
+            style="height:60px !important" (click)="assigneServiceFromFreightshop(rowData)" class="table-row-border">
             <td>
                 <p-radioButton [value]="rowData" name="freightOptions" [(ngModel)]="selectedFreightProduct">
                 </p-radioButton>
