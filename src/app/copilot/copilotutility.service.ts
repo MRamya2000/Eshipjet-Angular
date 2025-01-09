@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import * as pdfjsLib from 'pdfjs-dist';
+import { SharedPdfService } from '../shared/shared-pdf.service';
 
 
 @Injectable({
   providedIn: 'root',
 })
 export class CopilotUtilityService {
-  constructor() {
+  constructor(private sharedPdfService: SharedPdfService) {
     (pdfjsLib as any).GlobalWorkerOptions.workerSrc = '/assets/pdf.worker.min.mjs';    
   }
   public reuse_info;
@@ -347,32 +348,74 @@ export class CopilotUtilityService {
 
 //     return columnWidths;
 // }
-async convertPdfToImages(base64Pdf: string): Promise<string[]> {
-  const images: string[] = [];
-  const pdfData = atob(base64Pdf);
-  const pdfBuffer = new Uint8Array(pdfData.length);
+  async convertPdfToImages(doc: string): Promise<string[]> {
+    const images: string[] = [];
+    let base64Pdf: string;
+    await this.convertPdfToBase64(doc).then((data) => {
+      base64Pdf = data;
+    })
+    const pdfData = atob(base64Pdf);
+    const pdfBuffer = new Uint8Array(pdfData.length);
 
-  for (let i = 0; i < pdfData.length; i++) {
-    pdfBuffer[i] = pdfData.charCodeAt(i);
+    for (let i = 0; i < pdfData.length; i++) {
+      pdfBuffer[i] = pdfData.charCodeAt(i);
+    }
+
+    const pdf = await pdfjsLib.getDocument({ data: pdfBuffer }).promise;
+
+    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+      const page = await pdf.getPage(pageNum);
+      const viewport = page.getViewport({ scale: 2 });
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d')!;
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+
+      await page.render({ canvasContext: context, viewport }).promise;
+      const imgDataUrl = canvas.toDataURL('image/png');
+      images.push(imgDataUrl);
+    }
+
+    return images;
   }
 
-  const pdf = await pdfjsLib.getDocument({ data: pdfBuffer }).promise;
-
-  for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-    const page = await pdf.getPage(pageNum);
-    const viewport = page.getViewport({ scale: 2 });
-    const canvas = document.createElement('canvas');
-    const context = canvas.getContext('2d')!;
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
-
-    await page.render({ canvasContext: context, viewport }).promise;
-    const imgDataUrl = canvas.toDataURL('image/png');
-    images.push(imgDataUrl);
+  async convertPdfToBase64(doc): Promise<any> {
+    try {
+      const baseUrl = this.sharedPdfService.getBaseUrl();
+      let url = `${baseUrl}${doc}`;
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error('Failed to fetch PDF');
+      }
+      const arrayBuffer = await response.arrayBuffer();  // Get PDF as ArrayBuffer
+      const base64String = this.arrayBufferToBase64(arrayBuffer);  // Convert to Base64 string
+      return base64String;
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  }
+  arrayBufferToBase64(buffer) {
+    const byteArray = new Uint8Array(buffer);
+    let binaryString = '';
+    
+    // Process the buffer in chunks to avoid stack overflow
+    for (let i = 0; i < byteArray.length; i++) {
+      binaryString += String.fromCharCode(byteArray[i]);
+    }
+  
+    // Return Base64 encoded string
+    return window.btoa(binaryString);
   }
 
-  return images;
-}
+  // Helper function to check if a string is base64
+  isBase64(str: string): boolean {
+    //  console.log('Checking if string is base64:', str);
+    const base64Regex = /^data:(.+?);base64,/; // Basic base64 detection for data URLs
+    const isBase64 = base64Regex.test(str);
+    //  console.log('Is base64:', isBase64);
+    return isBase64;
+  }
+
   private getTextWidth(text: string, fontSizeRem: number = 1, fontFamily: string = 'Inter'): number {
     const fontSizePx = fontSizeRem * 16;
     const canvas = document.createElement('canvas');
