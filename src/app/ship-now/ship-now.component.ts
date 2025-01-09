@@ -27,7 +27,8 @@ import { Router } from '@angular/router';
 import { DefaultLocationService } from '../services/defaultLocation.service';
 import { ShippingChargesService } from '../services/shipping-charges.service';
 import { AdditionalInfoComponent } from '../additional-info/additional-info.component';
-import {UtilityService} from '../utils/Utility'
+import {UtilityService} from '../utils/Utility';
+import { ZIndexService } from '../services/zindex.service';
 
 @Component({
   selector: 'app-ship-now',
@@ -203,6 +204,7 @@ export class ShipNowComponent {
     }
   ]
   rateAllfinalColumns: any;
+  onPopupClose: any;
 
   recieveRateAllColumns(rateAllData) {
     this.rateAllfinalColumns = structuredClone(rateAllData);
@@ -214,6 +216,9 @@ export class ShipNowComponent {
   frieghtShopParams:any = {};
   matchedArray :any = [];
   unmatchedArray:any = [];
+  shipLabelConfirmPopUpVisible: boolean = false;
+  shipLabelInvalidEmail: boolean;
+  shipLabelConfirmFieldsData: any = {};
   minPublishedFreight
   constructor(
     private cdr: ChangeDetectorRef,
@@ -234,7 +239,8 @@ export class ShipNowComponent {
     private defaultLocationService: DefaultLocationService,
     private ngZone :NgZone,
     private freightService : ShippingChargesService,
-    private UtilityServices : UtilityService
+    private UtilityServices : UtilityService,
+    private zIndexService: ZIndexService,
 
 
   ) { }
@@ -563,6 +569,63 @@ export class ShipNowComponent {
     return true;
   }
 
+
+  shipLableOrderConfirm() {
+    console.log(this.shipLabelConfirmFieldsData, this.Original_LocationMasterData);
+
+    let { email } = this.shipLabelConfirmFieldsData,
+      { xLocationId } = this.Original_LocationMasterData,
+      emailValid = email.match(
+        /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+      );
+    let payload = {
+      "locationid": xLocationId,
+      "toemail": [
+        {
+          "email": email
+        }
+      ],
+      "emailtype": "rateschange",
+      "name": this.shipment.ShipTo.CONTACT,
+      "documentnumber": ""
+    };
+    if (emailValid) {
+      this.shipLabelInvalidEmail = false;
+      this.shipLabelConfirmPopUpVisible = false;
+      this.shipLabelConfirmFieldsData = {};
+      this.shipNowService.sendMail(payload).subscribe(
+        {
+
+          next: (response) => {
+            if (response.status === 'Error') {
+              const errorMessage = response.Errors
+                ? response.Errors.join(', ')
+                : 'Unknown error occurred.';
+              this.warningPopup.showWarning(errorMessage);
+              return;
+            }
+          },
+          error: (err) => {
+            console.error('Error in sendmail API call:', err);
+            this.warningPopup.showWarning(`Error processing sendmail request. Please try again.`);
+          },
+        });
+    } else {
+      this.shipLabelInvalidEmail = true;
+    }
+    this.onPopupClose(); 
+
+  }
+
+  
+  shipLabelconfirmCancel() {
+    this.shipLabelConfirmFieldsData = {};
+    this.shipLabelConfirmPopUpVisible = false;
+    this.shipLabelInvalidEmail = false;
+    this.onPopupClose(); 
+  }
+
+
   onSubmit() {
     const dashboardData = this.dashboardHeaderComponent.getFormValues();
     const shipToFromData = this.shipToFromComponent.getFormValues();
@@ -583,9 +646,37 @@ export class ShipNowComponent {
       AdditionalInfoData: additionalInfoData,
       IsDutiable: IsDutiable
     };
-    if (res) {
-      this.showWarning = true;
+    console.log(res.CarrierDetails);
 
+    if(res && res.CarrierDetails?.Carrier?.CarrierName === "Other") {
+      this.ngZone.run(() => {
+        this.zIndexService.setZIndex(true);
+        this.shipLabelConfirmPopUpVisible = false; // Set it false first
+        setTimeout(() => {
+          this.shipLabelConfirmPopUpVisible = true; // Then set it true
+        });
+      });
+      this.shipLabelInvalidEmail = false;
+
+      this.shipLabelConfirmFieldsData.email = 'info@eshipjet.ai';
+      this.shipLabelConfirmFieldsData.message =
+        'Carrier or service Name changes will be communicated to the cost center manager. Our policy is to adhere to the company-approved default carrier and service name, unless there is an urgent need for an exception.';
+      this.showWarning = true;
+      
+      this.onPopupClose = () => {
+         // Validate form values
+        const isValid = this.validateForm(res,'');
+
+        if (isValid) {
+          // If form values are valid, proceed with the API call
+          this.makeAPICall();
+        } else {
+          // If form values are not valid, set showWarning to false
+          this.showWarning = false;
+        }
+      }
+    } else if (res) {
+      this.showWarning = true;
       // Validate form values
       const isValid = this.validateForm(res,'');
 
@@ -598,6 +689,7 @@ export class ShipNowComponent {
       }
     }
   }
+
 
   // collect ALl Data from Tabs
 

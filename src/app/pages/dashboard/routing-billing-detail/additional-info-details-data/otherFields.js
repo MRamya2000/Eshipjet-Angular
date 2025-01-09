@@ -19,7 +19,7 @@ let otherFields = [
     {
         name: "Reason",
         label: "Reason",
-        type: 'text',
+        type: 'textarea',
     }
 ]
 
