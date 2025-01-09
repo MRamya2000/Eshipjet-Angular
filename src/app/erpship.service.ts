@@ -914,5 +914,13 @@ export class ERPSHIPService {
   getBatchShipmentDropdown(): Observable<any> {
     return this.http.get<any>(`${this.sourceurl}/batchshipment/getbatchshipmentdropdown`);
   }
+
+  getShippingManiFestFilters(condition: any): Observable<any> {
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+    return this.http.post<any>(this.sourceurl + '/shipingmanifest/filter', condition, {headers});
+  }
   
 }
