@@ -10,7 +10,6 @@ import { DynamicformsComponent } from './dynamicforms/dynamicforms.component';
 import { FormOperationsComponent } from './form-operations/form-operations.component';
 import { ShipRequestComponent } from './ship-request/ship-request.component';
 import { CarrierSpecialServiceConfigComponent } from './carrier-special-service-config/carrier-special-service-config.component';
-import { ManifestComponent } from './manifest/manifest.component';
 import { ConsolidationComponent } from './consolidation/consolidation.component';
 import { ConsolidationTemplateComponent } from './consolidation-template/consolidation-template.component';
 import { SloginComponent } from './slogin/slogin.component';
@@ -26,7 +25,6 @@ import { TrackShipmentComponent } from './track-shipment/track-shipment.componen
 import { CopilotComponent } from './copilot/copilot.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 import { OrdersComponent } from './orders/orders.component';
-import { LocationComponent } from './location/location.component';
 import { CarrierCatalogComponent } from './carriercatalog/carriercatalog.component';
 
 import { AESDirectComponent } from './aesdirect/aesdirect.component';
@@ -35,9 +33,7 @@ import { PaymentComponent } from './pages/payment/payment.component';
 import { RoutingGuideComponent } from './routing-guide/routing-guide.component';
 import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-modal.component';
 import { ReportsComponent } from './reports/reports.component';
-import { CostCenterComponent } from './costcenter/costcenter.component';
 import { CommonMasterComponent } from './commonmaster/commonmaster.component';
-import { AddressBookComponent } from './address-book/address-book.component';
 import { UserRolesComponent } from './user-roles/user-roles.component';
 import { BatchShippingComponent } from './batch-shipping/batch-shipping.component';
 import { QuickShipComponent } from './pages/dashboard/quick-ship/quick-ship.component';
@@ -50,6 +46,7 @@ import { PageAccessDeniedComponent } from './pages/page-access-denied/page-acces
 import { UploadComponent } from './module/rate/upload/upload.component';
 import { ViewComponent } from './module/rate/view/view.component';
 import { InvoiceAuditComponent } from './invoice-audit/invoice-audit.component';
+import { ShippingManifestComponent } from './shipping-manifest/shipping-manifest.component';
 
 
 
@@ -120,7 +117,7 @@ const routes: Routes = [
       },
       {
         path: 'Manifest',
-        component: ManifestComponent,
+        component: ShippingManifestComponent,
         // canActivate: [RoleGuard],
         pathMatch: 'full'
       },

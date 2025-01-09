@@ -126,7 +126,6 @@ import { FormOperationsComponent } from './form-operations/form-operations.compo
 import { MonacoEditorModule, MONACO_PATH } from '@materia-ui/ngx-monaco-editor';
 import { AppConfigComponent } from './app-config/app-config.component';
 import { CarrierSpecialServiceConfigComponent } from './carrier-special-service-config/carrier-special-service-config.component';
-import { ManifestComponent } from './manifest/manifest.component';
 import { ConsolidationComponent } from './consolidation/consolidation.component';
 import { ConsolidationTemplateComponent } from './consolidation-template/consolidation-template.component';
 import { RoutingguideComponent } from './routingguide/routingguide.component';
@@ -167,7 +166,6 @@ import { PaginatorComponent } from './paginator/paginator.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 import { EditDashboardComponent } from './dash-boards/edit-dashboard/edit-dashboard.component';
 import { OrdersComponent } from './orders/orders.component';
-import { LocationComponent } from './location/location.component';
 import { CarrierCatalogComponent } from './carriercatalog/carriercatalog.component';
 
 import { RouterModule } from '@angular/router';
@@ -183,9 +181,7 @@ import { RoutingGuideComponent } from './routing-guide/routing-guide.component';
 import { RoutingGuideModalComponent } from './routing-guide-modal/routing-guide-modal.component';
 import { ReportsComponent } from './reports/reports.component';
 import { MasterThumbnailComponent } from './master-thumbnail/master-thumbnail.component';
-import { CostCenterComponent } from './costcenter/costcenter.component';
 import { CommonMasterComponent } from './commonmaster/commonmaster.component';
-import { AddressBookComponent } from './address-book/address-book.component';
 import { UserRolesComponent } from './user-roles/user-roles.component';
 import { BatchShippingComponent } from './batch-shipping/batch-shipping.component';
 import { PhoneInputDirective } from './directive/phone-input.directive';
@@ -204,6 +200,7 @@ import { ColorPickerModule } from 'ngx-color-picker';
 import { InvoiceAuditComponent } from './invoice-audit/invoice-audit.component';
 // import { CustomPdfViewerComponent } from './shared/shared-label-view/shared-label-view.component';
 import { SharedPdfService } from './shared/shared-pdf.service';
+import { ShippingManifestComponent } from './shipping-manifest/shipping-manifest.component';
 @NgModule({ 
   declarations: [
         AppComponent,
@@ -219,7 +216,6 @@ import { SharedPdfService } from './shared/shared-pdf.service';
         FormOperationsComponent,
         AppConfigComponent,
         CarrierSpecialServiceConfigComponent,
-        ManifestComponent,
         ConsolidationComponent,
         ConsolidationTemplateComponent,
         RoutingguideComponent,
@@ -256,7 +252,6 @@ import { SharedPdfService } from './shared/shared-pdf.service';
         PageNotFoundComponent,
         EditDashboardComponent,
         OrdersComponent,
-        LocationComponent,
         CarrierCatalogComponent,
         ConfigTableComponent,
         ColConfigComponent,
@@ -269,9 +264,7 @@ import { SharedPdfService } from './shared/shared-pdf.service';
         RoutingGuideComponent,
         RoutingGuideModalComponent,
         MasterThumbnailComponent,
-        CostCenterComponent,
         CommonMasterComponent,
-        AddressBookComponent,
         UserRolesComponent,
         BatchShippingComponent,
         PhoneInputDirective,
@@ -284,6 +277,7 @@ import { SharedPdfService } from './shared/shared-pdf.service';
         DefaultConfigurationComponent,
         TrackScreenComponent,
         InvoiceAuditComponent,
+        ShippingManifestComponent
         // CustomPdfViewerComponent
           ],
     bootstrap: [AppComponent], 
