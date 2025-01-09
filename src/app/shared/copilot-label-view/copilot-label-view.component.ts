@@ -25,7 +25,7 @@ export class CopilotPdfViewerComponent implements OnInit {
   isImage: boolean = false;
   showToolbar: boolean = true;
   isPdfLoaded = false;
-  constructor(private sharedPdfService: SharedPdfService,private activatedRoute: ActivatedRoute) {}
+  constructor(private sharedPdfService: SharedPdfService, private activatedRoute: ActivatedRoute) { }
 
   ngOnInit(): void {
     // Check the current URL and hide the toolbar if it matches the condition
@@ -33,11 +33,11 @@ export class CopilotPdfViewerComponent implements OnInit {
     console.log('Current URL:', currentUrl);
 
     if (currentUrl === 'shiprequestmodal') {
-     //  console.log('Hiding toolbar for this URL');
+      //  console.log('Hiding toolbar for this URL');
       this.showToolbar = false;
     }
   }
-  ngAfterViewInit():void{
+  ngAfterViewInit(): void {
     this.isLoading = false;
   }
   onLoaded(pdf: PDFDocumentProxy) {
@@ -45,81 +45,82 @@ export class CopilotPdfViewerComponent implements OnInit {
     this.isPdfLoaded = true;
   }
   ngOnChanges(changes: SimpleChanges): void {
-   //  console.log('ngOnChanges triggered:', changes);
+    //  console.log('ngOnChanges triggered:', changes);
     if (changes['src'] && this.src) {
       const fileExtension = this.getFileExtension(this.src);
-     //  console.log('File extension detected:', fileExtension);
+      //  console.log('File extension detected:', fileExtension);
 
       if (fileExtension === 'pdf') {
-       //  console.log('Handling PDF file');
+        //  console.log('Handling PDF file');
         if (this.isBase64(this.src)) {
-         //  console.log('Source is base64 encoded');
+          //  console.log('Source is base64 encoded');
           this.previewUrl = this.src;
           this.isPdfDialogVisible = true;
         } else {
-         //  console.log('Source is a URL, fetching document');
+          //  console.log('Source is a URL, fetching document');
           this.fetchDocuments();
         }
       } else if (fileExtension === 'png' || fileExtension === 'gif') {
-       //  console.log('Handling PNG file');
+        //  console.log('Handling PNG file');
         if (this.isBase64(this.src)) {
-         //  console.log('Source is base64 encoded');
+          //  console.log('Source is base64 encoded');
           this.previewUrl = this.src;
           this.isPdfDialogVisible = true;
         } else {
-         //  console.log('Source is a URL, fetching document');
+          //  console.log('Source is a URL, fetching document');
           this.fetchDocuments();
         }
       } else {
         this.previewUrl = this.src;
-        this.isPdfDialogVisible = true;      }
+        this.isPdfDialogVisible = true;
+      }
     }
   }
 
   // Helper to get the file extension
   getFileExtension(fileName: string): string {
-   //  console.log('Extracting file extension from:', fileName);
+    //  console.log('Extracting file extension from:', fileName);
     const extension = fileName.split('.').pop();
     return extension ? extension.toLowerCase() : '';
   }
 
   // Helper function to check if a string is base64
   isBase64(str: string): boolean {
-   //  console.log('Checking if string is base64:', str);
+    //  console.log('Checking if string is base64:', str);
     const base64Regex = /^data:(.+?);base64,/; // Basic base64 detection for data URLs
     const isBase64 = base64Regex.test(str);
-   //  console.log('Is base64:', isBase64);
+    //  console.log('Is base64:', isBase64);
     return isBase64;
   }
 
   // Fetch documents for URL-based src
   fetchDocuments(): void {
-   //  console.log('Fetching document...');
+    //  console.log('Fetching document...');
     this.isLoading = true;
     const baseUrl = this.sharedPdfService.getBaseUrl();
     this.previewUrl = `${baseUrl}${this.src}`;
-   //  console.log('Preview URL set to:', this.previewUrl);
+    //  console.log('Preview URL set to:', this.previewUrl);
     this.isPdfDialogVisible = true;
   }
 
   onPdfLoaded(pdf: any): void {
-   //  console.log('PDF loaded:', pdf);
+    //  console.log('PDF loaded:', pdf);
     this.isLoading = false;
     this.totalPages = pdf.numPages;
     this.pdf = pdf;
 
-   //  console.log('Total pages in PDF:', this.totalPages);
+    //  console.log('Total pages in PDF:', this.totalPages);
   }
 
   onSearchQueryChange(): void {
-   //  console.log('Search query changed:', this.searchQuery);
+    //  console.log('Search query changed:', this.searchQuery);
     if (this.searchQuery.trim()) {
       this.search(this.searchQuery);
     }
   }
 
   search(stringToSearch: string) {
-   //  console.log('Searching for string:', stringToSearch);
+    //  console.log('Searching for string:', stringToSearch);
     this.pdfComponent.eventBus.dispatch('find', {
       query: stringToSearch,
       type: 'again',
@@ -131,43 +132,43 @@ export class CopilotPdfViewerComponent implements OnInit {
   }
 
   zoomIn(): void {
-   //  console.log('Zooming in...');
+    //  console.log('Zooming in...');
     this.zoomLevel += 0.1;
-   //  console.log('Zoom level:', this.zoomLevel);
+    //  console.log('Zoom level:', this.zoomLevel);
   }
 
   zoomOut(): void {
     if (this.zoomLevel > 0.1) {
-     //  console.log('Zooming out...');
+      //  console.log('Zooming out...');
       this.zoomLevel -= 0.1;
-     //  console.log('Zoom level:', this.zoomLevel);
+      //  console.log('Zoom level:', this.zoomLevel);
     }
   }
 
   resetZoom(): void {
-   //  console.log('Resetting zoom...');
+    //  console.log('Resetting zoom...');
     this.zoomLevel = 1;
-   //  console.log('Zoom level reset to:', this.zoomLevel);
+    //  console.log('Zoom level reset to:', this.zoomLevel);
   }
 
   previousPage() {
-   //  console.log('Navigating to previous page...');
+    //  console.log('Navigating to previous page...');
     if (this.currentPage > 1) {
       this.currentPage--;
-     //  console.log('Current page:', this.currentPage);
+      //  console.log('Current page:', this.currentPage);
     }
   }
 
   nextPage() {
-   //  console.log('Navigating to next page...');
+    //  console.log('Navigating to next page...');
     if (this.currentPage < this.totalPages) {
       this.currentPage++;
-     //  console.log('Current page:', this.currentPage);
+      //  console.log('Current page:', this.currentPage);
     }
   }
   downloadPdf(pdfUrl: string): void {
     const isBase64 = pdfUrl.startsWith('data:application/pdf;base64,');
-    
+
     if (isBase64) {
       // Convert Base64 to Blob for download
       const byteCharacters = atob(pdfUrl.split(',')[1]);
@@ -175,7 +176,7 @@ export class CopilotPdfViewerComponent implements OnInit {
       const byteArray = new Uint8Array(byteNumbers);
       const blob = new Blob([byteArray], { type: 'application/pdf' });
       const blobUrl = URL.createObjectURL(blob);
-  
+
       // Create a temporary link and trigger download
       const link = document.createElement('a');
       link.href = blobUrl;
@@ -193,16 +194,16 @@ export class CopilotPdfViewerComponent implements OnInit {
 
   printPdf() {
     this.pdf.getData().then((u8) => {
-        let blob = new Blob([u8.buffer], {
-            type: 'application/pdf'
-        });
+      let blob = new Blob([u8.buffer], {
+        type: 'application/pdf'
+      });
 
-        const blobUrl = window.URL.createObjectURL((blob));
-        const iframe = document.createElement('iframe');
-        iframe.style.display = 'none';
-        iframe.src = blobUrl;
-        document.body.appendChild(iframe);
-        iframe.contentWindow.print();
+      const blobUrl = window.URL.createObjectURL((blob));
+      const iframe = document.createElement('iframe');
+      iframe.style.display = 'none';
+      iframe.src = blobUrl;
+      document.body.appendChild(iframe);
+      iframe.contentWindow.print();
     });
   }
 }

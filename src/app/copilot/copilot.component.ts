@@ -790,7 +790,7 @@ export class CopilotComponent
   downloadImage(previewUrl: any, filename: string, event: Event) {
     event.stopPropagation();
     const link = document.createElement('a');
-    link.href = `${this.baseUrl}${previewUrl}`;
+    link.href = this.copilotUtilityService.isBase64(previewUrl) ? previewUrl : `${this.baseUrl}${previewUrl}`;
     link.download = filename; // Specify the filename for download
     link.click();
   }
@@ -1094,10 +1094,11 @@ export class CopilotComponent
   openDetailImage(content: any): void {
     this.openImageDialog = true;
     this.shipImageContent = {
-      content: `${this.baseUrl}${content.previewUrl}`,
+      content: this.copilotUtilityService.isBase64(content.previewUrl) ? content.previewUrl : (`${this.baseUrl}${content.previewUrl}`),
       docType: content.docType?.trim(), // Remove whitespace
     };
   }
+  
   displayedMessage;
   typingInterval;
   typingSpeed = 50;

@@ -1577,10 +1577,10 @@ export class CopilotchatbotService {
     return messagereturn;
   }
   images: string[] = [];
-  async loadPdf(label: string): Promise<void> {
+  async loadPdf(doc: string): Promise<void> {
     try {
       // Call the utility service to convert the Base64 PDF into image(s)
-      this.images = await this.copilotUtilityService.convertPdfToImages(label);
+      this.images = await this.copilotUtilityService.convertPdfToImages(doc);
       
       if (this.images.length > 0) {
         console.log('PDF converted to images:', this.images);
@@ -1589,7 +1589,7 @@ export class CopilotchatbotService {
           'bot',
           {
             docType: 'PNG',
-            content: this.imagecode,
+            previewUrl: this.imagecode,
           },
           'image'
         );
@@ -2097,19 +2097,21 @@ export class CopilotchatbotService {
                   const shippingDocument = shipresponse.shippingDocuments?.find((doc: any) => doc.contentType === 'LABEL' || doc.contentType === 'Label');
                   
                   if (shippingDocument && shippingDocument.docName) {
-                    if (shippingDocument.docType === 'PDF') { 
-                      // this.loadPdf(shippingDocument.encodedLabel) 
-                      const userMessage = new Message(
-                        'bot',
-                        {
-                          docType: 'PDF',
-                          previewUrl: shippingDocument.docName,
-                        },
-                        'image'
-                      );
-                      setTimeout(() => {
-                        this.conversation.next([userMessage]);
-                      }, 200);
+                    if (shippingDocument.docType === 'PDF') {
+                      setTimeout(()=>{
+                        this.loadPdf(shippingDocument.docName);
+                      },1000);
+                      // const userMessage = new Message(
+                      //   'bot',
+                      //   {
+                      //     docType: 'PDF',
+                      //     previewUrl: shippingDocument.docName,
+                      //   },
+                      //   'image'
+                      // );
+                      // setTimeout(() => {
+                      //   this.conversation.next([userMessage]);
+                      // }, 200);
                     }
                     else if (shippingDocument.docType !== 'PDF') {
                       // this.imagecode = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/png;base64,' + shippingDocument.encodedLabel);
