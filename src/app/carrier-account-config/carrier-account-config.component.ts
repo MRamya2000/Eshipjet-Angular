@@ -439,7 +439,21 @@ labelTypeOptions=[
     this.addcarrierAccountFlag = true;
     this.showSidebarOverlay = true;
     this.carrierAccountsFormData = JSON.parse(JSON.stringify(data));
+    if(!this.carrierAccountsFormData?.Address){
+      this.carrierAccountsFormData.Address={
+        "Contact": '',
+        "Company": '',
+        "Phone": '',
+        "AddressLine1": '',
+        "AddressLine2": '',
+        "City": '',
+        "State": '',
+        "ZipCode": '',
+        "Country": '',
+      }
+    }
   }
+  
   downloadFile(): void {
     alert('DOWNLAOD STARTED');
   }
