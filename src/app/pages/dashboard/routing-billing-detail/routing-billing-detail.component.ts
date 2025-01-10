@@ -276,7 +276,7 @@ onCarrierChange(event) {
   console.log(event);
   this.zone.run(() => {
     if (event != undefined) {
-      // this.shipment.CarrierDetails.ServiceName = null;
+      this.shipment.CarrierDetails.ServiceName = null;
       const CarrierName = event?.value?.CarrierName || event?.CarrierName;
       const CarrierType = this.carrierData.find(item=>item.CarrierName)?.CarrierType;
       this.shipment.CarrierDetails.CarrierType= CarrierType;

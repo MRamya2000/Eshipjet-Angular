@@ -637,7 +637,7 @@
                                                             [(ngModel)]="product[col.fieldName]"
                                                             style="text-align: left !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag"/>
                                                             
-                                                        <input *ngSwitchCase="'Currency'" pInputText maxlength="3"
+                                                        <input *ngSwitchCase="'Currency'" pInputText maxlength="3" (input)="currencyInputUppercase($event)"
                                                         [(ngModel)]="product[col.fieldName]"
                                                         style="text-align: left !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag"/>
 

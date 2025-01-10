@@ -2358,6 +2358,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
   }
   
+  currencyInputUppercase(event: Event) {
+    const inputElement = event.target as HTMLInputElement;
+    let inputValue = inputElement.value;
+  
+    // Convert the input value to uppercase
+    inputElement.value = inputValue.toUpperCase();
+  
+  }
 
   selectMinFreightRow() {
     // Find the row with the minimum publishedFreight
