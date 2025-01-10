@@ -562,22 +562,22 @@
   padding-right: 0px;
   }
   
-  ::ng-deep .costcenter-info-card .p-card .p-card-body {
-  background: #fff !important;
-  border-radius: 4px !important;
-  height: auto;
-  padding: 0.5rem !important;
-  padding-left: 15px !important;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  ::ng-deep .contact-info-card .p-card .p-card-body {
+    background: #fff !important;
+    border-radius: 4px !important;
+    height: auto !important;
+    padding: 0.5rem !important;
+    padding-left: 15px !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   }
   
   ::ng-deep .address-info-card .p-card .p-card-body {
-  background: #fff !important;
-  border-radius: 4px !important;
-  height: 368px;
-  padding: 0.5rem !important;
-  padding-left: 15px !important;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background: #fff !important;
+    border-radius: 4px !important;
+    height: auto !important;;
+    padding: 0.5rem !important;
+    padding-left: 15px !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   }
   
   ::ng-deep .mailroom-info-card .p-card .p-card-body {
@@ -1418,3 +1418,76 @@
   border-radius: 22px !important;
   padding: 4px !important;
 }
+
+.address-popup-field{
+  font-family: AvenirNextCyrMedium !important;
+  font-size: 14px !important;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between; /* Aligns the title and button on opposite sides */
+  align-items: center; /* Centers items vertically */
+  margin-bottom: 1rem;
+  // margin-top: -12px; /* Space below the header section */
+}
+
+
+.p-card-title {
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 19.6px;
+  text-align: left;  
+  margin-top: -25px;
+  color: #393A3D;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.siderbar-header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 6.5px;
+  padding-left: 0px;
+  padding-top: 18px;
+}
+
+.close-icon-container {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 25px;
+  border-left: 1px solid gray;
+  background-color: transparent;
+  transition: background-color 0.3s;
+}
+
+.sidebar-footer-cancel {
+  left: 15px;
+  position: absolute;
+  }
+
+  .green-btn {
+    background-color: #4ea732;
+    color: white;
+    border: none;
+  }
+  
+  .grey-btn {
+    background-color: grey;
+    color: white;
+    border: none;
+  }

@@ -1557,6 +1557,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.Items = this.products.filter(
         (product) => product.ProductNo
       );
+      const shipFromCountry = this.shipment.ShipFrom.COUNTRY;
+      const shipToCountry = this.shipment.ShipTo.COUNTRY;
+      this.shipment.HeaderInfo.IsDutiable = !(this.EuCountryList.includes(shipFromCountry) && this.EuCountryList.includes(shipToCountry)) && shipFromCountry != shipToCountry;
+      if(this.shipment.HeaderInfo.IsDutiable){
+        if (!this.validateInternationalForm(this.shipment.Items)){
+          return
+        };
+      }
       console.log(this.shipment);
       this.packAllItems(this.shipment, "shippingRates");
     }
