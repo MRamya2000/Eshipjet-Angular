@@ -14,6 +14,7 @@ import * as XLSX from 'xlsx';
 import { CookieService } from 'ngx-cookie-service';
 import _ from 'lodash';
 import { Location } from '@angular/common';
+import { ShipToComponent } from '../popup/ship-to/ship-to.component';
 
 @Component({
   selector: 'app-carrier-account-config',
@@ -30,6 +31,8 @@ export class CarrierAccountConfigComponent {
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
   @ViewChild('filterOverlay') filterOverlay: OverlayPanel;
+    @ViewChild(ShipToComponent) shipToPopup: ShipToComponent;
+  
 
   carrierAccountImport: boolean = false;
 
@@ -215,6 +218,78 @@ labelTypeOptions=[
       editable: false,
       visible: false,
       datatype: 'string',
+    },
+    {
+      header: 'Contact',
+      fieldName: 'Address.Contact',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Company',
+      fieldName: 'Address.Company',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Phone',
+      fieldName: 'Address.Phone',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Address Line1',
+      fieldName: 'Address.AddressLine1',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Address Line2',
+      fieldName: 'Address.AddressLine2',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'City',
+      fieldName: 'Address.City',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'State',
+      fieldName: 'Address.State',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'ZipCode',
+      fieldName: 'Address.ZipCode',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Country',
+      fieldName: 'Address.Country',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
     }
   ];
 
@@ -250,6 +325,8 @@ labelTypeOptions=[
   filteredLocationId: string;
   masterEditAccessFlag: any;
   MasterButtonLabel = 'View';
+  AddressPopupVisible: boolean;
+  showSidebarDialogOverlay: boolean;
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -301,8 +378,7 @@ labelTypeOptions=[
         "location",
         "countrylist",
         "costcenter",
-        'carriers'
-        
+        'carriers',
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
@@ -444,6 +520,17 @@ labelTypeOptions=[
         'ServiceCoverage':'Domestic',
         'IsActive':true,
       }],
+      "Address":{
+        "Contact": '',
+        "Company": '',
+        "Phone": '',
+        "AddressLine1": '',
+        "AddressLine2": '',
+        "City": '',
+        "State": '',
+        "ZipCode": '',
+        "Country": '',
+      },
       "IsActive": true,
       "CreatedUser": this.userContext.body.user_id,
       "UpdatedUser": this.userContext.body.user_id,
@@ -741,6 +828,24 @@ labelTypeOptions=[
         this.isDataLoaded = true;
         this.carrierAccountData = this.carrierAccountDataBackup
       } 
+    });
+  }
+
+  onAddressPopUpHide(event: any) {
+    this.showSidebarDialogOverlay = false;
+    this.AddressPopupVisible = false;
+  }
+
+  addAddress(){
+    this.AddressPopupVisible = true;
+    this.showSidebarDialogOverlay = true;
+  }
+
+  hasAddressData() {
+    const address = this.carrierAccountsFormData.Address;
+    return Object.values(address).some(field => {
+      // Check if field is a string and not empty
+      return typeof field === 'string' && field.trim() !== '';
     });
   }
 }
