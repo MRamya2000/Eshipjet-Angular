@@ -842,9 +842,12 @@ labelTypeOptions=[
   }
 
   hasAddressData() {
-    const address = this.carrierAccountsFormData.Address;
-    return Object.values(address).some(field => {
-      return typeof field === 'string' && field.trim() !== '';
-    });
+    const address = this.carrierAccountsFormData?.Address;
+    if(address){
+      return Object?.values(address)?.some(field => {
+        return typeof field === 'string' && field?.trim() !== '';
+      });
+    }
+    return false;
   }
 }
