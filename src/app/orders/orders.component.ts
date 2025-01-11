@@ -229,6 +229,14 @@ export class OrdersComponent {
       editable: false,
       visible: true,
       datatype: 'string',
+    },
+    {
+      header: 'Approve Freight',
+      fieldName: 'ShipmentLevelSpecialServices.ApproveFreight',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
     }
 
   ];
@@ -1110,7 +1118,7 @@ loadShipmentData(details){
   details.HeaderInfo.LocationName = locationDetails?.LocationName || null;
   }
   if (details?.HeaderInfo?.Status === 'Open') {
-    if( details?.CarrierDetails?.Carrier=="Other" && (!details?.ShipmentLevelSpecialServices?.FreightApprovalStatus || details?.ShipmentLevelSpecialServices?.FreightApprovalStatus != 'Approved')){
+    if( details?.CarrierDetails?.Carrier=="Other" && (details?.ShipmentLevelSpecialServices?.ApproveFreight == 'Yes' && details?.ShipmentLevelSpecialServices?.FreightApprovalStatus != 'Approved')){
       details.isOpenStatus = false;
     }
     else{
