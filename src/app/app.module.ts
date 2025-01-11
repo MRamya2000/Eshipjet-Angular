@@ -201,6 +201,7 @@ import { InvoiceAuditComponent } from './invoice-audit/invoice-audit.component';
 // import { CustomPdfViewerComponent } from './shared/shared-label-view/shared-label-view.component';
 import { SharedPdfService } from './shared/shared-pdf.service';
 import { ShippingManifestComponent } from './shipping-manifest/shipping-manifest.component';
+import { FreightQuotePopupComponent } from './ship-request-modal/freight-quote-popup/freight-quote-popup.component';
 @NgModule({ 
   declarations: [
         AppComponent,
@@ -277,7 +278,8 @@ import { ShippingManifestComponent } from './shipping-manifest/shipping-manifest
         DefaultConfigurationComponent,
         TrackScreenComponent,
         InvoiceAuditComponent,
-        ShippingManifestComponent
+        ShippingManifestComponent,
+        FreightQuotePopupComponent
         // CustomPdfViewerComponent
           ],
     bootstrap: [AppComponent], 

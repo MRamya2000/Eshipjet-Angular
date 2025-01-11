@@ -56,7 +56,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
   @Input() shipments: any[] = []; userDetails: any;
   // @ViewChild(AppModalComponent) appModalComponent: AppModalComponent;
 
-
+  specialServicescheckboxes = [
+    { id: 1, label: 'Signature Required', selected: false },
+    { id: 2, label: 'Fragile', selected: false },
+    { id: 3, label: 'Inside Pickup', selected: false },
+    { id: 4, label: 'Inside Delivery', selected: false },
+    { id: 5, label: 'Luxury Packing/Unboxing', selected: false },
+    { id: 6, label: 'White Glove', selected: false }
+  ];
   defaultClassValue='50';
   showOverlayPopup: boolean = false;
   formType: any;
@@ -140,14 +147,35 @@ export class ShipRequestModalComponent implements AfterContentInit {
   //empty model
 
   clearShip: any = {};
-  shipment: any = {}; //super master data
+  SpecialServices: any = {
+    SignatureRequired: false,
+    Fragile: false,
+    InsidePickup: false,
+    InsideDelivery: false,
+    LuxuryPackingUnboxing: false,
+    WhiteGlove: false,
+    WhiteGloveType: null
+  };
+  feedback = {
+    totalFreightCost: '',
+    totalPublishedFreight: '',
+    totalDiscountPercentage: '',
+    totalFreight: '',
+    customerApprovalStatus: '',
+    shipperApprovalStatus: ''
+  };
+  activeTabIndex2 : any;
+  shipment: any = []; //super master data
   Original_LocationMasterData: any;
   LocationMasterData: any;
   currentSelectedLocationid: any = {};
   dataSourceList: any[] = [];
   currentSelectedTableData = [];
   currentSelectedTable: any = '';
-
+  whiteGloveOptions = [
+    { label: 'Standard', value: 'Standard' },
+    { label: 'Premium', value: 'Premium' }
+];
   currentSelectedBlock: any = [];
   currentSelected_Block_Field_Name: any;
   currentSelected_Block_Name: any;
@@ -417,7 +445,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
   selectedShipmentType: string = "Open";
   serviceNames: any;
   dimensionOptionsTable: any = [];
-  specialServiceData: any = {};
+  specialServiceData = [
+    { id: 1, label: 'Signature Required', selected: false },
+    { id: 2, label: 'Fragile', selected: false },
+    { id: 3, label: 'Inside Pickup', selected: false },
+    { id: 4, label: 'Inside Delivery', selected: false },
+    { id: 5, label: 'Luxury Packing/Unboxing', selected: false },
+    { id: 6, label: 'White Glove', selected: false }
+  ];
   displaybuyPopup: boolean = false;
   mailService = "USPS Media Mail";
   estimatedArrival = new Date();
@@ -543,7 +578,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
   ]
   rateAllfinalColumns: any;
-
+  freightQuoteCarrierData : any = [];
   recieveRateAllColumns(rateAllData) {
     this.rateAllfinalColumns = structuredClone(rateAllData);
   }
@@ -597,8 +632,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.rfIdShipTO = false;
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.userDetails = this.userdata.getDecryptedCookie('userdetails');
-    console.log("userdetails", this.userDetails);
-    console.log(this.userDetails);
+    // console.log("userdetails", this.userDetails);
+    // console.log(this.userDetails);
     this.activeTabIndex = 1;
     this.selectedFilter = this.filters[0];
     this.resetShipment();
@@ -646,6 +681,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
       data['paymentTypes'] = this.paymentTypes;
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
       this.LocationMasterData = data;
+      // console.log("default Data", this.LocationMasterData);
+      this.freightQuoteCarrierData = this.LocationMasterData.carrierconfiguration;
+      // console.log("default DfreightQuoteCarrierDataata", this.freightQuoteCarrierData);
+
       this.costCenters = data.costcenter;
       this.dimensionOptionsTable = data.dimensions;
       this.dimensionOptionsTable.forEach(item => {
@@ -674,6 +713,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.CarrierDetails.CostCenter = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.CostCenter ||'';
       this.shipment.HeaderInfo.FeederSystem = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo || 'Ship Request / Label';
       this.shipment.HeaderInfo.DocumentType = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Number';
+    
       this.shipment.CarrierDetails.Carrier = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod ||'';
       if(this.shipment?.CarrierDetails?.Carrier!=''){
         this.processChange(this.shipment.CarrierDetails.Carrier)
@@ -681,7 +721,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.updateShipFrom();
       var cchip = JSON.stringify(this.shipment);
       this.global_history_xcolumns = this.getKeys(this.shipment);
-      console.log(this.global_history_xcolumns);
+      // console.log(this.global_history_xcolumns);
 
       this.clearShip = JSON.parse(cchip);
       this.parameterId = this.ShipRequestDataConfigService.getData();
@@ -696,10 +736,68 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.loadAddressbook = true
   }
 
+  freightSubmission : boolean = false;
+  onOrderTypeChange(event: any): void {
+    // `event` contains the selected value from the dropdown
+    // console.log('Selected Order Type:', event.value);
+    // console.log("shipment.HeaderInfo.DocumentType",);
+    // Example: Use the selected value
+    this.shipment.HeaderInfo.DocumentType = event.value;
+    // Perform any logic with `selectedOrderType`
+}
+
   ngAfterContentInit(): void {
     this.selectMinFreightRow()
   }
-
+  freightQuoteDataBind : any;
+  openFreightSubmissionPopUp()
+  {
+    if (this.validateFormshippingLabel()) {
+      this.shipment.Items = this.products.filter(
+        (product) => product.ProductNo
+      );
+      // console.log(this.shipment);
+      if(this.freightQuoteDataBind === undefined || this.freightQuoteDataBind === null || this.freightQuoteDataBind === "")
+        {
+          this.freightQuoteDataBind = this.freightQuoteCarrierData;
+          // const defaultData = {
+          //   ABF: { emails: ['support@abf.com', 'sales@abf.com'], phone: '111-111-1111' },
+          //   DHL: { emails: ['support@dhl.com', 'info@dhl.com'], phone: '222-222-2222' },
+          //   DTDC: { emails: ['help@dtdc.com', 'contact@dtdc.com'], phone: '333-333-3333' },
+          //   FedEx: { emails: ['support@fedex.com', 'info@fedex.com'], phone: '444-444-4444' },
+          //   'FedEx Freight': { emails: ['freight@fedex.com', 'logistics@fedexfreight.com'], phone: '555-555-5555' },
+          //   'JPMorgan Chase Internal': { emails: ['internal@jpmorgan.com'], phone: '666-666-6666' },
+          //   Other: { emails: ['other@domain.com'], phone: '777-777-7777' },
+          //   RL: { emails: ['contact@rl.com'], phone: '888-888-8888' },
+          //   UPS: { emails: ['support@ups.com', 'info@ups.com'], phone: '999-999-9999' },
+          //   USPS: { emails: ['support@usps.com', 'help@usps.com'], phone: '000-000-0000' },
+          // };
+          this.freightQuoteDataBind = this.freightQuoteDataBind.map((item) => ({
+            ...item,
+            carrierEmail: item?.Address?.Email || '',
+            carrierPhone: item?.Address?.Phone || '',
+          }));
+          this.freightQuoteDataBind = this.freightQuoteCarrierData.map((item: any) => ({
+            CarrierName: item.CarrierName,
+            carrierEmail: item?.Address?.Email || [''],
+            carrierPhone: item?.Address?.Phone || '',
+            totalfreightcost: item.totalfreightcost || '', // Ensure totalfreightcost exists in the item
+            quoteStatus: item.quotestatus || 'Pending', 
+            feedback : this.feedback     // Default quotestatus if not present
+          }));
+          
+          // console.log('Filtered data:', this.freightQuoteDataBind);
+          
+          // console.log('Received data:', this.freightQuoteDataBind);
+          // console.log("freightQuoteCarrierData", this.freightQuoteCarrierData);
+        }
+        // console.log('Filtered data:', this.freightQuoteDataBind);
+    
+     this.freightSubmission = true;
+    }
+  
+  }
+  
   receiveData(data: any) {
     const res = structuredClone(data)
     this.finalColumns = res.map(col => ({ ...col }));
@@ -888,7 +986,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.dimensionOptions.forEach(item => {
       item.diaplayValue = `${item.Name} (${item.dimensionvalue})`;
     });
-    // console.log("Received Local Master Data & Location id is : " + this.currentSelectedLocationid)
+    // // console.log("Received Local Master Data & Location id is : " + this.currentSelectedLocationid)
     this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
     this.EuCountryList = this.Original_LocationMasterData.eucountrylist.map(item=> item.code)
 
@@ -950,16 +1048,16 @@ export class ShipRequestModalComponent implements AfterContentInit {
     let rowdata = this.Original_LocationMasterData.location.filter(
       (item: any) => item.LocationId == this.shipment.HeaderInfo.Location
     );
-    //console.log('ROW DATA IS: ' + JSON.stringify(rowdata));
+    //// console.log('ROW DATA IS: ' + JSON.stringify(rowdata));
     this.currentSelectedLocationid = rowdata[0];
-    //console.log('Selected Location Is : ' + JSON.stringify(this.currentSelectedLocationid) + ' ---------> ' + this.currentSelectedLocationid.weightunit)
+    //// console.log('Selected Location Is : ' + JSON.stringify(this.currentSelectedLocationid) + ' ---------> ' + this.currentSelectedLocationid.weightunit)
     this.package['Weightunits'] = this.currentSelectedLocationid['weightunit'];
     this.package['DimensionUnits'] =
       this.currentSelectedLocationid['dimensionunit'];
     this.shipment.ShipFrom.COMPANY = rowdata[0].LocationName;
     this.shipment.ShipFrom.CONTACT = rowdata[0].Contact;
     this.shipment.ShipFrom.ADDRESS_LINE1 = rowdata[0].AddressLine1;
-    console.log(" this.shipment.ShipFrom.ADDRESS_LINE1", this.shipment.ShipFrom.ADDRESS_LINE1);
+    // console.log(" this.shipment.ShipFrom.ADDRESS_LINE1", this.shipment.ShipFrom.ADDRESS_LINE1);
     this.shipment.ShipFrom.ADDRESS_LINE2 = rowdata[0].AddressLine2;
     this.shipment.ShipFrom.CITY = rowdata[0].City;
     this.shipment.ShipFrom.STATE = rowdata[0].State;
@@ -993,13 +1091,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   //COUNTRY CHNAGE START
   changeCountry(event: any): void {
-    console.log(event.value);
+    // console.log(event.value);
     //to get all countries
     this.xfservice
       .getMasterCountries("country_code='" + event.value + "'")
       .subscribe((data) => {
         this.Master_states = data;
-        console.log(this.Master_countries);
+        // console.log(this.Master_countries);
       });
   }
 
@@ -1010,7 +1108,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       if (!this.shipment.CarrierDetails.PaymentType) {
         this.shipment.CarrierDetails.PaymentType = 'Sender';
       }
-      console.log(this.LocationMasterData.carrierconfiguration)
+      // console.log(this.LocationMasterData.carrierconfiguration)
       const filterCarrier =this.LocationMasterData.carrierconfiguration.find(item=>item.CarrierName==value
         && item.LocationId == this.currentSelectedLocationid['LocationId']
       )
@@ -1042,7 +1140,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         // Add the default defaultCountry to the beginning of the list
         this.ServiceList.sort((a, b) => a.ServiceName.localeCompare(b.ServiceName));
         this.ServiceList.unshift(defaultcarrierservices);
-        // console.log(this.ServiceList)
+        // // console.log(this.ServiceList)
       }
      
       if (this.shipment.CarrierDetails.PaymentType === "THIRDPARTY" || this.shipment.CarrierDetails.PaymentType === "Receipient") {
@@ -1537,10 +1635,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
           printWindow.close();
         }, 500); // Adjust delay as necessary to ensure rendering
       } else {
-        console.error('Failed to open print window');
+        // console.error('Failed to open print window');
       }
     } else {
-      console.error('Sidebar content is not available');
+      // console.error('Sidebar content is not available');
     }
   }
 
@@ -1548,7 +1646,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   shippingRates() {
     this.clicktype = 1;
     this.isFreightShippingCharges = true;
-    console.log(this.shipment.HeaderInfo.ShipmentType);
+    // console.log(this.shipment.HeaderInfo.ShipmentType);
     this.loaderService.updateLoaderText(
       'Getting Shipping rates.\nWe’re finding the best rates based on your requirements'
     );
@@ -1565,7 +1663,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
           return
         };
       }
-      console.log(this.shipment);
+      // console.log(this.shipment);
       this.packAllItems(this.shipment, "shippingRates");
     }
   }
@@ -1580,13 +1678,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.Items = this.products.filter(
         (product) => product.ProductNo
       );
-      console.log(this.shipment);
+      // console.log(this.shipment);
       this.packAllItems(this.shipment, "shippingRates");
     }
   }
 
   packAllItems(shipmentData, type: any):boolean {
-    console.log(type);
+    // console.log(type);
     this.shipment.Packages = []
 
     if (!this.validateProducts()) {
@@ -1618,9 +1716,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
       id: this.idforHU,
       IsInternal: true,
     };
-    console.log(payload);
+    // console.log(payload);
     this.shipNowService.packAllItems(payload).subscribe(async (response) => {
-      console.log(response);
+      // console.log(response);
       let res = response;
       if (res && res.ItemsInfo) {
         // Mapping ItemsInfo from response to package structure
@@ -1665,8 +1763,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
         }];
 
         // Copying current shipment data
-        console.log(shipmentData);
-        console.log("newPackages", newPackages);
+        // console.log(shipmentData);
+        // console.log("newPackages", newPackages);
 
         // Append the new packages to the existing Packages
         shipmentData.Packages = newPackages; // Keep only the first package
@@ -1674,12 +1772,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
         // Ensure Items (products) stay the same unless specifically updated
         delete shipmentData.Items;
 
-        console.log('Updated Shipment Data:', this.shipment);
+        // console.log('Updated Shipment Data:', this.shipment);
         // Call BookShipment as before
         //  this.makeAPIcallFeight(this.shipment)
         this.mapInternationDetails();
 
-        console.log(this.shipment);
+        // console.log(this.shipment);
         if (type === "SaveAndShip") {
           this.makeDirectAPICall(this.shipment, this.shipment.HeaderInfo.DocumentNumber);
         }
@@ -1782,7 +1880,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         }
       }
       else {
-        console.log(this.shipment);
+        // console.log(this.shipment);
         this.displaybuyPopup = true;
         this.showSidebarOverlay = true;
       }
@@ -1846,11 +1944,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   handleLocationChange(event: any) {
-    console.log('handleLocationChange', event);
+    // console.log('handleLocationChange', event);
   }
 
   handleDeliveryChange(event: any) {
-    console.log('handleDeliveryChange', event);
+    // console.log('handleDeliveryChange', event);
   }
 
   isColumnVisible(fieldName: string): boolean {
@@ -1978,7 +2076,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.selectedRowIndex = this.products.length - 1;
 
       // Optionally log the new row for debugging
-      console.log('New row added:', newRow);
+      // console.log('New row added:', newRow);
     }
 
     // Close the dialog after selection
@@ -2028,7 +2126,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   //     this.selectedRowIndex = this.products.length - 1;
 
   //     // Optionally log the new row for debugging
-  //     console.log('New row added:', newRow);
+  //     // console.log('New row added:', newRow);
   //   }
 
   //   // Close the dialog after selection
@@ -2108,6 +2206,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
   // new save
   //Action from Table
   saveNew() {
+    if(this.shipment.HeaderInfo.DocumentType === 'Freight Quote Order')
+    {
+      this.shipment.SpecialServices = this.specialServicescheckboxes;
+      this.shipment.freightQuoteData = this.freightQuoteDataBind;
+      this.shipment.HeaderInfo.QuoteStatus = 'Pending';
+
+    }
     if (this.validateForm('save')) {
       this.shipment.Items = this.products.filter(
         (product) => product.ProductNo
@@ -2122,10 +2227,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
         //   summary: 'Ship Request',
         //   detail: 'ShipRequest Successfully saved',
         // });
-        console.log("Here");
+        // console.log("Here");
         const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
         alertSound.play().catch(error => {
-          console.error("Error playing sound:", error);
+          // console.error("Error playing sound:", error);
         });
         // this.warningPopup.showWarning(`Saved Successfully ${data[0].id}`);
       });
@@ -2173,27 +2278,27 @@ export class ShipRequestModalComponent implements AfterContentInit {
     // Call the Loqate service for address validation/cleansing
     this.loqateService.cleanseAddresses(addressData).subscribe(
       (response: any[]) => {
-        console.log('Cleanse Response:', response);
+        // console.log('Cleanse Response:', response);
 
         // If response is not empty, validate the first match
         if (response && response.length > 0) {
           const cleansedAddress = response[0]; // Use the first result as the cleansed address
           if (this.validateAddress(cleansedAddress)) {
-            console.log('Address is valid.');
+            // console.log('Address is valid.');
             // this.handleAddressSelect(cleansedAddress); // Select the valid address
           } else {
-            console.log('Invalid address received.');
+            // console.log('Invalid address received.');
             // You can notify the user or handle invalid address scenario here
             // this.handleInvalidAddress(address); // Optional: handle invalid case
           }
         } else {
-          console.warn('No response from the address validation service.');
+          // console.warn('No response from the address validation service.');
           // Optionally, handle no response scenario
           // this.handleNoResponse(); 
         }
       },
       (error) => {
-        console.error('Error validating addresses:', error);
+        // console.error('Error validating addresses:', error);
         // Handle error from the service
       }
     );
@@ -2327,7 +2432,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   private updateMinFreight() {
     if (this.FreightShopResult.length > 0) {
       this.minPublishedFreight = Math.min(...this.FreightShopResult.map(item => item.publishedFreight)).toString();
-      console.log(this.minPublishedFreight);
+      // console.log(this.minPublishedFreight);
       const minFreightRowIndex = this.FreightShopResult.findIndex(item => item.publishedFreight === this.minPublishedFreight);
 
       // Check if a valid row is found
@@ -2339,7 +2444,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.FreightShopResult.sort((a, b) => a.publishedFreight - b.publishedFreight);
         this.selectedFreightProduct = this.FreightShopResult[0];
         this.selectedFreightDataShop = this.selectedFreightProduct;
-        console.log('Default selected freight product:', this.selectedFreightDataShop);
+        // console.log('Default selected freight product:', this.selectedFreightDataShop);
 
       }
       if (this.isFreightShopLastCarrierCall){
@@ -2379,7 +2484,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       // Force Angular to check for changes after setting the default
       this.cdr.detectChanges();
 
-      console.log('Default selected freight product:', this.selectedFreightProduct);
+      // console.log('Default selected freight product:', this.selectedFreightProduct);
     }
   }
 
@@ -2448,14 +2553,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   // assigneServiceFromFreightshop(data: any) {
-  //   console.log(data);
+  //   // console.log(data);
   //   this.selectedFreightProduct=data;
   //   if (this.shipment.HeaderInfo.ShipmentType === "Business") {
   //     if (this.minPublishedFreight != data.publishedFreight) {
   //       this.zIndexService.setZIndex(true);
   //       this.shipLabelConfirmPopUpVisible = true;
   //       this.shipLabelInvalidEmail = false;
-  //       console.log(this.shipment);
+  //       // console.log(this.shipment);
   //       this.shipment.CarrierDetails.Carrier = data.Carrier;
   //       this.shipment.CarrierDetails.ServiceName = data.serviceCode;
   //       this.shipLabelConfirmFieldsData.email = 'info@eshipjet.ai';
@@ -2469,7 +2574,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   // }
 
   assigneServiceFromFreightshop(data: any) {
-    console.log(data);
+    // console.log(data);
     this.selectedFreightProduct = data;
 
     if (this.shipment.HeaderInfo.ShipmentType === 'Business') {
@@ -2485,7 +2590,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         });
 
         this.shipLabelInvalidEmail = false;
-        console.log(this.shipment);
+        // console.log(this.shipment);
         // this.shipment.CarrierDetails.Carrier = data.Carrier;
         // this.shipment.CarrierDetails.ServiceName = data.serviceCode;
         this.shipLabelConfirmFieldsData.email = 'info@eshipjet.ai';
@@ -2503,7 +2608,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   openSummaryPopup() {
     let data = this.selectedFreightDataShop;
-    console.log(data);
+    // console.log(data);
     if (data === undefined) {
       this.ngZone.run(() => {
 
@@ -2512,7 +2617,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
 
     this.processChange(data.Carrier);
-    // console.log(Number(data.publishedFreight));
+    // // console.log(Number(data.publishedFreight));
     this.FreightShop_dialog = false;
     this.showSidebarOverlay = false;
     this.shipment.CarrierDetails.Carrier = data.Carrier;
@@ -2525,7 +2630,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.displaybuyPopup = true;
     this.showSidebarOverlay = true;
   }
-
+  openSummaryPopupFreight()
+  {
+   this.notificationDialogFreightMethod = true;
+  }
+  
+  freightMailApprovalMessage: string = 'Dear Fedex,\n\nYour freight quote has been approved. We will send you the pickup request shortly to collect and deliver the shipment.\nPlease feel free to reach out if you have any questions in the meantime.';
+  freightMailApprovalEmail : any = "info@fedex.com"
+  notificationDialogFreightMethod : boolean = false;
   showFromDialog() {
     this.displaybuyPopup = false;
     this.showSidebarOverlay = false;
@@ -2554,7 +2666,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       image: 'assets/images/copilot.png',
       order_id: '', // You can create an order in your backend and get the order_id
       handler: (response: any) => {
-        console.log(response);
+        // console.log(response);
         this.processShipRequest();
         // Handle payment success
         // this.FreightShop_dialog = false;
@@ -2591,8 +2703,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   makeAPICall(data: any, DocumentNumber: any) {
-    console.log(data);
-    console.log(DocumentNumber);
+    // console.log(data);
+    // console.log(DocumentNumber);
     let payload: any = this.shipment;
     let packageClass = '';
     let carrierName = payload?.CarrierDetails?.Carrier?.replace(/\s+/g, '');;
@@ -2615,11 +2727,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
       }
     }
 
-    console.log(payload);
+    // console.log(payload);
 
     this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
       next: (response) => {
-        console.log(response);
+        // console.log(response);
         if (response.status === 'Error') {
           const errorMessage = response.Errors
             ? response.Errors.join(', ')
@@ -2634,7 +2746,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.prepareAndSendShipRequest(response);
       },
       error: (err) => {
-        console.error('Error in API call:', err);
+        // console.error('Error in API call:', err);
         this.ngZone.run(() => {
           this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
         });
@@ -2643,8 +2755,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   makeDirectAPICall(data: any, DocumentNumber: any) {
-    console.log(data);
-    console.log(DocumentNumber);
+    // console.log(data);
+    // console.log(DocumentNumber);
 
     let payload: any = this.shipment;
     let packageClass = '';
@@ -2738,7 +2850,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
         // Check if ShipDate is in the past
         // if (shipDate < currentDate) {
-        //   console.error("Error: ShipDate is in the past.");
+        //   // console.error("Error: ShipDate is in the past.");
         //   this.ngZone.run(() => {
         //     this.warningPopup.showWarning("Please provide a future ShipDate.");
         //   });
@@ -2749,7 +2861,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         const tenDaysFromNow = new Date();
         tenDaysFromNow.setDate(currentDate.getDate() + 10);
         if (payload.HeaderInfo.ShipDate > tenDaysFromNow) {
-          console.error("Error: ShipDate is more than 10 days in the future.");
+          // console.error("Error: ShipDate is more than 10 days in the future.");
           this.ngZone.run(() => {
             this.warningPopup.showWarning("ShipDate must not be more than 10 days in the future.");
           });
@@ -2761,7 +2873,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         
         // Check for any DHL-specific fields that are required
         if (!payload.Packages[0].Dimension) {
-          console.error("Error: Missing dimensions for DHL shipment.");
+          // console.error("Error: Missing dimensions for DHL shipment.");
           this.ngZone.run(() => {
             this.warningPopup.showWarning("Please provide dimensions for DHL shipment.");
           });
@@ -2776,7 +2888,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       // Make the API call
       this.shipNowService.sendCarrierRequest(payload, carrierName).subscribe({
         next: (response) => {
-          console.log(response);
+          // console.log(response);
           if (response.status === 'Error') {
             this.carrierFailed = true;
             const errorMessage = response.Errors
@@ -2803,20 +2915,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
         },
         error: (err) => {
-          console.error('Error in API call:', err);
+          // console.error('Error in API call:', err);
           this.ngZone.run(() => {
             this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
           });
         },
       });
     } else {
-      console.log("Validation failed for the shipment data.");
+      // console.log("Validation failed for the shipment data.");
     }
   }
 
   // Helper function to prepare response and send the second API request
   // prepareAndSendShipRequest(response: any, givenStatus = '') {
-  //   console.log(response);
+  //   // console.log(response);
   //   // Update HeaderInfo
   //   if (response.HeaderInfo) {
   //     response.HeaderInfo.Status = givenStatus || 'Shipped';
@@ -2846,7 +2958,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   //   });
 
 
-  //   console.log(this.shippingDocuments);
+  //   // console.log(this.shippingDocuments);
 
   //   // Use NgZone to ensure change detection is triggered
   //   this.ngZone.run(() => {
@@ -2858,7 +2970,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   //   // Send the ship request
   //   // this.shipNowService.sendShipRequestCarrier(response).subscribe({
   //   //   next: (shipRequestResponse) => {
-  //   //     console.log(shipRequestResponse);
+  //   //     // console.log(shipRequestResponse);
   //   //     this.loading$.next(false);
   //   //     this.loaderService.updateLoaderText(
   //   //       'Please wait....'
@@ -2867,7 +2979,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   //   //     // this.warningPopup.showWarning('Shipment processed successfully!');
   //   //   },
   //   //   error: (err) => {
-  //   //     console.error('Error in Ship Request API call:', err);
+  //   //     // console.error('Error in Ship Request API call:', err);
   //   //     this.loading$.next(false);
   //   //     this.loaderService.updateLoaderText(
   //   //       'Please wait....'
@@ -2879,7 +2991,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   //   this.shipNowService.sendShipRequestCarrier(response).subscribe({
   //     next: (shipRequestResponse) => {
   //       this.zone.run(() => {
-  //         console.log(shipRequestResponse);
+  //         // console.log(shipRequestResponse);
   //         this.loading$.next(false);
   //         this.loaderService.hide(); // End loading inside NgZone to trigger change detection
   //         this.loaderService.updateLoaderText('Please wait....');
@@ -2889,7 +3001,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   //     },
   //     error: (err) => {
   //       this.zone.run(() => {
-  //         console.error('Error in Ship Request API call:', err);
+  //         // console.error('Error in Ship Request API call:', err);
   //         this.loading$.next(false); // End loading inside NgZone
   //         this.loaderService.updateLoaderText('Please wait....');
   //         this.warningPopup.showWarning('Error processing ship request. Please try again.');
@@ -2898,7 +3010,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   //   });
   // }
   prepareAndSendShipRequest(response: any, givenStatus = '') {
-    console.log('Ship Request Response:', response);
+    // console.log('Ship Request Response:', response);
   
     // Update HeaderInfo
     if (response.HeaderInfo) {
@@ -2921,7 +3033,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       doc => doc.contentType?.toLowerCase() === 'label'
     );
     if (!document) {
-      console.error('No label document found in response');
+      // console.error('No label document found in response');
       return;
     }
     this.shippingDocuments = document;
@@ -2934,7 +3046,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     } else if (['PNG', 'GIF', 'JPG'].includes(docType)) {
       this.handleImageDocument(docName, contentType,encodedLabel);
     } else {
-      console.error('Unsupported document type:', docType);
+      // console.error('Unsupported document type:', docType);
     }
   
     // Trigger UI updates
@@ -2944,7 +3056,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.showSidebarOverlay = true;
     });
         this.ngZone.run(() => {
-          console.log('Ship Request API Response:', shipRequestResponse);
+          // console.log('Ship Request API Response:', shipRequestResponse);
           this.loading$.next(false);
           this.loaderService.hide();
           this.loaderService.updateLoaderText('Please wait....');
@@ -2953,7 +3065,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       },
       error: (err) => {
         this.ngZone.run(() => {
-          console.error('Error in Ship Request API call:', err);
+          // console.error('Error in Ship Request API call:', err);
           this.loading$.next(false);
           this.loaderService.updateLoaderText('Please wait....');
           this.warningPopup.showWarning('Error processing ship request. Please try again.');
@@ -3069,7 +3181,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         imageWindow.focus();
       }
     } else {
-      console.warn("Unsupported document type for printing");
+      // console.warn("Unsupported document type for printing");
     }
   }
   
@@ -3093,7 +3205,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.shippingDocuments = this.shippingDocuments.filter(x => x.contentType === "LABEL")[0]
     this.FreightShop_dialog = false;
     this.displaybuyPopup = false;
-    console.log(this.shippingDocuments);
+    // console.log(this.shippingDocuments);
     this.displayLabel = true;
     this.showSidebarOverlay = true;
   }
@@ -3125,7 +3237,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   //     this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
   //     {
   //       this.xfservice.saveShipRequest(this.shipment).subscribe((data) => {
-  //         console.log(data);
+  //         // console.log(data);
   //         if (data.DocumentNumber) {
   //           this.makeAPICall(this.selectedFreightDataShop, data.DocumentNumber);
   //         }
@@ -3136,7 +3248,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   // }
 
   processShipRequest(): void {
-    console.log(this.selectedFreightDataShop);
+    // console.log(this.selectedFreightDataShop);
     this.zone.run(() => {
 
       this.loaderService.updateLoaderText('Generating the Label, Please wait...');
@@ -3154,13 +3266,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
         // API call with loader handling
         this.xfservice.saveShipRequest(this.shipment).subscribe({
           next: (data) => {
-            console.log(data);
+            // console.log(data);
             if (data.DocumentNumber) {
               this.makeAPICall(this.selectedFreightDataShop, data.DocumentNumber);
             }
           },
           error: (err) => {
-            console.error(err);
+            // console.error(err);
             // Handle error and hide loader
             this.loading$.next(false);
           },
@@ -3184,7 +3296,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   shipLableOrderConfirm() {
-    console.log(this.shipLabelConfirmFieldsData, this.Original_LocationMasterData);
+    // console.log(this.shipLabelConfirmFieldsData, this.Original_LocationMasterData);
 
     let { email } = this.shipLabelConfirmFieldsData,
       { xLocationId } = this.Original_LocationMasterData,
@@ -3219,7 +3331,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
             }
           },
           error: (err) => {
-            console.error('Error in sendmail API call:', err);
+            // console.error('Error in sendmail API call:', err);
             this.warningPopup.showWarning(`Error processing sendmail request. Please try again.`);
           },
         });
@@ -3244,6 +3356,18 @@ export class ShipRequestModalComponent implements AfterContentInit {
       'Please wait....'
     );
   }
+
+  closefreightSubmission() {
+    this.freightSubmission = false;
+    this.showSidebarOverlay = false;
+    this.FreightShopResult = [];
+    this.isFreightShopResultLoaded = false;
+    this.loaderService.updateLoaderText(
+      'Please wait....'
+    );
+  }
+
+  
 
   closeReturnLable() {
     this.returnLabelPopup = false;
@@ -3285,7 +3409,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       'Please wait....'
     );
 
-    console.log(this.selectedFreightProduct);
+    // console.log(this.selectedFreightProduct);
 
     // Set the carrier from the selected freight product
     this.shipment.CarrierDetails.Carrier = this.selectedFreightProduct.Carrier;
@@ -3297,7 +3421,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     // Optionally set the service name based on the selected freight product
     this.shipment.CarrierDetails.ServiceName = this.selectedFreightProduct.serviceCode;
 
-    console.log(this.shipment.CarrierDetails.serviceCode);
+    // console.log(this.shipment.CarrierDetails.serviceCode);
 
     // Close the dialog and reset the results
     this.FreightShop_dialog = false;
@@ -3403,7 +3527,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   onSelectAddress(id: string) {
     this.loqateService.retrieveAddress(id).subscribe((response) => {
       const addressDetails = response.Items?.[0]; // Adjust based on actual response structure
-      console.log(addressDetails)
+      // console.log(addressDetails)
       this.shipment.ShipTo.ADDRESS_LINE1 = addressDetails.Line1 || '';
       this.shipment.ShipTo.ADDRESS_LINE2 = addressDetails.Line2 || '';
       this.shipment.ShipTo.CITY = addressDetails.City || '';
@@ -3423,20 +3547,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
   validateAddress(response: any): boolean {
     // Check AQI for validity
     const aqi = response.Matches?.[0].AQI;
-    console.log(aqi);
+    // console.log(aqi);
 
     if (aqi === 'A' || aqi === 'B') {
-      console.log('Address is valid:', response);
+      // console.log('Address is valid:', response);
       return true; // Address is valid
     } else if (aqi === 'C') {
-      // console.warn('Address is potentially valid but may need review.');
+      // // console.warn('Address is potentially valid but may need review.');
       this.warningPopup.showWarning('Address is potentially valid but may need review.');
 
       // You might allow saving but with a warning
       return true; // Optionally allow but warn
     } else {
       this.warningPopup.showWarning('The address provided is invalid. Please enter a correct address.');
-      // console.error('Address is invalid:', response);
+      // // console.error('Address is invalid:', response);
       return false; // Address is not valid
     }
   }
@@ -3492,7 +3616,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
     // Check if the carrier shipment failed previously
     if (this.carrierFailed) {
-      console.log('Retrying carrier shipment...');
+      // console.log('Retrying carrier shipment...');
       // Directly retry carrier shipment (skip packing and new ship request creation)
       this.packAllItems(this.shipment, "SaveAndShip");
       return;  // Exit the function to prevent re-running other logic
@@ -3534,7 +3658,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
           if (response) {
             this.shipment.HeaderInfo.DocumentNumber = response.DocumentNumber;
             this.shipment.id = response.id;
-            console.log("Here");
+            // console.log("Here");
             this.packAllItems(this.shipment, "SaveAndShip");
           } else {
             this.warningPopup.showWarning('Failed to save');
@@ -3587,7 +3711,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   onReturnLblPopUpSave() {
-    console.log(this.returnLabelpopUpData);
+    // console.log(this.returnLabelpopUpData);
     if (this.validatePopUpFields()) {
       this.returnLabelpopUpSavedData = this.returnLabelpopUpData;
       this.returnLabelPopup = false;
@@ -3637,7 +3761,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   onFieldChange(event: any) {
-    console.log(event);
+    // console.log(event);
     if (this.carrierFailed) {
       this.carrierFailed = false;
     }
@@ -3758,7 +3882,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
       .getxFormRecordsByShipRequest(shipRequestId)
       .subscribe((data) => {
         this.shipment = data[0].details;
-        console.log('products', this.products);
+        // console.log('products', this.products);
+        if(this.shipment.HeaderInfo.DocumentType === 'Freight Quote Order')
+          {
+          this.specialServicescheckboxes =  this.shipment.SpecialServices;
+          this.freightQuoteDataBind = this.shipment.freightQuoteData;
+          this.shipment.HeaderInfo.QuoteStatus = 'Pending';
+
+          }
         var cchip = JSON.stringify(this.shipment);
         this.clearShip = JSON.parse(cchip);
         let ServiceName=this.shipment.CarrierDetails.ServiceName;
@@ -3793,8 +3924,28 @@ export class ShipRequestModalComponent implements AfterContentInit {
       });
   }
 
+// Component Method or Getter
+get isApproveButtonDisabled(): boolean {
+  // console.log(this.freightQuoteDataBind)
+  return !this.freightQuoteDataBind?.some(item => item.quoteStatus === 'Received');
+}
+
 
   makeShipRequestUpdateCall() {
+    if(this.shipment.HeaderInfo.DocumentType === 'Freight Quote Order')
+      {
+        this.shipment.SpecialServices = this.specialServicescheckboxes;
+        if(this.updatedFreightMethodData)
+        {
+          this.shipment.freightQuoteData = [...this.updatedFreightMethodData];
+
+        }
+        else{
+          this.shipment.freightQuoteData = this.freightQuoteDataBind;
+        }
+        this.shipment.HeaderInfo.QuoteStatus = 'Pending';
+
+      }
     this.xfservice.saveShipRequest(this.shipment).subscribe(
       {
         next: (response) => {
@@ -3806,7 +3957,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
           if (response.id) {
             const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
             alertSound.play().catch(error => {
-              console.error("Error playing sound:", error);
+              // console.error("Error playing sound:", error);
             });
             this.activeTabIndex = 1;
             if (this.saveButtontitle == 'Update') {
@@ -3953,5 +4104,171 @@ export class ShipRequestModalComponent implements AfterContentInit {
         };
       }
   }
+  selectedRows : any;
+  updatedFreightMethodData : any;
+  onDynamicDataUpdate(updatedData: any[]): void {
+    // Handle dynamic updates from the child
+    // console.log('Dynamic data received:', updatedData);
+    this.updatedFreightMethodData = updatedData;
+    // this.selectedRows = updatedData;
+    // this.freightQuoteDataBind = updatedData;
+  }
 
+  async updateFreightQuoteData()
+  {
+    if(this.updatedFreightMethodData === undefined)
+    {
+      this.updatedFreightMethodData = this.freightQuoteDataBind;
+    }
+    // console.log(" this.freightQuoteDataBind", this.updatedFreightMethodData);
+    this.updatedFreightMethodData.forEach(row => {
+      if (row.selected) {
+        row.quoteStatus = 'Submitted';  // Update the quoteStatus to 'Submitted'
+      }
+    });
+    // console.log("Updated Freight Quote Data:", this.updatedFreightMethodData);
+    let data = await this.makeShipRequestUpdateCallFreightMethod();
+   
+  }
+
+  async approveFreightQuoteData()
+  {
+    if(this.updatedFreightMethodData === undefined)
+      {
+        this.updatedFreightMethodData = this.freightQuoteDataBind;
+      }
+      // console.log(" this.freightQuoteDataBind", this.updatedFreightMethodData);
+      this.updatedFreightMethodData.forEach(row => {
+        if (row.selected && row.quoteStatus === 'Received') {
+          row.quoteStatus = 'Approved';  // Update the quoteStatus to 'Submitted'
+        }
+      });
+      // console.log("Updated Freight Quote Data:", this.updatedFreightMethodData);
+      let data = await this.makeShipRequestApprovalCallFreightMethod();
+  }
+  sendEmailstoRequested()
+  {
+    // console.log(this.shipment);
+    const selectedFreightQuotes = this.shipment.freightQuoteData.filter((quote) => quote.selected);
+    // console.log(selectedFreightQuotes);
+    let shipments = [];
+
+    selectedFreightQuotes.forEach(carrier => {
+        let newShipment = { ...this.shipment }; // Clone the existing shipment to create a new one
+    
+        // Modify the CarrierDetails to match the current carrier's details
+        newShipment.CarrierDetails = {
+            ...newShipment.CarrierDetails, // Keep the existing details
+            Carrier: carrier.CarrierName,
+            carrierEmail: carrier.carrierEmail, // Add carrier email array
+            carrierPhone: carrier.carrierPhone, // Optional: Add carrier phone if needed
+            quoteStatus: carrier.quoteStatus,
+            sentMail : carrier.carrierEmail  // Add quote status (if applicable)
+        };
+    
+        shipments.push(newShipment);  // Add the newly created shipment to the array
+    });
+    
+    // console.log(shipments);
+  // Assuming `shipments` is an array of shipment data
+  shipments.forEach(shipment => {
+  this.xfservice.sendEmailtoFreightCarrier(shipment).subscribe({
+    next: (response) => {
+      // console.log(response);
+    },
+    error: (err) => {
+      this.warningPopup.showWarning('Failed to send email for shipment');
+    },
+  });
+});
+
+  }
+
+  makeShipRequestUpdateCallFreightMethod() {
+    if(this.shipment.HeaderInfo.DocumentType === 'Freight Quote Order')
+      {
+        this.shipment.SpecialServices = this.specialServicescheckboxes;
+        if(this.updatedFreightMethodData)
+        {
+          this.shipment.freightQuoteData = [...this.updatedFreightMethodData];
+
+        }
+        else{
+          this.shipment.freightQuoteData = this.freightQuoteDataBind;
+        }
+        this.shipment.HeaderInfo.QuoteStatus = 'Pending';
+
+      }
+    this.xfservice.saveShipRequest(this.shipment).subscribe(
+      {
+        next: (response) => {
+          if (typeof response === 'string') {
+            response = JSON.parse(response)
+          }
+          const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+         //  this.triggerMail(documentNo);
+          if (response.id) {
+            const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
+            alertSound.play().catch(error => {
+              // console.error("Error playing sound:", error);
+            });
+            this.activeTabIndex = 1;
+            // this.clearShipScreen();
+            this.sendEmailstoRequested();
+          } else {
+            this.warningPopup.showWarning('failed to save');
+          }
+
+
+        },
+        error: (err) => {
+          this.warningPopup.showWarning('failed to save');
+
+        },
+      });
+  }
+
+  makeShipRequestApprovalCallFreightMethod() {
+    if(this.shipment.HeaderInfo.DocumentType === 'Freight Quote Order')
+      {
+        this.shipment.SpecialServices = this.specialServicescheckboxes;
+        if(this.updatedFreightMethodData)
+        {
+          this.shipment.freightQuoteData = [...this.updatedFreightMethodData];
+
+        }
+        else{
+          this.shipment.freightQuoteData = this.freightQuoteDataBind;
+        }
+        this.shipment.HeaderInfo.QuoteStatus = 'Approved';
+
+      }
+    this.xfservice.saveShipRequest(this.shipment).subscribe(
+      {
+        next: (response) => {
+          if (typeof response === 'string') {
+            response = JSON.parse(response)
+          }
+          const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+         //  this.triggerMail(documentNo);
+          if (response.id) {
+            const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
+            alertSound.play().catch(error => {
+              // console.error("Error playing sound:", error);
+            });
+            this.activeTabIndex = 1;
+            // this.clearShipScreen();
+            this.closeShipScreen();
+           } else {
+            this.warningPopup.showWarning('failed to save');
+          }
+
+
+        },
+        error: (err) => {
+          this.warningPopup.showWarning('failed to save');
+
+        },
+      });
+  }
   }

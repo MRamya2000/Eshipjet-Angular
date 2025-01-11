@@ -172,6 +172,14 @@ export class ShipRequestComponent implements OnInit {
       datatype: 'string',
     },
     {
+      header: 'Quote Status',
+      fieldName: 'HeaderInfo.QuoteStatus',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
       header: 'Status',
       fieldName: 'HeaderInfo.Status',
       fieldType: 'Textbox',
@@ -382,12 +390,18 @@ export class ShipRequestComponent implements OnInit {
   }
 
   viewShipNow(shipRequest) {
-    shipRequest.isFooterEnabled = false;
-    this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
-    this.rowDataService.setShipFromData(shipRequest);
-    this.router.navigate(['/home/shipnow'], {
-      state: { data: JSON.stringify(shipRequest) },
-    });
+    if(shipRequest.HeaderInfo.DocumentType === 'Freight Quote Order')
+      {
+        this.edit(shipRequest);
+      }
+      else{
+        shipRequest.isFooterEnabled = false;
+        this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
+        this.rowDataService.setShipFromData(shipRequest);
+        this.router.navigate(['/home/shipnow'], {
+          state: { data: JSON.stringify(shipRequest) },
+        });
+      }
   }
 
   //Action from Table
@@ -620,6 +634,36 @@ export class ShipRequestComponent implements OnInit {
           this.viewShipRequest(shipRequest);
         },
       },
+      {
+        label: 'Edit',
+        command: () => {
+          this.edit(shipRequest);
+        },
+      },
+      {
+        label: 'Copy',
+        command: () => {
+          this.copy(shipRequest);
+        },
+      },
+      {
+        label: 'Delete',
+        command: () => {
+          this.delete(shipRequest);
+        },
+      },
+      {
+        label: 'Ship Request',
+        command: () => {
+          this.print(shipRequest);
+        },
+      },
+    ];
+  };
+
+  generateOpenItemsFreight  = (shipRequest) => {
+    // this.cdr.detectChanges();
+    return [
       {
         label: 'Edit',
         command: () => {
@@ -1128,10 +1172,16 @@ export class ShipRequestComponent implements OnInit {
           details.HeaderInfo.LocationName = locationDetails?.LocationName || null;
 
           // Handling Status and Open/Close logic
-          if (details?.HeaderInfo?.Status === 'Open') {
+          if (details?.HeaderInfo?.Status === 'Open'  && details.HeaderInfo.DocumentType !== 'Freight Quote Order') {
             details.items = this.generateOpenItems(details);
             details.isOpenStatus = true;
-          } else {
+          } 
+          else  if (details?.HeaderInfo?.Status === 'Open' && details.HeaderInfo.DocumentType === 'Freight Quote Order') {
+            details.items = this.generateOpenItemsFreight(details);
+            details.isOpenStatus = true;
+          } 
+          
+          else {
             details.items = this.generateItems(details);
             details.isOpenStatus = false;
           }
