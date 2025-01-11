@@ -1229,14 +1229,14 @@ export class DashboardHeaderComponent implements OnInit {
     let searchTerm = this.searchTerm || this.searchId;
     searchTerm = typeof searchTerm == 'string' ? searchTerm.trim() : searchTerm;
 
-    const isValidSearchTerm = /^[^a-z0-9!@#$%^&*()_+={}\[\]|\\:;'",.<>?/`~^-]/.test(searchTerm);
+    // const isValidSearchTerm = /^[^a-z0-9!@#$%^&*()_+={}\[\]|\\:;'",.<>?/`~^-]/.test(searchTerm);
     
     if (!searchTerm) {
       this.showWarning = true;
       this.warningPopup.showWarning('Please Enter Document Number');
-    }  else if(!isValidSearchTerm) {
-      this.showWarning = true;
-      this.warningPopup.showWarning('Please Enter a Valid Document Number');
+    // }  else if(!isValidSearchTerm) {
+    //   this.showWarning = true;
+    //   this.warningPopup.showWarning('Please Enter a Valid Document Number');
     } else {
       const erp = this.form.get('selectedConnection').value;
       if (!this.dataSourceFromShipRequestFlag && !erp.startsWith('Ship Request') && ! erp.startsWith('Manual')) {

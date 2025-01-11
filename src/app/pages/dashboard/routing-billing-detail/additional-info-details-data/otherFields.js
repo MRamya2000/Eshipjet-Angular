@@ -1,7 +1,7 @@
 
 let otherFields = [
     {   
-        name: "Approve Freight",
+        name: "ApproveFreight",
         label: "Approve Freight",
         type: "dropdown",
         options: [ { label: "Yes", value: "Yes" },
@@ -9,7 +9,7 @@ let otherFields = [
         ]
     },
     {
-        name: "Freight Approval Status",
+        name: "FreightApprovalStatus",
         label: "Freight Approval Status",
         type: "dropdown",
         options: [ { label: "Pending", value: "Pending" },

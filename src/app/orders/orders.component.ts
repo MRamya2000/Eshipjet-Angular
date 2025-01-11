@@ -221,7 +221,16 @@ export class OrdersComponent {
       editable: false,
       visible: true,
       datatype: 'string',
+    },
+    {
+      header: 'Freight Approval Status',
+      fieldName: 'ShipmentLevelSpecialServices.FreightApprovalStatus',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
     }
+
   ];
   mandatoryColumns = [
     'Order ID',
@@ -1101,8 +1110,13 @@ loadShipmentData(details){
   details.HeaderInfo.LocationName = locationDetails?.LocationName || null;
   }
   if (details?.HeaderInfo?.Status === 'Open') {
+    if( details?.CarrierDetails?.Carrier=="Other" && (!details?.ShipmentLevelSpecialServices?.FreightApprovalStatus || details?.ShipmentLevelSpecialServices?.FreightApprovalStatus != 'Approved')){
+      details.isOpenStatus = false;
+    }
+    else{
+      details.isOpenStatus = true;
+    }
     details.items = this.generateOpenItems(details);
-    details.isOpenStatus = true;
   } else {
     details.items = this.generateItems(details);
     details.isOpenStatus = false;

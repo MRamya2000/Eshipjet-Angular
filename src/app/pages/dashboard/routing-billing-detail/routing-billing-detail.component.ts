@@ -209,6 +209,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
 
             // Set data for additional options
             this.dataService.setRoutingAndBillingData(this.shipment);
+            this.sharedService.updatecarrierAdditionalOptionsFormData({"carrierData":  this.shipment?.CarrierDetails, "additionalFormData":this.additionalOptionsFormData});
             this.cdr.detectChanges(); // Ensure view updates
         }
 
@@ -294,7 +295,6 @@ onCarrierChange(event) {
       const carrierDetails = this.carrierAccounts.find(item =>
         item.CarrierName == CarrierName && item.LocationId == this.xLocationId
       );
-      this.sharedService.updateCarrierDetails(carrierDetails);
       if (carrierDetails) {
         this.shipment.CarrierDetails.CarrierType = carrierDetails?.CarrierType || '';
         this.shipment.CarrierDetails.ShippingAccount = carrierDetails?.Account || '';
@@ -332,12 +332,19 @@ onCarrierChange(event) {
         this.shipment.CarrierDetails.BillingZipCode = '';
         this.shipment.CarrierDetails.BillingCountry = '';
       }
-
+      this.sharedService.updateCarrierDetails(carrierDetails);
+      this.sharedService.updatecarrierAdditionalOptionsFormData({"carrierData":  this.shipment?.CarrierDetails, "additionalFormData":this.additionalOptionsFormData});
       // Manually trigger change detection to update the UI
       this.cd.detectChanges();
       if (CarrierName?.toLowerCase() == 'other'){
         this.carrierServiceInputFieldFlag = true;
         this.shipment.CarrierDetails.ServiceName = '';
+        if(!this.additionalOptionsFormData?.ApproveFreight){
+          this.additionalOptionsFormData.ApproveFreight = 'No';
+        }
+        if(!this.additionalOptionsFormData?.FreightApprovalStatus){
+        this.additionalOptionsFormData.FreightApprovalStatus = 'Pending';
+        }
       }else{
         this.carrierServiceInputFieldFlag = false;
       }
@@ -382,6 +389,9 @@ onCarrierChange(event) {
     // this.returnLabelpopUpData = this.getDefaultPopupFieldsData(this.popupFieldActionItems[this.selectedCarrier]);
   }
   onAddDetailsDropdownChange(event, data: any) {
+    if(data.name =='ApproveFreight' || data.name == 'FreightApprovalStatus'){
+    this.sharedService.updatecarrierAdditionalOptionsFormData({"carrierData":  this.shipment?.CarrierDetails, "additionalFormData":this.additionalOptionsFormData});
+    }
   };
   onAdditioanlOptInputChange(evt, data: any) {
   }
