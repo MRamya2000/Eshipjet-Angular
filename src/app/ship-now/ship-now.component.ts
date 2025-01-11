@@ -2093,7 +2093,6 @@ if (dashboardData?.ConsolidationId) {
   }
 
   ApproveFreightConfirm() {
-
     let { email } = this.ApproveFreightConfirmFieldsData,
       { xLocationId } = this.Original_LocationMasterData,
       emailValid = email.match(
@@ -2113,9 +2112,8 @@ if (dashboardData?.ConsolidationId) {
       "documentnumber": this.shipmentPayload?.HeaderInfo?.DocumentNumber
     };
     if (emailValid) {
-      this.shipLabelInvalidEmail = false;
-      this.shipLabelConfirmPopUpVisible = false;
-      this.shipLabelConfirmFieldsData = {};
+      this.ApproveFreightConfirmInvalidEmail = false;
+      this.ApproveFreightPopUpVisible = false;
       this.shipNowService.sendMail(payload).subscribe(
         {
 
@@ -2138,7 +2136,6 @@ if (dashboardData?.ConsolidationId) {
       this.ApproveFreightConfirmInvalidEmail = true;
     }
     this.ApproveFreightPopUpVisible = false; 
-
   }
 
 }
