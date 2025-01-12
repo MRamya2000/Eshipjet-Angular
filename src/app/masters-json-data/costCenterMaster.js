@@ -59,14 +59,6 @@ export const costCenterMaster = {
           datatype: 'string',
         },
         {
-          header: 'Manager Phone No',
-          fieldName: 'Phone',
-          fieldType: 'Textbox',
-          editable: false,
-          visible: true,
-          datatype: 'string',
-        },
-        {
           header: 'Account No',
           fieldName: 'AccountNo',
           fieldType: 'Textbox',
@@ -74,6 +66,15 @@ export const costCenterMaster = {
           visible: true,
           datatype: 'string',
         },
+        {
+          header: 'Manager Phone No',
+          fieldName: 'Phone',
+          fieldType: 'Textbox',
+          editable: false,
+          visible: true,
+          datatype: 'string',
+        },
+        
         {
           header: 'Status',
           fieldName: 'IsActive',
@@ -101,11 +102,11 @@ export const costCenterMaster = {
       splitBtnOptions:[{name:"importCostCenter",label:'import Cost Center'}]
     },
     requiredMasterFormData: {
-        'LocationName':"Location Name",
+        'LocationId':"Location Name",
         'managername': "Manager Name",
         'emailNotification':'Email Notification',
         'Phone':'Phone',
-        'AccountNo':'AccountNo'
+        'AccountNo': 'Account No'
       },
     formFieldSections: [
       {
@@ -154,18 +155,10 @@ export const costCenterMaster = {
             maxLength: '15'
           },
           {
-            name: "description",
-            label: 'Description',
-            type: 'textarea',
+            name: "AccountNo",
+            label: 'Account No',
+            type: 'text',
             editDisable: true,
-            cls:"description-cls",
-            fieldCls:'textArea-cls'
-          },{
-            name: "IsActive",
-            label: 'Status',
-            type: 'inputSwitch',
-            cls: 'switchCls',
-            valueType:'boolean'
           },
           {
             name: "emailNotification",
@@ -180,8 +173,23 @@ export const costCenterMaster = {
                 label:'No',
                 name:'No'
             }]
-          }
-          
+          },
+          {
+            name: "description",
+            label: 'Description',
+            type: 'textarea',
+            editDisable: true,
+            cls:"description-cls",
+            fieldCls:'textArea-cls'
+          },
+         
+          {
+            name: "IsActive",
+            label: 'Status',
+            type: 'inputSwitch',
+            cls: 'switchCls',
+            valueType:'boolean'
+          },
         ]
       }],
     popupAddFormHeader: "Add Cost Center",

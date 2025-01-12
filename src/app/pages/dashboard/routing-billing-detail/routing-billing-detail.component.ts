@@ -333,21 +333,19 @@ onCarrierChange(event) {
         this.shipment.CarrierDetails.BillingCountry = '';
       }
       this.sharedService.updateCarrierDetails(carrierDetails);
-      this.sharedService.updatecarrierAdditionalOptionsFormData({"carrierData":  this.shipment?.CarrierDetails, "additionalFormData":this.additionalOptionsFormData});
-      // Manually trigger change detection to update the UI
-      this.cd.detectChanges();
       if (CarrierName?.toLowerCase() == 'other'){
         this.carrierServiceInputFieldFlag = true;
         this.shipment.CarrierDetails.ServiceName = '';
-        if(!this.additionalOptionsFormData?.ApproveFreight){
-          this.additionalOptionsFormData.ApproveFreight = 'No';
-        }
+        this.additionalOptionsFormData.ApproveFreight = this.carrierConfigurationData.find(item=>item.CarrierName == CarrierName)?.ApproveFreight;
         if(!this.additionalOptionsFormData?.FreightApprovalStatus){
-        this.additionalOptionsFormData.FreightApprovalStatus = 'Pending';
+          this.additionalOptionsFormData.FreightApprovalStatus = 'Select';
         }
       }else{
         this.carrierServiceInputFieldFlag = false;
       }
+      this.sharedService.updatecarrierAdditionalOptionsFormData({"carrierData":  this.shipment?.CarrierDetails, "additionalFormData":this.additionalOptionsFormData});
+      // Manually trigger change detection to update the UI
+      this.cd.detectChanges();
     }
   });
 }
@@ -389,9 +387,6 @@ onCarrierChange(event) {
     // this.returnLabelpopUpData = this.getDefaultPopupFieldsData(this.popupFieldActionItems[this.selectedCarrier]);
   }
   onAddDetailsDropdownChange(event, data: any) {
-    if(data.name =='ApproveFreight' || data.name == 'FreightApprovalStatus'){
-    this.sharedService.updatecarrierAdditionalOptionsFormData({"carrierData":  this.shipment?.CarrierDetails, "additionalFormData":this.additionalOptionsFormData});
-    }
   };
   onAdditioanlOptInputChange(evt, data: any) {
   }
