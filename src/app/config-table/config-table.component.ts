@@ -98,11 +98,13 @@ this.zIndexService.setZIndex(true);
 
 }
 
-  getValueFromPath(
-    object: any,
-    path: string,
-    defaultValue: any = undefined
-  ): any {
+getValueFromPath(
+  object: any,
+  path: string,
+  defaultValue: any = undefined
+): any {
+  
+  try {
     const data = path
       .split('.')
       .reduce((o, i) => {
@@ -118,7 +120,12 @@ this.zIndexService.setZIndex(true);
         return o[i] !== undefined ? o[i] : defaultValue;
       }, object);
     return data;
+  } catch (error) {
+    console.error('Error accessing path:', path, 'Error:', error);
+    return defaultValue;
   }
+}
+
   
   getValueFromPathShipping(data: any) {
     // console.log(data);

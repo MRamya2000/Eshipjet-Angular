@@ -53,12 +53,13 @@ import { ShippingManifestComponent } from './shipping-manifest/shipping-manifest
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
-  { path: 'slogin', component: SloginComponent }, 
-  { path: 'upload', component: UploadComponent }, 
+  { path: 'slogin', component: SloginComponent },
+  { path: 'upload', component: UploadComponent },
   { path: 'view', component: ViewComponent },
   { path: 'healthcheck', loadChildren: () => import('./module/healthcheck/healthcheck.module').then(m => m.HealthcheckModule) },
   { path: 'elogin', loadChildren: () => import('./module/eusersinterface/eusersinterface.module').then(m => m.EusersinterfaceModule) },
   { path: 'rate', loadChildren: () => import('./module/rate/indian-rate-config.module').then(m => m.RateConfigModule) },
+  { path: 'freight-feedback-form', loadChildren: () => import('./module/freight-feedback/freight-feedback.module').then(m => m.FreightFeedbackModule) },
   { path: 'blogin', component: bLoginComponent },
   { path: 'payment', component: PaymentComponent },
   {
@@ -406,10 +407,11 @@ const routes: Routes = [
         // canActivate: [RoleGuard],
         data: { masterName: 'trackingRangeMaster' }
       },
-      { path: 'EFA', 
+      {
+        path: 'EFA',
         component: InvoiceAuditComponent,
         pathMatch: 'full',
-       },
+      },
 
       //  {
       //    path: 'Editor',SpecialService
@@ -422,6 +424,7 @@ const routes: Routes = [
 
   { path: '404', component: PageNotFoundComponent, data: { title: 'Page 404' } },
   { path: 'unauthorized', component: PageAccessDeniedComponent, data: { title: 'Page 401' } },
+  { path: 'freight-feedback', loadChildren: () => import('./module/freight-feedback/freight-feedback.module').then(m => m.FreightFeedbackModule) },
 
   { path: '**', redirectTo: '/404' }
 ];
