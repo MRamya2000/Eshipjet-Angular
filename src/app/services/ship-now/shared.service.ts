@@ -37,6 +37,9 @@ export class SharedService {
   private carrierChangeSubject = new BehaviorSubject<any>(null);
   carrierDetails$ = this.carrierChangeSubject.asObservable();
 
+  private carrierAdditionalOptionsFormDataSubject = new BehaviorSubject<any>(null);
+  carrierAdditionalOptionsFormData$ = this.carrierAdditionalOptionsFormDataSubject.asObservable();
+  
   shipmentCountryDetail: any;
   plantedLocationDetail: any;
   userRoleAccessDetail: any;
@@ -57,6 +60,11 @@ export class SharedService {
 
   updateCarrierDetails(shipment: any): void {
     this.carrierChangeSubject.next(shipment);
+  }
+
+  
+  updatecarrierAdditionalOptionsFormData(data: any): void {
+    this.carrierAdditionalOptionsFormDataSubject.next(data);
   }
 
   updateTrackingStatus(trackingStatus: any): void {
@@ -130,7 +138,6 @@ export class SharedService {
   getDashboardTableDetail() {
     return this.dashboardTablenDetail;
   }
-
 
   private encryptionKey = 'n6xEPeoH2gC3RQYZHL98nL5BHV8v0VqaHmpYFFh0DdQ=';
 

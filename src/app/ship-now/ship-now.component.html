@@ -124,7 +124,7 @@
                 </button>
               </div>
               <div class="col p-0">
-                <button (click)="onSubmit()" class="btn-default-css btnshpnow">Ship Now</button>
+                <button *ngIf="shipNowBtnFlag" (click)="onSubmit()" class="btn-default-css btnshpnow">Ship Now</button>
                 <button (click)="saveShipment()" *ngIf = "checkStatus == 'Open' || !checkStatus" class="btn-default-css btnshpnow">{{saveShipmentBtnName}}</button>
               </div>
 
@@ -328,6 +328,48 @@
 
 </p-dialog>
 </div>
+
+<p-dialog showHeader="false" class="notificationDialog" appendTo="body" [(visible)]="ApproveFreightPopUpVisible" [modal]="true" [baseZIndex]="99999" [style]="{ width: '30%'}">
+  <div class="dialog-header">
+                              <div class="grid m-0">
+                                  <div class="col-10 py-0">
+                                      <h4 class="mb-0">Shipment Upgrade Notification</h4>
+                                  </div>
+                                  <div class="col-2 py-0 text-right">
+                                      <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="ApproveFreightPopUpVisible=false" />
+                                  </div>
+                              </div>
+                          </div>  
+  <div class="flex align-items-center gap-3 my-2" style="padding-left:20px;padding-right:20px">
+      <label for="email" class="w-6rem">Email</label>
+      <input maxlength="100" emailInput pInputText name = "shipLableEmail" [(ngModel)] = "ApproveFreightConfirmFieldsData.email" class="flex-auto" autocomplete="autocompleteoff_str-ing" />
+      <span class = "invalid-cls" *ngIf = "ApproveFreightConfirmInvalidEmail">Invalid Email. Please enter Valid email</span>
+  </div>
+  <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
+      <label class="w-6rem">Upgrade Reason</label>
+      <textarea maxlength="200" id="UpgradeReason" rows="3" style="height: 177px !important;" class="special-txtbox"
+          pInputTextarea name = "UpgradeReason" [(ngModel)]="ApproveFreightConfirmFieldsData.UpgradeReason" autocomplete="autocompleteoff_str-ing" ></textarea>
+  </div>
+  <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
+    <label class="w-6rem">Upgrade Description</label>
+    <textarea maxlength="200" id="UpgradeDescription" rows="2" style="height: 177px !important;" class="special-txtbox"
+        pInputTextarea name = "UpgradeDescription" [(ngModel)]="ApproveFreightConfirmFieldsData.UpgradeDescription" autocomplete="autocompleteoff_str-ing" ></textarea>
+</div>
+<span class="p-text-secondary block mb-0" style="padding-left:20px;padding-top:10px;padding-bottom:10px;"><span style="font-weight: bold;">Disclaimer: </span>Carrier or service name changes will be communicated to the cost center manager. Please adhere to the company-approved default carriers and service names unless an urgent shipment delivery is necessary.</span>
+
+      <div class="flex justify-content-between flex-wrap" style="border-top: 1px solid #E0E0E0;  display: flex; justify-content: space-between; align-items: center;padding: 10px;padding-top: 15px;padding-left:20px !important;padding-right:20px !important">
+      <div class="flex">
+          <button (click)="ApproveFreightPopUpVisible=false"  class="btn btnCancelCss">Cancel
+          </button>
+      </div>
+      <div class="flex"></div>
+      <div class="flex">
+          <button (click)="ApproveFreightConfirm()" class="btn btnSaveCss frieghtReviewBtn">Send
+          </button>
+      </div>
+  </div>
+
+</p-dialog>
 
 <!-- Tabs End  -->
 <!-- <p-confirmDialog #cd [visible]="voidPopUpVisible" 
