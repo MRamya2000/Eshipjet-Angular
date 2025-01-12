@@ -273,7 +273,7 @@
               <i [ngClass]="field?.actionCls" *ngIf = "field?.action" (click)="onIconClick($event,field)" class="fa fa-2x fa-pencil-square-o" style="font-size: 1.5rem"></i>
             </div>
             <p-calendar appendTo="body" [disabled]="disableFieldsFlag" *ngIf = "field.type == 'date'" name={{field.name}} [(ngModel)]="additionalOptionsFormData[field.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay" [minDate]="todayDate" ></p-calendar>
-            <p-dropdown appendTo="body" [disabled]="disableFieldsFlag" appendTo="body" [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'" name={{field.name}} [options]="field.options" [(ngModel)]="additionalOptionsFormData[field.name]" (onChange)="onAddDetailsDropdownChange($event,field)" #fieldDropdown  (onHide)="fieldDropdown.filterValue=''"></p-dropdown>
+            <p-dropdown appendTo="body" [disabled]="disableFieldsFlag || field.isDisable " appendTo="body" [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'" name={{field.name}} [options]="field.options" [(ngModel)]="additionalOptionsFormData[field.name]" (onChange)="onAddDetailsDropdownChange($event,field)" #fieldDropdown  (onHide)="fieldDropdown.filterValue=''"></p-dropdown>          
           </div>
         </div>
         <div *ngIf = "selectedCarrierData.length == 0" class="routeBill" ></div>

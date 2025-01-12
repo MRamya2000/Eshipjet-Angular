@@ -92,6 +92,11 @@ labelTypeOptions=[
   {label:'PDF', value:'PDF'},
   {label:'PNG', value:'PNG'}
 ]
+ApproveFreightOptions=[
+  {label:'Yes', value:'Yes'},
+  {label:'No', value:'No'}
+]
+
   columns = [
     {
       header: 'Location Name',
@@ -545,6 +550,7 @@ labelTypeOptions=[
         "ZipCode": '',
         "Country": '',
       },
+      "ApproveFreight": '',
       "IsActive": true,
       "CreatedUser": this.userContext.body.user_id,
       "UpdatedUser": this.userContext.body.user_id,

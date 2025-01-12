@@ -116,7 +116,7 @@ export class ShipNowComponent {
   ConfigKey = 'shipnow';
   saveShipmentBtnName = 'Save';
   shipNowBtnFlag: boolean = true;
-  ApproveFreightConfirmFieldsData= { email:'', UpgradeReason:'', UpgradeDescription: '', name:''};
+  ApproveFreightConfirmFieldsData= { email:'', UpgradeReason:'Urgent Delivery Customer Request Lost Package Priority Upgrade Other', UpgradeDescription: '', name:''};
   ApproveFreightPopUpVisible: boolean = false;
   ApproveFreightConfirmInvalidEmail: boolean = false;
   shipmentPayload: any;
@@ -2071,13 +2071,13 @@ if (dashboardData?.ConsolidationId) {
       if(details){
         if(details?.carrierData?.Carrier.CarrierName=="Other"){
           if(details?.additionalFormData?.ApproveFreight == 'Yes'){
-            if(details?.additionalFormData?.FreightApprovalStatus == 'Pending' ){
+            if(details?.additionalFormData?.FreightApprovalStatus != 'Approved' ){
               this.shipNowBtnFlag = false;
             const costCentreDetails = this.Original_LocationMasterData?.costcenter.find(item=> 
               item.description == details?.carrierData?.CostCenter);
             this.ApproveFreightConfirmFieldsData.email = costCentreDetails?.manageremail;
             this.ApproveFreightConfirmFieldsData.name = costCentreDetails?.managername;
-            this.ApproveFreightConfirmFieldsData.UpgradeReason=details?.additionalFormData?.Reason;
+            this.ApproveFreightConfirmFieldsData.UpgradeDescription=details?.additionalFormData?.Reason;
             }
             else if(details?.additionalFormData?.FreightApprovalStatus == 'Approved') {
             this.shipNowBtnFlag = true;

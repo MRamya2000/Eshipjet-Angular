@@ -6,15 +6,18 @@ let otherFields = [
         type: "dropdown",
         options: [ { label: "Yes", value: "Yes" },
             { label: "No", value: "No" }
-        ]
+        ],
+        isDisable: true
     },
     {
         name: "FreightApprovalStatus",
         label: "Freight Approval Status",
         type: "dropdown",
         options: [ { label: "Pending", value: "Pending" },
-            { label: "Approved", value: "Approved" }
-        ]
+            { label: "Approved", value: "Approved" },
+            { label: "NA", value: "Select" }
+        ],
+        isDisable: true
     },
     {
         name: "Reason",

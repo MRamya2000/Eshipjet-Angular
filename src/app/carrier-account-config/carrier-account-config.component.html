@@ -378,7 +378,20 @@
                             </div> -->
                     </div>
                     <div class="row mx-0">
-                        <div class="col-4 ps-0 py-0">
+                        <div class="col-2 ps-0 py-0">
+                            <div class="form-group">
+                                <label for="ApproveFreight">Approve Freight</label>
+                                <div class="pt-2 pr-0">
+                                    <p-dropdown [options]="ApproveFreightOptions" optionLabel="label"
+                                        optionValue="value" [autoDisplayFirst]="false"
+                                        [(ngModel)]="carrierAccountsFormData.ApproveFreight" id="ApproveFreight"
+                                        [filter]="true" #ApproveFreightOptionsDropdown
+                                        (onHide)="ApproveFreightOptionsDropdown.filterValue=''" placeholder="Select">
+                                    </p-dropdown>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-3 ps-0 py-0">
                             <div class="form-group">
                                 <label for="managername">Void URL</label>
                                 <div class="pt-2">
@@ -387,7 +400,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-4 py-0">
+                        <div class="col-3 py-0">
                             <div class="form-group">
                                 <label for="managername">Rate URL</label>
                                 <div class="pt-2">
