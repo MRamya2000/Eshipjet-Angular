@@ -31,6 +31,26 @@
           
             <ng-container *ngIf="col.fieldType === 'Textbox'">
               <ng-container *ngIf="ConfigKey === 'shiprequest' || ConfigKey == 'orders' || ConfigKey === 'consolidate'" >
+
+                <div *ngIf="col.fieldName === 'HeaderInfo.QuoteStatus'" (click)="callParentOpenStatusbar(shipRequest)">
+                  <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+                    <!-- If QuoteStatus is undefined or null, show Pending -->
+                    <!-- If QuoteStatus is false, show Pending in red -->
+                    <div *ngIf="pathValue === 'Pending'" style="color: red;">
+                      Pending
+                    </div>
+                    <!-- If QuoteStatus is true, show Approved in green -->
+                    <div *ngIf="pathValue === 'Submitted'" style="color: yellowgreen;">
+                      Submitted
+                    </div>
+                    <div *ngIf="pathValue === 'Received'" style="color: yellowgreen;">
+                      Received
+                    </div>
+                    <div *ngIf="pathValue === 'Approved'" style="color: green;">
+                      Approved
+                    </div>
+                  </ng-container>
+                </div>
                 <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <div *ngFor="let colour of shipmentState" 
@@ -41,8 +61,8 @@
                     </div>
                   </ng-container>
                 </div>
-                
-                <div *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages[0].TrackingNumber'">
+              
+                <div *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages[0].TrackingNumber' && col.fieldName !== 'HeaderInfo.QuoteStatus' ">
                   {{ getValueFromPath(rowData, col.fieldName) }}
                 </div>
                 
@@ -164,7 +184,10 @@
           </td>
           <td *ngIf="(ConfigKey ==='shiprequest' || ConfigKey === 'batchship' || ConfigKey === 'consolidate' || ConfigKey === 'quickShip' || ConfigKey === 'orders') && ConfigKey != 'ship-now-track'"
           class="actntbn" [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}">
-            <p-splitButton *ngIf="shipRequest.isOpenStatus" class="bg-none actionbtn"  [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" [style]="{float:'right'}" outlined
+            <p-splitButton 
+            *ngIf="shipRequest.isOpenStatus && 
+            (shipRequest.HeaderInfo?.QuoteStatus === undefined || shipRequest.HeaderInfo?.QuoteStatus === 'Approved')"     
+             class="bg-none actionbtn"  [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" [style]="{float:'right'}" outlined
               label="Ship Now" (onClick)="callParentShip(shipRequest)" styleClass="p-button-text" appendTo="body"
               [model]="shipRequest.items" text>
               <ng-template pTemplate="dropdownicon">
@@ -181,6 +204,32 @@
 
             </ng-template>            
             </p-splitButton>
+
+            <p-splitButton 
+            *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Pending' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received') && 
+                      shipRequest.isOpenStatus && 
+                      shipRequest.HeaderInfo?.DocumentType === 'Freight Quote Order'"  
+            class="bg-none actionbtn"
+            [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" 
+            [style]="{float:'right'}" 
+            outlined
+            label="Check Now" 
+            (onClick)="callParentView(shipRequest)" 
+            styleClass="p-button-text" 
+            appendTo="body"
+            [model]="shipRequest.items" 
+            text>
+<ng-template pTemplate="dropdownicon">
+ <img *ngIf="!isDarkTheme" 
+      class="chevron-icon actionDropdown" 
+      style="width: 11px !important;" 
+      src="../../assets/icon/chevrondown.png" alt="icon">
+ <img *ngIf="isDarkTheme" 
+      class="chevron-icon actionDropdown" 
+      style="width: 11px !important;" 
+      src="../../assets/icon/chevrondown-dark.png" alt="icon">
+</ng-template>            
+</p-splitButton>
   
           </td>
           <td *ngIf="MasterFlag && ConfigKey != 'ship-now-track'" class="actntbn" [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}">

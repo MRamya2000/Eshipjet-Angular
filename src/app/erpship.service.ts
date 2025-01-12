@@ -313,6 +313,18 @@ export class ERPSHIPService {
     
   }
 
+  
+  sendEmailtoFreightCarrier(record: any): Observable<any> {
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+
+    return this.http.post("http://localhost:3000/freightNotification/send-email-updates", record, {
+      headers,
+    });
+    
+  }
   //SHIP REQUEST SERVICE END
 
   //getShip for x-csrf

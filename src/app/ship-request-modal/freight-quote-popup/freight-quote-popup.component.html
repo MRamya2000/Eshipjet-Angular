@@ -1,0 +1,46 @@
+<div class="popup-container">
+  <p-table
+    class="freight-main-table"
+    [value]="data"
+    [style]="{ width: '100%' }"
+    [scrollable]="true"
+    scrollHeight="800px"
+    responsiveLayout="stack"
+    dataKey="shipMethodId"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <!-- Select All Checkbox -->
+        <th style="text-align: center !important;">
+          <p-checkbox
+            [(ngModel)]="selectAllChecked"
+            (ngModelChange)="toggleSelectAll($event)"
+            binary="true"
+          ></p-checkbox>
+        </th>
+        <th pSortableColumn="shipMethodId">Ship Method ID | Ship Method Description</th>
+        <th pSortableColumn="carrierEmail">Carrier Email</th>
+        <th pSortableColumn="carrierPhone">Carrier Phone</th>
+        <th pSortableColumn="carrierPhone">Total Freight Quote</th>
+        <th pSortableColumn="quoteStatus">Quote Status</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-rowData>
+      <tr [pSelectableRow]="rowData">
+        <!-- Row Checkbox -->
+        <td style="text-align: center !important;">
+          <p-checkbox
+            [(ngModel)]="rowData.selected"
+            (ngModelChange)="onRowCheckboxChange(rowData, $event)"
+            binary="true"
+          ></p-checkbox>
+        </td>
+        <td>{{ rowData.CarrierName }}</td>
+        <td>{{ rowData.carrierEmail }}</td>
+        <td>{{ rowData.carrierPhone }}</td>
+        <td>{{ rowData.totalfreightcost }}</td>
+        <td>{{ rowData.quoteStatus }}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

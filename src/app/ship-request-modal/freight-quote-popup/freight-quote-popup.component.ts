@@ -1,0 +1,77 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+
+@Component({
+  selector: 'app-freight-quote-popup',
+  templateUrl: './freight-quote-popup.component.html',
+  styleUrls: ['./freight-quote-popup.component.scss'],
+})
+export class FreightQuotePopupComponent implements OnInit {
+  isSelected: boolean = false;
+  emailMessage: string = '';
+  @Input() data: any[] = []; // Replace 'any' with the specific type if known
+
+  @Output() dataChange = new EventEmitter<any[]>(); // To send dynamic updates to the parent
+
+  selectedRows: any[] = [];
+  selectAllChecked: boolean = false;
+  ngOnInit() {
+    // Check if all rows are selected and update selectAllChecked flag
+    this.selectAllChecked = this.data.every((row) => row.selected);
+  
+    // Log to verify the selection state
+    // console.log('selectAllChecked onInit:', this.selectAllChecked);
+  }
+  
+
+  // Handles the "Select All" checkbox
+  toggleSelectAll(checked: boolean): void {
+    this.selectAllChecked = checked;
+    this.data.forEach((row) => (row.selected = checked));
+    this.selectedRows = checked ? [...this.data] : [];
+    this.emitSelectedRows();
+  }
+
+  // Handles individual row checkbox changes
+  onRowCheckboxChange(rowData: any, isChecked: boolean): void {
+    rowData.selected = isChecked;
+
+    if (isChecked) {
+      this.selectedRows.push(rowData);
+    } else {
+      this.selectedRows = this.selectedRows.filter(
+        (row) => row.shipMethodId !== rowData.shipMethodId
+      );
+    }
+
+    this.updateSelectAllState();
+    this.updateSelectedRows();
+  }
+
+  // Updates the `selectedRows` array
+  updateSelectedRows(): void {
+    this.selectedRows = this.data.filter((row) => row.selected);
+    this.emitSelectedRows();
+  }
+
+  // Updates the "Select All" checkbox state
+  updateSelectAllState(): void {
+    this.selectAllChecked = this.data.every((row) => row.selected);
+  }
+
+  // Emits the updated selected rows to the parent
+  emitSelectedRows(): void {
+    this.dataChange.emit(this.data);
+  }
+
+  onSend() {
+    if (this.isSelected) {
+      // console.log('Email sent to the provider with message:', this.emailMessage);
+    }
+  }
+
+  onCancel() {
+    this.isSelected = false;
+    this.emailMessage = '';
+    // console.log('Popup canceled');
+  }
+}
