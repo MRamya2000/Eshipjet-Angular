@@ -1,46 +1,145 @@
 <div class="popup-container">
   <p-table
-    class="freight-main-table"
-    [value]="data"
-    [style]="{ width: '100%' }"
-    [scrollable]="true"
-    scrollHeight="800px"
-    responsiveLayout="stack"
-    dataKey="shipMethodId"
-  >
-    <ng-template pTemplate="header">
-      <tr>
-        <!-- Select All Checkbox -->
-        <th style="text-align: center !important;">
-          <p-checkbox
-            [(ngModel)]="selectAllChecked"
-            (ngModelChange)="toggleSelectAll($event)"
-            binary="true"
-          ></p-checkbox>
-        </th>
-        <th pSortableColumn="shipMethodId">Ship Method ID | Ship Method Description</th>
-        <th pSortableColumn="carrierEmail">Carrier Email</th>
-        <th pSortableColumn="carrierPhone">Carrier Phone</th>
-        <th pSortableColumn="carrierPhone">Total Freight Quote</th>
-        <th pSortableColumn="quoteStatus">Quote Status</th>
-      </tr>
-    </ng-template>
-    <ng-template pTemplate="body" let-rowData>
-      <tr [pSelectableRow]="rowData">
-        <!-- Row Checkbox -->
-        <td style="text-align: center !important;">
-          <p-checkbox
-            [(ngModel)]="rowData.selected"
-            (ngModelChange)="onRowCheckboxChange(rowData, $event)"
-            binary="true"
-          ></p-checkbox>
-        </td>
-        <td>{{ rowData.CarrierName }}</td>
-        <td>{{ rowData.carrierEmail }}</td>
-        <td>{{ rowData.carrierPhone }}</td>
-        <td>{{ rowData.totalfreightcost }}</td>
-        <td>{{ rowData.quoteStatus }}</td>
-      </tr>
-    </ng-template>
-  </p-table>
+  selectionMode="single"
+  class="freight-main-table"
+  [value]="data"
+  [style]="{ width: '100%' }"
+  [scrollable]="true"
+  scrollHeight="800px"
+  responsiveLayout="stack"
+  dataKey="shipMethodId"
+ class="freight-main-table"
+>
+  <ng-template pTemplate="header">
+    <tr class="header-border">
+      <!-- Select All Checkbox -->
+      <th style="color: #030927 !important; text-align: center !important;">
+        <p-checkbox
+          [(ngModel)]="selectAllChecked"
+          (ngModelChange)="toggleSelectAll($event)"
+          binary="true"
+        ></p-checkbox>
+      </th>
+      <th style="color: #030927 !important" pSortableColumn="shipMethodId">
+        Ship Method ID | Ship Method Description
+        <p-sortIcon field="shipMethodId"></p-sortIcon>
+      </th>
+      <th style="color: #030927 !important" pSortableColumn="carrierEmail">
+        Carrier Email
+        <p-sortIcon field="carrierEmail"></p-sortIcon>
+      </th>
+      <th style="color: #030927 !important" pSortableColumn="carrierPhone">
+        Carrier Phone
+        <p-sortIcon field="carrierPhone"></p-sortIcon>
+      </th>
+      <th style="color: #030927 !important" pSortableColumn="totalfreightcost">
+        Total Freight Quote
+        <p-sortIcon field="totalfreightcost"></p-sortIcon>
+      </th>
+      <th style="color: #030927 !important" pSortableColumn="quoteStatus">
+        Quote Status
+        <p-sortIcon field="quoteStatus"></p-sortIcon>
+      </th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-rowData let-i="rowIndex">
+    <tr
+      [ngClass]="{
+        'alt-row': i % 2 === 0,
+        'highlight-row': rowData['publishedFreight'] === minPublishedFreight
+      }"
+      style="height:60px !important"
+      class="table-row-border"
+      [pSelectableRow]="rowData"
+    >
+      <!-- Row Checkbox -->
+      <td
+        style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: right; padding-right:15px !important;"
+      >
+        <p-checkbox
+          [(ngModel)]="rowData.selected"
+          (ngModelChange)="onRowCheckboxChange(rowData, $event)"
+          binary="true"
+        ></p-checkbox>
+      </td>
+      <td
+        style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: center; padding-right:15px !important;"
+        >{{ rowData.CarrierName }}</td>
+      <!-- Editable Carrier Email -->
+      <td
+        style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: center; padding-right:15px !important;"
+        pEditableColumn
+      >
+        <p-cellEditor>
+          <ng-template pTemplate="input">
+            <input
+              type="email"
+              pInputText
+              [(ngModel)]="rowData.carrierEmail"
+              placeholder="Enter email"
+            />
+          </ng-template>
+          <ng-template pTemplate="output">
+            {{ rowData.carrierEmail }}
+          </ng-template>
+        </p-cellEditor>
+      </td>
+      <!-- Editable Carrier Phone -->
+      <td
+        style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: center; padding-right:15px !important;"
+        pEditableColumn
+      >
+        <p-cellEditor>
+          <ng-template pTemplate="input">
+            <input
+              type="text"
+              pInputText
+              [(ngModel)]="rowData.carrierPhone"
+              placeholder="Enter phone number"
+            />
+          </ng-template>
+          <ng-template pTemplate="output">
+            {{ rowData.carrierPhone }}
+          </ng-template>
+        </p-cellEditor>
+      </td>
+    <!-- Freight Cost Column with Highlighting -->
+<td
+style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: left; padding-right: 15px; background-color: {{ rowData.totalfreightcost ? '#d4edda' : 'transparent' }};"
+>
+<span *ngIf="rowData.totalfreightcost; else noCost">
+  ${{ rowData.totalfreightcost | number:'1.2-2' }}
+</span>
+<ng-template #noCost>
+  <span></span>
+</ng-template>
+</td>
+
+<!-- Conditional Quote Status with Color-Coding -->
+<!-- Conditional Quote Status with Colors -->
+<td
+  style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: center; padding-right: 15px !important;"
+>
+  <ng-container *ngIf="rowData.carrierEmail && rowData.carrierPhone; else emptyStatus">
+    <span [ngClass]="{
+      'open-status': rowData.quoteStatus === 'Open',
+      'submitted-status': rowData.quoteStatus === 'Submitted',
+      'received-status': rowData.quoteStatus === 'Received',
+      'approved-status': rowData.quoteStatus === 'Approved',
+      'rejected-status': rowData.quoteStatus === 'Rejected'
+    }">
+      {{ rowData.quoteStatus }}
+    </span>
+  </ng-container>
+  <ng-template #emptyStatus>
+    <!-- Show empty if email/phone is missing -->
+    <span></span>
+  </ng-template>
+</td>
+
+    </tr>
+  </ng-template>
+</p-table>
+
 </div>

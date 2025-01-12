@@ -320,7 +320,7 @@ export class ERPSHIPService {
       'X-CSRF-Token': 'Fetch',
     };
 
-    return this.http.post("http://localhost:3000/freightNotification/send-email-updates", record, {
+    return this.http.post(this.sourceurl +'/freightNotification/send-email-updates', record, {
       headers,
     });
     

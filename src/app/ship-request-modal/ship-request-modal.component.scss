@@ -1679,3 +1679,8 @@ button.close-btn:hover {
 span.p-button-icon.pi.pi-times {
   font-size: 18px !important;
 }
+
+
+::ng-deep .p-checkbox .p-checkbox-box {
+  margin-top: -4px !important;
+}

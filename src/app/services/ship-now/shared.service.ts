@@ -176,4 +176,11 @@ export class SharedService {
     this.setStoredRoleDetails(shipment);
     this.mappedRoleDetailsSubject.next(shipment);
   }
+
+  private freightQuoteApproverSource = new BehaviorSubject<string>('Shipper'); // Default value "Shipper"
+  freightQuoteApprover = this.freightQuoteApproverSource.asObservable();
+
+  changeCostCenter(costCenter: string) {
+    this.freightQuoteApproverSource.next(costCenter);
+  }
 }

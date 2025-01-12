@@ -1,7 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ShipRequestService } from './ship-request.service';
 import { ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import Swal from 'sweetalert2';
+import { jsPDF } from "jspdf";
+import html2canvas from "html2canvas";
 
 @Component({
   selector: 'app-freight-feedback',
@@ -24,7 +27,8 @@ export class FreightFeedbackComponent {
     this.route.queryParams.subscribe(params => {
       // Extract parameters from the URL
       this.mockEvent.shiprequest_id = params['id'];  // Access the 'id' query param
-      this.mockEvent.carrier =  params['Carrier'];  // Access the 'DocumentNumber' query param
+      this.mockEvent.carrier =  params['Carrier'];
+      this.userType =  params['userType'];  // Access the 'DocumentNumber' query param
       
       // Call fetchShipRequest using the extracted shiprequest_id
       if (this.mockEvent.shiprequest_id) {
@@ -33,7 +37,6 @@ export class FreightFeedbackComponent {
       this.freightForm = this.fb.group({
         publishedFreight: ['', [Validators.required, Validators.min(0)]],
         discountPercentage: ['', [Validators.required, Validators.min(0), Validators.max(100)]],
-        customerApproval: ['', Validators.required],
         shipperApproval: ['', Validators.required]
       });
   
@@ -48,12 +51,39 @@ export class FreightFeedbackComponent {
     });
   }
 
+  generatePDF(): void {
+    const data = document.getElementById('pdf-content'); // The HTML container you want to convert to PDF
+
+    if (data) {
+      // Use html2canvas to capture the HTML content
+      html2canvas(data).then(canvas => {
+        // Convert canvas to image data
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF();
+
+        // Add image to PDF, scaling it to fit
+        pdf.addImage(imgData, 'PNG', 0, 0, 210, 297); // A4 size is 210x297 mm
+
+        // Save the PDF
+        pdf.save('freight-quote-request.pdf');
+      });
+    }
+  }
+
   fetchShipRequest(requestId: number): void {
     this.shipRequestService.getShipRequest(requestId).subscribe({
       next: (data) => {
         // console.log('API Response:', data);
         this.shipdata = data?.[0]?.details; // Map the data as needed
         // console.log('API Response:', this.shipdata);
+        this.data = this.shipdata.freightQuoteData;
+        this.data = this.shipdata.freightQuoteData
+  .map(item => {
+    // Set `selected` to false for all items if not already set
+    item.selected = item.selected !== undefined ? item.selected : false;
+    return item;
+  })
+  .filter(item => item.totalfreightcost !== "" && item.totalfreightcost !== undefined);
 
       },
       error: (err) => {
@@ -61,6 +91,7 @@ export class FreightFeedbackComponent {
       }
     });
   }
+  selectedCarrierName: string;
 
   isModalOpen = false;
   modalImageUrl: string = '';
@@ -84,24 +115,42 @@ export class FreightFeedbackComponent {
 
     const discountAmount = (publishedFreight * discountPercentage) / 100;
     this.totalFreight = publishedFreight - discountAmount;
+    this.updateApprovalStatus();
   }
 
   // Handle form submission
   onSubmit(): void {
-    // Mark all fields as touched to trigger validation feedback
-    if (this.freightForm.invalid) {
-     this.higlight();
+    // Find the carrier object by CarrierName
+    const carrier = this.shipdata.freightQuoteData.find(c => c.CarrierName === this.mockEvent.carrier);
+  
+    // Check if the carrier already has feedback and the quoteStatus is 'Received'
+    if (carrier && carrier.quoteStatus === 'Received' && carrier.feedback) {
+      // If already submitted with 'Received' status, show SweetAlert and prevent submission
+      Swal.fire({
+        title: 'Form Already Submitted',
+        text: 'The form has already been submitted with the "Received" status and cannot be submitted again.',
+        icon: 'warning',
+        confirmButtonText: 'OK',
+        confirmButtonColor: '#3085d6',
+        allowOutsideClick: false
+      });
+      return; // Prevent the submission and API call
     }
-    
+  
+    // Check if the form is invalid, highlight fields if necessary
+    if (this.freightForm.invalid) {
+      this.higlight();
+      return; // Stop further execution if form is invalid
+    }
+  
     // Form is valid, proceed with the submission logic
-    // console.log('Form submitted:', this.freightForm.value);
-
-    this.updateCarrierFeedback(this.shipdata.freightQuoteData, 'FedEx',  this.freightForm.value ,this.shipdata);
-    // console.log(this.shipdata)
+    this.updateCarrierFeedback(this.shipdata.freightQuoteData, this.mockEvent.carrier, this.freightForm.value, this.shipdata);
+    this.shipdata.emailType = "Response";
     this.makeAPIcalltoUpdate();
-
-    // Handle form submission logic here
+  
+    // Handle form submission logic here (if any)
   }
+  
 
   updateCarrierFeedback(freightQuoteData: any[], carrierName: string, formData: any,data : any): void {
     // Find the carrier object by CarrierName
@@ -132,48 +181,231 @@ export class FreightFeedbackComponent {
   }
   
 
+  
+  updateCarrierFeedbackRejection(freightQuoteData: any[], carrierName: string, formData: any,data : any): void {
+    // Find the carrier object by CarrierName
+    const carrier = freightQuoteData.find(c => c.CarrierName === carrierName);
+
+    if(data)
+    {
+      data.HeaderInfo.QuoteStatus = "Received"
+    }
+  
+    if (carrier) {
+      // Update the feedback for the found carrier
+      carrier.quoteStatus = "Rejected"
+      carrier.totalfreightcost = formData.publishedFreight * (1 - (formData.discountPercentage / 100));
+      carrier.feedback = {
+        totalFreightCost: formData.publishedFreight || 0,          // Setting the freight cost
+        totalPublishedFreight: formData.publishedFreight || 0,    // Assuming this is the same as the publishedFreight
+        totalDiscountPercentage: formData.discountPercentage || 0, // Setting the discount percentage
+        totalFreight: formData.publishedFreight * (1 - (formData.discountPercentage / 100)) || 0, // Calculating the total freight after discount
+        customerApprovalStatus: formData.customerApproval || 0,   // Customer approval status
+        shipperApprovalStatus: formData.shipperApproval || 0      // Shipper approval status
+      };
+      
+      // console.log('Updated Carrier:', carrier);
+    
+    } 
+    else {
+      // console.log('Carrier not found');
+    }
+  }
+
   higlight()
   {
     Object.values(this.freightForm.controls).forEach(control => {
       control.markAsTouched();
     });
   }
+ isSelected: boolean = false;
+  emailMessage: string = '';
+  data: any[] = []; // Replace 'any' with the specific type if known
 
-
-  makeAPIcalltoUpdate()
-  {
+  @Output() dataChange = new EventEmitter<any[]>(); // To send dynamic updates to the parent
+  minPublishedFreight
+  selectedRows: any[] = [];
+  selectAllChecked: boolean = false;
+  userType : any = 'Shipper';
+  makeAPIcalltoUpdate() {
+    console.log(this.shipdata);
     this.shipRequestService.saveShipRequest(this.shipdata).subscribe(
       {
         next: (response) => {
           if (typeof response === 'string') {
-            response = JSON.parse(response)
+            response = JSON.parse(response);
           }
           const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
-         //  this.triggerMail(documentNo);
+          this.sendEmail();
+          setTimeout(() => {
+            this.showThankYouMessage();
+          }, 2000);
+          // Show a nice animated popup
+        
+          
+          // Close the current browser tab after 5 seconds
+          setTimeout(() => {
+            this.closeCurrentTab();
+          }, 5000);
+  
           if (response.id) {
-          //   const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
-          //   alertSound.play().catch(error => {
-          //     // console.error("Error playing sound:", error);
-          //   });
-          //   this.activeTabIndex = 1;
-          //   // this.clearShipScreen();
-          //   this.sendEmailstoRequested();
-          // } else {
-          //   this.warningPopup.showWarning('failed to save');
+            // Optionally: Trigger email or additional actions
+            // this.triggerMail(documentNo);
           }
-
-
         },
         error: (err) => {
-        alert('failed to save');
+          alert('Failed to save');
+        }
+      }
+    );
+  }
 
-        },
+
+
+  onRowRadioChange(rowData: any, event: any) {
+    // Set the selectedCarrierName to the CarrierName of the selected row
+    if (event.checked) {
+      this.selectedCarrierName = rowData.CarrierName;
+    }
+  }
+  // Show a success message after the form is saved
+  showThankYouMessage() {
+    Swal.fire({
+      title: 'Thank you for your response!',
+      text: 'Your request has been successfully saved.',
+      icon: 'success',
+      showConfirmButton: false,
+      timer: 3000, // The popup will automatically close after 4 seconds
+      didClose: () => {
+        // Display the "closing in 5 seconds" message
+        Swal.fire({
+          title: 'Closing the tab in 5 seconds...',
+          text: 'Please hold on.',
+          icon: 'info',
+          timer: 5000, // Show this message for 5 seconds
+          showConfirmButton: false,
+          didClose: () => {
+            // Close the tab after the timer ends
+            this.closeCurrentTab();
+          }
+        });
+      }
+    });
+  }
+  // Close the current browser tab
+  closeCurrentTab() {
+    // Close the browser tab
+    
+    Swal.fire({
+      title: 'Please close this tab manually.',
+      text: 'You can close the tab by clicking the close button in the browser.',
+      icon: 'warning',
+      confirmButtonText: 'Got it!',
+      confirmButtonColor: '#3085d6',
+      allowOutsideClick: false
+    });
+    window.location.href = 'about:blank'; // Navigates to a blank page
+
+  }
+  updateApprovalStatus() {
+    // If totalFreight is greater than 0, auto-approve it
+    if (this.totalFreight > 0) {
+      this.freightForm.get('shipperApproval')?.setValue('yes');
+    } else {
+      this.freightForm.get('shipperApproval')?.setValue('no');
+    }
+  }
+  onTotalFreightChange(event: any) {
+    this.totalFreight = parseFloat(event.target.value) || 0;
+    this.updateApprovalStatus();  // Update shipperApproval based on totalFreight
+  }
+  setFreight(total: number) {
+    this.totalFreight = total;
+    if (this.totalFreight > 0) {
+      // Automatically approve if totalFreight > 0
+      this.freightForm.get('shipperApproval').setValue('yes');
+    }
+  }
+  onReject(): void {
+    const carrier = this.shipdata.freightQuoteData.find(c => c.CarrierName === this.mockEvent.carrier);
+  
+    // Check if the carrier already has feedback and the quoteStatus is 'Rejected'
+    if (carrier && carrier.quoteStatus === 'Rejected' && carrier.feedback) {
+      // If already submitted, show a SweetAlert and prevent the API call
+      Swal.fire({
+        title: 'Form Already Submitted',
+        text: 'The form has already been submitted and cannot be submitted again.',
+        icon: 'warning',
+        confirmButtonText: 'OK',
+        confirmButtonColor: '#3085d6',
+        allowOutsideClick: false
       });
+      return; // Prevent the API call from happening
+    }
+  
+    // If not already submitted, proceed with updating the feedback and making the API call
+    this.updateCarrierFeedbackRejection(this.shipdata.freightQuoteData, this.mockEvent.carrier, this.freightForm.value, this.shipdata);
+    this.shipdata.emailType = "Response";
+    this.makeAPIcalltoUpdate();
+  }
+
+  sendEmail()
+  {
+    this.shipRequestService.sendEmailtoFreightCarrier(this.shipdata).subscribe({
+      next: (response) => {
+        // console.log(response);
+      },
+      error: (err) => {
+    //    this.warningPopup.showWarning('Failed to send email for shipment');
+      },
+    });
   }
   
 
-  onReject(): void {
-    // Handle rejection logic here
-    // console.log('Form rejected');
+  onCustomerReject(): void {
+    const carrier = this.shipdata.freightQuoteData.find(c => c.CarrierName === this.mockEvent.carrier);
+  
+    // Check if the carrier already has feedback and the quoteStatus is 'Rejected'
+    if (carrier && carrier.quoteStatus === 'Rejected' && carrier.feedback) {
+      // If already submitted, show a SweetAlert and prevent the API call
+      Swal.fire({
+        title: 'Form Already Submitted',
+        text: 'The form has already been submitted and cannot be submitted again.',
+        icon: 'warning',
+        confirmButtonText: 'OK',
+        confirmButtonColor: '#3085d6',
+        allowOutsideClick: false
+      });
+      return; // Prevent the API call from happening
+    }
+  
+    // If not already submitted, proceed with updating the feedback and making the API call
+    this.updateCarrierFeedbackRejection(this.shipdata.freightQuoteData, this.mockEvent.carrier, this.freightForm.value, this.shipdata);
+    this.shipdata.emailType = "Response";
+    this.makeAPIcalltoUpdate();
+  }
+
+  onCustomerAccept(): void {
+    const carrier = this.shipdata.freightQuoteData.find(c => c.CarrierName === this.mockEvent.carrier);
+  
+    // Check if the carrier already has feedback and the quoteStatus is 'Rejected'
+    if (carrier && carrier.quoteStatus === 'Approved' && carrier.feedback) {
+      // If already submitted, show a SweetAlert and prevent the API call
+      Swal.fire({
+        title: 'Form Already Submitted',
+        text: 'The form has already been submitted and cannot be submitted again.',
+        icon: 'warning',
+        confirmButtonText: 'OK',
+        confirmButtonColor: '#3085d6',
+        allowOutsideClick: false
+      });
+      return; // Prevent the API call from happening
+    }
+  
+    // If not already submitted, proceed with updating the feedback and making the API call
+    this.updateCarrierFeedbackRejection(this.shipdata.freightQuoteData, this.mockEvent.carrier, this.freightForm.value, this.shipdata);
+    this.shipdata.HeaderInfo.QuoteStatus = "Approved"
+    this.shipdata.emailType = "Response";
+    this.makeAPIcalltoUpdate();
   }
 }

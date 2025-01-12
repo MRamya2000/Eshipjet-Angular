@@ -72,11 +72,11 @@ export class DialogTableComponent {
   }
 
   updateDimensionsWithNames(): void {
-    console.log(this.dimensions);
-    console.log(this.displayedArray);
+    // console.log(this.dimensions);
+    // console.log(this.displayedArray);
     this.displayedArray.forEach(item => {
       // Find the corresponding dimension by the dimension value
-      console.log(item);
+      // console.log(item);
       const foundDimension = this.dimensions.find((dim: any) => dim.dimensionvalue === item.Dimension);
       
       // If a matching dimension is found, update the Dimension to the dimension Name
@@ -85,7 +85,7 @@ export class DialogTableComponent {
       }
     });
   
-    console.log(this.displayedData);  // Check if the Dimension values are updated
+    // console.log(this.displayedData);  // Check if the Dimension values are updated
   }
   
 

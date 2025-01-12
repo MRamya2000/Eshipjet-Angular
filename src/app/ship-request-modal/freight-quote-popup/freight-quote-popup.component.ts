@@ -30,7 +30,11 @@ export class FreightQuotePopupComponent implements OnInit {
     this.selectedRows = checked ? [...this.data] : [];
     this.emitSelectedRows();
   }
-
+  onFieldUpdate(rowData: any, field: string): void {
+    console.log(`Updated ${field}:`, rowData[field]);
+    // Perform any additional operations, such as API calls to save data.
+  }
+  
   // Handles individual row checkbox changes
   onRowCheckboxChange(rowData: any, isChecked: boolean): void {
     rowData.selected = isChecked;
@@ -46,13 +50,30 @@ export class FreightQuotePopupComponent implements OnInit {
     this.updateSelectAllState();
     this.updateSelectedRows();
   }
-
+  minPublishedFreight : any;
   // Updates the `selectedRows` array
   updateSelectedRows(): void {
     this.selectedRows = this.data.filter((row) => row.selected);
     this.emitSelectedRows();
   }
-
+  getQuoteStatusColor(quoteStatus: string): string {
+    switch (quoteStatus) {
+      case 'Open':
+        return '#FF6347';  // Lighter red (Tomato)
+      case 'Submitted':
+        return 'orange';  // Submitted in orange
+      case 'Received':
+        return 'green';  // Received in green
+      case 'Approved':
+        return 'blue'; 
+      case 'Rejected':
+        return '#FF6F61';  // Lighter red (Coral)
+      default:
+        return '#5A5C68';  // Default color if no match
+    }
+  }
+  
+  
   // Updates the "Select All" checkbox state
   updateSelectAllState(): void {
     this.selectAllChecked = this.data.every((row) => row.selected);

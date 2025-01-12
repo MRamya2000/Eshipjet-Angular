@@ -6,6 +6,8 @@ import { FreightFeedbackComponent } from './freight-feedback.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DropdownModule } from 'primeng/dropdown';
 import { InputTextModule } from 'primeng/inputtext';
+import { EditableRow, TableModule } from 'primeng/table';
+import { RadioButtonModule } from 'primeng/radiobutton';
 
 
 @NgModule({
@@ -18,7 +20,9 @@ import { InputTextModule } from 'primeng/inputtext';
     InputTextModule,
     ReactiveFormsModule,
     FormsModule,
-    FreightFeedbackRoutingModule
+    FreightFeedbackRoutingModule,
+    TableModule,
+    RadioButtonModule
   ]
 })
 export class FreightFeedbackModule { }
