@@ -177,10 +177,22 @@ export class SharedService {
     this.mappedRoleDetailsSubject.next(shipment);
   }
 
-  private freightQuoteApproverSource = new BehaviorSubject<string>('Shipper'); // Default value "Shipper"
+  private freightQuoteApproverSource = new BehaviorSubject<string>(this.getStoredFreightQuoteApprover());
   freightQuoteApprover = this.freightQuoteApproverSource.asObservable();
+  
+  private getStoredFreightQuoteApprover(): string {
+    // Retrieve value from local storage or return the default value
+    const storedValue = localStorage.getItem('freightQuoteApprover');
+    return storedValue ? storedValue : 'Shipper';
+  }
 
   changeCostCenter(costCenter: string) {
+    // Update the BehaviorSubject
     this.freightQuoteApproverSource.next(costCenter);
+  
+    // Persist the value to local storage
+    localStorage.setItem('freightQuoteApprover', costCenter);
   }
+  
+ 
 }

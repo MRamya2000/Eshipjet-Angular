@@ -785,15 +785,19 @@ export class ShipRequestModalComponent implements AfterContentInit {
         //   carrierEmail: item?.Address?.Email || '',
         //   carrierPhone: item?.Address?.Phone || '',
         // }));
-        this.freightQuoteDataBind = this.freightQuoteCarrierData.map((item: any) => ({
+        this.freightQuoteDataBind = this.freightQuoteCarrierData
+        .filter((item: any) => item.IsFreightApproval !== false) // Filter out items with IsFreightApproval as false
+        .map((item: any) => ({
           CarrierName: item.CarrierName,
+          IsFreightApproval: item.IsFreightApproval,
           carrierEmail: item?.Address?.Email || [''],
           carrierPhone: item?.Address?.Phone || '',
           totalfreightcost: item.totalfreightcost || '', // Ensure totalfreightcost exists in the item
-          quoteStatus: item.quotestatus || 'Open',
-          feedback: this.feedback     // Default quotestatus if not present
+          quoteStatus: item.quotestatus || 'Open',      // Default quoteStatus if not present
+          feedback: this.feedback                       // Add feedback
         }));
-
+        
+      
         // console.log('Filtered data:', this.freightQuoteDataBind);
 
         // console.log('Received data:', this.freightQuoteDataBind);
