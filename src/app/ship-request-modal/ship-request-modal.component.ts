@@ -759,71 +759,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   ngAfterContentInit(): void {
     this.selectMinFreightRow()
   }
-  freightQuoteDataBind = [
-    {
-      CarrierName: "Malca-Amit",
-      carrierEmail: ['vikasguru@c360soft.ai'], // No email specified
-      carrierPhone: '74114849410', // No phone specified
-      totalfreightcost: '', // Placeholder for total freight cost
-      quoteStatus: 'Open', // Default status
-    },
-    {
-      CarrierName: "Gander & White",
-      carrierEmail: ['gopi@c360soft.ai'],
-      carrierPhone: '9731243153',
-      totalfreightcost: '',
-      quoteStatus: 'Open',
-    },
-    {
-      CarrierName: "Brinks Fine Art",
-      carrierEmail: ['kumar@c360soft.ai'],
-      carrierPhone: '9113928030',
-      totalfreightcost: '',
-      quoteStatus: 'Open',
-    },
-    {
-      CarrierName: "ATLAS Fine Art",
-      carrierEmail: [''],
-      carrierPhone: '',
-      totalfreightcost: '',
-      quoteStatus: 'Open',
-    },
-    {
-      CarrierName: "Crown Fine Art",
-      carrierEmail: [''],
-      carrierPhone: '',
-      totalfreightcost: '',
-      quoteStatus: 'Open',
-    },
-    {
-      CarrierName: "The Armory",
-      carrierEmail: [''],
-      carrierPhone: '',
-      totalfreightcost: '',
-      quoteStatus: 'Open',
-    },
-    {
-      CarrierName: "ARTEX Fine Art Services",
-      carrierEmail: [''],
-      carrierPhone: '',
-      totalfreightcost: '',
-      quoteStatus: 'Open',
-    },
-    {
-      CarrierName: "Movi Group",
-      carrierEmail: [''],
-      carrierPhone: '',
-      totalfreightcost: '',
-      quoteStatus: 'Open',
-    },
-    {
-      CarrierName: "Fine Art Shippers",
-      carrierEmail: [''],
-      carrierPhone: '',
-      totalfreightcost: '',
-      quoteStatus: 'Open',
-    },
-  ];
+  freightQuoteDataBind : any;
   openFreightSubmissionPopUp() {
     if (this.validateFormshippingLabel()) {
       this.shipment.Items = this.products.filter(
@@ -2724,6 +2660,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
     })
     .filter(item => item.totalfreightcost !== "" && item.totalfreightcost !== undefined);
     console.log("filteredCarrier",filteredCarrier)
+    console.log(this.shipment);
+    console.log(this.shipment.CarrierDetails.Carrier);
+    this.shipment.CarrierDetails.Carrier = this.shipment.CarrierDetails.Carrier?.[0];
+    let carrier = this.shipment.CarrierDetails.Carrier
+
+    // Output the value for debugging
+    console.log('Carrier:', carrier);
+     console.log(carrier);
+
+    let filter = this.carrierServices.filter(x => x.CarrierName === carrier);
+    console.log(filter);
+    this.shipment.CarrierDetails.ServiceName = filter?.[0]?.ServiceCode 
+    console.log(this.freightQuoteDataBind);
+    console.log(this.updatedFreightMethodData);
     this.freightMailApprovalEmail = this.shipment.ShipTo.EMAIL;
     this.freightMailApprovalMessage = `Dear ${this.shipment?.ShipTo?.CONTACT},\n
 We have received the shipping cost details from the carrier for your shipment. We kindly request your approval to proceed with the shipping cost. Please review the details and let us know if you approve or require further clarification.\n\n
@@ -2741,11 +2691,36 @@ Sotheby’s Holdings, Inc.`;
 
   }
   openSummaryPopupFreight() {
+    console.log(this.shipment);
+    console.log(this.shipment.CarrierDetails.Carrier);
+    this.shipment.CarrierDetails.Carrier = this.shipment.CarrierDetails.Carrier?.[0];
+    let carrier = this.shipment.CarrierDetails.Carrier;
+    let filteredCarrier = this.shipment.freightQuoteData
+    .map(item => {
+      // Set `selected` to false for all items if not already set
+      item.selected = item.selected !== undefined ? item.selected : false;
+      return item;
+    })
+    .filter(item => item.totalfreightcost !== "" && item.totalfreightcost !== undefined);
+    console.log("filteredCarrier",filteredCarrier)
+this.freightMailApprovalMessage = `Dear ${this.shipment?.CarrierDetails?.Carrier},\nYour freight quote has been approved. We will send you the pickup request shortly to collect and deliver the shipment.\nPlease feel free to reach out if you have any questions in the meantime.`
+this.freightMailApprovalEmail = filteredCarrier?.[0]?.carrierEmail;
+   
+// Output the value for debugging
+    console.log('Carrier:', carrier);
+     console.log(carrier);
+
+    let filter = this.carrierServices.filter(x => x.CarrierName === carrier);
+    console.log(filter);
+    this.shipment.CarrierDetails.ServiceName = filter?.[0]?.ServiceCode 
+    console.log(this.freightQuoteDataBind);
+    console.log(this.updatedFreightMethodData);
+
     this.notificationDialogFreightMethod = true;
 
   }
 
-  freightMailApprovalMessage: string = 'Dear Fedex,\nYour freight quote has been approved. We will send you the pickup request shortly to collect and deliver the shipment.\nPlease feel free to reach out if you have any questions in the meantime.';
+  freightMailApprovalMessage: any;
   freightMailApprovalEmail: any = "info@fedex.com"
   freightMailApprovalMessageCustomer: string = '';
 
