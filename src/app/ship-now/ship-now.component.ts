@@ -2002,6 +2002,7 @@ if (dashboardData?.ConsolidationId) {
       ShipToCountry: routingAndBillingData?.CarrierDetails?.ShipToCountry ?? '',
       ERPCarrierID: routingAndBillingData?.CarrierDetails?.ERPCarrierID ?? '',
       MeterId: routingAndBillingData?.CarrierDetails?.MeterId ?? '',
+      Freight: routingAndBillingData?.CarrierDetails?.Freight ?? '',
     };
     let ShipFrom = returnLableFlag ? returnLabelPopupData : {
       COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
@@ -2071,16 +2072,21 @@ if (dashboardData?.ConsolidationId) {
       if(details){
         if(details?.carrierData?.Carrier.CarrierName=="Other"){
           if(details?.additionalFormData?.ApproveFreight == 'Yes'){
-            if(details?.additionalFormData?.FreightApprovalStatus != 'Approved' ){
-              this.shipNowBtnFlag = false;
-            const costCentreDetails = this.Original_LocationMasterData?.costcenter.find(item=> 
-              item.description == details?.carrierData?.CostCenter);
-            this.ApproveFreightConfirmFieldsData.email = costCentreDetails?.manageremail;
-            this.ApproveFreightConfirmFieldsData.name = costCentreDetails?.managername;
-            this.ApproveFreightConfirmFieldsData.UpgradeDescription=details?.additionalFormData?.Reason;
-            }
-            else if(details?.additionalFormData?.FreightApprovalStatus == 'Approved') {
-            this.shipNowBtnFlag = true;
+            const matchedCarrier = this.Original_LocationMasterData.carrierconfiguration.find(item=>item.CarrierName == details?.carrierData?.Carrier.CarrierName);
+            if(details?.carrierData?.Freight  > matchedCarrier.FreightThresoldValue){
+              if(details?.additionalFormData?.FreightApprovalStatus != 'Approved' ){
+                this.shipNowBtnFlag = false;
+              const costCentreDetails = this.Original_LocationMasterData?.costcenter.find(item=> 
+                item.description == details?.carrierData?.CostCenter);
+              this.ApproveFreightConfirmFieldsData.email = costCentreDetails?.manageremail;
+              this.ApproveFreightConfirmFieldsData.name = costCentreDetails?.managername;
+              this.ApproveFreightConfirmFieldsData.UpgradeDescription=details?.additionalFormData?.Reason;
+              }
+              else if(details?.additionalFormData?.FreightApprovalStatus == 'Approved') {
+              this.shipNowBtnFlag = true;
+              }
+            }else{
+              this.shipNowBtnFlag = true;
             }
           }
           else if(details?.additionalFormData?.ApproveFreight == 'No'){

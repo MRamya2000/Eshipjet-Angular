@@ -1118,7 +1118,7 @@ loadShipmentData(details){
   details.HeaderInfo.LocationName = locationDetails?.LocationName || null;
   }
   if (details?.HeaderInfo?.Status === 'Open') {
-    if( details?.CarrierDetails?.Carrier=="Other" && (details?.ShipmentLevelSpecialServices?.ApproveFreight == 'Yes' && details?.ShipmentLevelSpecialServices?.FreightApprovalStatus != 'Approved')){
+    if( details?.CarrierDetails?.Carrier=="Other" && (details?.ShipmentLevelSpecialServices?.ApproveFreight == 'Yes' && details?.ShipmentLevelSpecialServices?.FreightApprovalStatus == 'Pending')){
       details.isOpenStatus = false;
     }
     else{
