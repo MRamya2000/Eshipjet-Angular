@@ -120,10 +120,15 @@ export class FreightFeedbackComponent {
 
   // Handle form submission
   onSubmit(): void {
+    console.log(this.mockEvent.carrier);
+    console.log(this.shipdata.freightQuoteData);
+
     // Find the carrier object by CarrierName
-    const carrier = this.shipdata.freightQuoteData.find(c => c.CarrierName === this.mockEvent.carrier);
-  
-    // Check if the carrier already has feedback and the quoteStatus is 'Received'
+    const carrier = this.shipdata.freightQuoteData.find(c => 
+      c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
+  );
+      console.log(carrier);
+      // Check if the carrier already has feedback and the quoteStatus is 'Received'
     if (carrier && carrier.quoteStatus === 'Received' && carrier.feedback) {
       // If already submitted with 'Received' status, show SweetAlert and prevent submission
       Swal.fire({
@@ -154,7 +159,10 @@ export class FreightFeedbackComponent {
 
   updateCarrierFeedback(freightQuoteData: any[], carrierName: string, formData: any,data : any): void {
     // Find the carrier object by CarrierName
-    const carrier = freightQuoteData.find(c => c.CarrierName === carrierName);
+   // const carrier = freightQuoteData.find(c => c.CarrierName === carrierName);
+    const carrier = freightQuoteData.find(c => 
+      c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
+  );
 
     if(data)
     {
@@ -184,8 +192,10 @@ export class FreightFeedbackComponent {
   
   updateCarrierFeedbackRejection(freightQuoteData: any[], carrierName: string, formData: any,data : any): void {
     // Find the carrier object by CarrierName
-    const carrier = freightQuoteData.find(c => c.CarrierName === carrierName);
-
+   // const carrier = freightQuoteData.find(c => c.CarrierName === carrierName);
+    const carrier = freightQuoteData.find(c => 
+      c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
+  );
     if(data)
     {
       data.HeaderInfo.QuoteStatus = "Received"
@@ -327,8 +337,10 @@ export class FreightFeedbackComponent {
     }
   }
   onReject(): void {
-    const carrier = this.shipdata.freightQuoteData.find(c => c.CarrierName === this.mockEvent.carrier);
-  
+   // const carrier = this.shipdata.freightQuoteData.find(c => c.CarrierName === this.mockEvent.carrier);
+    const carrier = this.shipdata.freightQuoteData.find(c => 
+      c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
+  );
     // Check if the carrier already has feedback and the quoteStatus is 'Rejected'
     if (carrier && carrier.quoteStatus === 'Rejected' && carrier.feedback) {
       // If already submitted, show a SweetAlert and prevent the API call
@@ -386,8 +398,10 @@ export class FreightFeedbackComponent {
   }
 
   onCustomerAccept(): void {
-    const carrier = this.shipdata.freightQuoteData.find(c => c.CarrierName === this.mockEvent.carrier);
-  
+  //  const carrier = this.shipdata.freightQuoteData.find(c => c.CarrierName === this.mockEvent.carrier);
+    const carrier = this.shipdata.freightQuoteData.find(c => 
+      c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
+  );
     // Check if the carrier already has feedback and the quoteStatus is 'Rejected'
     if (carrier && carrier.quoteStatus === 'Approved' && carrier.feedback) {
       // If already submitted, show a SweetAlert and prevent the API call
