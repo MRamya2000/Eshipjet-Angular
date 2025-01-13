@@ -131,7 +131,7 @@ export class AppTopBarComponent implements OnDestroy {
   formData: any;
   connectOptions: { id: any; }[];
   erpOptions: any;
-  configFormData: any;
+  configFormData: any = [];
   configDataBackup: any;
   
   changePasswordFlag: boolean = false;
@@ -224,6 +224,10 @@ export class AppTopBarComponent implements OnDestroy {
   croppedImage: any;
   companyLogoFileReset: boolean;
   costCenterOptions: any;
+  Approver = [
+    { label: 'Customer', value: 'Customer' },
+    { label: 'Shipper', value: 'Shipper' }
+  ];
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -413,6 +417,9 @@ export class AppTopBarComponent implements OnDestroy {
     // Redirect to login page
     this.router.navigate(['/']);
   }
+  onCostCenterChange(value: string) {
+    this.sharedService.changeCostCenter(value); // Update the service with the selected value
+  }
   handleThemeSetup(themes?: any): void {  
     const moduleName = this.router.url; // Current route  
     const fallbackTheme = "light"; // Default theme
@@ -526,7 +533,6 @@ this.existingThemes = updatedThemes;
   
 
  url :any;
-
   ngOnInit() { 
       this.roleService.roles$.subscribe((roles) => {
         this.roles = roles;
@@ -666,6 +672,7 @@ this.existingThemes = updatedThemes;
           OrderType: this.configDataBackup?.[0]?.OrderType,
           ShipMethod: this.configDataBackup?.[0]?.ShipMethod,
           CostCenter: this.configDataBackup?.[0]?.CostCenter,
+          Approver: 'Shipper',
           "CreatedUser":  this.configDataBackup?.[0]?.CreatedUser,
           "UpdatedUser":  this.udetails?.user_id,
           "CreatedDate": this.configDataBackup?.[0]?.CreatedDate,

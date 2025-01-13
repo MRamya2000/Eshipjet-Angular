@@ -24,4 +24,16 @@ export class ShipRequestService {
     });
     
   }
+
+  sendEmailtoFreightCarrier(record: any): Observable<any> {
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+
+    return this.http.post("https://eshipjet-stg-srvn-breabmhkhehcedd5.francecentral-01.azurewebsites.net/freightNotification/send-email-updates", record, {
+      headers,
+    });
+    
+  }
 }

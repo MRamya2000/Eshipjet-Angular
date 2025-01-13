@@ -551,21 +551,25 @@
             <!-- Row for each checkbox with label on right -->
             <div class="grid m-0">
   <div class="col-12">
+
     <div class="form-group">
-      <!-- Loop through checkboxes -->
-      <div class="row mb-2" *ngFor="let checkbox of specialServicescheckboxes; let i = index">
-        <div class="col-12 d-flex align-items-center">
-          <!-- Checkbox with label on right -->
-          <p-checkbox 
-            [(ngModel)]="checkbox.selected" 
-            [disabled]="disableAllFieldsFlag"
-            [label]="checkbox.label" 
-            [value]="checkbox.id" 
-            class="mr-2">
-          </p-checkbox>
-        </div>
-      </div>
+  <!-- Loop through checkboxes -->
+  <div class="row mb-2" *ngFor="let checkbox of specialServicescheckboxes; let i = index">
+    <div class="col-12 d-flex align-items-center">
+      <!-- Checkbox with label on right -->
+      <p-checkbox 
+        [(ngModel)]="checkbox.selected" 
+        [disabled]="disableAllFieldsFlag"
+        [label]="checkbox.label" 
+        [value]="checkbox.id" 
+        class="mr-2"
+        (ngModelChange)="logChanges(i, checkbox.selected)">
+      </p-checkbox>
     </div>
+  </div>
+</div>
+
+
   </div>
 </div>
 
@@ -1314,7 +1318,9 @@
         <!-- Right aligned button -->
         <button  (click)="updateFreightQuoteData()" class="btn btnSaveCss">Submit
         </button>
-        <button  (click)="openSummaryPopupFreight()"  [disabled]="isApproveButtonDisabled" class="btn btnSaveCss">Approve
+        <button *ngIf="freightQuoteApprover === 'Customer'"  (click)="openSummaryPopupFreightCustomerPopup()"  [disabled]="isApproveButtonDisabled" class="btn btnSaveCss">Customer Approval
+        </button>
+        <button *ngIf="freightQuoteApprover === 'Shipper'"  (click)="openSummaryPopupFreight()"  [disabled]="isApproveButtonDisabled" class="btn btnSaveCss">Approve Now
         </button>
     </div>
 

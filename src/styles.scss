@@ -59,12 +59,6 @@ body {
   .layout-wrapper .layout-main{
     background-color:#f4f5f8;    
   }
-  .p-dropdown:not(.p-disabled).p-focus {
-    outline: 0;
-    outline-offset: 0;
-    box-shadow: 0 0 0 0.2rem rgba(3, 14, 76, 0.25) !important; /* #030E4C with 25% opacity */
-    border-color: #030E4C !important; /* Theme color */
-}
 
 input:focus {
   border-color: #030E4C !important;

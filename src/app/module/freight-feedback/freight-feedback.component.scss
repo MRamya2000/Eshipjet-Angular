@@ -107,7 +107,6 @@ font-size: 18px;
   .close:hover {
     color: red; /* Change to red on hover */
   }
-  
   .special-services {
     margin: 20px;
   }
@@ -120,7 +119,7 @@ font-size: 18px;
   }
   
   .service-item {
-    flex: 1 1 calc(20% - 10px); /* 5 items per row */
+    flex: 1 1 calc(33.33% - 10px); /* 3 items per row by default */
     text-align: left;
   }
   
@@ -141,6 +140,7 @@ font-size: 18px;
     font-size: 18px;
     margin-left: 8px;
   }
+  
   
   /* Highlight class for invalid inputs */
 .highlight {
@@ -208,3 +208,290 @@ font-size: 18px;
   box-shadow: none !important;
   transform: none !important;
 }
+
+.ribbon {
+  position: absolute;
+  top: 60px;
+  right: -75px;
+  z-index: 10;
+  width: 300px;
+  background: #ff0000;
+  color: white;
+  text-align: center;
+  transform: rotate(45deg);
+  font-size: 14px;
+  font-weight: bold;
+  padding: 5px 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+  position: relative; /* Ensure the ribbon aligns relative to the container */
+}
+
+
+.qr-info-container {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid #156082;
+  padding-bottom: 10px;
+  flex-wrap: wrap; /* Allows wrapping for smaller screens */
+}
+
+.qr-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qr-img {
+  margin-top: 10px;
+  width: 180px;
+  height: 180px;
+  border: 1px solid #ddd;
+}
+
+.quote-id {
+  font-size: 12px;
+}
+
+.general-info {
+  margin-top: 15px;
+}
+
+.general-info p {
+  font-size: 14px;
+  margin: 5px 0;
+}
+.info-container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  flex-wrap: wrap; /* Allows wrapping of tables on smaller screens */
+}
+
+.info-table {
+  width: 48%; /* Set width of the tables to 48% to allow space between them */
+  margin-right: 10px;
+  border-collapse: collapse;
+}
+
+.info-table th {
+  text-align: left;
+  background-color: #156082;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.info-table td {
+  padding: 8px;
+  font-size: 12px;
+}
+
+.product-table {
+  margin-top: 20px;
+  padding: 10px;
+  overflow: auto !important;
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on mobile */
+}
+
+.table-wrapper {
+  overflow-x: auto; /* Allow horizontal scrolling */
+  -webkit-overflow-scrolling: touch; /* Enable smooth scrolling on iOS */
+}
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.8);
+  padding-top: 60px; /* Adjust padding for mobile */
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 35px;
+  color: #f1f1f1;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-content {
+  margin: auto;
+  display: block;
+  width: 80%;
+  max-width: 700px;
+  position: relative;
+  top: 10%;
+  object-fit: contain;
+  border-radius: 8px; /* Optional, for a rounded image */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+table th, table td {
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  white-space: nowrap; /* Prevent text from wrapping to new lines */
+}
+
+table th {
+  background-color: #156082;
+}
+
+.view-image-icon {
+  font-size: 18px;
+}
+
+@media only screen and (max-width: 768px) {
+  .header {
+    flex-direction: column; /* Stacks the elements vertically */
+    align-items: flex-start; /* Aligns content to the left */
+  }
+
+  .header h1 {
+    font-size: 18px; /* Adjusts size for smaller screens */
+    margin-bottom: 5px; /* Adds space below the title */
+  }
+
+  .header h2 {
+    font-size: 16px; /* Adjusts size for smaller screens */
+  }
+  .qr-info-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .qr-info {
+    width: 100%; /* Make QR section take full width */
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+
+  .general-info {
+    width: 100%; /* Make general info section take full width */
+    margin-top: 10px;
+    zoom: 85%;
+  }
+
+  .qr-img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .quote-id {
+    font-size: 14px;
+  }
+
+  .general-info p {
+    font-size: 16px; /* Slightly larger text for mobile readability */
+  }
+  .info-container {
+    flex-direction: column; /* Stack tables vertically on smaller screens */
+    align-items: flex-start;
+  }
+
+  .info-table {
+    width: 100%; /* Make tables take full width on mobile */
+    margin-right: 0; /* Remove right margin */
+    margin-bottom: 15px; /* Add space between the tables */
+  }
+
+  .info-table th, .info-table td {
+    font-size: 14px; /* Increase font size for better readability */
+    padding: 10px;
+  }
+  .container{
+    width: auto !important;
+    overflow:  hidden !important;
+  }
+  table {
+    font-size: 12px; /* Adjust font size for smaller screens */
+  }
+
+  table th, table td {
+    padding: 8px; /* Reduce padding for small screens */
+  }
+
+  .view-image-icon {
+    font-size: 16px; /* Adjust the icon size */
+  }
+  
+.product-table {
+  margin-top: 20px;
+  padding: 10px;
+  overflow-x: auto !important; /* Allow horizontal scrolling on mobile */
+}
+.modal-content {
+  width: 90vw !important;
+  max-width: none;
+  top: 35% !important;
+  right: 16%;
+}
+
+.close {
+  font-size: 30px; /* Smaller close button on mobile */
+  top: 10px;
+  right: 10px;
+  position: relative !important;
+  top: 33% !important;
+  right: -2% !important;
+}
+.service-item {
+  flex: 1 1 calc(50% - 10px); /* 2 items per row on tablets and medium screens */
+}
+.main-container{
+  overflow: hidden !important;
+}
+}
+
+@media only screen and (max-width: 480px) {
+  .header h1 {
+    font-size: 16px; /* Further adjust the font size for mobile */
+  }
+
+  .header h2 {
+    font-size: 14px; /* Further adjust the font size for mobile */
+  }
+
+  .qr-img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .quote-id {
+    font-size: 16px; /* Make the text larger on very small screens */
+  }
+
+  .general-info p {
+    font-size: 18px; /* Make the text larger on very small screens */
+  }
+  .info-table th, .info-table td {
+    font-size: 16px; /* Further increase font size on very small screens */
+  }
+  table {
+    font-size: 11px; /* Further reduce font size on very small screens */
+  }
+
+  table th, table td {
+    padding: 6px; /* Adjust padding */
+  }
+
+  .view-image-icon {
+    font-size: 14px; /* Adjust the icon size for small screens */
+  }
+}
+

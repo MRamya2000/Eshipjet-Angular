@@ -36,8 +36,11 @@
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <!-- If QuoteStatus is undefined or null, show Pending -->
                     <!-- If QuoteStatus is false, show Pending in red -->
+                    <div *ngIf="pathValue === 'Open'" style="color: red;">
+                      Open
+                    </div>
                     <div *ngIf="pathValue === 'Pending'" style="color: red;">
-                      Pending
+                      Open
                     </div>
                     <!-- If QuoteStatus is true, show Approved in green -->
                     <div *ngIf="pathValue === 'Submitted'" style="color: yellowgreen;">
@@ -206,14 +209,14 @@
             </p-splitButton>
 
             <p-splitButton 
-            *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Pending' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received') && 
+            *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Open' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received') && 
                       shipRequest.isOpenStatus && 
                       shipRequest.HeaderInfo?.DocumentType === 'Freight Quote Order'"  
             class="bg-none actionbtn"
             [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" 
             [style]="{float:'right'}" 
             outlined
-            label="Check Now" 
+            label="View Now" 
             (onClick)="callParentView(shipRequest)" 
             styleClass="p-button-text" 
             appendTo="body"
