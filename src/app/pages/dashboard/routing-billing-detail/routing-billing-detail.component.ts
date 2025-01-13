@@ -334,12 +334,15 @@ onCarrierChange(event) {
       }
       this.sharedService.updateCarrierDetails(carrierDetails);
       if (CarrierName?.toLowerCase() == 'other'){
-        this.carrierServiceInputFieldFlag = true;
         this.shipment.CarrierDetails.ServiceName = '';
         this.additionalOptionsFormData.ApproveFreight = this.carrierConfigurationData.find(item=>item.CarrierName == CarrierName)?.ApproveFreight;
         if(!this.additionalOptionsFormData?.FreightApprovalStatus){
-          this.additionalOptionsFormData.FreightApprovalStatus = 'Select';
+          this.additionalOptionsFormData.FreightApprovalStatus = 'NA';
         }
+        if(!this.shipment?.CarrierDetails?.Freight){
+          this.shipment.CarrierDetails.Freight = '';
+        }
+        this.carrierServiceInputFieldFlag = true;
       }else{
         this.carrierServiceInputFieldFlag = false;
       }
@@ -348,6 +351,16 @@ onCarrierChange(event) {
       this.cd.detectChanges();
     }
   });
+}
+
+onFreightChange(){
+  this.sharedService.updatecarrierAdditionalOptionsFormData({"carrierData":  this.shipment?.CarrierDetails, "additionalFormData":this.additionalOptionsFormData});
+  const matchedCarrier = this.Original_LocationMasterData.carrierconfiguration.find(item=>item.CarrierName == this.shipment?.CarrierDetails?.Carrier?.CarrierName);
+  if(this.shipment?.CarrierDetails?.Freight > matchedCarrier.FreightThresoldValue){
+    this.additionalOptionsFormData.FreightApprovalStatus = 'Pending';
+  }else{
+    this.additionalOptionsFormData.FreightApprovalStatus = 'NA';
+  }
 }
 
   onIconClick(event: any, fieldData: any) {

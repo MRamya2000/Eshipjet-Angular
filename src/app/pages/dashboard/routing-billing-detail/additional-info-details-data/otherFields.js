@@ -15,7 +15,7 @@ let otherFields = [
         type: "dropdown",
         options: [ { label: "Pending", value: "Pending" },
             { label: "Approved", value: "Approved" },
-            { label: "NA", value: "Select" }
+            { label: "NA", value: "NA" }
         ],
         isDisable: true
     },

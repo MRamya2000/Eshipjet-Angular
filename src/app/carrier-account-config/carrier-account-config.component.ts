@@ -551,6 +551,7 @@ ApproveFreightOptions=[
         "Country": '',
       },
       "ApproveFreight": '',
+      "FreightThresoldValue":'',
       "IsActive": true,
       "CreatedUser": this.userContext.body.user_id,
       "UpdatedUser": this.userContext.body.user_id,
