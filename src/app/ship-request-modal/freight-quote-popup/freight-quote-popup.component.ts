@@ -26,10 +26,22 @@ export class FreightQuotePopupComponent implements OnInit {
   // Handles the "Select All" checkbox
   toggleSelectAll(checked: boolean): void {
     this.selectAllChecked = checked;
-    this.data.forEach((row) => (row.selected = checked));
-    this.selectedRows = checked ? [...this.data] : [];
+    this.data.forEach((row) => {
+      if (row.carrierEmail && row.carrierPhone) {
+        row.selected = checked; // Select rows only with valid email and phone
+      } else {
+        row.selected = false; // Deselect rows with missing data
+      }
+    });
+  
+    // Update the selectedRows array to include only valid rows
+    this.selectedRows = checked
+      ? this.data.filter((row) => row.carrierEmail && row.carrierPhone)
+      : [];
+  
     this.emitSelectedRows();
   }
+  
   onFieldUpdate(rowData: any, field: string): void {
     console.log(`Updated ${field}:`, rowData[field]);
     // Perform any additional operations, such as API calls to save data.

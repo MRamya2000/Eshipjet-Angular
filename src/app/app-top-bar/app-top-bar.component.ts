@@ -418,6 +418,7 @@ export class AppTopBarComponent implements OnDestroy {
     this.router.navigate(['/']);
   }
   onCostCenterChange(value: string) {
+    
     this.sharedService.changeCostCenter(value); // Update the service with the selected value
   }
   handleThemeSetup(themes?: any): void {  
@@ -672,7 +673,7 @@ this.existingThemes = updatedThemes;
           OrderType: this.configDataBackup?.[0]?.OrderType,
           ShipMethod: this.configDataBackup?.[0]?.ShipMethod,
           CostCenter: this.configDataBackup?.[0]?.CostCenter,
-          Approver: 'Shipper',
+          Approver: this.getApproverValue(),
           "CreatedUser":  this.configDataBackup?.[0]?.CreatedUser,
           "UpdatedUser":  this.udetails?.user_id,
           "CreatedDate": this.configDataBackup?.[0]?.CreatedDate,
@@ -685,7 +686,11 @@ this.existingThemes = updatedThemes;
       }
     })
   }
-
+  getApproverValue(): string {
+    // Get the current value from the observable or local storage
+    return localStorage.getItem('freightQuoteApprover') || 'Shipper';
+  }
+  
 
   saveConfig() {
     this.xfservice.postMasters(this.ConfigKey, this.configFormData).subscribe(

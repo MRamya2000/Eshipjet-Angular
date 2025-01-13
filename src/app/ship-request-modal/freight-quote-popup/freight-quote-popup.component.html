@@ -18,6 +18,7 @@
           [(ngModel)]="selectAllChecked"
           (ngModelChange)="toggleSelectAll($event)"
           binary="true"
+          [style]="{ 'margin-right': '-8px' }"
         ></p-checkbox>
       </th>
       <th style="color: #030927 !important" pSortableColumn="shipMethodId">
@@ -45,13 +46,10 @@
 
   <ng-template pTemplate="body" let-rowData let-i="rowIndex">
     <tr
-      [ngClass]="{
-        'alt-row': i % 2 === 0,
-        'highlight-row': rowData['publishedFreight'] === minPublishedFreight
-      }"
-      style="height:60px !important"
+     
+      style="height:60px !important ;border-bottom: 1px solid #E0E0E0; !important"
       class="table-row-border"
-      [pSelectableRow]="rowData"
+     
     >
       <!-- Row Checkbox -->
       <td
@@ -61,10 +59,11 @@
           [(ngModel)]="rowData.selected"
           (ngModelChange)="onRowCheckboxChange(rowData, $event)"
           binary="true"
+          [disabled]="!rowData.carrierEmail || !rowData.carrierPhone"
         ></p-checkbox>
       </td>
       <td
-        style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: center; padding-right:15px !important;"
+        style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;"
         >{{ rowData.CarrierName }}</td>
       <!-- Editable Carrier Email -->
       <td
