@@ -26,6 +26,7 @@ import { ShipmentGeneratePDFService } from '../services/shipment_generate_PDF.se
 import { ZIndexService } from '../services/zindex.service';
 import { UtilityService } from '../utils/Utility';
 import { SharedService } from '../services/ship-now/shared.service';
+import moment from 'moment';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -616,6 +617,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
   freightQuoteApprover : any;
 
   ngOnInit() {
+    this.freightSubmission = this.sharedService.getFreightSubmission();
+    console.log('freightSubmission from service:', this.freightSubmission);
+    this.sharedService.setFreightSubmission(false);
     this.router.events.subscribe(event => {
       if (event instanceof NavigationStart) {
         // Update the loader text on route change start
@@ -4248,8 +4252,8 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
 
       console.log("Selected Carrier Names Array:", carrierNamesArray);
     }
-
-    console.log("shhipment", this.shipment);
+    this.shipment.CreatedDate = moment(this.shipment.CreatedDate).format('MM/DD/YYYY hh:mm:ss A');
+    console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"    console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"    console.log("shhipment", this.shipment);
 
     let data = await this.makeShipRequestUpdateCallFreightMethod();
 
@@ -4287,6 +4291,8 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
         sentMail: carrier.carrierEmail  // Add quote status (if applicable)
       };
       newShipment.emailType = 'Request';
+      newShipment.HeaderInfo.CreatedDate = moment(newShipment.HeaderInfo.CreatedDate).format('MM/DD/YYYY hh:mm:ss A');
+console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"
       shipments.push(newShipment);
       console.log("newShipment", newShipment);  // Add the newly created shipment to the array
     });
@@ -4316,7 +4322,6 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
       else {
         this.shipment.freightQuoteData = this.freightQuoteDataBind;
       }
-      this.shipment.HeaderInfo.QuoteStatus = 'Open';
 
     }
     this.xfservice.saveShipRequest(this.shipment).subscribe(

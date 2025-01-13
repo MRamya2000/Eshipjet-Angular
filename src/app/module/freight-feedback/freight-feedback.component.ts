@@ -22,12 +22,15 @@ export class FreightFeedbackComponent {
     { label: 'Rejected', value: 'no' }
   ];
   constructor(private shipRequestService: ShipRequestService,private route: ActivatedRoute,private fb: FormBuilder ) { }
-
+  carrierToMap : any;
+  selectedRowIndex: number | null = null;
   ngOnInit(): void { 
     this.route.queryParams.subscribe(params => {
       // Extract parameters from the URL
       this.mockEvent.shiprequest_id = params['id'];  // Access the 'id' query param
       this.mockEvent.carrier =  params['Carrier'];
+      this.carrierToMap=  params['Carrier'];
+      console.log(" this.mockEvent.carrier", this.mockEvent.carrier);
       this.userType =  params['userType'];  // Access the 'DocumentNumber' query param
       
       // Call fetchShipRequest using the extracted shiprequest_id
@@ -50,6 +53,7 @@ export class FreightFeedbackComponent {
       });
     });
   }
+  
 
   generatePDF(): void {
     const data = document.getElementById('pdf-content'); // The HTML container you want to convert to PDF
@@ -272,11 +276,9 @@ export class FreightFeedbackComponent {
 
 
 
-  onRowRadioChange(rowData: any, event: any) {
-    // Set the selectedCarrierName to the CarrierName of the selected row
-    if (event.checked) {
-      this.selectedCarrierName = rowData.CarrierName;
-    }
+  onRowRadioChange(rowData: any) {
+    // Perform actions based on the selected row
+    console.log('Selected row data:', rowData);
   }
   // Show a success message after the form is saved
   showThankYouMessage() {
@@ -398,28 +400,52 @@ export class FreightFeedbackComponent {
   }
 
   onCustomerAccept(): void {
-  //  const carrier = this.shipdata.freightQuoteData.find(c => c.CarrierName === this.mockEvent.carrier);
-    const carrier = this.shipdata.freightQuoteData.find(c => 
-      c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
-  );
-    // Check if the carrier already has feedback and the quoteStatus is 'Rejected'
-    if (carrier && carrier.quoteStatus === 'Approved' && carrier.feedback) {
-      // If already submitted, show a SweetAlert and prevent the API call
+    if (this.selectedRowIndex !== null && this.selectedRowIndex >= 0) {
+      // Retrieve the selected row data using the index
+      const selectedRowData = this.data[this.selectedRowIndex];
+      console.log('Selected Row Data:', selectedRowData);
+  
+      // Proceed with further logic
+    } else {
+      // Handle case where no radio button is selected
       Swal.fire({
-        title: 'Form Already Submitted',
-        text: 'The form has already been submitted and cannot be submitted again.',
         icon: 'warning',
+        title: 'No Selection',
+        text: 'Please select a row before proceeding.',
         confirmButtonText: 'OK',
-        confirmButtonColor: '#3085d6',
-        allowOutsideClick: false
       });
-      return; // Prevent the API call from happening
     }
+  //  const carrier = this.shipdata.freightQuoteData.find(c => c.CarrierName === this.mockEvent.carrier);
+  const selectedRowData = this.shipdata.freightQuoteData.find(row => row.CarrierName === "DHL"); // or use a unique identifier
+
+  if (selectedRowData) {
+    // Update the selected row's quoteStatus to "Approved"
+    selectedRowData.quoteStatus = "Approved";
+
+    // Update the global QuoteStatus
+    this.shipdata.HeaderInfo.QuoteStatus = "Approved";
+
+    // Append updated row back to the array (or replace it if needed)
+    const index = this.shipdata.freightQuoteData.findIndex(row => row.CarrierName === selectedRowData.CarrierName);
+    if (index !== -1) {
+      // Update the existing row with the new status
+      this.shipdata.freightQuoteData[index] = selectedRowData;
+    }
+
+    // Optionally, if you want to log the changes
+    console.log('Updated Row Data:', selectedRowData);
+    console.log('Updated Freight Quote Data:', this.shipdata.freightQuoteData);
+  } else {
+    // Handle case where the row isn't found (shouldn't happen if selection is valid)
+    console.error('Selected row not found in data.');
+  }
   
     // If not already submitted, proceed with updating the feedback and making the API call
-    this.updateCarrierFeedbackRejection(this.shipdata.freightQuoteData, this.mockEvent.carrier, this.freightForm.value, this.shipdata);
+    this.updateCarrierFeedbackRejection(this.shipdata.freightQuoteData, selectedRowData.CarrierName, this.freightForm.value, this.shipdata);
     this.shipdata.HeaderInfo.QuoteStatus = "Approved"
     this.shipdata.emailType = "Response";
+    console.log("this.shipdata.freightQuoteData",this.shipdata.freightQuoteData);
+    return;
     this.makeAPIcalltoUpdate();
   }
 }

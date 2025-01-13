@@ -193,6 +193,16 @@ export class SharedService {
     // Persist the value to local storage
     localStorage.setItem('freightQuoteApprover', costCenter);
   }
+
+  private freightSubmissionStatus: boolean = false;
+
+  setFreightSubmission(status: boolean) {
+    this.freightSubmissionStatus = status;
+  }
+
+  getFreightSubmission(): boolean {
+    return this.freightSubmissionStatus;
+  }
   
  
 }

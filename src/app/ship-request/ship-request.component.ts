@@ -41,6 +41,7 @@ import { ShippingChargesService } from '../services/shipping-charges.service';
 import { ShipRequestToShipRequestModalService } from '../services/ship-now/shipRequestToShipRequestModal.service';
 import { ShipmentGeneratePDFService } from '../services/shipment_generate_PDF.service';
 import { SharedPdfService } from '../shared/shared-pdf.service';
+import { SharedService } from '../services/ship-now/shared.service';
 (pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 interface ModuleConfig {
   [key: string]: string[];
@@ -179,14 +180,7 @@ export class ShipRequestComponent implements OnInit {
       visible: true,
       datatype: 'string',
     },
-    {
-      header: 'Status',
-      fieldName: 'HeaderInfo.Status',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
+  
     {
       header: 'Ship To Contact',
       fieldName: 'ShipTo.CONTACT',
@@ -274,6 +268,14 @@ export class ShipRequestComponent implements OnInit {
       fieldType: 'Textbox',
       editable: false,
       visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Status',
+      fieldName: 'HeaderInfo.Status',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
       datatype: 'string',
     },
     {
@@ -369,7 +371,8 @@ export class ShipRequestComponent implements OnInit {
     private sanitizer:DomSanitizer,
     private freightService : ShippingChargesService,
     private orderService: OrderService,
-    private sharedPdfService : SharedPdfService
+    private sharedPdfService : SharedPdfService,
+    private SharedService : SharedService
 
 
   ) {
@@ -392,6 +395,7 @@ export class ShipRequestComponent implements OnInit {
   viewShipNow(shipRequest) {
     if(shipRequest.HeaderInfo.DocumentType === 'Freight Quote Order')
       {
+        this.SharedService.setFreightSubmission(true); 
         this.edit(shipRequest);
       }
       else{
@@ -407,7 +411,9 @@ export class ShipRequestComponent implements OnInit {
   //Action from Table
   edit(shipRequest) {
     this.ShipRequestDataConfigService.setData(shipRequest.id);
-    this.router.navigate(['/home/shiprequestmodal']);
+   this.router.navigate(['/home/shiprequestmodal'], {
+    state: { freightSubmission: true }
+  });
   }
 
   status(shipRequest) {
