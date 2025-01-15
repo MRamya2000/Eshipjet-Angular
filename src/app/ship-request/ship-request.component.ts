@@ -293,6 +293,14 @@ export class ShipRequestComponent implements OnInit {
       editable: false,
       visible: true,
       datatype: 'string',
+    },
+    {
+      header: 'Notes',
+      fieldName: 'Notes',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
     }
   ];
   isProgressDataAvl: boolean = false;
