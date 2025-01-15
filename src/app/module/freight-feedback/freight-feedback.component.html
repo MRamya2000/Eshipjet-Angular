@@ -9,7 +9,7 @@
           <h1>Sotheby’s Holdings, Inc.</h1>
         </div>
         <div>
-          <h2>Freight Quote Request Form</h2>
+          <h2><b>Freight Quote Request Form</b></h2>
         </div>
       </div>
       <div class="qr-info-container">
@@ -230,7 +230,7 @@
             <h1>Sotheby’s Holdings, Inc.</h1>
           </div>
           <div>
-            <h2>Freight Quote Request Form</h2>
+            <h2><b>Freight Quote Request Form</b></h2>
           </div>
         </div>
     
@@ -381,7 +381,8 @@
               placeholder="Enter total published freight" 
               (input)="calculateTotalFreight()"
               [ngClass]="{'highlight': freightForm.get('publishedFreight').invalid && freightForm.get('publishedFreight').touched}"
-              style="width: 100%; padding: 5px; font-size: 14px; border: 1px solid #156082; border-radius: 4px;">
+              style="width: 100%; padding: 5px; font-size: 14px; border: 1px solid #156082; border-radius: 4px;  font-size: 16px !important;
+              height: 38px !important">
             
             <!-- Error message for published freight -->
             <div *ngIf="freightForm.get('publishedFreight').touched && freightForm.get('publishedFreight').invalid" style="color: red; font-size: 12px;">
@@ -402,7 +403,8 @@
               [pattern]="discountPattern" 
               (input)="calculateTotalFreight()"
               [ngClass]="{'highlight': freightForm.get('discountPercentage').invalid && freightForm.get('discountPercentage').touched}"
-              style="width: 100%; padding: 5px; font-size: 14px; border: 1px solid #156082; border-radius: 4px;">
+              style="width: 100%; padding: 5px;border: 1px solid #156082; border-radius: 4px;  font-size: 16px !important;
+              height: 38px !important">
             
             <!-- Error message for discount percentage -->
             <div *ngIf="freightForm.get('discountPercentage').touched && freightForm.get('discountPercentage').invalid" style="color: red; font-size: 12px;">
@@ -422,7 +424,8 @@
               [value]="totalFreight"
               placeholder="Total freight will be calculated" 
               disabled 
-              style="width: 100%; padding: 5px; font-size: 14px; border: 1px solid #156082; border-radius: 4px;">
+              style="width: 100%; padding: 5px; font-size: 14px; border: 1px solid #156082; border-radius: 4px;  font-size: 16px !important;
+              height: 38px !important;font-weight: 700;">
           </div>
         </div>
     

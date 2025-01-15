@@ -1355,9 +1355,37 @@
         </div>
         <div class="flex"></div>
         <div class="flex">
-            <button (click)="approveFreightQuoteData()" class="btn btnSaveCss frieghtReviewBtn">Send
+            <button (click)="sendCustomerFreightQuoteData()" class="btn btnSaveCss frieghtReviewBtn">Send
             </button>
         </div>
     </div>
 
 </p-dialog>
+
+<p-dialog header="Shipping Suggestions" [(visible)]="showSuggestionDialog" [modal]="true" [responsive]="true" [style]="{width: '50vw'}">
+  <div *ngIf="suggestions && suggestions.length > 0">
+    <div *ngFor="let suggestion of suggestions">
+      <div class="suggestion-card">
+        <h3 class="suggestion-type">
+          <i class="pi" [ngClass]="getIconClass(suggestion.type)"></i>
+          {{ suggestion.type }}
+        </h3>
+        <div class="card-content">
+          <div *ngFor="let service of suggestion.services" class="service-card">
+            <div class="service-details">
+              <strong>{{ service.Carrier }}</strong>
+              <div class="service-info">
+                <span>Delivery: {{ service.transitDays }} days</span>
+                <span>Cost: ${{ service.publishedFreight }}</span>
+              </div>
+            </div>
+            <div class="service-icon">
+              <i class="pi pi-truck"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</p-dialog>
+

@@ -1684,3 +1684,96 @@ span.p-button-icon.pi.pi-times {
 ::ng-deep .p-checkbox .p-checkbox-box {
   margin-top: -4px !important;
 }
+
+/* Overall dialog styling */
+.p-dialog {
+  border-radius: 10px; /* Rounded corners for the dialog */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Suggestion Card */
+.suggestion-card {
+  margin: 10px 0;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.suggestion-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Suggestion Type (Heading) */
+.suggestion-type {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #2d3e50;
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.suggestion-type i {
+  margin-right: 10px;
+  font-size: 1.3em;
+  color: #4CAF50; /* Green color for type icons */
+}
+
+/* Card Content Layout */
+.card-content {
+  display: flex;
+  flex-direction: row;
+  gap: 15px; /* Space between service cards */
+  overflow: auto;
+}
+
+.service-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5f5f5;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Service Details Layout */
+.service-details {
+  flex: 1;
+  font-size: 0.95em;
+}
+
+.service-info {
+  font-size: 0.85em;
+  color: #7f8c8d;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+
+/* Service Icon */
+.service-icon i {
+  font-size: 2em;
+  color: #4CAF50;
+}
+
+/* Hover Effects */
+.service-card:hover {
+  background-color: #e9f7ef;
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Add a border and padding to the dialog for visual cleanliness */
+.p-dialog-content {
+  padding: 20px;
+}
