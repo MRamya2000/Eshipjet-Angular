@@ -49,6 +49,9 @@
                     <div *ngIf="pathValue === 'Received'" style="color: yellowgreen;">
                       Received
                     </div>
+                    <div *ngIf="pathValue === 'Sent for Approval'" style="color: yellowgreen;">
+                      Sent for Approval
+                    </div>
                     <div *ngIf="pathValue === 'Approved'" style="color: green;">
                       Approved
                     </div>
@@ -161,6 +164,16 @@
   
               </div>
             </ng-container>
+            <ng-container *ngIf="col.fieldType === 'imageUpload'">
+              <span 
+                class="view-icon" 
+                (click)="callImageView(rowData,'Image')"
+              >
+                <i class="pi pi-eye"></i> View
+              </span>
+
+            </ng-container>
+            
           </td>
           <!-- <td *ngIf="ConfigKey != 'track' &&  ConfigKey != 'consolidate' && !MasterFlag"
             style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">

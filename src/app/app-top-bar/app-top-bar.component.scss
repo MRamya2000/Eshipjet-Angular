@@ -853,6 +853,158 @@ p-dialog {
 
 }
 
+
+
+// .p-sidebar1 .p-sidebar-header {
+//   display: flex !important;
+//   justify-content: space-between !important;
+//   background-color: white;
+//   padding: 10px !important;
+//   border-bottom: 1px solid #eee !important;
+//   height: 120vh;
+//   }
+  
+  // :host .p-sidebar1 .p-sidebar-header { 
+  //   padding: 0.9rem !important;
+  //   padding-top: 1.5rem !important;
+  //   padding-bottom: 0.9rem !important;
+  //   background-color: white !important;
+  //   font-family: AvenirNextCyrMedium !important;
+  //   box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
+  //   padding-left: 18px !important;
+  // }
+
+  //  .p-sidebar1 .p-sidebar .p-sidebar-header + .p-sidebar-content {
+  //   padding-top: 10px;
+  //   padding-bottom: 10px;
+  //   padding-left: 0px;
+  //   padding-right: 0px;
+  // }
+
+ 
+
+   ::ng-deep .p-sidebar1 .sidebar-header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 740px;
+      // padding: 2.5px;
+      padding-left: 0px;
+      // padding-top: 8px;
+      border-bottom: 1px solid #eee !important;
+
+
+
+    .close-icon-container {
+      // position: absolute; 
+      // top: 0; 
+      // right: 0;
+      // display: flex;
+      // align-items: center;
+      cursor: pointer; 
+      padding: 22px;
+      height: 70px !important;
+      border-left: 1px solid gray; 
+      background-color: transparent; 
+      transition: background-color 0.3s; 
+      // padding-top: 30px;
+    }
+    
+  
+    
+    .close-icon-container:hover {
+      background-color: #DA4345; 
+    }
+
+    // .close-icon-tag {
+    //   padding-top: 98px !important;
+    // }
+    
+    // .close-icon-container:hover .close-icon-tag {
+    //   filter: brightness(0) invert(1); 
+    // }
+    
+    // .close-icon-tag:hover {
+    //   background-color: transparent !important;
+    // }
+    
+  }
+ 
+
+  .ui-sidebar-lg {
+    width: 600px; 
+    }
+
+
+    .company-fields-container{
+      display: flex;
+      flex-wrap: wrap;
+      gap:2.5%;
+      padding-right: 2px !important;
+      padding-left: 4px !important;
+
+    }
+
+
+
+    ::ng-deep .p-fluid {
+      // height: 35px !important;
+      margin-bottom: 3px;
+      }
+
+      .p-card {
+        // margin-bottom: 20px;
+        margin-top: 50px;
+      }
+  
+      ::ng-deep .company-info-card .p-card .p-card-body {
+        background: #fff !important;
+        border-radius: 4px !important;
+        height: auto;
+        padding-top: 2rem !important;
+        padding: 0.5rem !important;
+        padding-left: 15px !important;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        padding-bottom: 1.5rem !important;
+        }
+
+        ::ng-deep .p-card .p-card-content {
+          padding-top: 0px;
+          padding-bottom: 0px;
+          }
+          
+          ::ng-deep .p-card.p-component {
+          background: #fff;
+          padding: 1rem;
+          padding-top: 0.5rem;
+          padding-bottom: 0.5rem;
+          box-shadow: none !important;
+          padding-left: 20px;
+              padding-right: 5px;
+          }
+
+
+          ::ng-deep .p-sidebar-footer {
+            border-top: 1px solid #ccc !important;
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 1.5rem 1rem 2rem !important;
+            margin: 0px !important;
+            padding-bottom: 9px !important;
+            padding-left: 20px !important;
+            }
+
+  
+            .custom-overlay {
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 125%;
+              background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+              z-index: 1000; /* Ensure it’s on top of other content */
+              }
+
 ::ng-deep .layout-wrapper .layout-topbar .topbar-menu > li:hover {
   background-color: transparent !important;
 } 
@@ -1038,19 +1190,19 @@ font-family: AvenirNextCyrMedium !important;
 }
 
 
-  // .footer-save .p-button .p-button-label {
-  //   float: right;
-  //   background-color: #4ea732 !important;
-  //   border: 1px solid #4ea732 !important;
-  //   color: #ffffff !important;
-  //   width: 75px !important;
-  //   height: 30px !important;
-  //   padding: 5px !important;
-  //   outline-color: transparent;
-  //   box-shadow: none !important;
-  //   font-size: 12px !important;
-  //   border-radius: 2px !important;
-  // }
+  .footer-save .p-button .p-button-label {
+    float: right;
+    background-color: #4ea732 !important;
+    border: 1px solid #4ea732 !important;
+    color: #ffffff !important;
+    width: 75px !important;
+    height: 30px !important;
+    padding: 5px !important;
+    outline-color: transparent;
+    box-shadow: none !important;
+    font-size: 12px !important;
+    border-radius: 2px !important;
+  }
 
   .footer-save-btn {
     display: flex;
@@ -1058,7 +1210,7 @@ font-family: AvenirNextCyrMedium !important;
     align-items: center;
   }
 
-  ::ng-deep .frieghtCancelBtn {
+  ::ng-deep .companySettingsCancelBtn {
     color: #030e4c !important;
     background-color: #fff !important;
     font-family: AvenirNextCyrMedium !important;
@@ -1066,6 +1218,15 @@ font-family: AvenirNextCyrMedium !important;
     border: 1px solid #030E4C !important;
     font-size: 16px !important;
     padding: 7px 30px !important;
+  }
+
+  ::ng-deep .companySettingsCancelBtn:focus{
+    border: 1px solid #DA4345 !important;
+  }
+  ::ng-deep .companySettingsCancelBtn:hover{
+    color: #fff !important;
+    background-color:#DA4345 !important;
+    border: 1px solid #DA4345 !important;
   }
 
   ::ng-deep .defaultCancelBtn {

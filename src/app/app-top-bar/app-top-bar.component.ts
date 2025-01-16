@@ -228,6 +228,7 @@ export class AppTopBarComponent implements OnDestroy {
     { label: 'Customer', value: 'Customer' },
     { label: 'Shipper', value: 'Shipper' }
   ];
+  showSidebarOverlay: boolean = false;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -1107,27 +1108,52 @@ this.existingThemes = updatedThemes;
     });
    
   }
-  saveregister(registerForm: any) {
-    if (registerForm.valid) {
-      this.regcomservise.saveCompany(this.newcompany).subscribe(
-        (data) => {
-          if(data.responseCode === 1000)
-          {
-            this.warningPopup.showWarning("Company Created Succesfully")
-          }
-          else {
-            this.warningPopup.showWarning("Failed to Create Company")
+  // saveregister(registerForm: any) {
+  //   if (registerForm.valid) {
+  //     this.regcomservise.saveCompany(this.newcompany).subscribe(
+  //       (data) => {
+  //         if(data.responseCode === 1000)
+  //         {
+  //           this.warningPopup.showWarning("Company Created Succesfully")
+  //         }
+  //         else {
+  //           this.warningPopup.showWarning("Failed to Create Company")
 
-          }
-        },
-        (error) => {
-          alert(error);
-          this.warningPopup.showWarning(error?.error?.message || error?.error);
+  //         }
+  //       },
+  //       (error) => {
+  //         alert(error);
+  //         this.warningPopup.showWarning(error?.error?.message || error?.error);
+  //       }
+  //     );
+  //   } else {
+  //     alert('Please fill out all required fields correctly.');
+  //   }
+  // }
+
+  saveCompany() {
+    this.regcomservise.saveCompany(this.newcompany).subscribe(
+      (data) => {
+        this.handleSidebarHide()
+        if(data.responseCode === 1000)
+        {
+          this.warningPopup.showWarning("Company Created Succesfully")
         }
-      );
-    } else {
-      alert('Please fill out all required fields correctly.');
-    }
+        else {
+          this.warningPopup.showWarning("Failed to Create Company")
+
+        }
+      },
+      (error) => {
+        alert(error);
+        this.warningPopup.showWarning(error?.error?.message || error?.error);
+      }
+    );
+  }
+
+
+  editCompany() {
+    this.handleSidebarHide()
   }
 
   transform(columns: any[]): any[] {
@@ -1173,5 +1199,12 @@ this.existingThemes = updatedThemes;
       console.error('Error during upload:', error);
    
     }
+  }
+
+  handleSidebarHide() {
+    this.isEditFlag = false;
+    this.showSidebarOverlay = false;
+    this.openRegisterFormDialog = false;
+    this.zIndexService.setZIndex(false);
   }
 }
