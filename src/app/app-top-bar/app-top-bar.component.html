@@ -583,95 +583,78 @@
   <app-warning-popup></app-warning-popup>
 </p-dialog>
 
-<p-dialog [(visible)]="openRegisterFormDialog" [style]="{ width: '70%' }" header="Register" [modal]="true"
-    styleClass="p-fluid">
-    <p-header>Register</p-header>
-    <form #registerForm="ngForm" (ngSubmit)="saveregister(registerForm)" novalidate>
-        <div class="card">
-            <div class="grid p-fluid mt-3">
-                <div class="field col-12 md:col-6">
-                    <span class="p-float-label">
-                        <input type="text" id="company" pInputText [(ngModel)]="newcompany.company_name"
-                            name="company" #company="ngModel" required>
-                        <label for="company">Company Name</label>
-                    </span>
-                    <small *ngIf="company.invalid && company.touched" class="p-error">Company Name is required.</small>
-                </div>
-
-                <div class="field col-12 md:col-6">
-                    <span class="p-float-label">
-                        <input type="text" id="contact" pInputText [(ngModel)]="newcompany.first_name"
-                            name="firstname" #firstname="ngModel" required>
-                        <label for="contact">First Name</label>
-                    </span>
-                    <small *ngIf="firstname.invalid && firstname.touched" class="p-error">First Name is required.</small>
-                </div>
-
-                <div class="field col-12 md:col-6">
-                    <span class="p-float-label">
-                        <input type="text" id="Addrln1" pInputText [(ngModel)]="newcompany.last_name"
-                            name="lastname" #lastname="ngModel" required>
-                        <label for="Addrln1">Last Name</label>
-                    </span>
-                    <small *ngIf="lastname.invalid && lastname.touched" class="p-error">Last Name is required.</small>
-                </div>
-
-                <div class="field col-12 md:col-6">
-                    <span class="p-float-label">
-                        <input type="text" id="addrln2" pInputText [(ngModel)]="newcompany.job_title"
-                            name="jobtitile" #jobtitile="ngModel" required>
-                        <label for="addrln2">Job Title</label>
-                    </span>
-                    <small *ngIf="jobtitile.invalid && jobtitile.touched" class="p-error">Job Title is required.</small>
-                </div>
-
-                <div class="field col-12 md:col-6">
-                    <span class="p-float-label">
-                        <input type="email" id="e-mail" pInputText [(ngModel)]="newcompany.email"
-                            name="email" #email="ngModel" required email>
-                        <label for="e-mail">E-mail</label>
-                    </span>
-                    <small *ngIf="email.invalid && email.touched" class="p-error">
-                        A valid Email is required.
-                    </small>
-                </div>
-
-                <div class="field col-12 md:col-6">
-                    <span class="p-float-label">
-                        <input type="tel" id="phoneno" pInputText [(ngModel)]="newcompany.phone_number"
-                            name="phoneno" #phoneno="ngModel" required pattern="^[0-9]{10}$">
-                        <label for="phoneno">Phone Number</label>
-                    </span>
-                    <small *ngIf="phoneno.invalid && phoneno.touched" class="p-error">
-                        Phone Number must be 10 digits.
-                    </small>
-                </div>
-
-                <!-- <div class="field col-12 md:col-6">
-                    <span class="p-float-label">
-                        <input type="tel" id="phoneno" pInputText [(ngModel)]="newcompany.password"
-                            name="phoneno" #phoneno="ngModel" required pattern="^[0-9]{10}$">
-                        <label for="phoneno">Password</label>
-                    </span>
-                    <small *ngIf="phoneno.invalid && phoneno.touched" class="p-error">
-                        Password is required.
-                    </small>
-                </div> -->
-
-
-                <div class="field col-12 md:col-6">
-                    <span class="p-float-label">
-                        <input type="number" id="country" pInputText [(ngModel)]="newcompany.warehouse_count"
-                            name="warehousecount" #warehousecount="ngModel" required min="1">
-                        <label for="country">Number of Plants/ Warehouses / Locations</label>
-                    </span>
-                    <small *ngIf="warehousecount.invalid && warehousecount.touched" class="p-error">
-                        Must be at least 1.
-                    </small>
-                </div>
+<div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
+<p-sidebar 
+  position="right" 
+  [dismissible]="false" 
+  [style]="{'width': '39%',}"  
+  [showCloseIcon]="true"
+  [modal]="true"
+  showheader="false"
+  [(visible)]="openRegisterFormDialog"
+  styleClass="ui-sidebar-lg"
+  class="p-sidebar1">
+  <ng-template pTemplate="header">
+    <div #sidebarContent>
+      <div class="sidebar-header-container">
+        <div class="font-semibold text-xl header-sec">Add Company Settings</div>
+        <!-- <div class="font-semibold text-xl header-sec">Update Company Settings</div>
+        <div class="font-semibold text-xl header-sec">View Company Settings</div> -->
+        <div class="close-icon-container" (click)="handleSidebarHide()">
+          <img src="../../../../assets/images/close-icon.png"  class="close-icon-tag" />
+        </div> 
+      </div>
+    </div>
+  </ng-template>
+  <!-- <form #registerForm="ngForm" (ngSubmit)="saveregister(registerForm)" novalidate> -->
+    <div class="p-fluid">
+      <div class="form-section">
+        <div class="company-info-card">
+          <p-card>
+            <div class="company-fields-container">
+              <div class="col-12">
+                  <label for="company">Company Name</label>
+                  <input id="company" type="text" pInputText  class="form-control" />
+              </div>
+              <div class="col-12">
+                  <label for="firstName" class="p-d-block">First Name</label>
+                  <input id="firstName" type="text" pInputText  class="form-control" />
+              </div>
+              <div class="col-12">
+                <label for="lastName" class="p-d-block">Last Name</label>
+                <input id="lastName" type="text" pInputText  class="form-control" />
+              </div>
+              <div class="col-12">
+                <label for="jobTitle" class="p-d-block">Job Title</label>
+                <input id="jobTitle" type="text" pInputText  class="form-control" />
+              </div>
+              <div class="col-12">
+                <label for="email" class="p-d-block">E-mail</label>
+                <input id="email" type="text" pInputText  class="form-control" />
+              </div>
+              <div class="col-12">
+                <label for="phoneNumber" class="p-d-block">Phone Number</label>
+                <input id="phoneNumber" type="text" pInputText  class="form-control" />
+              </div>
+              <div class="col-12">
+                <label for="warehouseCount" class="p-d-block">Number of Plants / Warehouses / Locations</label>
+                <input id="warehouseCount" type="text" pInputText  class="form-control" />
+              </div>
             </div>
-            <button class="register-btn" label="Register" [disabled]="registerForm.invalid" type="submit">Register</button>
+          </p-card>
         </div>
-    </form>
-    <app-warning-popup></app-warning-popup>
-</p-dialog>
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <div class="p-d-flex footer-save">
+        <button (click)="handleSidebarHide()" class="companySettingsCancelBtn">Cancel</button>
+      </div>
+          <div class="p-d-flex footer-save">
+            <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="saveCompany()">Save</button>
+            <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="editCompany()">Update</button>
+          </div>
+    </ng-template>
+  <app-warning-popup></app-warning-popup>
+
+</p-sidebar>
