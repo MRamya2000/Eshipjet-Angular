@@ -411,3 +411,20 @@ th:last-child {
   right: 15px;
   position: absolute;
   }
+
+  .view-icon {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    color: #007bff; /* Default blue color */
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .view-icon i {
+    margin-right: 5px; /* Space between icon and text */
+  }
+  .view-icon:hover {
+    color: #0056b3; /* Darker blue on hover */
+    text-decoration: underline;
+  }
+  

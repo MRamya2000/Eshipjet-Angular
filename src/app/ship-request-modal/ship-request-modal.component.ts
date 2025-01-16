@@ -306,6 +306,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "Currency", fieldName: "Currency", fieldType: "Textbox", editable: true, visible: true },
     { header: "License No", fieldName: "LicenseNo", fieldType: "Textbox", editable: true, visible: true },
     { header: "UOM", fieldName: "UOM", fieldType: "Textbox", editable: true, visible: true },
+    { header: "View Image", fieldName: "viewimage", fieldType: "ImageUpload", editable: true, visible: true },
+
   ];
   UON_Options = [{ label: 'Select', value: '', }, { label: 'LBS', value: 'LB' }, { label: 'KGS', value: 'KG' }];
   shipLabelConfirmPopUpVisible: boolean = false;
@@ -2712,8 +2714,13 @@ Sotheby’s Holdings, Inc.`;
       item.selected = item.selected !== undefined ? item.selected : false;
       return item;
     })
-    .filter(item => item.totalfreightcost !== "" && item.totalfreightcost !== undefined);
+    .filter(item => item.totalfreightcost !== "" && item.totalfreightcost !== undefined && item.selected === true);
     console.log("filteredCarrier",filteredCarrier)
+    if(filteredCarrier.length > 1)
+    {
+      this.warningPopup.showWarning("Please select only one quote for Approving");
+      return;
+    }
 this.freightMailApprovalMessage = `Dear ${this.shipment?.CarrierDetails?.Carrier},\nYour freight quote has been approved. We will send you the pickup request shortly to collect and deliver the shipment.\nPlease feel free to reach out if you have any questions in the meantime.`
 this.freightMailApprovalEmail = filteredCarrier?.[0]?.carrierEmail;
    

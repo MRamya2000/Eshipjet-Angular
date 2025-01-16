@@ -31,6 +31,8 @@ throw new Error('Method not implemented.');
   @Input() refreshPaginator: boolean = true;
   
   @Input() sharedViewFunction!: (data: any) => void;
+  @Input() sharedImageViewFunction!: (data: any,type:any) => void;
+
   @Input() OpenStatusbar!:(shipRequest: any)=> void;
   @Input() sharedShipFunction!: (data: any) => void;
   @Output() pageRangeChangeToParent = new EventEmitter<{ start: number; end: number }>();
@@ -51,6 +53,7 @@ throw new Error('Method not implemented.');
    private xfservice: ERPSHIPService){}
  isDarkTheme : boolean = false;
  ngOnInit(){
+
   this.userContext = this.userdata.getDecryptedCookie('usercontext');
   this.router.events.subscribe(() => {
     this.isQuickShipPage = this.router.url === '/home/quickShip';
@@ -97,7 +100,6 @@ throw new Error('Method not implemented.');
   if (changes['displayedData'] && this.displayedData) {
     this.updateDisplayedData()
     // console.log(this.displayedData)
-
   }
   
 }
@@ -161,10 +163,13 @@ getValueFromPath(
     if(this.totalRecordsFilter){
       this.totalRecords=this.totalRecordsFilter;
       this.displayedArray=this.displayedData;
+      console.log(" this.displayedArray", this.displayedArray);
     }else{
       const start = this.page * this.rows;
       const end = Math.min(this.displayedData.length, start + this.rows);
       this.displayedArray = this.displayedData.slice(start, end);
+      console.log(" this.displayedArray", this.displayedArray);
+
       this.totalRecords=this.displayedData.length;
     }
   }
@@ -179,14 +184,21 @@ getValueFromPath(
   onPageRangeChange(event: { start: number; end: number }) {
     this.pageRangeChangeToParent.emit(event);
   }
-  callParentView(shipRequest: any) {
+  callParentView(shipRequest: any, image?: any): void {
     console.log("columns",this.columns);
 
     if (this.sharedViewFunction) {
       this.sharedViewFunction(shipRequest);
     }
   }
-  
+
+  callImageView(shipRequest: any, image?: any): void {
+    console.log("columns",this.columns);
+
+    if (this.sharedImageViewFunction) {
+      this.sharedImageViewFunction(shipRequest,image);
+    }
+  }
   callParentOpenStatusbar(data){
     if(data?.HeaderInfo?.Status=='Open'){
       return;
@@ -197,10 +209,11 @@ getValueFromPath(
 
   }
   callParentShip(data){
+    console.log(data);
     if (this.sharedShipFunction) {
       this.sharedShipFunction(data); 
     }
-
+    this.sharedShipFunction(data); 
   }
     
   @HostListener('window:resize', ['$event'])
