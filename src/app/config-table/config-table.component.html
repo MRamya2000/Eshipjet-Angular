@@ -138,12 +138,11 @@
               </ng-container>
               <ng-container *ngIf="col.fieldName === 'Notes'">
                   <div [ngStyle]="{ 'color': getValueFromPath(rowData, 'colorpicker') }">
-                    <ng-container *ngIf="getValueFromPath(rowData, 'HeaderInfo.Status') as status">
-                      <!-- Display the appropriate icon based on the status -->
-                      <img (click)="viewNotes(rowData)" *ngIf="status === 'Open'" src="../../assets/icon/notes.png" alt="notes" />
-                      <img (click)="viewNotes(rowData)" *ngIf="status === 'Cancelled'" src="../../assets/icon/notesfailed.png" alt="notes" />
-                      <img (click)="viewNotes(rowData)" *ngIf="status === 'Shipped'" src="../../assets/icon/noteshipped.png" alt="notes" />
-                    </ng-container>
+                      <i (click)="viewNotes(rowData)" 
+                      class="pi pi-file-edit" 
+                      [ngStyle]="{ 'color': checkArrayValueFromPath(rowData, 'Notes') ? 'rgb(74, 156, 26)' : 'grey' }" 
+                      style="font-size: 25px; margin-top: 8px; margin-left: 10px;">
+                   </i>          
                   </div>
               </ng-container>
               
@@ -283,8 +282,8 @@
   <div class="content-container">
     <div class="current-notes">
       <div class="notes-header">
-        <span>Current Notes</span>
-        <p-dropdown [options]="noteTypes" [(ngModel)]="selectedNoteType" placeholder="Note Type"></p-dropdown>
+        <span>Notes</span>
+        <!-- <p-dropdown [options]="noteTypes" [(ngModel)]="selectedNoteType" placeholder="Note Type"></p-dropdown> -->
       </div>
       <textarea class="notes-textarea" [(ngModel)]="currentNote"></textarea>
     </div>
@@ -303,7 +302,7 @@
           <tr>
             <th>Date</th>
             <th>Name</th>
-            <th>Notes</th>
+            <th style="text-align: left !important;">Notes</th>
           </tr>
         </ng-template>
         
