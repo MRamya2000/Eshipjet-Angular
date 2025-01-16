@@ -207,7 +207,7 @@
             </p-splitButton>
 
             <p-splitButton 
-            *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Open' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received') && 
+            *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Open' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Approval') && 
                       shipRequest.isOpenStatus && 
                       shipRequest.HeaderInfo?.DocumentType === 'Freight Quote Order'"  
             class="bg-none actionbtn"

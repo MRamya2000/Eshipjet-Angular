@@ -27,6 +27,7 @@ import { ZIndexService } from '../services/zindex.service';
 import { UtilityService } from '../utils/Utility';
 import { SharedService } from '../services/ship-now/shared.service';
 import moment from 'moment';
+import Swal from 'sweetalert2';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -2683,11 +2684,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
     console.log(this.freightQuoteDataBind);
     console.log(this.updatedFreightMethodData);
     this.freightMailApprovalEmail = this.shipment.ShipTo.EMAIL;
+    const encodedCarrier = encodeURIComponent(filteredCarrier?.[0]?.CarrierName || "");
+
     this.freightMailApprovalMessage = `Dear ${this.shipment?.ShipTo?.CONTACT},\n
 We have received the shipping cost details from the carrier for your shipment. We kindly request your approval to proceed with the shipping cost. Please review the details and let us know if you approve or require further clarification.\n\n
 If you have any questions or need any adjustments to the proposed cost, feel free to reach out to us. We are here to assist you.\n
 Please click on the link below to review and provide feedback on the proposed shipping cost:\n
-[Review Feedback Form](https://eshipjet-stg-h9g6czccdza8ema5.francecentral-01.azurewebsites.net/#/freight-feedback-form?id=${this.shipment?.id}&Carrier=${filteredCarrier?.[0]?.CarrierName}&userType=customer)\n
+[Review Feedback Form](https://eshipjet-stg-h9g6czccdza8ema5.francecentral-01.azurewebsites.net/#/freight-feedback-form?id=${this.shipment?.id}&Carrier=${encodedCarrier}&userType=customer)\n
 Thank you for your attention to this matter.\n
 Best regards,
 Sotheby’s Holdings, Inc.`;
@@ -3499,33 +3502,133 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
     const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)); // convert to days
     return dayDiff > 0 ? dayDiff : 5; // return 0 if negative (past date)
   }
-
+  suggestions : any;
   bindCarrierfromFreightShop() {
-    this.loaderService.updateLoaderText(
-      'Please wait....'
-    );
-
-    // console.log(this.selectedFreightProduct);
-
-    // Set the carrier from the selected freight product
+    this.loaderService.updateLoaderText('Please wait....');
+  
+    // Check if a freight product is selected before proceeding
+    if (!this.selectedFreightProduct) {
+      Swal.fire({
+        title: 'Error',
+        text: 'Please select a freight product first.',
+        icon: 'error',
+        confirmButtonText: 'Okay'
+      });
+      return;
+    }
+  
+    // Fetch shipping suggestions based on FreightShopResult
+    this.suggestions = this.getShippingSuggestions(this.FreightShopResult);
+    console.log(this.suggestions); // Check if this logs an array with the expected data
+        
+    // Prepare the suggestion text
+    let suggestionText = `This carrier (${this.selectedFreightProduct.Carrier}) will deliver fast at just $${this.selectedFreightProduct.publishedFreight}.\n\n`;
+  
+    // Loop through the suggestions and append them to the text
+    this.suggestions.forEach(suggestion => {
+      suggestionText += `\nSuggested Carrier: ${suggestion.type}\n`;
+      suggestion.services.forEach(service => {
+        suggestionText += `- ${service.Carrier} (Delivery: ${service.transitDays} days, Cost: $${service.publishedFreight})\n`;
+      });
+    });
+   // this.showSuggestionDialog = true;
+    // Display SweetAlert with the carrier suggestion and additional suggestions
     this.shipment.CarrierDetails.Carrier = this.selectedFreightProduct.Carrier;
+    this.shipment.CarrierDetails.ServiceName = this.selectedFreightProduct.serviceCode;
 
     // Call processChange to handle updates for the Carrier field
     this.processChange(this.shipment.CarrierDetails.Carrier);
-    this.serviceNames = this.ServiceList; // Ensure serviceNames is set
 
-    // Optionally set the service name based on the selected freight product
-    this.shipment.CarrierDetails.ServiceName = this.selectedFreightProduct.serviceCode;
+    // Ensure serviceNames is set if required elsewhere
+    this.serviceNames = this.ServiceList;
 
-    // console.log(this.shipment.CarrierDetails.serviceCode);
-
-    // Close the dialog and reset the results
+    // Close the Freight Shop dialog and reset states
     this.FreightShop_dialog = false;
     this.showSidebarOverlay = false;
     this.FreightShopResult = [];
     this.isFreightShopResultLoaded = false;
   }
+  
+  showSuggestionDialog : boolean = false;
+  getShippingSuggestions(shippingServices) {
+    let fastShipping = [];
+    let economicalShipping = [];
+    let others = [];
+  
+    // Log initial shipping services
+    console.log("Received shipping services:", shippingServices);
+  
+    // Categorize services
+    shippingServices.forEach(service => {
+      console.log("Processing service:", service);
+  
+      if (service.transitDay <= 2) {
+        fastShipping.push(service);
+      } else if (service.transitDay <= 5) {
+        economicalShipping.push(service);
+      } else {
+        others.push(service);
+      }
+    });
+  
+    // Log the categorized services
+    console.log("Fast Shipping:", fastShipping);
+    console.log("Economical Shipping:", economicalShipping);
+    console.log("Other Shipping:", others);
+  
+    // Suggestions
+    let suggestions = [];
+  
+    // Suggest faster services
+    if (fastShipping.length > 0) {
+      console.log("Suggesting faster shipping:", fastShipping);
+      suggestions.push({
+        type: "Faster Shipping",
+        services: fastShipping
+      });
+    }
+  
+    // Suggest economical services
+    if (economicalShipping.length > 0) {
+      console.log("Suggesting economical shipping:", economicalShipping);
+      suggestions.push({
+        type: "Economical Shipping",
+        services: economicalShipping
+      });
+    }
+  
+    // Suggest alternatives if they are cheaper
+    others.forEach(service => {
+      economicalShipping.forEach(economical => {
+        if (service.cost <= economical.cost && service.deliveryTime > economical.deliveryTime) {
+          console.log("Suggesting economical but faster alternative:", service);
+          suggestions.push({
+            type: "Economical but Faster Alternatives",
+            services: [service]
+          });
+        }
+      });
+    });
+  
+    // Log the final suggestions
+    console.log("Final Suggestions:", suggestions);
+  
+    return suggestions;
+  }
 
+  getIconClass(type: string): string {
+    switch (type) {
+      case 'Faster Shipping':
+        return 'pi-rocket'; // Use a rocket icon for faster shipping
+      case 'Economical Shipping':
+        return 'pi-dollar'; // Use a dollar icon for economical shipping
+      default:
+        return 'pi-box'; // Default icon
+    }
+  }
+  
+  
+  
   AddAddressBookError(mess) {
     this.warningPopup.showWarning(mess);
   }
@@ -4260,6 +4363,21 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
   }
 
   async approveFreightQuoteData() {
+    console.log("freightMailApprovalEmail", this.freightMailApprovalEmail);
+    console.log("freightMailApprovalEmail", this.freightMailApprovalMessage);
+    let payload = {
+      "email" : this.freightMailApprovalEmail,
+      "body" : this.freightMailApprovalMessage,
+      "emailType" : "Normal"
+    }
+    this.xfservice.sendEmailtoFreightCarrier(payload).subscribe({
+      next: (response) => {
+        // console.log(response);
+      },
+      error: (err) => {
+        this.warningPopup.showWarning('Failed to send email for shipment');
+      },
+    });
     if (this.updatedFreightMethodData === undefined) {
       this.updatedFreightMethodData = this.freightQuoteDataBind;
     }
@@ -4271,6 +4389,36 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
     });
     // console.log("Updated Freight Quote Data:", this.updatedFreightMethodData);
     let data = await this.makeShipRequestApprovalCallFreightMethod();
+  }
+
+
+  async sendCustomerFreightQuoteData() {
+    console.log("freightMailApprovalEmail", this.freightMailApprovalEmail);
+    console.log("freightMailApprovalEmail", this.freightMailApprovalMessage);
+    let payload = {
+      "email" : this.freightMailApprovalEmail,
+      "body" : this.freightMailApprovalMessage,
+      "emailType" : "Normal"
+    }
+    this.xfservice.sendEmailtoFreightCarrier(payload).subscribe({
+      next: (response) => {
+        // console.log(response);
+      },
+      error: (err) => {
+        this.warningPopup.showWarning('Failed to send email for shipment');
+      },
+    });
+    if (this.updatedFreightMethodData === undefined) {
+      this.updatedFreightMethodData = this.freightQuoteDataBind;
+    }
+    // console.log(" this.freightQuoteDataBind", this.updatedFreightMethodData);
+    this.updatedFreightMethodData.forEach(row => {
+      if (row.selected && row.quoteStatus === 'Sent for Approval') {
+        row.quoteStatus = 'Sent for Approval';  // Update the quoteStatus to 'Submitted'
+      }
+    });
+    // console.log("Updated Freight Quote Data:", this.updatedFreightMethodData);
+    let data = await this.makeCustomerRequestApprovalCallFreightMethod();
   }
   sendEmailstoRequested() {
     // console.log(this.shipment);
@@ -4367,6 +4515,50 @@ console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"
         this.shipment.freightQuoteData = this.freightQuoteDataBind;
       }
       this.shipment.HeaderInfo.QuoteStatus = 'Approved';
+
+    }
+    this.xfservice.saveShipRequest(this.shipment).subscribe(
+      {
+        next: (response) => {
+          if (typeof response === 'string') {
+            response = JSON.parse(response)
+          }
+          const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+          //  this.triggerMail(documentNo);
+          if (response.id) {
+            const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
+            alertSound.play().catch(error => {
+              // console.error("Error playing sound:", error);
+            });
+            this.activeTabIndex = 1;
+            // this.clearShipScreen();
+            this.closeShipScreen();
+          } else {
+            this.warningPopup.showWarning('failed to save');
+          }
+
+
+        },
+        error: (err) => {
+          this.warningPopup.showWarning('failed to save');
+
+        },
+      });
+  }
+
+
+  
+  makeCustomerRequestApprovalCallFreightMethod() {
+    if (this.shipment.HeaderInfo.DocumentType === 'Freight Quote Order') {
+      this.shipment.SpecialServices = this.specialServicescheckboxes;
+      if (this.updatedFreightMethodData) {
+        this.shipment.freightQuoteData = [...this.updatedFreightMethodData];
+
+      }
+      else {
+        this.shipment.freightQuoteData = this.freightQuoteDataBind;
+      }
+      this.shipment.HeaderInfo.QuoteStatus = 'Sent for Approval';
 
     }
     this.xfservice.saveShipRequest(this.shipment).subscribe(

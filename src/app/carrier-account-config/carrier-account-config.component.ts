@@ -185,7 +185,7 @@ ApproveFreightOptions=[
       datatype: 'string',
     },
     {
-      header: 'Freight Approval',
+      header: 'Freight Quote',
       fieldName: 'IsFreightApproval',
       fieldType: 'inputSwitch',
       editable: false,

@@ -133,11 +133,11 @@ export class FreightFeedbackComponent {
   );
       console.log(carrier);
       // Check if the carrier already has feedback and the quoteStatus is 'Received'
-    if (carrier && carrier.quoteStatus === 'Received' && carrier.feedback) {
+    if (carrier && carrier.quoteStatus === 'Received' && carrier.feedback || carrier && carrier.quoteStatus === 'Approved' || carrier && carrier.quoteStatus === 'Rejected') {
       // If already submitted with 'Received' status, show SweetAlert and prevent submission
       Swal.fire({
         title: 'Form Already Submitted',
-        text: 'The form has already been submitted with the "Received" status and cannot be submitted again.',
+        text: 'The form has already been submitted and cannot be submitted again.',
         icon: 'warning',
         confirmButtonText: 'OK',
         confirmButtonColor: '#3085d6',
@@ -155,6 +155,7 @@ export class FreightFeedbackComponent {
     // Form is valid, proceed with the submission logic
     this.updateCarrierFeedback(this.shipdata.freightQuoteData, this.mockEvent.carrier, this.freightForm.value, this.shipdata);
     this.shipdata.emailType = "Response";
+
     this.makeAPIcalltoUpdate();
   
     // Handle form submission logic here (if any)
@@ -243,36 +244,41 @@ export class FreightFeedbackComponent {
   userType : any = 'Shipper';
   makeAPIcalltoUpdate() {
     console.log(this.shipdata);
-    this.shipRequestService.saveShipRequest(this.shipdata).subscribe(
-      {
-        next: (response) => {
-          if (typeof response === 'string') {
-            response = JSON.parse(response);
-          }
-          const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
-          this.sendEmail();
+    this.shipRequestService.saveShipRequest(this.shipdata).subscribe({
+      next: (response) => {
+        if (typeof response === 'string') {
+          response = JSON.parse(response);
+        }
+        const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+        this.shipdata.CarrierDetails.Carrier = this.carrierToMap;
+
+        // Call the sendEmail method and wait for it to complete
+        this.sendEmail().then(() => {
           setTimeout(() => {
-            this.showThankYouMessage();
+            if (this.userType === 'customer') {
+              this.showThankYouMessageCustomer();
+            } else {
+              this.showThankYouMessage();
+            }
           }, 2000);
-          // Show a nice animated popup
-        
-          
+  
           // Close the current browser tab after 5 seconds
           setTimeout(() => {
             this.closeCurrentTab();
           }, 5000);
+        });
   
-          if (response.id) {
-            // Optionally: Trigger email or additional actions
-            // this.triggerMail(documentNo);
-          }
-        },
-        error: (err) => {
-          alert('Failed to save');
+        if (response.id) {
+          // Optionally: Trigger additional actions if needed
+          // this.triggerMail(documentNo);
         }
+      },
+      error: (err) => {
+        alert('Failed to save');
       }
-    );
+    });
   }
+  
 
 
 
@@ -283,24 +289,48 @@ export class FreightFeedbackComponent {
   // Show a success message after the form is saved
   showThankYouMessage() {
     Swal.fire({
-      title: 'Thank you for your response!',
-      text: 'Your request has been successfully saved.',
+      title: 'Thank you for providing the Freight Quote',
+      text: 'Your Freight Quote has been successfully saved.',
       icon: 'success',
       showConfirmButton: false,
       timer: 3000, // The popup will automatically close after 4 seconds
       didClose: () => {
         // Display the "closing in 5 seconds" message
-        Swal.fire({
-          title: 'Closing the tab in 5 seconds...',
-          text: 'Please hold on.',
-          icon: 'info',
-          timer: 5000, // Show this message for 5 seconds
-          showConfirmButton: false,
-          didClose: () => {
-            // Close the tab after the timer ends
-            this.closeCurrentTab();
-          }
-        });
+        this.showCloseMessage();
+    
+      }
+    });
+  }
+
+
+  showThankYouMessageCustomer() {
+    Swal.fire({
+      title: 'Thank you for approving the Freight Quote',
+      text: 'Your Freight Quote has been successfully saved.',
+      icon: 'success',
+      showConfirmButton: false,
+      timer: 3000, // The popup will automatically close after 4 seconds
+      didClose: () => {
+        // Display the "closing in 5 seconds" message
+        this.showCloseMessage();
+    
+      }
+    });
+  }
+
+
+
+  showCloseMessage()
+  {
+    Swal.fire({
+      title: 'Closing the tab in 5 seconds...',
+      text: 'Please hold on.',
+      icon: 'info',
+      timer: 5000, // Show this message for 5 seconds
+      showConfirmButton: false,
+      didClose: () => {
+        // Close the tab after the timer ends
+       // this.closeCurrentTab();
       }
     });
   }
@@ -344,7 +374,7 @@ export class FreightFeedbackComponent {
       c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
   );
     // Check if the carrier already has feedback and the quoteStatus is 'Rejected'
-    if (carrier && carrier.quoteStatus === 'Rejected' && carrier.feedback) {
+    if (carrier && carrier.quoteStatus === 'Received' && carrier.feedback || carrier && carrier.quoteStatus === 'Approved' || carrier && carrier.quoteStatus === 'Rejected') {
       // If already submitted, show a SweetAlert and prevent the API call
       Swal.fire({
         title: 'Form Already Submitted',
@@ -363,24 +393,40 @@ export class FreightFeedbackComponent {
     this.makeAPIcalltoUpdate();
   }
 
-  sendEmail()
-  {
-    this.shipRequestService.sendEmailtoFreightCarrier(this.shipdata).subscribe({
-      next: (response) => {
-        // console.log(response);
-      },
-      error: (err) => {
-    //    this.warningPopup.showWarning('Failed to send email for shipment');
-      },
+  // sendEmail()
+  // {
+  //   this.shipRequestService.sendEmailtoFreightCarrier(this.shipdata).subscribe({
+  //     next: (response) => {
+  //       // console.log(response);
+  //     },
+  //     error: (err) => {
+  //   //    this.warningPopup.showWarning('Failed to send email for shipment');
+  //     },
+  //   });
+  // }
+  
+  sendEmail(): Promise<void> {
+    return new Promise((resolve, reject) => {
+      this.shipRequestService.sendEmailtoFreightCarrier(this.shipdata).subscribe({
+        next: () => {
+          console.log('Email sent successfully');
+          resolve(); // Resolve the promise when the email is sent successfully
+        },
+        error: (err) => {
+          console.error('Failed to send email', err);
+          reject(err); // Reject the promise on email send failure
+        },
+      });
     });
   }
+  
   
 
   onCustomerReject(): void {
     const carrier = this.shipdata.freightQuoteData.find(c => c.CarrierName === this.mockEvent.carrier);
   
     // Check if the carrier already has feedback and the quoteStatus is 'Rejected'
-    if (carrier && carrier.quoteStatus === 'Rejected' && carrier.feedback) {
+    if (carrier && carrier.quoteStatus === 'Received' && carrier.feedback || carrier && carrier.quoteStatus === 'Approved' || carrier && carrier.quoteStatus === 'Rejected') {
       // If already submitted, show a SweetAlert and prevent the API call
       Swal.fire({
         title: 'Form Already Submitted',
@@ -416,8 +462,10 @@ export class FreightFeedbackComponent {
       });
     }
   //  const carrier = this.shipdata.freightQuoteData.find(c => c.CarrierName === this.mockEvent.carrier);
-  const selectedRowData = this.shipdata.freightQuoteData.find(row => row.CarrierName === "DHL"); // or use a unique identifier
-
+ // const selectedRowData = this.shipdata.freightQuoteData.find(row => row.CarrierName === this.carrierToMap); // or use a unique identifier
+  const selectedRowData = this.shipdata.freightQuoteData.find(c => 
+    c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
+);
   if (selectedRowData) {
     // Update the selected row's quoteStatus to "Approved"
     selectedRowData.quoteStatus = "Approved";
@@ -443,9 +491,8 @@ export class FreightFeedbackComponent {
     // If not already submitted, proceed with updating the feedback and making the API call
     this.updateCarrierFeedbackRejection(this.shipdata.freightQuoteData, selectedRowData.CarrierName, this.freightForm.value, this.shipdata);
     this.shipdata.HeaderInfo.QuoteStatus = "Approved"
-    this.shipdata.emailType = "Response";
+    this.shipdata.emailType = "Approved";
     console.log("this.shipdata.freightQuoteData",this.shipdata.freightQuoteData);
-    return;
     this.makeAPIcalltoUpdate();
   }
 }

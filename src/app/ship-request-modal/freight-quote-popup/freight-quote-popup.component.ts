@@ -41,6 +41,17 @@ export class FreightQuotePopupComponent implements OnInit {
   
     this.emitSelectedRows();
   }
+  formatCarrierName(carrierName: string): string {
+    if (!carrierName) return '';
+  
+    // Generate abbreviation
+    const abbreviation = carrierName
+      .split(' ') // Split into words
+      .map(word => word.charAt(0)) // Take the first letter of each word
+      .join(''); // Join them together
+  
+    return `${abbreviation} | ${carrierName}`;
+  }
   
   onFieldUpdate(rowData: any, field: string): void {
     console.log(`Updated ${field}:`, rowData[field]);
