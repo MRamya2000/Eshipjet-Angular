@@ -268,10 +268,7 @@ getValueFromPath(
   closeSidebar()
   {
     this.displaySidebarNotes = false;
-    setTimeout(() => {
-      this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
-  }, 1500); // 1500 milliseconds = 1.5 seconds
-
+    this.zIndexService.setZIndex(false);
   }
 
   selectedNoteType: string | null = null; // Holds the selected note type
@@ -331,5 +328,38 @@ updateShipRequest(shiprequest){
         this.warningPopup.showWarning('Failed to save notes');
       },
     });
+}
+
+checkArrayValueFromPath(
+  object: any,
+  path: string,
+  defaultValue: any = undefined
+): any {
+  
+  try {
+    const data = path
+      .split('.')
+      .reduce((o, i) => {
+        if (o === undefined || o === null) {
+          return defaultValue;
+        }
+        const match = i.match(/^(.+?)\[(\d+)\]$/); // Check if key is an array index
+        if (match) {
+          // If it's an array index
+          const [_, arrayKey, index] = match;
+          return o[arrayKey]?.[parseInt(index)] ?? defaultValue;
+        }
+        return o[i] !== undefined ? o[i] : defaultValue;
+      }, object);
+      if(data && data.length>0){
+        return true;
+      }
+      else{
+        return false;
+      }
+  } catch (error) {
+    console.error('Error accessing path:', path, 'Error:', error);
+    return false;
+  }
 }
 }
