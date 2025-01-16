@@ -1,7 +1,10 @@
-import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation,EventEmitter,Output } from '@angular/core';
+import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation,EventEmitter,Output, ViewChild } from '@angular/core';
 import { ZIndexService } from '../services/zindex.service';
 import { Router } from '@angular/router';
 import { ThemeService } from '../theme.service';
+import { UserDataService } from '../services/user-data.service';
+import { ERPSHIPService } from '../erpship.service';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 
 @Component({
   selector: 'app-config-table',
@@ -10,6 +13,8 @@ import { ThemeService } from '../theme.service';
   encapsulation: ViewEncapsulation.None
 })
 export class ConfigTableComponent {
+  userContext: any;
+  selectedRecordDetails: any;
 closeDisplayBuyPopup() {
 this.displaySidebarNotes = false;
 }
@@ -29,6 +34,8 @@ throw new Error('Method not implemented.');
   @Input() OpenStatusbar!:(shipRequest: any)=> void;
   @Input() sharedShipFunction!: (data: any) => void;
   @Output() pageRangeChangeToParent = new EventEmitter<{ start: number; end: number }>();
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+
   page: number = 0; // Current page index
   rows = 50;
   displayedArray: any;
@@ -37,9 +44,14 @@ throw new Error('Method not implemented.');
  displaySidebarNotes : boolean = false;
  isQuickShipPage: boolean = false;
  currentTheme : any;
- constructor(private zIndexService : ZIndexService,private router: Router,private themeService: ThemeService){}
+ constructor(private zIndexService : ZIndexService,
+  private router: Router,
+  private themeService: ThemeService,
+   private userdata: UserDataService, 
+   private xfservice: ERPSHIPService){}
  isDarkTheme : boolean = false;
  ngOnInit(){
+  this.userContext = this.userdata.getDecryptedCookie('usercontext');
   this.router.events.subscribe(() => {
     this.isQuickShipPage = this.router.url === '/home/quickShip';
   });
@@ -93,9 +105,11 @@ throw new Error('Method not implemented.');
 viewNotes(rowData)
 {
 this.zIndexService.setZIndex(true);
-//  console.log(rowData);
- this.displaySidebarNotes = true;
-
+this.displaySidebarNotes = true;
+this.selectedRecordDetails = rowData;
+if(!this.selectedRecordDetails?.Notes){
+  this.selectedRecordDetails.Notes = [];
+}
 }
 
 getValueFromPath(
@@ -286,17 +300,18 @@ loadHistoryNotes() {
 
 // Function to save current notes (could be connected to a service)
 saveNotes() {
-  if (this.currentNote.trim() && this.selectedNoteType) {
+  if (this.currentNote.trim()) {
     const newNote = {
       date: new Date().toISOString().split('T')[0],
-      name: 'Current User', // This would usually be the logged-in user's name
+      name: this.userContext.body.user_id,
       notes: this.currentNote
     };
-    this.historyNotes.push(newNote);
+    this.selectedRecordDetails.Notes.push(newNote);
+    this.updateShipRequest(this.selectedRecordDetails)
     this.currentNote = ''; // Clear the current note input
     this.selectedNoteType = null; // Reset the note type selection
   } else {
-    alert('Please enter a note and select a note type');
+    this.warningPopup.showWarning('Please enter a note');
   }
 }
 
@@ -304,5 +319,17 @@ saveNotes() {
 cancel() {
   this.currentNote = '';
   this.selectedNoteType = null;
+}
+
+updateShipRequest(shiprequest){
+  this.xfservice.saveShipRequest(shiprequest).subscribe(
+    {
+      next: (response) => {
+      },
+      error: (err) => {
+        this.selectedRecordDetails.Notes.pop();
+        this.warningPopup.showWarning('Failed to save notes');
+      },
+    });
 }
 }
