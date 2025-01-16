@@ -5,6 +5,7 @@ import { ThemeService } from '../theme.service';
 import { UserDataService } from '../services/user-data.service';
 import { ERPSHIPService } from '../erpship.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
+import { ShipNowService } from '../services/ship-now/ship-now.service';
 
 @Component({
   selector: 'app-config-table',
@@ -49,8 +50,9 @@ throw new Error('Method not implemented.');
  constructor(private zIndexService : ZIndexService,
   private router: Router,
   private themeService: ThemeService,
-   private userdata: UserDataService, 
-   private xfservice: ERPSHIPService){}
+  private userdata: UserDataService, 
+  private shipNowService: ShipNowService,
+  private xfservice: ERPSHIPService){}
  isDarkTheme : boolean = false;
  ngOnInit(){
 
@@ -331,9 +333,20 @@ cancel() {
   this.selectedNoteType = null;
 }
 
-updateShipRequest(shiprequest){
-  this.xfservice.saveShipRequest(shiprequest).subscribe(
-    {
+updateShipRequest(details) {
+  if (this.ConfigKey != 'orders') {
+    this.xfservice.saveShipRequest(details).subscribe(
+      {
+        next: (response) => {
+        },
+        error: (err) => {
+          this.selectedRecordDetails.Notes.pop();
+          this.warningPopup.showWarning('Failed to save notes');
+        },
+      });
+  }
+  else if (this.ConfigKey == 'orders') {
+    this.shipNowService.sendShipRequestCarrier(details).subscribe({
       next: (response) => {
       },
       error: (err) => {
@@ -341,6 +354,7 @@ updateShipRequest(shiprequest){
         this.warningPopup.showWarning('Failed to save notes');
       },
     });
+  }
 }
 
 checkArrayValueFromPath(
@@ -348,7 +362,7 @@ checkArrayValueFromPath(
   path: string,
   defaultValue: any = undefined
 ): any {
-  
+
   try {
     const data = path
       .split('.')
@@ -364,15 +378,16 @@ checkArrayValueFromPath(
         }
         return o[i] !== undefined ? o[i] : defaultValue;
       }, object);
-      if(data && data.length>0){
-        return true;
-      }
-      else{
-        return false;
-      }
+    if (data && data.length > 0) {
+      return true;
+    }
+    else {
+      return false;
+    }
   } catch (error) {
     console.error('Error accessing path:', path, 'Error:', error);
     return false;
   }
 }
+
 }
