@@ -1,10 +1,11 @@
-import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation,EventEmitter,Output, ViewChild } from '@angular/core';
+import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation, EventEmitter, Output, ViewChild } from '@angular/core';
 import { ZIndexService } from '../services/zindex.service';
 import { Router } from '@angular/router';
 import { ThemeService } from '../theme.service';
 import { UserDataService } from '../services/user-data.service';
 import { ERPSHIPService } from '../erpship.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
+import { ShipNowService } from '../services/ship-now/ship-now.service';
 
 @Component({
   selector: 'app-config-table',
@@ -15,23 +16,23 @@ import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.comp
 export class ConfigTableComponent {
   userContext: any;
   selectedRecordDetails: any;
-closeDisplayBuyPopup() {
-this.displaySidebarNotes = false;
-}
-save() {
-throw new Error('Method not implemented.');
-}
+  closeDisplayBuyPopup() {
+    this.displaySidebarNotes = false;
+  }
+  save() {
+    throw new Error('Method not implemented.');
+  }
   @Input() displayedData: any[] = [];
   @Input() columns: any[] = [];
-  @Input() shipmentState:any;
-  @Input() ConfigKey:any;
-  @Input() MasterFlag:any = false;
-  @Input() MasterButtonLabel:any = false;
-  @Input() totalRecordsFilter:any;
+  @Input() shipmentState: any;
+  @Input() ConfigKey: any;
+  @Input() MasterFlag: any = false;
+  @Input() MasterButtonLabel: any = false;
+  @Input() totalRecordsFilter: any;
   @Input() refreshPaginator: boolean = true;
-  
+
   @Input() sharedViewFunction!: (data: any) => void;
-  @Input() OpenStatusbar!:(shipRequest: any)=> void;
+  @Input() OpenStatusbar!: (shipRequest: any) => void;
   @Input() sharedShipFunction!: (data: any) => void;
   @Output() pageRangeChangeToParent = new EventEmitter<{ start: number; end: number }>();
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
@@ -40,136 +41,136 @@ throw new Error('Method not implemented.');
   rows = 50;
   displayedArray: any;
   totalRecords = 0;
- scrollHeight = '400px';
- displaySidebarNotes : boolean = false;
- isQuickShipPage: boolean = false;
- currentTheme : any;
- constructor(private zIndexService : ZIndexService,
-  private router: Router,
-  private themeService: ThemeService,
-   private userdata: UserDataService, 
-   private xfservice: ERPSHIPService){}
- isDarkTheme : boolean = false;
- ngOnInit(){
-  this.userContext = this.userdata.getDecryptedCookie('usercontext');
-  this.router.events.subscribe(() => {
-    this.isQuickShipPage = this.router.url === '/home/quickShip';
-  });
-  // this.themeService.currentTheme$.subscribe((theme) => {
-  //   this.currentTheme = theme;
-  //   console.log("this.currentTheme",this.currentTheme);
+  scrollHeight = '400px';
+  displaySidebarNotes: boolean = false;
+  isQuickShipPage: boolean = false;
+  currentTheme: any;
+  constructor(private zIndexService: ZIndexService,
+    private router: Router,
+    private themeService: ThemeService,
+    private userdata: UserDataService,
+    private shipNowService: ShipNowService,
+    private xfservice: ERPSHIPService) { }
+  isDarkTheme: boolean = false;
+  ngOnInit() {
+    this.userContext = this.userdata.getDecryptedCookie('usercontext');
+    this.router.events.subscribe(() => {
+      this.isQuickShipPage = this.router.url === '/home/quickShip';
+    });
+    // this.themeService.currentTheme$.subscribe((theme) => {
+    //   this.currentTheme = theme;
+    //   console.log("this.currentTheme",this.currentTheme);
 
-  //   if(this.currentTheme === "dark")
-  //   {
-  //     this.isDarkTheme = true;
-  //   }
-  //   else
-  //   {
-  //     this.isDarkTheme = false;
-  //   }
-  //   document.body.classList.toggle('dark-theme', theme === 'dark');
-  //   document.body.classList.toggle('light-theme', theme === 'light');
-  //   console.log("this.isDarkTheme",this.isDarkTheme);
+    //   if(this.currentTheme === "dark")
+    //   {
+    //     this.isDarkTheme = true;
+    //   }
+    //   else
+    //   {
+    //     this.isDarkTheme = false;
+    //   }
+    //   document.body.classList.toggle('dark-theme', theme === 'dark');
+    //   document.body.classList.toggle('light-theme', theme === 'light');
+    //   console.log("this.isDarkTheme",this.isDarkTheme);
 
-  // });
-  // if(this.router.url === '/home/quickShip')
-  // {
-  //   console.log("came here");
-  //   this.isQuickShipPage = true;
-  //   this.themeService.setTheme("dark")
-  // }
-  // else if(this.router.url === '/home/quoteNow')
-  // {
-  //   this.isQuickShipPage = true;
-  //   this.themeService.setTheme("dark")
-  // }  
-  // console.log(" this.this.router.url ", this.router.url);
+    // });
+    // if(this.router.url === '/home/quickShip')
+    // {
+    //   console.log("came here");
+    //   this.isQuickShipPage = true;
+    //   this.themeService.setTheme("dark")
+    // }
+    // else if(this.router.url === '/home/quoteNow')
+    // {
+    //   this.isQuickShipPage = true;
+    //   this.themeService.setTheme("dark")
+    // }  
+    // console.log(" this.this.router.url ", this.router.url);
 
- //this.setScrollHeight();
-  // console.log(this.displayedArray);
+    //this.setScrollHeight();
+    // console.log(this.displayedArray);
 
 
-  this.loadHistoryNotes();
-
- }
-
- ngOnChanges(changes: SimpleChanges): void {
-  if (changes['displayedData'] && this.displayedData) {
-    this.updateDisplayedData()
-    // console.log(this.displayedData)
+    this.loadHistoryNotes();
 
   }
-  
-}
 
-viewNotes(rowData)
-{
-this.zIndexService.setZIndex(true);
-this.displaySidebarNotes = true;
-this.selectedRecordDetails = rowData;
-if(!this.selectedRecordDetails?.Notes){
-  this.selectedRecordDetails.Notes = [];
-}
-}
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['displayedData'] && this.displayedData) {
+      this.updateDisplayedData()
+      // console.log(this.displayedData)
 
-getValueFromPath(
-  object: any,
-  path: string,
-  defaultValue: any = undefined
-): any {
-  
-  try {
-    const data = path
-      .split('.')
-      .reduce((o, i) => {
-        if (o === undefined || o === null) {
-          return defaultValue;
-        }
-        const match = i.match(/^(.+?)\[(\d+)\]$/); // Check if key is an array index
-        if (match) {
-          // If it's an array index
-          const [_, arrayKey, index] = match;
-          return o[arrayKey]?.[parseInt(index)] ?? defaultValue;
-        }
-        return o[i] !== undefined ? o[i] : defaultValue;
-      }, object);
-    return data;
-  } catch (error) {
-    console.error('Error accessing path:', path, 'Error:', error);
-    return defaultValue;
+    }
+
   }
-}
 
-  
+  viewNotes(rowData) {
+    this.zIndexService.setZIndex(true);
+    this.displaySidebarNotes = true;
+    this.selectedRecordDetails = rowData;
+    if (!this.selectedRecordDetails?.Notes) {
+      this.selectedRecordDetails.Notes = [];
+    }
+  }
+
+  getValueFromPath(
+    object: any,
+    path: string,
+    defaultValue: any = undefined
+  ): any {
+
+    try {
+      const data = path
+        .split('.')
+        .reduce((o, i) => {
+          if (o === undefined || o === null) {
+            return defaultValue;
+          }
+          const match = i.match(/^(.+?)\[(\d+)\]$/); // Check if key is an array index
+          if (match) {
+            // If it's an array index
+            const [_, arrayKey, index] = match;
+            return o[arrayKey]?.[parseInt(index)] ?? defaultValue;
+          }
+          return o[i] !== undefined ? o[i] : defaultValue;
+        }, object);
+      return data;
+    } catch (error) {
+      console.error('Error accessing path:', path, 'Error:', error);
+      return defaultValue;
+    }
+  }
+
+
   getValueFromPathShipping(data: any) {
     // console.log(data);
-    
+
     // Check if the data is an array
     if (Array.isArray(data)) {
-        // Check if it contains a string (third type)
-        if (data.length === 1 && typeof data[0] === 'string') {
-            return data; // Return the third type data
-        }
+      // Check if it contains a string (third type)
+      if (data.length === 1 && typeof data[0] === 'string') {
+        return data; // Return the third type data
+      }
     }
 
     // For other cases (first or second type), return an empty array
     return [];
-}
+  }
 
   // Update the displayed data based on the current page
   updateDisplayedData() {
-    if(this.totalRecordsFilter){
-      this.totalRecords=this.totalRecordsFilter;
-      this.displayedArray=this.displayedData;
-    }else{
+    if (this.totalRecordsFilter) {
+      this.totalRecords = this.totalRecordsFilter;
+      this.displayedArray = this.displayedData;
+    } else {
       const start = this.page * this.rows;
       const end = Math.min(this.displayedData.length, start + this.rows);
       this.displayedArray = this.displayedData.slice(start, end);
-      this.totalRecords=this.displayedData.length;
+      this.totalRecords = this.displayedData.length;
     }
   }
 
-  
+
   // Handle page change event from paginator
   onPageChange(page: number) {
     this.page = page;
@@ -180,29 +181,29 @@ getValueFromPath(
     this.pageRangeChangeToParent.emit(event);
   }
   callParentView(shipRequest: any) {
-    console.log("columns",this.columns);
+    console.log("columns", this.columns);
 
     if (this.sharedViewFunction) {
       this.sharedViewFunction(shipRequest);
     }
   }
-  
-  callParentOpenStatusbar(data){
-    if(data?.HeaderInfo?.Status=='Open'){
+
+  callParentOpenStatusbar(data) {
+    if (data?.HeaderInfo?.Status == 'Open') {
       return;
     }
     if (this.OpenStatusbar) {
-      this.OpenStatusbar(data); 
+      this.OpenStatusbar(data);
     }
 
   }
-  callParentShip(data){
+  callParentShip(data) {
     if (this.sharedShipFunction) {
-      this.sharedShipFunction(data); 
+      this.sharedShipFunction(data);
     }
 
   }
-    
+
   @HostListener('window:resize', ['$event'])
   onResize(event: Event) {
     this.setScrollHeight();
@@ -255,7 +256,7 @@ getValueFromPath(
   shippingChargesTooltip(rowData: any): string | null {
     const status = rowData.HeaderInfo?.Status;
     const shippingCharges = rowData.shippingCharges;
-  
+
     // Check if status is 'Open' and shippingCharges exist
     if (status === 'Open' && shippingCharges?.length) {
       return shippingCharges[0];  // Display the first error message in the array
@@ -265,8 +266,7 @@ getValueFromPath(
   isArray(value: any): boolean {
     return Array.isArray(value);
   }
-  closeSidebar()
-  {
+  closeSidebar() {
     this.displaySidebarNotes = false;
     this.zIndexService.setZIndex(false);
   }
@@ -275,91 +275,103 @@ getValueFromPath(
   noteTypes: any[] = []; // Dropdown options for note types
   currentNote: string = ''; // Holds the current note input
   historyNotes: any[] = []; // Array to hold the history notes
- // Initialize note types dropdown
- initializeNoteTypes() {
-  this.noteTypes = [
-    { label: 'Issue', value: 'Issue' },
-    { label: 'Information', value: 'Information' }
-  ];
-}
-
-// Mock function to load history notes
-loadHistoryNotes() {
-  this.historyNotes = [
-    { date: '', name: '', notes: '' },
-    { date: '', name: '', notes: '' },
-    { date: '', name: '', notes: '' },
-    { date: '', name: '', notes: '' }
-  ];
-}
-
-// Function to close the sidebar
-
-// Function to save current notes (could be connected to a service)
-saveNotes() {
-  if (this.currentNote.trim()) {
-    const newNote = {
-      date: new Date().toISOString().split('T')[0],
-      name: this.userContext.body.user_id,
-      notes: this.currentNote
-    };
-    this.selectedRecordDetails.Notes.push(newNote);
-    this.updateShipRequest(this.selectedRecordDetails)
-    this.currentNote = ''; // Clear the current note input
-    this.selectedNoteType = null; // Reset the note type selection
-  } else {
-    this.warningPopup.showWarning('Please enter a note');
+  // Initialize note types dropdown
+  initializeNoteTypes() {
+    this.noteTypes = [
+      { label: 'Issue', value: 'Issue' },
+      { label: 'Information', value: 'Information' }
+    ];
   }
-}
 
-// Function to cancel and reset the input fields
-cancel() {
-  this.currentNote = '';
-  this.selectedNoteType = null;
-}
+  // Mock function to load history notes
+  loadHistoryNotes() {
+    this.historyNotes = [
+      { date: '', name: '', notes: '' },
+      { date: '', name: '', notes: '' },
+      { date: '', name: '', notes: '' },
+      { date: '', name: '', notes: '' }
+    ];
+  }
 
-updateShipRequest(shiprequest){
-  this.xfservice.saveShipRequest(shiprequest).subscribe(
-    {
-      next: (response) => {
-      },
-      error: (err) => {
-        this.selectedRecordDetails.Notes.pop();
-        this.warningPopup.showWarning('Failed to save notes');
-      },
-    });
-}
+  // Function to close the sidebar
 
-checkArrayValueFromPath(
-  object: any,
-  path: string,
-  defaultValue: any = undefined
-): any {
-  
-  try {
-    const data = path
-      .split('.')
-      .reduce((o, i) => {
-        if (o === undefined || o === null) {
-          return defaultValue;
-        }
-        const match = i.match(/^(.+?)\[(\d+)\]$/); // Check if key is an array index
-        if (match) {
-          // If it's an array index
-          const [_, arrayKey, index] = match;
-          return o[arrayKey]?.[parseInt(index)] ?? defaultValue;
-        }
-        return o[i] !== undefined ? o[i] : defaultValue;
-      }, object);
-      if(data && data.length>0){
+  // Function to save current notes (could be connected to a service)
+  saveNotes() {
+    if (this.currentNote.trim()) {
+      const newNote = {
+        date: new Date().toISOString().split('T')[0],
+        name: this.userContext.body.user_id,
+        notes: this.currentNote
+      };
+      this.selectedRecordDetails.Notes.push(newNote);
+      this.updateShipRequest(this.selectedRecordDetails)
+      this.currentNote = ''; // Clear the current note input
+      this.selectedNoteType = null; // Reset the note type selection
+    } else {
+      this.warningPopup.showWarning('Please enter a note');
+    }
+  }
+
+  // Function to cancel and reset the input fields
+  cancel() {
+    this.currentNote = '';
+    this.selectedNoteType = null;
+  }
+
+  updateShipRequest(details) {
+    if (this.ConfigKey != 'orders') {
+      this.xfservice.saveShipRequest(details).subscribe(
+        {
+          next: (response) => {
+          },
+          error: (err) => {
+            this.selectedRecordDetails.Notes.pop();
+            this.warningPopup.showWarning('Failed to save notes');
+          },
+        });
+    }
+    else if (this.ConfigKey == 'orders') {
+      this.shipNowService.sendShipRequestCarrier(details).subscribe({
+        next: (response) => {
+        },
+        error: (err) => {
+          this.selectedRecordDetails.Notes.pop();
+          this.warningPopup.showWarning('Failed to save notes');
+        },
+      });
+    }
+  }
+
+  checkArrayValueFromPath(
+    object: any,
+    path: string,
+    defaultValue: any = undefined
+  ): any {
+
+    try {
+      const data = path
+        .split('.')
+        .reduce((o, i) => {
+          if (o === undefined || o === null) {
+            return defaultValue;
+          }
+          const match = i.match(/^(.+?)\[(\d+)\]$/); // Check if key is an array index
+          if (match) {
+            // If it's an array index
+            const [_, arrayKey, index] = match;
+            return o[arrayKey]?.[parseInt(index)] ?? defaultValue;
+          }
+          return o[i] !== undefined ? o[i] : defaultValue;
+        }, object);
+      if (data && data.length > 0) {
         return true;
       }
-      else{
+      else {
         return false;
       }
-  } catch (error) {
-    console.error('Error accessing path:', path, 'Error:', error);
-    return false;
+    } catch (error) {
+      console.error('Error accessing path:', path, 'Error:', error);
+      return false;
+    }
   }
-}
 }
