@@ -61,20 +61,21 @@
         ></p-checkbox>
       </th>
       <!-- Loop through the columns to create headers dynamically -->
-      <ng-container *ngFor="let col of filteredColumns">
-        <th *ngIf="col.visible" style="color: #030927 !important" pSortableColumn="{{col.field}}">
+      <ng-container *ngFor="let col of finalColumns">
+        <th *ngIf="col.visible" style="color: #030927 !important">
           {{ col.header }}
-          <p-sortIcon field="{{col.field}}"></p-sortIcon>
         </th>
       </ng-container>
       <th style="text-align: center;">
-        <img
+        <!-- <img
           class="setting-icon"
           src="assets/icon/setting.png"
           alt="Setting"
           style="font-size: 18px; margin-right: 5px; vertical-align: middle; cursor: pointer;"
           (click)="showOverlay($event)"
-        />
+        /> -->
+        <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
+        (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
       </th>
     </tr>
   </ng-template>
@@ -156,7 +157,7 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; pad
 <!-- Conditional Quote Status with Color-Coding -->
 <!-- Conditional Quote Status with Colors -->
 <td
-  style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: left; padding-right: 15px !important;"
+  style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: center; padding-right: 15px !important;"
 >
   <ng-container *ngIf="rowData.carrierEmail && rowData.carrierPhone; else emptyStatus">
     <span [ngClass]="{
@@ -202,21 +203,21 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; pad
   <div style="margin-top: 10px; height: 324px !important; overflow: auto !important;">
     <!-- Select all checkbox -->
     <p-checkbox 
-      class="pb-3 pt-2" 
-      [(ngModel)]="selectAll" 
-      label="Select All"  
-      [binary]="true"
-      (onChange)="SelectAll($event.checked)"
-    ></p-checkbox>
-    
+    class="pb-3 pt-2" 
+    label="Select All" 
+    [binary]="true"
+    [(ngModel)]="selectAll"
+    (onChange)="toggleSelectAll($event.checked)">
+  </p-checkbox>
+
     <!-- List of column checkboxes -->
     <div *ngFor="let col of filteredColumns">
       <p-checkbox 
         class="pb-3" 
-        [(ngModel)]="col.visible" 
+        [(ngModel)]="col.visible"
         [label]="col.header" 
-        [binary]="true"
-      ></p-checkbox>
+        [binary]="true">
+      </p-checkbox>
     </div>
   </div>
 
