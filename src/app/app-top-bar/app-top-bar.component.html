@@ -597,7 +597,7 @@
   <ng-template pTemplate="header">
     <div #sidebarContent>
       <div class="sidebar-header-container">
-        <div class="font-semibold text-xl header-sec">Add Company Settings</div>
+        <div class="font-semibold text-xl header-sec">Update Company Settings</div>
         <!-- <div class="font-semibold text-xl header-sec">Update Company Settings</div>
         <div class="font-semibold text-xl header-sec">View Company Settings</div> -->
         <div class="close-icon-container" (click)="handleSidebarHide()">
@@ -614,27 +614,27 @@
             <div class="company-fields-container">
               <div class="col-12">
                   <label for="company">Company Name</label>
-                  <input id="company" type="text" pInputText  class="form-control" />
+                  <input id="company" type="text" pInputText  class="form-control" [(ngModel)]="user['LocationName']"/>
               </div>
               <div class="col-12">
                   <label for="firstName" class="p-d-block">First Name</label>
-                  <input id="firstName" type="text" pInputText  class="form-control" />
+                  <input id="firstName" type="text" pInputText  class="form-control" [(ngModel)]="user['FirstName']"/>
               </div>
               <div class="col-12">
                 <label for="lastName" class="p-d-block">Last Name</label>
-                <input id="lastName" type="text" pInputText  class="form-control" />
+                <input id="lastName" type="text" pInputText  class="form-control" [(ngModel)]="user['LastName']"/>
               </div>
               <div class="col-12">
                 <label for="jobTitle" class="p-d-block">Job Title</label>
-                <input id="jobTitle" type="text" pInputText  class="form-control" />
+                <input id="jobTitle" type="text" pInputText  class="form-control" [(ngModel)]="user['RoleAssignment']"/>
               </div>
               <div class="col-12">
                 <label for="email" class="p-d-block">E-mail</label>
-                <input id="email" type="text" pInputText  class="form-control" />
+                <input id="email" type="text" pInputText  class="form-control" [(ngModel)]="user['UserId']"/>
               </div>
               <div class="col-12">
                 <label for="phoneNumber" class="p-d-block">Phone Number</label>
-                <input id="phoneNumber" type="text" pInputText  class="form-control" />
+                <input id="phoneNumber" type="text" pInputText  class="form-control" [(ngModel)]="user['Phone']"/>
               </div>
               <div class="col-12">
                 <label for="warehouseCount" class="p-d-block">Number of Plants / Warehouses / Locations</label>
