@@ -8,7 +8,7 @@ import { SharedPdfService } from '../shared/shared-pdf.service';
 })
 export class CopilotUtilityService {
   constructor(private sharedPdfService: SharedPdfService) {
-    (pdfjsLib as any).GlobalWorkerOptions.workerSrc = '/assets/pdf.worker.min.mjs';    
+    (pdfjsLib as any).GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/3.3.122/pdf.worker.js`;    
   }
   public reuse_info;
   public containerWidth: number = 0; 

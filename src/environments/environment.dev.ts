@@ -2,12 +2,19 @@ export const environment = {
   production: false,
   currentEnv: 'Dev', // Default environment, overridden at runtime
   config: {
-    Dev: {
+    Dev1: {
       serviceapiUrl: 'http://scop-node-dev.eba-dx3xmiqp.us-east-1.elasticbeanstalk.com',
       erpapiurl: 'https://eshipjet-stg-erp-fjeya6gbdzaqczdp.francecentral-01.azurewebsites.net',
       scpapiurl: 'http://scop-carrier-dev.eba-ha3t28np.us-east-1.elasticbeanstalk.com',
       shippingLabelBaseUrl: 'https://eshipjetsatge.blob.core.windows.net/shipping-labels/',
       baseurl : "https://d21sy78hjwh8o5.cloudfront.net"
+    },
+    Dev: {
+      serviceapiUrl: 'https://eshipjet-stg-srvn-breabmhkhehcedd5.francecentral-01.azurewebsites.net',
+      erpapiurl: 'https://eshipjet-stg-erp-fjeya6gbdzaqczdp.francecentral-01.azurewebsites.net',
+      scpapiurl: 'https://eshipjet-stg-scpn-byargfehdgdtf8f3.francecentral-01.azurewebsites.net',
+      shippingLabelBaseUrl: 'https://eshipjetsatge.blob.core.windows.net/shipping-labels/',
+      baseurl : "https://eshipjet-stg-srvn-breabmhkhehcedd5.francecentral-01.azurewebsites.net"
     },
     Demo: {
       serviceapiUrl: 'https://eshipjet-demo-srv-hvacbxf0fqapdpgd.francecentral-01.azurewebsites.net',

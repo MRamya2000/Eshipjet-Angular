@@ -2054,7 +2054,7 @@ export class CopilotchatbotService {
               this.xfservice
                 .BookShipment(
                   this.shiprequest,
-                  (this.shiprequest.CarrierDetails?.CarrierType?.toLowerCase() == "generic" ? 'generic' : this.shiprequest.CarrierDetails.Carrier.replace(/\s+/g, ""))
+                  ((this.shiprequest.CarrierDetails?.CarrierType?.toLowerCase() == "generic" || this.shiprequest.CarrierDetails?.CarrierType?.toLowerCase() == "other") ? 'generic' : this.shiprequest.CarrierDetails.Carrier.replace(/\s+/g, ""))
                 )
                 .pipe(
                   catchError((error) => {
