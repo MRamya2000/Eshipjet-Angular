@@ -155,6 +155,9 @@ export class UtilityService {
         params.shipment?.Packages?.ShipmentSpecialServiceTyeps ?? [],
       InternationalDetails:params.shipment?.InternationalDetails || {}
     };
+    if(params?.shippingCharges){
+      freightShopPayload.shippingCharges = params.shippingCharges
+    }
     console.log(freightShopPayload);
     for (let i = 0; i < CarrierDetails.length; i++) {
       if (CarrierDetails[i].Carrier == 'FedEx Freight') {

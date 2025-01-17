@@ -567,6 +567,12 @@ export class ShipNowComponent {
       this.warningPopup.showWarning('Please create a package in the packs tab.');
       return false;
     }
+    if (formValues?.CarrierDetails?.CarrierType.toLowerCase() == 'other' && type=='GetShippingRate') {
+      if(!formValues?.CarrierDetails?.Freight){
+        this.warningPopup.showWarning('Please Enter the Freight.');
+        return false;
+      }
+    }
     if (formValues?.IsDutiable && type!='GetShippingRate' && type!='saveShipment') {
       if (!this.validateInternationalForm(formValues)){
         return false;
@@ -1328,7 +1334,6 @@ export class ShipNowComponent {
               ...additionalInfoData,
               IsDutiable
             },
-            
             Packages:[...packNowData],
             InternationalDetails: IsDutiable ? this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}):{},
           },
@@ -1336,6 +1341,20 @@ export class ShipNowComponent {
       if(this.frieghtShopParams.shipment.Packages.length === 0) {
           this.warningPopup.showWarning('Please create package');
           return;
+        }
+        if (routingAndBillingData?.CarrierDetails?.CarrierType.toLowerCase() == 'other') {
+          this.frieghtShopParams.shippingCharges =[
+            {
+                "description": "Discount Freight",
+                "amount":  routingAndBillingData?.CarrierDetails?.Freight,
+                "currency": "USD"
+            },
+            {
+                "description": "Published Freight",
+                "amount": routingAndBillingData?.CarrierDetails?.Freight,
+                "currency": "USD"
+            },
+        ]
         }
         this.isFreightShopLastCarrierCall = false;
         await this.UtilityServices.makeFreightShopAPICall(this.frieghtShopParams).then(rateAllrResponse => {
@@ -2070,7 +2089,7 @@ if (dashboardData?.ConsolidationId) {
   carrierOnChange(){
     this.sharedService.carrierAdditionalOptionsFormData$.subscribe(details => {
       if(details){
-        if(details?.carrierData?.Carrier.CarrierName=="Other"){
+        if(details?.carrierData?.Carrier.CarrierType=="Other"){
           if(details?.additionalFormData?.ApproveFreight == 'Yes'){
             const matchedCarrier = this.Original_LocationMasterData.carrierconfiguration.find(item=>item.CarrierName == details?.carrierData?.Carrier.CarrierName);
             if(details?.carrierData?.Freight  > matchedCarrier.FreightThresoldValue){

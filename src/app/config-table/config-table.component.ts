@@ -114,6 +114,7 @@ this.selectedRecordDetails = rowData;
 if(!this.selectedRecordDetails?.Notes){
   this.selectedRecordDetails.Notes = [];
 }
+this.selectedRecordDetails?.Notes.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
 getValueFromPath(
@@ -314,11 +315,11 @@ loadHistoryNotes() {
 saveNotes() {
   if (this.currentNote.trim()) {
     const newNote = {
-      date: new Date().toISOString().split('T')[0],
+      date: new Date().toISOString(),
       name: this.userContext.body.user_id,
       notes: this.currentNote
     };
-    this.selectedRecordDetails.Notes.push(newNote);
+    this.selectedRecordDetails.Notes.unshift(newNote);
     this.updateShipRequest(this.selectedRecordDetails)
     this.currentNote = ''; // Clear the current note input
     this.selectedNoteType = null; // Reset the note type selection
@@ -340,7 +341,7 @@ updateShipRequest(details) {
         next: (response) => {
         },
         error: (err) => {
-          this.selectedRecordDetails.Notes.pop();
+          this.selectedRecordDetails.Notes.shift();
           this.warningPopup.showWarning('Failed to save notes');
         },
       });

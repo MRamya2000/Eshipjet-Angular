@@ -308,7 +308,7 @@
         
         <ng-template pTemplate="body" let-item>
           <tr>
-            <td style="padding: 25px;">{{ item.date }}</td>
+            <td style="padding: 25px;">{{ item.date | date:'yyyy-MM-dd' }}</td>
             <td style="padding: 25px;">{{ item.name }}</td>
             <td style="padding: 25px;">{{ item.notes }}</td>
           </tr>

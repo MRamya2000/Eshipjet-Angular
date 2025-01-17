@@ -36,7 +36,7 @@ export class CarrierCatalogComponent {
     , { label: 'LTL', value: 'LTL' }
     , { label: 'Parcel', value: 'Parcel' }
     , { label: 'TL', value: 'TL' }
-
+    , { label: 'Other', value: 'Other' }
   ];
   carriercoverages = [
     { label: 'Domestic', value: 'Domestic' }
