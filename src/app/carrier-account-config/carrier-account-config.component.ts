@@ -83,9 +83,8 @@ export class CarrierAccountConfigComponent {
   , { label: 'LTL', value: 'LTL' }
   , { label: 'Parcel', value: 'Parcel' }
   , { label: 'TL', value: 'TL' }
-
+  , { label: 'Other', value: 'Other' }
 ];
-
 labelTypeOptions=[
   {label:'ZPLII', value:'ZPLII'},
   {label:'EPL2', value:'EPL2'},
@@ -96,7 +95,8 @@ ApproveFreightOptions=[
   {label:'Yes', value:'Yes'},
   {label:'No', value:'No'}
 ]
-
+formTabs= [{name:'CarrierInfo', header: 'Carrier Info'},
+          {name:'AdditionalInfo', header: 'Additional Info'}]
   columns = [
     {
       header: 'Location Name',

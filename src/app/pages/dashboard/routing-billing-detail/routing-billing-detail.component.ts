@@ -191,7 +191,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
             this.onCarrierChange(selectedCarrier);
             this.shipment.CarrierDetails.ServiceName = serviceName;
             // Update other fields
-            if (carrierName.toLowerCase() != 'other'){
+            if (selectedCarrier?.CarrierType.toLowerCase() != 'other'){
               this.shipment.CarrierDetails.ServiceName = this.carrierServiceData
                 .find(item => item.ServiceCode === this.shipment.CarrierDetails.ServiceName)?.ServiceCode;
             }
@@ -333,7 +333,8 @@ onCarrierChange(event) {
         this.shipment.CarrierDetails.BillingCountry = '';
       }
       this.sharedService.updateCarrierDetails(carrierDetails);
-      if (CarrierName?.toLowerCase() == 'other'){
+      if (this.shipment.CarrierDetails.CarrierType?.toLowerCase() == 'other'){
+        this.selectedCarrierData = this.detailsData['Other']
         this.shipment.CarrierDetails.ServiceName = '';
         this.additionalOptionsFormData.ApproveFreight = this.carrierConfigurationData.find(item=>item.CarrierName == CarrierName)?.ApproveFreight;
         if(!this.additionalOptionsFormData?.FreightApprovalStatus){
