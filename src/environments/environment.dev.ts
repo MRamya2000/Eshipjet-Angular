@@ -2,7 +2,7 @@ export const environment = {
   production: false,
   currentEnv: 'Dev', // Default environment, overridden at runtime
   config: {
-    Dev1: {
+    aws: {
       serviceapiUrl: 'http://scop-node-dev.eba-dx3xmiqp.us-east-1.elasticbeanstalk.com',
       erpapiurl: 'https://eshipjet-stg-erp-fjeya6gbdzaqczdp.francecentral-01.azurewebsites.net',
       scpapiurl: 'http://scop-carrier-dev.eba-ha3t28np.us-east-1.elasticbeanstalk.com',
