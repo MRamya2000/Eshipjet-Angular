@@ -460,6 +460,7 @@ export class FreightFeedbackComponent {
         text: 'Please select a row before proceeding.',
         confirmButtonText: 'OK',
       });
+      return;
     }
   //  const carrier = this.shipdata.freightQuoteData.find(c => c.CarrierName === this.mockEvent.carrier);
  // const selectedRowData = this.shipdata.freightQuoteData.find(row => row.CarrierName === this.carrierToMap); // or use a unique identifier
@@ -468,10 +469,10 @@ export class FreightFeedbackComponent {
 );
   if (selectedRowData) {
     // Update the selected row's quoteStatus to "Approved"
-    selectedRowData.quoteStatus = "Approved";
+    selectedRowData.quoteStatus = "Manager Approval Pending";
 
     // Update the global QuoteStatus
-    this.shipdata.HeaderInfo.QuoteStatus = "Approved";
+    this.shipdata.HeaderInfo.QuoteStatus = "Manager Approval Pending";
 
     // Append updated row back to the array (or replace it if needed)
     const index = this.shipdata.freightQuoteData.findIndex(row => row.CarrierName === selectedRowData.CarrierName);
@@ -487,11 +488,10 @@ export class FreightFeedbackComponent {
     // Handle case where the row isn't found (shouldn't happen if selection is valid)
     console.error('Selected row not found in data.');
   }
-  
     // If not already submitted, proceed with updating the feedback and making the API call
-    this.updateCarrierFeedbackRejection(this.shipdata.freightQuoteData, selectedRowData.CarrierName, this.freightForm.value, this.shipdata);
-    this.shipdata.HeaderInfo.QuoteStatus = "Approved"
-    this.shipdata.emailType = "Approved";
+  //  this.updateCarrierFeedbackRejection(this.shipdata.freightQuoteData, selectedRowData.CarrierName, this.freightForm.value, this.shipdata);
+    this.shipdata.HeaderInfo.QuoteStatus = "Manager Approval Pending"
+    this.shipdata.emailType = "Manager Approval Pending";
     console.log("this.shipdata.freightQuoteData",this.shipdata.freightQuoteData);
     this.makeAPIcalltoUpdate();
   }

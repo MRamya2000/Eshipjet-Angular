@@ -121,8 +121,30 @@ td {
     color: #FF6F61; /* Blue */
   }
   
+  
+  .rejected-status {
+    color: #FF6F61; /* Blue */
+  }
 
+  .Manager-Approval-Pending{
+    color: #f39c12; /* Orange */
+
+  }
   ::ng-deep .p-highlight {
     border-color: #4ea732 !important;
    //background: #fff !important;
+  }
+
+
+  .specialNote{
+    background-color: #f9f9f9; /* Light background for better readability */
+    color: #030927; /* Dark text for contrast */
+    font-size: 1rem; /* Adjusted for readability */
+    font-weight: 500; /* Slightly bold text */
+    padding: 10px 15px; /* Spacing around the text */
+    border: 1px solid #dcdcdc; /* Subtle border */
+    border-radius: 5px; /* Rounded corners */
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    max-width: 100%; /* Prevent overflow */
+    word-wrap: break-word; /* Wrap text if it overflows */
   }

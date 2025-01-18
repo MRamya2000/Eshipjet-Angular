@@ -8,7 +8,7 @@ import { environment } from 'src/environments/environment';
 })
 export class ShipRequestService {
  // private apiUrl = 'https://eshipjet-stg-srvn-breabmhkhehcedd5.francecentral-01.azurewebsites.net/shipRequest/GetRequest';
-  private apiUrl: string = `${environment.baseUrl}/`;
+  private apiUrl: string = `${environment.serviceapiUrl}`;
 
   constructor(private http: HttpClient) { }
 

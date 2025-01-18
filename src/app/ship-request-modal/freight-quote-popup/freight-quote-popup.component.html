@@ -10,9 +10,8 @@
   dataKey="shipMethodId"
  class="freight-main-table"
 >
-  <ng-template pTemplate="header">
+  <!-- <ng-template pTemplate="header">
     <tr class="header-border">
-      <!-- Select All Checkbox -->
       <th style="color: #030927 !important; text-align: center !important;">
         <p-checkbox
           [(ngModel)]="selectAllChecked"
@@ -40,6 +39,43 @@
       <th style="color: #030927 !important" pSortableColumn="quoteStatus">
         Quote Status
         <p-sortIcon field="quoteStatus"></p-sortIcon>
+      </th> 
+      <th style="text-align: center;">
+        <img
+          class="setting-icon"
+          src="assets/icon/setting.png"
+          alt="Setting"
+          style="font-size: 18px; margin-right: 5px; vertical-align: middle;"
+          (click)="showOverlay($event)"/>
+      </th>
+    </tr>
+  </ng-template> -->
+  <ng-template pTemplate="header">
+    <tr class="header-border">
+      <th style="color: #030927 !important; text-align: center !important;">
+        <p-checkbox
+          [(ngModel)]="selectAllChecked"
+          (ngModelChange)="toggleSelectAll($event)"
+          binary="true"
+          [style]="{ 'margin-right': '-8px' }"
+        ></p-checkbox>
+      </th>
+      <!-- Loop through the columns to create headers dynamically -->
+      <ng-container *ngFor="let col of finalColumns">
+        <th *ngIf="col.visible" style="color: #030927 !important">
+          {{ col.header }}
+        </th>
+      </ng-container>
+      <th style="text-align: center;">
+        <!-- <img
+          class="setting-icon"
+          src="assets/icon/setting.png"
+          alt="Setting"
+          style="font-size: 18px; margin-right: 5px; vertical-align: middle; cursor: pointer;"
+          (click)="showOverlay($event)"
+        /> -->
+        <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
+        (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
       </th>
     </tr>
   </ng-template>
@@ -63,11 +99,14 @@
         ></p-checkbox>
       </td>
       <td
+      style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;"
+      >     {{ formatCarrierName(rowData.CarrierName) }}      </td>
+      <td
         style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;"
-        >  {{ formatCarrierName(rowData.CarrierName) }}      </td>
+        >  {{ rowData.CarrierName }}    </td>
       <!-- Editable Carrier Email -->
       <td
-        style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: center; padding-right:15px !important;"
+        style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;"
         pEditableColumn
       >
         <p-cellEditor>
@@ -86,7 +125,7 @@
       </td>
       <!-- Editable Carrier Phone -->
       <td
-        style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: center; padding-right:15px !important;"
+        style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;"
         pEditableColumn
       >
         <p-cellEditor>
@@ -105,7 +144,7 @@
       </td>
     <!-- Freight Cost Column with Highlighting -->
 <td
-style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: left; padding-right: 15px; background-color: {{ rowData.totalfreightcost ? '#d4edda' : 'transparent' }};"
+style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; padding-right: 15px; background-color: {{ rowData.totalfreightcost ? '#d4edda' : 'transparent' }};"
 >
 <span *ngIf="rowData.totalfreightcost; else noCost">
   ${{ rowData.totalfreightcost | number:'1.2-2' }}
@@ -126,7 +165,8 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: left; padd
       'submitted-status': rowData.quoteStatus === 'Submitted',
       'received-status': rowData.quoteStatus === 'Received',
       'approved-status': rowData.quoteStatus === 'Approved',
-      'rejected-status': rowData.quoteStatus === 'Rejected'
+      'rejected-status': rowData.quoteStatus === 'Rejected',
+      'Manager-Approval-Pending': rowData.quoteStatus === 'Manager Approval Pending'
     }">
       {{ rowData.quoteStatus }}
     </span>
@@ -140,5 +180,70 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: left; padd
     </tr>
   </ng-template>
 </p-table>
+<div *ngIf="specialInstructions != '' " class="row specialNote" style="margin-top: -10rem;">
+  <span>
+    Special Instructions : {{specialInstructions}}
+  </span>
+</div>
+<p-overlayPanel #columnConfig header="Configure Fields" [showCloseIcon]="true" [dismissable]="true">
+  <span style="font-weight: 600; font-size: 1.25rem;">Columns</span>
+  
+  <!-- Search input for filtering columns -->
+  <div class="columnConfigtxt p-inputgroup pt-2">
+    <input 
+      type="text"  
+      pInputText 
+      placeholder="Search Columns" 
+      [(ngModel)]="searchQuery"
+      (input)="filterColumns()"
+    />
+  </div>
+
+  <!-- Checkbox container with scrolling for long lists -->
+  <div style="margin-top: 10px; height: 324px !important; overflow: auto !important;">
+    <!-- Select all checkbox -->
+    <p-checkbox 
+    class="pb-3 pt-2" 
+    label="Select All" 
+    [binary]="true"
+    [(ngModel)]="selectAll"
+    (onChange)="toggleSelectAll($event.checked)">
+  </p-checkbox>
+
+    <!-- List of column checkboxes -->
+    <div *ngFor="let col of filteredColumns">
+      <p-checkbox 
+        class="pb-3" 
+        [(ngModel)]="col.visible"
+        [label]="col.header" 
+        [binary]="true">
+      </p-checkbox>
+    </div>
+  </div>
+
+  <!-- Footer buttons: Cancel and Apply -->
+  <div class="button-container">
+    <div class="overlay-cancel">
+      <button 
+        type="button" 
+        style="display: none;" 
+        class="btnColumnCancel" 
+        (click)="cancelColumnConfig()"
+      >
+        Cancel
+      </button>
+    </div>
+    <div class="overlay-apply">
+      <button 
+        type="button" 
+        class="btnColumnApply" 
+        (click)="applyColumnConfig()"
+      >
+        Apply
+      </button>
+    </div>
+  </div>
+</p-overlayPanel>
+
 
 </div>

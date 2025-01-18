@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { OverlayPanel } from 'primeng/overlaypanel';
 
 @Component({
   selector: 'app-freight-quote-popup',
@@ -9,38 +10,85 @@ export class FreightQuotePopupComponent implements OnInit {
   isSelected: boolean = false;
   emailMessage: string = '';
   @Input() data: any[] = []; // Replace 'any' with the specific type if known
-
+  @Input() specialInstructions : any = "";
   @Output() dataChange = new EventEmitter<any[]>(); // To send dynamic updates to the parent
+  @ViewChild('columnConfig') overlayPanel: OverlayPanel;
+  // @Input() columns: any[] = [];
+  finalColumns: { header: string; fieldName: string; fieldType: string; editable: boolean; visible: boolean; datatype: string; }[];  postColumns: any[] = [];
+  backupColumns: any[] = [];
 
+  columns = [
+    {
+      field: 'shipMethodId',
+      header: 'Ship Method ID',
+      sortable: true,
+      editable: false,
+      style: { textAlign: 'left', width: '150px' },
+    },
+    {
+      field: 'CarrierName',
+      header: 'Ship Method Description',
+      sortable: true,
+      editable: false,
+      style: { textAlign: 'left', width: '200px' },
+    },
+    {
+      field: 'carrierEmail',
+      header: 'Carrier Email',
+      sortable: true,
+      editable: true,
+      type: 'email',
+      style: { textAlign: 'left', width: '200px' },
+    },
+    {
+      field: 'carrierPhone',
+      header: 'Carrier Phone',
+      sortable: true,
+      editable: true,
+      type: 'text',
+      style: { textAlign: 'center', width: '150px' },
+    },
+    {
+      field: 'totalfreightcost',
+      header: 'Total Freight Quote',
+      sortable: true,
+      editable: false,
+      type: 'currency',
+      style: { textAlign: 'left', width: '150px' },
+    },
+    {
+      field: 'quoteStatus',
+      header: 'Quote Status',
+      sortable: true,
+      editable: false,
+      type: 'status',
+      style: { textAlign: 'left', width: '150px' },
+    },
+  ];
+  tempColumns: any[] = [];
   selectedRows: any[] = [];
   selectAllChecked: boolean = false;
   ngOnInit() {
+    this.tempColumns = this.filteredColumns;
+    this.filterColumns();
     // Check if all rows are selected and update selectAllChecked flag
     this.selectAllChecked = this.data.every((row) => row.selected);
-  
+    console.log(this.specialInstructions);
+
     // Log to verify the selection state
     // console.log('selectAllChecked onInit:', this.selectAllChecked);
   }
   
+// Update "Select All" checkbox state based on filtered columns
+updateSelectAllState() {
+  this.selectAll = this.filteredColumns.every(col => col.visible);
+}
 
-  // Handles the "Select All" checkbox
-  toggleSelectAll(checked: boolean): void {
-    this.selectAllChecked = checked;
-    this.data.forEach((row) => {
-      if (row.carrierEmail && row.carrierPhone) {
-        row.selected = checked; // Select rows only with valid email and phone
-      } else {
-        row.selected = false; // Deselect rows with missing data
-      }
-    });
-  
-    // Update the selectedRows array to include only valid rows
-    this.selectedRows = checked
-      ? this.data.filter((row) => row.carrierEmail && row.carrierPhone)
-      : [];
-  
-    this.emitSelectedRows();
-  }
+// Handle "Select All" checkbox click
+toggleSelectAll(isChecked: boolean) {
+  this.filteredColumns.forEach(col => col.visible = isChecked);
+}
+
   formatCarrierName(carrierName: string): string {
     if (!carrierName) return '';
   
@@ -50,7 +98,7 @@ export class FreightQuotePopupComponent implements OnInit {
       .map(word => word.charAt(0)) // Take the first letter of each word
       .join(''); // Join them together
   
-    return `${abbreviation} | ${carrierName}`;
+    return `${abbreviation}`;
   }
   
   onFieldUpdate(rowData: any, field: string): void {
@@ -91,16 +139,16 @@ export class FreightQuotePopupComponent implements OnInit {
         return 'blue'; 
       case 'Rejected':
         return '#FF6F61';  // Lighter red (Coral)
+        case 'Manager Approval Pending':
+          return 'blue';  // Default color if no match
       default:
-        return '#5A5C68';  // Default color if no match
+        return '#5A5C68'; 
+
     }
   }
   
   
   // Updates the "Select All" checkbox state
-  updateSelectAllState(): void {
-    this.selectAllChecked = this.data.every((row) => row.selected);
-  }
 
   // Emits the updated selected rows to the parent
   emitSelectedRows(): void {
@@ -118,4 +166,97 @@ export class FreightQuotePopupComponent implements OnInit {
     this.emailMessage = '';
     // console.log('Popup canceled');
   }
+
+  mandatoryColumns = ['Ship Method ID', 'Ship Method Description', 'Carrier Email', 'Carrier Phone', 'Total Freight Quote', 'Quote Status']
+
+  selectAll: boolean = false;
+  searchQuery: string = '';
+  filteredColumns:any = [
+    { header: 'Ship Method ID', label: 'Ship Method ID', content: 'shipMethodId', visible: true, default: true },
+    { header: 'Ship Method Description', label: 'Ship Method Description', content: 'shipMethodDescription', visible: true, default: true },
+    { header: 'Carrier Email', label: 'Carrier Email', content: 'carrierEmail', visible: true, default: true },
+    { header: 'Carrier Phone', label: 'Carrier Phone', content: 'carrierPhone', visible: true, default: true },
+    { header: 'Total Freight Quote', label: 'Total Freight Quote', content: 'totalfreightcost', visible: true, default: true },
+    { header: 'Quote Status', label: 'Quote Status', content: 'quoteStatus', visible: true, default: true },
+  ];
+  showOverlay(event: MouseEvent): void {
+    this.overlayPanel.show(event);
+  }
+ // Method to toggle column visibility
+ toggleColumnVisibility(col: any) {
+  col.visible = !col.visible; // Toggle visibility
 }
+
+// You can also add more logic if you want to reset all columns to their default visibility
+resetColumnVisibility() {
+  this.filteredColumns.forEach(col => {
+    col.visible = col.default;
+  });
+}
+
+// Apply changes: Update filteredColumns based on tempColumns
+applyColumnConfig(): void {
+  // Apply visibility changes from tempColumns to filteredColumns
+  this.filteredColumns = [...this.tempColumns.filter(col => this.filteredColumns.includes(col))];
+
+  // After applying the changes, emit the final column configuration
+ // this.finalColumns.emit(this.filteredColumns);
+
+  // Optionally, hide the overlay panel after applying changes
+  this.overlayPanel.hide();
+}
+
+// Filter columns based on search query
+filterColumns() {
+  this.filteredColumns = this.tempColumns.filter(col =>
+    col.header.toLowerCase().includes(this.searchQuery.toLowerCase())
+  );
+  this.updateSelectAllState(); // Update the "Select All" checkbox state
+}
+  // Cancel column configuration changes
+// Reset tempColumns when cancelling
+cancelColumnConfig(): void {
+  this.tempColumns = JSON.parse(JSON.stringify(this.columns));
+  this.filterColumns();
+  this.overlayPanel.hide();
+}
+ConfigKey = "freightMethodApproval"
+
+receiveData(data: any) {
+  this.finalColumns = structuredClone(data);
+}
+
+
+  // Select or deselect all columns
+  SelectAll(event) {
+    if (event) {
+      this.filteredColumns.forEach((item) => {
+        item.visible = true;
+      });
+    } else {
+      this.filteredColumns = this.filteredColumns.map((item) => {
+        if (this.mandatoryColumns.includes(item.header)) {
+          item.visible = true; // Make mandatory columns visible
+        } else {
+          item.visible = false;
+        }
+
+        return item; // Return the modified column object
+      });
+    }
+  }
+
+  // Filter columns based on the search query
+  // filterColumns() {
+  //   console.log('Search Query:', this.searchQuery); // Debugging
+  //   if (this.searchQuery) {
+  //     this.filteredColumns = this.columns.filter((col) =>
+  //       col.header.toLowerCase().includes(this.searchQuery.toLowerCase())
+  //     );
+  //   } else {
+  //     this.filteredColumns = this.columns;
+  //   }
+  //   console.log('Filtered Columns:', this.filteredColumns); // Debugging
+  // }
+}
+

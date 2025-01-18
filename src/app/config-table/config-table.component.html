@@ -36,23 +36,26 @@
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <!-- If QuoteStatus is undefined or null, show Pending -->
                     <!-- If QuoteStatus is false, show Pending in red -->
-                    <div *ngIf="pathValue === 'Open'" style="color: red;">
+                    <div *ngIf="pathValue === 'Open'" style="color:red;">
                       Open
                     </div>
                     <div *ngIf="pathValue === 'Pending'" style="color: red;">
                       Open
                     </div>
                     <!-- If QuoteStatus is true, show Approved in green -->
-                    <div *ngIf="pathValue === 'Submitted'" style="color: yellowgreen;">
+                    <div *ngIf="pathValue === 'Submitted'" style="color: rgb(102, 187, 106);">
                       Submitted
                     </div>
-                    <div *ngIf="pathValue === 'Received'" style="color: yellowgreen;">
+                    <div *ngIf="pathValue === 'Received'" style="color: rgb(102, 187, 106);">
                       Received
                     </div>
-                    <div *ngIf="pathValue === 'Sent for Approval'" style="color: yellowgreen;">
+                    <div *ngIf="pathValue === 'Sent for Approval'" style="color: rgb(102, 187, 106);">
                       Sent for Approval
                     </div>
-                    <div *ngIf="pathValue === 'Approved'" style="color: green;">
+                    <div *ngIf="pathValue === 'Manager Approval Pending'" style="color: rgb(102, 187, 106);">
+                      Manager Approval Pending
+                    </div>
+                    <div *ngIf="pathValue === 'Approved'" style="color: rgb(67, 160, 71);">
                       Approved
                     </div>
                   </ng-container>
@@ -219,7 +222,7 @@
             </p-splitButton>
 
             <p-splitButton 
-            *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Open' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Approval') && 
+            *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Open' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Manager Approval Pending') && 
                       shipRequest.isOpenStatus && 
                       shipRequest.HeaderInfo?.DocumentType === 'Freight Quote Order'"  
             class="bg-none actionbtn"
