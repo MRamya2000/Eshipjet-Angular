@@ -553,14 +553,27 @@
                 Pack All
               </span>
             </button>
-            <button *ngIf="PalletGridFlag" (click)="openMultilevelPackInfoDialog()"  [disabled]="disableFieldsFlag" class="btn-default-css MultiLevelPack mr-3">
+            <button (click)="openPackInfoDialogDG('Pack')" [disabled]="disableFieldsFlag" class="btn-default-css btnPack mr-3">
+              <span class="d-flex align-items-center">
+                <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
+                DG Pack
+              </span>
+            </button>
+            <!-- (click)="packAllItems()" -->
+            <button (click)="openPackInfoDialogDG('PackAll')" [disabled]="disableFieldsFlag" class="btn-default-css btnPackall mr-3">
+              <span class="d-flex align-items-center">
+                <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
+                DG Pack All
+              </span>
+            </button>
+            <button *ngIf="PalletGridFlag" (click)="openMultilevelPackInfoDialog()" [disabled]="disableFieldsFlag" class="btn-default-css MultiLevelPack mr-3">
               <span class="d-flex align-items-center">
                 Pallet Packing
               </span>
             </button>
             <!-- <span class="total-bal mr-5">
-             TOTAL BAL QTY: {{ getTotalBalanceQuantity() }}
-            </span>      -->
+   TOTAL BAL QTY: {{ getTotalBalanceQuantity() }}
+  </span>      -->
           </div>
         </div>
         <div class="col-4">
