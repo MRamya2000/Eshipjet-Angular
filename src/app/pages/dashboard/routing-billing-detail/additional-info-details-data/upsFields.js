@@ -163,6 +163,12 @@ let upsFields = [
     cls: "check-container",
   },
   {
+    name: "SaturdayPickup",
+    label: "Saturday Pickup",
+    type: "checkbox",
+    cls: "check-container",
+  },
+  {
     name: "residentialFlag",
     label: "Residential Flag",
     type: "checkbox",
@@ -177,6 +183,18 @@ let upsFields = [
   {
     name: "holdAtLocation",
     label: "Hold at location",
+    type: "checkbox",
+    cls: "check-container",
+  },
+  {
+    name: "HoldForPickup",
+    label: "Hold For Pickup",
+    type: "checkbox",
+    cls: "check-container",
+  },
+  {
+    name: "NeutralDelivery",
+    label: "Neutral Delivery",
     type: "checkbox",
     cls: "check-container",
   },
