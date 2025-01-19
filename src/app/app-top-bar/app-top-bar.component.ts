@@ -26,6 +26,8 @@ import { RegisterCompanyService } from '../register-company.service';
 import { ImageCroppedEvent } from '../image-cropper/image-cropper.component';
 import { BlobServiceClient } from '@azure/storage-blob';
 import { RuntimeConfigService } from '../services/runtime-config.service';
+import { LanguageService } from '../services/language.service';
+import { ConfigService } from '../services/config.service';
 
 
 @Component({
@@ -100,11 +102,11 @@ export class AppTopBarComponent implements OnDestroy {
     { label: 'Inkjet', value: 'inkjet' }
   ];
 
-  languages = [
-    { label: 'Auto-Detect', value: 'auto' },
-    { label: 'English', value: 'en' },
-    { label: 'Spanish', value: 'es' }
-  ];
+  // languages = [
+  //   { label: 'Auto-Detect', value: 'auto' },
+  //   { label: 'English', value: 'en' },
+  //   { label: 'Spanish', value: 'es' }
+  // ];
 
   dateFormats = [
     { label: 'DD/MM/YYYY', value: 'dd/mm/yyyy' },
@@ -213,7 +215,7 @@ export class AppTopBarComponent implements OnDestroy {
     {Name: 'returns', header:'Returns', path: '/home/returns', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'Copilot', header:'SAP ShipperCopilot', path: '/home/copilot', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/copilot.png', icon: 'pi pi-bookmark'},
     {Name: 'routingguide', header:'Routing Guide', path: '/home/routingguide', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
-    {Name: 'FeightAudit', header:'Feight Audit / Analysis', path: '/home/EFA', visible: true, viewAccess: true, writeAccess: true, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'FeightAudit', header:'Feight Audit / Analysis', path: '/freight-audit', visible: true, viewAccess: true, writeAccess: true, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
     ]
 
   openRegisterFormDialog: boolean = false;
@@ -321,11 +323,14 @@ export class AppTopBarComponent implements OnDestroy {
     private roleService : RoleService,
     private regcomservise:RegisterCompanyService,
     private runtimeConfigService: RuntimeConfigService,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private http: HttpClient,
+    private languageService:LanguageService,
+    private configService: ConfigService
   ) {
       // Centralized theme state
   this.themeSubject = new BehaviorSubject<string>("light");
-
+  this.activeLanguage = localStorage.getItem('activeLanguage') || 'en';
   try {
     const data = this.userContext.getDecryptedCookie('usercontext');
 
@@ -535,7 +540,12 @@ this.existingThemes = updatedThemes;
   
 
  url :any;
+ outageMessage : any;
   ngOnInit() { 
+    this.configService.getConfig().subscribe((config) => {
+      this.outageMessage = config.outageMessage;
+      console.log("outageMessage", this.outageMessage);
+    });
       this.roleService.roles$.subscribe((roles) => {
         this.roles = roles;
         console.log("roles",roles);
@@ -692,6 +702,13 @@ this.existingThemes = updatedThemes;
     return localStorage.getItem('freightQuoteApprover') || 'Shipper';
   }
   
+  activeLanguage: string = 'de';
+
+  // Available languages
+  languages = [
+    { code: 'de', name: 'Deutsch', flag: 'flag-de' },
+    { code: 'en', name: 'English', flag: 'flag-usa' }
+  ];
 
   saveConfig() {
     this.xfservice.postMasters(this.ConfigKey, this.configFormData).subscribe(
@@ -1207,4 +1224,21 @@ this.existingThemes = updatedThemes;
     this.openRegisterFormDialog = false;
     this.zIndexService.setZIndex(false);
   }
+
+  // Method to change language
+  changeLanguage(languageCode: string): void {
+    this.languageService.setActiveLanguage(languageCode);
+    this.activeLanguage = languageCode;
+    // Optionally, make an API call or reload specific data for the new language
+    // Example: this.loadTranslations(languageCode);
+  }
+   // Method to get the language name
+   getLanguageName(languageCode: string): string | undefined {
+    return this.languages.find(lang => lang.code === languageCode)?.name;
+  }
+    // Get the class for the flag based on the language code
+    getFlagClass(languageCode: string): string {
+      const lang = this.languages.find(lang => lang.code === languageCode);
+      return lang ? lang.flag : '';  // Return the flag class or an empty string
+    }
 }

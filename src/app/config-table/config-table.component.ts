@@ -15,9 +15,14 @@ import { ShipNowService } from '../services/ship-now/ship-now.service';
 })
 export class ConfigTableComponent {
   userContext: any;
+  @Output() rowClick = new EventEmitter<any>(); // EventEmitter to emit row data
+
   selectedRecordDetails: any;
 closeDisplayBuyPopup() {
 this.displaySidebarNotes = false;
+}
+onRowClick(rowData: any) {
+  this.rowClick.emit(rowData); // Emit the selected row data
 }
 save() {
 throw new Error('Method not implemented.');

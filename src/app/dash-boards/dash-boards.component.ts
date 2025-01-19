@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { EditDashboardComponent } from './edit-dashboard/edit-dashboard.component';
+import { LanguageService } from '../services/language.service';
 
 @Component({
   selector: 'app-dash-boards',
@@ -17,10 +18,11 @@ export class DashBoardsComponent {
   dashboardList : any[] = [];
 
   constructor(
-    private dialogService: DialogService
+    private dialogService: DialogService,
   ) { }
 
   ngOnInit() {
+
     this.dashboardList = [
       {
         icon: '/assets/images/ship-request.png',

@@ -14,7 +14,6 @@
   </div>
   <ul *ngIf="!roles.includes('Ilogin')" class="topbar-menu fadeInDown" [ngClass]="{'topbar-menu-visible': appMain.topbarMenuActive}">
 
-
     <li #profile class="user-profile" *ngIf="app.profileMode==='popup'||appMain.isHorizontal()"
       [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === profile}">
 
@@ -131,6 +130,7 @@
       </ul>
     </li>
 
+ 
 
 
     <li #masterConfig2 [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === masterConfig2}" style="display: none;">
@@ -172,6 +172,32 @@
         </div>
       </ul>
     </li>
+
+    <li [ngClass]="{'active-topmenuitem': true}">
+      <div class="nav-wrapper">
+        <div class="sl-nav">
+          <ul>
+            <li>
+              <!-- Display the selected language and its flag -->
+              <b>
+                <i  [class]="'sl-flag ' + getFlagClass(activeLanguage)"></i> 
+                <span style="margin-left:10px;margin-right: 10px;">{{ getLanguageName(activeLanguage) }}</span> 
+              </b>
+              <i class="fa fa-angle-down" aria-hidden="true"></i>
+              <div class="triangle"></div>
+              <ul>
+                <li *ngFor="let lang of languages" (click)="changeLanguage(lang.code)">
+                  <!-- Display the flag and language name in the dropdown -->
+                  <i [class]="'sl-flag ' + lang.flag"></i>
+                  <span [class.active]="lang.code === activeLanguage">{{ lang.name }}</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </li>
+    
   </ul>
 </div>
 

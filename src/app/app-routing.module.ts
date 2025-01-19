@@ -45,7 +45,6 @@ import { RoleGuard } from './services/role.guard';
 import { PageAccessDeniedComponent } from './pages/page-access-denied/page-access-denied.component';
 import { UploadComponent } from './module/rate/upload/upload.component';
 import { ViewComponent } from './module/rate/view/view.component';
-import { InvoiceAuditComponent } from './invoice-audit/invoice-audit.component';
 import { ShippingManifestComponent } from './shipping-manifest/shipping-manifest.component';
 
 
@@ -407,11 +406,13 @@ const routes: Routes = [
         // canActivate: [RoleGuard],
         data: { masterName: 'trackingRangeMaster' }
       },
-      {
-        path: 'EFA',
-        component: InvoiceAuditComponent,
-        pathMatch: 'full',
-      },
+      { path: 'freight-audit', loadChildren: () => import('./module/freight-audit/freight-audit.module').then(m => m.FreightAuditModule) },
+
+      // {
+      //   path: 'EFA',
+      //   component: InvoiceAuditComponent,
+      //   pathMatch: 'full',
+      // },
 
       //  {
       //    path: 'Editor',SpecialService
@@ -425,6 +426,7 @@ const routes: Routes = [
   { path: '404', component: PageNotFoundComponent, data: { title: 'Page 404' } },
   { path: 'unauthorized', component: PageAccessDeniedComponent, data: { title: 'Page 401' } },
   { path: 'freight-feedback', loadChildren: () => import('./module/freight-feedback/freight-feedback.module').then(m => m.FreightFeedbackModule) },
+  { path: 'freight-audit', loadChildren: () => import('./module/freight-audit/freight-audit.module').then(m => m.FreightAuditModule) },
 
   { path: '**', redirectTo: '/404' }
 ];

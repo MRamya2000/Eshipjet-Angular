@@ -24,7 +24,7 @@
       </ng-template>
       <ng-template pTemplate="body" let-shipRequest let-expanded="expanded" let-rowData let-columns="columns">
   
-        <tr>
+        <tr (click)="onRowClick(rowData)">
           <td hidden>{{ shipRequest.id }}</td>
           <td *ngFor="let col of columns | visibleColumns">
   
