@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AddressBookComponent } from './address-book.component';
+import { FreightFeedbackComponent } from './freight-feedback.component';
 
-describe('AddressBookComponent', () => {
-  let component: AddressBookComponent;
-  let fixture: ComponentFixture<AddressBookComponent>;
+describe('FreightFeedbackComponent', () => {
+  let component: FreightFeedbackComponent;
+  let fixture: ComponentFixture<FreightFeedbackComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AddressBookComponent]
+      declarations: [FreightFeedbackComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(AddressBookComponent);
+    fixture = TestBed.createComponent(FreightFeedbackComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

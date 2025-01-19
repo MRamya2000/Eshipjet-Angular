@@ -131,7 +131,7 @@ export class AppTopBarComponent implements OnDestroy {
   formData: any;
   connectOptions: { id: any; }[];
   erpOptions: any;
-  configFormData: any;
+  configFormData: any = [];
   configDataBackup: any;
   
   changePasswordFlag: boolean = false;
@@ -224,6 +224,11 @@ export class AppTopBarComponent implements OnDestroy {
   croppedImage: any;
   companyLogoFileReset: boolean;
   costCenterOptions: any;
+  Approver = [
+    { label: 'Customer', value: 'Customer' },
+    { label: 'Shipper', value: 'Shipper' }
+  ];
+  showSidebarOverlay: boolean = false;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -413,6 +418,10 @@ export class AppTopBarComponent implements OnDestroy {
     // Redirect to login page
     this.router.navigate(['/']);
   }
+  onCostCenterChange(value: string) {
+    
+    this.sharedService.changeCostCenter(value); // Update the service with the selected value
+  }
   handleThemeSetup(themes?: any): void {  
     const moduleName = this.router.url; // Current route  
     const fallbackTheme = "light"; // Default theme
@@ -526,7 +535,6 @@ this.existingThemes = updatedThemes;
   
 
  url :any;
-
   ngOnInit() { 
       this.roleService.roles$.subscribe((roles) => {
         this.roles = roles;
@@ -666,6 +674,7 @@ this.existingThemes = updatedThemes;
           OrderType: this.configDataBackup?.[0]?.OrderType,
           ShipMethod: this.configDataBackup?.[0]?.ShipMethod,
           CostCenter: this.configDataBackup?.[0]?.CostCenter,
+          Approver: this.getApproverValue(),
           "CreatedUser":  this.configDataBackup?.[0]?.CreatedUser,
           "UpdatedUser":  this.udetails?.user_id,
           "CreatedDate": this.configDataBackup?.[0]?.CreatedDate,
@@ -678,7 +687,11 @@ this.existingThemes = updatedThemes;
       }
     })
   }
-
+  getApproverValue(): string {
+    // Get the current value from the observable or local storage
+    return localStorage.getItem('freightQuoteApprover') || 'Shipper';
+  }
+  
 
   saveConfig() {
     this.xfservice.postMasters(this.ConfigKey, this.configFormData).subscribe(
@@ -1095,27 +1108,52 @@ this.existingThemes = updatedThemes;
     });
    
   }
-  saveregister(registerForm: any) {
-    if (registerForm.valid) {
-      this.regcomservise.saveCompany(this.newcompany).subscribe(
-        (data) => {
-          if(data.responseCode === 1000)
-          {
-            this.warningPopup.showWarning("Company Created Succesfully")
-          }
-          else {
-            this.warningPopup.showWarning("Failed to Create Company")
+  // saveregister(registerForm: any) {
+  //   if (registerForm.valid) {
+  //     this.regcomservise.saveCompany(this.newcompany).subscribe(
+  //       (data) => {
+  //         if(data.responseCode === 1000)
+  //         {
+  //           this.warningPopup.showWarning("Company Created Succesfully")
+  //         }
+  //         else {
+  //           this.warningPopup.showWarning("Failed to Create Company")
 
-          }
-        },
-        (error) => {
-          alert(error);
-          this.warningPopup.showWarning(error?.error?.message || error?.error);
+  //         }
+  //       },
+  //       (error) => {
+  //         alert(error);
+  //         this.warningPopup.showWarning(error?.error?.message || error?.error);
+  //       }
+  //     );
+  //   } else {
+  //     alert('Please fill out all required fields correctly.');
+  //   }
+  // }
+
+  saveCompany() {
+    this.regcomservise.saveCompany(this.newcompany).subscribe(
+      (data) => {
+        this.handleSidebarHide()
+        if(data.responseCode === 1000)
+        {
+          this.warningPopup.showWarning("Company Created Succesfully")
         }
-      );
-    } else {
-      alert('Please fill out all required fields correctly.');
-    }
+        else {
+          this.warningPopup.showWarning("Failed to Create Company")
+
+        }
+      },
+      (error) => {
+        alert(error);
+        this.warningPopup.showWarning(error?.error?.message || error?.error);
+      }
+    );
+  }
+
+
+  editCompany() {
+    this.handleSidebarHide()
   }
 
   transform(columns: any[]): any[] {
@@ -1161,5 +1199,12 @@ this.existingThemes = updatedThemes;
       console.error('Error during upload:', error);
    
     }
+  }
+
+  handleSidebarHide() {
+    this.isEditFlag = false;
+    this.showSidebarOverlay = false;
+    this.openRegisterFormDialog = false;
+    this.zIndexService.setZIndex(false);
   }
 }

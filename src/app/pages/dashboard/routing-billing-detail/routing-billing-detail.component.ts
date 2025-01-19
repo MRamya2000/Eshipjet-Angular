@@ -191,7 +191,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
             this.onCarrierChange(selectedCarrier);
             this.shipment.CarrierDetails.ServiceName = serviceName;
             // Update other fields
-            if (carrierName.toLowerCase() != 'other'){
+            if (selectedCarrier?.CarrierType.toLowerCase() != 'other'){
               this.shipment.CarrierDetails.ServiceName = this.carrierServiceData
                 .find(item => item.ServiceCode === this.shipment.CarrierDetails.ServiceName)?.ServiceCode;
             }
@@ -209,6 +209,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
 
             // Set data for additional options
             this.dataService.setRoutingAndBillingData(this.shipment);
+            this.sharedService.updatecarrierAdditionalOptionsFormData({"carrierData":  this.shipment?.CarrierDetails, "additionalFormData":this.additionalOptionsFormData});
             this.cdr.detectChanges(); // Ensure view updates
         }
 
@@ -276,7 +277,7 @@ onCarrierChange(event) {
   console.log(event);
   this.zone.run(() => {
     if (event != undefined) {
-      // this.shipment.CarrierDetails.ServiceName = null;
+      this.shipment.CarrierDetails.ServiceName = null;
       const CarrierName = event?.value?.CarrierName || event?.CarrierName;
       const CarrierType = this.carrierData.find(item=>item.CarrierName)?.CarrierType;
       this.shipment.CarrierDetails.CarrierType= CarrierType;
@@ -294,7 +295,6 @@ onCarrierChange(event) {
       const carrierDetails = this.carrierAccounts.find(item =>
         item.CarrierName == CarrierName && item.LocationId == this.xLocationId
       );
-      this.sharedService.updateCarrierDetails(carrierDetails);
       if (carrierDetails) {
         this.shipment.CarrierDetails.CarrierType = carrierDetails?.CarrierType || '';
         this.shipment.CarrierDetails.ShippingAccount = carrierDetails?.Account || '';
@@ -332,17 +332,36 @@ onCarrierChange(event) {
         this.shipment.CarrierDetails.BillingZipCode = '';
         this.shipment.CarrierDetails.BillingCountry = '';
       }
-
-      // Manually trigger change detection to update the UI
-      this.cd.detectChanges();
-      if (CarrierName?.toLowerCase() == 'other'){
-        this.carrierServiceInputFieldFlag = true;
+      this.sharedService.updateCarrierDetails(carrierDetails);
+      if (this.shipment.CarrierDetails.CarrierType?.toLowerCase() == 'other'){
+        this.selectedCarrierData = this.detailsData['Other']
         this.shipment.CarrierDetails.ServiceName = '';
+        this.additionalOptionsFormData.ApproveFreight = this.carrierConfigurationData.find(item=>item.CarrierName == CarrierName)?.ApproveFreight;
+        if(!this.additionalOptionsFormData?.FreightApprovalStatus){
+          this.additionalOptionsFormData.FreightApprovalStatus = 'NA';
+        }
+        if(!this.shipment?.CarrierDetails?.Freight){
+          this.shipment.CarrierDetails.Freight = '';
+        }
+        this.carrierServiceInputFieldFlag = true;
       }else{
         this.carrierServiceInputFieldFlag = false;
       }
+      this.sharedService.updatecarrierAdditionalOptionsFormData({"carrierData":  this.shipment?.CarrierDetails, "additionalFormData":this.additionalOptionsFormData});
+      // Manually trigger change detection to update the UI
+      this.cd.detectChanges();
     }
   });
+}
+
+onFreightChange(){
+  this.sharedService.updatecarrierAdditionalOptionsFormData({"carrierData":  this.shipment?.CarrierDetails, "additionalFormData":this.additionalOptionsFormData});
+  const matchedCarrier = this.Original_LocationMasterData.carrierconfiguration.find(item=>item.CarrierName == this.shipment?.CarrierDetails?.Carrier?.CarrierName);
+  if(this.shipment?.CarrierDetails?.Freight > matchedCarrier.FreightThresoldValue){
+    this.additionalOptionsFormData.FreightApprovalStatus = 'Pending';
+  }else{
+    this.additionalOptionsFormData.FreightApprovalStatus = 'NA';
+  }
 }
 
   onIconClick(event: any, fieldData: any) {

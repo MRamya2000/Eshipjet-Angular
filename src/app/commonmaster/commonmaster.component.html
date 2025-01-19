@@ -27,7 +27,7 @@
     </div>
     </div>
     <app-config-table *ngIf="isDataLoaded" [displayedData]="masterPageData" [columns]="finalColumns" [MasterFlag]="true" [MasterButtonLabel]="MasterButtonLabel"
-      [sharedViewFunction]="editMasterPageData.bind(this)" [ConfigKey]="ConfigKey"></app-config-table>
+      [sharedViewFunction]="editMasterPageData.bind(this)" [sharedImageViewFunction]="viewImageMasterPageData.bind(this)" [ConfigKey]="ConfigKey"></app-config-table>
   </div>
 </div>
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>
@@ -59,6 +59,7 @@
                 </div>
               </div>
             </div>
+            
           <div class = "fields-container" >
             <div class="fieldItem" [ngClass]='field?.cls' *ngFor = "let field of rec.masterFormFields">
               <label [ngClass]='field?.labelClass' for={{field?.name}}>{{field?.label}}</label>
@@ -81,10 +82,27 @@
               <p-inputSwitch *ngIf = "field?.type == 'inputSwitch'" name={{field?.name}} id = "[field?.name]" [(ngModel)]="masterFormData[field?.name]"></p-inputSwitch>
               <!-- <p-colorPicker  *ngIf = "field?.type == 'colorPicker'" name={{field?.name}} id = "[field?.name]" [(ngModel)]="masterFormData[field?.name]"></p-colorPicker> -->
               
-              <input class="color-picker-field" *ngIf = "field?.type == 'colorPicker'" [style.background]="masterFormData[field?.name]" [(colorPicker)]="masterFormData[field?.name]" 
-              [(ngModel)]="masterFormData[field?.name]"/>
+              <input 
+              *ngIf="field?.type == 'imageUpload'" 
+              type="file" 
+              accept="image/*" 
+              name="{{field?.name}}" 
+              (change)="onImageUpload($event, field?.name)" 
+              pInputText
+            />
             
+           <!-- Span to trigger the modal for viewing the image -->
+<span 
+*ngIf="uploadedImageUrls[field?.name]" 
+class="view-image-trigger" 
+(click)="openImageModal(uploadedImageUrls[field?.name])"
+>
+View Image
+</span>
+            
+
               <p-calendar *ngIf = "field?.type == 'date'" name={{field?.name}}  [(ngModel)]="masterFormData[field?.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay"  ></p-calendar>
+             
               <p-dropdown [filter]="true" placeholder="Select" *ngIf="field?.type == 'dropdown'" name={{field?.name}} [options]="field?.options" optionValue = {{field?.optionValue}} optionLabel = {{field?.optionLabel}} [(ngModel)]="masterFormData[field?.name]" [disabled]="(field.editDisable && isEditFlag)" (onChange)="onDropdownChange($event,field)" #commonMasterDropdown  (onHide)="commonMasterDropdown.filterValue=''"></p-dropdown>
             </div>
             <!-- <input id="length" type="number" min="0" max="999" pInputText [(ngModel)]="dimensionForm.Length" placeholder="L"  (input)="dimensionOnInputChange('Length')"  (keypress)="validateInput($event)"  /> -->
@@ -216,3 +234,33 @@
 
 <app-warning-popup></app-warning-popup>
 <app-confirm-popup></app-confirm-popup>
+
+
+<p-dialog  [(visible)]="isImageModalVisible" showheader="false" closeIcon="false" [modal]="true"
+    [baseZIndex]="1000" position="center" [style]="{'width': '45%', 'height': '40vh','overflow':'hidden !important'}" styleClass="shipHistoryPopup">
+
+    <ng-template pTemplate="header">
+        <div #sidebarContent>
+            <div class="siderbar-header-container">
+                <button class="btn btnDefault text-xl"
+                style="cursor: pointer; background: none; border: none; color: #020101;"
+                (click)="isImageModalVisible = false">
+                <i class="pi pi-chevron-left" style="margin-right: 5px;"></i>
+                Back
+                </button>
+                <div class="close-icon-container" (click)="isImageModalVisible = false">
+                    <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+                </div> 
+            </div>
+        </div>
+    </ng-template>
+
+    <div class="row p-3 dynamicHeight" style="margin-top: -15px;">
+      <img 
+      *ngIf="currentImageUrl" 
+      [src]="currentImageUrl" 
+      alt="Uploaded Image" 
+      style="width: 100%;"
+    />
+   </div>
+</p-dialog>

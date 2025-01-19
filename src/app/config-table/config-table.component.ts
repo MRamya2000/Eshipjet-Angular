@@ -1,7 +1,11 @@
-import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation,EventEmitter,Output } from '@angular/core';
+import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation,EventEmitter,Output, ViewChild } from '@angular/core';
 import { ZIndexService } from '../services/zindex.service';
 import { Router } from '@angular/router';
 import { ThemeService } from '../theme.service';
+import { UserDataService } from '../services/user-data.service';
+import { ERPSHIPService } from '../erpship.service';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
+import { ShipNowService } from '../services/ship-now/ship-now.service';
 
 @Component({
   selector: 'app-config-table',
@@ -10,6 +14,8 @@ import { ThemeService } from '../theme.service';
   encapsulation: ViewEncapsulation.None
 })
 export class ConfigTableComponent {
+  userContext: any;
+  selectedRecordDetails: any;
 closeDisplayBuyPopup() {
 this.displaySidebarNotes = false;
 }
@@ -26,9 +32,13 @@ throw new Error('Method not implemented.');
   @Input() refreshPaginator: boolean = true;
   
   @Input() sharedViewFunction!: (data: any) => void;
+  @Input() sharedImageViewFunction!: (data: any,type:any) => void;
+
   @Input() OpenStatusbar!:(shipRequest: any)=> void;
   @Input() sharedShipFunction!: (data: any) => void;
   @Output() pageRangeChangeToParent = new EventEmitter<{ start: number; end: number }>();
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
+
   page: number = 0; // Current page index
   rows = 50;
   displayedArray: any;
@@ -37,9 +47,16 @@ throw new Error('Method not implemented.');
  displaySidebarNotes : boolean = false;
  isQuickShipPage: boolean = false;
  currentTheme : any;
- constructor(private zIndexService : ZIndexService,private router: Router,private themeService: ThemeService){}
+ constructor(private zIndexService : ZIndexService,
+  private router: Router,
+  private themeService: ThemeService,
+  private userdata: UserDataService, 
+  private shipNowService: ShipNowService,
+  private xfservice: ERPSHIPService){}
  isDarkTheme : boolean = false;
  ngOnInit(){
+
+  this.userContext = this.userdata.getDecryptedCookie('usercontext');
   this.router.events.subscribe(() => {
     this.isQuickShipPage = this.router.url === '/home/quickShip';
   });
@@ -85,7 +102,6 @@ throw new Error('Method not implemented.');
   if (changes['displayedData'] && this.displayedData) {
     this.updateDisplayedData()
     // console.log(this.displayedData)
-
   }
   
 }
@@ -93,16 +109,21 @@ throw new Error('Method not implemented.');
 viewNotes(rowData)
 {
 this.zIndexService.setZIndex(true);
-//  console.log(rowData);
- this.displaySidebarNotes = true;
-
+this.displaySidebarNotes = true;
+this.selectedRecordDetails = rowData;
+if(!this.selectedRecordDetails?.Notes){
+  this.selectedRecordDetails.Notes = [];
+}
+this.selectedRecordDetails?.Notes.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
-  getValueFromPath(
-    object: any,
-    path: string,
-    defaultValue: any = undefined
-  ): any {
+getValueFromPath(
+  object: any,
+  path: string,
+  defaultValue: any = undefined
+): any {
+  
+  try {
     const data = path
       .split('.')
       .reduce((o, i) => {
@@ -118,7 +139,12 @@ this.zIndexService.setZIndex(true);
         return o[i] !== undefined ? o[i] : defaultValue;
       }, object);
     return data;
+  } catch (error) {
+    console.error('Error accessing path:', path, 'Error:', error);
+    return defaultValue;
   }
+}
+
   
   getValueFromPathShipping(data: any) {
     // console.log(data);
@@ -140,10 +166,13 @@ this.zIndexService.setZIndex(true);
     if(this.totalRecordsFilter){
       this.totalRecords=this.totalRecordsFilter;
       this.displayedArray=this.displayedData;
+      console.log(" this.displayedArray", this.displayedArray);
     }else{
       const start = this.page * this.rows;
       const end = Math.min(this.displayedData.length, start + this.rows);
       this.displayedArray = this.displayedData.slice(start, end);
+      console.log(" this.displayedArray", this.displayedArray);
+
       this.totalRecords=this.displayedData.length;
     }
   }
@@ -158,14 +187,21 @@ this.zIndexService.setZIndex(true);
   onPageRangeChange(event: { start: number; end: number }) {
     this.pageRangeChangeToParent.emit(event);
   }
-  callParentView(shipRequest: any) {
+  callParentView(shipRequest: any, image?: any): void {
     console.log("columns",this.columns);
 
     if (this.sharedViewFunction) {
       this.sharedViewFunction(shipRequest);
     }
   }
-  
+
+  callImageView(shipRequest: any, image?: any): void {
+    console.log("columns",this.columns);
+
+    if (this.sharedImageViewFunction) {
+      this.sharedImageViewFunction(shipRequest,image);
+    }
+  }
   callParentOpenStatusbar(data){
     if(data?.HeaderInfo?.Status=='Open'){
       return;
@@ -176,10 +212,11 @@ this.zIndexService.setZIndex(true);
 
   }
   callParentShip(data){
+    console.log(data);
     if (this.sharedShipFunction) {
       this.sharedShipFunction(data); 
     }
-
+    this.sharedShipFunction(data); 
   }
     
   @HostListener('window:resize', ['$event'])
@@ -247,10 +284,7 @@ this.zIndexService.setZIndex(true);
   closeSidebar()
   {
     this.displaySidebarNotes = false;
-    setTimeout(() => {
-      this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
-  }, 1500); // 1500 milliseconds = 1.5 seconds
-
+    this.zIndexService.setZIndex(false);
   }
 
   selectedNoteType: string | null = null; // Holds the selected note type
@@ -279,17 +313,18 @@ loadHistoryNotes() {
 
 // Function to save current notes (could be connected to a service)
 saveNotes() {
-  if (this.currentNote.trim() && this.selectedNoteType) {
+  if (this.currentNote.trim()) {
     const newNote = {
-      date: new Date().toISOString().split('T')[0],
-      name: 'Current User', // This would usually be the logged-in user's name
+      date: new Date().toISOString(),
+      name: this.userContext.body.user_id,
       notes: this.currentNote
     };
-    this.historyNotes.push(newNote);
+    this.selectedRecordDetails.Notes.unshift(newNote);
+    this.updateShipRequest(this.selectedRecordDetails)
     this.currentNote = ''; // Clear the current note input
     this.selectedNoteType = null; // Reset the note type selection
   } else {
-    alert('Please enter a note and select a note type');
+    this.warningPopup.showWarning('Please enter a note');
   }
 }
 
@@ -298,4 +333,62 @@ cancel() {
   this.currentNote = '';
   this.selectedNoteType = null;
 }
+
+updateShipRequest(details) {
+  if (this.ConfigKey != 'orders') {
+    this.xfservice.saveShipRequest(details).subscribe(
+      {
+        next: (response) => {
+        },
+        error: (err) => {
+          this.selectedRecordDetails.Notes.shift();
+          this.warningPopup.showWarning('Failed to save notes');
+        },
+      });
+  }
+  else if (this.ConfigKey == 'orders') {
+    this.shipNowService.sendShipRequestCarrier(details).subscribe({
+      next: (response) => {
+      },
+      error: (err) => {
+        this.selectedRecordDetails.Notes.pop();
+        this.warningPopup.showWarning('Failed to save notes');
+      },
+    });
+  }
+}
+
+checkArrayValueFromPath(
+  object: any,
+  path: string,
+  defaultValue: any = undefined
+): any {
+
+  try {
+    const data = path
+      .split('.')
+      .reduce((o, i) => {
+        if (o === undefined || o === null) {
+          return defaultValue;
+        }
+        const match = i.match(/^(.+?)\[(\d+)\]$/); // Check if key is an array index
+        if (match) {
+          // If it's an array index
+          const [_, arrayKey, index] = match;
+          return o[arrayKey]?.[parseInt(index)] ?? defaultValue;
+        }
+        return o[i] !== undefined ? o[i] : defaultValue;
+      }, object);
+    if (data && data.length > 0) {
+      return true;
+    }
+    else {
+      return false;
+    }
+  } catch (error) {
+    console.error('Error accessing path:', path, 'Error:', error);
+    return false;
+  }
+}
+
 }

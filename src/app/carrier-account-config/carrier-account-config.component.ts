@@ -14,6 +14,7 @@ import * as XLSX from 'xlsx';
 import { CookieService } from 'ngx-cookie-service';
 import _ from 'lodash';
 import { Location } from '@angular/common';
+import { ShipToComponent } from '../popup/ship-to/ship-to.component';
 
 @Component({
   selector: 'app-carrier-account-config',
@@ -30,6 +31,8 @@ export class CarrierAccountConfigComponent {
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
   @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
   @ViewChild('filterOverlay') filterOverlay: OverlayPanel;
+    @ViewChild(ShipToComponent) shipToPopup: ShipToComponent;
+  
 
   carrierAccountImport: boolean = false;
 
@@ -80,15 +83,20 @@ export class CarrierAccountConfigComponent {
   , { label: 'LTL', value: 'LTL' }
   , { label: 'Parcel', value: 'Parcel' }
   , { label: 'TL', value: 'TL' }
-
+  , { label: 'Other', value: 'Other' }
 ];
-
 labelTypeOptions=[
   {label:'ZPLII', value:'ZPLII'},
   {label:'EPL2', value:'EPL2'},
   {label:'PDF', value:'PDF'},
   {label:'PNG', value:'PNG'}
 ]
+ApproveFreightOptions=[
+  {label:'Yes', value:'Yes'},
+  {label:'No', value:'No'}
+]
+formTabs= [{name:'CarrierInfo', header: 'Carrier Info'},
+          {name:'AdditionalInfo', header: 'Additional Info'}]
   columns = [
     {
       header: 'Location Name',
@@ -177,6 +185,14 @@ labelTypeOptions=[
       datatype: 'string',
     },
     {
+      header: 'Freight Quote',
+      fieldName: 'IsFreightApproval',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
       header: 'Status',
       fieldName: 'IsActive',
       fieldType: 'inputSwitch',
@@ -211,6 +227,78 @@ labelTypeOptions=[
     {
       header: 'Manual Rates',
       fieldName: 'ManualRates',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Contact',
+      fieldName: 'Address.Contact',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Company',
+      fieldName: 'Address.Company',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Phone',
+      fieldName: 'Address.Phone',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Address Line1',
+      fieldName: 'Address.AddressLine1',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Address Line2',
+      fieldName: 'Address.AddressLine2',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'City',
+      fieldName: 'Address.City',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'State',
+      fieldName: 'Address.State',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'ZipCode',
+      fieldName: 'Address.ZipCode',
+      fieldType: 'inputSwitch',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Country',
+      fieldName: 'Address.Country',
       fieldType: 'inputSwitch',
       editable: false,
       visible: false,
@@ -250,6 +338,8 @@ labelTypeOptions=[
   filteredLocationId: string;
   masterEditAccessFlag: any;
   MasterButtonLabel = 'View';
+  AddressPopupVisible: boolean;
+  showSidebarDialogOverlay: boolean;
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -301,8 +391,7 @@ labelTypeOptions=[
         "location",
         "countrylist",
         "costcenter",
-        'carriers'
-        
+        'carriers',
       ]
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
@@ -363,7 +452,21 @@ labelTypeOptions=[
     this.addcarrierAccountFlag = true;
     this.showSidebarOverlay = true;
     this.carrierAccountsFormData = JSON.parse(JSON.stringify(data));
+    if(!this.carrierAccountsFormData?.Address){
+      this.carrierAccountsFormData.Address={
+        "Contact": '',
+        "Company": '',
+        "Phone": '',
+        "AddressLine1": '',
+        "AddressLine2": '',
+        "City": '',
+        "State": '',
+        "ZipCode": '',
+        "Country": '',
+      }
+    }
   }
+  
   downloadFile(): void {
     alert('DOWNLAOD STARTED');
   }
@@ -444,6 +547,19 @@ labelTypeOptions=[
         'ServiceCoverage':'Domestic',
         'IsActive':true,
       }],
+      "Address":{
+        "Contact": '',
+        "Company": '',
+        "Phone": '',
+        "AddressLine1": '',
+        "AddressLine2": '',
+        "City": '',
+        "State": '',
+        "ZipCode": '',
+        "Country": '',
+      },
+      "ApproveFreight": '',
+      "FreightThresoldValue":'',
       "IsActive": true,
       "CreatedUser": this.userContext.body.user_id,
       "UpdatedUser": this.userContext.body.user_id,
@@ -742,5 +858,25 @@ labelTypeOptions=[
         this.carrierAccountData = this.carrierAccountDataBackup
       } 
     });
+  }
+
+  onAddressPopUpHide(event: any) {
+    this.showSidebarDialogOverlay = false;
+    this.AddressPopupVisible = false;
+  }
+
+  addAddress(){
+    this.AddressPopupVisible = true;
+    this.showSidebarDialogOverlay = true;
+  }
+
+  hasAddressData() {
+    const address = this.carrierAccountsFormData?.Address;
+    if(address){
+      return Object?.values(address)?.some(field => {
+        return typeof field === 'string' && field?.trim() !== '';
+      });
+    }
+    return false;
   }
 }

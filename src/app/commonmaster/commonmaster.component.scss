@@ -1456,3 +1456,18 @@ width: 30% !important;
   border-radius: 22px !important;
   padding: 4px !important;
 }
+.image-preview {
+  max-width: 100px;
+  max-height: 100px;
+  margin-top: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+:host ::ng-deep .siderbar-header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 20px !important;
+  padding-left: 4px !important;
+}

@@ -41,6 +41,7 @@ import { ShippingChargesService } from '../services/shipping-charges.service';
 import { ShipRequestToShipRequestModalService } from '../services/ship-now/shipRequestToShipRequestModal.service';
 import { ShipmentGeneratePDFService } from '../services/shipment_generate_PDF.service';
 import { SharedPdfService } from '../shared/shared-pdf.service';
+import { SharedService } from '../services/ship-now/shared.service';
 (pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 interface ModuleConfig {
   [key: string]: string[];
@@ -172,13 +173,14 @@ export class ShipRequestComponent implements OnInit {
       datatype: 'string',
     },
     {
-      header: 'Status',
-      fieldName: 'HeaderInfo.Status',
+      header: 'Quote Status',
+      fieldName: 'HeaderInfo.QuoteStatus',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
       datatype: 'string',
     },
+  
     {
       header: 'Ship To Contact',
       fieldName: 'ShipTo.CONTACT',
@@ -269,6 +271,14 @@ export class ShipRequestComponent implements OnInit {
       datatype: 'string',
     },
     {
+      header: 'Status',
+      fieldName: 'HeaderInfo.Status',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
       header: 'Order Type',
       fieldName: 'HeaderInfo.DocumentType',
       fieldType: 'Textbox',
@@ -279,6 +289,14 @@ export class ShipRequestComponent implements OnInit {
     {
       header: 'RFID',
       fieldName: 'HeaderInfo.Rfid',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Notes',
+      fieldName: 'Notes',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -361,7 +379,8 @@ export class ShipRequestComponent implements OnInit {
     private sanitizer:DomSanitizer,
     private freightService : ShippingChargesService,
     private orderService: OrderService,
-    private sharedPdfService : SharedPdfService
+    private sharedPdfService : SharedPdfService,
+    private SharedService : SharedService
 
 
   ) {
@@ -382,18 +401,27 @@ export class ShipRequestComponent implements OnInit {
   }
 
   viewShipNow(shipRequest) {
-    shipRequest.isFooterEnabled = false;
-    this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
-    this.rowDataService.setShipFromData(shipRequest);
-    this.router.navigate(['/home/shipnow'], {
-      state: { data: JSON.stringify(shipRequest) },
-    });
+    if(shipRequest.HeaderInfo.DocumentType === 'Freight Quote Order')
+      {
+        this.SharedService.setFreightSubmission(true); 
+        this.edit(shipRequest);
+      }
+      else{
+        shipRequest.isFooterEnabled = false;
+        this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
+        this.rowDataService.setShipFromData(shipRequest);
+        this.router.navigate(['/home/shipnow'], {
+          state: { data: JSON.stringify(shipRequest) },
+        });
+      }
   }
 
   //Action from Table
   edit(shipRequest) {
     this.ShipRequestDataConfigService.setData(shipRequest.id);
-    this.router.navigate(['/home/shiprequestmodal']);
+   this.router.navigate(['/home/shiprequestmodal'], {
+    state: { freightSubmission: true }
+  });
   }
 
   status(shipRequest) {
@@ -620,6 +648,36 @@ export class ShipRequestComponent implements OnInit {
           this.viewShipRequest(shipRequest);
         },
       },
+      {
+        label: 'Edit',
+        command: () => {
+          this.edit(shipRequest);
+        },
+      },
+      {
+        label: 'Copy',
+        command: () => {
+          this.copy(shipRequest);
+        },
+      },
+      {
+        label: 'Delete',
+        command: () => {
+          this.delete(shipRequest);
+        },
+      },
+      {
+        label: 'Ship Request',
+        command: () => {
+          this.print(shipRequest);
+        },
+      },
+    ];
+  };
+
+  generateOpenItemsFreight  = (shipRequest) => {
+    // this.cdr.detectChanges();
+    return [
       {
         label: 'Edit',
         command: () => {
@@ -1128,10 +1186,16 @@ export class ShipRequestComponent implements OnInit {
           details.HeaderInfo.LocationName = locationDetails?.LocationName || null;
 
           // Handling Status and Open/Close logic
-          if (details?.HeaderInfo?.Status === 'Open') {
+          if (details?.HeaderInfo?.Status === 'Open'  && details.HeaderInfo.DocumentType !== 'Freight Quote Order') {
             details.items = this.generateOpenItems(details);
             details.isOpenStatus = true;
-          } else {
+          } 
+          else  if (details?.HeaderInfo?.Status === 'Open' && details.HeaderInfo.DocumentType === 'Freight Quote Order') {
+            details.items = this.generateOpenItemsFreight(details);
+            details.isOpenStatus = true;
+          } 
+          
+          else {
             details.items = this.generateItems(details);
             details.isOpenStatus = false;
           }

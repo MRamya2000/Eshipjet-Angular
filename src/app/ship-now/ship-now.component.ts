@@ -115,6 +115,11 @@ export class ShipNowComponent {
   selectedTabIndex = 0;
   ConfigKey = 'shipnow';
   saveShipmentBtnName = 'Save';
+  shipNowBtnFlag: boolean = true;
+  ApproveFreightConfirmFieldsData= { email:'', UpgradeReason:'Urgent Delivery Customer Request Lost Package Priority Upgrade Other', UpgradeDescription: '', name:''};
+  ApproveFreightPopUpVisible: boolean = false;
+  ApproveFreightConfirmInvalidEmail: boolean = false;
+  shipmentPayload: any;
 
   mandatoryTabs = ['Ship From / To', 'Routing & Billing Details', 'Pack', 'Additional Info', 'International Details', 'Charges', 'Documents', 'Track']
   tabs = [
@@ -472,6 +477,7 @@ export class ShipNowComponent {
     if (fromURL === 'shiprequest') {
       this.migrateTab("Pack");
     }
+    this.carrierOnChange();
   }
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['shipment'] && this.shipment) {
@@ -560,6 +566,12 @@ export class ShipNowComponent {
     if (!formValues?.Packages && type=='GetShippingRate') {
       this.warningPopup.showWarning('Please create a package in the packs tab.');
       return false;
+    }
+    if (formValues?.CarrierDetails?.CarrierType.toLowerCase() == 'other' && type=='GetShippingRate') {
+      if(!formValues?.CarrierDetails?.Freight){
+        this.warningPopup.showWarning('Please Enter the Freight.');
+        return false;
+      }
     }
     if (formValues?.IsDutiable && type!='GetShippingRate' && type!='saveShipment') {
       if (!this.validateInternationalForm(formValues)){
@@ -1322,7 +1334,6 @@ export class ShipNowComponent {
               ...additionalInfoData,
               IsDutiable
             },
-            
             Packages:[...packNowData],
             InternationalDetails: IsDutiable ? this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}):{},
           },
@@ -1330,6 +1341,20 @@ export class ShipNowComponent {
       if(this.frieghtShopParams.shipment.Packages.length === 0) {
           this.warningPopup.showWarning('Please create package');
           return;
+        }
+        if (routingAndBillingData?.CarrierDetails?.CarrierType.toLowerCase() == 'other') {
+          this.frieghtShopParams.shippingCharges =[
+            {
+                "description": "Discount Freight",
+                "amount":  routingAndBillingData?.CarrierDetails?.Freight,
+                "currency": "USD"
+            },
+            {
+                "description": "Published Freight",
+                "amount": routingAndBillingData?.CarrierDetails?.Freight,
+                "currency": "USD"
+            },
+        ]
         }
         this.isFreightShopLastCarrierCall = false;
         await this.UtilityServices.makeFreightShopAPICall(this.frieghtShopParams).then(rateAllrResponse => {
@@ -1996,6 +2021,7 @@ if (dashboardData?.ConsolidationId) {
       ShipToCountry: routingAndBillingData?.CarrierDetails?.ShipToCountry ?? '',
       ERPCarrierID: routingAndBillingData?.CarrierDetails?.ERPCarrierID ?? '',
       MeterId: routingAndBillingData?.CarrierDetails?.MeterId ?? '',
+      Freight: routingAndBillingData?.CarrierDetails?.Freight ?? '',
     };
     let ShipFrom = returnLableFlag ? returnLabelPopupData : {
       COMPANY: shipToFromData?.ShipFrom?.COMPANY ?? null,
@@ -2049,7 +2075,92 @@ if (dashboardData?.ConsolidationId) {
   saveShipment(){
    let  payload = this.makePayload(true);
    if (this.validateForm(payload, 'saveShipment')){
-   this.prepareAndSendShipRequest(payload, 'Open')
+    if(!this.shipNowBtnFlag){
+      this.ApproveFreightPopUpVisible = true;
+      this.shipmentPayload = payload;
+    }
+    else{
+      this.prepareAndSendShipRequest(payload, 'Open');
+    }
    }
+
   }
+
+  carrierOnChange(){
+    this.sharedService.carrierAdditionalOptionsFormData$.subscribe(details => {
+      if(details){
+        if(details?.carrierData?.Carrier.CarrierType=="Other"){
+          if(details?.additionalFormData?.ApproveFreight == 'Yes'){
+            const matchedCarrier = this.Original_LocationMasterData.carrierconfiguration.find(item=>item.CarrierName == details?.carrierData?.Carrier.CarrierName);
+            if(details?.carrierData?.Freight  > matchedCarrier.FreightThresoldValue){
+              if(details?.additionalFormData?.FreightApprovalStatus != 'Approved' ){
+                this.shipNowBtnFlag = false;
+              const costCentreDetails = this.Original_LocationMasterData?.costcenter.find(item=> 
+                item.description == details?.carrierData?.CostCenter);
+              this.ApproveFreightConfirmFieldsData.email = costCentreDetails?.manageremail;
+              this.ApproveFreightConfirmFieldsData.name = costCentreDetails?.managername;
+              this.ApproveFreightConfirmFieldsData.UpgradeDescription=details?.additionalFormData?.Reason;
+              }
+              else if(details?.additionalFormData?.FreightApprovalStatus == 'Approved') {
+              this.shipNowBtnFlag = true;
+              }
+            }else{
+              this.shipNowBtnFlag = true;
+            }
+          }
+          else if(details?.additionalFormData?.ApproveFreight == 'No'){
+            this.shipNowBtnFlag = true;
+          }
+        }
+      }
+    }
+  )
+  }
+
+  ApproveFreightConfirm() {
+    let { email } = this.ApproveFreightConfirmFieldsData,
+      { xLocationId } = this.Original_LocationMasterData,
+      emailValid = email.match(
+        /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+      );
+    let payload = {
+      "locationid": xLocationId,
+      "toemail": [
+        {
+          "email": email
+        }
+      ],
+      "emailtype": "",
+      "name": this.ApproveFreightConfirmFieldsData.name,
+      "UpgradeReason": this.ApproveFreightConfirmFieldsData.UpgradeReason,
+      "UpgradeDescription": this.ApproveFreightConfirmFieldsData.UpgradeDescription,
+      "documentnumber": this.shipmentPayload?.HeaderInfo?.DocumentNumber
+    };
+    if (emailValid) {
+      this.ApproveFreightConfirmInvalidEmail = false;
+      this.ApproveFreightPopUpVisible = false;
+      this.shipNowService.sendMail(payload).subscribe(
+        {
+
+          next: (response) => {
+            if (response.status === 'Error') {
+              const errorMessage = response.Errors
+                ? response.Errors.join(', ')
+                : 'Unknown error occurred.';
+              this.warningPopup.showWarning(errorMessage);
+              return;
+            }
+          },
+          error: (err) => {
+            console.error('Error in sendmail API call:', err);
+            this.warningPopup.showWarning(`Error processing sendmail request. Please try again.`);
+          },
+        });
+      this.prepareAndSendShipRequest(this.shipmentPayload, 'Open');
+    } else {
+      this.ApproveFreightConfirmInvalidEmail = true;
+    }
+    this.ApproveFreightPopUpVisible = false; 
+  }
+
 }

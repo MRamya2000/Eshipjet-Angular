@@ -144,7 +144,15 @@ export const productsMaster = {
         "editable": false,
         "visible": true,
         "datatype": "string"
-      }
+      },
+      {
+        "header": "View Image",
+        "fieldName": "viewimage",
+        "fieldType": "imageUpload",
+        "editable": false,
+        "visible": true,
+        "datatype": "string"
+      },
     ],
     
     mandatoryColumns: [
@@ -157,7 +165,9 @@ export const productsMaster = {
       'Dimensions',
       'Harmonized Code',
       'Status',
-      'Country of MFR'
+      'Country of MFR',
+      'View Image'
+
     ],
     thumbnailDetails: {
       Title: 'Products',
@@ -322,13 +332,19 @@ export const productsMaster = {
             optionValue: "value",
           },
           {
+            name: "Upload Image",
+            label: 'Upload Image',
+            type: "imageUpload",
+            optionLabel: "label",
+            optionValue: "value",
+          },
+          {
             name: "IsActive",
             label: 'Status',
             type: 'inputSwitch',
             cls: 'switchCls switchlabel',
             valueType:'boolean'
-          },
-          
+          }
         ]
       }],
     popupAddFormHeader: "Add Product",

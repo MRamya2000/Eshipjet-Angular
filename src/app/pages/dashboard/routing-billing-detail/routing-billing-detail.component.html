@@ -49,9 +49,9 @@
          <!-- Carrier ID Input -->
          <div class="col-4 pt-0">
           <div class="grid">
-            <div class="form-group col-5">
+            <div class="col-5">
               <label for="Freight">Freight</label>
-              <input  id="Freight" type="number" step="0.1" (keypress)="validateInput($event)"  min="0" pInputText class="form-control" [disabled]="disableFieldsFlag" />
+              <input  id="Freight" type="number" step="0.1" name="Freight" [(ngModel)]="shipment.CarrierDetails.Freight" (input)="onFreightChange()"  (keypress)="validateInput($event)"  min="0" pInputText class="form-control" [disabled]="disableFieldsFlag" />
             </div>
 
             <div class="form-group col-4">
@@ -273,7 +273,7 @@
               <i [ngClass]="field?.actionCls" *ngIf = "field?.action" (click)="onIconClick($event,field)" class="fa fa-2x fa-pencil-square-o" style="font-size: 1.5rem"></i>
             </div>
             <p-calendar appendTo="body" [disabled]="disableFieldsFlag" *ngIf = "field.type == 'date'" name={{field.name}} [(ngModel)]="additionalOptionsFormData[field.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay" [minDate]="todayDate" ></p-calendar>
-            <p-dropdown appendTo="body" [disabled]="disableFieldsFlag" appendTo="body" [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'" name={{field.name}} [options]="field.options" [(ngModel)]="additionalOptionsFormData[field.name]" (onChange)="onAddDetailsDropdownChange($event,field)" #fieldDropdown  (onHide)="fieldDropdown.filterValue=''"></p-dropdown>
+            <p-dropdown appendTo="body" [disabled]="disableFieldsFlag || field.isDisable " appendTo="body" [filter]="true" placeholder="Select" *ngIf="field.type == 'dropdown'" name={{field.name}} [options]="field.options" [(ngModel)]="additionalOptionsFormData[field.name]" (onChange)="onAddDetailsDropdownChange($event,field)" #fieldDropdown  (onHide)="fieldDropdown.filterValue=''"></p-dropdown>          
           </div>
         </div>
         <div *ngIf = "selectedCarrierData.length == 0" class="routeBill" ></div>

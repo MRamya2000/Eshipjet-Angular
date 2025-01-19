@@ -565,7 +565,7 @@
 ::ng-deep .contact-info-card .p-card .p-card-body {
   background: #fff !important;
   border-radius: 4px !important;
-  height: 293px;
+  height: auto !important;
   padding: 0.5rem !important;
   padding-left: 15px !important;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -574,7 +574,7 @@
 ::ng-deep .address-info-card .p-card .p-card-body {
   background: #fff !important;
   border-radius: 4px !important;
-  height: 368px;
+  height: auto !important;;
   padding: 0.5rem !important;
   padding-left: 15px !important;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);

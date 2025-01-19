@@ -1,0 +1,150 @@
+:host ::ng-deep .freight-main-table {
+    border-collapse: collapse !important;
+    width: 50vw !important;
+    background-color: white !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 5px !important;
+    overflow: hidden !important;
+    flex: 1 1 auto;
+}
+
+/* Table Header Styles */
+:host ::ng-deep .freight-main-table thead th {
+    // background-color: #005377 !important;
+    /* Dark Blue */
+    color: white !important;
+    font-weight: bold !important;
+    text-align: left !important;
+    padding: 20px !important;
+    font-size: 14px !important;
+    border-bottom: 1px solid #ddd !important;
+    background-color: #fff !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Table Row Backgrounds */
+:host ::ng-deep .freight-main-table tbody tr:nth-child(odd) {
+    background-color: #fff !important;
+    /* Light Gray */
+}
+
+:host ::ng-deep .freight-main-table tbody tr:nth-child(even) {
+    background-color: #fff !important;
+    /* Slightly Darker Gray */
+}
+
+
+/* Optional Padding for Readability */
+:host ::ng-deep .freight-main-table th,
+:host ::ng-deep .freight-main-table td {
+    padding: 12px !important;
+}
+
+/* Align Header Text */
+:host ::ng-deep .freight-main-table thead th {
+    text-align: left !important;
+}
+
+
+:host ::ng-deep th,
+td {
+    max-width: max-content !important;
+
+}
+
+::ng-deep p-dialog {
+    overflow: hidden !important;
+}
+
+
+/* Remove borders from the table */
+.freight-main-table {
+    border: none !important;
+  }
+  
+  .freight-main-table th,
+  .freight-main-table td {
+    border: none !important;
+  }
+  
+  /* Add alternative row colors */
+  
+  
+  /* Optional: Add padding for better readability */
+  ::ng-deep .freight-main-table th,
+  .freight-main-table td {
+    padding: 10px;
+  }
+
+
+  .header-border {
+    border-bottom: 3px solid #E0E0E0; 
+    background-color: #f9f9f9; 
+    padding: 10px; 
+  }
+
+  // ::ng-deep .freight-main-table tr:nth-child(odd) {
+  //   background-color: #eeedf3 !important; /* White for odd rows */
+  // }
+  
+  /* Optional: Add padding for better readability */
+  ::ng-deep .freight-main-table th,
+  .freight-main-table td {
+    padding: 10px;
+  }
+  
+  ::ng-deep .freight-main-table .alt-row {
+    background-color: grey !important;
+  }
+  
+  /* Style for Open Status */
+.open-status {
+    color: #e74c3c; /* Red */
+  }
+  
+  /* Style for Submitted Status */
+  .submitted-status {
+    color: #f39c12; /* Orange */
+  }
+  
+  /* Style for Received Status */
+  .received-status {
+    color: #2ecc71; /* Green */
+  }
+  
+  /* Style for Approved Status */
+  .approved-status {
+    color: #3498db; /* Blue */
+  }
+  
+  .rejected-status {
+    color: #FF6F61; /* Blue */
+  }
+  
+  
+  .rejected-status {
+    color: #FF6F61; /* Blue */
+  }
+
+  .Manager-Approval-Pending{
+    color: #f39c12; /* Orange */
+
+  }
+  ::ng-deep .p-highlight {
+    border-color: #4ea732 !important;
+   //background: #fff !important;
+  }
+
+
+  .specialNote{
+    background-color: #f9f9f9; /* Light background for better readability */
+    color: #030927; /* Dark text for contrast */
+    font-size: 1rem; /* Adjusted for readability */
+    font-weight: 500; /* Slightly bold text */
+    padding: 10px 15px; /* Spacing around the text */
+    border: 1px solid #dcdcdc; /* Subtle border */
+    border-radius: 5px; /* Rounded corners */
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    max-width: 100%; /* Prevent overflow */
+    word-wrap: break-word; /* Wrap text if it overflows */
+  }

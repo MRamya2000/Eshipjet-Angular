@@ -33,6 +33,7 @@ import {euCountriesMaster} from '../masters-json-data/euCountriesMaster';
 import {costCenterMaster} from '../masters-json-data/costCenterMaster';
 import {addressBookMaster} from '../masters-json-data/addressBookMaster';
 import {trackingRangeMaster} from '../masters-json-data/trackingRangeMaster'
+import { HttpClient } from '@angular/common/http';
 
 
 interface ModuleConfig {  
@@ -143,10 +144,10 @@ export class CommonMasterComponent {
     private cookieService: CookieService,
     private cdr: ChangeDetectorRef,
     private masterAccessData: Location,
-
+    private http: HttpClient
   ) {
   }
-  
+
   
   delete(data) {
     this.xfservice.deleteMasters(this.ConfigKey,data.id).subscribe((data) => {
@@ -181,6 +182,8 @@ export class CommonMasterComponent {
   ngOnDestroy() {
     this.dataFromRoute.unsubscribe();
   }
+  uploadedImageUrls: { [key: string]: string } = {}; // Store uploaded image URLs
+
   ngOnInit(): void {
     this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.xLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
@@ -206,7 +209,8 @@ export class CommonMasterComponent {
       this.formFieldSections = this.currentMaster?.formFieldSections;
       this.formValueLimitations = this.currentMaster?.limitValues;
     });
-    
+    console.log(" this.dataFromRoute", this.formFieldSections);
+
     // Call the service method to post the column conf   masterPageData
     let actionableDropdowns = [];
     const payload = {
@@ -225,6 +229,9 @@ export class CommonMasterComponent {
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
       this.locationMasterData = data;
+      console.log(" this.locationMasterData", this.locationMasterData);
+
+      console.log(" this.formFieldSections", this.formFieldSections);
       this.formFieldSections.forEach((section)=>{
         section?.masterFormFields?.forEach((field)=>{
           if(field.type == "dropdown" && data[field.mappedOptionList]){
@@ -295,10 +302,30 @@ export class CommonMasterComponent {
 
   }
 
-  editMasterPageData(data){
+  editMasterPageData(data) {
     this.isEditFlag=true  
     this.masterFormData=JSON.parse(JSON.stringify(data));
     this.masterSidebar('Edit')
+  }
+
+  viewImageMasterPageData(data) {
+    console.log(data['Upload Image']);
+    if (data['Upload Image'] || data['Upload Image'] === undefined) {
+      if(data['Upload Image'] === undefined)
+      {
+        this.warningPopup.showWarning("Please upload image for the product to view the image.")
+      }
+      else{
+        this.currentImageUrl = data['Upload Image'];
+        console.log(" this.currentImageUrl", this.currentImageUrl);
+        this.isImageModalVisible = true;
+      }
+    }
+    else {
+      this.isEditFlag = true
+      this.masterFormData = JSON.parse(JSON.stringify(data));
+      this.masterSidebar('Edit')
+    }
   }
 
   downloadFile(): void {
@@ -891,6 +918,40 @@ getMasterAPIService(payload){
       fieldValue = fieldValue.replace(/\s+/g, ' ').trim();
       this.masterFormData[field.name] = fieldValue;
     }
+  }
+  isImageModalVisible = false; // Modal visibility state
+
+  onImageUpload(event: Event, fieldName: string): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length) {
+      const file = input.files[0];
+      const formData = new FormData();
+      formData.append('image', file);
+
+      // Make the API call to upload the image
+      this.http.post('http://scop-node-dev.eba-dx3xmiqp.us-east-1.elasticbeanstalk.com/uploadImage', formData).subscribe({
+        next: (response: any) => {
+          if (response?.message === "File uploaded successfully") {
+            this.uploadedImageUrls[fieldName] = response.fileUrl; // Store the image URL
+            this.masterFormData[fieldName] = response.fileUrl; // Save to form data
+            console.log("this.masterFormData[fieldName]", this.masterFormData[fieldName]);
+            console.log("this.uploadedImageUrls[fieldName]",this.uploadedImageUrls[fieldName])
+
+           //   alert('Image uploaded successfully!');
+          }
+        },
+        error: (error) => {
+          console.error('Image upload failed', error);
+          alert('Image upload failed. Please try again.');
+        },
+      });
+    }
+  }
+  currentImageUrl: string | null = null; // URL of the current image to view
+
+  openImageModal(imageUrl: string): void {
+    this.currentImageUrl = imageUrl;
+    this.isImageModalVisible = true;
   }
 }
 
