@@ -4379,6 +4379,7 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
       console.log("Selected Carrier Names Array:", carrierNamesArray);
     }
     this.shipment.CreatedDate = moment(this.shipment.CreatedDate).format('MM/DD/YYYY hh:mm:ss A');
+    this.updateShipmentNotes('Ship request created successfully');
     console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"    console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"    console.log("shhipment", this.shipment);
 
     let data = await this.makeShipRequestUpdateCallFreightMethod();

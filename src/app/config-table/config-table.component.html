@@ -143,9 +143,9 @@
 
                 <ng-container *ngIf="getValueFromPath(rowData, 'HeaderInfo.Status') as status">
                   <!-- Display the appropriate icon based on the status -->
-                  <img (click)="viewNotes(rowData)" *ngIf="status === 'Open'" src="../../assets/icon/notes.png" alt="notes" />
-                  <img (click)="viewNotes(rowData)" *ngIf="status === 'Cancelled'" src="../../assets/icon/notesfailed.png" alt="notes" />
-                  <img (click)="viewNotes(rowData)" *ngIf="status === 'Shipped'" src="../../assets/icon/noteshipped.png" alt="notes" />
+                  <img style="height: 30px; margin-left: 5px;" (click)="viewNotes(rowData)" *ngIf="status === 'Open'" src="../../assets/icon/notes.png" alt="notes" />
+                  <img style="height: 30px; margin-left: 5px;" (click)="viewNotes(rowData)" *ngIf="status === 'Cancelled'" src="../../assets/icon/notesfailed.png" alt="notes" />
+                  <img style="height: 30px; margin-left: 5px;" (click)="viewNotes(rowData)" *ngIf="status === 'Shipped'" src="../../assets/icon/noteshipped.png" alt="notes" />
                 </ng-container>
                   <!-- <div [ngStyle]="{ 'color': getValueFromPath(rowData, 'colorpicker') }">
                       <i (click)="viewNotes(rowData)" 
