@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  currentEnv: 'Dev', // Default environment, overridden at runtime
+  currentEnv: 'aws', // Default environment, overridden at runtime
   config: {
     aws: {
       serviceapiUrl: 'http://scop-node-dev.eba-dx3xmiqp.us-east-1.elasticbeanstalk.com',
