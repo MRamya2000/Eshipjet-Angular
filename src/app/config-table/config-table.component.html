@@ -12,9 +12,9 @@
   
       <ng-template pTemplate="header">
         <tr>
-          <th hidden>Id</th>
+          <th hidden>{{ "Id" | translate }}</th>
           <th *ngFor="let col of columns | visibleColumns" pSortableColumn="{{col.fieldName}}" [ngClass]="{'quick-ship-table': isQuickShipPage}">
-            {{ col.header }}  <p-sortIcon field="{{col.fieldName}}"></p-sortIcon>
+            {{ col.header | translate }}  <p-sortIcon field="{{col.fieldName}}"></p-sortIcon>
           </th>
   
           <th *ngIf="ConfigKey != 'ship-now-track'" style="position: sticky; right: 0; background: white; z-index: 1; text-align: end !important; padding-right: 5px;">Actions
@@ -25,7 +25,7 @@
       <ng-template pTemplate="body" let-shipRequest let-expanded="expanded" let-rowData let-columns="columns">
   
         <tr (click)="onRowClick(rowData)">
-          <td hidden>{{ shipRequest.id }}</td>
+          <td hidden>{{ shipRequest.id | translate }}</td>
           <td *ngFor="let col of columns | visibleColumns">
   
           
@@ -37,26 +37,26 @@
                     <!-- If QuoteStatus is undefined or null, show Pending -->
                     <!-- If QuoteStatus is false, show Pending in red -->
                     <div *ngIf="pathValue === 'Open'" style="color:red;">
-                      Open
+                      {{ "Open" | translate }}
                     </div>
                     <div *ngIf="pathValue === 'Pending'" style="color: red;">
-                      Open
+                      {{ "Open" | translate }}
                     </div>
                     <!-- If QuoteStatus is true, show Approved in green -->
                     <div *ngIf="pathValue === 'Submitted'" style="color: rgb(102, 187, 106);">
-                      Submitted
+                      {{ "Submitted" | translate }}
                     </div>
                     <div *ngIf="pathValue === 'Received'" style="color: rgb(102, 187, 106);">
-                      Received
+                      {{ "Received" | translate }}
                     </div>
                     <div *ngIf="pathValue === 'Sent for Approval'" style="color: rgb(102, 187, 106);">
-                      Sent for Approval
+                      {{ "Sent for Approval" | translate }}
                     </div>
                     <div *ngIf="pathValue === 'Manager Approval Pending'" style="color: rgb(102, 187, 106);">
-                      Manager Approval Pending
+                      {{ "Manager Approval Pending" | translate }}
                     </div>
                     <div *ngIf="pathValue === 'Approved'" style="color: rgb(67, 160, 71);">
-                      Approved
+                      {{ "Approved" | translate }}
                     </div>
                   </ng-container>
                 </div>
@@ -140,13 +140,20 @@
                 </ng-container>
               </ng-container>
               <ng-container *ngIf="col.fieldName === 'Notes'">
-                  <div [ngStyle]="{ 'color': getValueFromPath(rowData, 'colorpicker') }">
+
+                <ng-container *ngIf="getValueFromPath(rowData, 'HeaderInfo.Status') as status">
+                  <!-- Display the appropriate icon based on the status -->
+                  <img style="height: 30px; margin-left: 5px;" (click)="viewNotes(rowData)" *ngIf="status === 'Open'" src="../../assets/icon/notes.png" alt="notes" />
+                  <img style="height: 30px; margin-left: 5px;" (click)="viewNotes(rowData)" *ngIf="status === 'Cancelled'" src="../../assets/icon/notesfailed.png" alt="notes" />
+                  <img style="height: 30px; margin-left: 5px;" (click)="viewNotes(rowData)" *ngIf="status === 'Shipped'" src="../../assets/icon/noteshipped.png" alt="notes" />
+                </ng-container>
+                  <!-- <div [ngStyle]="{ 'color': getValueFromPath(rowData, 'colorpicker') }">
                       <i (click)="viewNotes(rowData)" 
                       class="pi pi-file-edit" 
                       [ngStyle]="{ 'color': checkArrayValueFromPath(rowData, 'Notes') ? 'rgb(74, 156, 26)' : 'grey' }" 
                       style="font-size: 25px; margin-top: 8px; margin-left: 10px;">
                    </i>          
-                  </div>
+                  </div> -->
               </ng-container>
               
             </ng-container>
@@ -154,7 +161,7 @@
               {{ getValueFromPath(rowData, col.fieldName) | date: 'MM/dd/yyyy' }}
             </ng-container>
             <ng-container *ngIf="col.fieldType === 'Button'">
-              <button (click)="callParentShip(rowData)">Ship</button>
+              <button (click)="callParentShip(rowData)">{{ "Ship" | translate }}</button>
             </ng-container>
             <ng-container *ngIf="col.fieldType === 'inputSwitch'">
               <div  style="color: #039d97;">
@@ -172,7 +179,7 @@
                 class="view-icon" 
                 (click)="callImageView(rowData,'Image')"
               >
-                <i class="pi pi-eye"></i> View
+                <i class="pi pi-eye"></i> {{ "View" | translate }}
               </span>
 
             </ng-container>
@@ -274,7 +281,7 @@
    
   <ng-template pTemplate="header">
     <div class="siderbar-header-container">
-        <div class="font-semibold text-xl">Shipment Notes</div>
+        <div class="font-semibold text-xl">{{ "Shipment Notes" | translate }}</div>
         <div class="close-icon-container" (click)="closeSidebar()">
             <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
         </div>
@@ -285,7 +292,7 @@
   <div class="content-container">
     <div class="current-notes">
       <div class="notes-header">
-        <span>Notes</span>
+        <span>{{ "Notes" | translate }}</span>
         <!-- <p-dropdown [options]="noteTypes" [(ngModel)]="selectedNoteType" placeholder="Note Type"></p-dropdown> -->
       </div>
       <textarea class="notes-textarea" [(ngModel)]="currentNote"></textarea>
@@ -298,28 +305,28 @@
       </div>
     </div>
     <div class="history-notes mt-2">
-      <span >History Notes</span>
+      <span >{{ "History Notes" | translate }}</span>
 
       <p-table class="notes-table" [value]="selectedRecordDetails.Notes">
         <ng-template pTemplate="header">
           <tr>
-            <th>Date</th>
-            <th>Name</th>
-            <th style="text-align: left !important;">Notes</th>
+            <th>{{ "Date" | translate }}</th>
+            <th>{{ "Name" | translate }}</th>
+            <th style="text-align: left !important;">{{ "Notes" | translate }}</th>
           </tr>
         </ng-template>
         
         <ng-template pTemplate="body" let-item>
           <tr>
             <td style="padding: 25px;">{{ item.date | date:'yyyy-MM-dd' }}</td>
-            <td style="padding: 25px;">{{ item.name }}</td>
-            <td style="padding: 25px;">{{ item.notes }}</td>
+            <td style="padding: 25px;">{{ item.name | translate }}</td>
+            <td style="padding: 25px;">{{ item.notes | translate }}</td>
           </tr>
         </ng-template>
       
         <ng-template pTemplate="empty">
           <tr>
-            <td colspan="2" style="text-align:center;">No records found</td>
+            <td colspan="2" style="text-align:center;">{{ "No records found" | translate }}</td>
           </tr>
         </ng-template>
       </p-table>
@@ -331,10 +338,10 @@
 
 <ng-template pTemplate="footer">
   <div class="p-d-flex sidebar-footer-cancel">
-      <button (click)="closeDisplayBuyPopup()" class="frieghtCancelBtn">Cancel</button>
+      <button (click)="closeDisplayBuyPopup()" class="frieghtCancelBtn">{{ "Cancel" | translate }}</button>
   </div>
   <div class="p-d-flex footer-save">
-      <button class="btn-default-css frieghtReviewBtn sidebar-footer-save" (click)="saveNotes()" >Save</button>
+      <button class="btn-default-css frieghtReviewBtn sidebar-footer-save" (click)="saveNotes()" >{{ "Save" | translate }}</button>
   </div>
 </ng-template>
 </p-sidebar>

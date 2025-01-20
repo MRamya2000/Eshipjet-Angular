@@ -31,7 +31,7 @@
             <ng-template mat-tab-label>
               <!-- Tab Label with Gear Icon -->
               <span cdkDrag cdkDragPreviewClass="background" class="mat-tab-label">
-                {{ tab.label }}
+                {{ tab.label | translate }}
               </span>
             </ng-template>
             <!-- Wrap the content with a div to apply the animation -->
@@ -94,8 +94,8 @@
           *ngSwitchCase="'track'"
         ></app-track-screen>
           <p *ngSwitchCase="'dg'">
-            This tab includes Dangerous Goods (DG) details. This is some dummy
-            text for the DG tab.
+           {{ "This tab includes Dangerous Goods (DG) details. This is some dummy
+            text for the DG tab." | translate }}
           </p>
         </ng-container>
   
@@ -114,18 +114,18 @@
         <div class="button-wrapper" *ngIf="isFooterEnabled && checkStatus != 'Cancelled'">
           <div class="grid col-12 m-0 p-2 pr-3">
               <div class="col p-0"> 
-                <button class="validate-button" style="display: none;">Save Profile</button>
-                <button class="validate-button" style="display: none;">Shipment Confirmation</button>
-                <button class="validate-button" style="display: none;">Hold</button>
+                <button class="validate-button" style="display: none;">{{"Save Profile" | translate }}</button>
+                <button class="validate-button" style="display: none;">{{"Shipment Confirmation" | translate }}</button>
+                <button class="validate-button" style="display: none;">{{"Hold" | translate }}</button>
               </div>
               <div class="col p-0 text-center">
                 <button class="btn-default-css btngetshipments" (click)="onFreightShopClick()">
-                  Get Shipping Rates
+                  {{"Get Shipping Rates" | translate }}
                 </button>
               </div>
               <div class="col p-0">
-                <button *ngIf="shipNowBtnFlag" (click)="onSubmit()" class="btn-default-css btnshpnow">Ship Now</button>
-                <button (click)="saveShipment()" *ngIf = "checkStatus == 'Open' || !checkStatus" class="btn-default-css btnshpnow">{{saveShipmentBtnName}}</button>
+                <button *ngIf="shipNowBtnFlag" (click)="onSubmit()" class="btn-default-css btnshpnow">{{"Ship Now" | translate }}</button>
+                <button (click)="saveShipment()" *ngIf = "checkStatus == 'Open' || !checkStatus" class="btn-default-css btnshpnow">{{saveShipmentBtnName | translate }}</button>
               </div>
 
           </div>
@@ -133,7 +133,7 @@
         <div class="button-wrapper" *ngIf="isShippedRecord && checkStatus != 'Cancelled'">
           <div class="grid col-12 m-0 p-2 pr-3">
             <div class="col p-0" >
-              <button (click)="ConfirmPopup()" class="btn-default-css btnshpnow">Void</button>
+              <button (click)="ConfirmPopup()" class="btn-default-css btnshpnow">{{"Void" | translate }}</button>
             </div>
           </div>
         </div>
@@ -151,9 +151,9 @@
                 style="cursor: pointer; background: none; border: none; color: #020101;"
                 (click)="closeFreightModal()">
                 <i class="pi pi-chevron-left" style="margin-right: 5px;"></i>
-                Back
+                {{"Back" | translate }}
                 </button>
-                <div style="position: relative;left: 200%;" class="font-semibold text-xl label-dialog">Pick a Carrier</div>
+                <div style="position: relative;left: 200%;" class="font-semibold text-xl label-dialog">{{"Pick a Carrier" | translate }}</div>
                 <div class="close-icon-container" (click)="closeFreightModal()">
                     <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
                 </div> 
@@ -166,8 +166,8 @@
         <!-- Loader and message -->
         <div *ngIf="loading" class="loading-container"
             style="text-align: center; padding: 2rem; z-index: 11000; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 80vh;">
-            <p>Getting Shipping rates</p>
-            <p>We’re finding the best rates based on your requirements</p>
+            <p>{{"Getting Shipping rates" | translate }}</p>
+            <p>{{"We’re finding the best rates based on your requirements" | translate }}</p>
             <img class="loader-logo" src="../assets/images/copilotlogo1.png" alt="loader"
                 style="animation: rotate 2s linear infinite; width: 50px; height: 50px;"> <!-- Adjust size here -->
         </div>
@@ -186,32 +186,32 @@
               <ng-container [ngSwitch]="col.header">
                 <ng-container *ngSwitchCase="'Carrier'">
                   <th style="color: #030927 !important" pSortableColumn="Carrier" >
-                      Carrier<p-sortIcon field="Carrier"></p-sortIcon>
+                      {{ "Carrier" | translate  }}<p-sortIcon field="Carrier"></p-sortIcon>
                   </th>
                 </ng-container> 
                 <ng-container *ngSwitchCase="'Service Name'">
                   <th style="color: #030927 !important; width: 23%" pSortableColumn="serviceName" >
-                      Service Name<p-sortIcon field="serviceName"></p-sortIcon>
+                      {{ "Service Name" | translate }}<p-sortIcon field="serviceName"></p-sortIcon>
                   </th>
                 </ng-container>
                 <ng-container *ngSwitchCase="'Published Rate $'">
                   <th style="color: #030927 !important; text-align: right;" pSortableColumn="publishedFreight" >
-                      Published Rate $<p-sortIcon field="publishedFreight"></p-sortIcon>
+                      {{ "Published Rate $" | translate }}<p-sortIcon field="publishedFreight"></p-sortIcon>
                   </th>
                 </ng-container>
                 <ng-container *ngSwitchCase="'Discount Rate $'">
                   <th style=" color: #030927 !important; text-align: right;" pSortableColumn="discountFreight"  >
-                      Discount Rate $<p-sortIcon field="discountFreight"></p-sortIcon>
+                      {{ "Discount Rate $" | translate }}<p-sortIcon field="discountFreight"></p-sortIcon>
                   </th>
                 </ng-container>
                 <ng-container *ngSwitchCase="'Estimated Arrival'">
                   <th style=" color: #030927 !important; text-align: right;" pSortableColumn="expectedDeliveryDate"  >
-                      Estimated Arrival<p-sortIcon field="expectedDeliveryDate"></p-sortIcon>
+                      {{ "Estimated Arrival" | translate }}<p-sortIcon field="expectedDeliveryDate"></p-sortIcon>
                   </th>
                 </ng-container>
                 <ng-container *ngSwitchCase="'Transit Days'">
                   <th style=" color: #030927 !important; text-align: right;padding-right:15px !important;" pSortableColumn="transitDay"  >
-                    Transit Days<p-sortIcon field="transitDay"></p-sortIcon>
+                    {{ "Transit Days" | translate }}<p-sortIcon field="transitDay"></p-sortIcon>
                   </th>
                 </ng-container>
               </ng-container>
@@ -233,10 +233,10 @@
             <ng-container *ngFor="let col of rateAllfinalColumns | visibleColumns">
               <ng-container  [ngSwitch]="col.header">
                 <ng-container *ngSwitchCase="'Carrier'">
-                  <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["Carrier"] }}</td>
+                  <td style="font-size: 14px;color:#5A5C68;font-weight: 500;">{{ rowData["Carrier"] | translate }}</td>
                 </ng-container>
                 <ng-container *ngSwitchCase="'Service Name'">
-                  <td style="font-size: 14px;color:#5A5C68;font-weight: 500">{{ rowData["serviceName"] || rowData["serviceCode"] }}</td>
+                  <td style="font-size: 14px;color:#5A5C68;font-weight: 500">{{ rowData["serviceName"] || rowData["serviceCode"] | translate }}</td>
                 </ng-container>
                 <ng-container *ngSwitchCase="'Published Rate $'">
                   <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;">
@@ -260,7 +260,7 @@
                 </ng-container>
                 <ng-container  *ngSwitchCase="'Transit Days'">
                   <td style="font-size: 14px;color:#5A5C68;font-weight: 500;text-align: right;padding-right:15px !important;">
-                      {{ rowData["transitDay"] }}
+                      {{ rowData["transitDay"] | translate }}
                   </td>
                 </ng-container>
             </ng-container>
@@ -271,17 +271,17 @@
 
 
         <div *ngIf="!loading && !FreightShopResult.length" style="text-align: center; padding: 2rem;">
-            <p>No shipping rates available.</p>
+            <p>{{"No shipping rates available." | translate }}</p>
         </div>
 
     </div>
     
     <div style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:0rem; padding: 10px;">
         <!-- Left aligned button -->
-        <button (click)="closeFreightModal()" class="btn btnCancelCss">Cancel
+        <button (click)="closeFreightModal()" class="btn btnCancelCss">{{"Cancel" | translate }}
         </button>
         <!-- Right aligned button -->
-        <button (click)="bindCarrierfromFreightShop()" class="frieghtReviewBtn">Submit
+        <button (click)="bindCarrierfromFreightShop()" class="frieghtReviewBtn">{{"Submit" | translate }}
         </button>
     </div>
 
@@ -294,7 +294,7 @@
   <div class="dialog-header">
                               <div class="grid m-0">
                                   <div class="col-10 py-0">
-                                      <h4 class="mb-0">Mail Notification</h4>
+                                      <h4 class="mb-0">{{"Mail Notification" | translate }}</h4>
                                   </div>
                                   <div class="col-2 py-0 text-right">
                                       <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="shipLabelconfirmCancel()" />
@@ -302,26 +302,26 @@
                               </div>
                           </div>
   
-  <span class="p-text-secondary block mb-0" style="padding-left:20px;padding-top:10px;padding-bottom:10px;">Updated Carrier & Service Name Notification</span>
+  <span class="p-text-secondary block mb-0" style="padding-left:20px;padding-top:10px;padding-bottom:10px;">{{"Updated Carrier & Service Name Notification" | translate }}</span>
   
   <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
-      <label for="email" class="w-6rem">Email</label>
+      <label for="email" class="w-6rem">{{ "Email" | translate }}</label>
       <input maxlength="100" emailInput pInputText name = "shipLableEmail" [(ngModel)] = "shipLabelConfirmFieldsData.email" class="flex-auto" autocomplete="autocompleteoff_str-ing" />
-      <span class = "invalid-cls" *ngIf = "shipLabelInvalidEmail">Invalid Email. Please enter Valid email</span>
+      <span class = "invalid-cls" *ngIf = "shipLabelInvalidEmail">{{"Invalid Email. Please enter Valid email" | translate }}</span>
   </div>
   <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
-      <label class="w-6rem">Message</label>
+      <label class="w-6rem">{{ "Message" | translate }}</label>
       <textarea maxlength="200" id="shiplabelReason" rows="4" style="height: 177px !important;" class="special-txtbox"
           pInputTextarea name = "shipLableMessage" [(ngModel)]="shipLabelConfirmFieldsData.message" autocomplete="autocompleteoff_str-ing" ></textarea>
   </div>
       <div class="flex justify-content-between flex-wrap" style="border-top: 1px solid #E0E0E0;  display: flex; justify-content: space-between; align-items: center;padding: 10px;padding-top: 15px;padding-left:20px !important;padding-right:20px !important">
       <div class="flex">
-          <button (click)="shipLabelconfirmCancel()"  class="btn btnCancelCss">Cancel
+          <button (click)="shipLabelconfirmCancel()"  class="btn btnCancelCss">{{ "Cancel" | translate }}
           </button>
       </div>
       <div class="flex"></div>
       <div class="flex">
-          <button (click)="shipLableOrderConfirm()" class="btn btnSaveCss frieghtReviewBtn">Send
+          <button (click)="shipLableOrderConfirm()" class="btn btnSaveCss frieghtReviewBtn">{{ "Send" | translate }}
           </button>
       </div>
   </div>
@@ -333,7 +333,7 @@
   <div class="dialog-header">
                               <div class="grid m-0">
                                   <div class="col-10 py-0">
-                                      <h4 class="mb-0">Shipment Upgrade Notification</h4>
+                                      <h4 class="mb-0">{{ "Shipment Upgrade Notification" | translate }}</h4>
                                   </div>
                                   <div class="col-2 py-0 text-right">
                                       <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="ApproveFreightPopUpVisible=false" />
@@ -341,30 +341,30 @@
                               </div>
                           </div>  
   <div class="flex align-items-center gap-3 my-2" style="padding-left:20px;padding-right:20px">
-      <label for="email" class="w-6rem">Email</label>
+      <label for="email" class="w-6rem">{{ "Email" | translate }}</label>
       <input maxlength="100" emailInput pInputText name = "shipLableEmail" [(ngModel)] = "ApproveFreightConfirmFieldsData.email" class="flex-auto" autocomplete="autocompleteoff_str-ing" />
-      <span class = "invalid-cls" *ngIf = "ApproveFreightConfirmInvalidEmail">Invalid Email. Please enter Valid email</span>
+      <span class = "invalid-cls" *ngIf = "ApproveFreightConfirmInvalidEmail">{{ "Invalid Email. Please enter Valid email" | translate }}</span>
   </div>
   <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
-      <label class="w-6rem">Upgrade Reason</label>
+      <label class="w-6rem">{{"Upgrade Reason" | translate}}</label>
       <textarea maxlength="200" id="UpgradeReason" rows="3" style="height: 177px !important;" class="special-txtbox"
           pInputTextarea name = "UpgradeReason" [(ngModel)]="ApproveFreightConfirmFieldsData.UpgradeReason" autocomplete="autocompleteoff_str-ing" ></textarea>
   </div>
   <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
-    <label class="w-6rem">Upgrade Description</label>
+    <label class="w-6rem">{{"Upgrade Description" | translate}}</label>
     <textarea maxlength="200" id="UpgradeDescription" rows="2" style="height: 177px !important;" class="special-txtbox"
         pInputTextarea name = "UpgradeDescription" [(ngModel)]="ApproveFreightConfirmFieldsData.UpgradeDescription" autocomplete="autocompleteoff_str-ing" ></textarea>
 </div>
-<span class="p-text-secondary block mb-0" style="padding-left:20px;padding-top:10px;padding-bottom:10px;"><span style="font-weight: bold;">Disclaimer: </span>Carrier or service name changes will be communicated to the cost center manager. Please adhere to the company-approved default carriers and service names unless an urgent shipment delivery is necessary.</span>
+<span class="p-text-secondary block mb-0" style="padding-left:20px;padding-top:10px;padding-bottom:10px;"><span style="font-weight: bold;">{{"Disclaimer:" | translate }} </span>{{ "Carrier or service name changes will be communicated to the cost center manager. Please adhere to the company-approved default carriers and service names unless an urgent shipment delivery is necessary." | translate }}</span>
 
       <div class="flex justify-content-between flex-wrap" style="border-top: 1px solid #E0E0E0;  display: flex; justify-content: space-between; align-items: center;padding: 10px;padding-top: 15px;padding-left:20px !important;padding-right:20px !important">
       <div class="flex">
-          <button (click)="ApproveFreightPopUpVisible=false"  class="btn btnCancelCss">Cancel
+          <button (click)="ApproveFreightPopUpVisible=false"  class="btn btnCancelCss">{{"Cancel" | translate }}
           </button>
       </div>
       <div class="flex"></div>
       <div class="flex">
-          <button (click)="ApproveFreightConfirm()" class="btn btnSaveCss frieghtReviewBtn">Send
+          <button (click)="ApproveFreightConfirm()" class="btn btnSaveCss frieghtReviewBtn">{{ "Send" | translate  }}
           </button>
       </div>
   </div>

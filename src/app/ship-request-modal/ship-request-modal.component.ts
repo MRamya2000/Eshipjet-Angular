@@ -3201,8 +3201,7 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
       };
     }
 
-
-
+    this.updateShipmentNotes(givenStatus == '' ? 'Shipped successfully' : 'Status updated successfully' );
     // Send the ship request
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
       next: (shipRequestResponse) => {
@@ -3932,6 +3931,7 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
       if (this.shipment.Packages && this.shipment.Packages.length > 0) {
         this.shipment.Items = [];
       }
+      this.updateShipmentNotes('Shipped successfully');
       this.xfservice.saveShipRequest(this.shipment).subscribe({
         next: (response) => {
           this.triggerMail(response.DocumentNumber);
@@ -4235,6 +4235,8 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
       this.shipment.HeaderInfo.QuoteStatus = 'Open';
 
     }
+    this.updateShipmentNotes('Ship request created successfully');
+    
     this.xfservice.saveShipRequest(this.shipment).subscribe(
       {
         next: (response) => {
@@ -4449,6 +4451,7 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
       console.log("Selected Carrier Names Array:", carrierNamesArray);
     }
     this.shipment.CreatedDate = moment(this.shipment.CreatedDate).format('MM/DD/YYYY hh:mm:ss A');
+    this.updateShipmentNotes('Ship request created successfully');
     console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"    console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"    console.log("shhipment", this.shipment);
 
     let data = await this.makeShipRequestUpdateCallFreightMethod();
@@ -4725,6 +4728,20 @@ console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"
     return this.specialServicescheckboxes.some(
       (checkbox) => checkbox.label === 'Customer Approval' && checkbox.selected
     );
+  }
+
+  updateShipmentNotes(notes){
+    const newNote = [{
+      date: new Date().toISOString(),
+      name: this.userContext.body.user_id,
+      notes: notes
+    }];
+    if(!this.shipment?.Notes){
+    this.shipment.Notes = newNote;
+    }
+    else{
+      this.shipment.Notes.unshift(newNote);
+    }
   }
 
 

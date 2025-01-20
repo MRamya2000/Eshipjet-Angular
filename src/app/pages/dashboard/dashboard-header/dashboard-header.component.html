@@ -12,7 +12,7 @@
               <img src="../../assets/images/timeline-icon.png" (click)="openTimelineSidebar($event)" class="timeline-img" />
           </span>
           <span class="main-tittle-css vertical-align-middle">
-              Ship Now
+              {{"Ship Now" | translate }}
           </span>
           <!-- <i class="pi pi-clock timeline-icon" (click)="showOverlay($event)" style="cursor: pointer; padding-left: 5px;"></i> -->
           <!-- <span>
@@ -81,14 +81,14 @@
                                <div class="field col-12 md:col-6">
                                  <span class="p-float-label">
                                    <p-calendar inputId="from"></p-calendar>
-                                   <label for="from">From Date</label>
+                                   <label for="from">{{"From Date" | translate }}</label>
                    
                                  </span>
                                </div>
                                <div class="field col-12 md:col-6">
                                  <span class="p-float-label">
                                    <p-calendar inputId="to"></p-calendar>
-                                   <label for="to">To Date</label>
+                                   <label for="to">{{"To Date" | translate }}</label>
                                  </span>
                                </div>
                              </div>
@@ -100,7 +100,7 @@
                                      <div class="field col-12 md:col-6">
                                        <span class="p-float-label">
                                          <input type="text" id="inputtext" pInputText>
-                                         <label for="inputtext">{{ field.title }}</label>
+                                         <label for="inputtext">{{ field.title | translate }}</label>
                                        </span>
                    
                    
@@ -112,9 +112,9 @@
                    
                              <!-- <div class="flex align-items-bottom-right"> -->
                              <div class="grid p-fluid mt-1">
-                               <p-button label="Get Shipments" (click)="applyHistoryFilters('shipments',$event , historyop)"
+                               <p-button label="Get Shipments | translate" (click)="applyHistoryFilters('shipments',$event , historyop)"
                                  class="mr-1"></p-button>
-                               <p-button label="Get Open Orders" (click)="applyHistoryFilters('openorders', $event , historyop)"
+                               <p-button label="Get Open Orders | translate" (click)="applyHistoryFilters('openorders', $event , historyop)"
                                  class="mr-1"></p-button>
                    
                              </div>
@@ -132,7 +132,7 @@
                             <div class="dialog-header">
                                 <div class="grid m-0">
                                     <div class="col-10 py-0">
-                                        <h4 class="mb-0">Shipment History</h4>
+                                        <h4 class="mb-0">{{"Shipment History" | translate }}</h4>
                                     </div>
                                     <div class="close-icon-container-small"  (click)="history_Dialog = false">
                                       <img src="../../../../assets/images/close-icon.png"  class="close-icon-tag"     />
@@ -152,7 +152,7 @@
                                 <div class="left d-flex py-1 px-3">
                                 <!-- Location Name Dropdown with Label -->
                                 <div class="flex flex-column col-2 px-2">
-                                  <label for="location">Location Name</label>
+                                  <label for="location">{{ "Location Name" | translate }}</label>
                                   
                                 <p-dropdown
                                 id="locationid"
@@ -167,7 +167,7 @@
                               
                                 <!-- Carrier Dropdown with Label -->
                                 <div class="flex flex-column col-2 px-3">
-                                  <label for="carrier">Ship Method</label>
+                                  <label for="carrier">{{"Ship Method" | translate }}</label>
                                   <p-dropdown
                                     id="carrier"
                                     formControlName="carrier"
@@ -180,7 +180,7 @@
                               
                                 <!-- Ship From Date Input with Label -->
                                 <div class="flex flex-column col-2 px-3">
-                                  <label for="shipFromDate">From Date</label>
+                                  <label for="shipFromDate">{{"From Date" | translate }}</label>
                                   <p-calendar
                                     id="shipFromDate"
                                     formControlName="fromdate"
@@ -192,7 +192,7 @@
                               
                                 <!-- Ship To Date Input with Label -->
                                 <div class="flex flex-column col-2 px-3">
-                                  <label for="shipToDate">To Date</label>
+                                  <label for="shipToDate">{{"To Date" | translate }}</label>
                                   <p-calendar
                                     id="shipToDate"
                                     formControlName="todate"
@@ -203,7 +203,7 @@
                                 </div>
                                  <!-- Feeder System Input with Label -->
                                  <div class="flex flex-column col-2 px-3" >
-                                  <label for="feederSystem">Feeder System</label>
+                                  <label for="feederSystem">{{"Feeder System" | translate }}</label>
                                   <p-dropdown
                                   id="location"
                                   formControlName="feedersystem"
@@ -216,7 +216,7 @@
                               
                                  <!-- Delivery Number Input with Label -->
                                  <div class="flex flex-column col-2 pl-3 pr-2" >
-                                  <label class="d-block" for="deliveryNumber">Request ID / Label ID</label>
+                                  <label class="d-block" for="deliveryNumber">{{"Request ID / Label ID" | translate }}</label>
 
                                   <input
                                     id="deliveryno"
@@ -232,7 +232,7 @@
                       
                                 <!-- Ship to Company Input with Label -->
                                 <div class="flex flex-column col-2 px-2" >
-                                  <label for="shipToCompany">Ship To Company Name</label>
+                                  <label for="shipToCompany">{{"Ship To Company Name" | translate }}</label>
                                   <input
                                     id="shipToCompany"
                                     type="text"
@@ -244,7 +244,7 @@
                               
                                 <!-- Status Dropdown with Label -->
                                 <div class="flex flex-column col-2 px-3">
-                                  <label for="status">Status</label>
+                                  <label for="status">{{"Status" | translate }}</label>
                                   <p-dropdown
                                     id="status"
                                     formControlName="status"
@@ -256,8 +256,8 @@
                                 </div>
                                 <div class="button">
                                   <span class="d-flex align-items-center px-3 py-4"> 
-                                   <button  (click)="applyFilter()" class="applyButton  mt-3" [style]="{'width': '120px','padding':'10px','margin-top':'8px','justify-content':'center'}">Apply</button>
-                                   <button  (click)="removeFilter()" class="clearButton  mt-3" [style]="{'width': '120px','padding':'10px','margin-top':'8px','justify-content':'center'}">Clear</button>
+                                   <button  (click)="applyFilter()" class="applyButton  mt-3" [style]="{'width': '120px','padding':'10px','margin-top':'8px','justify-content':'center'}">{{ "Apply" | translate }}</button>
+                                   <button  (click)="removeFilter()" class="clearButton  mt-3" [style]="{'width': '120px','padding':'10px','margin-top':'8px','justify-content':'center'}">{{ "Clear" | translate }}</button>
                                   </span>
                                   </div>
                               </div>
@@ -269,7 +269,7 @@
                                  [columns]="columns"></app-dialog-table>
 
                                  <div class="total-page-count" *ngIf="totalRecordsPaginator">
-                                  <span> Total Shipments: {{totalRecordsPaginator}}</span>
+                                  <span> {{"Total Shipments:" | translate }} {{totalRecordsPaginator}}</span>
                                  </div>
                               
                            </div>  
@@ -290,19 +290,19 @@
                    </div>
                     </div>
                     <div class="col-1 pt-0 pb-0">
-                      <button type="button" (click)="searchFilter()" class="btn-default-css shipheadergetbutton">Get</button>
+                      <button type="button" (click)="searchFilter()" class="btn-default-css shipheadergetbutton">{{"Get" | translate }}</button>
                     </div>
                 </div>            
               </div>
               <div class="col-5 p-0">
                   <div class="grid m-0">
                     <div class="col-2 pt-0 pb-0 pr-0">
-                      <button (click)="showConsolidationPopup()" type="button" class="btn-default-css shipheaderconsolidationbutton p-0">Consolidation</button>
+                      <button (click)="showConsolidationPopup()" type="button" class="btn-default-css shipheaderconsolidationbutton p-0">{{"Consolidation" | translate }}</button>
                     </div>
                       <div class="col-5 p-0">
                           <div class="grid m-0">
                               <div class="col-4 p-0 text-right pr-3">
-                                <span class="delivery-title lbl-css">Pickup Date</span>
+                                <span class="delivery-title lbl-css">{{"Pickup Date" | translate }}</span>
                               </div>
                               <div class="col-8 p-0">
                                 <p-calendar   formControlName="pickupDate" [iconDisplay]="'input'" [showIcon]="true" [dateFormat]="'mm/dd/yy'"
@@ -313,7 +313,7 @@
                       <div class="col-5 p-0">
                         <div class="grid m-0">
                           <div class="col-4 p-0 text-right pr-3">
-                            <span class="delivery-title lbl-css">Ship Date</span>
+                            <span class="delivery-title lbl-css">{{"Ship Date" | translate }}</span>
                           </div>
                           <div class="col-8 p-0">
                             <p-calendar formControlName="shipDate"  [iconDisplay]="'input'" [showIcon]="true" [minDate]="today"
@@ -324,7 +324,7 @@
                   </div>
               </div>              
               <div class="col-1 p-0 text-right">
-                <button type="button" (click)="refreshForm()" class="btn-default-css btn-new">New</button>
+                <button type="button" (click)="refreshForm()" class="btn-default-css btn-new">{{"New" | translate }}</button>
               </div>
            </div>
       </div>
@@ -338,7 +338,7 @@
   <div class="dialog-header">
     <div class="grid m-0">
         <div class="col-10 py-0">
-            <h4 class="mb-0">Consolidation <span *ngIf="consolidatedID != ''">: {{consolidatedID}}</span></h4>
+            <h4 class="mb-0">{{"Consolidation" | translate }} <span *ngIf="consolidatedID != ''">: {{consolidatedID}}</span></h4>
         </div>
         <div class="close-icon-container-small"  (click)="showConsolidationDialog = false">
           <img src="../../../../assets/images/close-icon.png"  class="close-icon-tag"     />
@@ -365,14 +365,14 @@
                         <div class="field col-12 md:col-6">
                           <span class="p-float-label">
                             <p-calendar inputId="from"></p-calendar>
-                            <label for="from">From Date</label>
+                            <label for="from">{{"From Date" | translate }}</label>
             
                           </span>
                         </div>
                         <div class="field col-12 md:col-6">
                           <span class="p-float-label">
                             <p-calendar inputId="to"></p-calendar>
-                            <label for="to">To Date</label>
+                            <label for="to">{{"To Date" | translate }}</label>
                           </span>
                         </div>
                       </div>
@@ -384,7 +384,7 @@
                               <div class="field col-12 md:col-6">
                                 <span class="p-float-label">
                                   <input type="text" id="inputtext" pInputText>
-                                  <label for="inputtext">{{ field.title }}</label>
+                                  <label for="inputtext">{{ field.title | translate }}</label>
                                 </span>
             
             
@@ -411,7 +411,7 @@
                      <div class="dialog-header">
                          <div class="grid m-0">
                              <div class="col-10 py-0">
-                                 <h4 class="mb-0">Consolidation Details</h4>
+                                 <h4 class="mb-0">{{"Consolidation Details" | translate }}</h4>
                              </div>
                              <div class="close-icon-container-small"  (click)="close_consolidation_dialog()">
                                <img src="../../../../assets/images/close-icon.png"  class="close-icon-tag"     />
@@ -423,18 +423,18 @@
                         <ng-template pTemplate="header">
                           <tr>
                             <!-- <th>Select</th> -->
-                            <th>Consolidation ID</th>
-                            <th>Shipment ID</th>
-                            <th>Created Date</th>
-                            <th>Ship Date</th>
-                            <th>Shipment Type</th>
-                            <th>Ship Method</th>
-                            <th>Service Name</th>
-                            <th>Tracking Number</th>
-                            <th>Status</th>
-                            <th>Ship To Contact</th>
-                            <th>Ship To Company</th>
-                            <th>Items</th>
+                            <th>{{"Consolidation ID" | translate }}</th>
+                            <th>{{"Shipment ID" | translate }}</th>
+                            <th>{{"Created Date" | translate }}</th>
+                            <th>{{"Ship Date" | translate }}</th>
+                            <th>{{"Shipment Type" | translate }}</th>
+                            <th>{{"Ship Method" | translate }}</th>
+                            <th>{{"Service Name" | translate }}</th>
+                            <th>{{"Tracking Number" | translate }}</th>
+                            <th>{{"Status" | translate }}</th>
+                            <th>{{"Ship To Contact" | translate }}</th>
+                            <th>{{"Ship To Company" | translate }}</th>
+                            <th>{{"Items" | translate }}</th>
                           </tr>
                         </ng-template>
                         <ng-template pTemplate="body" let-rowData>
@@ -450,22 +450,22 @@
                         
                             <td (click)="selectedConsolidation(rowData)">{{ rowData?.HeaderInfo?.CreatedDate | date }}</td>
                             <td (click)="selectedConsolidation(rowData)">{{ rowData?.HeaderInfo?.ShipDate | date }}</td>
-                            <td (click)="selectedConsolidation(rowData)">{{ rowData?.HeaderInfo?.ShipmentType }}</td>
-                            <td (click)="selectedConsolidation(rowData)">{{ rowData?.CarrierDetails?.Carrier }}</td>
-                            <td (click)="selectedConsolidation(rowData)">{{ rowData?.CarrierDetails?.Carrier }}</td>
+                            <td (click)="selectedConsolidation(rowData)">{{ rowData?.HeaderInfo?.ShipmentType | translate}}</td>
+                            <td (click)="selectedConsolidation(rowData)">{{ rowData?.CarrierDetails?.Carrier | translate }}</td>
+                            <td (click)="selectedConsolidation(rowData)">{{ rowData?.CarrierDetails?.Carrier | translate }}</td>
                             <td (click)="selectedConsolidation(rowData)">{{ rowData?.Packages?.[0]?.TrackingNumber || "" }}</td>
                             <td (click)="selectedConsolidation(rowData)" [ngStyle]="{
                               'color': getStatusColor(rowData?.HeaderInfo?.Status)
                             }">
-                              {{ rowData?.HeaderInfo?.Status }}
-                            </td>                                                        <td>{{ rowData.ShipTo?.CONTACT }}</td>
-                            <td (click)="selectedConsolidation(rowData)">{{ rowData.ShipTo?.COMPANY }}</td>
+                              {{ rowData?.HeaderInfo?.Status | translate }}
+                            </td>                                                        <td>{{ rowData.ShipTo?.CONTACT | translate}}</td>
+                            <td (click)="selectedConsolidation(rowData)">{{ rowData.ShipTo?.COMPANY | translate }}</td>
                             <td class="p-2">
                               <!-- <button *ngIf="rowData?.HeaderInfo?.Status === 'Open'" class="btn" style="padding: 4px 10px !important;" (click)="openItemsPopup(rowData,'Items')"> -->
-                                <i (click)="openItemsPopup(rowData,'Items')" *ngIf="rowData?.HeaderInfo?.Status === 'Open'" class="pi pi-box"> View Items</i>
+                                <i (click)="openItemsPopup(rowData,'Items')" *ngIf="rowData?.HeaderInfo?.Status === 'Open'" class="pi pi-box"> {{"View Items" | translate}}</i>
                               <!-- </button> -->
                               <!-- <button *ngIf="rowData?.HeaderInfo?.Status === 'Shipped'" class="btn btn-items frieghtReviewBtn" style="padding: 4px 10px !important;" (click)="openItemsPopup(rowData,'Items')"> -->
-                                <i (click)="openItemsPopup(rowData,'label')" *ngIf="rowData?.HeaderInfo?.Status === 'Shipped'" class="pi pi-box">View Label</i> 
+                                <i (click)="openItemsPopup(rowData,'label')" *ngIf="rowData?.HeaderInfo?.Status === 'Shipped'" class="pi pi-box">{{"View Label" | translate}}</i> 
                               <!-- </button> -->
                             </td>
                             
@@ -502,14 +502,14 @@
                         <p-table [value]="selectedRowItems" [responsiveLayout]="'scroll'">
                           <ng-template pTemplate="header">
                             <tr>
-                              <th>Item Name</th>
-                              <th>Quantity</th>
-                              <th>Price</th>
+                              <th>{{"Item Name" | translate }}</th>
+                              <th>{{"Quantity" | translate }}</th>
+                              <th>{{"Price" | translate }}</th>
                             </tr>
                           </ng-template>
                           <ng-template pTemplate="body" let-item>
                             <tr>
-                              <td>{{ item.Description }}</td>
+                              <td>{{ item.Description | translate }}</td>
                               <td>{{ item.Quantity }}</td>
                               <td>{{ item.UnitCost }}</td>
                             </tr>
@@ -518,7 +518,7 @@
                         
                         <div class="document-card">
                           <div class="card-content">
-                          <strong class="card-content">Total Items: {{ totalQuantity }}</strong> 
+                          <strong class="card-content">{{"Total Items:" | translate }} {{ totalQuantity }}</strong> 
                           </div>
                         </div>
                       </ng-container>
@@ -540,7 +540,7 @@
 
                         <div class="document-card mt-5">
                           <div class="card-content">
-                          <strong class="card-content">Total Orders: {{ getDocumentNumbers()?.length  }}</strong> 
+                          <strong class="card-content">{{"Total Orders:" | translate }} {{ getDocumentNumbers()?.length  }}</strong> 
                           </div>
                         </div>
                       </ng-container>
@@ -565,7 +565,7 @@
                    <div id="shipnow-shipmenthistory" style="overflow-y: auto !important; height: 100%; overflow-x: hidden;">
 
                           <div class="total-page-count" *ngIf="totalRecordsPaginator">
-                           <span> Total Consolidations: {{totalRecordsPaginator || 0}}</span>
+                           <span> {{"Total Consolidations:" | translate }} {{totalRecordsPaginator || 0}}</span>
                           </div>
                        
                     </div>  
@@ -581,25 +581,25 @@
                   style="margin-right: 20px;"
                   [disabled]="disableBtnConsolidation"
                   class="btn btnSaveCss" 
-                  (click)="getOpenOrders()">Get Details 
+                  (click)="getOpenOrders()">{{"Get Details" | translate}} 
                 </button>
                 <button *ngIf="!isrecentShipmentsBtn"  
                 [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
                 [disabled]="!isInputValid() && shipbtnDisable"
                 class="btn btnCancelCss" 
-                (click)="clearData()">Clear
+                (click)="clearData()">{{"Clear" | translate }}
               </button>
               <button *ngIf="isrecentShipmentsBtn" 
               [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
               [disabled]="!isInputValid() && shipbtnDisable"
               class="btn btnCancelCss" 
-              (click)="resetData()">Reset
+              (click)="resetData()">{{"Reset" | translate }}
             </button>
              
               </div>
               <div *ngIf="consolidationShipRequests?.[0]?.ShipTo?.CONTACT" class="col-md-3 text-md-right">
                 <span class="consolidation-text">
-                  Consolidating for Name: {{ consolidationShipRequests?.[0]?.ShipTo?.CONTACT }}
+                  {{"Consolidating for Name:" | translate }} {{ consolidationShipRequests?.[0]?.ShipTo?.CONTACT | translate }}
                 </span>
                 
               </div>
@@ -634,7 +634,7 @@
       width: '60%'
     }">
       <div *ngIf="consolidationShipRequests?.length === 0">
-        No Data Available to Filter
+        {{ "No Data Available to Filter" | translate }}
       </div>
       <div class="grid m-0 pt-0">
         <ng-container *ngIf="consolidationShipRequests?.length > 0">
@@ -642,7 +642,7 @@
         <div *ngFor="let filter of filterFields" class="col-12 md:col-3 pr-3">
           <div class="p-field">
             <div>
-              <label [for]="filter.id">{{ filter.label }}</label>
+              <label [for]="filter.id">{{ filter.label | translate }}</label>
             </div>
             <div class="pt-2">
               <ng-container [ngSwitch]="filter.type">
@@ -685,29 +685,29 @@
       </div> -->
       <div class="p-d-flex apply-div pr-3 pt-2">
         <div class="footer-reset">
-            <p-button class="p-d-flex footer-cancel pr-4" (click)="resetFilters()" label="Reset"></p-button>
+            <p-button class="p-d-flex footer-cancel pr-4" (click)="resetFilters()" label="Reset | translate"></p-button>
         </div>
         <div class="footer-apply">
-            <p-button label="Apply" (click)="applyFilters()"></p-button>
+            <p-button label="Apply | translate" (click)="applyFilters()"></p-button>
         </div>
     </div>
     </p-overlayPanel>
   </div>
   <ng-template pTemplate="footer">
     <div class="pt-2 pb-1">
-      <button style="float: left;" (click)="closeAndMapData()" class=" btn btnCancelCss">Close</button>
+      <button style="float: left;" (click)="closeAndMapData()" class=" btn btnCancelCss">{{"Close" | translate }}</button>
       <button *ngIf="!isrecentShipmentsBtn" 
       [ngClass]="{'disabled-btn': !isInputValid() && shipbtnDisable}" 
       [disabled]="disableBtnConsolidation"
       class="btn btnCancelCss" 
-      (click)="deleletAllConsolidation()">Delete All
+      (click)="deleletAllConsolidation()">{{"Delete All" | translate }}
       </button>
       <button *ngIf="!isrecentShipmentsBtn" 
   [disabled]="disableBtnConsolidation || isAPILoading"
   class="btn btnSaveCss me-0"
   (click)="isConsolidated ? updateConsolidationDataAPI() : consolidate()"
 >
-  {{ isConsolidated ? 'Update Consolidation' : 'Create Consolidation' }}
+  {{ isConsolidated ? '{{"Update Consolidation" | translate }}' : '{{"Create Consolidation" | translate }}' }}
 </button>
 
     </div>
@@ -718,7 +718,7 @@
 <p-overlayPanel #recentShipment header="Configure Fields" [showCloseIcon]="true" [style]="{ 'min-width': '450px', 'width': '750px' }"  [dismissable]="true">            
   <div class="p-2">
       <div class="sidebar-header mb-0">
-          <h5>Recent Shipments</h5>
+          <h5>{{"Recent Shipments" | translate }}</h5>
       </div>
   </div>
 
@@ -731,16 +731,16 @@
           </td>
           <td style=" border: none;"> {{fielddata.details.HeaderInfo.CreatedDate | date:'MM/dd/yyyy'}}</td>
           <td style=" border: none;">
-              {{fielddata.details.ShipTo.COMPANY}}
+              {{fielddata.details.ShipTo.COMPANY | translate }}
           </td>
           <td style=" border: none;">
-              {{fielddata.details.CarrierDetails.Carrier}}
+              {{fielddata.details.CarrierDetails.Carrier | translate }}
           </td>
       </tr>
   </ng-template>
   <ng-template pTemplate="emptymessage">
       <tr>
-          <td colspan="10" style=" border: none;">No data available</td>
+          <td colspan="10" style=" border: none;">{{"No data available" | translate}}</td>
       </tr>
   </ng-template>
 </p-table>

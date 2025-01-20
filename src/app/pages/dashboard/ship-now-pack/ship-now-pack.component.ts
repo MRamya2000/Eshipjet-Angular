@@ -1387,8 +1387,10 @@ if(!this.disableFieldsFlag){
       }
       return response;
     };
-  
-    if (this.shipment?.Packages && this.shipment.Packages.length > 0) {
+    if(this.PalletGridFlag){
+      return processPackages(this.packedPalletItems, 'dimension');
+    }
+    else if (this.shipment?.Packages && this.shipment.Packages.length > 0) {
       this.shipment.Packages.forEach(item=>{
         let matchedItem = this.packedItems.find(pack=> item.HU == pack.HU);
         if (matchedItem){
@@ -1402,6 +1404,9 @@ if(!this.disableFieldsFlag){
       })
       return processPackages(this.shipment.Packages, 'Dimension');
     } 
+    else {
+        return processPackages(this.packedItems, 'dimension');
+    }
   }
   
   getItemsValues() {
@@ -2670,6 +2675,7 @@ if(!this.disableFieldsFlag){
       }
       this.packedItems = [];
       this.dataService.setPackingPalletInfoData(this.packedPalletItems);
+      console.log(this.packedPalletItems)
       // this.sharedService.updateinternationalHU(this.packedPalletItems);     
     }, (error) => {
       // Show error toast
