@@ -74,7 +74,7 @@
                   <div class="flex-row header-row">
                     <div *ngFor="let column of copilotColumns" class="flex-item-header"
                       [ngStyle]="{ 'min-width.px': message.content.columnWidths[column.header], 'flex': '1' }">
-                      {{ column.header | titlecase }}
+                      {{ column.header | translate }}
                     </div>
                   </div>
 
@@ -90,7 +90,7 @@
                           {{ item[column.header] | date: 'MM/dd/yyyy' }}
                         </ng-container>
                         <ng-template #normalField>
-                          {{ item[column.header] }}
+                          {{ item[column.header] | translate }}
                         </ng-template>
                       </div>
                     </div>
@@ -130,7 +130,7 @@
                   <div class="flex-row header-row">
                     <div *ngFor="let column of rateColumns" class="flex-item-header"
                       [ngStyle]="{ 'min-width.px': message.content.columnWidths[column.fieldName], 'flex': '1', 'justify-content': column.dataType ==='number' ? 'flex-end' : 'flex-start' }">
-                      {{ column.header | titlecase }}
+                      {{ column.header | titlecase | translate}}
                     </div>
                   </div>
 

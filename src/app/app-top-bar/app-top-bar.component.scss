@@ -276,7 +276,18 @@
     }
   }
 }
-
+.pi-cogDarkColor{
+  color:rgb(180, 180, 180) !important;
+}
+.pi-cogLightColor{
+  color:#000 !important;
+}
+.darktheme{
+  color:rgb(180 180 180);
+}
+.lighttheme{
+  color:#000;
+}
 .sidenav-content {
   padding: 10px;
   height: 100vh;
@@ -1485,26 +1496,23 @@ font-family: AvenirNextCyrMedium !important;
 .sl-nav li:hover ul {
   position: absolute;
   top:29px;
-  right:-15px;
   display: block;
   background: #fff;
   width: 120px;
   padding-top: 0px;
-  z-index: 1;
+  z-index: 3;
   border-radius:5px;
   box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
+
 }
 .sl-nav li:hover .triangle {
   position: absolute;
-  top: 15px;
-  right: -10px;
   z-index:10;
   height: 14px;
   overflow:hidden;
-  width: 30px;
   background: transparent;
 }
-.sl-nav li:hover .triangle:after {
+.sl-nav li:hover ul::after {
   content: '';
   display: block;
   z-index: 20;
@@ -1513,7 +1521,11 @@ font-family: AvenirNextCyrMedium !important;
   height: 15px;
   background: #fff;
   border-radius:2px 0px 0px 0px;
-  box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
+  // box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
+  // border:2px solid red;
+  position:absolute;
+  top:-12px;
+  right:39px;
 }
 .sl-nav li ul li {
   /* position: relative; */

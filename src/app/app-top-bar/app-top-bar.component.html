@@ -11,7 +11,7 @@
     <!-- Title -->
     <div routerLink="/home/DashBoards" class="title"
       [ngStyle]="isDarkTheme() ? { 'color': '#b4b4b4' } : { 'color': '#727272' }">SAP ShipperCopilot 6.4</div>
-  </div>
+    </div>
   <ul *ngIf="!roles.includes('Ilogin')" class="topbar-menu fadeInDown" [ngClass]="{'topbar-menu-visible': appMain.topbarMenuActive}">
 
     <li #profile class="user-profile" *ngIf="app.profileMode==='popup'||appMain.isHorizontal()"
@@ -151,8 +151,10 @@
 
     <li #masters [ngClass]="{'active-topmenuitem':appMain.activeTopbarItem === masters}">
       <a href="#" (click)="appMain.onTopbarItemClick($event,masters)" *ngIf="masterAccessFlag">
-        <i class="topbar-icon pi pi-cog hoverEffect1" styleClass="p-button-rounded p-button-text"
-          [ngStyle]="isDarkTheme() ? { 'color': 'rgb(180 180 180)'}:{}"></i>
+        <i class="topbar-icon pi pi-cog hoverEffect1"  styleClass="p-button-rounded p-button-text"
+          [ngStyle]="isDarkTheme() ? { 'color': 'rgb(180 180 180)'}:{}"
+          [ngClass]="isDarkTheme() ? 'pi-cogDarkColor':'pi-cogLightColor'"
+          ></i>
         <span class="topbar-item-name"></span>
       </a>
       <ul class="fadeInDown mastersScreensCss menu-pannel">
@@ -181,11 +183,11 @@
               <!-- Display the selected language and its flag -->
               <b>
                 <i  [class]="'sl-flag ' + getFlagClass(activeLanguage)"></i> 
-                <span style="margin-left:10px;margin-right: 10px;">{{ getLanguageName(activeLanguage) }}</span> 
+                <span style="margin-left:10px;margin-right: 10px;" [ngClass] = "{'darktheme': isDarkTheme(), 'lightTheme': isDarkTheme()}">{{ getLanguageName(activeLanguage) }}</span> 
               </b>
               <i class="fa fa-angle-down" aria-hidden="true"></i>
               <div class="triangle"></div>
-              <ul>
+              <ul class="sl-nav-triangle">
                 <li *ngFor="let lang of languages" (click)="changeLanguage(lang.code)">
                   <!-- Display the flag and language name in the dropdown -->
                   <i [class]="'sl-flag ' + lang.flag"></i>
