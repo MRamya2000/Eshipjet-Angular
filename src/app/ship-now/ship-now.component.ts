@@ -825,6 +825,19 @@ export class ShipNowComponent {
       };
     }
 
+    const newNote = [{
+      date: new Date().toISOString(),
+      name: this.userContext.body.user_id,
+      notes:  givenStatus == '' ? 'Shipped successfully' : 'Status updated successfully' 
+    }];
+    if(!this.selectedOrder?.Notes){
+      response.Notes = newNote;
+    }
+    else{
+      this.selectedOrder.Notes.unshift(newNote[0]);
+      response.Notes = this.selectedOrder.Notes;
+    }
+
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
       next: (shipRequestResponse: any) => {
         this.zone.run(() => {
@@ -1928,11 +1941,27 @@ private updateMinFreight() {
         EORI: null,
         LocationType: null,
       },
-      Items: dataFromShipRequest?.Items,
-      Packages:
-        packNowData?.map((pkg) => ({
-          ItemsInfo:
-            pkg?.ItemsInfo?.map((item) => ({
+      Items: dataFromShipRequest?.Items,        
+      ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
+      id: packNowData?.id ?? '',
+      shiprequest_id: this.selectedOrder?.shiprequest_id ?? '',
+      ShipmentSpecialServiceTypes:
+        packNowData?.ShipmentSpecialServiceTyeps || ShipmentSpecialServiceTypes,
+      ShipmentLevelSpecialServices: packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
+      InternationalDetails:  IsDutiable ? this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}) : {},
+    };
+    // Conditionally adding consolidation-related fields if they exist in dashboardData
+    if(this.shipNowPackComponent.PalletGridFlag){
+      payload.Packages = packNowData?.map((pkg) => ({
+        ItemsInfo:
+          pkg?.ItemsInfo?.map((box) => ({
+            Weightunits: box?.WeightUnits || 'LBS',
+            DimensionUnits: box?.dimensionUnits || 'IN',
+            Sno: box?.Sno ?? 1,
+            HU: box?.HU ?? null,
+            Weight: box?.Weight ?? '',
+            Dimension: box?.dimension ?? box?.Dimension ?? '',
+            ItemsInfo: box?.ItemsInfo?.map((item) => ({
               ItemNo: item?.ItemNo || item?.product || item?.ProductNo || '',
               ProductNo: item?.product || item?.ProductNo || '',
               Description: item?.description || item?.Description || '',
@@ -1961,25 +1990,61 @@ private updateMinFreight() {
               Partial: item?.Partial || item?.partialQuantity || '',
               Balance: item?.Balance || item?.balanceQuantity || '',
               epc: item?.epc || '',
-            })) ?? [],
-          SpecialServices: pkg?.SpecialServices ?? {},
-          Weightunits: pkg?.WeightUnits || 'LBS',
-          DimensionUnits: pkg?.dimensionUnits || 'IN',
-          Sno: pkg?.Sno ?? 1,
-          HU: pkg?.HU ?? null,
-          Weight: pkg?.Weight ?? '',
-          Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
-          PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
-        })) ?? [],
-      ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
-      id: packNowData?.id ?? '',
-      shiprequest_id: this.selectedOrder?.shiprequest_id ?? '',
-      ShipmentSpecialServiceTypes:
-        packNowData?.ShipmentSpecialServiceTyeps || ShipmentSpecialServiceTypes,
-      ShipmentLevelSpecialServices: packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
-      InternationalDetails:  IsDutiable ? this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}) : {},
-    };
-    // Conditionally adding consolidation-related fields if they exist in dashboardData
+            })),
+          })) ?? [],
+        SpecialServices: pkg?.SpecialServices ?? {},
+        Weightunits: pkg?.WeightUnits || 'LBS',
+        DimensionUnits: pkg?.dimensionUnits || 'IN',
+        Sno: pkg?.Sno ?? 1,
+        HU: pkg?.HU ?? null,
+        Weight: pkg?.Weight ?? '',
+        Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
+        PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
+        NumberofBoxes: pkg?.NumberofBoxes,
+      })) ?? []
+    }else{
+      payload.Packages = packNowData?.map((pkg) => ({
+        ItemsInfo:
+          pkg?.ItemsInfo?.map((item) => ({
+            ItemNo: item?.ItemNo || item?.product || item?.ProductNo || '',
+            ProductNo: item?.product || item?.ProductNo || '',
+            Description: item?.description || item?.Description || '',
+            IsDG: item?.isDG ?? null,
+            UnitCost: item?.unitCost || item?.UnitCost || '',
+            UnitWeight: item?.UnitWeight || '',
+            Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
+            HTSCode: item?.HTSCode ?? '',
+            ECCN: item?.ECCN ?? '',
+            UN: item?.UN ?? '',
+            Class: item?.Class || this.staticLTLClass,
+            NMFC: item?.NMFC ?? '',
+            CountryofMFR: item?.CountryofMFR ?? '',
+            Currency: item?.Currency ?? '',
+            Category: item?.Category ?? '',
+            LicenseNo: item?.LicenseNo ?? '',
+            IsSerial: item?.IsSerial ?? null,
+            IsBatch: item?.IsBatch ?? null,
+            IsStackable: item?.IsStackable ?? null,
+            IsActive: item?.IsActive ?? true,
+            LocationId: item?.LocationId ?? '',
+            UOM: item?.UOM ?? 'LB',
+            id: item?.id ?? 1,
+            Sno: item?.Sno ?? 1,
+            Quantity: item?.Quantity || item?.totalQuantity ||  '',
+            Partial: item?.Partial || item?.partialQuantity || '',
+            Balance: item?.Balance || item?.balanceQuantity || '',
+            epc: item?.epc || '',
+          })) ?? [],
+        SpecialServices: pkg?.SpecialServices ?? {},
+        Weightunits: pkg?.WeightUnits || 'LBS',
+        DimensionUnits: pkg?.dimensionUnits || 'IN',
+        Sno: pkg?.Sno ?? 1,
+        HU: pkg?.HU ?? null,
+        Weight: pkg?.Weight ?? '',
+        Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
+        PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
+      })) ?? []
+    }
 if (dashboardData?.Invoices) {
   payload.HeaderInfo.InvoiceNumber = dashboardData.Invoices;
 }
