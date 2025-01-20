@@ -97,10 +97,6 @@ throw new Error('Method not implemented.');
 
  //this.setScrollHeight();
   // console.log(this.displayedArray);
-
-
-  this.loadHistoryNotes();
-
  }
 
  ngOnChanges(changes: SimpleChanges): void {
@@ -295,22 +291,11 @@ getValueFromPath(
   selectedNoteType: string | null = null; // Holds the selected note type
   noteTypes: any[] = []; // Dropdown options for note types
   currentNote: string = ''; // Holds the current note input
-  historyNotes: any[] = []; // Array to hold the history notes
  // Initialize note types dropdown
  initializeNoteTypes() {
   this.noteTypes = [
     { label: 'Issue', value: 'Issue' },
     { label: 'Information', value: 'Information' }
-  ];
-}
-
-// Mock function to load history notes
-loadHistoryNotes() {
-  this.historyNotes = [
-    { date: '', name: '', notes: '' },
-    { date: '', name: '', notes: '' },
-    { date: '', name: '', notes: '' },
-    { date: '', name: '', notes: '' }
   ];
 }
 

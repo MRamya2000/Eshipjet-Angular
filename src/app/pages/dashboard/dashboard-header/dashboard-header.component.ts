@@ -504,7 +504,7 @@ export class DashboardHeaderComponent implements OnInit {
         this.LocationMasterData = data;
         console.log("data",this.locationMasterData);
         this.thumbnailStatusOptions = this.LocationMasterData?.shipmentstatuses?.sort((a, b) => a.id - b.id);
-        this.thumbnailStatusOptions = [{ id: null, description: 'Select' }, ...this.thumbnailStatusOptions.filter(status =>
+        this.thumbnailStatusOptions = [{ id: null, description: 'Select' }, ...this.thumbnailStatusOptions?.filter(status =>
           requiredStatuses.includes(status.description)
         )];
   
