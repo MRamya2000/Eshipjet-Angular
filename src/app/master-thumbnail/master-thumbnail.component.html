@@ -12,19 +12,19 @@
   <div class="pageStatus">
     <div class="totalRec-container">
       <div class="count">{{ parentResponse.documentCountList?.totalRecords || 0 }}</div>
-      <div class="thumbtitle">{{parentResponse?.totalCountLabel}}</div>
+      <div class="thumbtitle">{{parentResponse?.totalCountLabel | translate }}</div>
 
       <div class="totalLocation-cls" #totalRecords (click)="callParentThumbnail('totalRecords')" style="background-color: #20ACF6 !important;"></div>
 
     </div>
     <div class="open-container">
       <div class="count">{{ parentResponse.documentCountList?.totalActive || 0 }}</div>
-      <div class="thumbtitle">Active</div>
+      <div class="thumbtitle">{{ "Active" | translate }}</div>
       <div class="totalActive-cls" #totalActive (click)="callParentThumbnail('totalActive')" style="background-color: #FF8001;"></div>
     </div>
     <div class="shipped-container">
       <div class="count">{{ parentResponse.documentCountList?.totalInactive || 0 }}</div>
-      <div class="thumbtitle">Inactive</div>
+      <div class="thumbtitle">{{ "Inactive" | translate }}</div>
       <div class="totalInactive-cls" #totalInactive (click)="callParentThumbnail('totalInactive')" style="background-color: #D2D4DA;"></div>
     </div>
   </div>
