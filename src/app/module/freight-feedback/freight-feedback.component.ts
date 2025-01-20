@@ -28,9 +28,8 @@ export class FreightFeedbackComponent {
     this.route.queryParams.subscribe(params => {
       // Extract parameters from the URL
       this.mockEvent.shiprequest_id = params['id'];  // Access the 'id' query param
-      this.mockEvent.carrier =  params['Carrier'];
-      this.carrierToMap=  params['Carrier'];
-      console.log(" this.mockEvent.carrier", this.mockEvent.carrier);
+      this.mockEvent.carrier =  decodeURIComponent(params['Carrier']);
+      this.carrierToMap = decodeURIComponent(params['Carrier']);
       this.userType =  params['userType'];  // Access the 'DocumentNumber' query param
       
       // Call fetchShipRequest using the extracted shiprequest_id
@@ -280,6 +279,26 @@ export class FreightFeedbackComponent {
   }
   
 
+  makeManagerAPIcalltoUpdate() {
+    console.log(this.shipdata);
+    this.shipRequestService.saveShipRequest(this.shipdata).subscribe({
+      next: (response) => {
+        if (typeof response === 'string') {
+          response = JSON.parse(response);
+        }
+        const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+        this.shipdata.CarrierDetails.Carrier = this.carrierToMap;
+        this.showThankYouMessageCustomer();
+        setTimeout(() => {
+          this.closeCurrentTab();
+        }, 5000);
+      },
+      error: (err) => {
+        alert('Failed to save');
+      }
+    });
+  }
+
 
 
   onRowRadioChange(rowData: any) {
@@ -493,6 +512,6 @@ export class FreightFeedbackComponent {
     this.shipdata.HeaderInfo.QuoteStatus = "Manager Approval Pending"
     this.shipdata.emailType = "Manager Approval Pending";
     console.log("this.shipdata.freightQuoteData",this.shipdata.freightQuoteData);
-    this.makeAPIcalltoUpdate();
+    this.makeManagerAPIcalltoUpdate();
   }
 }
