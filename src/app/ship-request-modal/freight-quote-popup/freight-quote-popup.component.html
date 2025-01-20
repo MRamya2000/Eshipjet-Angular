@@ -63,7 +63,7 @@
       <!-- Loop through the columns to create headers dynamically -->
       <ng-container *ngFor="let col of finalColumns">
         <th *ngIf="col.visible" style="color: #030927 !important">
-          {{ col.header }}
+          {{ col.header | translate }}
         </th>
       </ng-container>
       <th style="text-align: center;">
@@ -100,10 +100,10 @@
       </td>
       <td
       style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;"
-      >     {{ formatCarrierName(rowData.CarrierName) }}      </td>
+      >     {{ formatCarrierName(rowData.CarrierName) | translate }}      </td>
       <td
         style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;"
-        >  {{ rowData.CarrierName }}    </td>
+        >  {{ rowData.CarrierName | translate }}    </td>
       <!-- Editable Carrier Email -->
       <td
         style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;"
@@ -168,7 +168,7 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; pad
       'rejected-status': rowData.quoteStatus === 'Rejected',
       'Manager-Approval-Pending': rowData.quoteStatus === 'Manager Approval Pending'
     }">
-      {{ rowData.quoteStatus }}
+      {{ rowData.quoteStatus| translate }}
     </span>
   </ng-container>
   <ng-template #emptyStatus>
@@ -182,11 +182,11 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; pad
 </p-table>
 <div *ngIf="specialInstructions != '' " class="row specialNote" style="margin-top: -10rem;">
   <span>
-    Special Instructions : {{specialInstructions}}
+    {{"Special Instructions" | translate }} : {{specialInstructions | translate }}
   </span>
 </div>
 <p-overlayPanel #columnConfig header="Configure Fields" [showCloseIcon]="true" [dismissable]="true">
-  <span style="font-weight: 600; font-size: 1.25rem;">Columns</span>
+  <span style="font-weight: 600; font-size: 1.25rem;">{{"Columns" | translate }}</span>
   
   <!-- Search input for filtering columns -->
   <div class="columnConfigtxt p-inputgroup pt-2">
@@ -204,7 +204,7 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; pad
     <!-- Select all checkbox -->
     <p-checkbox 
     class="pb-3 pt-2" 
-    label="Select All" 
+    label="Select All | translate" 
     [binary]="true"
     [(ngModel)]="selectAll"
     (onChange)="toggleSelectAll($event.checked)">
@@ -215,7 +215,7 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; pad
       <p-checkbox 
         class="pb-3" 
         [(ngModel)]="col.visible"
-        [label]="col.header" 
+        [label]="col.header | translate" 
         [binary]="true">
       </p-checkbox>
     </div>
@@ -230,7 +230,7 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; pad
         class="btnColumnCancel" 
         (click)="cancelColumnConfig()"
       >
-        Cancel
+        {{"Cancel" | translate }}
       </button>
     </div>
     <div class="overlay-apply">
@@ -239,7 +239,7 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; pad
         class="btnColumnApply" 
         (click)="applyColumnConfig()"
       >
-        Apply
+        {{"Apply" | translate }}
       </button>
     </div>
   </div>
