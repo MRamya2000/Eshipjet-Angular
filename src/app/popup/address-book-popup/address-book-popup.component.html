@@ -15,7 +15,7 @@
 >
   <ng-template pTemplate="header" styleClass="sidebarTittleCss">
     <div class="siderbar-header-container">
-      <div class="font-semibold text-xl">Pick an Address</div>
+      <div class="font-semibold text-xl">{{"Pick an Address" | translate }}</div>
       <div class="close-icon-container" (click)="close()">
         <img
           src="../../../../assets/images/close-icon.png"
@@ -49,7 +49,7 @@
           <!-- <th alignFrozen="left" pFrozenColumn [frozen]="true">Select</th> -->
           <ng-template ngFor let-col [ngForOf]="columns">
             <th pSortableColumn="{{ col.fieldName }}">
-              {{ col.header | titlecase
+              {{ col.header | titlecase | translate
               }}<p-sortIcon field="{{ col.fieldName }}"></p-sortIcon>
             </th>
           </ng-template>
@@ -71,7 +71,7 @@
                   (click)="selectAddress(rowData)"></button>
         </td> -->
           <ng-template ngFor let-col [ngForOf]="columns" let-i="index">
-            <td>{{ rowData[col.fieldName] }}</td>
+            <td>{{ rowData[col.fieldName] | translate }}</td>
           </ng-template>
         </tr>
       </ng-template>
@@ -94,10 +94,10 @@
 
   <ng-template pTemplate="footer">
     <div class="p-d-flex footer-save">
-      <button (click)="close()" class="CancelBtn">Cancel</button>
+      <button (click)="close()" class="CancelBtn">{{"Cancel" | translate }}</button>
     </div>
     <div class="p-d-flex footer-save">
-      <button class="frieghtReviewBtn" (click)="emitResponse()">Submit</button>
+      <button class="frieghtReviewBtn" (click)="emitResponse()">{{"Submit" | translate }}</button>
     </div>
   </ng-template>
   <app-warning-popup></app-warning-popup>

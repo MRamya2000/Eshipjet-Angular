@@ -6,7 +6,7 @@
       <!-- Ship Method Dropdown -->
       <div class="col-3 ps-0 pt-0">
         <div class="form-group">
-          <label for="shipMethod">Ship Method</label>
+          <label for="shipMethod">{{"Ship Method" | translate }}</label>
           <p-dropdown id="shipMethod" [options]="carrierData" optionLabel="CarrierName"  [(ngModel)]="shipment.CarrierDetails.Carrier"  name='selectedCarrier' [filter]="true"
           filterBy="CarrierName" placeholder="Carrier" (onChange)="onCarrierChange($event)" #dropdown  (onHide)="dropdown.filterValue=''" [disabled]="disableFieldsFlag"></p-dropdown>
         </div>
@@ -16,7 +16,7 @@
        <ng-container *ngIf="!carrierServiceInputFieldFlag">
         <div class="col-3 pt-0" >
           <div class="form-group">
-            <label for="serviceType">Service Name</label>
+            <label for="serviceType">{{"Service Name" | translate }}</label>
             <p-dropdown id="serviceType" [options]="carrierServiceData"  optionLabel="ServiceName" optionValue="ServiceCode" [(ngModel)]="shipment.CarrierDetails.ServiceName" name='selectedCarrierService' [filter]="true"
             filterBy="ServiceName" placeholder="Service Name" #serviceDropdown  (onHide)="serviceDropdown.filterValue=''" [disabled]="disableFieldsFlag"></p-dropdown>
           </div>
@@ -27,12 +27,12 @@
           <div class="grid">
               <div class="col-9">
                 <div class="form-group">
-                  <label for="carrierId">Ship Method ID</label>
+                  <label for="carrierId">{{"Ship Method ID" | translate }}</label>
                   <input  id="carrierId" type="text" pInputText class="form-control" [disabled]="disableFieldsFlag" />
                 </div>
               </div>
               <div class="col-3 pt-0">
-                 <button type="button" class="btngetcarrier" [disabled]="disableFieldsFlag">Get Carrier</button>
+                 <button type="button" class="btngetcarrier" [disabled]="disableFieldsFlag">{{"Get Carrier" | translate }}</button>
               </div>
           </div>
         </div>
@@ -41,7 +41,7 @@
        <ng-container *ngIf="carrierServiceInputFieldFlag">
         <div class="col-3 pt-0" >
           <div class="form-group">
-            <label for="serviceType">Service Name</label>
+            <label for="serviceType">{{"Service Name" | translate }}</label>
             <input  id="serviceType" [(ngModel)]="shipment.CarrierDetails.ServiceName" name='selectedCarrierService'  type="text" pInputText class="form-control" [disabled]="disableFieldsFlag" maxlength="50"/>
           </div>
         </div>
@@ -50,17 +50,17 @@
          <div class="col-4 pt-0">
           <div class="grid">
             <div class="col-5">
-              <label for="Freight">Freight</label>
+              <label for="Freight">{{"Freight" | translate }}</label>
               <input  id="Freight" type="number" step="0.1" name="Freight" [(ngModel)]="shipment.CarrierDetails.Freight" (input)="onFreightChange()"  (keypress)="validateInput($event)"  min="0" pInputText class="form-control" [disabled]="disableFieldsFlag" />
             </div>
 
             <div class="form-group col-4">
-              <label for="carrierId">Ship Method ID</label>
+              <label for="carrierId">{{"Ship Method ID" | translate }}</label>
               <input  id="carrierId" type="text" pInputText class="form-control" [disabled]="disableFieldsFlag"/>
             </div>
               
             <div class="col-3 pt-0">
-                <button type="button" class="btngetcarrier" [disabled]="disableFieldsFlag">Get Carrier</button>
+                <button type="button" class="btngetcarrier" [disabled]="disableFieldsFlag">{{"Get Carrier" | translate }}</button>
             </div>
           </div>
         </div>
@@ -69,7 +69,7 @@
       <!-- Account Number Input -->
       <div class="col-2 pe-0 pt-0">
         <div class="form-group">
-          <label for="accountNumber">Account No</label>
+          <label for="accountNumber">{{"Account No" | translate }}</label>
           <input id="accountNumber" type="text" pInputText [(ngModel)]="shipment.CarrierDetails.ShippingAccount" name="accountNumber" class="form-control" [disabled]="disableFieldsFlag" />
         </div>
       </div>
@@ -83,7 +83,7 @@
       <!-- Payment Type Dropdown -->
       <div class="col-3 ps-0 pt-0">
         <div class="form-group">
-          <label for="paymentType">Payment Type</label>
+          <label for="paymentType">{{"Payment Type" | translate }}</label>
             <p-dropdown
             id="paymentType"
             [options]="paymentTypes"
@@ -99,7 +99,7 @@
       <!-- Cost Center Dropdown -->
       <div class="col-3 pt-0">
         <div class="form-group">
-          <label for="costCenter">Cost Center</label>
+          <label for="costCenter">{{"Cost Center" | translate }}</label>
           <p-dropdown id="costCenter" [options]="costCenter" [(ngModel)]="shipment.CarrierDetails.CostCenter" [disabled]="disableFieldsFlag"
             optionLabel="description" optionValue="description" name="costcenter" [filter]="true" #costCenterDropdown  (onHide)="costCenterDropdown.filterValue=''" placeholder="Cost Center">></p-dropdown>
         </div>
@@ -108,7 +108,7 @@
       <!-- PO Number Input -->
       <div class="col-3 pt-0">
         <div class="form-group">
-          <label for="poNo">PO No</label>
+          <label for="poNo">{{"PO No" | translate }}</label>
           <input id="poNo" type="text" name="poNo" pInputText class="form-control" [(ngModel)]="shipment.CarrierDetails.Reference2" [disabled]="disableFieldsFlag"/>
         </div>
       </div>
@@ -116,7 +116,7 @@
       <!-- Invoice Number Input -->
       <div class="col-3 pe-0 pt-0">
         <div class="form-group">
-          <label for="invoiceNo">Invoice No</label>
+          <label for="invoiceNo">{{"Invoice No" | translate }}</label>
           <input id="invoiceNo" type="text" pInputText name="invoiceNo" class="form-control" [(ngModel)]="shipment.CarrierDetails.Reference1" [disabled]="disableFieldsFlag"/>
         </div>
       </div>
@@ -126,7 +126,7 @@
       <!-- Payment Type Dropdown -->
       <div  class="col-3 d-flex pt-0">
           <div class="form-group px-2" style="width: 50%;">
-            <label for="paymentType">Payment Type</label>
+            <label for="paymentType">{{"Payment Type" | translate }}</label>
               <p-dropdown
               id="paymentType"
               [options]="paymentTypes"
@@ -137,7 +137,7 @@
             </p-dropdown>
         </div>
           <div class="form-group px-2" style="width: 50%;">
-            <label for="AccountNo">Account No</label>
+            <label for="AccountNo">{{"Account No" | translate }}</label>
             <input id="AccountNo" type="text" name="AccountNo" pInputText class="form-control" [disabled]="disableFieldsFlag"
             [(ngModel)]="shipment.CarrierDetails.BillingAccount"/>
         </div>
@@ -145,14 +145,14 @@
 
       <div  class="col-3 d-flex pt-0">
         <div class="form-group px-2" style="width: 50%;">
-          <label for="BillingZipCode">Zip / Postal Code
+          <label for="BillingZipCode">{{"Zip / Postal Code" | translate }}
           </label>
           <input pInputText id="BillingZipCode" name="BillingZipCode" maxlength="15" class="form-control" [disabled]="disableFieldsFlag"
               [(ngModel)]="shipment.CarrierDetails.BillingZipCode" />
       </div>
  
       <div class="form-group px-2" style="width: 50%;">
-          <label for="BillingCountry">Country
+          <label for="BillingCountry">{{"Country" | translate }}
           </label>
           <p-dropdown id="BillingCountry"  [options]="countryOptions" name="BillingCountry" [disabled]="disableFieldsFlag"
              filter="true" [(ngModel)]="shipment.CarrierDetails.BillingCountry"></p-dropdown>
@@ -162,13 +162,13 @@
   
     <div  class="col-3 d-flex pt-0">
       <div class="form-group px-2" style="width: 50%;">
-        <label for="costCenter">Cost Center</label>
+        <label for="costCenter">{{"Cost Center" | translate }}</label>
           <p-dropdown id="costCenter" [options]="costCenter" [(ngModel)]="shipment.CarrierDetails.CostCenter" [disabled]="disableFieldsFlag"
             optionLabel="name" optionValue="name" name="costcenter" placeholder="Cost Center">></p-dropdown>
     </div>
 
     <div class="form-group px-2" style="width: 50%;">
-      <label for="poNo">PO No</label>
+      <label for="poNo">{{"PO No" | translate }}</label>
       <input id="poNo" type="text" name="poNo" pInputText class="form-control" [(ngModel)]="shipment.CarrierDetails.Reference1" [disabled]="disableFieldsFlag"/>
     </div>
 
@@ -176,7 +176,7 @@
       <!-- Invoice Number Input -->
       <div class="col-3 pt-0">
         <div class="form-group">
-          <label for="invoiceNo">Invoice No</label>
+          <label for="invoiceNo">{{"Invoice No" | translate }}</label>
           <input id="invoiceNo" type="text" pInputText name="invoiceNo" class="form-control" [(ngModel)]="shipment.CarrierDetails.Reference2" [disabled]="disableFieldsFlag"/>
         </div>
       </div>
@@ -186,7 +186,7 @@
     <div class="row">
       <div class="col-12 mb-2 pt-0" style="padding-left:12px !important;padding-right:12px !important;">
         <div class="form-group">
-          <label for="notes">Special Instructions</label>
+          <label for="notes">{{"Special Instructions" | translate }}</label>
           <textarea id="notes" rows="1" pInputTextarea name="notes"  [(ngModel)]="shipment.CarrierDetails.Note" name="notes"class="form-control" [disabled]="disableFieldsFlag"></textarea>
         </div>
       </div>
@@ -205,7 +205,7 @@
           [style]="{width:'39%',height:'100vh'}" (onHide)="onPopUpHide($event)">
           <ng-template pTemplate="header">
             <div class="siderbar-header-container">
-              <div class="font-semibold text-xl">{{popupHeader}}</div>
+              <div class="font-semibold text-xl">{{popupHeader | translate }}</div>
               <div class="close-icon-container" (click)="onPopUpHide($event)">
                   <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
               </div> 
@@ -215,7 +215,7 @@
             <div style="display:flex;flex-direction: column; justify-content: space-between;">
               <div class="popupcontainer" *ngFor="let fieldArr of popupFields; index as i">
                 <div class="poup-content" >
-                  <div *ngIf="popupSubcontainer.containerNames[i]" class="subTitle"> {{popupSubcontainer.containerNames[i]}}
+                  <div *ngIf="popupSubcontainer.containerNames[i]" class="subTitle"> {{popupSubcontainer.containerNames[i] | translate }}
                   </div>
 
                   <div  *ngIf="fieldArr.label || fieldArr.labelIcon" class="card-title">
@@ -229,14 +229,14 @@
                         font-family: AvenirNextCyrMedium !important;
                         font-size: 18px !important;
                       "
-                      >{{fieldArr.label}}
+                      >{{fieldArr.label | translate }}
                     </span>
                   </div>
                  
                   <div class="routeBill" [ngClass]="popupSubcontainer?.cls">
                     
                     <div class="popupitem" [ngClass]="field?.cls" *ngFor="let field of (fieldArr?.fields || fieldArr)">
-                      <label *ngIf="field?.type !== 'checkbox'" for={{field?.name}}>{{field?.label}} <span *ngIf="field?.mandatory"
+                      <label *ngIf="field?.type !== 'checkbox'" for={{field?.name}}>{{field?.label | translate }} <span *ngIf="field?.mandatory"
                           style="color:red;font-weight: 700;">*</span></label>
                       <input *ngIf="field.type == 'text'" name="something" type={{field.type}} name={{field.name}} pInputText
                       [(ngModel)]="returnLabelpopUpData?.[field.parentName][field.name]" [disabled]="disableFieldsFlag"
@@ -255,21 +255,24 @@
           </ng-template>
           <ng-template pTemplate="footer">
             <div class="p-d-flex footer-save">
-              <button (click)="onPopUpHide($event)" class="frieghtCancelBtn">Cancel</button>
+              <button (click)="onPopUpHide($event)" class="frieghtCancelBtn">{{"Cancel" | translate }}</button>
             </div>
               <div class="p-d-flex footer-save">
-                <button class="btn-default-css btnSave" (click)="onAdditionalServicePopSave()" [disabled]="disableFieldsFlag">Save</button>
+                <button class="btn-default-css btnSave" (click)="onAdditionalServicePopSave()" [disabled]="disableFieldsFlag">{{"Save" | translate }}</button>
               </div>
           </ng-template>
         </p-sidebar>
         <div class="routeBill">
           <div class="item details-item labelWidth" [ngClass]="field.cls" *ngFor = "let field of selectedCarrierData;">
-            <label  *ngIf = "field.type !== 'checkbox'" for={{field.name}}>{{field.label}}</label>
+            <label  *ngIf = "field.type !== 'checkbox'" for={{field.name}}>{{field.label | translate }}</label>
             <input [disabled]="disableFieldsFlag" *ngIf = "field.type == 'text'" type = {{field.type}} name={{field.name}} pInputText [(ngModel)]="additionalOptionsFormData[field.name]" (change)="onAdditioanlOptInputChange($event,field)"/>
             <textarea [disabled]="disableFieldsFlag" *ngIf = "field.type == 'textarea'" name="something" rows="5"cols="30" pInputTextarea [(ngModel)]="additionalOptionsFormData[field.name]"></textarea>
             <div class = "checkbox-action">
-              <p-checkbox [disabled]="disableFieldsFlag" *ngIf = "field.type == 'checkbox'" [binary]="true" name="{{field.name}}" [(ngModel)]="additionalOptionsFormData[field.name]" label={{field.label}} [value]="additionalOptionsFormData[field.name]" 
-              (onChange)="onAdditionalInfoCheckbox(field)" ></p-checkbox>
+              <div style="display: flex; align-items: center;">
+                <p-checkbox [disabled]="disableFieldsFlag" *ngIf = "field.type == 'checkbox'" [binary]="true" name="{{field.name}}" [(ngModel)]="additionalOptionsFormData[field.name]"  [value]="additionalOptionsFormData[field.name]" 
+                (onChange)="onAdditionalInfoCheckbox(field)" ></p-checkbox>
+                <label *ngIf = "field.type === 'checkbox'" for={{field.name}} style="padding-top: 10px; padding-left: 3px;">{{field.label | translate}}</label>
+              </div>
               <i [ngClass]="field?.actionCls" *ngIf = "field?.action" (click)="onIconClick($event,field)" class="fa fa-2x fa-pencil-square-o" style="font-size: 1.5rem"></i>
             </div>
             <p-calendar appendTo="body" [disabled]="disableFieldsFlag" *ngIf = "field.type == 'date'" name={{field.name}} [(ngModel)]="additionalOptionsFormData[field.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay" [minDate]="todayDate" ></p-calendar>

@@ -31,7 +31,7 @@
         <li role="menuitem" class="px-1">
           <a href="#" class="ps-0" (click)="appMain.onTopbarSubItemClick($event)" (click)="openProfile()">
             <span><img src="../../assets/icon/Profile_Icon.png" class="picon_img" /></span>
-            <span class="textFont">Profile</span>
+            <span class="textFont">{{"Profile" | translate }}</span>
           </a>
         </li>
         <li role="menuitem" *ngIf="getCustomizeLabel()" class="px-1">
@@ -53,13 +53,13 @@
         <li role="menuitem" class="px-1">
           <a class="ps-0" (click)="openChangePassword()">
             <span><img src="../../assets/icon/Lock_Icon.png" class="lock_img" /></span>
-            <span class="textFont">Change Password</span>
+            <span class="textFont">{{"Change Password" | translate }}</span>
           </a>
         </li>
         <div class="underLineCss"></div>
         <li role="menuitem" class="signOutSec">
           <a href="#" class="btnSignOut" (click)="appMain.onTopbarSubItemClick($event)" (click)="processLogout()">
-            Sign Out
+            {{"Sign Out" | translate }}
           </a>
         </li>
       </ul>
@@ -75,55 +75,55 @@
       <a href="#" (click)="appMain.onTopbarItemClick($event,settings)">
         <i class="topbar-icon pi pi-cog" style="font-size: 20px !important" [ngClass]="isDarkTheme() ? 'pi-cogDark': ''"
           styleClass="p-button-rounded p-button-text"></i>
-        <span class="topbar-item-name">Settings</span>
+        <span class="topbar-item-name">{{"Settings" | translate }}</span>
 
       </a>
       <ul class="fadeInDown">
         <li role="menuitem">
           <a href="#" style="display: none;" (click)="appMain.onTopbarSubItemClick($event)" (click)="processTheam()">
             <i class="pi pi-pencil"></i>
-            <span>Change Theme</span>
+            <span>{{"Change Theme" | translate }}</span>
 
           </a>
         </li>
         <li role="menuitem">
           <a routerLink='/home/SpecialService' (click)="appMain.onTopbarSubItemClick($event)">
             <i class=" pi pi-cog" [ngStyle]="isDarkTheme() ? { 'color': 'rgb(180 180 180)'}:{}"></i>
-            <span>Special Services</span>
+            <span>{{"Special Services" | translate }}</span>
           </a>
         </li>
         <li role="menuitem">
           <a routerLink='/home/consolidationTemplate' (click)="appMain.onTopbarSubItemClick($event)">
             <i class=" pi pi-cog" [ngStyle]="isDarkTheme() ? { 'color': 'rgb(180 180 180)'}:{}"></i>
-            <span>Consolidation Template</span>
+            <span>{{"Consolidation Template" | translate }}</span>
           </a>
         </li>
 
         <li role="menuitem">
           <a routerLink='/home/DynamicForms' (click)="appMain.onTopbarSubItemClick($event)">
             <i class=" pi pi-file"></i>
-            <span>Dynamic Forms</span>
+            <span>{{"Dynamic Forms" | translate }}</span>
           </a>
         </li>
 
         <li role="menuitem">
           <a routerLink='/home/RoutingGuideParameters' (click)="appMain.onTopbarSubItemClick($event)">
             <i class=" pi pi-file"></i>
-            <span>Routing Guide Settings</span>
+            <span>{{"Routing Guide Settings" | translate }}</span>
           </a>
         </li>
 
         <li role="menuitem">
           <a routerLink='/home/RoutingGuideDefaults' (click)="appMain.onTopbarSubItemClick($event)">
             <i class=" pi pi-file"></i>
-            <span>Routing Guide Defaults</span>
+            <span>{{"Routing Guide Defaults" | translate }}</span>
           </a>
         </li>
 
         <li role="menuitem">
           <a routerLink='/home/RGFieldPriority' (click)="appMain.onTopbarSubItemClick($event)">
             <i class=" pi pi-file"></i>
-            <span>Routing Filed Priority</span>
+            <span>{{"Routing Filed Priority" | translate }}</span>
           </a>
         </li>
 
@@ -143,7 +143,7 @@
         (click)="getForms()">
         <i class="topbar-icon pi pi-list" style="font-size: 20px !important"
           [ngStyle]="isDarkTheme() ? { 'color': 'rgb(180 180 180)'}:{}"></i>
-        <span class="topbar-item-name">Settings</span>
+        <span class="topbar-item-name">{{"Settings" | translate }}</span>
       </a>
 
 
@@ -164,10 +164,10 @@
               <li role="menuitem" *ngFor="let master of transform(masterMenuDetails); let i = index" class="menu-item">
                 <div class="vertical-line" *ngIf="i % 3 != 0"></div>
                 <a  *ngIf="master.masterName != 'defaultconfiguration' && master.masterName != 'CompanySettings'" (click)="reloadCurrentRoute(master)">
-                  <span>{{ master.header }}</span>
+                  <span>{{ master.header | translate }}</span>
                 </a>
-                <a *ngIf="master.masterName == 'defaultconfiguration'" (click)="openDefaultConfig()"><span>{{master.header}}</span></a>
-                <a *ngIf="master.masterName == 'CompanySettings'" (click)="openCompanySettings()"><span>{{master.header}}</span></a>
+                <a *ngIf="master.masterName == 'defaultconfiguration'" (click)="openDefaultConfig()"><span>{{master.header | translate }}</span></a>
+                <a *ngIf="master.masterName == 'CompanySettings'" (click)="openCompanySettings()"><span>{{master.header | translate }}</span></a>
               </li>
             </ul>
           </div>
@@ -191,7 +191,7 @@
                 <li *ngFor="let lang of languages" (click)="changeLanguage(lang.code)">
                   <!-- Display the flag and language name in the dropdown -->
                   <i [class]="'sl-flag ' + lang.flag"></i>
-                  <span [class.active]="lang.code === activeLanguage">{{ lang.name }}</span>
+                  <span [class.active]="lang.code === activeLanguage">{{ lang.name | translate }}</span>
                 </li>
               </ul>
             </li>
@@ -232,7 +232,7 @@
           <div class="field-icon">
             <img src={{menu.img}} alt="Edit">
           </div>
-          <div class="sidenav-title">{{menu.header}}</div>
+          <div class="sidenav-title">{{menu.header | translate }}</div>
         </div>
         <i class={{menu.icon}}></i>
       </div>
@@ -255,7 +255,7 @@
           <div class="field-icon">
             <img src="assets/images/order_icon.png" alt="Edit">
           </div>
-          <div class="sidenav-title">Configuration</div>
+          <div class="sidenav-title">{{"Configuration" | translate }}</div>
         </div>
         <i class="pi pi-bookmark"></i>
       </div>
@@ -265,7 +265,7 @@
           <div class="field-icon">
             <img src="assets/images/shiprequest_icon.png" alt="Edit">
           </div>
-          <div class="sidenav-title">SSO Configuration</div>
+          <div class="sidenav-title">{{"SSO Configuration" | translate }}</div>
          </div>
         <i class="pi pi-bookmark"></i>
       </div>
@@ -275,7 +275,7 @@
           <div class="field-icon">
             <img src="assets/images/shiprequest_icon.png" alt="Edit">
           </div>
-          <div class="sidenav-title">Color Configuration</div>
+          <div class="sidenav-title">{{"Color Configuration" | translate }}</div>
          </div>
         <i class="pi pi-bookmark"></i>
       </div>
@@ -311,7 +311,7 @@
   <div class="grid m-0">
     <div class="col text-center">
       <div class="m-0 d-flex align-items-center" style="justify-content: center;">
-        <span class="material-symbols-outlined" style="font-size: 14px;padding-right: 5px;">copyright</span><span
+        <span class="material-symbols-outlined" style="font-size: 14px;padding-right: 5px;">{{"copyright" | translate }}</span><span
           class="footer-lbl" style="font-size: 11px;font-family: AvenirNextCyrMedium !important;">2024 eshipjet.ai, Inc.
           All rights reserved.</span>
       </div>
@@ -328,7 +328,7 @@
   <div class="dialog-header">
     <div class="grid m-0">
       <div class="col-10 py-0">
-        <h4 class="mb-0">Profile : {{udetails['user_id']}}</h4>
+        <h4 class="mb-0">{{"Profile" | translate }} : {{udetails['user_id']}}</h4>
       </div>
       <div class="col-2 py-0 text-right" class="close-icon-container1" (click)="profileflag=false">
         <img src="../../../../assets/images/close-icon.png" class="close-icon-tag1" />
@@ -338,47 +338,47 @@
   <div class="row m-0">
     <div class="col-6 ps-3 pe-0"> 
         <div class="col-12">
-          <label>First Name</label>
+          <label>{{"First Name" | translate}}</label>
           <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['FirstName']" />
         </div>
         <div class="col-12">
-          <label>Address Line 1</label>
+          <label>{{"Address Line 1" | translate}}</label>
           <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['AddressLine1']" />
         </div>
         <div class="col-12">
-          <label>City</label>
+          <label>{{"City" | translate}}</label>
           <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['City']" />
         </div>
         <div class="col-12">
-          <label>Zip / Postal Code</label>
+          <label>{{"Zip / Postal Code" | translate}}</label>
           <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['ZipCode']" />
         </div>
         <div class="col-12">
-          <label>Phone No</label>
+          <label>{{"Phone No" | translate}}</label>
           <input type="text" class='p-inputtext' phoneInput pInputText [(ngModel)]="user['Phone']" />
         </div>
     </div>
     <div class="col-6 pe-3">
          <div class="col-12">
-          <label>Last Name</label>
+          <label>{{"Last Name" | translate}}</label>
           <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['LastName']" />
          </div>
          <div class="col-12">
-          <label>Address Line 2</label>
+          <label>{{"Address Line 2" | translate}}</label>
           <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['AddressLine2']" />
          </div>
          <div class="col-12">
-          <label>State / Province</label>
+          <label>{{"State / Province" | translate}}</label>
           <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['State']" />
          </div>
          <div class="col-12">
-          <label for="country">Country</label>
+          <label for="country">{{"Country" | translate}}</label>
           <p-dropdown optionValue="code" [(ngModel)]="user['Country']" [options]="countryList" id="country"
             optionLabel="name" [filter]="true" #shipFromCountryDropdown  appendTo="body"
             (onHide)="shipFromCountryDropdown.filterValue=''"></p-dropdown>
          </div>
          <div class="col-12">
-          <label>Email</label>
+          <label>{{"Email" | translate}}</label>
           <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['Email']" />
          </div>         
     </div>
@@ -386,10 +386,10 @@
 
   <ng-template pTemplate="footer">
     <div class="p-d-flex footer-save-btn cancelbtn pt-2">
-      <button (click)="profileflag=false" class="defaultCancelBtn">Cancel</button>
+      <button (click)="profileflag=false" class="defaultCancelBtn">{{"Cancel" | translate}}</button>
 
       <div class="p-d-flex footer-save">
-        <button class="btn-default-css btnSave" (click)="Save()">Save</button>
+        <button class="btn-default-css btnSave" (click)="Save()">{{"Save" | translate}}</button>
       </div>
     </div>
   </ng-template>
@@ -402,7 +402,7 @@
   (onHide)="closeDropdowns()">
   <ng-template pTemplate="header">
     <div class="p-dialog-header">
-      <span>Customize {{ getCustomizeLabel() }}</span>
+      <span>{{"Customize" | translate }} {{ getCustomizeLabel() }}</span>
       <button type="button" class="custom-close-btn" (click)="settingsFlag = false">
         <span class="pi pi-times"></span> <!-- PrimeIcons "X" icon -->
       </button>
@@ -413,7 +413,7 @@
     <div class="p-fluid p-formgrid p-grid px-4">
       <div class="select-container ">
         <div class="theme-section">
-          <label for="theme">Theme</label>
+          <label for="theme">{{"Theme" | translate }}</label>
         </div>
         <div class="theme-section right">
           <p-dropdown id="theme" [options]="themes" [(ngModel)]="selectedTheme" (onChange)="onThemeChange($event)"
@@ -423,7 +423,7 @@
       <div class="horizonalLine"></div>
       <div class="select-container">
         <div class="theme-section">
-          <label for="labelType">Auto Print</label>
+          <label for="labelType">{{"Auto Print" | translate }}</label>
         </div>
         <div class="theme-section right">
           <p-dropdown id="labelType" [options]="labelTypes" [(ngModel)]="selectedLabelType" appendTo="body"
@@ -433,7 +433,7 @@
       <div class="horizonalLine"></div>
       <div class="select-container ">
         <div class="theme-section">
-          <label for="labelType">Label Type</label>
+          <label for="labelType">{{"Label Type" | translate }}</label>
         </div>
         <div class="theme-section right">
           <p-dropdown id="labelType" [options]="labelTypes" [(ngModel)]="selectedLabelType"
@@ -443,7 +443,7 @@
       <div class="horizonalLine"></div>
       <div class="select-container ">
         <div class="theme-section">
-          <label for="language">Language</label>
+          <label for="language">{{"Language" | translate }}</label>
         </div>
         <div class="theme-section right">
           <p-dropdown id="language" [options]="languages" [(ngModel)]="selectedLanguage" appendTo="body"></p-dropdown>
@@ -453,7 +453,7 @@
 
       <div class="select-container ">
         <div class="theme-section">
-          <label for="dateFormat">Date Format</label>
+          <label for="dateFormat">{{"Date Format" | translate }}</label>
         </div>
         <div class="theme-section right">
           <p-dropdown id="dateFormat" [options]="dateFormats" [(ngModel)]="selectedDateFormat"
@@ -464,7 +464,7 @@
       <div class="horizonalLine"></div>
       <div class="select-container ">
         <div class="theme-section">
-          <label for="timeZone">Time Zone</label>
+          <label for="timeZone">{{"Time Zone" | translate }}</label>
         </div>
         <div class="theme-section right">
           <p-dropdown id="timeZone" [options]="timeZones" [(ngModel)]="selectedTimeZone"
@@ -481,7 +481,7 @@
   <div class="dialog-header">
     <div class="grid m-0">
       <div class="col-10 py-0">
-        <h4 class="mb-0">Default Configuration</h4>
+        <h4 class="mb-0">{{"Default Configuration" | translate }}</h4>
       </div>
       <div class="col-2 py-0 text-right" class="close-icon-container1" (click)="handleConfigFormHide()">
         <img src="../../../../assets/images/close-icon.png" class="close-icon-tag1" />
@@ -491,7 +491,7 @@
   <div class="form-section">
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
-        <label for="erp">Connect To</label>
+        <label for="erp">{{"Connect To" | translate }}</label>
         <p-dropdown id="erp" [options]="erpOptions" class="dropDownCss" [(ngModel)]="configFormData.ConnectTo"
           optionLabel="Name" appendTo="body" optionValue="Name" [filter]="true" #connectToDropdown
           (onHide)="connectToDropdown.filterValue=''"></p-dropdown>
@@ -499,7 +499,7 @@
     </div>
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
-        <label for="orderType">Order Type</label>
+        <label for="orderType">{{"Order Type" | translate }}</label>
         <p-dropdown id="orderType" [options]="orderTypeOptions" class="dropDownCss"
           [(ngModel)]="configFormData.OrderType" optionLabel="Name" appendTo="body" optionValue="Name" [filter]="true"
           #orderTypeDropdown (onHide)="orderTypeDropdown.filterValue=''"></p-dropdown>
@@ -507,7 +507,7 @@
     </div>
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
-        <label for="Carrier">Ship Method</label>
+        <label for="Carrier">{{"Ship Method" | translate }}</label>
         <p-dropdown id="Carrier" [options]="carrierOptions" class="dropDownCss" [(ngModel)]="configFormData.ShipMethod"
           optionLabel="CarrierName" appendTo="body" optionValue="CarrierName" [filter]="true" #shipMethodDropdown
           (onHide)="shipMethodDropdown.filterValue=''"></p-dropdown>
@@ -515,7 +515,7 @@
     </div>
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
-        <label for="costCenter">Cost Center</label>
+        <label for="costCenter">{{"Cost Center" | translate }}</label>
         <p-dropdown id="costCenter" [options]="costCenterOptions" class="dropDownCss" [(ngModel)]="configFormData.CostCenter"
           optionLabel="description" appendTo="body" optionValue="description" [filter]="true" #costCenterMethodDropdown
           (onHide)="costCenterMethodDropdown.filterValue=''"></p-dropdown>
@@ -523,7 +523,7 @@
     </div>
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
-        <label for="costCenter">Freight Quote Approver</label>
+        <label for="costCenter">{{"Freight Quote Approver" | translate }}</label>
         <p-dropdown id="costCenter" [options]="Approver" class="dropDownCss" (onChange)="onCostCenterChange($event.value)" [(ngModel)]="configFormData.Approver"
           optionLabel="label" appendTo="body" optionValue="value"
          ></p-dropdown>
@@ -545,11 +545,11 @@
  
   <ng-template pTemplate="footer">
     <div class="p-d-flex footer-save-btn cancelbtn">
-      <button (click)="handleConfigFormHide()" class="defaultCancelBtn">Cancel</button>
+      <button (click)="handleConfigFormHide()" class="defaultCancelBtn">{{"Cancel" | translate }}</button>
 
       <div class="p-d-flex footer-save">
-        <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="saveConfig()">Save</button>
-        <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="editConfig()">Update</button>
+        <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="saveConfig()">{{"Save" | translate }}</button>
+        <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="editConfig()">{{"Update" | translate }}</button>
       </div>
     </div>
   </ng-template>
@@ -561,7 +561,7 @@
   <div class="dialog-header">
     <div class="grid m-0">
       <div class="col-10 py-0">
-        <h4 class="mb-0">Change Password</h4>
+        <h4 class="mb-0">{{"Change Password" | translate }}</h4>
       </div>
       <div class="col-2 py-0 text-right" class="close-icon-container1" (click)="handleChangePasswordFormHide()">
         <img src="../../../../assets/images/close-icon.png" class="close-icon-tag1" />
@@ -571,7 +571,7 @@
   <div class="form-section">
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
-        <label for="currentPassword">Current Password</label>
+        <label for="currentPassword">{{"Current Password" | translate }}</label>
         <input pInputText minlength="6" maxlength="100" id="currentPassword" class="w-100 txtClass"
           [type]="!showCurrentPassword ? 'password' : 'text'" [(ngModel)]="changePasswordData.currentPassword">
         <i class="pi eye-icon" [ngClass]="!showCurrentPassword ? 'pi-eye-slash' : 'pi-eye'"
@@ -580,31 +580,31 @@
     </div>
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
-        <label for="newPassword">New Password</label>
+        <label for="newPassword">{{"New Password" | translate }}</label>
         <input pInputText minlength="6" maxlength="100" id="newPassword" [type]="!showNewPassword ? 'password' : 'text'" class="w-100 txtClass"
           [(ngModel)]="changePasswordData.newPassword">
         <i class="pi eye-icon" [ngClass]="!showNewPassword ? 'pi-eye-slash' : 'pi-eye'"
           (click)="toggleNewPassword()" style="line-height: 38px !important;"></i>
-        <div *ngIf="passwordError" class="error">{{ passwordError }}</div>
+        <div *ngIf="passwordError" class="error">{{ passwordError | translate }}</div>
       </div>
     </div>
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
-        <label for="confirmPassword">Confirm Password</label>
+        <label for="confirmPassword">{{"Confirm Password" | translate }}</label>
         <input pInputText minlength="6" maxlength="100" id="confirmPassword" class="w-100 txtClass"
           [type]="!showConfirmPassword ? 'password' : 'text'" [(ngModel)]="changePasswordData.confirmPassword">
         <i class="pi eye-icon" [ngClass]="!showConfirmPassword ? 'pi-eye-slash' : 'pi-eye'"
           (click)="toggleConfirmPassword()" style="line-height: 38px !important;"></i>
-        <div *ngIf="passwordMatchError" class="error">{{ passwordMatchError }}</div>
+        <div *ngIf="passwordMatchError" class="error">{{ passwordMatchError | translate }}</div>
       </div>
     </div>
   </div>
   <ng-template pTemplate="footer">
     <div class="p-d-flex footer-save-btn cancelbtn">
-      <button (click)="handleChangePasswordFormHide()" class="defaultCancelBtn">Cancel</button>
+      <button (click)="handleChangePasswordFormHide()" class="defaultCancelBtn">{{"Cancel" | translate }}</button>
 
       <div class="p-d-flex footer-save">
-        <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="savePassword()">Update</button>
+        <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="savePassword()">{{"Update" | translate }}</button>
       </div>
     </div>
   </ng-template>
@@ -625,7 +625,7 @@
   <ng-template pTemplate="header">
     <div #sidebarContent>
       <div class="sidebar-header-container">
-        <div class="font-semibold text-xl header-sec">Update Company Settings</div>
+        <div class="font-semibold text-xl header-sec">{{"Update Company Settings" | translate }}</div>
         <!-- <div class="font-semibold text-xl header-sec">Update Company Settings</div>
         <div class="font-semibold text-xl header-sec">View Company Settings</div> -->
         <div class="close-icon-container" (click)="handleSidebarHide()">
@@ -641,31 +641,31 @@
           <p-card>
             <div class="company-fields-container">
               <div class="col-12">
-                  <label for="company">Company Name</label>
+                  <label for="company">{{"Company Name" | translate}}</label>
                   <input id="company" type="text" pInputText  class="form-control" [(ngModel)]="user['LocationName']"/>
               </div>
               <div class="col-12">
-                  <label for="firstName" class="p-d-block">First Name</label>
+                  <label for="firstName" class="p-d-block">{{"First Name" | translate}}</label>
                   <input id="firstName" type="text" pInputText  class="form-control" [(ngModel)]="user['FirstName']"/>
               </div>
               <div class="col-12">
-                <label for="lastName" class="p-d-block">Last Name</label>
+                <label for="lastName" class="p-d-block">{{"Last Name" | translate}}</label>
                 <input id="lastName" type="text" pInputText  class="form-control" [(ngModel)]="user['LastName']"/>
               </div>
               <div class="col-12">
-                <label for="jobTitle" class="p-d-block">Job Title</label>
+                <label for="jobTitle" class="p-d-block">{{"Job Title" | translate}}</label>
                 <input id="jobTitle" type="text" pInputText  class="form-control" [(ngModel)]="user['RoleAssignment']"/>
               </div>
               <div class="col-12">
-                <label for="email" class="p-d-block">E-mail</label>
+                <label for="email" class="p-d-block">{{"E-mail" | translate}}</label>
                 <input id="email" type="text" pInputText  class="form-control" [(ngModel)]="user['UserId']"/>
               </div>
               <div class="col-12">
-                <label for="phoneNumber" class="p-d-block">Phone Number</label>
+                <label for="phoneNumber" class="p-d-block">{{"Phone Number" | translate}}</label>
                 <input id="phoneNumber" type="text" pInputText  class="form-control" [(ngModel)]="user['Phone']"/>
               </div>
               <div class="col-12">
-                <label for="warehouseCount" class="p-d-block">Number of Plants / Warehouses / Locations</label>
+                <label for="warehouseCount" class="p-d-block">{{"Number of Plants / Warehouses / Locations" | translate}}</label>
                 <input id="warehouseCount" type="text" pInputText  class="form-control" />
               </div>
             </div>
@@ -676,11 +676,11 @@
 
     <ng-template pTemplate="footer">
       <div class="p-d-flex footer-save">
-        <button (click)="handleSidebarHide()" class="companySettingsCancelBtn">Cancel</button>
+        <button (click)="handleSidebarHide()" class="companySettingsCancelBtn">{{"Cancel" | translate}}</button>
       </div>
           <div class="p-d-flex footer-save">
-            <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="saveCompany()">Save</button>
-            <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="editCompany()">Update</button>
+            <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="saveCompany()">{{"Save" | translate}}</button>
+            <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="editCompany()">{{"Update" | translate}}</button>
           </div>
     </ng-template>
   <app-warning-popup></app-warning-popup>

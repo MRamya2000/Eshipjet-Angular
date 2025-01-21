@@ -13,7 +13,7 @@
     }"
   >
     <div class="dialog-header">
-      <div class="font-semibold text-xl">{{ headerTitle }}</div>
+      <div class="font-semibold text-xl">{{ headerTitle | translate }}</div>
       <div class="close-icon-container" (click)="showPopUp = false">
         <img
           src="../../../../assets/images/close-icon.png"
@@ -42,7 +42,7 @@
                       font-family: AvenirNextCyrMedium !important;
                       font-size: 18px !important;
                     "
-                    >Contact Info
+                    >{{"Contact Info" | translate }}
                   </span>
                 </div>
               </div>
@@ -56,7 +56,7 @@
                   font-family: AvenirNextCyrMedium !important;
                   font-size: 14px !important;
                 "
-                >Contact Name</label
+                >{{"Contact Name" | translate }}</label
               >
               <input
                 pInputText
@@ -77,7 +77,7 @@
                   font-family: AvenirNextCyrMedium !important;
                   font-size: 14px !important;
                 "
-                >Company Name</label
+                >{{"Company Name" | translate }}</label
               >
               <div class="p-inputgroup p-input-icon-right">
                 <input
@@ -102,7 +102,7 @@
                   font-family: AvenirNextCyrMedium !important;
                   font-size: 14px !important;
                 "
-                >Phone No</label
+                >{{"Phone No" | translate }}</label
               >
               <input
                 phoneInput
@@ -124,7 +124,7 @@
                   font-family: AvenirNextCyrMedium !important;
                   font-size: 14px !important;
                 "
-                >Email</label
+                >{{"Email" | translate }}</label
               >
               <input
                 emailInput
@@ -161,7 +161,7 @@
                         font-family: AvenirNextCyrMedium !important;
                         font-size: 18px !important;
                       "
-                      >Address Info
+                      >{{"Address Info" | translate }}
                     </span>
                   </div>
                 </div>
@@ -176,7 +176,7 @@
                     font-family: AvenirNextCyrMedium !important;
                     font-size: 14px !important;
                   "
-                  >Address Line 1</label
+                  >{{"Address Line 1" | translate }}</label
                 >
 
                 <!-- Address Line 1 Input -->
@@ -199,7 +199,7 @@
                       (click)="onSelectAddress(result.Id, result.Type)"
                       class="suggestion-item"
                     >
-                      {{ result.Text }}{{ result.Description }}
+                      {{ result.Text| translate }}{{ result.Description | translate }}
                     </li>
                   </ul>
                 </div>
@@ -215,7 +215,7 @@
                     font-family: AvenirNextCyrMedium !important;
                     font-size: 14px !important;
                   "
-                  >Address Line 2</label
+                  >{{"Address Line 2" | translate }}</label
                 >
                 <input
                   pInputText
@@ -240,7 +240,7 @@
                     font-family: AvenirNextCyrMedium !important;
                     font-size: 14px !important;
                   "
-                  >City</label
+                  >{{"City" | translate }}</label
                 >
                 <input
                   pInputText
@@ -263,7 +263,7 @@
                     font-family: AvenirNextCyrMedium !important;
                     font-size: 14px !important;
                   "
-                  >State / Province</label
+                  >{{"State / Province" | translate }}</label
                 >
                 <input
                   pInputText
@@ -288,7 +288,7 @@
                     font-family: AvenirNextCyrMedium !important;
                     font-size: 14px !important;
                   "
-                  >Zip / Postal Code</label
+                  >{{"Zip / Postal Code" | translate }}</label
                 >
                 <input
                   pInputText
@@ -311,7 +311,7 @@
                     font-family: AvenirNextCyrMedium !important;
                     font-size: 14px !important;
                   "
-                  >Country</label
+                  >{{"Country" | translate }}</label
                 >
                 <p-dropdown
                   optionLabel="name"
@@ -335,7 +335,7 @@
                     font-family: AvenirNextCyrMedium !important;
                     font-size: 14px !important;
                   "
-                  >Address Type</label
+                  >{{"Address Type" | translate }}</label
                 >
                 <p-dropdown
                   [options]="addressTypes"
@@ -360,13 +360,13 @@
             class="btn-default-css cancelReviewBtn m-0"
             (click)="cancelShipTo()"
           >
-            Cancel
+            {{"Cancel" | translate }}
           </button>
           <!-- <p-button label="Cancel" (click)="cancelShipTo()" ></p-button> -->
         </div>
         <div class="p-d-flex footer-save">
           <button class="btn-default-css btnSave m-0" (click)="saveShipTo()">
-            Save
+            {{"Save" | translate }}
           </button>
         </div>
       </div>
