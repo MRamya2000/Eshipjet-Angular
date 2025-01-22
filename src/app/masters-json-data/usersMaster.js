@@ -147,7 +147,7 @@ export const userMaster = {
     Title: 'Users',
     buttonName: 'Add User',
     totalCountLabel: 'Total Users',
-    splitBtnOptions:[{name:"importUsers",label:'import users'}]
+    splitBtnOptions:[{name:"importUsers",label:'Import users'}]
   },
   requiredMasterFormData: {
     UserId : "User ID",

@@ -14,7 +14,7 @@
         <!-- Input field and Ship Batch Now button on the left -->
         <div class="d-flex align-items-center flex-grow-0 ml-4">
           <div class="text-center flex-grow-2">
-            <div class="pageTitle">Scan and Ship</div>
+            <div class="pageTitle">{{"Scan and Ship" | translate }}</div>
          </div>
             <div class="input-group mx-2">
                 <input type="text" 
@@ -32,7 +32,7 @@
                     class="frieghtReviewBtnShip" 
                     (click)="getOpenOrders()"
                    >
-                    Ship Now
+                    {{"Ship Now" | translate }}
                 </button>
             </div>
         </div>
@@ -45,7 +45,7 @@
              
             class="frieghtReviewBtnVoid" 
             (click)="cancelShipment()">
-            Void Now
+            {{"Void Now" | translate }}
         </button>
     </div>    
   </div>  
@@ -114,7 +114,7 @@
       <div *ngFor="let filter of filterFields" class="col-12 md:col-3 pr-3">
         <div class="p-field">
           <div>
-            <label [for]="filter.id">{{ filter.label }}</label>
+            <label [for]="filter.id">{{ filter.label | translate }}</label>
           </div>
           <div class="pt-2">
             <ng-container [ngSwitch]="filter.type">
@@ -181,47 +181,47 @@
       <div class="shipmentDetailsDev">
         <div class="tracking-progress">
           <img [src]="getCurrentStepImage(filterShipment?.status)" alt="Tracking Progress" />
-          <span>{{filterShipment?.status}}</span>
+          <span>{{filterShipment?.status | translate }}</span>
       </div>
   
       <div class="shipment-details">
           <div class="grid-row">
-          <div class="grid-label"><strong>Ship Method:</strong></div>
-          <div class="grid-value">{{ filterShipment?.carrierName }}</div>
+          <div class="grid-label"><strong>{{"Ship Method:" | translate }}</strong></div>
+          <div class="grid-value">{{ filterShipment?.carrierName | translate  }}</div>
           </div>
           <!-- <div class="grid-row">
           <div class="grid-label"><strong>TRACKING NUMBER:</strong></div>
           <div class="grid-value">{{ filterShipment?.trackingNumber }}</div>
           </div> -->
           <div class="grid-row">
-          <div class="grid-label"><strong>Service Name:</strong></div>
+          <div class="grid-label"><strong>{{"Service Name:" | translate }}</strong></div>
           <div class="grid-value">{{ filterShipment?.service }}</div>
           </div>
           <div class="grid-row">
-          <div class="grid-label"><strong>Delivered To:</strong></div>
+          <div class="grid-label"><strong>{{"Delivered To:" | translate }}</strong></div>
           <div class="grid-value">{{ filterShipment?.deliveredTo }}</div>
           </div>
           <div class="grid-row">
-          <div class="grid-label"><strong>Ship Date:</strong></div>
+          <div class="grid-label"><strong>{{"Ship Date:" | translate }}</strong></div>
           <div class="grid-value">{{ filterShipment?.shipDate }}</div>
           </div>
           <div class="grid-row">
-          <div class="grid-label"><strong>Standard Transit:</strong></div>
+          <div class="grid-label"><strong>{{"Standard Transit:" | translate }}</strong></div>
           <div class="grid-value">{{ filterShipment?.standardTransit }}</div>
           </div>
           <div class="grid-row">
-          <div class="grid-label"><strong>Delivered:</strong></div>
+          <div class="grid-label"><strong>{{"Delivered:" | translate }}</strong></div>
           <div class="grid-value">{{ filterShipment?.delivered }}</div>
           </div>
           <div class="grid-row">
-          <div class="grid-label"><strong>Signed By:</strong></div>
+          <div class="grid-label"><strong>{{"Signed By:" | translate }}</strong></div>
           <div class="grid-value">{{ filterShipment?.signedBy }}</div>
           </div>
       </div>
 
       <div class="py-2 px-2" style="color: #23A1B7;font-family: AvenirNextCyrMedium !important;">
           <i class="pi pi-download"></i>
-          <span class="px-2">Obtain proof of delivery</span>
+          <span class="px-2">{{"Obtain proof of delivery" | translate }}</span>
       </div>
       </div>
       <div style="clear:both"></div>
@@ -232,10 +232,10 @@
             <table class="tracking-table">
                 <thead>
                 <tr>
-                    <th>Date</th>
-                    <th>Time</th>
+                    <th>{{"Date" | translate }}</th>
+                    <th>{{"Time" | translate }}</th>
                     <th></th> <!-- Placeholder for the timeline -->
-                    <th>Status</th>
+                    <th>{{"Status" | translate }}</th>
                     <th>Location
                       <span class="load-track-table-data">
                         <i class="pi pi-plus" *ngIf="!loadAllTackStatusFlag" (click)="loadTableData('plus')"></i>
@@ -260,8 +260,8 @@
                         <!-- <span *ngIf="(i === displayTrackStatusArray.length -1 && j === event.details.length -1 && detail.status==='DELIVERED' ) " class="timeline-line-bottom-check-circle"></span> -->
                         
                     </td>
-                        <td>{{ detail.status }}</td>
-                        <td>{{ detail.location }}</td>
+                        <td>{{ detail.status | translate }}</td>
+                        <td>{{ detail.location | translate }}</td>
                     </tr>
                     </ng-container>
                 </ng-container>
@@ -281,7 +281,7 @@
   [modal]="false" 
   [(visible)]="batchShipment">
   <ng-template pTemplate="header">
-      <span style="padding: 11px" class="font-semibold text-xl">Create New Batch</span>
+      <span style="padding: 11px" class="font-semibold text-xl">{{"Create New Batch" | translate }}</span>
       <button
           type="button"
           class="p-button p-component p-button-icon-only"
@@ -297,11 +297,11 @@
   <div style="padding: 20px;height: 62vh;">
     <div class="row mb-3">
       <div class="col-md-6 d-flex align-items-center">
-          <label for="batchId" class="p-d-block">Batch ID</label>
+          <label for="batchId" class="p-d-block">{{"Batch ID" | translate }}</label>
           <input id="batchId" type="text" pInputText [(ngModel)]="batchId" class="form-control" />
       </div>
       <div class="col-md-6 d-flex align-items-center">
-          <label for="description" class="p-d-block">Description</label>
+          <label for="description" class="p-d-block">{{"Description" | translate }}</label>
           <input id="description" type="text" pInputText [(ngModel)]="description" class="form-control" />
       </div>
       <!-- <div class="col-md-4 d-flex align-items-center">
@@ -320,19 +320,19 @@
         (onUpload)="onFileSelected($event)">
         <ng-template pTemplate="content">
             <div class="upload-area">
-                <span class="upload-instruction">Please drag and drop your CSV or Excel file here, and I'll take care of the rest!</span>
-                <button class="frieghtCancelBtn mt-4" (click)="fileUploadInput.click()">Select file</button>
+                <span class="upload-instruction">{{"Please drag and drop your CSV or Excel file here, and I'll take care of the rest!" | translate }}</span>
+                <button class="frieghtCancelBtn mt-4" (click)="fileUploadInput.click()">{{"Select file" | translate }}</button>
                 <input type="file" accept=".xlsx" #fileUploadInput style="display: none;" (change)="onFileSelected($event)" />
             </div>
         </ng-template>
     </p-fileUpload>
-    <button class="frieghtCancelBtn mt-5" (click)="downloadTemplate()">Download Sample</button>
+    <button class="frieghtCancelBtn mt-5" (click)="downloadTemplate()">{{"Download Sample" | translate }}</button>
 
     <div *ngIf="batchShipDetails?.length > 0" class="row mt-4">
-      <span>Total {{batchShipDetails?.length}} orders will be imported</span>
+      <span>{{"Total" | translate }} {{batchShipDetails?.length}} {{"orders will be imported" | translate }}</span>
     </div>
     <div *ngIf="ErrorfromExcel" class="row mt-4">
-      <span style="color: red;font-weight: 700;"> {{errorMessage}}  </span>
+      <span style="color: red;font-weight: 700;"> {{errorMessage | translate }}  </span>
     </div>
 </div>
 </div>
@@ -345,7 +345,7 @@
   </div>
   <div class="flex"></div>
   <div class="flex">
-      <button (click)="finishImport()" class="frieghtReviewBtn">Finish Importing
+      <button (click)="finishImport()" class="frieghtReviewBtn">{{"Finish Importing" | translate }}
       </button>
   </div>R
 </div>
@@ -370,7 +370,7 @@
 <p-dialog [(visible)]="isImageDialogVisible" showHeader="false" [modal]="true" 
   [style]="{'width': '30%', 'margin-top':'-5px !important'}" styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
   <div class="sidebar-header">
-    <h3 style="margin-right: 10px !important;">Carrier Label</h3>
+    <h3 style="margin-right: 10px !important;">{{"Carrier Label" | translate }}</h3>
     <button type="button" pButton icon="pi pi-times" (click)="onImageDialogHide()"
       class="ui-button-secondary ui-button-sm close-btn mr-3"></button>
   </div>

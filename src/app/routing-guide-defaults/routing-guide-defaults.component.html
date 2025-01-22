@@ -27,14 +27,14 @@
             dataKey="fieldHeader" responsiveLayout="stack" >
             <ng-template pTemplate="caption">
                 <div class="flex align-items-center justify-content-between">
-                   Routing  Guide Fields
+                   {{"Routing  Guide Fields" | translate }}
                 </div>
             </ng-template>
             <ng-template pTemplate="header">
                 <tr>
                     <th style="width: 5rem"></th>
-                    <th>Visible</th>
-                    <th>Coulmn Header</th>
+                    <th>{{"Visible" | translate }}</th>
+                    <th>{{"Coulmn Header" | translate }}</th>
                    
                 </tr>
             </ng-template>
@@ -50,7 +50,7 @@
                             [disabled]="false"></p-checkbox>{{
                         fielddata.visible }}
                     </td>
-                    <td> {{ fielddata.fieldHeader }}</td>
+                    <td> {{ fielddata.fieldHeader | translate }}</td>
 
 
                     
@@ -67,8 +67,8 @@
                             <p-table [value]="fielddata.fields" dataKey="title">
                                 <ng-template pTemplate="header">
                 <tr>
-                    <th>Visible</th>
-                    <th>Field</th>
+                    <th>{{"Visible" | translate }}</th>
+                    <th>{{"Field" | translate }}</th>
                     
 
                 </tr>
@@ -82,7 +82,7 @@
                         fielddata['TableVisible'] }}
                     </td>
 
-                    <td>{{field.title}}</td>
+                    <td>{{field.title | translate }}</td>
                    
 
                 </tr>

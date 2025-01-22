@@ -47,9 +47,9 @@
     <div class="dialog-header">
         <div class="grid m-0">
             <div class="col-10 py-0">
-                <h4 class="mb-0" *ngIf="!isEditFlag && masterEditAccessFlag">Add Carrier Configuration</h4>
-                <h4 class="mb-0" *ngIf="isEditFlag && masterEditAccessFlag">Update Carrier Configuration</h4>
-                <h4 class="mb-0" *ngIf="!masterEditAccessFlag">View Carrier Configuration</h4>
+                <h4 class="mb-0" *ngIf="!isEditFlag && masterEditAccessFlag">{{ "Add Carrier Configuration" | translate }}</h4>
+                <h4 class="mb-0" *ngIf="isEditFlag && masterEditAccessFlag">{{ "Update Carrier Configuration" | translate }}</h4>
+                <h4 class="mb-0" *ngIf="!masterEditAccessFlag">{{ "View Carrier Configuration" | translate }}</h4>
 
             </div>
             <div class="close-icon-container-small" (click)="handleSidebarHide()">
@@ -73,7 +73,7 @@
                                 <div class="row mx-0">
                                     <div class="col-6 ps-0">
                                         <div class="form-group">
-                                            <label for="locationName">Location Name</label>
+                                            <label for="locationName">{{ "Location Name" | translate }}</label>
                                             <div class="pt-2 pr-0">
                                                 <p-dropdown [options]="locationOptions" optionLabel="LocationName"
                                                     optionValue="LocationId" [autoDisplayFirst]="false"
@@ -86,7 +86,7 @@
                                     </div>
                                     <div class="col-6">
                                         <div class="form-group">
-                                            <label for="ShipMethod">Ship Method</label>
+                                            <label for="ShipMethod">{{ "Ship From Country" | translate }}</label>
     
                                             <div class="pt-2 pr-0">
                                                 <div class="p-inputgroup p-input-icon-right">
@@ -106,7 +106,7 @@
                                 <div class="row mx-0">
                                     <div class="col-4 ps-0">
                                         <div class="form-group">
-                                            <label for="ShipfromCountry">Ship From Country</label>
+                                            <label for="ShipfromCountry">{{ "Ship To Country" | translate }}</label>
                                             <div class="pt-2 pr-0">
                                                 <p-dropdown [options]="countryOptions" optionLabel="name" optionValue="code"
                                                     [autoDisplayFirst]="false"
@@ -119,7 +119,7 @@
                                     </div>
                                     <div class="col-4">
                                         <div class="form-group">
-                                            <label for="ShipToCountry">Ship To Country</label>
+                                            <label for="ShipToCountry">{{ "Ship To Country" | translate }}</label>
                                             <div class="pt-2 pr-0">
                                                 <p-dropdown [options]="countryOptions" optionLabel="name" optionValue="code"
                                                     [autoDisplayFirst]="false"
@@ -132,7 +132,7 @@
                                     </div>
                                     <div class="col-4">
                                         <div class="form-group">
-                                            <label for="CostCenterName">Cost Center</label>
+                                            <label for="CostCenterName">{{ "Cost Center" | translate }}</label>
                                             <div class="pt-2 pr-0">
                                                 <p-dropdown [options]="costCenterOptions" optionLabel="name"
                                                     optionValue="name" [autoDisplayFirst]="false"

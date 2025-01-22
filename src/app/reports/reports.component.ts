@@ -77,6 +77,7 @@ export class ReportsComponent implements AfterViewInit {
     width: 500,
   };
   private sidenavSubscription!: Subscription;
+  label: string;
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -141,6 +142,8 @@ export class ReportsComponent implements AfterViewInit {
         active: false,
       },
     ];
+
+    this.label = "Apply";
 
     this.sidenavSubscription = this.sidenavService.sidenavState$.subscribe(
       (isOpen) => {
@@ -454,6 +457,8 @@ export class ReportsComponent implements AfterViewInit {
   //     }
   //   });
   // }
+
+  
 
   ngAfterViewInit() {
     this.cdr.detectChanges();

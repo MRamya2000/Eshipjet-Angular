@@ -2,10 +2,10 @@
   <div class="titleContainer col-12 pt-0 pl-0">
 
     <div class="col-4 pl-0 pt-0">
-      <div class="pageTitle">{{parentResponse.Title}}</div>
+      <div class="pageTitle">{{parentResponse.Title | translate }}</div>
     </div>
     <div class="col-8 p-0 text-right" *ngIf="addButtonVisible">
-      <p-splitButton label="{{parentResponse.buttonName}}" class="addMasterBtn" (onClick)="callParentView()"
+      <p-splitButton label="{{parentResponse.buttonName | translate }}" class="addMasterBtn" (onClick)="callParentView()"
           [model]="splitBtnOptions" />
   </div>
   </div>

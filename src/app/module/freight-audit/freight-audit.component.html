@@ -6,7 +6,7 @@
 
    <div *ngIf="isDataLoaded" class="main-container pagedetails-header">
     <div class="titleContainer flex text-dark justify-content-left p-3">
-      <div class="pageTitle">Invoice Auditing</div>
+      <div class="pageTitle">{{"Invoice Auditing" | translate }}</div>
     </div>
     <div class="main-container1 p-grid p-align-center p-justify-between xcarr-filters__wrapper">
         <!-- Dashboard Filters Section -->
@@ -33,7 +33,7 @@
                     <ng-container *ngFor="let status of thumbnailStatusOptions">
                         <div  *ngIf="status.id !== null" class="col pt-0 ps-0 border-round-sm">
                             <div class="w-16rem">
-                                <span class="text-left font-bold thumbtitle">{{status.description}}</span>
+                                <span class="text-left font-bold thumbtitle">{{status.description | translate }}</span>
                             </div>
                         </div>
                     </ng-container>
@@ -112,7 +112,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-field">
             <div>
-              <label for="locationName">Location Name</label>
+              <label for="locationName">{{"Location Name" | translate }}</label>
             </div>
             <div class="pt-2">
               <p-dropdown id="locationName" [options]="locationOptions" class="dropDownCss" [(ngModel)]="selectedLocation"
@@ -124,7 +124,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-inputgroup p-input-icon-right">
             <div>
-              <label class="delivery-title">From Date</label>
+              <label class="delivery-title">{{"From Date" | translate }}</label>
             </div>
             <div class="pt-2">
               <p-calendar [(ngModel)]="filters['shipDateFrom']" [iconDisplay]="'input'" class="calendarCss" [showIcon]="true"
@@ -135,7 +135,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-inputgroup p-input-icon-right">
             <div>
-              <label class="delivery-title">To Date</label>
+              <label class="delivery-title">{{"To Date" | translate }}</label>
             </div>
             <div class="pt-2">
               <p-calendar [(ngModel)]="filters['shipDateTo']" [iconDisplay]="'input'" class="calendarCss" [showIcon]="true" 
@@ -146,7 +146,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-field">
             <div>
-              <label for="user">Request ID / Label ID</label>
+              <label for="user">{{"Request ID / Label ID" | translate }}</label>
              
             </div>
             <div class="pt-2">
@@ -162,7 +162,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-field">
             <div>
-              <label for="costCenter">Cost Center</label>
+              <label for="costCenter">{{"Cost Center" | translate }}</label>
             </div>
             <div class="pt-2">
               <p-dropdown id="costCenter" [options]="costCenterOptions" class="dropDownCss" [(ngModel)]="selectedCostCenter" optionLabel="label" optionValue= "value"
@@ -173,7 +173,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-inputgroup p-input-icon-right">
             <div>
-              <label for="Carrier">Ship Method</label>
+              <label for="Carrier">{{"Ship Method" | translate }}</label>
             </div>
             <div class="search-container pt-2">
               <p-dropdown id="Carrier" [options]="carrierOptions" class="dropDownCss" [(ngModel)]="selectedCarrier" optionLabel="CarrierName" optionValue="CarrierName"
@@ -184,7 +184,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-field">
             <div>
-              <label for="Status">Status</label>
+              <label for="Status">{{"Status" | translate }}</label>
             </div>
             <div class="pt-2">
               <p-dropdown id="Status" [options]="statusOptions" class="dropDownCss" [(ngModel)]="selectedStatus" optionLabel="description" optionValue="description"
@@ -239,7 +239,7 @@
           <tr>
             <td  style="text-align: center !important; font-size: 15px !important; font-weight: 500 !important; color: black !important;">{{ charge.type }}</td>
             <td  style="text-align: center !important;padding: 0px 0px 0px 8rem !important;">{{ charge.invoiceAmount | currency }}</td>
-            <td  style="text-align: center !important;padding: 0px 0px 0px 8rem !important;">{{ charge.tmsAmount | currency }}</td>
+            <td  style="text-align: center !important;padding: 0px 0px 0px 5rem !important;">{{ charge.tmsAmount | currency }}</td>
           </tr>
         </ng-template>
         <ng-template pTemplate="footer">
@@ -422,11 +422,11 @@
       </div>
 
       <div class="footer-section-container">
-        <div class="summary">
+        <div class="summary mx-3">
           <p><strong>Total Freight Charges:</strong> {{ selectedRow?.totalCharges | currency }}</p>
           <p><small>Auto Approval Threshold Amount: $20</small></p>
         </div>
-        <div class="approval">
+        <div class="approval mx-3">
           <p>Approved by {{ selectedRow?.approvedBy }} on {{ selectedRow?.approvalDate }}</p>
         </div>
       </div>
