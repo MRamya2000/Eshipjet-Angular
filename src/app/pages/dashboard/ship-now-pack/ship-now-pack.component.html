@@ -5,13 +5,13 @@
         <div class="col-3">
           <div class="grid">
             <div class="col-3">
-              <label>Scan Product</label>
+              <label>{{"Scan Product" | translate }}</label>
             </div>
             <div class="col-4">
               <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control"  [disabled]="disableFieldsFlag" />
             </div>
             <div class="col-2">
-              <label>Quantity</label>
+              <label>{{"Quantity" | translate }}</label>
             </div>
             <div class="col-3">
               <input pInputText formControlName="quantity" id="quantity" type="number"  min="0" [disabled]="disableFieldsFlag"
@@ -26,7 +26,7 @@
                 <div class="col-6">
                   <div class="grid">
                     <div class="col-3 text-right">
-                      <label>Package Type</label>
+                      <label>{{"Package Type" | translate }}</label>
                     </div>
                     <div class="col-3 pr-0">
                       <p-dropdown formControlName="packingOptions" [options]="packagetypes" optionValue="code"  [disabled]="disableFieldsFlag"
@@ -34,7 +34,7 @@
                         (onHide)="packageTypeDropdown.filterValue=''"></p-dropdown>
                     </div>
                     <div class="col-3 text-right">
-                      <label>Dimensions</label>
+                      <label>{{"Dimensions" | translate }}</label>
                     </div>
                     <div class="col-3 pr-0">
                       <p-dropdown formControlName="dimensions" placeholder="Select"
@@ -65,7 +65,7 @@
                 <div class="col-5">
                   <div class="grid">
                     <div class="col-4 text-right">
-                      <label>Total Pkgs/Weight</label>
+                      <label>{{"Total Pkgs/Weight" | translate }}</label>
                     </div>
                     <div class="col-4">
                       <div class="grid">
@@ -83,7 +83,7 @@
                       </div>
                     </div>
                     <div class="col-4">
-                      <button class="btn-default-css btnAutoPack" (click)="autoPack()"  [disabled]="disableFieldsFlag">Auto Pack</button>
+                      <button class="btn-default-css btnAutoPack" (click)="autoPack()"  [disabled]="disableFieldsFlag">{{"Auto Pack" | translate }}</button>
                     </div>
                   </div>
                 </div>
@@ -113,53 +113,53 @@
               <ng-container *ngFor="let col of ProductFinalColumns | visibleColumns">
                 <ng-container [ngSwitch]="col.header">
                   <ng-container *ngSwitchCase="'Product Code'">
-                    <th style="width: 250px !important">Product Code</th>
+                    <th style="width: 250px !important">{{ "Product Code" | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Description'">
-                    <th style="width: 310px !important">Description</th>
+                    <th style="width: 310px !important">{{"Description" | translate  }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'EPC-RFID No'">
-                    <th style="width: 200px !important">EPC-RFID No</th>
+                    <th style="width: 200px !important">{{"EPC-RFID No" | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Dimensions'">
-                    <th style="width: 200px !important">Dimensions</th>
+                    <th style="width: 200px !important">{{"Dimensions" | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Harmonized Code'">
-                    <th style="width: 150px !important">Harmonized Code</th>
+                    <th style="width: 150px !important">{{"Harmonized Code" | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Country of MFR'">
-                    <th style="width: 150px !important">Country of MFR</th>
+                    <th style="width: 150px !important">{{"Country of MFR"  | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Total Qty'">
-                    <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Total Qty
+                    <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">{{"Total Qty"  | translate }}
                     </th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Balance Qty'">
-                    <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Balance Qty
+                    <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">{{"Balance Qty" | translate }}
                     </th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Partial Qty'">
-                    <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Partial Qty
+                    <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">{{"Partial Qty" | translate }}
                     </th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Is Serial'">
-                    <th  style="width: 120px !important; text-align: center; ">Is Serial
+                    <th  style="width: 120px !important; text-align: center; ">{{"Is Serial" | translate }}
                     </th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Is DG'">
-                    <th  style="width: 120px !important; text-align: center; ">Is DG
+                    <th  style="width: 120px !important; text-align: center; ">{{"Is DG" | translate }}
                     </th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Unit Weight'">
-                    <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Unit Weight
+                    <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">{{"Unit Weight" | translate }}
                     </th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Unit Cost'">
-                    <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Unit Cost
+                    <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">{{"Unit Cost" | translate }}
                     </th>
                   </ng-container>
                   <ng-container *ngSwitchDefault>
-                    <th style="width: 120px !important;text-align: left;">{{col.header}}</th>
+                    <th style="width: 120px !important;text-align: left;">{{col.header | translate }}</th>
                   </ng-container>
                 </ng-container>
               </ng-container>
@@ -187,7 +187,7 @@
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
-                            {{ product.product }}
+                            {{ product.product | translate }}
                           </ng-template>
                         </p-cellEditor>
                       </td>
@@ -203,7 +203,7 @@
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
-                            {{ product.description }}
+                            {{ product.description  | translate }}
                           </ng-template>
                         </p-cellEditor>
                       </td>
@@ -219,7 +219,7 @@
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
-                            {{ product.epc }}
+                            {{ product.epc | translate }}
                           </ng-template>
                         </p-cellEditor>
                       </td>
@@ -418,7 +418,7 @@
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
-                            {{ product[col.fieldName]}}
+                            {{ product[col.fieldName] | translate }}
                           </ng-template>
                         </p-cellEditor>
                       </td>
@@ -432,12 +432,12 @@
   
                     <ng-container *ngSwitchCase="'product'">
                       <td (click)="onRowClick(i)" >
-                            {{ product.product }}
+                            {{ product.product | translate }}
                       </td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'description'">
                       <td (click)="onRowClick(i)" >
-                            {{ product.description }}
+                            {{ product.description | translate }}
                       </td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'epc'">
@@ -509,7 +509,7 @@
                     </ng-container>
                     <ng-container *ngSwitchDefault>
                       <td (click)="onRowClick(i)">
-                            {{ product[col.fieldName]}}   
+                            {{ product[col.fieldName] | translate }}   
                       </td>
                     </ng-container>
                   </ng-container>
@@ -524,51 +524,51 @@
           </ng-template>
         </p-table>
 
-        <button type="button" (click)="searchProducts()" class="m-2 btn-addressbook btnProduct"  [disabled]="disableFieldsFlag">Add Product</button>
+        <button type="button" (click)="searchProducts()" class="m-2 btn-addressbook btnProduct"  [disabled]="disableFieldsFlag">{{"Add Product" | translate }}</button>
 
       </div>
       <div class="row p-3 mr-5" style="background-color:#fff;">
         <div class="col-4">
           <div class="row mr-0">
             <div class="col-3 ps-0">
-              <label>Scan Handling Unit</label>
+              <label>{{"Scan Handling Unit" | translate }}</label>
             </div>
             <div class="col-6" [formGroup]="form">
               <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control"  [disabled]="disableFieldsFlag" />
             </div>
           </div>
         </div>
-        <div class="col-4">
+        <div class="col-6">
           <div class="text-center mt-1">
             <button (click)="openPackInfoDialog('Pack')"  [disabled]="disableFieldsFlag" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
                 <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
-                Pack
+                {{"Pack" | translate }}
               </span>
             </button>
             <!-- (click)="packAllItems()" -->
             <button (click)="openPackInfoDialog('PackAll')"  [disabled]="disableFieldsFlag" class="btn-default-css btnPackall mr-3">
               <span class="d-flex align-items-center">
                 <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
-                Pack All
+                {{"Pack All" | translate }}
               </span>
             </button>
             <button (click)="openPackInfoDialogDG('Pack')" [disabled]="disableFieldsFlag" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
                 <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
-                DG Pack
+                {{"DG Pack" | translate }}
               </span>
             </button>
             <!-- (click)="packAllItems()" -->
             <button (click)="openPackInfoDialogDG('PackAll')" [disabled]="disableFieldsFlag" class="btn-default-css btnPackall mr-3">
               <span class="d-flex align-items-center">
                 <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
-                DG Pack All
+                {{"DG Pack All" | translate }}
               </span>
             </button>
             <button *ngIf="PalletGridFlag" (click)="openMultilevelPackInfoDialog()" [disabled]="disableFieldsFlag" class="btn-default-css MultiLevelPack mr-3">
               <span class="d-flex align-items-center">
-                Pallet Packing
+                {{"Pallet Packing" | translate}}
               </span>
             </button>
             <!-- <span class="total-bal mr-5">
@@ -599,31 +599,31 @@
               <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
                 <ng-container [ngSwitch]="col.header">
                   <ng-container *ngSwitchCase="'H.U.'">
-                    <th style="width: 150px !important">H.U.</th>
+                    <th style="width: 150px !important">{{"H.U." | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'ERP Handling Unit'">
-                    <th style="width: 150px !important">ERP Handling Unit</th>
+                    <th style="width: 150px !important">{{"ERP Handling Unit" | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Weight'">
-                    <th style="width: 120px !important; text-align: right; padding-right: 10px !important; ">Weight</th>
+                    <th style="width: 120px !important; text-align: right; padding-right: 10px !important; ">{{"Weight" | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Scale Weight'">
                     <th *ngIf="packedItems.length > 0" style="width: 40px !important"></th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Weight Units'">
-                    <th style="width: 120px !important">Weight Units</th>
+                    <th style="width: 120px !important">{{"Weight Units" | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Dimensions'">
-                    <th style="width: 250px !important">Dimensions</th>
+                    <th style="width: 250px !important">{{"Dimensions" | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Dimension Units'">
-                    <th style="width: 250px !important">Dimension Units</th>
+                    <th style="width: 250px !important">{{"Dimension Units" | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Class'">
-                    <th style="width: 150px !important">Class</th>
+                    <th style="width: 150px !important">{{"Class" | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Tracking'">
-                    <th>Tracking#</th>
+                    <th>{{"Tracking#" | translate }}</th>
                   </ng-container>
                 </ng-container>
               </ng-container>
@@ -648,11 +648,11 @@
   
                     <ng-container *ngSwitchCase="'HU'">
                       <td>
-                        <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] }}</a>
+                        <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a>
                       </td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'ERPHandlingUnit'">
-                      <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] }}</a></td>
+                      <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a></td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'Weight'">
                       <td pEditableColumn class="align-right">
@@ -740,7 +740,7 @@
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
-                            {{ item.class }}
+                            {{ item.class | translate }}
                           </ng-template>
                         </p-cellEditor>
                       </td>
@@ -770,11 +770,11 @@
                   <ng-container [ngSwitch]="col.fieldName">
                     <ng-container *ngSwitchCase="'HU'">
                       <td>
-                        <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] }}</a>
+                        <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a>
                       </td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'ERPHandlingUnit'">
-                      <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] }}</a></td>
+                      <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a></td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'Weight'">
                       <td class="align-right">{{ item.Weight }}</td>
@@ -786,7 +786,7 @@
                       </td>
                     </ng-container>
                     <ng-container *ngSwitchDefault>
-                      <td>{{ item[col.fieldName] }}</td>
+                      <td>{{ item[col.fieldName] | translate }}</td>
                     </ng-container>
                   </ng-container>
                 </ng-container>
@@ -817,10 +817,10 @@
               <ng-container *ngFor="let col of palletGridFinalColumns | visibleColumns">
                 <ng-container [ngSwitch]="col.header">
                   <ng-container *ngSwitchCase="'Pallet Id'">
-                    <th style="width: 150px !important">{{col.header}}</th>
+                    <th style="width: 150px !important">{{col.header | translate}}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'ERP Handling Unit'">
-                    <th style="width: 150px !important">{{col.header}}</th>
+                    <th style="width: 150px !important">{{col.header | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Weight'">
                     <th style="width: 120px !important; text-align: right; padding-right: 10px !important;">{{col.header}}</th>
@@ -829,22 +829,22 @@
                     <th *ngIf="packedItems.length > 0" style="width: 40px !important"></th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Weight Units'">
-                    <th style="width: 120px !important">{{col.header}}</th>
+                    <th style="width: 120px !important">{{col.header | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Dimensions'">
-                    <th style="width: 250px !important">{{col.header}}</th>
+                    <th style="width: 250px !important">{{col.header | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Dimension Units'">
-                    <th style="width: 250px !important">{{col.header}}</th>
+                    <th style="width: 250px !important">{{col.header | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Class'">
-                    <th style="width: 150px !important">{{col.header}}</th>
+                    <th style="width: 150px !important">{{col.header | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Tracking'">
-                    <th>Tracking#</th>
+                    <th>{{"Tracking#" | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchDefault>
-                    <th>{{col.header}}</th>
+                    <th>{{col.header | translate }}</th>
                   </ng-container>
                 </ng-container>
               </ng-container>
@@ -860,11 +860,11 @@
                   <ng-container [ngSwitch]="col.fieldName">
                     <ng-container *ngSwitchCase="'HU'">
                       <td>
-                        <a href="javascript:void(0)" (click)="displayPalletPackDialog = true"> {{ item[col.fieldName] }}</a>
+                        <a href="javascript:void(0)" (click)="displayPalletPackDialog = true"> {{ item[col.fieldName] | translate }}</a>
                       </td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'ERPHandlingUnit'">
-                      <td> <a href="javascript:void(0)" (click)="displayPalletPackDialog = true"> {{ item[col.fieldName] }}</a></td>
+                      <td> <a href="javascript:void(0)" (click)="displayPalletPackDialog = true"> {{ item[col.fieldName] | translate }}</a></td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'Weight'">
                       <td pEditableColumn class="align-right">
@@ -980,7 +980,7 @@
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
-                            {{ item[col.fieldName]}}
+                            {{ item[col.fieldName] | translate }}
                           </ng-template>
                         </p-cellEditor>
                       </td>
@@ -994,11 +994,11 @@
                   <ng-container [ngSwitch]="col.fieldName">
                     <ng-container *ngSwitchCase="'HU'">
                       <td>
-                        <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] }}</a>
+                        <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName]| translate }}</a>
                       </td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'ERPHandlingUnit'">
-                      <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] }}</a></td>
+                      <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a></td>
                     </ng-container>
                     <ng-container *ngSwitchCase="'Weight'">
                       <td class="align-right">{{ item.Weight }}</td>
@@ -1010,7 +1010,7 @@
                       </td>
                     </ng-container>
                     <ng-container *ngSwitchDefault>
-                      <td>{{ item[col.fieldName] }}</td>
+                      <td>{{ item[col.fieldName] | translate }}</td>
                     </ng-container>
                   </ng-container>
                 </ng-container>
@@ -1026,7 +1026,7 @@
         <div class="dialog-header">
           <div class="grid m-0">
             <div class="col-10 py-0">
-              <h4 class="mb-0">Product Details</h4>
+              <h4 class="mb-0">{{"Product Details" | translate }}</h4>
             </div>
             <div class="close-icon-container-small" (click)="this.displayDialog = false">
               <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
@@ -1051,7 +1051,7 @@
         <div class="dialog-header">
           <div class="grid m-0">
             <div class="col-10 py-0">
-              <h4 class="mb-0">Product Details</h4>
+              <h4 class="mb-0">{{"Product Details" | translate }}</h4>
             </div>
             <div class="col-2 py-0 text-right">
               <img src="../../../../assets/images/close-icon.png" class="close-icon"
@@ -1072,7 +1072,7 @@
     <div class="dialog-header">
       <div class="grid m-0">
         <div class="col-10 py-0">
-          <h4 class="mb-0">Pallet Packing</h4>
+          <h4 class="mb-0">{{"Pallet Packing" | translate }}</h4>
         </div>
         <div class="close-icon-container-small" (click)="this.displayPalletPackDialog = false">
           <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
@@ -1088,15 +1088,15 @@
           <ng-template pTemplate="header">
             <tr>
               <th style="width: 5% !important">#</th>
-              <th style="width: 250px !important">Product Code</th>
-              <th style="width: 310px !important">Description</th>
-              <th style="width: 200px !important">EPC-RFID No</th>
-              <th style="width: 150px !important">Dimensions</th>
-              <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Total Qty</th>
-              <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Balance Qty</th>
-              <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">Partial Qty</th>
-              <th style="width: 120px !important;text-align: center;">Is Serial</th>
-              <th style="width: 120px !important;text-align: center;">Is DG</th>
+              <th style="width: 250px !important">{{ "Product Code" | translate }}</th>
+              <th style="width: 310px !important">{{ "Description" | translate }}</th>
+              <th style="width: 200px !important">{{ "EPC-RFID No" | translate }}</th>
+              <th style="width: 150px !important">{{ "Dimensions" | translate }}</th>
+              <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">{{ "Total Qty" | translate }}</th>
+              <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">{{ "Balance Qty" | translate }}</th>
+              <th class="align-right" style="width: 120px !important; padding-right: 10px !important;">{{ "Partial Qty" | translate }}</th>
+              <th style="width: 120px !important; text-align: center;">{{ "Is Serial" | translate }}</th>
+              <th style="width: 120px !important; text-align: center;">{{ "Is DG" | translate }}</th>
               <th
                 style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
                 <img (click)="deleteAll()" class="btn-img"
@@ -1117,7 +1117,7 @@
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
-                    {{ product.product }}
+                    {{ product.product | translate }}
                   </ng-template>
                 </p-cellEditor>
               </td>
@@ -1131,7 +1131,7 @@
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
-                    {{ product.description }}
+                    {{ product.description | translate }}
                   </ng-template>
                 </p-cellEditor>
               </td>
@@ -1231,12 +1231,12 @@
           <div class="text-center mt-1">
             <button (click)="openPackInfoDialog('Pack')" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
-                Pack
+                {{"Pack" | translate }}
               </span>
             </button>
             <button (click)="openPackInfoDialog('PackAll')" class="btn-default-css btnPackall mr-3">
               <span class="d-flex align-items-center">
-                Pack All
+                {{"Pack All" | translate }}
               </span>
             </button>
           </div>
@@ -1253,13 +1253,13 @@
           <ng-template pTemplate="header">
             <tr>
               <th style="width: 5% !important">#</th>
-              <th style="width: 120px !important;text-align: center;">Select Row(s)</th>
-              <th style="width: 250px !important">H.U.</th>
-              <th style="width: 250px !important">Description</th>
-              <th style="width: 250px !important">Weight</th>
-              <th style="width: 150px !important">Dimensions</th>
-              <th style="width: 120px !important;text-align: center;">Is Serial</th>
-              <th style="width: 120px !important;text-align: center;">Is DG</th>
+              <th style="width: 120px !important;text-align: center;">{{"Select Row(s)" | translate }}</th>
+              <th style="width: 250px !important">{{"H.U." | translate }}</th>
+              <th style="width: 250px !important">{{"Description" | translate}}</th>
+              <th style="width: 250px !important">{{"Weight" | translate }}</th>
+              <th style="width: 150px !important">{{"Dimensions" | translate }}</th>
+              <th style="width: 120px !important;text-align: center;">{{"Is Serial" | translate }}</th>
+              <th style="width: 120px !important;text-align: center;">{{"Is DG" | translate }}</th>
               <th
                 style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
                 <img (click)="deleteAllBoxHU()" class="btn-img"
@@ -1285,7 +1285,7 @@
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
-                    {{ box.description }}
+                    {{ box.description | translate }}
                   </ng-template>
                 </p-cellEditor>
               </td>
@@ -1344,12 +1344,12 @@
           <div class="text-center mt-1">
             <button (click)="openPalletPackInfoDialog('PackPallet')" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
-                Pallet Pack
+                {{"Pallet Pack" | translate }}
               </span>
             </button>
             <button (click)="openPalletPackInfoDialog('PackAllPallet')" class="btn-default-css btnPackall mr-3">
               <span class="d-flex align-items-center">
-                Pallet Pack All
+                {{"Pallet Pack All" | translate }}
               </span>
             </button>
           </div>
@@ -1366,17 +1366,17 @@
           <ng-template pTemplate="header">
             <tr>
               <th style="width: 5% !important">#</th>
-              <th style="width: 100px !important">Pallet Id</th>
-              <th style="width: 130px !important">ERP Handling Unit</th>
-              <th style="width: 100px !important">Weight</th>
-              <th style="width: 100px !important">Weight Units</th>
-              <th style="width: 150px !important">Dimensions</th>
-              <th style="width: 130px !important">Dimension Units</th>
-              <th style="width: 100px !important">Class</th>
-              <th style="width: 150px !important">NMFC</th>
-              <th style="width: 130px !important">Number of Boxes</th>
-              <th style="width: 150px !important">Package Type</th>
-              <th style="width: 200px !important">Tracking #</th>
+              <th style="width: 100px !important">{{ "Pallet Id" | translate }}</th>
+              <th style="width: 130px !important">{{ "ERP Handling Unit" | translate }}</th>
+              <th style="width: 100px !important">{{ "Weight" | translate }}</th>
+              <th style="width: 100px !important">{{ "Weight Units" | translate }}</th>
+              <th style="width: 150px !important">{{ "Dimensions" | translate }}</th>
+              <th style="width: 130px !important">{{ "Dimension Units" | translate }}</th>
+              <th style="width: 100px !important">{{ "Class" | translate }}</th>
+              <th style="width: 150px !important">{{ "NMFC" | translate }}</th>
+              <th style="width: 130px !important">{{ "Number of Boxes" | translate }}</th>
+              <th style="width: 150px !important">{{ "Package Type" | translate }}</th>
+              <th style="width: 200px !important">{{ "Tracking #" | translate }}</th>
               <th
                 style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
                 <img (click)="deleteAllPalletHU()" class="btn-img"
@@ -1460,7 +1460,7 @@
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
-                    {{ pallet.class }}
+                    {{ pallet.class | translate }}
                   </ng-template>
                 </p-cellEditor>
               </td>
@@ -1534,7 +1534,7 @@
           <div class="text-center mt-1">
             <button (click)="ContinuePalletPack()" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
-                Continue
+                {{"Continue" | translate }}
               </span>
             </button>
           </div>
@@ -1551,7 +1551,7 @@
     <div class="dialog-header">
       <div class="grid m-0">
         <div class="col-10 py-0">
-          <h4 class="mb-0">Box Details</h4>
+          <h4 class="mb-0">{{"Box Details" | translate }}</h4>
         </div>
         <div class="col-2 py-0 text-right">
           <img src="../../../../assets/images/close-icon.png" class="close-icon" (click)="displayBoxDetails=false" />
@@ -1563,12 +1563,12 @@
   </p-dialog>
   <p-overlayPanel #adddimension (onHide)="restDimensionForm()" [showCloseIcon]="true" [dismissable]="true"
     [style]="{ width: '300px' }" [baseZIndex]="1000">
-    <span style="font-weight: 600; font-size: 1.25rem;">Add Dimension</span>
+    <span style="font-weight: 600; font-size: 1.25rem;">{{"Add Dimension" | translate }}</span>
     <div style="margin-top: 10px;">
-      <label for="name">Name<p style="color: red; display: contents;">*</p></label>
+      <label for="name">{{"Name" | translate }}<p style="color: red; display: contents;">*</p></label>
       <input id="name" type="text" maxlength="30" pInputText [(ngModel)]="dimensionForm.Name" placeholder="Enter Name"
         (input)="isdimensionFormValid()" />
-      <p *ngIf="dimensionNameFlag" style="color: red;">Dimension name already exist</p>
+      <p *ngIf="dimensionNameFlag" style="color: red;">{{"Dimension name already exist" | translate }}</p>
       <div class="dimensionform py-4">
         <input id="length" type="number" min="1" max="999" pInputText [(ngModel)]="dimensionForm.Length" placeholder="L"
           (input)="dimensionOnInputChange('Length')" (keypress)="validateInput($event)" />
@@ -1584,7 +1584,7 @@
     <div class="button-container">
       <div class="overlay-apply">
         <button type="button" name="saveDimension" class="btnShipColumnApply btndimension" (click)="saveDimension()"
-          [disabled]="!isdimensionFormValid()">Save</button>
+          [disabled]="!isdimensionFormValid()">{{"Save" | translate }}</button>
       </div>
     </div>
   </p-overlayPanel>

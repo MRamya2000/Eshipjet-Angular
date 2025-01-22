@@ -382,5 +382,15 @@ checkArrayValueFromPath(
     return false;
   }
 }
+statusColorMap: { [key: string]: { color: string; text: string } } = {
+  "Open": { color: "rgb(176, 190, 197)", text: "Open" },
+  "Pending": { color: "rgb(176, 190, 197)", text: "Pending" },
+  "Submitted": { color: "rgb(33, 150, 243)", text: "Submitted" },
+  "Received": { color: "rgb(102, 187, 106)", text: "Received" },
+  "Sent for Customer Approval": { color: "rgb(66, 165, 245)", text: "Sent for Customer Approval" },
+  "Sent for Manager Approval": { color: "rgb(66, 165, 245)", text: "Sent for Manager Approval" },
+  "Approved": { color: "rgb(67, 160, 71)", text: "Approved" },
+  "Rejected": { color: "rgb(239, 83, 80)", text: "Rejected" },
+};
 
 }

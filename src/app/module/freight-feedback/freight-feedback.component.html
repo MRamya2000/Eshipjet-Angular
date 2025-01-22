@@ -198,7 +198,7 @@
   </p-table>
 </div>
   <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;">
-    <button type="submit" (click)="onCustomerAccept()"  class="btn btnSaveCss">Accept</button>
+    <button type="submit" (click)="onCustomerAccept()"  class="btn btnSaveCss">Approve</button>
     <button type="button" (click)="onCustomerReject()" class="btn btnCancelCss">Reject</button>
   </div>
   </div>
@@ -330,14 +330,16 @@
     </div>
     
     <h4><b>Special Services</b></h4>
-    
     <div class="special-services">
       <div class="special-services-row">
         <div class="service-item" *ngFor="let service of shipdata.SpecialServices">
-          <p style="display: flex; align-items: center;">
-            <span>{{ service.label }}:</span>
-            <i [ngClass]="service.selected ? 'pi pi-check-circle success-icon' : 'pi pi-times-circle error-icon'"></i>
-          </p>
+          <!-- Check if the service label is not 'Customer Approval' -->
+          <ng-container *ngIf="service.label !== 'Customer Approval'">
+            <p style="display: flex; align-items: center;">
+              <span>{{ service.label }}:</span>
+              <i [ngClass]="service.selected ? 'pi pi-check-circle success-icon' : 'pi pi-times-circle error-icon'"></i>
+            </p>
+          </ng-container>
         </div>
       </div>
     </div>

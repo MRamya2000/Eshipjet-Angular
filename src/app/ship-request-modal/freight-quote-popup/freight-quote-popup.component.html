@@ -160,15 +160,8 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; pad
   style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: center; padding-right: 15px !important;"
 >
   <ng-container *ngIf="rowData.carrierEmail && rowData.carrierPhone; else emptyStatus">
-    <span [ngClass]="{
-      'open-status': rowData.quoteStatus === 'Open',
-      'submitted-status': rowData.quoteStatus === 'Submitted',
-      'received-status': rowData.quoteStatus === 'Received',
-      'approved-status': rowData.quoteStatus === 'Approved',
-      'rejected-status': rowData.quoteStatus === 'Rejected',
-      'Manager-Approval-Pending': rowData.quoteStatus === 'Manager Approval Pending'
-    }">
-      {{ rowData.quoteStatus| translate }}
+    <span [ngClass]="statusClassMap[rowData.quoteStatus] || 'default-status'">
+      {{ rowData.quoteStatus }}
     </span>
   </ng-container>
   <ng-template #emptyStatus>
@@ -177,14 +170,25 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; pad
   </ng-template>
 </td>
 
+
     </tr>
   </ng-template>
 </p-table>
-<div *ngIf="specialInstructions != '' " class="row specialNote" style="margin-top: -10rem;">
-  <span>
-    {{"Special Instructions" | translate }} : {{specialInstructions | translate }}
-  </span>
+<div *ngIf="specialInstructions != '' " class="col-12 p-0 pt-0">
+  <div class="form-group">
+      <label for="notes" class="pt-0 pb-2">Special Instructions</label>
+      <textarea
+        maxlength="200"
+        id="notes"
+        rows="4"
+        class="special-txtbox"
+        pInputTextarea
+        [(ngModel)]="specialInstructions"
+        (ngModelChange)="onSpecialInstructionsChange($event)">
+      </textarea>
+  </div>
 </div>
+
 <p-overlayPanel #columnConfig header="Configure Fields" [showCloseIcon]="true" [dismissable]="true">
   <span style="font-weight: 600; font-size: 1.25rem;">{{"Columns" | translate }}</span>
   

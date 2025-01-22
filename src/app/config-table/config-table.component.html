@@ -31,35 +31,13 @@
           
             <ng-container *ngIf="col.fieldType === 'Textbox'">
               <ng-container *ngIf="(ConfigKey === 'shiprequest' || ConfigKey == 'orders' || ConfigKey === 'consolidate') && col.fieldName != 'Notes'"  >
-
                 <div *ngIf="col.fieldName === 'HeaderInfo.QuoteStatus'" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
-                    <!-- If QuoteStatus is undefined or null, show Pending -->
-                    <!-- If QuoteStatus is false, show Pending in red -->
-                    <div *ngIf="pathValue === 'Open'" style="color:red;">
-                      {{ "Open" | translate }}
-                    </div>
-                    <div *ngIf="pathValue === 'Pending'" style="color: red;">
-                      {{ "Open" | translate }}
-                    </div>
-                    <!-- If QuoteStatus is true, show Approved in green -->
-                    <div *ngIf="pathValue === 'Submitted'" style="color: rgb(102, 187, 106);">
-                      {{ "Submitted" | translate }}
-                    </div>
-                    <div *ngIf="pathValue === 'Received'" style="color: rgb(102, 187, 106);">
-                      {{ "Received" | translate }}
-                    </div>
-                    <div *ngIf="pathValue === 'Sent for Approval'" style="color: rgb(102, 187, 106);">
-                      {{ "Sent for Approval" | translate }}
-                    </div>
-                    <div *ngIf="pathValue === 'Manager Approval Pending'" style="color: rgb(102, 187, 106);">
-                      {{ "Manager Approval Pending" | translate }}
-                    </div>
-                    <div *ngIf="pathValue === 'Approved'" style="color: rgb(67, 160, 71);">
-                      {{ "Approved" | translate }}
+                    <div [ngStyle]="{ color: statusColorMap[pathValue]?.color || 'rgb(176, 190, 197)' }">
+                      {{ statusColorMap[pathValue]?.text || 'Pending' }}
                     </div>
                   </ng-container>
-                </div>
+                </div>                
                 <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <div *ngFor="let colour of shipmentState" 
@@ -229,7 +207,7 @@
             </p-splitButton>
 
             <p-splitButton 
-            *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Open' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Manager Approval Pending') && 
+            *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Open' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Manager Approval Pending' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Customer Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Manager Approval') && 
                       shipRequest.isOpenStatus && 
                       shipRequest.HeaderInfo?.DocumentType === 'Freight Quote Order'"  
             class="bg-none actionbtn"
