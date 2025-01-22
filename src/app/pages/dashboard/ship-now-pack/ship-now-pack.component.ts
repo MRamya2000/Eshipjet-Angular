@@ -15,6 +15,7 @@ import { OverlayPanel } from 'primeng/overlaypanel';
 import { CookieService } from 'ngx-cookie-service';
 import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
 import { ShippingChargesService } from 'src/app/services/shipping-charges.service';
+import { UserDataService } from 'src/app/services/user-data.service';
 
 interface Product {
   product: string;
@@ -259,6 +260,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   PalletGridFlag: boolean = false;
   filteredLTLClass: any = [];
   filteredPackageType: any = [];
+  userContext: any;
+  ShipmentNotes:any = [];
 
   constructor(private ShipNowService: ShipNowService,
     private cookieService: CookieService,
@@ -269,7 +272,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     private erpService: ERPSHIPService,
     private dialogService: DialogService,
     private defaultLocationService: DefaultLocationService,
-    private freightService : ShippingChargesService
+    private freightService : ShippingChargesService,
+    private userdata: UserDataService,
 
   ) { }
 
@@ -368,6 +372,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         this.packedItems.push(newPack);
       }
       this.dataService.setPackingInfoData(this.shipment.Packages);
+      if(this.shipment?.Notes){
+        this.ShipmentNotes = this.shipment?.Notes;
+      }
       if ( this.shipment?.CarrierDetails?.CarrierType == 'LTL' && this.packedItems?.length > 0){
         this.openPalletPackInfoDialog('PackAllPallet')
       }
@@ -390,6 +397,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   form: FormGroup;
   ngOnInit(): void {
     this.retrieveStoredItem();
+    this.userContext = this.userdata.getDecryptedCookie('usercontext');
     this.locationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     this.sharedService.getShipmentData().subscribe(data => {
       if (data) {
@@ -706,6 +714,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             this.packedItems = [];
             this.dataService.setPackingInfoData(this.packedItems);
             this.sharedService.updateinternationalHU(this.packedItems);
+            this.updateShipmentNotes("Items are deleted successfully");
           },
           // this.alertService.showInfo('Deleted', 'All items deleted successfully.');
           () => {
@@ -881,6 +890,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           id: response.id,  // Store the ID for future reference,
           isDG: false,
         });
+        this.updateShipmentNotes("Items are packed successfully");
         this.dataService.setPackingInfoData(this.packedItems);
         this.sharedService.updateinternationalHU(this.packedItems);
         console.log(this.packedItems);
@@ -1557,6 +1567,7 @@ if(!this.disableFieldsFlag){
           });
         }
         this.UpdatePackage(response, 'pack');
+        this.updateShipmentNotes("Items are packed successfully");
         this.sharedService.updateinternationalHU(this.packedItems);
 
         this.dataService.setPackingInfoData(this.packedItems);
@@ -1625,6 +1636,7 @@ if(!this.disableFieldsFlag){
           this.shipment.Packages = this.shipment?.Packages?.filter(packedItem => packedItem.HU !== item.HU);
           this.dataService.setPackingInfoData(this.packedItems);
           this.sharedService.updateinternationalHU(this.packedItems);
+          this.updateShipmentNotes("Items are deleted successfully");
         }
       );
     }
@@ -2880,4 +2892,13 @@ if(!this.disableFieldsFlag){
     console.log('Input Lost Focus', event);
     // Your logic here
   }
+
+  updateShipmentNotes(notes){
+    this.ShipmentNotes.unshift( {
+      date: new Date().toISOString(),
+      name: this.userContext.body.user_id,
+      notes: notes
+    });
+  }
+  
 }

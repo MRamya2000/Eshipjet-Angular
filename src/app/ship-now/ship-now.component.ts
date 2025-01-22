@@ -794,6 +794,9 @@ export class ShipNowComponent {
             return; // Exit the function without making the second API call
           }
 
+          if (response?.Notes){
+            response.Notes.unshift(this.updateShipmentNotes('Shipped successfully'))
+          }
           // If no error, proceed to update the status and make the second API call
           this.prepareAndSendShipRequest(response);
         },
@@ -824,18 +827,14 @@ export class ShipNowComponent {
         CreatedUser: this.userContext.body.user_id,
       };
     }
-
-    const newNote = [{
-      date: new Date().toISOString(),
-      name: this.userContext.body.user_id,
-      notes:  givenStatus == '' ? 'Shipped successfully' : 'Status updated successfully' 
-    }];
-    if(!this.selectedOrder?.Notes){
-      response.Notes = newNote;
-    }
-    else{
-      this.selectedOrder.Notes.unshift(newNote[0]);
-      response.Notes = this.selectedOrder.Notes;
+    if (givenStatus != ''){
+      if(!this.selectedOrder?.Notes){
+        response.Notes = [this.updateShipmentNotes('Shipment saved successfully')];
+      }
+      else{
+        this.selectedOrder.Notes.unshift(this.updateShipmentNotes('Shipment saved successfully'));
+        response.Notes = this.selectedOrder.Notes;
+      }
     }
 
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
@@ -999,6 +998,13 @@ export class ShipNowComponent {
           // Ensure Items (products) stay the same unless specifically updated
           delete shipmentData.Items;
           this.shipmentData = shipmentData;
+          
+          if (!this.shipmentData?.Notes){
+            this.shipmentData.Notes = [this.updateShipmentNotes("Items are packed successfully")]
+          }
+          else{
+            this.shipmentData.Notes.unshift(this.updateShipmentNotes("Items are packed successfully"))
+          }
           this.sharedService.setShipmentData(shipmentData);
           console.log(this,this.shipment);
           if (this.autoScanEnabled) {
@@ -1842,6 +1848,7 @@ private updateMinFreight() {
     const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
     const DashboardTableData = this.sharedService.getDashboardTableDetail();
     const todayDate = new Date().toISOString();
+    const shipmentNotes =  this.shipNowPackComponent.ShipmentNotes;
     let billingAcc = '',
       shipAcc = '',
       routingBillCarrierName = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName;
@@ -2045,6 +2052,9 @@ private updateMinFreight() {
         PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
       })) ?? []
     }
+  if (shipmentNotes){
+    payload.Notes = shipmentNotes;
+  }
 if (dashboardData?.Invoices) {
   payload.HeaderInfo.InvoiceNumber = dashboardData.Invoices;
 }
@@ -2227,5 +2237,15 @@ if (dashboardData?.ConsolidationId) {
     }
     this.ApproveFreightPopUpVisible = false; 
   }
+
+  updateShipmentNotes(notes){
+    const newNote = {
+      date: new Date().toISOString(),
+      name: this.userContext.body.user_id,
+      notes: notes
+    };
+    return newNote
+  }
+  
 
 }
