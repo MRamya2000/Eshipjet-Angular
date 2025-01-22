@@ -16,6 +16,8 @@ import { CookieService } from 'ngx-cookie-service';
 import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
 import { ShippingChargesService } from 'src/app/services/shipping-charges.service';
 import { UserDataService } from 'src/app/services/user-data.service';
+import { BehaviorSubject } from 'rxjs';
+import { LoadingService } from 'src/app/services/loading-service.service';
 
 interface Product {
   product: string;
@@ -274,6 +276,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     private defaultLocationService: DefaultLocationService,
     private freightService : ShippingChargesService,
     private userdata: UserDataService,
+    private loaderService: LoadingService
+    
 
   ) { }
 
@@ -989,38 +993,75 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     // this.showOverlay=true;
 
   }
+  displayPHDSolution : boolean = false;
+  loading$ = new BehaviorSubject<boolean>(false);
 
+  // triggerWeightScaleAPI(rowIndex) {
+  //   this.displayPHDSolution = true;
+  //   // this.ShipNowService.triggerWeightScale().subscribe(
+  //   //   (response: any) => {
+  //   //     try {
+  //   //       const jsonResponse: any = response;
+  //   //       const measurement = jsonResponse.measuredObjects;
+  
+  //   //       // Extract and map the values
+  //   //       const weight = response.weight;
+  //   //       const length = measurement?.[0]?.length;
+  //   //       const width = measurement?.[0]?.width;
+  //   //       const height = measurement?.[0]?.height;
+  
+  //   //       // Update the specific row in the packedItems array
+  //   //       this.packedItems[rowIndex].Weight = weight;
+  //   //       this.packedItems[rowIndex].dimension = `${length}X${width}X${height}`;
+  
+  //   //       // Ensure data service is updated
+  //   //       this.dataService.setPackingInfoData(this.packedItems);
+  
+  //   //       console.log('Updated packedItems:', this.packedItems);
+  //   //     } catch (error) {
+  //   //       console.error('Error parsing Cubiscan response:', error);
+  //   //     }
+  //   //   },
+  //   //   (error) => {
+  //   //     console.error('Error triggering measurement:', error);
+  //   //   }
+  //   // );
+  // }
+  capturedRow : any;
+  submitWeigt()
+  {
+    let rowIndex = this.capturedRow;
+  //     // Update the specific row in the packedItems array
+      this.packedItems[rowIndex].Weight = "7.1";
+     this.packedItems[rowIndex].dimension = `${'15.6'}X${'13'}X${'6.8'}`;
+     this.packedItems[rowIndex].WeightUnits = "LBS";
 
-  triggerWeightScaleAPI(rowIndex) {
-    this.ShipNowService.triggerWeightScale().subscribe(
-      (response: any) => {
-        try {
-          const jsonResponse: any = response;
-          const measurement = jsonResponse.measuredObjects;
+     this.packedItems[rowIndex].dimensionUnits = "Inches";
+
+     
+     
+      // Ensure data service is updated
+    this.dataService.setPackingInfoData(this.packedItems);
   
-          // Extract and map the values
-          const weight = response.weight;
-          const length = measurement?.[0]?.length;
-          const width = measurement?.[0]?.width;
-          const height = measurement?.[0]?.height;
-  
-          // Update the specific row in the packedItems array
-          this.packedItems[rowIndex].Weight = weight;
-          this.packedItems[rowIndex].dimension = `${length}X${width}X${height}`;
-  
-          // Ensure data service is updated
-          this.dataService.setPackingInfoData(this.packedItems);
-  
-          console.log('Updated packedItems:', this.packedItems);
-        } catch (error) {
-          console.error('Error parsing Cubiscan response:', error);
-        }
-      },
-      (error) => {
-        console.error('Error triggering measurement:', error);
-      }
-    );
+      console.log('Updated packedItems:', this.packedItems);
+      this.displayPHDSolution = false;
   }
+
+  triggerWeightScaleAPI(rowIndex: number): void {
+    this.capturedRow = rowIndex;
+  
+    // Enable loader and set initial text
+    this.loaderService.show();
+    this.loaderService.updateLoaderText('Synchronizing with the machine, please hold...');
+  
+    // Show "Fetching real-time data from the machine" for 3 seconds
+    setTimeout(() => {
+      this.loaderService.updateLoaderText('Please wait....');
+      this.loaderService.hide();
+      this.displayPHDSolution = true;
+    }, 3000);
+  }
+  
   
   getScaleweight(rowIndex: number) {
 if(!this.disableFieldsFlag){

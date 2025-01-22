@@ -1591,4 +1591,39 @@
   <p-confirmDialog key="positionDialog" [position]="position"></p-confirmDialog>
   <app-warning-popup></app-warning-popup>
   <app-confirm-popup></app-confirm-popup>
+
+  <p-dialog showHeader="false" [(visible)]="displayPHDSolution" [modal]="true" [style]="{'width': '50%'}">
+    <div class="dialog-header">
+      <div class="grid m-0">
+        <div class="col-10 py-0">
+          <h4 class="mb-0">{{"Product Details" | translate }}</h4>
+        </div>
+        <div class="close-icon-container-small" (click)="this.displayPHDSolution = false">
+          <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+        </div>
+      </div>
+    </div>
+    <ng-container>
+      <div class="py-1 px-3">
+        <!-- <div class="col-4" style="text-align: right">
+          <input type="text" pInputText size="50" placeholder="Global Filter" (input)="applyFilterGlobal($event)"
+            style="width:auto">
+        </div> -->
+        <img style="width: 100%;height: 500px;" src=".././../../../assets//images/phd.png" alt="phd" >
+        <!-- Table with pagination and template reference variable #dt -->
+      </div>
+
+    </ng-container>
+    <div class="flex justify-content-between flex-wrap" style="border-top: 1px solid #E0E0E0;  display: flex; justify-content: space-between; align-items: center;padding: 10px;padding-top: 15px;padding-left:20px !important;padding-right:20px !important">
+      <div class="flex">
+          <button (click)="displayPHDSolution = false"  class="btn btnCancelCss">Cancel
+          </button>
+      </div>
+      <div class="flex"></div>
+      <div class="flex">
+          <button (click)="submitWeigt()" class="btn btnSaveCss frieghtReviewBtn">Okay
+          </button>
+      </div>
+  </div>
+  </p-dialog>
 </div>
