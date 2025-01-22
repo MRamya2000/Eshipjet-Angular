@@ -1800,7 +1800,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
         // Ensure Items (products) stay the same unless specifically updated
         delete shipmentData.Items;
-
+        this.updateShipmentNotes("Items are packed sucessfully");
         // console.log('Updated Shipment Data:', this.shipment);
         // Call BookShipment as before
         //  this.makeAPIcallFeight(this.shipment)
@@ -3145,12 +3145,15 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
           }
           else {
             this.carrierFailed = false;
+            this.updateShipmentNotes('Shipped successfully');
+            response.Notes = this.shipment?.Notes;
             this.prepareAndSendShipRequest(response);
           }
 
         },
         error: (err) => {
           // console.error('Error in API call:', err);
+          this.updateShipmentNotes('Shipped was Failed');
           this.ngZone.run(() => {
             this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
           });
@@ -3257,8 +3260,6 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
         CreatedUser: this.userContext.body.user_id,
       };
     }
-
-    this.updateShipmentNotes(givenStatus == '' ? 'Shipped successfully' : 'Status updated successfully' );
     // Send the ship request
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
       next: (shipRequestResponse) => {
@@ -3988,13 +3989,13 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
       if (this.shipment.Packages && this.shipment.Packages.length > 0) {
         this.shipment.Items = [];
       }
-      this.updateShipmentNotes('Shipped successfully');
       this.xfservice.saveShipRequest(this.shipment).subscribe({
         next: (response) => {
           this.triggerMail(response.DocumentNumber);
           if (response) {
             this.shipment.HeaderInfo.DocumentNumber = response.DocumentNumber;
             this.shipment.id = response.id;
+            this.updateShipmentNotes('Ship request created successfully');
             // console.log("Here");
             this.packAllItems(this.shipment, "SaveAndShip");
           } else {
@@ -4852,7 +4853,7 @@ this.updateEmailStatus();
     this.shipment.Notes = newNote;
     }
     else{
-      this.shipment.Notes.unshift(newNote);
+      this.shipment.Notes.unshift(newNote[0]);
     }
   }
 
