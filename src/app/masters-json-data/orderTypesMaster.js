@@ -53,7 +53,7 @@ export const orderTypes = {
       Title: 'Order Types',
       buttonName: 'Add Order Type',
       totalCountLabel: 'Total Order Types',
-      splitBtnOptions:[{name:"importOrderTypes",label:'import Order Types'}]
+      splitBtnOptions:[{name:"importOrderTypes",label:'Import Order Types'}]
     },
     requiredMasterFormData: {
         LocationId: "Location Name",

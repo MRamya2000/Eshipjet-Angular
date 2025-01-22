@@ -8,7 +8,7 @@
     <ng-template pTemplate="headless">
         <div class="p-2">
             <div class="sidebar-header">
-                <h5>Recent Ship Requests / Labels</h5>
+                <h5>{{"Recent Ship Requests / Labels" | translate }}</h5>
             </div>
 
             <!-- <div class="shipment-type-dropdown p-1">
@@ -33,7 +33,7 @@
             <!-- Template to display when there is no data -->
             <ng-template #noData>
                 <div class="no-data-message">
-                    <p>No data available</p>
+                    <p>{{"No data available" | translate }}</p>
                 </div>
             </ng-template>
         </div>
@@ -49,7 +49,7 @@
                 <img src="../../assets/images/timeline-icon.png" (click)="showOverlay($event)" class="timeline-img" />
             </span>
             <span class="main-tittle-css vertical-align-middle">
-                Routing Guide
+                {{"Routing Guide" | translate }}
             </span>
             <!-- <i class="pi pi-clock timeline-icon" (click)="showOverlay($event)" style="cursor: pointer; padding-left: 5px;"></i> -->
             <span>
@@ -66,7 +66,7 @@
                     <div class="col-3 pb-0 pt-0 header-item-width">
                       <div class="grid m-0">
                         <div class="col-4 pb-0">
-                          <label for="RuleName" class="lbl-css">Rule Name</label>
+                          <label for="RuleName" class="lbl-css">{{"Rule Name" | translate}}</label>
                         </div>
                         <div class="col-8">
                           <input pInputText maxlength="35" id="RuleName" [(ngModel)]="routingGuide.ruleName"
@@ -78,7 +78,7 @@
                     <div class="col-3 pb-0 pt-0 header-item-width">
                       <div class="grid m-0">
                         <div class="col-4 pr-0 pb-0">
-                          <label for="applicableDays" class="lbl-css">Applicable Days</label>
+                          <label for="applicableDays" class="lbl-css">{{"Applicable Days" | translate}}</label>
                         </div>
                         <div class="col-8">
                           <p-dropdown class="mx-3"
@@ -98,7 +98,7 @@
                     <div class="col-3 pb-0 pt-0 header-item-width">
                       <div class="grid m-0">
                         <div class="col-4 pb-0">
-                          <label for="priority" class="lbl-css">Priority</label>
+                          <label for="priority" class="lbl-css">{{"Priority" | translate}}</label>
                         </div>
                         <div class="col-8">
                           <p-inputNumber id="priority"
@@ -116,7 +116,7 @@
                     <div class="col-3 pb-0 pt-0 header-item-width">
                       <div class="grid m-0">
                         <div class="col-4 pr-0 pb-0">
-                          <label for="statusRuleType" class="lbl-css">Status</label>
+                          <label for="statusRuleType" class="lbl-css">{{"Status" | translate}}</label>
                         </div>
                         <div class="col-8">
                           <p-dropdown id="statusRuleType"
@@ -130,7 +130,7 @@
                     <div class="col-3 pb-0 pt-0 header-item-width">
                       <div class="grid m-0">
                         <div class="col-4 pr-0 pb-0">
-                          <label for="statusRuleType" class="lbl-css">Active From</label>
+                          <label for="statusRuleType" class="lbl-css">{{"Active From" | translate}}</label>
                         </div>
                         <div class="col-8">
                           <p-calendar formControlName="shipDate"
@@ -143,7 +143,7 @@
                     <div class="col-3 pb-0 pt-0 header-item-width">
                       <div class="grid m-0">
                         <div class="col-4 pr-0 pb-0">
-                          <label for="statusRuleType" class="lbl-css">Active To</label>
+                          <label for="statusRuleType" class="lbl-css">{{"Active To" | translate}}</label>
                         </div>
                         <div class="col-8">
                           <p-calendar formControlName="shipDate"
@@ -157,7 +157,7 @@
                     <div class="col-3 pb-0 pt-0 header-item-width">
                       <div class="grid m-0">
                         <div class="col-4 pb-0">
-                          <label for="notes" class="lbl-css">Notes</label>
+                          <label for="notes" class="lbl-css">{{"Notes" | translate}}</label>
                         </div>
                         <div class="col-8">
                           <textarea id="notes"
@@ -174,12 +174,12 @@
                 <div class="ship w-100">
                     <div class="shipfrom w-50 ml-2">
                         <div class="tabline">
-                            <span class="ship-from">Ship From</span>
+                            <span class="ship-from">{{"Ship From" | translate}}</span>
                         </div>
                         <div class="col-12 p-0">
                         <div class="form-group row pt-1 pr-3">
                             <div class="col-3 pb-0 pl-2">
-                            <label for="fromCity" class="pb-2 pl-2">From City</label></div>
+                            <label for="fromCity" class="pb-2 pl-2">{{"From City" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="fromCity" [(ngModel)]="routingGuide.fromCity"
                                 class="addressline-txtbox" />
@@ -189,7 +189,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pl-2">
-                            <label for="fromRegion" class="pb-2 pl-2">From Region</label></div>
+                            <label for="fromRegion" class="pb-2 pl-2">{{"From Region" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="fromRegion" [(ngModel)]="routingGuide.fromRegion"
                                 class="addressline-txtbox" />
@@ -199,7 +199,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pl-2">
-                            <label for="fromState" class="pb-2 pl-2">From State</label></div>
+                            <label for="fromState" class="pb-2 pl-2">{{"From State" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="fromState" [(ngModel)]="routingGuide.fromState"
                                 class="addressline-txtbox" />
@@ -209,7 +209,7 @@
                     <div class="col-12 p-0">
                         <div class="form-group row pt-1 pr-3">
                             <div class="col-3 pb-0 pl-2">
-                            <label for="fromMinZip" class="pb-2 pl-2">From Min Zip</label></div>
+                            <label for="fromMinZip" class="pb-2 pl-2">{{"From Min Zip" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="fromMinZip" [(ngModel)]="routingGuide.fromMinZip"
                                 class="addressline-txtbox"/>
@@ -219,7 +219,7 @@
                     <div class="col-12 p-0">
                         <div class="form-group row pt-1 pr-3">
                             <div class="col-3 pb-0 pl-2">
-                            <label for="fromMaxZip" class="pb-2 pl-2">From Max Zip</label></div>
+                            <label for="fromMaxZip" class="pb-2 pl-2">{{"From Max Zip" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="fromMaxZip" [(ngModel)]="routingGuide.fromMaxZip"
                                 class="addressline-txtbox"/>
@@ -229,7 +229,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pl-2">
-                            <label for="fromCountry" class="pb-2 pl-2">From Country</label></div>
+                            <label for="fromCountry" class="pb-2 pl-2">{{"From Country" | translate}}</label></div>
                             <div class="col-9 pb-0">
                                 <p-dropdown [options]="countryOptions"  optionLabel="name"   optionValue="code"
                                  [(ngModel)]="routingGuide.fromCountry" filter="true"></p-dropdown>
@@ -244,7 +244,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pl-2">
-                            <label for="toCity" class="pb-2 pl-2">To City</label></div>
+                            <label for="toCity" class="pb-2 pl-2">{{"To City" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="toCity" [(ngModel)]="routingGuide.toCity"
                                 class="addressline-txtbox"/>
@@ -254,7 +254,7 @@
                        <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pl-2">
-                            <label for="toRegion" class="pb-2 pl-2">To Region</label></div>
+                            <label for="toRegion" class="pb-2 pl-2">{{"To Region" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="toRegion" [(ngModel)]="routingGuide.toRegion"
                                 class="addressline-txtbox" />
@@ -264,7 +264,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pl-2">
-                            <label for="toState" class="pb-2 pl-2">To State</label></div>
+                            <label for="toState" class="pb-2 pl-2">{{"To State" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="toState" [(ngModel)]="routingGuide.toState"
                                 class="addressline-txtbox" />
@@ -274,7 +274,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pl-2">
-                            <label for="toMinZip" class="pb-2 pl-2">TO Min Zip</label></div>
+                            <label for="toMinZip" class="pb-2 pl-2">{{"To Min Zip" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="toMinZip" [(ngModel)]="routingGuide.toMinZip"
                                 class="addressline-txtbox" />
@@ -284,7 +284,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pl-2 pl-2">
-                            <label for="toMaxZip" class="pb-2 pl-2">To Max Zip</label></div>
+                            <label for="toMaxZip" class="pb-2 pl-2">{{"To Max Zip" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="toMaxZip" [(ngModel)]="routingGuide.toMaxZip"
                                 class="addressline-txtbox"/>
@@ -294,7 +294,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pl-2 pl-2">
-                            <label for="toCountry" class="pb-2 pl-2">To Country</label></div>
+                            <label for="toCountry" class="pb-2 pl-2">{{"To Country" | translate}}</label></div>
                             <div class="col-9 pb-0">
                                 <p-dropdown [options]="countryOptions"  optionLabel="name"   optionValue="code" 
                                 [(ngModel)]="routingGuide.toCountry" filter="true"></p-dropdown>
@@ -307,13 +307,13 @@
                 
                 <div class="ship-criteria row col-lg-12 col-12 w-50 py-0">
                     <div class="tabline" style="padding-top: 2px;">
-                        <span>Ship Criteria</span>
+                        <span>{{"Ship Criteria" | translate}}</span>
                     </div>
                     <div class="ship-to w-50">
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pr-0 pl-2">
-                            <label for="shippingPoint" class="pb-2 pl-2">Shipping Point</label></div>
+                            <label for="shippingPoint" class="pb-2 pl-2">{{"Shipping Point" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="shippingPoint" [(ngModel)]="routingGuide.shippingPoint"
                                 class="addressline-txtbox"/>
@@ -323,7 +323,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pr-0 pl-2">
-                            <label for="shipToPlantId" class="pb-2 pl-2">Ship to Plant ID</label></div>
+                            <label for="shipToPlantId" class="pb-2 pl-2">{{"Ship to Plant ID" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="shipToPlantId" [(ngModel)]="routingGuide.shipToPlantId"
                                 class="addressline-txtbox"/>
@@ -333,7 +333,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pr-0 pl-3">
-                            <label for="serviceLevel" class="pb-2">Service Name</label></div>
+                            <label for="serviceLevel" class="pb-2">{{"Service Name" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="servicelevel" [(ngModel)]="routingGuide.serviceLevel"
                                 class="addressline-txtbox"/>
@@ -343,7 +343,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pr-0 pl-1">
-                            <label for="min-max-weight" class="pb-0 pl-3">Min/Max Weight</label></div>
+                            <label for="min-max-weight" class="pb-0 pl-3">{{"Min/Max Weight" | translate}}</label></div>
                             <div class="d-flex col-9 pb-0" style="column-gap: 3px;">
                                 <input pInputText maxlength="35" id="minWeight" [(ngModel)]="routingGuide.minWeight"
                                 class="addressline-txtbox"/>
@@ -356,7 +356,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pr-0 pl-2">
-                            <label for="min-max-width" class="pb-0 pl-3">Min/Max Width</label></div>
+                            <label for="min-max-width" class="pb-0 pl-3">{{"Min/Max Width" | translate}}</label></div>
                             <div class="d-flex col-9 pb-0" style="column-gap: 3px;">
                                 <input pInputText maxlength="35" id="minWidth" [(ngModel)]="routingGuide.minWidth"
                                 class="addressline-txtbox"/>
@@ -368,7 +368,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pr-0 pl-2">
-                            <label for="min-max-girth-height" class="pb-0 pl-3">Min/Max Girth Length</label></div>
+                            <label for="min-max-girth-height" class="pb-0 pl-3">{{"Min/Max Girth Length" | translate}}</label></div>
                             <div class="d-flex col-9 pb-0" style="column-gap: 3px;">
                                 <input pInputText maxlength="35" id="minGirthHeight" [(ngModel)]="routingGuide.minGirthHeight"
                                 class="addressline-txtbox"/>
@@ -380,7 +380,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pb-2 pt-1 pr-3">
                                 <div class="col-3 pb-0 pr-0 pl-2">
-                            <label for="shipToPlantId" class="pb-2 pl-2">Inco Terms</label></div>
+                            <label for="shipToPlantId" class="pb-2 pl-2">{{"Inco Terms" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="incoTerms" [(ngModel)]="routingGuide.incoTerms"
                                 class="addressline-txtbox"/>
@@ -395,7 +395,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pr-0 pl-2">
-                            <label for="vendorId" class="pb-2">Vendor ID</label></div>
+                            <label for="vendorId" class="pb-2">{{"Vendor ID" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="vendorId" [(ngModel)]="routingGuide.vendorId"
                                 class="addressline-txtbox"/>
@@ -405,7 +405,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pr-0 pl-2">
-                            <label for="customerId" class="pb-2">Customer ID</label></div>
+                            <label for="customerId" class="pb-2">{{"Customer ID" | translate}}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="customerId" [(ngModel)]="routingGuide.customerId"
                                 class="addressline-txtbox"/>
@@ -416,14 +416,14 @@
                         <div class="form-group row pt-1 pr-3">
                             <div class="col-6 d-flex justify-content-between">
                                 <div class="col-6 pb-0 pr-0 pl-1 d-flex justify-content-between">
-                                <label for="hazmatFlag" class="col-form-label pb-0 pl-3">Hazmat Flag</label></div>
+                                <label for="hazmatFlag" class="col-form-label pb-0 pl-3">{{"Hazmat Flag" | translate}}</label></div>
                                 <div class="col-6 pb-0 pt-2">
                                 <input type="checkbox" id="hazmatFlag" [(ngModel)]="routingGuide.hazmatFlag">
                                 </div>
                             </div>
                             <div class="col-6 d-flex justify-content-between">
                                 <div class="col-6 pb-0 pr-0 pl-1">
-                                <label for="FTZFlag" class="col-form-label pb-0 pl-3">FTZ Flag</label></div>
+                                <label for="FTZFlag" class="col-form-label pb-0 pl-3">{{"FTZ Flag" | translate}}</label></div>
                                 <div class="col-6 pb-0 pt-2">
                                 <input type="checkbox" id="FTZFlag" [(ngModel)]="routingGuide.FTZFlag">
                             </div>
@@ -433,7 +433,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pr-0 pl-1">
-                            <label for="min-max-length" class="pb-2 pl-3">Min/Max Length</label></div>
+                            <label for="min-max-length" class="pb-2 pl-3">{{"Min/Max Length" | translate}}</label></div>
                             <div class="d-flex col-9 pb-0" style="column-gap: 3px;">
                                 <input pInputText maxlength="35" id="minLength" [(ngModel)]="routingGuide.minLength"
                                 class="addressline-txtbox"/>
@@ -445,7 +445,7 @@
                         <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pr-0 pl-1">
-                            <label for="min-max-height" class="pb-2 pl-3">Min/Max Height</label></div>
+                            <label for="min-max-height" class="pb-2 pl-3">{{"Min/Max Height" | translate}}</label></div>
                             <div class="d-flex col-9 pb-0" style="column-gap: 3px;">
                                 <input pInputText maxlength="35" id="minHeight" [(ngModel)]="routingGuide.minHeight"
                                 class="addressline-txtbox"/>
@@ -471,7 +471,7 @@
                           <div class="col-12 p-0">
                             <div class="form-group row pt-1 pr-3">
                                 <div class="col-3 pb-0 pr-0 pl-2">
-                            <label for="orderType" class="pb-2">Order Types</label></div>
+                            <label for="orderType" class="pb-2">{{"Order Types" | translate }}</label></div>
                             <div class="col-9 pb-0">
                             <input pInputText maxlength="35" id="orderType" [(ngModel)]="routingGuide.orderType"
                                 class="addressline-txtbox"/>
@@ -486,11 +486,11 @@
             <div class="shipment-details">
                 <div class="shipment-method-details row col-lg-12">
                     <div class="tabline">
-                        <span>Shipment Method Details</span>
+                        <span>{{"Shipment Method Details" | translate }}</span>
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="primaryCarrier" class="pb-2">Primary Carrier</label></div>
+                        <label for="primaryCarrier" class="pb-2">{{"Primary Carrier" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                           id="primaryCarrier"
@@ -505,7 +505,7 @@
                    
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="primaryServiceLevel" class="pb-2">Primary Service Name</label></div>
+                        <label for="primaryServiceLevel" class="pb-2">{{"Primary Service Name" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                           id="primaryServiceLevel"
@@ -518,7 +518,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="primaryTransitTime" class="pb-2">Primary Transit Time</label></div>
+                        <label for="primaryTransitTime" class="pb-2">{{"Primary Transit Time" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                           id="primaryTransitTime"
@@ -531,7 +531,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="paymentType" class="pb-2">Payment Type</label></div>
+                        <label for="paymentType" class="pb-2">{{"Payment Type" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                         id="paymentType"
@@ -545,7 +545,7 @@
                 </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="firstLegCarrier" class="pb-2">First Leg Carrier</label></div>
+                        <label for="firstLegCarrier" class="pb-2">{{"First Leg Carrier" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                           id="firstLegCarrier"
@@ -558,7 +558,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="firstLegServiceLevel" class="pb-2">First Leg Service Name</label></div>
+                        <label for="firstLegServiceLevel" class="pb-2">{{"First Leg Service Name" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                           id="firstLegServiceLevel"
@@ -571,7 +571,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="firstLegTransitTime">First Leg Transit Time</label></div>
+                        <label for="firstLegTransitTime">{{"First Leg Transit Time" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                           id="firstLegTransitTime"
@@ -584,7 +584,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="freightAccNum">Freight Acc Num</label></div>
+                        <label for="freightAccNum">{{"Freight Acc Num" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                           id="freightAccNum"
@@ -597,7 +597,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="exportBroker">Export Broker</label></div>
+                        <label for="exportBroker">{{"Export Broker" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                           id="exportBroker"
@@ -610,7 +610,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="exportBrokerService">Export Broker Service</label></div>
+                        <label for="exportBrokerService">{{"Export Broker Service" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                           id="exportBrokerService"
@@ -623,7 +623,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pt-0 pl-2">
-                        <label for="exportBrokerTransitTime" class="pt-0 pb-2">Export Broker Transit Time</label></div>
+                        <label for="exportBrokerTransitTime" class="pt-0 pb-2">{{"Export Broker Transit Time" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <input pInputText maxlength="35" id="exportBrokerTransitTime" [(ngModel)]="routingGuide.exportBrokerTransitTime"
                             class="addressline-txtbox" />
@@ -631,7 +631,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="primaryMOT" class="pt-2 pb-2">Primary MOT</label></div>
+                        <label for="primaryMOT" class="pt-2 pb-2">{{"Primary MOT" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <input pInputText maxlength="35" id="primaryMOT" [(ngModel)]="routingGuide.primaryMOT"
                             class="addressline-txtbox" />
@@ -639,7 +639,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="importBroker">Import Broker</label></div>
+                        <label for="importBroker">{{"Import Broker" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                           id="importBroker"
@@ -652,7 +652,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pt-0 pl-2">
-                        <label for="importBrokerServiceLevel">Import Broker Service Name</label></div>
+                        <label for="importBrokerServiceLevel">{{"Import Broker Service Name" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                           id="importBrokerServiceLevel"
@@ -665,7 +665,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pt-0 pl-2">
-                        <label for="importBrokerTransitTime" class="pt-0 pb-2">Import Broker Transit Time</label></div>
+                        <label for="importBrokerTransitTime" class="pt-0 pb-2">{{"Import Broker Transit Time" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <input pInputText maxlength="35" id="importBrokerTransitTime" [(ngModel)]="routingGuide.importBrokerTransitTime"
                             class="addressline-txtbox" />
@@ -673,7 +673,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="primaryDimfactory" class="pt-2 pb-2">Primary Dimfactory</label></div>
+                        <label for="primaryDimfactory" class="pt-2 pb-2">{{"Primary Dimfactory" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <input pInputText maxlength="35" id="primaryDimfactory" [(ngModel)]="routingGuide.primaryDimfactory"
                             class="addressline-txtbox" />
@@ -681,7 +681,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="lastLegCarrier">Last Leg Carrier</label></div>
+                        <label for="lastLegCarrier">{{"Last Leg Carrier" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                           id="lastLegCarrier"
@@ -694,7 +694,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="lastLegServiceLevel">Last Leg Service Name</label></div>
+                        <label for="lastLegServiceLevel">{{"Last Leg Service Name" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <p-dropdown
                           id="lastLegServiceLevel"
@@ -707,7 +707,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pt-0 pl-2">
-                        <label for="lastLegCarrierTransitTime" class="pt-0 pb-2">Last Leg Carrier Transit Time</label></div>
+                        <label for="lastLegCarrierTransitTime" class="pt-0 pb-2">{{"Last Leg Carrier Transit Time" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <input pInputText maxlength="35" id="lastLegCarrierTransitTime" [(ngModel)]="routingGuide.lastLegCarrierTransitTime"
                             class="addressline-txtbox" />
@@ -717,7 +717,7 @@
                 <div class="billing-details row col-lg-12">
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="billToContact" class="pt-2 pb-2">Bill To Contact</label></div>
+                        <label for="billToContact" class="pt-2 pb-2">{{"Bill To Contact" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <input pInputText maxlength="35" id="billToContact" [(ngModel)]="routingGuide.billToContact"
                             class="addressline-txtbox" />
@@ -725,7 +725,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="billToAddress1" class="pt-2 pb-2">Bill To Address1</label></div>
+                        <label for="billToAddress1" class="pt-2 pb-2">{{"Bill To Address1" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <input pInputText maxlength="35" id="billToAddress1" [(ngModel)]="routingGuide.billToAddress1"
                             class="addressline-txtbox" />
@@ -733,7 +733,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="billToAddress2" class="pt-2 pb-2">Bill To Address2</label></div>
+                        <label for="billToAddress2" class="pt-2 pb-2">{{"Bill To Address2" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <input pInputText maxlength="35" id="billToAddress2" [(ngModel)]="routingGuide.billToAddress2"
                             class="addressline-txtbox" />
@@ -741,7 +741,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="billToCity" class="pt-2 pb-2">Bill To City</label></div>
+                        <label for="billToCity" class="pt-2 pb-2">{{"Bill To City" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <input pInputText maxlength="35" id="billToCity" [(ngModel)]="routingGuide.billToCity"
                             class="addressline-txtbox" />
@@ -749,7 +749,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="billToState" class="pt-2 pb-2">Bill To State</label></div>
+                        <label for="billToState" class="pt-2 pb-2">{{"Bill To State" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <input pInputText maxlength="35" id="billToState" [(ngModel)]="routingGuide.billToState"
                             class="addressline-txtbox" />
@@ -757,7 +757,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="billToCountry" class="pt-2 pb-2">Bill To Country</label></div>
+                        <label for="billToCountry" class="pt-2 pb-2">{{"Bill To Country" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                             <p-dropdown [options]="countryOptions"  optionLabel="name"   optionValue="code"
                              [(ngModel)]="routingGuide.billToCountry" filter="true"></p-dropdown>
@@ -765,7 +765,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="billToZip" class="pt-2 pb-2">Bill To Zip</label></div>
+                        <label for="billToZip" class="pt-2 pb-2">{{"Bill To Zip" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <input pInputText maxlength="35" id="billToZip" [(ngModel)]="routingGuide.billToZip"
                             class="addressline-txtbox" />
@@ -773,7 +773,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pb-0 pr-0 pl-2">
-                        <label for="billToPhone" class="pt-2 pb-2">Bill To Phone</label></div>
+                        <label for="billToPhone" class="pt-2 pb-2">{{"Bill To Phone" | translate }}</label></div>
                         <div class="col-8 pb-0 pt-0">
                         <input pInputText maxlength="35" id="billToPhone" [(ngModel)]="routingGuide.billToPhone"
                             class="addressline-txtbox" />
@@ -781,7 +781,7 @@
                     </div>
                     <div class="form-group pt-1 col-3">
                         <div class="col-4 pr-0 pl-2">
-                        <label for="billToCompany" class="pt-2 pb-2">Bill To Company</label></div>
+                        <label for="billToCompany" class="pt-2 pb-2">{{"Bill To Company" | translate }}</label></div>
                         <div class="col-8 pb-3 pt-0">
                         <input pInputText maxlength="35" id="billToCompany" [(ngModel)]="routingGuide.billToCompany"
                             class="addressline-txtbox" />
@@ -796,7 +796,7 @@
             </div>
             <div class="col p-0">
                 <p-splitButton label="{{saveButtontitle}}" class="btnSave" (onClick)="onSave()"
-                    [model]="saveOptions"/>Save
+                    [model]="saveOptions"/>{{"Save" | translate }}
 
             </div>
         </div>

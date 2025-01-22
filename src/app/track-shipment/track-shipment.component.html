@@ -6,7 +6,7 @@
 
     <div *ngIf="isDataLoaded" class="main-container pagedetails-header">
         <div class="titleContainer flex text-dark justify-content-left p-3">
-            <div  class="pageTitle" title="TrackShipment" (click)="changeStatus('')"><b  style='cursor: pointer;'>Track Shipments: <span class="filtercolor">{{totalRecordsTile}}</span> in Last <span class="filtercolor">{{filterDays}}</span> Days</b>
+            <div  class="pageTitle" title="TrackShipment" (click)="changeStatus('')"><b  style='cursor: pointer;'>{{"Track Shipments:" | translate }} <span class="filtercolor">{{totalRecordsTile}}</span> {{"in Last" | translate }} <span class="filtercolor">{{filterDays}}</span> {{"Days" | translate }}</b>
                 <b class="filtercolor">{{ shipFromDateHeader |  date:'MM/dd/yyyy'}} - {{ shipToDateHeader |  date:'MM/dd/yyyy'}}</b>
             </div>
         </div>
@@ -30,7 +30,7 @@
                         <ng-container *ngFor="let status of thumbnailStatusOptions">
                             <div  *ngIf="status.id !== null" class="col pt-0 ps-0 border-round-sm">
                                 <div class="w-6rem">
-                                    <span class="text-left font-bold thumbtitle">{{status.description}}</span>
+                                    <span class="text-left font-bold thumbtitle">{{status.description | translate }}</span>
                                 </div>
                             </div>
                         </ng-container>
@@ -65,8 +65,8 @@
             <div class="p-flex p-flex-column" style="flex: 1">
                 <div class="p-text-center">
                     <i class="pi pi-exclamation-triangle" style="font-size: 3rem"></i>
-                    <h4>{{ message.summary }}</h4>
-                    <p>{{ message.detail }}</p>
+                    <h4>{{ message.summary | translate }}</h4>
+                    <p>{{ message.detail | translate }}</p>
                 </div>
                 <div class="p-grid p-fluid">
                     <div class="p-col-6">
@@ -100,7 +100,7 @@
                 <div class="w-5rem mt-1 mr-3">
                     <span class="flex justify-items-center bg-white m-1 p-1">
                         <i class="pi pi-print mr-1 ms-1 mt-1" id="printShippingStatus" style="font-size: 1.2rem"></i>
-                        <span class="" for="printShippingStatus">Print</span>
+                        <span class="" for="printShippingStatus">{{"Print" | translate }}</span>
                     </span>
                 </div>
                 <!-- <div [hidden]="true" class="sbh flex align-content-between align-items-center p-ai-center w-11rem">
@@ -129,7 +129,7 @@
             <div class="flex justify-content-between mt-4">
                 <div class="ml-3 w-3">
                     <div>
-                        <label class="p-text-bold mr-1">Ship Date:
+                        <label class="p-text-bold mr-1">{{"Ship Date:" | translate }}
                             <i *ngIf="!this.selectedShippingStatusData[0].shipDate" class="pi pi-question-circle"
                                 style="font-size: 1.2rem"></i>
                         </label>
@@ -139,7 +139,7 @@
                     </div>
                     <p-divider type="solid" />
                     <div>
-                        <p>Location: NEW YORK, NY US</p>
+                        <p>{{"Location:" | translate }} NEW YORK, NY US</p>
                     </div>
                 </div>
                 <div class="col-3 justify-items-center text-center">
@@ -154,13 +154,13 @@
                         <span class="text-bold text-success">{{this.shippingStatusData[0].status}}</span>
                     </div>
                     <div class="mt-1">
-                        <span class="font-italic">Signed for by:</span>
+                        <span class="font-italic">{{"Signed for by:" | translate }}</span>
                         <span class="font-italic">{{this.selectedShippingStatusData[0].shipperContact}}</span>
                     </div>
                 </div>
                 <div class="mr-3 w-3">
                     <div class="mt-2">
-                        <label for="actualDelivery">Actual Delivery:</label>
+                        <label for="actualDelivery">{{"Actual Delivery:" | translate }}</label>
                         <div>
                             <span>{{this.selectedShippingStatusData[0].DateTime | date:'EEE MM/dd/yyyy hh:mm a'}}</span>
                         </div>
@@ -175,7 +175,7 @@
             <div class="grid mb-3">
                 <div class="col-12 md:col-4">
                     <div class="mr-1 ms-3">
-                        <h6 class="font-bold text-left">Ship From</h6>
+                        <h6 class="font-bold text-left">{{"Ship From" | translate }}</h6>
                         <div class="text-left"><span>{{this.selectedShippingStatusData[0]?.shipFrom?.COMPANY}}</span>
                         </div>
                         <div class="text-left"><span>{{this.selectedShippingStatusData[0]?.shipFrom?.CONTACT}}</span>
@@ -185,7 +185,7 @@
                 </div>
                 <div class="col-12 md:col-4">
                     <div class="mr-1 ms-2">
-                        <h6 class="font-bold text-left">Ship To</h6>
+                        <h6 class="font-bold text-left">{{"Ship To" | translate }}</h6>
                         <div class="text-left"><span>{{this.selectedShippingStatusData[0]?.shipTo?.COMPANY}}</span>
                         </div>
                         <div class="text-left"><span>{{this.selectedShippingStatusData[0]?.shipTo?.CONTACT}}</span>
@@ -194,7 +194,7 @@
                 </div>
                 <div class="col-12 md:col-4">
                     <div class="mr-1 ms-2">
-                        <h6 class="font-bold text-left">Carrier Information</h6>
+                        <h6 class="font-bold text-left">{{"Carrier Information" | translate }}</h6>
                         <div class="text-left">
                             <span>{{this.selectedShippingStatusData[0]?.carrierDetails?.Carrier}}</span></div>
                         <div class="text-left">
@@ -215,13 +215,13 @@
             <div class="w-auto mr-3 ml-3 mt-4">
                 <p-divider type="solid" styleClass="w-12" />
                 <div class="flex justify-content-between">
-                    <h6 class="font-bold">Shipment History</h6>
+                    <h6 class="font-bold">{{"Shipment History" | translate }}</h6>
                     <div class="flex justify-content-end w-9rem mt-1">
                         <div hidden>
                             <span class="flex justify-items-center mt-1">
                                 <i class="pi pi-question-circle mr-1" id="printShippingStatus"
                                     style="font-size: 1.2rem"></i>
-                                <span for="printShippingStatus" class="text-solid ml-1">Help</span>
+                                <span for="printShippingStatus" class="text-solid ml-1">{{"Help" | translate }}</span>
                             </span>
                         </div>
                         <div>
@@ -239,9 +239,9 @@
                     styleClass="mt-4">
                     <ng-template pTemplate="header">
                         <tr>
-                            <th>Date/Time</th>
-                            <th>Activity</th>
-                            <th>Location</th>
+                            <th>{{"Date/Time" | translate }}</th>
+                            <th>{{"Activity" | translate }}</th>
+                            <th>{{"Location" | translate }}</th>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
@@ -255,8 +255,8 @@
                             <td *ngIf="rowNode.parent">
                                 {{ rowData.dateTime ? (rowData.dateTime | date: 'shortTime') : '' }}
                             </td>
-                            <td *ngIf="rowNode.parent">{{ rowData.activity }}</td>
-                            <td *ngIf="rowNode.parent">{{ rowData.location }}</td>
+                            <td *ngIf="rowNode.parent">{{ rowData.activity | translate }}</td>
+                            <td *ngIf="rowNode.parent">{{ rowData.location | translate }}</td>
                         </tr>
                     </ng-template>
                 </p-treeTable>
@@ -396,7 +396,7 @@
 
                 <div class="p-field">
                     <div>
-                        <label for="location">Location Name <span class="p-error">*</span></label>
+                        <label for="location">{{"Location Name" | translate }} <span class="p-error">*</span></label>
                     </div>
                     <div class="pt-2">
                         <p-dropdown id="ddlLocation" [options]="locationOptions" class="dropDownCss"
@@ -410,7 +410,7 @@
 
                 <div class="p-field">
                     <div>
-                        <label for="fromDate">From Date</label>
+                        <label for="fromDate">{{"From Date" | translate }}</label>
                         
                     </div>
                     <div class="pt-2">
@@ -425,7 +425,7 @@
                 <div class="p-field">
                     <div>
                        
-                        <label for="fromDate">To Date</label>
+                        <label for="fromDate">{{"To Date" | translate }}</label>
                     </div>
                     <div class="pt-2">
                        
@@ -437,7 +437,7 @@
             <div class="col-12 md:col-3 pr-3">
                 <div>
                    
-                    <label for="deliveryNumber">Request ID / Label ID</label>
+                    <label for="deliveryNumber">{{"Request ID / Label ID" | translate }}</label>
                 </div>
                 <div class="pt-2">
                     <div class="p-inputgroup p-input-icon-right">
@@ -454,7 +454,7 @@
 
                 <div class="p-inputgroup p-input-icon-right">
                     <div>
-                        <label for="carrier">Ship Method</label>
+                        <label for="carrier">{{"Ship Method" | translate }}</label>
                     </div>
                     <div class="pt-2">
                         <p-dropdown id="ddlCarrier" [options]="carrierOptions" [(ngModel)]="selectedCarrier"
@@ -468,7 +468,7 @@
 
                 <div class="p-inputgroup p-input-icon-right">
                     <div>
-                        <label for="paymentType">Payment Type</label>
+                        <label for="paymentType">{{"Payment Type" | translate }}</label>
                     </div>
                     <div class="pt-2">
                         <p-dropdown id="ddlPaymentType" [options]="paymentTypeOptions" [(ngModel)]="selectedPaymentType"
@@ -479,7 +479,7 @@
             <div class="col-12 md:col-3 pr-3">
                 <div class="p-inputgroup p-input-icon-right">
                     <div>
-                        <label for="feederSystem">Connected To</label>
+                        <label for="feederSystem">{{"Connected To" | translate }}</label>
                        
                     </div>
                     <div class="pt-2">
@@ -495,7 +495,7 @@
                 <div class="p-inputgroup p-input-icon-right">
                     <div>
                        
-                        <label for="status">Status</label>
+                        <label for="status">{{"Status" | translate }}</label>
                     </div>
                     <div class="pt-2">
                         <div class="p-inputgroup p-input-icon-right">
@@ -514,7 +514,7 @@
 
                 <div class="p-inputgroup p-input-icon-right">
                     <div>
-                        <label for="costCenter">Cost Center</label>
+                        <label for="costCenter">{{"Cost Center" | translate }}</label>
                     </div>
                     <div class="pt-2">
                         <div class="p-inputgroup p-input-icon-right">
@@ -529,7 +529,7 @@
 
                 <div class="p-field">
                     <div>
-                        <label for="shipperName">Shipper Name</label>
+                        <label for="shipperName">{{"Shipper Name" | translate }}</label>
                     </div>
                     <div class="pt-2">
                         <input id="shipperName" [(ngModel)]="selectedShipper" type="text" class="inputTextCss"
@@ -541,7 +541,7 @@
             <div class="col-12 md:col-3 pr-3">
                 <div class="p-inputgroup p-input-icon-right">
                     <div>
-                        <label for="shipToCompany">Ship To Company Name</label>
+                        <label for="shipToCompany">{{"Ship To Company Name" | translate }}</label>
                     </div>
                     <div class="pt-2">
                         <input id="shipToCompany" type="email" pInputText [(ngModel)]="selectedShipToCompany"
@@ -553,7 +553,7 @@
 
                 <div class="p-field">
                     <div>
-                        <label for="trackingNumber">Tracking Number</label>
+                        <label for="trackingNumber">{{"Tracking Number" | translate }}</label>
                     </div>
                     <div class="pt-2">
                         <input id="trackingNumber" type="text" pInputText [(ngModel)]="selectedTrackNo" class="inputTextCss"
@@ -568,7 +568,7 @@
 
                 <div class="p-field">
                     <div>
-                        <label for="country">Country</label>
+                        <label for="country">{{"Country" | translate }}</label>
                     </div>
                     <div class="pt-2">
                         <p-dropdown id="ddlCountry" [options]="countryOptions" [(ngModel)]="selectedCountry"
@@ -582,7 +582,7 @@
 
                 <div class="p-inputgroup p-input-icon-right">
                     <div>
-                        <label for="user">User</label>
+                        <label for="user">{{"User" | translate }}</label>
                     </div>
                     <div class="pt-2">
                         <div class="p-inputgroup p-input-icon-right">
@@ -627,12 +627,12 @@
         <div class="shipmentDetailsDev">
             <div class="tracking-progress">
                 <img [src]="getCurrentStepImage(filterShipment?.status)" alt="Tracking Progress" />
-                <span>{{filterShipment?.status}}</span>
+                <span>{{filterShipment?.status | translate }}</span>
             </div>
 
             <div class="shipment-details">
                 <div class="grid-row">
-                <div class="grid-label"><strong>Ship Method:</strong></div>
+                <div class="grid-label"><strong>{{"Ship Method:" | translate }}</strong></div>
                 <div class="grid-value">{{ filterShipment?.carrierName }}</div>
                 </div>
                 <!-- <div class="grid-row">
@@ -640,27 +640,27 @@
                 <div class="grid-value">{{ filterShipment?.trackingNumber }}</div> -->
                 <!-- </div> -->
                 <div class="grid-row">
-                    <div class="grid-label"><strong>Service Name:</strong></div>
+                    <div class="grid-label"><strong>{{"Service Name:" | translate }}</strong></div>
                     <div class="grid-value">{{ filterShipment?.service }}</div>
                 </div>
                 <div class="grid-row">
-                    <div class="grid-label"><strong>Delivered To:</strong></div>
+                    <div class="grid-label"><strong>{{"Delivered To:" | translate }}</strong></div>
                     <div class="grid-value">{{ filterShipment?.deliveredTo }}</div>
                 </div>
                 <div class="grid-row">
-                    <div class="grid-label"><strong>Ship Date:</strong></div>
+                    <div class="grid-label"><strong>{{"Ship Date:" | translate }}</strong></div>
                     <div class="grid-value">{{ filterShipment?.shipDate }}</div>
                 </div>
                 <div class="grid-row">
-                    <div class="grid-label"><strong>Standard Transit:</strong></div>
+                    <div class="grid-label"><strong>{{"Standard Transit:" | translate }}</strong></div>
                     <div class="grid-value">{{ filterShipment?.standardTransit }}</div>
                 </div>
                 <div class="grid-row">
-                    <div class="grid-label"><strong>Delivered:</strong></div>
+                    <div class="grid-label"><strong>{{"Delivered:" | translate }}</strong></div>
                     <div class="grid-value">{{ filterShipment?.delivered }}</div>
                 </div>
                 <div class="grid-row">
-                    <div class="grid-label"><strong>Signed By:</strong></div>
+                    <div class="grid-label"><strong>{{"Signed By:" | translate }}</strong></div>
                     <div class="grid-value">{{ filterShipment?.signedBy }}</div>
                 </div>
             </div>
@@ -668,23 +668,22 @@
             <div class="py-2 px-2" style="color: #23A1B7;font-family: AvenirNextCyrMedium !important;">
 
                 <i class="pi pi-download"></i>
-                <span class="px-2">Obtain proof of delivery</span>
+                <span class="px-2">{{"Obtain proof of delivery" | translate }}</span>
             </div>
         </div>
         <div style="clear:both"></div>
         <br>
         <div class="shipmentTravelHistroyDev">
             <div class="track-table py-2">
-                <span style="color: #ffc404; font-size: 20px;font-family: AvenirNextCyrMedium !important;">Shipment
-                    Travel History</span>
+                <span style="color: #ffc404; font-size: 20px;font-family: AvenirNextCyrMedium !important;">{{"Shipment Travel History" | translate }}</span>
                 <table class="tracking-table">
                     <thead>
                         <tr>
-                            <th>Date</th>
-                            <th>Time</th>
+                            <th>{{"Date" | translate }}</th>
+                            <th>{{"Time" | translate }}</th>
                             <th></th> <!-- Placeholder for the timeline -->
-                            <th>Status</th>
-                            <th>Location
+                            <th>{{"Status" | translate }}</th>
+                            <th>{{"Location" | translate }}
                                 <span class="load-track-table-data">
                                     <i class="pi pi-plus" *ngIf="!loadAllTackStatusFlag"
                                         (click)="loadTableData('plus')"></i>
@@ -715,8 +714,8 @@
                                         <!-- <span *ngIf="(i === displayTrackStatusArray.length -1 && j === event.details.length -1 && detail.status==='DELIVERED' ) " class="timeline-line-bottom-check-circle"></span> -->
 
                                     </td>
-                                    <td>{{ detail.status }}</td>
-                                    <td>{{ detail.location }}</td>
+                                    <td>{{ detail.status | translate }}</td>
+                                    <td>{{ detail.location | translate }}</td>
                                 </tr>
                             </ng-container>
                         </ng-container>

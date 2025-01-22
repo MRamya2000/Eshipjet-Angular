@@ -6,7 +6,7 @@
 
    <div *ngIf="isDataLoaded" class="main-container pagedetails-header">
     <div class="titleContainer flex text-dark justify-content-left p-3">
-      <div class="pageTitle">Invoice Auditing</div>
+      <div class="pageTitle">{{"Invoice Auditing" | translate }}</div>
     </div>
     <div class="main-container1 p-grid p-align-center p-justify-between xcarr-filters__wrapper">
         <!-- Dashboard Filters Section -->
@@ -33,7 +33,7 @@
                     <ng-container *ngFor="let status of thumbnailStatusOptions">
                         <div  *ngIf="status.id !== null" class="col pt-0 ps-0 border-round-sm">
                             <div class="w-16rem">
-                                <span class="text-left font-bold thumbtitle">{{status.description}}</span>
+                                <span class="text-left font-bold thumbtitle">{{status.description | translate }}</span>
                             </div>
                         </div>
                     </ng-container>
@@ -116,7 +116,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-field">
             <div>
-              <label for="locationName">Location Name</label>
+              <label for="locationName">{{"Location Name" | translate }}</label>
             </div>
             <div class="pt-2">
               <p-dropdown id="locationName" [options]="locationOptions" class="dropDownCss" [(ngModel)]="selectedLocation"
@@ -128,7 +128,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-inputgroup p-input-icon-right">
             <div>
-              <label class="delivery-title">From Date</label>
+              <label class="delivery-title">{{"From Date" | translate }}</label>
             </div>
             <div class="pt-2">
               <p-calendar [(ngModel)]="filters['shipDateFrom']" [iconDisplay]="'input'" class="calendarCss" [showIcon]="true"
@@ -139,7 +139,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-inputgroup p-input-icon-right">
             <div>
-              <label class="delivery-title">To Date</label>
+              <label class="delivery-title">{{"To Date" | translate }}</label>
             </div>
             <div class="pt-2">
               <p-calendar [(ngModel)]="filters['shipDateTo']" [iconDisplay]="'input'" class="calendarCss" [showIcon]="true" 
@@ -150,7 +150,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-field">
             <div>
-              <label for="user">Request ID / Label ID</label>
+              <label for="user">{{"Request ID / Label ID" | translate }}</label>
              
             </div>
             <div class="pt-2">
@@ -166,7 +166,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-field">
             <div>
-              <label for="costCenter">Cost Center</label>
+              <label for="costCenter">{{"Cost Center" | translate }}</label>
             </div>
             <div class="pt-2">
               <p-dropdown id="costCenter" [options]="costCenterOptions" class="dropDownCss" [(ngModel)]="selectedCostCenter" optionLabel="label" optionValue= "value"
@@ -177,7 +177,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-inputgroup p-input-icon-right">
             <div>
-              <label for="Carrier">Ship Method</label>
+              <label for="Carrier">{{"Ship Method" | translate }}</label>
             </div>
             <div class="search-container pt-2">
               <p-dropdown id="Carrier" [options]="carrierOptions" class="dropDownCss" [(ngModel)]="selectedCarrier" optionLabel="CarrierName" optionValue="CarrierName"
@@ -188,7 +188,7 @@
         <div class="col-12 md:col-3 pr-3">
           <div class="p-field">
             <div>
-              <label for="Status">Status</label>
+              <label for="Status">{{"Status" | translate }}</label>
             </div>
             <div class="pt-2">
               <p-dropdown id="Status" [options]="statusOptions" class="dropDownCss" [(ngModel)]="selectedStatus" optionLabel="description" optionValue="description"
@@ -225,20 +225,20 @@
   <div class="dialog-header">
     <div class="logo-section">
       <img src="../../../assets/icon/fedex.png" alt="FedEx Logo" class="logo" />
-      <span class="status approved">Approved</span>
+      <span class="status approved">{{"Approved" | translate }}</span>
     </div>
     <div *ngIf="data"  class="details">
-      <p><strong>Tracking/PRO#:</strong> {{ data?.Packages?.[0]?.TrackingNumber }}</p>
-      <p><strong>Shipment ID:</strong> {{ data?.HeaderInfo.DocumentNumber }}</p>
-      <p><strong>PO#:</strong> {{ data?.ShipTo.ZIPCODE }}</p>
+      <p><strong>{{"Tracking/PRO#:" | translate }}</strong> {{ data?.Packages?.[0]?.TrackingNumber }}</p>
+      <p><strong>{{"Shipment ID:" | translate }}</strong> {{ data?.HeaderInfo.DocumentNumber }}</p>
+      <p><strong>{{"PO#:" | translate }}</strong> {{ data?.ShipTo.ZIPCODE }}</p>
     </div>
   </div>
   <p-table [value]="charges" [styleClass]="'charges-table'">
     <ng-template pTemplate="header">
       <tr class="p-2">
-        <th style="text-align: center !important;"> <span  style="color: #081A9E;">Charge Types</span></th>
-        <th style="text-align: center !important;"><span  style="color: #081A9E;">Total Invoice Amount</span></th>
-        <th style="text-align: center !important;"><span  style="color: #081A9E;">TMS Amount</span></th>
+        <th style="text-align: center !important;"> <span  style="color: #081A9E;">{{"Charge Types" | translate }}</span></th>
+        <th style="text-align: center !important;"><span  style="color: #081A9E;">{{"Total Invoice Amount" | translate }}</span></th>
+        <th style="text-align: center !important;"><span  style="color: #081A9E;">{{"TMS Amount" | translate }}</span></th>
       </tr>
     </ng-template>
     <ng-template pTemplate="body" let-charge>
@@ -250,57 +250,57 @@
     </ng-template>
     <ng-template pTemplate="footer">
       <tr>
-        <td style="text-align: center !important;font-size: 20px;font-weight: 800;">Total Freight Charges <br><span style="font-size: 12px !important;font-weight: 400 !important;">
-          Auto Approval Threshold Amount $ : 20
+        <td style="text-align: center !important;font-size: 20px;font-weight: 800;">{{"Total Freight Charges" | translate }}<br><span style="font-size: 12px !important;font-weight: 400 !important;">
+          {{"Auto Approval Threshold Amount" | translate }} $ : 20
         </span></td>
         <td style="text-align: center !important;padding: 0px 0px 0px 8rem !important;">$ 153.51</td>
         <td style="text-align: center !important;padding: 0px 0px 0px 8rem !important;">$ 153.51 <br> <span style="font-size: 12px !important;">
-          Approved by Shiva Kumar D 12/31/2024
+          {{"Approved by Shiva Kumar D" | translate }} 12/31/2024
         </span></td>
       </tr>
     </ng-template>
   </p-table>
   
   <div *ngIf="data" class="container">
-    <h2 class="text-primary mb-4">Shipment Details</h2>
+    <h2 class="text-primary mb-4">{{"Shipment Details" | translate }}</h2>
   
     <!-- Accordion for Ship To, Ship From, Shipper -->
     <p-accordion>
-      <p-accordionTab header="Ship To">
+      <p-accordionTab header="Ship To | translate">
         <div style="display: flex; margin-top: 20px; flex-wrap: wrap; justify-content: space-between;">
           <table style="width: 48%; margin-right: 10px; border: 1px solid #ddd; border-radius: 8px; padding: 10px;">
             <thead style=" background-color: #156082; ">
               <tr>
-                <th colspan="2" style="text-align: center; background-color: #f0f0f0; font-weight: bold;">Pickup Information</th>
+                <th colspan="2" style="text-align: center; background-color: #f0f0f0; font-weight: bold;">{{"Pickup Information" | translate }}</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td style="font-weight: bold; padding: 8px;">Contact Name:</td>
+                <td style="font-weight: bold; padding: 8px;">{{ "Contact Name:" | translate }}</td>
                 <td style="padding: 8px;">{{ data.ShipFrom.CONTACT }}</td>
               </tr>
               <tr>
-                <td style="font-weight: bold; padding: 8px;">Company Name:</td>
+                <td style="font-weight: bold; padding: 8px;">{{ "Company Name:" | translate }}</td>
                 <td style="padding: 8px;">{{ data.ShipFrom.COMPANY }}</td>
               </tr>
               <tr>
-                <td style="font-weight: bold; padding: 8px;">Address Line 1:</td>
+                <td style="font-weight: bold; padding: 8px;">{{"Address Line 1:" | translate }}</td>
                 <td style="padding: 8px;">{{ data.ShipFrom.ADDRESS_LINE1 }}</td>
               </tr>
               <tr>
-                <td style="font-weight: bold; padding: 8px;">Address Line 2:</td>
+                <td style="font-weight: bold; padding: 8px;">{{"Address Line 2:" | translate }}</td>
                 <td style="padding: 8px;">{{ data.ShipFrom.ADDRESS_LINE2 }}</td>
               </tr>
               <tr>
-                <td style="font-weight: bold; padding: 8px;">City, State Zip:</td>
+                <td style="font-weight: bold; padding: 8px;">{{"City, State Zip:" | translate }}</td>
                 <td style="padding: 8px;">{{ data.ShipFrom.CITY }}, {{ data.ShipFrom.STATE }}, {{ data.ShipFrom.ZIPCODE }}</td>
               </tr>
               <tr>
-                <td style="font-weight: bold; padding: 8px;">Phone:</td>
+                <td style="font-weight: bold; padding: 8px;">{{"Phone:" | translate }}</td>
                 <td style="padding: 8px;">{{ data.ShipFrom.PHONE }}</td>
               </tr>
               <tr>
-                <td style="font-weight: bold; padding: 8px;">Email:</td>
+                <td style="font-weight: bold; padding: 8px;">{{"Email:" | translate }}</td>
                 <td style="padding: 8px;">{{ data.ShipFrom.EMAIL }}</td>
               </tr>
             </tbody>
@@ -309,36 +309,36 @@
           <table style="width: 48%; border: 1px solid #ddd; border-radius: 8px; padding: 10px;">
             <thead style=" background-color: #156082; ">
               <tr>
-                <th colspan="2" style="text-align: center; background-color: #f0f0f0; font-weight: bold;">Delivery Information</th>
+                <th colspan="2" style="text-align: center; background-color: #f0f0f0; font-weight: bold;">{{"Delivery Information" | translate }}</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td style="font-weight: bold; padding: 8px;">Contact Name:</td>
+                <td style="font-weight: bold; padding: 8px;">{{"Contact Name:" | translate }}</td>
                 <td style="padding: 8px;">{{ data.ShipTo.CONTACT }}</td>
               </tr>
               <tr>
-                <td style="font-weight: bold; padding: 8px;">Company Name:</td>
+                <td style="font-weight: bold; padding: 8px;">{{"Company Name:" | translate }}</td>
                 <td style="padding: 8px;">{{ data.ShipTo.COMPANY }}</td>
               </tr>
               <tr>
-                <td style="font-weight: bold; padding: 8px;">Address Line 1:</td>
+                <td style="font-weight: bold; padding: 8px;">{{"Address Line 1:" | translate }}</td>
                 <td style="padding: 8px;">{{ data.ShipTo.ADDRESS_LINE1 }}</td>
               </tr>
               <tr>
-                <td style="font-weight: bold; padding: 8px;">Address Line 2:</td>
+                <td style="font-weight: bold; padding: 8px;">{{"Address Line 2:" | translate }}</td>
                 <td style="padding: 8px;">{{ data.ShipTo.ADDRESS_LINE2 }}</td>
               </tr>
               <tr>
-                <td style="font-weight: bold; padding: 8px;">City, State Zip:</td>
+                <td style="font-weight: bold; padding: 8px;">{{"City, State Zip:" | translate }}</td>
                 <td style="padding: 8px;">{{ data.ShipTo.CITY }}, {{ data.ShipTo.STATE }}, {{ data.ShipTo.ZIPCODE }}</td>
               </tr>
               <tr>
-                <td style="font-weight: bold; padding: 8px;">Phone:</td>
+                <td style="font-weight: bold; padding: 8px;">{{"Phone:" | translate }}</td>
                 <td style="padding: 8px;">{{ data.ShipTo.PHONE }}</td>
               </tr>
               <tr>
-                <td style="font-weight: bold; padding: 8px;">Email:</td>
+                <td style="font-weight: bold; padding: 8px;">{{"Email:" | translate }}</td>
                 <td style="padding: 8px;">{{ data.ShipTo.EMAIL }}</td>
               </tr>
             </tbody>
@@ -349,13 +349,13 @@
       <p-accordionTab header="Ship From">
         <div class="row">
           <div class="col-md-4" style="padding: 10px; font-weight: bold;">
-            <strong>Company:</strong> {{ data.ShipFrom.COMPANY }}
+            <strong>{{"Company:" | translate }}</strong> {{ data.ShipFrom.COMPANY }}
           </div>
           <div class="col-md-4" style="padding: 10px; font-weight: bold;">
-            <strong>Contact:</strong> {{ data.ShipFrom.CONTACT }}
+            <strong>{{"Contact:" | translate }}</strong> {{ data.ShipFrom.CONTACT }}
           </div>
           <div class="col-md-4" style="padding: 10px; font-weight: bold;">
-            <strong>Email:</strong> {{ data.ShipFrom.EMAIL }}
+            <strong>{{"Email:" | translate }}</strong> {{ data.ShipFrom.EMAIL }}
           </div>
         </div>
       </p-accordionTab>
@@ -363,13 +363,13 @@
       <p-accordionTab header="Shipper">
         <div class="row">
           <div class="col-md-4" style="padding: 10px; font-weight: bold;">
-            <strong>Company:</strong> {{ data.Shipper.COMPANY }}
+            <strong>{{"Company:" | translate }}</strong> {{ data.Shipper.COMPANY }}
           </div>
           <div class="col-md-4" style="padding: 10px; font-weight: bold;">
-            <strong>Contact:</strong> {{ data.Shipper.CONTACT }}
+            <strong>{{"Contact:" | translate }}</strong> {{ data.Shipper.CONTACT }}
           </div>
           <div class="col-md-4" style="padding: 10px; font-weight: bold;">
-            <strong>Email:</strong> {{ data.Shipper.EMAIL }}
+            <strong>{{"Email:" | translate }}</strong> {{ data.Shipper.EMAIL }}
           </div>
         </div>
       </p-accordionTab>
@@ -377,14 +377,14 @@
 
     
     <!-- Packages Section -->
-    <h3 class="text-primary mt-4">Packages</h3>
+    <h3 class="text-primary mt-4">{{"Packages" | translate}}</h3>
     <p-table [value]="data.Packages" [scrollable]="true">
       <ng-template pTemplate="header">
         <tr>
-          <th style="text-align: center !important;">HU</th>
-          <th style="text-align: center !important;">Weight</th>
-          <th style="text-align: center !important;">Dimension</th>
-          <th style="text-align: center !important;">Tracking Number</th>
+          <th style="text-align: center !important;">{{"HU" | translate }}</th>
+          <th style="text-align: center !important;">{{"Weight" | translate }}</th>
+          <th style="text-align: center !important;">{{"Dimension" | translate }}</th>
+          <th style="text-align: center !important;">{{"Tracking Number" | translate }}</th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-package>
@@ -398,31 +398,31 @@
     </p-table>
   
     <!-- Header Info Section -->
-    <h3 class="text-primary mt-4">Header Info</h3>
+    <h3 class="text-primary mt-4">{{"Header Info" | translate }}</h3>
     <div class="row">
       <div class="col-md-4">
-        <strong>Invoice Number:</strong> {{ data.HeaderInfo.InvoiceNumber }}
+        <strong>{{"Invoice Number:" | translate }}</strong> {{ data.HeaderInfo.InvoiceNumber }}
       </div>
       <div class="col-md-4">
-        <strong>Ship Date:</strong> {{ data.HeaderInfo.ShipDate | date }}
+        <strong>{{"Ship Date:" | translate }}</strong> {{ data.HeaderInfo.ShipDate | date }}
       </div>
       <div class="col-md-4">
-        <strong>Status:</strong> {{ data.HeaderInfo.Status }}
+        <strong>{{"Status:" | translate }}</strong> {{ data.HeaderInfo.Status }}
       </div>
     </div>
     <!-- Add remaining Header Info fields -->
   
     <!-- Carrier Details -->
-    <h3 class="text-primary mt-4">Carrier Details</h3>
+    <h3 class="text-primary mt-4">{{"Carrier Details" | translate }}</h3>
     <div class="row">
       <div class="col-md-4">
-        <strong>Carrier:</strong> {{ data.CarrierDetails.Carrier }}
+        <strong>{{"Carrier:" | translate }}</strong> {{ data.CarrierDetails.Carrier }}
       </div>
       <div class="col-md-4">
-        <strong>Service Name:</strong> {{ data.CarrierDetails.ServiceName }}
+        <strong>{{"Service Name:" | translate }}</strong> {{ data.CarrierDetails.ServiceName }}
       </div>
       <div class="col-md-4">
-        <strong>Payment Type:</strong> {{ data.CarrierDetails.PaymentType }}
+        <strong>{{"Payment Type:" | translate }}</strong> {{ data.CarrierDetails.PaymentType }}
       </div>
     </div>
   </div>
@@ -432,11 +432,11 @@
 
   <div class="footer-section">
     <div class="summary">
-      <p><strong>Total Freight Charges:</strong> {{ selectedRow?.totalCharges | currency }}</p>
-      <p><small>Auto Approval Threshold Amount: $20</small></p>
+      <p><strong>{{"Total Freight Charges:" | translate }}</strong> {{ selectedRow?.totalCharges | currency }}</p>
+      <p><small>{{"Auto Approval Threshold Amount:" | translate }} $20</small></p>
     </div>
     <div class="approval">
-      <p>Approved by {{ selectedRow?.approvedBy }} on {{ selectedRow?.approvalDate }}</p>
+      <p>{{"Approved by" | translate }} {{ selectedRow?.approvedBy }} {{"on" | translate }} {{ selectedRow?.approvalDate }}</p>
     </div>
   </div>
 </p-dialog>
