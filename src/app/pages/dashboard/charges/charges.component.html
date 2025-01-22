@@ -2,15 +2,15 @@
     <ng-template pTemplate="header">
       <tr>
         <th style="width: 5% !important;">#</th>
-        <th style="width: 25% !important;">Description</th>
-        <th style="width: 25% !important;">Charges</th>
-        <th style="width: 25% !important;">currency</th>
+        <th style="width: 25% !important;">{{"Description" | translate }}</th>
+        <th style="width: 25% !important;">{{"Charges" | translate }}</th>
+        <th style="width: 25% !important;">{{"currency" | translate }}</th>
       </tr>
     </ng-template>
     <ng-template pTemplate="body" let-product let-i="rowIndex">
       <tr>
         <td>{{ i + 1 }}</td>
-        <td>{{ product.description }}</td>
+        <td>{{ product.description | translate }}</td>
         <td style="text-align: right !important;"><span style="color: #4ea732;">$</span>
           {{ (product.amount || product.dmount || 0) | number:'1.2-2' }}
         </td>
@@ -24,6 +24,6 @@
     font-size: 18px;
     font-weight: 450;
     ">
-    No shipping charges available.
+   {{"No shipping charges available." | translate }}
   </span>
 </p>

@@ -2,10 +2,10 @@
   <div class="titleContainer col-12 pt-0 pl-0">
    
         <div class="col-4 pl-0 pt-0">  
-            <div class="pageTitle">{{ pageTitle }}</div>
+            <div class="pageTitle">{{ pageTitle | translate }}</div>
         </div>
         <div *ngIf="isButtonAvl" class="col-8 text-right pb-0 pr-0 pt-3">
-            <button class="buttonTitle mt-3" (click)="callParentView()">{{ buttonTitle }}</button>
+            <button class="buttonTitle mt-3" (click)="callParentView()">{{ buttonTitle | translate }}</button>
           <!-- <p-splitButton label="Create Ship Request" class="buttonTitle"  [style]="{'color':'#fff'}" (click)="onTitleBtnClick()" /> -->
             <!-- <button class="buttonTitle" (click)="onTitleBtnClick()">{{ buttonTitle }}</button> -->
         </div>

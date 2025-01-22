@@ -40,19 +40,19 @@ export class AddressBookPopupComponent implements OnInit {
 
     {
       "fieldName": "ADDRESS_LINE1",
-      "header": "ADDRESS LINE1",
+      "header": "ADDRESS LINE 1",
       "visible": true,
       "fieldType": "Textbox",
       "datatype": "text"
     }, {
       "fieldName": "ADDRESS_LINE2",
-      "header": "ADDRESS LINE2",
+      "header": "ADDRESS LINE 2",
       "visible": true,
       "fieldType": "Textbox",
       "datatype": "text"
     }, {
       "fieldName": "AddressLine3",
-      "header": "ADDRESS LINE3",
+      "header": "ADDRESS LINE 3",
       "visible": true,
       "fieldType": "Textbox"
     }, {

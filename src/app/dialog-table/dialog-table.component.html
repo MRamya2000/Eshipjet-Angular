@@ -11,7 +11,7 @@
         <tr>
           <th *ngIf="snoFlag" style="white-space: nowrap; width: 50px;">#</th>
           <th *ngFor="let col of columns" pSortableColumn="{{col.fieldName}}">
-            {{ col.header | titlecase }}  <p-sortIcon field="{{col.fieldName}}"></p-sortIcon>
+            {{ col.header | titlecase | translate }}  <p-sortIcon field="{{col.fieldName}}"></p-sortIcon>
           </th>
         </tr>
       </ng-template>
@@ -19,13 +19,13 @@
         <tr  style="cursor: pointer;" (click)="callParentView(rowData)">
           <td *ngIf="snoFlag">{{ i + 1 }}</td>
           <td *ngFor="let col of columns">
-                {{ getValueFromPath(rowData, col.fieldName) }}
+                {{ getValueFromPath(rowData, col.fieldName) | translate }}
           </td>
         </tr>
       </ng-template>
       <ng-template pTemplate="emptymessage">
         <tr>
-            <td colspan="10">There are no items to display.</td>
+            <td colspan="10">{{"There are no items to display." | translate }}</td>
         </tr>
     </ng-template>
     </p-table>
