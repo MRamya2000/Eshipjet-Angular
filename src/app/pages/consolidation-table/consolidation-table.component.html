@@ -131,7 +131,7 @@
               <div  style="color: #039d97;">
                 <div class="p-col-12 custom-col">
                   <div class="switch-container">
-                    <p-inputSwitch id="IsActive" [disabled]="true" [ngModel]="getValueFromPath(rowData, col.fieldName)">
+                    <p-inputSwitch id="IsActive" name="{{col.fieldName}}" ngDefaultControl [disabled]="true" [ngModel]="getValueFromPath(rowData, col.fieldName)">
                     </p-inputSwitch>
                   </div>
                 </div>
