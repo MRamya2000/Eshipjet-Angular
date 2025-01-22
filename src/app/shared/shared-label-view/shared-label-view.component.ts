@@ -28,6 +28,7 @@ export class CustomPdfViewerComponent implements OnInit {
   constructor(private sharedPdfService: SharedPdfService,private activatedRoute: ActivatedRoute) {}
 
   ngOnInit(): void {
+    console.log("previewUrl", this.previewUrl);
     // Check the current URL and hide the toolbar if it matches the condition
     const currentUrl = this.activatedRoute.snapshot.url.join('/');
     console.log('Current URL:', currentUrl);
@@ -92,15 +93,36 @@ export class CustomPdfViewerComponent implements OnInit {
     return isBase64;
   }
 
-  // Fetch documents for URL-based src
+  // // Fetch documents for URL-based src
+  // fetchDocuments(): void {
+  //  //  console.log('Fetching document...');
+  //   this.isLoading = true;
+  //   console.log(this.src);
+
+  //   const baseUrl = this.sharedPdfService.getBaseUrl();
+  //   console.log(baseUrl);
+
+  //   this.previewUrl = `${baseUrl}${this.src}`;
+  //  //  console.log('Preview URL set to:', this.previewUrl);
+  //   this.isPdfDialogVisible = true;
+  // }
   fetchDocuments(): void {
-   //  console.log('Fetching document...');
     this.isLoading = true;
+    console.log('Source URL:', this.src);
+  
     const baseUrl = this.sharedPdfService.getBaseUrl();
-    this.previewUrl = `${baseUrl}${this.src}`;
-   //  console.log('Preview URL set to:', this.previewUrl);
+    console.log('Base URL:', baseUrl);
+  
+    // Check if `this.src` is already an absolute URL
+    const isAbsoluteUrl = this.src.startsWith('http://') || this.src.startsWith('https://');
+  
+    // If it's an absolute URL, use it directly; otherwise, append the base URL
+    this.previewUrl = isAbsoluteUrl ? this.src : `${baseUrl}${this.src}`;
+    console.log('Preview URL set to:', this.previewUrl);
+  
     this.isPdfDialogVisible = true;
   }
+  
 
   onPdfLoaded(pdf: any): void {
    //  console.log('PDF loaded:', pdf);

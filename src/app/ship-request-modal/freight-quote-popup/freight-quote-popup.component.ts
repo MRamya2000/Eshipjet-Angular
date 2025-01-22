@@ -146,6 +146,15 @@ toggleSelectAll(isChecked: boolean) {
 
     }
   }
+  statusClassMap: { [key: string]: string } = {
+    "Open": "open-status",
+    "Submitted": "submitted-status",
+    "Received": "received-status",
+    "Approved": "approved-status",
+    "Rejected": "rejected-status",
+    "Sent for Manager Approval": "sent-for-manager-approval",
+    "Sent for Customer Approval": "sent-for-customer-approval"
+  };
   
   
   // Updates the "Select All" checkbox state
@@ -159,6 +168,11 @@ toggleSelectAll(isChecked: boolean) {
     if (this.isSelected) {
       // console.log('Email sent to the provider with message:', this.emailMessage);
     }
+  }
+  @Output() specialInstructionsChange = new EventEmitter<string>();
+
+  onSpecialInstructionsChange(value: string): void {
+    this.specialInstructionsChange.emit(value);
   }
 
   onCancel() {

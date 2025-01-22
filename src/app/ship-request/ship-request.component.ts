@@ -403,8 +403,20 @@ export class ShipRequestComponent implements OnInit {
   viewShipNow(shipRequest) {
     if(shipRequest.HeaderInfo.DocumentType === 'Freight Quote Order')
       {
-        this.SharedService.setFreightSubmission(true); 
-        this.edit(shipRequest);
+        if(shipRequest.HeaderInfo.Status === "Shipped")
+        {
+          shipRequest.isFooterEnabled = false;
+          this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
+          this.rowDataService.setShipFromData(shipRequest);
+          this.router.navigate(['/home/shipnow'], {
+            state: { data: JSON.stringify(shipRequest) },
+          });
+        }
+        else
+        {
+          this.SharedService.setFreightSubmission(true); 
+          this.edit(shipRequest);
+        }
       }
       else{
         shipRequest.isFooterEnabled = false;

@@ -639,6 +639,7 @@ export class ShipNowComponent {
 
 
   onSubmit() {
+
     const dashboardData = this.dashboardHeaderComponent.getFormValues();
     const shipToFromData = this.shipToFromComponent.getFormValues();
     const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
@@ -656,7 +657,9 @@ export class ShipNowComponent {
       Packages: packNowData,
       InternationalDetails:internationalData,
       AdditionalInfoData: additionalInfoData,
-      IsDutiable: IsDutiable
+      IsDutiable: IsDutiable,
+      freightQuoteData : shipToFromData.freightQuoteData,
+      SpecialServices : shipToFromData.SpecialServices
     };
     console.log(res.CarrierDetails);
 
@@ -783,6 +786,14 @@ export class ShipNowComponent {
   }
 }
 
+if(payload.HeaderInfo.DocumentType === "Freight Quote Order")
+{
+  const shipToFromData = this.shipToFromComponent.getFormValues();
+  payload.freightQuoteData = shipToFromData.freightQuoteData,
+  payload.SpecialServices = shipToFromData.SpecialServices
+}
+
+
       this.shipNowService.sendCarrierRequest(payload, actionName).subscribe({
         next: (response) => {
           // Check if the status is 'Error'
@@ -808,9 +819,11 @@ export class ShipNowComponent {
   loading$ = new BehaviorSubject<boolean>(false);
   loading: boolean = false;
 
+
+
+
   // Helper function to prepare response and send the second API request
   prepareAndSendShipRequest(response: any, givenStatus = '') {
-    console.log(response);
     if(this.checkisConsolidation)
     {
       this.updateConsolidationDataShippped(response);
@@ -837,7 +850,82 @@ export class ShipNowComponent {
       this.selectedOrder.Notes.unshift(newNote[0]);
       response.Notes = this.selectedOrder.Notes;
     }
+    if (response.HeaderInfo.DocumentType === 'Freight Quote Order') 
+    {
+      console.log(response);
+// Step 1: Filter the relevant data
+let mapPricing = response.freightQuoteData.filter(
+  (x) =>
+    x.selected &&
+    x.feedback &&
+    x.feedback.totalFreight &&
+    x.feedback.totalFreightCost &&
+    x.feedback.totalPublishedFreight
+);
+console.log("Filtered mapPricing:", mapPricing);
 
+// Step 2: Update `shippingCharges`
+const updatedShippingCharges = mapPricing.flatMap((quote) => {
+  const totalFreight = quote.feedback?.totalPublishedFreight || "0"; // Total freight charge
+  const discountedFreight = quote.feedback?.totalFreight || "0"; // Discounted freight charge
+
+  return [
+    {
+      amount: totalFreight,
+      type: "Total Charges",
+      currency: "USD", // Assuming USD, update as necessary
+      description: `Total Freight Charge - ${quote.CarrierName}`,
+    },
+    {
+      amount: discountedFreight,
+      type: "Discounted Charges",
+      currency: "USD",
+      description: `Discounted Freight Charge - ${quote.CarrierName}`,
+    },
+  ];
+});
+
+// Assign updated shipping charges
+response.shippingCharges = updatedShippingCharges;
+
+// Step 3: Update `shippingDocuments`
+if (!response.shippingDocuments) {
+  response.shippingDocuments = []; // Initialize if undefined
+}
+
+const additionalDocuments = mapPricing
+  .filter((quote) => quote.shipperApprovedPdfUrl) // Filter quotes with `shipperApprovedPdfUrl`
+  .map((quote) => ({
+    docProvider: "EshipJet",
+    contentType: "Shipper Approved Form",
+    copiesToPrint: 1,
+    docName: quote.shipperApprovedPdfUrl, // Use the shipperApprovedPdfUrl value
+    encodedLabel: "",
+    docType: "PDF",
+  }));
+
+  const additionalDocuments2 = mapPricing
+  .filter((quote) => quote.customerApprovedPdfUrl) // Filter quotes with `shipperApprovedPdfUrl`
+  .map((quote) => ({
+    docProvider: "EshipJet",
+    contentType: "Customer Approved Form",
+    copiesToPrint: 1,
+    docName: quote.customerApprovedPdfUrl, // Use the shipperApprovedPdfUrl value
+    encodedLabel: "",
+    docType: "PDF",
+  }));
+
+// Append the additional documents to shippingDocuments
+response.shippingDocuments = [...response.shippingDocuments, ...additionalDocuments,...additionalDocuments2];
+
+// Log final results for debugging
+console.log("Updated Shipping Charges:", response.shippingCharges);
+console.log("Updated Shipping Documents:", response.shippingDocuments);
+
+
+console.log(response);
+  // Step 3: Update the `shippingCharges` field  
+      }
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
       next: (shipRequestResponse: any) => {
         this.zone.run(() => {
