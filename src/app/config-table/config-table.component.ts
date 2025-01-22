@@ -1,4 +1,4 @@
-import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation,EventEmitter,Output, ViewChild } from '@angular/core';
+import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation,EventEmitter,Output, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { ZIndexService } from '../services/zindex.service';
 import { Router } from '@angular/router';
 import { ThemeService } from '../theme.service';
@@ -57,6 +57,7 @@ throw new Error('Method not implemented.');
   private themeService: ThemeService,
   private userdata: UserDataService, 
   private shipNowService: ShipNowService,
+  private cdr: ChangeDetectorRef,
   private xfservice: ERPSHIPService){}
  isDarkTheme : boolean = false;
  ngOnInit(){
@@ -176,6 +177,7 @@ getValueFromPath(
 
       this.totalRecords=this.displayedData.length;
     }
+    this.cdr.detectChanges();
   }
 
   
@@ -380,5 +382,15 @@ checkArrayValueFromPath(
     return false;
   }
 }
+statusColorMap: { [key: string]: { color: string; text: string } } = {
+  "Open": { color: "rgb(176, 190, 197)", text: "Open" },
+  "Pending": { color: "rgb(176, 190, 197)", text: "Pending" },
+  "Submitted": { color: "rgb(33, 150, 243)", text: "Submitted" },
+  "Received": { color: "rgb(102, 187, 106)", text: "Received" },
+  "Sent for Customer Approval": { color: "rgb(66, 165, 245)", text: "Sent for Customer Approval" },
+  "Sent for Manager Approval": { color: "rgb(66, 165, 245)", text: "Sent for Manager Approval" },
+  "Approved": { color: "rgb(67, 160, 71)", text: "Approved" },
+  "Rejected": { color: "rgb(239, 83, 80)", text: "Rejected" },
+};
 
 }

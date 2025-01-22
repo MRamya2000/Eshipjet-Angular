@@ -639,6 +639,7 @@ export class ShipNowComponent {
 
 
   onSubmit() {
+
     const dashboardData = this.dashboardHeaderComponent.getFormValues();
     const shipToFromData = this.shipToFromComponent.getFormValues();
     const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
@@ -656,7 +657,9 @@ export class ShipNowComponent {
       Packages: packNowData,
       InternationalDetails:internationalData,
       AdditionalInfoData: additionalInfoData,
-      IsDutiable: IsDutiable
+      IsDutiable: IsDutiable,
+      freightQuoteData : shipToFromData.freightQuoteData,
+      SpecialServices : shipToFromData.SpecialServices
     };
     console.log(res.CarrierDetails);
 
@@ -783,6 +786,14 @@ export class ShipNowComponent {
   }
 }
 
+if(payload.HeaderInfo.DocumentType === "Freight Quote Order")
+{
+  const shipToFromData = this.shipToFromComponent.getFormValues();
+  payload.freightQuoteData = shipToFromData.freightQuoteData,
+  payload.SpecialServices = shipToFromData.SpecialServices
+}
+
+
       this.shipNowService.sendCarrierRequest(payload, actionName).subscribe({
         next: (response) => {
           // Check if the status is 'Error'
@@ -794,6 +805,9 @@ export class ShipNowComponent {
             return; // Exit the function without making the second API call
           }
 
+          if (response?.Notes){
+            response.Notes.unshift(this.updateShipmentNotes('Shipped successfully'))
+          }
           // If no error, proceed to update the status and make the second API call
           this.prepareAndSendShipRequest(response);
         },
@@ -808,9 +822,11 @@ export class ShipNowComponent {
   loading$ = new BehaviorSubject<boolean>(false);
   loading: boolean = false;
 
+
+
+
   // Helper function to prepare response and send the second API request
   prepareAndSendShipRequest(response: any, givenStatus = '') {
-    console.log(response);
     if(this.checkisConsolidation)
     {
       this.updateConsolidationDataShippped(response);
@@ -824,20 +840,91 @@ export class ShipNowComponent {
         CreatedUser: this.userContext.body.user_id,
       };
     }
-
-    const newNote = [{
-      date: new Date().toISOString(),
-      name: this.userContext.body.user_id,
-      notes:  givenStatus == '' ? 'Shipped successfully' : 'Status updated successfully' 
-    }];
-    if(!this.selectedOrder?.Notes){
-      response.Notes = newNote;
+    if (givenStatus != ''){
+      if(!this.selectedOrder?.Notes){
+        response.Notes = [this.updateShipmentNotes('Shipment saved successfully')];
+      }
+      else{
+        this.selectedOrder.Notes.unshift(this.updateShipmentNotes('Shipment saved successfully'));
+        response.Notes = this.selectedOrder.Notes;
+      }
     }
-    else{
-      this.selectedOrder.Notes.unshift(newNote[0]);
-      response.Notes = this.selectedOrder.Notes;
-    }
+    if (response.HeaderInfo.DocumentType === 'Freight Quote Order') 
+    {
+      console.log(response);
+// Step 1: Filter the relevant data
+let mapPricing = response.freightQuoteData.filter(
+  (x) =>
+    x.selected &&
+    x.feedback &&
+    x.feedback.totalFreight &&
+    x.feedback.totalFreightCost &&
+    x.feedback.totalPublishedFreight
+);
+console.log("Filtered mapPricing:", mapPricing);
 
+// Step 2: Update `shippingCharges`
+const updatedShippingCharges = mapPricing.flatMap((quote) => {
+  const totalFreight = quote.feedback?.totalPublishedFreight || "0"; // Total freight charge
+  const discountedFreight = quote.feedback?.totalFreight || "0"; // Discounted freight charge
+
+  return [
+    {
+      amount: totalFreight,
+      type: "Total Charges",
+      currency: "USD", // Assuming USD, update as necessary
+      description: `Total Freight Charge - ${quote.CarrierName}`,
+    },
+    {
+      amount: discountedFreight,
+      type: "Discounted Charges",
+      currency: "USD",
+      description: `Discounted Freight Charge - ${quote.CarrierName}`,
+    },
+  ];
+});
+
+// Assign updated shipping charges
+response.shippingCharges = updatedShippingCharges;
+
+// Step 3: Update `shippingDocuments`
+if (!response.shippingDocuments) {
+  response.shippingDocuments = []; // Initialize if undefined
+}
+
+const additionalDocuments = mapPricing
+  .filter((quote) => quote.shipperApprovedPdfUrl) // Filter quotes with `shipperApprovedPdfUrl`
+  .map((quote) => ({
+    docProvider: "EshipJet",
+    contentType: "Shipper Approved Form",
+    copiesToPrint: 1,
+    docName: quote.shipperApprovedPdfUrl, // Use the shipperApprovedPdfUrl value
+    encodedLabel: "",
+    docType: "PDF",
+  }));
+
+  const additionalDocuments2 = mapPricing
+  .filter((quote) => quote.customerApprovedPdfUrl) // Filter quotes with `shipperApprovedPdfUrl`
+  .map((quote) => ({
+    docProvider: "EshipJet",
+    contentType: "Customer Approved Form",
+    copiesToPrint: 1,
+    docName: quote.customerApprovedPdfUrl, // Use the shipperApprovedPdfUrl value
+    encodedLabel: "",
+    docType: "PDF",
+  }));
+
+// Append the additional documents to shippingDocuments
+response.shippingDocuments = [...response.shippingDocuments, ...additionalDocuments,...additionalDocuments2];
+
+// Log final results for debugging
+console.log("Updated Shipping Charges:", response.shippingCharges);
+console.log("Updated Shipping Documents:", response.shippingDocuments);
+
+
+console.log(response);
+  // Step 3: Update the `shippingCharges` field  
+      }
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
       next: (shipRequestResponse: any) => {
         this.zone.run(() => {
@@ -999,6 +1086,13 @@ export class ShipNowComponent {
           // Ensure Items (products) stay the same unless specifically updated
           delete shipmentData.Items;
           this.shipmentData = shipmentData;
+          
+          if (!this.shipmentData?.Notes){
+            this.shipmentData.Notes = [this.updateShipmentNotes("Items are packed successfully")]
+          }
+          else{
+            this.shipmentData.Notes.unshift(this.updateShipmentNotes("Items are packed successfully"))
+          }
           this.sharedService.setShipmentData(shipmentData);
           console.log(this,this.shipment);
           if (this.autoScanEnabled) {
@@ -1842,6 +1936,7 @@ private updateMinFreight() {
     const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
     const DashboardTableData = this.sharedService.getDashboardTableDetail();
     const todayDate = new Date().toISOString();
+    const shipmentNotes =  this.shipNowPackComponent.ShipmentNotes;
     let billingAcc = '',
       shipAcc = '',
       routingBillCarrierName = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName;
@@ -2045,6 +2140,9 @@ private updateMinFreight() {
         PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
       })) ?? []
     }
+  if (shipmentNotes){
+    payload.Notes = shipmentNotes;
+  }
 if (dashboardData?.Invoices) {
   payload.HeaderInfo.InvoiceNumber = dashboardData.Invoices;
 }
@@ -2227,5 +2325,15 @@ if (dashboardData?.ConsolidationId) {
     }
     this.ApproveFreightPopUpVisible = false; 
   }
+
+  updateShipmentNotes(notes){
+    const newNote = {
+      date: new Date().toISOString(),
+      name: this.userContext.body.user_id,
+      notes: notes
+    };
+    return newNote
+  }
+  
 
 }
