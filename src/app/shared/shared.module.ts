@@ -30,11 +30,12 @@ import { PaginatorComponent } from "../paginator/paginator.component";
 import { VisibleColumnsPipe } from "../visible-columns.pipe";
 import { FreightAnalyticsComponent } from "../module/freight-audit/freight-analytics/freight-analytics.component";
 import { ChartModule } from "primeng/chart";
+import { InputSwitchModule } from 'primeng/inputswitch';
 
 @NgModule({
   declarations: [WarningPopupComponent, AppTopBarComponent, CustomPdfViewerComponent, CopilotPdfViewerComponent, TranslatePipe, ColConfigComponent, ConfigTableComponent,PaginatorComponent,VisibleColumnsPipe],  // Declare it here
   imports: [CommonModule, DialogModule, FormsModule, ReactiveFormsModule, OverlayModule, OverlayPanelModule, DropdownModule, PanelMenuModule, ButtonModule,DialogModule,
-    ImageCropperModule, FileUploadModule, PdfViewerModule, SidebarModule, CardModule, OverlayModule, CalendarModule, CheckboxModule,TableModule,SplitButtonModule,PaginatorModule,ChartModule
+    ImageCropperModule, FileUploadModule, PdfViewerModule, SidebarModule, CardModule, OverlayModule, CalendarModule, CheckboxModule,TableModule,SplitButtonModule,PaginatorModule,ChartModule, InputSwitchModule
   ],  // Import CommonModule to use ngIf, etc.
   exports: [WarningPopupComponent, AppTopBarComponent, CustomPdfViewerComponent, CopilotPdfViewerComponent, TranslatePipe, ColConfigComponent, ConfigTableComponent,PaginatorComponent,VisibleColumnsPipe]  // Export it so other modules can use it
 })
