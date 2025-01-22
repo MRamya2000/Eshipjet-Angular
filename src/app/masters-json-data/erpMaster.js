@@ -53,7 +53,7 @@ export const erpMaster = {
       Title: 'ERP',
       buttonName: 'Add ERP',
       totalCountLabel: 'Total ERP',
-      splitBtnOptions:[{name:"importErp",label:'import ERP'}]
+      splitBtnOptions:[{name:"importErp",label:'Import ERP'}]
     },
     requiredMasterFormData: {
         'LocationId':"Location ID",

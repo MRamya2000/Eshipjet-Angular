@@ -4,7 +4,7 @@
     <div class="dashboard__filter d-flex" #filterRef>
       <div class="fromdate-container">
         <div class="w-auto fromlabel calendar-label pb-0">
-          <label class="" for="shipmenttype"> Location Name </label>
+          <label class="" for="shipmenttype"> {{"Location Name" | translate }} </label>
         </div>
         <div class="fromcalendar">
           <p-dropdown
@@ -21,7 +21,7 @@
 
       <div class="fromdate-container">
         <div class="w-auto fromlabel calendar-label pb-0">
-          <label class="" for="shipmenttype"> From Date </label>
+          <label class="" for="shipmenttype"> {{"From Date" | translate }} </label>
         </div>
         <div class="fromcalendar">
           <p-calendar
@@ -34,7 +34,7 @@
 
       <div class="todate-container">
         <div class="w-auto tolabel calendar-label pb-0">
-          <label class="" for="shipmenttype"> To Date </label>
+          <label class="" for="shipmenttype"> {{"To Date" | translate }} </label>
         </div>
         <div class="tocalendar">
           <p-calendar
@@ -47,7 +47,7 @@
 
       <div class="p-0 apply">
         <p-button
-          label="Apply"
+          [label]="'Apply' | translate"
           (onClick)="processDashBoardrequest()"
         ></p-button>
         <!-- <button class="mr-2" (onClick)="processDashBoardrequest()">Apply</button> -->
@@ -55,7 +55,7 @@
     </div>
     <div class="charts-dashboard-parent" #chartRef>
       <div class="chart-parent-card">
-        <h5>By Shipment Volume</h5>
+        <h5>{{"By Shipment Volume" | translate }}</h5>
         <ngx-charts-pie-chart
           [view]="[340, 200]"
           [results]="pieChartData1"
@@ -68,7 +68,7 @@
       </div>
 
       <div class="chart-parent-card">
-        <h5>By Shipment Weight</h5>
+        <h5>{{"By Shipment Weight" | translate }}</h5>
         <ngx-charts-pie-chart
           [view]="[340, 200]"
           [results]="pieChartData2"
@@ -81,7 +81,7 @@
       </div>
 
       <div class="chart-parent-card">
-        <h5>Shipments and Total Freight Cost</h5>
+        <h5>{{"Shipments and Total Freight Cost" | translate }}</h5>
         <ngx-charts-bar-vertical
           [view]="[340, 300]"
           [results]="barChartData"
@@ -100,7 +100,7 @@
       </div>
 
       <div class="chart-parent-card">
-        <h5>Shipment Volume By Country</h5>
+        <h5>{{"Shipment Volume By Country" | translate }}</h5>
         <ngx-charts-pie-chart
           [view]="[340, 200]"
           [results]="pieChartData3"
@@ -122,49 +122,49 @@
         </ng-container> -->
 
         <ng-container matColumnDef="locationname">
-          <th mat-header-cell *matHeaderCellDef>Location Name</th>
+          <th mat-header-cell *matHeaderCellDef>{{"Location Name" | translate }}</th>
           <td mat-cell *matCellDef="let element" class="left-align">
             {{ element.locationname }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="carrier">
-          <th mat-header-cell *matHeaderCellDef>Carrier</th>
+          <th mat-header-cell *matHeaderCellDef>{{"Carrier" | translate }}</th>
           <td mat-cell *matCellDef="let element" class="left-align">
             {{ element.carrier }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="totalweight">
-          <th mat-header-cell *matHeaderCellDef>Total Weight(LBS)</th>
+          <th mat-header-cell *matHeaderCellDef>{{"Total Weight(LBS)" | translate }}</th>
           <td mat-cell *matCellDef="let element" class="right-align">
             {{ element.totalweight }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="totalpackages">
-          <th mat-header-cell *matHeaderCellDef>Total Packages</th>
+          <th mat-header-cell *matHeaderCellDef>{{"Total Packages" | translate }}</th>
           <td mat-cell *matCellDef="let element" class="right-align">
             {{ element.totalpackages }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="totalfreight">
-          <th mat-header-cell *matHeaderCellDef>Total Freight Cost</th>
+          <th mat-header-cell *matHeaderCellDef>{{"Total Freight Cost" | translate }}</th>
           <td mat-cell *matCellDef="let element" class="right-align">
             {{ element.totalfreight }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="totaldiscountfreight">
-          <th mat-header-cell *matHeaderCellDef>Discounted Freight</th>
+          <th mat-header-cell *matHeaderCellDef>{{"Discounted Freight" | translate }}</th>
           <td mat-cell *matCellDef="let element" class="right-align">
             {{ element.totaldiscountfreight }}
           </td>
         </ng-container>
 
         <ng-container matColumnDef="averagefreight">
-          <th mat-header-cell *matHeaderCellDef>Average Freight Cost</th>
+          <th mat-header-cell *matHeaderCellDef>{{"Average Freight Cost" | translate }}</th>
           <td mat-cell *matCellDef="let element" class="right-align">
             {{ element.averagefreight }}
           </td>

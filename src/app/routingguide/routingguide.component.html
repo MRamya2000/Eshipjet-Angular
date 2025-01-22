@@ -10,8 +10,8 @@
         <div class="p-flex p-flex-column" style="flex: 1">
             <div class="p-text-center">
                 <i class="pi pi-exclamation-triangle" style="font-size: 3rem"></i>
-                <h4>{{ message.summary }}</h4>
-                <p>{{ message.detail }}</p>
+                <h4>{{ message.summary | translate }}</h4>
+                <p>{{ message.detail | translate  }}</p>
             </div>
             <div class="p-grid p-fluid">
                 <div class="p-col-6">
@@ -35,7 +35,7 @@
 
         </ng-template>
         <ng-template pTemplate="left">
-            <label class="mr-2 " style="font-size: 2rem "> Routing Guide</label>
+            <label class="mr-2 " style="font-size: 2rem "> {{"Routing Guide" | translate }}</label>
         </ng-template>
         
 
@@ -44,13 +44,13 @@
     <p-table [value]="rules" responsiveLayout="scroll" [scrollable]="true" styleClass="p-datatable-sm p-datatable-gridlines p-datatable-striped ">
         <ng-template pTemplate="header">
             <tr>
-                <th>Id</th>
-                <th>Rule Name</th>
-                <th>Location ID</th>
-                <th>Priority</th>
-                <th>Valid From</th>
-                <th>Valid To</th>
-                <th>Is Active</th>
+                <th>{{"Id" | translate }}</th>
+                <th>{{"Rule Name" | translate }}</th>
+                <th>{{"Location ID" | translate }}</th>
+                <th>{{"Priority" | translate }}</th>
+                <th>{{"Valid From" | translate }}</th>
+                <th>{{"Valid To" | translate }}</th>
+                <th>{{"Is Active" | translate }}</th>
                 <th></th>
             </tr>
         </ng-template>
