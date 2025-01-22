@@ -1,4 +1,4 @@
-import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation,EventEmitter,Output, ViewChild } from '@angular/core';
+import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation,EventEmitter,Output, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { ZIndexService } from '../services/zindex.service';
 import { Router } from '@angular/router';
 import { ThemeService } from '../theme.service';
@@ -57,6 +57,7 @@ throw new Error('Method not implemented.');
   private themeService: ThemeService,
   private userdata: UserDataService, 
   private shipNowService: ShipNowService,
+  private cdr: ChangeDetectorRef,
   private xfservice: ERPSHIPService){}
  isDarkTheme : boolean = false;
  ngOnInit(){
@@ -176,6 +177,7 @@ getValueFromPath(
 
       this.totalRecords=this.displayedData.length;
     }
+    this.cdr.detectChanges();
   }
 
   
