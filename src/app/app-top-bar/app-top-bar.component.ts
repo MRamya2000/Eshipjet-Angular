@@ -215,7 +215,7 @@ export class AppTopBarComponent implements OnDestroy {
     {Name: 'returns', header:'Returns', path: '/home/returns', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'Copilot', header:'SAP ShipperCopilot', path: '/home/copilot', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/copilot.png', icon: 'pi pi-bookmark'},
     {Name: 'routingguide', header:'Routing Guide', path: '/home/routingguide', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
-    {Name: 'FeightAudit', header:'Feight Audit / Analysis', path: '/freight-audit', visible: true, viewAccess: true, writeAccess: true, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
+    {Name: 'FeightAudit', header:'Feight Audit / Analysis', path: '/home/freight-audit', visible: true, viewAccess: true, writeAccess: true, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
     ]
 
   openRegisterFormDialog: boolean = false;

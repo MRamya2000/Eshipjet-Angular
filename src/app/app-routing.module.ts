@@ -426,7 +426,7 @@ const routes: Routes = [
   { path: '404', component: PageNotFoundComponent, data: { title: 'Page 404' } },
   { path: 'unauthorized', component: PageAccessDeniedComponent, data: { title: 'Page 401' } },
   { path: 'freight-feedback', loadChildren: () => import('./module/freight-feedback/freight-feedback.module').then(m => m.FreightFeedbackModule) },
-  { path: 'freight-audit', loadChildren: () => import('./module/freight-audit/freight-audit.module').then(m => m.FreightAuditModule) },
+  // { path: 'freight-audit', loadChildren: () => import('./module/freight-audit/freight-audit.module').then(m => m.FreightAuditModule) },
 
   { path: '**', redirectTo: '/404' }
 ];
