@@ -15,6 +15,20 @@ export class LanguageService {
   constructor(private http: HttpClient) {
     // Load default language translations (e.g., 'en.json')
     this.loadTranslations('en').subscribe();
+
+    this.translations = {
+      'View': 'Ansicht',   // Example translation for German
+      'Edit': 'Bearbeiten',
+      'Copy': 'Kopieren',
+      'Delete': 'Löschen',
+      'Ship Request': 'Versandanfrage',
+      'Carrier Label' : 'Frachtführer Etikett',
+      'Void' : 'Stornieren',
+      'Return Label' : 'Rücksendungsetikett',
+      "Customise your shortcuts": "Passen Sie Ihre Verknüpfungen an",
+      "Save and New": "Speichern und Neu",
+      "Save and Close": "Speichern und Schließen"
+    };
   }
 
   // Method to load translations from a JSON file

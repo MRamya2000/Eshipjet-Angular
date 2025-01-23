@@ -597,10 +597,10 @@
 
         <div class="p-d-flex apply-div pr-3 pt-2">
             <div class="footer-reset">
-                <p-button class="p-d-flex footer-cancel pr-4" (click)="resetFilter()" label="Reset"></p-button>
+                <p-button class="p-d-flex footer-cancel pr-4" (click)="resetFilter()" [label]="'Reset' | translate"></p-button>
             </div>
             <div class="footer-apply">
-                <p-button label="Apply" (click)="applyFilters(true)"></p-button>
+                <p-button [label]="'Apply' | translate" (click)="applyFilters(true)"></p-button>
             </div>
         </div>
     </p-overlayPanel>

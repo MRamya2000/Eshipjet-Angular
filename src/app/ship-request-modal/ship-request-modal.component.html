@@ -782,7 +782,7 @@
             <div class="col p-0">
                 <p-button class="btnSave" (onClick)="SaveAndShip()">{{ "Ship now" | translate }}</p-button>
 
-                <p-splitButton  label="{{saveButtontitle}}" class="btnSave" (onClick)="Save('save')"
+                <p-splitButton  label="{{saveButtontitle | translate}}" class="btnSave" (onClick)="Save('save')"
                     [model]="saveOptions" />{{saveButtontitle | translate }}
 
             </div>
@@ -1321,7 +1321,7 @@
         </button> 
         <button *ngIf="!isCustomerApprovalSelected"  (click)="openSummaryPopupFreightShipperApproval()"  [disabled]="isApproveButtonDisabled" class="btn btnSaveCss">{{"Approve Now" | translate}}
         </button>
-        <button *ngIf="isCustomerApprovalSelected"  (click)="openSummaryPopupFreight()" [disabled]="isManagerApproveButtonDisabled" class="btn btnSaveCss">Shipper Approval
+        <button *ngIf="isCustomerApprovalSelected"  (click)="openSummaryPopupFreight()" [disabled]="isManagerApproveButtonDisabled" class="btn btnSaveCss">{{"Shipper Approval" | translate }}
         </button>
     </div>
 
@@ -1368,7 +1368,7 @@
     <div class="dialog-header">
                                 <div class="grid m-0">
                                     <div class="col-10 py-0">
-                                        <h4 class="mb-0">Freight Quote Approval Notification</h4>
+                                        <h4 class="mb-0">{{"Freight Quote Approval Notification" | translate }}</h4>
                                     </div>
                                     <div class="col-2 py-0 text-right">
                                         <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="notificationDialogFreightMethodShipper = false" />
@@ -1387,12 +1387,12 @@
     </div>
         <div class="flex justify-content-between flex-wrap" style="border-top: 1px solid #E0E0E0;  display: flex; justify-content: space-between; align-items: center;padding: 10px;padding-top: 15px;padding-left:20px !important;padding-right:20px !important">
         <div class="flex">
-            <button (click)="notificationDialogFreightMethodShipper = false"  class="btn btnCancelCss">Cancel
+            <button (click)="notificationDialogFreightMethodShipper = false"  class="btn btnCancelCss">{{"Cancel" | translate }}
             </button>
         </div>
         <div class="flex"></div>
         <div class="flex">
-            <button (click)="sendShipperFreightQuoteDataApproved()" class="btn btnSaveCss frieghtReviewBtn">Send
+            <button (click)="sendShipperFreightQuoteDataApproved()" class="btn btnSaveCss frieghtReviewBtn">{{"Send" | translate }}
             </button>
         </div>
     </div>
@@ -1404,7 +1404,7 @@
     <div class="dialog-header">
                                 <div class="grid m-0">
                                     <div class="col-10 py-0">
-                                        <h4 class="mb-0">Freight Quote Approval Notification</h4>
+                                        <h4 class="mb-0">{{"Freight Quote Approval Notification" | translate }}</h4>
                                     </div>
                                     <div class="col-2 py-0 text-right">
                                         <img src="../../../../assets/images/close-icon.png" class="dialog-close" (click)="notificationDialogFreightMethodShipper = false" />
@@ -1414,21 +1414,21 @@
     <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
         <label for="email" class="w-6rem">Email</label>
         <input maxlength="100" emailInput pInputText name = "shipLableEmail" [(ngModel)] = "freightMailApprovalEmail" class="flex-auto" autocomplete="autocompleteoff_str-ing" />
-        <span class = "invalid-cls" *ngIf = "shipLabelInvalidEmail">Invalid Email. Please enter Valid email</span>
+        <span class = "invalid-cls" *ngIf = "shipLabelInvalidEmail">{{"Invalid Email. Please enter Valid email" | translate }}</span>
     </div>
     <div class="flex align-items-center gap-3 mb-2" style="padding-left:20px;padding-right:20px">
-        <label class="w-6rem">Message</label>
+        <label class="w-6rem">{{"Message" | translate }}</label>
         <textarea maxlength="200" id="shiplabelReason" rows="4" style="height: 470px !important;" class="special-txtbox"
             pInputTextarea name = "shipLableMessage" [(ngModel)]="freightMailApprovalMessage" autocomplete="autocompleteoff_str-ing" ></textarea>
     </div>
         <div class="flex justify-content-between flex-wrap" style="border-top: 1px solid #E0E0E0;  display: flex; justify-content: space-between; align-items: center;padding: 10px;padding-top: 15px;padding-left:20px !important;padding-right:20px !important">
         <div class="flex">
-            <button (click)="notificationDialogFreightMethodShipper = false"  class="btn btnCancelCss">Cancel
+            <button (click)="notificationDialogFreightMethodShipper = false"  class="btn btnCancelCss">{{"Cancel" | translate }}
             </button>
         </div>
         <div class="flex"></div>
         <div class="flex">
-            <button (click)="sendShipperFreightQuoteDataApproved()" class="btn btnSaveCss frieghtReviewBtn">Send
+            <button (click)="sendShipperFreightQuoteDataApproved()" class="btn btnSaveCss frieghtReviewBtn">{{"Send" | translate }}
             </button>
         </div>
     </div>

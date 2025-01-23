@@ -149,7 +149,7 @@
                                 <div class="row mx-0">
                                     <div class="col-6 ps-0">
                                         <div class="form-group">
-                                            <label for="locationName">Environment</label>
+                                            <label for="locationName">{{ "Environment" | translate }}</label>
                                             <div class="pt-2 pr-0">
                                                 <p-dropdown [options]="environmentOptions" optionLabel="label"
                                                     optionValue="value" [autoDisplayFirst]="false"
@@ -163,7 +163,7 @@
                                     </div>
                                     <div class="col-6 pe-0">
                                         <div class="form-group">
-                                            <label for="locationName">Ship Method Type</label>
+                                            <label for="locationName">{{"Ship Method Type" | translate }}</label>
                                             <div class="pt-2 pr-0">
                                                 <p-dropdown [options]="carriertypes" optionLabel="label" optionValue="value"
                                                     [autoDisplayFirst]="false"
@@ -182,7 +182,7 @@
                                 <div class="row mx-0">
                                     <div class="col-6 ps-0">
                                         <div class="form-group">
-                                            <label for="ConnectionType">Connection Type</label>
+                                            <label for="ConnectionType">{{"Connection Type" | translate }}</label>
                                             <div class="pt-2 pr-0">
                                                 <p-dropdown [options]="connectiontypes" optionLabel="label"
                                                     optionValue="value" [(ngModel)]="carrierAccountsFormData.ConnectionType"
@@ -193,7 +193,7 @@
                                     </div>
                                     <div class="col-6">
                                         <div class="form-group">
-                                            <label for="Account">Account No</label>
+                                            <label for="Account">{{"Account No" | translate }}</label>
                                             <div class="pt-2 pr-0">
                                                 <input pInputText [(ngModel)]="carrierAccountsFormData.Account"
                                                     class="textfieldstyling" />
@@ -206,7 +206,7 @@
                                 <div class="row mx-0">
                                     <div class="col-4 ps-0">
                                         <div class="form-group">
-                                            <label for="UserId">User ID</label>
+                                            <label for="UserId">{{"User ID" | translate }}</label>
                                             <div class="pt-2 pr-0">
                                                 <input pInputText [(ngModel)]="carrierAccountsFormData.UserId"
                                                     class="textfieldstyling" />
@@ -215,7 +215,7 @@
                                     </div>
                                     <div class="col-4">
                                         <div class="form-group">
-                                            <label for="Password">Password</label>
+                                            <label for="Password">{{"Password" | translate }}</label>
     
                                             <div class="pt-2 pr-0">
                                                 <input pInputText [(ngModel)]="carrierAccountsFormData.Password"
@@ -226,7 +226,7 @@
                                     </div>
                                     <div class="col-4">
                                         <div class="form-group">
-                                            <label for="AccessKey">Access Key</label>
+                                            <label for="AccessKey">{{"Access Key" | translate }}</label>
     
                                             <div class="pt-2 pr-0">
                                                 <input pInputText [(ngModel)]="carrierAccountsFormData.AccessKey"
@@ -241,7 +241,7 @@
                                 <div class="row mx-0">
                                     <div class="col-6 ps-0">
                                         <div class="form-group">
-                                            <label for="MeterId">Meter ID</label>
+                                            <label for="MeterId">{{"Meter ID" | translate }}</label>
     
                                             <div class="pt-2 pr-0">
                                                 <input pInputText [(ngModel)]="carrierAccountsFormData.MeterId"
@@ -252,7 +252,7 @@
                                     </div>
                                     <div class="col-6 pe-0">
                                         <div class="form-group">
-                                            <label for="HubId">Hub ID</label>
+                                            <label for="HubId">{{"Hub ID" | translate }}</label>
     
                                             <div class="pt-2 pr-0">
                                                 <input pInputText [(ngModel)]="carrierAccountsFormData.HubId"
@@ -272,11 +272,11 @@
                         <ng-template pTemplate="header">
                             <tr>
     
-                                <th style="width: 20%;">Service Name</th>
-                                <th style="width: 20%;">ERP Service ID</th>
-                                <th style="width: 20%;">Service Code</th>
-                                <th style="width: 10%;">Service Coverage</th>
-                                <th>Status</th>
+                                <th style="width: 20%;">{{"Service Name" | translate }}</th>
+                                <th style="width: 20%;">{{"ERP Service ID" | translate }}</th>
+                                <th style="width: 20%;">{{"Service Code" | translate }}</th>
+                                <th style="width: 10%;">{{"Service Coverage" | translate }}</th>
+                                <th>{{"Status" | translate }}</th>
     
                             </tr>
                         </ng-template>
@@ -323,7 +323,7 @@
                         <div class="row mx-0">
                             <div class="col-2 ps-0">
                                 <div class="form-group">
-                                    <label for="FuelCharges">Fuel Charges</label>
+                                    <label for="FuelCharges">{{ "Fuel Charges" | translate }}</label>
                                     <div class="pt-2 pr-0">
                                         <input pInputText [(ngModel)]="carrierAccountsFormData.FuelCharges"
                                             class="textfieldstyling" />
@@ -332,7 +332,7 @@
                             </div>
                             <div class="col-2">
                                 <div class="form-group">
-                                    <label for="LabelType">Label Type</label>
+                                    <label for="LabelType">{{ "Label Type" | translate }}</label>
                                     <div class="pt-2 pr-0">
                                         <p-dropdown [options]="labelTypeOptions" optionLabel="label"
                                             optionValue="value" [autoDisplayFirst]="false"
@@ -345,7 +345,7 @@
                             </div>
                             <div class="col-4 ps-0">
                                 <div class="form-group">
-                                    <label for="managername">ERP Carrier ID</label>
+                                    <label for="managername">{{ "ERP Carrier ID" | translate }}</label>
                                     <div class="pt-2">
                                         <input pInputText maxlength="20" id="costcentercode" type="text"
                                             [(ngModel)]="carrierAccountsFormData.ERPCarrierID">
@@ -355,7 +355,7 @@
                             </div>
                             <div class="col-2">
                                 <div class="form-group">
-                                    <label for="ApproveFreight">Approve Freight</label>
+                                    <label for="ApproveFreight">{{ "Approve Freight" | translate }}</label>
                                     <div class="pt-2 pr-0">
                                         <p-dropdown [options]="ApproveFreightOptions" optionLabel="label"
                                             optionValue="value" [autoDisplayFirst]="false"
@@ -368,7 +368,7 @@
                             </div>
                             <div class="col-2">
                                 <div class="form-group">
-                                    <label for="FreightThresoldValue">Threshold  Value</label>
+                                    <label for="FreightThresoldValue">{{ "Threshold Value" | translate }}</label>
                                     <div class="pt-2">
                                         <input pInputText max="0" id="FreightThresoldValue" type="number"
                                             [(ngModel)]="carrierAccountsFormData.FreightThresoldValue">
@@ -379,7 +379,7 @@
                         <div class="row mx-0">
                             <div class="col-3 ps-0">
                                 <div class="form-group">
-                                    <label for="managername">Ship URL</label>
+                                    <label for="managername">{{ "Ship URL" | translate }}</label>
                                     <div class="pt-2">
                                         <input pInputText maxlength="35" id="costcentercode" type="text"
                                             [(ngModel)]="carrierAccountsFormData.ShipURL">
@@ -389,7 +389,7 @@
                           
                             <div class="col-3">
                                 <div class="form-group">
-                                    <label for="managername">Void URL</label>
+                                    <label for="managername">{{ "Void URL" | translate }}</label>
                                     <div class="pt-2">
                                         <input pInputText maxlength="35" id="costcentercode" type="text"
                                             [(ngModel)]="carrierAccountsFormData.VoidURL">
@@ -398,7 +398,7 @@
                             </div>
                             <div class="col-3">
                                 <div class="form-group">
-                                    <label for="managername">Rate URL</label>
+                                    <label for="managername">{{ "Rate URL" | translate }}</label>
                                     <div class="pt-2">
                                         <input pInputText maxlength="35" id="costcentercode" type="text"
                                             [(ngModel)]="carrierAccountsFormData.RateURL">
@@ -407,7 +407,7 @@
                             </div>
                             <div class="col-3">
                                 <div class="form-group">
-                                    <label for="managername">Track URL</label>
+                                    <label for="managername">{{ "Track URL" | translate }}</label>
                                     <div class="pt-2">
                                         <input pInputText maxlength="35" id="costcentercode" type="text"
                                             [(ngModel)]="carrierAccountsFormData.TrackURL">
@@ -426,8 +426,7 @@
                                                         [(ngModel)]="carrierAccountsFormData.RateShop"></p-checkbox>
                                                 </div>
                                                 <div class="col-11 px-0">
-                                                    <label class="p-0 pr-1 mb-2 ml-0 pl-3 pt-4 mt-1" for="managername">Rate
-                                                        Shop</label>
+                                                    <label class="p-0 pr-1 mb-2 ml-0 pl-3 pt-4 mt-1" for="managername">{{ "Rate Shop" | translate }}</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -440,7 +439,7 @@
                                                         [(ngModel)]="carrierAccountsFormData.IsFreightApproval"></p-checkbox>
                                                 </div>
                                                 <div class="col-11 px-0">
-                                                    <label class="p-0 pr-1 mb-2 ml-0 pl-3 pt-4 mt-1" for="EDOC">Freight Quote</label>
+                                                    <label class="p-0 pr-1 mb-2 ml-0 pl-3 pt-4 mt-1" for="EDOC">{{ "Freight Quote" | translate }}</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -454,7 +453,7 @@
                                                         [(ngModel)]="carrierAccountsFormData.EDOC"></p-checkbox>
                                                 </div>
                                                 <div class="col-11 px-0">
-                                                    <label class="p-0 pr-1 mb-2 ml-0 pl-3 pt-4 mt-1" for="EDOC">EDOC</label>
+                                                    <label class="p-0 pr-1 mb-2 ml-0 pl-3 pt-4 mt-1" for="EDOC">{{ "EDOC" | translate }}</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -469,7 +468,7 @@
                                                 </div>
                                                 <div class="col-11 px-1">
                                                     <label class="p-0 pr-1 mb-2 ml-0 pl-2 pt-4 mt-1"
-                                                        for="ManualRates">Manual Rates</label>
+                                                        for="ManualRates">{{"Manual Rates" | translate }}</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -479,7 +478,7 @@
                                         <div class="form-group">
                                             <div class="row mx-0 my-1">
                                                 <div class="col-3 px-0">
-                                                    <label class="col-form-label pt-4" for="IsActive">Status</label>
+                                                    <label class="col-form-label pt-4" for="IsActive">{{"Status" | translate }}</label>
                                                 </div>
                                                 <div class="col-2" style="margin-top: 22px !important;">
                                                     <p-inputSwitch id="status" class="pt-4"
@@ -513,14 +512,14 @@
                         <div class="col-6"
                             style="display: flex; justify-content: flex-start;padding-left: 0px; padding-bottom: 0px; padding-top: 20px;">
                             <button *ngIf="!isEditFlag" class="btn-default-css CancelBtn"
-                                (click)="handleSidebarHide()">Cancel</button>
+                                (click)="handleSidebarHide()">{{"Cancel" | translate }}</button>
                         </div>
                         <div class="col-6"
                             style="display: flex; justify-content: flex-end;padding-right: 0px; padding-bottom: 0px; padding-top: 20px;"
                             *ngIf="masterEditAccessFlag">
-                            <button  class="btn-default-css" [ngClass]="hasAddressData() ? 'green-btn' : 'grey-btn'" (click)="addAddress()">Address</button>
-                            <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="save()">Save</button>
-                            <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="edit()">Update</button>
+                            <button  class="btn-default-css" [ngClass]="hasAddressData() ? 'green-btn' : 'grey-btn'" (click)="addAddress()">{{"Address" | translate }}</button>
+                            <button *ngIf="!isEditFlag" class="btn-default-css btnSave" (click)="save()">{{"Save" | translate }}</button>
+                            <button *ngIf="isEditFlag" class="btn-default-css btnSave" (click)="edit()">{{"Update" | translate }}</button>
                         </div>
                     </div>
                 </div>
@@ -535,7 +534,7 @@
     [showCloseIcon]="false" [modal]="false" [(visible)]="carrierAccountImport">
     <app-warning-popup></app-warning-popup>
     <ng-template pTemplate="header">
-        <span style="padding: 11px" class="font-semibold text-xl">Import Carrier Accounts</span>
+        <span style="padding: 11px" class="font-semibold text-xl">{{"Import Carrier Accounts" | translate }}</span>
         <button type="button" class="p-button p-component p-button-icon-only" style="float: right; margin: 5px;"
             (click)="closeSidebar()" aria-label="Close">
             <span class="p-button-icon p-c" aria-hidden="true">
@@ -547,11 +546,11 @@
     <div style="padding: 20px;height: 62vh;">
         <div class="row mb-3">
             <div class="col-md-6 d-flex align-items-center">
-                <label for="batchId" class="p-d-block">Cost Centers ID</label>
+                <label for="batchId" class="p-d-block">{{"Cost Centers ID" | translate }}</label>
                 <input id="batchId" type="text" pInputText class="form-control" />
             </div>
             <div class="col-md-6 d-flex align-items-center">
-                <label for="description" class="p-d-block">Description</label>
+                <label for="description" class="p-d-block">{{"Description" | translate }}</label>
                 <input id="description" type="text" pInputText class="form-control" />
             </div>
             <!-- <div class="col-md-4 d-flex align-items-center">
@@ -565,21 +564,20 @@
                 (onUpload)="onFileSelected($event)">
                 <ng-template pTemplate="content">
                     <div class="upload-area">
-                        <span class="upload-instruction">Please drag and drop your CSV or Excel file here, and I'll take
-                            care of the rest!</span>
-                        <button class="frieghtCancelBtn mt-4" (click)="fileUploadInput.click()">Select file</button>
+                        <span class="upload-instruction">{{"Please drag and drop your CSV or Excel file here, and I'll take care of the rest!" | translate }}</span>
+                        <button class="frieghtCancelBtn mt-4" (click)="fileUploadInput.click()">{{"Select file" | translate }}</button>
                         <input type="file" accept=".xlsx" #fileUploadInput style="display: none;"
                             (change)="onFileSelected($event)" />
                     </div>
                 </ng-template>
             </p-fileUpload>
-            <button class="frieghtCancelBtn mt-5" (click)="downloadTemplate()">Download Sample</button>
+            <button class="frieghtCancelBtn mt-5" (click)="downloadTemplate()">{{"Download Sample" | translate }}</button>
 
             <div *ngIf="carrierAccountDetails?.length > 0" class="row mt-4">
-                <span>Total {{carrierAccountDetails?.length}} orders will be imported</span>
+                <span>{{"Total" | translate }} {{carrierAccountDetails?.length}} {{"orders will be imported" | translate }}</span>
             </div>
             <div *ngIf="ErrorfromExcel" class="row mt-4">
-                <span style="color: red;font-weight: 700;"> {{errorMessage}} </span>
+                <span style="color: red;font-weight: 700;"> {{errorMessage | translate }} </span>
             </div>
         </div>
     </div>
@@ -593,7 +591,7 @@
         </div>
         <div class="flex"></div>
         <div class="flex">
-            <button (click)="finishImport()" class="frieghtReviewBtn">Finish Importing
+            <button (click)="finishImport()" class="frieghtReviewBtn">{{"Finish Importing" | translate }}
             </button>
         </div>
     </div>
@@ -605,7 +603,7 @@
     <div class="dialog-header">
         <div class="grid m-0">
             <div class="col-10 py-0">
-                <span class="font-semibold text-xl col-7 header-sec py-0 px-0">Select Carrier</span>
+                <span class="font-semibold text-xl col-7 header-sec py-0 px-0">{{"Select Carrier" | translate }}</span>
             </div>
             <div class="col-2 py-0 pe-0 text-right">
                 <button type="button" class="p-button p-component p-button-icon-only px-0 py-0" style="float: right;"
@@ -622,18 +620,18 @@
         responsiveLayout="stack" [style]="{'backgroundColor':'#fff','paddingLeft':'15px','paddingRight':'15px'}">
         <ng-template pTemplate="header">
             <tr>
-                <th style="padding-left: 5px !important;">Ship Method Id</th>
-                <th style="padding-left: 5px !important;">Ship Method</th>
-                <th style="padding-left: 5px !important;">Ship Method Type</th>
-                <th style="padding-left: 5px !important;text-align: left !important;">Ship Method Coverage</th>
+                <th style="padding-left: 5px !important;">{{"Ship Method Id" | translate }}</th>
+                <th style="padding-left: 5px !important;">{{"Ship Method" | translate }}</th>
+                <th style="padding-left: 5px !important;">{{"Ship Method Type" | translate }}</th>
+                <th style="padding-left: 5px !important;text-align: left !important;">{{"Ship Method Coverage" | translate }}</th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-catalog let-i="rowIndex">
             <tr (click)="selectCarrierCatalog(catalog)">
                 <td>{{ catalog.CarrierId }}</td>
-                <td>{{ catalog.CarrierName }}</td>
-                <td>{{ catalog.CarrierType }}</td>
-                <td>{{ catalog.CarrierCoverage }}</td>
+                <td>{{ catalog.CarrierName | translate }}</td>
+                <td>{{ catalog.CarrierType | translate }}</td>
+                <td>{{ catalog.CarrierCoverage | translate }}</td>
             </tr>
         </ng-template>
     </p-table>
@@ -647,7 +645,7 @@
         <div style="clear: both;"></div>
 
         <div>
-            <label for="locationName">Location Name</label>
+            <label for="locationName">{{"Location Name" | translate }}</label>
         </div>
         <div class="pt-2">
             <p-dropdown id="locationName" [options]="locationOptions" class="dropDownCss"
@@ -657,10 +655,10 @@
         <div class="d-flex p-fluid justify-content-end pr-0 pt-3">
             <div class="flex flex-end">
                 <div class="p-d-flex footer-reset pr-4">
-                    <p-button styleClass="text-primary" label="Reset" (click)="resetFilter()"></p-button>
+                    <p-button styleClass="text-primary" [label]="'Reset' | translate" (click)="resetFilter()"></p-button>
                 </div>
                 <div class="p-d-flex footer-apply">
-                    <p-button label="Apply" (click)="applyFilter()"></p-button>
+                    <p-button [label]="'Apply' | translate" (click)="applyFilter()"></p-button>
                 </div>
             </div>
         </div>
@@ -674,7 +672,7 @@
     [baseZIndex]="10000" [modal]="false" [style]="{width:'39%',height:'100vh', top: '-7%'}" (onHide)="onAddressPopUpHide($event)">
     <ng-template pTemplate="header">
         <div class="siderbar-header-container">
-            <div class="font-semibold text-xl">Address Information</div>
+            <div class="font-semibold text-xl">{{ "Address Information" | translate }}</div>
             <div class="close-icon-container" (click)="onAddressPopUpHide($event)">
                 <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
             </div>
@@ -690,19 +688,19 @@
                                 <div class="col-8 p-0">
                                     <div class="card-title align-btm title-border">
                                         <span><img src="assets/images/ph_address-book-bold.png" class="fa-icon" /></span>
-                                        <span style="font-family: AvenirNextCyrMedium !important; font-size: 18px !important;">Contact Info</span>
+                                        <span style="font-family: AvenirNextCyrMedium !important; font-size: 18px !important;">{{ "Contact Info" | translate }}</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="row col-12 pt-0 pb-0 pr-0">
                             <div class="form-group col-6 px-2">
-                                <label for="locationName" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">Contact Name</label>
+                                <label for="locationName" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">{{ "Contact Name" | translate }}</label>
                                 <input pInputText id="displayName" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;" 
                                 maxlength="35" [(ngModel)]="carrierAccountsFormData.Address.Contact" />
                             </div>
                             <div class="form-group col-6 pr-0">
-                                <label for="locationFrom address-popup-field" >Company Name</label>
+                                <label for="locationFrom address-popup-field" >{{ "Company Name" | translate }}</label>
                                 <div class="p-inputgroup p-input-icon-right">
                                     <input pInputText id="companyNameTo" maxlength="35" class="address-popup-field" [(ngModel)]="carrierAccountsFormData.Address.Company"/>
                                 </div>
@@ -710,11 +708,11 @@
                         </div>
                         <div class="row col-12 pt-0 pb-0 pr-0">
                             <div class="form-group col-6 px-2">
-                                <label for="phone" class="address-popup-field">Phone No</label>
+                                <label for="phone" class="address-popup-field">{{ "Phone No" | translate }}</label>
                                 <input phoneInput pInputText id="phone" maxlength="20" [(ngModel)]="carrierAccountsFormData.Address.Phone" class="address-popup-field"/>
                             </div>
                             <div class="form-group col-6 pr-0">
-                                <label for="city" class="address-popup-field">Email</label>
+                                <label for="city" class="address-popup-field">{{ "Email" | translate }}</label>
                                 <input emailInput pInputText id="email" maxlength="50" [(ngModel)]="carrierAccountsFormData.Address.Email" class="address-popup-field"/>
                             </div>
                         </div>
@@ -730,7 +728,7 @@
                                         <div class="card-title align-btm title-border">
                                             <span><img src="assets/images/ph_address-book-bold.png"
                                                     class="fa-icon" /></span>
-                                            <span class="fontStyles address-popup-field" >Address Info
+                                            <span class="fontStyles address-popup-field" >{{ "Address Info" | translate }}
                                             </span>
                                         </div>
                                     </div>
@@ -738,7 +736,7 @@
                             </div>
                             <div class="row col-12 pb-0 pt-0 pr-0">
                                 <div class="form-group col-12 pr-0">
-                                    <label for="company" class="fontStyles address-popup-field">Address Line 1</label>
+                                    <label for="company" class="fontStyles address-popup-field">{{ "Address Line 1" | translate }}</label>
 
                                     <!-- Address Line 1 Input -->
                                     <div class="address-input-wrapper">
@@ -750,27 +748,27 @@
 
                             <div class="row col-12 pb-0 pt-0 pr-0">
                                 <div class="form-group col-12 pr-0">
-                                    <label for="contact" class="fontStyles address-popup-field">Address Line 2</label>
+                                    <label for="contact" class="fontStyles address-popup-field">{{ "Address Line 2" | translate }}</label>
                                     <input pInputText id="addressLine2" class="fontStyles address-popup-field" maxlength="35" [(ngModel)]="carrierAccountsFormData.Address.AddressLine2"/>
                                 </div>
                             </div>
                             <div class="row col-12 pb-0 pt-0 pr-0">
                                 <div class="form-group col-6 px-2">
-                                    <label for="city" class="fontStyles address-popup-field">City</label>
+                                    <label for="city" class="fontStyles address-popup-field">{{ "City" | translate }}</label>
                                     <input pInputText id="city" class="fontStyles address-popup-field" maxlength="35" [(ngModel)]="carrierAccountsFormData.Address.City"/>
                                 </div>
                                 <div class="form-group col-6 pr-0">
-                                    <label for="stateFrom" class="fontStyles address-popup-field" >State / Province</label>
+                                    <label for="stateFrom" class="fontStyles address-popup-field" >{{ "State / Province" | translate }}</label>
                                     <input pInputText id="State" class="fontStyles address-popup-field" maxlength="3" [(ngModel)]="carrierAccountsFormData.Address.State"/>
                                 </div>
                             </div>
                             <div class="row col-12 pb-0 pt-0 pr-0">
                                 <div class="form-group col-6 px-2">
-                                    <label for="Zipcode" class="fontStyles address-popup-field">Zip / Postal Code</label>
+                                    <label for="Zipcode" class="fontStyles address-popup-field">{{ "Zip / Postal Code" | translate }}</label>
                                     <input pInputText id="Zipcode" class="fontStyles address-popup-field" maxlength="10" [(ngModel)]="carrierAccountsFormData.Address.ZipCode"/>
                                 </div>
                                 <div class="form-group col-6 pr-0">
-                                    <label for="countryFrom" class="fontStyles address-popup-field">Country</label>
+                                    <label for="countryFrom" class="fontStyles address-popup-field">{{ "Country" | translate }}</label>
                                     <p-dropdown optionLabel="name" class="fontStyles" optionValue="code"
                                         id="createcountryTo" [style]="{ minWidth: '100px' }" appendTo="body"
                                         [(ngModel)]="carrierAccountsFormData.Address.Country" [options]="countryOptions" [filter]="true"></p-dropdown>
@@ -784,10 +782,10 @@
     </ng-template>
     <ng-template pTemplate="footer">
             <div class="p-d-flex sidebar-footer-cancel">
-                <button (click)="onAddressPopUpHide($event)" class="frieghtCancelBtn">Cancel</button>
+                <button (click)="onAddressPopUpHide($event)" class="frieghtCancelBtn">{{ "Cancel" | translate }}</button>
             </div>
             <div class="p-d-flex footer-save">
-                <button class="btn-default-css btnSave" (click)="onAddressPopUpHide($event)" >Save</button>
+                <button class="btn-default-css btnSave" (click)="onAddressPopUpHide($event)" >{{ "Save" | translate }}</button>
             </div>
     </ng-template>
 </p-sidebar>
