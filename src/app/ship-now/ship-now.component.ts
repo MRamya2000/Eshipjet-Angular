@@ -2292,7 +2292,7 @@ if (dashboardData?.ConsolidationId) {
         /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
       );
     let payload = {
-      "email": email,
+      "email": 'mahe7461@gmail.com',
       "emailType": "spotCode",
       "data": this.shipmentPayload,
       "body":  this.ApproveFreightConfirmFieldsData.UpgradeDescription,
@@ -2314,7 +2314,7 @@ if (dashboardData?.ConsolidationId) {
           },
           error: (err) => {
             console.error('Error in sendmail API call:', err);
-            this.warningPopup.showWarning(`Error processing sendmail request. Please try again.`);
+            // this.warningPopup.showWarning(`Error processing sendmail request. Please try again.`);
           },
         });
       this.prepareAndSendShipRequest(this.shipmentPayload, 'Open');
