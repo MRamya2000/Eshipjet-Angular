@@ -21,6 +21,7 @@ import { CopilotUtilityService } from './copilotutility.service';
 import { LoadingService } from '../services/loading-service.service';
 import { CookieService } from 'ngx-cookie-service';
 import { UtilityService } from '../utils/Utility'
+import { LanguageService } from '../services/language.service';
 
 export class Message {
   constructor(
@@ -70,7 +71,8 @@ export class CopilotchatbotService {
     private cdr: ChangeDetectorRef,
     private copilotUtilityService: CopilotUtilityService,
     private cookieService: CookieService,
-    private UtilityServices : UtilityService
+    private UtilityServices : UtilityService,
+    private languageService: LanguageService
   ) {
     let defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
     const payload = {
@@ -654,6 +656,23 @@ export class CopilotchatbotService {
   }
   labelId: string = '';
   ////////////////////////////End Paccurate Changes///////////////////////////////////
+  convertToEnglishLanguage(text: string, lang: string): Observable<any> {
+    // Set headers
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+    });
+
+    const body = {
+        "text": text,
+        "targetLang": lang
+    }
+    // const url = `${environment.serviceapiUrl}/translate`;
+    const url = `http://localhost:3000/translate`;
+    // Call the Node.js API (localhost) without a token
+    return this.http.post<any>(url, body, { headers });
+    // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
+  }
+
   askQuestion(question: string): Observable<any> {
     // Set headers
     const headers = new HttpHeaders({
@@ -672,8 +691,8 @@ export class CopilotchatbotService {
       document_number: this.labelId,
       "location_id":this.copilotUtilityService.locationId
     };
-    const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
-    // const url = `http://localhost:3000/shippercopilotai/execute-query`;
+    // const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
+    const url = `http://localhost:3000/shippercopilotai/execute-query`;
     // Call the Node.js API (localhost) without a token
     return this.http.post<any>(url, body, { headers });
     // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
@@ -745,13 +764,14 @@ export class CopilotchatbotService {
     const identifyDataType = !isNaN(parseFloat(value)) && isFinite(value);
     return identifyDataType;
   }
-  getBotAnswer(msg: string) {
+  getBotAnswer(msg: string, displayValue:string) {
     msg = msg.trim();
+    displayValue = displayValue.trim();
     const msgwords: string[] = msg.split(' ');
-    console.log('Received Message:', msg);
+    console.log('Received Message:', displayValue);
 
     const hasSpaces = msg.includes(' ');
-    const userMessage = new Message('user', msg, 'text');
+    const userMessage = new Message('user', displayValue, 'text');
 
     // Send user message to the conversation
     setTimeout(() => this.conversation.next([userMessage]), 200);
@@ -937,12 +957,12 @@ export class CopilotchatbotService {
                 },
               });
           } else {
-            this.sendBotResponse('No Tracking Details Found');
+            this.sendBotResponse(this.languageService.translate('No Tracking Details Found'));
           }
         } catch (error) {}
       });
     } else {
-      this.callInferenceAPI(msg);
+      this.callInferenceAPI(msg,displayValue);
     }
   }
   copilotColumns;
@@ -997,7 +1017,7 @@ export class CopilotchatbotService {
     id: 'Id',
   };
   gridDataMsgValue;
-  private callInferenceAPI(msg: string) {
+  private callInferenceAPI(msg: string, displayValue:string) {
     this.messages.push({ author: 'user', content: msg, type: 'text' });
     const hasSpaces = msg.includes(' ');
     if (!this.containsKeyword(msg, ['PACK', 'Pack', 'pack']) && !this.containsKeywordShip(msg, ['SHIP','Ship','ship']) && !this.containsKeywordShip(msg, ['SHIPTo','Shipto','shipto'])) {
@@ -1068,7 +1088,7 @@ export class CopilotchatbotService {
                   'bot',
                   {
                     content: transformedData,
-                    copilotInputMsg: msg,
+                    copilotInputMsg: displayValue,
                     columnWidths: columnWidth,
                     firstFiveColumnWidth: firstFiveColumnWidth,
                   },
@@ -1101,7 +1121,7 @@ export class CopilotchatbotService {
                   {
                     keys: keys,
                     content: this.gridData,
-                    copilotInputMsg: msg,
+                    copilotInputMsg: displayValue,
                     columnWidths: columnWidth,
                     alignmentKeys: alignmentKeys,
                     carrier: 'no-track',
@@ -1250,13 +1270,13 @@ export class CopilotchatbotService {
               new Message('bot', content, 'custom-text'),
             ]);
           } else {
-            this.sendBotResponse('Sorry, I could not understand your query.');
+            this.sendBotResponse(this.languageService.translate('Sorry, I could not understand your query.'));
           }
         },
         error: (error) => {
           console.error('Error calling Inference API:', error);
 
-          this.sendBotResponse('Error processing your request.');
+          this.sendBotResponse(this.languageService.translate('Error processing your request.'));
         },
       });
     }
@@ -1276,7 +1296,7 @@ export class CopilotchatbotService {
         this.getShipReqByDocNo(words[1], type);
       }, 2000);
     } else {
-      this.sendBotResponse('Invalid Entry!');
+      this.sendBotResponse(this.languageService.translate('Invalid Entry!'));
     }
   }
 
@@ -1373,9 +1393,9 @@ export class CopilotchatbotService {
 
           if (type == 'PACK') {
             let custommsg: any =
-              'ShipperCopilot can perform cartonization and autopack for delivery number ' +
-              docno +
-              ', but I am unable to proceed as I could not find the associated order.';
+              this.languageService.translate('ShipperCopilot can perform cartonization and autopack for delivery number')+" "+
+              docno +" "+
+              ","+ this.languageService.translate("but I am unable to proceed as I could not find the associated order.");
             const usercustomMessage = new Message(
               'user',
               custommsg,
@@ -1386,7 +1406,7 @@ export class CopilotchatbotService {
             }, 200);
           } else if (type == 'PACKSHIP') {
             let custommsg: any =
-              'I am unable to perform the pack and ship process for delivery number ' +
+              this.languageService.translate('I am unable to perform the pack and ship process for delivery number')+ " "+
               docno +
               '.';
             const usercustomMessage = new Message(
@@ -1511,10 +1531,12 @@ export class CopilotchatbotService {
               this.packAllItems(this.shiprequest, 'RATE', msg);
             }
           } else {
-            let custommsg: any =
-              'Delivery ' +
-              docno +
-              ' has been processed and shipped by ShipperCopilot';
+            // let custommsg: any =
+            //   'Delivery ' +
+            //   docno +
+            //   ' has been processed and shipped by ShipperCopilot';
+            let custommsgKey: any = 'DELIVERY_PROCESSED';
+            let custommsg: string = this.languageService.translate(custommsgKey).replace('{{docno}}', docno);
             const usercustomMessage = new Message(
               'user',
               custommsg,
@@ -2211,23 +2233,23 @@ export class CopilotchatbotService {
 
   processFreightShop(docno: string): void {
     this.xfservice.getShipRequest(docno).subscribe((docdata) => {
-      const msg = 'Rate shopping for Delivery ' + docno;
+      const msg = this.languageService.translate('Rate shopping for Delivery')+ " "+ docno;
       let error = '';
       if (docdata.length == '') {
         error = 'Invalid Doc Number';
         let custommsg: any =
-          'I am unable to perform rate shopping for order ' +
-          docno +
-          ', as I could not locate the necessary details.';
+          this.languageService.translate('I am unable to perform rate shopping for order') +" "+
+          docno +","+" "+
+          this.languageService.translate('as I could not locate the necessary details.');
         const usercustomMessage = new Message('user', custommsg, 'custom-text');
         setTimeout(() => {
           this.conversation.next([usercustomMessage]);
         }, 200);
       } else {
         let custommsg: any =
-          'Rate shopping for Delivery ' +
-          docno +
-          ' provided by ShipperCopilot offered optimal recommendations.';
+          this.languageService.translate('Rate shopping for Delivery') +" "
+          + docno +" "+
+          this.languageService.translate('provided by ShipperCopilot offered optimal recommendations.');
         const usercustomMessage = new Message('user', custommsg, 'custom-text');
         setTimeout(() => {
           this.conversation.next([usercustomMessage]);
@@ -2436,7 +2458,7 @@ export class CopilotchatbotService {
   }
   companyName: any;
   shipByName(words: any) {
-    let startMsg: any = `Shipping process started.....`;
+    let startMsg: any = `${this.languageService.translate('Shipping process started')}.....`;
     const usercustomMessage1 = new Message('user', startMsg, 'custom-text');
 
     setTimeout(() => {
@@ -2475,7 +2497,7 @@ export class CopilotchatbotService {
           // Success handling
           console.log(res);
           if (res.responseCode === '1001') {
-            let resmsg: any = `I cannot find any company with the name ${refactor[1]}, please enter the full name.`;
+            let resmsg: any = `${this.languageService.translate('I cannot find any company with the name')} ${refactor[1]}, ${this.languageService.translate('please enter the full name.')}`;
             const usercustomMessage = new Message(
               'user',
               resmsg,
@@ -2485,7 +2507,7 @@ export class CopilotchatbotService {
               this.conversation.next([usercustomMessage]);
             }, 200);
           } else {
-            let startMsg: any = `In total, ${res.packingResponses.length} orders were processed. ${res.successLabel.length} label(s) were generated successfully by ShipperCopilot, and ${res.failedLabel.length} label(s) failed.`;
+            let startMsg: any = `${this.languageService.translate('In total')}, ${res.packingResponses.length} ${this.languageService.translate('orders were processed')}. ${res.successLabel.length} ${this.languageService.translate('label(s) were generated successfully by ShipperCopilot, and')} ${res.failedLabel.length} ${this.languageService.translate('label(s) failed.')}`;
             const usercustomMessage1 = new Message(
               'user',
               startMsg,
@@ -2567,8 +2589,7 @@ export class CopilotchatbotService {
             //   this.conversation.next([responseMessage]);
             // }, 200);
             if (res.successLabel.length === 0) {
-              let startMsg2: any = `Unfortunately no labels were generated 
-      `;
+              let startMsg2: any = this.languageService.translate('Unfortunately no labels were generated');
               const usercustomMessage12 = new Message(
                 'user',
                 startMsg2,
@@ -2578,7 +2599,7 @@ export class CopilotchatbotService {
                 this.conversation.next([usercustomMessage12]);
               }, 200);
             } else {
-              let startMsg2: any = `You can download or print the label from below`;
+              let startMsg2: any = this.languageService.translate('You can download or print the label from below');
               const usercustomMessage12 = new Message(
                 'user',
                 startMsg2,
@@ -2593,7 +2614,7 @@ export class CopilotchatbotService {
         (error) => {
           // Error handling
           console.error('API call failed:', error);
-          let errorMsg: any = `There was an error processing your request. Please try again later.`;
+          let errorMsg: any = this.languageService.translate('There was an error processing your request. Please try again later.');
           const errorMessage = new Message('user', errorMsg, 'custom-text');
           setTimeout(() => {
             this.conversation.next([errorMessage]);

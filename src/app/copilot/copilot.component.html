@@ -32,7 +32,7 @@
             <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type == 'svg-content') ? (messages[i-2].type != 'text') : (messages[i-1].type != 'text')}">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Copilot Logo" />
             </div>
-            <div class="detail-text">{{ message.content }}</div>
+            <div class="detail-text">{{ message.content | translate}}</div>
           </div>
 
           <!-- Image Message -->
@@ -64,7 +64,7 @@
               <!-- Header Section -->
               <div class="bot-response-title">
                 <!-- <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" /> -->
-                <span>Details found for - {{ message.content.copilotInputMsg }}</span>
+                <span>{{'Details found for'| translate }} - {{ message.content.copilotInputMsg }}</span>
               </div>
               <ng-container *ngTemplateOutlet="copilotTableContainer"></ng-container>
               <ng-template #copilotTableContainer>
@@ -120,7 +120,7 @@
               <!-- Header Section -->
               <div class="bot-response-title">
                 <!-- <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" /> -->
-                <span>Details found for - {{ message.content.copilotInputMsg }}</span>
+                <span>{{'Details found for'| translate }} -  {{ message.content.copilotInputMsg }}</span>
               </div>
               <ng-container *ngTemplateOutlet="copilotTableContainer"></ng-container>
               <ng-template #copilotTableContainer>
@@ -185,7 +185,7 @@
               </div>
               <div class="bot-response-title" *ngIf="message.content.carrier === 'no-track'" >
                 
-                <span>Details found for - {{ message.content.copilotInputMsg }}</span>
+                <span>{{'Details found for'| translate }} {{ message.content.copilotInputMsg }}</span>
               </div>
 
               <div class="copilotcontent" #copilotSimpleTableContainer [ngClass]="{
@@ -270,7 +270,7 @@
               <!-- Header Section -->
               <div class="bot-response-title">
 
-                <span>Details found for - {{ message.content.copilotInputMsg }}</span>
+                <span>{{'Details found for'| translate }} {{ message.content.copilotInputMsg }}</span>
               </div>
               <div class="bot-response-message">
 
@@ -480,8 +480,8 @@
         <div class="quick-actions mb-3">
           <div class="action-card" *ngFor="let action of actions" (click)="action.listener()"
             [ngStyle]="isDarkTheme() ? { 'background-color': '#212121'}:{}">
-            <img [src]="action.image" alt="{{ action.label }}" class="action-image" />
-            <span>{{ action.label }}</span>
+            <img [src]="action.image" alt="{{ action.label | translate }}" class="action-image" />
+            <span>{{ action.label | translate}}</span>
           </div>
         </div>
         <div class="input-group-wrapper showlogchat" [ngStyle]="isDarkTheme() ? { 'background-color': '#212121'}:{}"
@@ -490,8 +490,8 @@
             <div class="connect-container" #connectContainerLog *ngIf="showConnectCard"
               [ngStyle]="isDarkTheme() ? { 'background-color': '#212121', 'border': '1px solid #757575'}:{}">
               <div class="connect-card" *ngFor="let item of connectList">
-                <img [src]="item.icon" alt="{{ item.label }}" />
-                <span>{{ item.label }}</span>
+                <img [src]="item.icon" alt="{{ item.label | translate }}" />
+                <span>{{ item.label | translate}}</span>
               </div>
               <div class="upload-container">
                 <img src="assets/images/file-upload.png" alt="file upload" />
@@ -502,7 +502,7 @@
               *ngIf="!isDarkTheme()" />
             <img class="chain-link-icon" *ngIf="isDarkTheme()" src="assets/images/chainLinkDark.png"
               (click)="toggleConnectPop()" />
-            <input class="copilotinput" [(ngModel)]="value" placeholder={{getTimeOfDay()}} (keyup.enter)="sendMessage()"
+            <input class="copilotinput" [(ngModel)]="value" [placeholder]="respusername ? (getTimeOfDay() | translate) : 'Loading...'" (keyup.enter)="sendMessage()"
               type="text" aria-label="Recipient's username" aria-describedby="button-addon2" />
             <i class="fa-solid fa-circle-arrow-up" (click)="sendMessage()"></i>
             <!-- Triggers API call when icon is clicked -->
