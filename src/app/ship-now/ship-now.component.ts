@@ -578,6 +578,11 @@ export class ShipNowComponent {
         return false;
       };
     }
+    if (type=='saveShipment') {
+      if(!this.validateProducts(formValues?.Items ?? [])){
+        return false;
+      }
+    }
     return true;
   }
 
@@ -2287,22 +2292,15 @@ if (dashboardData?.ConsolidationId) {
         /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
       );
     let payload = {
-      "locationid": xLocationId,
-      "toemail": [
-        {
-          "email": email
-        }
-      ],
-      "emailtype": "",
-      "name": this.ApproveFreightConfirmFieldsData.name,
-      "UpgradeReason": this.ApproveFreightConfirmFieldsData.UpgradeReason,
-      "UpgradeDescription": this.ApproveFreightConfirmFieldsData.UpgradeDescription,
-      "documentnumber": this.shipmentPayload?.HeaderInfo?.DocumentNumber
+      "email": 'mahe7461@gmail.com',
+      "emailType": "spotCode",
+      "data": this.shipmentPayload,
+      "body":  this.ApproveFreightConfirmFieldsData.UpgradeDescription,
     };
     if (emailValid) {
       this.ApproveFreightConfirmInvalidEmail = false;
       this.ApproveFreightPopUpVisible = false;
-      this.shipNowService.sendMail(payload).subscribe(
+      this.shipNowService.freightSendMailNotification(payload).subscribe(
         {
 
           next: (response) => {
@@ -2335,5 +2333,56 @@ if (dashboardData?.ConsolidationId) {
     return newNote
   }
   
+  validateProducts(products): boolean {
+    let hasAtLeastOneCompleteRow = false;
+
+    for (const [index, product] of products.entries()) {
+      // Check if all fields in the row are filled
+      const isRowComplete = (product.ProductNo && product.Quantity && product.Description && product.UnitWeight);
+
+      // If all fields are filled in this row, mark as having at least one complete row
+      if (isRowComplete) {
+        hasAtLeastOneCompleteRow = true;
+      }
+
+      // Check if the row has partial data (some fields are filled, but not all)
+      const hasPartialData = (product.ProductNo || product.Quantity || product.Description || product.UnitWeight);
+
+      // If there is partial data but the row isn't fully complete, return an error
+      if (hasPartialData && !isRowComplete) {
+        if (!product.ProductNo) {
+          this.warningPopup.showWarning(`Product Code is required at row ${index + 1}.`);
+          return false;
+        }
+        if (!product.Description) {
+          this.warningPopup.showWarning(`Description is required at row ${index + 1}.`);
+          return false;
+        }
+        if (!product.Quantity) {
+          this.warningPopup.showWarning(`Quantity is required at row ${index + 1}.`);
+          return false;
+        }
+        if (!product.UnitWeight) {
+          this.warningPopup.showWarning(`Unit Weight is required at row ${index + 1}.`);
+          return false;
+        }
+      }
+    }
+
+    // If no complete row was found, show an error
+    if (!hasAtLeastOneCompleteRow) {
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
+      this.warningPopup.showWarning(
+        'At least one row must have all required fields (Product Code,Product Description, Quantity, Unit Weight).'
+      );
+      return false;
+    }
+
+    // If validation passes, return true
+    return true;
+  }
+
 
 }

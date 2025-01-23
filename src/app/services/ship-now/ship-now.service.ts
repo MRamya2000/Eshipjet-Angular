@@ -634,4 +634,13 @@ export class ShipNowService {
   consolidationGetData():Observable<any> {
     return this.http.get<any>(`${this.baseUrl}/consolidation/getdata`);
   }
+
+  freightSendMailNotification(payload: any): Observable<any> {
+    const options = {
+      headers: new HttpHeaders({
+        'No-Loader': 'true'
+      }),
+    };
+    return this.http.post<any>(`${this.baseUrl}/freightNotification/send-email-updates`, payload, options);
+  }
 }
