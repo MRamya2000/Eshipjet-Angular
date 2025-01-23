@@ -7,14 +7,16 @@ export const environment = {
       erpapiurl: 'https://eshipjet-stg-erp-fjeya6gbdzaqczdp.francecentral-01.azurewebsites.net',
       scpapiurl: 'https://eshipjet-stg-scpn-byargfehdgdtf8f3.francecentral-01.azurewebsites.net',
       shippingLabelBaseUrl: 'https://eshipjetsatge.blob.core.windows.net/shipping-labels/',
-      baseurl : "https://eshipjet-stg-srvn-breabmhkhehcedd5.francecentral-01.azurewebsites.net"
+      baseurl : "https://eshipjet-stg-srvn-breabmhkhehcedd5.francecentral-01.azurewebsites.net",
+      env:'dev'
     },
     Demo: {
       serviceapiUrl: 'https://eshipjet-demo-srv-hvacbxf0fqapdpgd.francecentral-01.azurewebsites.net',
       erpapiurl: 'https://eshipjet-demo-erp-f9hjghb6cdcwahf5.francecentral-01.azurewebsites.net',
       scpapiurl: 'https://eshipjet-demo-scpn-drb3g2b5etb0e8hz.francecentral-01.azurewebsites.net',
       shippingLabelBaseUrl: 'https://eshipjetsatge.blob.core.windows.net/shipping-labels/',
-      baseurl : "https://eshipjet-stg-srvn-breabmhkhehcedd5.francecentral-01.azurewebsites.net"
+      baseurl : "https://eshipjet-stg-srvn-breabmhkhehcedd5.francecentral-01.azurewebsites.net",
+      env:'demo'
     },
   },
   get serviceapiUrl() {
@@ -31,6 +33,9 @@ export const environment = {
   },
   get baseUrl() {
     return this.config[this.currentEnv].baseurl;
+  },
+  get env() {
+    return this.config[this.currentEnv].env;
   },
 };
 

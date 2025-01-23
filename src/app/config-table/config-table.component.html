@@ -296,7 +296,7 @@
         
         <ng-template pTemplate="body" let-item>
           <tr>
-            <td style="padding: 25px;">{{ item.date | date:'yyyy-MM-dd' }}</td>
+            <td style="padding: 25px;">{{ item.date | date:'MM/dd/yyyy hh:mm:ss a' }}</td>
             <td style="padding: 25px;">{{ item.name | translate }}</td>
             <td style="padding: 25px;">{{ item.notes | translate }}</td>
           </tr>
