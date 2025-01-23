@@ -34,6 +34,7 @@ import {costCenterMaster} from '../masters-json-data/costCenterMaster';
 import {addressBookMaster} from '../masters-json-data/addressBookMaster';
 import {trackingRangeMaster} from '../masters-json-data/trackingRangeMaster'
 import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment';
 
 
 interface ModuleConfig {  
@@ -929,7 +930,7 @@ getMasterAPIService(payload){
       formData.append('image', file);
 
       // Make the API call to upload the image
-      this.http.post('http://scop-node-dev.eba-dx3xmiqp.us-east-1.elasticbeanstalk.com/uploadImage', formData).subscribe({
+      this.http.post(`${environment.serviceapiUrl}/uploadImage`, formData).subscribe({
         next: (response: any) => {
           if (response?.message === "File uploaded successfully") {
             this.uploadedImageUrls[fieldName] = response.fileUrl; // Store the image URL

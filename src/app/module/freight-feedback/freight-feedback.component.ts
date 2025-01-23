@@ -39,6 +39,7 @@ export class FreightFeedbackComponent {
       }
       this.freightForm = this.fb.group({
         publishedFreight: ['', [Validators.required, Validators.min(0)]],
+        transistDays: ['', [Validators.required, Validators.min(0)]],
         discountPercentage: ['', [Validators.required, Validators.min(0), Validators.max(100)]],
         shipperApproval: ['', Validators.required]
       });
@@ -121,7 +122,19 @@ export class FreightFeedbackComponent {
     this.totalFreight = publishedFreight - discountAmount;
     this.updateApprovalStatus();
   }
-
+  validateDiscount(event: Event): void {
+    const inputElement = event.target as HTMLInputElement;
+    const value = parseFloat(inputElement.value);
+  
+    if (value > 100) {
+      inputElement.value = '100'; // Set to max value if it exceeds 100
+      this.freightForm.get('discountPercentage')?.setValue(100); // Update the form control value
+    } else if (value < 0) {
+      inputElement.value = '0'; // Set to min value if it's below 0
+      this.freightForm.get('discountPercentage')?.setValue(0); // Update the form control value
+    }
+  }
+  
   // Handle form submission
   onSubmit(): void {
     console.log(this.mockEvent.carrier);
@@ -155,7 +168,7 @@ export class FreightFeedbackComponent {
     // Form is valid, proceed with the submission logic
     this.updateCarrierFeedback(this.shipdata.freightQuoteData, this.mockEvent.carrier, this.freightForm.value, this.shipdata);
     this.shipdata.emailType = "Response";
-
+    console.log(this.shipdata);
     this.makeAPIcalltoUpdate();
   
     // Handle form submission logic here (if any)
@@ -184,7 +197,8 @@ export class FreightFeedbackComponent {
         totalDiscountPercentage: formData.discountPercentage, // Setting the discount percentage
         totalFreight: formData.publishedFreight * (1 - (formData.discountPercentage / 100)), // Calculating the total freight after discount
         customerApprovalStatus: formData.customerApproval,   // Customer approval status
-        shipperApprovalStatus: formData.shipperApproval      // Shipper approval status
+        shipperApprovalStatus: formData.shipperApproval ,
+        totalTransistDays : formData.transistDays     // Shipper approval status
       };
       
       // console.log('Updated Carrier:', carrier);
@@ -242,9 +256,33 @@ export class FreightFeedbackComponent {
   selectedRows: any[] = [];
   selectAllChecked: boolean = false;
   userType : any = 'Shipper';
+  userToSend : any;
+  updateShipmentNotes(notes){
+    if(this.userType === "customer")
+      {
+         this.userToSend = this.shipdata.ShipTo.CONTACT;
+      }
+      else
+      {
+        this.userToSend = this.carrierToMap
+      }
+    const newNote = [{
+     
+      date: new Date().toISOString(),
+      name: this.userToSend,
+      notes: notes
+    }];
+    if(!this.shipdata?.Notes){
+    this.shipdata.Notes = newNote;
+    }
+    else{
+      this.shipdata.Notes.unshift(newNote[0]);
+    }
+  }
   makeAPIcalltoUpdate() {
     console.log(this.shipdata);
     this.shipdata.HeaderInfo.CreatedDate = moment(this.shipdata.CreatedDate, 'MM/DD/YYYY hh:mm:ss A').toISOString();
+    this.updateShipmentNotes('Carrier Provided Quotation');
     this.shipRequestService.saveShipRequest(this.shipdata).subscribe({
       next: (response) => {
         if (typeof response === 'string') {
@@ -261,12 +299,11 @@ export class FreightFeedbackComponent {
             } else {
               this.showThankYouMessage();
             }
-          }, 2000);
-  
+          }, 3000);
           // Close the current browser tab after 5 seconds
-          setTimeout(() => {
-            this.closeCurrentTab();
-          }, 5000);
+          // setTimeout(() => {
+          //   this.closeCurrentTab();
+          // }, 5000);
         });
   
         if (response.id) {
@@ -326,7 +363,7 @@ export class FreightFeedbackComponent {
       timer: 3000, // The popup will automatically close after 4 seconds
       didClose: () => {
         // Display the "closing in 5 seconds" message
-        this.showCloseMessage();
+        this.closeCurrentTab();
     
       }
     });
@@ -339,10 +376,10 @@ export class FreightFeedbackComponent {
       text: 'Your Freight Quote has been successfully saved.',
       icon: 'success',
       showConfirmButton: false,
-      timer: 3000, // The popup will automatically close after 4 seconds
+      timer: 3300, // The popup will automatically close after 4 seconds
       didClose: () => {
         // Display the "closing in 5 seconds" message
-        this.showCloseMessage();
+        this.closeCurrentTab();
     
       }
     });
@@ -360,7 +397,7 @@ export class FreightFeedbackComponent {
       showConfirmButton: false,
       didClose: () => {
         // Close the tab after the timer ends
-       // this.closeCurrentTab();
+       this.closeCurrentTab();
       }
     });
   }
@@ -368,14 +405,6 @@ export class FreightFeedbackComponent {
   closeCurrentTab() {
     // Close the browser tab
     
-    Swal.fire({
-      title: 'Please close this tab manually.',
-      text: 'You can close the tab by clicking the close button in the browser.',
-      icon: 'warning',
-      confirmButtonText: 'Got it!',
-      confirmButtonColor: '#3085d6',
-      allowOutsideClick: false
-    });
     window.location.href = 'about:blank'; // Navigates to a blank page
 
   }
@@ -500,10 +529,10 @@ export class FreightFeedbackComponent {
 );
   if (selectedRowData) {
     // Update the selected row's quoteStatus to "Approved"
-    selectedRowData.quoteStatus = "Sent for Manager Approval";
+    selectedRowData.quoteStatus = "Sent for Shipper Approval";
 
     // Update the global QuoteStatus
-    this.shipdata.HeaderInfo.QuoteStatus = "Sent for Manager Approval";
+    this.shipdata.HeaderInfo.QuoteStatus = "Sent for Shipper Approval";
 
     // Append updated row back to the array (or replace it if needed)
     const index = this.shipdata.freightQuoteData.findIndex(row => row.CarrierName === selectedRowData.CarrierName);
@@ -521,9 +550,10 @@ export class FreightFeedbackComponent {
   }
     // If not already submitted, proceed with updating the feedback and making the API call
   //  this.updateCarrierFeedbackRejection(this.shipdata.freightQuoteData, selectedRowData.CarrierName, this.freightForm.value, this.shipdata);
-    this.shipdata.HeaderInfo.QuoteStatus = "Sent for Manager Approval"
-    this.shipdata.emailType = "Sent for Manager Approval";
+    this.shipdata.HeaderInfo.QuoteStatus = "Sent for Shipper Approval"
+    this.shipdata.emailType = "Sent for Shipper Approval";
     console.log("this.shipdata.freightQuoteData",this.shipdata.freightQuoteData);
+    this.updateShipmentNotes('Customer Reviewed the Freight Quote.');
     this.makeManagerAPIcalltoUpdateCustomer();
   }
   

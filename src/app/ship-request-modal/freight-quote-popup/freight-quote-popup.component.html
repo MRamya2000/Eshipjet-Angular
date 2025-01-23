@@ -116,6 +116,7 @@
               pInputText
               [(ngModel)]="rowData.carrierEmail"
               placeholder="Enter email"
+              (focus)="selectClickAll($event)"
             />
           </ng-template>
           <ng-template pTemplate="output">
@@ -147,12 +148,24 @@
 style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; padding-right: 15px; background-color: {{ rowData.totalfreightcost ? '#d4edda' : 'transparent' }};"
 >
 <span *ngIf="rowData.totalfreightcost; else noCost">
-  ${{ rowData.totalfreightcost | number:'1.2-2' }}
+ <b>{{ rowData.totalfreightcost | number:'1.2-2' }}</b>
 </span>
 <ng-template #noCost>
   <span></span>
 </ng-template>
 </td>
+
+<td
+  style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; padding-right: 15px; background-color: {{ rowData.feedback?.totalTransistDays ? '#fdecea' : 'transparent' }}; border-radius: 4px;"
+>
+  <span *ngIf="rowData.feedback?.totalTransistDays; else noTransitDays">
+    <b>{{ rowData.feedback?.totalTransistDays }}</b>
+  </span>
+  <ng-template #noTransitDays>
+    <span></span>
+  </ng-template>
+</td>
+
 
 <!-- Conditional Quote Status with Color-Coding -->
 <!-- Conditional Quote Status with Colors -->

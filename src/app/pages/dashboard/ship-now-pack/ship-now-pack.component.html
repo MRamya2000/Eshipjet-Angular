@@ -608,7 +608,7 @@
                     <th style="width: 120px !important; text-align: right; padding-right: 10px !important; ">{{"Weight" | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Scale Weight'">
-                    <th *ngIf="packedItems.length > 0" style="width: 40px !important"></th>
+                    <th *ngIf="packedItems.length > 0" style="width: 80px !important"></th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Weight Units'">
                     <th style="width: 120px !important">{{"Weight Units" | translate }}</th>
@@ -669,12 +669,23 @@
                         </p-cellEditor>
                       </td>
                     </ng-container>
-                    <ng-container *ngSwitchCase="'getScaleweight'">
+                    <!-- <ng-container *ngSwitchCase="'getScaleweight'">
                       <td *ngIf="packedItems.length > 0" style="cursor: pointer;position: relative;right: 5px;"
                         (click)="triggerWeightScaleAPI(i)" pEditableColumn class="align-right">
                         <i class="pi pi-box" style="color: #888;"></i>
                       </td>
+                    </ng-container> -->
+                    <ng-container *ngSwitchCase="'getScaleweight'">
+                      <td 
+                        *ngIf="packedItems.length > 0" 
+                        style="cursor: pointer; position: relative; right: 22px; width: 80px;" 
+                        (click)="triggerWeightScaleAPI(i)" 
+                        pEditableColumn 
+                        class="align-right custom-td">
+                        <i class="pi pi-box custom-icon"></i>
+                      </td>
                     </ng-container>
+                    
                     <ng-container *ngSwitchCase="'WeightUnits'">
                       <td pEditableColumn>
                         <p-cellEditor>
@@ -1596,7 +1607,7 @@
     <div class="dialog-header">
       <div class="grid m-0">
         <div class="col-10 py-0">
-          <h4 class="mb-0">{{"Product Details" | translate }}</h4>
+          <h4 class="mb-0">Package Dimensions and weight</h4>
         </div>
         <div class="close-icon-container-small" (click)="this.displayPHDSolution = false">
           <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />

@@ -555,19 +555,27 @@
     <div class="form-group">
   <!-- Loop through checkboxes -->
   <div class="row mb-2" *ngFor="let checkbox of specialServicescheckboxes; let i = index">
-    <div class="col-12 d-flex align-items-center">
-      <!-- Checkbox with label on right -->
-      <p-checkbox 
-        [(ngModel)]="checkbox.selected" 
-        [disabled]="disableAllFieldsFlag"
-        [label]="checkbox.label" 
-        [value]="checkbox.id" 
-        class="mr-2"
-        (ngModelChange)="logChanges(i, checkbox.selected)">
-      </p-checkbox>
+    <div class="col-12">
+      <!-- Add a styled divider above "Customer Approval" -->
+      <ng-container *ngIf="checkbox.label === 'Customer Approval'">
+        <div class="custom-divider my-3"></div>
+      </ng-container>
+
+      <!-- Checkbox with label on the right -->
+      <div class="d-flex align-items-center">
+        <p-checkbox 
+          [(ngModel)]="checkbox.selected" 
+          [disabled]="disableAllFieldsFlag"
+          [label]="checkbox.label" 
+          [value]="checkbox.id" 
+          class="mr-2"
+          (ngModelChange)="logChanges(i, checkbox.selected)">
+        </p-checkbox>
+      </div>
     </div>
   </div>
 </div>
+
 
 
   </div>
@@ -1287,7 +1295,7 @@
 
 
 <p-sidebar [(visible)]="freightSubmission" [showCloseIcon]="false" showheader="false" [modal]="false"
-    [baseZIndex]="1000" position="right" [style]="{'width': '68%', 'height': '100vh','overflow':'hidden !important'}" styleClass="shipHistoryPopup">
+    [baseZIndex]="1000" position="right" [style]="{'width': '72%', 'height': '100vh','overflow':'hidden !important'}" styleClass="shipHistoryPopup">
 
     <ng-template pTemplate="header">
         <div #sidebarContent>

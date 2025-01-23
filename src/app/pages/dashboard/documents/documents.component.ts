@@ -34,6 +34,18 @@ export class DocumentsComponent implements OnInit {
     if(data)
     {
      this.shippingDocuments = data.shippingDocuments;
+     if(this.shipment.HeaderInfo.DocumentType === "Freight Quote Order")
+     {
+      let docs =  {
+        "docProvider": "EshipJet",
+        "contentType": "Bill of Lading",
+        "copiesToPrint": 1,
+        "docName": "1ZXXXXXXXXXXXXXXXX_20250123_152527593Z_PL.pdf",
+        "encodedLabel": "",
+        "docType": "PDF"
+    }
+       this.shippingDocuments.push(docs)
+     }
      this.mapSplitBtn();
      
     }
@@ -42,6 +54,18 @@ export class DocumentsComponent implements OnInit {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['shipment'] && this.shipment) {
       this.shippingDocuments = this.shipment.shippingDocuments;    
+      if(this.shipment.HeaderInfo.DocumentType === "Freight Quote Order")
+        {
+         let docs =  {
+           "docProvider": "EshipJet",
+           "contentType": "Bill of Lading",
+           "copiesToPrint": 1,
+           "docName": "1ZXXXXXXXXXXXXXXXX_20250123_152527593Z_PL.pdf",
+           "encodedLabel": "",
+           "docType": "PDF"
+       }
+       this.shippingDocuments.push(docs)
+      }
      this.mapSplitBtn();
     }
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue!=null) {
