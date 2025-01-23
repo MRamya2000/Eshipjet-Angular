@@ -55,9 +55,9 @@
 <div class="dialog-header">
     <div class="grid m-0">
       <div class="col-10 py-0">
-    <h4 class="mb-0" *ngIf="!isEditFlag && masterEditAccessFlag">Add Carrier</h4>
-    <h4 class="mb-0" *ngIf="isEditFlag && masterEditAccessFlag">Update Carrier</h4>
-    <h4 class="mb-0" *ngIf="!masterEditAccessFlag">View Carrier</h4>
+    <h4 class="mb-0" *ngIf="!isEditFlag && masterEditAccessFlag">{{ "Add Carrier" | translate }}</h4>
+    <h4 class="mb-0" *ngIf="isEditFlag && masterEditAccessFlag">{{ "Update Carrier" | translate }}</h4>
+    <h4 class="mb-0" *ngIf="!masterEditAccessFlag">{{ "View Carrier" | translate }}</h4>
 
   </div>
     <div class="close-icon-container-small" (click)="closeDialog()">
@@ -72,33 +72,33 @@
 
         <!-- Carrier ID -->
         <div class="form-group mb-3 me-4" style="flex: 1.2;">
-          <label class="col-form-label" for="CarrierId">Ship Method ID</label>
+          <label class="col-form-label" for="CarrierId">{{ "Ship Method ID" | translate }}</label>
           <input id="CarrierId" type="text" pInputText class="form-control" formControlName="CarrierId" />
         </div>
 
         <!-- Carrier Name -->
         <div class="form-group mb-3 me-4" style="flex: 1.2;">
-          <label class="col-form-label" for="CarrierName">Ship Method</label>
+          <label class="col-form-label" for="CarrierName">{{ "Ship Method" | translate }}</label>
           <input id="CarrierName" type="text" pInputText class="form-control" formControlName="CarrierName" maxlength="35"/>
         </div>
 
         <!-- Carrier Type -->
         <div class="form-group mb-3 me-4" style="flex: 1.2;">
-          <label class="col-form-label" for="CarrierType">Ship Method Type</label>
+          <label class="col-form-label" for="CarrierType">{{ "Ship Method Type" | translate }}</label>
           <p-dropdown id="CarrierType" formControlName="CarrierType" [options]="carriertypes"
             optionLabel="label" optionValue="value" placeholder="Select" class="custom-dropdown"filter="true" #shipMethodDropdown  (onHide)="shipMethodDropdown.filterValue=''" ></p-dropdown>
         </div>
 
         <!-- Carrier Coverage -->
         <div class="form-group mb-3 me-0" style="flex: 1.2;">
-          <label class="col-form-label" for="CarrierCoverage">Ship Method Coverage</label>
+          <label class="col-form-label" for="CarrierCoverage">{{ "Ship Method Coverage" | translate }}</label>
           <p-dropdown id="CarrierCoverage" formControlName="CarrierCoverage" [options]="carriercoverages"
             optionLabel="label" optionValue="value" placeholder="Select" class="custom-dropdown" filter="true" #shipMethodCoverageDropdown  (onHide)="shipMethodCoverageDropdown.filterValue=''"></p-dropdown>
         </div>
 
         <!-- Active Status -->
         <div class="form-group mb-3 ml-4">
-          <label class="col-form-label" for="IsActive">Status</label>
+          <label class="col-form-label" for="IsActive">{{ "Status" | translate }}</label>
           <br>
           <p-inputSwitch id="IsActive" formControlName="IsActive"></p-inputSwitch>
         </div>
@@ -109,12 +109,12 @@
       <ng-template pTemplate="header">
         <tr>
           <th style="display: none;">#</th>
-          <th>Service Name</th>
-          <th>Service Code</th>
-          <th>Service Coverage</th>
-          <th>Connection Type</th>
-          <th class="text-center">Status</th>
-          <th>Actions   <span (click)="addNewRow()" 
+          <th>{{ "Service Name" | translate }}</th>
+          <th>{{ "Service Code" | translate }}</th>
+          <th>{{ "Service Coverage" | translate }}</th>
+          <th>{{ "Connection Type" | translate }}</th>
+          <th class="text-center">{{ "Status" | translate }}</th>
+          <th>{{ "Actions" | translate }}   <span (click)="addNewRow()" 
             style="cursor: pointer; color: #000; margin-left: 20px; font-size: 10px; border: 1px solid #ddd; padding: 4px; padding-top: 10px;" 
             aria-label="Add Service">
         <i class="pi pi-plus" style="font-size: 1.5em;"></i>
@@ -156,7 +156,7 @@
           <div class="footer-save">
               <div class="row">
               <div class="col-6" style="display: flex; justify-content: flex-start;">
-              <button *ngIf="!isEditFlag" class="btn-default-css CancelBtn">Cancel</button>
+              <button *ngIf="!isEditFlag" class="btn-default-css CancelBtn">{{ "Cancel" | translate }}</button>
           </div>
           <div class="col-6" style="display: flex; justify-content: flex-end">
             <button class="btn-default-css btnSave" (click)="saveCarrier()" *ngIf="masterEditAccessFlag">{{formSubmitLabel}}</button>
@@ -177,7 +177,7 @@
   [(visible)]="carrierImport">
   <app-warning-popup></app-warning-popup>
   <ng-template pTemplate="header">
-      <span style="padding: 11px" class="font-semibold text-xl">Import Carrier</span>
+      <span style="padding: 11px" class="font-semibold text-xl">{{ "Import Carrier" | translate }}</span>
       <button
           type="button"
           class="p-button p-component p-button-icon-only"
@@ -193,11 +193,11 @@
   <div style="padding: 20px;height: 62vh;">
     <div class="row mb-3">
       <div class="col-md-6 d-flex align-items-center">
-          <label for="batchId" class="p-d-block">User ID</label>
+          <label for="batchId" class="p-d-block">{{ "User ID" | translate }}</label>
           <input id="batchId" type="text" pInputText  class="form-control" />
       </div>
       <div class="col-md-6 d-flex align-items-center">
-          <label for="description" class="p-d-block">Description</label>
+          <label for="description" class="p-d-block">{{"Description" | translate }}</label>
           <input id="description" type="text" pInputText  class="form-control" />
       </div>
       <!-- <div class="col-md-4 d-flex align-items-center">
@@ -216,19 +216,19 @@
         (onUpload)="onFileSelected($event)">
         <ng-template pTemplate="content">
             <div class="upload-area">
-                <span class="upload-instruction">Please drag and drop your CSV or Excel file here, and I'll take care of the rest!</span>
-                <button class="frieghtCancelBtn mt-4" (click)="fileUploadInput.click()">Select file</button>
+                <span class="upload-instruction">{{ "Please drag and drop your CSV or Excel file here, and I'll take care of the rest!" | translate }}</span>
+                <button class="frieghtCancelBtn mt-4" (click)="fileUploadInput.click()">{{"Select file" | translate }}</button>
                 <input type="file" accept=".xlsx" #fileUploadInput style="display: none;" (change)="onFileSelected($event)" />
             </div>
         </ng-template>
     </p-fileUpload>
-    <button class="frieghtCancelBtn mt-5" (click)="downloadTemplate()">Download Sample</button>
+    <button class="frieghtCancelBtn mt-5" (click)="downloadTemplate()">{{"Download Sample" | translate }}</button>
 
     <div *ngIf="carrierDetails?.length > 0" class="row mt-4">
-      <span>Total {{carrierDetails?.length}} orders will be imported</span>
+      <span>{{"Total" | translate }} {{carrierDetails?.length}} {{"orders will be imported" | translate }}</span>
     </div>
     <div *ngIf="ErrorfromExcel" class="row mt-4">
-      <span style="color: red;font-weight: 700;"> {{errorMessage}}  </span>
+      <span style="color: red;font-weight: 700;"> {{errorMessage | translate }}  </span>
     </div>
 </div>
 </div>
@@ -241,7 +241,7 @@
   </div>
   <div class="flex"></div>
   <div class="flex">
-      <button (click)="finishImport()" class="frieghtReviewBtn">Finish Importing
+      <button (click)="finishImport()" class="frieghtReviewBtn">{{"Finish Importing" | translate }}
       </button>
   </div>
 </div>

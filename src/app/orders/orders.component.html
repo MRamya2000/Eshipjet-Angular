@@ -189,10 +189,10 @@
 
         <div class="button-container apply-div pr-3 pt-2">
           <div class="footer-reset pr-4">
-            <p-button type="button" label="Reset" (click)="resetFilter()"></p-button>
+            <p-button type="button" [label]="'Reset' | translate" (click)="resetFilter()"></p-button>
           </div>
           <div class="footer-apply">
-            <p-button type="button" label="Apply" (click)="applyFilter(true)"></p-button>
+            <p-button type="button" [label]="'Apply' | translate" (click)="applyFilter(true)"></p-button>
           </div>
         </div>
       </div>

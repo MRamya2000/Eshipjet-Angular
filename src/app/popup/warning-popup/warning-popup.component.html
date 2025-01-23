@@ -38,7 +38,7 @@
     <div class="dialog-header">
       <div class="grid m-0">
           <div class="col-10 py-0">
-              <h4 class="mb-0">Warning</h4>
+              <h4 class="mb-0">{{"Warning" | translate }}</h4>
           </div>
           <div class="col-2 py-0 text-right">
               <img src="../../../../assets/images/close-icon.png" class="close-icon" (click)="isPopupVisible = false" />
@@ -51,10 +51,10 @@
       </div>
       <div class="flex justify-content-center font-medium text-lg  mt-4 m-3">
         <i class="pi pi-info-circle text-lg mt-1 mr-2 p-confirm-dialog-icon warnicon"></i>
-        <div class="mt-0 warningMessage">{{ message }}</div>
+        <div class="mt-0 warningMessage">{{ message | translate }}</div>
       </div>
       <hr />
-      <button  class="btnWarning btnOk" (click)="clearWarnings()">OK</button>
+      <button  class="btnWarning btnOk" (click)="clearWarnings()">{{"OK" | translate }}</button>
     </div>
   </p-dialog>
 

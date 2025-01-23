@@ -16,7 +16,7 @@
     </div>
 
     <div style="margin-top: 10px;height: 324px !important;overflow: auto !important;">
-      <p-checkbox class="pb-3 pt-2" [(ngModel)]="selectAll" label="Select All"  [binary]="true"
+      <p-checkbox class="pb-3 pt-2" [(ngModel)]="selectAll" [label]="'Select All' | translate"  [binary]="true"
       (onChange)="SelectAll($event.checked)"></p-checkbox>
       <div *ngFor="let col of filteredColumns">
         <p-checkbox class="pb-3" [ngClass]="col.class" [(ngModel)]="col.visible" [label]="col.header | translate" [binary]="true"></p-checkbox>

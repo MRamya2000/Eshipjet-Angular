@@ -183,10 +183,10 @@
       <div class="d-flex p-fluid justify-content-end pr-3 pt-2">
         <div class="flex flex-end">
           <div class="p-d-flex footer-reset pr-4">
-            <p-button styleClass="text-primary" label="Reset" (click)="resetFilter()"></p-button>
+            <p-button styleClass="text-primary" [label]="'Reset' | translate" (click)="resetFilter()"></p-button>
         </div>
             <div class="p-d-flex footer-apply">
-                <p-button  label="Apply" (click)="applyFilter(true)"></p-button> 
+                <p-button  [label]="'Apply' | translate" (click)="applyFilter(true)"></p-button> 
             </div>
         </div>
       </div>
@@ -462,13 +462,13 @@
       <div class="flex justify-content-left">
           <div class="p-1">
               <div class="p-d-flex p-ai-center">
-                  <p-button styleClass="bg-gray-50 shadow-1 text-primary" label="Cancel"></p-button>
+                  <p-button styleClass="bg-gray-50 shadow-1 text-primary" [label]="'Cancel' | translate "></p-button>
               </div>
           </div>
       </div>
       <div class="p-2">
           <div class="p-d-flex p-ai-center">
-              <p-button styleClass="bg-green-600 text-white" label="Generate Manifest" ></p-button>
+              <p-button styleClass="bg-green-600 text-white" [label]="'Generate Manifest' | translate " ></p-button>
           </div>
       </div>
   </div>

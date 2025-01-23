@@ -28,6 +28,7 @@ import { UtilityService } from '../utils/Utility';
 import { SharedService } from '../services/ship-now/shared.service';
 import moment from 'moment';
 import Swal from 'sweetalert2';
+import { TranslatePipe } from '../common/pipes/translate.pipe';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -40,7 +41,7 @@ export interface DropdownOption {
   selector: 'ship-request-modal',
   templateUrl: './ship-request-modal.component.html',
   styleUrls: ['./ship-request-modal.component.scss'],
-  providers: [MessageService, ConfirmationService, DatePipe],
+  providers: [MessageService, ConfirmationService, DatePipe, TranslatePipe],
 })
 export class ShipRequestModalComponent implements AfterContentInit {
   @ViewChild('dt1') dt: any;
@@ -492,13 +493,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   saveOptions = [
     {
-      label: 'Save and New',
+      label: this.translatePipe.transform('Save and New'),
       command: () => {
         this.saveNew();
       },
     },
     {
-      label: 'Save and Close',
+      label: this.translatePipe.transform('Save and Close'),
       command: () => {
         this.saveClose();
       },
@@ -612,7 +613,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private shipmentGeneratePDFService: ShipmentGeneratePDFService,
     private zIndexService: ZIndexService,
     private UtilityServices: UtilityService,
-    private sharedService : SharedService
+    private sharedService : SharedService,
+    private translatePipe : TranslatePipe
 
   ) {
 
