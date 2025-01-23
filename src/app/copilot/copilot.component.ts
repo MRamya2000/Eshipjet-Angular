@@ -993,7 +993,7 @@ export class CopilotComponent
           excludedWords.forEach(({ word, index }) => {
             this.translatedWords.splice(index, 0, word); // Insert the excluded word at the correct position
           });
-          this.translatedText = this.translatedWords.join(' ');
+          this.translatedText = this.translatedWords.join(' ').toLowerCase();
         } catch (error) {
           console.error('Error in translating language:', error);
           this.messages.push({
@@ -1003,6 +1003,8 @@ export class CopilotComponent
           });
           return; // Stop further processing if translation fails
         };
+      }else{
+        this.translatedText = this.value;
       }
       this.isInputGroupWrapper = false;
       this.showLogo = false;

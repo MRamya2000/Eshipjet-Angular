@@ -681,12 +681,14 @@ export class CopilotchatbotService {
 
     const nodeEndpoint: string = `${environment.serviceapiUrl}/`;
     const carrierEndpoint: string = `${environment.scpapiurl}/`;
+    const env: string = `${environment.env}`;
     const token: any = window.sessionStorage.getItem('X-Token');
 
     const body = {
       question,
       node_endpoint: nodeEndpoint, // Node endpoint
       carrier_endpoint: carrierEndpoint, // Carrier endpoint
+      environment:env,
       'X-Token': token, // Token passed as part of the request body if needed
       document_number: this.labelId,
       "location_id":this.copilotUtilityService.locationId
