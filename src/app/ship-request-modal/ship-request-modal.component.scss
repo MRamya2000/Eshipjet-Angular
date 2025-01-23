@@ -1780,3 +1780,9 @@ span.p-button-icon.pi.pi-times {
 .p-dialog-content {
   padding: 20px;
 }
+
+.custom-divider {
+  border-top: 1.4px solid #8d8d8d !important; /* Darker color for the divider */
+  width: 100%; /* Full width */
+  margin: 0 auto; /* Center alignment */
+}

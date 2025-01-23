@@ -70,7 +70,7 @@
         <th>Quantity</th>
         <th>Dimensions</th>
         <th>Weight</th>
-        <th>View Image</th>
+        <th  style="text-align: center;">View Image</th>
       </tr>
     </thead>
     <tbody>
@@ -78,11 +78,11 @@
         <td>{{ i + 1 }}</td>
         <td>{{ item.ProductNo }}</td>
         <td>{{ item.Description }}</td>
-        <td>{{ item.Quantity }}</td>
-        <td>{{ item.Dimension }}</td>
-        <td>{{ item.UnitWeight }}</td>
-        <td style="cursor: pointer;">
-          <span (click)="openImageModal('https://mir-s3-cdn-cf.behance.net/project_modules/fs/d47d6956723845.59b9a94842963.jpg')" class="view-image-icon">👁️</span>
+        <td style="text-align: right;">{{ item.Quantity }}</td>
+        <td  style="text-align: right;">{{ item.Dimension }}</td>
+        <td  style="text-align: right;">{{ item.UnitWeight }}</td>
+        <td style="cursor: pointer;text-align: center;">
+          <span (click)="openImageModal(item.ImageUrl)" class="view-image-icon">👁️</span>
         </td>
       </tr>
     </tbody>
@@ -304,11 +304,11 @@
               <td>{{ i + 1 }}</td>
               <td>{{ item.ProductNo }}</td>
               <td>{{ item.Description }}</td>
-              <td>{{ item.Quantity }}</td>
-              <td>{{ item.Dimension }}</td>
-              <td>{{ item.UnitWeight }}</td>
-              <td style="cursor: pointer;">
-                <span (click)="openImageModal('https://mir-s3-cdn-cf.behance.net/project_modules/fs/d47d6956723845.59b9a94842963.jpg')" class="view-image-icon">👁️</span>
+              <td  style="text-align: right;">{{ item.Quantity }}</td>
+              <td  style="text-align: right;">{{ item.Dimension }}</td>
+              <td  style="text-align: right;">{{ item.UnitWeight }}</td>
+              <td style="cursor: pointer;text-align: center;">
+                <span (click)="openImageModal(item.ImageUrl)" class="view-image-icon">👁️</span>
               </td>
             </tr>
           </tbody>
@@ -322,7 +322,7 @@
         <input 
           id="totalDeclaredValue" 
           type="text" 
-          value="$ 4,23,544" 
+          value="$ 640,000" 
           disabled 
           style="font-weight: bold; background-color: light-gray; color: #333; text-align: left;padding:5px;margin: 20px 0px 30px 0px;"
         />
@@ -380,11 +380,11 @@
               type="number" 
               id="published-freight" 
               formControlName="publishedFreight"
-              placeholder="Enter total published freight" 
+           
               (input)="calculateTotalFreight()"
               [ngClass]="{'highlight': freightForm.get('publishedFreight').invalid && freightForm.get('publishedFreight').touched}"
               style="width: 100%; padding: 5px; font-size: 14px; border: 1px solid #156082; border-radius: 4px;  font-size: 16px !important;
-              height: 38px !important">
+              height: 38px !important;text-align: right;;">
             
             <!-- Error message for published freight -->
             <!-- <div *ngIf="freightForm.get('publishedFreight').touched && freightForm.get('publishedFreight').invalid" style="color: red; font-size: 12px;">
@@ -397,16 +397,19 @@
           <div class="d-flex align-items-center" style="margin-bottom: 15px;">
             <label for="discount-percentage" style="display: block; font-size: 14px; width: 400px;">Total Discount %:</label>
             <input 
+            
               type="number" 
               pInputText
+              min="0"
+              max="100"
               id="discount-percentage" 
               formControlName="discountPercentage"
-              placeholder="Enter total discount percentage" 
+              (input)="validateDiscount($event)"
               [pattern]="discountPattern" 
               (input)="calculateTotalFreight()"
               [ngClass]="{'highlight': freightForm.get('discountPercentage').invalid && freightForm.get('discountPercentage').touched}"
               style="width: 100%; padding: 5px;border: 1px solid #156082; border-radius: 4px;  font-size: 16px !important;
-              height: 38px !important">
+              height: 38px !important;text-align: right;;">
             
             <!-- Error message for discount percentage -->
             <!-- <div *ngIf="freightForm.get('discountPercentage').touched && freightForm.get('discountPercentage').invalid" style="color: red; font-size: 12px;">
@@ -423,11 +426,35 @@
               type="text" 
               pInputText
               id="total-freight" 
-              [value]="totalFreight"
+              [value]="totalFreight | number:'1.2-2'"
               placeholder="Total freight will be calculated" 
               disabled 
               style="width: 100%; padding: 5px; font-size: 14px; border: 1px solid #156082; border-radius: 4px;  font-size: 16px !important;
-              height: 38px !important;font-weight: 700;">
+              height: 38px !important;font-weight: 700;text-align: right;;">
+          </div>
+        </div>
+        <div style="width: 35%; margin-right: 10px;">
+          <h4 class="mobile-bottom" style="text-decoration: bold; margin-bottom: 20px;"><b>Freight Transit in (Days)</b></h4>
+    
+          <!-- Total Published Freight -->
+          <div style="margin-bottom: 15px;" class="d-flex align-items-center">
+            <label for="published-freight" style="display: block; font-size: 14px; width: 400px;">Total Number of Days :</label>
+            <input 
+              pInputText
+              type="number" 
+              id="published-freight" 
+              formControlName="transistDays"
+              
+              (input)="calculateTotalFreight()"
+              [ngClass]="{'highlight': freightForm.get('transistDays').invalid && freightForm.get('transistDays').touched}"
+              style="width: 100%; padding: 5px; font-size: 14px; border: 1px solid #156082; border-radius: 4px;  font-size: 16px !important;
+              height: 38px !important;text-align: right;">
+            
+            <!-- Error message for published freight -->
+            <!-- <div *ngIf="freightForm.get('publishedFreight').touched && freightForm.get('publishedFreight').invalid" style="color: red; font-size: 12px;">
+              <div *ngIf="freightForm.get('publishedFreight').hasError('required')">This field is required.</div>
+              <div *ngIf="freightForm.get('publishedFreight').hasError('min')">Value must be greater than or equal to 0.</div>
+            </div> -->
           </div>
         </div>
   

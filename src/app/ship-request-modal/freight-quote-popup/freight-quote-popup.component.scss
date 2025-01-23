@@ -151,3 +151,11 @@ td {
 .default-status {
   color: #5A5C68; /* Default color if no match */
 }
+
+.highlight {
+  background-color: #ffeb3b; /* Light yellow background */
+  font-weight: bold; /* Make text bold for emphasis */
+  color: #000; /* Black text for contrast */
+  border-radius: 4px; /* Optional: rounded edges */
+  padding: 5px; /* Optional: inner padding */
+}

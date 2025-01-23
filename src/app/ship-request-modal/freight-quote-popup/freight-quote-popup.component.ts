@@ -57,6 +57,14 @@ export class FreightQuotePopupComponent implements OnInit {
       style: { textAlign: 'left', width: '150px' },
     },
     {
+      field: 'totalTransistDays',
+      header: 'Transit Days',
+      sortable: true,
+      editable: false,
+      type: 'text',
+      style: { textAlign: 'left', width: '150px' },
+    },
+    {
       field: 'quoteStatus',
       header: 'Quote Status',
       sortable: true,
@@ -74,6 +82,8 @@ export class FreightQuotePopupComponent implements OnInit {
     // Check if all rows are selected and update selectAllChecked flag
     this.selectAllChecked = this.data.every((row) => row.selected);
     console.log(this.specialInstructions);
+    console.log(this.data);
+
 
     // Log to verify the selection state
     // console.log('selectAllChecked onInit:', this.selectAllChecked);
@@ -152,7 +162,7 @@ toggleSelectAll(isChecked: boolean) {
     "Received": "received-status",
     "Approved": "approved-status",
     "Rejected": "rejected-status",
-    "Sent for Manager Approval": "sent-for-manager-approval",
+    "Sent for Shipper Approval": "sent-for-manager-approval",
     "Sent for Customer Approval": "sent-for-customer-approval"
   };
   
@@ -272,5 +282,13 @@ receiveData(data: any) {
   //   }
   //   console.log('Filtered Columns:', this.filteredColumns); // Debugging
   // }
+
+  selectClickAll(event: FocusEvent): void {
+    setTimeout(() => {
+      const inputElement = event.target as HTMLInputElement;
+      inputElement.select();
+    }, 0); // Adding a slight delay ensures it works with dynamically rendered inputs
+  }
+  
 }
 

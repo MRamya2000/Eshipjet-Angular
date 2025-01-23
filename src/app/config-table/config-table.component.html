@@ -207,7 +207,7 @@
             </p-splitButton>
 
             <p-splitButton 
-            *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Open' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Manager Approval Pending' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Customer Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Manager Approval') && 
+            *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Open' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Manager Approval Pending' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Customer Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Manager Approval' ||  shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Shipper Approval') && 
                       shipRequest.isOpenStatus && 
                       shipRequest.HeaderInfo?.DocumentType === 'Freight Quote Order'"  
             class="bg-none actionbtn"
@@ -254,7 +254,7 @@
   </div>
 
 
-  <p-sidebar position="right" [dismissible]="false" [style]="{'width': '35%', 'height': '101vh', 'margin-top': '-5rem'}" 
+  <p-sidebar position="right" [dismissible]="false" [style]="{'width': '45%', 'height': '101vh', 'margin-top': '-5rem'}" 
   [showCloseIcon]="false" showheader="false" [modal]="false" [(visible)]="displaySidebarNotes">
    
   <ng-template pTemplate="header">
