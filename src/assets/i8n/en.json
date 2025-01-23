@@ -1012,11 +1012,45 @@
     "Update Carrier Configuration": "Update Carrier Configuration",
     "View Carrier Configuration": "View Carrier Configuration",
 
-    
-
-    
-
-   
-
-    
-}    
+    "Cost:" : "Cost:",
+    "Good morning": "Good morning",
+    "Good Afternoon": "Good Afternoon",
+    "Good Evening": "Good Evening",
+    "I'm ready for the task": "I'm ready for the task",
+    "Details found for": "Details found for",
+    "Show all Shipments":"Show All Shipments",
+    "Country Wise Shipments":"Country Wise Shipments",
+    "Orders with Open Status":"Orders with Open Status",
+    "show me country wise shipments":"show me country wise shipments",
+    "show orders with open status":"show orders with open status",
+    "show all shipments":"show all shipments",
+    "ShipperCopilot can perform cartonization and autopack for delivery number":"ShipperCopilot can perform cartonization and autopack for delivery number",
+    "but I am unable to proceed as I could not find the associated order.":"but I am unable to proceed as I could not find the associated order.",
+    "I am unable to perform the pack and ship process for delivery number":"I am unable to perform the pack and ship process for delivery number",
+    "has been processed and shipped by ShipperCopilot":"has been processed and shipped by ShipperCopilot",
+    "Shipment Processed Successfully":"Shipment Processed Successfully",
+    "I am unable to perform rate shopping for order":	"I am unable to perform rate shopping for order",
+    "Rate shopping for Delivery" :	"Rate shopping for Delivery" ,
+    "Invalid Doc Number":	"Invalid Doc Number",
+    "as I could not locate the necessary details.":	"as I could not locate the necessary details.",
+    "provided by ShipperCopilot offered optimal recommendations.":	"provided by ShipperCopilot offered optimal recommendations.",
+    "Shipping process started":	"Shipping process started",
+    "I cannot find any company with the name"	:"I cannot find any company with the name",
+    "please enter the full name.":	"please enter the full name.",
+    "In total":	"In total",
+    "orders were processed":"orders were processed",
+    "label(s) were generated successfully by ShipperCopilot, and":	"label(s) were generated successfully by ShipperCopilot, and",
+    "label(s) failed.":	"label(s) failed.",
+    "Unfortunately no labels were generated": 	"Unfortunately no labels were generated" ,
+    "You can download or print the label from below":	"You can download or print the label from below",
+    "There was an error processing your request. Please try again later.":	"There was an error processing your request. Please try again later.",
+    "DELIVERY_PROCESSED": "Delivery {{docno}} has been processed and shipped by ShipperCopilot",
+    "Order Status: Shipped":"Order Status: Shipped",
+    "Invalid Entry":"Invalid Entry",
+    "Error processing your request.":"Error processing your request.",
+    "Sorry, I could not understand your query.":"Sorry, I could not understand your query.",
+    "No Tracking Details":"No Tracking Details",
+    "In Days"	:"In Days",
+    "Published Rate"	: "Published Rate",
+    "Discount Rate"	:"Discount Rate"
+}
