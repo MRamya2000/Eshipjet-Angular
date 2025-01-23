@@ -513,6 +513,11 @@ export class ShipNowComponent {
       this.checkStatus = data?.HeaderInfo?.Status;
       this.voidPayload = this.constructVoidPayload(carrierDetails, packages);
       this.VoidShipmentPayload = { "DocumentNumber": data?.HeaderInfo?.DocumentNumber, "Status": "Cancelled", "ShipmentId": data?.id }
+      if(data?.CarrierDetails?.CarrierType.toLowerCase() == 'other'){
+        if(data?.ShipmentLevelSpecialServices?.FreightApprovalStatus != 'Approved' && data?.ShipmentLevelSpecialServices?.ApproveFreight == 'Yes'){
+          this.shipNowBtnFlag = false;
+        }
+      }
     } catch (err) {
       console.log(err);
     }
