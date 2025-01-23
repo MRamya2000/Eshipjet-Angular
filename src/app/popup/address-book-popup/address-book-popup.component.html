@@ -31,7 +31,6 @@
     <!-- Display table only if data is available -->
     <p-table
       [value]="displayedArray"
-      [columns]="addressbookcols"
       [style]="{ width: '100%' }"
       [scrollable]="true"
       responsiveLayout="stack"
@@ -43,20 +42,25 @@
       scrollable="true"
       [scrollHeight]="'85%'"
     >
-      <ng-template pTemplate="header" let-columns>
+      <ng-template pTemplate="header">
         <tr class="header-border">
           <th style="width: 40px"></th>
           <!-- <th alignFrozen="left" pFrozenColumn [frozen]="true">Select</th> -->
-          <ng-template ngFor let-col [ngForOf]="columns">
+          <ng-container *ngFor="let col of colConfigFinalColumns;  let i = index">
             <th pSortableColumn="{{ col.fieldName }}">
               {{ col.header | titlecase | translate
               }}<p-sortIcon field="{{ col.fieldName }}"></p-sortIcon>
             </th>
-          </ng-template>
+          </ng-container>
+          <th style="width: 50px">
+            <app-col-config  [columns]="addressbookcols" [mandatoryColumns]="mandatoryColumns"
+            (finalColumns)="columnConfigData($event)" [ConfigKey]="'AddressBookPopup'"></app-col-config>
+          </th>
+         
         </tr>
       </ng-template>
 
-      <ng-template pTemplate="body" let-rowData let-columns="columns">
+      <ng-template pTemplate="body" let-rowData>
         <tr (click)="selectAddress(rowData)" class="table-row-border">
           <td>
             <p-radioButton
@@ -70,9 +74,9 @@
           <button pButton type="button" icon="pi pi-check" iconPos="left" class="p-button-rounded p-button-sm"
                   (click)="selectAddress(rowData)"></button>
         </td> -->
-          <ng-template ngFor let-col [ngForOf]="columns" let-i="index">
+          <ng-container *ngFor="let col of colConfigFinalColumns">
             <td>{{ rowData[col.fieldName] | translate }}</td>
-          </ng-template>
+          </ng-container>
         </tr>
       </ng-template>
     </p-table>
