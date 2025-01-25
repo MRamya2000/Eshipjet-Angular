@@ -2,13 +2,6 @@ import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ERPSHIPService } from '../erpship.service';
 import { ChangeDetectorRef } from '@angular/core';
-import { saveAs } from 'file-saver-es';
-import {
-  FormGroup,
-  FormControl, 
-  ValidatorFn,
-  Validators,
-} from '@angular/forms';
 import { ShipRequestToShipNowService } from '../services/ship-now/shiprequesttoshipnow.service';
 import { OverlayPanel } from 'primeng/overlaypanel';
 import { ColumnConfigService } from '../services/column-config-service';
@@ -16,9 +9,9 @@ import { MessageService } from 'primeng/api';
 import { StorageService } from '../services/storage.service';
 import { UserDataService } from '../services/user-data.service';
 import { CookieService } from 'ngx-cookie-service';
-interface ModuleConfig {
-  [key: string]: string[]; 
-}
+import { SharedService } from '../services/ship-now/shared.service';
+import { ConfirmPopupComponent } from '../popup/confirm-popup/confirm-popup.component';
+
 @Component({
   selector: 'app-routing-guide',
   templateUrl: './routing-guide.component.html',
@@ -26,6 +19,7 @@ interface ModuleConfig {
 })
 export class RoutingGuideComponent {
   @ViewChild('ot') overlayPanel: OverlayPanel;
+  @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
   first = 0;
   rows = 50;
   isDataLoaded: boolean = false;
@@ -54,56 +48,8 @@ export class RoutingGuideComponent {
 
   columns = [
     {
-      header: 'Routing Rule Name',
-      fieldName: 'HeaderInfo.DocumentNumber',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'Created Date',
-      fieldName: 'HeaderInfo.CreatedDate',
-      fieldType: 'Date',
-      editable: false,
-      visible: true,
-      datatype: 'date',
-    },
-    {
       header: 'Applicable Days',
-      fieldName: 'HeaderInfo.ApplicableDays',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'date',
-    },
-    {
-      header: 'Active From Date',
-      fieldName: 'HeaderInfo.ActiveFromDate',
-      fieldType: 'Date',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'Active To Date',
-      fieldName: 'HeaderInfo.AtiveToDate',
-      fieldType: 'Date',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'Carrier Name',
-      fieldName: 'CarrierDetails.Carrier',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: true,
-      datatype: 'string',
-    },
-    {
-      header: 'Service Name',
-      fieldName: 'ServiceName',
+      fieldName: 'Header.applicableDays',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
@@ -111,57 +57,113 @@ export class RoutingGuideComponent {
     },
     {
       header: 'Priority',
-      fieldName: 'HeaderInfo.Status',
+      fieldName: 'Header.priority',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'date',
+    },
+    {
+      header: 'Active From Date',
+      fieldName: 'Header.activeFrom',
+      fieldType: 'Date',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'Active To Date',
+      fieldName: 'Header.activeTo',
+      fieldType: 'Date',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'From City',
+      fieldName: 'ShipFrom.fromCity',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
       datatype: 'string',
     },
     {
-      header: 'Status',
-      fieldName: 'HeaderInfo.Status',
+      header: 'From Region',
+      fieldName: 'ShipFrom.fromRegion',
       fieldType: 'Textbox',
       editable: false,
       visible: true,
       datatype: 'string',
     },
     {
-      header: 'Ship To Contact',
-      fieldName: 'ShipTo.CONTACT',
+      header: 'From State',
+      fieldName: 'ShipFrom.fromState',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'From Min Zip',
+      fieldName: 'ShipFrom.fromMinZip',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'string',
+    },
+    {
+      header: 'From Max Zip',
+      fieldName: 'ShipFrom.fromMaxZip',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
     },
     {
-      header: 'Ship To Company',
-      fieldName: 'ShipTo.COMPANY',
+      header: 'From Country',
+      fieldName: 'ShipFrom.fromCountry',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
     },
-    
-   
+
+
     {
-      header: 'Ship To Address Line 1',
-      fieldName: 'ShipTo.ADDRESS_LINE1',
-      fieldType: 'Textbox',
-      editable: false,
-      visible: false,
-      datatype: 'string',
-    },
-    {
-      header: 'Ship To City',
-      fieldName: 'ShipTo.CITY',
+      header: 'To City',
+      fieldName: 'ShipTo.toCity',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
     },
     {
-      header: 'Ship To State',
-      fieldName: 'ShipTo.STATE',
+      header: 'To Region',
+      fieldName: 'ShipTo.toRegion',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'To State',
+      fieldName: 'ShipTo.toState',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Ship To Min Zip',
+      fieldName: 'ShipTo.toMinZip',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Ship To Max Zip',
+      fieldName: 'ShipTo.toMaxZip',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
@@ -169,60 +171,147 @@ export class RoutingGuideComponent {
     },
     {
       header: 'Ship To Country',
-      fieldName: 'ShipTo.COUNTRY',
+      fieldName: 'ShipTo.toCountry',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
     },
     {
-      header: 'Ship To Zipcode',
-      fieldName: 'ShipTo.ZIPCODE',
+      header: 'Shipping Point',
+      fieldName: 'ShipmentCritieria.shippingPoint',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
     },
     {
-      header: 'Ship To Phone',
-      fieldName: 'ShipTo.PHONE',
+      header: 'vendor Id',
+      fieldName: 'ShipmentCritieria.vendorId',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
     },
     {
-      header: 'Ship To Email',
-      fieldName: 'ShipTo.EMAIL',
+      header: 'ship To Plant Id',
+      fieldName: 'ShipmentCritieria.shipToPlantId',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
     },
     {
-      header: 'Requester Name',
-      fieldName: 'HeaderInfo.CreatedUser',
+      header: 'Customer Id',
+      fieldName: 'ShipmentCritieria.customerId',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    }, {
+      header: 'Service Level',
+      fieldName: 'ShipmentCritieria.serviceLevel',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    }, {
+      header: 'Bill To Contact',
+      fieldName: 'BillingDetails.billToContact',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    }, {
+      header: 'Bill To Address1',
+      fieldName: 'BillingDetails.billToAddress1',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    }, {
+      header: 'Bill To City',
+      fieldName: 'BillingDetails.billToCity',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    }, {
+      header: 'Bill To State',
+      fieldName: 'BillingDetails.billToState',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    }, {
+      header: 'Bill To Country',
+      fieldName: 'BillingDetails.billToCountry',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    }, {
+      header: 'Bill To Zip',
+      fieldName: 'BillingDetails.billToZip',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    }, {
+      header: 'Bill To Phone',
+      fieldName: 'BillingDetails.billToPhone',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    }, {
+      header: 'Bill To Company',
+      fieldName: 'BillingDetails.billToCompany',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
     },
     {
-      header: 'Connected To',
-      fieldName: 'HeaderInfo.FeederSystem',
+      header: 'Created By',
+      fieldName: 'CreatedUser',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
     },
     {
-      header: 'Order Type',
-      fieldName: 'HeaderInfo.DocumentType',
+      header: 'Updated By',
+      fieldName: 'UpdatedUser',
       fieldType: 'Textbox',
       editable: false,
       visible: false,
       datatype: 'string',
-    }
+    },
+    {
+      header: 'Created Date',
+      fieldName: 'CreatedDate',
+      fieldType: 'Date',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Updated Date',
+      fieldName: 'UpdatedDate',
+      fieldType: 'Date',
+      editable: false,
+      visible: false,
+      datatype: 'string',
+    },
+    {
+      header: 'Status',
+      fieldName: 'Header.statusRuleType',
+      fieldType: 'Textbox',
+      editable: false,
+      visible: true,
+      datatype: 'date',
+    },
   ];
   progressDetails: any = {
     pageTitle: 'Routing Guide',
@@ -230,7 +319,7 @@ export class RoutingGuideComponent {
     isButtonAvl: true,
   };
   isProgressDataAvl: boolean = false;
-  
+
   postColumns: any[] = [];
   mandatoryColumns = [
     'Routing Rule Name',
@@ -238,13 +327,15 @@ export class RoutingGuideComponent {
     'Applicable Days',
     'Active From Date',
     'Active To Date',
-    'Carrier Name',
-    'Service Name',
     'Priority',
-    'Status'    
+    'Status'
   ];
   finalColumns: any;
-  ConfigKey='routingguide';
+  ConfigKey = 'routingguide';
+  requiredRoutingDataBackup: any;
+  thumbnailStatusOptions: any;
+  locationMasterData: any;
+  requiredRoutingData: any;
 
 
   constructor(
@@ -252,181 +343,73 @@ export class RoutingGuideComponent {
     private xfservice: ERPSHIPService,
     private cdr: ChangeDetectorRef,
     private rowDataService: ShipRequestToShipNowService,
-    private columnConfigService: ColumnConfigService,
-    private messageService: MessageService,
-    private storageService : StorageService,
-    private userContext : UserDataService,
+    private userContext: UserDataService,
     private cookieService: CookieService,
-
+    private sharedService: SharedService
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
     this.xfservice.processAuth().subscribe(
-      (data) => {},
+      (data) => { },
       (error) => {
         console.log('No token found');
         this.router.navigate(['']);
       }
     );
   }
-  viewShipRequest(shipRequest) {
-    this.router.navigate(['/home/shiprequestmodal', 'View-' + shipRequest.id]);
-  }
-  viewShipNow(shipRequest) {
-    shipRequest.isFooterEnabled = false;
-    this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
-    this.rowDataService.setShipFromData(shipRequest);
-    this.router.navigate(['/home/shipnow'], {
-      state: { data: JSON.stringify(shipRequest) },
-    });
-  }
-  //Action from Table
-  edit(shipRequest) {
-    this.router.navigate(['/home/shiprequestmodal', shipRequest.id]);
-    throw new Error('Method not implemented.');
-  }
-  status(shipRequest) {
-    throw new Error('Method not implemented.');
-  }
-  copy(shipRequest) {
-    this.router.navigate(['/home/shiprequestmodal', 'COPY-' + shipRequest.id]);
-  }
-  delete(shipRequest) {
-    console.log('delete functionality ');
-  }
-  print(shipRequest) {
-    console.log('delete functionality ');
-  }
 
-  ship(shipRequest) {
-    console.log("issue",shipRequest);
-    this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
-    this.rowDataService.setFromURLData('shiprequest');
-    this.rowDataService.setShipFromData(shipRequest);
-    this.router.navigate(['/home/shipnow'], {
-      state: { data: JSON.stringify(shipRequest) },
-    });
-  }
 
-  generateOpenItems = (shipRequest) => {
+  generateItems = (record) => {
     // this.cdr.detectChanges();
     return [
-      {
-        label: 'View',
-        command: () => {
-          this.viewShipRequest(shipRequest);
-        },
-      },
-      {
-        label: 'Edit',
-        command: () => {
-          this.edit(shipRequest);
-        },
-      },
-      {
-        label: 'Copy',
-        command: () => {
-          this.copy(shipRequest);
-        },
-      },
       {
         label: 'Delete',
         command: () => {
-          this.delete(shipRequest);
+          this.ConfirmPopup(record);
         },
-      },
-      {
-        label: 'Print',
-        command: () => {
-          this.print(shipRequest);
-        },
-      },
-    ];
-  };
-
-  generateItems = (shipRequest) => {
-    // this.cdr.detectChanges();
-    return [
-      {
-        label: 'Copy',
-        command: () => {
-          this.copy(shipRequest);
-        },
-      },
-      {
-        label: 'Print',
-        command: () => {
-          this.print(shipRequest);
-        },
-      },
+      }
     ];
   };
   columnConfig: any;
   userId: string;
   countVisibleTrue: number = 0;
-  locationData : any;
+  locationData: any;
   openRecordsCount
   cancelledRecordsCount
   shippedRecordsCount
-  documentCountList :any;  
+  documentCountList: any;
   thumbnailDetails: any;
-  RoutingRules:any;
-  arrayData:any;
+  RoutingRules: any;
+  arrayData: any;
   ngOnInit(): void {
     console.log(this.userId);
-   // this.locationData = this.storageService.getItem('data');
-    // Call the service method to post the column conf
-    const payload = {
-      "locationid": JSON.parse(this.cookieService.get('role'))?.LocationId,
-      "formname":"shiprequest",
-      "type":"modules",
-      "defaultmodules": [
-        'shipmentstatuses'
+    // const payload = {
+    //   filters: {
+    //     "locationid": JSON.parse(this.cookieService.get('role'))?.LocationId,
+    //     "rowstart": 0,
+    //     "rowend": 50,
+    //   },
+    // };
 
-      ]
-    }
-
-
-    const totalCount = 0;
-    const activeCount = 0;
-    const inactiveCount = 0;
-
-    const documentCountList = {
-      'totalRecords': totalCount || 0,
-      'totalActive': activeCount || 0,
-      'totalInactive': inactiveCount || 0,
-    }
-    this.thumbnailDetails = {
-      Title: 'Routing Guide',
-      buttonName: 'Create Routing Guide',
-      splitbuttonName: "Routing Guide",
-      documentCountList: documentCountList,
-      totalCountLabel: 'Total Routing Rules'
-
-    }
-    this.isDataLoaded = true;    
+    this.loadDefaultMasterData();
+    this.getMasterAPIService('');
   }
-  
-filterByThumbnail(value){
-  if(value=='totalRecords'){
-    this.arrayData=this.RoutingRules;
 
-  }else if(value=="totalActive"){
-    this.arrayData=this.RoutingRules.filter(item => item.IsActive);
+  filterByThumbnail(value) {
+    if (value == 'totalRecords') {
+      this.arrayData = this.RoutingRules;
 
-  }else if(value=="totalInactive"){
-    this.arrayData=this.RoutingRules.filter(item => !item.IsActive);
+    } else if (value == "totalActive") {
+      this.arrayData = this.RoutingRules.filter(item => item.IsActive);
+
+    } else if (value == "totalInactive") {
+      this.arrayData = this.RoutingRules.filter(item => !item.IsActive);
+    }
   }
-}
   showSelectedRecords(): void {
     alert(this.selectedShipRequest.length);
   }
 
-  openNewShipRequest(): void {
-    this.router.navigate(['/home/shipRequest']);
-  }
-
-  editShipRequest(data: any): void {}
 
   downloadFile(): void {
     alert('DOWNLAOD STARTED');
@@ -460,31 +443,30 @@ filterByThumbnail(value){
     return arr
       .map((row: any) =>
         row
-          .map((val: any) => (isNaN(val) ? JSON.stringify(val) : +val)) 
+          .map((val: any) => (isNaN(val) ? JSON.stringify(val) : +val))
           .join(',')
       )
       .join('\n');
   }
 
-  iconClick(event){
+  iconClick(event) {
     let d = document.getElementById("columnConfig");
     d.style.display = 'block';
 
   }
 
-  receiveData(data:any) {
+  receiveData(data: any) {
     this.finalColumns = structuredClone(data);
   }
 
   modalOpenClick() {
     this.router.navigate(['/home/routingguidemodal']);
   }
-  RoutingGuideSidebar(data){
+  RoutingGuideSidebar(data) {
     console.log(data);
-    if(data === "Import")
-    {
+    if (data === "Import") {
     }
-    else{
+    else {
       this.router.navigate(['/home/routingguidemodal']);
     }
 
@@ -493,5 +475,89 @@ filterByThumbnail(value){
   RoutingGuideModelDialog(): void {
     this.router.navigate(['/home/routingguidemodal']);
   }
- 
+
+  loadDefaultMasterData() {
+    const payload = {
+      "locationid": JSON.parse(this.cookieService.get('role'))?.LocationId,
+      "formname": "shiprequest",
+      "type": "modules",
+      "defaultmodules": [
+        "location",
+        "erp",
+        "countrylist",
+        "shipmentstatuses",
+        "carrierconfiguration"
+      ]
+    }
+    const requiredStatuses = [
+      "Shipped",
+      "Open",
+      "Cancelled",
+    ];
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+      this.locationMasterData = structuredClone(data);
+      this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
+      this.thumbnailStatusOptions = [{ id: null, description: 'Select' }, ...this.thumbnailStatusOptions.filter(status =>
+        requiredStatuses.includes(status.description)
+      )];
+    });
+
+  }
+
+
+  getMasterAPIService(payload) {
+    this.xfservice.getMasters('routingguide', payload).subscribe((data) => {
+      let requiredRoutingData = data.map(item => item.details);
+      this.requiredRoutingDataBackup = requiredRoutingData;
+      if (this.requiredRoutingDataBackup != undefined) {
+        this.requiredRoutingDataBackup.forEach((item: any) => {
+          item.buttonItem = this.generateItems(item);
+          const locationDetails = this.locationMasterData?.location?.find(location => location?.LocationId === item?.LocationId);
+          item.LocationName = locationDetails?.LocationName || null;
+        });
+        const totalCount = this.requiredRoutingDataBackup.length;
+        const activeCount = this.requiredRoutingDataBackup.filter(item => item.Header.statusRuleType == 'Active').length;
+        const inactiveCount = this.requiredRoutingDataBackup.filter(item => item.Header.statusRuleType != 'Active').length;
+
+        const documentCountList = {
+          'totalRecords': totalCount || 0,
+          'totalActive': activeCount || 0,
+          'totalInactive': inactiveCount || 0,
+        }
+        this.thumbnailDetails = {
+          Title: 'Routing Guide',
+          buttonName: 'Create Routing Guide',
+          splitbuttonName: "Routing Guide",
+          documentCountList: documentCountList,
+          totalCountLabel: 'Total Routing Rules'
+        }
+        this.isDataLoaded = true;
+        this.requiredRoutingData = this.requiredRoutingDataBackup
+      }
+      this.cdr.detectChanges();
+    });
+  }
+
+  ConfirmPopup = (data) => {
+    this.confirmPopup.showConfirm(
+      'Are you sure you want to delete this record?',
+      () => {
+        this.deleteRoutingGuide(data);
+      },
+      () => {
+
+      }
+    )
+  }
+  deleteRoutingGuide(data) {
+    this.xfservice.deleteMasters(this.ConfigKey, data.id).subscribe((data) => {
+      this.ngOnInit()
+    });
+  }
+
+  editRoutingGuide(rowData) {
+    this.sharedService.setRoutingGuideData(rowData.id)
+    this.router.navigate(['home/routingguidemodal']);
+  }
+
 }

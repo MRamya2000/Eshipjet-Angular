@@ -864,6 +864,17 @@ export class ERPSHIPService {
     );
   }
 
+  getMastersById(formName, id): Observable<any> {
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+    return this.http.get<any>(
+      this.sourceurl + `/masterOperations/getmasterdatabyid/${formName}/${id}`,
+      { headers }
+    );
+  }
+
   postMasters(formName, data): Observable<any> {
     const headers = {
       'content-type': 'application/json',

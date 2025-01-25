@@ -3,16 +3,9 @@
 <p-toast position="top-center" key="tc"></p-toast>
 <p-toast position="bottom-center" key="bc"></p-toast>
 
-<!--<app-progress-status *ngIf="isProgressDataAvl"
-                     [parentResponse]="progressDetails" [documentsCount]="documentCountList"
-                     [sharedViewFunction]="modalOpenClick.bind(this)"></app-progress-status>-->
-<!--<button (click)="RoutingGuideModelDialog()" class="btn-default-css RoutingGuideBtn mr-3">
-  <span class="d-flex align-items-center">
-    Create Routing Rule
-  </span>
-</button>-->
-<app-master-thumbnail *ngIf='isDataLoaded' [addButtonVisible]="true" [sharedViewFunction]="RoutingGuideSidebar.bind(this)"
-                      [parentResponse]="thumbnailDetails" [sharedThumbnailFunction]="filterByThumbnail.bind(this)">
+<app-master-thumbnail *ngIf='isDataLoaded' [addButtonVisible]="true"
+  [sharedViewFunction]="RoutingGuideSidebar.bind(this)" [parentResponse]="thumbnailDetails"
+  [sharedThumbnailFunction]="filterByThumbnail.bind(this)">
 </app-master-thumbnail>
 
 
@@ -22,32 +15,29 @@
     <div class="filterSec col-12 pl-0 pr-0">
       <div class="row mt-0 w-100">
         <div class="col-10 pb-0 ps-2 pt-0">
-          <img class="filter-icon" src="assets/icon/filter.png" alt="download" style="font-size: 18px; vertical-align: middle;padding: 4px;" (click)="op.toggle($event)" />
+          <img class="filter-icon" src="assets/icon/filter.png" alt="download"
+            style="font-size: 18px; vertical-align: middle;padding: 4px;" (click)="op.toggle($event)" />
         </div>
         <div class="col-2 pr-0 pt-0 ps-0 pb-0 text-right">
           <div class="row m-0">
             <div class="col-10 pt-0 pr-0">
-               <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()" style="font-size: 18px; margin-right: 0px; vertical-align: middle;padding: 4px;" />
+              <img class="download-icon" src="assets/icon/download.png" alt="download" (click)="downloadFile()"
+                style="font-size: 18px; margin-right: 0px; vertical-align: middle;padding: 4px;" />
             </div>
-          <div class="col-2 p-0">                                                       
-            <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
-            (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
-          </div>
+            <div class="col-2 p-0">
+              <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
+                (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
+            </div>
           </div>
         </div>
       </div>
-      <app-config-table *ngIf="isDataLoaded" [displayedData]="[]"
-                        [columns]="finalColumns" [sharedViewFunction]="viewShipNow.bind(this)" [sharedShipFunction]="ship.bind(this)"
-                        [shipmentState]="progressDetails.shipmentState" [ConfigKey]="ConfigKey"></app-config-table>
+      <app-config-table *ngIf="isDataLoaded" [displayedData]="requiredRoutingData" [columns]="finalColumns"
+        [sharedViewFunction]="editRoutingGuide.bind(this)" [shipmentState]="progressDetails.shipmentState"
+        [ConfigKey]="ConfigKey"></app-config-table>
 
 
     </div>
 
-    <!-- <div class="col-12 pb-0 pr-0 text-right">
-     <button pButton icon="pi pi-filter" type="button" (click)="op.toggle($event)"></button>
-     <button pButton type="button" pButton pRipple icon="pi pi-file" (click)="downloadFile()" pTooltip="CSV" tooltipPosition="bottom"></button>
-     <button pButton  class="pt-0"  type="button" (click)="showOverlay($event)" icon="pi pi-cog"></button>
-    </div> -->
   </div>
 </div>
 <p-overlayPanel #op [showCloseIcon]="true" [dismissable]="true" [style]="{width: '50%'}">
@@ -57,21 +47,21 @@
       <div class="p-field">
         <label for="locationName">{{"Location Name" | translate }}</label>
         <p-dropdown id="locationName" [options]="feederSystemOptions" [(ngModel)]="locationName"
-                    optionLabel="Location Name" placeholder="Select Location Name"></p-dropdown>
+          optionLabel="Location Name" placeholder="Select Location Name"></p-dropdown>
       </div>
     </div>
     <div class="col-12 md:col-3">
       <div class="p-field">
         <label for="Carrier">{{"Carrier" | translate }}</label>
         <p-dropdown id="Carrier" [options]="feederSystemOptions" [(ngModel)]="Carrier" optionLabel="Carrier"
-                    placeholder="Select"></p-dropdown>
+          placeholder="Select"></p-dropdown>
       </div>
     </div>
     <div class="col-12 md:col-3">
       <div class="p-inputgroup p-input-icon-right">
         <span class="delivery-title">{{"Ship From Date" | translate }}</span>
         <p-calendar [(ngModel)]="shipFromDate" [iconDisplay]="'input'" [showIcon]="true" placeholder="Select Date"
-                    [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
+          [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
 
       </div>
     </div>
@@ -79,7 +69,7 @@
       <div class="p-inputgroup p-input-icon-right">
         <span class="delivery-title">{{"Ship To Date" | translate }}</span>
         <p-calendar [(ngModel)]="shipToDate" [iconDisplay]="'input'" [showIcon]="true" placeholder="Select Date"
-                    [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
+          [dateFormat]="'dd/mm/yy'" inputId="icondisplay" />
       </div>
     </div>
 
@@ -90,7 +80,7 @@
       <div class="p-field">
         <label for="costCenter">{{"Cost Center" | translate }}</label>
         <p-dropdown id="costCenter" [options]="feederSystemOptions" [(ngModel)]="costCenter" optionLabel="Cost Center"
-                    placeholder="Select Cost Center"></p-dropdown>
+          placeholder="Select Cost Center"></p-dropdown>
       </div>
     </div>
     <div class="col-12 md:col-3">
@@ -106,7 +96,7 @@
       <div class="p-field">
         <label for="Status">{{"Status" | translate }}</label>
         <p-dropdown id="Status" [options]="feederSystemOptions" [(ngModel)]="Status" optionLabel="Status"
-                    placeholder="Select Status"></p-dropdown>
+          placeholder="Select Status"></p-dropdown>
       </div>
     </div>
   </div>
@@ -122,3 +112,4 @@
     </div>
   </div>
 </p-overlayPanel>
+<app-confirm-popup></app-confirm-popup>
