@@ -389,13 +389,20 @@ statusColorMap: { [key: string]: { color: string; text: string } } = {
   "Sent for Shipper Approval": { color: "rgb(66, 165, 245)", text: "Sent for Shipper Approval" },
   "Approved": { color: "rgb(67, 160, 71)", text: "Approved" },
   "Rejected": { color: "rgb(239, 83, 80)", text: "Rejected" },
+  "Sent for Clarifications": { color: "rgb(239, 83, 80)", text: "Sent for Clarifications" },
+
+ 
 };
 isSidebarVisible = false;
 sidebarData: any = null;
 freightQuoteData : any;
+shipmentData : any = [];
 openSidebar(rowData: any): void {
   // Logic to open the sidebar
+  
+  this.zIndexService.setZIndex(true);
   this.freightQuoteData = rowData.freightQuoteData;
+  this.shipmentData = rowData;
   this.updateStatistics();
   this.sidebarData = rowData; // Pass relevant data to the sidebar
   this.isSidebarVisible = true; // Toggle sidebar visibility
@@ -413,7 +420,7 @@ statistics = [
 
 updateStatistics(): void {
   this.totalCarriers = this.freightQuoteData.length;
-  this.pendingEmails = this.freightQuoteData.filter(d => d.emailStatus === 'Pending').length;
+  this.pendingEmails = this.freightQuoteData.filter(d => d.quoteStatus === 'Pending').length;
   this.quotesSubmitted = this.freightQuoteData.filter(d => d.quoteStatus === 'Submitted').length;
   this.quotesOpen = this.freightQuoteData.filter(d => d.quoteStatus === 'Open').length;
   // Update the statistics array with the new values
@@ -424,4 +431,28 @@ updateStatistics(): void {
     { label: 'Quotes Open', value: this.quotesOpen, icon: 'pi pi-clock' }
   ];
 }
+statusClassMap: { [key: string]: string } = {
+  "Open": "open-status",
+  "Submitted": "submitted-status",
+  "Received": "received-status",
+  "Approved": "approved-status",
+  "Rejected": "rejected-status",
+  "Sent for Shipper Approval": "sent-for-manager-approval",
+  "Sent for Customer Approval": "sent-for-customer-approval"
+};
+  // Method to check if the value is an array
+  getDisplayValue(pathValue: any): string {
+    if (Array.isArray(pathValue)) {
+      return pathValue.join(', ');  // Join array values into a single string
+    }
+    return pathValue;  // Return as is if it's not an array
+  }
+
+   // Define the statusIconMap to map status values to their respective icons
+   statusIconMap: { [key: string]: string } = {
+    'Pending': 'pi pi-exclamation-circle', // Example for Pending status
+    'Success': 'pi pi-check-circle',      // Example for Success status
+    'Error': 'pi pi-times-circle',        // Example for Error status
+    // Add other statuses and their corresponding icons here
+  };
 }

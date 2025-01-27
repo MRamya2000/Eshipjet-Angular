@@ -383,7 +383,12 @@
          <div class="col-12">
           <label>{{"Email" | translate}}</label>
           <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['Email']" />
-         </div>         
+         </div>  
+         <div class="col-12">
+          <label>{{"Default Printer" | translate}}</label>
+          <p-dropdown optionValue="deviceId" [(ngModel)]="user['DefaultPrinter']" [options]="printers" id="DefaultPrinter"
+            optionLabel="name" [filter]="true" #shipFromCountryDropdown  appendTo="body"
+            (onHide)="shipFromCountryDropdown.filterValue=''"></p-dropdown>         </div>                
     </div>
   </div>
 

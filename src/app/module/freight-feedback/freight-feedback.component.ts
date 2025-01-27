@@ -43,7 +43,8 @@ export class FreightFeedbackComponent {
         transistDays: ['', [Validators.required, Validators.min(0)]],
         carrierQuoteID :['', [Validators.required, Validators.min(0)]],
         discountPercentage: ['', [Validators.required, Validators.min(0), Validators.max(100)]],
-        shipperApproval: ['', Validators.required]
+        shipperApproval: ['', Validators.required],
+        clarifications: ['', Validators.required]  // Add the clarifications field
       });
   
       // Subscribe to changes and perform calculations
@@ -175,19 +176,87 @@ export class FreightFeedbackComponent {
       return; // Prevent the submission and API call
     }
   
+    const clarificationsValue = this.freightForm.get('clarifications')?.value;
+
     // Check if the form is invalid, highlight fields if necessary
-    if (this.freightForm.invalid) {
+    if (this.freightForm.invalid && clarificationsValue === "") {
       this.higlight();
       return; // Stop further execution if form is invalid
     }
   
     // Form is valid, proceed with the submission logic
     this.updateCarrierFeedback(this.shipdata.freightQuoteData, this.mockEvent.carrier, this.freightForm.value, this.shipdata);
-    this.shipdata.emailType = "Response";
     console.log(this.shipdata);
-    this.makeAPIcalltoUpdate();
+    if(clarificationsValue === "")
+    {
+      this.shipdata.emailType = "Response";
+      this.makeAPIcalltoUpdate();
+    }
+    else{
+      this.shipdata.emailType = "Clarifications";
+      this.sendClarificationsEmail();
+    }
+    return;
   
     // Handle form submission logic here (if any)
+  }
+
+  customerApporvalEmailHTML : any;
+
+  sendClarificationsEmail()
+  {
+ 
+
+        // Find the carrier object by CarrierName
+        const carrier = this.shipdata.freightQuoteData.find(c => 
+          c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
+      );
+          console.log(carrier);
+          
+          this.customerApporvalEmailHTML = `
+          <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+            <p>Dear Stotheby's,</p>
+        
+            <p>We have reviewed the shipping details for your order and found that some clarifications are required in order to proceed with the shipment. Kindly review the details below and provide the necessary updates to ensure the smooth processing of your order.</p>
+            
+            <p style="margin: 20px 0; font-size: 16px;">
+             <span>Clarifications : <span style="color:red,font-weight:600">${carrier?.feedback?.clarifications} </span></span>
+            </p>
+        
+            <p>If you have any questions or need further clarification, please don’t hesitate to reach out to us.</p>
+            
+            <p>Thank you for your cooperation and prompt attention to this matter.</p>
+            
+            <p style="margin-top: 30px; font-size: 14px; color: #555;">
+              <strong>Shipping Department</strong><br>
+              eShipJet.ai, Inc.<br>
+              <strong>Phone:</strong> (888) 464-2306<br>
+              <strong>Email:</strong> <a href="mailto:info@eshipjet.ai" style="color: #007bff; text-decoration: none;">info@eshipjet.ai</a>
+            </p>
+          </div>
+        `;
+        console.log(" this.customerApporvalEmailHTML", this.customerApporvalEmailHTML);
+    let dn = {
+      "HeaderInfo":{
+        "DocumentNumber" : this.shipdata.HeaderInfo.DocumentNumber
+      }
+  }
+  let payload = {
+ 
+    "email" : carrier?.carrierEmail,
+    "body" : this.customerApporvalEmailHTML,
+    "emailType" : "Clarifications",
+    "data" : dn
+  }
+  this.shipRequestService.sendEmailtoFreightCarrier(payload).subscribe({
+    next: (response) => {
+      // console.log(response);
+      this.makeAPIcallforClarifications();
+    
+    },
+    error: (err) => {
+    },
+  });
   }
   
 
@@ -198,13 +267,34 @@ export class FreightFeedbackComponent {
       c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
   );
 
-    if(data)
-    {
-      data.HeaderInfo.QuoteStatus = "Received"
-    }
-  
+  if(formData.clarifications !== "")
+  {
+    data.HeaderInfo.QuoteStatus = "Sent for Clarifications"
     if (carrier) {
       // Update the feedback for the found carrier
+      carrier.quoteStatus = "Sent for Clarifications"
+      carrier.totalfreightcost = formData.publishedFreight * (1 - (formData.discountPercentage / 100));
+      carrier.feedback = {
+        totalFreightCost: formData.publishedFreight,          // Setting the freight cost
+        totalPublishedFreight: formData.publishedFreight,    // Assuming this is the same as the publishedFreight
+        totalDiscountPercentage: formData.discountPercentage, // Setting the discount percentage
+        totalFreight: formData.publishedFreight * (1 - (formData.discountPercentage / 100)), // Calculating the total freight after discount
+        customerApprovalStatus: formData.customerApproval,   // Customer approval status
+        shipperApprovalStatus: formData.shipperApproval ,
+        totalTransistDays : formData.transistDays,
+        carrierQuoteID : formData.carrierQuoteID,
+        clarifications : formData.clarifications     // Shipper approval status
+      };
+      
+      // console.log('Updated Carrier:', carrier);
+    } else {
+      // console.log('Carrier not found');
+    }
+  }
+  else{
+    if (carrier) {
+      // Update the feedback for the found carrier
+      data.HeaderInfo.QuoteStatus = "Received"
       carrier.quoteStatus = "Received"
       carrier.totalfreightcost = formData.publishedFreight * (1 - (formData.discountPercentage / 100));
       carrier.feedback = {
@@ -215,13 +305,18 @@ export class FreightFeedbackComponent {
         customerApprovalStatus: formData.customerApproval,   // Customer approval status
         shipperApprovalStatus: formData.shipperApproval ,
         totalTransistDays : formData.transistDays,
-        carrierQuoteID : formData.carrierQuoteID     // Shipper approval status
+        carrierQuoteID : formData.carrierQuoteID,
+        clarifications : "",     // Shipper approval status
       };
       
       // console.log('Updated Carrier:', carrier);
     } else {
       // console.log('Carrier not found');
     }
+  }
+   
+  
+
   }
   
 
@@ -385,6 +480,22 @@ export class FreightFeedbackComponent {
       }
     });
   }
+
+    // Show a success message after the form is saved
+    showThankYouMessageClarifications() {
+      Swal.fire({
+        title: 'Thank you for providing the Clarifications',
+        text: 'Your Freight Quote has been successfully saved.',
+        icon: 'success',
+        showConfirmButton: false,
+        timer: 3000, // The popup will automatically close after 4 seconds
+        didClose: () => {
+          // Display the "closing in 5 seconds" message
+          this.closeCurrentTab();
+      
+        }
+      });
+    }
 
 
   showThankYouMessageCustomer() {
@@ -651,7 +762,45 @@ console.log(this.shipdata.HeaderInfo.CreatedDate);
       }
     });
   }
+  checkClarifications(): void {
+    const clarificationsValue = this.freightForm.get('clarifications')?.value;
+    const submitButton = document.querySelector('button[type="submit"]') as HTMLButtonElement;
 
+    // Enable or disable submit button based on whether clarifications are provided
+    if (clarificationsValue && clarificationsValue.trim().length > 0) {
+      submitButton.disabled = false;
+    } else {
+      submitButton.disabled = true;
+    }
+  }
+
+
+  makeAPIcallforClarifications() {
+    console.log(this.shipdata);
+    this.shipdata.HeaderInfo.CreatedDate = moment(this.shipdata.CreatedDate, 'MM/DD/YYYY hh:mm:ss A').toISOString();
+    this.updateShipmentNotes('Carrier Requsted Clarifications');
+    this.shipRequestService.saveShipRequest(this.shipdata).subscribe({
+      next: (response) => {
+        if (typeof response === 'string') {
+          response = JSON.parse(response);
+        }
+        const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+        this.shipdata.CarrierDetails.Carrier = this.carrierToMap;
+
+        // Call the sendEmail method and wait for it to complete
+        this.showThankYouMessageClarifications();
+
+  
+        if (response.id) {
+          // Optionally: Trigger additional actions if needed
+          // this.triggerMail(documentNo);
+        }
+      },
+      error: (err) => {
+        alert('Failed to save');
+      }
+    });
+  }
   
 
 }

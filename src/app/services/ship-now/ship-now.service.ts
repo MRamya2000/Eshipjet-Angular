@@ -643,4 +643,8 @@ export class ShipNowService {
     };
     return this.http.post<any>(`${this.baseUrl}/freightNotification/send-email-updates`, payload, options);
   }
+
+  getPHDSolutionImage(ref): Observable<any> {
+    return this.http.get<any>(`https://api.ece.phdsolutions.ca/api/transactionimage/${ref}`);
+  }
 }

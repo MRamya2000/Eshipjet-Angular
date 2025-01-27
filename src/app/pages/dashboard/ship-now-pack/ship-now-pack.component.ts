@@ -276,7 +276,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     private defaultLocationService: DefaultLocationService,
     private freightService : ShippingChargesService,
     private userdata: UserDataService,
-    private loaderService: LoadingService
+    private loaderService: LoadingService,
+    private messageService : MessageService
     
 
   ) { }
@@ -1006,40 +1007,164 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   displayPHDSolution : boolean = false;
   loading$ = new BehaviorSubject<boolean>(false);
 
-  triggerWeightScaleAPI(rowIndex) {
+  // triggerWeightScaleAPI(rowIndex) {
+  //   this.loaderService.show();
+  //   this.loaderService.updateLoaderText('Synchronizing with the machine, please hold...');
+  
+  //   this.displayPHDSolution = true;
+  //   this.ShipNowService.triggerWeightScale().subscribe(
+  //     (response: any) => {
+  //       try {
+  //         const jsonResponse: any = response;
+  //         const measurement = jsonResponse.measuredObjects;
+  
+  //         // Extract and map the values
+  //         const weight = response.weight;
+  //         const length = measurement?.[0]?.length;
+  //         const width = measurement?.[0]?.width;
+  //         const height = measurement?.[0]?.height;
+  
+  //         // Update the specific row in the packedItems array
+  //         this.packedItems[rowIndex].Weight = weight;
+  //         this.packedItems[rowIndex].dimension = `${length}X${width}X${height}`;
+  
+  //         // Ensure data service is updated
+  //         this.dataService.setPackingInfoData(this.packedItems);
+  
+  //         console.log('Updated packedItems:', this.packedItems);
+  //       } catch (error) {
+  //         console.error('Error parsing Cubiscan response:', error);
+  //       }
+  //     },
+  //     (error) => {
+  //       console.error('Error triggering measurement:', error);
+  //     }
+  //   );
+  // }
+  // triggerWeightScaleAPI(rowIndex) {
+  //   this.loaderService.show();
+  //   this.loaderService.updateLoaderText('Synchronizing with the machine, please hold...');
+  
+  //   this.displayPHDSolution = true;
+  //   this.ShipNowService.triggerWeightScale().subscribe(
+  //     (response: any) => {
+  //       try {
+  //         const jsonResponse: any = response;
+  //         const measurement = jsonResponse.measuredObjects;
+  
+  //         // Extract and map the values
+  //         const weight = response.weight;
+  //         const length = measurement?.[0]?.length;
+  //         const width = measurement?.[0]?.width;
+  //         const height = measurement?.[0]?.height;
+  
+  //         // Update the specific row in the packedItems array
+  //         this.packedItems[rowIndex].Weight = weight;
+  //         this.packedItems[rowIndex].dimension = `${length}X${width}X${height}`;
+  
+  //         // Ensure data service is updated
+  //         this.dataService.setPackingInfoData(this.packedItems);
+  
+  //         console.log('Updated packedItems:', this.packedItems);
+  
+  //         // Make the API call with the reference number
+  //         const referenceNumber = this.packedItems[rowIndex].referenceNumber; // Replace with actual reference if needed
+  //         const apiUrl = `https://api.ece.phdsolutions.ca/api/transactionimage/${referenceNumber}`;
+  
+  //         this.ShipNowService.getPHDSolutionImage("3164707").subscribe(
+  //           (transactionResponse) => {
+  //             console.log('Transaction image API response:', transactionResponse);
+  //             this.base64Image = transactionResponse;
+  //           },
+  //           (transactionError) => {
+  //             console.error('Error calling transaction image API:', transactionError);
+  //           }
+  //         );
+  //       } catch (error) {
+  //         console.error('Error parsing Cubiscan response:', error);
+  //       }
+  //     },
+  //     (error) => {
+  //       console.error('Error triggering measurement:', error);
+  //     }
+  //   );
+  // }
+  triggerWeightScaleAPI(rowIndex: number) {
     this.loaderService.show();
     this.loaderService.updateLoaderText('Synchronizing with the machine, please hold...');
   
-    this.displayPHDSolution = true;
+   
+  
     this.ShipNowService.triggerWeightScale().subscribe(
       (response: any) => {
         try {
-          const jsonResponse: any = response;
-          const measurement = jsonResponse.measuredObjects;
+          if (response.errorCode !== 0) {
+            // Handle API-level error
+            this.showErrorPopup(response.errorMessage || 'An unexpected error occurred while fetching weight and dimensions.');
+            return;
+          }
   
-          // Extract and map the values
+          const measurement = response.measuredObjects?.[0];
+  
+          // Check for measurement errors
+          if (measurement?.errorCode !== 0) {
+            this.showErrorPopup(measurement.errorMessage || 'An error occurred while measuring dimensions.');
+            return;
+          }
+  
+          // Extract and map values if no errors
           const weight = response.weight;
-          const length = measurement?.[0]?.length;
-          const width = measurement?.[0]?.width;
-          const height = measurement?.[0]?.height;
+          const length = measurement.length;
+          const width = measurement.width;
+          const height = measurement.height;
   
           // Update the specific row in the packedItems array
           this.packedItems[rowIndex].Weight = weight;
           this.packedItems[rowIndex].dimension = `${length}X${width}X${height}`;
   
-          // Ensure data service is updated
+          // Update the data service
           this.dataService.setPackingInfoData(this.packedItems);
   
           console.log('Updated packedItems:', this.packedItems);
+  
+          // Call transaction image API
+          const referenceNumber = response?.transactionId;
+          console.log("referenceNumber",referenceNumber);
+       //   const apiUrl = `https://api.ece.phdsolutions.ca/api/transactionimage/${referenceNumber}`;
+  
+          this.ShipNowService.getPHDSolutionImage(referenceNumber).subscribe(
+            (transactionResponse: any) => {
+              this.displayPHDSolution = true;
+              if (!transactionResponse?.image) {
+                this.showErrorPopup('No image data available for the selected transaction.');
+                return;
+              }
+              this.base64Image = transactionResponse.image; // Assign the base64 image string
+            },
+            (transactionError) => {
+              console.error('Error calling transaction image API:', transactionError);
+              this.showErrorPopup('Failed to retrieve transaction image. Please try again.');
+            }
+          );
         } catch (error) {
-          console.error('Error parsing Cubiscan response:', error);
+          console.error('Unexpected error occurred:', error);
+          this.showErrorPopup('An unexpected error occurred. Please try again.');
         }
       },
       (error) => {
-        console.error('Error triggering measurement:', error);
+        console.error('Error triggering weight scale API:', error);
+        this.showErrorPopup('Failed to trigger weight scale. Please check your connection and try again.');
       }
     );
   }
+  
+  // Helper method to show an error popup
+  private showErrorPopup(message: string): void {
+    this.loaderService.hide(); // Ensure the loader is hidden
+    this.messageService.add({ severity: 'error', summary: 'Error', detail: message });
+  }
+  
+  base64Image:any;
   capturedRow : any;
   submitWeigt()
   {
