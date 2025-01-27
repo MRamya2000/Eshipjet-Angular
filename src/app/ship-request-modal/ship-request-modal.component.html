@@ -568,7 +568,7 @@
               [(ngModel)]="checkbox.selected" 
               [disabled]="disableAllFieldsFlag"
               [label]="checkbox.label" 
-              [value]="checkbox.id" 
+              [binary]="true"
               class="mr-2"
               (ngModelChange)="logChanges(i, checkbox.selected)">
             </p-checkbox>
@@ -810,15 +810,17 @@
             <div class="col p-0">
                 <p-button class="btnSave" (onClick)="SaveAndShip()">{{ "Ship now" | translate }}</p-button>
 
-                <p-splitButton  label="{{saveButtontitle | translate}}" class="btnSave" (onClick)="Save('save')"
-                    [model]="saveOptions" />{{saveButtontitle | translate }}
+                <p-splitButton *ngIf="saveBtnFlag" label="{{ 'Save' | translate}}" class="btnSave" (onClick)="Save('save')"
+                    [model]="saveOptions" />{{ "Save" | translate }}
+
+                <p-button class="btnSave" *ngIf="!saveBtnFlag" (onClick)="Save('save')">{{ "Update" | translate }}</p-button>
 
             </div>
         </div>
-        <div class="col p-0 pt-10" *ngIf="isClearButtonEnable">
+        <!-- <div class="col p-0 pt-10" *ngIf="isClearButtonEnable">
             <button type="button" class="ml-3 btn-get" (click)="clearShipScreen()"
             label="Clear">{{"Clear" | translate }}</button>
-        </div>
+        </div> -->
     </div>
 </div>
 
@@ -1340,7 +1342,7 @@
     
     <div style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-9px; padding: 10px; background-color: #fbfbfb !important;">
         <!-- Left aligned button -->
-        <button (click)="closeFreightModal()" class="btn btnCancelCss">{{"Cancel" | translate }}
+        <button (click)="freightSubmission = false" class="btn btnCancelCss">{{"Cancel" | translate }}
         </button>
         <!-- Right aligned button -->
         <button  (click)="updateFreightQuoteData()" [disabled]="isSubmitToCarrierButtonDisabled" class="btn btnSaveCss">{{"Submit to Carrier" | translate }}

@@ -231,7 +231,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   package: any = {};
 
   parameterId: any = -1;
-  saveButtontitle = 'Save';
+  saveBtnFlag = true;
   //MasterData
   Master_products: any[] = [];
   Master_feederSystem: any[] = [];
@@ -788,7 +788,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       );
       // console.log(this.shipment);
       if (this.freightQuoteDataBind === undefined || this.freightQuoteDataBind === null) {
-        this.freightQuoteDataBind = this.freightQuoteCarrierData;
+        this.freightQuoteDataBind = structuredClone(this.freightQuoteCarrierData);
         // const defaultData = {
         //   ABF: { emails: ['support@abf.com', 'sales@abf.com'], phone: '111-111-1111' },
         //   DHL: { emails: ['support@dhl.com', 'info@dhl.com'], phone: '222-222-2222' },
@@ -828,8 +828,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
         // console.log("freightQuoteCarrierData", this.freightQuoteCarrierData);
       }
       // console.log('Filtered data:', this.freightQuoteDataBind);
-
       this.freightSubmission = true;
+      console.log(this.specialServicescheckboxes)
     }
 
   }
@@ -865,7 +865,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.showSidebarOverlay = false;
     this.isFreightShopResultLoaded = false;
     this.docNoDisplayFlag = false;
-    this.saveButtontitle = 'Save';
+    this.saveBtnFlag = true;
     this.shipment.HeaderInfo.ShipmentType = 'Business';
     this.shipment.CarrierDetails.PaymentType = 'Sender';
     this.shipment.ShipFrom.COUNTRY = 'US';
@@ -1200,17 +1200,12 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.shipment.CarrierDetails.BillingCountry = '';
 
       }
-      if(this.shipment.CarrierDetails?.Carrier.length > 0)
-      {
-        console.log("here");
+      if (this.shipment.CarrierDetails?.CarrierType.toLowerCase() == 'other') {
+        this.carrierServiceInputFieldFlag = true;
+      } else {
+        this.carrierServiceInputFieldFlag = false;
       }
-      else{
-        if (this.shipment.CarrierDetails?.Carrier.toLowerCase() == 'other') {
-          this.carrierServiceInputFieldFlag = true;
-        } else {
-          this.carrierServiceInputFieldFlag = false;
-        }
-      }
+      
     }
   }
 
@@ -3683,10 +3678,10 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
    // this.showSuggestionDialog = true;
     // Display SweetAlert with the carrier suggestion and additional suggestions
     this.shipment.CarrierDetails.Carrier = this.selectedFreightProduct.Carrier;
-    this.shipment.CarrierDetails.ServiceName = this.selectedFreightProduct.serviceCode;
 
     // Call processChange to handle updates for the Carrier field
     this.processChange(this.shipment.CarrierDetails.Carrier);
+    this.shipment.CarrierDetails.ServiceName = this.selectedFreightProduct.serviceCode;
 
     // Ensure serviceNames is set if required elsewhere
     this.serviceNames = this.ServiceList;
@@ -3938,8 +3933,9 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
         this.shipment.CarrierDetails.ServiceName = serviceName;
         this.shipment.HeaderInfo.ShipDate = this.datePipe.transform(this.shipment.HeaderInfo.ShipDate, 'MM/dd/yyyy');
         this.isFooterButtonEnable = true;
-        this.saveButtontitle = 'Update'
+        this.saveBtnFlag = false;
         this.docNoDisplayFlag = true;
+        this.disableAllFieldsFlag = false;
       },
       error: (err) => {
 
@@ -4253,7 +4249,7 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
           this.isClearButtonEnable = true;
         }
         else if (this.parameterId.toString().startsWith('COPY')) {
-          this.saveButtontitle = 'Save & New';
+          this.saveBtnFlag = true;
           this.shipment.HeaderInfo.CreatedDate = new Date();
           this.shipment.Packages = [];
           this.shipment.InternationalDetails = [];
@@ -4264,7 +4260,7 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
           delete this.shipment?.shippingDocuments;
         }
         else if (this.parameterId > -1) {
-          this.saveButtontitle = 'Update'
+          this.saveBtnFlag = false;
           this.docNoDisplayFlag = true;
           this.disableOrderTypeFlag = true;
         }
@@ -4306,7 +4302,7 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
 
 
     }
-    this.updateShipmentNotes('Ship request created successfully');
+    this.updateShipmentNotes( this.saveBtnFlag ? 'Ship request created successfully' : 'Ship request updated successfully');
     
     this.xfservice.saveShipRequest(this.shipment).subscribe(
       {
@@ -4322,11 +4318,7 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
               // console.error("Error playing sound:", error);
             });
             this.activeTabIndex = 1;
-            if (this.saveButtontitle == 'Update') {
-              this.closeShipScreen();
-            } else {
-              this.clearShipScreen();
-            }
+            this.closeShipScreen();
 
           } else {
             this.warningPopup.showWarning('failed to save');

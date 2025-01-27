@@ -892,55 +892,7 @@ p-dialog {
   //   padding-right: 0px;
   // }
 
- 
 
-   ::ng-deep .p-sidebar1 .sidebar-header-container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 740px;
-      // padding: 2.5px;
-      padding-left: 0px;
-      // padding-top: 8px;
-      border-bottom: 1px solid #eee !important;
-
-
-
-    .close-icon-container {
-      // position: absolute; 
-      // top: 0; 
-      // right: 0;
-      // display: flex;
-      // align-items: center;
-      cursor: pointer; 
-      padding: 22px;
-      height: 70px !important;
-      border-left: 1px solid gray; 
-      background-color: transparent; 
-      transition: background-color 0.3s; 
-      // padding-top: 30px;
-    }
-    
-  
-    
-    .close-icon-container:hover {
-      background-color: #DA4345; 
-    }
-
-    // .close-icon-tag {
-    //   padding-top: 98px !important;
-    // }
-    
-    // .close-icon-container:hover .close-icon-tag {
-    //   filter: brightness(0) invert(1); 
-    // }
-    
-    // .close-icon-tag:hover {
-    //   background-color: transparent !important;
-    // }
-    
-  }
- 
 
   .ui-sidebar-lg {
     width: 600px; 
@@ -1603,4 +1555,46 @@ background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC6
   position: absolute;
   top: 10px;
   right: 10px;
+}
+
+::ng-deep .company-sidebar .p-sidebar-footer {
+  border-top: 1px solid #ccc !important;
+  display: flex;
+  padding: 0.5rem 1.5rem 0.6rem 2rem !important;
+  margin: 0px !important;
+  justify-content: space-between !important;
+}
+
+::ng-deep .company-sidebar .p-sidebar-header {
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+  height: 70px !important;
+  box-shadow: 0 0px 5px rgba(0, 0, 0, 0.2);
+  padding-left: 55px !important;
+}
+
+::ng-deep .company-sidebar .p-sidebar-content {
+  margin-top: 10px !important;
+}
+
+::ng-deep .company-sidebar .sidebar-header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 740px;
+  padding-left: 0px;
+
+.close-icon-container {
+  cursor: pointer; 
+  padding: 22px;
+  height: 70px !important;
+  border-left: 1px solid gray; 
+  background-color: transparent; 
+  transition: background-color 0.3s; 
+}
+
+.close-icon-container:hover {
+  background-color: #DA4345; 
+}
+
 }

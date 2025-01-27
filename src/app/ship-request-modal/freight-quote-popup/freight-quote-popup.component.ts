@@ -77,8 +77,6 @@ export class FreightQuotePopupComponent implements OnInit {
   selectedRows: any[] = [];
   selectAllChecked: boolean = false;
   ngOnInit() {
-    this.tempColumns = this.filteredColumns;
-    this.filterColumns();
     // Check if all rows are selected and update selectAllChecked flag
     this.selectAllChecked = this.data.every((row) => row.selected);
     console.log(this.specialInstructions);
@@ -218,77 +216,18 @@ resetColumnVisibility() {
   });
 }
 
-// Apply changes: Update filteredColumns based on tempColumns
-applyColumnConfig(): void {
-  // Apply visibility changes from tempColumns to filteredColumns
-  this.filteredColumns = [...this.tempColumns.filter(col => this.filteredColumns.includes(col))];
-
-  // After applying the changes, emit the final column configuration
- // this.finalColumns.emit(this.filteredColumns);
-
-  // Optionally, hide the overlay panel after applying changes
-  this.overlayPanel.hide();
-}
-
-// Filter columns based on search query
-filterColumns() {
-  this.filteredColumns = this.tempColumns.filter(col =>
-    col.header.toLowerCase().includes(this.searchQuery.toLowerCase())
-  );
-  this.updateSelectAllState(); // Update the "Select All" checkbox state
-}
-  // Cancel column configuration changes
-// Reset tempColumns when cancelling
-cancelColumnConfig(): void {
-  this.tempColumns = JSON.parse(JSON.stringify(this.columns));
-  this.filterColumns();
-  this.overlayPanel.hide();
-}
 ConfigKey = "freightMethodApproval"
 
 receiveData(data: any) {
-  this.finalColumns = structuredClone(data);
+  this.finalColumns = structuredClone(data).filter(item => item.visible);
 }
 
-
-  // Select or deselect all columns
-  SelectAll(event) {
-    if (event) {
-      this.filteredColumns.forEach((item) => {
-        item.visible = true;
-      });
-    } else {
-      this.filteredColumns = this.filteredColumns.map((item) => {
-        if (this.mandatoryColumns.includes(item.header)) {
-          item.visible = true; // Make mandatory columns visible
-        } else {
-          item.visible = false;
-        }
-
-        return item; // Return the modified column object
-      });
-    }
-  }
-
-  // Filter columns based on the search query
-  // filterColumns() {
-  //   console.log('Search Query:', this.searchQuery); // Debugging
-  //   if (this.searchQuery) {
-  //     this.filteredColumns = this.columns.filter((col) =>
-  //       col.header.toLowerCase().includes(this.searchQuery.toLowerCase())
-  //     );
-  //   } else {
-  //     this.filteredColumns = this.columns;
-  //   }
-  //   console.log('Filtered Columns:', this.filteredColumns); // Debugging
-  // }
-
-  selectClickAll(event: FocusEvent): void {
-    setTimeout(() => {
-      const inputElement = event.target as HTMLInputElement;
-      inputElement.select();
-    }, 0); // Adding a slight delay ensures it works with dynamically rendered inputs
-  }
+selectClickAll(event: FocusEvent): void {
+  setTimeout(() => {
+    const inputElement = event.target as HTMLInputElement;
+    inputElement.select();
+  }, 0); // Adding a slight delay ensures it works with dynamically rendered inputs
+}
   
 }
 
