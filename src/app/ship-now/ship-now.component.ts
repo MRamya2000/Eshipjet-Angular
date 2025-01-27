@@ -952,7 +952,7 @@ console.log(response);
         });
         // this.warningPopup.showWarning('Shipment processed successfully!');
         // window.location.reload(); // Refresh the component or reload the page
-        if (response?.HeaderInfo?.ERP.startsWith('SAP')) {
+        if (response?.HeaderInfo?.ERP.startsWith('SAP') || response?.HeaderInfo?.ERP.startsWith('Acumatica')) {
           this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber, shipRequestResponse?.shipment_id).subscribe(
             (data) => { });
         }

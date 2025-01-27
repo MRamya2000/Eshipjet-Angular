@@ -21,7 +21,7 @@ export class OrderService {
   }
 
   updateAcumaticaData(DeliveryNo:any,shipmentId:any): Observable<any> {
-    return this.http.get<any>(`${this.AcumaticaUrl}api/GetDeliveryDetails?ErpName=SAPS4Hana&Environment=Qa&Operation=UpdateShipmentInfo&DeliveryNo=`+DeliveryNo+`&ShippingNo=`+shipmentId);
+    return this.http.get<any>(`${this.AcumaticaUrl}api/GetDeliveryDetails?ErpName=Acumatica&Environment=Qa&Operation=UpdateShipmentInfo&DeliveryNo=`+DeliveryNo+`&ShippingNo=`+shipmentId);
   }
   
 }

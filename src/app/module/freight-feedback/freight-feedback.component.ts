@@ -17,6 +17,7 @@ export class FreightFeedbackComponent {
   shipdata : any;
   freightForm: FormGroup;
   totalFreight: number = 0;
+  carrierQuoteID : any;
   discountPattern: string = '^[0-9]+([.]{1}[0-9]{1,2})?$'; // Pattern for two decimal places
   approvalOptions = [
     { label: 'Approved', value: 'yes' },
@@ -40,6 +41,7 @@ export class FreightFeedbackComponent {
       this.freightForm = this.fb.group({
         publishedFreight: ['', [Validators.required, Validators.min(0)]],
         transistDays: ['', [Validators.required, Validators.min(0)]],
+        carrierQuoteID :['', [Validators.required, Validators.min(0)]],
         discountPercentage: ['', [Validators.required, Validators.min(0), Validators.max(100)]],
         shipperApproval: ['', Validators.required]
       });
@@ -81,6 +83,7 @@ export class FreightFeedbackComponent {
         // console.log('API Response:', data);
         this.shipdata = data?.[0]?.details; // Map the data as needed
         // console.log('API Response:', this.shipdata);
+        this.moveCustomerApprovalToLast();
         this.data = this.shipdata.freightQuoteData;
         this.data = this.shipdata.freightQuoteData
   .map(item => {
@@ -89,12 +92,25 @@ export class FreightFeedbackComponent {
     return item;
   })
   .filter(item => item.totalfreightcost !== "" && item.totalfreightcost !== undefined);
-
+    this.carrierQuoteID =  this.data?.[0]?.feedback.carrierQuoteID || "ART2AA321";
       },
       error: (err) => {
         // console.error('Error fetching ship request:', err);
       }
     });
+  }
+
+  moveCustomerApprovalToLast() {
+    const customerApprovalIndex = this.shipdata.SpecialServices.findIndex(
+      (item) => item.label === 'Customer Approval'
+    );
+  
+    if (customerApprovalIndex !== -1) {
+      // Remove "Customer Approval" from its current position
+      const [customerApproval] = this.shipdata.SpecialServices.splice(customerApprovalIndex, 1);
+      // Push it to the end of the array
+      this.shipdata.SpecialServices.push(customerApproval);
+    }
   }
   selectedCarrierName: string;
 
@@ -198,7 +214,8 @@ export class FreightFeedbackComponent {
         totalFreight: formData.publishedFreight * (1 - (formData.discountPercentage / 100)), // Calculating the total freight after discount
         customerApprovalStatus: formData.customerApproval,   // Customer approval status
         shipperApprovalStatus: formData.shipperApproval ,
-        totalTransistDays : formData.transistDays     // Shipper approval status
+        totalTransistDays : formData.transistDays,
+        carrierQuoteID : formData.carrierQuoteID     // Shipper approval status
       };
       
       // console.log('Updated Carrier:', carrier);
@@ -569,6 +586,14 @@ export class FreightFeedbackComponent {
       );
         const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
         this.shipdata.CarrierDetails.Carrier = this.carrierToMap;
+// Parse the input ISO date, add 5 hours, and then format it to the desired string format
+this.shipdata.HeaderInfo.CreatedDate = moment(this.shipdata.CreatedDate)
+  .add(5, 'hours')          // Add 5 hours
+  .format('MM/DD/YYYY hh:mm A'); // Format to 'MM/DD/YYYY hh:mm A'
+
+console.log(this.shipdata.HeaderInfo.CreatedDate);
+
+
         let payload = {
           "email": selectedRowData.carrierEmail,
           "body": `

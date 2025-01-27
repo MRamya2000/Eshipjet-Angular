@@ -551,32 +551,52 @@
             <!-- Row for each checkbox with label on right -->
             <div class="grid m-0">
   <div class="col-12">
-
     <div class="form-group">
-  <!-- Loop through checkboxes -->
-  <div class="row mb-2" *ngFor="let checkbox of specialServicescheckboxes; let i = index">
-    <div class="col-12">
-      <!-- Add a styled divider above "Customer Approval" -->
-      <ng-container *ngIf="checkbox.label === 'Customer Approval'">
-        <div class="custom-divider my-3"></div>
-      </ng-container>
+  <div class="row">
+    <!-- Left Column (first 8 checkboxes) -->
+    <div class="col-md-6">
+      <div class="row mb-2" *ngFor="let checkbox of specialServicescheckboxes.slice(0, 7); let i = index">
+        <div class="col-12">
+          <!-- Add a styled divider above "Customer Approval" -->
+          <ng-container *ngIf="checkbox.label === 'Customer Approval'">
+            <div class="custom-divider my-3"></div>
+          </ng-container>
 
-      <!-- Checkbox with label on the right -->
-      <div class="d-flex align-items-center">
-        <p-checkbox 
-          [(ngModel)]="checkbox.selected" 
-          [disabled]="disableAllFieldsFlag"
-          [label]="checkbox.label" 
-          [value]="checkbox.id" 
-          class="mr-2"
-          (ngModelChange)="logChanges(i, checkbox.selected)">
-        </p-checkbox>
+          <!-- Checkbox with label on the right -->
+          <div class="d-flex align-items-center">
+            <p-checkbox 
+              [(ngModel)]="checkbox.selected" 
+              [disabled]="disableAllFieldsFlag"
+              [label]="checkbox.label" 
+              [value]="checkbox.id" 
+              class="mr-2"
+              (ngModelChange)="logChanges(i, checkbox.selected)">
+            </p-checkbox>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column (remaining checkboxes) -->
+    <div class="col-md-6">
+      <div class="row mb-2" *ngFor="let checkbox of specialServicescheckboxes.slice(7); let i = index">
+        <div class="col-12">
+          <!-- Checkbox with label on the right -->
+          <div class="d-flex align-items-center">
+            <p-checkbox 
+              [(ngModel)]="checkbox.selected" 
+              [disabled]="disableAllFieldsFlag"
+              [label]="checkbox.label" 
+              [value]="checkbox.id" 
+              class="mr-2"
+              (ngModelChange)="logChanges(i + 8, checkbox.selected)">
+            </p-checkbox>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </div>
-
-
 
   </div>
 </div>

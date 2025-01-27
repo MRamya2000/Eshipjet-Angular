@@ -6,7 +6,6 @@ import { UserDataService } from '../services/user-data.service';
 import { ERPSHIPService } from '../erpship.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { ShipNowService } from '../services/ship-now/ship-now.service';
-
 @Component({
   selector: 'app-config-table',
   templateUrl: './config-table.component.html',
@@ -392,5 +391,38 @@ statusColorMap: { [key: string]: { color: string; text: string } } = {
   "Approved": { color: "rgb(67, 160, 71)", text: "Approved" },
   "Rejected": { color: "rgb(239, 83, 80)", text: "Rejected" },
 };
+isSidebarVisible = false;
+sidebarData: any = null;
+freightQuoteData : any;
+openSidebar(rowData: any): void {
+  // Logic to open the sidebar
+  this.freightQuoteData = rowData.freightQuoteData;
+  this.updateStatistics();
+  this.sidebarData = rowData; // Pass relevant data to the sidebar
+  this.isSidebarVisible = true; // Toggle sidebar visibility
+}
+totalCarriers: number = 0;
+pendingEmails: number = 0;
+quotesSubmitted: number = 0;
+quotesOpen: number = 0;
+statistics = [
+  { label: 'Total Carriers', value: this.totalCarriers, icon: 'pi pi-truck' },
+  { label: 'Pending Emails', value: this.pendingEmails, icon: 'pi pi-envelope' },
+  { label: 'Quotes Submitted', value: this.quotesSubmitted, icon: 'pi pi-check-circle' },
+  { label: 'Quotes Open', value: this.quotesOpen, icon: 'pi pi-clock' }
+];
 
+updateStatistics(): void {
+  this.totalCarriers = this.freightQuoteData.length;
+  this.pendingEmails = this.freightQuoteData.filter(d => d.emailStatus === 'Pending').length;
+  this.quotesSubmitted = this.freightQuoteData.filter(d => d.quoteStatus === 'Submitted').length;
+  this.quotesOpen = this.freightQuoteData.filter(d => d.quoteStatus === 'Open').length;
+  // Update the statistics array with the new values
+  this.statistics = [
+    { label: 'Total Carriers', value: this.totalCarriers, icon: 'pi pi-truck' },
+    { label: 'Pending Emails', value: this.pendingEmails, icon: 'pi pi-envelope' },
+    { label: 'Quotes Submitted', value: this.quotesSubmitted, icon: 'pi pi-check-circle' },
+    { label: 'Quotes Open', value: this.quotesOpen, icon: 'pi pi-clock' }
+  ];
+}
 }

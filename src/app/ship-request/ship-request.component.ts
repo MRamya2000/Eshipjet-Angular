@@ -297,7 +297,7 @@ export class ShipRequestComponent implements OnInit {
       datatype: 'string',
     },
     {
-      header: 'Notes',
+      header: 'Shipment Wokflow',
       fieldName: 'Notes',
       fieldType: 'Textbox',
       editable: false,
