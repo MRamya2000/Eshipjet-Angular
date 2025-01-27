@@ -31,7 +31,7 @@
           
             <ng-container *ngIf="col.fieldType === 'Textbox'">
               <ng-container *ngIf="(ConfigKey === 'shiprequest' || ConfigKey == 'orders' || ConfigKey === 'consolidate') && col.fieldName != 'Notes'"  >
-                <div *ngIf="col.fieldName === 'HeaderInfo.QuoteStatus'" (click)="callParentOpenStatusbar(shipRequest)">
+                <div *ngIf="col.fieldName === 'HeaderInfo.QuoteStatus'">
                   <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                     <div [ngStyle]="{ color: statusColorMap[pathValue]?.color || 'rgb(176, 190, 197)' }">
                       {{ statusColorMap[pathValue]?.text || 'Pending' }}
@@ -239,10 +239,8 @@
             </ng-template>            
             </p-splitButton>
 
-            <p-splitButton 
-            *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Open' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Manager Approval Pending' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Customer Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Manager Approval' ||  shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Shipper Approval') && 
-                      shipRequest.isOpenStatus && 
-                      shipRequest.HeaderInfo?.DocumentType === 'Freight Quote Order'"  
+            <p-splitButton *ngIf="!(shipRequest.HeaderInfo?.QuoteStatus === undefined || shipRequest.HeaderInfo?.QuoteStatus === 'Approved') && 
+                      shipRequest.isOpenStatus && shipRequest.HeaderInfo?.DocumentType === 'Freight Quote Order'"  
             class="bg-none actionbtn"
             [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" 
             [style]="{float:'right'}" 
@@ -349,7 +347,7 @@
 
 <ng-template pTemplate="footer">
   <div class="p-d-flex sidebar-footer-cancel">
-      <button (click)="closeDisplayBuyPopup()" class="frieghtCancelBtn">{{ "Cancel" | translate }}</button>
+      <button (click)="closeSidebar()" class="frieghtCancelBtn">{{ "Cancel" | translate }}</button>
   </div>
   <div class="p-d-flex footer-save">
       <button class="btn-default-css frieghtReviewBtn sidebar-footer-save" (click)="saveNotes()" >{{ "Save" | translate }}</button>
