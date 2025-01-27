@@ -1,55 +1,8 @@
 <div class="popup-container">
-  <p-table
-  selectionMode="single"
-  class="freight-main-table"
-  [value]="data"
-  [style]="{ width: '100%' }"
-  [scrollable]="true"
-  scrollHeight="800px"
-  responsiveLayout="stack"
-  dataKey="shipMethodId"
- class="freight-main-table"
->
-  <!-- <ng-template pTemplate="header">
-    <tr class="header-border">
-      <th style="color: #030927 !important; text-align: center !important;">
-        <p-checkbox
-          [(ngModel)]="selectAllChecked"
-          (ngModelChange)="toggleSelectAll($event)"
-          binary="true"
-          [style]="{ 'margin-right': '-8px' }"
-        ></p-checkbox>
-      </th>
-      <th style="color: #030927 !important" pSortableColumn="shipMethodId">
-        Ship Method ID | Ship Method Description
-        <p-sortIcon field="shipMethodId"></p-sortIcon>
-      </th>
-      <th style="color: #030927 !important" pSortableColumn="carrierEmail">
-        Carrier Email
-        <p-sortIcon field="carrierEmail"></p-sortIcon>
-      </th>
-      <th style="color: #030927 !important" pSortableColumn="carrierPhone">
-        Carrier Phone
-        <p-sortIcon field="carrierPhone"></p-sortIcon>
-      </th>
-      <th style="color: #030927 !important" pSortableColumn="totalfreightcost">
-        Total Freight Quote
-        <p-sortIcon field="totalfreightcost"></p-sortIcon>
-      </th>
-      <th style="color: #030927 !important" pSortableColumn="quoteStatus">
-        Quote Status
-        <p-sortIcon field="quoteStatus"></p-sortIcon>
-      </th> 
-      <th style="text-align: center;">
-        <img
-          class="setting-icon"
-          src="assets/icon/setting.png"
-          alt="Setting"
-          style="font-size: 18px; margin-right: 5px; vertical-align: middle;"
-          (click)="showOverlay($event)"/>
-      </th>
-    </tr>
-  </ng-template> -->
+  <p-table selectionMode="single" class="freight-main-table"
+  [value]="data" [style]="{ width: '100%' }" [scrollable]="true" scrollHeight="800px"
+  responsiveLayout="stack" dataKey="shipMethodId" class="freight-main-table">
+
   <ng-template pTemplate="header">
     <tr class="header-border">
       <th style="color: #030927 !important; text-align: center !important;">
@@ -88,9 +41,7 @@
      
     >
       <!-- Row Checkbox -->
-      <td
-        style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: right; padding-right:15px !important;"
-      >
+      <td style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: right; padding-right:15px !important;">
         <p-checkbox
           [(ngModel)]="rowData.selected"
           (ngModelChange)="onRowCheckboxChange(rowData, $event)"
@@ -98,98 +49,73 @@
           [disabled]="!rowData.carrierEmail || !rowData.carrierPhone"
         ></p-checkbox>
       </td>
-      <td
-      style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;"
-      >     {{ formatCarrierName(rowData.CarrierName) | translate }}      </td>
-      <td
-        style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;"
-        >  {{ rowData.CarrierName | translate }}    </td>
-      <!-- Editable Carrier Email -->
-      <td
-        style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;"
-        pEditableColumn
-      >
-        <p-cellEditor>
-          <ng-template pTemplate="input">
-            <input
-              type="email"
-              pInputText
-              [(ngModel)]="rowData.carrierEmail"
-              placeholder="Enter email"
-              (focus)="selectClickAll($event)"
-            />
-          </ng-template>
-          <ng-template pTemplate="output">
-            {{ rowData.carrierEmail }}
-          </ng-template>
-        </p-cellEditor>
-      </td>
-      <!-- Editable Carrier Phone -->
-      <td
-        style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;"
-        pEditableColumn
-      >
-        <p-cellEditor>
-          <ng-template pTemplate="input">
-            <input
-              type="text"
-              pInputText
-              [(ngModel)]="rowData.carrierPhone"
-              placeholder="Enter phone number"
-            />
-          </ng-template>
-          <ng-template pTemplate="output">
-            {{ rowData.carrierPhone }}
-          </ng-template>
-        </p-cellEditor>
-      </td>
-    <!-- Freight Cost Column with Highlighting -->
-<td
-style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; padding-right: 15px; background-color: {{ rowData.totalfreightcost ? '#d4edda' : 'transparent' }};"
->
-<span *ngIf="rowData.totalfreightcost; else noCost">
- <b>${{ rowData.totalfreightcost | number:'1.2-2' }}</b>
-</span>
-<ng-template #noCost>
-  <span></span>
-</ng-template>
-</td>
+      <ng-container *ngFor="let col of finalColumns">
+        <ng-container [ngSwitch]="col.header">
+          <ng-container *ngSwitchCase="'Ship Method ID'">
+            <td style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;">     
+              {{ formatCarrierName(rowData.shipMethodId) | translate }}</td>
+          </ng-container>
+          <ng-container *ngSwitchCase="'Ship Method Description'">
+            <td style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;">     
+              {{ formatCarrierName(rowData.CarrierName) | translate }}</td>
+          </ng-container>
+          <ng-container *ngSwitchCase="'Carrier Email'">
+            <td style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;" pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input type="email" emailInput pInputText [(ngModel)]="rowData.carrierEmail" placeholder="Enter email" (focus)="selectClickAll($event)"/>
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData.carrierEmail }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+          </ng-container>
 
-<td
-  style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; padding-right: 15px; background-color: {{ rowData.feedback?.totalTransistDays ? '#fdecea' : 'transparent' }}; border-radius: 4px;"
->
-  <span *ngIf="rowData.feedback?.totalTransistDays; else noTransitDays">
-    <b>
-      {{ 
-        rowData.feedback?.totalTransistDays === 0 
-          ? 'Today' 
-          : rowData.feedback?.totalTransistDays === 1 
-          ? 'Add 1 day' 
-          : (rowData.feedback?.totalTransistDays + ' days') 
-      }}
-    </b>
-      </span>
-  <ng-template #noTransitDays>
-    <span></span>
-  </ng-template>
-</td>
+          <ng-container *ngSwitchCase="'Carrier Phone'">
+            <td style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;" pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input type="text" phoneInput pInputText [(ngModel)]="rowData.carrierPhone" placeholder="Enter phone number"/>
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData.carrierPhone }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+          </ng-container>
 
+          <ng-container *ngSwitchCase="'Total Freight Quote'">
+            <td  style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right;
+              padding-right: 15px; background-color: {{ rowData.totalfreightcost ? '#d4edda' : 'transparent' }};">
+              <span *ngIf="rowData.totalfreightcost; else noCost">
+                <b>${{ rowData.totalfreightcost | number:'1.2-2' }}</b>
+              </span>
+              <ng-template #noCost>
+                <span></span>
+              </ng-template>
+              </td>
+          </ng-container>
 
-<!-- Conditional Quote Status with Color-Coding -->
-<!-- Conditional Quote Status with Colors -->
-<td
-  style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: center; padding-right: 15px !important;"
->
-  <ng-container *ngIf="rowData.carrierEmail && rowData.carrierPhone; else emptyStatus">
-    <span [ngClass]="statusClassMap[rowData.quoteStatus] || 'default-status'">
-      {{ rowData.quoteStatus }}
-    </span>
-  </ng-container>
-  <ng-template #emptyStatus>
-    <!-- Show empty if email/phone is missing -->
-    <span></span>
-  </ng-template>
-</td>
+          <ng-container *ngSwitchCase="'Transit Days'">
+            <td style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right;
+            padding-right: 15px; background-color: {{ rowData.feedback?.totalTransistDays ? '#fdecea' : 'transparent' }}; border-radius: 4px;">
+           <span *ngIf="rowData.feedback?.totalTransistDays; else noTransitDays">
+             <b>
+               {{ 
+                 rowData.feedback?.totalTransistDays === 0 
+                   ? 'Today' 
+                   : rowData.feedback?.totalTransistDays === 1 
+                   ? 'Add 1 day' 
+                   : (rowData.feedback?.totalTransistDays + ' days') 
+               }}
+             </b>
+               </span>
+           <ng-template #noTransitDays>
+             <span></span>
+           </ng-template>
+         </td>
+          </ng-container>
 
 <td>
   <div style="display: flex; justify-content: center; align-items: center;">
@@ -203,7 +129,23 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; pad
   </div>
 </td>
 
+          <ng-container *ngSwitchCase="'Quote Status'">
+            <td style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: center; padding-right: 15px !important;">
+              <ng-container *ngIf="rowData.carrierEmail && rowData.carrierPhone; else emptyStatus">
+                <span [ngClass]="statusClassMap[rowData.quoteStatus] || 'default-status'">
+                  {{ rowData.quoteStatus }}
+                </span>
+              </ng-container>
+              <ng-template #emptyStatus>
+                <!-- Show empty if email/phone is missing -->
+                <span></span>
+              </ng-template>
+            </td>
+          </ng-container>
 
+        </ng-container>
+      </ng-container>
+      <td></td>
     </tr>
   </ng-template>
 </p-table>
@@ -221,67 +163,6 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; pad
       </textarea>
   </div>
 </div>
-
-<p-overlayPanel #columnConfig header="Configure Fields" [showCloseIcon]="true" [dismissable]="true">
-  <span style="font-weight: 600; font-size: 1.25rem;">{{"Columns" | translate }}</span>
-  
-  <!-- Search input for filtering columns -->
-  <div class="columnConfigtxt p-inputgroup pt-2">
-    <input 
-      type="text"  
-      pInputText 
-      placeholder="Search Columns" 
-      [(ngModel)]="searchQuery"
-      (input)="filterColumns()"
-    />
-  </div>
-
-  <!-- Checkbox container with scrolling for long lists -->
-  <div style="margin-top: 10px; height: 324px !important; overflow: auto !important;">
-    <!-- Select all checkbox -->
-    <p-checkbox 
-    class="pb-3 pt-2" 
-    label="Select All | translate" 
-    [binary]="true"
-    [(ngModel)]="selectAll"
-    (onChange)="toggleSelectAll($event.checked)">
-  </p-checkbox>
-
-    <!-- List of column checkboxes -->
-    <div *ngFor="let col of filteredColumns">
-      <p-checkbox 
-        class="pb-3" 
-        [(ngModel)]="col.visible"
-        [label]="col.header | translate" 
-        [binary]="true">
-      </p-checkbox>
-    </div>
-  </div>
-
-  <!-- Footer buttons: Cancel and Apply -->
-  <div class="button-container">
-    <div class="overlay-cancel">
-      <button 
-        type="button" 
-        style="display: none;" 
-        class="btnColumnCancel" 
-        (click)="cancelColumnConfig()"
-      >
-        {{"Cancel" | translate }}
-      </button>
-    </div>
-    <div class="overlay-apply">
-      <button 
-        type="button" 
-        class="btnColumnApply" 
-        (click)="applyColumnConfig()"
-      >
-        {{"Apply" | translate }}
-      </button>
-    </div>
-  </div>
-</p-overlayPanel>
-
 
 </div>
 

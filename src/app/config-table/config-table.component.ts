@@ -17,9 +17,7 @@ export class ConfigTableComponent {
   @Output() rowClick = new EventEmitter<any>(); // EventEmitter to emit row data
 
   selectedRecordDetails: any;
-closeDisplayBuyPopup() {
-this.displaySidebarNotes = false;
-}
+
 onRowClick(rowData: any) {
   this.rowClick.emit(rowData); // Emit the selected row data
 }
@@ -287,6 +285,8 @@ getValueFromPath(
   {
     this.displaySidebarNotes = false;
     this.zIndexService.setZIndex(false);
+    this.currentNote = ''; // Clear the current note input
+    this.selectedNoteType = null; // Reset the note type selection
   }
 
   selectedNoteType: string | null = null; // Holds the selected note type
@@ -312,8 +312,7 @@ saveNotes() {
     };
     this.selectedRecordDetails.Notes.unshift(newNote);
     this.updateShipRequest(this.selectedRecordDetails)
-    this.currentNote = ''; // Clear the current note input
-    this.selectedNoteType = null; // Reset the note type selection
+    this.closeSidebar();
   } else {
     this.warningPopup.showWarning('Please enter a note');
   }
