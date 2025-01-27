@@ -28,6 +28,8 @@ import { UtilityService } from '../utils/Utility';
 import { SharedService } from '../services/ship-now/shared.service';
 import moment from 'moment';
 import Swal from 'sweetalert2';
+import { TranslatePipe } from '../common/pipes/translate.pipe';
+import { environment } from 'src/environments/environment';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -40,7 +42,7 @@ export interface DropdownOption {
   selector: 'ship-request-modal',
   templateUrl: './ship-request-modal.component.html',
   styleUrls: ['./ship-request-modal.component.scss'],
-  providers: [MessageService, ConfirmationService, DatePipe],
+  providers: [MessageService, ConfirmationService, DatePipe, TranslatePipe],
 })
 export class ShipRequestModalComponent implements AfterContentInit {
   @ViewChild('dt1') dt: any;
@@ -58,7 +60,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   @ViewChild('sidebarContent', { static: false }) sidebarContent!: ElementRef;
   @Input() shipments: any[] = []; userDetails: any;
   // @ViewChild(AppModalComponent) appModalComponent: AppModalComponent;
-
+  i=0;
   specialServicescheckboxes = [
     { id: 1, label: 'Signature Required', selected: false },
     { id: 2, label: 'Fragile', selected: false },
@@ -66,9 +68,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { id: 4, label: 'Inside Delivery', selected: false },
     { id: 5, label: 'Luxury Packing/Unboxing', selected: false },
     { id: 6, label: 'White Glove', selected: false },
-    { id: 7, label: 'Customer Approval', selected: false }
-
+    { id: 7, label: 'Customer Approval', selected: false },
+    { id: 8, label: 'Non-Stackable', selected: false },
+    { id: 9, label: 'Guaranteed Service', selected: false },
+    { id: 10, label: 'Appointment Delivery', selected: false },
+    { id: 11, label: 'Expedited Shipping', selected: false }
   ];
+  
   defaultClassValue = '50';
   showOverlayPopup: boolean = false;
   formType: any;
@@ -167,7 +173,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
     totalDiscountPercentage: '',
     totalFreight: '',
     customerApprovalStatus: '',
-    shipperApprovalStatus: ''
+    shipperApprovalStatus: '',
+    transistDays : "",
+    carrierQuoteID : ""
   };
   activeTabIndex2: any;
   shipment: any = []; //super master data
@@ -492,13 +500,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   saveOptions = [
     {
-      label: 'Save and New',
+      label: this.translatePipe.transform('Save and New'),
       command: () => {
         this.saveNew();
       },
     },
     {
-      label: 'Save and Close',
+      label: this.translatePipe.transform('Save and Close'),
       command: () => {
         this.saveClose();
       },
@@ -612,7 +620,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private shipmentGeneratePDFService: ShipmentGeneratePDFService,
     private zIndexService: ZIndexService,
     private UtilityServices: UtilityService,
-    private sharedService : SharedService
+    private sharedService : SharedService,
+    private translatePipe : TranslatePipe
 
   ) {
 
@@ -754,12 +763,15 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   freightSubmission: boolean = false;
   onOrderTypeChange(event: any): void {
-    // `event` contains the selected value from the dropdown
-    // console.log('Selected Order Type:', event.value);
-    // console.log("shipment.HeaderInfo.DocumentType",);
-    // Example: Use the selected value
-    this.shipment.HeaderInfo.DocumentType = event.value;
-    // Perform any logic with `selectedOrderType`
+    if (event.value === "Freight Quote Order") {
+      // Ensure the value matches an entry in costCenters
+      this.shipment.CarrierDetails.CostCenter = "Warehouse Cost Center";
+    } else {
+      this.shipment.CarrierDetails.CostCenter = null; // Reset or default value
+    }
+  
+    // Debug: Verify the updated value
+    console.log("Selected Cost Center:", this.shipment.CarrierDetails.CostCenter);
   }
   logChanges(index: number, selected: boolean): void {
     console.log(`Checkbox at index ${index} updated: selected = ${selected}`);
@@ -795,14 +807,17 @@ export class ShipRequestModalComponent implements AfterContentInit {
         //   carrierPhone: item?.Address?.Phone || '',
         // }));
         this.freightQuoteDataBind = this.freightQuoteCarrierData
-        .filter((item: any) => item.IsFreightApproval !== false) // Filter out items with IsFreightApproval as false
+        .filter((item: any) => item.IsFreightApproval) // Filter out items with IsFreightApproval as false
         .map((item: any) => ({
           CarrierName: item.CarrierName,
           IsFreightApproval: item.IsFreightApproval,
           carrierEmail: item?.Address?.Email || [''],
           carrierPhone: item?.Address?.Phone || '',
           totalfreightcost: item.totalfreightcost || '', // Ensure totalfreightcost exists in the item
-          quoteStatus: item.quotestatus || 'Open',      // Default quoteStatus if not present
+          quoteStatus: item.quotestatus || 'Open', 
+          emailStatus: "Pending", 
+          customerApprovedPdfUrl : "",
+          shipperApprovedPdfUrl : "",      // Default quoteStatus if not present
           feedback: this.feedback                       // Add feedback
         }));
         
@@ -1797,7 +1812,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
         // Ensure Items (products) stay the same unless specifically updated
         delete shipmentData.Items;
-
+        this.updateShipmentNotes("Items are packed sucessfully");
         // console.log('Updated Shipment Data:', this.shipment);
         // Call BookShipment as before
         //  this.makeAPIcallFeight(this.shipment)
@@ -2059,7 +2074,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
         id: product.id || this.products[this.selectedRowIndex].id,
         CountryofMFR: product.CountryofOrigin || this.products[this.selectedRowIndex].CountryofOrigin,
         Currency: product.Currency || this.products[this.selectedRowIndex].Currency,
-        LicenseNo: product.LicenseNo || this.products[this.selectedRowIndex].LicenseNo
+        LicenseNo: product.LicenseNo || this.products[this.selectedRowIndex].LicenseNo,
+        ImageUrl : product['Upload Image'] ||this.products[this.selectedRowIndex]['Upload Image'] || "https://eshipjet-products-dev.s3.us-east-1.amazonaws.com/uploads/1737677605474_Screenshot%202025-01-24%20011631.png"
+
       };
     } else {
       // If no empty row is found, add a new row with all fields from the selected product
@@ -2092,7 +2109,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
         id: product.id,
         CountryofMFR: product.CountryofOrigin,
         Currency: product.Currency,
-        LicenseNo: product.LicenseNo
+        LicenseNo: product.LicenseNo,
+        ImageUrl : product['Upload Image'] || ""
       };
 
       // Push the new row to the products array
@@ -2236,6 +2254,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.SpecialServices = this.specialServicescheckboxes;
       this.shipment.freightQuoteData = this.freightQuoteDataBind;
       this.shipment.HeaderInfo.QuoteStatus = 'Open';
+      this.shipment.CarrierDetails.ServiceName = 'Standard';
 
     }
     if (this.validateForm('save')) {
@@ -2663,7 +2682,21 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.displaybuyPopup = true;
     this.showSidebarOverlay = true;
   }
+
+  customerApporvalEmailHTML : any;
   openSummaryPopupFreightCustomerPopup() {
+    let getApprove = this.shipment.freightQuoteData.filter(x => x.quoteStatus === "Received");
+
+    // if (getApprove.length > 0) {
+    //   // Count the number of items with `selected` set to true
+    //   const selectedCount = getApprove.filter(x => x.selected === true).length;
+    
+    //   if (selectedCount !== 1) {
+    //     // Show a warning if none or more than one item is selected
+    //     this.warningPopup.showWarning("Quote Unavailable!.");
+    //     return;
+    //   }
+    // }
     this.shipment.freightQuoteData
     let filteredCarrier = this.shipment.freightQuoteData
     .map(item => {
@@ -2690,59 +2723,158 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.freightMailApprovalEmail = this.shipment.ShipTo.EMAIL;
     const encodedCarrier = encodeURIComponent(filteredCarrier?.[0]?.CarrierName || "");
 
-    this.freightMailApprovalMessage = `Dear ${this.shipment?.ShipTo?.CONTACT},\n
-We have received the shipping cost details from the carrier for your shipment. We kindly request your approval to proceed with the shipping cost. Please review the details and let us know if you approve or require further clarification.\n\n
-If you have any questions or need any adjustments to the proposed cost, feel free to reach out to us. We are here to assist you.\n
-Please click on the link below to review and provide feedback on the proposed shipping cost:\n
-[Review Feedback Form](https://eshipjet-stg-h9g6czccdza8ema5.francecentral-01.azurewebsites.net/#/freight-feedback-form?id=${this.shipment?.id}&Carrier=${encodedCarrier}&userType=customer)\n
-Thank you for your attention to this matter.\n
-Best regards,
-Sotheby’s Holdings, Inc.`;
-    ;
+    this.freightMailApprovalMessage = `Dear ${this.shipment?.ShipTo?.CONTACT},
 
+We have received the shipping cost details from the carrier for your shipment and kindly request your review and approval to proceed.
+    
+Please click here to review freight quotes
+    
+If you have any questions or need further clarification, feel free to reach out to us.
+    
+Thank you for your prompt attention to this matter.
+    
+Shipping Department
+eShipJet.ai, Inc.
+Phone: (888) 464-2306
+Email: info@eshipjet.ai`;
 
+this.customerApporvalEmailHTML = `
+  <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+    <p>Dear ${this.shipment?.ShipTo?.CONTACT},</p>
+
+    <p>We have received the shipping cost details from the carrier for your shipment and kindly request your review and approval to proceed.</p>
+    
+    <p style="margin: 20px 0; font-size: 16px;">
+       <a 
+        href="${environment?.frontBaseUrl}/freight-feedback-form?id=${this.shipment?.id}&Carrier=${encodedCarrier}&userType=customer" 
+        target="_blank" 
+        style="color: #007bff; text-decoration: none; font-weight: bold;"
+      >
+        Please click here to review Freight Quote Approval Form
+      </a>
+    </p>
+
+    <p>If you have any questions or need further clarification, feel free to reach out to us.</p>
+    
+    <p>Thank you for your prompt attention to this matter.</p>
+    
+    <p style="margin-top: 30px; font-size: 14px; color: #555;">
+      <strong>Shipping Department</strong><br>
+      eShipJet.ai, Inc.<br>
+      <strong>Phone:</strong> (888) 464-2306<br>
+      <strong>Email:</strong> <a href="mailto:info@eshipjet.ai" style="color: #007bff; text-decoration: none;">info@eshipjet.ai</a>
+    </p>
+  </div>
+`;
 
     this.notificationDialogFreightMethod = true;
 
   }
   filteredCarrierFreigtMethod : any;
   openSummaryPopupFreight() {
-    console.log(this.shipment);
-    console.log(this.shipment.CarrierDetails.Carrier);
-    this.shipment.CarrierDetails.Carrier = this.shipment.CarrierDetails.Carrier?.[0];
-    let carrier = this.shipment.CarrierDetails.Carrier;
-    this.filteredCarrierFreigtMethod = this.shipment.freightQuoteData
-    .map(item => {
-      // Set `selected` to false for all items if not already set
-      item.selected = item.selected !== undefined ? item.selected : false;
-      return item;
-    })
-    .filter(item => item.totalfreightcost !== "" && item.totalfreightcost !== undefined && item.selected === true && item.quoteStatus === "Manager Approval Pending");
-    let carrierName = this.filteredCarrierFreigtMethod?.[0]?.CarrierName
-    if(this.filteredCarrierFreigtMethod.length > 1)
-    {
-      this.warningPopup.showWarning("Please select only one quote for Approving");
-      return;
+    let getApprove = this.shipment.freightQuoteData.filter(x => x.quoteStatus === "Sent for Shipper Approval");
+
+    // if (getApprove.length > 0) {
+    //   // Count the number of items with `selected` set to true
+    //   const selectedCount = getApprove.filter(x => x.selected === true).length;
+    
+    //   if (selectedCount !== 1) {
+    //     // Show a warning if none or more than one item is selected
+    //     this.warningPopup.showWarning("Please select exactly one order with 'Sent for Shipper Approval' status.");
+    //     return;
+    //   }
+    // }
+    let filterCarrier = this.shipment.freightQuoteData.filter(x => x.selected)
+    console.log("this.filterCarrier",filterCarrier);
+    if(filterCarrier.length > 1)
+      {
+        this.warningPopup.showWarning("choose only one carrier for approval");
+        return;
+      }
+      this.shipment.CarrierDetails.Carrier = filterCarrier?.[0]?.CarrierName;
+      this.freightMailApprovalEmail = filterCarrier?.[0]?.carrierEmail;
+
+
+      this.freightMailApprovalMessage = `Dear ${filterCarrier?.[0]?.CarrierName},
+
+We are pleased to inform you that your freight quote has been approved. We will be sending you the pickup request shortly to arrange for the collection and delivery of the shipment.
+      
+Should you have any questions or require further assistance, please do not hesitate to contact us.
+      
+Please feel free to reach out if you have any questions in the meantime.
+      
+Best regards,      
+Shipping Department
+eShipJet.ai, Inc.
+Phone: (888) 464-2306
+Email: info@eshipjet.ai`;
+
+    this.notificationDialogFreightMethodShipper = true;
+
+  }
+
+  openSummaryPopupFreightShipperApproval() {
+    let getApprove = this.shipment.freightQuoteData.filter(x => x.quoteStatus === "Received");
+
+    if (getApprove.length > 0) {
+      // Count the number of items with `selected` set to true
+      const selectedCount = getApprove.filter(x => x.selected === true).length;
+    
+      if (selectedCount !== 1) {
+        // Show a warning if none or more than one item is selected
+        this.warningPopup.showWarning("choose only one carrier for approval");
+        return;
+      }
     }
-this.freightMailApprovalMessage = `Dear ${carrierName},\nWe are pleased to inform you that your freight quote has been approved. We will be sending you the pickup request shortly to arrange for the collection and delivery of the shipment.
-Should you have any questions or require further assistance, please do not hesitate to contact us..\nPlease feel free to reach out if you have any questions in the meantime.\n Best regards, \n
-Shipping Department\n
-eShipJet.ai, Inc.\n
-Phone: (888) 464-2306\n
-Email: info@eshipjet.ai`
-this.freightMailApprovalEmail = this.filteredCarrierFreigtMethod?.[0]?.carrierEmail;
+    
+    // console.log(this.shipment);
+    // console.log(this.shipment.CarrierDetails.Carrier);
+   //  this.shipment.CarrierDetails.Carrier = this.shipment.CarrierDetails.Carrier?.[0];
+   // let carrier = this.shipment.CarrierDetails.Carrier;
+    // this.filteredCarrierFreigtMethod = this.shipment.freightQuoteData
+    // .map(item => {
+    //   // Set `selected` to false for all items if not already set
+    //   item.selected = item.selected !== undefined ? item.selected : false;
+    //   return item;
+    // })
+    // .filter(item => item.totalfreightcost !== "" && item.totalfreightcost !== undefined && item.selected === true);
+    // let carrierName = this.filteredCarrierFreigtMethod?.[0]?.CarrierName
+
+    let filterCarrier = this.shipment.freightQuoteData.filter(x => x.selected)
+    console.log("this.filterCarrier",filterCarrier);
+    if(filterCarrier.length > 1)
+      {
+        this.warningPopup.showWarning("choose only one carrier for approval");
+        return;
+      }
+      this.shipment.CarrierDetails.Carrier = filterCarrier?.[0]?.CarrierName;
+
+      this.freightMailApprovalMessage = `Dear ${filterCarrier?.[0]?.CarrierName},
+
+We are pleased to inform you that your freight quote has been approved. We will be sending you the pickup request shortly to arrange for the collection and delivery of the shipment.
+      
+Should you have any questions or require further assistance, please do not hesitate to contact us.
+      
+Please feel free to reach out if you have any questions in the meantime.
+      
+Best regards,
+Shipping Department
+eShipJet.ai, Inc.
+Phone: (888) 464-2306
+Email: info@eshipjet.ai`;
+      
+this.freightMailApprovalEmail = filterCarrier?.[0]?.carrierEmail;
    
 // Output the value for debugging
-    console.log('Carrier:', carrier);
-     console.log(carrier);
 
-    let filter = this.carrierServices.filter(x => x.CarrierName === carrier);
-    console.log(filter);
-    this.shipment.CarrierDetails.ServiceName = filter?.[0]?.ServiceCode 
-    console.log(this.freightQuoteDataBind);
-    console.log(this.updatedFreightMethodData);
 
-    this.notificationDialogFreightMethod = true;
+    // let filter = this.carrierServices.filter(x => x.CarrierName === carrier);
+    // console.log(filter);
+    // this.shipment.CarrierDetails.ServiceName = filter?.[0]?.ServiceCode 
+    // console.log(this.freightQuoteDataBind);
+    // console.log(this.updatedFreightMethodData);
+
+    this.notificationDialogFreightMethodShipper = true;
 
   }
 
@@ -3024,12 +3156,15 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
           }
           else {
             this.carrierFailed = false;
+            this.updateShipmentNotes('Shipped successfully');
+            response.Notes = this.shipment?.Notes;
             this.prepareAndSendShipRequest(response);
           }
 
         },
         error: (err) => {
           // console.error('Error in API call:', err);
+          this.updateShipmentNotes('Shipped was Failed');
           this.ngZone.run(() => {
             this.warningPopup.showWarning(`Error processing ${carrierName} request. Please try again.`);
           });
@@ -3136,9 +3271,6 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
         CreatedUser: this.userContext.body.user_id,
       };
     }
-
-
-
     // Send the ship request
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
       next: (shipRequestResponse) => {
@@ -3459,6 +3591,8 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
     this.shipLabelConfirmFieldsData = {};
     this.shipLabelConfirmPopUpVisible = false;
     this.shipLabelInvalidEmail = false;
+    this.shipLabelConfirmPopUpVisible = false;
+    this.notificationDialogFreightMethod = false;
   }
 
   closeFreightModal() {
@@ -3872,6 +4006,7 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
           if (response) {
             this.shipment.HeaderInfo.DocumentNumber = response.DocumentNumber;
             this.shipment.id = response.id;
+            this.updateShipmentNotes('Ship request created successfully');
             // console.log("Here");
             this.packAllItems(this.shipment, "SaveAndShip");
           } else {
@@ -4101,7 +4236,7 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
           this.specialServicescheckboxes = this.shipment.SpecialServices;
           this.freightQuoteDataBind = this.shipment.freightQuoteData;
           this.shipment.HeaderInfo.QuoteStatus = 'Open';
-
+    
         }
         var cchip = JSON.stringify(this.shipment);
         this.clearShip = JSON.parse(cchip);
@@ -4142,11 +4277,17 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
     // console.log(this.freightQuoteDataBind)
     return !this.freightQuoteDataBind?.some(item => item.quoteStatus === 'Received');
   }
+  get isSubmitToCarrierButtonDisabled(): boolean {
+    // console.log(this.freightQuoteDataBind)
+    return !this.freightQuoteDataBind?.some(item => item.quoteStatus === 'Open' &&  item.selected === true);
+  }
+
+
 
 
   get isManagerApproveButtonDisabled(): boolean {
     // console.log(this.freightQuoteDataBind)
-    return !this.freightQuoteDataBind?.some(item => item.quoteStatus === 'Manager Approval Pending');
+    return !this.freightQuoteDataBind?.some(item => item.quoteStatus === 'Sent for Shipper Approval');
   }
 
 
@@ -4161,8 +4302,12 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
         this.shipment.freightQuoteData = this.freightQuoteDataBind;
       }
       this.shipment.HeaderInfo.QuoteStatus = 'Open';
+      this.shipment.CarrierDetails.ServiceName = 'Standard';
+
 
     }
+    this.updateShipmentNotes('Ship request created successfully');
+    
     this.xfservice.saveShipRequest(this.shipment).subscribe(
       {
         next: (response) => {
@@ -4338,13 +4483,23 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
     // console.log(" this.freightQuoteDataBind", this.updatedFreightMethodData);
     this.updatedFreightMethodData.forEach(row => {
       if (row.selected) {
-        row.quoteStatus = 'Submitted';  // Update the quoteStatus to 'Submitted'
+        if(row.emailStatus === "Sent")
+        {
+          row.quoteStatus = 'Received';  // Update the quoteStatus to 'Submitted'
+          row.emailStatus = "Sent"
+        }
+        else
+        {
+          row.quoteStatus = 'Submitted';  // Update the quoteStatus to 'Submitted'
+          row.emailStatus = "Ready"
+        }
+
       }
     });
     this.shipment.HeaderInfo.QuoteStatus = 'Submitted';
     // console.log("Updated Freight Quote Data:", this.updatedFreightMethodData);
     this.shipment.SpecialServices = this.specialServicescheckboxes;
-    this.shipment.freightQuoteData = this.freightQuoteDataBind;
+    this.shipment.freightQuoteData = this.updatedFreightMethodData;
 
     // Loop through the shipment.SpecialServices array
     this.shipment.SpecialServices.forEach(service => {
@@ -4373,12 +4528,12 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
 
       // Store the array in CarrierDetails.Carrier
       this.shipment.CarrierDetails.Carrier = carrierNamesArray;
-
-      console.log("Selected Carrier Names Array:", carrierNamesArray);
     }
     this.shipment.CreatedDate = moment(this.shipment.CreatedDate).format('MM/DD/YYYY hh:mm:ss A');
-    console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"    console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"    console.log("shhipment", this.shipment);
-
+    this.updateShipmentNotes('Ship request created successfully.');
+    this.updateShipmentNotes('Freight Quote was Submitted successfully.');
+    console.log(this.shipment); // Output: "01/13/2025 10:22:07 AM"    console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"    console.log("shhipment", this.shipment);
+    
     let data = await this.makeShipRequestUpdateCallFreightMethod();
 
   }
@@ -4386,10 +4541,16 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
   async approveFreightQuoteData() {
     console.log("freightMailApprovalEmail", this.freightMailApprovalEmail);
     console.log("freightMailApprovalEmail", this.freightMailApprovalMessage);
+    let dn = {
+      "HeaderInfo" : {
+        "DocumentNumber" : this.shipment.HeaderInfo.DocumentNumber
+      }
+  }
     let payload = {
       "email" : this.freightMailApprovalEmail,
       "body" : this.freightMailApprovalMessage,
-      "emailType" : "Normal"
+      "emailType" : "Normal",
+      "data" : dn
     }
     this.xfservice.sendEmailtoFreightCarrier(payload).subscribe({
       next: (response) => {
@@ -4415,21 +4576,87 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
 
   async sendCustomerFreightQuoteData() {
     console.log("freightMailApprovalEmail", this.freightMailApprovalEmail);
-    console.log("freightMailApprovalEmail", this.freightMailApprovalMessage);
+    console.log("freightMailApprovalEmail", this.customerApporvalEmailHTML);
+    this.updateShipmentNotes("Sent for Customer Approval");
+
+    if (this.updatedFreightMethodData === undefined) {
+      this.updatedFreightMethodData = this.freightQuoteDataBind;
+    }
+    // console.log(" this.freightQuoteDataBind", this.updatedFreightMethodData);
+    this.updatedFreightMethodData.forEach(row => {
+      if (row.selected && row.quoteStatus === 'Received') {
+        this.shipment.CarrierDetails.Carrier = row.CarrierName;
+        row.quoteStatus = 'Sent for Customer Approval';  // Update the quoteStatus to 'Submitted'
+      }
+    
+    });
+    if (this.shipment.HeaderInfo.DocumentType === 'Freight Quote Order') {
+      this.shipment.SpecialServices = this.specialServicescheckboxes;
+      if (this.updatedFreightMethodData) {
+        this.shipment.freightQuoteData = [...this.updatedFreightMethodData];
+
+      }
+      else {
+        this.shipment.freightQuoteData = this.freightQuoteDataBind;
+      }
+      this.shipment.HeaderInfo.QuoteStatus = 'Sent for Customer Approval';
+      this.shipment.CarrierDetails.ServiceName = "Standard";
+
+    }
+    let dn = {
+        "HeaderInfo":{
+          "DocumentNumber" : this.shipment.HeaderInfo.DocumentNumber
+        }
+    }
     let payload = {
+   
       "email" : this.freightMailApprovalEmail,
-      "body" : this.freightMailApprovalMessage,
-      "emailType" : "Normal",
-      "data" : this.shipment
+      "body" : this.customerApporvalEmailHTML,
+      "emailType" : "Customer Approval",
+      "data" : dn
     }
     this.xfservice.sendEmailtoFreightCarrier(payload).subscribe({
       next: (response) => {
         // console.log(response);
+        this.xfservice.saveShipRequest(this.shipment).subscribe(
+          {
+            next: (response) => {
+              if (typeof response === 'string') {
+                response = JSON.parse(response)
+              }
+             
+              if (response.id) {
+                const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
+                alertSound.play().catch(error => {
+                  // console.error("Error playing sound:", error);
+                });
+                // this.clearShipScreen();
+                this.closeShipScreen();
+              } else {
+                this.warningPopup.showWarning('failed to save');
+              }
+    
+    
+            },
+            error: (err) => {
+              this.warningPopup.showWarning('failed to save');
+    
+            },
+          });      
+        this.activeTabIndex = 1;
+        // this.clearShipScreen();
+      // this.closeShipScreen();
       },
       error: (err) => {
         this.warningPopup.showWarning('Failed to send email for shipment');
       },
     });
+    // console.log("Updated Freight Quote Data:", this.updatedFreightMethodData);
+    // let data = await this.makeCustomerRequestApprovalCallFreightMethod();
+  }
+
+  notificationDialogFreightMethodShipper : boolean = false;
+  async sendShipperFreightQuoteDataApproved() {
     if (this.updatedFreightMethodData === undefined) {
       this.updatedFreightMethodData = this.freightQuoteDataBind;
     }
@@ -4441,13 +4668,44 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
       }
     
     });
+    this.shipment.HeaderInfo.QuoteStatus = "Approved";
+    this.shipment.CarrierDetails.ServiceName = "Standard";
+
+    console.log("freightMailApprovalEmail", this.freightMailApprovalEmail);
+    console.log("freightMailApprovalEmail", this.freightMailApprovalMessage);
+    this.shipment.HeaderInfo.CreatedDate =  moment(this.shipment.HeaderInfo.CreatedDate).format('MM/DD/YYYY hh:mm:ss A')
+    let payload = {
+      "email" : this.freightMailApprovalEmail,
+      "body" : this.freightMailApprovalMessage,
+      "emailType" : "Carrier Approved",
+      "data" : this.shipment
+    }
+    console.log(payload);
+    // console.log(response);
+   // let data = await this.makeShipperRequestApprovalCallFreightMethod();
+    this.xfservice.sendEmailtoFreightCarrier(payload).subscribe({
+      next: async (response) => {
+    
+        const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
+        alertSound.play().catch(error => {
+          // console.error("Error playing sound:", error);
+        });
+        this.activeTabIndex = 1;
+        // this.clearShipScreen();
+        this.closeShipScreen();
+      },
+      error: (err) => {
+        this.warningPopup.showWarning('Failed to send email for shipment');
+      },
+    });
+   
     // console.log("Updated Freight Quote Data:", this.updatedFreightMethodData);
-    let data = await this.makeCustomerRequestApprovalCallFreightMethod();
   }
   sendEmailstoRequested() {
     // console.log(this.shipment);
-    const selectedFreightQuotes = this.shipment.freightQuoteData.filter((quote) => quote.selected);
-    // console.log(selectedFreightQuotes);
+    const selectedFreightQuotes = this.shipment.freightQuoteData.filter(x => x.emailStatus === "Ready");
+    console.log("selectedFreightQuotes",selectedFreightQuotes);
+     console.log(selectedFreightQuotes);
     let shipments = [];
 
     selectedFreightQuotes.forEach(carrier => {
@@ -4474,7 +4732,19 @@ console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"
     shipments.forEach(shipment => {
       this.xfservice.sendEmailtoFreightCarrier(shipment).subscribe({
         next: (response) => {
-          // console.log(response);
+ // Step 1: Filter the selected quotes that need the status update
+const selectedFreightQuotes = this.shipment.freightQuoteData.filter((quote) => quote.selected && quote.emailStatus === "Ready");
+
+// Step 2: Update the emailStatus for each selected quote
+selectedFreightQuotes.forEach((quote) => {
+  quote.emailStatus = "Sent"; // Update status to "Sent"
+});
+
+// Step 3: No need for any API call if just updating the status locally
+// After updating, reassign the modified quotes back to this.shipment.freightQuoteData
+this.shipment.freightQuoteData = [...this.shipment.freightQuoteData];
+this.updateEmailStatus();
+
         },
         error: (err) => {
           this.warningPopup.showWarning('Failed to send email for shipment');
@@ -4496,6 +4766,7 @@ console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"
       }
 
     }
+    this.shipment.HeaderInfo.CreatedDate = new Date();
     this.xfservice.saveShipRequest(this.shipment).subscribe(
       {
         next: (response) => {
@@ -4582,7 +4853,7 @@ console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"
       else {
         this.shipment.freightQuoteData = this.freightQuoteDataBind;
       }
-      this.shipment.HeaderInfo.QuoteStatus = 'Sent for Approval';
+      this.shipment.HeaderInfo.QuoteStatus = 'Sent for Customer Approval';
 
     }
     this.xfservice.saveShipRequest(this.shipment).subscribe(
@@ -4618,6 +4889,76 @@ console.log(this.shipment.CreatedDate); // Output: "01/13/2025 10:22:07 AM"
     return this.specialServicescheckboxes.some(
       (checkbox) => checkbox.label === 'Customer Approval' && checkbox.selected
     );
+  }
+
+  updateShipmentNotes(notes){
+    const newNote = [{
+      date: new Date().toISOString(),
+      name: this.userContext.body.user_id,
+      notes: notes
+    }];
+    if(!this.shipment?.Notes){
+    this.shipment.Notes = newNote;
+    }
+    else{
+      this.shipment.Notes.unshift(newNote[0]);
+    }
+  }
+
+
+  makeShipperRequestApprovalCallFreightMethod() {
+    this.shipment.HeaderInfo.CreatedDate = moment(this.shipment.HeaderInfo.CreatedDate, 'MM/DD/YYYY hh:mm:ss A').toISOString();
+    this.shipment.CarrierDetails.ServiceName = 'Standard'
+    this.xfservice.saveShipRequest(this.shipment).subscribe(
+      {
+        next: (response) => {
+          if (typeof response === 'string') {
+            response = JSON.parse(response)
+          }
+          const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+          //  this.triggerMail(documentNo);
+          if (response.id) {
+            const alertSound = new Audio('../../assets/sounds//shippingdone.mp3'); // Path to your sound file
+            alertSound.play().catch(error => {
+              // console.error("Error playing sound:", error);
+            });
+            this.activeTabIndex = 1;
+            // this.clearShipScreen();
+            this.closeShipScreen();
+          } else {
+            this.warningPopup.showWarning('failed to save');
+          }
+
+
+        },
+        error: (err) => {
+          this.warningPopup.showWarning('failed to save');
+
+        },
+      });
+  }
+  updateSpecialInstructions(value: string): void {
+    this.shipment.CarrierDetails.Note = value; // Update the shipment object
+  }
+
+  updateEmailStatus()
+  {
+    console.log("finalEmailUpdate",this.shipment);
+    this.shipment.HeaderInfo.CreatedDate = new Date();
+
+    this.xfservice.saveShipRequest(this.shipment).subscribe(
+      {
+        next: (response) => {
+          if (typeof response === 'string') {
+            response = JSON.parse(response)
+          }
+          const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+        },
+        error: (err) => {
+          this.warningPopup.showWarning('failed to save');
+
+        },
+      });
   }
   
 }

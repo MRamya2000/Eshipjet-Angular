@@ -1,27 +1,27 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { ERPSHIPService } from '../erpship.service';
 import { ChangeDetectorRef } from '@angular/core';
 
 import { OverlayPanel } from 'primeng/overlaypanel';
-import { UserDataService } from '../services/user-data.service';
 import * as pdfMake from 'pdfmake/build/pdfMake';
 import * as pdfFonts from 'pdfmake/build/vfs_fonts';
 import { DatePipe } from '@angular/common';
 import { CookieService } from 'ngx-cookie-service';
+import { ERPSHIPService } from 'src/app/erpship.service';
+import { UserDataService } from 'src/app/services/user-data.service';
 
 
 (pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 interface ModuleConfig {
   [key: string]: string[];
 }
+
 @Component({
-  selector: 'app-invoice-audit',
-  templateUrl: './invoice-audit.component.html',
-  styleUrls: ['./invoice-audit.component.scss'],
-  providers: [DatePipe],
+  selector: 'app-freight-audit',
+  templateUrl: './freight-audit.component.html',
+  styleUrl: './freight-audit.component.scss'
 })
-export class InvoiceAuditComponent implements OnInit {
+export class FreightAuditComponent implements OnInit {
   @ViewChild('ot') overlayPanel: OverlayPanel;
   @ViewChild('filterOverlay') filterOverlay: OverlayPanel;
 
@@ -1280,4 +1280,44 @@ export class InvoiceAuditComponent implements OnInit {
     this.finalColumns = structuredClone(data);
   }
 
+  displayDialog: boolean = false;
+  selectedRow: any = null;
+
+  shipRequests2 = [
+    {
+      tracking: '998833993',
+      shipmentId: '8826633',
+      poNumber: '888892',
+      carrier: 'FedEx',
+      totalCharges: 153.51,
+      approvedBy: 'Shiva Kumar D',
+      approvalDate: '12/31/2024',
+      charges: [
+        { type: 'Total Freight Charges', invoiceAmount: 998.34, tmsAmount: 998.34 },
+        { type: 'Carrier Discounted Amount', invoiceAmount: 874.74, tmsAmount: 874.74 },
+        { type: 'Fuel Charges', invoiceAmount: 29.91, tmsAmount: 29.91 },
+        { type: 'Additional Handling Charges', invoiceAmount: 25.0, tmsAmount: 0.0 },
+      ]
+    },
+    // Additional rows can go here
+  ];
+  data : any = [];
+  openDialog(rowData: any) {
+    console.log(this.charges);
+    this.data = rowData;
+    this.selectedRow = rowData;
+    this.displayDialog = true;
+    this.charges = [
+      { type: 'Total Freight Charges', invoiceAmount: 998.34, tmsAmount: 998.34 },
+      { type: 'Carrier Discounted Amount', invoiceAmount: 874.74, tmsAmount: 874.74 },
+      { type: 'Fuel Charges', invoiceAmount: 29.91, tmsAmount: 29.91 },
+      { type: 'Additional Handling Charges', invoiceAmount: 25.0, tmsAmount: 0.0 },
+    ]
+  }
+  charges: any = [];
+  activeIndex: number | undefined = 0;
+
+    activeIndexChange(index : number){
+        this.activeIndex = index
+    }
 }

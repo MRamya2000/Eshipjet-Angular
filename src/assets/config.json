@@ -1,0 +1,11 @@
+{
+    "outageMessage": {
+      "status": "down",
+      "message": "We are currently undergoing maintenance. Please try again later.",
+      "retryButtonText": "Retry",
+      "contactSupport": "For further assistance, please contact support at support@example.com.",
+      "expectedDowntime": "Estimated downtime: 2 hours.",
+      "showMessage": true
+    }
+  }
+  

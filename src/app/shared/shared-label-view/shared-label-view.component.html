@@ -37,7 +37,7 @@
 </div>
  -->
  <div *ngIf="isLoading" class="loader">
-  <p>Loading...</p>
+  <p>{{"Loading..." | translate }}</p>
   <div class="spinner"></div>
 </div>
 
@@ -86,7 +86,7 @@
 
   <div *ngIf="getFileExtension(previewUrl) === 'pdf' && showToolbar" style="display: flex; justify-content: center; padding: 10px; background: #f0f0f0; border-top: 1px solid #ddd; margin-top: -2rem; align-items: center;position: sticky;">
     <i class="pi pi-angle-left" style="cursor: pointer; margin-right: 10px;" (click)="previousPage()" title="Previous Page"></i>
-    <span style="margin: 0 10px;">Page {{ currentPage }} of {{ totalPages }}</span>
+    <span style="margin: 0 10px;">{{"Page" | translate }} {{ currentPage }} {{"of" | translate }} {{ totalPages }}</span>
     <i class="pi pi-angle-right" style="cursor: pointer; margin-left: 10px;" (click)="nextPage()" title="Next Page"></i>
   </div>
 </div>

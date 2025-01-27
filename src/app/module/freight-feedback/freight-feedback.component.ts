@@ -5,6 +5,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import Swal from 'sweetalert2';
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas";
+import moment from 'moment';
 
 @Component({
   selector: 'app-freight-feedback',
@@ -16,6 +17,7 @@ export class FreightFeedbackComponent {
   shipdata : any;
   freightForm: FormGroup;
   totalFreight: number = 0;
+  carrierQuoteID : any;
   discountPattern: string = '^[0-9]+([.]{1}[0-9]{1,2})?$'; // Pattern for two decimal places
   approvalOptions = [
     { label: 'Approved', value: 'yes' },
@@ -28,9 +30,8 @@ export class FreightFeedbackComponent {
     this.route.queryParams.subscribe(params => {
       // Extract parameters from the URL
       this.mockEvent.shiprequest_id = params['id'];  // Access the 'id' query param
-      this.mockEvent.carrier =  params['Carrier'];
-      this.carrierToMap=  params['Carrier'];
-      console.log(" this.mockEvent.carrier", this.mockEvent.carrier);
+      this.mockEvent.carrier =  decodeURIComponent(params['Carrier']);
+      this.carrierToMap = decodeURIComponent(params['Carrier']);
       this.userType =  params['userType'];  // Access the 'DocumentNumber' query param
       
       // Call fetchShipRequest using the extracted shiprequest_id
@@ -39,6 +40,8 @@ export class FreightFeedbackComponent {
       }
       this.freightForm = this.fb.group({
         publishedFreight: ['', [Validators.required, Validators.min(0)]],
+        transistDays: ['', [Validators.required, Validators.min(0)]],
+        carrierQuoteID :['', [Validators.required, Validators.min(0)]],
         discountPercentage: ['', [Validators.required, Validators.min(0), Validators.max(100)]],
         shipperApproval: ['', Validators.required]
       });
@@ -80,6 +83,7 @@ export class FreightFeedbackComponent {
         // console.log('API Response:', data);
         this.shipdata = data?.[0]?.details; // Map the data as needed
         // console.log('API Response:', this.shipdata);
+        this.moveCustomerApprovalToLast();
         this.data = this.shipdata.freightQuoteData;
         this.data = this.shipdata.freightQuoteData
   .map(item => {
@@ -88,12 +92,25 @@ export class FreightFeedbackComponent {
     return item;
   })
   .filter(item => item.totalfreightcost !== "" && item.totalfreightcost !== undefined);
-
+    this.carrierQuoteID =  this.data?.[0]?.feedback.carrierQuoteID || "ART2AA321";
       },
       error: (err) => {
         // console.error('Error fetching ship request:', err);
       }
     });
+  }
+
+  moveCustomerApprovalToLast() {
+    const customerApprovalIndex = this.shipdata.SpecialServices.findIndex(
+      (item) => item.label === 'Customer Approval'
+    );
+  
+    if (customerApprovalIndex !== -1) {
+      // Remove "Customer Approval" from its current position
+      const [customerApproval] = this.shipdata.SpecialServices.splice(customerApprovalIndex, 1);
+      // Push it to the end of the array
+      this.shipdata.SpecialServices.push(customerApproval);
+    }
   }
   selectedCarrierName: string;
 
@@ -121,7 +138,19 @@ export class FreightFeedbackComponent {
     this.totalFreight = publishedFreight - discountAmount;
     this.updateApprovalStatus();
   }
-
+  validateDiscount(event: Event): void {
+    const inputElement = event.target as HTMLInputElement;
+    const value = parseFloat(inputElement.value);
+  
+    if (value > 100) {
+      inputElement.value = '100'; // Set to max value if it exceeds 100
+      this.freightForm.get('discountPercentage')?.setValue(100); // Update the form control value
+    } else if (value < 0) {
+      inputElement.value = '0'; // Set to min value if it's below 0
+      this.freightForm.get('discountPercentage')?.setValue(0); // Update the form control value
+    }
+  }
+  
   // Handle form submission
   onSubmit(): void {
     console.log(this.mockEvent.carrier);
@@ -133,7 +162,7 @@ export class FreightFeedbackComponent {
   );
       console.log(carrier);
       // Check if the carrier already has feedback and the quoteStatus is 'Received'
-    if (carrier && carrier.quoteStatus === 'Received' && carrier.feedback || carrier && carrier.quoteStatus === 'Approved' || carrier && carrier.quoteStatus === 'Rejected') {
+    if (carrier &&  carrier && carrier.quoteStatus === 'Rejected') {
       // If already submitted with 'Received' status, show SweetAlert and prevent submission
       Swal.fire({
         title: 'Form Already Submitted',
@@ -155,7 +184,7 @@ export class FreightFeedbackComponent {
     // Form is valid, proceed with the submission logic
     this.updateCarrierFeedback(this.shipdata.freightQuoteData, this.mockEvent.carrier, this.freightForm.value, this.shipdata);
     this.shipdata.emailType = "Response";
-
+    console.log(this.shipdata);
     this.makeAPIcalltoUpdate();
   
     // Handle form submission logic here (if any)
@@ -184,7 +213,9 @@ export class FreightFeedbackComponent {
         totalDiscountPercentage: formData.discountPercentage, // Setting the discount percentage
         totalFreight: formData.publishedFreight * (1 - (formData.discountPercentage / 100)), // Calculating the total freight after discount
         customerApprovalStatus: formData.customerApproval,   // Customer approval status
-        shipperApprovalStatus: formData.shipperApproval      // Shipper approval status
+        shipperApprovalStatus: formData.shipperApproval ,
+        totalTransistDays : formData.transistDays,
+        carrierQuoteID : formData.carrierQuoteID     // Shipper approval status
       };
       
       // console.log('Updated Carrier:', carrier);
@@ -242,8 +273,33 @@ export class FreightFeedbackComponent {
   selectedRows: any[] = [];
   selectAllChecked: boolean = false;
   userType : any = 'Shipper';
+  userToSend : any;
+  updateShipmentNotes(notes){
+    if(this.userType === "customer")
+      {
+         this.userToSend = this.shipdata.ShipTo.CONTACT;
+      }
+      else
+      {
+        this.userToSend = this.carrierToMap
+      }
+    const newNote = [{
+     
+      date: new Date().toISOString(),
+      name: this.userToSend,
+      notes: notes
+    }];
+    if(!this.shipdata?.Notes){
+    this.shipdata.Notes = newNote;
+    }
+    else{
+      this.shipdata.Notes.unshift(newNote[0]);
+    }
+  }
   makeAPIcalltoUpdate() {
     console.log(this.shipdata);
+    this.shipdata.HeaderInfo.CreatedDate = moment(this.shipdata.CreatedDate, 'MM/DD/YYYY hh:mm:ss A').toISOString();
+    this.updateShipmentNotes('Carrier Provided Quotation');
     this.shipRequestService.saveShipRequest(this.shipdata).subscribe({
       next: (response) => {
         if (typeof response === 'string') {
@@ -260,12 +316,11 @@ export class FreightFeedbackComponent {
             } else {
               this.showThankYouMessage();
             }
-          }, 2000);
-  
+          }, 3000);
           // Close the current browser tab after 5 seconds
-          setTimeout(() => {
-            this.closeCurrentTab();
-          }, 5000);
+          // setTimeout(() => {
+          //   this.closeCurrentTab();
+          // }, 5000);
         });
   
         if (response.id) {
@@ -280,6 +335,35 @@ export class FreightFeedbackComponent {
   }
   
 
+  makeManagerAPIcalltoUpdate() {
+    console.log(this.shipdata);
+    this.shipRequestService.saveShipRequest(this.shipdata).subscribe({
+      next: (response) => {
+        if (typeof response === 'string') {
+          response = JSON.parse(response);
+        }
+        const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+        this.shipdata.CarrierDetails.Carrier = this.carrierToMap;
+        this.sendEmail().then(() => {
+          setTimeout(() => {
+            if (this.userType === 'customer') {
+              this.showThankYouMessageCustomer();
+            } else {
+              this.showThankYouMessage();
+            }
+          }, 2000);
+  
+          // Close the current browser tab after 5 seconds
+          setTimeout(() => {
+            this.closeCurrentTab();
+          }, 5000);
+        });
+      },
+      error: (err) => {
+        alert('Failed to save');
+      }
+    });
+  }
 
 
   onRowRadioChange(rowData: any) {
@@ -296,7 +380,7 @@ export class FreightFeedbackComponent {
       timer: 3000, // The popup will automatically close after 4 seconds
       didClose: () => {
         // Display the "closing in 5 seconds" message
-        this.showCloseMessage();
+        this.closeCurrentTab();
     
       }
     });
@@ -309,10 +393,10 @@ export class FreightFeedbackComponent {
       text: 'Your Freight Quote has been successfully saved.',
       icon: 'success',
       showConfirmButton: false,
-      timer: 3000, // The popup will automatically close after 4 seconds
+      timer: 3300, // The popup will automatically close after 4 seconds
       didClose: () => {
         // Display the "closing in 5 seconds" message
-        this.showCloseMessage();
+        this.closeCurrentTab();
     
       }
     });
@@ -330,7 +414,7 @@ export class FreightFeedbackComponent {
       showConfirmButton: false,
       didClose: () => {
         // Close the tab after the timer ends
-       // this.closeCurrentTab();
+       this.closeCurrentTab();
       }
     });
   }
@@ -338,14 +422,6 @@ export class FreightFeedbackComponent {
   closeCurrentTab() {
     // Close the browser tab
     
-    Swal.fire({
-      title: 'Please close this tab manually.',
-      text: 'You can close the tab by clicking the close button in the browser.',
-      icon: 'warning',
-      confirmButtonText: 'Got it!',
-      confirmButtonColor: '#3085d6',
-      allowOutsideClick: false
-    });
     window.location.href = 'about:blank'; // Navigates to a blank page
 
   }
@@ -406,6 +482,7 @@ export class FreightFeedbackComponent {
   // }
   
   sendEmail(): Promise<void> {
+    this.shipdata.HeaderInfo.CreatedDate = moment(this.shipdata.HeaderInfo.CreatedDate).format('MM/DD/YYYY hh:mm:ss A');
     return new Promise((resolve, reject) => {
       this.shipRequestService.sendEmailtoFreightCarrier(this.shipdata).subscribe({
         next: () => {
@@ -469,10 +546,10 @@ export class FreightFeedbackComponent {
 );
   if (selectedRowData) {
     // Update the selected row's quoteStatus to "Approved"
-    selectedRowData.quoteStatus = "Manager Approval Pending";
+    selectedRowData.quoteStatus = "Sent for Shipper Approval";
 
     // Update the global QuoteStatus
-    this.shipdata.HeaderInfo.QuoteStatus = "Manager Approval Pending";
+    this.shipdata.HeaderInfo.QuoteStatus = "Sent for Shipper Approval";
 
     // Append updated row back to the array (or replace it if needed)
     const index = this.shipdata.freightQuoteData.findIndex(row => row.CarrierName === selectedRowData.CarrierName);
@@ -490,9 +567,91 @@ export class FreightFeedbackComponent {
   }
     // If not already submitted, proceed with updating the feedback and making the API call
   //  this.updateCarrierFeedbackRejection(this.shipdata.freightQuoteData, selectedRowData.CarrierName, this.freightForm.value, this.shipdata);
-    this.shipdata.HeaderInfo.QuoteStatus = "Manager Approval Pending"
-    this.shipdata.emailType = "Manager Approval Pending";
+    this.shipdata.HeaderInfo.QuoteStatus = "Sent for Shipper Approval"
+    this.shipdata.emailType = "Sent for Shipper Approval";
     console.log("this.shipdata.freightQuoteData",this.shipdata.freightQuoteData);
-    this.makeAPIcalltoUpdate();
+    this.updateShipmentNotes('Customer Reviewed the Freight Quote.');
+    this.makeManagerAPIcalltoUpdateCustomer();
   }
+  
+  makeManagerAPIcalltoUpdateCustomer() {
+    console.log(this.shipdata);
+    this.shipRequestService.saveShipRequest(this.shipdata).subscribe({
+      next: (response) => {
+        if (typeof response === 'string') {
+          response = JSON.parse(response);
+        }
+        const selectedRowData = this.shipdata.freightQuoteData.find(c => 
+          c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
+      );
+        const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+        this.shipdata.CarrierDetails.Carrier = this.carrierToMap;
+// Parse the input ISO date, add 5 hours, and then format it to the desired string format
+this.shipdata.HeaderInfo.CreatedDate = moment(this.shipdata.CreatedDate)
+  .add(5, 'hours')          // Add 5 hours
+  .format('MM/DD/YYYY hh:mm A'); // Format to 'MM/DD/YYYY hh:mm A'
+
+console.log(this.shipdata.HeaderInfo.CreatedDate);
+
+
+        let payload = {
+          "email": selectedRowData.carrierEmail,
+          "body": `
+            <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+              <p>Dear ${selectedRowData.CarrierName},</p>
+        
+              <p>We are pleased to inform you that the customer has reviewed the provided freight quotes and selected your quote for their shipment.</p>
+              
+              <p><strong>Selected Quote Details:</strong></p>
+              <table style="border-collapse: collapse; width: 100%; margin: 20px 0;">
+                <tr>
+                  <th style="text-align: left; border-bottom: 1px solid #ddd; padding: 8px;">Quote ID</th>
+                  <td style="border-bottom: 1px solid #ddd; padding: 8px;">${this.shipdata.id}</td>
+                </tr>
+                <tr>
+                  <th style="text-align: left; border-bottom: 1px solid #ddd; padding: 8px;">Shipment ID</th>
+                  <td style="border-bottom: 1px solid #ddd; padding: 8px;">${this.shipdata.HeaderInfo.DocumentNumber}</td>
+                </tr>
+                <tr>
+                  <th style="text-align: left; border-bottom: 1px solid #ddd; padding: 8px;">Carrier</th>
+                  <td style="border-bottom: 1px solid #ddd; padding: 8px;">${selectedRowData.CarrierName}</td>
+                </tr>
+                <tr>
+                  <th style="text-align: left; border-bottom: 1px solid #ddd; padding: 8px;">Quote Amount</th>
+                  <td style="border-bottom: 1px solid #ddd; padding: 8px;">USD ${selectedRowData.feedback.totalFreight}</td>
+                </tr>
+              </table>
+              
+              <p>If you have any questions or need further clarification regarding this selection, please feel free to contact us.</p>
+              
+              <p>Thank you for your cooperation.</p>
+              
+              <p style="margin-top: 30px; font-size: 14px; color: #555;">
+                <strong>Shipping Department</strong><br>
+                eShipJet.ai, Inc.<br>
+                <strong>Phone:</strong> (888) 464-2306<br>
+                <strong>Email:</strong> <a href="mailto:info@eshipjet.ai" style="color: #007bff; text-decoration: none;">info@eshipjet.ai</a>
+              </p>
+            </div>
+          `,
+          "emailType": "Customer Approved",
+          "data": this.shipdata,
+        };
+        this.shipRequestService.sendEmailtoFreightCarrier(payload).subscribe({
+          next: () => {
+            this.showThankYouMessageCustomer();
+
+            console.log('Email sent successfully');
+          },
+         
+        });
+      },
+      error: (err) => {
+        alert('Failed to save');
+      }
+    });
+  }
+
+  
+
 }

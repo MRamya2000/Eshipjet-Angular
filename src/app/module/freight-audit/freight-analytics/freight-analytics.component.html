@@ -1,0 +1,36 @@
+<div style="margin: 20px;">
+  <!-- Container to align content nicely using Flexbox -->
+  <div class="chart-container">
+    <div class="chart-item">
+      <h3>1. Freight Costs Comparison (Bar Chart)</h3>
+      <canvas baseChart [data]="freightCostsData" [options]="chartOptions" [type]="chartType.bar"></canvas>
+    </div>
+
+    <div class="chart-item">
+      <h3>2. Weight Distribution by Package (Pie Chart)</h3>
+      <canvas baseChart [data]="weightDistributionData" [options]="chartOptions" [type]="chartType.pie"></canvas>
+    </div>
+
+    <div class="chart-item">
+      <h3>3. Shipment Details by Destination (Geo Map)</h3>
+      <!-- Button to open map in popup -->
+      <div id="map" style="height: 400px; width: 100%;"></div>
+      <!-- <button pButton label="Open Map" icon="pi pi-map" (click)="openMapPopup()"></button> -->
+    </div>
+
+    <div class="chart-item">
+      <h3>4. Items Overview (Stacked Bar Chart)</h3>
+      <canvas baseChart [data]="itemsOverviewData" [options]="stackedOptions" [type]="chartType.stackedBar"></canvas>
+    </div>
+
+    <div class="chart-item">
+      <h3>5. Invoice Amount Breakdown (Doughnut Chart)</h3>
+      <canvas baseChart [data]="invoiceBreakdownData" [options]="chartOptions" [type]="chartType.doughnut"></canvas>
+    </div>
+
+    <div class="chart-item">
+      <h3>6. Carrier Usage Overview (Horizontal Bar Chart)</h3>
+      <canvas baseChart [data]="carrierUsageData" [options]="chartOptions" [type]="chartType.horizontalBar"></canvas>
+    </div>
+  </div>
+</div>

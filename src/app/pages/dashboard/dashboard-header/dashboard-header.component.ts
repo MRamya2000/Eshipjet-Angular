@@ -504,7 +504,7 @@ export class DashboardHeaderComponent implements OnInit {
         this.LocationMasterData = data;
         console.log("data",this.locationMasterData);
         this.thumbnailStatusOptions = this.LocationMasterData?.shipmentstatuses?.sort((a, b) => a.id - b.id);
-        this.thumbnailStatusOptions = [{ id: null, description: 'Select' }, ...this.thumbnailStatusOptions.filter(status =>
+        this.thumbnailStatusOptions = [{ id: null, description: 'Select' }, ...this.thumbnailStatusOptions?.filter(status =>
           requiredStatuses.includes(status.description)
         )];
   
@@ -653,8 +653,8 @@ export class DashboardHeaderComponent implements OnInit {
         this.filterERPByLocation(this.xhistoryLocationId);
         this.filterForm?.get('locationid').patchValue(this.xhistoryLocationId);
         this.filterForm?.get('status').patchValue("Shipped");
-        this.form?.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
-        this.form?.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
+        // this.form?.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
+        // this.form?.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
       }
 
     });
@@ -1639,7 +1639,10 @@ export class DashboardHeaderComponent implements OnInit {
       HTSCode: '',
       epc: '',
       IsActive: true,
-      id: ''
+      id: '',
+      opT1 : item.opT1,
+      opT2 : item.opT2,
+      erpPackageId : item.erpPackageId || ''
     }));
     this.shipment.ItemToBePack=[]
     let formatDimension = (value: number) => value % 1 === 0 ? value.toFixed(0) : value.toString();
@@ -1653,6 +1656,9 @@ export class DashboardHeaderComponent implements OnInit {
       ).map(item => ({
         LocationId: '',
         ItemNo: item.itemId,
+        opT1 : item.opT1,
+        opT2 : item.opT2,
+        erpPackageId : item.erpPackageId || '',
         ProductNo: item.itemId,
         Description: item.itemDescription,
         Quantity: item?.shippedQuantity || item?.totalQuantity,

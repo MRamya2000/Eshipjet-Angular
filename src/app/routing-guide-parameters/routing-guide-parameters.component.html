@@ -8,8 +8,8 @@
         <div class="p-flex p-flex-column" style="flex: 1">
             <div class="p-text-center">
                 <i class="pi pi-exclamation-triangle" style="font-size: 3rem"></i>
-                <h4>{{ message.summary }}</h4>
-                <p>{{ message.detail }}</p>
+                <h4>{{ message.summary | translate }}</h4>
+                <p>{{ message.detail | translate }}</p>
             </div>
             <div class="p-grid p-fluid">
                 <div class="p-col-6">
@@ -27,14 +27,14 @@
             dataKey="fieldHeader" responsiveLayout="stack" >
             <ng-template pTemplate="caption">
                 <div class="flex align-items-center justify-content-between">
-                   Routing  Guide Fields
+                  {{"Routing  Guide Fields" | translate }}
                 </div>
             </ng-template>
             <ng-template pTemplate="header">
                 <tr>
                     <th style="width: 5rem"></th>
-                    <th>Visible</th>
-                    <th>Coulmn Header</th>
+                    <th>{{"Visible" | translate }}</th>
+                    <th>{{"Coulmn Header" | translate }}</th>
                    
                 </tr>
             </ng-template>
@@ -67,8 +67,8 @@
                             <p-table [value]="fielddata.fields" dataKey="title">
                                 <ng-template pTemplate="header">
                 <tr>
-                    <th>Visible</th>
-                    <th>Field</th>
+                    <th>{{"Visible" | translate }}</th>
+                    <th>{{"Field" | translate }}</th>
                     
 
                 </tr>
@@ -82,7 +82,7 @@
                         fielddata['TableVisible'] }}
                     </td>
 
-                    <td>{{field.title}}</td>
+                    <td>{{field.title | translate }}</td>
                    
 
                 </tr>

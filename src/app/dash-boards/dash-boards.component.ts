@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { EditDashboardComponent } from './edit-dashboard/edit-dashboard.component';
+import { LanguageService } from '../services/language.service';
+// import { TranslatePipe } from '../common/pipes/translate.pipe';
 
 @Component({
   selector: 'app-dash-boards',
@@ -17,10 +19,13 @@ export class DashBoardsComponent {
   dashboardList : any[] = [];
 
   constructor(
-    private dialogService: DialogService
+    private dialogService: DialogService,
+    // private translatePipe: TranslatePipe
+    private languageService: LanguageService
   ) { }
 
   ngOnInit() {
+
     this.dashboardList = [
       {
         icon: '/assets/images/ship-request.png',
@@ -46,11 +51,13 @@ export class DashBoardsComponent {
   toggle() {
     this.isOpen = !this.isOpen;
   }
-
+  
   editDashboard() {
+    const translatedHeader = this.languageService.translate('Customise your shortcuts'); 
+
     const ref = this.dialogService.open(EditDashboardComponent, {
       data: this.dashboardList,
-      header: "Customise your shortcuts",
+      header: translatedHeader,
       width: '400px',
       height: '500px',
       baseZIndex: 999,

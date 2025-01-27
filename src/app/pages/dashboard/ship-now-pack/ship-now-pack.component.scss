@@ -125,6 +125,8 @@ font-weight: normal !important;
   background-color: #fff !important;
   color: #393A3D !important;
   line-height: 0px;
+  padding: 0.5px;
+  width: 130%;
 }
 .btnAutoPack:hover{
   background-color: #4ea732 !important;
@@ -419,4 +421,20 @@ textarea:disabled,
 select:disabled {
   background-color: initial !important;
   opacity: 0.6 !important;
+}
+
+.custom-td {
+  width: 80px; /* Increased width */
+  text-align: center; /* Center align the content */
+}
+
+.custom-icon {
+  color: #888;
+  font-size: 18px; /* Adjust icon size if needed */
+  transition: transform 0.3s ease, color 0.3s ease; /* Smooth hover animation */
+}
+
+.custom-icon:hover {
+  transform: scale(1.3); /* Slightly enlarge the icon */
+  color: #0056b3; /* Change color on hover */
 }

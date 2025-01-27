@@ -1,0 +1,436 @@
+<p-toast></p-toast>
+<p-toast position="top-left" key="tl"></p-toast>
+<p-toast position="top-center" key="tc"></p-toast>
+<p-toast position="bottom-center" key="bc"></p-toast>
+
+
+   <div *ngIf="isDataLoaded" class="main-container pagedetails-header">
+    <div class="titleContainer flex text-dark justify-content-left p-3">
+      <div class="pageTitle">{{"Invoice Auditing" | translate }}</div>
+    </div>
+    <div class="main-container1 p-grid p-align-center p-justify-between xcarr-filters__wrapper">
+        <!-- Dashboard Filters Section -->
+        <div class="xcarr-dashbrd-filters p-d-flex p-jc-start p-ai-center pageStatus" id="thumbdiv"
+            style="overflow-x: auto; margin-bottom: 5px !important;">
+            <div *ngFor="let dummy of ' '.repeat(3).split(''), let x = index">
+
+                <div *ngIf="x==0" class="flex justify-content-between grid col-12 ps-2"
+                    style="padding-bottom: 0px !important;">
+                    <ng-container *ngFor="let status of thumbnailStatusOptions">
+                        <div *ngIf="status.id !== null" class="col ps-0 border-round-sm totalRec-container">
+                            <div class="w-10rem">
+                                <ng-container *ngIf="status.description =='Total Invoices'">
+                                <span class="count text-left font-bold text-base">{{status.count}}</span>
+                                </ng-container>
+                                <ng-container *ngIf="status.description !='Total Invoices'">
+                                  <span class="count text-left font-bold text-base">$ {{status.count}}</span>
+                                  </ng-container>
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+                 <div *ngIf="x==1" class="flex justify-content-between grid col-12 ps-2 pt-0">
+                    <ng-container *ngFor="let status of thumbnailStatusOptions">
+                        <div  *ngIf="status.id !== null" class="col pt-0 ps-0 border-round-sm">
+                            <div class="w-16rem">
+                                <span class="text-left font-bold thumbtitle">{{status.description | translate }}</span>
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+                <div *ngIf="x==2" class="flex justify-content-between grid col-12 ps-2"
+                    style="padding-bottom: 10px !important;">
+                    <ng-container *ngFor="let status of thumbnailStatusOptions">
+                        <!-- <span>{{status.description}}</span> -->
+                        <div *ngIf="status.id !== null"
+                            class="totalProgressbar col pr-2 mr-1 border-round-sm {{status.active}}"
+                            [ngClass]="{'shipped': status.code === 'SPD', 'tracking' : status.code === 'INT','delivered': status.code === 'DLV', 'cancelled' : status.code === 'CAN', 'open' : status.code === 'OPN', 'total' : status.code === 'TOL' }"
+                            [ngStyle]="{'background-color': status.colorpicker, 'cursor': 'pointer'}">
+                            <!-- <div class="p-1">
+                                
+                                <div class="thumbtitle" style="cursor: pointer; padding-left: 4px !important;">
+                                    <div>
+                                        <span class="text-left">{{status.description}}</span>
+                                    </div>
+                                </div>
+                            </div> -->
+                        </div>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="grid-dev-sec">  
+
+  <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
+    <div class="filterSec col-12 pl-0 pr-3">
+      <div class="row mt-0">
+        <div class="col-10 pb-0 ps-2 pt-0">
+            <img class="filter-icon" src="assets/icon/filter.png" alt="download"  style="font-size: 18px; vertical-align: middle;padding: 4px;" (click)="filterOverlay.toggle($event)" />
+        </div>
+        <div class="col-2 pr-0 pt-0 ps-0 pb-0 text-right">
+            <div class="row mt-0">
+              <div class="col-7">
+                    &nbsp;
+              </div>
+              <div class="col-5">
+                  <div class="row m-0">
+                    <div class="col-4 pt-1 pr-0">  
+                        <!-- <img src="assets/icon/refreshIcon.png" class="refreshIcon" style="padding: 4px;"/> -->
+                    </div>
+                    <div class="col-4 p-0">         
+                      <img class="download-icon" src="assets/icon/download.png" alt="download"  style="font-size: 18px; margin-right: 2px;padding: 4px; vertical-align: middle;" />
+                    </div>
+                    <div class="col-4 p-0">
+                      <app-col-config [columns]="columns" [mandatoryColumns]="mandatoryColumns"
+                      (finalColumns)="receiveData($event)" [ConfigKey]="ConfigKey"></app-col-config>
+                    </div>
+                  </div>
+              </div>              
+            </div> 
+          </div>
+      </div>
+      <app-config-table *ngIf="isDataLoaded" [displayedData]="shipRequests" [totalRecordsFilter]="totalRecordsPaginator"
+      [columns]="finalColumns" (rowClick)="openDialog($event)"
+      [shipmentState]="thumbnailStatusOptions" [ConfigKey]="ConfigKey"></app-config-table>            
+  </div>
+
+     <!-- <div class="col-12 pb-0 pr-0 text-right">
+      <button pButton icon="pi pi-filter" type="button" (click)="op.toggle($event)"></button>
+      <button pButton type="button" pButton pRipple icon="pi pi-file" (click)="downloadFile()" pTooltip="CSV" tooltipPosition="bottom"></button>
+      <button pButton  class="pt-0"  type="button" (click)="showOverlay($event)" icon="pi pi-cog"></button>
+     </div> -->
+  </div>
+</div>
+
+<div class="filterPopup" >
+  <p-overlayPanel #filterOverlay [showCloseIcon]="true" class="filterPopupCss"  [dismissable]="true" [style]="{width: '60%'}">
+    <!-- <img src="../../assets/images/close-icon.png" class="closeImg" (click)="this.filterPopup = false" /> -->
+      <div style="clear: both;"></div> 
+      <div class="grid m-0 p-fluid pt-0">
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-field">
+            <div>
+              <label for="locationName">{{"Location Name" | translate }}</label>
+            </div>
+            <div class="pt-2">
+              <p-dropdown id="locationName" [options]="locationOptions" class="dropDownCss" [(ngModel)]="selectedLocation"
+              optionLabel="LocationName" optionValue="LocationId"></p-dropdown>
+            </div>
+          </div>
+        </div>
+       
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-inputgroup p-input-icon-right">
+            <div>
+              <label class="delivery-title">{{"From Date" | translate }}</label>
+            </div>
+            <div class="pt-2">
+              <p-calendar [(ngModel)]="filters['shipDateFrom']" [iconDisplay]="'input'" class="calendarCss" [showIcon]="true"
+              [dateFormat]="'mm/dd/yy'" inputId="icondisplay" />
+            </div>
+          </div>
+        </div>
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-inputgroup p-input-icon-right">
+            <div>
+              <label class="delivery-title">{{"To Date" | translate }}</label>
+            </div>
+            <div class="pt-2">
+              <p-calendar [(ngModel)]="filters['shipDateTo']" [iconDisplay]="'input'" class="calendarCss" [showIcon]="true" 
+              [dateFormat]="'mm/dd/yy'" inputId="icondisplay" />
+            </div>
+          </div>
+        </div>
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-field">
+            <div>
+              <label for="user">{{"Request ID / Label ID" | translate }}</label>
+             
+            </div>
+            <div class="pt-2">
+              <input id="user" type="text" pInputText class="inputTextCss" [(ngModel)]="deliveryno" maxlength="50" placeholder="Enter Request ID / Label ID" />
+             
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="grid m-0 p-fluid pt-1">
+    
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-field">
+            <div>
+              <label for="costCenter">{{"Cost Center" | translate }}</label>
+            </div>
+            <div class="pt-2">
+              <p-dropdown id="costCenter" [options]="costCenterOptions" class="dropDownCss" [(ngModel)]="selectedCostCenter" optionLabel="label" optionValue= "value"
+             ></p-dropdown>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-inputgroup p-input-icon-right">
+            <div>
+              <label for="Carrier">{{"Ship Method" | translate }}</label>
+            </div>
+            <div class="search-container pt-2">
+              <p-dropdown id="Carrier" [options]="carrierOptions" class="dropDownCss" [(ngModel)]="selectedCarrier" optionLabel="CarrierName" optionValue="CarrierName"
+              ></p-dropdown>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 md:col-3 pr-3">
+          <div class="p-field">
+            <div>
+              <label for="Status">{{"Status" | translate }}</label>
+            </div>
+            <div class="pt-2">
+              <p-dropdown id="Status" [options]="statusOptions" class="dropDownCss" [(ngModel)]="selectedStatus" optionLabel="description" optionValue="description"
+              ></p-dropdown>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+      <div class="d-flex p-fluid justify-content-end pr-3 pt-2">
+        <div class="flex flex-end">
+          <div class="p-d-flex footer-reset pr-4">
+            <p-button styleClass="text-primary" [label]="'Reset' | translate" (click)="resetFilter()"></p-button>
+        </div>
+            <div class="p-d-flex footer-apply">
+                <p-button  [label]="'Apply' | translate" (click)="applyFilter()"></p-button> 
+            </div>
+        </div>
+      </div>
+    </p-overlayPanel>
+</div>
+
+<!-- <app-freight-analytics></app-freight-analytics> -->
+
+<p-dialog [(visible)]="displayDialog" [header]="selectedRow?.carrier" [modal]="true" [style]="{ width: '60vw' }"
+  [closable]="true" showHeader="false" showclose="false" [dismissableMask]="false">
+  <ng-container *ngIf="displayDialog">
+    <div class="dialog-header" style="padding-bottom: 0px !important; padding-left: 40px !important;">
+      <div class="logo-section">
+        <img src="../../../assets/icon/fedex.png" alt="FedEx Logo" class="logo" />
+        <span class="status approved">Approved</span>
+      </div>
+      <div *ngIf="data"  class="details">
+        <p><strong>Tracking/PRO#:</strong> {{ data?.Packages?.[0]?.TrackingNumber }}</p>
+        <p><strong>Shipment ID:</strong> {{ data?.HeaderInfo.DocumentNumber }}</p>
+        <p><strong>PO#:</strong> {{ data?.ShipTo?.ZIPCODE }}</p>
+      </div>
+      <div class="close-icon-container-small" style="border-left: initial !important;" (click)="displayDialog=false">
+        <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+    </div>
+    </div>
+    <div class="body-section">
+      <p-table [value]="charges" [styleClass]="'charges-table'">
+        <ng-template pTemplate="header">
+          <tr class="p-2">
+            <th style="text-align: center !important; font-size: 20px !important;"> <span  style="color: #081A9E;">Charge Types</span></th>
+            <th style="text-align: center !important; font-size: 20px !important;"><span  style="color: #081A9E;">Total Invoice Amount</span></th>
+            <th style="text-align: center !important; font-size: 20px !important;"><span  style="color: #081A9E;">TMS Amount</span></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-charge>
+          <tr>
+            <td  style="text-align: center !important; font-size: 15px !important; font-weight: 500 !important; color: black !important;">{{ charge.type }}</td>
+            <td  style="text-align: center !important;padding: 0px 0px 0px 8rem !important;">{{ charge.invoiceAmount | currency }}</td>
+            <td  style="text-align: center !important;padding: 0px 0px 0px 5rem !important;">{{ charge.tmsAmount | currency }}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <tr>
+            <td style="text-align: center !important;font-size: 20px;font-weight: 800;">Total Freight Charges <br><span style="font-size: 12px !important;font-weight: 400 !important;">
+              Auto Approval Threshold Amount $ : 20
+            </span></td>
+            <td style="text-align: center !important;padding: 0px 0px 0px 8rem !important;">$ 153.51</td>
+            <td style="text-align: center !important;padding: 0px 0px 0px 8rem !important;">$ 153.51 <br> <span style="font-size: 12px !important;">
+              Approved by Shiva Kumar D 12/31/2024
+            </span></td>
+          </tr>
+        </ng-template>
+      </p-table>
+      
+      <div *ngIf="data" class="container">
+        <h2 class="text-primary mb-4">Shipment Details</h2>
+      
+        <!-- Accordion for Ship To, Ship From, Shipper -->
+        <p-accordion>
+          <p-accordionTab header="Ship To">
+            <div style="display: flex; margin-top: 20px; flex-wrap: wrap; justify-content: space-between;">
+              <table style="width: 48%; margin-right: 10px; border: 1px solid #ddd; border-radius: 8px; padding: 10px;">
+                <thead style=" background-color: #156082; ">
+                  <tr>
+                    <th colspan="2" style="text-align: center; background-color: #f0f0f0; font-weight: bold;">Pickup Information</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight: bold; padding: 8px;">Contact Name:</td>
+                    <td style="padding: 8px;">{{ data.ShipFrom.CONTACT }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: bold; padding: 8px;">Company Name:</td>
+                    <td style="padding: 8px;">{{ data.ShipFrom.COMPANY }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: bold; padding: 8px;">Address Line 1:</td>
+                    <td style="padding: 8px;">{{ data.ShipFrom.ADDRESS_LINE1 }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: bold; padding: 8px;">Address Line 2:</td>
+                    <td style="padding: 8px;">{{ data.ShipFrom.ADDRESS_LINE2 }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: bold; padding: 8px;">City, State Zip:</td>
+                    <td style="padding: 8px;">{{ data.ShipFrom.CITY }}, {{ data.ShipFrom.STATE }}, {{ data.ShipFrom.ZIPCODE }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: bold; padding: 8px;">Phone:</td>
+                    <td style="padding: 8px;">{{ data.ShipFrom.PHONE }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: bold; padding: 8px;">Email:</td>
+                    <td style="padding: 8px;">{{ data.ShipFrom.EMAIL }}</td>
+                  </tr>
+                </tbody>
+              </table>
+        
+              <table style="width: 48%; border: 1px solid #ddd; border-radius: 8px; padding: 10px;">
+                <thead style=" background-color: #156082; ">
+                  <tr>
+                    <th colspan="2" style="text-align: center; background-color: #f0f0f0; font-weight: bold;">Delivery Information</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight: bold; padding: 8px;">Contact Name:</td>
+                    <td style="padding: 8px;">{{ data.ShipTo.CONTACT }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: bold; padding: 8px;">Company Name:</td>
+                    <td style="padding: 8px;">{{ data.ShipTo.COMPANY }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: bold; padding: 8px;">Address Line 1:</td>
+                    <td style="padding: 8px;">{{ data.ShipTo.ADDRESS_LINE1 }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: bold; padding: 8px;">Address Line 2:</td>
+                    <td style="padding: 8px;">{{ data.ShipTo.ADDRESS_LINE2 }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: bold; padding: 8px;">City, State Zip:</td>
+                    <td style="padding: 8px;">{{ data.ShipTo.CITY }}, {{ data.ShipTo.STATE }}, {{ data.ShipTo.ZIPCODE }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: bold; padding: 8px;">Phone:</td>
+                    <td style="padding: 8px;">{{ data.ShipTo.PHONE }}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: bold; padding: 8px;">Email:</td>
+                    <td style="padding: 8px;">{{ data.ShipTo.EMAIL }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </p-accordionTab>
+        
+          <p-accordionTab header="Ship From">
+            <div class="row">
+              <div class="col-md-4" style="padding: 10px; font-weight: bold;">
+                <strong>Company:</strong> {{ data.ShipFrom.COMPANY }}
+              </div>
+              <div class="col-md-4" style="padding: 10px; font-weight: bold;">
+                <strong>Contact:</strong> {{ data.ShipFrom.CONTACT }}
+              </div>
+              <div class="col-md-4" style="padding: 10px; font-weight: bold;">
+                <strong>Email:</strong> {{ data.ShipFrom.EMAIL }}
+              </div>
+            </div>
+          </p-accordionTab>
+        
+          <p-accordionTab header="Shipper">
+            <div class="row">
+              <div class="col-md-4" style="padding: 10px; font-weight: bold;">
+                <strong>Company:</strong> {{ data.Shipper.COMPANY }}
+              </div>
+              <div class="col-md-4" style="padding: 10px; font-weight: bold;">
+                <strong>Contact:</strong> {{ data.Shipper.CONTACT }}
+              </div>
+              <div class="col-md-4" style="padding: 10px; font-weight: bold;">
+                <strong>Email:</strong> {{ data.Shipper.EMAIL }}
+              </div>
+            </div>
+          </p-accordionTab>
+        </p-accordion>
+    
+        
+        <!-- Packages Section -->
+        <h3 class="text-primary mt-4">Packages</h3>
+        <p-table [value]="data.Packages" [scrollable]="true">
+          <ng-template pTemplate="header">
+            <tr>
+              <th style="text-align: center !important;">HU</th>
+              <th style="text-align: center !important;">Weight</th>
+              <th style="text-align: center !important;">Dimension</th>
+              <th style="text-align: center !important;">Tracking Number</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-package>
+            <tr>
+              <td style="text-align: center;">{{ package.HU }}</td>
+              <td style="text-align: center;">{{ package.Weight }} {{ package.Weightunits }}</td>
+              <td style="text-align: center;">{{ package.Dimension }}</td>
+              <td style="text-align: center;">{{ package.TrackingNumber }}</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      
+        <!-- Header Info Section -->
+        <h3 class="text-primary mt-4">Header Info</h3>
+        <div class="row">
+          <div class="col-md-4">
+            <strong>Invoice Number:</strong> {{ data.HeaderInfo.InvoiceNumber }}
+          </div>
+          <div class="col-md-4">
+            <strong>Ship Date:</strong> {{ data.HeaderInfo.ShipDate | date }}
+          </div>
+          <div class="col-md-4">
+            <strong>Status:</strong> {{ data.HeaderInfo.Status }}
+          </div>
+        </div>
+        <!-- Add remaining Header Info fields -->
+      
+        <!-- Carrier Details -->
+        <h3 class="text-primary mt-4">Carrier Details</h3>
+        <div class="row">
+          <div class="col-md-4">
+            <strong>Carrier:</strong> {{ data.CarrierDetails.Carrier }}
+          </div>
+          <div class="col-md-4">
+            <strong>Service Name:</strong> {{ data.CarrierDetails.ServiceName }}
+          </div>
+          <div class="col-md-4">
+            <strong>Payment Type:</strong> {{ data.CarrierDetails.PaymentType }}
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-section-container">
+        <div class="summary mx-3">
+          <p><strong>Total Freight Charges:</strong> {{ selectedRow?.totalCharges | currency }}</p>
+          <p><small>Auto Approval Threshold Amount: $20</small></p>
+        </div>
+        <div class="approval mx-3">
+          <p>Approved by {{ selectedRow?.approvedBy }} on {{ selectedRow?.approvalDate }}</p>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+  
+</p-dialog>

@@ -1,6 +1,6 @@
 <div *ngIf="isDataLoaded" class="main-container pagedetails-header">
   <div class="titleContainer flex text-dark justify-content-left p-3">
-    <div class="pageTitle">Order</div>
+    <div class="pageTitle">{{"Order" | translate }}</div>
   </div>
   <div class="main-container1 p-grid p-align-center p-justify-between xcarr-filters__wrapper">
     <!-- Dashboard Filters Section -->
@@ -21,7 +21,7 @@
           <ng-container *ngFor="let status of thumbnailStatusOptions">
             <div *ngIf="status.id !== null" class="col pt-0 ps-0 border-round-sm">
               <div class="w-6rem">
-                <span class="text-left font-bold thumbtitle">{{status.description}}</span>
+                <span class="text-left font-bold thumbtitle">{{status.description | translate }}</span>
               </div>
             </div>
           </ng-container>
@@ -78,7 +78,7 @@
           </div>
         </div>
         <div class="col-1 p-0 px-2">
-          <button type="button" (click)="searchFilter()" class="btn-default-css shipheadergetbutton">Get</button>
+          <button type="button" (click)="searchFilter()" class="btn-default-css shipheadergetbutton">{{"Get" | translate }}</button>
         </div>
       </div>
       <div class="iconsdiv text-right pr-0 pb-0">
@@ -104,7 +104,7 @@
         <div class="col-12 md:col-4 pr-3">
           <div class="p-field">
             <div>
-              <label for="locationName">Location Name</label>
+              <label for="locationName">{{"Location Name" | translate}}</label>
             </div>
             <div class="pt-2">
               <p-dropdown id="locationName" [options]="locationOption" class="dropDownCss" [(ngModel)]="locationName"
@@ -116,7 +116,7 @@
         <div class="col-12 md:col-4 pr-3">
           <div class="p-inputgroup p-input-icon-right">
             <div>
-              <label class="delivery-title">Ship From Date</label>
+              <label class="delivery-title">{{"Ship From Date" | translate}}</label>
             </div>
             <div class="pt-2">
               <p-calendar [(ngModel)]="shipFromDate" [iconDisplay]="'input'" class="calendarCss" [showIcon]="true"
@@ -127,7 +127,7 @@
         <div class="col-12 md:col-4 pr-3">
           <div class="p-inputgroup p-input-icon-right">
             <div>
-              <label class="delivery-title">Ship To Date</label>
+              <label class="delivery-title">{{"Ship To Date" | translate}}</label>
             </div>
             <div class="pt-2">
               <p-calendar [(ngModel)]="shipToDate" [iconDisplay]="'input'" [showIcon]="true" class="calendarCss"
@@ -142,7 +142,7 @@
         <div class="col-12 md:col-4 pr-3">
           <div class="p-field">
             <div>
-              <label for="feederSystem">Connect To</label>
+              <label for="feederSystem">{{"Connect To" | translate}}</label>
             </div>
             <div class="pt-2">
               <p-dropdown id="feederSystem" [options]="feederSystemOptions" class="dropDownCss"
@@ -155,7 +155,7 @@
         <div class="col-12 md:col-4 pr-3">
           <div class="p-field">
             <div>
-              <label for="orderType">Order Type</label>
+              <label for="orderType">{{"Order Type" | translate}}</label>
             </div>
             <div class="pt-2">
               <p-dropdown id="orderType" [(ngModel)]="selectedOrderType" [options]="filters" optionLabel="Name"
@@ -167,7 +167,7 @@
         <div class="col-12 md:col-4 pr-3">
           <div class="p-field">
             <div>
-              <label for="Status">Status</label>
+              <label for="Status">{{"Status" | translate}}</label>
             </div>
             <div class="pt-2">
               <p-dropdown id="Status" [options]="statusOptions" class="dropDownCss" [(ngModel)]="selectedStatus"
@@ -179,7 +179,7 @@
         <div class="col-12 md:col-4 pr-3">
           <div class="p-field">
             <div>
-              <label for="Status">Delivery No</label>
+              <label for="Status">{{"Delivery No" | translate}}</label>
             </div>
             <div class="pt-2">
               <input type="text" maxlength="40" [(ngModel)]="selectedDeliveryNo" class="p-inputtext p-component" />
@@ -189,10 +189,10 @@
 
         <div class="button-container apply-div pr-3 pt-2">
           <div class="footer-reset pr-4">
-            <p-button type="button" label="Reset" (click)="resetFilter()"></p-button>
+            <p-button type="button" [label]="'Reset' | translate" (click)="resetFilter()"></p-button>
           </div>
           <div class="footer-apply">
-            <p-button type="button" label="Apply" (click)="applyFilter(true)"></p-button>
+            <p-button type="button" [label]="'Apply' | translate" (click)="applyFilter(true)"></p-button>
           </div>
         </div>
       </div>
@@ -205,7 +205,7 @@
     [modal]="false" (onHide)="onImageDialogHide()" styleClass="ui-sidebar-lg">
     <ng-template pTemplate="header">
       <div class="siderbar-header-container">
-        <div class="font-semibold text-xl">Carrier Label</div>
+        <div class="font-semibold text-xl">{{"Carrier Label" | translate}}</div>
         <div class="close-icon-container" (click)="onImageDialogHide()">
           <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
         </div>
@@ -224,7 +224,7 @@
 
     <ng-template pTemplate="footer">
       <div class="p-d-flex footer-save">
-        <button (click)="onImageDialogHide()" class="frieghtCancelBtn">Cancel</button>
+        <button (click)="onImageDialogHide()" class="frieghtCancelBtn">{{"Cancel" | translate}}</button>
       </div>
     </ng-template>
   </p-sidebar>
@@ -243,12 +243,12 @@
       <div class="shipmentDetailsDev">
         <div class="tracking-progress">
           <img [src]="getCurrentStepImage(filterShipment?.status)" alt="Tracking Progress" />
-          <span>{{filterShipment?.status}}</span>
+          <span>{{filterShipment?.status | translate }}</span>
         </div>
 
         <div class="shipment-details">
           <div class="grid-row">
-            <div class="grid-label"><strong>Ship Method:</strong></div>
+            <div class="grid-label"><strong>{{"Ship Method:" | translate }}</strong></div>
             <div class="grid-value">{{ filterShipment?.carrierName }}</div>
           </div>
           <!-- <div class="grid-row">
@@ -256,50 +256,49 @@
           <div class="grid-value">{{ filterShipment?.trackingNumber }}</div>
           </div> -->
           <div class="grid-row">
-            <div class="grid-label"><strong>Service Name:</strong></div>
+            <div class="grid-label"><strong>{{"Service Name:" | translate }}</strong></div>
             <div class="grid-value">{{ filterShipment?.service }}</div>
           </div>
           <div class="grid-row">
-            <div class="grid-label"><strong>Delivered To:</strong></div>
+            <div class="grid-label"><strong>{{"Delivered To:" | translate}}</strong></div>
             <div class="grid-value">{{ filterShipment?.deliveredTo }}</div>
           </div>
           <div class="grid-row">
-            <div class="grid-label"><strong>Ship Date:</strong></div>
+            <div class="grid-label"><strong>{{"Ship Date:" | translate}}</strong></div>
             <div class="grid-value">{{ filterShipment?.shipDate }}</div>
           </div>
           <div class="grid-row">
-            <div class="grid-label"><strong>Standard Transit:</strong></div>
+            <div class="grid-label"><strong>{{"Standard Transit:" | translate}}</strong></div>
             <div class="grid-value">{{ filterShipment?.standardTransit }}</div>
           </div>
           <div class="grid-row">
-            <div class="grid-label"><strong>Delivered:</strong></div>
+            <div class="grid-label"><strong>{{"Delivered:" | translate}}</strong></div>
             <div class="grid-value">{{ filterShipment?.delivered }}</div>
           </div>
           <div class="grid-row">
-            <div class="grid-label"><strong>Signed By:</strong></div>
+            <div class="grid-label"><strong>{{"Signed By:" | translate}}</strong></div>
             <div class="grid-value">{{ filterShipment?.signedBy }}</div>
           </div>
         </div>
 
         <div class="py-2 px-2" style="color: #23A1B7;font-family: AvenirNextCyrMedium !important;">
           <i class="pi pi-download"></i>
-          <span class="px-2">Obtain proof of delivery</span>
+          <span class="px-2">{{"Obtain proof of delivery" | translate}}</span>
         </div>
       </div>
       <div style="clear:both"></div>
       <br>
       <div class="shipmentTravelHistroyDev">
         <div class="track-table py-2">
-          <span style="color: #ffc404; font-size: 20px;font-family: AvenirNextCyrMedium !important;">Shipment Travel
-            History</span>
+          <span style="color: #ffc404; font-size: 20px;font-family: AvenirNextCyrMedium !important;">  {{'Shipment Travel History' | translate}}</span>
           <table class="tracking-table">
             <thead>
               <tr>
-                <th>Date</th>
-                <th>Time</th>
+                <th>{{"Date" | translate}}</th>
+                <th>{{"Time" | translate}}</th>
                 <th></th> <!-- Placeholder for the timeline -->
-                <th>Status</th>
-                <th>Location
+                <th>{{"Status" | translate}}</th>
+                <th>{{"Location" | translate}}
                   <span class="load-track-table-data">
                     <i class="pi pi-plus" *ngIf="!loadAllTackStatusFlag" (click)="loadTableData('plus')"></i>
                     <i class="pi pi-minus" *ngIf="loadAllTackStatusFlag" (click)="loadTableData('minus')"></i>
@@ -328,7 +327,7 @@
                       <!-- <span *ngIf="(i === displayTrackStatusArray.length -1 && j === event.details.length -1 && detail.status==='DELIVERED' ) " class="timeline-line-bottom-check-circle"></span> -->
 
                     </td>
-                    <td>{{ detail.status }}</td>
+                    <td>{{ detail.status | translate }}</td>
                     <td>{{ detail.location }}</td>
                   </tr>
                 </ng-container>

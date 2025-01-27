@@ -51,7 +51,7 @@ export class CarrierAccountConfigComponent {
   searchQuery: string = '';
   selectedColumns: any[] = [];
   scrollHeight = '350px';
-
+  label: string;
 
   carrierServices:any;
 
@@ -257,7 +257,7 @@ formTabs= [{name:'CarrierInfo', header: 'Carrier Info'},
       datatype: 'string',
     },
     {
-      header: 'Address Line1',
+      header: 'Address Line 1',
       fieldName: 'Address.AddressLine1',
       fieldType: 'inputSwitch',
       editable: false,
@@ -265,7 +265,7 @@ formTabs= [{name:'CarrierInfo', header: 'Carrier Info'},
       datatype: 'string',
     },
     {
-      header: 'Address Line2',
+      header: 'Address Line 2',
       fieldName: 'Address.AddressLine2',
       fieldType: 'inputSwitch',
       editable: false,

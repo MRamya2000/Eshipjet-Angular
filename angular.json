@@ -60,14 +60,17 @@
               "src/assets",
               "src/manifest.webmanifest",
               "src/.htaccess",
-              "src/runtime-config.json"
+              "src/runtime-config.json",
+              "src/assets/i18n" 
             ],
             "styles": [
               "node_modules/primeng/resources/themes/saga-blue/theme.css",
               "node_modules/primeng/resources/primeng.min.css",
               "node_modules/primeicons/primeicons.css",
               "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
-              "src/styles.scss"
+              "src/styles.scss",
+              "node_modules/animate.css/animate.min.css"
+
             ],
             "scripts": [],
             "serviceWorker": true,
@@ -164,14 +167,16 @@
               "src/favicon.ico",
               "src/assets",
               "src/manifest.webmanifest",
-              "src/runtime-config.json"
+              "src/runtime-config.json",
+              "src/assets/i18n" 
             ],
             "styles": [
               "node_modules/primeng/resources/themes/saga-blue/theme.css",
               "node_modules/primeng/resources/primeng.min.css",
               "node_modules/primeicons/primeicons.css",
               "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
-              "src/styles.scss"
+              "src/styles.scss",
+              "node_modules/animate.css/animate.min.css"
             ],
             "scripts": []
           }

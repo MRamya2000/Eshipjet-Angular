@@ -42,6 +42,7 @@ import {
   GalleryModule,
   ImageItem,
 } from 'ng-gallery';
+import { lastValueFrom } from 'rxjs';
 import { Lightbox, LightboxModule } from 'ng-gallery/lightbox';
 import { GalleriaModule } from 'primeng/galleria';
 import { QueryService } from '../services/query.service';
@@ -54,6 +55,7 @@ import { CopilotApiService } from './api.service';
 import { CopilotUtilityService } from './copilotutility.service';
 import { SharedModule } from '../shared/shared.module';
 import { SharedPdfService } from '../shared/shared-pdf.service';
+import { LanguageService } from '../services/language.service';
 
 @Component({
   selector: 'app-copilot',
@@ -145,10 +147,11 @@ export class CopilotComponent
     //     return acc;
     //   }, {});
     // });
-    
-    actualMsg.addressDetails = this.CopilotchatbotService.gridDataMsgValue.filter(
-      (element) => element[1].id === item.Id
-    );
+
+    actualMsg.addressDetails =
+      this.CopilotchatbotService.gridDataMsgValue.filter(
+        (element) => element[1].id === item.Id
+      );
     // Now make the API call with the updated actualMsg
     console.log('Filtered Message:', actualMsg);
     if (this.clickCount === 0) {
@@ -159,9 +162,13 @@ export class CopilotComponent
           console.log('API Response:', response);
 
           if (response.status === true) {
-            this.CopilotchatbotService.labelId =response.order_id;
-            this.CopilotchatbotService.conversationLabelLoad('bot', response, "Label");
-            
+            this.CopilotchatbotService.labelId = response.order_id;
+            this.CopilotchatbotService.conversationLabelLoad(
+              'bot',
+              response,
+              'Label'
+            );
+
             this.clickCount = this.clickCount + 1;
           } else if (typeof response === 'string') {
             this.messages.push({
@@ -181,7 +188,7 @@ export class CopilotComponent
         });
     }
     // api call
-  } 
+  }
   isColumnNumeric(key: string): boolean {
     if (!this.messages || this.messages.length === 0) return false;
 
@@ -264,14 +271,16 @@ export class CopilotComponent
   toggleSidebar() {
     this.isCollapsed = !this.isCollapsed;
   }
+  
   showLogo: boolean = true;
   newChat() {}
   actions = [
     {
       label: 'Show all Shipments',
       image: '../../assets/images/delayedshipment.png',
-      listener: () => {
-        this.value = 'show all shipments';
+      listener: async () => {
+        await this.ensureTranslationsLoaded();
+        this.value = this.languageService.translate('show all shipments');
         this.sendMessage();
         this.cdr.detectChanges();
       },
@@ -279,8 +288,9 @@ export class CopilotComponent
     {
       label: 'Country Wise Shipments',
       image: '../../assets/images/highpriorityshipment.png',
-      listener: () => {
-        this.value = 'show me country wise shipments';
+      listener: async () => {
+        await this.ensureTranslationsLoaded();
+        this.value = this.languageService.translate('show me country wise shipments');
         this.sendMessage();
         this.cdr.detectChanges();
       },
@@ -288,8 +298,9 @@ export class CopilotComponent
     {
       label: 'Orders with Open Status',
       image: '../../assets/images/lucide_truck.png',
-      listener: () => {
-        this.value = 'show orders with open status';
+      listener: async () => {
+        await this.ensureTranslationsLoaded();
+        this.value = this.languageService.translate('show orders with open status');
         this.sendMessage();
         this.cdr.detectChanges();
       },
@@ -331,7 +342,7 @@ export class CopilotComponent
       icon: 'assets/images/oracle.png',
     },
   ];
-  previewUrl : any;
+  previewUrl: any;
   // Additional logic to handle chat input and communication with the backend
 
   messages: Message[] = [];
@@ -465,7 +476,21 @@ export class CopilotComponent
     });
     saveAs(data, `${fileName}.xlsx`);
   }
-
+  private ensureTranslationsLoaded(): Promise<void> {
+    return new Promise((resolve) => {
+      if (Object.keys(this.languageService.getTranslations()).length > 0) {
+        resolve(); // Translations are already loaded
+      } else {
+        this.languageService.activeLanguage$.subscribe({
+          next: () => resolve(),
+          error: (err) => {
+            console.error('Error loading translations:', err);
+            resolve(); // Resolve to prevent blocking
+          },
+        });
+      }
+    });
+  }
   // // Helper method to save the Excel file
   // private saveAsExcelFile(buffer: any, fileName: string): void {
   //   const data: Blob = new Blob([buffer], {
@@ -494,7 +519,8 @@ export class CopilotComponent
     private copilotUtilityService: CopilotUtilityService,
     private copilotApiService: CopilotApiService,
     private resolver: ComponentFactoryResolver,
-    private sharedPdfService: SharedPdfService
+    private sharedPdfService: SharedPdfService,
+    private languageService: LanguageService
   ) {
     this.userData = this.userContext.getDecryptedCookie('usercontext');
     this.baseUrl = this.sharedPdfService.getBaseUrl();
@@ -519,7 +545,6 @@ export class CopilotComponent
   transformedData: any;
 
   ngOnInit(): void {
-
     // this.sendMessage();
     this.isInputGroupWrapper = true;
     this.sidebarService.sidebarState$.subscribe((state: boolean) => {
@@ -532,6 +557,9 @@ export class CopilotComponent
           this.renderer.removeClass(document.body, 'sidebar-open');
         }
       });
+    });
+    this.languageService.activeLanguage$.subscribe((item) => {
+      this.language = item;
     });
     this.getUserDetails();
     this.xfservice.getUserProfile(this.userid).subscribe((val) => {
@@ -756,7 +784,7 @@ export class CopilotComponent
     this.themeService.currentTheme$.subscribe((theme) => {
       this.currentTheme = theme;
       // Apply the theme manually on body tag
-      document.body.setAttribute('data-theme', theme);  // Ensure theme is applied to body
+      document.body.setAttribute('data-theme', theme); // Ensure theme is applied to body
     });
 
     // Ensure the theme is applied if not already done
@@ -790,7 +818,9 @@ export class CopilotComponent
   downloadImage(previewUrl: any, filename: string, event: Event) {
     event.stopPropagation();
     const link = document.createElement('a');
-    link.href = this.copilotUtilityService.isBase64(previewUrl) ? previewUrl : `${this.baseUrl}${previewUrl}`;
+    link.href = this.copilotUtilityService.isBase64(previewUrl)
+      ? previewUrl
+      : `${this.baseUrl}${previewUrl}`;
     link.download = filename; // Specify the filename for download
     link.click();
   }
@@ -870,13 +900,13 @@ export class CopilotComponent
     const currentHour = new Date().getHours(); // Get the current hour (0-23)
     // "Good Afternoon Robert, I'm ready for the task"
     if (currentHour >= 5 && currentHour < 12) {
-      return 'Good morning ' + this.respusername + ", I'm ready for the task";
+      return `${this.languageService.translate('Good Morning')} ${this.respusername}, ${this.languageService.translate("I'm ready for the task")}`;
     } else if (currentHour >= 12 && currentHour < 17) {
-      return 'Good Afternoon ' + this.respusername + ", I'm ready for the task";
+      return `${this.languageService.translate('Good Afternoon')} ${this.respusername}, ${this.languageService.translate("I'm ready for the task")}`;
     } else if (currentHour >= 17 && currentHour < 21) {
-      return 'Good Evening ' + this.respusername + ", I'm ready for the task";
+      return `${this.languageService.translate('Good Evening')} ${this.respusername}, ${this.languageService.translate("I'm ready for the task")}`;
     } else {
-      return 'Good Evening ' + this.respusername + ", I'm ready for the task";
+      return `${this.languageService.translate('Good Evening')} ${this.respusername}, ${this.languageService.translate("I'm ready for the task")}`;
     }
   }
 
@@ -922,15 +952,100 @@ export class CopilotComponent
   }
   selectedCarrierType;
   conversation = new Subject<Message[]>();
-  sendMessage() {
+  language: any;
+  translatedText: string;
+  filteredValue:string;
+  translatedWords:string[];
+  async sendMessage() {
     this.clickCount = 0;
     // this.value = "show me personal shipments";
     if (this.value.trim() !== '') {
+      const originalWords = this.value.split(' ');
+      const excludedWords: { word: string; index: number }[] = [];
+      // Filter out words containing numbers
+      const filteredWords = originalWords.filter((word, index) => {
+        if (/\d/.test(word)) {
+          excludedWords.push({ word, index }); // Store words with numbers and their original positions
+          return false; // Exclude this word from the filtered array
+        }
+        return true; // Keep words without numbers
+      });
+    
+      if (filteredWords.length === 0) {
+        console.warn('All words in the input contain numbers and will not be processed:', this.value);
+        this.messages.push({
+          author: 'bot',
+          content: 'Input contains invalid characters (all words contain numbers).',
+          type: 'text',
+        });
+        return; // Stop further processing if no valid words remain
+      }
+        // Join the valid words back into a single string
+      this.filteredValue = filteredWords.join(' ');
+      if (this.language !== 'en') {
+        //api call
+        try {
+          // Wait for the translation API to complete
+          const data = await lastValueFrom(
+            this.CopilotchatbotService.convertToEnglishLanguage(this.filteredValue , 'en')
+          );
+          this.translatedWords = data.translatedText;
+          excludedWords.forEach(({ word, index }) => {
+            this.translatedWords.splice(index, 0, word); // Insert the excluded word at the correct position
+          });
+          this.translatedText = this.translatedWords.join(' ').toLowerCase();
+        } catch (error) {
+          console.error('Error in translating language:', error);
+          this.messages.push({
+            author: 'bot',
+            content: 'Error translating language.',
+            type: 'text',
+          });
+          return; // Stop further processing if translation fails
+        };
+      }else{
+        this.translatedText = this.value;
+      }
       this.isInputGroupWrapper = false;
       this.showLogo = false;
       this.gridData = [];
       const userInput = this.value.trim().toLowerCase();
+
       this.copilotInputMsg = this.value;
+      if(this.translatedText){
+        if (this.translatedText.includes(' ')) {
+          this.checkspc = true;
+        }
+        if (this.checkspc) {
+          const words: string[] = this.value.split(' ');
+  
+          if (
+            this.translatedText.includes('Dim') ||
+            this.translatedText.includes('Dims') ||
+            this.translatedText.includes('Weight') ||
+            this.translatedText.includes('Dimension') ||
+            this.translatedText.includes('Weight')
+          ) {
+            this.getScaleweight();
+          } else {
+            this.CopilotchatbotService.getBotAnswer(this.translatedText, this.value);
+          }
+        } else {
+          if (
+            this.value.includes('Dim') ||
+            this.value.includes('Dims') ||
+            this.value.includes('Weight') ||
+            this.value.includes('Dimension') ||
+            this.value.includes('Weight')
+          ) {
+            this.getScaleweight();
+          } else {
+            this.CopilotchatbotService.getBotAnswer(this.translatedText, this.value);
+          }
+        }
+      }else{
+
+      
       if (this.value.includes(' ')) {
         this.checkspc = true;
       }
@@ -946,7 +1061,7 @@ export class CopilotComponent
         ) {
           this.getScaleweight();
         } else {
-          this.CopilotchatbotService.getBotAnswer(this.value);
+          this.CopilotchatbotService.getBotAnswer(this.value, this.value);
         }
       } else {
         if (
@@ -958,9 +1073,10 @@ export class CopilotComponent
         ) {
           this.getScaleweight();
         } else {
-          this.CopilotchatbotService.getBotAnswer(this.value);
+          this.CopilotchatbotService.getBotAnswer(this.value, this.value);
         }
       }
+    }
       this.value = '';
       this.timeOfDay = "I'm ready for the task";
       // Scroll after the message is added
@@ -1094,11 +1210,13 @@ export class CopilotComponent
   openDetailImage(content: any): void {
     this.openImageDialog = true;
     this.shipImageContent = {
-      content: this.copilotUtilityService.isBase64(content.previewUrl) ? content.previewUrl : (`${this.baseUrl}${content.previewUrl}`),
+      content: this.copilotUtilityService.isBase64(content.previewUrl)
+        ? content.previewUrl
+        : `${this.baseUrl}${content.previewUrl}`,
       docType: content.docType?.trim(), // Remove whitespace
     };
   }
-  
+
   displayedMessage;
   typingInterval;
   typingSpeed = 50;

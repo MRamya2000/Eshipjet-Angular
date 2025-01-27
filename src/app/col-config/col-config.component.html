@@ -9,25 +9,25 @@
   (click)="showOverlay($event)"/>
 
 <p-overlayPanel #columnConfig header="Configure Fields" [showCloseIcon]="true" [dismissable]="true">
-    <span style="font-weight: 600; font-size: 1.25rem;">Columns</span>
+    <span style="font-weight: 600; font-size: 1.25rem;">{{ "Columns" | translate }}</span>
     <div class="columnConfigtxt p-inputgroup pt-2">
       <input type="text"  pInputText placeholder="Search Columns" [(ngModel)]="searchQuery"
         (input)="filterColumns()" />
     </div>
 
     <div style="margin-top: 10px;height: 324px !important;overflow: auto !important;">
-      <p-checkbox class="pb-3 pt-2" [(ngModel)]="selectAll" label="Select All"  [binary]="true"
+      <p-checkbox class="pb-3 pt-2" [(ngModel)]="selectAll" [label]="'Select All' | translate"  [binary]="true"
       (onChange)="SelectAll($event.checked)"></p-checkbox>
       <div *ngFor="let col of filteredColumns">
-        <p-checkbox class="pb-3" [ngClass]="col.class" [(ngModel)]="col.visible" [label]="col.header" [binary]="true"></p-checkbox>
+        <p-checkbox class="pb-3" [ngClass]="col.class" [(ngModel)]="col.visible" [label]="col.header | translate" [binary]="true"></p-checkbox>
       </div>
     </div>
     <div class="button-container">
       <div class="overlay-cancel">
-        <button type="button" style="display: none;" class="btnColumnCancel" (click)="cancelColumnConfig()">Cancel</button>
+        <button type="button" style="display: none;" class="btnColumnCancel" (click)="cancelColumnConfig()">{{ "Cancel" | translate }}</button>
       </div>
       <div class="overlay-apply">
-        <button type="button" class="btnColumnApply" (click)="applyColumnConfig()">Apply</button>
+        <button type="button" class="btnColumnApply" (click)="applyColumnConfig()">{{ "Apply" | translate }}</button>
       </div>
     </div>
     <!-- </p-dialog> -->

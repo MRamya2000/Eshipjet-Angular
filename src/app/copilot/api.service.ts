@@ -16,14 +16,15 @@ export class CopilotApiService {
 
   const nodeEndpoint: string = `${environment.serviceapiUrl}/`;
   const carrierEndpoint: string = `${environment.scpapiurl}/`;
+  const env: string = `${environment.env}`;
   const token: any = window.sessionStorage.getItem('X-Token');
   const reuse_info = this.copilotUtilityService.reuse_info
   const body = {
     message,
     node_endpoint: nodeEndpoint, // Node endpoint
     carrier_endpoint: carrierEndpoint, // Carrier endpoint
+    environment:env,
     'X-Token': token, // Token passed as part of the request body if needed
-    
     "reuse_info": reuse_info 
   };
   const url = `${environment.serviceapiUrl}/shippercopilotai/actions/user-selection/`;

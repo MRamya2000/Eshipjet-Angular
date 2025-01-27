@@ -18,7 +18,7 @@ import { SharedModule } from 'src/app/shared/shared.module';
     EusersinterfaceComponent,
     EDashboardComponent,
     EloginComponent,
-    ConfigurationComponent
+    ConfigurationComponent,
     ],
   imports: [
     CommonModule,

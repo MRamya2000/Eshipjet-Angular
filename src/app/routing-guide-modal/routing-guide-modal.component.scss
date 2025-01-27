@@ -1233,3 +1233,8 @@ input[type="checkbox"] {
   width: 30px;
   height: 20px;
 }
+
+::ng-deep .frieghtReviewBtn:hover{
+  background-color: #258f1d !important;
+  border: 1px solid #258f1d !important;
+ }

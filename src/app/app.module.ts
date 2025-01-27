@@ -162,15 +162,12 @@ import { ShipNowPackComponent } from './pages/dashboard/ship-now-pack/ship-now-p
 import { ShipNowComponent } from './ship-now/ship-now.component';
 import { SafePipe } from './common/pipes/safe.pipe';
 import { VisibleColumnsPipe } from './visible-columns.pipe';
-import { PaginatorComponent } from './paginator/paginator.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 import { EditDashboardComponent } from './dash-boards/edit-dashboard/edit-dashboard.component';
 import { OrdersComponent } from './orders/orders.component';
 import { CarrierCatalogComponent } from './carriercatalog/carriercatalog.component';
 
 import { RouterModule } from '@angular/router';
-import { ConfigTableComponent } from './config-table/config-table.component';
-import { ColConfigComponent } from './col-config/col-config.component';
 import { ConfirmPopupComponent } from './popup/confirm-popup/confirm-popup.component';
 import { DialogTableComponent } from './dialog-table/dialog-table.component';
 import { ShipToComponent } from './popup/ship-to/ship-to.component';
@@ -197,11 +194,13 @@ import { TrackScreenComponent } from './pages/dashboard/track-screen/track-scree
 import { SharedModule } from './shared/shared.module';
 
 import { ColorPickerModule } from 'ngx-color-picker';
-import { InvoiceAuditComponent } from './invoice-audit/invoice-audit.component';
 // import { CustomPdfViewerComponent } from './shared/shared-label-view/shared-label-view.component';
 import { SharedPdfService } from './shared/shared-pdf.service';
 import { ShippingManifestComponent } from './shipping-manifest/shipping-manifest.component';
 import { FreightQuotePopupComponent } from './ship-request-modal/freight-quote-popup/freight-quote-popup.component';
+import { LanguageService } from './services/language.service';
+import { DialogService } from 'primeng/dynamicdialog';
+
 @NgModule({ 
   declarations: [
         AppComponent,
@@ -248,14 +247,10 @@ import { FreightQuotePopupComponent } from './ship-request-modal/freight-quote-p
         ChargesComponent,
         AddressBookPopupComponent,
         SafePipe,
-        VisibleColumnsPipe,
-        PaginatorComponent,
         PageNotFoundComponent,
         EditDashboardComponent,
         OrdersComponent,
         CarrierCatalogComponent,
-        ConfigTableComponent,
-        ColConfigComponent,
         ConfirmPopupComponent,
         DialogTableComponent,
         ShipToComponent,
@@ -277,7 +272,7 @@ import { FreightQuotePopupComponent } from './ship-request-modal/freight-quote-p
         ConsolidationTableComponent,
         DefaultConfigurationComponent,
         TrackScreenComponent,
-        InvoiceAuditComponent,
+        // InvoiceAuditComponent,
         ShippingManifestComponent,
         FreightQuotePopupComponent
         // CustomPdfViewerComponent
@@ -383,7 +378,7 @@ import { FreightQuotePopupComponent } from './ship-request-modal/freight-quote-p
         MatTooltipModule,
         CopilotComponent,
         ColorPickerModule,
-        // SharedPdfService,
+        
         // SharedModule,
         VirtualScrollerModule, MonacoEditorModule, ServiceWorkerModule.register('ngsw-worker.js', {
   enabled: !isDevMode(),
@@ -392,6 +387,7 @@ import { FreightQuotePopupComponent } from './ship-request-modal/freight-quote-p
   registrationStrategy: 'registerWhenStable:30000'
 })], providers: [
   MessageService,
+  DialogService,
   AppMainComponent,
   ConfirmationService,
   DatePipe,
@@ -400,6 +396,6 @@ import { FreightQuotePopupComponent } from './ship-request-modal/freight-quote-p
         AppMenuServiceService, ConfirmationService,
         provideHttpClient(withInterceptorsFromDi()),
         provideAnimationsAsync(),
-        {provide : LocationStrategy , useClass: HashLocationStrategy}
+        // {provide : LocationStrategy , useClass: HashLocationStrategy}
     ] })
 export class AppModule { }

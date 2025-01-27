@@ -97,39 +97,6 @@ td {
     background-color: grey !important;
   }
   
-  /* Style for Open Status */
-.open-status {
-    color: #e74c3c; /* Red */
-  }
-  
-  /* Style for Submitted Status */
-  .submitted-status {
-    color: #f39c12; /* Orange */
-  }
-  
-  /* Style for Received Status */
-  .received-status {
-    color: #2ecc71; /* Green */
-  }
-  
-  /* Style for Approved Status */
-  .approved-status {
-    color: #3498db; /* Blue */
-  }
-  
-  .rejected-status {
-    color: #FF6F61; /* Blue */
-  }
-  
-  
-  .rejected-status {
-    color: #FF6F61; /* Blue */
-  }
-
-  .Manager-Approval-Pending{
-    color: #f39c12; /* Orange */
-
-  }
   ::ng-deep .p-highlight {
     border-color: #4ea732 !important;
    //background: #fff !important;
@@ -148,3 +115,47 @@ td {
     max-width: 100%; /* Prevent overflow */
     word-wrap: break-word; /* Wrap text if it overflows */
   }
+
+  ::ng-deep .freight-main-table > .p-datatable-scrollable > .p-datatable-wrapper {
+    height: 68.6vh !important;
+}
+
+.open-status {
+  color: rgb(176, 190, 197); /* Gray */
+}
+
+.submitted-status {
+  color: rgb(33, 150, 243); /* Blue */
+}
+
+.received-status {
+  color: rgb(102, 187, 106); /* Light Green */
+}
+
+.approved-status {
+  color: rgb(67, 160, 71); /* Green */
+}
+
+.rejected-status {
+  color: rgb(239, 83, 80); /* Red */
+}
+
+.sent-for-manager-approval {
+  color: rgb(66, 165, 245); /* Blue */
+}
+
+.sent-for-customer-approval {
+  color: rgb(66, 165, 245); /* Blue */
+}
+
+.default-status {
+  color: #5A5C68; /* Default color if no match */
+}
+
+.highlight {
+  background-color: #ffeb3b; /* Light yellow background */
+  font-weight: bold; /* Make text bold for emphasis */
+  color: #000; /* Black text for contrast */
+  border-radius: 4px; /* Optional: rounded edges */
+  padding: 5px; /* Optional: inner padding */
+}

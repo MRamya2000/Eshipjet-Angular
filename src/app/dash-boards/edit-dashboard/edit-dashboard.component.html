@@ -3,12 +3,12 @@
         <div *ngFor="let item of itemsList">
             <div class="checkbox-container">
                 <p-checkbox id="{{item.label}}" [binary]="true" [(ngModel)]="item.value"></p-checkbox>
-                <label for="{{item.label}}">{{item.label}}</label>
+                <label for="{{item.label}}">{{item.label | translate }}</label>
             </div>
         </div>
     </div>
     <div class="footer-container">
-        <button type="button" class="btn-cls cancel-btn" (click)="onCancel()">Cancel</button>
-        <button type="submit" class="btn-cls save-btn" (click)="onSave()">Save</button>
+        <button type="button" class="btn-cls cancel-btn" (click)="onCancel()">{{"Cancel" | translate }}</button>
+        <button type="submit" class="btn-cls save-btn" (click)="onSave()">{{"Save" | translate }}</button>
     </div>
 </div>

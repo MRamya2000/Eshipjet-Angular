@@ -40,19 +40,19 @@ export class AddressBookPopupComponent implements OnInit {
 
     {
       "fieldName": "ADDRESS_LINE1",
-      "header": "ADDRESS LINE1",
+      "header": "ADDRESS LINE 1",
       "visible": true,
       "fieldType": "Textbox",
       "datatype": "text"
     }, {
       "fieldName": "ADDRESS_LINE2",
-      "header": "ADDRESS LINE2",
+      "header": "ADDRESS LINE 2",
       "visible": true,
       "fieldType": "Textbox",
       "datatype": "text"
     }, {
       "fieldName": "AddressLine3",
-      "header": "ADDRESS LINE3",
+      "header": "ADDRESS LINE 3",
       "visible": true,
       "fieldType": "Textbox"
     }, {
@@ -98,6 +98,22 @@ export class AddressBookPopupComponent implements OnInit {
       "fieldType": "Textbox",
       "datatype": "text"
     }];
+
+  mandatoryColumns = [
+    'CONTACT NAME',
+    'COMPANY NAME',
+    'ADDRESS LINE 1',
+    'ADDRESS LINE 2',
+    'ADDRESS LINE 3',
+    'CITY',
+    'STATE',
+    'ZIPCODE',
+    'COUNTRY',
+    'PHONE',
+    'EMAIL',
+    'Address Type',
+  ];
+
   Master_addressBook: any[] = [];
 
   displayedArray: any[] = []; // Data to display in the table
@@ -105,6 +121,7 @@ export class AddressBookPopupComponent implements OnInit {
   rows = 50;
   totalRecords = 0;
   selectedAddress: any;
+  colConfigFinalColumns: any;
 
 
   constructor(
@@ -184,5 +201,7 @@ export class AddressBookPopupComponent implements OnInit {
 
   }
 
-
+  columnConfigData(data: any) {
+    this.colConfigFinalColumns = structuredClone(data.filter(item=> item.visible));
+  }
 }

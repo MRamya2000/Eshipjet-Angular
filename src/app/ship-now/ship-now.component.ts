@@ -513,6 +513,11 @@ export class ShipNowComponent {
       this.checkStatus = data?.HeaderInfo?.Status;
       this.voidPayload = this.constructVoidPayload(carrierDetails, packages);
       this.VoidShipmentPayload = { "DocumentNumber": data?.HeaderInfo?.DocumentNumber, "Status": "Cancelled", "ShipmentId": data?.id }
+      if(data?.CarrierDetails?.CarrierType.toLowerCase() == 'other'){
+        if(data?.ShipmentLevelSpecialServices?.FreightApprovalStatus != 'Approved' && data?.ShipmentLevelSpecialServices?.ApproveFreight == 'Yes'){
+          this.shipNowBtnFlag = false;
+        }
+      }
     } catch (err) {
       console.log(err);
     }
@@ -578,6 +583,11 @@ export class ShipNowComponent {
         return false;
       };
     }
+    if (type=='saveShipment') {
+      if(!this.validateProducts(formValues?.Items ?? [])){
+        return false;
+      }
+    }
     return true;
   }
 
@@ -639,6 +649,7 @@ export class ShipNowComponent {
 
 
   onSubmit() {
+
     const dashboardData = this.dashboardHeaderComponent.getFormValues();
     const shipToFromData = this.shipToFromComponent.getFormValues();
     const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
@@ -656,7 +667,9 @@ export class ShipNowComponent {
       Packages: packNowData,
       InternationalDetails:internationalData,
       AdditionalInfoData: additionalInfoData,
-      IsDutiable: IsDutiable
+      IsDutiable: IsDutiable,
+      freightQuoteData : shipToFromData.freightQuoteData,
+      SpecialServices : shipToFromData.SpecialServices
     };
     console.log(res.CarrierDetails);
 
@@ -783,6 +796,14 @@ export class ShipNowComponent {
   }
 }
 
+if(payload.HeaderInfo.DocumentType === "Freight Quote Order")
+{
+  const shipToFromData = this.shipToFromComponent.getFormValues();
+  payload.freightQuoteData = shipToFromData.freightQuoteData,
+  payload.SpecialServices = shipToFromData.SpecialServices
+}
+
+
       this.shipNowService.sendCarrierRequest(payload, actionName).subscribe({
         next: (response) => {
           // Check if the status is 'Error'
@@ -794,6 +815,9 @@ export class ShipNowComponent {
             return; // Exit the function without making the second API call
           }
 
+          if (response?.Notes){
+            response.Notes.unshift(this.updateShipmentNotes('Shipped successfully'))
+          }
           // If no error, proceed to update the status and make the second API call
           this.prepareAndSendShipRequest(response);
         },
@@ -808,9 +832,11 @@ export class ShipNowComponent {
   loading$ = new BehaviorSubject<boolean>(false);
   loading: boolean = false;
 
+
+
+
   // Helper function to prepare response and send the second API request
   prepareAndSendShipRequest(response: any, givenStatus = '') {
-    console.log(response);
     if(this.checkisConsolidation)
     {
       this.updateConsolidationDataShippped(response);
@@ -824,7 +850,91 @@ export class ShipNowComponent {
         CreatedUser: this.userContext.body.user_id,
       };
     }
+    if (givenStatus != ''){
+      if(!this.selectedOrder?.Notes){
+        response.Notes = [this.updateShipmentNotes('Shipment saved successfully')];
+      }
+      else{
+        this.selectedOrder.Notes.unshift(this.updateShipmentNotes('Shipment saved successfully'));
+        response.Notes = this.selectedOrder.Notes;
+      }
+    }
+    if (response.HeaderInfo.DocumentType === 'Freight Quote Order') 
+    {
+      console.log(response);
+// Step 1: Filter the relevant data
+let mapPricing = response.freightQuoteData.filter(
+  (x) =>
+    x.selected &&
+    x.feedback &&
+    x.feedback.totalFreight &&
+    x.feedback.totalFreightCost &&
+    x.feedback.totalPublishedFreight
+);
+console.log("Filtered mapPricing:", mapPricing);
 
+// Step 2: Update `shippingCharges`
+const updatedShippingCharges = mapPricing.flatMap((quote) => {
+  const totalFreight = quote.feedback?.totalPublishedFreight || "0"; // Total freight charge
+  const discountedFreight = quote.feedback?.totalFreight || "0"; // Discounted freight charge
+
+  return [
+    {
+      amount: totalFreight,
+      type: "Total Charges",
+      currency: "USD", // Assuming USD, update as necessary
+      description: `Total Freight Charge - ${quote.CarrierName}`,
+    },
+    {
+      amount: discountedFreight,
+      type: "Discounted Charges",
+      currency: "USD",
+      description: `Discounted Freight Charge - ${quote.CarrierName}`,
+    },
+  ];
+});
+
+// Assign updated shipping charges
+response.shippingCharges = updatedShippingCharges;
+
+// Step 3: Update `shippingDocuments`
+if (!response.shippingDocuments) {
+  response.shippingDocuments = []; // Initialize if undefined
+}
+
+const additionalDocuments = mapPricing
+  .filter((quote) => quote.shipperApprovedPdfUrl) // Filter quotes with `shipperApprovedPdfUrl`
+  .map((quote) => ({
+    docProvider: "EshipJet",
+    contentType: "Shipper Approved Form",
+    copiesToPrint: 1,
+    docName: quote.shipperApprovedPdfUrl, // Use the shipperApprovedPdfUrl value
+    encodedLabel: "",
+    docType: "PDF",
+  }));
+
+  const additionalDocuments2 = mapPricing
+  .filter((quote) => quote.customerApprovedPdfUrl) // Filter quotes with `shipperApprovedPdfUrl`
+  .map((quote) => ({
+    docProvider: "EshipJet",
+    contentType: "Customer Approved Form",
+    copiesToPrint: 1,
+    docName: quote.customerApprovedPdfUrl, // Use the shipperApprovedPdfUrl value
+    encodedLabel: "",
+    docType: "PDF",
+  }));
+
+// Append the additional documents to shippingDocuments
+response.shippingDocuments = [...response.shippingDocuments, ...additionalDocuments,...additionalDocuments2];
+
+// Log final results for debugging
+console.log("Updated Shipping Charges:", response.shippingCharges);
+console.log("Updated Shipping Documents:", response.shippingDocuments);
+
+
+console.log(response);
+  // Step 3: Update the `shippingCharges` field  
+      }
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
       next: (shipRequestResponse: any) => {
         this.zone.run(() => {
@@ -842,7 +952,7 @@ export class ShipNowComponent {
         });
         // this.warningPopup.showWarning('Shipment processed successfully!');
         // window.location.reload(); // Refresh the component or reload the page
-        if (response?.HeaderInfo?.ERP.startsWith('SAP')) {
+        if (response?.HeaderInfo?.ERP.startsWith('SAP') || response?.HeaderInfo?.ERP.startsWith('Acumatica')) {
           this.orderService.updateAcumaticaData(response.HeaderInfo.DocumentNumber, shipRequestResponse?.shipment_id).subscribe(
             (data) => { });
         }
@@ -986,6 +1096,13 @@ export class ShipNowComponent {
           // Ensure Items (products) stay the same unless specifically updated
           delete shipmentData.Items;
           this.shipmentData = shipmentData;
+          
+          if (!this.shipmentData?.Notes){
+            this.shipmentData.Notes = [this.updateShipmentNotes("Items are packed successfully")]
+          }
+          else{
+            this.shipmentData.Notes.unshift(this.updateShipmentNotes("Items are packed successfully"))
+          }
           this.sharedService.setShipmentData(shipmentData);
           console.log(this,this.shipment);
           if (this.autoScanEnabled) {
@@ -1829,6 +1946,7 @@ private updateMinFreight() {
     const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
     const DashboardTableData = this.sharedService.getDashboardTableDetail();
     const todayDate = new Date().toISOString();
+    const shipmentNotes =  this.shipNowPackComponent.ShipmentNotes;
     let billingAcc = '',
       shipAcc = '',
       routingBillCarrierName = routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName;
@@ -1928,11 +2046,27 @@ private updateMinFreight() {
         EORI: null,
         LocationType: null,
       },
-      Items: dataFromShipRequest?.Items,
-      Packages:
-        packNowData?.map((pkg) => ({
-          ItemsInfo:
-            pkg?.ItemsInfo?.map((item) => ({
+      Items: dataFromShipRequest?.Items,        
+      ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
+      id: packNowData?.id ?? '',
+      shiprequest_id: this.selectedOrder?.shiprequest_id ?? '',
+      ShipmentSpecialServiceTypes:
+        packNowData?.ShipmentSpecialServiceTyeps || ShipmentSpecialServiceTypes,
+      ShipmentLevelSpecialServices: packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
+      InternationalDetails:  IsDutiable ? this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}) : {},
+    };
+    // Conditionally adding consolidation-related fields if they exist in dashboardData
+    if(this.shipNowPackComponent.PalletGridFlag){
+      payload.Packages = packNowData?.map((pkg) => ({
+        ItemsInfo:
+          pkg?.ItemsInfo?.map((box) => ({
+            Weightunits: box?.WeightUnits || 'LBS',
+            DimensionUnits: box?.dimensionUnits || 'IN',
+            Sno: box?.Sno ?? 1,
+            HU: box?.HU ?? null,
+            Weight: box?.Weight ?? '',
+            Dimension: box?.dimension ?? box?.Dimension ?? '',
+            ItemsInfo: box?.ItemsInfo?.map((item) => ({
               ItemNo: item?.ItemNo || item?.product || item?.ProductNo || '',
               ProductNo: item?.product || item?.ProductNo || '',
               Description: item?.description || item?.Description || '',
@@ -1961,25 +2095,64 @@ private updateMinFreight() {
               Partial: item?.Partial || item?.partialQuantity || '',
               Balance: item?.Balance || item?.balanceQuantity || '',
               epc: item?.epc || '',
-            })) ?? [],
-          SpecialServices: pkg?.SpecialServices ?? {},
-          Weightunits: pkg?.WeightUnits || 'LBS',
-          DimensionUnits: pkg?.dimensionUnits || 'IN',
-          Sno: pkg?.Sno ?? 1,
-          HU: pkg?.HU ?? null,
-          Weight: pkg?.Weight ?? '',
-          Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
-          PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
-        })) ?? [],
-      ShipmentLevelServices: packNowData?.ShipmentLevelServices ?? {},
-      id: packNowData?.id ?? '',
-      shiprequest_id: this.selectedOrder?.shiprequest_id ?? '',
-      ShipmentSpecialServiceTypes:
-        packNowData?.ShipmentSpecialServiceTyeps || ShipmentSpecialServiceTypes,
-      ShipmentLevelSpecialServices: packNowData?.ShipmentLevelSpecialServices || ShipmentLevelSpecialServices,
-      InternationalDetails:  IsDutiable ? this.mapInternationDetails({internationalData,additionalInfoData,internationalAddInfoData,dashboardData}) : {},
-    };
-    // Conditionally adding consolidation-related fields if they exist in dashboardData
+            })),
+          })) ?? [],
+        SpecialServices: pkg?.SpecialServices ?? {},
+        Weightunits: pkg?.WeightUnits || 'LBS',
+        DimensionUnits: pkg?.dimensionUnits || 'IN',
+        Sno: pkg?.Sno ?? 1,
+        HU: pkg?.HU ?? null,
+        Weight: pkg?.Weight ?? '',
+        Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
+        PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
+        NumberofBoxes: pkg?.NumberofBoxes,
+      })) ?? []
+    }else{
+      payload.Packages = packNowData?.map((pkg) => ({
+        ItemsInfo:
+          pkg?.ItemsInfo?.map((item) => ({
+            ItemNo: item?.ItemNo || item?.product || item?.ProductNo || '',
+            ProductNo: item?.product || item?.ProductNo || '',
+            Description: item?.description || item?.Description || '',
+            IsDG: item?.isDG ?? null,
+            UnitCost: item?.unitCost || item?.UnitCost || '',
+            UnitWeight: item?.UnitWeight || '',
+            Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
+            HTSCode: item?.HTSCode ?? '',
+            ECCN: item?.ECCN ?? '',
+            UN: item?.UN ?? '',
+            Class: item?.Class || this.staticLTLClass,
+            NMFC: item?.NMFC ?? '',
+            CountryofMFR: item?.CountryofMFR ?? '',
+            Currency: item?.Currency ?? '',
+            Category: item?.Category ?? '',
+            LicenseNo: item?.LicenseNo ?? '',
+            IsSerial: item?.IsSerial ?? null,
+            IsBatch: item?.IsBatch ?? null,
+            IsStackable: item?.IsStackable ?? null,
+            IsActive: item?.IsActive ?? true,
+            LocationId: item?.LocationId ?? '',
+            UOM: item?.UOM ?? 'LB',
+            id: item?.id ?? 1,
+            Sno: item?.Sno ?? 1,
+            Quantity: item?.Quantity || item?.totalQuantity ||  '',
+            Partial: item?.Partial || item?.partialQuantity || '',
+            Balance: item?.Balance || item?.balanceQuantity || '',
+            epc: item?.epc || '',
+          })) ?? [],
+        SpecialServices: pkg?.SpecialServices ?? {},
+        Weightunits: pkg?.WeightUnits || 'LBS',
+        DimensionUnits: pkg?.dimensionUnits || 'IN',
+        Sno: pkg?.Sno ?? 1,
+        HU: pkg?.HU ?? null,
+        Weight: pkg?.Weight ?? '',
+        Dimension: pkg?.dimension ?? pkg?.Dimension ?? '',
+        PackageSpecialServiceTyeps: pkg?.PackageSpecialServiceTyeps ?? [],
+      })) ?? []
+    }
+  if (shipmentNotes){
+    payload.Notes = shipmentNotes;
+  }
 if (dashboardData?.Invoices) {
   payload.HeaderInfo.InvoiceNumber = dashboardData.Invoices;
 }
@@ -2124,22 +2297,15 @@ if (dashboardData?.ConsolidationId) {
         /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
       );
     let payload = {
-      "locationid": xLocationId,
-      "toemail": [
-        {
-          "email": email
-        }
-      ],
-      "emailtype": "",
-      "name": this.ApproveFreightConfirmFieldsData.name,
-      "UpgradeReason": this.ApproveFreightConfirmFieldsData.UpgradeReason,
-      "UpgradeDescription": this.ApproveFreightConfirmFieldsData.UpgradeDescription,
-      "documentnumber": this.shipmentPayload?.HeaderInfo?.DocumentNumber
+      "email": 'mahe7461@gmail.com',
+      "emailType": "spotCode",
+      "data": this.shipmentPayload,
+      "body":  this.ApproveFreightConfirmFieldsData.UpgradeDescription,
     };
     if (emailValid) {
       this.ApproveFreightConfirmInvalidEmail = false;
       this.ApproveFreightPopUpVisible = false;
-      this.shipNowService.sendMail(payload).subscribe(
+      this.shipNowService.freightSendMailNotification(payload).subscribe(
         {
 
           next: (response) => {
@@ -2153,7 +2319,7 @@ if (dashboardData?.ConsolidationId) {
           },
           error: (err) => {
             console.error('Error in sendmail API call:', err);
-            this.warningPopup.showWarning(`Error processing sendmail request. Please try again.`);
+            // this.warningPopup.showWarning(`Error processing sendmail request. Please try again.`);
           },
         });
       this.prepareAndSendShipRequest(this.shipmentPayload, 'Open');
@@ -2162,5 +2328,66 @@ if (dashboardData?.ConsolidationId) {
     }
     this.ApproveFreightPopUpVisible = false; 
   }
+
+  updateShipmentNotes(notes){
+    const newNote = {
+      date: new Date().toISOString(),
+      name: this.userContext.body.user_id,
+      notes: notes
+    };
+    return newNote
+  }
+  
+  validateProducts(products): boolean {
+    let hasAtLeastOneCompleteRow = false;
+
+    for (const [index, product] of products.entries()) {
+      // Check if all fields in the row are filled
+      const isRowComplete = (product.ProductNo && product.Quantity && product.Description && product.UnitWeight);
+
+      // If all fields are filled in this row, mark as having at least one complete row
+      if (isRowComplete) {
+        hasAtLeastOneCompleteRow = true;
+      }
+
+      // Check if the row has partial data (some fields are filled, but not all)
+      const hasPartialData = (product.ProductNo || product.Quantity || product.Description || product.UnitWeight);
+
+      // If there is partial data but the row isn't fully complete, return an error
+      if (hasPartialData && !isRowComplete) {
+        if (!product.ProductNo) {
+          this.warningPopup.showWarning(`Product Code is required at row ${index + 1}.`);
+          return false;
+        }
+        if (!product.Description) {
+          this.warningPopup.showWarning(`Description is required at row ${index + 1}.`);
+          return false;
+        }
+        if (!product.Quantity) {
+          this.warningPopup.showWarning(`Quantity is required at row ${index + 1}.`);
+          return false;
+        }
+        if (!product.UnitWeight) {
+          this.warningPopup.showWarning(`Unit Weight is required at row ${index + 1}.`);
+          return false;
+        }
+      }
+    }
+
+    // If no complete row was found, show an error
+    if (!hasAtLeastOneCompleteRow) {
+      this.loaderService.updateLoaderText(
+        'Please wait....'
+      );
+      this.warningPopup.showWarning(
+        'At least one row must have all required fields (Product Code,Product Description, Quantity, Unit Weight).'
+      );
+      return false;
+    }
+
+    // If validation passes, return true
+    return true;
+  }
+
 
 }

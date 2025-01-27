@@ -12,8 +12,9 @@
                         <div class="dev_img_sec">
                             <img src="{{item.icon}}" class="img-fluid" alt="{{item.label}}" />
                         </div>
-                        <a routerLink='{{item.routePath}}' class="btn btn_common_Css">{{item.label}}</a>
+                        <a routerLink='{{item.routePath}}' class="btn btn_common_Css">{{item.label | translate }}</a>
                     </div>
+                  
                 </div>
             </div>
         </div>

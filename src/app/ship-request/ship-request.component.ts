@@ -42,6 +42,8 @@ import { ShipRequestToShipRequestModalService } from '../services/ship-now/shipR
 import { ShipmentGeneratePDFService } from '../services/shipment_generate_PDF.service';
 import { SharedPdfService } from '../shared/shared-pdf.service';
 import { SharedService } from '../services/ship-now/shared.service';
+import { TranslatePipe } from '../common/pipes/translate.pipe';
+import { LanguageService } from '../services/language.service';
 (pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 interface ModuleConfig {
   [key: string]: string[];
@@ -50,7 +52,7 @@ interface ModuleConfig {
   selector: 'app-ship-requestlist',
   templateUrl: './ship-request.component.html',
   styleUrls: ['./ship-request.component.scss'],
-  providers: [DatePipe],
+  providers: [DatePipe, TranslatePipe],
 })
 export class ShipRequestComponent implements OnInit {
   @ViewChild('ot') overlayPanel: OverlayPanel;
@@ -295,7 +297,7 @@ export class ShipRequestComponent implements OnInit {
       datatype: 'string',
     },
     {
-      header: 'Notes',
+      header: 'Shipment Wokflow',
       fieldName: 'Notes',
       fieldType: 'Textbox',
       editable: false,
@@ -380,7 +382,9 @@ export class ShipRequestComponent implements OnInit {
     private freightService : ShippingChargesService,
     private orderService: OrderService,
     private sharedPdfService : SharedPdfService,
-    private SharedService : SharedService
+    private SharedService : SharedService,
+    private translatePipe : TranslatePipe,
+    private languageService : LanguageService
 
 
   ) {
@@ -403,8 +407,20 @@ export class ShipRequestComponent implements OnInit {
   viewShipNow(shipRequest) {
     if(shipRequest.HeaderInfo.DocumentType === 'Freight Quote Order')
       {
-        this.SharedService.setFreightSubmission(true); 
-        this.edit(shipRequest);
+        if(shipRequest.HeaderInfo.Status === "Shipped")
+        {
+          shipRequest.isFooterEnabled = false;
+          this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
+          this.rowDataService.setShipFromData(shipRequest);
+          this.router.navigate(['/home/shipnow'], {
+            state: { data: JSON.stringify(shipRequest) },
+          });
+        }
+        else
+        {
+          this.SharedService.setFreightSubmission(true); 
+          this.edit(shipRequest);
+        }
       }
       else{
         shipRequest.isFooterEnabled = false;
@@ -525,6 +541,10 @@ export class ShipRequestComponent implements OnInit {
     //   dataFromColumn
     // )
     // : {};
+
+    // this.languageService.activeLanguage$.subscribe(() => {
+    //   this.cdr.detectChanges();
+    // })
   }
   
 
@@ -643,61 +663,63 @@ export class ShipRequestComponent implements OnInit {
     // this.cdr.detectChanges();
     return [
       {
-        label: 'View',
+        label: this.translatePipe.transform('View'),
         command: () => {
           this.viewShipRequest(shipRequest);
         },
       },
       {
-        label: 'Edit',
+        label: this.translatePipe.transform('Edit'),
         command: () => {
           this.edit(shipRequest);
         },
       },
       {
-        label: 'Copy',
+        label: this.translatePipe.transform('Copy'),
         command: () => {
           this.copy(shipRequest);
         },
       },
       {
-        label: 'Delete',
+        label: this.translatePipe.transform('Delete'),
         command: () => {
           this.delete(shipRequest);
         },
       },
       {
-        label: 'Ship Request',
+        label: this.translatePipe.transform('Ship Request'),
         command: () => {
           this.print(shipRequest);
         },
       },
     ];
+
+    
   };
 
   generateOpenItemsFreight  = (shipRequest) => {
     // this.cdr.detectChanges();
     return [
       {
-        label: 'Edit',
+        label: this.translatePipe.transform('Edit'),
         command: () => {
           this.edit(shipRequest);
         },
       },
       {
-        label: 'Copy',
+        label: this.translatePipe.transform('Copy'),
         command: () => {
           this.copy(shipRequest);
         },
       },
       {
-        label: 'Delete',
+        label: this.translatePipe.transform('Delete'),
         command: () => {
           this.delete(shipRequest);
         },
       },
       {
-        label: 'Ship Request',
+        label: this.translatePipe.transform('Ship Request'),
         command: () => {
           this.print(shipRequest);
         },
@@ -709,19 +731,19 @@ export class ShipRequestComponent implements OnInit {
     // this.cdr.detectChanges();
     let actionItems = [
       {
-        label: 'Copy',
+        label: this.translatePipe.transform('Copy'),
         command: () => {
           this.copy(shipRequest);
         },
       },
       {
-        label: 'Ship Request',
+        label: this.translatePipe.transform('Ship Request'),
         command: () => {
           this.print(shipRequest);
         },
       },
       {
-        label: 'Carrier Label',
+        label: this.translatePipe.transform('Carrier Label'),
         command: () => {
           this.showLabel(shipRequest);
         },
@@ -733,7 +755,7 @@ export class ShipRequestComponent implements OnInit {
         Status = shipRequest?.HeaderInfo.Status;
       if (Status == "Shipped") {
         actionItems.push({
-          label: 'Void',
+          label: this.translatePipe.transform('Void'),
           command: () => {
             this.ConfirmPopup(shipRequest);
           },
@@ -741,7 +763,7 @@ export class ShipRequestComponent implements OnInit {
       }
       if (shipFromCountry == shipToCountry && Status == "Shipped") {
         actionItems.push({
-          label: 'Return Label',
+          label: this.translatePipe.transform('Return Label'),
           command: () => {
             this.returnLabel(shipRequest);
           },

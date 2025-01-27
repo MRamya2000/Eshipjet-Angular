@@ -44,6 +44,7 @@ export class SharedService {
   plantedLocationDetail: any;
   userRoleAccessDetail: any;
   dashboardTablenDetail: any;
+  routingGuideData: any;
 
 
   updateShipment(shipment: any): void {
@@ -203,6 +204,12 @@ export class SharedService {
   getFreightSubmission(): boolean {
     return this.freightSubmissionStatus;
   }
-  
+  setRoutingGuideData(data: any) {
+    this.routingGuideData = data;
+  }
+
+  getRoutingGuideData() {
+    return this.routingGuideData;
+  }
  
 }

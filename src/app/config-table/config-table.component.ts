@@ -1,4 +1,4 @@
-import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation,EventEmitter,Output, ViewChild } from '@angular/core';
+import { Component, HostListener, Input, SimpleChanges, ViewEncapsulation,EventEmitter,Output, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { ZIndexService } from '../services/zindex.service';
 import { Router } from '@angular/router';
 import { ThemeService } from '../theme.service';
@@ -6,7 +6,6 @@ import { UserDataService } from '../services/user-data.service';
 import { ERPSHIPService } from '../erpship.service';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { ShipNowService } from '../services/ship-now/ship-now.service';
-
 @Component({
   selector: 'app-config-table',
   templateUrl: './config-table.component.html',
@@ -15,9 +14,14 @@ import { ShipNowService } from '../services/ship-now/ship-now.service';
 })
 export class ConfigTableComponent {
   userContext: any;
+  @Output() rowClick = new EventEmitter<any>(); // EventEmitter to emit row data
+
   selectedRecordDetails: any;
 closeDisplayBuyPopup() {
 this.displaySidebarNotes = false;
+}
+onRowClick(rowData: any) {
+  this.rowClick.emit(rowData); // Emit the selected row data
 }
 save() {
 throw new Error('Method not implemented.');
@@ -52,6 +56,7 @@ throw new Error('Method not implemented.');
   private themeService: ThemeService,
   private userdata: UserDataService, 
   private shipNowService: ShipNowService,
+  private cdr: ChangeDetectorRef,
   private xfservice: ERPSHIPService){}
  isDarkTheme : boolean = false;
  ngOnInit(){
@@ -92,10 +97,6 @@ throw new Error('Method not implemented.');
 
  //this.setScrollHeight();
   // console.log(this.displayedArray);
-
-
-  this.loadHistoryNotes();
-
  }
 
  ngOnChanges(changes: SimpleChanges): void {
@@ -175,6 +176,7 @@ getValueFromPath(
 
       this.totalRecords=this.displayedData.length;
     }
+    this.cdr.detectChanges();
   }
 
   
@@ -290,22 +292,11 @@ getValueFromPath(
   selectedNoteType: string | null = null; // Holds the selected note type
   noteTypes: any[] = []; // Dropdown options for note types
   currentNote: string = ''; // Holds the current note input
-  historyNotes: any[] = []; // Array to hold the history notes
  // Initialize note types dropdown
  initializeNoteTypes() {
   this.noteTypes = [
     { label: 'Issue', value: 'Issue' },
     { label: 'Information', value: 'Information' }
-  ];
-}
-
-// Mock function to load history notes
-loadHistoryNotes() {
-  this.historyNotes = [
-    { date: '', name: '', notes: '' },
-    { date: '', name: '', notes: '' },
-    { date: '', name: '', notes: '' },
-    { date: '', name: '', notes: '' }
   ];
 }
 
@@ -390,5 +381,48 @@ checkArrayValueFromPath(
     return false;
   }
 }
+statusColorMap: { [key: string]: { color: string; text: string } } = {
+  "Open": { color: "rgb(176, 190, 197)", text: "Open" },
+  "Pending": { color: "rgb(176, 190, 197)", text: "Pending" },
+  "Submitted": { color: "rgb(33, 150, 243)", text: "Submitted" },
+  "Received": { color: "rgb(102, 187, 106)", text: "Received" },
+  "Sent for Customer Approval": { color: "rgb(66, 165, 245)", text: "Sent for Customer Approval" },
+  "Sent for Shipper Approval": { color: "rgb(66, 165, 245)", text: "Sent for Shipper Approval" },
+  "Approved": { color: "rgb(67, 160, 71)", text: "Approved" },
+  "Rejected": { color: "rgb(239, 83, 80)", text: "Rejected" },
+};
+isSidebarVisible = false;
+sidebarData: any = null;
+freightQuoteData : any;
+openSidebar(rowData: any): void {
+  // Logic to open the sidebar
+  this.freightQuoteData = rowData.freightQuoteData;
+  this.updateStatistics();
+  this.sidebarData = rowData; // Pass relevant data to the sidebar
+  this.isSidebarVisible = true; // Toggle sidebar visibility
+}
+totalCarriers: number = 0;
+pendingEmails: number = 0;
+quotesSubmitted: number = 0;
+quotesOpen: number = 0;
+statistics = [
+  { label: 'Total Carriers', value: this.totalCarriers, icon: 'pi pi-truck' },
+  { label: 'Pending Emails', value: this.pendingEmails, icon: 'pi pi-envelope' },
+  { label: 'Quotes Submitted', value: this.quotesSubmitted, icon: 'pi pi-check-circle' },
+  { label: 'Quotes Open', value: this.quotesOpen, icon: 'pi pi-clock' }
+];
 
+updateStatistics(): void {
+  this.totalCarriers = this.freightQuoteData.length;
+  this.pendingEmails = this.freightQuoteData.filter(d => d.emailStatus === 'Pending').length;
+  this.quotesSubmitted = this.freightQuoteData.filter(d => d.quoteStatus === 'Submitted').length;
+  this.quotesOpen = this.freightQuoteData.filter(d => d.quoteStatus === 'Open').length;
+  // Update the statistics array with the new values
+  this.statistics = [
+    { label: 'Total Carriers', value: this.totalCarriers, icon: 'pi pi-truck' },
+    { label: 'Pending Emails', value: this.pendingEmails, icon: 'pi pi-envelope' },
+    { label: 'Quotes Submitted', value: this.quotesSubmitted, icon: 'pi pi-check-circle' },
+    { label: 'Quotes Open', value: this.quotesOpen, icon: 'pi pi-clock' }
+  ];
+}
 }

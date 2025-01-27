@@ -5,18 +5,18 @@
       <ng-template pTemplate="header">
         <tr>
           <th style="width: 5% !important;">#</th>
-          <th>Document Provider</th>
-          <th>Document Type</th>
-          <th>Description</th>
-          <th style="width:25% !important;text-align:center !important;">Action</th>
+          <th>{{"Document Provider" | translate}}</th>
+          <th>{{"Document Type" | translate}}</th>
+          <th>{{"Description" | translate}}</th>
+          <th style="width:25% !important;text-align:center !important;">{{"Action" | translate }}</th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-product let-i="rowIndex">
         <tr>
           <td>{{ i + 1 }}</td>
-          <td>{{ product.docProvider ? product.docProvider.toUpperCase() : 'LABEL' }}</td>
+          <td>{{ product.docProvider ? product.docProvider.toUpperCase() : '{{"LABEL" | translate }}'  }}</td>
           <td>{{ product.docType | uppercase  }}</td>
-          <td>{{ product.contentType.toUpperCase() === 'LABEL'  ? 'Carrier Label' : product.contentType| titlecase }}</td>
+          <td>{{ product.contentType.toUpperCase() === '{{"LABEL" | translate }}'  ? '{{"Carrier Label" | translate }}' : product.contentType| titlecase }}</td>
           <td>
             <span style="display: flex;align-items: center;justify-content: center;">
               <p-splitButton 
@@ -52,7 +52,7 @@
     <p-dialog  [(visible)]="isImageDialogVisible" showHeader="false" [modal]="true" 
     [style]="{'width': '30%','margin-top':'-5px !important'}" styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
     <div class="sidebar-header">
-      <h3 class="ml-3">{{ contentType === 'Label' ? 'Carrier Label' : contentType}}</h3>
+      <h3 class="ml-3">{{ contentType === '{{"Label" | translate }}' ? '{{"Carrier Label" | translate }}' : contentType}}</h3>
       <button type="button" pButton icon="pi pi-times" (click)="onImageDialogHide()"
         class="ui-button-secondary ui-button-sm hoverbtn close-btn mr-3"></button>
       <!-- <div class="close-icon-container-small" (click)="onImageDialogHide()">
@@ -70,7 +70,7 @@
       font-size: 18px;
       font-weight: 450;
       ">
-      No Documents available.
+      {{"No Documents available." | translate }}
       </span>
       </p>
   
