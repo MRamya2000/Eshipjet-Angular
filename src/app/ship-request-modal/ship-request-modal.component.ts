@@ -60,7 +60,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   @ViewChild('sidebarContent', { static: false }) sidebarContent!: ElementRef;
   @Input() shipments: any[] = []; userDetails: any;
   // @ViewChild(AppModalComponent) appModalComponent: AppModalComponent;
-
+  i=0;
   specialServicescheckboxes = [
     { id: 1, label: 'Signature Required', selected: false },
     { id: 2, label: 'Fragile', selected: false },
@@ -68,9 +68,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { id: 4, label: 'Inside Delivery', selected: false },
     { id: 5, label: 'Luxury Packing/Unboxing', selected: false },
     { id: 6, label: 'White Glove', selected: false },
-    { id: 7, label: 'Customer Approval', selected: false }
-
+    { id: 7, label: 'Customer Approval', selected: false },
+    { id: 8, label: 'Non-Stackable', selected: false },
+    { id: 9, label: 'Guaranteed Service', selected: false },
+    { id: 10, label: 'Appointment Delivery', selected: false },
+    { id: 11, label: 'Expedited Shipping', selected: false }
   ];
+  
   defaultClassValue = '50';
   showOverlayPopup: boolean = false;
   formType: any;
@@ -170,7 +174,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     totalFreight: '',
     customerApprovalStatus: '',
     shipperApprovalStatus: '',
-    transistDays : ""
+    transistDays : "",
+    carrierQuoteID : ""
   };
   activeTabIndex2: any;
   shipment: any = []; //super master data
@@ -2069,7 +2074,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
         id: product.id || this.products[this.selectedRowIndex].id,
         CountryofMFR: product.CountryofOrigin || this.products[this.selectedRowIndex].CountryofOrigin,
         Currency: product.Currency || this.products[this.selectedRowIndex].Currency,
-        LicenseNo: product.LicenseNo || this.products[this.selectedRowIndex].LicenseNo
+        LicenseNo: product.LicenseNo || this.products[this.selectedRowIndex].LicenseNo,
+        ImageUrl : product['Upload Image'] ||this.products[this.selectedRowIndex]['Upload Image'] || "https://eshipjet-products-dev.s3.us-east-1.amazonaws.com/uploads/1737677605474_Screenshot%202025-01-24%20011631.png"
+
       };
     } else {
       // If no empty row is found, add a new row with all fields from the selected product
@@ -2680,16 +2687,16 @@ export class ShipRequestModalComponent implements AfterContentInit {
   openSummaryPopupFreightCustomerPopup() {
     let getApprove = this.shipment.freightQuoteData.filter(x => x.quoteStatus === "Received");
 
-    if (getApprove.length > 0) {
-      // Count the number of items with `selected` set to true
-      const selectedCount = getApprove.filter(x => x.selected === true).length;
+    // if (getApprove.length > 0) {
+    //   // Count the number of items with `selected` set to true
+    //   const selectedCount = getApprove.filter(x => x.selected === true).length;
     
-      if (selectedCount !== 1) {
-        // Show a warning if none or more than one item is selected
-        this.warningPopup.showWarning("Quote Unavailable!.");
-        return;
-      }
-    }
+    //   if (selectedCount !== 1) {
+    //     // Show a warning if none or more than one item is selected
+    //     this.warningPopup.showWarning("Quote Unavailable!.");
+    //     return;
+    //   }
+    // }
     this.shipment.freightQuoteData
     let filteredCarrier = this.shipment.freightQuoteData
     .map(item => {
@@ -4759,6 +4766,7 @@ this.updateEmailStatus();
       }
 
     }
+    this.shipment.HeaderInfo.CreatedDate = new Date();
     this.xfservice.saveShipRequest(this.shipment).subscribe(
       {
         next: (response) => {
@@ -4936,7 +4944,7 @@ this.updateEmailStatus();
   updateEmailStatus()
   {
     console.log("finalEmailUpdate",this.shipment);
-    this.shipment.HeaderInfo.CreatedDate = moment(this.shipment.HeaderInfo.CreatedDate, 'MM/DD/YYYY hh:mm:ss A').toISOString();
+    this.shipment.HeaderInfo.CreatedDate = new Date();
 
     this.xfservice.saveShipRequest(this.shipment).subscribe(
       {

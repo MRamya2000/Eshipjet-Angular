@@ -1639,7 +1639,10 @@ export class DashboardHeaderComponent implements OnInit {
       HTSCode: '',
       epc: '',
       IsActive: true,
-      id: ''
+      id: '',
+      opT1 : item.opT1,
+      opT2 : item.opT2,
+      erpPackageId : item.erpPackageId || ''
     }));
     this.shipment.ItemToBePack=[]
     let formatDimension = (value: number) => value % 1 === 0 ? value.toFixed(0) : value.toString();
@@ -1653,6 +1656,9 @@ export class DashboardHeaderComponent implements OnInit {
       ).map(item => ({
         LocationId: '',
         ItemNo: item.itemId,
+        opT1 : item.opT1,
+        opT2 : item.opT2,
+        erpPackageId : item.erpPackageId || '',
         ProductNo: item.itemId,
         Description: item.itemDescription,
         Quantity: item?.shippedQuantity || item?.totalQuantity,

@@ -148,7 +148,7 @@
 style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; padding-right: 15px; background-color: {{ rowData.totalfreightcost ? '#d4edda' : 'transparent' }};"
 >
 <span *ngIf="rowData.totalfreightcost; else noCost">
- <b>{{ rowData.totalfreightcost | number:'1.2-2' }}</b>
+ <b>${{ rowData.totalfreightcost | number:'1.2-2' }}</b>
 </span>
 <ng-template #noCost>
   <span></span>
@@ -159,8 +159,16 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; pad
   style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; padding-right: 15px; background-color: {{ rowData.feedback?.totalTransistDays ? '#fdecea' : 'transparent' }}; border-radius: 4px;"
 >
   <span *ngIf="rowData.feedback?.totalTransistDays; else noTransitDays">
-    <b>{{ rowData.feedback?.totalTransistDays }}</b>
-  </span>
+    <b>
+      {{ 
+        rowData.feedback?.totalTransistDays === 0 
+          ? 'Today' 
+          : rowData.feedback?.totalTransistDays === 1 
+          ? 'Add 1 day' 
+          : (rowData.feedback?.totalTransistDays + ' days') 
+      }}
+    </b>
+      </span>
   <ng-template #noTransitDays>
     <span></span>
   </ng-template>

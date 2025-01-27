@@ -325,6 +325,10 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           Currency:  productItem?.[i]?.Currency || '',
           LicenseNo :  productItem?.[i]?.LicenseNo  || '',
           ECCN :  productItem?.[i]?.ECCN  || '',
+          erpPackageId : productItem?.[i]?.erpPackageId || "",
+          opT1 : productItem?.[i]?.opT1 || "",
+          opT2 : productItem?.[i]?.opT1 || "",
+
         };
         this.products.push(newProduct);
       }
@@ -358,6 +362,9 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             Class:  packProduct?.[j]?.Class  || '',
             NMFC:  packProduct?.[j]?.NMFC  || '',
             epc: packProduct?.[j]?.epc || '',
+            erpPackageId : productItem?.[i]?.erpPackageId || "",
+            opT1 : productItem?.[i]?.opT1 || "",
+            opT2 : productItem?.[i]?.opT1 || "",
           };
           packProductList.push(newPack);
         }
@@ -425,7 +432,10 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
             Class: '', // Adjust as needed
             Tracking: response[i].Tracking || '',  // Ensure you have this field if needed
             ItemsInfo: response[i].ItemsInfo,
-            Id: response[i].id  // Store the ID for future reference
+            Id: response[i].id,  // Store the ID for future reference
+            erpPackageId : response?.[i]?.erpPackageId || "",
+            opT1 : response?.[i]?.opT1 || "",
+            opT2 : response?.[i]?.opT1 || "",
           });
         }
         this.products = [];
@@ -996,37 +1006,40 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   displayPHDSolution : boolean = false;
   loading$ = new BehaviorSubject<boolean>(false);
 
-  // triggerWeightScaleAPI(rowIndex) {
-  //   this.displayPHDSolution = true;
-  //   // this.ShipNowService.triggerWeightScale().subscribe(
-  //   //   (response: any) => {
-  //   //     try {
-  //   //       const jsonResponse: any = response;
-  //   //       const measurement = jsonResponse.measuredObjects;
+  triggerWeightScaleAPI(rowIndex) {
+    this.loaderService.show();
+    this.loaderService.updateLoaderText('Synchronizing with the machine, please hold...');
   
-  //   //       // Extract and map the values
-  //   //       const weight = response.weight;
-  //   //       const length = measurement?.[0]?.length;
-  //   //       const width = measurement?.[0]?.width;
-  //   //       const height = measurement?.[0]?.height;
+    this.displayPHDSolution = true;
+    this.ShipNowService.triggerWeightScale().subscribe(
+      (response: any) => {
+        try {
+          const jsonResponse: any = response;
+          const measurement = jsonResponse.measuredObjects;
   
-  //   //       // Update the specific row in the packedItems array
-  //   //       this.packedItems[rowIndex].Weight = weight;
-  //   //       this.packedItems[rowIndex].dimension = `${length}X${width}X${height}`;
+          // Extract and map the values
+          const weight = response.weight;
+          const length = measurement?.[0]?.length;
+          const width = measurement?.[0]?.width;
+          const height = measurement?.[0]?.height;
   
-  //   //       // Ensure data service is updated
-  //   //       this.dataService.setPackingInfoData(this.packedItems);
+          // Update the specific row in the packedItems array
+          this.packedItems[rowIndex].Weight = weight;
+          this.packedItems[rowIndex].dimension = `${length}X${width}X${height}`;
   
-  //   //       console.log('Updated packedItems:', this.packedItems);
-  //   //     } catch (error) {
-  //   //       console.error('Error parsing Cubiscan response:', error);
-  //   //     }
-  //   //   },
-  //   //   (error) => {
-  //   //     console.error('Error triggering measurement:', error);
-  //   //   }
-  //   // );
-  // }
+          // Ensure data service is updated
+          this.dataService.setPackingInfoData(this.packedItems);
+  
+          console.log('Updated packedItems:', this.packedItems);
+        } catch (error) {
+          console.error('Error parsing Cubiscan response:', error);
+        }
+      },
+      (error) => {
+        console.error('Error triggering measurement:', error);
+      }
+    );
+  }
   capturedRow : any;
   submitWeigt()
   {
@@ -1047,20 +1060,20 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       this.displayPHDSolution = false;
   }
 
-  triggerWeightScaleAPI(rowIndex: number): void {
-    this.capturedRow = rowIndex;
+  // triggerWeightScaleAPI(rowIndex: number): void {
+  //   this.capturedRow = rowIndex;
   
-    // Enable loader and set initial text
-    this.loaderService.show();
-    this.loaderService.updateLoaderText('Synchronizing with the machine, please hold...');
+  //   // Enable loader and set initial text
+  //   this.loaderService.show();
+  //   this.loaderService.updateLoaderText('Synchronizing with the machine, please hold...');
   
-    // Show "Fetching real-time data from the machine" for 3 seconds
-    setTimeout(() => {
-      this.loaderService.updateLoaderText('Please wait....');
-      this.loaderService.hide();
-      this.displayPHDSolution = true;
-    }, 3000);
-  }
+  //   // Show "Fetching real-time data from the machine" for 3 seconds
+  //   setTimeout(() => {
+  //     this.loaderService.updateLoaderText('Please wait....');
+  //     this.loaderService.hide();
+  //     this.displayPHDSolution = true;
+  //   }, 3000);
+  // }
   
   
   getScaleweight(rowIndex: number) {

@@ -30,6 +30,7 @@
     "@ngx-translate/http-loader": "^16.0.1",
     "@swimlane/ngx-charts": "^20.5.0",
     "angular-google-charts": "^16.0.1",
+    "animate.css": "^4.1.1",
     "bootstrap": "^5.3.3",
     "chart.js": "^4.4.7",
     "cors-anywhere": "^0.4.4",

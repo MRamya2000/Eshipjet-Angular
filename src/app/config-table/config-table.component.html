@@ -48,7 +48,26 @@
                     </div>
                   </ng-container>
                 </div>
+                <!-- <div 
+                *ngIf="col.fieldName === 'CarrierDetails.Carrier'" 
+                (click)="callParentOpenStatusbar(shipRequest)" 
+                class="carrier-container"
+              >
+                <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+                  <div *ngFor="let colour of shipmentState" 
+                       [ngStyle]="{ 'color': pathValue.includes(colour.description) ? colour.colorpicker : undefined }">
+                    <ng-container *ngIf="pathValue.includes(colour.description)">
+                      {{ colour.description }}
+                    </ng-container>
+                  </div>
+                </ng-container>
               
+                <button *ngIf="rowData.HeaderInfo.DocumentType === 'Freight Quote Order'" (click)="openSidebar(rowData)" class="plus-icon-button">
+                  <i class="pi pi-plus"></i>
+                </button>
+              </div> -->
+              
+                
                 <div *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages[0].TrackingNumber' && col.fieldName !== 'HeaderInfo.QuoteStatus' ">
                   {{ getValueFromPath(rowData, col.fieldName) }}
                 </div>
@@ -79,6 +98,8 @@
                 </ng-container>
                 </div>
               </ng-container>
+
+              
 
               <ng-container *ngIf="ConfigKey !== 'shiprequest' && ConfigKey !== 'orders' && ConfigKey !== 'consolidate' && ConfigKey !== 'ship-now-track' ">
                 <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
@@ -118,20 +139,32 @@
                 </ng-container>
               </ng-container>
               <ng-container *ngIf="col.fieldName === 'Notes'">
-
-                <ng-container *ngIf="getValueFromPath(rowData, 'HeaderInfo.Status') as status">
-                  <!-- Display the appropriate icon based on the status -->
-                  <img style="height: 18px; margin-left: 5px;" (click)="viewNotes(rowData)" *ngIf="status === 'Open'" src="../../assets/icon/notes_icon_gray.png" alt="notes" />
-                  <img style="height: 22px; margin-left: 4px;" (click)="viewNotes(rowData)" *ngIf="status === 'Cancelled'" src="../../assets/icon/notes_icon_red.png" alt="notes" />
-                  <img style="height: 18px; margin-left: 5px;" (click)="viewNotes(rowData)" *ngIf="status === 'Shipped'" src="../../assets/icon/notes_icon_green.png" alt="notes" />
-                </ng-container>
-                  <!-- <div [ngStyle]="{ 'color': getValueFromPath(rowData, 'colorpicker') }">
-                      <i (click)="viewNotes(rowData)" 
-                      class="pi pi-file-edit" 
-                      [ngStyle]="{ 'color': checkArrayValueFromPath(rowData, 'Notes') ? 'rgb(74, 156, 26)' : 'grey' }" 
-                      style="font-size: 25px; margin-top: 8px; margin-left: 10px;">
-                   </i>          
-                  </div> -->
+                <div style="display: flex; justify-content: center; align-items: center;">
+                  <ng-container *ngIf="getValueFromPath(rowData, 'HeaderInfo.Status') as status">
+                    <!-- Display the appropriate icon based on the status -->
+                    <img
+                      style="height: 18px; margin-left: 5px; cursor: pointer;"
+                      (click)="viewNotes(rowData)"
+                      *ngIf="status === 'Open'"
+                      src="../../assets/icon/notes_icon_gray.png"
+                      alt="notes"
+                    />
+                    <img
+                      style="height: 22px; margin-left: 4px; cursor: pointer;"
+                      (click)="viewNotes(rowData)"
+                      *ngIf="status === 'Cancelled'"
+                      src="../../assets/icon/notes_icon_red.png"
+                      alt="notes"
+                    />
+                    <img
+                      style="height: 18px; margin-left: 5px; cursor: pointer;"
+                      (click)="viewNotes(rowData)"
+                      *ngIf="status === 'Shipped'"
+                      src="../../assets/icon/notes_icon_green.png"
+                      alt="notes"
+                    />
+                  </ng-container>
+                </div>
               </ng-container>
               
             </ng-container>
@@ -324,3 +357,57 @@
 </ng-template>
 </p-sidebar>
 <app-warning-popup></app-warning-popup>
+
+<p-sidebar
+  [(visible)]="isSidebarVisible"
+  [baseZIndex]="10000"
+  [fullScreen]="false"
+  [modal]="false"
+  position="right"
+  [style]="{ width: '600px' }"
+>
+  <h3 class="sidebar-title">Freight Quote Statistics</h3>
+
+  <!-- Statistics Overview -->
+  <div class="statistics animate__pulse">
+    <div class="stat-card" *ngFor="let stat of statistics">
+      <div class="stat-icon">
+        <i [class]="stat.icon"></i>
+      </div>
+      <div class="stat-info">
+        <span class="stat-label">{{ stat.label }}</span>
+        <span class="stat-value">{{ stat.value }}</span>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- Detailed List -->
+  <div class="carrier-list animate__fadeInRight">
+    <h4>Carrier Details</h4>
+    <div
+      *ngFor="let carrier of freightQuoteData"
+      class="carrier-card"
+    >
+      <div class="carrier-header">
+        <h5 class="carrier-name">{{ carrier.CarrierName }}</h5>
+        <span
+          class="quote-status"
+          [ngClass]="{
+            'status-pending': carrier.quoteStatus === 'Open',
+            'status-submitted': carrier.quoteStatus === 'Submitted'
+          }"
+        >
+          {{ carrier.quoteStatus }}
+        </span>
+      </div>
+      <div class="carrier-details">
+        <p><strong>Email:</strong> {{ carrier.carrierEmail }}</p>
+        <p><strong>Phone:</strong> {{ carrier.carrierPhone }}</p>
+        <p><strong>Email Status:</strong> {{ carrier.emailStatus }}</p>
+      </div>
+    </div>
+  </div>
+</p-sidebar>
+
