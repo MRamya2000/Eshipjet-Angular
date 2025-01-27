@@ -277,12 +277,12 @@ receiveData(data: any) {
   //   console.log('Filtered Columns:', this.filteredColumns); // Debugging
   // }
 
-  selectClickAll(event: FocusEvent): void {
-    setTimeout(() => {
-      const inputElement = event.target as HTMLInputElement;
-      inputElement.select();
-    }, 0); // Adding a slight delay ensures it works with dynamically rendered inputs
-  }
+  // selectClickAll(event: FocusEvent): void {
+  //   setTimeout(() => {
+  //     const inputElement = event.target as HTMLInputElement;
+  //     inputElement.select();
+  //   }, 0); // Adding a slight delay ensures it works with dynamically rendered inputs
+  // }
 
   displaySidebarNotes : boolean = false;
   selectedRecordDetails : any;
