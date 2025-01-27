@@ -1,202 +1,193 @@
 <div class="table" style="padding-right: 10px;">
 
-    <p-table #dt [value]="displayedArray"  [columns]="columns" id="track-grid"
-      [paginator]="false" [rows]="10" [showCurrentPageReport]="true" [rowsPerPageOptions]="[10,25,50]"
-      [resizableColumns]="true" [rowHover]="true"
-      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" dataKey="id"
-       responsiveLayout="stack"
-      styleClass="dynamicHeight p-datatable-sm p-datatable-gridlines p-datatable-striped"
-      [tableStyle]="{ 'min-width': '50rem'}"  scrollable="true" (onSort)="customSort($event)" >
-  
-   
-  
-      <ng-template pTemplate="header">
-        <tr>
-          <th hidden>{{ "Id" | translate }}</th>
-          <th *ngFor="let col of columns | visibleColumns" pSortableColumn="{{col.fieldName}}" [ngClass]="{'quick-ship-table': isQuickShipPage}">
-            {{ col.header | translate }}  <p-sortIcon field="{{col.fieldName}}"></p-sortIcon>
-          </th>
-  
-          <th *ngIf="ConfigKey != 'ship-now-track'" style="position: sticky; right: 0; background: white; z-index: 1; text-align: end !important; padding-right: 5px;">{{"Actions" | translate }}
-          </th>
-  
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="body" let-shipRequest let-expanded="expanded" let-rowData let-columns="columns">
-  
-        <tr (click)="onRowClick(rowData)">
-          <td hidden>{{ shipRequest.id | translate }}</td>
-          <td *ngFor="let col of columns | visibleColumns">
-  
-          
-            <ng-container *ngIf="col.fieldType === 'Textbox'">
-              <ng-container *ngIf="(ConfigKey === 'shiprequest' || ConfigKey == 'orders' || ConfigKey === 'consolidate') && col.fieldName != 'Notes'"  >
-                <div *ngIf="col.fieldName === 'HeaderInfo.QuoteStatus'" (click)="callParentOpenStatusbar(shipRequest)">
-                  <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
-                    <div [ngStyle]="{ color: statusColorMap[pathValue]?.color || 'rgb(176, 190, 197)' }">
-                      {{ statusColorMap[pathValue]?.text || 'Pending' }}
-                    </div>
-                  </ng-container>
-                </div>                
-                <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
-                  <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
-                    <div *ngFor="let colour of shipmentState" 
-                         [ngStyle]="{ 'color': pathValue === colour.description ? colour.colorpicker : undefined }">
-                      <ng-container *ngIf="pathValue === colour.description">
-                        {{ pathValue }}                      
-                      </ng-container>
-                    </div>
-                  </ng-container>
-                </div>
-                <!-- <div 
-                *ngIf="col.fieldName === 'CarrierDetails.Carrier'" 
-                (click)="callParentOpenStatusbar(shipRequest)" 
-                class="carrier-container"
-              >
+  <p-table #dt [value]="displayedArray" [columns]="columns" id="track-grid" [paginator]="false" [rows]="10"
+    [showCurrentPageReport]="true" [rowsPerPageOptions]="[10,25,50]" [resizableColumns]="true" [rowHover]="true"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" dataKey="id"
+    responsiveLayout="stack" styleClass="dynamicHeight p-datatable-sm p-datatable-gridlines p-datatable-striped"
+    [tableStyle]="{ 'min-width': '50rem'}" scrollable="true" (onSort)="customSort($event)">
+
+
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th hidden>{{ "Id" | translate }}</th>
+        <th *ngFor="let col of columns | visibleColumns" pSortableColumn="{{col.fieldName}}"
+          [ngClass]="{'quick-ship-table': isQuickShipPage}">
+          {{ col.header | translate }} <p-sortIcon field="{{col.fieldName}}"></p-sortIcon>
+        </th>
+
+        <th *ngIf="ConfigKey != 'ship-now-track'"
+          style="position: sticky; right: 0; background: white; z-index: 1; text-align: end !important; padding-right: 5px;">
+          {{"Actions" | translate }}
+        </th>
+
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-shipRequest let-expanded="expanded" let-rowData let-columns="columns">
+
+      <tr (click)="onRowClick(rowData)">
+        <td hidden>{{ shipRequest.id | translate }}</td>
+        <td *ngFor="let col of columns | visibleColumns">
+
+
+          <ng-container *ngIf="col.fieldType === 'Textbox'">
+            <ng-container
+              *ngIf="(ConfigKey === 'shiprequest' || ConfigKey == 'orders' || ConfigKey === 'consolidate') && col.fieldName != 'Notes' ">
+              <div *ngIf="col.fieldName === 'HeaderInfo.QuoteStatus'" (click)="callParentOpenStatusbar(shipRequest)">
                 <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
-                  <div *ngFor="let colour of shipmentState" 
-                       [ngStyle]="{ 'color': pathValue.includes(colour.description) ? colour.colorpicker : undefined }">
-                    <ng-container *ngIf="pathValue.includes(colour.description)">
-                      {{ colour.description }}
+                  <div [ngStyle]="{ color: statusColorMap[pathValue]?.color || 'rgb(176, 190, 197)' }">
+                    {{ statusColorMap[pathValue]?.text || 'Pending' }}
+                  </div>
+                </ng-container>
+              </div>
+              <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
+                <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+                  <div *ngFor="let colour of shipmentState"
+                    [ngStyle]="{ 'color': pathValue === colour.description ? colour.colorpicker : undefined }">
+                    <ng-container *ngIf="pathValue === colour.description">
+                      {{ pathValue }}
                     </ng-container>
                   </div>
                 </ng-container>
-              
-                <button *ngIf="rowData.HeaderInfo.DocumentType === 'Freight Quote Order'" (click)="openSidebar(rowData)" class="plus-icon-button">
-                  <i class="pi pi-plus"></i>
-                </button>
-              </div> -->
-              
-                
-                <div *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages[0].TrackingNumber' && col.fieldName !== 'HeaderInfo.QuoteStatus' ">
-                  {{ getValueFromPath(rowData, col.fieldName) }}
-                </div>
-                
-                <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber'" style="color: #039d97;" (click)="callParentOpenStatusbar(shipRequest)">
-                  <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
-                    <span style="font-size: 20px;">&#8942; </span>
-                    <span style="vertical-align: text-bottom;">{{ pathValue }}</span>
-                  </ng-container>
-                </div>
-              </ng-container>
+              </div>
+              <div *ngIf="col.fieldName === 'CarrierDetails.Carrier'" 
+              (click)="callParentOpenStatusbar(shipRequest)"
+              class="carrier-container"
+              style="display: flex; align-items: center; justify-content: space-between;">
+           <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+             <!-- Get the processed value from the component method -->
+             <span [title]="getDisplayValue(pathValue)" 
+                   style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+               {{ getDisplayValue(pathValue) | slice:0:20 }} <!-- Limit text to 20 characters -->
+             </span>
+             <!-- Button aligned beside the text -->
+             <button *ngIf="rowData.HeaderInfo.DocumentType === 'Freight Quote Order'" 
+                     (click)="openSidebar(rowData)" 
+                     class="plus-icon-button" 
+                     style="margin-left: 8px;">
+               <i class="pi pi-plus"></i>
+               
+             </button>
+           </ng-container>
+         </div>
+         
+              <div
+                *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages[0].TrackingNumber' && col.fieldName !== 'HeaderInfo.QuoteStatus' && col.fieldName != 'CarrierDetails.Carrier'">
+                {{ getValueFromPath(rowData, col.fieldName) }}
+              </div>
 
-              <ng-container *ngIf="ConfigKey === 'ship-now-track'">                
-                <div *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages.TrackingNumber'">
-                  {{ getValueFromPath(rowData, col.fieldName) }}
-                </div>
-                <div *ngIf="col.fieldName === 'Packages.TrackingNumber' || col.fieldName === 'HeaderInfo.Status'" style="color: #039d97; width: auto;" 
+              <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber'" style="color: #039d97;"
                 (click)="callParentOpenStatusbar(shipRequest)">
+                <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+                  <span style="font-size: 20px;">&#8942; </span>
+                  <span style="vertical-align: text-bottom;">{{ pathValue }}</span>
+                </ng-container>
+              </div>
+            </ng-container>
+
+            <ng-container *ngIf="ConfigKey === 'ship-now-track'">
+              <div *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages.TrackingNumber'">
+                {{ getValueFromPath(rowData, col.fieldName) }}
+              </div>
+              <div *ngIf="col.fieldName === 'Packages.TrackingNumber' || col.fieldName === 'HeaderInfo.Status'"
+                style="color: #039d97; width: auto;" (click)="callParentOpenStatusbar(shipRequest)">
                 <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                   <ng-container *ngIf="col.fieldName === 'Packages.TrackingNumber'">
                     <span style="font-size: 20px;">&#8942; </span>
                     <span style="vertical-align: text-bottom;">{{ pathValue }}</span>
                   </ng-container>
-                
+
                   <ng-container *ngIf="col.fieldName === 'HeaderInfo.Status'">
                     {{ pathValue }}
                   </ng-container>
                 </ng-container>
-                </div>
-              </ng-container>
-
-              
-
-              <ng-container *ngIf="ConfigKey !== 'shiprequest' && ConfigKey !== 'orders' && ConfigKey !== 'consolidate' && ConfigKey !== 'ship-now-track' ">
-                <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
-                  <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
-                    <div class="pe-auto text-success" >
-                        <span *ngIf="!shippingChargesTooltip(rowData)" [ngClass]="{ 'cancelled-text': pathValue === 'Cancelled' }">
-                          {{ pathValue }}
-                        </span>
-              
-                        <span *ngIf="shippingChargesTooltip(rowData)"
-                        [ngStyle]="{ 'color': shippingChargesTooltip(rowData) ? 'red' : 'inherit' }" 
-                        pTooltip="{{ shippingChargesTooltip(rowData) }}"  
-                        tooltipPosition="top" tooltipStyleClass="custom-tooltip-text">
-                        {{ pathValue }}
-                      </span>
-                    </div>
-                  </ng-container>
-                </div>
-                
-                <div *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages[0].TrackingNumber' && !(ConfigKey === 'shipmentstatuses' && col.fieldName === 'description')">
-                  {{ getValueFromPath(rowData, col.fieldName) }}
-                </div>
-                
-                <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber'" style="color: #039d97; " (click)="callParentOpenStatusbar(shipRequest)">
-                  <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
-                    <span style="font-size: 20px;">&#8942; </span>
-                    {{ pathValue }}
-                  </ng-container>
-                </div>
-              </ng-container>
-            
-              <ng-container *ngIf="ConfigKey === 'shipmentstatuses' && col.fieldName === 'description'">
-                <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
-                  <div [ngStyle]="{ 'color': getValueFromPath(rowData, 'colorpicker') }">
-                    {{ pathValue }}
-                  </div>
-                </ng-container>
-              </ng-container>
-              <ng-container *ngIf="col.fieldName === 'Notes'">
-                <div style="display: flex; justify-content: center; align-items: center;">
-                  <ng-container *ngIf="getValueFromPath(rowData, 'HeaderInfo.Status') as status">
-                    <!-- Display the appropriate icon based on the status -->
-                    <img
-                      style="height: 18px; margin-left: 5px; cursor: pointer;"
-                      (click)="viewNotes(rowData)"
-                      *ngIf="status === 'Open'"
-                      src="../../assets/icon/notes_icon_gray.png"
-                      alt="notes"
-                    />
-                    <img
-                      style="height: 22px; margin-left: 4px; cursor: pointer;"
-                      (click)="viewNotes(rowData)"
-                      *ngIf="status === 'Cancelled'"
-                      src="../../assets/icon/notes_icon_red.png"
-                      alt="notes"
-                    />
-                    <img
-                      style="height: 18px; margin-left: 5px; cursor: pointer;"
-                      (click)="viewNotes(rowData)"
-                      *ngIf="status === 'Shipped'"
-                      src="../../assets/icon/notes_icon_green.png"
-                      alt="notes"
-                    />
-                  </ng-container>
-                </div>
-              </ng-container>
-              
-            </ng-container>
-            <ng-container *ngIf="col.fieldType === 'Date'">
-              {{ getValueFromPath(rowData, col.fieldName) | date: 'MM/dd/yyyy' }}
-            </ng-container>
-            <ng-container *ngIf="col.fieldType === 'Button'">
-              <button (click)="callParentShip(rowData)">{{ "Ship" | translate }}</button>
-            </ng-container>
-            <ng-container *ngIf="col.fieldType === 'inputSwitch'">
-              <div  style="color: #039d97;">
-                <div class="p-col-12 custom-col">
-                  <div class="switch-container">
-                    <p-inputSwitch id="IsActive"  [ngModel]="getValueFromPath(rowData, col.fieldName)" [disabled]="true">
-                    </p-inputSwitch>
-                  </div>
-                </div>
-  
               </div>
             </ng-container>
-            <ng-container *ngIf="col.fieldType === 'imageUpload'">
-              <span 
-                class="view-icon" 
-                (click)="callImageView(rowData,'Image')"
-              >
-                <i class="pi pi-eye"></i> {{ "View" | translate }}
-              </span>
 
+
+
+            <ng-container
+              *ngIf="ConfigKey !== 'shiprequest' && ConfigKey !== 'orders' && ConfigKey !== 'consolidate' && ConfigKey !== 'ship-now-track' ">
+              <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
+                <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+                  <div class="pe-auto text-success">
+                    <span *ngIf="!shippingChargesTooltip(rowData)"
+                      [ngClass]="{ 'cancelled-text': pathValue === 'Cancelled' }">
+                      {{ pathValue }}
+                    </span>
+
+                    <span *ngIf="shippingChargesTooltip(rowData)"
+                      [ngStyle]="{ 'color': shippingChargesTooltip(rowData) ? 'red' : 'inherit' }"
+                      pTooltip="{{ shippingChargesTooltip(rowData) }}" tooltipPosition="top"
+                      tooltipStyleClass="custom-tooltip-text">
+                      {{ pathValue }}
+                    </span>
+                  </div>
+                </ng-container>
+              </div>
+
+              <div
+                *ngIf="col.fieldName !== 'HeaderInfo.Status' && col.fieldName !== 'Packages[0].TrackingNumber' && !(ConfigKey === 'shipmentstatuses' && col.fieldName === 'description')">
+                {{ getValueFromPath(rowData, col.fieldName) }}
+              </div>
+
+              <div *ngIf="col.fieldName === 'Packages[0].TrackingNumber'" style="color: #039d97; "
+                (click)="callParentOpenStatusbar(shipRequest)">
+                <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+                  <span style="font-size: 20px;">&#8942; </span>
+                  {{ pathValue }}
+                </ng-container>
+              </div>
             </ng-container>
-            
-          </td>
-          <!-- <td *ngIf="ConfigKey != 'track' &&  ConfigKey != 'consolidate' && !MasterFlag"
+
+            <ng-container *ngIf="ConfigKey === 'shipmentstatuses' && col.fieldName === 'description'">
+              <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
+                <div [ngStyle]="{ 'color': getValueFromPath(rowData, 'colorpicker') }">
+                  {{ pathValue }}
+                </div>
+              </ng-container>
+            </ng-container>
+            <ng-container *ngIf="col.fieldName === 'Notes'">
+              <div style="display: flex; justify-content: center; align-items: center;">
+                <ng-container *ngIf="getValueFromPath(rowData, 'HeaderInfo.Status') as status">
+                  <!-- Display the appropriate icon based on the status -->
+                  <img style="height: 18px; margin-left: 5px; cursor: pointer;" (click)="viewNotes(rowData)"
+                    *ngIf="status === 'Open'" src="../../assets/icon/notes_icon_gray.png" alt="notes" />
+                  <img style="height: 22px; margin-left: 4px; cursor: pointer;" (click)="viewNotes(rowData)"
+                    *ngIf="status === 'Cancelled'" src="../../assets/icon/notes_icon_red.png" alt="notes" />
+                  <img style="height: 18px; margin-left: 5px; cursor: pointer;" (click)="viewNotes(rowData)"
+                    *ngIf="status === 'Shipped'" src="../../assets/icon/notes_icon_green.png" alt="notes" />
+                </ng-container>
+              </div>
+            </ng-container>
+
+          </ng-container>
+          <ng-container *ngIf="col.fieldType === 'Date'">
+            {{ getValueFromPath(rowData, col.fieldName) | date: 'MM/dd/yyyy' }}
+          </ng-container>
+          <ng-container *ngIf="col.fieldType === 'Button'">
+            <button (click)="callParentShip(rowData)">{{ "Ship" | translate }}</button>
+          </ng-container>
+          <ng-container *ngIf="col.fieldType === 'inputSwitch'">
+            <div style="color: #039d97;">
+              <div class="p-col-12 custom-col">
+                <div class="switch-container">
+                  <p-inputSwitch id="IsActive" [ngModel]="getValueFromPath(rowData, col.fieldName)" [disabled]="true">
+                  </p-inputSwitch>
+                </div>
+              </div>
+
+            </div>
+          </ng-container>
+          <ng-container *ngIf="col.fieldType === 'imageUpload'">
+            <span class="view-icon" (click)="callImageView(rowData,'Image')">
+              <i class="pi pi-eye"></i> {{ "View" | translate }}
+            </span>
+
+          </ng-container>
+
+        </td>
+        <!-- <td *ngIf="ConfigKey != 'track' &&  ConfigKey != 'consolidate' && !MasterFlag"
             style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
             <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label="Edit"
               (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
@@ -206,170 +197,187 @@
             </ng-template>            
             </p-splitButton>
           </td> -->
-          <td *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles' && ConfigKey != 'batchship' && ConfigKey != 'quickShip' &&  ConfigKey != 'consolidate' && !MasterFlag && ConfigKey != 'ship-now-track' && ConfigKey!='orders'"
+        <td
+          *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles' && ConfigKey != 'batchship' && ConfigKey != 'quickShip' &&  ConfigKey != 'consolidate' && !MasterFlag && ConfigKey != 'ship-now-track' && ConfigKey!='orders'"
           style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
-            <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined [label]="'Edit' | translate"
-              (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
-              [model]="shipRequest.buttonItem" text>
-              <ng-template pTemplate="dropdownicon">
-                <img class="chevron-icon actionDropdown" style="width: 11px !important;" src="../../assets/icon/chevrondown.png" alt="icon">
-            </ng-template>            
-            </p-splitButton>
-          </td>
-          <td *ngIf="(ConfigKey ==='shiprequest' || ConfigKey === 'batchship' || ConfigKey === 'consolidate' || ConfigKey === 'quickShip' || ConfigKey === 'orders') && ConfigKey != 'ship-now-track'"
-          class="actntbn" [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}">
-            <p-splitButton 
-            *ngIf="shipRequest.isOpenStatus && 
-            (shipRequest.HeaderInfo?.QuoteStatus === undefined || shipRequest.HeaderInfo?.QuoteStatus === 'Approved')"     
-             class="bg-none actionbtn"  [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" [style]="{float:'right'}" outlined
-              [label]="'Ship Now' | translate" (onClick)="callParentShip(shipRequest)" styleClass="p-button-text" appendTo="body"
-              [model]="shipRequest.items" text>
-              <ng-template pTemplate="dropdownicon">
-                <img class="chevron-icon actionDropdown" style="width: 11px !important;" src="../../assets/icon/chevrondown.png" alt="icon">
-            </ng-template>            
-            </p-splitButton>
-  
-            <p-splitButton *ngIf="!shipRequest.isOpenStatus" class="bg-none actionbtn"    [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}"  [style]="{float:'right'}" outlined
-              [label]="'View Now' | translate" (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
-              [model]="shipRequest.items" text>
-              <ng-template pTemplate="dropdownicon">
-                <img *ngIf="!isDarkTheme" class="chevron-icon actionDropdown" style="width: 11px !important;" src="../../assets/icon/chevrondown.png" alt="icon">
-                <img *ngIf="isDarkTheme" class="chevron-icon actionDropdown" style="width: 11px !important;" src="../../assets/icon/chevrondown-dark.png" alt="icon">
-
-            </ng-template>            
-            </p-splitButton>
-
-            <p-splitButton 
-            *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Open' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Manager Approval Pending' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Customer Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Manager Approval' ||  shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Shipper Approval') && 
-                      shipRequest.isOpenStatus && 
-                      shipRequest.HeaderInfo?.DocumentType === 'Freight Quote Order'"  
-            class="bg-none actionbtn"
-            [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" 
-            [style]="{float:'right'}" 
-            outlined
-            [label]="'View Now' | translate" 
-            (onClick)="callParentView(shipRequest)" 
-            styleClass="p-button-text" 
-            appendTo="body"
-            [model]="shipRequest.items" 
-            text>
-<ng-template pTemplate="dropdownicon">
- <img *ngIf="!isDarkTheme" 
-      class="chevron-icon actionDropdown" 
-      style="width: 11px !important;" 
-      src="../../assets/icon/chevrondown.png" alt="icon">
- <img *ngIf="isDarkTheme" 
-      class="chevron-icon actionDropdown" 
-      style="width: 11px !important;" 
-      src="../../assets/icon/chevrondown-dark.png" alt="icon">
-</ng-template>            
-</p-splitButton>
-  
-          </td>
-          <td *ngIf="MasterFlag && ConfigKey != 'ship-now-track'" class="actntbn" [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}">
-
-            <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label= {{MasterButtonLabel}}
+          <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined [label]="'Edit' | translate"
             (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
             [model]="shipRequest.buttonItem" text>
             <ng-template pTemplate="dropdownicon">
-              <img class="chevron-icon actionDropdown" style="width: 11px !important;" src="../../assets/icon/chevrondown.png" alt="icon">
-            </ng-template>            
-            </p-splitButton>
-          </td>
-        </tr>
-      </ng-template>
-    </p-table>
-  
-  
-  
-    <app-paginator *ngIf="refreshPaginator" [page]="page" [rows]="rows" [totalRecords]="totalRecords" (pageChange)="onPageChange($event)" (pageRangeChange)="onPageRangeChange($event)">
-    </app-paginator>
-  </div>
+              <img class="chevron-icon actionDropdown" style="width: 11px !important;"
+                src="../../assets/icon/chevrondown.png" alt="icon">
+            </ng-template>
+          </p-splitButton>
+        </td>
+        <td
+          *ngIf="(ConfigKey ==='shiprequest' || ConfigKey === 'batchship' || ConfigKey === 'consolidate' || ConfigKey === 'quickShip' || ConfigKey === 'orders') && ConfigKey != 'ship-now-track'"
+          class="actntbn" [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}">
+          <p-splitButton *ngIf="shipRequest.isOpenStatus && 
+            (shipRequest.HeaderInfo?.QuoteStatus === undefined || shipRequest.HeaderInfo?.QuoteStatus === 'Approved')"
+            class="bg-none actionbtn" [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}"
+            [style]="{float:'right'}" outlined [label]="'Ship Now' | translate" (onClick)="callParentShip(shipRequest)"
+            styleClass="p-button-text" appendTo="body" [model]="shipRequest.items" text>
+            <ng-template pTemplate="dropdownicon">
+              <img class="chevron-icon actionDropdown" style="width: 11px !important;"
+                src="../../assets/icon/chevrondown.png" alt="icon">
+            </ng-template>
+          </p-splitButton>
+
+          <p-splitButton *ngIf="!shipRequest.isOpenStatus" class="bg-none actionbtn"
+            [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" [style]="{float:'right'}" outlined
+            [label]="'View Now' | translate" (onClick)="callParentView(shipRequest)" styleClass="p-button-text"
+            appendTo="body" [model]="shipRequest.items" text>
+            <ng-template pTemplate="dropdownicon">
+              <img *ngIf="!isDarkTheme" class="chevron-icon actionDropdown" style="width: 11px !important;"
+                src="../../assets/icon/chevrondown.png" alt="icon">
+              <img *ngIf="isDarkTheme" class="chevron-icon actionDropdown" style="width: 11px !important;"
+                src="../../assets/icon/chevrondown-dark.png" alt="icon">
+
+            </ng-template>
+          </p-splitButton>
+
+          <p-splitButton *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Open' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Manager Approval Pending' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Customer Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Manager Approval' ||  shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Shipper Approval' ||  shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Clarifications') && 
+                      shipRequest.isOpenStatus && 
+                      shipRequest.HeaderInfo?.DocumentType === 'Freight Quote Order'" class="bg-none actionbtn"
+            [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" [style]="{float:'right'}" outlined
+            [label]="'View Now' | translate" (onClick)="callParentView(shipRequest)" styleClass="p-button-text"
+            appendTo="body" [model]="shipRequest.items" text>
+            <ng-template pTemplate="dropdownicon">
+              <img *ngIf="!isDarkTheme" class="chevron-icon actionDropdown" style="width: 11px !important;"
+                src="../../assets/icon/chevrondown.png" alt="icon">
+              <img *ngIf="isDarkTheme" class="chevron-icon actionDropdown" style="width: 11px !important;"
+                src="../../assets/icon/chevrondown-dark.png" alt="icon">
+            </ng-template>
+          </p-splitButton>
+
+        </td>
+        <td *ngIf="MasterFlag && ConfigKey != 'ship-now-track'" class="actntbn"
+          [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}">
+
+          <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined label={{MasterButtonLabel}}
+            (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
+            [model]="shipRequest.buttonItem" text>
+            <ng-template pTemplate="dropdownicon">
+              <img class="chevron-icon actionDropdown" style="width: 11px !important;"
+                src="../../assets/icon/chevrondown.png" alt="icon">
+            </ng-template>
+          </p-splitButton>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
 
 
-  <p-sidebar position="right" [dismissible]="false" [style]="{'width': '45%', 'height': '101vh', 'margin-top': '-5rem'}" 
+
+  <app-paginator *ngIf="refreshPaginator" [page]="page" [rows]="rows" [totalRecords]="totalRecords"
+    (pageChange)="onPageChange($event)" (pageRangeChange)="onPageRangeChange($event)">
+  </app-paginator>
+</div>
+
+
+<p-sidebar position="right" [dismissible]="false" [style]="{'width': '45%', 'height': '101vh', 'margin-top': '-5rem'}"
   [showCloseIcon]="false" showheader="false" [modal]="false" [(visible)]="displaySidebarNotes">
-   
+
   <ng-template pTemplate="header">
     <div class="siderbar-header-container">
-        <div class="font-semibold text-xl">{{ "Shipment Notes" | translate }}</div>
-        <div class="close-icon-container" (click)="closeSidebar()">
-            <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+      <div class="font-semibold text-xl">{{ "Shipment Notes" | translate }}</div>
+      <div class="close-icon-container" (click)="closeSidebar()">
+        <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template pTemplate="content">
+    <div class="content-container">
+      <div class="current-notes">
+        <div class="notes-header">
+          <span>{{ "Notes" | translate }}</span>
+          <!-- <p-dropdown [options]="noteTypes" [(ngModel)]="selectedNoteType" placeholder="Note Type"></p-dropdown> -->
         </div>
-    </div>
-</ng-template>
-
-<ng-template pTemplate="content">
-  <div class="content-container">
-    <div class="current-notes">
-      <div class="notes-header">
-        <span>{{ "Notes" | translate }}</span>
-        <!-- <p-dropdown [options]="noteTypes" [(ngModel)]="selectedNoteType" placeholder="Note Type"></p-dropdown> -->
+        <textarea class="notes-textarea" [(ngModel)]="currentNote"></textarea>
       </div>
-      <textarea class="notes-textarea" [(ngModel)]="currentNote"></textarea>
-    </div>
-    <div class="wrap">
-      <div class="links">
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
+      <div class="wrap">
+        <div class="links">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+      <div class="history-notes mt-2">
+        <span>{{ "History Notes" | translate }}</span>
+
+        <p-table class="notes-table" [value]="selectedRecordDetails.Notes">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>{{ "Date" | translate }}</th>
+              <th>{{ "Name" | translate }}</th>
+              <th style="text-align: left !important;">{{ "Notes" | translate }}</th>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="body" let-item>
+            <tr>
+              <td style="padding: 25px;">{{ item.date | date:'MM/dd/yyyy hh:mm:ss a' }}</td>
+              <td style="padding: 25px;">{{ item.name | translate }}</td>
+              <td style="padding: 25px;">{{ item.notes | translate }}</td>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="empty">
+            <tr>
+              <td colspan="2" style="text-align:center;">{{ "No records found" | translate }}</td>
+            </tr>
+          </ng-template>
+        </p-table>
+
       </div>
     </div>
-    <div class="history-notes mt-2">
-      <span >{{ "History Notes" | translate }}</span>
-
-      <p-table class="notes-table" [value]="selectedRecordDetails.Notes">
-        <ng-template pTemplate="header">
-          <tr>
-            <th>{{ "Date" | translate }}</th>
-            <th>{{ "Name" | translate }}</th>
-            <th style="text-align: left !important;">{{ "Notes" | translate }}</th>
-          </tr>
-        </ng-template>
-        
-        <ng-template pTemplate="body" let-item>
-          <tr>
-            <td style="padding: 25px;">{{ item.date | date:'MM/dd/yyyy hh:mm:ss a' }}</td>
-            <td style="padding: 25px;">{{ item.name | translate }}</td>
-            <td style="padding: 25px;">{{ item.notes | translate }}</td>
-          </tr>
-        </ng-template>
-      
-        <ng-template pTemplate="empty">
-          <tr>
-            <td colspan="2" style="text-align:center;">{{ "No records found" | translate }}</td>
-          </tr>
-        </ng-template>
-      </p-table>
-      
-    </div>
-  </div>
-</ng-template>
+  </ng-template>
 
 
-<ng-template pTemplate="footer">
-  <div class="p-d-flex sidebar-footer-cancel">
+  <ng-template pTemplate="footer">
+    <div class="p-d-flex sidebar-footer-cancel">
       <button (click)="closeDisplayBuyPopup()" class="frieghtCancelBtn">{{ "Cancel" | translate }}</button>
-  </div>
-  <div class="p-d-flex footer-save">
-      <button class="btn-default-css frieghtReviewBtn sidebar-footer-save" (click)="saveNotes()" >{{ "Save" | translate }}</button>
-  </div>
-</ng-template>
+    </div>
+    <div class="p-d-flex footer-save">
+      <button class="btn-default-css frieghtReviewBtn sidebar-footer-save" (click)="saveNotes()">{{ "Save" | translate
+        }}</button>
+    </div>
+  </ng-template>
 </p-sidebar>
 <app-warning-popup></app-warning-popup>
 
-<p-sidebar
-  [(visible)]="isSidebarVisible"
-  [baseZIndex]="10000"
-  [fullScreen]="false"
-  [modal]="false"
-  position="right"
-  [style]="{ width: '600px' }"
->
-  <h3 class="sidebar-title">Freight Quote Statistics</h3>
-
+<p-sidebar [(visible)]="isSidebarVisible" [baseZIndex]="10000" [fullScreen]="false" [modal]="false" position="right"
+  [showCloseIcon]="false" showheader="false" [style]="{'width': '35%', 'height': '101vh', 'margin-top': '-5rem'}">
+  <ng-template pTemplate="header">
+    <div #sidebarContent>
+      <div class="siderbar-header-container">
+        <button class="btn btnDefault text-xl"
+          style="cursor: pointer; background: none; border: none; color: #020101;"
+          (click)="isSidebarVisible = false">
+          <i class="pi pi-chevron-left" style="margin-right: 5px;"></i>
+          {{"Back" | translate}}
+          </button>
+        <div class="font-semibold text-xl label-dialog " style="padding-left: 10rem;">Freight Quote Status</div>
+        <div class="close-icon-container" (click)="isSidebarVisible = false">
+          <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+        </div>
+      </div>
+    </div>
+  </ng-template>
   <!-- Statistics Overview -->
-  <div class="statistics animate__pulse">
+  <!-- <div class="statistics animate__pulse" style="margin-top: 10px;">
+    <div class="stat-card" *ngFor="let stat of statistics">
+      <div class="stat-icon">
+        <i [class]="stat.icon"></i>
+      </div>
+      <div class="stat-info">
+        <span class="stat-label">{{ stat.label }}</span>
+        <span class="stat-value">{{ stat.value }}</span>
+      </div>
+    </div>
+  </div> -->
+  <div class="statistics animate__animated animate__pulse" style="margin-top: 20px;">
     <div class="stat-card" *ngFor="let stat of statistics">
       <div class="stat-icon">
         <i [class]="stat.icon"></i>
@@ -381,33 +389,33 @@
     </div>
   </div>
 
+
   <hr />
 
-  <!-- Detailed List -->
-  <div class="carrier-list animate__fadeInRight">
-    <h4>Carrier Details</h4>
-    <div
-      *ngFor="let carrier of freightQuoteData"
-      class="carrier-card"
-    >
-      <div class="carrier-header">
-        <h5 class="carrier-name">{{ carrier.CarrierName }}</h5>
-        <span
-          class="quote-status"
-          [ngClass]="{
-            'status-pending': carrier.quoteStatus === 'Open',
-            'status-submitted': carrier.quoteStatus === 'Submitted'
-          }"
-        >
-          {{ carrier.quoteStatus }}
-        </span>
+<!-- Detailed List -->
+<!-- Carrier List -->
+<div *ngIf="shipmentData" class="carrier-list animate__animated animate__fadeInRight">
+  <h4 class="carrier-title">Carrier Details</h4>
+  <div  (click)="callParentView(shipmentData)"  *ngFor="let carrier of shipmentData.freightQuoteData" class="carrier-card">
+    <div class="carrier-header">
+      <h5 class="carrier-name">{{ carrier.CarrierName }}</h5>
+      <span [ngClass]="statusClassMap[carrier.quoteStatus] || 'default-status'" class="quote-status">
+        {{ carrier.quoteStatus }}
+      </span>
+    </div>
+    <div class="carrier-details">
+      <div class="detail-item">
+        <i class="pi pi-envelope"></i> <strong>Email:</strong> {{ carrier.carrierEmail }}
       </div>
-      <div class="carrier-details">
-        <p><strong>Email:</strong> {{ carrier.carrierEmail }}</p>
-        <p><strong>Phone:</strong> {{ carrier.carrierPhone }}</p>
-        <p><strong>Email Status:</strong> {{ carrier.emailStatus }}</p>
+      <div class="detail-item">
+        <i class="pi pi-phone"></i> <strong>Phone:</strong> {{ carrier.carrierPhone }}
+      </div>
+      <div class="detail-item">
+        <i class="pi pi-check"></i> <strong>Email Status:</strong> {{ carrier.emailStatus }}
       </div>
     </div>
   </div>
-</p-sidebar>
+</div>
 
+
+</p-sidebar>

@@ -191,6 +191,18 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; pad
   </ng-template>
 </td>
 
+<td>
+  <div style="display: flex; justify-content: center; align-items: center;">
+    <ng-container>
+      <!-- Display the appropriate icon based on the status -->
+      <button pButton label="Show Clarifications" icon="pi pi-info-circle" class="p-button-outlined p-button-info" (click)="viewNotes(rowData)"></button>
+
+      <img style="height: 18px; margin-left: 5px; cursor: pointer;" (click)="viewNotes(rowData)"
+         src="../../assets/icon/notes_icon_gray.png" alt="notes" />
+    </ng-container>
+  </div>
+</td>
+
 
     </tr>
   </ng-template>
@@ -272,3 +284,38 @@ style="font-size: 14px; color: #5A5C68; font-weight: 500; text-align: right; pad
 
 
 </div>
+
+  <p-dialog header="Clarifications" [(visible)]="displaySidebarNotes" [style]="{width: '50vw'}" [modal]="true" [closable]="true">
+    <div *ngIf="orderData" class="order-details">
+      
+      <!-- Carrier Info Section -->
+      <div class="carrier-info">
+        <h3 class="carrier-name">{{ orderData.CarrierName }}</h3>
+        <div class="carrier-contact">
+          <p><strong>Status:</strong> <span class="status">{{ orderData.quoteStatus }}</span></p>
+          <p><strong>Carrier Email:</strong> <a class="carrier-link" href="mailto:{{ orderData.carrierEmail }}">{{ orderData.carrierEmail }}</a></p>
+          <p><strong>Carrier Phone:</strong> <span>{{ orderData.carrierPhone }}</span></p>
+        </div>
+      </div>
+  
+      <!-- Clarification Section -->
+      <div class="clarification">
+        <h4>Clarifications:</h4>
+        <p>{{ orderData.feedback.clarifications }}</p>
+      </div>
+  
+      <!-- Feedback Details Section -->
+      <!-- <div class="feedback">
+        <h4>Feedback Details:</h4>
+        <ul>
+          <li *ngIf="orderData.feedback.totalFreightCost"><strong>Total Freight Cost:</strong> {{ orderData.feedback.totalFreightCost }}</li>
+          <li *ngIf="orderData.feedback.totalPublishedFreight"><strong>Total Published Freight:</strong> {{ orderData.feedback.totalPublishedFreight }}</li>
+          <li *ngIf="orderData.feedback.totalDiscountPercentage"><strong>Total Discount Percentage:</strong> {{ orderData.feedback.totalDiscountPercentage }}</li>
+          <li *ngIf="orderData.feedback.totalFreight"><strong>Total Freight:</strong> {{ orderData.feedback.totalFreight }}</li>
+          <li *ngIf="orderData.feedback.shipperApprovalStatus"><strong>Shipper Approval Status:</strong> {{ orderData.feedback.shipperApprovalStatus }}</li>
+          <li *ngIf="orderData.feedback.totalTransistDays"><strong>Total Transit Days:</strong> {{ orderData.feedback.totalTransistDays }}</li>
+          <li *ngIf="orderData.feedback.carrierQuoteID"><strong>Carrier Quote ID:</strong> {{ orderData.feedback.carrierQuoteID }}</li>
+        </ul>
+      </div> -->
+    </div>
+  </p-dialog>

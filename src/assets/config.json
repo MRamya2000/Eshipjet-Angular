@@ -6,6 +6,7 @@
       "contactSupport": "For further assistance, please contact support at support@example.com.",
       "expectedDowntime": "Estimated downtime: 2 hours.",
       "showMessage": true
-    }
+    },
+    "printerName": "ZDesigner GK420d_1"
   }
   

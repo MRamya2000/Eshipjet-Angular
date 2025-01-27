@@ -140,6 +140,11 @@ td {
   color: rgb(239, 83, 80); /* Red */
 }
 
+Sent-for-Clarifications{
+  color: rgb(239, 83, 80); /* Red */
+
+}
+
 .sent-for-manager-approval {
   color: rgb(66, 165, 245); /* Blue */
 }
@@ -158,4 +163,222 @@ td {
   color: #000; /* Black text for contrast */
   border-radius: 4px; /* Optional: rounded edges */
   padding: 5px; /* Optional: inner padding */
+}
+
+
+.label-dialog {
+  flex: 1; /* Allow title to grow and occupy available space */
+  text-align: center; /* Center the title */
+  margin-left: 350px; /* Add left margin for spacing */
+}
+
+.title-dialog {
+flex: 1; /* Allow title to grow and occupy available space */
+text-align: center; /* Center the title */
+margin-left: 200px; /* Add left margin for spacing */
+}
+
+:host ::ng-deep .siderbar-header-container {
+display: flex;
+justify-content: space-between;
+align-items: center;
+width: 100%;
+padding: 20px !important;
+padding-left: 4px !important;
+}
+
+.close-icon-container {
+position: absolute; 
+top: 0; 
+right: 0;
+display: flex;
+align-items: center;
+cursor: pointer; 
+padding: 26px;
+border-left: 1px solid gray; 
+background-color: transparent; 
+transition: background-color 0.3s; 
+}
+
+
+.close-icon-container:hover {
+background-color: #DA4345; 
+}
+
+.close-icon-container:hover .close-icon-tag {
+filter: brightness(0) invert(1); 
+}
+
+.close-icon-tag:hover {
+background-color: transparent !important;
+}
+
+
+.dynamicHeight{
+height: 84.7vh; 
+overflow: auto;
+}
+.dynamicHeightLabel{
+height: 84.6vh; 
+overflow: auto;
+}
+
+.order-details {
+  padding: 1rem;
+  color: #333;
+}
+
+.carrier-info h3 {
+  color: #030e4c;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.carrier-info p {
+  margin: 0.5rem 0;
+}
+
+.carrier-info a {
+  color: #1e90ff;
+}
+
+.clarification h4 {
+  color: #030e4c;
+  margin-top: 1.5rem;
+}
+
+.feedback h4 {
+  color: #030e4c;
+  margin-top: 1rem;
+}
+
+.feedback ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.feedback li {
+  background: #f9f9f9;
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+.feedback li strong {
+  color: #030e4c;
+}
+
+button.p-button-outlined {
+  margin-top: 20px;
+  font-size: 1rem;
+}
+
+button.p-button-info {
+  background-color: #030e4c;
+  color: #fff;
+}
+
+button.p-button-info:hover {
+  background-color: #1e3d7f;
+  color: #fff;
+}
+
+
+/* General Styling */
+.order-details {
+  font-family: 'Roboto', sans-serif;
+  color: #444;
+  padding: 1.5rem;
+}
+
+.carrier-info {
+  background-color: #f0f4f8;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.carrier-name {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+
+.carrier-contact p {
+  margin: 0.5rem 0;
+}
+
+.status {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.carrier-link {
+  color: #1e90ff;
+  text-decoration: none;
+}
+
+.carrier-link:hover {
+  text-decoration: underline;
+}
+
+/* Clarification Section */
+.clarification h4 {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-top: 1.5rem;
+  color: #030e4c;
+}
+
+.clarification p {
+  background-color: #f7f7f7;
+  padding: 1rem;
+  border-left: 4px solid #030e4c;
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  border-radius: 8px;
+}
+
+/* Feedback Section */
+.feedback h4 {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-top: 1.5rem;
+  color: #030e4c;
+}
+
+.feedback ul {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 1rem 0;
+}
+
+.feedback li {
+  background: #fff;
+  padding: 0.8rem;
+  margin-bottom: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.feedback li strong {
+  font-weight: 600;
+  color: #030e4c;
+}
+
+button.show-button {
+  font-size: 1rem;
+  padding: 0.8rem 1.2rem;
+  background-color: #030e4c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  transition: background-color 0.3s;
+}
+
+button.show-button:hover {
+  background-color: #1e3d7f;
 }

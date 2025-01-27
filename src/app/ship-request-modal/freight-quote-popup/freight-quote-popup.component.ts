@@ -1,5 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { ThemeService } from 'ng2-charts';
 import { OverlayPanel } from 'primeng/overlaypanel';
+import { ERPSHIPService } from 'src/app/erpship.service';
+import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
+import { UserDataService } from 'src/app/services/user-data.service';
+import { ZIndexService } from 'src/app/services/zindex.service';
 
 @Component({
   selector: 'app-freight-quote-popup',
@@ -16,7 +22,14 @@ export class FreightQuotePopupComponent implements OnInit {
   // @Input() columns: any[] = [];
   finalColumns: { header: string; fieldName: string; fieldType: string; editable: boolean; visible: boolean; datatype: string; }[];  postColumns: any[] = [];
   backupColumns: any[] = [];
-
+ currentTheme : any;
+ constructor(private zIndexService : ZIndexService,
+  private router: Router,
+  private themeService: ThemeService,
+  private userdata: UserDataService, 
+  private shipNowService: ShipNowService,
+  private cdr: ChangeDetectorRef,
+  private xfservice: ERPSHIPService){}
   columns = [
     {
       field: 'shipMethodId',
@@ -67,6 +80,14 @@ export class FreightQuotePopupComponent implements OnInit {
     {
       field: 'quoteStatus',
       header: 'Quote Status',
+      sortable: true,
+      editable: false,
+      type: 'status',
+      style: { textAlign: 'left', width: '150px' },
+    },
+    {
+      field: 'message',
+      header: 'Review',
       sortable: true,
       editable: false,
       type: 'status',
@@ -163,7 +184,8 @@ toggleSelectAll(isChecked: boolean) {
     "Approved": "approved-status",
     "Rejected": "rejected-status",
     "Sent for Shipper Approval": "sent-for-manager-approval",
-    "Sent for Customer Approval": "sent-for-customer-approval"
+    "Sent for Customer Approval": "sent-for-customer-approval",
+    "Sent for Clarifications" :  "Sent-for-Clarifications"
   };
   
   
@@ -289,6 +311,27 @@ receiveData(data: any) {
       inputElement.select();
     }, 0); // Adding a slight delay ensures it works with dynamically rendered inputs
   }
-  
+
+  displaySidebarNotes : boolean = false;
+  selectedRecordDetails : any;
+  orderData
+  viewNotes(rowData)
+  {
+    console.log(rowData);
+  this.zIndexService.setZIndex(true);
+  this.displaySidebarNotes = true;
+  this.orderData = rowData;
+  if(!this.selectedRecordDetails?.Notes){
+    this.selectedRecordDetails.Notes = [];
+  }
+  this.selectedRecordDetails?.Notes.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }
+  currentNote
+  closeSidebar()
+  {
+    this.zIndexService.setZIndex(false);
+    this.displaySidebarNotes = true;
+  }
+
 }
 

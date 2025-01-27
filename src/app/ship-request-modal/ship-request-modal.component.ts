@@ -30,6 +30,8 @@ import moment from 'moment';
 import Swal from 'sweetalert2';
 import { TranslatePipe } from '../common/pipes/translate.pipe';
 import { environment } from 'src/environments/environment';
+import { PrintserviceService } from '../shared/printservice.service';
+import { ConfigService } from '../services/config.service';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -621,16 +623,59 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private zIndexService: ZIndexService,
     private UtilityServices: UtilityService,
     private sharedService : SharedService,
-    private translatePipe : TranslatePipe
+    private translatePipe : TranslatePipe,
+    private printService: PrintserviceService,
+    private configService : ConfigService,
+    private userContexts : UserDataService
 
   ) {
 
     // Initialize with current date
   }
-
+  printers : any; // Array to hold the list of printers
+  selectedPrinter: any = null; // To bind the selected printer
+  displayDialogPrinter: boolean = false; // To control the visibility of the dialog
   freightQuoteApprover : any;
+  fetchPrinters() {
+    this.printService.getPrinters().subscribe(response => {
+      this.printers = response.printers;
+      this.displayDialogPrinter = true; // Show the dialog once the data is loaded
+      console.log('Available Printers:', response.printers);
+    }, error => {
+      console.error('Error fetching printers:', error);
+    });
+  }
 
+  setDefaultPrinter() {
+    console.log('Selected Printer:', this.selectedPrinter);
+    // Store or use the selectedPrinter as the default printer
+    // For example, you could save it to local storage or a global state
+    this.displayDialogPrinter = false; // Close the dialog
+  }
+  userId : any;
+  sendPrintRequest(printData: any) {
+    this.printService.printDocument(printData).subscribe(response => {
+      console.log('Print job sent successfully:', response);
+    }, error => {
+      console.error('Error during print operation:', error);
+    });
+  }
+  PrinterSelected : any;
   ngOnInit() {
+    const data = this.userContexts.getDecryptedCookie('usercontext');
+
+    // if (!data || !data.body) {
+    //   this.handleInvalidUserContext();
+    //   return;
+    // }
+
+    this.userId = data.body.user_id;
+    this.getColumnConfiguration();
+    this.configService.getConfig().subscribe((config) => {
+      // this.PrinterSelected = config.printerName;
+      // console.log("outageMessage", this.PrinterSelected);
+    });
+    //this.fetchPrinters();
     this.freightSubmission = this.sharedService.getFreightSubmission();
     console.log('freightSubmission from service:', this.freightSubmission);
     this.sharedService.setFreightSubmission(false);
@@ -759,6 +804,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     });
     this.loadAddressbook = true
+  }
+
+  getColumnConfiguration() {
+    this.xfservice.getUserProfile(this.userId).subscribe((item) => {
+    console.log("item",item);
+    this.PrinterSelected = item?.[0]?.details?.DefaultPrinter;
+    console.log( this.PrinterSelected);
+    });
   }
 
   freightSubmission: boolean = false;
@@ -3159,6 +3212,30 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
             this.updateShipmentNotes('Shipped successfully');
             response.Notes = this.shipment?.Notes;
             this.prepareAndSendShipRequest(response);
+            let baseurl = "https://eshipjetsatge.blob.core.windows.net/shipping-labels/";
+
+// Filter for items with contentType 'Label'
+let labelUrls = response.shippingDocuments
+    .filter(item => item.contentType === "Label")
+    .map(item => {
+        // Check if docName is a full URL
+        if (item.docName.startsWith("http://") || item.docName.startsWith("https://")) {
+            return item.docName; // Return full URL as is
+        } else {
+            return baseurl + item.docName; // Append base URL to partial path
+        }
+    });
+
+console.log(labelUrls);
+let getLabelURL = labelUrls[0];
+
+            let payload = {
+              "printerName": this.PrinterSelected,    // The name of the printer (as listed by the system)
+              "fileUrl": getLabelURL, // The URL of the file to be printed
+              "fileType": "pdf",            // File type (e.g., "pdf", "jpg", "png", etc.)
+              "printType": "Normal"         // Print type (e.g., "Normal", "Label", etc.)
+            }            
+            this.sendPrintRequest(payload);
           }
 
         },
@@ -3948,6 +4025,8 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
     this.overlayPanel.hide();
   }
 
+  
+
   SaveAndShip(): void {
     this.shipment.CompanyId = this.userContext?.CompanyId
     const filterProducts = this.products.filter(product =>
@@ -4509,13 +4588,23 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
     });
     // Check if there are any selected carriers
     const selectedCarriers = this.shipment.freightQuoteData.filter(carrier => carrier.selected === true);
+    console.log("selectedCarriers",selectedCarriers);
 
     if (selectedCarriers.length === 0) {
       // If no carrier is selected, show an alert
       this.warningPopup.showWarning("Please select one carrier.");
-    } else {
+    }
+     else {
       // If one or more carriers are selected
       // Ensure headerInfo and CarrierDetails are initialized
+      const sentForClarificationsCount = selectedCarriers.filter(carrier => carrier.quoteStatus === 'Sent for Clarifications').length;
+  const receivedCount = selectedCarriers.filter(carrier => carrier.quoteStatus === 'Received').length;
+
+  if (sentForClarificationsCount > 1) {
+    this.warningPopup.showWarning("You can select only one carrier with status 'Sent for Clarifications'.");
+  } else if (sentForClarificationsCount === 1 && receivedCount > 0) {
+    this.warningPopup.showWarning("You cannot select both 'Sent for Clarifications' and 'Received'.");
+  }
       if (!this.shipment.HeaderInfo) {
         this.shipment.HeaderInfo = {};
       }
@@ -4537,6 +4626,21 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
     let data = await this.makeShipRequestUpdateCallFreightMethod();
 
   }
+
+  get buttonText(): any {
+    if(this.shipment.freightQuoteData)
+    {
+      const selectedCarriers = this.shipment.freightQuoteData.filter(carrier => carrier.selected === true);
+      const sentForClarificationsSelected = selectedCarriers.some(carrier => carrier.quoteStatus === 'Sent for Clarifications');
+      if (sentForClarificationsSelected) {
+        return 'Submit Update';
+      } else {
+        return 'Submit to Carrier';
+      }
+    }
+   
+  }
+  
 
   async approveFreightQuoteData() {
     console.log("freightMailApprovalEmail", this.freightMailApprovalEmail);

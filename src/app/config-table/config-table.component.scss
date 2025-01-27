@@ -429,17 +429,25 @@ th:last-child {
   }
   
   .carrier-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between; /* Adjust if needed */
-    gap: 0.5rem; /* Space between text and button */
+    left: 37%;
+  }
+  ::ng-deep .fa-plus{
+    font-size:22px !important;
+    cursor: pointer;
+    border-radius: 22px !important;
+    padding: 2px !important;
+    font-weight: 600 !important;
+    color: #393A3D !important;
+  }
+  ::ng-deep .fa-plus:hover{
+    background-color: #e9ecef;
   }
   
   .plus-icon-button {
     background: none;
     border: none;
     cursor: pointer;
-    color: #030e4c; /* Adjust to your theme */
+    color: #393A3D !important;
     font-size: 1.2rem;
     display: flex;
     align-items: center;
@@ -479,32 +487,6 @@ th:last-child {
     color: #030e4c;
   }
   
-  .carrier-list {
-    margin-top: 1rem;
-  }
-  
-  .carrier-item {
-    border-bottom: 1px solid #ddd;
-    padding: 0.5rem 0;
-  }
-  
-  .carrier-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  
-  .carrier-name {
-    font-size: 1.1rem;
-    font-weight: bold;
-    color: #000;
-  }
-  
-  .quote-status {
-    font-size: 0.9rem;
-    padding: 0.2rem 0.5rem;
-    border-radius: 4px;
-  }
   
   .status-pending {
     background-color: #ffd700;
@@ -533,47 +515,57 @@ th:last-child {
   
   .statistics {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 1rem;
-    margin-bottom: 1.5rem;
+    padding: 1rem;
   }
   
   .stat-card {
     display: flex;
     align-items: center;
-    background: linear-gradient(145deg, #f0f0f0, #dcdcdc);
-    border-radius: 8px;
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
     padding: 1rem;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s, background-color 0.3s;
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s, transform 0.3s;
   }
   
   .stat-card:hover {
-    background-color: #e3e3e3;
-    transform: scale(1.05);
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
   }
   
   .stat-icon {
     font-size: 2.5rem;
-    color: #030e4c;
+    color: #0078d4;
     margin-right: 1rem;
   }
   
+  .stat-info {
+    display: flex;
+    flex-direction: column;
+  }
+  
   .stat-info .stat-label {
-    font-weight: bold;
+    font-weight: 500;
+    font-size: 1rem;
     color: #555;
+    margin-bottom: 0.2rem;
   }
   
   .stat-info .stat-value {
     font-size: 1.4rem;
+    font-weight: bold;
     color: #030e4c;
   }
   
-  .carrier-list {
-    margin-top: 2rem;
-    animation: fadeInRight 0.6s ease-out; /* Apply fade-in-right animation */
+  
+  // .carrier-list {
+  //   margin-top: 2rem;
+  //   animation: fadeInRight 0.6s ease-out; /* Apply fade-in-right animation */
     
-  }
+  // }
 
   @keyframes fadeInRight {
     0% {
@@ -646,3 +638,232 @@ th:last-child {
     }
   }
   
+
+  
+:host ::ng-deep .siderbar-header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 20px !important;
+  padding-left: 4px !important;
+}
+
+.close-icon-container {
+  position: absolute; 
+  top: 0; 
+  right: 0;
+  display: flex;
+  align-items: center;
+  cursor: pointer; 
+  padding: 26px;
+  border-left: 1px solid gray; 
+  background-color: transparent; 
+  transition: background-color 0.3s; 
+}
+
+
+.close-icon-container:hover {
+  background-color: #DA4345; 
+}
+
+.close-icon-container:hover .close-icon-tag {
+  filter: brightness(0) invert(1); 
+}
+
+.close-icon-tag:hover {
+  background-color: transparent !important;
+}
+
+
+
+.open-status {
+  color: rgb(176, 190, 197); /* Gray */
+}
+
+.submitted-status {
+  color: rgb(33, 150, 243); /* Blue */
+}
+
+.received-status {
+  color: rgb(102, 187, 106); /* Light Green */
+}
+
+.approved-status {
+  color: rgb(67, 160, 71); /* Green */
+}
+
+.rejected-status {
+  color: rgb(239, 83, 80); /* Red */
+}
+
+.sent-for-manager-approval {
+  color: rgb(66, 165, 245); /* Blue */
+}
+
+.sent-for-customer-approval {
+  color: rgb(66, 165, 245); /* Blue */
+}
+
+.default-status {
+  color: #5A5C68; /* Default color if no match */
+}
+
+.limited-text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+::ng-deep .fa-plus{
+  font-size:22px !important;
+  cursor: pointer;
+  border-radius: 22px !important;
+  padding: 2px !important;
+  font-weight: 600 !important;
+  color: #393A3D !important;
+}
+::ng-deep .fa-plus:hover{
+  background-color: #e9ecef;
+}
+
+.plus-icon-button {
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.plus-icon-button:hover {
+  transform: scale(1.1); /* Slightly scale up the button */
+  background-color: #f0f0f0; /* Light background change to indicate hover */
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1); /* Add a shadow effect for depth */
+}
+
+/* Carrier List Container */
+.carrier-list {
+  padding: 25px;
+  background: linear-gradient(135deg, #ffffff 40%, #f0f4f7);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  animation: fadeInRight 1s ease-out;
+}
+
+/* Carrier Title */
+.carrier-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2d3e50;
+  margin-bottom: 30px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Carrier Card Styles */
+.carrier-card {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border 0.3s ease;
+  border: 1px solid #ddd;
+}
+
+/* Highlight Card on Pending Status */
+.highlight-card {
+  border: 2px solid #f39c12;
+  box-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+}
+
+/* Carrier Card Hover Effects */
+.carrier-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  background-color: #f7f9fc;
+  border-color: #3498db;
+}
+
+/* Carrier Header */
+.carrier-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.carrier-name {
+  font-size: 22px;
+  font-weight: 600;
+  color: #34495e;
+  margin: 0;
+}
+
+
+
+/* Status Colors */
+.default-status {
+  background-color: #3498db;
+}
+
+.pending-status {
+  background-color: #f39c12;
+}
+
+.success-status {
+  background-color: #2ecc71;
+}
+
+.error-status {
+  background-color: #e74c3c;
+}
+
+/* Carrier Details */
+.carrier-details {
+  font-size: 16px;
+  color: #555;
+}
+
+.detail-item {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.detail-item i {
+  margin-right: 8px;
+  font-size: 18px;
+  color: #2c3e50;
+}
+
+.detail-item strong {
+  font-weight: 600;
+  color: #34495e;
+}
+
+/* Hover Animation */
+@keyframes fadeInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .carrier-title {
+    font-size: 24px;
+  }
+
+  .carrier-card {
+    padding: 15px;
+  }
+
+  .detail-item {
+    font-size: 13px;
+  }
+}
