@@ -918,6 +918,7 @@ this.existingThemes = updatedThemes;
 
   Save() {
     this.user['user_id'] = this.udetails['user_id'];
+    this.user['Language'] = this.activeLanguage; 
     this.xfservice.saveProfile(this.user).subscribe((data: any) => {
       if (this.user.Image) {
         this.profileImage = 'data:image/png;base64,' + this.user.Image;

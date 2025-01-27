@@ -356,6 +356,10 @@
           <label>{{"Phone No" | translate}}</label>
           <input type="text" class='p-inputtext' phoneInput pInputText [(ngModel)]="user['Phone']" />
         </div>
+        <div class="col-12">
+          <label>{{"Language" | translate}}</label>
+          <input type="text" class='p-inputtext' phoneInput pInputText [value]="getLanguageName(activeLanguage)" />
+        </div>
     </div>
     <div class="col-6 pe-3">
          <div class="col-12">
