@@ -347,7 +347,7 @@ let upsFields = [
     cls: "check-container",
   },
   {
-    name: "Dropoff At Facility",
+    name: "DropoffAtFacility",
     label: "Dropoff At Facility",
     type: "checkbox",
     cls: "check-container",

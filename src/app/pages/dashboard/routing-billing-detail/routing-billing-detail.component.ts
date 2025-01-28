@@ -54,9 +54,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
   additionalOptionsFormData: any = {
     returnLabel: this?.returnLabel.visible ?? false
   };
-  additionalOptionPopupData: any = {
-    ...FedExPopupFieldActionItems
-  };
+  additionalOptionPopupData: any = {};
   isConsLoaded: boolean = false;
   costCenter: any = [];
   thirdPartyFlag: boolean;
@@ -92,7 +90,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
     };
     this.popupValidation = {
       FedEx: fedExRequirePopupfields,
-      UPS: fedExRequirePopupfields
+      // UPS: fedExRequirePopupfields
     }
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
@@ -284,6 +282,7 @@ onCarrierChange(event) {
       this.selectedCarrier = CarrierName;
       this.selectedCarrierData = this.detailsData[CarrierName] || [];
       this.additionalOptionPopupData = { ...this.popupFieldActionItems[CarrierName], ...this.additionalOptionPopupData };
+      this.filterAdditionalOptionPopupData();
       this.additionalOptionsFormData = this.selectedCarrier == 'Blue Dart' ? {...this.additionalOptionsFormData,origin:'HYD'}:this.additionalOptionsFormData;
       if (Object.keys(this.returnLabel).length && this.returnLabel && this.returnLabel?.name == "returnLabel") {
         this.additionalOptionsFormData.returnLabel = this.returnLabel?.visible;
@@ -577,5 +576,13 @@ onFreightChange(){
     if (!/^[0-9.]*$/.test(inputChar)) {
       event.preventDefault();
     }
+  }
+  filterAdditionalOptionPopupData(){
+    let actionItems = this.popupFieldActionItems[this.selectedCarrier],
+        requiredData = {};
+    Object.keys(actionItems).forEach(rec=>{
+      requiredData[rec] = this.additionalOptionPopupData[rec];
+    });
+    this.additionalOptionPopupData = requiredData;
   }
 }
