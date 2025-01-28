@@ -1,5 +1,6 @@
-import { ChangeDetectorRef, Component, Input, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, SimpleChanges, ViewChild } from '@angular/core';
 import { ERPSHIPService } from 'src/app/erpship.service';
+import { WarningPopupComponent } from 'src/app/popup/warning-popup/warning-popup.component';
 import { DefaultLocationService } from 'src/app/services/defaultLocation.service';
 import { ZIndexService } from 'src/app/services/zindex.service';
 import {
@@ -20,6 +21,7 @@ import {
 export class TrackScreenComponent {
   @Input() shipment!: any;
   @Input() refreshFlag: boolean = false;
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
 
   columns = [
     {
@@ -402,6 +404,7 @@ OpenStatusbar = (shipRequest: any) => {
       },
       error: (err) => {
         console.error('Error fetching shipping status:', err);
+        this.warningPopup.showWarning('Failed to fetch shipping status details');
       },
     });
 };

@@ -438,6 +438,7 @@
                                                 <div class="form-group pt-3 px-1" style="width: 50%;">
                                                     <label for="Freight">{{ "Freight" | translate }}</label>
                                                     <input id="Freight" type="number" step="0.1" (keypress)="validateInput($event)" min="0"
+                                                        [(ngModel)]="shipment.CarrierDetails.Freight"
                                                         pInputText class="form-control" [disabled]="disableAllFieldsFlag" />
                                                 </div>
                                             </div>
@@ -671,7 +672,14 @@
                                         {{ rowIndex + 1 }}
                                     </td>
                                     <ng-container *ngFor="let col of finalColumns | visibleColumns">
-                                        <td *ngIf="isColumnVisible(col.fieldName)"
+                                        <ng-container *ngIf="disableAllFieldsFlag">
+                                            <td *ngIf="isColumnVisible(col.fieldName)"
+                                                [ngStyle]="getCellStyle(col.fieldName)" (click)="onRowClick(rowIndex)">
+                                                {{ product[col.fieldName] }}
+                                            </td>
+                                        </ng-container>
+                                        <ng-container *ngIf="!disableAllFieldsFlag">
+                                            <td *ngIf="isColumnVisible(col.fieldName)"
                                             [ngStyle]="getCellStyle(col.fieldName)" (click)="onRowClick(rowIndex)"
                                             pEditableColumn>
                                             <p-cellEditor>
@@ -741,6 +749,9 @@
                                                 </ng-template>
                                             </p-cellEditor>
                                         </td>
+                                        </ng-container>
+
+                                       
                                     </ng-container>
 
                                     <!-- Actions Column -->
@@ -775,7 +786,7 @@
                             <div style="text-align: right;position: relative;">
                                 <i class="pi pi-search"
                                     style="margin:4px 4px 0 0;position:absolute;top:9px;right:5px"></i>
-                                <input type="text" pInputText size="50" placeholder="Global Filter" style="width:auto">
+                                <input type="text" pInputText size="50" placeholder="Global Filter" [(ngModel)]="productSearchFilter" (input)="onProductSearchChange()" style="width:auto">
                             </div>
                         </div>
                     </div>

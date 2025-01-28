@@ -1047,7 +1047,7 @@
         <ng-container *ngIf="productDetails">
           <div class="py-1 px-3">
             <div class="col-4" style="text-align: right">
-              <input type="text" pInputText size="50" placeholder="Global Filter" (input)="applyFilterGlobal($event)"
+              <input type="text" pInputText size="50" placeholder="Global Filter" [(ngModel)]="productSearchFilter" (input)="onProductSearchChange()"
                 style="width:auto">
             </div>
             <app-dialog-table [snoFlag]="true" [displayedData]="productDetails"

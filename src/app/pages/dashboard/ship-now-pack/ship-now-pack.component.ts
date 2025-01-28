@@ -264,6 +264,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   filteredPackageType: any = [];
   userContext: any;
   ShipmentNotes:any = [];
+  productSearchFilter: any;
+  productDetailsBackup: any;
 
   constructor(private ShipNowService: ShipNowService,
     private cookieService: CookieService,
@@ -754,6 +756,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
         this.productDetails = data.products;
+        this.productDetailsBackup = data.products;
         // this.showOverlay=true;
         this.updateDisplayedData()
       }});
@@ -769,12 +772,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
   close() {
     this.displayDialogbox = false;
-  }
-
-  applyFilterGlobal(event: any) {
-    if (this.dt) {
-      this.dt.filterGlobal(event.target.value, 'contains');
-    }
   }
 
   onInputChange() {
@@ -2953,6 +2950,21 @@ if(!this.disableFieldsFlag){
       name: this.userContext.body.user_id,
       notes: notes
     });
+  }
+
+  onProductSearchChange(){
+    if(this.productSearchFilter){
+      this.productDetails = this.productDetails.filter(item=> (
+      item?.ProductNo?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+      || (item?.Description?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+      || (item?.HTSCode?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+      || (item?.ECCN?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+      || (item?.ItemNo?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())      
+      );
+    }
+    else{
+      this.productDetails = this.productDetailsBackup;
+    }
   }
   
 }
