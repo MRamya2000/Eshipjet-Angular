@@ -25,7 +25,7 @@ export class CustomPdfViewerComponent implements OnInit {
   isImage: boolean = false;
   showToolbar: boolean = true;
   isPdfLoaded = false;
-  constructor(private activatedRoute: ActivatedRoute) {}
+  constructor(private activatedRoute: ActivatedRoute,private sharedPdfService : SharedPdfService) {}
 
   ngOnInit(): void {
     console.log("previewUrl", this.previewUrl);
@@ -110,7 +110,7 @@ export class CustomPdfViewerComponent implements OnInit {
     this.isLoading = true;
     console.log('Source URL:', this.src);
   
-    const baseUrl = "";
+    const baseUrl = this.sharedPdfService.getBaseUrl();
     console.log('Base URL:', baseUrl);
   
     // Check if `this.src` is already an absolute URL

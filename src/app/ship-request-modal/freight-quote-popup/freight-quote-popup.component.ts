@@ -1,5 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { ThemeService } from 'ng2-charts';
 import { OverlayPanel } from 'primeng/overlaypanel';
+import { ERPSHIPService } from 'src/app/erpship.service';
+import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
+import { UserDataService } from 'src/app/services/user-data.service';
+import { ZIndexService } from 'src/app/services/zindex.service';
 
 @Component({
   selector: 'app-freight-quote-popup',
@@ -16,7 +22,14 @@ export class FreightQuotePopupComponent implements OnInit {
   // @Input() columns: any[] = [];
   finalColumns: { header: string; fieldName: string; fieldType: string; editable: boolean; visible: boolean; datatype: string; }[];  postColumns: any[] = [];
   backupColumns: any[] = [];
-
+ currentTheme : any;
+ constructor(private zIndexService : ZIndexService,
+  private router: Router,
+  private themeService: ThemeService,
+  private userdata: UserDataService, 
+  private shipNowService: ShipNowService,
+  private cdr: ChangeDetectorRef,
+  private xfservice: ERPSHIPService){}
   columns = [
     {
       field: 'shipMethodId',
@@ -67,6 +80,14 @@ export class FreightQuotePopupComponent implements OnInit {
     {
       field: 'quoteStatus',
       header: 'Quote Status',
+      sortable: true,
+      editable: false,
+      type: 'status',
+      style: { textAlign: 'left', width: '150px' },
+    },
+    {
+      field: 'message',
+      header: 'Review',
       sortable: true,
       editable: false,
       type: 'status',
@@ -161,7 +182,8 @@ toggleSelectAll(isChecked: boolean) {
     "Approved": "approved-status",
     "Rejected": "rejected-status",
     "Sent for Shipper Approval": "sent-for-manager-approval",
-    "Sent for Customer Approval": "sent-for-customer-approval"
+    "Sent for Customer Approval": "sent-for-customer-approval",
+    "Sent for Clarifications" :  "Sent-for-Clarifications"
   };
   
   
@@ -221,6 +243,68 @@ ConfigKey = "freightMethodApproval"
 receiveData(data: any) {
   this.finalColumns = structuredClone(data).filter(item => item.visible);
 }
+
+
+  // Select or deselect all columns
+  SelectAll(event) {
+    if (event) {
+      this.filteredColumns.forEach((item) => {
+        item.visible = true;
+      });
+    } else {
+      this.filteredColumns = this.filteredColumns.map((item) => {
+        if (this.mandatoryColumns.includes(item.header)) {
+          item.visible = true; // Make mandatory columns visible
+        } else {
+          item.visible = false;
+        }
+
+        return item; // Return the modified column object
+      });
+    }
+  }
+
+  // Filter columns based on the search query
+  // filterColumns() {
+  //   console.log('Search Query:', this.searchQuery); // Debugging
+  //   if (this.searchQuery) {
+  //     this.filteredColumns = this.columns.filter((col) =>
+  //       col.header.toLowerCase().includes(this.searchQuery.toLowerCase())
+  //     );
+  //   } else {
+  //     this.filteredColumns = this.columns;
+  //   }
+  //   console.log('Filtered Columns:', this.filteredColumns); // Debugging
+  // }
+
+  // selectClickAll(event: FocusEvent): void {
+  //   setTimeout(() => {
+  //     const inputElement = event.target as HTMLInputElement;
+  //     inputElement.select();
+  //   }, 0); // Adding a slight delay ensures it works with dynamically rendered inputs
+  // }
+
+  displaySidebarNotes : boolean = false;
+  selectedRecordDetails : any;
+  orderData
+  viewNotes(rowData)
+  {
+    console.log(rowData);
+  this.zIndexService.setZIndex(true);
+  this.displaySidebarNotes = true;
+  this.orderData = rowData;
+  if(!this.selectedRecordDetails?.Notes){
+    this.selectedRecordDetails.Notes = [];
+  }
+  this.selectedRecordDetails?.Notes.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }
+  currentNote
+  closeSidebar()
+  {
+    this.zIndexService.setZIndex(false);
+    this.displaySidebarNotes = true;
+  }
+
 
 selectClickAll(event: FocusEvent): void {
   setTimeout(() => {

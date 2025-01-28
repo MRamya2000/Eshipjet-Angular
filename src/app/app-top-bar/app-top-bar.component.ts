@@ -28,6 +28,7 @@ import { BlobServiceClient } from '@azure/storage-blob';
 import { RuntimeConfigService } from '../services/runtime-config.service';
 import { LanguageService } from '../services/language.service';
 import { ConfigService } from '../services/config.service';
+import { PrintserviceService } from '../shared/printservice.service';
 
 
 @Component({
@@ -326,7 +327,8 @@ export class AppTopBarComponent implements OnDestroy {
     private messageService: MessageService,
     private http: HttpClient,
     private languageService:LanguageService,
-    private configService: ConfigService
+    private configService: ConfigService,
+    private printService:PrintserviceService
   ) {
       // Centralized theme state
   this.themeSubject = new BehaviorSubject<string>("light");
@@ -542,6 +544,7 @@ this.existingThemes = updatedThemes;
  url :any;
  outageMessage : any;
   ngOnInit() { 
+    this.fetchPrinters();
     this.configService.getConfig().subscribe((config) => {
       this.outageMessage = config.outageMessage;
       console.log("outageMessage", this.outageMessage);
@@ -918,6 +921,9 @@ this.existingThemes = updatedThemes;
 
   Save() {
     this.user['user_id'] = this.udetails['user_id'];
+    this.user['Language'] = this.activeLanguage; 
+    this.user['DefaultPrinter'] =  this.user['DefaultPrinter']; 
+
     this.xfservice.saveProfile(this.user).subscribe((data: any) => {
       if (this.user.Image) {
         this.profileImage = 'data:image/png;base64,' + this.user.Image;
@@ -1241,4 +1247,18 @@ this.existingThemes = updatedThemes;
       const lang = this.languages.find(lang => lang.code === languageCode);
       return lang ? lang.flag : '';  // Return the flag class or an empty string
     }
+
+    printers : any; // Array to hold the list of printers
+  selectedPrinter: any = null; // To bind the selected printer
+  displayDialogPrinter: boolean = false; // To control the visibility of the dialog
+  freightQuoteApprover : any;
+  fetchPrinters() {
+    this.printService.getPrinters().subscribe(response => {
+      this.printers = response.printers;
+     // this.displayDialogPrinter = true; // Show the dialog once the data is loaded
+      console.log('Available Printers:', response.printers);
+    }, error => {
+      console.error('Error fetching printers:', error);
+    });
+  }
 }

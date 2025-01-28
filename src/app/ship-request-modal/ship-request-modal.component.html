@@ -1356,7 +1356,7 @@
         <button (click)="freightSubmission = false" class="btn btnCancelCss">{{"Cancel" | translate }}
         </button>
         <!-- Right aligned button -->
-        <button  (click)="updateFreightQuoteData()" [disabled]="isSubmitToCarrierButtonDisabled" class="btn btnSaveCss">{{"Submit to Carrier" | translate }}
+        <button  (click)="updateFreightQuoteData()" [disabled]="isSubmitToCarrierButtonDisabled" class="btn btnSaveCss">{{ buttonText  | translate }}
         </button>
         <button *ngIf="isCustomerApprovalSelected"  (click)="openSummaryPopupFreightCustomerPopup()"  [disabled]="isApproveButtonDisabled" class="btn btnSaveCss">{{"Customer Approval" | translate }}
         </button> 
@@ -1503,3 +1503,26 @@
   </div>
 </p-dialog>
 
+<p-dialog [(visible)]="displayDialogPrinter" header="Select Default Printer" [responsive]="true" [closable]="true" 
+  [modal]="true" [style]="{ width: '400px' }" [baseZIndex]="10000" class="printer-dialog">
+  
+  <div class="printer-dialog-content">
+    <label for="printer-dropdown" class="printer-label">Choose a printer:</label>
+    <p-dropdown 
+      [options]="printers" 
+      [(ngModel)]="selectedPrinter" 
+      optionLabel="name" 
+      optionValue="deviceId" 
+      placeholder="Select a Printer" 
+      [showClear]="true"
+      [filter]="true"
+      appendTo="body"
+      inputId="printer-dropdown">
+    </p-dropdown>
+  </div>
+
+  <p-footer class="printer-dialog-footer">
+    <button pButton type="button" label="Save" class="btn-save" (click)="setDefaultPrinter()"></button>
+    <button pButton type="button" label="Cancel" class="btn-cancel" (click)="displayDialogPrinter = false"></button>
+  </p-footer>
+</p-dialog>

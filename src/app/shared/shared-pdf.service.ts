@@ -9,7 +9,7 @@ export class SharedPdfService {
 
   constructor() { 
     // Set the base URL from the environment configuration
-    this.pdfBaseUrl = "";
+    this.pdfBaseUrl = "https://eshipjetsatge.blob.core.windows.net/shipping-labels/";
   }
 
   // Method to get the base URL

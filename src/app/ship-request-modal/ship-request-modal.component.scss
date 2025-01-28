@@ -1787,3 +1787,62 @@ span.p-button-icon.pi.pi-times {
   margin: 0 auto; /* Center alignment */
 }
 
+/* Styling for the dialog */
+.printer-dialog {
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.printer-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+
+.printer-label {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #4f4f4f;
+}
+
+.p-dropdown {
+  width: 100%;
+}
+
+/* Footer buttons styling */
+.printer-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.btn-save {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-save:hover {
+  background-color: #0056b3;
+}
+
+.btn-cancel {
+  background-color: #e0e0e0;
+  color: #4f4f4f;
+  border: none;
+  padding: 8px 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-cancel:hover {
+  background-color: #c0c0c0;
+}

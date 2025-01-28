@@ -1131,5 +1131,6 @@
     "No Tracking Details":"No Tracking Details",
     "In Days"	:"In Days",
     "Published Rate"	: "Published Rate",
-    "Discount Rate"	:"Discount Rate"
+    "Discount Rate"	:"Discount Rate",
+    "Default Printer" : "Default Printer"
 }
