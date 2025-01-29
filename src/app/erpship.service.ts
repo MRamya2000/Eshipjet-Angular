@@ -945,5 +945,20 @@ export class ERPSHIPService {
     };
     return this.http.post<any>(this.sourceurl + '/shipingmanifest/filter', condition, {headers});
   }
+
+  importMasterData(record: any): Observable<any> {
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+    // this.sourceurl + '/LocationMaster/bulk-insert/',
+    return this.http.post(
+      'http://localhost:3000' + '/LocationMaster/bulk-insert/',
+      record,
+      {
+        headers,
+      }
+    );
+  }
   
 }

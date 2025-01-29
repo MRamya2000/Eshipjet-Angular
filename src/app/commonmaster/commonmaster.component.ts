@@ -136,6 +136,9 @@ export class CommonMasterComponent {
   masterEditAccessFlag: any;
   MasterButtonLabel = 'View';
   popupViewFormHeader: any;
+  // Flag to track whether data is from the file or the API
+  isFileData: boolean = false;
+  filteredShipRequests: any[] = [];  // Data from the file upload
 
   constructor(
     private xfservice: ERPSHIPService,
@@ -250,18 +253,7 @@ export class CommonMasterComponent {
     });
   }
 
-  loadData(){
-    const payload = {
-      filters: {
-        "locationid": this.loadBasedOnLocation ? this.xLocationId : '',
-        "rowstart": 0,
-        "rowend": 50,
-      },
-    };
-    this.getMasterAPIService(payload);
-   this.resetFilter();
-  }
-
+ 
   masterSidebar(data,clickedBtn:any = {}){
     // this.isEditFlag=false
     this.clickedSplitBtn = clickedBtn?.label || "Import Users";
@@ -571,38 +563,26 @@ onFileSelected(event: any) {
   fileInput.value = ''; 
 }
 expectedHeaders = [
-  "REQUESTNO",
-  "SHIPDATE",
-  "SHIPTOCOMPANY",
-  "SHIPTOCONTACT",
-  "SHIPTOADDRESSLINE1",
-  "SHIPTOADDRESSLINE2",
-  "SHIPTOCITY",
-  "SHIPTOSTATE",
-  "SHIPTOCOUNTRY",
-  "SHIPTOZIPCODE",
-  "SHIPTOPHONE",
-  "SHIPTOEMAIL",
-  "CARRIER",
-  "SERVICE",
-  "TOTALWEIGHT",
-  "SHIPMENTTYPE",
-  "DIMENSIONS",
-  "MATERIALID",
-  "HTSCODE",
+  "LOCATIONNAME",
+  "ITEMNO",
+  "PRODUCTNO",
   "DESCRIPTION",
-  "COUNTRYOFORIGIN",
-  "WEIGHT",
-  "LTLCLASS",
-  "NMFCNO",
-  "NOOFBOXES",
-  "WEIGHTUNIT",
-  "QTY",
-  "QTYUNIT",
-  "UNITVALUE",
+  "QUANTITY",
+  "UNITCOST",
+  "UNITWEIGHT",
+  "DIMENSION",
+  "HTSCODE",
   "ECCN",
-  "ITNNUMBER",
-  "FREIGHTCURRENCY"
+  "UN",
+  "CLASS",
+  "NMFC",
+  "COUNTRYOFORIGIN",
+  "EPC",
+  "CURRENCY",
+  "LICENSENO",
+  "UOM",
+  "UPLOADIMAGE",
+  "STATUS"
 ];
 
 ErrorfromExcel : boolean = false;
@@ -659,7 +639,7 @@ readExcelFile(file: File) {
       console.log(payload);
       this.costCenterDetails = payload;
       this.ErrorfromExcel = false;
-
+      this.filteredShipRequests = structuredData;   
     } else {
       console.error('No data found in the Excel file.');
     }
@@ -690,10 +670,171 @@ downloadTemplate() {
 
 costCenterDetails:any;
 userDetails : any;
+start: number = 0;
+end: number = 50;
 
-finishImport()
-{
-  
+handlePageRangeChange(event: { start: number, end: number }) {
+  this.start = event.start;
+  this.end = event.end;
+  this.applyFilter();
+}
+
+finishImport() {
+  // Check if filtered data is available and has been processed
+  if (!this.filteredShipRequests || this.filteredShipRequests.length === 0) {
+    console.error('No data available to import.');
+    return; // Early exit if there's no data
+  }
+  this.isFileData = true;  // Set flag to true when data comes from the file
+
+  // Dynamically extract required fields and types
+  const requiredMasterData = this.extractRequiredFields();
+
+  const transformedMasterData = this.filteredShipRequests.map(request => {
+    console.log(request)
+    return {
+      details: {
+        LocationId: this.xLocationId, 
+        ItemNo: String(request.ITEMNO), 
+        ProductNo: String(request.PRODUCTNO), 
+        Description: request.DESCRIPTION, 
+        Quantity: request.QUANTITY,
+        UnitCost: request.UNITCOST,
+        UnitWeight: request.UNITWEIGHT,
+        Dimension: request.DIMENSION,
+        HTSCode: String(request.HTSCODE),
+        ECCN: String(request.ECCN),
+        NMFC: String(request.NMFC),
+        CountryofOrigin: request.COUNTRYOFORIGIN,
+        Currency: request.CURRENCY,
+        UOM: request.UOM,
+        // IsActive: request.STATUS === 'Active' ? true : false
+      }
+    };
+  });
+
+  const payload = {
+    entityType:  this.ConfigKey, 
+    records: transformedMasterData, // The JSON data from the Excel file (formatted data)
+    validationRules: requiredMasterData, // Dynamically extracted required master data columns with types
+    // type: 'masters',  // Specify that this is master data
+    // configKey: this.ConfigKey,  // Include the config key for the current master
+    // userContext: this.userContext,  // Include user context if required
+    // locationId: this.xLocationId,  // Add location ID from cookie
+    // this.clickedSplitBtn
+  };
+
+  // Log the payload for debugging purposes
+  // console.log(this.filteredShipRequests)
+  // console.log('Payload to be sent:', payload);
+
+  // Make the API call to finish the import
+  this.xfservice.importMasterData(payload).subscribe(
+    (importResponse) => {
+      console.log('Import successful:', importResponse); 
+       // Extract successful records from the response
+       const successfulRecords = importResponse.successfulRecords.map((record) => {
+        try {
+          return JSON.parse(record); // Parse each record from string to JSON object
+        } catch (error) {
+          console.error('Error parsing record:', error);
+          return null; // Handle invalid records
+        }
+      }).filter(record => record !== null);
+
+      // After successful import, call postMasters to store data in the master
+      // this.xfservice.postMasters(this.ConfigKey, successfulRecords).subscribe(
+      //   (postResponse) => {
+          this.loadData();
+          this.applyFilter();
+        // },
+        // (postError) => {
+        //   console.error('Error posting data to master:', postError);
+        //   this.warningPopup.showWarning(postError?.error?.message || postError?.error);
+        // }
+      // );
+    },
+    (importError) => {
+      console.error('Import failed:', importError);
+      this.errorMessage = 'There was an issue importing the data. Please try again.';
+      this.ErrorfromExcel = true;
+    }
+  );
+  this.closeSidebar()
+}
+
+loadData(){
+  const payload = {
+    filters: {
+      "locationid": this.loadBasedOnLocation ? this.xLocationId : '',
+      "rowstart": 0,
+      "rowend": 50,
+    },
+  };
+  this.getMasterAPIService(payload);
+ this.resetFilter();
+}
+
+
+// Method to dynamically extract required fields and their types from formFieldSections
+extractRequiredFields() {
+  const requiredFields = [];
+
+  // Fields that need to be extracted
+  const fieldsToExtract = [
+    "Location ID",    
+    "ItemNo", 
+    "ProductNo", 
+    "Description", 
+    "Quantity", 
+    "UnitCost", 
+    "UnitWeight", 
+    "Dimension", 
+    "ECCN", 
+    "HTSCode", 
+    "NMFC", 
+    "Currency", 
+    "CountryofOrigin", 
+    "UOM"
+  ];
+
+  // Loop through formFieldSections to extract field names and their data types
+  this.formFieldSections.forEach(section => {
+    section.masterFormFields.forEach(field => {
+
+      // Skip "Upload Image" fields
+      if (field.type === 'imageUpload') {
+        return; // Skip this iteration
+      }
+
+      if (fieldsToExtract.includes(field.name)) {
+        let datatype;
+
+        // Handle different types of fields
+        if (field.type === 'dropdown') {
+          // For dropdown, check if the options are numbers or strings
+          datatype = field.options.length > 0 && typeof field.options[0].value === 'number' ? 'number' : 'string';
+        } else if (field.type === 'inputSwitch') {
+          // For inputSwitch, datatype is always boolean
+          datatype = 'boolean';
+        } else {
+          // Default: If it's text or number, use the respective type
+          datatype = field.type === 'text' ? 'string' : field.type;
+        }
+        // Include fields that are not disabled and are required (optional logic, can be adjusted)
+        if (!field.editDisable) {
+          requiredFields.push({
+            name: field.name, // Field name (key)
+            datatype: datatype,   // Field type (text, dropdown, etc.)
+            // maxLength: field.maxLength || null,  // Optional: Include maxLength if needed
+            // options: field.options || []         // Optional: Include options for dropdowns if any
+          });
+        }
+      }
+    });
+  });
+
+  return requiredFields;
 }
 
 valueLimitOnInputChange(field) {
@@ -907,8 +1048,8 @@ getMasterAPIService(payload){
             ...this.currentMaster?.thumbnailDetails,
             documentCountList:documentCountList,
           }
-          this.isDataLoaded = true;
           this.masterPageData=this.currentMasterDataBackup
+          this.isDataLoaded = true;   
         }
         this.cdr.detectChanges();
   });
