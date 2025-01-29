@@ -18,6 +18,7 @@ import { ColumnConfigService } from '../services/column-config-service';
 import { filter } from 'rxjs';
 import { ZIndexService } from '../services/zindex.service';
 import { CookieService } from 'ngx-cookie-service';
+import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 
 interface ModuleConfig {
   [key: string]: string[];
@@ -32,7 +33,9 @@ export class TrackShipmentComponent implements OnInit {
   @ViewChild('dt') dt: any;
   @ViewChild('ot') overlayPanel: OverlayPanel;
   @ViewChild('filterOverlay') filterOverlay: OverlayPanel;
+  @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
 
+  showSidebarOverlay:boolean = false;
   template: any;
   start: number = 0;
   end: number = 50;
@@ -613,6 +616,7 @@ export class TrackShipmentComponent implements OnInit {
 
   closeSidebar() {
     this.displaySidebar = false;
+    this.showSidebarOverlay = false;
     this.zIndexService.setZIndex(false);
     document.body.classList.remove('sidebar-visible');    // setTimeout(() => {
     //   this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
@@ -667,9 +671,11 @@ export class TrackShipmentComponent implements OnInit {
           });
         }
         this.displaySidebar = true;
+        this.showSidebarOverlay =true;
       },
       error: (err) => {
         console.error('Error fetching shipping status:', err);
+        this.warningPopup.showWarning('Failed to fetch shipping status details');
       }
     });
   }

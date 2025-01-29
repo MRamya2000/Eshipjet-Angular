@@ -111,30 +111,24 @@
 
   <footer class="footer pt-1 pb-1">
       <ng-container>
-        <div class="button-wrapper" >
+        <div class="button-wrapper" *ngIf="checkStatus != 'Cancelled'" >
           <div class="grid col-12 m-0 p-2 pr-3">
               <div class="col p-0"> 
                 <button class="validate-button" style="display: none;">{{"Save Profile" | translate }}</button>
                 <button class="validate-button" style="display: none;">{{"Shipment Confirmation" | translate }}</button>
                 <button class="validate-button" style="display: none;">{{"Hold" | translate }}</button>
               </div>
-              <div class="col p-0 text-center">
+              <div class="col p-0 text-center" *ngIf="!isShippedRecord">
                 <button class="btn-default-css btngetshipments" (click)="onFreightShopClick()">
                   {{"Get Shipping Rates" | translate }}
                 </button>
               </div>
               <div class="col p-0">
-                <button *ngIf="shipNowBtnFlag" (click)="onSubmit()" class="btn-default-css btnshpnow">{{"Ship Now" | translate }}</button>
+                <button *ngIf="shipNowBtnFlag && !isShippedRecord" (click)="onSubmit()" class="btn-default-css btnshpnow">{{"Ship Now" | translate }}</button>
                 <button (click)="saveShipment()" *ngIf = "checkStatus == 'Open' || !checkStatus" class="btn-default-css btnshpnow">{{saveShipmentBtnName | translate }}</button>
+                <button *ngIf="isShippedRecord && checkStatus != 'Cancelled'" (click)="ConfirmPopup()" class="btn-default-css btnshpnow">{{"Void" | translate }}</button>
               </div>
 
-          </div>
-        </div>
-        <div class="button-wrapper" *ngIf="isShippedRecord && checkStatus != 'Cancelled'">
-          <div class="grid col-12 m-0 p-2 pr-3">
-            <div class="col p-0" >
-              <button (click)="ConfirmPopup()" class="btn-default-css btnshpnow">{{"Void" | translate }}</button>
-            </div>
           </div>
         </div>
       </ng-container>

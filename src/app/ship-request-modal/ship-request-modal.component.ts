@@ -546,6 +546,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   disableAllFieldsFlag: boolean = false;
   disableOrderTypeFlag: boolean = false;
   isClearButtonEnable: boolean = false;
+  productSearchFilter: any;
   EuCountryList = [];
 
   RateALlConfigKey = 'rateall';
@@ -841,7 +842,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
       );
       // console.log(this.shipment);
       if (this.freightQuoteDataBind === undefined || this.freightQuoteDataBind === null) {
-        this.freightQuoteDataBind = structuredClone(this.freightQuoteCarrierData);
         // const defaultData = {
         //   ABF: { emails: ['support@abf.com', 'sales@abf.com'], phone: '111-111-1111' },
         //   DHL: { emails: ['support@dhl.com', 'info@dhl.com'], phone: '222-222-2222' },
@@ -1583,14 +1583,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
       );
       return false;
     }
-    if (!this.shipment.CarrierDetails.Carrier && type == 'shipNow') {
+    if (!this.shipment?.CarrierDetails?.Carrier && type == 'shipNow') {
       this.showError('Ship Method is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
       );
       return false;
     }
-    if (!this.shipment.CarrierDetails.ServiceName && type == 'shipNow') {
+    if (!this.shipment.CarrierDetails.ServiceName?.trim() && type == 'shipNow') {
       this.showError('Service Name is required.');
       this.loaderService.updateLoaderText(
         'Please wait....'
@@ -3055,7 +3055,9 @@ freightMailApprovalEmailCustomer: any = "customer@example.com";
 
     let payload: any = this.shipment;
     let packageClass = '';
-    let carrierName = payload?.CarrierDetails?.Carrier?.replace(/\s+/g, '');
+    let carrierName = typeof payload?.CarrierDetails?.Carrier === 'string' ? payload?.CarrierDetails?.Carrier?.replace(/\s+/g, '') : payload?.CarrierDetails?.Carrier.join(', ')?.replace(/\s+/g, '');
+     
+
 
     // Validate the data
     if (this.validateData(payload)) {
@@ -4337,6 +4339,7 @@ let getLabelURL = labelUrls[0];
           delete this.shipment?.HeaderInfo?.DocumentNumber;
           delete this.shipment?.shippingCharges;
           delete this.shipment?.shippingDocuments;
+          delete this.shipment?.Notes;
         }
         else if (this.parameterId > -1) {
           this.saveBtnFlag = false;
@@ -5057,4 +5060,18 @@ this.updateEmailStatus();
       });
   }
   
+  onProductSearchChange(){
+    if(this.productSearchFilter){
+      this.allProducts = this.allProducts.filter(item=> (
+      item?.ProductNo?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+      || (item?.Description?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+      || (item?.HTSCode?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+      || (item?.ECCN?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+      || (item?.ItemNo?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())      
+      );
+    }
+    else{
+      this.allProducts = this.Original_LocationMasterData.products;
+    }
+  }
 }

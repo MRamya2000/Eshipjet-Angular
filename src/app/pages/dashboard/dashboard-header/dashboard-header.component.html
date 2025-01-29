@@ -705,9 +705,8 @@
       <button *ngIf="!isrecentShipmentsBtn" 
   [disabled]="disableBtnConsolidation || isAPILoading"
   class="btn btnSaveCss me-0"
-  (click)="isConsolidated ? updateConsolidationDataAPI() : consolidate()"
->
-  {{ isConsolidated ? '{{"Update Consolidation" | translate }}' : '{{"Create Consolidation" | translate }}' }}
+  (click)="isConsolidated ? updateConsolidationDataAPI() : consolidate()">
+  {{ isConsolidated ? ("Update Consolidation" | translate) : ("Create Consolidation" | translate) }}
 </button>
 
     </div>

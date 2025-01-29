@@ -556,7 +556,7 @@ export class ShipNowComponent {
       this.warningPopup.showWarning('Please select Ship Method');
       return false;
     }
-    if (!formValues?.CarrierDetails?.ServiceName && type!='GetShippingRate' && type!='saveShipment') {
+    if (!formValues?.CarrierDetails?.ServiceName?.trim() && type!='GetShippingRate' && type!='saveShipment') {
       this.warningPopup.showWarning('Please select Service Name');
       return false;
     }
@@ -2241,6 +2241,9 @@ if (dashboardData?.ConsolidationId) {
     }
     if(saveShipmentFlag && ItemsData.length>0){
       payload.Items = ItemsData
+    }
+    if(this.selectedOrder?.shipment_id){
+      payload.shipment_id = this.selectedOrder.shipment_id
     }
    return payload
   }
