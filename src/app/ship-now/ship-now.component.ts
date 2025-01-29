@@ -1960,8 +1960,10 @@ private updateMinFreight() {
       let popupsData = this.additionalOptPopupData;
       let requiredSpecServices = {},reqAdditionalOptFormData = {...this.additionalOptionsFormData};
       Object.keys(popupsData).length && Object.keys(popupsData).forEach(rec=>{
-        if(this.additionalOptionsFormData?.[rec]){
-          requiredSpecServices[rec] = popupsData[rec];
+        if(this.additionalOptionsFormData.hasOwnProperty(rec)){
+          if(this.additionalOptionsFormData?.[rec]){
+            requiredSpecServices[rec] = popupsData[rec];
+          }
           delete reqAdditionalOptFormData[rec];
         }
       });

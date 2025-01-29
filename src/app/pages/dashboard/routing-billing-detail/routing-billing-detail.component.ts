@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, NgZone, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import fedExFields, { FedExPopupFieldActionItems,fedExRequirePopupfields } from "./additional-info-details-data/fedExFields";
-import upsFields, { UPSPopupFieldActionItems } from "./additional-info-details-data/upsFields";
+import upsFields, { UPSPopupFieldActionItems,upsRequirePopupfields } from "./additional-info-details-data/upsFields";
 import uspsFields from "./additional-info-details-data/uspsFields";
 import ltlGeneric from "./additional-info-details-data/ltlGeneric";
 import dhlFields from "./additional-info-details-data/dhlFields";
@@ -90,7 +90,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
     };
     this.popupValidation = {
       FedEx: fedExRequirePopupfields,
-      // UPS: fedExRequirePopupfields
+      UPS: upsRequirePopupfields
     }
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
