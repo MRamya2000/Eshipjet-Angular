@@ -545,7 +545,7 @@ this.existingThemes = updatedThemes;
  url :any;
  outageMessage : any;
   ngOnInit() { 
-    this.fetchPrinters();
+   // this.fetchPrinters();
     this.configService.getConfig().subscribe((config) => {
       this.outageMessage = config.outageMessage;
       console.log("outageMessage", this.outageMessage);

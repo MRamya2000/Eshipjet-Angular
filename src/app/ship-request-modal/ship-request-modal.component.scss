@@ -1787,9 +1787,13 @@ span.p-button-icon.pi.pi-times {
   margin: 0 auto; /* Center alignment */
 }
 
-.profileforFreitgt{
+.profileforFreitgt {
   padding: 20px !important;
   border-radius: 50% !important;
-  height: 55px !important;
-  width:fit-content !important;
+  height: 60px !important;
+  width: -moz-fit-content !important;
+  width: fit-content !important;
+  font-size: 12px;
+  font-weight: 800;
+  font-style: italic;
 }

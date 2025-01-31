@@ -629,10 +629,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private printService: PrintserviceService,
     private configService : ConfigService,
     private userContexts : UserDataService,
-    private http : HttpClient
+    private http : HttpClient,
 
   ) {
-
+   
     // Initialize with current date
   }
   printers : any; // Array to hold the list of printers
@@ -785,7 +785,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.HeaderInfo.ShipDate = this.datePipe.transform(currentDate, 'MM/dd/yyyy') || '';
       this.shipment.CarrierDetails.CostCenter = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.CostCenter || '';
       this.shipment.HeaderInfo.FeederSystem = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo || 'Ship Request / Label';
-      this.shipment.HeaderInfo.DocumentType = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Number';
+      this.shipment.HeaderInfo.DocumentType =  'Delivery Number';
 
       this.shipment.CarrierDetails.Carrier = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod || '';
       if (this.shipment?.CarrierDetails?.Carrier != '') {
@@ -808,6 +808,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     });
     this.loadAddressbook = true
   }
+  safeAttachmentUrl: SafeResourceUrl | null = null;
 
   getColumnConfiguration() {
     this.xfservice.getUserProfile(this.userId).subscribe((item) => {
@@ -816,6 +817,11 @@ export class ShipRequestModalComponent implements AfterContentInit {
     console.log( this.PrinterSelected);
     });
   }
+
+  isImage(url: string): boolean {
+    return /\.(jpeg|jpg|gif|png|bmp|webp)$/i.test(url);
+  }
+  
 
   freightSubmission: boolean = false;
   onOrderTypeChange(event: any): void {
@@ -943,7 +949,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.ServiceList = [];
     this.shipment.CarrierDetails.CostCenter = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.CostCenter || '';
     this.shipment.HeaderInfo.FeederSystem = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo || 'Ship Request / Label';
-    this.shipment.HeaderInfo.DocumentType = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Number';
+    this.shipment.HeaderInfo.DocumentType =  'Delivery Number';
     this.shipment.CarrierDetails.Carrier = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod || '';
     if (this.shipment?.CarrierDetails?.Carrier != '') {
       this.processChange(this.shipment.CarrierDetails.Carrier)
@@ -3410,7 +3416,9 @@ let getLabelURL = labelUrls[0];
     }
     this.displayLabel = true;
   }
-
+  sanitizeUrl(url: string): SafeResourceUrl {
+    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+  }
   private handleImageDocument(docName: string, contentType: string, encodedLabel) {
     if (docName) {
       this.safePdfUrl = docName;
@@ -3460,7 +3468,18 @@ let getLabelURL = labelUrls[0];
   //   this.refreshpage();
   // }
 
-
+  formatCarrierName(carrierName: string): string {
+    if (!carrierName) return '';
+  
+    // Generate abbreviation
+    const abbreviation = carrierName
+      .split(' ') // Split into words
+      .map(word => word.charAt(0)) // Take the first letter of each word
+      .join(''); // Join them together
+  
+    return `${abbreviation}`;
+  }
+  
   printDocument(docObject: string, docType: string) {
 
     if (docType === 'PDF') {
@@ -4565,6 +4584,7 @@ let getLabelURL = labelUrls[0];
     console.log('Note data received:', noteData);
     this.displaySidebarNotes = true;
     this.selectedRecordDetails = noteData;
+    this.shipment.CarrierDetails.Carrier = noteData.CarrierName;
     // Implement logic to update the parent state or display the note
   }
   handleFileDrop(event: DragEvent): void {
@@ -5151,7 +5171,7 @@ this.updateEmailStatus();
     this.shipment = this.shipment;
     // Filter the correct carrier from freightQuoteData using the CarrierName and the carrier from the CarrierDetails
     const carrier = this.shipment.freightQuoteData.find(c =>
-      c.CarrierName.trim().toLowerCase() === this.shipment.CarrierDetails.Carrier?.[0].toString().trim().toLowerCase()
+      c.CarrierName.trim().toLowerCase() === this.shipment.CarrierDetails.Carrier?.toString().trim().toLowerCase()
     );
   
     console.log(carrier);
@@ -5162,9 +5182,10 @@ this.updateEmailStatus();
       if (!Array.isArray(carrier.feedback.conversation)) {
         carrier.feedback.conversation = [];
       }
-      carrier.quoteStatus = "Clarification Provided to Carrier"
+      carrier.quoteStatus = "Submitted"
       // Push the new message entry to the conversation array
       carrier.feedback.conversation.push({
+        name:"Sothebys",
         role: "shipper", // assuming the role is always shipper
         message: this.shipperFeedback, // the feedback message from the shipper
         timestamp: new Date().toISOString(), // add the current timestamp
@@ -5174,12 +5195,12 @@ this.updateEmailStatus();
   
       // After updating the conversation, update the main shipment object
       this.shipment = { ...this.shipment };  // Trigger change detection by creating a shallow copy
-      this.shipment.HeaderInfo.QuoteStatus = "Clarification Provided to Carrier"
+      this.shipment.HeaderInfo.QuoteStatus = "Submitted"
       // Optionally, update any other feedback fields like clarifications or others here if required
       // carrier.feedback.clarifications = formData.clarifications; (example)
   
       console.log('Updated shipment:', this.shipment); // Log updated shipment for debugging
-      this.makeShipRequestUpdateCallforCustomerFeedback();
+      this.sendShipperClarificationsEmail();
     } else {
       console.error("Carrier not found or no feedback available.");
     }
@@ -5273,5 +5294,123 @@ this.updateEmailStatus();
       });
   }
 
+  sendShipperClarificationsEmail()
+  {
+ 
 
+        // Find the carrier object by CarrierName
+        const carrier = this.shipment.freightQuoteData.find(c => 
+          c.CarrierName.trim().toLowerCase() === this.shipment.CarrierDetails.Carrier?.toString().trim().toLowerCase()
+      );
+          console.log(carrier);
+          
+          this.customerApporvalEmailHTML = `
+<div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; padding: 20px; max-width: 600px; border: 1px solid #ddd; border-radius: 8px;">
+  <p style="font-size: 16px;">Dear <strong>${carrier.CarrierName}</strong>,</p>
+
+  <p>Thank you for reaching out regarding your shipment. We appreciate your cooperation in ensuring a smooth and efficient shipping process.</p>
+
+  <p>Based on the additional questions raised, please find the necessary clarifications below:</p>
+
+  <div style="background-color: #f8f9fa; padding: 15px; border-left: 4px solid #007bff; margin: 20px 0; font-size: 16px;">
+    <strong>Clarifications Required:</strong>  
+    <span style="color: red; font-weight: 600;">${carrier?.feedback?.clarifications}</span>
+  </div>
+
+  <p>Kindly review the above information and provide the required details at your earliest convenience. If you need further assistance, please do not hesitate to contact us.</p>
+
+  <!-- View Form Button -->
+  <p style="margin: 20px 0;">
+    <a 
+      href="${environment.frontBaseUrl}/freight-feedback-form?id=${this.shipment.id}&Carrier=${encodeURI(carrier.CarrierName)}&userType=Shipper" 
+      target="_blank"
+      style="padding: 10px 20px; font-size: 14px; color: white; background-color: #28a745; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block;">
+      Click here to view the form
+    </a>
+  </p>
+
+  <p>We appreciate your prompt attention to this matter and look forward to your response.</p>
+
+  <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ddd;" />
+
+  <p style="margin-top: 20px; font-size: 14px; color: #555;">
+    <strong>Shipping Department</strong><br>
+    eShipJet.ai, Inc.<br>
+    <strong>Phone:</strong> (888) 464-2306<br>
+    <strong>Email:</strong> <a href="mailto:info@eshipjet.ai" style="color: #007bff; text-decoration: none;">info@eshipjet.ai</a>
+  </p>
+</div>
+
+        `;
+        console.log(" this.customerApporvalEmailHTML", this.customerApporvalEmailHTML);
+    let dn = {
+      "HeaderInfo":{
+        "DocumentNumber" : this.shipment.HeaderInfo.DocumentNumber
+      }
+  }
+  let payload = {
+ 
+    "email" : carrier?.carrierEmail,
+    "body" : this.customerApporvalEmailHTML,
+    "emailType" : "Clarifications",
+    "data" : dn,
+    "attachmentUrl" : this.filetoAttach
+  }
+  this.shipNowService.freightSendMailNotification(payload).subscribe({
+    next: (response) => {
+      // console.log(response);
+      this.makeAPIcallforClarifications();
+    
+    },
+    error: (err) => {
+    },
+  });
+  }
+
+    makeAPIcallforClarifications() {
+      console.log(this.shipment);
+      this.shipment.HeaderInfo.CreatedDate = moment(this.shipment.CreatedDate, 'MM/DD/YYYY hh:mm:ss A').toISOString();
+      this.shipment.HeaderInfo.Status = "Submitted";
+      this.updateShipmentNotes('Carrier Requsted Clarifications');
+      this.xfservice.saveShipRequest(this.shipment).subscribe({
+        next: (response) => {
+          if (typeof response === 'string') {
+            response = JSON.parse(response);
+          }
+          const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+    
+          // Call the sendEmail method and wait for it to complete
+          this.showThankYouMessageClarifications();
+  
+    
+          if (response.id) {
+            // Optionally: Trigger additional actions if needed
+            // this.triggerMail(documentNo);
+          }
+        },
+        error: (err) => {
+          alert('Failed to save');
+        }
+      });
+    }
+  
+       showThankYouMessageClarifications() {
+          Swal.fire({
+            title: 'Thank You,Additional Information Sent To Carrier.',
+            text: 'Your Freight Quote has been successfully saved.',
+            icon: 'success',
+            showConfirmButton: false,
+            timer: 3000, // The popup will automatically close after 4 seconds
+            didClose: () => {
+              // Display the "closing in 5 seconds" message
+              this.closeShipScreen();
+            }
+          });
+        }
+
+        isAttachmentRefreshing = false;
+  // Update the feedback without triggering re-render of attachment
+  onFeedbackChange(value: string): void {
+    this.shipperFeedback = value;
+  }
 }

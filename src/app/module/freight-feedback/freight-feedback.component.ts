@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, Sanitizer } from '@angular/core';
 import { ShipRequestService } from './ship-request.service';
 import { ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -8,6 +8,7 @@ import html2canvas from "html2canvas";
 import moment from 'moment';
 import { environment } from 'src/environments/environment';
 import { HttpClient } from '@angular/common/http';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-freight-feedback',
@@ -25,7 +26,7 @@ export class FreightFeedbackComponent {
     { label: 'Approved', value: 'yes' },
     { label: 'Rejected', value: 'no' }
   ];
-  constructor(private shipRequestService: ShipRequestService,private route: ActivatedRoute,private fb: FormBuilder,private http : HttpClient ) { }
+  constructor(private shipRequestService: ShipRequestService,private route: ActivatedRoute,private fb: FormBuilder,private http : HttpClient,  private sanitizer: DomSanitizer, ) { }
   carrierToMap : any;
   selectedRowIndex: number | null = null;
   ngOnInit(): void { 
@@ -46,7 +47,7 @@ export class FreightFeedbackComponent {
         carrierQuoteID :['', [Validators.required, Validators.min(0)]],
         discountPercentage: ['', [Validators.required, Validators.min(0), Validators.max(100)]],
         shipperApproval: ['', Validators.required],
-        clarifications: ['']  // Add the clarifications field
+        clarifications: [[]]  // Add the clarifications field
       });
   
       // Subscribe to changes and perform calculations
@@ -181,14 +182,14 @@ export class FreightFeedbackComponent {
   onSubmit(): void {
     console.log(this.mockEvent.carrier);
     console.log(this.shipdata.freightQuoteData);
-
+    console.log("this.selectedRecordDetails",this.selectedRecordDetails);
     // Find the carrier object by CarrierName
     const carrier = this.shipdata.freightQuoteData.find(c => 
       c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
   );
       console.log(carrier);
       // Check if the carrier already has feedback and the quoteStatus is 'Received'
-    if (carrier &&  carrier && carrier.quoteStatus === 'Rejected' || carrier.quoteStatus === 'Received') {
+    if (carrier &&  carrier && carrier.quoteStatus === 'Rejected') {
       // If already submitted with 'Received' status, show SweetAlert and prevent submission
       Swal.fire({
         title: 'Form Already Submitted',
@@ -215,6 +216,7 @@ export class FreightFeedbackComponent {
     if(clarificationsValue === "")
     {
       this.shipdata.emailType = "Response";
+      console.log("this.shipdata",this.shipdata);
       this.makeAPIcalltoUpdate();
     }
     else{
@@ -238,28 +240,52 @@ export class FreightFeedbackComponent {
       );
           console.log(carrier);
           
-          this.customerApporvalEmailHTML = `
-          <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
-            <p>Dear Stotheby's,</p>
+        //   this.customerApporvalEmailHTML = `
+        //   <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+        //     <p>Dear Stotheby's,</p>
         
-            <p>We have reviewed the shipping details for your order and found that some clarifications are required in order to proceed with the shipment. Kindly review the details below and provide the necessary updates to ensure the smooth processing of your order.</p>
+        //     <p>We have reviewed the shipping details for your order and found that some clarifications are required in order to proceed with the shipment. Kindly review the details below and provide the necessary updates to ensure the smooth processing of your order.</p>
             
-            <p style="margin: 20px 0; font-size: 16px;">
-             <span>Clarifications : <span style="color:red,font-weight:600">${carrier?.feedback?.clarifications} </span></span>
-            </p>
+        //     <p style="margin: 20px 0; font-size: 16px;">
+        //      <span>Clarifications : <span style="color:red,font-weight:600">${carrier?.feedback?.clarifications} </span></span>
+        //     </p>
         
-            <p>If you have any questions or need further clarification, please don’t hesitate to reach out to us.</p>
+        //     <p>If you have any questions or need further clarification, please don’t hesitate to reach out to us.</p>
             
-            <p>Thank you for your cooperation and prompt attention to this matter.</p>
+        //     <p>Thank you for your cooperation and prompt attention to this matter.</p>
             
-            <p style="margin-top: 30px; font-size: 14px; color: #555;">
-              <strong>Shipping Department</strong><br>
-              eShipJet.ai, Inc.<br>
-              <strong>Phone:</strong> (888) 464-2306<br>
-              <strong>Email:</strong> <a href="mailto:info@eshipjet.ai" style="color: #007bff; text-decoration: none;">info@eshipjet.ai</a>
-            </p>
-          </div>
-        `;
+        //     <p style="margin-top: 30px; font-size: 14px; color: #555;">
+        //       <strong>Shipping Department</strong><br>
+        //       eShipJet.ai, Inc.<br>
+        //       <strong>Phone:</strong> (888) 464-2306<br>
+        //       <strong>Email:</strong> <a href="mailto:info@eshipjet.ai" style="color: #007bff; text-decoration: none;">info@eshipjet.ai</a>
+        //     </p>
+        //   </div>
+        // `;
+        this.customerApporvalEmailHTML = `
+  <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+    <p>Dear Stotheby's,</p>
+
+    <p>We have reviewed the shipping details for your order and found that some clarifications are required in order to proceed with the shipment. Kindly review the details below and provide the necessary updates to ensure the smooth processing of your order.</p>
+    
+    <p style="margin: 20px 0; font-size: 16px;">
+      <strong>Clarifications:</strong> 
+      <span style="color: red; font-weight: 600;">${carrier?.feedback?.clarifications}</span>
+    </p>
+
+    <p>If you have any questions or need further clarification, please don’t hesitate to reach out to us.</p>
+    
+    <p>Thank you for your cooperation and prompt attention to this matter.</p>
+
+    <p style="margin-top: 30px; font-size: 14px; color: #555;">
+      <strong>Shipping Department</strong><br>
+      eShipJet.ai, Inc.<br>
+      <strong>Phone:</strong> (888) 464-2306<br>
+      <strong>Email:</strong> <a href="mailto:info@eshipjet.ai" style="color: #007bff; text-decoration: none;">info@eshipjet.ai</a>
+    </p>
+  </div>
+`;
+
         console.log(" this.customerApporvalEmailHTML", this.customerApporvalEmailHTML);
     let dn = {
       "HeaderInfo":{
@@ -271,7 +297,8 @@ export class FreightFeedbackComponent {
     "email" : carrier?.carrierEmail,
     "body" : this.customerApporvalEmailHTML,
     "emailType" : "Clarifications",
-    "data" : dn
+    "data" : dn,
+    "attachmentUrl" : this.filetoAttach
   }
   this.shipRequestService.sendEmailtoFreightCarrier(payload).subscribe({
     next: (response) => {
@@ -292,14 +319,15 @@ export class FreightFeedbackComponent {
       c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
   );
 
-  if(formData.clarifications !== "")
+  if(carrier.feedback?.conversation.length === 0)
   {
-    data.HeaderInfo.QuoteStatus = "Sent for Clarifications"
+    data.HeaderInfo.QuoteStatus = "Submitted"
     if (carrier) {
+      console.log("carrier",carrier);
       // Update the feedback for the found carrier
    // Updating the feedback to include the conversation and attachments
   // Updating the feedback to include the conversation and attachments
-  carrier.quoteStatus = "Sent for Clarifications";
+  carrier.quoteStatus = "Submitted";
   carrier.feedback = {
     totalFreightCost: formData.publishedFreight,
     totalPublishedFreight: formData.publishedFreight,
@@ -313,6 +341,7 @@ export class FreightFeedbackComponent {
     conversation: [
       {
         role: "carrier",
+        name : carrier.CarrierName,
         message: formData.clarifications,
         timestamp: new Date().toISOString(),
         attachments: this.filetoAttach
@@ -320,12 +349,15 @@ export class FreightFeedbackComponent {
     ],
     attachments: this.filetoAttach || []
   };
+  
       // console.log('Updated Carrier:', carrier);
     } else {
       // console.log('Carrier not found');
     }
   }
   else{
+    let oldConversations = carrier.feedback.conversation;
+    console.log("oldConversations",oldConversations);
     if (carrier) {
       // Update the feedback for the found carrier
       data.HeaderInfo.QuoteStatus = "Received"
@@ -340,7 +372,8 @@ export class FreightFeedbackComponent {
         shipperApprovalStatus: formData.shipperApproval ,
         totalTransistDays : formData.transistDays,
         carrierQuoteID : formData.carrierQuoteID,
-        clarifications : "",     // Shipper approval status
+        clarifications: formData.clarifications,
+        conversation : oldConversations,     // Shipper approval status
       };
       
       // console.log('Updated Carrier:', carrier);
@@ -395,7 +428,7 @@ export class FreightFeedbackComponent {
   }
  isSelected: boolean = false;
   emailMessage: string = '';
-  data: any[] = []; // Replace 'any' with the specific type if known
+  data: any; // Replace 'any' with the specific type if known
 
   @Output() dataChange = new EventEmitter<any[]>(); // To send dynamic updates to the parent
   minPublishedFreight
@@ -518,7 +551,7 @@ export class FreightFeedbackComponent {
     // Show a success message after the form is saved
     showThankYouMessageClarifications() {
       Swal.fire({
-        title: 'Thank you for providing the Clarifications',
+        title: 'Additional Information Requirement Noted – Shipper Will Be Notified.',
         text: 'Your Freight Quote has been successfully saved.',
         icon: 'success',
         showConfirmButton: false,
@@ -812,6 +845,7 @@ console.log(this.shipdata.HeaderInfo.CreatedDate);
   makeAPIcallforClarifications() {
     console.log(this.shipdata);
     this.shipdata.HeaderInfo.CreatedDate = moment(this.shipdata.CreatedDate, 'MM/DD/YYYY hh:mm:ss A').toISOString();
+    this.shipdata.HeaderInfo.QuoteStatus = "Submitted";
     this.updateShipmentNotes('Carrier Requsted Clarifications');
     this.shipRequestService.saveShipRequest(this.shipdata).subscribe({
       next: (response) => {
@@ -867,4 +901,21 @@ console.log(this.shipdata.HeaderInfo.CreatedDate);
     //   this.isImageModalVisible = true;
     // }
 
+    formatCarrierName(carrierName: string): string {
+      if (!carrierName) return '';
+    
+      // Generate abbreviation
+      const abbreviation = carrierName
+        .split(' ') // Split into words
+        .map(word => word.charAt(0)) // Take the first letter of each word
+        .join(''); // Join them together
+    
+      return `${abbreviation}`;
+    }
+    isImage(url: string): boolean {
+      return /\.(jpeg|jpg|gif|png|bmp|webp)$/i.test(url);
+    }
+    sanitizeUrl(url: string): SafeResourceUrl {
+      return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+    }  
 }
