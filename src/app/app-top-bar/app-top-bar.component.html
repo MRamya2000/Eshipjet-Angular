@@ -362,7 +362,7 @@
       </div>
       <div class="col-12" *ngIf="silentPrintingEnabled">
         <label>{{ "Carrier Label Printer" | translate }}</label>
-        <p-dropdown optionValue="deviceId" [(ngModel)]="user['DefaultPrinter']" [options]="printers" id="DefaultPrinter"
+        <p-dropdown optionValue="deviceId" [(ngModel)]="user['DefaultPrinter']"  (onChange)="savePrinterToLocalStorage($event)" [options]="printers" id="DefaultPrinter"
           optionLabel="name" [filter]="true" appendTo="body"></p-dropdown>
       </div>                
     </div>

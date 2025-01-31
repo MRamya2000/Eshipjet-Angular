@@ -3238,12 +3238,10 @@ let labelUrls = response.shippingDocuments
 
 console.log(labelUrls);
 let getLabelURL = labelUrls[0];
-
+let printer = this.loadPrinterFromLocalStorage();
             let payload = {
-              "printerName": this.PrinterSelected,    // The name of the printer (as listed by the system)
-              "fileUrl": getLabelURL, // The URL of the file to be printed
-              "fileType": "pdf",            // File type (e.g., "pdf", "jpg", "png", etc.)
-              "printType": "Normal"         // Print type (e.g., "Normal", "Label", etc.)
+              "printerName": printer,    // The name of the printer (as listed by the system)
+              "fileUrl": getLabelURL, // The URL of the file to be printed    // Print type (e.g., "Normal", "Label", etc.)
             }            
             this.sendPrintRequest(payload);
           }
@@ -3345,6 +3343,16 @@ let getLabelURL = labelUrls[0];
   //     },
   //   });
   // }
+  DefaultPrinter : any;
+  loadPrinterFromLocalStorage(): void {
+    this.DefaultPrinter = localStorage.getItem('defaultPrinter') || "";
+    console.log("this.DefaultPrinter",this.DefaultPrinter);
+    return  this.DefaultPrinter;
+    // if (savedPrinterId) {
+    //   // Find the printer that matches the saved deviceId
+    //   this.DefaultPrinter = this.printers.find(printer => printer.deviceId === savedPrinterId) || null;
+    // }
+  }
   prepareAndSendShipRequest(response: any, givenStatus = '') {
     // console.log('Ship Request Response:', response);
 
