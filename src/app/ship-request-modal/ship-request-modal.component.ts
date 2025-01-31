@@ -597,6 +597,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   ]
   rateAllfinalColumns: any;
   freightQuoteCarrierData: any = [];
+  shipNowFlag: boolean = true;
   recieveRateAllColumns(rateAllData) {
     this.rateAllfinalColumns = structuredClone(rateAllData);
   }
@@ -820,8 +821,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
     if (event.value === "Freight Quote Order") {
       // Ensure the value matches an entry in costCenters
       this.shipment.CarrierDetails.CostCenter = "Warehouse Cost Center";
+      this.shipNowFlag = false;
     } else {
       this.shipment.CarrierDetails.CostCenter = null; // Reset or default value
+      this.shipNowFlag = true;
     }
   
     // Debug: Verify the updated value
@@ -1959,13 +1962,16 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.shipment.HeaderInfo.Status = 'Open';
       this.shipment.HeaderInfo.CreatedUser = this.userContext.body.user_id;
       this.shipment.HeaderInfo.ShipDate = this.updateShipDate(this.shipment); // Assign the formatted date
-      if (type === 'save') {
+      if (type === 'save' || type === 'save&close') {
         if (this.shipment.Packages && this.shipment.Packages.length > 0) {
           this.shipment.Packages = [];
           this.packAllItems(this.shipment, 'packall');
           this.shipment.Items = [];
         } else {
           this.makeShipRequestUpdateCall();
+        }
+        if(type == 'save&close'){
+          this.closeShipScreen();
         }
       }
       else {
@@ -1974,6 +1980,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         this.showSidebarOverlay = true;
       }
     }
+    
   }
 
   confirmDelete(rowIndex: number) {
@@ -2339,8 +2346,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   saveClose() {
-    this.Save('save');
-    this.closeShipScreen();
+    this.Save('save&close');
     // this.router.navigate(['/home/shiprequestmodal', 'COPY-' + shipRequest.id]);
     this.shipment.CompanyId = this.userContext?.companyId;
   }
@@ -4015,6 +4021,11 @@ let getLabelURL = labelUrls[0];
         this.saveBtnFlag = false;
         this.docNoDisplayFlag = true;
         this.disableAllFieldsFlag = false;
+        if (this.shipment.HeaderInfo.ShipmentType == "Business") {
+          this.businessCls = false;
+        } else {
+          this.businessCls = true;
+        }
       },
       error: (err) => {
 

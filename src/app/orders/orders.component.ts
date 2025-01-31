@@ -239,7 +239,7 @@ export class OrdersComponent {
       datatype: 'string',
     },
     {
-      header: 'Notes',
+      header: 'Shipment Wokflow',
       fieldName: 'Notes',
       fieldType: 'Textbox',
       editable: false,
@@ -1092,6 +1092,9 @@ searchFilter() {
           }
         );
       }
+      else {
+        this.filterHistoryShipment(searchTerm);
+      };
     }
     else {
       this.filterHistoryShipment(searchTerm);

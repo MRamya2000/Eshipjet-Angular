@@ -51,7 +51,6 @@
                 </ng-container>
               </div>
               <div *ngIf="col.fieldName === 'CarrierDetails.Carrier'" 
-              (click)="callParentOpenStatusbar(shipRequest)"
               class="carrier-container"
               style="display: flex; align-items: center; justify-content: space-between;">
            <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
@@ -419,3 +418,5 @@
 
 
 </p-sidebar>
+
+<div *ngIf="showSidebarOverlay" class="custom-overlay"></div>

@@ -17,6 +17,7 @@ export class ConfigTableComponent {
   @Output() rowClick = new EventEmitter<any>(); // EventEmitter to emit row data
 
   selectedRecordDetails: any;
+  showSidebarOverlay: boolean;
 
 onRowClick(rowData: any) {
   this.rowClick.emit(rowData); // Emit the selected row data
@@ -107,13 +108,14 @@ throw new Error('Method not implemented.');
 
 viewNotes(rowData)
 {
-this.zIndexService.setZIndex(true);
-this.displaySidebarNotes = true;
-this.selectedRecordDetails = rowData;
-if(!this.selectedRecordDetails?.Notes){
-  this.selectedRecordDetails.Notes = [];
-}
-this.selectedRecordDetails?.Notes.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  this.showSidebarOverlay = true;
+  this.zIndexService.setZIndex(true);
+  this.displaySidebarNotes = true;
+  this.selectedRecordDetails = rowData;
+  if(!this.selectedRecordDetails?.Notes){
+    this.selectedRecordDetails.Notes = [];
+  }
+  this.selectedRecordDetails?.Notes.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
 getValueFromPath(
@@ -285,6 +287,7 @@ getValueFromPath(
   {
     this.displaySidebarNotes = false;
     this.zIndexService.setZIndex(false);
+    this.showSidebarOverlay = false;
     this.currentNote = ''; // Clear the current note input
     this.selectedNoteType = null; // Reset the note type selection
   }

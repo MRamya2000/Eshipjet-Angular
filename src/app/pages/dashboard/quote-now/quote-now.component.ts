@@ -38,6 +38,7 @@ import {
 } from 'src/app/track-shipment/track-data/common-data';
 import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
 import { ThemeService } from 'src/app/theme.service';
+import { CookieService } from 'ngx-cookie-service';
 @Component({
   selector: 'app-quote-now',
   templateUrl: './quote-now.component.html',
@@ -327,6 +328,7 @@ export class QuoteNowComponent   {
   ConfigKey = 'batchship';
   loadAllTackStatusFlag: boolean;
   displayTrackStatusArray: any;
+  defaultLocationId: any;
 
   constructor(
     private router: Router,
@@ -345,6 +347,7 @@ export class QuoteNowComponent   {
     private sanitizer:DomSanitizer,
     private shipNowService : ShipNowService,
     private themeService: ThemeService,
+    private cookieService: CookieService,
 
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
@@ -1111,7 +1114,7 @@ export class QuoteNowComponent   {
   batchShipDetailsDropdown : any;
   Original_LocationMasterData
   carrierAccounts
-  carrierServices
+  carrierServices = []
   serviceNames
   currentTheme
   shipfromLocationData:any;
@@ -1301,15 +1304,34 @@ export class QuoteNowComponent   {
     console.log(this.userId);
     // this.locationData = this.storageService.getItem('data');
     // Call the service method to post the column conf
-    this.xfservice.getLocationMasterData().subscribe((data) => {
+    this.defaultLocationId = JSON.parse(this.cookieService.get('role'))?.LocationId;
+
+    // this.locationData = this.storageService.getItem('data');
+    // Call the service method to post the column conf
+    const payload = {
+      "locationid": this.defaultLocationId,
+      "formname":"shiprequest",
+      "type":"modules",
+      "defaultmodules": [
+        "location",
+        "erp",
+        "countrylist",
+        "shipmentstatuses",
+        "carrierconfiguration"
+      ]
+    }
+    this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
+    // this.xfservice.getLocationMasterData().subscribe((data) => {
      // this.updateFilterOptions(data);
       this.progressDetails.shipmentState = data.shipmentstatuses;
       this.isProgressDataAvl = true;
       this.locationData = data;
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
-      this.carrierAccounts = this.Original_LocationMasterData?.carrieraccounts;
-      this.carrierServices = this.Original_LocationMasterData?.carrierservices;
-      this.serviceNames = data.carrierservices
+      this.carrierAccounts = this.Original_LocationMasterData?.carrierconfiguration;
+      this.carrierAccounts.forEach((item)=>{
+      this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
+      });
+      this.serviceNames = this.carrierServices
       let locationData =   this.locationData.location.filter(x => x.LocationId === this.locationData.xLocationId)
       if(locationData != undefined)
       {

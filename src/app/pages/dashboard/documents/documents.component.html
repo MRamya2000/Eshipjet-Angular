@@ -14,9 +14,10 @@
       <ng-template pTemplate="body" let-product let-i="rowIndex">
         <tr>
           <td>{{ i + 1 }}</td>
-          <td>{{ product.docProvider ? product.docProvider.toUpperCase() : '{{"LABEL" | translate }}'  }}</td>
+          <td>{{ product.docProvider ? product.docProvider.toUpperCase() : ("LABEL" | translate)  }}</td>
           <td>{{ product.docType | uppercase  }}</td>
-          <td>{{ product.contentType.toUpperCase() === '{{"LABEL" | translate }}'  ? '{{"Carrier Label" | translate }}' : product.contentType| titlecase }}</td>
+          
+          <td> {{ product.contentType.toUpperCase() === ('LABEL' | translate) ? ('Carrier Label' | translate) : (product.contentType | titlecase) }}</td>
           <td>
             <span style="display: flex;align-items: center;justify-content: center;">
               <p-splitButton 

@@ -244,6 +244,7 @@ export class TrackScreenComponent {
     { status: 'In-Transit', image: 'assets/images/statusProgress.png' },
     { status: 'Shipped', image: 'assets/images/statusProgress.png' },
   ];
+  locationDetails: any[];
 
 
   constructor(
@@ -266,6 +267,7 @@ export class TrackScreenComponent {
           this.carrierServices=[...this.carrierServices,...item.carrierServices.filter(service=>service.IsActive)]
         }
         )
+      this.locationDetails = data.location;
     }
 
   });
@@ -274,6 +276,8 @@ export class TrackScreenComponent {
  ngOnChanges(changes: SimpleChanges): void {
   if (changes['shipment'] && changes['shipment'].currentValue) { 
     this.trackDetails = [];
+    this.shipment.HeaderInfo.LocationName = this.locationDetails.find(item => item?.LocationId ==  this.shipment?.HeaderInfo?.Location)?.LocationName;
+    this.shipment.ServiceName = this.carrierServices.find(item => item?.ServiceCode ==  this.shipment?.CarrierDetails?.ServiceName)?.ServiceName;
     this.shipment?.Packages?.forEach(item=>{
       const data = JSON.parse(JSON.stringify((this.shipment)));
       data.Packages = item;
