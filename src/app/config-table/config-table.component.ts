@@ -401,11 +401,13 @@ isSidebarVisible = false;
 sidebarData: any = null;
 freightQuoteData : any;
 shipmentData : any = [];
+showStatsData : any;
 openSidebar(rowData: any): void {
   // Logic to open the sidebar
   
   this.zIndexService.setZIndex(true);
   this.freightQuoteData = rowData.freightQuoteData;
+  this.showStatsData =  this.freightQuoteData.filter(x => x.quoteStatus === "Submitted" ||  x.quoteStatus === "Recieved");
   this.shipmentData = rowData;
   this.updateStatistics();
   this.sidebarData = rowData; // Pass relevant data to the sidebar
@@ -414,25 +416,27 @@ openSidebar(rowData: any): void {
 totalCarriers: number = 0;
 pendingEmails: number = 0;
 quotesSubmitted: number = 0;
+quotesRecieved: number = 0;
 quotesOpen: number = 0;
 statistics = [
-  { label: 'Total Carriers', value: this.totalCarriers, icon: 'pi pi-truck' },
-  { label: 'Pending Emails', value: this.pendingEmails, icon: 'pi pi-envelope' },
+  // { label: 'Total Carriers', value: this.totalCarriers, icon: 'pi pi-truck' },
+  // { label: 'Pending Emails', value: this.pendingEmails, icon: 'pi pi-envelope' },
+  { label: 'Quotes Open', value: this.quotesOpen, icon: 'pi pi-clock' },
   { label: 'Quotes Submitted', value: this.quotesSubmitted, icon: 'pi pi-check-circle' },
-  { label: 'Quotes Open', value: this.quotesOpen, icon: 'pi pi-clock' }
+  { label: 'Quotes Recieved', value: this.quotesRecieved, icon: 'pi pi-check-envelope' },
 ];
 
 updateStatistics(): void {
-  this.totalCarriers = this.freightQuoteData.length;
-  this.pendingEmails = this.freightQuoteData.filter(d => d.quoteStatus === 'Pending').length;
+  // this.totalCarriers = this.freightQuoteData.length;
+  // this.pendingEmails = this.freightQuoteData.filter(d => d.quoteStatus === 'Pending').length;
   this.quotesSubmitted = this.freightQuoteData.filter(d => d.quoteStatus === 'Submitted').length;
   this.quotesOpen = this.freightQuoteData.filter(d => d.quoteStatus === 'Open').length;
+  this.quotesRecieved = this.freightQuoteData.filter(d => d.quoteStatus === 'Recieved').length;
   // Update the statistics array with the new values
   this.statistics = [
-    { label: 'Total Carriers', value: this.totalCarriers, icon: 'pi pi-truck' },
-    { label: 'Pending Emails', value: this.pendingEmails, icon: 'pi pi-envelope' },
+    { label: 'Quotes Open', value: this.quotesOpen, icon: 'pi pi-clock' },
     { label: 'Quotes Submitted', value: this.quotesSubmitted, icon: 'pi pi-check-circle' },
-    { label: 'Quotes Open', value: this.quotesOpen, icon: 'pi pi-clock' }
+    { label: 'Quotes Recieved', value: this.quotesRecieved, icon: 'pi pi-check-envelope' },
   ];
 }
 statusClassMap: { [key: string]: string } = {

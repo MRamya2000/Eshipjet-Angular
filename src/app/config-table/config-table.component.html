@@ -394,24 +394,26 @@
 <!-- Detailed List -->
 <!-- Carrier List -->
 <div *ngIf="shipmentData" class="carrier-list animate__animated animate__fadeInRight">
-  <h4 class="carrier-title">Carrier Details</h4>
-  <div  (click)="callParentView(shipmentData)"  *ngFor="let carrier of shipmentData.freightQuoteData" class="carrier-card">
+  <h4 class="carrier-title">Freight Quotation Statuses</h4>
+  <div  (click)="callParentView(shipmentData)"  *ngFor="let carrier of showStatsData" class="carrier-card">
     <div class="carrier-header">
       <h5 class="carrier-name">{{ carrier.CarrierName }}</h5>
-      <span [ngClass]="statusClassMap[carrier.quoteStatus] || 'default-status'" class="quote-status">
-        {{ carrier.quoteStatus }}
-      </span>
+    
     </div>
     <div class="carrier-details">
       <div class="detail-item">
-        <i class="pi pi-envelope"></i> <strong>Email:</strong> {{ carrier.carrierEmail }}
+        <i class="pi pi-envelope"></i>{{ carrier.carrierEmail }}
       </div>
       <div class="detail-item">
-        <i class="pi pi-phone"></i> <strong>Phone:</strong> {{ carrier.carrierPhone }}
+        <i class="pi pi-phone"></i>{{ carrier.carrierPhone }}
       </div>
       <div class="detail-item">
-        <i class="pi pi-check"></i> <strong>Email Status:</strong> {{ carrier.emailStatus }}
+        <i class="pi pi-check-circle"></i>
+        <span [ngClass]="statusClassMap[carrier.quoteStatus] || 'default-status'" class="quote-status">
+          {{ carrier.quoteStatus }}
+        </span>
       </div>
+      
     </div>
   </div>
 </div>

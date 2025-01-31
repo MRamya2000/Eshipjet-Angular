@@ -541,11 +541,16 @@ this.existingThemes = updatedThemes;
   }
   
   
-
+  savePrinterToLocalStorage(event): void {
+    console.log(event);
+    if (event) {
+      localStorage.setItem('defaultPrinter', event.value);
+    }
+  }
  url :any;
  outageMessage : any;
   ngOnInit() { 
-    this.fetchPrinters();
+   // this.fetchPrinters();
     this.configService.getConfig().subscribe((config) => {
       this.outageMessage = config.outageMessage;
       console.log("outageMessage", this.outageMessage);
