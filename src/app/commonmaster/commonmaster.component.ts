@@ -139,7 +139,17 @@ export class CommonMasterComponent {
   // Flag to track whether data is from the file or the API
   isFileData: boolean = false;
   filteredShipRequests: any[] = [];  // Data from the file upload
-
+  start: number = 0;
+  end: number = 50;
+  refreshpaginatorFlag: boolean = true;
+  currentPage: number = 1;
+  totalRecords = 0;
+  pageSize: any;
+  totalPages: any;
+  rows: number;
+  totalRecordsPaginator: any;
+  totalRecordsTile: any;
+  
   constructor(
     private xfservice: ERPSHIPService,
     private userdata: UserDataService,
@@ -249,7 +259,8 @@ export class CommonMasterComponent {
         })
       });
       this.actionableDropdowns = [...actionableDropdowns];
-      this.loadData();
+      this.applyFilter();
+      this.resetFilter();
     });
   }
 
@@ -670,14 +681,7 @@ downloadTemplate() {
 
 costCenterDetails:any;
 userDetails : any;
-start: number = 0;
-end: number = 50;
 
-handlePageRangeChange(event: { start: number, end: number }) {
-  this.start = event.start;
-  this.end = event.end;
-  this.applyFilter();
-}
 
 finishImport() {
   // Check if filtered data is available and has been processed
@@ -708,7 +712,7 @@ finishImport() {
         CountryofOrigin: request.COUNTRYOFORIGIN,
         Currency: request.CURRENCY,
         UOM: request.UOM,
-        // IsActive: request.STATUS === 'Active' ? true : false
+        IsActive: request.STATUS === 'Active' ? true : false
       }
     };
   });
@@ -745,8 +749,8 @@ finishImport() {
       // After successful import, call postMasters to store data in the master
       // this.xfservice.postMasters(this.ConfigKey, successfulRecords).subscribe(
       //   (postResponse) => {
-          this.loadData();
           this.applyFilter();
+          // this.applyFilter();
         // },
         // (postError) => {
         //   console.error('Error posting data to master:', postError);
@@ -763,17 +767,17 @@ finishImport() {
   this.closeSidebar()
 }
 
-loadData(){
-  const payload = {
-    filters: {
-      "locationid": this.loadBasedOnLocation ? this.xLocationId : '',
-      "rowstart": 0,
-      "rowend": 50,
-    },
-  };
-  this.getMasterAPIService(payload);
- this.resetFilter();
-}
+// loadData(){
+//   const payload = {
+//     filters: {
+//       "locationid": this.loadBasedOnLocation ? this.xLocationId : '',
+//       "rowstart": this.start,
+//       "rowend": this.end
+//     },
+//   };
+//   this.getMasterAPIService(payload);
+//  this.resetFilter();
+// }
 
 
 // Method to dynamically extract required fields and their types from formFieldSections
@@ -795,7 +799,8 @@ extractRequiredFields() {
     "NMFC", 
     "Currency", 
     "CountryofOrigin", 
-    "UOM"
+    "UOM",
+    "IsActive"
   ];
 
   // Loop through formFieldSections to extract field names and their data types
@@ -991,22 +996,49 @@ resetFilter(){
   this.filteredLocationId=this.xLocationId;
 }
 
-applyFilter(){
+applyFilter(defaultFlag:boolean = false){
+  if(defaultFlag){ 
+    this.refreshpaginatorFlag = false;
+    this.start = 0;
+    this.end = 50;
+    this.currentPage = 1; // Reset current page
+    this.cdr.detectChanges();
+    this.refreshpaginatorFlag = true;
+    this.cdr.detectChanges();
+
+  }
+
   const payload = {
     filters: {
-      "locationid": this.filteredLocationId,
-      "rowstart": 0,
-      "rowend": 50,
+      "locationid": this.loadBasedOnLocation ? this.xLocationId : '',
+      "rowstart": this.start == 0 ? this.start : this.start - 1,
+      "rowend": this.end
     },
   };
  this.getMasterAPIService(payload)
- this.filterOverlay.hide();
-
+//  this.filterOverlay.hide();
 }
 
 getMasterAPIService(payload){
-  this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
-    let requiredMasterData = data.map(item=> item.details);
+  this.xfservice.getMasters(this.ConfigKey, payload).subscribe((responseData) => {
+    console.log(responseData)
+
+       // Extract pagination details from the response
+       this.totalRecordsPaginator = parseInt(responseData.totalRecords, 10); // Ensure it's a number
+       this.totalRecordsTile = this.totalRecordsPaginator;
+       const pageSize = responseData.pageSize;
+       const currentPage = responseData.currentPage;
+       const totalPages = responseData.totalPages;
+   
+       // Update pagination state based on the response
+      //  this.totalRecords = totalRecords;
+       this.pageSize = pageSize;
+       this.currentPage = currentPage;
+       this.totalPages = totalPages;
+
+       
+    let requiredMasterData = responseData.data.map(item=> item.details);
+    console.log(requiredMasterData)
       this.currentMasterDataBackup = requiredMasterData;
       if(this.currentMasterDataBackup != undefined)
         {
@@ -1027,31 +1059,39 @@ getMasterAPIService(payload){
             }
             
           });
-          let filterStr = this.currentMaster?.thumbNailFilter;
-          const totalCount=this.currentMasterDataBackup.length;
+          let filterStr = this.currentMaster?.thumbNailFilter; 
+          const totalCount = this.totalRecordsPaginator;
+         
           const activeCount = this.currentMasterDataBackup.filter(item => {
             let filterConfig = item?.hasOwnProperty(filterStr);
             filterConfig = filterConfig ? filterStr : 'status';
             return item?.[filterConfig];
           }).length;
+
           const inactiveCount = this.currentMasterDataBackup.filter(item => {
             let filterConfig = item?.hasOwnProperty(filterStr);
             filterConfig = filterConfig ? filterStr : 'status';
             return !item?.[filterConfig];
           }).length;
+
           const documentCountList = {
             [this.currentMaster.documentCountList?.total]: totalCount|| 0,
             [this.currentMaster.documentCountList?.active] : activeCount|| 0,
             [this.currentMaster.documentCountList?.inActive] : inactiveCount|| 0,
           }
+
+          console.log(documentCountList)
           this.thumbnailDetails={
             ...this.currentMaster?.thumbnailDetails,
             documentCountList:documentCountList,
           }
+          
           this.masterPageData=this.currentMasterDataBackup
+          console.log(this.masterPageData)
           this.isDataLoaded = true;   
+          this.cdr.detectChanges();
         }
-        this.cdr.detectChanges();
+        
   });
 }
   onKeyDownField(field:any = {}){
@@ -1094,6 +1134,13 @@ getMasterAPIService(payload){
   openImageModal(imageUrl: string): void {
     this.currentImageUrl = imageUrl;
     this.isImageModalVisible = true;
+  }
+
+  handlePageRangeChange(event: { start: number, end: number }) {
+    console.log('Page range changed:', event);  // Debugging log 
+    this.start = event.start;
+    this.end = event.end;
+    this.applyFilter();
   }
 }
 

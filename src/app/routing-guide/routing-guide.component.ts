@@ -506,8 +506,8 @@ export class RoutingGuideComponent {
 
 
   getMasterAPIService(payload) {
-    this.xfservice.getMasters('routingguide', payload).subscribe((data) => {
-      let requiredRoutingData = data.map(item => item.details);
+    this.xfservice.getMasters('routingguide', payload).subscribe((responseData) => {
+      let requiredRoutingData = responseData.data.map(item => item.details);
       this.requiredRoutingDataBackup = requiredRoutingData;
       if (this.requiredRoutingDataBackup != undefined) {
         this.requiredRoutingDataBackup.forEach((item: any) => {
