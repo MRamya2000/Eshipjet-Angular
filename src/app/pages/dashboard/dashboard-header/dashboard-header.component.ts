@@ -4617,7 +4617,6 @@ closeAndMapData()
               console.log("this.newObject",newObject);
               this.dataToPopulate =newObject;
               this.shipment = newObject;
-              this.isConsolidated = true; // Set flag to indicate consolidation is created
           
               this.form.get('selectedFilter')?.setValue(newObject.HeaderInfo['DocumentType']);
               this.form.get('searchTerm')?.setValue(newObject.HeaderInfo['ConsolidationId']);
@@ -4630,9 +4629,12 @@ closeAndMapData()
             this.sharedService.updateTrackingStatus(this.shipment?.HeaderInfo?.Status);
             this.sharedService.updateShipment(this.shipment);
             this.sharedService.updatefromURL('shiprequest');
-            this.updateConsolidationDataAPI();
+            if(this.consolidationShipRequests.length > 1){
+              this.isConsolidated = true; // Set flag to indicate consolidation is created
+              this.updateConsolidationDataAPI();
+              this.dataEmitter.emit(this.shipment);
+            }
 
-            this.dataEmitter.emit(this.shipment);
             //this.updateHeaderFormData(this.consolidationShipRequests);
             this.showConsolidationDialog = false;
               // this.shipments = newObject;
@@ -4694,14 +4696,16 @@ closeAndMapData()
       // Set the pickupDate and shipDate if available, otherwise clear them
       this.form.get('pickupDate')?.setValue(newObject.HeaderInfo['ShipDate'] ? new Date(newObject.HeaderInfo['ShipDate']) : null);
       this.form.get('shipDate')?.setValue(new Date());
-      this.isConsolidated = true; // Set flag to indicate consolidation is created
       this.shipment = newObject;
         // this.populateDataConsolidation(newObject)
     this.sharedService.updateTrackingStatus(this.shipment?.HeaderInfo?.Status);
     this.sharedService.updateShipment(this.shipment);
     this.sharedService.updatefromURL('shiprequest');
-    this.updateConsolidationDataAPI();
-    this.dataEmitter.emit(this.shipment);
+    if(this.consolidationShipRequests.length > 1){
+      this.isConsolidated = true; // Set flag to indicate consolidation is created
+      this.updateConsolidationDataAPI();
+      this.dataEmitter.emit(this.shipment);
+      }
     //this.updateHeaderFormData(this.consolidationShipRequests);
     this.showConsolidationDialog = false;
       // this.shipments = newObject;

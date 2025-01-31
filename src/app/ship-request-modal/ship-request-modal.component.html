@@ -819,7 +819,7 @@
                 <button type="button" *ngIf="businessCls && shipment?.HeaderInfo?.ShipmentType != 'Inter Branch' && !( shipment?.HeaderInfo?.ShipmentType == 'Personal' && thirdPartyFlag)" (click)="shippingRatesFreight()" class="ml-3 btn-get">{{ "Buy Shipping Label" | translate }}</button>
             </div>
             <div class="col p-0">
-                <p-button class="btnSave" (onClick)="SaveAndShip()">{{ "Ship now" | translate }}</p-button>
+                <p-button class="btnSave" *ngIf="shipNowFlag" (onClick)="SaveAndShip()">{{ "Ship now" | translate }}</p-button>
 
                 <p-splitButton *ngIf="saveBtnFlag" label="{{ 'Save' | translate}}" class="btnSave" (onClick)="Save('save')"
                     [model]="saveOptions" />{{ "Save" | translate }}

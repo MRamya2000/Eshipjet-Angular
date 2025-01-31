@@ -35,6 +35,7 @@ interface PackedItem {
   autopack: boolean;
   tracking: string;
   ItemsInfo: Array<{
+    totalQuantity: any;
     product: string;
     partialQuantity: number;
   }>;
@@ -1788,7 +1789,7 @@ if(!this.disableFieldsFlag){
             } else {
               // Process each item in ItemsInfo
               item.ItemsInfo.forEach(info => {
-                const product = this.products.find(p => p.product === info.product);
+                const product = this.products.find(p => p.product === info.product  && p.balanceQuantity < info.totalQuantity );
   
                 if (product) {
                   // Update quantities for an existing product
@@ -2996,7 +2997,8 @@ if(!this.disableFieldsFlag){
   processProducts(products: any[]): any[] {
     const result: any[] = [];
     products.forEach(product => {
-      const existingProduct = result.find(p => p.product === product.product);
+      const existingProduct = result.find(p => p.product === product.product
+         && p.partialQuantity < product.totalQuantity );
       if (existingProduct) {
         existingProduct.partialQuantity += product.partialQuantity;
       } else {

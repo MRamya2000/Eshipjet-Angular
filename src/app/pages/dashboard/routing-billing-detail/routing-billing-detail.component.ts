@@ -580,9 +580,12 @@ onFreightChange(){
   filterAdditionalOptionPopupData(){
     let actionItems = this.popupFieldActionItems[this.selectedCarrier],
         requiredData = {};
-    Object.keys(actionItems).forEach(rec=>{
-      requiredData[rec] = this.additionalOptionPopupData[rec];
-    });
-    this.additionalOptionPopupData = requiredData;
+    if(actionItems){
+      Object.keys(actionItems).forEach(rec=>{
+        requiredData[rec] = this.additionalOptionPopupData[rec];
+      });
+      this.additionalOptionPopupData = requiredData;
+    }
+    
   }
 }
