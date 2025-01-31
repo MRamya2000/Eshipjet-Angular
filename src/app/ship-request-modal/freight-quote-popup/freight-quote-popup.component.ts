@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { ThemeService } from 'ng2-charts';
 import { OverlayPanel } from 'primeng/overlaypanel';
@@ -12,7 +12,7 @@ import { ZIndexService } from 'src/app/services/zindex.service';
   templateUrl: './freight-quote-popup.component.html',
   styleUrls: ['./freight-quote-popup.component.scss'],
 })
-export class FreightQuotePopupComponent implements OnInit {
+export class FreightQuotePopupComponent implements OnInit ,OnChanges {
   isSelected: boolean = false;
   emailMessage: string = '';
   @Input() data: any[] = []; // Replace 'any' with the specific type if known
@@ -100,14 +100,27 @@ export class FreightQuotePopupComponent implements OnInit {
   selectAllChecked: boolean = false;
   ngOnInit() {
     // Check if all rows are selected and update selectAllChecked flag
-    this.selectAllChecked = this.data.every((row) => row.selected);
+   // this.selectAllChecked = this.data.every((row) => row.selected);
     console.log(this.specialInstructions);
-    console.log(this.data);
+    console.log("here in freight",this.data);
 
 
     // Log to verify the selection state
     // console.log('selectAllChecked onInit:', this.selectAllChecked);
   }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['data']) {
+      // Check if all rows are selected and update selectAllChecked flag
+      this.selectAllChecked = this.data.every((row) => row.selected);
+      console.log('Data changed:', this.data);
+    }
+  
+    if (changes['specialInstructions']) {
+      console.log('Special instructions changed:', this.specialInstructions);
+    }
+  }
+  
   
 // Update "Select All" checkbox state based on filtered columns
 updateSelectAllState() {
@@ -193,6 +206,7 @@ toggleSelectAll(isChecked: boolean) {
   // Emits the updated selected rows to the parent
   emitSelectedRows(): void {
     this.dataChange.emit(this.data);
+    console.log("here in freight",this.data);
   }
 
   onSend() {

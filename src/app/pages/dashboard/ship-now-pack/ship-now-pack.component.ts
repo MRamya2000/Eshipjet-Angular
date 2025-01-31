@@ -1091,9 +1091,12 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   phW
   phH
   phWe
+  rowindex 
   triggerWeightScaleAPI(rowIndex: number) {
+    rowIndex = rowIndex;
+    this.capturedRow = rowIndex;
     this.loaderService.show();
-    this.loaderService.updateLoaderText('Synchronizing with the machine, please hold...');
+    this.loaderService.updateLoaderText('Fetching Weight and Dims... Please wait.');
   
    
   
@@ -1107,6 +1110,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           }
   
           const measurement = response.measuredObjects?.[0];
+          console.log("measurement",measurement);
   
           // Check for measurement errors
           if (measurement?.errorCode !== 0) {
@@ -1118,7 +1122,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           const weight = response.weight;
           this.phWe = weight;
 
-          const length = measurement.length;
+          const length = measurement['length'];
           this.phL = length;
           const width = measurement.width;
           this.phW = width;
@@ -1128,13 +1132,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
   
           // Update the specific row in the packedItems array
-          this.packedItems[rowIndex].Weight = weight;
-          this.packedItems[rowIndex].dimension = `${length}X${width}X${height}`;
-  
-          // Update the data service
-          this.dataService.setPackingInfoData(this.packedItems);
-  
-          console.log('Updated packedItems:', this.packedItems);
+
   
           // Call transaction image API
           const referenceNumber = response?.transactionId;
@@ -1177,10 +1175,22 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   capturedRow : any;
   submitWeigt()
   {
+    // const weight = response.weight;
+    //       this.phWe = weight;
+
+    //       const length = measurement.length;
+    //       this.phL = length;
+    //       const width = measurement.width;
+    //       this.phW = width;
+
+    //       const height = measurement.height;
+    //       this.phH = height;
+
+  
     let rowIndex = this.capturedRow;
   //     // Update the specific row in the packedItems array
-      this.packedItems[rowIndex].Weight = "7.1";
-     this.packedItems[rowIndex].dimension = `${'15.6'}X${'13'}X${'6.8'}`;
+      this.packedItems[rowIndex].Weight = this.phWe;
+     this.packedItems[rowIndex].dimension = `${this.phL}X${this.phW}X${this.phH}`;
      this.packedItems[rowIndex].WeightUnits = "LBS";
 
      this.packedItems[rowIndex].dimensionUnits = "Inches";
