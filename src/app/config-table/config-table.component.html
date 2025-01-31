@@ -152,6 +152,8 @@
                   <!-- Display the appropriate icon based on the status -->
                   <img style="height: 18px; margin-left: 5px; cursor: pointer;" (click)="viewNotes(rowData)"
                     *ngIf="status === 'Open'" src="../../assets/icon/notes_icon_gray.png" alt="notes" />
+                    <img style="height: 18px; margin-left: 5px; cursor: pointer;" (click)="viewNotes(rowData)"
+                    *ngIf="status === 'Submitted'" src="../../assets/icon/notes_icon_gray.png" alt="notes" />
                   <img style="height: 22px; margin-left: 4px; cursor: pointer;" (click)="viewNotes(rowData)"
                     *ngIf="status === 'Cancelled'" src="../../assets/icon/notes_icon_red.png" alt="notes" />
                   <img style="height: 18px; margin-left: 5px; cursor: pointer;" (click)="viewNotes(rowData)"
@@ -394,11 +396,13 @@
 <!-- Detailed List -->
 <!-- Carrier List -->
 <div *ngIf="shipmentData" class="carrier-list animate__animated animate__fadeInRight">
-  <h4 class="carrier-title">Freight Quotation Statuses</h4>
-  <div  (click)="callParentView(shipmentData)"  *ngFor="let carrier of showStatsData" class="carrier-card">
+  <h4 class="carrier-title">Freight Quotation Status</h4>
+  <div  *ngFor="let carrier of showStatsData" class="carrier-card">
     <div class="carrier-header">
       <h5 class="carrier-name">{{ carrier.CarrierName }}</h5>
-    
+      <span [ngClass]="statusClassMap[carrier.quoteStatus] || 'default-status'" class="quote-status">
+        {{ carrier.quoteStatus }}
+      </span>
     </div>
     <div class="carrier-details">
       <div class="detail-item">
@@ -407,12 +411,15 @@
       <div class="detail-item">
         <i class="pi pi-phone"></i>{{ carrier.carrierPhone }}
       </div>
-      <div class="detail-item">
+      <div *ngIf="carrier.feedback.totalFreight != ''" class="detail-item">
+        <i class="pi pi-dollar"></i><span style="color:green;font-weight:800">USD {{ carrier.feedback.totalFreight.toFixed(2)}}</span>
+      </div>
+      <!-- <div class="detail-item">
         <i class="pi pi-check-circle"></i>
         <span [ngClass]="statusClassMap[carrier.quoteStatus] || 'default-status'" class="quote-status">
           {{ carrier.quoteStatus }}
         </span>
-      </div>
+      </div> -->
       
     </div>
   </div>

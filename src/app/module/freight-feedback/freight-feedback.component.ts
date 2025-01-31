@@ -47,7 +47,7 @@ export class FreightFeedbackComponent {
         carrierQuoteID :['', [Validators.required, Validators.min(0)]],
         discountPercentage: ['', [Validators.required, Validators.min(0), Validators.max(100)]],
         shipperApproval: ['', Validators.required],
-        clarifications: [[]]  // Add the clarifications field
+        clarifications: [""]  // Add the clarifications field
       });
   
       // Subscribe to changes and perform calculations
@@ -211,15 +211,17 @@ export class FreightFeedbackComponent {
     // }
   
     // Form is valid, proceed with the submission logic
-    this.updateCarrierFeedback(this.shipdata.freightQuoteData, this.mockEvent.carrier, this.freightForm.value, this.shipdata);
+   
     console.log(this.shipdata);
     if(clarificationsValue === "")
     {
+      this.updateCarrierFeedback(this.shipdata.freightQuoteData, this.mockEvent.carrier, this.freightForm.value, this.shipdata);
       this.shipdata.emailType = "Response";
       console.log("this.shipdata",this.shipdata);
       this.makeAPIcalltoUpdate();
     }
     else{
+      this.updateCarrierClarifications(this.shipdata.freightQuoteData, this.mockEvent.carrier, this.freightForm.value, this.shipdata);
       this.shipdata.emailType = "Clarifications";
       this.sendClarificationsEmail();
     }
@@ -264,17 +266,15 @@ export class FreightFeedbackComponent {
         // `;
         this.customerApporvalEmailHTML = `
   <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
-    <p>Dear Stotheby's,</p>
+    <p>Dear Sotheby's,</p>
 
-    <p>We have reviewed the shipping details for your order and found that some clarifications are required in order to proceed with the shipment. Kindly review the details below and provide the necessary updates to ensure the smooth processing of your order.</p>
+    <p>We have reviewed the shipping details for your order and found that some additional information is required in order to proceed with the shipment. Kindly review the details below and provide the necessary updates to ensure the smooth processing of your order.</p>
     
     <p style="margin: 20px 0; font-size: 16px;">
-      <strong>Clarifications:</strong> 
+      <strong>Additional Information:</strong> 
       <span style="color: red; font-weight: 600;">${carrier?.feedback?.clarifications}</span>
     </p>
 
-    <p>If you have any questions or need further clarification, please don’t hesitate to reach out to us.</p>
-    
     <p>Thank you for your cooperation and prompt attention to this matter.</p>
 
     <p style="margin-top: 30px; font-size: 14px; color: #555;">
@@ -318,15 +318,40 @@ export class FreightFeedbackComponent {
     const carrier = freightQuoteData.find(c => 
       c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
   );
-
-  if(carrier.feedback?.conversation.length === 0)
-  {
-    data.HeaderInfo.QuoteStatus = "Submitted"
+    let oldConversations = carrier.feedback.conversation;
+    console.log("oldConversations",oldConversations);
     if (carrier) {
-      console.log("carrier",carrier);
       // Update the feedback for the found carrier
-   // Updating the feedback to include the conversation and attachments
-  // Updating the feedback to include the conversation and attachments
+      data.HeaderInfo.QuoteStatus = "Received"
+      carrier.quoteStatus = "Received"
+      carrier.totalfreightcost = formData.publishedFreight * (1 - (formData.discountPercentage / 100));
+      carrier.feedback = {
+        totalFreightCost: formData.publishedFreight,          // Setting the freight cost
+        totalPublishedFreight: formData.publishedFreight,    // Assuming this is the same as the publishedFreight
+        totalDiscountPercentage: formData.discountPercentage, // Setting the discount percentage
+        totalFreight: formData.publishedFreight * (1 - (formData.discountPercentage / 100)), // Calculating the total freight after discount
+        customerApprovalStatus: formData.customerApproval,   // Customer approval status
+        shipperApprovalStatus: formData.shipperApproval ,
+        totalTransistDays : formData.transistDays,
+        carrierQuoteID : formData.carrierQuoteID,
+        clarifications: formData.clarifications,
+        conversation : oldConversations,     // Shipper approval status
+      };
+      
+      // console.log('Updated Carrier:', carrier);
+    }
+  }
+
+
+  
+  updateCarrierClarifications(freightQuoteData: any[], carrierName: string, formData: any,data : any): void {
+    // Find the carrier object by CarrierName
+   // const carrier = freightQuoteData.find(c => c.CarrierName === carrierName);
+    const carrier = freightQuoteData.find(c => 
+      c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
+  );
+  data.HeaderInfo.QuoteStatus = "Submitted"
+
   carrier.quoteStatus = "Submitted";
   carrier.feedback = {
     totalFreightCost: formData.publishedFreight,
@@ -350,40 +375,6 @@ export class FreightFeedbackComponent {
     attachments: this.filetoAttach || []
   };
   
-      // console.log('Updated Carrier:', carrier);
-    } else {
-      // console.log('Carrier not found');
-    }
-  }
-  else{
-    let oldConversations = carrier.feedback.conversation;
-    console.log("oldConversations",oldConversations);
-    if (carrier) {
-      // Update the feedback for the found carrier
-      data.HeaderInfo.QuoteStatus = "Received"
-      carrier.quoteStatus = "Received"
-      carrier.totalfreightcost = formData.publishedFreight * (1 - (formData.discountPercentage / 100));
-      carrier.feedback = {
-        totalFreightCost: formData.publishedFreight,          // Setting the freight cost
-        totalPublishedFreight: formData.publishedFreight,    // Assuming this is the same as the publishedFreight
-        totalDiscountPercentage: formData.discountPercentage, // Setting the discount percentage
-        totalFreight: formData.publishedFreight * (1 - (formData.discountPercentage / 100)), // Calculating the total freight after discount
-        customerApprovalStatus: formData.customerApproval,   // Customer approval status
-        shipperApprovalStatus: formData.shipperApproval ,
-        totalTransistDays : formData.transistDays,
-        carrierQuoteID : formData.carrierQuoteID,
-        clarifications: formData.clarifications,
-        conversation : oldConversations,     // Shipper approval status
-      };
-      
-      // console.log('Updated Carrier:', carrier);
-    } else {
-      // console.log('Carrier not found');
-    }
-  }
-   
-  
-
   }
   
 
@@ -846,6 +837,7 @@ console.log(this.shipdata.HeaderInfo.CreatedDate);
     console.log(this.shipdata);
     this.shipdata.HeaderInfo.CreatedDate = moment(this.shipdata.CreatedDate, 'MM/DD/YYYY hh:mm:ss A').toISOString();
     this.shipdata.HeaderInfo.QuoteStatus = "Submitted";
+    this.shipdata.HeaderInfo.Status = "Open"
     this.updateShipmentNotes('Carrier Requsted Clarifications');
     this.shipRequestService.saveShipRequest(this.shipdata).subscribe({
       next: (response) => {

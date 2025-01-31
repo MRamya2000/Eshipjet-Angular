@@ -2786,7 +2786,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
     this.freightMailApprovalMessage = `Dear ${this.shipment?.ShipTo?.CONTACT},
 
-We have received the shipping cost details from the carrier for your shipment and kindly request your review and approval to proceed.
+Here are the Freight Quotes recieved for your shipment from the carriers. We kindly request you to review and give your approval to proceed further.
     
 Please click here to review freight quotes
     
@@ -2802,9 +2802,7 @@ Email: info@eshipjet.ai`;
 this.customerApporvalEmailHTML = `
   <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
     <p>Dear ${this.shipment?.ShipTo?.CONTACT},</p>
-
-    <p>We have received the shipping cost details from the carrier for your shipment and kindly request your review and approval to proceed.</p>
-    
+        
     <p style="margin: 20px 0; font-size: 16px;">
        <a 
         href="${environment?.frontBaseUrl}/freight-feedback-form?id=${this.shipment?.id}&Carrier=${encodedCarrier}&userType=customer" 
@@ -4871,7 +4869,10 @@ updateShipRequest(details) {
         this.shipment.CarrierDetails.Carrier = row.CarrierName;
         row.quoteStatus = 'Approved';  // Update the quoteStatus to 'Submitted'
       }
-    
+    else{
+      this.shipment.CarrierDetails.Carrier = row.CarrierName;
+      row.quoteStatus = 'Approved';  // Update the quoteSt
+    }
     });
     this.shipment.HeaderInfo.QuoteStatus = "Approved";
     this.shipment.CarrierDetails.ServiceName = "Standard";
@@ -5204,6 +5205,8 @@ this.updateEmailStatus();
       // After updating the conversation, update the main shipment object
       this.shipment = { ...this.shipment };  // Trigger change detection by creating a shallow copy
       this.shipment.HeaderInfo.QuoteStatus = "Submitted"
+      this.shipment.HeaderInfo.Status = "Open"
+
       // Optionally, update any other feedback fields like clarifications or others here if required
       // carrier.feedback.clarifications = formData.clarifications; (example)
   
@@ -5316,13 +5319,13 @@ this.updateEmailStatus();
 <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; padding: 20px; max-width: 600px; border: 1px solid #ddd; border-radius: 8px;">
   <p style="font-size: 16px;">Dear <strong>${carrier.CarrierName}</strong>,</p>
 
-  <p>Thank you for reaching out regarding your shipment. We appreciate your cooperation in ensuring a smooth and efficient shipping process.</p>
+  <p>Thank you for reaching out. We appreciate your cooperation in ensuring a smooth and efficient shipping process.</p>
 
   <p>Based on the additional questions raised, please find the necessary clarifications below:</p>
 
   <div style="background-color: #f8f9fa; padding: 15px; border-left: 4px solid #007bff; margin: 20px 0; font-size: 16px;">
-    <strong>Clarifications Required:</strong>  
-    <span style="color: red; font-weight: 600;">${carrier?.feedback?.clarifications}</span>
+    <strong>Response:</strong>  
+    <span style="color: green; font-weight: 600;">${carrier?.feedback?.conversation[1].message}</span>
   </div>
 
   <p>Kindly review the above information and provide the required details at your earliest convenience. If you need further assistance, please do not hesitate to contact us.</p>
@@ -5378,7 +5381,7 @@ this.updateEmailStatus();
     makeAPIcallforClarifications() {
       console.log(this.shipment);
       this.shipment.HeaderInfo.CreatedDate = moment(this.shipment.CreatedDate, 'MM/DD/YYYY hh:mm:ss A').toISOString();
-      this.shipment.HeaderInfo.Status = "Submitted";
+      this.shipment.HeaderInfo.Status = "Open"
       this.updateShipmentNotes('Carrier Requsted Clarifications');
       this.xfservice.saveShipRequest(this.shipment).subscribe({
         next: (response) => {

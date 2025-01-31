@@ -407,7 +407,7 @@ openSidebar(rowData: any): void {
   
   this.zIndexService.setZIndex(true);
   this.freightQuoteData = rowData.freightQuoteData;
-  this.showStatsData =  this.freightQuoteData.filter(x => x.quoteStatus === "Submitted" ||  x.quoteStatus === "Recieved");
+  this.showStatsData =  this.freightQuoteData.filter(x => x.quoteStatus === "Submitted" ||  x.quoteStatus === "Received" || x.quoteStatus === "Sent for Customer Approval" || x.quoteStatus === "Approved" || x.quoteStatus === "Sent for Shipper Approval");
   this.shipmentData = rowData;
   this.updateStatistics();
   this.sidebarData = rowData; // Pass relevant data to the sidebar
@@ -425,18 +425,22 @@ statistics = [
   { label: 'Quotes Submitted', value: this.quotesSubmitted, icon: 'pi pi-check-circle' },
   { label: 'Quotes Recieved', value: this.quotesRecieved, icon: 'pi pi-check-envelope' },
 ];
-
+quoteApproved : any;
 updateStatistics(): void {
   // this.totalCarriers = this.freightQuoteData.length;
   // this.pendingEmails = this.freightQuoteData.filter(d => d.quoteStatus === 'Pending').length;
-  this.quotesSubmitted = this.freightQuoteData.filter(d => d.quoteStatus === 'Submitted').length;
+  this.quotesSubmitted = this.freightQuoteData.filter(d => d.quoteStatus === 'Submitted' || d.quoteStatus === 'Received' || d.quoteStatus === "Sent for Customer Approval" || d.quoteStatus ===  "Sent for Shipper Approval").length;
   this.quotesOpen = this.freightQuoteData.filter(d => d.quoteStatus === 'Open').length;
-  this.quotesRecieved = this.freightQuoteData.filter(d => d.quoteStatus === 'Recieved').length;
+  this.quotesRecieved = this.freightQuoteData.filter(d => d.quoteStatus === 'Received'  || d.quoteStatus === "Sent for Customer Approval" || d.quoteStatus ===  "Sent for Shipper Approval").length;
+  this.quoteApproved = this.freightQuoteData.filter(d => d.quoteStatus === 'Approved').length;
+
   // Update the statistics array with the new values
   this.statistics = [
-    { label: 'Quotes Open', value: this.quotesOpen, icon: 'pi pi-clock' },
+    
     { label: 'Quotes Submitted', value: this.quotesSubmitted, icon: 'pi pi-check-circle' },
-    { label: 'Quotes Recieved', value: this.quotesRecieved, icon: 'pi pi-check-envelope' },
+    { label: 'Quotes Recieved', value: this.quotesRecieved, icon: 'pi pi-check-circle' },
+    { label: 'Quote Approved', value: this.quoteApproved, icon: 'pi pi-check-circle' },
+
   ];
 }
 statusClassMap: { [key: string]: string } = {
