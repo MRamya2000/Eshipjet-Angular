@@ -97,8 +97,8 @@ export class CopilotPdfViewerComponent implements OnInit {
   fetchDocuments(): void {
     //  console.log('Fetching document...');
     this.isLoading = true;
-    const baseUrl = this.sharedPdfService.getBaseUrl();
-    this.previewUrl = `${baseUrl}${this.src}`;
+    // const baseUrl = this.sharedPdfService.getBaseUrl();
+    this.previewUrl = `${this.src}`;
     //  console.log('Preview URL set to:', this.previewUrl);
     this.isPdfDialogVisible = true;
   }

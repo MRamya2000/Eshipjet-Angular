@@ -820,7 +820,7 @@ export class CopilotComponent
     const link = document.createElement('a');
     link.href = this.copilotUtilityService.isBase64(previewUrl)
       ? previewUrl
-      : `${this.baseUrl}${previewUrl}`;
+      : `${previewUrl}`;
     link.download = filename; // Specify the filename for download
     link.click();
   }
@@ -1213,7 +1213,7 @@ export class CopilotComponent
     this.shipImageContent = {
       content: this.copilotUtilityService.isBase64(content.previewUrl)
         ? content.previewUrl
-        : `${this.baseUrl}${content.previewUrl}`,
+        : `${content.previewUrl}`,
       docType: content.docType?.trim(), // Remove whitespace
     };
   }
