@@ -6,6 +6,8 @@ import Swal from 'sweetalert2';
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas";
 import moment from 'moment';
+import { environment } from 'src/environments/environment';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-freight-feedback',
@@ -23,7 +25,7 @@ export class FreightFeedbackComponent {
     { label: 'Approved', value: 'yes' },
     { label: 'Rejected', value: 'no' }
   ];
-  constructor(private shipRequestService: ShipRequestService,private route: ActivatedRoute,private fb: FormBuilder ) { }
+  constructor(private shipRequestService: ShipRequestService,private route: ActivatedRoute,private fb: FormBuilder,private http : HttpClient ) { }
   carrierToMap : any;
   selectedRowIndex: number | null = null;
   ngOnInit(): void { 
@@ -44,7 +46,7 @@ export class FreightFeedbackComponent {
         carrierQuoteID :['', [Validators.required, Validators.min(0)]],
         discountPercentage: ['', [Validators.required, Validators.min(0), Validators.max(100)]],
         shipperApproval: ['', Validators.required],
-        clarifications: ['', Validators.required]  // Add the clarifications field
+        clarifications: ['']  // Add the clarifications field
       });
   
       // Subscribe to changes and perform calculations
@@ -77,7 +79,7 @@ export class FreightFeedbackComponent {
       });
     }
   }
-
+  selectedRecordDetails : any;
   fetchShipRequest(requestId: number): void {
     this.shipRequestService.getShipRequest(requestId).subscribe({
       next: (data) => {
@@ -94,11 +96,34 @@ export class FreightFeedbackComponent {
   })
   .filter(item => item.totalfreightcost !== "" && item.totalfreightcost !== undefined);
     this.carrierQuoteID =  this.data?.[0]?.feedback.carrierQuoteID || "ART2AA321";
+    const carrier = this.shipdata.freightQuoteData.find(c => 
+      c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
+  );
+      console.log(carrier);
+    this.selectedRecordDetails =  carrier;
       },
       error: (err) => {
         // console.error('Error fetching ship request:', err);
       }
     });
+  }
+
+  getRelativeTime(timestamp: string): string {
+    const now = new Date();
+    const time = new Date(timestamp);
+    const diffInSeconds = Math.floor((now.getTime() - time.getTime()) / 1000);
+    
+    if (diffInSeconds < 60) {
+      return `${diffInSeconds} seconds ago`;
+    } else if (diffInSeconds < 3600) {
+      return `${Math.floor(diffInSeconds / 60)} minutes ago`;
+    } else if (diffInSeconds < 86400) {
+      return `${Math.floor(diffInSeconds / 3600)} hours ago`;
+    } else if (diffInSeconds < 2592000) {
+      return `${Math.floor(diffInSeconds / 86400)} days ago`;
+    } else {
+      return time.toLocaleDateString(); // Default to full date if it's too old
+    }
   }
 
   moveCustomerApprovalToLast() {
@@ -163,7 +188,7 @@ export class FreightFeedbackComponent {
   );
       console.log(carrier);
       // Check if the carrier already has feedback and the quoteStatus is 'Received'
-    if (carrier &&  carrier && carrier.quoteStatus === 'Rejected') {
+    if (carrier &&  carrier && carrier.quoteStatus === 'Rejected' || carrier.quoteStatus === 'Received') {
       // If already submitted with 'Received' status, show SweetAlert and prevent submission
       Swal.fire({
         title: 'Form Already Submitted',
@@ -179,10 +204,10 @@ export class FreightFeedbackComponent {
     const clarificationsValue = this.freightForm.get('clarifications')?.value;
 
     // Check if the form is invalid, highlight fields if necessary
-    if (this.freightForm.invalid && clarificationsValue === "") {
-      this.higlight();
-      return; // Stop further execution if form is invalid
-    }
+    // if (this.freightForm.invalid && clarificationsValue === "") {
+    //   this.higlight();
+    //   return; // Stop further execution if form is invalid
+    // }
   
     // Form is valid, proceed with the submission logic
     this.updateCarrierFeedback(this.shipdata.freightQuoteData, this.mockEvent.carrier, this.freightForm.value, this.shipdata);
@@ -272,20 +297,29 @@ export class FreightFeedbackComponent {
     data.HeaderInfo.QuoteStatus = "Sent for Clarifications"
     if (carrier) {
       // Update the feedback for the found carrier
-      carrier.quoteStatus = "Sent for Clarifications"
-      carrier.totalfreightcost = formData.publishedFreight * (1 - (formData.discountPercentage / 100));
-      carrier.feedback = {
-        totalFreightCost: formData.publishedFreight,          // Setting the freight cost
-        totalPublishedFreight: formData.publishedFreight,    // Assuming this is the same as the publishedFreight
-        totalDiscountPercentage: formData.discountPercentage, // Setting the discount percentage
-        totalFreight: formData.publishedFreight * (1 - (formData.discountPercentage / 100)), // Calculating the total freight after discount
-        customerApprovalStatus: formData.customerApproval,   // Customer approval status
-        shipperApprovalStatus: formData.shipperApproval ,
-        totalTransistDays : formData.transistDays,
-        carrierQuoteID : formData.carrierQuoteID,
-        clarifications : formData.clarifications     // Shipper approval status
-      };
-      
+   // Updating the feedback to include the conversation and attachments
+  // Updating the feedback to include the conversation and attachments
+  carrier.quoteStatus = "Sent for Clarifications";
+  carrier.feedback = {
+    totalFreightCost: formData.publishedFreight,
+    totalPublishedFreight: formData.publishedFreight,
+    totalDiscountPercentage: formData.discountPercentage,
+    totalFreight: formData.publishedFreight * (1 - (formData.discountPercentage / 100)),
+    customerApprovalStatus: formData.customerApproval,
+    shipperApprovalStatus: formData.shipperApproval,
+    totalTransistDays: formData.transistDays,
+    carrierQuoteID: formData.carrierQuoteID,
+    clarifications: formData.clarifications,
+    conversation: [
+      {
+        role: "carrier",
+        message: formData.clarifications,
+        timestamp: new Date().toISOString(),
+        attachments: this.filetoAttach
+      }
+    ],
+    attachments: this.filetoAttach || []
+  };
       // console.log('Updated Carrier:', carrier);
     } else {
       // console.log('Carrier not found');
@@ -801,6 +835,36 @@ console.log(this.shipdata.HeaderInfo.CreatedDate);
       }
     });
   }
+  filetoAttach : any;
+    onImageUpload(event: Event,): void {
+      const input = event.target as HTMLInputElement;
+      if (input.files && input.files.length) {
+        const file = input.files[0];
+        const formData = new FormData();
+        formData.append('image', file);
   
+        // Make the API call to upload the image
+        this.http.post(`${environment.serviceapiUrl}/uploadImage`, formData).subscribe({
+          next: (response: any) => {
+            if (response?.message === "File uploaded successfully") {
+              this.filetoAttach= response.fileUrl; // Store the image URL
+          
+  
+             //   alert('Image uploaded successfully!');
+            }
+          },
+          error: (error) => {
+            console.error('Image upload failed', error);
+            alert('Image upload failed. Please try again.');
+          },
+        });
+      }
+    }
+    currentImageUrl: string | null = null; // URL of the current image to view
+  
+    // openImageModal(imageUrl: string): void {
+    //   this.currentImageUrl = imageUrl;
+    //   this.isImageModalVisible = true;
+    // }
 
 }

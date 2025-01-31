@@ -824,6 +824,7 @@ export class CopilotComponent
     link.download = filename; // Specify the filename for download
     link.click();
   }
+  
   userFeedback: string = ''; // Store user feedback
 
   downloadAll() {

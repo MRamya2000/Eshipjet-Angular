@@ -335,62 +335,79 @@
     </div>
   </div>
   <div class="row m-0">
-    <div class="col-6 ps-3 pe-0"> 
-        <div class="col-12">
-          <label>{{"First Name" | translate}}</label>
-          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['FirstName']" />
-        </div>
-        <div class="col-12">
-          <label>{{"Address Line 1" | translate}}</label>
-          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['AddressLine1']" />
-        </div>
-        <div class="col-12">
-          <label>{{"City" | translate}}</label>
-          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['City']" />
-        </div>
-        <div class="col-12">
-          <label>{{"Zip / Postal Code" | translate}}</label>
-          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['ZipCode']" />
-        </div>
-        <div class="col-12">
-          <label>{{"Phone No" | translate}}</label>
-          <input type="text" class='p-inputtext' phoneInput pInputText [(ngModel)]="user['Phone']" />
-        </div>
-        <div class="col-12">
-          <label>{{"Language" | translate}}</label>
-          <input type="text" class='p-inputtext' phoneInput pInputText [value]="getLanguageName(activeLanguage)" />
-        </div>
+    <div class="col-6 ps-3 pe-0">
+      <div class="col-12">
+        <label>{{ "First Name" | translate }}</label>
+        <input type="text" class="p-inputtext" pInputText [(ngModel)]="user['FirstName']" />
+      </div>
+      <div class="col-12">
+        <label>{{ "Address Line 1" | translate }}</label>
+        <input type="text" class="p-inputtext" pInputText [(ngModel)]="user['AddressLine1']" />
+      </div>
+      <div class="col-12">
+        <label>{{ "City" | translate }}</label>
+        <input type="text" class="p-inputtext" pInputText [(ngModel)]="user['City']" />
+      </div>
+      <div class="col-12">
+        <label>{{ "Zip / Postal Code" | translate }}</label>
+        <input type="text" class="p-inputtext" pInputText [(ngModel)]="user['ZipCode']" />
+      </div>
+      <div class="col-12">
+        <label>{{ "Phone No" | translate }}</label>
+        <input type="text" class="p-inputtext" phoneInput pInputText [(ngModel)]="user['Phone']" />
+      </div>
+      <div class="col-12">
+        <label>{{ "Language" | translate }}</label>
+        <input type="text" class="p-inputtext" phoneInput pInputText [value]="getLanguageName(activeLanguage)" />
+      </div>
+      <div class="col-12" *ngIf="silentPrintingEnabled">
+        <label>{{ "Carrier Label Printer" | translate }}</label>
+        <p-dropdown optionValue="deviceId" [(ngModel)]="user['DefaultPrinter']" [options]="printers" id="DefaultPrinter"
+          optionLabel="name" [filter]="true" appendTo="body"></p-dropdown>
+      </div>                
     </div>
+    
     <div class="col-6 pe-3">
-         <div class="col-12">
-          <label>{{"Last Name" | translate}}</label>
-          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['LastName']" />
-         </div>
-         <div class="col-12">
-          <label>{{"Address Line 2" | translate}}</label>
-          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['AddressLine2']" />
-         </div>
-         <div class="col-12">
-          <label>{{"State / Province" | translate}}</label>
-          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['State']" />
-         </div>
-         <div class="col-12">
-          <label for="country">{{"Country" | translate}}</label>
-          <p-dropdown optionValue="code" [(ngModel)]="user['Country']" [options]="countryList" id="country"
-            optionLabel="name" [filter]="true" #shipFromCountryDropdown  appendTo="body"
-            (onHide)="shipFromCountryDropdown.filterValue=''"></p-dropdown>
-         </div>
-         <div class="col-12">
-          <label>{{"Email" | translate}}</label>
-          <input type="text" class='p-inputtext' pInputText [(ngModel)]="user['Email']" />
-         </div>  
-         <div class="col-12">
-          <label>{{"Default Printer" | translate}}</label>
-          <p-dropdown optionValue="deviceId" [(ngModel)]="user['DefaultPrinter']" [options]="printers" id="DefaultPrinter"
-            optionLabel="name" [filter]="true" #shipFromCountryDropdown  appendTo="body"
-            (onHide)="shipFromCountryDropdown.filterValue=''"></p-dropdown>         </div>                
+      <div class="col-12">
+        <label>{{ "Last Name" | translate }}</label>
+        <input type="text" class="p-inputtext" pInputText [(ngModel)]="user['LastName']" />
+      </div>
+      <div class="col-12">
+        <label>{{ "Address Line 2" | translate }}</label>
+        <input type="text" class="p-inputtext" pInputText [(ngModel)]="user['AddressLine2']" />
+      </div>
+      <div class="col-12">
+        <label>{{ "State / Province" | translate }}</label>
+        <input type="text" class="p-inputtext" pInputText [(ngModel)]="user['State']" />
+      </div>
+      <div class="col-12">
+        <label for="country">{{ "Country" | translate }}</label>
+        <p-dropdown optionValue="code" [(ngModel)]="user['Country']" [options]="countryList" id="country"
+          optionLabel="name" [filter]="true" #shipFromCountryDropdown appendTo="body"
+          (onHide)="shipFromCountryDropdown.filterValue=''"></p-dropdown>
+      </div>
+      <div class="col-12">
+        <label>{{ "Email" | translate }}</label>
+        <input type="text" class="p-inputtext" pInputText [(ngModel)]="user['Email']" />
+      </div>  
+  
+      <!-- Silent Printing Toggle -->
+      <div class="col-12" style="padding: 12px;">
+        <label>{{ "Silent Printing" | translate }}</label>
+        <br>
+        <p-inputSwitch (onChange)="onSilentPrintingToggle()" [(ngModel)]="silentPrintingEnabled"></p-inputSwitch>
+      </div>
+  
+      <!-- Default Printer Dropdown (Shown Only When Silent Printing is Enabled) -->
+      <div class="col-12" *ngIf="silentPrintingEnabled">
+        <label>{{ "Carrier Document Printer" | translate }}</label>
+        <p-dropdown optionValue="deviceId" [(ngModel)]="user['DocumentPrinter']" [options]="printers" id="DocumentPrinter"
+          optionLabel="name" [filter]="true" appendTo="body"></p-dropdown>
+      </div>                
     </div>
+   
   </div>
+  
 
   <ng-template pTemplate="footer">
     <div class="p-d-flex footer-save-btn cancelbtn pt-2">

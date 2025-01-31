@@ -235,7 +235,7 @@
             </ng-template>
           </p-splitButton>
 
-          <p-splitButton *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Open' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Manager Approval Pending' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Customer Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Manager Approval' ||  shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Shipper Approval' ||  shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Clarifications') && 
+          <p-splitButton *ngIf="(shipRequest.HeaderInfo?.QuoteStatus === 'Open' || shipRequest.HeaderInfo?.QuoteStatus === 'Submitted' || shipRequest.HeaderInfo?.QuoteStatus === 'Received' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Manager Approval Pending' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Customer Approval' || shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Manager Approval' ||  shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Shipper Approval' ||  shipRequest.HeaderInfo?.QuoteStatus === 'Sent for Clarifications' || shipRequest.HeaderInfo?.QuoteStatus === 'Clarification Provided to Carrier') && 
                       shipRequest.isOpenStatus && 
                       shipRequest.HeaderInfo?.DocumentType === 'Freight Quote Order'" class="bg-none actionbtn"
             [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}" [style]="{float:'right'}" outlined

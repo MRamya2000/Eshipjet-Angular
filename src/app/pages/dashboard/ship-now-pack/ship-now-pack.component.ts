@@ -1087,6 +1087,10 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   //     }
   //   );
   // }
+  phL
+  phW
+  phH
+  phWe
   triggerWeightScaleAPI(rowIndex: number) {
     this.loaderService.show();
     this.loaderService.updateLoaderText('Synchronizing with the machine, please hold...');
@@ -1112,9 +1116,16 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   
           // Extract and map values if no errors
           const weight = response.weight;
+          this.phWe = weight;
+
           const length = measurement.length;
+          this.phL = length;
           const width = measurement.width;
+          this.phW = width;
+
           const height = measurement.height;
+          this.phH = height;
+
   
           // Update the specific row in the packedItems array
           this.packedItems[rowIndex].Weight = weight;
@@ -1129,21 +1140,21 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           const referenceNumber = response?.transactionId;
           console.log("referenceNumber",referenceNumber);
        //   const apiUrl = `https://api.ece.phdsolutions.ca/api/transactionimage/${referenceNumber}`;
-  
-          this.ShipNowService.getPHDSolutionImage(referenceNumber).subscribe(
-            (transactionResponse: any) => {
-              this.displayPHDSolution = true;
-              if (!transactionResponse?.image) {
-                this.showErrorPopup('No image data available for the selected transaction.');
-                return;
-              }
-              this.base64Image = transactionResponse.image; // Assign the base64 image string
-            },
-            (transactionError) => {
-              console.error('Error calling transaction image API:', transactionError);
-              this.showErrorPopup('Failed to retrieve transaction image. Please try again.');
-            }
-          );
+       this.ShipNowService.getPHDSolutionImage(referenceNumber).subscribe(
+        (transactionResponse: Blob) => {
+          this.displayPHDSolution = true;
+          const imageUrl = URL.createObjectURL(transactionResponse);
+          // Convert the Blob to base64
+        
+          // Start reading the blob as a Data URL (base64)
+          this.base64Image = imageUrl;
+        },
+        (transactionError) => {
+          console.error('Error calling transaction image API:', transactionError);
+          this.showErrorPopup('Failed to retrieve transaction image. Please try again.');
+        }
+      );
+      
         } catch (error) {
           console.error('Unexpected error occurred:', error);
           this.showErrorPopup('An unexpected error occurred. Please try again.');

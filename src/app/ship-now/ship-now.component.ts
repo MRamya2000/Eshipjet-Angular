@@ -1957,16 +1957,17 @@ private updateMinFreight() {
       returnLableFlag = (this.additionalOptionsFormData?.returnLabel && Object.keys(returnLabelPopupData).length) ? true : false;
       ShipmentLevelSpecialServices = {...additionalOptionsFormData};
       delete ShipmentLevelSpecialServices.returnLabel;
-      let popupsData = this.additionalOptPopupData;
-      let requiredSpecServices = {},reqAdditionalOptFormData = {...this.additionalOptionsFormData};
-      Object.keys(popupsData).length && Object.keys(popupsData).forEach(rec=>{
-        if(this.additionalOptionsFormData.hasOwnProperty(rec)){
-          if(this.additionalOptionsFormData?.[rec]){
-            requiredSpecServices[rec] = popupsData[rec];
-          }
-          delete reqAdditionalOptFormData[rec];
-        }
-      });
+      // let popupsData = this.additionalOptPopupData;
+      let requiredSpecServices = {},
+      reqAdditionalOptFormData = {...this.additionalOptionsFormData};
+      // Object.keys(popupsData).length && Object.keys(popupsData).forEach(rec=>{
+      //   if(this.additionalOptionsFormData.hasOwnProperty(rec)){
+      //     if(this.additionalOptionsFormData?.[rec]){
+      //       requiredSpecServices[rec] = popupsData[rec];
+      //     }
+      //     delete reqAdditionalOptFormData[rec];
+      //   }
+      // });
     if ((routingBillCarrierName == "FedEx" || routingBillCarrierName == 'UPS') && Object.keys(this.returnLabel).length) {
 
       if (this.additionalOptionsFormData?.returnLabel) {

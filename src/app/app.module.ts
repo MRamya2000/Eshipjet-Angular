@@ -200,7 +200,7 @@ import { ShippingManifestComponent } from './shipping-manifest/shipping-manifest
 import { FreightQuotePopupComponent } from './ship-request-modal/freight-quote-popup/freight-quote-popup.component';
 import { LanguageService } from './services/language.service';
 import { DialogService } from 'primeng/dynamicdialog';
-
+import { EditorModule } from 'primeng/editor';
 @NgModule({ 
   declarations: [
         AppComponent,
@@ -378,6 +378,7 @@ import { DialogService } from 'primeng/dynamicdialog';
         MatTooltipModule,
         CopilotComponent,
         ColorPickerModule,
+        EditorModule,
         
         // SharedModule,
         VirtualScrollerModule, MonacoEditorModule, ServiceWorkerModule.register('ngsw-worker.js', {

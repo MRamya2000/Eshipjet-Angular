@@ -628,7 +628,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private translatePipe : TranslatePipe,
     private printService: PrintserviceService,
     private configService : ConfigService,
-    private userContexts : UserDataService
+    private userContexts : UserDataService,
+    private http : HttpClient
 
   ) {
 
@@ -3708,7 +3709,7 @@ let getLabelURL = labelUrls[0];
   closeDisplayBuyPopup() {
     this.displaybuyPopup = false;
     this.showSidebarOverlay = false;
-
+    this.displaySidebarNotes = false;
     this.loaderService.updateLoaderText(
       'Please wait....'
     );
@@ -4560,7 +4561,24 @@ let getLabelURL = labelUrls[0];
     // this.selectedRows = updatedData;
     // this.freightQuoteDataBind = updatedData;
   }
-
+  handleNoteView(noteData: any): void {
+    console.log('Note data received:', noteData);
+    this.displaySidebarNotes = true;
+    this.selectedRecordDetails = noteData;
+    // Implement logic to update the parent state or display the note
+  }
+  handleFileDrop(event: DragEvent): void {
+    event.preventDefault();
+    const files = event.dataTransfer?.files;
+    if (files && files.length > 0) {
+      console.log('Files dropped:', files);
+      // Handle file upload logic here
+    }
+  }
+  allowFileDrag(event: DragEvent): void {
+    event.preventDefault();
+  }
+    
   async updateFreightQuoteData() {
     if (this.updatedFreightMethodData === undefined) {
       this.updatedFreightMethodData = this.freightQuoteDataBind;
@@ -4632,10 +4650,8 @@ let getLabelURL = labelUrls[0];
     let data = await this.makeShipRequestUpdateCallFreightMethod();
 
   }
-
-  get buttonText(): any {
-    if(this.shipment.freightQuoteData)
-    {
+  get buttonText(): string {
+    if (this.shipment?.freightQuoteData) {
       const selectedCarriers = this.shipment.freightQuoteData.filter(carrier => carrier.selected === true);
       const sentForClarificationsSelected = selectedCarriers.some(carrier => carrier.quoteStatus === 'Sent for Clarifications');
       if (sentForClarificationsSelected) {
@@ -4644,10 +4660,61 @@ let getLabelURL = labelUrls[0];
         return 'Submit to Carrier';
       }
     }
-   
+    return 'Submit to Carrier'; // Default text when freightQuoteData is undefined or empty
   }
   
+  displaySidebarNotes : boolean = false;
+  currentNote
+  selectedRecordDetails
+// Function to save current notes (could be connected to a service)
+saveNotes() {
+  if (this.currentNote.trim()) {
+    const newNote = {
+      date: new Date().toISOString(),
+      name: this.userContext.body.user_id,
+      notes: this.currentNote
+    };
+    this.selectedRecordDetails.Notes.unshift(newNote);
+    this.updateShipRequest(this.selectedRecordDetails)
+    this.closeSidebar();
+  } else {
+    this.warningPopup.showWarning('Please enter a note');
+  }
+}
+selectedNoteType
+closeSidebar()
+{
+  this.displaySidebarNotes = false;
+  this.zIndexService.setZIndex(false);
+  this.currentNote = ''; // Clear the current note input
+  this.selectedNoteType = null; // Reset the note type selection
+}
 
+
+
+updateShipRequest(details) {
+  if (this.ConfigKey != 'orders') {
+    this.xfservice.saveShipRequest(details).subscribe(
+      {
+        next: (response) => {
+        },
+        error: (err) => {
+          this.selectedRecordDetails.Notes.shift();
+          this.warningPopup.showWarning('Failed to save notes');
+        },
+      });
+  }
+  else if (this.ConfigKey == 'orders') {
+    this.shipNowService.sendShipRequestCarrier(details).subscribe({
+      next: (response) => {
+      },
+      error: (err) => {
+        this.selectedRecordDetails.Notes.pop();
+        this.warningPopup.showWarning('Failed to save notes');
+      },
+    });
+  }
+}
   async approveFreightQuoteData() {
     console.log("freightMailApprovalEmail", this.freightMailApprovalEmail);
     console.log("freightMailApprovalEmail", this.freightMailApprovalMessage);
@@ -5071,18 +5138,140 @@ this.updateEmailStatus();
       });
   }
   
-  onProductSearchChange(){
-    if(this.productSearchFilter){
-      this.allProducts = this.allProducts.filter(item=> (
-      item?.ProductNo?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
-      || (item?.Description?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
-      || (item?.HTSCode?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
-      || (item?.ECCN?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
-      || (item?.ItemNo?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())      
-      );
-    }
-    else{
-      this.allProducts = this.Original_LocationMasterData.products;
+  additionalFeedback
+  replyMessage
+
+  handleFileUpload(event)
+  {
+
+  }
+  shipperFeedback : any;
+  submitReply() {
+    console.log(this.shipment);
+    this.shipment = this.shipment;
+    // Filter the correct carrier from freightQuoteData using the CarrierName and the carrier from the CarrierDetails
+    const carrier = this.shipment.freightQuoteData.find(c =>
+      c.CarrierName.trim().toLowerCase() === this.shipment.CarrierDetails.Carrier?.[0].toString().trim().toLowerCase()
+    );
+  
+    console.log(carrier);
+  
+    // Check if carrier exists and has feedback to avoid errors
+    if (carrier && carrier.feedback) {
+      // Ensure feedback.conversation is initialized if not already an array
+      if (!Array.isArray(carrier.feedback.conversation)) {
+        carrier.feedback.conversation = [];
+      }
+      carrier.quoteStatus = "Clarification Provided to Carrier"
+      // Push the new message entry to the conversation array
+      carrier.feedback.conversation.push({
+        role: "shipper", // assuming the role is always shipper
+        message: this.shipperFeedback, // the feedback message from the shipper
+        timestamp: new Date().toISOString(), // add the current timestamp
+        attachments: this.filetoAttach  // check if there are any files to attach
+      });
+
+  
+      // After updating the conversation, update the main shipment object
+      this.shipment = { ...this.shipment };  // Trigger change detection by creating a shallow copy
+      this.shipment.HeaderInfo.QuoteStatus = "Clarification Provided to Carrier"
+      // Optionally, update any other feedback fields like clarifications or others here if required
+      // carrier.feedback.clarifications = formData.clarifications; (example)
+  
+      console.log('Updated shipment:', this.shipment); // Log updated shipment for debugging
+      this.makeShipRequestUpdateCallforCustomerFeedback();
+    } else {
+      console.error("Carrier not found or no feedback available.");
     }
   }
+  
+  
+  onProductSearchChange()
+  {
+    
+  }
+  getRelativeTime(timestamp: string): string {
+    const now = new Date();
+    const time = new Date(timestamp);
+    const diffInSeconds = Math.floor((now.getTime() - time.getTime()) / 1000);
+    
+    if (diffInSeconds < 60) {
+      return `${diffInSeconds} seconds ago`;
+    } else if (diffInSeconds < 3600) {
+      return `${Math.floor(diffInSeconds / 60)} minutes ago`;
+    } else if (diffInSeconds < 86400) {
+      return `${Math.floor(diffInSeconds / 3600)} hours ago`;
+    } else if (diffInSeconds < 2592000) {
+      return `${Math.floor(diffInSeconds / 86400)} days ago`;
+    } else {
+      return time.toLocaleDateString(); // Default to full date if it's too old
+    }
+  }
+  filetoAttach : any;
+  onImageUpload(event: Event,): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length) {
+      const file = input.files[0];
+      const formData = new FormData();
+      formData.append('image', file);
+
+      // Make the API call to upload the image
+      this.http.post(`${environment.serviceapiUrl}/uploadImage`, formData).subscribe({
+        next: (response: any) => {
+          if (response?.message === "File uploaded successfully") {
+            this.filetoAttach= response.fileUrl; // Store the image URL
+        
+
+           //   alert('Image uploaded successfully!');
+          }
+        },
+        error: (error) => {
+          console.error('Image upload failed', error);
+          alert('Image upload failed. Please try again.');
+        },
+      });
+    }
+  }
+
+
+
+  makeShipRequestUpdateCallforCustomerFeedback() {
+    console.log(this.shipment);
+    if (this.shipment.HeaderInfo.DocumentType === 'Freight Quote Order') {
+      this.shipment.SpecialServices = this.specialServicescheckboxes;
+      // if (this.updatedFreightMethodData) {
+      //   this.shipment.freightQuoteData = [...this.updatedFreightMethodData];
+
+      // }
+      // else {
+      //   this.shipment.freightQuoteData = this.freightQuoteDataBind;
+      // }
+      // this.shipment.HeaderInfo.QuoteStatus = 'Submmited';
+      // this.shipment.CarrierDetails.ServiceName = 'Standard';
+
+
+    }
+    this.updateShipmentNotes('Shipper Provided Feedback');
+    
+    this.xfservice.saveShipRequest(this.shipment).subscribe(
+      {
+        next: (response) => {
+          if (typeof response === 'string') {
+            response = JSON.parse(response)
+          }
+          const documentNo = response.DocumentNumber || response?.HeaderInfo?.DocumentNumber;
+          this.triggerMail(documentNo);
+          this.closeShipScreen();
+
+
+
+        },
+        error: (err) => {
+          this.warningPopup.showWarning('failed to save');
+
+        },
+      });
+  }
+
+
 }

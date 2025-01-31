@@ -644,7 +644,31 @@ export class ShipNowService {
     return this.http.post<any>(`${this.baseUrl}/freightNotification/send-email-updates`, payload, options);
   }
 
-  getPHDSolutionImage(ref): Observable<any> {
-    return this.http.get<any>(`https://api.ece.phdsolutions.ca/api/transactionimage/${ref}`);
+  // getPHDSolutionImage(ref): Observable<any> {
+  //   return this.http.get<any>(`https://api.ece.phdsolutions.ca/api/transactionimage/${ref}`);
+  // }
+
+  
+  // getPHDSolutionImage(ref) {
+  //   const url = `https://api.ece.phdsolutions.ca/api/transactionimage/${ref}`;
+  //   const token = 'G2AC|004AC11CA5A2F19555BFD9C17C84CD44E94EEF7C4197AF8E3743B3F5CBBF77F9'; // Replace with your actual token
+
+  //   const headers = new HttpHeaders({
+  //     'Authorization': `Bearer ${token}`
+  //   });
+
+  //   return this.http.get(url, { headers });
+  // }
+  getPHDSolutionImage(ref: string) {
+    const url = `https://api.ece.phdsolutions.ca/api/transactionimage/${ref}`;
+    const token = 'G2AC|004AC11CA5A2F19555BFD9C17C84CD44E94EEF7C4197AF8E3743B3F5CBBF77F9'; // Replace with your actual token
+  
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+  
+    return this.http.get(url, { headers, responseType: 'blob' });  // Set responseType to 'blob'
   }
+  
+
 }

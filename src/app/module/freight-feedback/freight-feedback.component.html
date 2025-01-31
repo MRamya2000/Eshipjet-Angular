@@ -454,20 +454,81 @@
 
           <div class="row">
             <div style="margin-bottom: 15px;">
-              <label for="clarifications" style="display: block; font-size: 14px; width: 400px;">Clarifications/Doubts Regarding the Order:</label>
+              <label for="clarifications" style="display: block; font-size: 14px; width: 400px;">
+                Clarifications/Doubts Regarding the Order:
+              </label>
               <textarea 
                 pInputText
                 id="clarifications" 
                 formControlName="clarifications"
                 (input)="checkClarifications()"
+
                 placeholder="Enter clarifications or doubts here..."
-                style="width: 100%; padding: 5px; font-size: 14px; border: 1px solid #156082; border-radius: 4px; height: 150px !important; font-size: 16px !important;"></textarea>
+                style="width: 100%; padding: 5px; font-size: 14px; border: 1px solid #156082; border-radius: 4px; height: 150px !important; font-size: 16px !important;">
+              </textarea>
+              <div style="margin-top: 10px;">
+                <label for="fileUpload" style="font-size: 14px;">Attach Files/Images:</label>
+                <input 
+                  type="file" 
+                  id="fileUpload" 
+                  multiple 
+                  (change)="onImageUpload($event)" 
+                   style="margin-top: 5px; font-size: 14px; border: 1px solid #156082; border-radius: 4px; padding: 5px;" />
+              </div>
             </div>
           </div>
+          
+          <section class="bg-white p-5 rounded-2xl shadow-lg mb-6">
+            <div class="flex items-center mb-4">
+              <i class="pi pi-question-circle text-blue-600 text-2xl mr-3"></i>
+              <h3 class="text-blue-600 font-semibold text-xl">Clarifications/Doubts</h3>
+            </div>
+            
+            <!-- Chat System -->
+            <div class="space-y-4 max-h-96 overflow-y-auto" id="chat-container" style="height:55vh !important">
+              <!-- Loop through the conversation array -->
+              <div *ngFor="let message of selectedRecordDetails.feedback.conversation" class="flex {{ message.role === 'carrier' ? 'justify-start' : 'justify-end' }}">
+                
+                <!-- Carrier/Shipper Profile Icon with Rounded Border -->
+                <div style="margin-top:1rem;" *ngIf="message.role === 'carrier'" class="profileforFreitgt rounded-full bg-blue-500 text-white flex items-center justify-center mr-3 border-2 border-white">
+                  {{ message.role === 'carrier' ? 'C' : 'S' }}
+                </div>
+                <div style="margin-top:1rem;"  *ngIf="message.role === 'shipper'" class="profileforFreitgt rounded-full bg-green-500 text-white flex items-center justify-center mr-3 border-2 border-white">
+                  {{ message.role === 'carrier' ? 'C' : 'S' }}
+                </div>
+          
+                <!-- Message Bubble -->
+                <div style="margin-top:1rem;width:25vw !important" class="max-w-xs p-4 rounded-lg {{ message.role === 'carrier' ? 'bg-gray-100 text-gray-700' : 'bg-blue-600 text-white' }} shadow-lg">
+                  <p style="word-wrap:break-word" class="text-sm">{{ message.message }}</p>
+                  <div *ngIf="message.attachments" class="w-16 h-16 bg-gray-200 rounded-md overflow-hidden">
+                      <i class="pi pi-paperclip text-sm"></i>
+                        <img [src]="message.attachments" alt="Attachment" class="object-cover w-full h-full" />
+                      </div>
+                  <!-- Display Attachments -->
+                  <div *ngIf="message.attachments.length > 0" class="mt-2">
+                    <div *ngFor="let attachment of message.attachments" class="flex items-center space-x-2">
+                      <i class="pi pi-paperclip text-sm"></i>
+          
+                      <!-- Display image files inline -->
+                      <div *ngIf="attachment.fileType.includes('image')" class="w-16 h-16 bg-gray-200 rounded-md overflow-hidden">
+                        <img [src]="attachment.url" alt="Attachment" class="object-cover w-full h-full" />
+                      </div>
+          
+                      <!-- Display other file types as clickable links -->
+                      <a *ngIf="!attachment.fileType.includes('image')" [href]="attachment.url" target="_blank" class="text-sm text-blue-500 hover:underline">{{ attachment.fileName }}</a>
+                    </div>
+                  </div>
+          
+                  <!-- Display timestamp in relative time format -->
+                  <p class="text-xs mt-2 text-gray-500">{{ getRelativeTime(message.timestamp) }}</p>
+                </div>
+              </div>
+            </div>
+          </section>
       
           <!-- Submit Buttons -->
           <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;">
-            <button type="submit" [disabled]="freightForm.invalid || !freightForm.get('clarifications').value" class="btn btnSaveCss">Submit</button>
+            <button type="submit" [disabled]="freightForm.invalid" class="btn btnSaveCss">Submit</button>
             <button type="button" (click)="onReject()" class="btn btnCancelCss">Reject</button>
           </div>
         </form>

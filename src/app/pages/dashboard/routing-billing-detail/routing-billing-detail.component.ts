@@ -282,7 +282,7 @@ onCarrierChange(event) {
       this.selectedCarrier = CarrierName;
       this.selectedCarrierData = this.detailsData[CarrierName] || [];
       this.additionalOptionPopupData = { ...this.popupFieldActionItems[CarrierName], ...this.additionalOptionPopupData };
-      this.filterAdditionalOptionPopupData();
+     // this.filterAdditionalOptionPopupData();
       this.additionalOptionsFormData = this.selectedCarrier == 'Blue Dart' ? {...this.additionalOptionsFormData,origin:'HYD'}:this.additionalOptionsFormData;
       if (Object.keys(this.returnLabel).length && this.returnLabel && this.returnLabel?.name == "returnLabel") {
         this.additionalOptionsFormData.returnLabel = this.returnLabel?.visible;
