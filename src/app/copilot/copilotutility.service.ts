@@ -381,8 +381,9 @@ export class CopilotUtilityService {
 
   async convertPdfToBase64(doc): Promise<any> {
     try {
-      const baseUrl = this.sharedPdfService.getBaseUrl();
-      let url = `${baseUrl}${doc}`;
+      // const baseUrl = this.sharedPdfService.getBaseUrl();
+      // let url = `${baseUrl}${doc}`;
+      let url = doc;
       const response = await fetch(url);
       if (!response.ok) {
         throw new Error('Failed to fetch PDF');
