@@ -1402,6 +1402,17 @@ console.log(response);
           return;
         }
       }
+      this.tabs.forEach((tab, index) => {
+        if(!tab.visible){
+          this.displayOrHideTab(index, false);
+          const availableTabIndex = this.tabs.findIndex(item=> item.visible == true);
+          this.onTabChange(availableTabIndex);
+        }
+        else{
+          this.displayOrHideTab(index, true);
+        }
+      });
+      this.cdr.detectChanges();
     }
   }
 
@@ -2010,6 +2021,7 @@ private updateMinFreight() {
         IsDutiable: IsDutiable ?? false,
         SONumber: additionalInfoData?.SONo ?? '',
         PONumber: additionalInfoData?.PONo ?? '',
+        InvoiceNo : additionalInfoData?.InvoiceNo ?? '',
         // Invoices : dashboardData?.Invoices ?? '',
         // IsConsolidation : dashboardData?.IsConsolidation ?? false,
         // ConsolidationId : dashboardData?.ConsolidationId ?? false,
@@ -2395,5 +2407,11 @@ if (dashboardData?.ConsolidationId) {
     return true;
   }
 
+  displayOrHideTab(tabIndex: number, displayTab: boolean): void {
+    const tabHeaders = document.querySelector(`#mat-tab-label-0-${tabIndex}`);
+    if (tabHeaders) {
+      (tabHeaders as HTMLElement).style.display = displayTab ? 'inherit' : 'none';
+    }
+  }
 
 }

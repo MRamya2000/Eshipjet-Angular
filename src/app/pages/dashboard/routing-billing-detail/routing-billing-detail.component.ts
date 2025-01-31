@@ -77,82 +77,7 @@ export class RoutingBillingDetailComponent implements OnChanges, OnInit {
     private defaultLocationService: DefaultLocationService,private freightService : ShippingChargesService,private zone: NgZone,private cd: ChangeDetectorRef,
     private sharedService: SharedService
 
-  ) {
-    this.todayDate = new Date();
-    this.detailsData = {
-      'UPS': upsFields,
-      'FedEx': fedExFields,
-      'USPS': uspsFields,
-      'YRC': ltlGeneric,
-      'DHL':dhlFields,
-      'Blue Dart':blueDartFields,
-      'Other': otherFields
-    };
-    this.popupValidation = {
-      FedEx: fedExRequirePopupfields,
-      UPS: upsRequirePopupfields
-    }
-    this.defaultLocationService.defaultLocation$.subscribe((data) => {
-      if (Object.keys(data).length > 0) {
-        this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
-        this.xLocationId = this.Original_LocationMasterData?.xLocationId;
-        this.countryOptions = this.Original_LocationMasterData.countrylist.map((item: any) => ({
-          label: item.name,
-          value: item.code,
-          currency: item.currency,
-        }));
-        this.carrierConfigurationData = this.Original_LocationMasterData?.carrierconfiguration?.filter((x: any) => x.LocationId == data['xLocationId']);
-        this.carrierData=this.carrierConfigurationData.map((item: any) => ({
-          CarrierName: item.CarrierName,
-          CarrierType: item.CarrierType,
-        }));
-        this.carrierData = this.sortByField(this.carrierData, 'CarrierName')
-        this.costCenter = this.Original_LocationMasterData?.costcenter;
-        this.allCarrierServicesData=[];
-        this.shipment.CarrierDetails.CostCenter = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.CostCenter ||'';
-        this.carrierConfigurationData.forEach(item=>
-          {
-            this.carrierAccounts.push({
-                  "LocationId": item?.LocationId,
-                  "CarrierName": item?.CarrierName,
-                  "Account": item?.Account || '',
-                  "UserId": item?.UserId || '',
-                  "Password": item?.Password || '',
-                  "AccessKey": item?.AccessKey || '',
-                  "MeterId": item?.MeterId || '',
-                  "IsActive": true,
-                  "id":'',
-                  "CarrierType": item?.CarrierType || '',
-
-              })
-              item.carrierServices.forEach(service=>{
-                service.CarrierName=item?.CarrierName
-              });
-              this.allCarrierServicesData=[...this.allCarrierServicesData,...item.carrierServices.filter(service=>service.IsActive)];
-          }
-          )
-        // this.selectedCarrierData = fedExFields;
-        // this.shipment.CarrierDetails.Carrier = this.carrierData.find((rec)=>rec.CarrierName == "FedEx");
-        if(this.shipment?.CarrierDetails){
-          if(!this.shipment?.CarrierDetails?.Carrier){
-          this.shipment.CarrierDetails.Carrier= this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod;
-          }
-        }
-        this.isConsLoaded = true
-        // Method to manually trigger ngOnChanges
-        const changes: SimpleChanges = {
-          shipment: {
-            previousValue: undefined,
-            currentValue: this.shipment,
-            firstChange: false,
-            isFirstChange: () => false
-          }
-        }
-        this.ngOnChanges(changes);
-      }
-
-    });
-  }
+  ) {}
   ngOnChanges(changes: SimpleChanges): void {
     console.log("this.shipment",this.shipment);
     if ((changes['shipment'] && this.shipment && this.isConsLoaded) || changes['shipFromData']) {
@@ -427,6 +352,7 @@ onFreightChange(){
   private carrierSubscription: Subscription;
 
   ngOnInit() {
+    this.loadMasterData();
     this.carrierSubscription = this.freightService.getShippingCarrierData().subscribe(
       (data) => {
         if (data) {
@@ -488,7 +414,6 @@ onFreightChange(){
     });
     this.thirdPartyFlag = false;
     this.shipment.CarrierDetails.PaymentType = this.paymentTypes[0];
-
   }
   getFormValues() {
     return this.shipment;
@@ -587,5 +512,82 @@ onFreightChange(){
       this.additionalOptionPopupData = requiredData;
     }
     
+  }
+
+  loadMasterData(){
+    this.todayDate = new Date();
+    this.detailsData = {
+      'UPS': upsFields,
+      'FedEx': fedExFields,
+      'USPS': uspsFields,
+      'YRC': ltlGeneric,
+      'DHL':dhlFields,
+      'Blue Dart':blueDartFields,
+      'Other': otherFields
+    };
+    this.popupValidation = {
+      FedEx: fedExRequirePopupfields,
+      UPS: upsRequirePopupfields
+    }
+    this.defaultLocationService.defaultLocation$.subscribe((data) => {
+      if (Object.keys(data).length > 0) {
+        this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
+        this.xLocationId = this.Original_LocationMasterData?.xLocationId;
+        this.countryOptions = this.Original_LocationMasterData.countrylist.map((item: any) => ({
+          label: item.name,
+          value: item.code,
+          currency: item.currency,
+        }));
+        this.carrierConfigurationData = this.Original_LocationMasterData?.carrierconfiguration?.filter((x: any) => x.LocationId == data['xLocationId']);
+        this.carrierData=this.carrierConfigurationData.map((item: any) => ({
+          CarrierName: item.CarrierName,
+          CarrierType: item.CarrierType,
+        }));
+        this.carrierData = this.sortByField(this.carrierData, 'CarrierName')
+        this.costCenter = this.Original_LocationMasterData?.costcenter;
+        this.allCarrierServicesData=[];
+        this.shipment.CarrierDetails.CostCenter = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.CostCenter ||'';
+        this.carrierConfigurationData.forEach(item=>
+          {
+            this.carrierAccounts.push({
+                  "LocationId": item?.LocationId,
+                  "CarrierName": item?.CarrierName,
+                  "Account": item?.Account || '',
+                  "UserId": item?.UserId || '',
+                  "Password": item?.Password || '',
+                  "AccessKey": item?.AccessKey || '',
+                  "MeterId": item?.MeterId || '',
+                  "IsActive": true,
+                  "id":'',
+                  "CarrierType": item?.CarrierType || '',
+
+              })
+              item.carrierServices.forEach(service=>{
+                service.CarrierName=item?.CarrierName
+              });
+              this.allCarrierServicesData=[...this.allCarrierServicesData,...item.carrierServices.filter(service=>service.IsActive)];
+          }
+          )
+        // this.selectedCarrierData = fedExFields;
+        // this.shipment.CarrierDetails.Carrier = this.carrierData.find((rec)=>rec.CarrierName == "FedEx");
+        if(this.shipment?.CarrierDetails){
+          if(!this.shipment?.CarrierDetails?.Carrier){
+          this.shipment.CarrierDetails.Carrier= this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod;
+          }
+        }
+        this.isConsLoaded = true
+        // Method to manually trigger ngOnChanges
+        const changes: SimpleChanges = {
+          shipment: {
+            previousValue: undefined,
+            currentValue: this.shipment,
+            firstChange: false,
+            isFirstChange: () => false
+          }
+        }
+        this.ngOnChanges(changes);
+      }
+
+    });
   }
 }
