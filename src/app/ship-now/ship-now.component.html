@@ -17,94 +17,94 @@
   
     <!-- Mat Tab Group -->
     <mat-tab-group
-      cdkDropList
-      cdkDropListOrientation="horizontal"
-      (cdkDropListDropped)="drop($event)"
-      class="example-drag-tabs"
-      [(selectedIndex)]="selectedTabIndex"
-      (selectedIndexChange)="onTabChange($event)"
-    >
-      <!-- Use ng-container to handle *ngIf condition -->
-      <ng-container *ngFor="let tab of tabs; let i = index">
-          <ng-container *ngIf="tab.content !== 'AutoPack' && tab.content !== 'AutoScan'">
-            <mat-tab  *ngIf="tab.header != 'Cartonization' && tab.header != 'Return Label'" >
-              <ng-template mat-tab-label>
-                <!-- Tab Label with Gear Icon -->
-                <span cdkDrag cdkDragPreviewClass="background" class="mat-tab-label">
-                  {{ tab.label | translate }}
-                </span>
-              </ng-template>
-              <!-- Wrap the content with a div to apply the animation -->
-         <!-- Wrap the content with a div to apply the animation -->
-         <div class="dynamicHeight fade-in" style="overflow: hidden !important">
-          <ng-container [ngSwitch]="tab.content">
-            <app-ship-to-from
-              *ngSwitchCase="'ship-to-from'"
-              [refreshFlag]="refreshFlag"
-              [shipment]="selectedOrder"
-            ></app-ship-to-from>
-            <app-routing-billing-detail
-              *ngSwitchCase="'routing-billing-detail'"
-              [refreshFlag]="refreshFlag"
-              [shipment]="selectedOrder"
-              [shipRates]="selectedShippingRate"
-              [returnLabel] = "returnLabel"
-              [shipFromData] = 'shipFromToForRouteAndBill'
-              (additionalOptPopupData) = "routeBillAddOptPopData($event)"
-              (additionalOptionsData) = "additionalOptionsFormDataEvt($event)"
-              [shpReqSpecialServiceType] = 'ShipmentSpecialServiceType'
-              (showWarning) = 'showRouteBillWarning($event)'
-            ></app-routing-billing-detail>
-            <!-- <p *ngSwitchCase="'additional-info'">
-              This tab contains Additional Info. This is some dummy text for the
-              Additional Info tab.
-            </p> -->
-            <app-additional-info
-            *ngSwitchCase="'additional-info'"
-            [refreshFlag]="refreshFlag"
-            [shipment]="selectedOrder"
-          ></app-additional-info>
-  
-            
-  
-            <app-ship-now-pack
-              *ngSwitchCase="'ship-now-pack'"
-              [refreshFlag]="refreshFlag"
-              [shipment]="selectedOrder"
-              [Cartonization]="cartonizationValue"
-            ></app-ship-now-pack>
-            <app-international-details
-              [refreshFlag]="refreshFlag"
-              [shipment]="selectedOrder"
-              *ngSwitchCase="'international-details'"
-            ></app-international-details>
-            <app-documents
-              [refreshFlag]="refreshFlag"
-              [shipment]="selectedOrder"
-              *ngSwitchCase="'documents'"
-            ></app-documents>
-            <app-charges
-              [refreshFlag]="refreshFlag"
-              [shipment]="selectedOrder"
-              *ngSwitchCase="'charges'"
-            ></app-charges>
-            <app-track-screen
-            [refreshFlag]="refreshFlag"
-            [shipment]="selectedOrder"
-            *ngSwitchCase="'track'"
-          ></app-track-screen>
-            <p *ngSwitchCase="'dg'">
-             {{ "This tab includes Dangerous Goods (DG) details. This is some dummy
-              text for the DG tab." | translate }}
-            </p>
-          </ng-container>
-    
-        </div>
-    
-            </mat-tab>
-          </ng-container>
+    cdkDropList
+    cdkDropListOrientation="horizontal"
+    (cdkDropListDropped)="drop($event)"
+    class="example-drag-tabs"
+    [(selectedIndex)]="selectedTabIndex"
+    (selectedIndexChange)="onTabChange($event)"
+  >
+    <!-- Use ng-container to handle *ngIf condition -->
+    <ng-container *ngFor="let tab of tabs; let i = index">
+      <ng-container *ngIf="tab.content !== 'AutoPack' && tab.content !== 'AutoScan'">
+        <mat-tab *ngIf="tab.header != 'Cartonization' && tab.header != 'Return Label'" >
+          <ng-template mat-tab-label>
+            <!-- Tab Label with Gear Icon -->
+            <span cdkDrag cdkDragPreviewClass="background" class="mat-tab-label">
+              {{ tab.label | translate }}
+            </span>
+          </ng-template>
+          <!-- Wrap the content with a div to apply the animation -->
+     <!-- Wrap the content with a div to apply the animation -->
+     <div class="dynamicHeight fade-in" style="overflow: hidden !important">
+      <ng-container [ngSwitch]="tab.content">
+        <app-ship-to-from
+          *ngSwitchCase="'ship-to-from'"
+          [refreshFlag]="refreshFlag"
+          [shipment]="selectedOrder"
+        ></app-ship-to-from>
+        <app-routing-billing-detail
+          *ngSwitchCase="'routing-billing-detail'"
+          [refreshFlag]="refreshFlag"
+          [shipment]="selectedOrder"
+          [shipRates]="selectedShippingRate"
+          [returnLabel] = "returnLabel"
+          [shipFromData] = 'shipFromToForRouteAndBill'
+          (additionalOptPopupData) = "routeBillAddOptPopData($event)"
+          (additionalOptionsData) = "additionalOptionsFormDataEvt($event)"
+          [shpReqSpecialServiceType] = 'ShipmentSpecialServiceType'
+          (showWarning) = 'showRouteBillWarning($event)'
+        ></app-routing-billing-detail>
+        <!-- <p *ngSwitchCase="'additional-info'">
+          This tab contains Additional Info. This is some dummy text for the
+          Additional Info tab.
+        </p> -->
+        <app-additional-info
+        *ngSwitchCase="'additional-info'"
+        [refreshFlag]="refreshFlag"
+        [shipment]="selectedOrder"
+      ></app-additional-info>
+
+        
+
+        <app-ship-now-pack
+          *ngSwitchCase="'ship-now-pack'"
+          [refreshFlag]="refreshFlag"
+          [shipment]="selectedOrder"
+          [Cartonization]="cartonizationValue"
+        ></app-ship-now-pack>
+        <app-international-details
+          [refreshFlag]="refreshFlag"
+          [shipment]="selectedOrder"
+          *ngSwitchCase="'international-details'"
+        ></app-international-details>
+        <app-documents
+          [refreshFlag]="refreshFlag"
+          [shipment]="selectedOrder"
+          *ngSwitchCase="'documents'"
+        ></app-documents>
+        <app-charges
+          [refreshFlag]="refreshFlag"
+          [shipment]="selectedOrder"
+          *ngSwitchCase="'charges'"
+        ></app-charges>
+        <app-track-screen
+        [refreshFlag]="refreshFlag"
+        [shipment]="selectedOrder"
+        *ngSwitchCase="'track'"
+      ></app-track-screen>
+        <p *ngSwitchCase="'dg'">
+         {{ "This tab includes Dangerous Goods (DG) details. This is some dummy
+          text for the DG tab." | translate }}
+        </p>
       </ng-container>
-    </mat-tab-group>
+
+    </div>
+
+        </mat-tab>
+      </ng-container>
+    </ng-container>
+  </mat-tab-group>
   </div>
   
   <!-- tab-view.component.html -->
