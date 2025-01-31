@@ -790,8 +790,8 @@ formTabs= [{name:'CarrierInfo', header: 'Carrier Info'},
   }
 
   getMasterAPIService(payload){
-    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
-      this.carrierAccountDataBackup = data.map(item => item.details)
+    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((responseData) => {
+      this.carrierAccountDataBackup = responseData.data.map(item => item.details)
       if (this.carrierAccountDataBackup != undefined) {
         this.carrierAccountDataBackup.forEach((item: any) => {
           if(this.masterEditAccessFlag){

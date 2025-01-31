@@ -26,8 +26,8 @@
         </div>
     </div>
     </div>
-    <app-config-table *ngIf="isFileData || isDataLoaded" [displayedData]="masterPageData" [columns]="finalColumns" [MasterFlag]="true" [MasterButtonLabel]="MasterButtonLabel"
-      [sharedViewFunction]="editMasterPageData.bind(this)" [sharedImageViewFunction]="viewImageMasterPageData.bind(this)" [ConfigKey]="ConfigKey"></app-config-table>
+    <app-config-table *ngIf="(isDataLoaded || isFileData) && refreshpaginatorFlag" [displayedData]="masterPageData" [columns]="finalColumns" [MasterFlag]="true" [totalRecordsFilter]="totalRecordsPaginator" [refreshPaginator]='refreshpaginatorFlag' [MasterButtonLabel]="MasterButtonLabel"
+      [sharedViewFunction]="editMasterPageData.bind(this)" [sharedImageViewFunction]="viewImageMasterPageData.bind(this)" [ConfigKey]="ConfigKey" (pageRangeChangeToParent)="handlePageRangeChange($event)"></app-config-table>
   </div>
 </div>
 <div *ngIf="showSidebarOverlay" class="custom-overlay"></div>

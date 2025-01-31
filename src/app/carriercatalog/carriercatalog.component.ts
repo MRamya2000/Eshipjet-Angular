@@ -191,8 +191,8 @@ export class CarrierCatalogComponent {
         "rowend": 50,
       },
     };
-    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
-      this.carriercatalogDataBackup = data.map((item) => item.details);
+    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((responseData) => {
+      this.carriercatalogDataBackup = responseData.data.map((item) => item.details);
       if (this.carriercatalogDataBackup) {
         this.carrierservices.clear(); // Clear the FormArray before populating
         this.carriercatalogDataBackup.forEach((item) => {

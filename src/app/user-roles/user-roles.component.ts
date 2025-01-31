@@ -159,9 +159,9 @@ export class UserRolesComponent implements OnInit {
         "rowend": 50,
       },
     };
-    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
+    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((responseData) => {
 
-      this.roleDataBackup = data.map(item => item.details)
+      this.roleDataBackup =responseData.data.map(item => item.details)
       console.log(this.roleDataBackup)
       if (this.roleDataBackup != undefined) {
 
