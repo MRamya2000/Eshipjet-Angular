@@ -623,3 +623,7 @@ td input[type="radio"] {
 .notificationDialog{
   z-index: 1999 !important;
 }
+
+.class-hide-tab0 div.mat-tab-label:nth-child(1) {
+  display: none;
+}
