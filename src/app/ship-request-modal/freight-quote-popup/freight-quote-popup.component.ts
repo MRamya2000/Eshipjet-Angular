@@ -18,6 +18,7 @@ export class FreightQuotePopupComponent implements OnInit {
   @Input() data: any[] = []; // Replace 'any' with the specific type if known
   @Input() specialInstructions : any = "";
   @Output() dataChange = new EventEmitter<any[]>(); // To send dynamic updates to the parent
+  @Output() noteView = new EventEmitter<any[]>(); 
   @ViewChild('columnConfig') overlayPanel: OverlayPanel;
   // @Input() columns: any[] = [];
   finalColumns: { header: string; fieldName: string; fieldType: string; editable: boolean; visible: boolean; datatype: string; }[];  postColumns: any[] = [];
@@ -289,14 +290,7 @@ receiveData(data: any) {
   orderData
   viewNotes(rowData)
   {
-    console.log(rowData);
-  this.zIndexService.setZIndex(true);
-  this.displaySidebarNotes = true;
-  this.orderData = rowData;
-  if(!this.selectedRecordDetails?.Notes){
-    this.selectedRecordDetails.Notes = [];
-  }
-  this.selectedRecordDetails?.Notes.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    this.noteView.emit(rowData); // Emit data to parent
   }
   currentNote
   closeSidebar()

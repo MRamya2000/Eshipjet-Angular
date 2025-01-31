@@ -799,6 +799,7 @@ p-dialog {
   }
   .p-dialog-mask {
     background-color: transparent !important;
+    z-index: 1000 !important;
   }
 
 
@@ -1597,4 +1598,8 @@ background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC6
   background-color: #DA4345; 
 }
 
+}
+
+.swal-popup-zindex {
+  z-index: 1100001 !important; /* Higher than PrimeNG dialogs */
 }

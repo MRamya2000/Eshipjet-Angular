@@ -29,6 +29,7 @@ import { RuntimeConfigService } from '../services/runtime-config.service';
 import { LanguageService } from '../services/language.service';
 import { ConfigService } from '../services/config.service';
 import { PrintserviceService } from '../shared/printservice.service';
+import Swal from 'sweetalert2';
 
 
 @Component({
@@ -918,6 +919,7 @@ this.existingThemes = updatedThemes;
       alert('Error: ' + error);
     };
   }
+  silentPrintingEnabled: boolean = false;
 
   Save() {
     this.user['user_id'] = this.udetails['user_id'];
@@ -1254,11 +1256,26 @@ this.existingThemes = updatedThemes;
   freightQuoteApprover : any;
   fetchPrinters() {
     this.printService.getPrinters().subscribe(response => {
-      this.printers = response.printers;
-     // this.displayDialogPrinter = true; // Show the dialog once the data is loaded
-      console.log('Available Printers:', response.printers);
+      if (response.printers && response.printers.length > 0) {
+        this.printers = response.printers;
+        console.log('Available Printers:', response.printers);
+      } else {
+        this.showPrintToolAlert();
+      }
     }, error => {
       console.error('Error fetching printers:', error);
+      this.showPrintToolAlert();
     });
+  }
+  
+  showPrintToolAlert() {
+    this.warningPopup.showWarning("To enable Silent Printing, please run the Eshipjet Print Connect Tool.")
+    this.silentPrintingEnabled = false;
+  
+  }
+  onSilentPrintingToggle() {
+    if (this.silentPrintingEnabled) {
+      this.fetchPrinters();
+    }
   }
 }

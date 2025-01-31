@@ -438,3 +438,21 @@ select:disabled {
   transform: scale(1.3); /* Slightly enlarge the icon */
   color: #0056b3; /* Change color on hover */
 }
+
+.transaction-measurement-icon {
+  width: 45%;
+  font-size: 3.3vw;
+  display: flex
+;
+  align-items: center;
+  justify-content: center;
+}
+
+.transaction-measurement-data-height {
+  line-height: 2.4rem;
+}
+
+.transaction-measurement-data-value {
+  font-size: 2.25vw;
+  font-weight: 700;
+}

@@ -35,7 +35,7 @@ export const environment = {
   get scpapiurl() {
     return this.config[this.currentEnv].scpapiurl;
   },
-  get shippingLabelBaseUrl() {
+get shippingLabelBaseUrl() {
     return this.config[this.currentEnv].shippingLabelBaseUrl;
   },
   get env() {

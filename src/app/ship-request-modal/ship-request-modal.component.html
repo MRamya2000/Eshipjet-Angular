@@ -1348,7 +1348,7 @@
     </ng-template>
 
     <div class="row p-3 dynamicHeight">
-        <app-freight-quote-popup *ngIf="freightSubmission"  (dataChange)="onDynamicDataUpdate($event)" [data]="freightQuoteDataBind"  (specialInstructionsChange)="updateSpecialInstructions($event)" [specialInstructions]="shipment.CarrierDetails.Note"></app-freight-quote-popup>
+        <app-freight-quote-popup *ngIf="freightSubmission" (noteView)="handleNoteView($event)"  (dataChange)="onDynamicDataUpdate($event)" [data]="freightQuoteDataBind"  (specialInstructionsChange)="updateSpecialInstructions($event)" [specialInstructions]="shipment.CarrierDetails.Note"></app-freight-quote-popup>
     </div>
     
     <div style=" display: flex; justify-content: space-between; align-items: center;position:relative;bottom:-9px; padding: 10px; background-color: #fbfbfb !important;">
@@ -1526,3 +1526,170 @@
     <button pButton type="button" label="Cancel" class="btn-cancel" (click)="displayDialogPrinter = false"></button>
   </p-footer>
 </p-dialog>
+
+<p-sidebar 
+  [(visible)]="displaySidebarNotes" 
+ [showCloseIcon]="false" showheader="false" [modal]="false" [baseZIndex]="10000"
+    position="left" [style]="{'width': '45%', 'height': '100vh','padding-top':'0px'}" styleClass="shipHistoryPopup"
+>
+<ng-template pTemplate="header">
+        <div #sidebarContent>
+            <div class="siderbar-header-container">
+                <button class="btn btnDefault text-xl"
+                style="cursor: pointer; background: none; border: none; color: #020101;"
+                (click)="displaySidebarNotes = false">
+                <i class="pi pi-chevron-left" style="margin-right: 5px;"></i>
+                {{"Back" | translate }}
+                </button>
+                <div class="font-semibold text-xl title-dialog">Review and Reply</div>
+                <div class="close-icon-container" (click)="displaySidebarNotes = false">
+                    <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+                </div> 
+            </div>
+        </div>
+    </ng-template>
+
+    <div *ngIf="selectedRecordDetails" class="content-container px-6 py-5 bg-gray-50 h-full overflow-y-auto">
+  <!-- Carrier Details Section -->
+  <section class="bg-white p-5 rounded-2xl shadow-lg mb-6">
+    <div class="flex items-center mb-4">
+      <i class="pi pi-info-circle text-blue-600 text-2xl mr-3"></i>
+      <h3 class="text-blue-600 font-semibold text-xl">Carrier Details</h3>
+    </div>
+    <ul class="text-base text-gray-800 space-y-4" style="font-size:18px">
+  <li class="flex items-center">
+    <i class="pi pi-user text-blue-600 text-lg mr-3"></i>
+    <strong class="font-medium w-40">Carrier Name:</strong> 
+    <span class="text-gray-700">{{ selectedRecordDetails.CarrierName }}</span>
+  </li>
+  <li class="flex items-center">
+    <i class="pi pi-envelope text-green-600 text-lg mr-3"></i>
+    <strong class="font-medium w-40">Email:</strong> 
+    <span class="text-gray-700">{{ selectedRecordDetails.carrierEmail }}</span>
+  </li>
+  <li class="flex items-center">
+    <i class="pi pi-phone text-red-600 text-lg mr-3"></i>
+    <strong class="font-medium w-40">Phone:</strong> 
+    <span class="text-gray-700">{{ selectedRecordDetails.carrierPhone }}</span>
+  </li>
+  <li class="flex items-center">
+    <i class="pi pi-tag text-yellow-600 text-lg mr-3"></i>
+    <strong class="font-medium w-40">Quote Status:</strong> 
+    <span 
+      class="px-3 py-1 rounded-lg text-sm font-medium"
+      [ngClass]="{
+        'bg-yellow-200 text-yellow-800': selectedRecordDetails.quoteStatus === 'Pending',
+        'bg-green-200 text-green-800': selectedRecordDetails.quoteStatus === 'Approved',
+        'bg-red-200 text-red-800': selectedRecordDetails.quoteStatus === 'Rejected'
+      }">
+      {{ selectedRecordDetails.quoteStatus }}
+    </span>
+  </li>
+</ul>
+
+  </section>
+
+  <!-- Clarifications Section -->
+  <section class="bg-white p-5 rounded-2xl shadow-lg mb-6">
+  <div class="flex items-center mb-4">
+    <i class="pi pi-question-circle text-blue-600 text-2xl mr-3"></i>
+    <h3 class="text-blue-600 font-semibold text-xl">Clarifications/Doubts</h3>
+  </div>
+  
+  <!-- Chat System -->
+  <div class="space-y-4 max-h-96 overflow-y-auto" id="chat-container" style="height:55vh !important">
+    <!-- Loop through the conversation array -->
+    <div *ngFor="let message of selectedRecordDetails.feedback.conversation" class="flex {{ message.role === 'carrier' ? 'justify-start' : 'justify-end' }}">
+      
+      <!-- Carrier/Shipper Profile Icon with Rounded Border -->
+      <div style="margin-top:1rem;" *ngIf="message.role === 'carrier'" class="profileforFreitgt rounded-full bg-blue-500 text-white flex items-center justify-center mr-3 border-2 border-white">
+        {{ message.role === 'carrier' ? 'C' : 'S' }}
+      </div>
+      <div style="margin-top:1rem;"  *ngIf="message.role === 'shipper'" class="profileforFreitgt rounded-full bg-green-500 text-white flex items-center justify-center mr-3 border-2 border-white">
+        {{ message.role === 'carrier' ? 'C' : 'S' }}
+      </div>
+
+      <!-- Message Bubble -->
+      <div style="margin-top:1rem;width:25vw !important" class="max-w-xs p-4 rounded-lg {{ message.role === 'carrier' ? 'bg-gray-100 text-gray-700' : 'bg-blue-600 text-white' }} shadow-lg">
+        <p style="word-wrap:break-word" class="text-sm">{{ message.message }}</p>
+        <div *ngIf="message.attachments" class="w-16 h-16 bg-gray-200 rounded-md overflow-hidden">
+            <i class="pi pi-paperclip text-sm"></i>
+              <img [src]="message.attachments" alt="Attachment" class="object-cover w-full h-full" />
+            </div>
+        <!-- Display Attachments -->
+        <div *ngIf="message.attachments.length > 0" class="mt-2">
+          <div *ngFor="let attachment of message.attachments" class="flex items-center space-x-2">
+            <i class="pi pi-paperclip text-sm"></i>
+
+            <!-- Display image files inline -->
+            <div *ngIf="attachment.fileType.includes('image')" class="w-16 h-16 bg-gray-200 rounded-md overflow-hidden">
+              <img [src]="attachment.url" alt="Attachment" class="object-cover w-full h-full" />
+            </div>
+
+            <!-- Display other file types as clickable links -->
+            <a *ngIf="!attachment.fileType.includes('image')" [href]="attachment.url" target="_blank" class="text-sm text-blue-500 hover:underline">{{ attachment.fileName }}</a>
+          </div>
+        </div>
+
+        <!-- Display timestamp in relative time format -->
+        <p class="text-xs mt-2 text-gray-500">{{ getRelativeTime(message.timestamp) }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Attachments Section -->
+  <section class="bg-white p-5 rounded-2xl shadow-lg mb-6">
+    <div class="flex items-center mb-4">
+      <i class="pi pi-paperclip text-blue-600 text-2xl mr-3"></i>
+      <h3 class="text-blue-600 font-semibold text-xl">Attachments</h3>
+    </div>
+    <div class="bg-gray-100 p-4 rounded-lg border border-gray-300">
+      <a 
+        href="{{ selectedRecordDetails.feedback.attachments }}" 
+        target="_blank" 
+        class="text-blue-500 hover:underline text-base flex items-center">
+        <i class="pi pi-download mr-3"></i>Download Attachment
+      </a>
+    </div>
+  </section>
+
+  <!-- Reply Section -->
+  <section class="bg-white p-5 rounded-2xl shadow-lg">
+    <div class="flex items-center mb-4">
+      <i class="pi pi-reply text-blue-600 text-2xl mr-3"></i>
+      <h3 class="text-blue-600 font-semibold text-xl">Your Reply</h3>
+    </div>
+   
+    <!-- File Upload -->
+    <div class="row">
+    <div class="col">
+        <label for="feedback">Feedback:</label>
+        <textarea id="feedback" class="form-control" rows="4" [(ngModel)]="shipperFeedback" placeholder="Enter your feedback here..."></textarea>
+    </div>
+ </div>
+
+    <div class="mb-6">
+      <label class="text-gray-600 text-base font-medium block mb-2">Attach Files</label>
+      <input 
+        type="file" 
+        multiple 
+        (change)="onImageUpload($event)"
+        class="block w-full border border-gray-300 rounded-lg p-3 text-base focus:ring-2 focus:ring-blue-500">
+    </div>
+
+    <!-- Submit Button -->
+    <div class="text-right">
+      <button 
+        pButton 
+        type="button" 
+        class="bg-blue-600 text-white py-3 px-6 rounded-full hover:bg-blue-700 transition duration-200 flex items-center"
+        (click)="submitReply()">
+        <i class="pi pi-send mr-3"></i>Submit Reply
+      </button>
+    </div>
+  </section>
+</div>
+
+</p-sidebar>
+

@@ -392,7 +392,8 @@ statusColorMap: { [key: string]: { color: string; text: string } } = {
   "Sent for Shipper Approval": { color: "rgb(66, 165, 245)", text: "Sent for Shipper Approval" },
   "Approved": { color: "rgb(67, 160, 71)", text: "Approved" },
   "Rejected": { color: "rgb(239, 83, 80)", text: "Rejected" },
-  "Sent for Clarifications": { color: "rgb(239, 83, 80)", text: "Sent for Clarifications" },
+  "Sent for Clarifications": { color: "rgb(239, 83, 80)", text: "Sent for Clarifications"},
+  "Clarification Provided to Carrier" :  { color: "rgb(33, 150, 243)", text: "Clarification Provided to Carrier" }
 
  
 };
@@ -441,7 +442,9 @@ statusClassMap: { [key: string]: string } = {
   "Approved": "approved-status",
   "Rejected": "rejected-status",
   "Sent for Shipper Approval": "sent-for-manager-approval",
-  "Sent for Customer Approval": "sent-for-customer-approval"
+  "Sent for Customer Approval": "sent-for-customer-approval",
+  "Clarification Provided to Carrier" : "sent-for-customer-approval",
+  "Sent for Clarifications" : "sent-for-customer-approval"
 };
   // Method to check if the value is an array
   getDisplayValue(pathValue: any): string {

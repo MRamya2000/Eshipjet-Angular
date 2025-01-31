@@ -520,3 +520,87 @@ table th {
   font-size: 16px !important;
   height: 40px !important;
 }
+
+.suggestion-type {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #2d3e50;
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.suggestion-type i {
+  margin-right: 10px;
+  font-size: 1.3em;
+  color: #4CAF50; /* Green color for type icons */
+}
+
+/* Card Content Layout */
+.card-content {
+  display: flex;
+  flex-direction: row;
+  gap: 15px; /* Space between service cards */
+  overflow: auto;
+}
+
+.service-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5f5f5;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Service Details Layout */
+.service-details {
+  flex: 1;
+  font-size: 0.95em;
+}
+
+.service-info {
+  font-size: 0.85em;
+  color: #7f8c8d;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+
+/* Service Icon */
+.service-icon i {
+  font-size: 2em;
+  color: #4CAF50;
+}
+
+/* Hover Effects */
+.service-card:hover {
+  background-color: #e9f7ef;
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Add a border and padding to the dialog for visual cleanliness */
+.p-dialog-content {
+  padding: 20px;
+}
+
+.custom-divider {
+  border-top: 1.4px solid #8d8d8d !important; /* Darker color for the divider */
+  width: 200%; /* Full width */
+  margin: 0 auto; /* Center alignment */
+}
+
+.profileforFreitgt{
+  padding: 20px !important;
+  border-radius: 50% !important;
+  height: 55px !important;
+  width:fit-content !important;
+}

@@ -1132,5 +1132,6 @@
     "In Days"	:"In Days",
     "Published Rate"	: "Published Rate",
     "Discount Rate"	:"Discount Rate",
-    "Default Printer" : "Default Printer"
+    "Carrier Label Printer" : "Carrier Label Printer",
+    "Carrier Document Printer" : "Carrier Document Printer"
 }
