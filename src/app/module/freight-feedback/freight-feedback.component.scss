@@ -604,3 +604,8 @@ table th {
   height: 55px !important;
   width:fit-content !important;
 }
+
+.disabled-section {
+  pointer-events: none; /* Prevents interaction */
+  opacity: 0.5; /* Makes it look disabled */
+}

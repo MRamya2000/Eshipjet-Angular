@@ -29,6 +29,7 @@ import { ShippingChargesService } from '../services/shipping-charges.service';
 import { AdditionalInfoComponent } from '../additional-info/additional-info.component';
 import {UtilityService} from '../utils/Utility';
 import { ZIndexService } from '../services/zindex.service';
+import { PrintserviceService } from '../shared/printservice.service';
 
 @Component({
   selector: 'app-ship-now',
@@ -246,6 +247,7 @@ export class ShipNowComponent {
     private freightService : ShippingChargesService,
     private UtilityServices : UtilityService,
     private zIndexService: ZIndexService,
+    private printService : PrintserviceService
 
 
   ) { }
@@ -930,11 +932,29 @@ response.shippingDocuments = [...response.shippingDocuments, ...additionalDocume
 // Log final results for debugging
 console.log("Updated Shipping Charges:", response.shippingCharges);
 console.log("Updated Shipping Documents:", response.shippingDocuments);
+let baseurl = "https://eshipjetsatge.blob.core.windows.net/shipping-labels/";
 
-
+let labelUrls = response.shippingDocuments
+    .filter(item => item.contentType === "Label")
+    .map(item => {
+        // Check if docName is a full URL
+        if (item.docName.startsWith("http://") || item.docName.startsWith("https://")) {
+            return item.docName; // Return full URL as is
+        } else {
+            return baseurl + item.docName; // Append base URL to partial path
+        }
+    });
+let getLabelURL = labelUrls[0];
+let printer = this.loadPrinterFromLocalStorage();
+            let payload = {
+              "printerName": printer,    // The name of the printer (as listed by the system)
+              "fileUrl": getLabelURL, // The URL of the file to be printed    // Print type (e.g., "Normal", "Label", etc.)
+            }            
+            this.sendPrintRequest(payload);
+          }
 console.log(response);
   // Step 3: Update the `shippingCharges` field  
-      }
+      
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
       next: (shipRequestResponse: any) => {
         this.zone.run(() => {
@@ -973,6 +993,16 @@ console.log(response);
   products: any = [];
   idforHU: any;
   shipmentData;
+  DefaultPrinter : any;
+  loadPrinterFromLocalStorage(): void {
+    this.DefaultPrinter = localStorage.getItem('defaultPrinter') || "";
+    console.log("this.DefaultPrinter",this.DefaultPrinter);
+    return  this.DefaultPrinter;
+    // if (savedPrinterId) {
+    //   // Find the printer that matches the saved deviceId
+    //   this.DefaultPrinter = this.printers.find(printer => printer.deviceId === savedPrinterId) || null;
+    // }
+  }
   packAllItems(shipmentData): void {
     if(shipmentData){
       this.products = shipmentData?.Items;
@@ -2412,6 +2442,14 @@ if (dashboardData?.ConsolidationId) {
     if (tabHeaders) {
       (tabHeaders as HTMLElement).style.display = displayTab ? 'inherit' : 'none';
     }
+  }
+
+  sendPrintRequest(printData: any) {
+    this.printService.printDocument(printData).subscribe(response => {
+      console.log('Print job sent successfully:', response);
+    }, error => {
+      console.error('Error during print operation:', error);
+    });
   }
 
 }

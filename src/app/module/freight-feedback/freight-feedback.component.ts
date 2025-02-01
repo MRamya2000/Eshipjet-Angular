@@ -59,9 +59,24 @@ export class FreightFeedbackComponent {
         this.calculateTotalFreight();
       });
     });
+      // Watch for changes in input fields
   }
   
+  isClarificationsFilled = false;
+  isFreightFieldsFilled = false;
 
+  checkFieldState() {
+    const publishedFreight = this.freightForm.get('publishedFreight')?.value;
+    const discountPercentage = this.freightForm.get('discountPercentage')?.value;
+    const carrierQuoteID = this.freightForm.get('carrierQuoteID')?.value;
+    const clarifications = this.freightForm.get('clarifications')?.value;
+  
+    // If any Freight field has a value, disable Clarifications section
+    this.isFreightFieldsFilled = !!(publishedFreight || discountPercentage || carrierQuoteID);
+  
+    // If Clarifications has a value, disable Freight section
+    this.isClarificationsFilled = !!clarifications;
+  }
   generatePDF(): void {
     const data = document.getElementById('pdf-content'); // The HTML container you want to convert to PDF
 
@@ -158,7 +173,17 @@ export class FreightFeedbackComponent {
   }
 
   calculateTotalFreight(): void {
+    this.isFreightFieldsFilled = true;
     const publishedFreight = this.freightForm.get('publishedFreight')?.value || 0;
+
+    if(publishedFreight === 0)
+      {
+        this.isFreightFieldsFilled = false;
+      }
+      if(publishedFreight > 0)
+        {
+          this.isFreightFieldsFilled = true;
+        }
     const discountPercentage = this.freightForm.get('discountPercentage')?.value || 0;
 
     const discountAmount = (publishedFreight * discountPercentage) / 100;
@@ -822,6 +847,15 @@ console.log(this.shipdata.HeaderInfo.CreatedDate);
   }
   checkClarifications(): void {
     const clarificationsValue = this.freightForm.get('clarifications')?.value;
+    if(clarificationsValue != "")
+    {
+      this.isClarificationsFilled = true;
+    }
+    if(clarificationsValue === "")
+    {
+      this.isClarificationsFilled = false;
+
+    }
     const submitButton = document.querySelector('button[type="submit"]') as HTMLButtonElement;
 
     // Enable or disable submit button based on whether clarifications are provided

@@ -4868,21 +4868,22 @@ updateShipRequest(details) {
     if (this.updatedFreightMethodData === undefined) {
       this.updatedFreightMethodData = this.freightQuoteDataBind;
     }
+    
+    let filterCarrier = this.shipment.freightQuoteData.filter(x => x.selected)
+    console.log("this.filterCarrier",filterCarrier);
     // console.log(" this.freightQuoteDataBind", this.updatedFreightMethodData);
-    this.updatedFreightMethodData.forEach(row => {
-      if (row.selected && row.quoteStatus === 'Approved') {
+    this.shipment.freightQuoteData.forEach(row => {
+      if (row.selected && row.quoteStatus === "Received") {
         this.shipment.CarrierDetails.Carrier = row.CarrierName;
         row.quoteStatus = 'Approved';  // Update the quoteStatus to 'Submitted'
       }
-    else{
-      this.shipment.CarrierDetails.Carrier = row.CarrierName;
-      row.quoteStatus = 'Approved';  // Update the quoteSt
-    }
     });
     this.shipment.HeaderInfo.QuoteStatus = "Approved";
     this.shipment.CarrierDetails.ServiceName = "Standard";
 
+    console.log("shipment", this.shipment);
     console.log("freightMailApprovalEmail", this.freightMailApprovalEmail);
+
     console.log("freightMailApprovalEmail", this.freightMailApprovalMessage);
     this.shipment.HeaderInfo.CreatedDate =  moment(this.shipment.HeaderInfo.CreatedDate).format('MM/DD/YYYY hh:mm:ss A')
     let payload = {
