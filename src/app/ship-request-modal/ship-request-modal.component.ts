@@ -2450,15 +2450,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.dimensionForm.LocationId = this.locationId
       const dimesionValue = String(this.dimensionForm.Length).trim() + 'X' + String(this.dimensionForm.Width).trim() + 'X' + String(this.dimensionForm.Height).trim()
       this.dimensionForm.dimensionvalue = dimesionValue
-      this.xfservice.postMasters('dimensions', this.dimensionForm).subscribe(
-        (response) => {
+      this.xfservice.postMasters('dimensions', this.dimensionForm).subscribe({
+        next: (response) => {
           this.refreshDimensionOptions();
           this.dimensionOver.hide();
           this.products[this.selectedProductRow]['Dimension'] = `${this.dimensionForm.Name} (${this.dimensionForm.dimensionvalue})`;
 
-        })
-
-    }
+        },
+        error: (error) => {
+          const errorMessage = error?.error?.message ?? 'Unknown error occurred.';
+          this.warningPopup.showWarning(errorMessage);
+        },
+      }
+    )
+  }    
   }
 
   cancelDimension() {
