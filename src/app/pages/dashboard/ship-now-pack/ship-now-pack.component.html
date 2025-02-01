@@ -576,9 +576,9 @@
   </span>      -->
           </div>
         </div>
-        <div class="col-4">
+        <!-- <div class="col-4">
           &nbsp;
-        </div>
+        </div> -->
 
 
       </div>      
@@ -586,7 +586,7 @@
       <div class="mt-1 packeditemsgrid">
         <ng-container *ngIf = "!PalletGridFlag">
           <app-col-config [columns]="packColumns" [mandatoryColumns]="packMandatoryColumns"
-          style="position: absolute; right: 4px; bottom: 230px;" (finalColumns)="receiveData($event)"
+          style="position: absolute; right: 4px; bottom: 245px;" (finalColumns)="receiveData($event)"
           [ConfigKey]="'PackGrid'"></app-col-config>
           <p-table [value]="packedItems" [responsiveLayout]="'scroll'" [style]="{'height':'21vh'}"
             class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
@@ -815,7 +815,7 @@
         </ng-container>
         <ng-container *ngIf = "PalletGridFlag">
           <app-col-config [columns]="palletColumns" [mandatoryColumns]="palletMandatoryColumns"
-          style="position: absolute; right: 4px; bottom: 210px;" (finalColumns)="receiveColumnConfigpalletData($event)"
+          style="position: absolute; right: 4px; bottom: 245px;" (finalColumns)="receiveColumnConfigpalletData($event)"
           [ConfigKey]="'PalletGrid'"></app-col-config>
           <p-table [value]="packedPalletItems" [responsiveLayout]="'scroll'" [style]="{'height':'21vh'}"
             class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
