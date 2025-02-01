@@ -370,7 +370,7 @@
         
         <!-- Total Freight Cost Section -->
         <form [formGroup]="freightForm" (ngSubmit)="onSubmit()">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px;">
+          <div  [ngClass]="{'disabled-section': isClarificationsFilled}" style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px;">
             <div style="width: 35%; margin-right: 10px;">
               <h4 class="mobile-bottom" style="text-decoration: bold; margin-bottom: 20px;"><b>Total Freight Cost in (USD)</b></h4>
       
@@ -452,7 +452,7 @@
             </div>
           </div>
 
-          <div  class="row">
+          <div   [ngClass]="{'disabled-section': isFreightFieldsFilled}"class="row">
             <div style="margin-bottom: 15px;">
               <label for="clarifications" style="display: block; font-size: 14px; width: 400px;">
                 Additional Information Required:

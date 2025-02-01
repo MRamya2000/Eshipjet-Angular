@@ -429,9 +429,9 @@ quoteApproved : any;
 updateStatistics(): void {
   // this.totalCarriers = this.freightQuoteData.length;
   // this.pendingEmails = this.freightQuoteData.filter(d => d.quoteStatus === 'Pending').length;
-  this.quotesSubmitted = this.freightQuoteData.filter(d => d.quoteStatus === 'Submitted' || d.quoteStatus === 'Received' || d.quoteStatus === "Sent for Customer Approval" || d.quoteStatus ===  "Sent for Shipper Approval").length;
+  this.quotesSubmitted = this.freightQuoteData.filter(d => d.quoteStatus === 'Submitted' || d.quoteStatus === 'Received' || d.quoteStatus === "Sent for Customer Approval" || d.quoteStatus ===  "Sent for Shipper Approval" || d.quoteStatus === 'Approved').length;
   this.quotesOpen = this.freightQuoteData.filter(d => d.quoteStatus === 'Open').length;
-  this.quotesRecieved = this.freightQuoteData.filter(d => d.quoteStatus === 'Received'  || d.quoteStatus === "Sent for Customer Approval" || d.quoteStatus ===  "Sent for Shipper Approval").length;
+  this.quotesRecieved = this.freightQuoteData.filter(d => d.quoteStatus === 'Received'  || d.quoteStatus === "Sent for Customer Approval" || d.quoteStatus ===  "Sent for Shipper Approval" || d.quoteStatus === 'Approved').length;
   this.quoteApproved = this.freightQuoteData.filter(d => d.quoteStatus === 'Approved').length;
 
   // Update the statistics array with the new values
