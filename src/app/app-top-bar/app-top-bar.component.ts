@@ -679,8 +679,8 @@ this.existingThemes = updatedThemes;
         "rowend": 50,
       },
     };
-    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
-      this.configDataBackup = data.filter(item=> item.details.CreatedDate).map(item=> item.details)
+    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((responseData) => {
+      this.configDataBackup = responseData.data.filter(item=> item.details.CreatedDate).map(item=> item.details)
       this.configDataBackup.sort((a, b) => b.CreatedDate.localeCompare(a.CreatedDate));
 
       // console.log(this.configDataBackup)
