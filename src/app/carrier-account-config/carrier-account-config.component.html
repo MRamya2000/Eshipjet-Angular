@@ -94,7 +94,7 @@
                                                         (click)="openSelectCarrierPopup()"></i>
                                                     <input [disabled]="isEditFlag" pInputText maxlength="35"
                                                         id="CarrierName"
-                                                        [(ngModel)]="carrierAccountsFormData.CarrierName" />
+                                                        [(ngModel)]="carrierAccountsFormData.CarrierName" inputFocus/>
                                                 </div>
     
                                             </div>
@@ -196,7 +196,7 @@
                                             <label for="Account">{{"Account No" | translate }}</label>
                                             <div class="pt-2 pr-0">
                                                 <input pInputText [(ngModel)]="carrierAccountsFormData.Account"
-                                                    class="textfieldstyling" />
+                                                    class="textfieldstyling" inputFocus/>
                                             </div>
                                         </div>
                                     </div>
@@ -209,7 +209,7 @@
                                             <label for="UserId">{{"User ID" | translate }}</label>
                                             <div class="pt-2 pr-0">
                                                 <input pInputText [(ngModel)]="carrierAccountsFormData.UserId"
-                                                    class="textfieldstyling" />
+                                                    class="textfieldstyling" inputFocus/>
                                             </div>
                                         </div>
                                     </div>
@@ -219,7 +219,7 @@
     
                                             <div class="pt-2 pr-0">
                                                 <input pInputText [(ngModel)]="carrierAccountsFormData.Password"
-                                                    class="textfieldstyling" />
+                                                    class="textfieldstyling" inputFocus/>
     
                                             </div>
                                         </div>
@@ -230,7 +230,7 @@
     
                                             <div class="pt-2 pr-0">
                                                 <input pInputText [(ngModel)]="carrierAccountsFormData.AccessKey"
-                                                    class="textfieldstyling" />
+                                                    class="textfieldstyling" inputFocus/>
     
                                             </div>
                                         </div>
@@ -245,7 +245,7 @@
     
                                             <div class="pt-2 pr-0">
                                                 <input pInputText [(ngModel)]="carrierAccountsFormData.MeterId"
-                                                    class="textfieldstyling" />
+                                                    class="textfieldstyling" inputFocus/>
     
                                             </div>
                                         </div>
@@ -256,7 +256,7 @@
     
                                             <div class="pt-2 pr-0">
                                                 <input pInputText [(ngModel)]="carrierAccountsFormData.HubId"
-                                                    class="textfieldstyling" />
+                                                    class="textfieldstyling" inputFocus/>
     
                                             </div>
                                         </div>
@@ -283,13 +283,13 @@
                         <ng-template pTemplate="body" let-carrier let-i="rowIndex">
                             <tr>
                                 <td>
-                                    <input pInputText disabled [(ngModel)]="carrier.ServiceName" class="textfieldstyling" />
+                                    <input pInputText disabled [(ngModel)]="carrier.ServiceName" class="textfieldstyling" inputFocus/>
                                 </td>
                                 <td>
-                                    <input pInputText [(ngModel)]="carrier.ERPServiceID" class="textfieldstyling" />
+                                    <input pInputText [(ngModel)]="carrier.ERPServiceID" class="textfieldstyling" inputFocus/>
                                 </td>
                                 <td>
-                                    <input pInputText disabled [(ngModel)]="carrier.ServiceCode" class="textfieldstyling" />
+                                    <input pInputText disabled [(ngModel)]="carrier.ServiceCode" class="textfieldstyling" inputFocus/>
     
                                 </td>
                                 <td>
@@ -326,7 +326,7 @@
                                     <label for="FuelCharges">{{ "Fuel Charges" | translate }}</label>
                                     <div class="pt-2 pr-0">
                                         <input pInputText [(ngModel)]="carrierAccountsFormData.FuelCharges"
-                                            class="textfieldstyling" />
+                                            class="textfieldstyling" inputFocus/>
                                     </div>
                                 </div>
                             </div>
@@ -348,7 +348,7 @@
                                     <label for="managername">{{ "ERP Carrier ID" | translate }}</label>
                                     <div class="pt-2">
                                         <input pInputText maxlength="20" id="costcentercode" type="text"
-                                            [(ngModel)]="carrierAccountsFormData.ERPCarrierID">
+                                            [(ngModel)]="carrierAccountsFormData.ERPCarrierID" inputFocus>
                                     </div>
 
                                 </div>
@@ -371,7 +371,7 @@
                                     <label for="FreightThresoldValue">{{ "Threshold Value" | translate }}</label>
                                     <div class="pt-2">
                                         <input pInputText max="0" id="FreightThresoldValue" type="number"
-                                            [(ngModel)]="carrierAccountsFormData.FreightThresoldValue">
+                                            [(ngModel)]="carrierAccountsFormData.FreightThresoldValue" inputFocus>
                                     </div>
                                 </div>
                             </div>
@@ -382,7 +382,7 @@
                                     <label for="managername">{{ "Ship URL" | translate }}</label>
                                     <div class="pt-2">
                                         <input pInputText maxlength="35" id="costcentercode" type="text"
-                                            [(ngModel)]="carrierAccountsFormData.ShipURL">
+                                            [(ngModel)]="carrierAccountsFormData.ShipURL" inputFocus>
                                     </div>
                                 </div>
                             </div>
@@ -392,7 +392,7 @@
                                     <label for="managername">{{ "Void URL" | translate }}</label>
                                     <div class="pt-2">
                                         <input pInputText maxlength="35" id="costcentercode" type="text"
-                                            [(ngModel)]="carrierAccountsFormData.VoidURL">
+                                            [(ngModel)]="carrierAccountsFormData.VoidURL" inputFocus>
                                     </div>
                                 </div>
                             </div>
@@ -401,7 +401,7 @@
                                     <label for="managername">{{ "Rate URL" | translate }}</label>
                                     <div class="pt-2">
                                         <input pInputText maxlength="35" id="costcentercode" type="text"
-                                            [(ngModel)]="carrierAccountsFormData.RateURL">
+                                            [(ngModel)]="carrierAccountsFormData.RateURL" inputFocus>
                                     </div>
                                 </div>
                             </div>
@@ -410,7 +410,7 @@
                                     <label for="managername">{{ "Track URL" | translate }}</label>
                                     <div class="pt-2">
                                         <input pInputText maxlength="35" id="costcentercode" type="text"
-                                            [(ngModel)]="carrierAccountsFormData.TrackURL">
+                                            [(ngModel)]="carrierAccountsFormData.TrackURL" inputFocus>
                                     </div>
                                 </div>
                             </div>
@@ -547,11 +547,11 @@
         <div class="row mb-3">
             <div class="col-md-6 d-flex align-items-center">
                 <label for="batchId" class="p-d-block">{{"Cost Centers ID" | translate }}</label>
-                <input id="batchId" type="text" pInputText class="form-control" />
+                <input id="batchId" type="text" pInputText class="form-control" inputFocus/>
             </div>
             <div class="col-md-6 d-flex align-items-center">
                 <label for="description" class="p-d-block">{{"Description" | translate }}</label>
-                <input id="description" type="text" pInputText class="form-control" />
+                <input id="description" type="text" pInputText class="form-control" inputFocus/>
             </div>
             <!-- <div class="col-md-4 d-flex align-items-center">
           <label for="batchSource" class="p-d-block">Batch Source</label>
@@ -567,7 +567,7 @@
                         <span class="upload-instruction">{{"Please drag and drop your CSV or Excel file here, and I'll take care of the rest!" | translate }}</span>
                         <button class="frieghtCancelBtn mt-4" (click)="fileUploadInput.click()">{{"Select file" | translate }}</button>
                         <input type="file" accept=".xlsx" #fileUploadInput style="display: none;"
-                            (change)="onFileSelected($event)" />
+                            (change)="onFileSelected($event)" inputFocus/>
                     </div>
                 </ng-template>
             </p-fileUpload>
@@ -697,23 +697,23 @@
                             <div class="form-group col-6 px-2">
                                 <label for="locationName" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;">{{ "Contact Name" | translate }}</label>
                                 <input pInputText id="displayName" style="font-family: AvenirNextCyrMedium !important;font-size: 14px !important;" 
-                                maxlength="35" [(ngModel)]="carrierAccountsFormData.Address.Contact" />
+                                maxlength="35" [(ngModel)]="carrierAccountsFormData.Address.Contact" inputFocus/>
                             </div>
                             <div class="form-group col-6 pr-0">
                                 <label for="locationFrom address-popup-field" >{{ "Company Name" | translate }}</label>
                                 <div class="p-inputgroup p-input-icon-right">
-                                    <input pInputText id="companyNameTo" maxlength="35" class="address-popup-field" [(ngModel)]="carrierAccountsFormData.Address.Company"/>
+                                    <input pInputText id="companyNameTo" maxlength="35" class="address-popup-field" [(ngModel)]="carrierAccountsFormData.Address.Company" inputFocus/>
                                 </div>
                             </div>
                         </div>
                         <div class="row col-12 pt-0 pb-0 pr-0">
                             <div class="form-group col-6 px-2">
                                 <label for="phone" class="address-popup-field">{{ "Phone No" | translate }}</label>
-                                <input phoneInput pInputText id="phone" maxlength="20" [(ngModel)]="carrierAccountsFormData.Address.Phone" class="address-popup-field"/>
+                                <input phoneInput pInputText id="phone" maxlength="20" [(ngModel)]="carrierAccountsFormData.Address.Phone" class="address-popup-field" inputFocus/>
                             </div>
                             <div class="form-group col-6 pr-0">
                                 <label for="city" class="address-popup-field">{{ "Email" | translate }}</label>
-                                <input emailInput pInputText id="email" maxlength="50" [(ngModel)]="carrierAccountsFormData.Address.Email" class="address-popup-field"/>
+                                <input emailInput pInputText id="email" maxlength="50" [(ngModel)]="carrierAccountsFormData.Address.Email" class="address-popup-field" inputFocus/>
                             </div>
                         </div>
                     </p-card>
@@ -741,7 +741,7 @@
                                     <!-- Address Line 1 Input -->
                                     <div class="address-input-wrapper">
                                         <input pInputText id="addressLine1" class="fontStyles address-input" maxlength="35"
-                                         [(ngModel)]="carrierAccountsFormData.Address.addressLine1" placeholder="Enter Address" />
+                                         [(ngModel)]="carrierAccountsFormData.Address.addressLine1" placeholder="Enter Address" inputFocus/>
                                     </div>
                                 </div>
                             </div>
@@ -749,23 +749,23 @@
                             <div class="row col-12 pb-0 pt-0 pr-0">
                                 <div class="form-group col-12 pr-0">
                                     <label for="contact" class="fontStyles address-popup-field">{{ "Address Line 2" | translate }}</label>
-                                    <input pInputText id="addressLine2" class="fontStyles address-popup-field" maxlength="35" [(ngModel)]="carrierAccountsFormData.Address.AddressLine2"/>
+                                    <input pInputText id="addressLine2" class="fontStyles address-popup-field" maxlength="35" [(ngModel)]="carrierAccountsFormData.Address.AddressLine2" inputFocus/>
                                 </div>
                             </div>
                             <div class="row col-12 pb-0 pt-0 pr-0">
                                 <div class="form-group col-6 px-2">
                                     <label for="city" class="fontStyles address-popup-field">{{ "City" | translate }}</label>
-                                    <input pInputText id="city" class="fontStyles address-popup-field" maxlength="35" [(ngModel)]="carrierAccountsFormData.Address.City"/>
+                                    <input pInputText id="city" class="fontStyles address-popup-field" maxlength="35" [(ngModel)]="carrierAccountsFormData.Address.City" inputFocus/>
                                 </div>
                                 <div class="form-group col-6 pr-0">
                                     <label for="stateFrom" class="fontStyles address-popup-field" >{{ "State / Province" | translate }}</label>
-                                    <input pInputText id="State" class="fontStyles address-popup-field" maxlength="3" [(ngModel)]="carrierAccountsFormData.Address.State"/>
+                                    <input pInputText id="State" class="fontStyles address-popup-field" maxlength="3" [(ngModel)]="carrierAccountsFormData.Address.State" inputFocus/>
                                 </div>
                             </div>
                             <div class="row col-12 pb-0 pt-0 pr-0">
                                 <div class="form-group col-6 px-2">
                                     <label for="Zipcode" class="fontStyles address-popup-field">{{ "Zip / Postal Code" | translate }}</label>
-                                    <input pInputText id="Zipcode" class="fontStyles address-popup-field" maxlength="10" [(ngModel)]="carrierAccountsFormData.Address.ZipCode"/>
+                                    <input pInputText id="Zipcode" class="fontStyles address-popup-field" maxlength="10" [(ngModel)]="carrierAccountsFormData.Address.ZipCode" inputFocus/>
                                 </div>
                                 <div class="form-group col-6 pr-0">
                                     <label for="countryFrom" class="fontStyles address-popup-field">{{ "Country" | translate }}</label>

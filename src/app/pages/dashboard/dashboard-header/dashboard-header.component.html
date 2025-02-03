@@ -99,7 +99,7 @@
                    
                                      <div class="field col-12 md:col-6">
                                        <span class="p-float-label">
-                                         <input type="text" id="inputtext" pInputText>
+                                         <input type="text" id="inputtext" pInputText inputFocus>
                                          <label for="inputtext">{{ field.title | translate }}</label>
                                        </span>
                    
@@ -224,6 +224,7 @@
                                     pInputText
                                     formControlName="deliveryno"
                                     placeholder="Enter Request ID / Label ID"
+                                    inputFocus
                                   />
                                 </div>
                                 </div>
@@ -239,6 +240,7 @@
                                     pInputText
                                     formControlName="shiptocompany"
                                     placeholder="Enter Ship to Company"
+                                    inputFocus
                                   />
                                 </div>
                               
@@ -352,7 +354,7 @@
                   <div class="search-container w-100">
                     <!-- Search Input Field -->
                     <input #cursorFocus type="text" (keyup.enter)="getOpenOrders()" (ngModelChange)="trimInput()" [(ngModel)]="additionalInfo" placeholder="Scan or Enter Shipment ID or Cons ID"
-                      class="p-inputtext p-component" (keyup.enter)="getOpenOrders()" />
+                      class="p-inputtext p-component" (keyup.enter)="getOpenOrders()" inputFocus/>
             
                     <!-- Search Icon to Trigger Popup -->
                     <i class="pi pi-search search-icon" (click)="openDialog()">
@@ -383,7 +385,7 @@
             
                               <div class="field col-12 md:col-6">
                                 <span class="p-float-label">
-                                  <input type="text" id="inputtext" pInputText>
+                                  <input type="text" id="inputtext" pInputText inputFocus>
                                   <label for="inputtext">{{ field.title | translate }}</label>
                                 </span>
             
@@ -661,7 +663,7 @@
                   pInputText
                   class="inputTextCss"
                   [(ngModel)]="filter.selectedValue"
-                  [placeholder]="filter.placeholder" />
+                  [placeholder]="filter.placeholder" inputFocus/>
                 <p-calendar
                   *ngSwitchCase="'calendar'"
                   [(ngModel)]="filter.selectedValue"

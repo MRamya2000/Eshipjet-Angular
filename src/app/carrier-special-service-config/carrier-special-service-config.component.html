@@ -93,14 +93,14 @@
             <div class="field col-12 md:col-2">
                 <span class="p-float-label">
                     <input type="text" id="SpecialServiceName" pInputText [(ngModel)]="currentSpecialServiceName"
-                        [disabled]="false" />
+                        [disabled]="false" inputFocus/>
                     <label for="SpecialServiceName">Name</label>
                 </span>
             </div>
             <div class="field col-12 md:col-2">
                 <span class="p-float-label">
                     <input type="text" id="SpecialServiceName" pInputText [(ngModel)]="currentSpecialServiceTitle"
-                        [disabled]="false" />
+                        [disabled]="false" inputFocus/>
                     <label for="SpecialServiceName">Title</label>
                 </span>
             </div>
@@ -148,7 +148,7 @@
                                 <p-cellEditor>
                                     <ng-template pTemplate="input">
                                         <input pInputText type="text" [style]="{ border: '0px' }"
-                                            [readonly]="!SS.editable" [(ngModel)]="SS['title']" />
+                                            [readonly]="!SS.editable" [(ngModel)]="SS['title']" inputFocus/>
                                     </ng-template>
                                     <ng-template pTemplate="output">
                                         {{ SS['title'] }}
@@ -161,7 +161,7 @@
                                 <p-cellEditor>
                                     <ng-template pTemplate="input">
                                         <input pInputText type="text" [style]="{ border: '0px' }"
-                                             [(ngModel)]="SS['SSName']" />
+                                             [(ngModel)]="SS['SSName']" inputFocus/>
                                     </ng-template>
                                     <ng-template pTemplate="output">
                                         {{ SS['SSName'] }}
@@ -203,7 +203,7 @@
                                 <p-cellEditor>
                                     <ng-template pTemplate="input">
                                         <input pInputText type="text" [style]="{ border: '0px' }"
-                                           [(ngModel)]="field.fieldName" />
+                                           [(ngModel)]="field.fieldName" inputFocus/>
                                     </ng-template>
                                     <ng-template pTemplate="output">
                                         {{ field.fieldName }}
@@ -251,7 +251,7 @@
     <div class="p-fluid p-formgrid grid mt-3">
         <div class="field col-12 md:col-8">
             <span class="p-float-label">
-                <input type="text" pInputText [(ngModel)]="newFieldName" id="newfield" />
+                <input type="text" pInputText [(ngModel)]="newFieldName" id="newfield" inputFocus/>
                 <label for="newfield">New Field Name:</label>
             </span>
         </div>
@@ -274,7 +274,7 @@
 
         <div class="field md:col-12">
             <span class="p-float-label">
-                <input id="title" type="text" pInputText [(ngModel)]="field.title">
+                <input id="title" type="text" pInputText [(ngModel)]="field.title" inputFocus>
                 <label for="title">Title</label>
             </span>
         </div>
@@ -309,25 +309,25 @@
 
         <div class="field md:col-12">
             <span class="p-float-label">
-                <input id="width" type="text" pInputText [(ngModel)]="field.width">
+                <input id="width" type="text" pInputText [(ngModel)]="field.width" inputFocus>
                 <label for="width">Width (Ex: col-4)</label>
             </span>
         </div>
         <div class="field md:col-12">
             <span class="p-float-label">
-                <input id="source" type="text" pInputText [(ngModel)]="field.source">
+                <input id="source" type="text" pInputText [(ngModel)]="field.source" inputFocus>
                 <label for="source">Source</label>
             </span>
         </div>
         <div class="field md:col-12">
             <span class="p-float-label">
-                <input id="optionName" type="text" pInputText [(ngModel)]="field.optionName">
+                <input id="optionName" type="text" pInputText [(ngModel)]="field.optionName" inputFocus>
                 <label for="optionName">optionName</label>
             </span>
         </div>
         <div class="field md:col-12">
             <span class="p-float-label">
-                <input id="optionValue" type="text" pInputText [(ngModel)]="field.optionValue">
+                <input id="optionValue" type="text" pInputText [(ngModel)]="field.optionValue" inputFocus>
                 <label for="optionValue">optionValue</label>
             </span>
         </div>

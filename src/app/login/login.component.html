@@ -30,11 +30,11 @@
                             <div class="fieldsdiv">
                                 <div class="flex flex-column gap-2">
                                     <label for="username" class="userlabel">Email or Phone number</label>
-                                    <input pInputText id="username" aria-describedby="username-help" class="userfield" [(ngModel)]="payload.login" />
+                                    <input pInputText id="username" aria-describedby="username-help" class="userfield" [(ngModel)]="payload.login" inputFocus/>
                                 </div>
                                 <div class="flex flex-column gap-2">
                                     <label for="password" class="pwd">Password</label>
-                                    <input id="password" [(ngModel)]="payload.password" [type]="!showPassword ? 'password' : 'text'" placeholder=" " pInputText (keydown.enter)="processlogin()">
+                                    <input id="password" [(ngModel)]="payload.password" [type]="!showPassword ? 'password' : 'text'" placeholder=" " pInputText (keydown.enter)="processlogin()" inputFocus>
                                     <i class="pi eye-icon" [ngClass]="!showPassword ? 'pi-eye-slash' : 'pi-eye'" (click)="togglePassword()"></i>
                                 </div>
                             </div>
@@ -93,7 +93,7 @@
         <div class="grid p-fluid mt-3">
             <div class="field col-12 md:col-6">
                 <span class="p-float-label">
-                    <input type="text" id="company" pInputText [(ngModel)]="newcompany['company']">
+                    <input type="text" id="company" pInputText [(ngModel)]="newcompany['company']" inputFocus>
                     <label for="company">Company Name</label>
 
                 </span>
@@ -101,70 +101,70 @@
 
             <div class="field col-12 md:col-6">
                 <span class="p-float-label">
-                    <input type="text" id="contact" pInputText [(ngModel)]="newcompany['contact']">
+                    <input type="text" id="contact" pInputText [(ngModel)]="newcompany['contact']" inputFocus>
                     <label for="contact">Contact Name</label>
 
                 </span>
             </div>
             <div class="field col-12 md:col-6">
                 <span class="p-float-label">
-                    <input type="text" id="Addrln1" pInputText [(ngModel)]="newcompany['addrln1']">
+                    <input type="text" id="Addrln1" pInputText [(ngModel)]="newcompany['addrln1']" inputFocus>
                     <label for="Addrln1">Address Line1</label>
 
                 </span>
             </div>
             <div class="field col-12 md:col-6">
                 <span class="p-float-label">
-                    <input type="text" id="addrln2" pInputText [(ngModel)]="newcompany['addrln2']">
+                    <input type="text" id="addrln2" pInputText [(ngModel)]="newcompany['addrln2']" inputFocus>
                     <label for="addrln2">Address Line2</label>
 
                 </span>
             </div>
             <div class="field col-12 md:col-6">
                 <span class="p-float-label">
-                    <input type="text" id="city" pInputText [(ngModel)]="newcompany['city']">
+                    <input type="text" id="city" pInputText [(ngModel)]="newcompany['city']" inputFocus>
                     <label for="city">City</label>
 
                 </span>
             </div>
             <div class="field col-12 md:col-6">
                 <span class="p-float-label">
-                    <input type="text" id="state" pInputText [(ngModel)]="newcompany['state']">
+                    <input type="text" id="state" pInputText [(ngModel)]="newcompany['state']" inputFocus>
                     <label for="state">State/Province Code</label>
 
                 </span>
             </div>
             <div class="field col-12 md:col-6">
                 <span class="p-float-label">
-                    <input type="text" id="country" pInputText [(ngModel)]="newcompany['country']">
+                    <input type="text" id="country" pInputText [(ngModel)]="newcompany['country']" inputFocus>
                     <label for="country">Country</label>
 
                 </span>
             </div>
             <div class="field col-12 md:col-6">
                 <span class="p-float-label">
-                    <input type="text" id="zipcode" pInputText [(ngModel)]="newcompany['zipcode']">
+                    <input type="text" id="zipcode" pInputText [(ngModel)]="newcompany['zipcode']" inputFocus>
                     <label for="zipcode">ZipCode</label>
 
                 </span>
             </div>
             <div class="field col-12 md:col-6">
                 <span class="p-float-label">
-                    <input type="text" id="e-mail" pInputText [(ngModel)]="newcompany['e-mail']">
+                    <input type="text" id="e-mail" pInputText [(ngModel)]="newcompany['e-mail']" inputFocus>
                     <label for="e-mail">E-mail</label>
 
                 </span>
             </div>
             <div class="field col-12 md:col-6">
                 <span class="p-float-label">
-                    <input phoneInput type="text" id="phoneno" pInputText [(ngModel)]="newcompany['phoneno']">
+                    <input phoneInput type="text" id="phoneno" pInputText [(ngModel)]="newcompany['phoneno']" inputFocus> 
                     <label for="phoneno">Phone Number</label>
 
                 </span>
             </div>
             <div class="field col-12 md:col-6">
                 <span class="p-float-label">
-                    <input type="text" id="fax" pInputText [(ngModel)]="newcompany['fax']">
+                    <input type="text" id="fax" pInputText [(ngModel)]="newcompany['fax']" inputFocus>
                     <label for="fax">Fax Number</label>
 
                 </span>
@@ -180,21 +180,21 @@
         <div class="grid p-fluid mt-3">
             <div class="field col-12">
                 <span class="p-float-label">
-                    <input type="email" id="email" pInputText [(ngModel)]="forgotPasswordData.email" required />
+                    <input type="email" id="email" pInputText [(ngModel)]="forgotPasswordData.email" required inputFocus/>
                     <label for="email">Email Address</label>
                 </span>
             </div>
 
             <div class="field col-12">
                 <span class="p-float-label">
-                    <input type="password" id="password" pInputText [(ngModel)]="forgotPasswordData.password" required />
+                    <input type="password" id="password" pInputText [(ngModel)]="forgotPasswordData.password" required inputFocus/>
                     <label for="password">New Password</label>
                 </span>
             </div>
 
             <div class="field col-12">
                 <span class="p-float-label">
-                    <input type="password" id="confirmPassword" pInputText [(ngModel)]="forgotPasswordData.confirmPassword" required />
+                    <input type="password" id="confirmPassword" pInputText [(ngModel)]="forgotPasswordData.confirmPassword" required inputFocus/>
                     <label for="confirmPassword">Confirm Password</label>
                 </span>
             </div>

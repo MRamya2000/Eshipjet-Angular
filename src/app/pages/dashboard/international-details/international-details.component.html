@@ -10,17 +10,17 @@
 
     <div class="col-2 pt-0">
       <label for="PayorZipCode">{{"Payor Zip Code" | translate}}</label>
-      <input id="PayorZipCode" type="text" pInputText [(ngModel)]="InternationalAddInfo.PayorZipCode"  [disabled]="disableFieldsFlag" />
+      <input id="PayorZipCode" type="text" pInputText [(ngModel)]="InternationalAddInfo.PayorZipCode"  [disabled]="disableFieldsFlag" inputFocus/>
     </div>
 
     <div class="col-2 pt-0">
       <label for="ITNXTNSEDEEI">{{"ITN/XTN (SED/EEI)" | translate}}</label>
-      <input id="ITNXTNSEDEEI" type="text" pInputText [(ngModel)]="InternationalAddInfo.ITNXTNSEDEEI"  [disabled]="disableFieldsFlag" />
+      <input id="ITNXTNSEDEEI" type="text" pInputText [(ngModel)]="InternationalAddInfo.ITNXTNSEDEEI"  [disabled]="disableFieldsFlag" inputFocus/>
     </div>
 
     <div class="col-2 pt-0">
       <label for="ATLASMRN">{{"ATLAS MRN No" | translate}}</label>
-      <input id="ATLASMRN" type="text" pInputText [(ngModel)]="InternationalAddInfo.ATLASMRN"  [disabled]="disableFieldsFlag"/>
+      <input id="ATLASMRN" type="text" pInputText [(ngModel)]="InternationalAddInfo.ATLASMRN"  [disabled]="disableFieldsFlag" inputFocus/>
     </div>
 
     <div class="col-2 pt-0">
@@ -32,7 +32,7 @@
 
     <div class="col-2 pe-0 pt-0">
       <label for="DutiesAccount">{{"Duties Account No" | translate}}</label>
-      <input id="DutiesAccount" type="text" pInputText [(ngModel)]="InternationalAddInfo.DutiesAccount"  [disabled]="disableFieldsFlag"/>
+      <input id="DutiesAccount" type="text" pInputText [(ngModel)]="InternationalAddInfo.DutiesAccount"  [disabled]="disableFieldsFlag" inputFocus/>
     </div>
   </div>
 
@@ -40,22 +40,22 @@
 
     <div class="col-2 ps-0 pt-0">
       <label for="PayorCountryCode">{{"Payor Country Code" | translate}}</label>
-      <input id="PayorCountryCode" type="text" pInputText [(ngModel)]="InternationalAddInfo.PayorCountryCode"  [disabled]="disableFieldsFlag" />
+      <input id="PayorCountryCode" type="text" pInputText [(ngModel)]="InternationalAddInfo.PayorCountryCode"  [disabled]="disableFieldsFlag" inputFocus/>
     </div>
 
     <div class="col-2 pt-0">
       <label for="ShipFromTax">{{"Ship From Tax No" | translate}}</label>
-      <input id="ShipFromTax" type="text" pInputText [(ngModel)]="InternationalAddInfo.ShipFromTax"  [disabled]="disableFieldsFlag" />
+      <input id="ShipFromTax" type="text" pInputText [(ngModel)]="InternationalAddInfo.ShipFromTax"  [disabled]="disableFieldsFlag" inputFocus/>
     </div>
 
     <div class="col-2 pt-0">
       <label for="BookingConfirm">{{"Booking Confirm No" | translate}}</label>
-      <input id="BookingConfirm" type="text" pInputText [(ngModel)]="InternationalAddInfo.BookingConfirm"  [disabled]="disableFieldsFlag" />
+      <input id="BookingConfirm" type="text" pInputText [(ngModel)]="InternationalAddInfo.BookingConfirm"  [disabled]="disableFieldsFlag" inputFocus/>
     </div>
 
     <div class="col-2 pt-0">
       <label for="ShipToTax">{{"Ship To Tax No" | translate}}</label>
-      <input id="ShipToTax" type="text" pInputText [(ngModel)]="InternationalAddInfo.ShipToTax"  [disabled]="disableFieldsFlag" />
+      <input id="ShipToTax" type="text" pInputText [(ngModel)]="InternationalAddInfo.ShipToTax"  [disabled]="disableFieldsFlag" inputFocus/>
     </div>
 
     <div class="col-2 pt-0">
@@ -67,7 +67,7 @@
 
     <div class="col-2 pe-0 pt-0">
       <label for="FreightForwarderTax">{{"Freight Forwarder Tax No" | translate}}</label>
-      <input id="FreightForwarderTax" type="text" pInputText [(ngModel)]="InternationalAddInfo.FreightForwarderTax"  [disabled]="disableFieldsFlag" />
+      <input id="FreightForwarderTax" type="text" pInputText [(ngModel)]="InternationalAddInfo.FreightForwarderTax"  [disabled]="disableFieldsFlag" inputFocus/>
     </div>
   </div>
 
@@ -75,7 +75,7 @@
 
     <div class="col-2 ps-0 pt-0">
       <label for="Permit">{{"Permit No" | translate}}</label>
-      <input id="Permit" type="text" pInputText [(ngModel)]="InternationalAddInfo.Permit" [disabled]="disableFieldsFlag" />
+      <input id="Permit" type="text" pInputText [(ngModel)]="InternationalAddInfo.Permit" [disabled]="disableFieldsFlag" inputFocus/>
     </div>
 
     <div class="col-2 pt-0">
@@ -86,17 +86,17 @@
 
     <div class="col-2 pt-0">
       <label for="CustomDecVal">{{"Customs Declared Value" | translate}}</label>
-      <input id="CustomDecVal" type="number" pInputText [(ngModel)]="InternationalAddInfo.CustomDecVal"  [disabled]="true"/>
+      <input id="CustomDecVal" type="number" pInputText [(ngModel)]="InternationalAddInfo.CustomDecVal"  [disabled]="true" inputFocus/>
     </div>
 
     <div class="col-2 pt-0">
       <label for="CustomDecValCurrency">{{"Currency" | translate}}</label>
-      <input id="CustomDecValCurrency" type="text" maxlength="3" pInputText [(ngModel)]="InternationalAddInfo.CustomDecValCurrency"  [disabled]="disableFieldsFlag" (input)="currencyUpperCase($event)"/>
+      <input id="CustomDecValCurrency" type="text" maxlength="3" pInputText [(ngModel)]="InternationalAddInfo.CustomDecValCurrency"  [disabled]="disableFieldsFlag" (input)="currencyUpperCase($event)" inputFocus/>
     </div>
 
     <div class="col-2 pt-0">
       <label for="CompliStatement">{{"Compli. Statement" | translate}}</label>
-      <input id="CompliStatement" type="text" pInputText [(ngModel)]="InternationalAddInfo.CompliStatement"  [disabled]="disableFieldsFlag" />
+      <input id="CompliStatement" type="text" pInputText [(ngModel)]="InternationalAddInfo.CompliStatement"  [disabled]="disableFieldsFlag" inputFocus/>
     </div>
 
     <div class="field col-12 md:col-1" style="display: flex; align-items: center;">
@@ -178,7 +178,7 @@
                   <p-cellEditor>
                     <ng-template pTemplate="input">
                       <div class="overflow-container">
-                        <input pInputText [(ngModel)]="item.product" class="textfieldstyling" />
+                        <input pInputText [(ngModel)]="item.product" class="textfieldstyling" inputFocus/>
                       </div>
                     </ng-template>
                     <ng-template pTemplate="output">
@@ -190,7 +190,7 @@
                   <p-cellEditor>
                     <ng-template pTemplate="input">
                       <div class="overflow-container">
-                        <input pInputText [(ngModel)]="item.licenseNo" class="textfieldstyling" />
+                        <input pInputText [(ngModel)]="item.licenseNo" class="textfieldstyling" inputFocus/>
                       </div>
                     </ng-template>
                     <ng-template pTemplate="output">
@@ -203,7 +203,7 @@
                   <p-cellEditor>
                     <ng-template pTemplate="input">
                       <div class="overflow-container">
-                        <input pInputText [(ngModel)]="item.ecc" class="textfieldstyling" />
+                        <input pInputText [(ngModel)]="item.ecc" class="textfieldstyling" inputFocus/>
                       </div>
                     </ng-template>
                     <ng-template pTemplate="output">
@@ -215,7 +215,7 @@
                   <p-cellEditor>
                     <ng-template pTemplate="input">
                       <div class="overflow-container">
-                        <input pInputText [(ngModel)]="item.description" class="textfieldstyling" />
+                        <input pInputText [(ngModel)]="item.description" class="textfieldstyling" inputFocus/>
                       </div>
                     </ng-template>
                     <ng-template pTemplate="output">
@@ -242,7 +242,7 @@
                   <p-cellEditor>
                     <ng-template pTemplate="input">
                       <div class="overflow-container">
-                        <input pInputText [(ngModel)]="item.currency" maxlength="3" class="textfieldstyling"  (input)="currencyHUInputUppercase($event, i)"/>
+                        <input pInputText [(ngModel)]="item.currency" maxlength="3" class="textfieldstyling"  (input)="currencyHUInputUppercase($event, i)" inputFocus/>
                       </div>
                     </ng-template>
                     <ng-template pTemplate="output">
@@ -269,7 +269,7 @@
                   <p-cellEditor>
                     <ng-template pTemplate="input">
                       <div class="overflow-container">
-                        <input pInputText [(ngModel)]="item.harmonized" maxlength="15" class="textfieldstyling" />
+                        <input pInputText [(ngModel)]="item.harmonized" maxlength="15" class="textfieldstyling" inputFocus/>
                       </div>
                     </ng-template>
                     <ng-template pTemplate="output">
@@ -282,7 +282,7 @@
                   <p-cellEditor>
                     <ng-template pTemplate="input">
                       <div class="overflow-container">
-                        <input pInputText type="number" [(ngModel)]="item.weight" step="0.1" (input)="unitValidateInput($event)" />
+                        <input pInputText type="number" [(ngModel)]="item.weight" step="0.1" (input)="unitValidateInput($event)" inputFocus/>
                       </div>
                     </ng-template>
                     <ng-template pTemplate="output">
@@ -295,7 +295,7 @@
                   <p-cellEditor>
                     <ng-template pTemplate="input">
                       <div class="overflow-container">
-                        <input pInputText type="number" [(ngModel)]="item.totalQuantity" step="0.1" (input)="onChangeCustomDecVal($event)"/>
+                        <input pInputText type="number" [(ngModel)]="item.totalQuantity" step="0.1" (input)="onChangeCustomDecVal($event)" inputFocus/>
                       </div>
                     </ng-template>
                     <ng-template pTemplate="output">
@@ -308,7 +308,7 @@
                   <p-cellEditor>
                     <ng-template pTemplate="input">
                       <div class="overflow-container">
-                        <input pInputText type="number" [(ngModel)]="item.unitValue" step="0.1" (input)="onChangeCustomDecVal($event)" />
+                        <input pInputText type="number" [(ngModel)]="item.unitValue" step="0.1" (input)="onChangeCustomDecVal($event)" inputFocus/>
                       </div>
                     </ng-template>
                     <ng-template pTemplate="output">

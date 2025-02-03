@@ -21,42 +21,42 @@
               <label for="locationFrom">{{ "Location ID" | translate }}</label>
               <div class="p-inputgroup p-input-icon-right">   
                 <i class="pi pi-search" (click)="showPopup('ShipFrom')"></i>
-                <input pInputText maxlength="35"  placeholder="Location Name" id="locationFrom" [(ngModel)]="shipment.ShipFrom.LOCATIONID" (ngModelChange)="onInputChange()" [disabled]="isDisabled" />
+                <input pInputText maxlength="35"  placeholder="Location Name" id="locationFrom" [(ngModel)]="shipment.ShipFrom.LOCATIONID" (ngModelChange)="onInputChange()" [disabled]="isDisabled" inputFocus/>
               </div>
             </div>
             <div class="form-group">
               <label for="">{{"Location Name" | translate }}</label>
-              <input pInputText maxlength="35"  placeholder="Location Name" id="locationFrom" [(ngModel)]="shipment.ShipFrom.LOCATIONNAME" (ngModelChange)="onInputChange()" [disabled]="isDisabled" />
+              <input pInputText maxlength="35"  placeholder="Location Name" id="locationFrom" [(ngModel)]="shipment.ShipFrom.LOCATIONNAME" (ngModelChange)="onInputChange()" [disabled]="isDisabled" inputFocus/>
           </div>  
             </div>       
             <div class="form-group">
               <label for="contact">{{"Contact Name" | translate }}</label>
-              <input pInputText id="contact" maxlength="35" [(ngModel)]="shipment.ShipFrom.CONTACT" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+              <input pInputText id="contact" maxlength="35" [(ngModel)]="shipment.ShipFrom.CONTACT" (ngModelChange)="onInputChange()" [disabled]="isDisabled" inputFocus/>
              
             </div>         
             <div class="form-group">
               <label for="company">{{"Company Name" | translate }}</label>
-              <input pInputText id="company" maxlength="35" [(ngModel)]="shipment.ShipFrom.COMPANY" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+              <input pInputText id="company" maxlength="35" [(ngModel)]="shipment.ShipFrom.COMPANY" (ngModelChange)="onInputChange()" [disabled]="isDisabled" inputFocus/>
             </div>
             <div class="form-group">
               <label for="company">{{"Address Line 1" | translate }}</label>
-              <input pInputText id="addressLine1" maxlength="35" [(ngModel)]="shipment.ShipFrom.ADDRESS_LINE1" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+              <input pInputText id="addressLine1" maxlength="35" [(ngModel)]="shipment.ShipFrom.ADDRESS_LINE1" (ngModelChange)="onInputChange()" [disabled]="isDisabled" inputFocus/>
             </div>
             <div class="form-group">
               <label for="contact">{{"Address Line 2" | translate }}</label>
-              <input pInputText id="addressLine2" maxlength="35" [(ngModel)]="shipment.ShipFrom.ADDRESS_LINE2" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+              <input pInputText id="addressLine2" maxlength="35" [(ngModel)]="shipment.ShipFrom.ADDRESS_LINE2" (ngModelChange)="onInputChange()" [disabled]="isDisabled" inputFocus/>
             </div>
             <div class="grid m-0">
               <div class="col-6  pt-0 pl-0">
                 <div class="form-group">             
                   <label for="city">{{"City" | translate }}</label>
-                  <input pInputText id="city" (ngModelChange)="onInputChange()" maxlength="35" [(ngModel)]="shipment.ShipFrom.CITY" [disabled]="isDisabled"/>
+                  <input pInputText id="city" (ngModelChange)="onInputChange()" maxlength="35" [(ngModel)]="shipment.ShipFrom.CITY" [disabled]="isDisabled" inputFocus/>
                 </div>
               </div>
               <div class="col-6 p-0">
                 <div class="form-group">
                   <label for="stateFrom">{{"State / Province" | translate }}</label>             
-                  <input (ngModelChange)="onInputChange()" pInputText id="State" maxlength="3" [(ngModel)]="shipment.ShipFrom.STATE" [disabled]="isDisabled"/>
+                  <input (ngModelChange)="onInputChange()" pInputText id="State" maxlength="3" [(ngModel)]="shipment.ShipFrom.STATE" [disabled]="isDisabled" inputFocus/>
                 </div>
               </div>
             </div>
@@ -64,7 +64,7 @@
                  <div class="col-6 pt-0 pl-0">
                   <div class="form-group">
                     <label for="Zipcode">{{"Zip / Postal Code" | translate }}</label>
-                    <input (ngModelChange)="onInputChange()" pInputText id="Zipcode" maxlength="10" [(ngModel)]="shipment.ShipFrom.ZIPCODE" [disabled]="isDisabled"/>
+                    <input (ngModelChange)="onInputChange()" pInputText id="Zipcode" maxlength="10" [(ngModel)]="shipment.ShipFrom.ZIPCODE" [disabled]="isDisabled" inputFocus/>
                   </div>
                  </div>
                  <div class="col-6 p-0">
@@ -77,13 +77,13 @@
             </div>
             <div class="form-group">
               <label for="email">{{"Email" | translate }}</label>
-              <input emailInput (ngModelChange)="onInputChange()" pInputText id="email" maxlength="50" [(ngModel)]="shipment.ShipFrom.EMAIL" [disabled]="isDisabled"/>
+              <input emailInput (ngModelChange)="onInputChange()" pInputText id="email" maxlength="50" [(ngModel)]="shipment.ShipFrom.EMAIL" [disabled]="isDisabled" inputFocus/>
             </div>
             <div class="grid m-0">
                 <div class="col-6 pt-0 pl-0">
                   <div class="form-group">
                     <label for="phone">{{"Phone No" | translate }}</label>
-                    <input  phoneInput (ngModelChange)="onInputChange()" pInputText id="phone" maxlength="15" [(ngModel)]="shipment.ShipFrom.PHONE" [disabled]="isDisabled"/>
+                    <input  phoneInput (ngModelChange)="onInputChange()" pInputText id="phone" maxlength="15" [(ngModel)]="shipment.ShipFrom.PHONE" [disabled]="isDisabled" inputFocus/>
                   </div>
                 </div>
                 <div class="col-6 p-0">
@@ -120,7 +120,7 @@
            <div class="form-grid">
              <div class="form-group">
               <label for="locationName">{{"Contact Name" | translate }}</label>
-              <input  pInputText id="displayName" maxlength="35" [(ngModel)]="shipment?.ShipTo.CONTACT" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+              <input  pInputText id="displayName" maxlength="35" [(ngModel)]="shipment?.ShipTo.CONTACT" (ngModelChange)="onInputChange()" [disabled]="isDisabled" inputFocus/>
               
              </div>
              <div class="form-group">
@@ -128,33 +128,33 @@
               <label for="locationFrom">{{"Company Name" | translate }}</label>
               <div class="p-inputgroup p-input-icon-right">
                <!-- <i class="pi pi-search" (click)="openAddressBook('ShipTo')"></i> -->  
-                <input (ngModelChange)="onInputChange()" pInputText id="companyNameTo" maxlength="35" [(ngModel)]="shipment.ShipTo.COMPANY" [disabled]="isDisabled"/>
+                <input (ngModelChange)="onInputChange()" pInputText id="companyNameTo" maxlength="35" [(ngModel)]="shipment.ShipTo.COMPANY" [disabled]="isDisabled" inputFocus/>
               </div>
              </div>            
              <div class="form-group">
                <label for="company">{{"Address Line 1" | translate}}</label>
-               <input pInputText id="addressLine1" maxlength="35" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE1" (input)="onCompanyNameInput()"  (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+               <input pInputText id="addressLine1" maxlength="35" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE1" (input)="onCompanyNameInput()"  (ngModelChange)="onInputChange()" [disabled]="isDisabled" inputFocus/>
               </div>
              <div class="form-group">
                <label for="contact">{{"Address Line 2" | translate }}</label>
-               <input pInputText id="addressLine2" maxlength="35" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE2" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+               <input pInputText id="addressLine2" maxlength="35" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE2" (ngModelChange)="onInputChange()" [disabled]="isDisabled" inputFocus/>
              </div>
              <div class="form-group" style="display: none;">
                 <label for="AddressLine 3">{{"Address Line 3" | translate }}</label>
-                <input pInputText id="addressLine3" maxlength="35" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE3" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+                <input pInputText id="addressLine3" maxlength="35" [(ngModel)]="shipment.ShipTo.ADDRESS_LINE3" (ngModelChange)="onInputChange()" [disabled]="isDisabled" inputFocus/>
              </div>
              <div class="grid m-0">
                  <div class="col-6 pt-0 pl-0">
                   <div class="form-group">
                     <label for="stateFrom">{{"State / Province"| translate }}</label>
-                   <input pInputText id="State" maxlength="3" [(ngModel)]="shipment.ShipTo.STATE" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+                   <input pInputText id="State" maxlength="3" [(ngModel)]="shipment.ShipTo.STATE" (ngModelChange)="onInputChange()" [disabled]="isDisabled" inputFocus/>
                    
                   </div>
                  </div>
                  <div class="col-6 p-0">
                   <div class="form-group">
                      <label for="city">{{"City" | translate }}</label>
-                    <input pInputText id="city" maxlength="35" [(ngModel)]="shipment.ShipTo.CITY" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+                    <input pInputText id="city" maxlength="35" [(ngModel)]="shipment.ShipTo.CITY" (ngModelChange)="onInputChange()" [disabled]="isDisabled" inputFocus/>
                   </div>
                  </div>
              </div>        
@@ -162,7 +162,7 @@
                   <div class="col-6 pt-0 pl-0">
                     <div class="form-group">
                       <label for="Zipcode">{{"Zip / Postal Code" | translate}}</label>
-                      <input pInputText id="Zipcode" maxlength="10" [(ngModel)]="shipment.ShipTo.ZIPCODE" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+                      <input pInputText id="Zipcode" maxlength="10" [(ngModel)]="shipment.ShipTo.ZIPCODE" (ngModelChange)="onInputChange()" [disabled]="isDisabled" inputFocus/>
                     </div>
                   </div>
                   <div class="col-6 p-0">
@@ -175,13 +175,13 @@
              </div>
              <div class="form-group">
                <label for="city">{{"Email" | translate }}</label>
-               <input emailInput pInputText id="email" maxlength="50"  [(ngModel)]="shipment.ShipTo.EMAIL" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+               <input emailInput pInputText id="email" maxlength="50"  [(ngModel)]="shipment.ShipTo.EMAIL" (ngModelChange)="onInputChange()" [disabled]="isDisabled" inputFocus/>
              </div>
              <div class="grid m-0">
                   <div class="col-6 pt-0 pl-0 pb-0">
                     <div class="form-group">
                       <label for="phone">{{"Phone No" | translate }}</label>
-                      <input phoneInput pInputText id="phone" maxlength="20"  [(ngModel)]="shipment.ShipTo.PHONE" (ngModelChange)="onInputChange()" [disabled]="isDisabled"/>
+                      <input phoneInput pInputText id="phone" maxlength="20"  [(ngModel)]="shipment.ShipTo.PHONE" (ngModelChange)="onInputChange()" [disabled]="isDisabled" inputFocus/>
                     </div>
                   </div>
                   <div class="col-6 p-0">
