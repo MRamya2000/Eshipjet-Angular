@@ -817,12 +817,23 @@ export class CopilotComponent
   }
   downloadImage(previewUrl: any, filename: string, event: Event) {
     event.stopPropagation();
-    const link = document.createElement('a');
-    link.href = this.copilotUtilityService.isBase64(previewUrl)
-      ? previewUrl
-      : `${previewUrl}`;
-    link.download = filename; // Specify the filename for download
-    link.click();
+    // const link = document.createElement('a');
+    // link.href = previewUrl;
+    // link.download = filename; // Specify the filename for download
+    // link.click();
+    fetch(previewUrl)
+      .then(response => response.blob())  // Convert the response into a blob
+      .then(blob => {
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = filename || 'downloaded-image.gif'; // Ensure filename
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(blobUrl); // Cleanup
+      })
+      .catch(error => console.error('Download error:', error));
   }
   
   userFeedback: string = ''; // Store user feedback
