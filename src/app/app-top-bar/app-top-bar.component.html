@@ -173,33 +173,7 @@
           </div>
         </div>
       </ul>
-    </li>
-
-    <li [ngClass]="{'active-topmenuitem': true}">
-      <div class="nav-wrapper">
-        <div class="sl-nav">
-          <ul>
-            <li>
-              <!-- Display the selected language and its flag -->
-              <b>
-                <i  [class]="'sl-flag ' + getFlagClass(activeLanguage)"></i> 
-                <span style="margin-left:10px;margin-right: 10px;" [ngClass] = "{'darktheme': isDarkTheme(), 'lightTheme': isDarkTheme()}">{{ getLanguageName(activeLanguage) }}</span> 
-              </b>
-              <i class="fa fa-angle-down" aria-hidden="true"></i>
-              <div class="triangle"></div>
-              <ul class="sl-nav-triangle">
-                <li *ngFor="let lang of languages" (click)="changeLanguage(lang.code)">
-                  <!-- Display the flag and language name in the dropdown -->
-                  <i [class]="'sl-flag ' + lang.flag"></i>
-                  <span [class.active]="lang.code === activeLanguage">{{ lang.name | translate }}</span>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </li>
-    
+    </li>  
   </ul>
 </div>
 
@@ -360,11 +334,37 @@
         <label>{{ "Language" | translate }}</label>
         <input type="text" class="p-inputtext" phoneInput pInputText [value]="getLanguageName(activeLanguage)" />
       </div>
+      <div class="col-12">
+        <li [ngClass]="{'active-topmenuitem': true}" style="list-style: none;">
+          <div class="nav-wrapper">
+            <div class="sl-nav">
+              <ul>
+                <li>
+                  <!-- Display the selected language and its flag -->
+                  <b>
+                    <i  [class]="'sl-flag ' + getFlagClass(activeLanguage)"></i> 
+                    <span style="margin-left:10px;margin-right: 10px;" [ngClass] = "{'darktheme': isDarkTheme(), 'lightTheme': isDarkTheme()}">{{ getLanguageName(activeLanguage) }}</span> 
+                  </b>
+                  <i class="fa fa-angle-down" aria-hidden="true"></i>
+                  <div class="triangle"></div>
+                  <ul class="sl-nav-triangle">
+                    <li *ngFor="let lang of languages" (click)="changeLanguage(lang.code)">
+                      <!-- Display the flag and language name in the dropdown -->
+                      <i [class]="'sl-flag ' + lang.flag"></i>
+                      <span [class.active]="lang.code === activeLanguage">{{ lang.name | translate }}</span>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </li>
+      </div>           
       <div class="col-12" *ngIf="silentPrintingEnabled">
         <label>{{ "Carrier Label Printer" | translate }}</label>
         <p-dropdown optionValue="deviceId" [(ngModel)]="user['DefaultPrinter']"  (onChange)="savePrinterToLocalStorage($event)" [options]="printers" id="DefaultPrinter"
           optionLabel="name" [filter]="true" appendTo="body"></p-dropdown>
-      </div>                
+      </div>      
     </div>
     
     <div class="col-6 pe-3">
