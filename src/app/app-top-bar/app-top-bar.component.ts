@@ -67,7 +67,11 @@ export class AppTopBarComponent implements OnDestroy {
   selectedTheme: string = 'system';
   autoPrint: boolean = false;
   selectedLabelType: string = 'thermal';
-  selectedLanguage: string = 'auto';
+  languages = [
+    { code: 'de', name: 'Deutsch', flag: 'flag-de' },
+    { code: 'en', name: 'English', flag: 'flag-usa' }
+  ];
+  selectedLanguage:{};
   selectedDateFormat: string = 'dd/mm/yyyy';
   selectedTimeZone: string = 'ist';
   settingsFlag: boolean = false;
@@ -375,7 +379,7 @@ export class AppTopBarComponent implements OnDestroy {
           const details = { ...data[0].details };
           this.existingThemes = data?.[0].details?.themes;
           // console.log("existingThemes", this.existingThemes);
-
+          this.selectedLanguage = this.languages.find(lang => lang.code === data?.[0].details?.language);
           // Remove unwanted fields
           delete details.Image;
           delete details.columnconfig;
@@ -714,11 +718,8 @@ this.existingThemes = updatedThemes;
   activeLanguage: string = 'de';
 
   // Available languages
-  languages = [
-    { code: 'de', name: 'Deutsch', flag: 'flag-de' },
-    { code: 'en', name: 'English', flag: 'flag-usa' }
-  ];
-
+  
+  selectedLanguageForPage = this.languages.find(lang => lang.code === 'en');
   saveConfig() {
     this.xfservice.postMasters(this.ConfigKey, this.configFormData).subscribe(
       (response) => {
