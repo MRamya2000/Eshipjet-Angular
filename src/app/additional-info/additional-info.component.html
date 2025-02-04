@@ -3,16 +3,16 @@
         <!-- Row 1 -->
         <div class="col-3 pt-0 ps-0">
             <label for="po">{{"PO No" | translate }}</label>
-            <input pInputText id="po" [(ngModel)]="additionalInfo.PONo" [disabled]="disableFieldsFlag" />
+            <input pInputText id="po" [(ngModel)]="additionalInfo.PONo" [disabled]="disableFieldsFlag" inputFocus/>
         </div>
         <div class="col-3 pt-0">
             <label for="invoice">{{"Invoice No" | translate }}</label>
             <input id="invoice" type="text" pInputText [(ngModel)]="additionalInfo.InvoiceNo"
-                [disabled]="disableFieldsFlag" />
+                [disabled]="disableFieldsFlag" inputFocus/>
         </div>
         <div class="col-3 pt-0">
             <label for="salesorder">{{"SO No" | translate }}</label>
-            <input pInputText id="salesorder" [(ngModel)]="additionalInfo.SONo" [disabled]="disableFieldsFlag" />
+            <input pInputText id="salesorder" [(ngModel)]="additionalInfo.SONo" [disabled]="disableFieldsFlag" inputFocus/>
         </div>
         <div class="col-3 pt-0 pe-0">
             <label for="references">{{"References" | translate }}</label>
@@ -26,7 +26,7 @@
 
         <div class="col-3 pt-0 ps-0">
             <label for="prefix"> {{"Prefix" | translate }}</label>
-            <input pInputText id="prefix" [(ngModel)]="additionalInfo.Prefix" [disabled]="disableFieldsFlag" />
+            <input pInputText id="prefix" [(ngModel)]="additionalInfo.Prefix" [disabled]="disableFieldsFlag" inputFocus/>
         </div>
 
         <div class="col-3 pt-0">
@@ -60,25 +60,25 @@
         <div class="col-3 pt-0">
             <label for="InsuranceAmount"> {{"Insurance Amount" | translate }} </label>
             <input pInputText id="InsuranceAmount" [(ngModel)]="additionalInfo.InsuranceAmount"
-                [disabled]="disableFieldsFlag" />
+                [disabled]="disableFieldsFlag" inputFocus/>
         </div>
 
         <div class="col-3 pt-0">
             <label for="InsuranceCurrency"> {{"Insurance Currency" | translate }} </label>
             <input pInputText id="InsuranceCurrency" [(ngModel)]="additionalInfo.InsuranceCurrency"
-                [disabled]="disableFieldsFlag" />
+                [disabled]="disableFieldsFlag" inputFocus/>
         </div>
 
         <div class="col-3 pt-0 pe-0">
             <label for="Currency"> {{"Currency" | translate }}</label>
-            <input pInputText id="Currency" [(ngModel)]="additionalInfo.Currency" [disabled]="disableFieldsFlag" />
+            <input pInputText id="Currency" [(ngModel)]="additionalInfo.Currency" [disabled]="disableFieldsFlag" inputFocus/>
         </div>
     </div>
     <div class="grid m-0 mb-2">
         <div class="col-3 pt-0 ps-0">
             <label for="Description"> {{"Description" | translate }} </label>
             <input pInputText id="Description" [(ngModel)]="additionalInfo.Description"
-                [disabled]="disableFieldsFlag" />
+                [disabled]="disableFieldsFlag" inputFocus/>
         </div>
 
         <div class="col-3 pt-0">
@@ -91,7 +91,7 @@
         <div class="col-3 pt-0">
             <label for="IncoTermLocation">{{"IncoTerm Location" | translate }}</label>
             <input id="IncoTermLocation" type="text" pInputText class="form-control"
-                [(ngModel)]="additionalInfo.IncoTermLocation" [disabled]="disableFieldsFlag" />
+                [(ngModel)]="additionalInfo.IncoTermLocation" [disabled]="disableFieldsFlag" inputFocus/>
         </div>
 
     </div>

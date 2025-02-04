@@ -73,13 +73,13 @@
         <!-- Carrier ID -->
         <div class="form-group mb-3 me-4" style="flex: 1.2;">
           <label class="col-form-label" for="CarrierId">{{ "Ship Method ID" | translate }}</label>
-          <input id="CarrierId" type="text" pInputText class="form-control" formControlName="CarrierId" />
+          <input id="CarrierId" type="text" pInputText class="form-control" formControlName="CarrierId" inputFocus/>
         </div>
 
         <!-- Carrier Name -->
         <div class="form-group mb-3 me-4" style="flex: 1.2;">
           <label class="col-form-label" for="CarrierName">{{ "Ship Method" | translate }}</label>
-          <input id="CarrierName" type="text" pInputText class="form-control" formControlName="CarrierName" maxlength="35"/>
+          <input id="CarrierName" type="text" pInputText class="form-control" formControlName="CarrierName" maxlength="35" inputFocus/>
         </div>
 
         <!-- Carrier Type -->
@@ -126,8 +126,8 @@
         <tr [formGroup]="carrierService"> <!-- Correctly referencing each form group -->
           <td style="display: none;">{{ i + 1 }}</td>
           <td><input pInputText formControlName="ServiceName" placeholder="Service Name"  
-            maxlength="30"  style="width: 100%;" /></td>
-          <td><input pInputText formControlName="ServiceCode" placeholder="Service Code" style="width: 100%;" /></td>
+            maxlength="30"  style="width: 100%;" inputFocus/></td>
+          <td><input pInputText formControlName="ServiceCode" placeholder="Service Code" style="width: 100%;" inputFocus/></td>
           <td>
             <p-dropdown formControlName="ServiceCoverage" placeholder="Select" [options]="servicecoverages"  appendTo="body" filter="true" #serviceCoverageDropdown  (onHide)="serviceCoverageDropdown.filterValue=''">></p-dropdown>
           </td>
@@ -194,11 +194,11 @@
     <div class="row mb-3">
       <div class="col-md-6 d-flex align-items-center">
           <label for="batchId" class="p-d-block">{{ "User ID" | translate }}</label>
-          <input id="batchId" type="text" pInputText  class="form-control" />
+          <input id="batchId" type="text" pInputText  class="form-control" inputFocus/>
       </div>
       <div class="col-md-6 d-flex align-items-center">
           <label for="description" class="p-d-block">{{"Description" | translate }}</label>
-          <input id="description" type="text" pInputText  class="form-control" />
+          <input id="description" type="text" pInputText  class="form-control" inputFocus/>
       </div>
       <!-- <div class="col-md-4 d-flex align-items-center">
           <label for="batchSource" class="p-d-block">Batch Source</label>

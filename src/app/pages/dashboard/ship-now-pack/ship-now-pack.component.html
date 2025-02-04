@@ -8,14 +8,14 @@
               <label>{{"Scan Product" | translate }}</label>
             </div>
             <div class="col-4">
-              <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control"  [disabled]="disableFieldsFlag" />
+              <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control"  [disabled]="disableFieldsFlag" inputFocus/>
             </div>
             <div class="col-2">
               <label>{{"Quantity" | translate }}</label>
             </div>
             <div class="col-3">
               <input pInputText formControlName="quantity" id="quantity" type="number"  min="0" [disabled]="disableFieldsFlag"
-                (keypress)="validateInputWithoutDecimals($event)"  class="form-control" />
+                (keypress)="validateInputWithoutDecimals($event)"  class="form-control" inputFocus/>
             </div>
           </div>
         </div>
@@ -71,14 +71,14 @@
                       <div class="grid">
                         <div class="col-5 pr-0">
                           <input formControlName="package" pInputText type="number" min="0" [disabled]="disableFieldsFlag"
-                          (keypress)="validateInputWithoutDecimals($event)"/>
+                          (keypress)="validateInputWithoutDecimals($event)" inputFocus/>
                         </div>
                         <div class="col-2">
                           <span style="font-size: 25px;">/</span>
                         </div>
                         <div class="col-5 pl-0">
                           <input formControlName="weight" pInputText type="number"  step="0.1" min="0" [disabled]="disableFieldsFlag"
-                            (input)="unitValidateInput($event)" />
+                            (input)="unitValidateInput($event)" inputFocus/>
                         </div>
                       </div>
                     </div>
@@ -183,7 +183,7 @@
                             <div class="overflow-container">
                               <input pInputText (focus)="setFocus(i)" [(ngModel)]="product.product" name="product{{ i }}"
                                 (input)="manageRows(i)" maxlength="30" ngClass="" #productInput="ngModel" required
-                                placeholder="" />
+                                placeholder="" inputFocus/>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -199,7 +199,7 @@
                             <div class="overflow-container">
                               <input pInputText [(ngModel)]="product.description" name="description{{ i }}"
                                 (input)="manageRows(i)" maxlength="200" #descriptionInput="ngModel" required
-                                placeholder="" />
+                                placeholder="" inputFocus/>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -215,7 +215,7 @@
                             <div class="overflow-container">
                               <input pInputText [(ngModel)]="product.epc" name="description{{ i }}"
                                 (input)="manageRows(i)" maxlength="200" #descriptionInput="ngModel" required
-                                placeholder="" />
+                                placeholder="" inputFocus/>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -268,6 +268,7 @@
                                 (input)="updateBalanceQuantity(product)"
                                 (blur)="onInputBlur($event)"
                                 (focus)="highlightInput($event)"
+                                inputFocus
                               />
                             </div>
                           </ng-template>
@@ -287,7 +288,7 @@
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
                               <input type="number" min="0" (keypress)="validateInput($event)" pInputText
-                                [(ngModel)]="product.balanceQuantity" readonly />
+                                [(ngModel)]="product.balanceQuantity" readonly inputFocus/>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -301,7 +302,7 @@
                         <p-cellEditor>
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
-                              <input type="number" min="0" pInputText [(ngModel)]="product.unitWeight" (input)="unitValidateInput($event)" step="0.1"/>
+                              <input type="number" min="0" pInputText [(ngModel)]="product.unitWeight" (input)="unitValidateInput($event)" step="0.1" inputFocus/>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -315,7 +316,7 @@
                         <p-cellEditor>
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
-                              <input type="number" min="0"  pInputText [(ngModel)]="product.unitCost" (input)="unitValidateInput($event)" step="0.1" />
+                              <input type="number" min="0"  pInputText [(ngModel)]="product.unitCost" (input)="unitValidateInput($event)" step="0.1" inputFocus/>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -330,7 +331,7 @@
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
                               <input type="number" min="0" (keypress)="validateInputWithoutDecimals($event)" pInputText
-                                [(ngModel)]="product.partialQuantity" />
+                                [(ngModel)]="product.partialQuantity" inputFocus/>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -352,7 +353,7 @@
                         <p-cellEditor>
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
-                              <input pInputText type="text" maxlength="15" [(ngModel)]="product.HTSCode" />
+                              <input pInputText type="text" maxlength="15" [(ngModel)]="product.HTSCode" inputFocus/>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -366,7 +367,7 @@
                         <p-cellEditor>
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
-                              <input pInputText type="text" maxlength="3" [(ngModel)]="product.Currency"  (input)="currencyInputUppercase($event, i)" />
+                              <input pInputText type="text" maxlength="3" [(ngModel)]="product.Currency"  (input)="currencyInputUppercase($event, i)" inputFocus/>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -414,7 +415,7 @@
                         <p-cellEditor>
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
-                              <input type="text" pInputText [(ngModel)]="product[col.fieldName]" />
+                              <input type="text" pInputText [(ngModel)]="product[col.fieldName]" inputFocus/>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -534,7 +535,7 @@
               <label>{{"Scan Handling Unit" | translate }}</label>
             </div>
             <div class="col-6" [formGroup]="form">
-              <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control"  [disabled]="disableFieldsFlag" />
+              <input pInputText formControlName="scanProduct" id="scanProduct" type="text" class="form-control"  [disabled]="disableFieldsFlag" inputFocus/>
             </div>
           </div>
         </div>
@@ -692,7 +693,7 @@
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
                               <input pInputText maxlength="3" type="text" [(ngModel)]="item.WeightUnits"
-                                (ngModelChange)="onInputChange()">
+                                (ngModelChange)="onInputChange()" inputFocus>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -729,7 +730,7 @@
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
                               <input pInputText type="text" maxlength="2" [(ngModel)]="item.dimensionUnits"
-                                (ngModelChange)="onInputChange()">
+                                (ngModelChange)="onInputChange()" inputFocus>
   
                             </div>
                           </ng-template>
@@ -746,7 +747,7 @@
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
                               <input pInputText type="text" maxlength="20" [(ngModel)]="item.class"
-                                (ngModelChange)="onInputChange()">
+                                (ngModelChange)="onInputChange()" inputFocus>
   
                             </div>
                           </ng-template>
@@ -762,7 +763,7 @@
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
                               <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="item.tracking"
-                                (ngModelChange)="onInputChange()">
+                                (ngModelChange)="onInputChange()" inputFocus>
   
                             </div>
                           </ng-template>
@@ -883,7 +884,7 @@
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
                               <input pInputText type="number" min="0" (input)="unitValidateInput($event)" step="0.1" 
-                                [(ngModel)]="item.Weight" (ngModelChange)="onInputChange()">
+                                [(ngModel)]="item.Weight" (ngModelChange)="onInputChange()" inputFocus>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -904,7 +905,7 @@
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
                               <input pInputText maxlength="3" type="text" [(ngModel)]="item.WeightUnits"
-                                (ngModelChange)="onInputChange()">
+                                (ngModelChange)="onInputChange()" inputFocus>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -940,7 +941,7 @@
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
                               <input pInputText type="text" maxlength="2" [(ngModel)]="item.dimensionUnits"
-                                (ngModelChange)="onInputChange()">
+                                (ngModelChange)="onInputChange()" inputFocus>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -971,7 +972,7 @@
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
                               <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="item.tracking"
-                                (ngModelChange)="onInputChange()">
+                                (ngModelChange)="onInputChange()" inputFocus>
   
                             </div>
                           </ng-template>
@@ -987,7 +988,7 @@
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
                               <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="item[col.fieldName]"
-                                (ngModelChange)="onInputChange()">
+                                (ngModelChange)="onInputChange()" inputFocus>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">
@@ -1124,7 +1125,7 @@
                     <div class="overflow-container">
                       <input pInputText (focus)="setFocus(i)" [(ngModel)]="product.product" name="product{{ i }}"
                         (input)="manageRows(i)" maxlength="30" ngClass="" #productInput="ngModel" required
-                        placeholder="Product Name" />
+                        placeholder="Product Name" inputFocus/>
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
@@ -1138,7 +1139,7 @@
                     <div class="overflow-container">
                       <input pInputText [(ngModel)]="product.description" name="description{{ i }}"
                         (input)="manageRows(i)" maxlength="200" #descriptionInput="ngModel" required
-                        placeholder="Description" />
+                        placeholder="Description" inputFocus/>
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
@@ -1151,7 +1152,7 @@
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
                       <input pInputText [(ngModel)]="product.epc" name="description{{ i }}" (input)="manageRows(i)"
-                        maxlength="200" #descriptionInput="ngModel" required placeholder="Description" />
+                        maxlength="200" #descriptionInput="ngModel" required placeholder="Description" inputFocus/>
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
@@ -1188,7 +1189,7 @@
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
                       <input type="number" min="0" (input)="unitValidateInput($event)"   maxlength='10000' pInputText
-                        [(ngModel)]="product.totalQuantity" (input)="updateBalanceQuantity(product)" />
+                        [(ngModel)]="product.totalQuantity" (input)="updateBalanceQuantity(product)" inputFocus/>
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
@@ -1201,7 +1202,7 @@
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
                       <input type="number" min="0" (keypress)="validateInput($event)" pInputText
-                        [(ngModel)]="product.balanceQuantity" readonly />
+                        [(ngModel)]="product.balanceQuantity" readonly inputFocus/>
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
@@ -1214,7 +1215,7 @@
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
                       <input type="number" min="0" (input)="unitValidateInput($event)"   pInputText
-                        [(ngModel)]="product.partialQuantity" />
+                        [(ngModel)]="product.partialQuantity" inputFocus/>
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
@@ -1291,7 +1292,7 @@
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
                       <input pInputText [disabled]="true" type="text" [(ngModel)]="box.description"
-                        (ngModelChange)="onInputChange()">
+                        (ngModelChange)="onInputChange()" inputFocus>
 
                     </div>
                   </ng-template>
@@ -1306,7 +1307,7 @@
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
                       <input type="number" min="0" (keypress)="validateInput($event)" maxlength='10000' pInputText
-                        [(ngModel)]="box.weight" />
+                        [(ngModel)]="box.weight" inputFocus/>
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
@@ -1409,7 +1410,7 @@
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
                       <input pInputText type="number" min="0" (input)="unitValidateInput($event)"  
-                        [(ngModel)]="pallet.Weight" (ngModelChange)="onInputChange()">
+                        [(ngModel)]="pallet.Weight" (ngModelChange)="onInputChange()" inputFocus>
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
@@ -1422,7 +1423,7 @@
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
                       <input pInputText maxlength="3" type="text" [(ngModel)]="pallet.WeightUnits"
-                        (ngModelChange)="onInputChange()">
+                        (ngModelChange)="onInputChange()" inputFocus>
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
@@ -1453,7 +1454,7 @@
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
                       <input pInputText type="text" maxlength="2" [(ngModel)]="pallet.dimensionUnits"
-                        (ngModelChange)="onInputChange()">
+                        (ngModelChange)="onInputChange()" inputFocus>
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
@@ -1480,7 +1481,7 @@
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
                       <input pInputText maxlength="50" type="text" [(ngModel)]="pallet.NMFC"
-                        (ngModelChange)="onInputChange()">
+                        (ngModelChange)="onInputChange()" inputFocus>
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
@@ -1493,7 +1494,7 @@
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
                       <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="pallet.NumberofBoxes"
-                        (ngModelChange)="onInputChange()">
+                        (ngModelChange)="onInputChange()" inputFocus>
                     </div>
                   </ng-template>
                   <ng-template pTemplate="output">
@@ -1520,7 +1521,7 @@
                   <ng-template pTemplate="input">
                     <div class="overflow-container">
                       <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="pallet.tracking"
-                        (ngModelChange)="onInputChange()">
+                        (ngModelChange)="onInputChange()" inputFocus>
 
                     </div>
                   </ng-template>
@@ -1578,17 +1579,17 @@
     <div style="margin-top: 10px;">
       <label for="name">{{"Name" | translate }}<p style="color: red; display: contents;">*</p></label>
       <input id="name" type="text" maxlength="30" pInputText [(ngModel)]="dimensionForm.Name" placeholder="Enter Name"
-        (input)="isdimensionFormValid()" />
+        (input)="isdimensionFormValid()" inputFocus/>
       <p *ngIf="dimensionNameFlag" style="color: red;">{{"Dimension name already exist" | translate }}</p>
       <div class="dimensionform py-4">
         <input id="length" type="number" min="1" max="999" pInputText [(ngModel)]="dimensionForm.Length" placeholder="L"
-          (input)="dimensionOnInputChange('Length')" (keypress)="validateInput($event)" />
+          (input)="dimensionOnInputChange('Length')" (keypress)="validateInput($event)" inputFocus/>
 
         <input id="width" type="number" min="1" max="999" pInputText [(ngModel)]="dimensionForm.Width" placeholder="W"
-          (input)="dimensionOnInputChange('Width')" (keypress)="validateInput($event)" />
+          (input)="dimensionOnInputChange('Width')" (keypress)="validateInput($event)" inputFocus/>
 
         <input id="height" type="number" min="1" max="999" pInputText [(ngModel)]="dimensionForm.Height" placeholder="H"
-          (input)="dimensionOnInputChange('Height')" (keypress)="validateInput($event)" />
+          (input)="dimensionOnInputChange('Height')" (keypress)="validateInput($event)" inputFocus/>
       </div>
 
     </div>

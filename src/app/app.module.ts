@@ -201,6 +201,7 @@ import { FreightQuotePopupComponent } from './ship-request-modal/freight-quote-p
 import { LanguageService } from './services/language.service';
 import { DialogService } from 'primeng/dynamicdialog';
 import { EditorModule } from 'primeng/editor';
+import { InputFocusDirective } from './directive/input-focus.directive';
 @NgModule({ 
   declarations: [
         AppComponent,
@@ -274,7 +275,8 @@ import { EditorModule } from 'primeng/editor';
         TrackScreenComponent,
         // InvoiceAuditComponent,
         ShippingManifestComponent,
-        FreightQuotePopupComponent
+        FreightQuotePopupComponent,
+        InputFocusDirective
         // CustomPdfViewerComponent
           ],
     bootstrap: [AppComponent], 

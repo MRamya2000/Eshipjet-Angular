@@ -133,7 +133,7 @@
                 pInputText
                 class="inputTextCss"
                 [(ngModel)]="filter.selectedValue"
-                [placeholder]="filter.placeholder" />
+                [placeholder]="filter.placeholder" inputFocus/>
               <p-calendar
                 *ngSwitchCase="'calendar'"
                 [(ngModel)]="filter.selectedValue"
@@ -298,11 +298,11 @@
     <div class="row mb-3">
       <div class="col-md-6 d-flex align-items-center">
           <label for="batchId" class="p-d-block">{{"Batch ID" | translate }}</label>
-          <input id="batchId" type="text" pInputText [(ngModel)]="batchId" class="form-control" />
+          <input id="batchId" type="text" pInputText [(ngModel)]="batchId" class="form-control" inputFocus/>
       </div>
       <div class="col-md-6 d-flex align-items-center">
           <label for="description" class="p-d-block">{{"Description" | translate }}</label>
-          <input id="description" type="text" pInputText [(ngModel)]="description" class="form-control" />
+          <input id="description" type="text" pInputText [(ngModel)]="description" class="form-control" inputFocus/>
       </div>
       <!-- <div class="col-md-4 d-flex align-items-center">
           <label for="batchSource" class="p-d-block">Batch Source</label>

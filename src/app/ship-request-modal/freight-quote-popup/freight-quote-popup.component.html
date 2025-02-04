@@ -63,7 +63,7 @@
             <td style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;" pEditableColumn>
               <p-cellEditor>
                 <ng-template pTemplate="input">
-                  <input type="email" emailInput pInputText [(ngModel)]="rowData.carrierEmail" placeholder="Enter email" (focus)="selectClickAll($event)"/>
+                  <input type="email" emailInput pInputText [(ngModel)]="rowData.carrierEmail" placeholder="Enter email" inputFocus/>
                 </ng-template>
                 <ng-template pTemplate="output">
                   {{ rowData.carrierEmail }}
@@ -76,7 +76,7 @@
             <td style="font-size: 14px; color:#5A5C68; font-weight: 500; text-align: left; padding-right:15px !important;" pEditableColumn>
               <p-cellEditor>
                 <ng-template pTemplate="input">
-                  <input type="text" phoneInput pInputText [(ngModel)]="rowData.carrierPhone" placeholder="Enter phone number"/>
+                  <input type="text" phoneInput pInputText [(ngModel)]="rowData.carrierPhone" placeholder="Enter phone number" inputFocus/>
                 </ng-template>
                 <ng-template pTemplate="output">
                   {{ rowData.carrierPhone }}
