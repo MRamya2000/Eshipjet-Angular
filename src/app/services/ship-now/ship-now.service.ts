@@ -2,11 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
 import { environment } from 'src/environments/environment';
+import { UserDataService } from '../user-data.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ShipNowService {
+  userContext : any;
   private mainUrl = environment.scpapiurl +'/';
   private fedExUrl = environment.scpapiurl +'/FedEx';
   private UPSUrl = environment.scpapiurl +'/UPS';
@@ -19,7 +21,10 @@ export class ShipNowService {
   
   freightShopRowData = new Subject<any>();
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient,private userData : UserDataService) { 
+    this.userContext = this.userData.getDecryptedCookie('usercontext');
+    console.log(" this.userContext", this.userContext);
+  }
 
   getShippingData(): Observable<any> {
     return this.http.get<any>(`${this.baseUrl}/LocationMaster`);
@@ -129,14 +134,32 @@ export class ShipNowService {
     }
 
     triggerWeightScale() {
-      const url = `${this.phdsolutionsAUrl}deviceReference=${this.deviceReference}&transactionReference=${this.transactionReference}`;
-      const token = 'G2AC|004AC11CA5A2F19555BFD9C17C84CD44E94EEF7C4197AF8E3743B3F5CBBF77F9'; // Replace with your actual token
-  
-      const headers = new HttpHeaders({
-        'Authorization': `Bearer ${token}`
-      });
-  
-      return this.http.get(url, { headers });
+      console.log("userContext", this.userContext);
+      let userName = this.userContext.body?.user_id;
+      console.log("userName",userName);
+      if(userName === "bret@eshipjet.ai")
+      {
+        const url = `${this.phdsolutionsAUrl}deviceReference=QCFRK3BQ&transactionReference=${this.transactionReference}`;
+        const token = 'K295|38411345B918C659BDA6030CA66D7630F10298A7A4B204D79E4987D37922FA1E'; // Replace with your actual token
+    
+        const headers = new HttpHeaders({
+          'Authorization': `Bearer ${token}`
+        });
+    
+        return this.http.get(url, { headers });
+      }
+      else
+      {
+        const url = `${this.phdsolutionsAUrl}deviceReference=${this.deviceReference}&transactionReference=${this.transactionReference}`;
+        const token = 'G2AC|004AC11CA5A2F19555BFD9C17C84CD44E94EEF7C4197AF8E3743B3F5CBBF77F9'; // Replace with your actual token
+    
+        const headers = new HttpHeaders({
+          'Authorization': `Bearer ${token}`
+        });
+    
+        return this.http.get(url, { headers });
+      }
+     
     }
 
     // Method to stop a process or interact with other Cubiscan endpoints
@@ -660,14 +683,32 @@ export class ShipNowService {
   //   return this.http.get(url, { headers });
   // }
   getPHDSolutionImage(ref: string) {
-    const url = `https://api.ece.phdsolutions.ca/api/transactionimage/${ref}`;
-    const token = 'G2AC|004AC11CA5A2F19555BFD9C17C84CD44E94EEF7C4197AF8E3743B3F5CBBF77F9'; // Replace with your actual token
-  
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
-  
-    return this.http.get(url, { headers, responseType: 'blob' });  // Set responseType to 'blob'
+    console.log("userContext", this.userContext);
+    let userName = this.userContext.body?.user_id;
+    console.log("userName",userName);
+    if(userName === "bret@eshipjet.ai")
+      {
+        const url = `https://api.ece.phdsolutions.ca/api/transactionimage/${ref}`;
+        const token = 'K295|38411345B918C659BDA6030CA66D7630F10298A7A4B204D79E4987D37922FA1E'; // Replace with your actual token
+      
+        const headers = new HttpHeaders({
+          'Authorization': `Bearer ${token}`
+        });
+      
+        return this.http.get(url, { headers, responseType: 'blob' });  // Set responseType to 'blob'
+      }
+      else
+      {
+        const url = `https://api.ece.phdsolutions.ca/api/transactionimage/${ref}`;
+        const token = 'G2AC|004AC11CA5A2F19555BFD9C17C84CD44E94EEF7C4197AF8E3743B3F5CBBF77F9'; // Replace with your actual token
+      
+        const headers = new HttpHeaders({
+          'Authorization': `Bearer ${token}`
+        });
+      
+        return this.http.get(url, { headers, responseType: 'blob' });  // Set responseType to 'blob'
+      }
+ 
   }
   
 
