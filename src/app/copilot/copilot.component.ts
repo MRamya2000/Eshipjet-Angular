@@ -630,54 +630,80 @@ export class CopilotComponent
           );
 
           // Create gallery images from encoded labels as Blob URLs
-          this.galleryImagesPdf = filteredDocumentsPdf.map((doc, index) => {
-            const image = doc.encodedLabel; // Assuming there's only one encoded label per document
+          // this.galleryImagesPdf = filteredDocumentsPdf.map((doc, index) => {
+          //   const image = doc.encodedLabel; // Assuming there's only one encoded label per document
 
-            const byteCharacters = atob(image); // Decode base64 string
-            const byteNumbers = new Array(byteCharacters.length);
+          //   const byteCharacters = atob(image); // Decode base64 string
+          //   const byteNumbers = new Array(byteCharacters.length);
 
-            // Convert to byte array
-            for (let i = 0; i < byteCharacters.length; i++) {
-              byteNumbers[i] = byteCharacters.charCodeAt(i);
-            }
+          //   // Convert to byte array
+          //   for (let i = 0; i < byteCharacters.length; i++) {
+          //     byteNumbers[i] = byteCharacters.charCodeAt(i);
+          //   }
 
-            const byteArray = new Uint8Array(byteNumbers);
-            const blob = new Blob([byteArray], { type: 'image/png' }); // Create a Blob
-            const blobUrl = URL.createObjectURL(blob); // Create a Blob URL
+          //   const byteArray = new Uint8Array(byteNumbers);
+          //   const blob = new Blob([byteArray], { type: 'image/png' }); // Create a Blob
+          //   const blobUrl = URL.createObjectURL(blob); // Create a Blob URL
 
-            // Get the tracking number for the current document
-            //const trackingNumber = this.shippingLabelDetails[index]?.Packages[0]?.TrackingNumber || 'No Tracking Number'; // Use the current index to get the right tracking number
+          //   // Get the tracking number for the current document
+          //   //const trackingNumber = this.shippingLabelDetails[index]?.Packages[0]?.TrackingNumber || 'No Tracking Number'; // Use the current index to get the right tracking number
 
-            return new ImageItem({
-              src: blobUrl,
-              thumb: blobUrl,
-              // alt: `Tracking Number: ${trackingNumber} | Carrier: ${this.shippingLabelDetails[index].CarrierDetails.Carrier}`, // Constructing alt text
-            });
-          });
+          //   return new ImageItem({
+          //     src: blobUrl,
+          //     thumb: blobUrl,
+          //     // alt: `Tracking Number: ${trackingNumber} | Carrier: ${this.shippingLabelDetails[index].CarrierDetails.Carrier}`, // Constructing alt text
+          //   });
+          // });
+          // this.galleryImages = filteredDocuments.map((doc, index) => {
+          //   const image = doc.encodedLabel; // Assuming there's only one encoded label per document
+
+          //   const byteCharacters = atob(image); // Decode base64 string
+          //   const byteNumbers = new Array(byteCharacters.length);
+
+          //   // Convert to byte array
+          //   for (let i = 0; i < byteCharacters.length; i++) {
+          //     byteNumbers[i] = byteCharacters.charCodeAt(i);
+          //   }
+
+          //   const byteArray = new Uint8Array(byteNumbers);
+          //   const blob = new Blob([byteArray], { type: 'image/png' }); // Create a Blob
+          //   const blobUrl = URL.createObjectURL(blob); // Create a Blob URL
+
+          //   // Get the tracking number for the current document
+          //   //const trackingNumber = this.shippingLabelDetails[index]?.Packages[0]?.TrackingNumber || 'No Tracking Number'; // Use the current index to get the right tracking number
+
+          //   return new ImageItem({
+          //     src: blobUrl,
+          //     thumb: blobUrl,
+          //     // alt: `Tracking Number: ${trackingNumber} | Carrier: ${this.shippingLabelDetails[index].CarrierDetails.Carrier}`, // Constructing alt text
+          //   });
+          // });
           this.galleryImages = filteredDocuments.map((doc, index) => {
-            const image = doc.encodedLabel; // Assuming there's only one encoded label per document
-
-            const byteCharacters = atob(image); // Decode base64 string
-            const byteNumbers = new Array(byteCharacters.length);
-
-            // Convert to byte array
-            for (let i = 0; i < byteCharacters.length; i++) {
-              byteNumbers[i] = byteCharacters.charCodeAt(i);
+            let blobUrl = '';
+          
+            if (doc.encodedLabel) {
+              // Decode base64 string
+              const byteCharacters = atob(doc.encodedLabel);
+              const byteNumbers = new Array(byteCharacters.length);
+          
+              for (let i = 0; i < byteCharacters.length; i++) {
+                byteNumbers[i] = byteCharacters.charCodeAt(i);
+              }
+          
+              const byteArray = new Uint8Array(byteNumbers);
+              const blob = new Blob([byteArray], { type: 'image/png' }); // Adjust type based on `docType`
+              blobUrl = URL.createObjectURL(blob);
+            } else if (doc.docName) {
+              // Directly use the provided URL
+              blobUrl = doc.docName;
             }
-
-            const byteArray = new Uint8Array(byteNumbers);
-            const blob = new Blob([byteArray], { type: 'image/png' }); // Create a Blob
-            const blobUrl = URL.createObjectURL(blob); // Create a Blob URL
-
-            // Get the tracking number for the current document
-            //const trackingNumber = this.shippingLabelDetails[index]?.Packages[0]?.TrackingNumber || 'No Tracking Number'; // Use the current index to get the right tracking number
-
+          
             return new ImageItem({
               src: blobUrl,
               thumb: blobUrl,
-              // alt: `Tracking Number: ${trackingNumber} | Carrier: ${this.shippingLabelDetails[index].CarrierDetails.Carrier}`, // Constructing alt text
             });
           });
+          
 
           shippingLabelMessage.content.galleryImages = this.galleryImages;
           const galleryRef = this.gallery.ref(this.galleryId);
