@@ -4940,8 +4940,9 @@ getDocumentNumbers() {
   const invoices = this.selectedRowItems?.HeaderInfo?.InvoiceNo;
   return invoices ? invoices.split(',') : [];
 }
-mapShipmentId(invoiceNumbers: string): string {
-  return invoiceNumbers.split(',').join(', ');}
+mapShipmentId(invoiceNumbers: any): any {
+  return invoiceNumbers;
+}
 
 
   splitDataConsolidation : any;
