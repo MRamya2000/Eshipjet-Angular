@@ -410,6 +410,10 @@ export class UserRolesComponent implements OnInit {
           "viewAccess": false,
           "writeAccess": false, 'orderFlow': 14, 'headerName': 'Routing Guide'
         },
+        "freightquotecarrier": {
+          "viewAccess": false,
+          "writeAccess": false, 'orderFlow': 15, 'headerName': 'Freight Quote Carrier '
+        },
         
         'allViewAccess': false, 'allWriteAccess': false
       },

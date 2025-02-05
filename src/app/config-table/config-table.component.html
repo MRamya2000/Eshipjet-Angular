@@ -32,7 +32,7 @@
 
           <ng-container *ngIf="col.fieldType === 'Textbox'">
             <ng-container
-              *ngIf="(ConfigKey === 'shiprequest' || ConfigKey == 'orders' || ConfigKey === 'consolidate') && col.fieldName != 'Notes' ">
+              *ngIf="(ConfigKey === 'shiprequest' || ConfigKey == 'orders' || ConfigKey === 'consolidate' || ConfigKey === 'freightQuoteOrders' ) && col.fieldName != 'Notes' ">
               <div *ngIf="col.fieldName === 'HeaderInfo.QuoteStatus'" (click)="callParentOpenStatusbar(shipRequest)">
                 <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                   <div [ngStyle]="{ color: statusColorMap[pathValue]?.color || 'rgb(176, 190, 197)' }">
@@ -106,7 +106,7 @@
 
 
             <ng-container
-              *ngIf="ConfigKey !== 'shiprequest' && ConfigKey !== 'orders' && ConfigKey !== 'consolidate' && ConfigKey !== 'ship-now-track' ">
+              *ngIf="ConfigKey !== 'shiprequest' && ConfigKey !=='freightQuoteOrders' && ConfigKey !== 'orders' && ConfigKey !== 'consolidate' && ConfigKey !== 'ship-now-track' ">
               <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                 <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                   <div class="pe-auto text-success">
@@ -146,7 +146,7 @@
                 </div>
               </ng-container>
             </ng-container>
-            <ng-container *ngIf="col.fieldName === 'Notes'">
+            <ng-container *ngIf="col.fieldName === 'Notes' && ConfigKey != 'freightQuoteOrders'">
               <div style="display: flex; justify-content: center; align-items: center;">
                 <ng-container *ngIf="getValueFromPath(rowData, 'HeaderInfo.Status') as status">
                   <!-- Display the appropriate icon based on the status -->
@@ -157,6 +157,21 @@
                   <img style="height: 22px; margin-left: 4px; cursor: pointer;" (click)="viewNotes(rowData)"
                     *ngIf="status === 'Cancelled'" src="../../assets/icon/notes_icon_red.png" alt="notes" />
                   <img style="height: 18px; margin-left: 5px; cursor: pointer;" (click)="viewNotes(rowData)"
+                    *ngIf="status === 'Shipped'" src="../../assets/icon/notes_icon_green.png" alt="notes" />
+                </ng-container>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="col.fieldName === 'Notes' && ConfigKey === 'freightQuoteOrders'">
+              <div style="display: flex; justify-content: center; align-items: center;">
+                <ng-container *ngIf="getValueFromPath(rowData, 'HeaderInfo.Status') as status">
+                  <!-- Display the appropriate icon based on the status -->
+                  <img style="height: 18px; margin-left: 5px; cursor: pointer;" (click)="callParentFreightNotesFunction(rowData)"
+                    *ngIf="status === 'Open'" src="../../assets/icon/notes_icon_gray.png" alt="notes" />
+                    <img style="height: 18px; margin-left: 5px; cursor: pointer;" (click)="callParentFreightNotesFunction(rowData)"
+                    *ngIf="status === 'Submitted'" src="../../assets/icon/notes_icon_gray.png" alt="notes" />
+                  <img style="height: 22px; margin-left: 4px; cursor: pointer;" (click)="callParentFreightNotesFunction(rowData)"
+                    *ngIf="status === 'Cancelled'" src="../../assets/icon/notes_icon_red.png" alt="notes" />
+                  <img style="height: 18px; margin-left: 5px; cursor: pointer;" (click)="callParentFreightNotesFunction(rowData)"
                     *ngIf="status === 'Shipped'" src="../../assets/icon/notes_icon_green.png" alt="notes" />
                 </ng-container>
               </div>
@@ -199,7 +214,7 @@
             </p-splitButton>
           </td> -->
         <td
-          *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles' && ConfigKey != 'batchship' && ConfigKey != 'quickShip' &&  ConfigKey != 'consolidate' && !MasterFlag && ConfigKey != 'ship-now-track' && ConfigKey!='orders'"
+          *ngIf="ConfigKey!='shiprequest' && ConfigKey!='roles' && ConfigKey != 'batchship' && ConfigKey != 'quickShip' &&  ConfigKey != 'consolidate' && !MasterFlag && ConfigKey != 'ship-now-track' && ConfigKey!='orders' && ConfigKey != 'freightQuoteOrders'"
           style="position: sticky; right: 0; background: white; z-index: 1; padding-right: 5px;">
           <p-splitButton class="bg-none actionbtn" [style]="{float:'right'}" outlined [label]="'Edit' | translate"
             (onClick)="callParentView(shipRequest)" styleClass="p-button-text" appendTo="body"
@@ -211,7 +226,7 @@
           </p-splitButton>
         </td>
         <td
-          *ngIf="(ConfigKey ==='shiprequest' || ConfigKey === 'batchship' || ConfigKey === 'consolidate' || ConfigKey === 'quickShip' || ConfigKey === 'orders') && ConfigKey != 'ship-now-track'"
+          *ngIf="(ConfigKey ==='shiprequest' || ConfigKey === 'batchship' || ConfigKey === 'consolidate' || ConfigKey === 'quickShip' || ConfigKey === 'orders' || ConfigKey === 'freightQuoteOrders') && ConfigKey != 'ship-now-track'"
           class="actntbn" [ngClass]="{'dark-theme': isDarkTheme, 'light-theme': !isDarkTheme}">
           <p-splitButton *ngIf="shipRequest.isOpenStatus && 
             (shipRequest.HeaderInfo?.QuoteStatus === undefined || shipRequest.HeaderInfo?.QuoteStatus === 'Approved')"

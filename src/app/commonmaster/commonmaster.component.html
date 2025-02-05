@@ -81,6 +81,8 @@
               <p-checkbox *ngIf = "field?.type == 'checkbox'" [(ngModel)]="masterFormData[field?.name]" [binary]="true" name={{field?.name}} value={{field?.label}} ></p-checkbox>
               <p-inputSwitch *ngIf = "field?.type == 'inputSwitch'" name={{field?.name}} id = "[field?.name]" [(ngModel)]="masterFormData[field?.name]"></p-inputSwitch>
               <!-- <p-colorPicker  *ngIf = "field?.type == 'colorPicker'" name={{field?.name}} id = "[field?.name]" [(ngModel)]="masterFormData[field?.name]"></p-colorPicker> -->
+              <input class="color-picker-field" *ngIf = "field?.type == 'colorPicker'" [style.background]="masterFormData[field?.name]" [(colorPicker)]="masterFormData[field?.name]" 
+              [(ngModel)]="masterFormData[field?.name]"/>
               
               <input 
               *ngIf="field?.type == 'imageUpload'" 

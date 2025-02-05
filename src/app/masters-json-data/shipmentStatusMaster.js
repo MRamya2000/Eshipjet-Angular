@@ -28,7 +28,7 @@ export const shipmentStatusMaster = {
       {
         "header": "Color Picker",
         "fieldName": "colorpicker",
-        "fieldType": "Textbox",
+        "fieldType": "colorPicker",
         "editable": false,
         "visible": true,
         "datatype": "string"

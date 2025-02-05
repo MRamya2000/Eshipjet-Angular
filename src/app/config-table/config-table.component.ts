@@ -38,6 +38,7 @@ throw new Error('Method not implemented.');
   @Input() sharedImageViewFunction!: (data: any,type:any) => void;
 
   @Input() OpenStatusbar!:(shipRequest: any)=> void;
+  @Input() freightNotesFunction!:(shipRequest: any)=> void;
   @Input() sharedShipFunction!: (data: any) => void;
   @Output() pageRangeChangeToParent = new EventEmitter<{ start: number; end: number }>();
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
@@ -212,6 +213,12 @@ getValueFromPath(
       this.OpenStatusbar(data); 
     }
 
+  }
+  callParentFreightNotesFunction(data){
+   
+    if (this.freightNotesFunction) {
+      this.freightNotesFunction(data); 
+    }
   }
   callParentShip(data){
     console.log(data);

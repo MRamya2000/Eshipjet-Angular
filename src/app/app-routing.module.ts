@@ -407,6 +407,7 @@ const routes: Routes = [
         data: { masterName: 'trackingRangeMaster' }
       },
       { path: 'freight-audit', loadChildren: () => import('./module/freight-audit/freight-audit.module').then(m => m.FreightAuditModule) },
+      { path: 'freight-quote-orders', loadChildren: () => import('./module/freight-quote-order/freight-quote-order.module').then(m => m.FreightQuoteOrderModule) },
 
       // {
       //   path: 'EFA',
