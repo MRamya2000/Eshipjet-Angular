@@ -693,8 +693,8 @@ export class CopilotchatbotService {
       document_number: this.labelId,
       "location_id":this.copilotUtilityService.locationId
     };
-    const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
-    // const url = `http://localhost:3000/shippercopilotai/execute-query`;
+    // const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
+    const url = `http://localhost:3000/shippercopilotai/execute-query`;
     // Call the Node.js API (localhost) without a token
     return this.http.post<any>(url, body, { headers });
     // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
@@ -2601,7 +2601,7 @@ export class CopilotchatbotService {
                 this.conversation.next([usercustomMessage12]);
               }, 200);
             } else {
-              let startMsg2: any = this.languageService.translate('You can download or print the label from below');
+              let startMsg2: any = this.languageService.translate('You can now download or print the label');
               const usercustomMessage12 = new Message(
                 'user',
                 startMsg2,

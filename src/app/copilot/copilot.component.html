@@ -202,14 +202,15 @@
                       [ngClass]="isDarkTheme() ? 'tableHeaderDark' : ''">
                       <span class="key">{{ formatKey(key) | titlecase }}: </span>
                       <!-- Prefix $ if conditions match and the value is a number -->
-                      <span *ngIf="message.content.copilotInputMsg && (message.content.copilotInputMsg.includes('cost') || 
+                      <!-- <span *ngIf="message.content.copilotInputMsg && (message.content.copilotInputMsg.includes('cost') || 
                         message.content.copilotInputMsg.includes('spent') || 
                         message.content.copilotInputMsg.includes('spend') || 
                         message.content.copilotInputMsg.includes('value') || 
                         message.content.copilotInputMsg.includes('price') || 
                         message.content.copilotInputMsg.includes('amount')) && 
-                        isNumber(message.content.content[0][key])&& key !== 'id'&& key !== 'total_shipments'">$
-                      </span>
+                        isNumber(message.content.content[0][key])&& !['id', 'total_shipments'].includes(key.toLowerCase())">$
+                      </span> -->
+                      <span *ngIf="shouldShowDollar(key,message)">$</span>
                       {{ message.content.content[0][key] || 'N/A' }}
                     </div>
                   </div>

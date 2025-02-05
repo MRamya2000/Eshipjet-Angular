@@ -840,13 +840,30 @@ export class CopilotComponent
 
   downloadAll() {
     this.galleryImages.forEach((image) => {
-      const link = document.createElement('a'); // Create a link element
-      link.href = image.data.src; // Set the URL to the image src
-      link.download = image.data.alt; // Set the download attribute to the alt text or any desired filename
-      link.click(); // Trigger the download
+      const filename = 'Label';
+      fetch(image.data.src)
+      .then(response => response.blob())  // Convert the response into a blob
+      .then(blob => {
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = filename || 'downloaded-image.gif'; // Ensure filename
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(blobUrl); // Cleanup
+      })
+      .catch(error => console.error('Download error:', error));
     });
   }
-
+  shouldShowDollar(key: string,message): boolean {
+    const costKeywords = ['cost', 'spent', 'spend', 'value', 'price', 'amount'];
+    const excludeKeys = ['id', 'total_shipments']; // Excluded keys
+  
+    return costKeywords.some(keyword => message.content.copilotInputMsg?.includes(keyword)) &&
+           this.isNumber(message.content.content[0][key]) &&
+           !excludeKeys.includes(key.toLowerCase()); // Ensure case-insensitive check
+  }
   printAll() {
     const printWindow = window.open('', '_blank'); // Open a new window
     const printContent = this.galleryImages
