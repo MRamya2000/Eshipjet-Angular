@@ -61,6 +61,7 @@
     // color: #393A3D;
     color: #393A3D !important;
     font-family: AvenirNextCyrMedium !important;
+    padding-top: 2px;
   }
   
   
@@ -187,7 +188,11 @@ label{
   color: #393A3D !important;
   float: right;
   transition: 0.4s;
-  margin-top:5px;
+  margin-top: 12px;
+  font-size: 14px !important;
+  height: 34px !important;
+  border-radius: 4px;
+  padding: 5px 15px;
 }
 ::ng-deep .btn-validate-address:hover{
   background-color: #4ea732  !important;
