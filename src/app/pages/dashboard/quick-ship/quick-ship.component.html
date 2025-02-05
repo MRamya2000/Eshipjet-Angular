@@ -10,44 +10,54 @@
    <div class="p-3" [ngClass]="{ 'dark-theme': isDarkTheme(), 'light-theme': !isDarkTheme() }">
     <div class="card p-5">
 
-      <div class="d-flex justify-content-between align-items-center">
-        <!-- Input field and Ship Batch Now button on the left -->
-        <div class="d-flex align-items-center flex-grow-0 ml-4">
-          <div class="text-center flex-grow-2">
-            <div class="pageTitle">{{"Scan and Ship" | translate }}</div>
-         </div>
-            <div class="input-group mx-2">
+      <div class="d-flex justify-content-between align-items-center w-100 px-3">
+        <!-- Left Section: Title and Input Field -->
+        <div class="d-flex align-items-center">
+            <div class="pageTitle mr-3">{{ "Scan and Ship" | translate }}</div>
+    
+            <div class="input-group">
                 <input type="text" 
-                
-                       class="form-control inputField mr-4" 
-                       style="margin-left: -1rem;"
-                       [(ngModel)]="additionalInfo"  
-                       placeholder="Enter SAP DN, Handing Unit or ODO" 
-                       aria-label="Additional Info"
-                       (ngModelChange)="additionalInfo = additionalInfo.trim()"
-                       (keyup.enter)="getOpenOrders()">       
-                <button
-                [ngClass]="" 
-               
-                    class="frieghtReviewBtnShip" 
-                    (click)="getOpenOrders()"
-                   >
+                    class="form-control inputField" 
+                    [(ngModel)]="additionalInfo"  
+                    placeholder="Enter SAP DN, Handing Unit or ODO" 
+                    aria-label="Additional Info"
+                    (ngModelChange)="checkDocumentNumber()"
+                    (keyup.enter)="getOpenOrders()">       
+                <button class="frieghtReviewBtnShip ml-2" (click)="getOpenOrders()">
                     {{"Ship Now" | translate }}
                 </button>
             </div>
+    
+            <!-- Carrier Service Name -->
+            <div *ngIf="ServiceName" class="d-flex align-item-center ml-5 mr-3">
+                <span class="service">{{carrier}}</span> - <span class="service">{{ServiceName}}</span>
+            </div>
         </div>
     
-        <!-- Centered Title -->
-
-        <!-- Void Batch Now button on the right -->
-        <button 
-        [ngClass]="" 
-             
-            class="frieghtReviewBtnVoid" 
-            (click)="cancelShipment()">
+        <!-- Middle Section: Row Content (Optional, if needed) -->
+        <div class="d-flex ml-3">
+            <div class="text-dark lwdw mx-2">{{length || "L"}}</div>
+            <div class="text-dark lwdw mx-2">{{width || "W"}}</div>
+            <div class="text-dark lwdw mx-2">{{height || "H"}}</div>
+        </div>
+        <div class="d-flex ml-2">
+          <div class="text-dark lwdw mx-2">{{weight || "00.0"}}</div>
+          <div class="text-dark lwdw mx-2">Lbs</div>
+      </div>
+        <!-- Icons Section -->
+        <div class="d-flex align-items-center ml-3">
+            <img (click)="triggerWeightScaleAPI()" src="../../../../assets/icon/tabler_box.png" alt="image" class="mr-3 hover-effect" />
+            <span class="p-2" style="background-color: #53D5F2;">
+                <img (click)="ngOnInit()" src="../../../../assets/icon/fa_refresh.png" alt="icon" />
+            </span>
+        </div>
+    
+        <!-- Right Section: Void Now Button -->
+        <button class="frieghtReviewBtnVoid ml-3" (click)="cancelShipment()">
             {{"Void Now" | translate }}
         </button>
-    </div>    
+    </div>
+     
   </div>  
   </div>
   
@@ -377,5 +387,97 @@
   
   <div style="height: 80vh;overflow: auto;">
     <shared-label-view *ngIf="(shippingDocuments && shippingDocuments.docType) && previewUrl" [src]="previewUrl"></shared-label-view>
+  </div>
+</p-dialog>
+
+
+
+<p-dialog showHeader="false" [(visible)]="displayPHDSolution" [modal]="true" [style]="{'width': '50%'}">
+  <div class="dialog-header">
+    <div class="grid m-0">
+      <div class="col-10 py-0">
+        <h4 class="mb-0">Package Dimensions and Weight</h4>
+      </div>
+      <div class="close-icon-container-small" (click)="this.displayPHDSolution = false">
+        <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+      </div>
+    </div>
+  </div>
+    <!-- Image Container -->
+
+    <div class="" id="displayTransactionImageData">
+      <div class="modal-content">
+          <div class="modal-body d-flex">
+              <div style="width:30%; padding: 1vw 0; display: flex; align-items: center;">
+                  <div class="d-flex flex-column" style="flex-grow: 1;">
+                      <div class="d-flex mb-4">
+                          <i class="fa-solid fa-ruler text-center transaction-measurement-icon"></i>
+                          <div style="width:55%;">
+                              <div class="transaction-measurement-data-height">
+                                  <div class="mb-1 transaction-measurement-data">
+                                      <div class="transaction-measurement-data-value" style="font-size: 2.25vw;">{{phL}}</div>
+                                      <div class="transaction-measurement-data-unit">inches</div>
+                                  </div>
+                              </div>
+                              <div class="text-align-right">Length</div>
+                          </div>
+                      </div>
+                      <div class="d-flex mb-4">
+                          <i class="fa-solid fa-ruler-horizontal text-center transaction-measurement-icon"></i>
+                          <div style="width:55%;">
+                              <div class="transaction-measurement-data-height">
+                                  <div class="mb-1 transaction-measurement-data">
+                                      <div class="transaction-measurement-data-value">{{phW}}</div>
+                                      <div class="transaction-measurement-data-unit">inches</div>
+                                  </div>
+                              </div>
+                              <div class="text-align-right">Width</div>
+                          </div>
+                      </div>
+                      <div class="d-flex mb-2">
+                          <i class="fa-solid fa-ruler-vertical text-center transaction-measurement-icon"></i>
+                          <div style="width:55%;">
+                              <div class="transaction-measurement-data-height">
+                                  <div class="mb-1 transaction-measurement-data">
+                                      <div class="transaction-measurement-data-value">{{phH}}</div>
+                                      <div class="transaction-measurement-data-unit">inches</div>
+                                  </div>
+                              </div>
+                              <div class="text-align-right">Height</div>
+                          </div>
+                      </div>
+                      <hr>
+                      <div class="d-flex mt-2">
+                          <i class="fa-solid fa-weight-hanging text-center transaction-measurement-icon"></i>
+                          <div style="width:55%;">
+                              <div class="transaction-measurement-data-height">
+                                  <div class="mb-1 transaction-measurement-data">
+                                      <div class="transaction-measurement-data-value">{{phWe}}</div>
+                                      <div class="transaction-measurement-data-unit">lbs</div>
+                                  </div>
+                              </div>
+                              <div class="text-align-right">Weight</div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="text-center" style="width:70%; aspect-ratio: 4/3; max-height: 80vh; padding: 1vw; display: flex; align-items: center; justify-content: center;">
+                  <img id="expandedImage"*ngIf="base64Image" [src]="base64Image"  alt="Transaction Image" style="object-fit: cover; max-height: 100%; max-width: 100%; height: auto; width: auto; flex-grow: 1; object-fit: contain;">
+              </div>
+          </div>
+      </div>
+  </div>
+  
+    <div
+    class="flex justify-content-between flex-wrap"
+    style="border-top: 1px solid #E0E0E0; display: flex; justify-content: space-between; align-items: center; padding: 10px; padding-top: 15px; padding-left: 20px !important; padding-right: 20px !important"
+  >
+    <div class="flex">
+      <button (click)="displayPHDSolution = false" class="btn btnCancelCss">Cancel</button>
+    </div>
+    <div class="flex"></div>
+    <div class="flex">
+      <button (click)="submitWeigt()" class="btn btnSaveCss frieghtReviewBtn">Submit</button>
+    </div>
   </div>
 </p-dialog>

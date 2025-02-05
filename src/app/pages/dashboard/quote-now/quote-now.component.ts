@@ -348,6 +348,7 @@ export class QuoteNowComponent   {
     private shipNowService : ShipNowService,
     private themeService: ThemeService,
     private cookieService: CookieService,
+    private ShipNowService : ShipNowService
 
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
@@ -3510,5 +3511,8 @@ closeFreightModal() {
   this.ngOnInit();
   this.additionalInfo = '';
   }
+
+
+
 
 }
