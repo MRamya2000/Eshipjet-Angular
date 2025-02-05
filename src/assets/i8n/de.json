@@ -1085,7 +1085,10 @@
     "No Tracking Details": "Keine Tracking Details gefunden",
     "In Days"	:"In Tagen",
     "Published Rate"	:"Veröffentlichter Preis",
-    "Discount Rate"	:"Diskontsatz"
+    "Discount Rate"	:"Diskontsatz",
+    "Shipment Workflow": "Versandablauf",
+    "Upload Company Logo": "Laden Sie das Firmenlogo hoch",
+    
 }
 
   
