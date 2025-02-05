@@ -201,7 +201,7 @@ export const addressBookMaster = {
     buttonName: "Add Address Book",
     totalCountLabel: "Total Address Book",
     splitBtnOptions: [
-      { name: "importAddressBook", label: "{{'Import Address Book' | translate }}" },
+      { name: "importAddressBook", label: "Import Address Book" },
     ],
   },
   requiredMasterFormData: {
