@@ -784,7 +784,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       const currentDate = new Date();
       this.shipment.HeaderInfo.ShipDate = this.datePipe.transform(currentDate, 'MM/dd/yyyy') || '';
       this.shipment.CarrierDetails.CostCenter = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.CostCenter || '';
-      this.shipment.HeaderInfo.FeederSystem = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo || 'Ship Request / Label';
+      this.shipment.HeaderInfo.FeederSystem = 'Ship Request / Label';
       this.shipment.HeaderInfo.DocumentType =  'Delivery Number';
 
       this.shipment.CarrierDetails.Carrier = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod || '';
