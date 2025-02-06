@@ -223,7 +223,7 @@ export class CommonMasterComponent {
       this.formFieldSections = this.currentMaster?.formFieldSections;
       this.formValueLimitations = this.currentMaster?.limitValues;
     });
-    console.log(" this.dataFromRoute", this.formFieldSections);
+    // console.log(" this.dataFromRoute", this.formFieldSections);
 
     // Call the service method to post the column conf   masterPageData
     let actionableDropdowns = [];
@@ -243,9 +243,9 @@ export class CommonMasterComponent {
     }
     this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
       this.locationMasterData = data;
-      console.log(" this.locationMasterData", this.locationMasterData);
+      // console.log(" this.locationMasterData", this.locationMasterData);
 
-      console.log(" this.formFieldSections", this.formFieldSections);
+      // console.log(" this.formFieldSections", this.formFieldSections);
       this.formFieldSections.forEach((section)=>{
         section?.masterFormFields?.forEach((field)=>{
           if(field.type == "dropdown" && data[field.mappedOptionList]){
@@ -268,7 +268,7 @@ export class CommonMasterComponent {
   masterSidebar(data,clickedBtn:any = {}){
     // this.isEditFlag=false
     this.clickedSplitBtn = clickedBtn?.label || "Import Users";
-    console.log(data);
+    // console.log(data);
     if(data === "Import")
     {
       this.zIndexService.setZIndex(true);
@@ -313,7 +313,7 @@ export class CommonMasterComponent {
   }
 
   viewImageMasterPageData(data) {
-    console.log(data['Upload Image']);
+    // console.log(data['Upload Image']);
     if (data['Upload Image'] || data['Upload Image'] === undefined) {
       if(data['Upload Image'] === undefined)
       {
@@ -321,7 +321,7 @@ export class CommonMasterComponent {
       }
       else{
         this.currentImageUrl = data['Upload Image'];
-        console.log(" this.currentImageUrl", this.currentImageUrl);
+        // console.log(" this.currentImageUrl", this.currentImageUrl);
         this.isImageModalVisible = true;
       }
     }
@@ -466,7 +466,7 @@ onDropdownChange(event,data:any = {}){
       ...this.masterFormData,
       ...selectedOptData
     }
-    console.log(this.masterFormData)
+    // console.log(this.masterFormData)
   }
 
   this.dropdownMapTrackingRange(event, data);
@@ -493,10 +493,10 @@ dropdownMapTrackingRange(event, data:any = {}) {
 
      this.xfservice.getMasters('carrierconfiguration', payload).subscribe(
     (response) => {
-      console.log('API Response:', response);
+      // console.log('API Response:', response);
 
       const selectedLocationId = selectedOptData[data.optionValue];
-      console.log('Selected LocationId for Filtering:', selectedLocationId);
+      // console.log('Selected LocationId for Filtering:', selectedLocationId);
 
       const filteredCarriers = response
         .filter((item) => item.details?.LocationId === selectedLocationId)
@@ -505,23 +505,23 @@ dropdownMapTrackingRange(event, data:any = {}) {
           value: item.details.CarrierName,
         }));
 
-      console.log('Filtered Carriers by LocationId:', filteredCarriers);
+      // console.log('Filtered Carriers by LocationId:', filteredCarriers);
 
       const defaultOption = { label: '', value: '' };
       const finalOptions = [defaultOption, ...filteredCarriers];
-      console.log('Final Options for Carrier Dropdown:', finalOptions);
+      // console.log('Final Options for Carrier Dropdown:', finalOptions);
 
       const carrierField = this.formFieldSections[0].masterFormFields.find(
         (field) => field.name === 'Carrier'
       );
       if (carrierField) {
         carrierField.options = finalOptions;
-        console.log('Updated Carrier Field Options:', carrierField.options);
+        // console.log('Updated Carrier Field Options:', carrierField.options);
       }
       this.cdr.detectChanges();
     },
     (error) => {
-      console.error('Error fetching carriers:', error);
+      // console.error('Error fetching carriers:', error);
     }
   );
   }
@@ -618,13 +618,13 @@ readExcelFile(file: File) {
 
       if (missingHeaders.length > 0 || extraHeaders.length > 0) {
         this.ErrorfromExcel = true;
-        console.error('Header mismatch found!');
+        // console.error('Header mismatch found!');
         if (missingHeaders.length > 0) {
-          console.error('Missing headers:', missingHeaders.join(', '));
+          // console.error('Missing headers:', missingHeaders.join(', '));
           this.ErrorfromExcel = true;
         }
         if (extraHeaders.length > 0) {
-          console.error('Unexpected headers:', extraHeaders.join(', '));
+          // console.error('Unexpected headers:', extraHeaders.join(', '));
         }
          this.errorMessage = `Header mismatch found! \n\n Missing headers: ${missingHeaders.join(', ')} \n\n Unexpected headers: ${extraHeaders.join(', ')}`
         throw new Error('Header mismatch found! Please make sure the Excel file contains the correct headers.');
@@ -641,18 +641,18 @@ readExcelFile(file: File) {
       });
 
       this.userDetails = this.userdata.getDecryptedCookie('details');
-      console.log(this.userDetails);
-      console.log('Structured JSON Data:', structuredData);
+      // console.log(this.userDetails);
+      // console.log('Structured JSON Data:', structuredData);
       
       let payload = structuredData.map(element => {
         return this.formatJsonPayload(element); // Assuming formatJsonPayload returns a value
       });
-      console.log(payload);
+      // console.log(payload);
       this.costCenterDetails = payload;
       this.ErrorfromExcel = false;
       this.filteredShipRequests = structuredData;   
     } else {
-      console.error('No data found in the Excel file.');
+      // console.error('No data found in the Excel file.');
     }
   };
 
@@ -663,7 +663,7 @@ formatJsonPayload(sourceData: any): any {
   const currentDate = new Date();
   const formattedDate = currentDate.toISOString(); // Format to ISO string
   const carrier = this.costCenterDetails?.carrieraccounts.find(service => service.CarrierName === sourceData.CARRIER);
-  console.log(carrier);
+  // console.log(carrier);
 
   const payload = {
   };
@@ -686,7 +686,7 @@ userDetails : any;
 finishImport() {
   // Check if filtered data is available and has been processed
   if (!this.filteredShipRequests || this.filteredShipRequests.length === 0) {
-    console.error('No data available to import.');
+    // console.error('No data available to import.');
     return; // Early exit if there's no data
   }
   this.isFileData = true;  // Set flag to true when data comes from the file
@@ -695,7 +695,7 @@ finishImport() {
   const requiredMasterData = this.extractRequiredFields();
 
   const transformedMasterData = this.filteredShipRequests.map(request => {
-    console.log(request)
+    // console.log(request)
     return {
       details: {
         LocationId: this.xLocationId, 
@@ -712,7 +712,7 @@ finishImport() {
         CountryofOrigin: request.COUNTRYOFORIGIN,
         Currency: request.CURRENCY,
         UOM: request.UOM,
-        IsActive: request.STATUS === 'Active' ? true : false
+        IsActive: (request.STATUS && request.STATUS.toLowerCase() === 'active') ? 'active' : 'inactive'
       }
     };
   });
@@ -728,23 +728,38 @@ finishImport() {
     // this.clickedSplitBtn
   };
 
-  // Log the payload for debugging purposes
-  // console.log(this.filteredShipRequests)
-  // console.log('Payload to be sent:', payload);
-
   // Make the API call to finish the import
   this.xfservice.importMasterData(payload).subscribe(
     (importResponse) => {
-      console.log('Import successful:', importResponse); 
-       // Extract successful records from the response
        const successfulRecords = importResponse.successfulRecords.map((record) => {
         try {
-          return JSON.parse(record); // Parse each record from string to JSON object
+          const displayRecord = JSON.parse(record);
+          // console.log(displayRecord)
+          return displayRecord; // Parse each record from string to JSON object  
         } catch (error) {
-          console.error('Error parsing record:', error);
+          // console.error('Error parsing record:', error);
           return null; // Handle invalid records
         }
       }).filter(record => record !== null);
+      
+      // Iterate over each successful record and update masterFormData
+    // successfulRecords.forEach((displayRecord) => {
+    //   // Assuming displayRecord contains an 'IsActive' field
+    //   // Map each field to masterFormData dynamically
+    //   // Replace 'IsActive' with the actual field name in the response
+    //   if (displayRecord.details) {
+    //     this.masterFormData['IsActive'] = displayRecord.details.IsActive;
+
+    //     // You can loop through all fields of displayRecord.details and update masterFormData as needed
+    //     Object.keys(displayRecord.details).forEach((key) => {
+    //       // Ensure masterFormData has all the necessary fields dynamically
+    //       if (displayRecord.details.hasOwnProperty(key)) {
+    //         this.masterFormData[key] = displayRecord.details[key];
+    //       }
+    //     });
+    //   }
+    // });
+      
 
       // After successful import, call postMasters to store data in the master
       // this.xfservice.postMasters(this.ConfigKey, successfulRecords).subscribe(
@@ -759,7 +774,7 @@ finishImport() {
       // );
     },
     (importError) => {
-      console.error('Import failed:', importError);
+      // console.error('Import failed:', importError);
       this.errorMessage = 'There was an issue importing the data. Please try again.';
       this.ErrorfromExcel = true;
     }
@@ -806,7 +821,7 @@ extractRequiredFields() {
   // Loop through formFieldSections to extract field names and their data types
   this.formFieldSections.forEach(section => {
     section.masterFormFields.forEach(field => {
-
+   
       // Skip "Upload Image" fields
       if (field.type === 'imageUpload') {
         return; // Skip this iteration
@@ -821,7 +836,7 @@ extractRequiredFields() {
           datatype = field.options.length > 0 && typeof field.options[0].value === 'number' ? 'number' : 'string';
         } else if (field.type === 'inputSwitch') {
           // For inputSwitch, datatype is always boolean
-          datatype = 'boolean';
+          datatype = 'Boolean';
         } else {
           // Default: If it's text or number, use the respective type
           datatype = field.type === 'text' ? 'string' : field.type;
@@ -946,7 +961,7 @@ dimensionsLWHInputChange(event: Event, fieldName: string) {
   this.valueLWHLimitOnInputChange(fieldName);
 } 
 public onEventLog(event: string, data: any): void {
-  console.log(event, data);
+  // console.log(event, data);
 }
 
 validateDimensionLWHInput(event: KeyboardEvent) {
@@ -1021,10 +1036,10 @@ applyFilter(defaultFlag:boolean = false){
 
 getMasterAPIService(payload){
   this.xfservice.getMasters(this.ConfigKey, payload).subscribe((responseData) => {
-    console.log(responseData)
+    // console.log(responseData)
 
        // Extract pagination details from the response
-       this.totalRecordsPaginator = parseInt(responseData.totalRecords, 10); // Ensure it's a number
+       this.totalRecordsPaginator = parseInt(responseData.totalRecords); // Ensure it's a number
        this.totalRecordsTile = this.totalRecordsPaginator;
        const pageSize = responseData.pageSize;
        const currentPage = responseData.currentPage;
@@ -1038,7 +1053,7 @@ getMasterAPIService(payload){
 
        
     let requiredMasterData = responseData.data.map(item=> item.details);
-    console.log(requiredMasterData)
+    // console.log(requiredMasterData)
       this.currentMasterDataBackup = requiredMasterData;
       if(this.currentMasterDataBackup != undefined)
         {
@@ -1060,19 +1075,21 @@ getMasterAPIService(payload){
             
           });
           let filterStr = this.currentMaster?.thumbNailFilter; 
-          const totalCount = this.totalRecordsPaginator;
+          const totalCount = this.totalRecordsPaginator; 
+          const activeCount = parseInt(responseData.active, 10);
+          const inactiveCount = parseInt(responseData.inActive, 10);
          
-          const activeCount = this.currentMasterDataBackup.filter(item => {
-            let filterConfig = item?.hasOwnProperty(filterStr);
-            filterConfig = filterConfig ? filterStr : 'status';
-            return item?.[filterConfig];
-          }).length;
+          // const activeCount = this.currentMasterDataBackup.filter(item => {
+          //   let filterConfig = item?.hasOwnProperty(filterStr);
+          //   filterConfig = filterConfig ? filterStr : 'status';
+          //   return item?.[filterConfig];
+          // }).length;
 
-          const inactiveCount = this.currentMasterDataBackup.filter(item => {
-            let filterConfig = item?.hasOwnProperty(filterStr);
-            filterConfig = filterConfig ? filterStr : 'status';
-            return !item?.[filterConfig];
-          }).length;
+          // const inactiveCount = this.currentMasterDataBackup.filter(item => {
+          //   let filterConfig = item?.hasOwnProperty(filterStr);
+          //   filterConfig = filterConfig ? filterStr : 'status';
+          //   return !item?.[filterConfig];
+          // }).length;
 
           const documentCountList = {
             [this.currentMaster.documentCountList?.total]: totalCount|| 0,
@@ -1080,14 +1097,14 @@ getMasterAPIService(payload){
             [this.currentMaster.documentCountList?.inActive] : inactiveCount|| 0,
           }
 
-          console.log(documentCountList)
+          // console.log(documentCountList)
           this.thumbnailDetails={
             ...this.currentMaster?.thumbnailDetails,
             documentCountList:documentCountList,
           }
           
           this.masterPageData=this.currentMasterDataBackup
-          console.log(this.masterPageData)
+          // console.log(this.masterPageData)
           this.isDataLoaded = true;   
           this.cdr.detectChanges();
         }
@@ -1116,14 +1133,14 @@ getMasterAPIService(payload){
           if (response?.message === "File uploaded successfully") {
             this.uploadedImageUrls[fieldName] = response.fileUrl; // Store the image URL
             this.masterFormData[fieldName] = response.fileUrl; // Save to form data
-            console.log("this.masterFormData[fieldName]", this.masterFormData[fieldName]);
-            console.log("this.uploadedImageUrls[fieldName]",this.uploadedImageUrls[fieldName])
+            // console.log("this.masterFormData[fieldName]", this.masterFormData[fieldName]);
+            // console.log("this.uploadedImageUrls[fieldName]",this.uploadedImageUrls[fieldName])
 
            //   alert('Image uploaded successfully!');
           }
         },
         error: (error) => {
-          console.error('Image upload failed', error);
+          // console.error('Image upload failed', error);
           alert('Image upload failed. Please try again.');
         },
       });
@@ -1137,7 +1154,7 @@ getMasterAPIService(payload){
   }
 
   handlePageRangeChange(event: { start: number, end: number }) {
-    console.log('Page range changed:', event);  // Debugging log 
+    // console.log('Page range changed:', event);  // Debugging log 
     this.start = event.start;
     this.end = event.end;
     this.applyFilter();

@@ -32,6 +32,7 @@ import { FreightAnalyticsComponent } from "../module/freight-audit/freight-analy
 import { ChartModule } from "primeng/chart";
 import { InputSwitchModule } from 'primeng/inputswitch';
 
+
 @NgModule({
   declarations: [WarningPopupComponent, AppTopBarComponent, CustomPdfViewerComponent, CopilotPdfViewerComponent, TranslatePipe, ColConfigComponent, ConfigTableComponent,PaginatorComponent,VisibleColumnsPipe],  // Declare it here
   imports: [CommonModule, DialogModule, FormsModule, ReactiveFormsModule, OverlayModule, OverlayPanelModule, DropdownModule, PanelMenuModule, ButtonModule,DialogModule,

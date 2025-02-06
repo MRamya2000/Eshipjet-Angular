@@ -63,20 +63,20 @@
           <div class = "fields-container" >
             <div class="fieldItem" [ngClass]='field?.cls' *ngFor = "let field of rec.masterFormFields">
               <label [ngClass]='field?.labelClass' for={{field?.name}}>{{field?.label | translate }}</label>
-              <input *ngIf = "field?.type == 'text' && field?.name== 'Dimension'" type = {{field?.type}} maxlength={{field?.maxLength}} name={{field?.name}} pInputText  [(ngModel)]="masterFormData[field?.name]"  (input)="dimensionValidateInput($event,field?.name)"/>
-              <input *ngIf = "!field.onChangeFlag && field.type == 'text' && field.name!= 'Dimension' && !(isEditFlag && field.name== 'Password')" type = {{field.type}} maxlength={{field.maxLength}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]" [disabled]="(field.editDisable && isEditFlag)"  (change) = 'onKeyDownField(field)' maxlength='35'/>
-              <input *ngIf = "field.onChangeFlag && field.type== 'text' && (field.name== 'currency' || field.name== 'Currency' || field.name== 'code' || field.name== 'State' || field.name== 'STATE')" type = {{field.type}} maxlength={{field.maxLength}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]" (input)="currencyValidateInput($event,field.name)" [disabled]="(field.editDisable && isEditFlag)"  />
-              <input *ngIf = "field.onChangeFlag && field.type== 'number' && (field.name== 'UnitCost' || field.name== 'UnitWeight' || field.name== 'Quantity')" type = {{field.type}} maxlength={{field.maxLength}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]" (input)="unitValidateInput($event,field.name)" step="0.1"  />
-              <input *ngIf = "isEditFlag && (field?.name== 'Password' || field?.name== 'password')" type = password maxlength={{field?.maxLength}} name={{field?.name}} pInputText [(ngModel)]="masterFormData[field?.name]" [disabled]="(field?.editDisable && isEditFlag)"  />
-              <input *ngIf = "!isEditFlag && (field?.name== 'Password' || field?.name== 'password') && field.type== 'password'" type = {{field.type}} maxlength={{field?.maxLength}} name={{field?.name}} pInputText [(ngModel)]="masterFormData[field?.name]" [disabled]="(field?.editDisable && isEditFlag)"  />
-              <input *ngIf = "!field.onChangeFlag && field?.type == 'number'" type = {{field?.type}} name={{field?.name}} pInputText (input)="valueLimitOnInputChange(field?.name)" [(ngModel)]="masterFormData[field?.name]"/>
+              <input *ngIf = "field?.type == 'text' && field?.name== 'Dimension'" type = {{field?.type}} maxlength={{field?.maxLength}} name={{field?.name}} pInputText inputFocus [(ngModel)]="masterFormData[field?.name]"  (input)="dimensionValidateInput($event,field?.name)"/>
+              <input *ngIf = "!field.onChangeFlag && field.type == 'text' && field.name!= 'Dimension' && !(isEditFlag && field.name== 'Password')" type = {{field.type}} maxlength={{field.maxLength}} name={{field.name}} pInputText inputFocus [(ngModel)]="masterFormData[field.name]" [disabled]="(field.editDisable && isEditFlag)"  (change) = 'onKeyDownField(field)' maxlength='35'/>
+              <input *ngIf = "field.onChangeFlag && field.type== 'text' && (field.name== 'currency' || field.name== 'Currency' || field.name== 'code' || field.name== 'State' || field.name== 'STATE')" type = {{field.type}} maxlength={{field.maxLength}} name={{field.name}} pInputText inputFocus [(ngModel)]="masterFormData[field.name]" (input)="currencyValidateInput($event,field.name)" [disabled]="(field.editDisable && isEditFlag)"  />
+              <input *ngIf = "field.onChangeFlag && field.type== 'number' && (field.name== 'UnitCost' || field.name== 'UnitWeight' || field.name== 'Quantity')" type = {{field.type}} maxlength={{field.maxLength}} name={{field.name}} pInputText inputFocus [(ngModel)]="masterFormData[field.name]" (input)="unitValidateInput($event,field.name)" step="0.1"  />
+              <input *ngIf = "isEditFlag && (field?.name== 'Password' || field?.name== 'password')" type = password maxlength={{field?.maxLength}} name={{field?.name}} pInputText inputFocus [(ngModel)]="masterFormData[field?.name]" [disabled]="(field?.editDisable && isEditFlag)"  />
+              <input *ngIf = "!isEditFlag && (field?.name== 'Password' || field?.name== 'password') && field.type== 'password'" type = {{field.type}} maxlength={{field?.maxLength}} name={{field?.name}} pInputText inputFocus [(ngModel)]="masterFormData[field?.name]" [disabled]="(field?.editDisable && isEditFlag)"  />
+              <input *ngIf = "!field.onChangeFlag && field?.type == 'number'" type = {{field?.type}} name={{field?.name}} pInputText inputFocus (input)="valueLimitOnInputChange(field?.name)" [(ngModel)]="masterFormData[field?.name]"/>
               <!-- <input *ngIf = "field.onChangeFlag && field.type== 'number' && field.name== 'Quantity'" min="0" type = {{field?.type}} name={{field?.name}} pInputText (input)="quantityInputChange($event,field?.name)" (keypress)="validateQuantityInput($event)" [(ngModel)]="masterFormData[field?.name]" /> -->
 
-              <input *ngIf = "field.onChangeFlag && field.name!= 'Quantity' && field.type== 'number' && (field.name== 'Length' || field.name== 'Width' || field.name== 'Height')" min="1" max="999" type = {{field?.type}} name={{field?.name}} pInputText (input)="dimensionsLWHInputChange($event,field?.name)" (keypress)="validateDimensionLWHInput($event)" [(ngModel)]="masterFormData[field?.name]" />
-              <input *ngIf = "field.onChangeFlag && field.name!= 'Quantity' && field.type== 'number' && (field.name== 'fromrange' || field.name== 'torange')" type = {{field.type}} min="1" max="9999999999999999999" maxlength={{field.maxLength}} name={{field.name}} pInputText [(ngModel)]="masterFormData[field.name]" (input)="fromToRangeValidation($event,field?.name)" />
+              <input *ngIf = "field.onChangeFlag && field.name!= 'Quantity' && field.type== 'number' && (field.name== 'Length' || field.name== 'Width' || field.name== 'Height')" min="1" max="999" type = {{field?.type}} name={{field?.name}} pInputText inputFocus (input)="dimensionsLWHInputChange($event,field?.name)" (keypress)="validateDimensionLWHInput($event)" [(ngModel)]="masterFormData[field?.name]" />
+              <input *ngIf = "field.onChangeFlag && field.name!= 'Quantity' && field.type== 'number' && (field.name== 'fromrange' || field.name== 'torange')" type = {{field.type}} min="1" max="9999999999999999999" maxlength={{field.maxLength}} name={{field.name}} pInputText inputFocus [(ngModel)]="masterFormData[field.name]" (input)="fromToRangeValidation($event,field?.name)" />
 
-              <input *ngIf = "field?.type == 'email'" type = {{field?.type}} maxlength={{field?.maxLength}} name={{field?.name}} pInputText  [(ngModel)]="masterFormData[field?.name]" emailInput/>
-              <input *ngIf = "field?.type == 'phonenumber'" maxlength={{field?.maxLength}} name={{field?.name}} pInputText  [(ngModel)]="masterFormData[field?.name]" phoneInput/>
+              <input *ngIf = "field?.type == 'email'" type = {{field?.type}} maxlength={{field?.maxLength}} name={{field?.name}} pInputText inputFocus  [(ngModel)]="masterFormData[field?.name]" emailInput/>
+              <input *ngIf = "field?.type == 'phonenumber'" maxlength={{field?.maxLength}} name={{field?.name}} pInputText inputFocus  [(ngModel)]="masterFormData[field?.name]" phoneInput/>
               <textarea  *ngIf = "field?.type == 'textarea'" name={{field?.name}} rows="5"cols="30" pInputTextarea [(ngModel)]="masterFormData[field?.name]" [ngClass]='field?.fieldCls'></textarea>
               <p-checkbox *ngIf = "field?.type == 'checkbox'" [(ngModel)]="masterFormData[field?.name]" [binary]="true" name={{field?.name}} value={{field?.label}} ></p-checkbox>
               <p-inputSwitch *ngIf = "field?.type == 'inputSwitch'" name={{field?.name}} id = "[field?.name]" [(ngModel)]="masterFormData[field?.name]"></p-inputSwitch>
@@ -91,6 +91,7 @@
               name="{{field?.name}}" 
               (change)="onImageUpload($event, field?.name)" 
               pInputText
+              inputFocus
             />
             
            <!-- Span to trigger the modal for viewing the image -->
@@ -146,7 +147,7 @@ class="view-image-trigger"
                   <label for="batchId" class="p-d-block pt-2">{{"User ID" | translate }}</label>
               </div>
               <div class="col-9 ps-0 pe-0">
-                   <input id="batchId" type="text" pInputText  class="form-control" />
+                   <input id="batchId" type="text" pInputText  class="form-control" inputFocus />
               </div>
           </div>
       </div>
@@ -156,7 +157,7 @@ class="view-image-trigger"
             <label for="description" class="p-d-block pt-2">{{"Description" | translate }}</label>
           </div>
           <div class="col-9 ps-0 pe-0">
-            <input id="description" type="text" pInputText  class="form-control" />
+            <input id="description" type="text" pInputText  class="form-control" inputFocus/>
           </div>
       </div>
       </div>

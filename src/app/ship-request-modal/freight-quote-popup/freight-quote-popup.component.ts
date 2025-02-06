@@ -314,12 +314,12 @@ receiveData(data: any) {
   }
 
 
-selectClickAll(event: FocusEvent): void {
-  setTimeout(() => {
-    const inputElement = event.target as HTMLInputElement;
-    inputElement.select();
-  }, 0); // Adding a slight delay ensures it works with dynamically rendered inputs
-}
+// selectClickAll(event: FocusEvent): void {
+//   setTimeout(() => {
+//     const inputElement = event.target as HTMLInputElement;
+//     inputElement.select();
+//   }, 0); // Adding a slight delay ensures it works with dynamically rendered inputs
+// }
   
 }
 

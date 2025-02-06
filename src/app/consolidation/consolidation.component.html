@@ -159,7 +159,7 @@
                 <div class="ml-auto mr-2">
                     <i class="pi pi-search" style="margin:4px 4px 0 0"></i>
                     <input type="text" pInputText size="50" placeholder="Global Filter"
-                        (input)="applyFilterGlobal($event, 'contains')" style="width:auto">
+                        (input)="applyFilterGlobal($event, 'contains')" style="width:auto" inputFocus>
                 </div>
 
             </div>
@@ -399,7 +399,7 @@
         <ng-template [ngIf]="field.fieldType == 'Textbox'">
           <div class="field col-12  {{ 'md:' + field.width }}  ">
             <span class="p-float-label">
-              <input [type]="field.datatype" pInputText id="text" [(ngModel)]="shipRequestSearch['fieldName']"/>
+              <input [type]="field.datatype" pInputText id="text" [(ngModel)]="shipRequestSearch['fieldName']" inputFocus/>
               <label for="text">{{ field.title }}</label>
               </span>
               </div>
@@ -438,7 +438,7 @@
             <div class="grid p-fluid mt-3" >
             <div class="field md:col-12">
                 <span class="p-float-label">
-                    <input id="title" type="text" pInputText [(ngModel)]="currentselectedField.title" >
+                    <input id="title" type="text" pInputText [(ngModel)]="currentselectedField.title" inputFocus>
                     <label for="title">Title</label>
                   </span>
             </div>
@@ -460,13 +460,13 @@
             </div>
             <div class="field md:col-12">
                 <span class="p-float-label">
-                    <input id="width" type="text" pInputText [(ngModel)]="currentselectedField.width" >
+                    <input id="width" type="text" pInputText [(ngModel)]="currentselectedField.width" inputFocus>
                     <label for="width"> Field Width(Ex: col-3,col-4)</label>
                   </span>
             </div>
             <div class="field md:col-12">
                 <span class="p-float-label">
-                    <input id="default" type="text" pInputText [(ngModel)]="currentselectedField.defaultValue">
+                    <input id="default" type="text" pInputText [(ngModel)]="currentselectedField.defaultValue" inputFocus>
                     <label for="default">Default Value</label>
 
                 </span>
@@ -483,7 +483,7 @@
  <div class="grid p-fluid mt-2">
         <div class="field col-12 md:col-6">
             <span class="p-float-label">
-                <input type="text" pInputText id="name" [(ngModel)]="newField['fieldName']">
+                <input type="text" pInputText id="name" [(ngModel)]="newField['fieldName']" inputFocus>
                 <label for="name">Field Name</label>
             </span>
             

@@ -67,7 +67,11 @@ export class AppTopBarComponent implements OnDestroy {
   selectedTheme: string = 'system';
   autoPrint: boolean = false;
   selectedLabelType: string = 'thermal';
-  selectedLanguage: string = 'auto';
+  languages = [
+    { code: 'de', name: 'Deutsch', flag: 'flag-de' },
+    { code: 'en', name: 'English', flag: 'flag-usa' }
+  ];
+  selectedLanguage:{};
   selectedDateFormat: string = 'dd/mm/yyyy';
   selectedTimeZone: string = 'ist';
   settingsFlag: boolean = false;
@@ -376,7 +380,7 @@ export class AppTopBarComponent implements OnDestroy {
           const details = { ...data[0].details };
           this.existingThemes = data?.[0].details?.themes;
           // console.log("existingThemes", this.existingThemes);
-
+          this.selectedLanguage = this.languages.find(lang => lang.code === data?.[0].details?.language);
           // Remove unwanted fields
           delete details.Image;
           delete details.columnconfig;
@@ -680,8 +684,8 @@ this.existingThemes = updatedThemes;
         "rowend": 50,
       },
     };
-    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((data) => {
-      this.configDataBackup = data.filter(item=> item.details.CreatedDate).map(item=> item.details)
+    this.xfservice.getMasters(this.ConfigKey, payload).subscribe((responseData) => {
+      this.configDataBackup = responseData.data.filter(item=> item.details.CreatedDate).map(item=> item.details)
       this.configDataBackup.sort((a, b) => b.CreatedDate.localeCompare(a.CreatedDate));
 
       // console.log(this.configDataBackup)
@@ -715,11 +719,8 @@ this.existingThemes = updatedThemes;
   activeLanguage: string = 'de';
 
   // Available languages
-  languages = [
-    { code: 'de', name: 'Deutsch', flag: 'flag-de' },
-    { code: 'en', name: 'English', flag: 'flag-usa' }
-  ];
-
+  
+  selectedLanguageForPage = this.languages.find(lang => lang.code === 'en');
   saveConfig() {
     this.xfservice.postMasters(this.ConfigKey, this.configFormData).subscribe(
       (response) => {

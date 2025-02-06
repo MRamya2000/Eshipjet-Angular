@@ -332,7 +332,7 @@
               <label for="user">{{ "User" | translate }}</label>
             </div>
             <div class="search-container pt-2">
-                <input id="user" type="text" pInputText class="inputTextCss" [(ngModel)]="user" maxlength="30" />
+                <input id="user" type="text" pInputText class="inputTextCss" [(ngModel)]="user" maxlength="30" inputFocus/>
                 <i class="pi pi-search search-icon"></i>
             </div>
           </div>
@@ -501,11 +501,11 @@
     <div class="row mb-3">
       <div class="col-md-6 d-flex align-items-center">
           <label for="batchId" class="p-d-block">{{"Batch ID" | translate }}</label>
-          <input id="batchId" type="text" pInputText [(ngModel)]="batchId" class="form-control" />
+          <input id="batchId" type="text" pInputText [(ngModel)]="batchId" class="form-control" inputFocus/>
       </div>
       <div class="col-md-6 d-flex align-items-center">
           <label for="description" class="p-d-block">{{"Description" | translate }}</label>
-          <input id="description" type="text" pInputText [(ngModel)]="description" class="form-control" />
+          <input id="description" type="text" pInputText [(ngModel)]="description" class="form-control" inputFocus/>
       </div>
       <!-- <div class="col-md-4 d-flex align-items-center">
           <label for="batchSource" class="p-d-block">Batch Source</label>

@@ -1133,5 +1133,7 @@
     "Published Rate"	: "Published Rate",
     "Discount Rate"	:"Discount Rate",
     "Carrier Label Printer" : "Carrier Label Printer",
-    "Carrier Document Printer" : "Carrier Document Printer"
+    "Carrier Document Printer" : "Carrier Document Printer",
+    "Shipment Workflow" : "Shipment Workflow"
+
 }

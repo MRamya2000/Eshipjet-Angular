@@ -66,7 +66,7 @@
               </div>
               <div class="pt-2">
 
-                <input pInputText id="code" type="text" [(ngModel)]="roleFormData.code" maxlength="20" [disabled]="isEditFlag" >
+                <input pInputText id="code" type="text" [(ngModel)]="roleFormData.code" maxlength="20" [disabled]="isEditFlag" inputFocus>
               </div>
 
             </div>
@@ -75,7 +75,7 @@
                 <label for="name">{{ "Role Name" | translate }}</label>
               </div>
               <div class="pt-2">
-                <input pInputText id="name" type="text" [(ngModel)]="roleFormData.Name" maxlength="30">
+                <input pInputText id="name" type="text" [(ngModel)]="roleFormData.Name" maxlength="30" inputFocus>
               </div>
             </div>
           </div>
@@ -262,11 +262,11 @@
     <div class="row mb-3">
       <div class="col-md-6 d-flex align-items-center">
         <label for="batchId" class="p-d-block">{{ "Role ID" | translate }}</label>
-        <input id="batchId" type="text" pInputText class="form-control" maxlength="20" />
+        <input id="batchId" type="text" pInputText class="form-control" maxlength="20" inputFocus/>
       </div>
       <div class="col-md-6 d-flex align-items-center">
         <label for="description" class="p-d-block">{{ "Description" | translate }}</label>
-        <input id="description" type="text" pInputText class="form-control" maxlength="25" />
+        <input id="description" type="text" pInputText class="form-control" maxlength="25" inputFocus/>
       </div>
       <!-- <div class="col-md-4 d-flex align-items-center">
           <label for="batchSource" class="p-d-block">Batch Source</label>

@@ -54,7 +54,7 @@
         <div class="ml-auto mr-2">
           <i class="pi pi-search" style="margin:4px 4px 0 0"></i>
           <input type="text" pInputText size="50" placeholder="Global Filter"
-            (input)="applyFilterGlobal($event, 'contains')" style="width:auto">
+            (input)="applyFilterGlobal($event, 'contains')" style="width:auto" inputFocus>
         </div>
 
         <p-splitButton class="mr-3" label="Download" icon="pi pi-file" (onClick)="downloadFile()"

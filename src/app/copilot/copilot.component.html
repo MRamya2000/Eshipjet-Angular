@@ -38,13 +38,13 @@
           <!-- Image Message -->
           <div *ngIf="message.type === 'image'" class="image-message"
             [ngClass]="{'image-message-closed': !isSidebarOpen, 'image-message-open': isSidebarOpen}"
-            (click)="message.content.docType !== 'PDF' && openDetailImage(message.content)">
+            >
             <div class="copilot-logo" [ngClass]="{'hidevisibility': (messages[i-1].type != 'text')}">
               <img class="logodata" src="assets/images/copilotlogo1.png" alt="Logo" />
             </div>
             <div>
               <div class="content-container">
-                <copilot-label-view *ngIf="message.content.previewUrl" [src]="message.content.previewUrl"></copilot-label-view>
+                <copilot-label-view *ngIf="message.content.previewUrl" [src]="message.content.previewUrl" (click)="message.content.docType !== 'PDF' && openDetailImage(message.content)"></copilot-label-view>
                 
                 <div class="download" *ngIf="message.content.docType !== 'PDF'" (click)="downloadImage(message.content.previewUrl, 'image', $event)">
                   <img *ngIf="!isDarkTheme()" src="../../assets/images/iconoir_download.png" alt="image download">
@@ -202,14 +202,15 @@
                       [ngClass]="isDarkTheme() ? 'tableHeaderDark' : ''">
                       <span class="key">{{ formatKey(key) | titlecase }}: </span>
                       <!-- Prefix $ if conditions match and the value is a number -->
-                      <span *ngIf="message.content.copilotInputMsg && (message.content.copilotInputMsg.includes('cost') || 
+                      <!-- <span *ngIf="message.content.copilotInputMsg && (message.content.copilotInputMsg.includes('cost') || 
                         message.content.copilotInputMsg.includes('spent') || 
                         message.content.copilotInputMsg.includes('spend') || 
                         message.content.copilotInputMsg.includes('value') || 
                         message.content.copilotInputMsg.includes('price') || 
                         message.content.copilotInputMsg.includes('amount')) && 
-                        isNumber(message.content.content[0][key])&& key !== 'id'">$
-                      </span>
+                        isNumber(message.content.content[0][key])&& !['id', 'total_shipments'].includes(key.toLowerCase())">$
+                      </span> -->
+                      <span *ngIf="shouldShowDollar(key,message)">$</span>
                       {{ message.content.content[0][key] || 'N/A' }}
                     </div>
                   </div>

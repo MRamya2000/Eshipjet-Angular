@@ -173,33 +173,7 @@
           </div>
         </div>
       </ul>
-    </li>
-
-    <li [ngClass]="{'active-topmenuitem': true}">
-      <div class="nav-wrapper">
-        <div class="sl-nav">
-          <ul>
-            <li>
-              <!-- Display the selected language and its flag -->
-              <b>
-                <i  [class]="'sl-flag ' + getFlagClass(activeLanguage)"></i> 
-                <span style="margin-left:10px;margin-right: 10px;" [ngClass] = "{'darktheme': isDarkTheme(), 'lightTheme': isDarkTheme()}">{{ getLanguageName(activeLanguage) }}</span> 
-              </b>
-              <i class="fa fa-angle-down" aria-hidden="true"></i>
-              <div class="triangle"></div>
-              <ul class="sl-nav-triangle">
-                <li *ngFor="let lang of languages" (click)="changeLanguage(lang.code)">
-                  <!-- Display the flag and language name in the dropdown -->
-                  <i [class]="'sl-flag ' + lang.flag"></i>
-                  <span [class.active]="lang.code === activeLanguage">{{ lang.name | translate }}</span>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </li>
-    
+    </li>  
   </ul>
 </div>
 
@@ -360,11 +334,37 @@
         <label>{{ "Language" | translate }}</label>
         <input type="text" class="p-inputtext" phoneInput pInputText [value]="getLanguageName(activeLanguage)" />
       </div>
+      <div class="col-12">
+        <li [ngClass]="{'active-topmenuitem': true}" style="list-style: none;">
+          <div class="nav-wrapper">
+            <div class="sl-nav">
+              <ul>
+                <li>
+                  <!-- Display the selected language and its flag -->
+                  <b>
+                    <i  [class]="'sl-flag ' + getFlagClass(activeLanguage)"></i> 
+                    <span style="margin-left:10px;margin-right: 10px;" [ngClass] = "{'darktheme': isDarkTheme(), 'lightTheme': isDarkTheme()}">{{ getLanguageName(activeLanguage) }}</span> 
+                  </b>
+                  <i class="fa fa-angle-down" aria-hidden="true"></i>
+                  <div class="triangle"></div>
+                  <ul class="sl-nav-triangle">
+                    <li *ngFor="let lang of languages" (click)="changeLanguage(lang.code)">
+                      <!-- Display the flag and language name in the dropdown -->
+                      <i [class]="'sl-flag ' + lang.flag"></i>
+                      <span [class.active]="lang.code === activeLanguage">{{ lang.name | translate }}</span>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </li>
+      </div>           
       <div class="col-12" *ngIf="silentPrintingEnabled">
         <label>{{ "Carrier Label Printer" | translate }}</label>
         <p-dropdown optionValue="deviceId" [(ngModel)]="user['DefaultPrinter']"  (onChange)="savePrinterToLocalStorage($event)" [options]="printers" id="DefaultPrinter"
           optionLabel="name" [filter]="true" appendTo="body"></p-dropdown>
-      </div>                
+      </div>      
     </div>
     
     <div class="col-6 pe-3">
@@ -422,7 +422,7 @@
 </p-dialog>
 
 <p-dialog #dialogContainer [(visible)]="settingsFlag" id="cp-mainDialog" [dismissableMask]="true" [closable]="false"
-  [style]="{ width: '460px',height:'405px' }" [header]="'Customize ShipperCopilot'" [modal]="true" styleClass="p-fluid"
+  [style]="{ width: '460px',height:'355px' }" [header]="'Customize ShipperCopilot'" [modal]="true" styleClass="p-fluid"
   [ngClass]="{'dark-p-mainDialog': isDarkTheme(),'light-p-mainDialog': !isDarkTheme() }" [draggable]="false"
   (onHide)="closeDropdowns()">
   <ng-template pTemplate="header">
@@ -465,15 +465,15 @@
             appendTo="body"></p-dropdown>
         </div>
       </div>
-      <div class="horizonalLine"></div>
+      <!-- <div class="horizonalLine"></div>
       <div class="select-container ">
         <div class="theme-section">
           <label for="language">{{"Language" | translate }}</label>
         </div>
         <div class="theme-section right">
-          <p-dropdown id="language" [options]="languages" [(ngModel)]="selectedLanguage" appendTo="body"></p-dropdown>
+          <p-dropdown id="language" [options]="languages" optionLabel="name" [(ngModel)]="selectedLanguage" appendTo="body"></p-dropdown>
         </div>
-      </div>
+      </div> -->
       <div class="horizonalLine"></div>
 
       <div class="select-container ">
@@ -556,7 +556,7 @@
     </div>
   </div>
   <div class="company-logo pt-0 pb-0 pr-0 pl-4">
-  <p-fileUpload  *ngIf="companyLogoFileReset" mode="basic" chooseLabel="Upload Company Logo" name="demo[]" (onSelect)="onSelectCompanyLogo($event)"></p-fileUpload>
+  <p-fileUpload  *ngIf="companyLogoFileReset" mode="basic" chooseLabel="{{ 'Upload Company Logo' | translate }}" name="demo[]" (onSelect)="onSelectCompanyLogo($event)"></p-fileUpload>
   </div>
   <div *ngIf="imageFile">
     <image-cropper
