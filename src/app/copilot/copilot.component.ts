@@ -885,7 +885,6 @@ export class CopilotComponent
   shouldShowDollar(key: string,message): boolean {
     const costKeywords = ['cost', 'spent', 'spend', 'value', 'price', 'amount'];
     const excludeKeys = ['id', 'total_shipments']; // Excluded keys
-  
     return costKeywords.some(keyword => message.content.copilotInputMsg?.includes(keyword)) &&
            this.isNumber(message.content.content[0][key]) &&
            !excludeKeys.includes(key.toLowerCase()); // Ensure case-insensitive check

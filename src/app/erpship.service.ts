@@ -953,7 +953,8 @@ export class ERPSHIPService {
     };
     // this.sourceurl + '/LocationMaster/bulk-insert/',
     return this.http.post(
-      'http://localhost:3000' + '/LocationMaster/bulk-insert/',
+      this.sourceurl + '/LocationMaster/bulk-insert/',
+      // 'http://localhost:3000' + '/LocationMaster/bulk-insert/',
       record,
       {
         headers,
