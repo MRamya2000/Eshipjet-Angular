@@ -154,6 +154,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   ];
 
   packColumns = [
+    
     { header: 'H.U.', fieldName: 'HU', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'ERP Handling Unit', fieldName: 'ERPHandlingUnit', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Weight UOM', fieldName: 'Weight', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
@@ -161,7 +162,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     { header: 'Weight Units', fieldName: 'WeightUnits', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Dimensions UOM', fieldName: 'dimension', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Dimension Units', fieldName: 'dimensionUnits', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
-    { header: 'Pkg Image', fieldName: 'Image', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Pkg Image', fieldName: 'Image', fieldType: 'button', editable: false, visible: true, datatype: 'string'},
     { header: 'Class', fieldName: 'class', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Tracking', fieldName: 'tracking', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
   ]
@@ -383,7 +384,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           WeightUnits: packItem[i]['Weightunits'] ?? 0,
           dimension: packItem[i]['Dimension'] ?? 0,
           dimensionUnits: packItem[i]['DimensionUnits'] ?? 0,
-          Image: "👁️",
+          Image: packItem[i]['Image'] ?? 0,
           class: '',
           tracking: packItem[i]['TrackingNumber'] ?? '',
           ItemsInfo: packProductList,
@@ -3229,10 +3230,11 @@ if(!this.disableFieldsFlag){
   }
   openImageModal(row)
   {
+    console.log(row);
     let response = row;
     this.base64Image = row.Image;
     const weight = response.weight;
-    let dimensionString = response?.Dimension; // "5X3X2"
+    let dimensionString = response?.Dimension ||response?.dimension; // "5X3X2"
     if (dimensionString) {
       // Use 'this' to refer to instance properties
       [this.phL, this.phW, this.phH] = dimensionString.split('X').map(Number); // Convert to numbers

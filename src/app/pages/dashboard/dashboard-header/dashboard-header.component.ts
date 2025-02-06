@@ -1114,6 +1114,7 @@ export class DashboardHeaderComponent implements OnInit {
             let status = this.shipment.HeaderInfo.Status;
             if(status === "Shipped")
             {
+              this.sharedService.setSelectedTab(3);
               this.dataEmitter.emit(this.shipment);
               this.updateHeaderFormData(this.shipment);
               const splitData = this.splitByInvoiceNumberShipped(this.shipment);
@@ -1399,6 +1400,7 @@ export class DashboardHeaderComponent implements OnInit {
     this.disableBtnConsolidation = false;
     this.isConsolidated = false;
     this.cdr.detectChanges();
+    this.cursorFocus.nativeElement.focus();
     // window.location.reload();
   }
 
@@ -3559,7 +3561,7 @@ TableformatTime(input: string): string {
     this.filterForm.get('fromdate').patchValue(nextWeekDate);
     this.filterForm.get('todate').patchValue(nextDayDate);
     this.filterForm.get('carrier').patchValue('');
-    this.filterForm.get('feedersystem').patchValue('');
+    this.filterForm.get('feedersystem').patchValue('SAP ECC 6.0');
     this.filterForm.get('status').patchValue('Shipped');
 
   }

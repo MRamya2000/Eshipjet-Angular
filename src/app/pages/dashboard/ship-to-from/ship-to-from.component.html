@@ -1,6 +1,6 @@
 <div class="ship-to-dev" style="height: 98vh;">
   <div class="row p-2 pl-0 pt-0">
-    <div class="col-md-6 pr-0">
+    <div class="col-md-6 pr-0 border">
       <div class="form-section">
         <p-card class="titleTypoh3 ">
           <div class="header-container" style="padding-bottom: 5px !important;">
@@ -8,7 +8,7 @@
               <div class="col-8 p-0">  
                 <div class="p-card-title align-btm title-border">
                       {{"Ship From" | translate }} <span><img src="assets/images/ph_address-book-bold.png" (click)="showPopup('ShipFrom')" class="fa-icon"></span>
-                <span class="pt-1" style="color: #514f4f;font-weight: normal;padding-left: 5px;font-size: 14px;"> - {{shipment.ShipFrom.LOCATIONNAME ? shipment.ShipFrom.LOCATIONNAME : shipment.ShipFrom.COMPANY}}</span>
+                <!-- <span class="pt-1" style="color: #514f4f;font-weight: normal;padding-left: 5px;font-size: 14px;"> - {{shipment.ShipFrom.LOCATIONNAME ? shipment.ShipFrom.LOCATIONNAME : shipment.ShipFrom.COMPANY}}</span> -->
                 </div>
               </div>
               <div class="col-4 p-0">
@@ -102,7 +102,7 @@
       
      </div>  
    
-     <div class="col-md-6 pl-0 pr-0">
+     <div class="col-md-6 pl-0 pr-0 border">
        <div class="form-section">
          <p-card class="titleTypoh3 ">
            <div class="header-container" style="margin-top: -40px !important;">

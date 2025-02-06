@@ -1,3 +1,4 @@
+
 .container {
     padding: 1rem;
   }
@@ -406,4 +407,179 @@ button.close-btn:hover {
 /* Apply Animation */
 .animate-icon {
   animation: pulseEffect 1.5s infinite ease-in-out; /* Repeat animation */
+}
+
+.gallery-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.gallery-item {
+  width: 150px;
+  text-align: center;
+}
+
+.gallery-image {
+  width: 100%;
+  cursor: pointer;
+}
+
+.gallery-actions {
+  margin-top: 8px;
+}
+
+button {
+  margin: 4px;
+}
+
+/* Modal image styles */
+.modal-image {
+  width: 100%;
+  height: auto;
+}
+
+
+
+#image_gallery ::ng-deep .g-nav-next, 
+#image_gallery ::ng-deep .g-nav-prev {
+  top: 5% !important;
+}
+
+#image_gallery::ng-deep .g-nav-prev {
+  left: 0.6em !important;
+}
+
+#image_gallery ::ng-deep .g-nav-next {
+  left: 3em !important;
+  right: unset !important;
+}
+
+#image_gallery ::ng-deep gallery-image img {
+  // padding: 1em 0 1em 0;
+  object-fit: fill;
+}
+
+#image_gallery {
+  width: 220px !important;
+}
+
+#image_gallery ::ng-deep .g-nav-next svg, 
+#image_gallery ::ng-deep .g-nav-prev svg {
+  fill: #000;
+}
+
+
+.ngx-gallery .ngx-gallery-arrow {
+  display: block !important;  /* Ensure arrows are always visible */
+  opacity: 1 !important;      /* Make arrows fully visible */
+  font-size: 24px !important; /* Increase arrow size */
+  color: white !important;    /* Change arrow color */
+}
+
+
+::ng-deep .ngx-gallery-icon .ngx-gallery-icon-content {
+    display: block;
+    color: #4ea732  !important;
+    font-size: 2.5rem !important;
+    cursor: pointer !important;
+    transition: transform 0.3s ease, color 0.3s ease, background-color 0.3s ease !important;
+    padding: 12px !important;
+    background-color: #D1D1D1 !important; /* Light background for contrast */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1) !important; /* Subtle shadow for depth */
+}
+
+.image-counter  {
+  position: absolute;
+  top: 64px;
+  right: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  z-index: 10;
+}
+
+
+::ng-deep .ngx-gallery-image-wrapper {
+  left: 35px !important;
+  top: 4% !important;
+}
+
+::ng-deep .ngx-gallery-arrow-right {
+  top: 95% !important;
+  position: fixed !important;
+}
+
+::ng-deep .ngx-gallery-arrow-left {
+  top: 95% !important;
+  position: fixed !important;
+
+
+}
+
+/* General icon style */
+.custom-icon {
+  font-size: 2.5rem; /* Icon size */
+  color: #4ea732; /* Professional icon color (dark slate) */
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+  padding: 12px;
+  border-radius: 50%;
+  background-color: #F5F6F9; /* Light background for contrast */
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+/* Hover effect: subtle scale and color transition */
+.custom-icon:hover {
+  transform: scale(1.2); /* Slight scale on hover for interactivity */
+  color: #fff; /* White icon on hover */
+  background-color: #4A90E2; /* Smooth blue background for professional feel */
+}
+
+/* Disabled state for the icons */
+.custom-icon.disabled {
+  color: #D1D1D1; /* Light grey color for disabled state */
+  background-color: #E9E9E9; /* Lighter background for disabled state */
+  box-shadow: none;
+}
+
+// /* Active state: subtle shrink effect on click */
+// .custom-icon:active {
+//   transform: scale(1.1); /* Slight shrink effect on click */
+// }
+
+// /* Animation for smooth transitions */
+// .custom-icon.prev-icon {
+//   animation: slide-left 1s ease-in-out infinite;
+// }
+
+// .custom-icon.next-icon {
+//   animation: slide-right 1s ease-in-out infinite;
+// }
+
+/* Slide-in animations for arrows */
+@keyframes slide-left {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-right {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }

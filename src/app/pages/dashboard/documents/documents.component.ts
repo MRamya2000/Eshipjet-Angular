@@ -5,6 +5,7 @@ import { StorageService } from 'src/app/services/storage.service';
 import { SharedPdfService } from 'src/app/shared/shared-pdf.service';
 import * as pdfjsLib from 'pdfjs-dist';
 import * as PDFJS from 'pdfjs-dist';
+import { NgxGalleryImage, NgxGalleryOptions } from '@kolkov/ngx-gallery';
 
 @Component({
   selector: 'app-documents',
@@ -58,74 +59,102 @@ base64Image: any;
   items : any = [];
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['shipment'] && this.shipment) {
-      this.shippingDocuments = this.shipment.shippingDocuments || [];    
+      let labelsArray = [];
+      let packageImagesArray = [];
   
-      if (this.shipment.HeaderInfo.DocumentType === "Freight Quote Order") {
-        let docs = {
-          "docProvider": "EshipJet",
-          "contentType": "Bill of Lading",
-          "copiesToPrint": 1,
-          "docName": "1ZXXXXXXXXXXXXXXXX_20250123_152527593Z_PL.pdf",
-          "encodedLabel": "",
-          "docType": "PDF"
-        };
-        this.shippingDocuments.push(docs);
+      // Initialize shippingDocuments from shipment
+      this.shippingDocuments = this.shipment.shippingDocuments || [];
+  
+      // Add Bill of Lading if applicable
+      if (this.shipment.HeaderInfo?.DocumentType === "Freight Quote Order") {
+        this.shippingDocuments.push({
+          docProvider: "EshipJet",
+          contentType: "Bill of Lading",
+          copiesToPrint: 1,
+          docName: "1ZXXXXXXXXXXXXXXXX_20250123_152527593Z_PL.pdf",
+          encodedLabel: "",
+          docType: "PDF"
+        });
       }
   
-      let packages = this.shipment.Packages || [];  
-      let docsArray = [];
+      const packages = this.shipment.Packages || [];
   
-      packages.forEach((pkg, i) => { // 'i' is the index in the forEach loop
-        if (pkg.Image && pkg.Dimension) { // Check if image and dimensions are available
-          let dimensionString = pkg.Dimension; // Assuming Dimensions is a string like "LxWxH"
-          let lengths: number, width: number, height: number;
-      
-          this.items.push(pkg.Image); // Add the image URL to the 'items' array
-      
-          if (dimensionString) {
-            // Split the dimension string by 'X' and map the results to numbers
-            [lengths, width, height] = dimensionString.split('X').map(dim => Number(dim.trim()));
-            this.phL = lengths;
-            this.phW = width;
-            this.phH = height;
-            this.phWe = pkg.Weight;
-      
-            // Ensure the dimensions are valid numbers
-            if (isNaN(lengths) || isNaN(width) || isNaN(height)) {
-              console.error('Invalid dimension format for package', pkg);
-              return; // Skip this package if dimensions are invalid
-            }
-          }
-      
-          // Add the package image data to the docs array
-          this.type = "PkgImage";  // Set the type if needed
-          docsArray.push({
-            "docProvider": "EshipJet",
-            "contentType": `Package Image ${i + 1}`, // Add the index (i) to contentType
-            "copiesToPrint": 1,
-            "length": lengths,
-            "width": width,
-            "height": height,
-            "weight": pkg.Weight,
-            "docName": pkg.Image,
-            "encodedLabel": "",
-            "docType": "PDF",
-            "imageUrl": pkg.Image
-          });
+      // Separate labels
+      this.shippingDocuments.forEach(doc => {
+        if (doc.contentType === "Label") {
+          labelsArray.push(doc);
         }
       });
-      
-      
-      // Spread operator to push individual items from docsArray
-      this.shippingDocuments.push(...docsArray); 
   
+      // Separate package images
+      packages.forEach((pkg, index) => {
+        const imageUrl = pkg?.Image;
+        const dimensionString = pkg?.Dimension;
+        const weight = pkg?.Weight;
+  
+        if (imageUrl && dimensionString) {
+          const dimensions = dimensionString.split('X').map(dim => Number(dim.trim()));
+          if (dimensions.length === 3 && dimensions.every(dim => !isNaN(dim))) {
+            const [length, width, height] = dimensions;
+  
+            packageImagesArray.push({
+              docProvider: "EshipJet",
+              contentType: `Package Image ${index + 1}`,
+              copiesToPrint: 1,
+              length,
+              width,
+              height,
+              weight,
+              docName: imageUrl,
+              encodedLabel: "",
+              docType: "PDF",
+              imageUrl
+            });
+          }
+        }
+      });
+  
+      // Remove individual labels before pushing grouped object
+      this.shippingDocuments = this.shippingDocuments.filter(doc => doc.contentType !== "Label");
+  
+      // Push combined Labels and Package Images
+      if (labelsArray.length) {
+        this.shippingDocuments.push({
+          docProvider: labelsArray?.[0]?.docProvider,
+          contentType: "Carrier Labels",
+          docType: "PNG",
+          labels: labelsArray,
+          buttonItem: [
+            { label: "Download" },
+            { label: "Print" }
+          ]
+        });
+      }
+  
+      if (packageImagesArray.length) {
+        this.shippingDocuments.push({
+          docProvider: "EshipJet",
+          contentType: "Package Images",
+          docType: "PNG",
+          images: packageImagesArray,
+          buttonItem: [
+            { label: "Download" },
+            { label: "Print" }
+          ]
+        });
+      }
+  
+      console.log("Updated shippingDocuments:", this.shippingDocuments);
       this.mapSplitBtn();
     }
   
+    // Reset shippingDocuments if refreshFlag changes
     if (changes['refreshFlag'] && changes['refreshFlag'].previousValue != null) {
       this.shippingDocuments = [];
     }
   }
+  
+  
   displayPHDSolution : boolean = false;
 
   previewVisible: boolean = false;
@@ -134,15 +163,54 @@ base64Image: any;
   isPdf: boolean = false; // Property to determine the document type
 
 contentType :any;
+currentIndex = 0;  // Initialize the active index
 
+onImageChange(index: any) {
+  console.log(index);
+  this.currentIndex = index.index;
+}
 
+galleryOptions: NgxGalleryOptions[] = [
+  {
+    width: '200px',
+    height: '200px',
+    imageArrows: true,   // Ensure navigation arrows are enabled
+    previewArrows: true, // Enable arrows in preview mode
+    arrowPrevIcon: "fa fa-chevron-left", // Custom previous icon (FontAwesome)
+    arrowNextIcon: "fa fa-chevron-right", // Custom next icon (FontAwesome)
+    thumbnails: false,  // ✅ This disables thumbnails
+  }
+];
+multiImage : boolean = false;
+// Gallery images
+galleryImages: NgxGalleryImage[] = [];
+
+populateGalleryImages() {
+  this.galleryImages = this.response.labels.map(label => ({
+    small: label.docName,  // Use the small image URL
+    medium: label.docName, // Use the medium image URL
+    big: label.docName     // Use the large image URL
+  }));
+  this.multiImage = true;
+}
  /**
    * Preview the document based on type.
    * @param encodedDocument Base64-encoded document content.
    * @param docType The type of the document (PDF, PNG, etc.).
    * @param contentType Additional content type metadata.
    */
+  phdSolutionPopup : any = [];
  previewDocument(product: any): void {
+  console.log(product);
+ 
+  if(product.labels && product.labels.length > 0)
+  {
+    this.response = product;
+    this.populateGalleryImages();
+    console.log(product?.labels?.docname);
+    this.response = product;
+    return;
+  }
   const docLabel = product.docType === 'PDF' ? product.docLabel : product.encodedLabel;
   const docType = product.docType;
   const contentType = product.contentType;
@@ -151,12 +219,12 @@ contentType :any;
 
 
   if(contentType.includes("Package Image")) {
-    this.base64Image = docName;
+    console.log("Product", product);
+    this.phdSolutionPopup = product.images;
     this.displayPHDSolution = true;
     return;
   }
   
-
   this.contentType = contentType;
 
   if (docType === 'PDF') {
@@ -167,7 +235,17 @@ contentType :any;
     console.error('Unsupported document type:', docType);
   }
 }
+prevImage() {
+  if (this.currentIndex > 0) {
+    this.currentIndex--;
+  }
+}
 
+nextImage() {
+  if (this.currentIndex < this.phdSolutionPopup.length - 1) {
+    this.currentIndex++;
+  }
+}
 private handlePdfDocument(encodedLabel: any, docLabel: any, contentType: any,docName) {
   if (docName) {
     this.previewUrl = docName;
@@ -256,6 +334,7 @@ onPdfDialogHide() {
 
 onImageDialogHide() {
   this.isImageDialogVisible = false; // Close the image dialog
+  this.multiImage = false;
 }
 isPdfDialogVisible: boolean = false; // Controls the visibility of the PDF dialog
 isImageDialogVisible: boolean = false; // Controls the visibility of the image dialog
@@ -355,5 +434,30 @@ mapSplitBtn(){
      });
   }
 }
+response : any;
+showModal = false;
+  selectedLabel: any;
+
+  // Open the modal and show the clicked image
+  openModal(label: any) {
+    this.selectedLabel = label;
+    this.showModal = true;
+  }
+
+  // Download label
+  downloadLabel(label: any) {
+    const link = document.createElement('a');
+    link.href = label.docName;
+    link.download = label.docName.split('/').pop() || 'label.png';
+    link.click();
+  }
+
+  // Print label (just example logic for now)
+  printLabel(label: any) {
+    const printWindow = window.open(label.docName, '_blank');
+    if (printWindow) {
+      printWindow.print();
+    }
+  }
 
 }
