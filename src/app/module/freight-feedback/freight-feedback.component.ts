@@ -16,6 +16,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
   styleUrl: './freight-feedback.component.scss'
 })
 export class FreightFeedbackComponent {
+  @Input() Request:any;
   mockEvent : any = [];
   shipdata : any;
   freightForm: FormGroup;
@@ -30,35 +31,40 @@ export class FreightFeedbackComponent {
   carrierToMap : any;
   selectedRowIndex: number | null = null;
   ngOnInit(): void { 
-    this.route.queryParams.subscribe(params => {
-      // Extract parameters from the URL
-      this.mockEvent.shiprequest_id = params['id'];  // Access the 'id' query param
-      this.mockEvent.carrier =  decodeURIComponent(params['Carrier']);
-      this.carrierToMap = decodeURIComponent(params['Carrier']);
-      this.userType =  params['userType'];  // Access the 'DocumentNumber' query param
-      
-      // Call fetchShipRequest using the extracted shiprequest_id
-      if (this.mockEvent.shiprequest_id) {
-        this.fetchShipRequest(this.mockEvent.shiprequest_id);
-      }
-      this.freightForm = this.fb.group({
-        publishedFreight: ['', [Validators.required, Validators.min(0)]],
-        transistDays: ['', [Validators.required, Validators.min(0)]],
-        carrierQuoteID :['', [Validators.required, Validators.min(0)]],
-        discountPercentage: ['', [Validators.required, Validators.min(0), Validators.max(100)]],
-        shipperApproval: ['', Validators.required],
-        clarifications: [""]  // Add the clarifications field
+
+    if(this.Request){
+      this.loadFreightData(this.Request, true);
+    }else{
+      this.route.queryParams.subscribe(params => {
+        // Extract parameters from the URL
+        this.mockEvent.shiprequest_id = params['id'];  // Access the 'id' query param
+        this.mockEvent.carrier =  decodeURIComponent(params['Carrier']);
+        this.carrierToMap = decodeURIComponent(params['Carrier']);
+        this.userType =  params['userType'];  // Access the 'DocumentNumber' query param
+        
+        // Call fetchShipRequest using the extracted shiprequest_id
+        if (this.mockEvent.shiprequest_id) {
+          this.fetchShipRequest(this.mockEvent.shiprequest_id);
+        }
       });
-  
-      // Subscribe to changes and perform calculations
-      this.freightForm.get('publishedFreight')?.valueChanges.subscribe(value => {
-        this.calculateTotalFreight();
-      });
-  
-      this.freightForm.get('discountPercentage')?.valueChanges.subscribe(value => {
-        this.calculateTotalFreight();
-      });
+    }
+    this.freightForm = this.fb.group({
+      publishedFreight: ['', [Validators.required, Validators.min(0)]],
+      transistDays: ['', [Validators.required, Validators.min(0)]],
+      carrierQuoteID :['', [Validators.required, Validators.min(0)]],
+      discountPercentage: ['', [Validators.required, Validators.min(0), Validators.max(100)]],
+      shipperApproval: ['', Validators.required],
+      clarifications: [""]  // Add the clarifications field
     });
+    // Subscribe to changes and perform calculations
+    this.freightForm.get('publishedFreight')?.valueChanges.subscribe(value => {
+      this.calculateTotalFreight();
+    });
+
+    this.freightForm.get('discountPercentage')?.valueChanges.subscribe(value => {
+      this.calculateTotalFreight();
+    });
+    
       // Watch for changes in input fields
   }
   
@@ -99,29 +105,57 @@ export class FreightFeedbackComponent {
   fetchShipRequest(requestId: number): void {
     this.shipRequestService.getShipRequest(requestId).subscribe({
       next: (data) => {
-        // console.log('API Response:', data);
-        this.shipdata = data?.[0]?.details; // Map the data as needed
-        // console.log('API Response:', this.shipdata);
-        this.moveCustomerApprovalToLast();
-        this.data = this.shipdata.freightQuoteData;
-        this.data = this.shipdata.freightQuoteData
-  .map(item => {
-    // Set `selected` to false for all items if not already set
-    item.selected = item.selected !== undefined ? item.selected : false;
-    return item;
-  })
-  .filter(item => item.totalfreightcost !== "" && item.totalfreightcost !== undefined);
-    this.carrierQuoteID =  this.data?.[0]?.feedback.carrierQuoteID || "ART2AA321";
-    const carrier = this.shipdata.freightQuoteData.find(c => 
-      c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
-  );
-      console.log(carrier);
-    this.selectedRecordDetails =  carrier;
+        this.loadFreightData(data);
       },
       error: (err) => {
         // console.error('Error fetching ship request:', err);
       }
     });
+  }
+
+  loadFreightData(data, isRequestData=false){
+    // console.log('API Response:', data);
+    if(isRequestData){
+      this.shipdata = data; // Map the data as needed
+    // console.log('API Response:', this.shipdata);
+    this.moveCustomerApprovalToLast();
+    this.data = this.shipdata.freightQuoteData;
+    this.data = this.shipdata.freightQuoteData
+    .map(item => {
+    // Set `selected` to false for all items if not already set
+    item.selected = item.selected !== undefined ? item.selected : false;
+    return item;
+    })
+    .filter(item => item.totalfreightcost !== "" && item.totalfreightcost !== undefined);
+    this.carrierQuoteID =  this.data?.[0]?.feedback.carrierQuoteID || "ART2AA321";
+    const carrier = this.shipdata.freightQuoteData.find(c => 
+      c.CarrierName.trim().toLowerCase() === (this.shipdata?.CarrierDetails?.Carrier?.[0]?.toString().trim().toLowerCase() ??
+      this.shipdata?.CarrierDetails?.Carrier?.toString().trim().toLowerCase())
+    );
+      console.log(carrier);
+    this.selectedRecordDetails =  carrier;
+    }
+    else{
+      this.shipdata = data?.[0]?.details; // Map the data as needed
+    // console.log('API Response:', this.shipdata);
+    this.moveCustomerApprovalToLast();
+    this.data = this.shipdata.freightQuoteData;
+    this.data = this.shipdata.freightQuoteData
+    .map(item => {
+    // Set `selected` to false for all items if not already set
+    item.selected = item.selected !== undefined ? item.selected : false;
+    return item;
+    })
+    .filter(item => item.totalfreightcost !== "" && item.totalfreightcost !== undefined);
+    this.carrierQuoteID =  this.data?.[0]?.feedback.carrierQuoteID || "ART2AA321";
+    const carrier = this.shipdata.freightQuoteData.find(c => 
+      c.CarrierName.trim().toLowerCase() === this.mockEvent?.carrier?.toString().trim().toLowerCase()
+    );
+      console.log(carrier);
+    this.selectedRecordDetails =  carrier;
+
+    }
+    
   }
 
   getRelativeTime(timestamp: string): string {

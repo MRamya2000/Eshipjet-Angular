@@ -222,7 +222,7 @@
 </div>
 </ng-container>
 <ng-container *ngIf="userType !== 'customer'" >
-  <div class="main-container" id="pdf-content">
+  <div class="" id="pdf-content" [ngStyle]="{ 'height': Request ? '820px' : 'initial', 'overflow-y': Request ? 'auto' : 'initial'  }">
     <div class="ribbon">Confidential & Encrypted</div>
     
       <div *ngIf="shipdata !== undefined" class="container" style="opacity: 0.8;">
@@ -477,7 +477,7 @@
               </div>
             </div>
           </div>
-          <section  *ngIf="selectedRecordDetails.feedback.clarifications && selectedRecordDetails.feedback.clarifications != ''" class="bg-white p-5 rounded-2xl shadow-lg mb-6">
+          <section  *ngIf="selectedRecordDetails?.feedback?.clarifications && selectedRecordDetails?.feedback?.clarifications != ''" class="bg-white p-5 rounded-2xl shadow-lg mb-6">
             <div class="flex items-center mb-4">
               <i class="pi pi-question-circle text-blue-600 text-2xl mr-3"></i>
               <h3 class="text-blue-600 font-semibold text-xl">Additional Information</h3>

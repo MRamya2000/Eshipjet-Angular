@@ -961,5 +961,17 @@ export class ERPSHIPService {
       }
     );
   }
+
+  getShipRequestByCarrierName(condition: any): Observable<any> {
+    const headers = {
+      'content-type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    };
+    return this.http.post<any>(
+      this.sourceurl + '/shipments/getShipRequestsByCarrierName',
+      condition,
+      { headers }
+    );
+  }
   
 }

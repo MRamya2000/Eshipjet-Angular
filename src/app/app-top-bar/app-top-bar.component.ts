@@ -222,7 +222,8 @@ export class AppTopBarComponent implements OnDestroy {
     {Name: 'Copilot', header:'SAP ShipperCopilot', path: '/home/copilot', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/copilot.png', icon: 'pi pi-bookmark'},
     {Name: 'routingguide', header:'Routing Guide', path: '/home/routingguide', visible: false, viewAccess: false, writeAccess: false, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
     {Name: 'FeightAudit', header:'Feight Audit / Analysis', path: '/home/freight-audit', visible: true, viewAccess: true, writeAccess: true, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
-    ]
+    {Name: 'FreightQuoteOrder', header:'Freight Quote Carrier ', path: '/home/freight-quote-orders', visible: true, viewAccess: true, writeAccess: true, img: 'assets/images/returns_icon.png', icon: 'pi pi-bookmark'},
+  ]
 
   openRegisterFormDialog: boolean = false;
   newcompany:any={};
@@ -1117,7 +1118,7 @@ this.existingThemes = updatedThemes;
               item.orderFlow = sideMenuAcces[item.Name].orderFlow;
           }
           else{
-            if(item.Name!='DashBoards' && item.Name!='FeightAudit'){
+            if(item.Name!='DashBoards' && item.Name!='FeightAudit' && item.Name!='FreightQuoteOrder'){
               item.visible = false;
               item.viewAccess = false;
               item.writeAccess = false;

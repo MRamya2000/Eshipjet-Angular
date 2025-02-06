@@ -23,6 +23,9 @@ import { RadioButtonModule } from 'primeng/radiobutton';
     FreightFeedbackRoutingModule,
     TableModule,
     RadioButtonModule
+  ],
+  exports: [
+    FreightFeedbackComponent
   ]
 })
 export class FreightFeedbackModule { }
