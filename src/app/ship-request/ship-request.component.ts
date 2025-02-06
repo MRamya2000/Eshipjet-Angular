@@ -54,7 +54,7 @@ interface ModuleConfig {
   styleUrls: ['./ship-request.component.scss'],
   providers: [DatePipe, TranslatePipe],
 })
-export class ShipRequestComponent implements OnInit {
+export class ShipRequestComponent implements OnInit  {
   @ViewChild('ot') overlayPanel: OverlayPanel;
   @ViewChild('filterOverlay') filterOverlay: OverlayPanel;
   @ViewChild(WarningPopupComponent) warningPopup: WarningPopupComponent;
@@ -384,7 +384,8 @@ export class ShipRequestComponent implements OnInit {
     private sharedPdfService : SharedPdfService,
     private SharedService : SharedService,
     private translatePipe : TranslatePipe,
-    private languageService : LanguageService
+    private languageService : LanguageService,
+    private sharedService : SharedService
 
 
   ) {
@@ -649,14 +650,15 @@ export class ShipRequestComponent implements OnInit {
   }
 
   ship(shipRequest) {
+    this.sharedService.setSelectedTab(3);
     console.log('issue', shipRequest);
     this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);
-    this.rowDataService.setFromURLData('shiprequest');
     this.rowDataService.setShipFromData(shipRequest);
     this.freightService.setShippingChargesData(shipRequest);
     this.router.navigate(['/home/shipnow'], {
       state: { data: JSON.stringify(shipRequest) },
     });
+
   }
 
   generateOpenItems = (shipRequest) => {

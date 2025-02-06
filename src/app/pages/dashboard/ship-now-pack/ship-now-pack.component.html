@@ -606,22 +606,22 @@
                     <th style="width: 150px !important">{{"ERP Handling Unit" | translate }}</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Weight UOM'">
-                    <th style="width: 120px !important; text-align: right; padding-right: 10px !important; ">Weight UOM</th>
+                    <th style="width: 120px !important; text-align: right; padding-right: 10px !important; ">Weight</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Scale Weight'">
                     <th *ngIf="packedItems.length > 0" style="width: 80px !important"></th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Weight Units'">
-                    <th style="width: 120px !important">{{"Weight Units" | translate }}</th>
+                    <th style="width: 120px !important">Weight UOM</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Dimensions UOM'">
-                    <th style="width: 250px !important">Dimensions UOM</th>
+                    <th style="width: 250px !important;text-align: center;">Dimensions</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Dimension Units'">
-                    <th style="width: 250px !important">{{"Dimension Units" | translate }}</th>
+                    <th style="width: 250px !important;text-align: center;">Dimensions UOM</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Pkg Image'">
-                    <th style="width: 250px !important">Pkg Image</th>
+                    <th style="width: 100px !important;text-align: center;">Pkg Image</th>
                   </ng-container>
                   <ng-container *ngSwitchCase="'Class'">
                     <th style="width: 150px !important">{{"Class" | translate }}</th>
@@ -642,190 +642,208 @@
           </ng-template>
 
           <!-- Table Body with Data -->
-          <ng-template pTemplate="body" let-item let-i="rowIndex">
-            <tr *ngIf="packedItems.length > 0">
-              <td>{{ i + 1 }}</td>
+<!-- Table Body with Data -->
+<ng-template pTemplate="body" let-item let-i="rowIndex">
+  <tr *ngIf="packedItems.length > 0">
+    <!-- Display row index -->
+    <td>{{ i + 1 }}</td>
 
-              <ng-container *ngIf="!disableFieldsFlag">
-                <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
-                  <ng-container [ngSwitch]="col.fieldName">
-  
-                    <ng-container *ngSwitchCase="'HU'">
-                      <td>
-                        <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a>
-                      </td>
-                    </ng-container>
-                    <ng-container *ngSwitchCase="'ERPHandlingUnit'">
-                      <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a></td>
-                    </ng-container>
-                    <ng-container *ngSwitchCase="'Weight'">
-                      <td pEditableColumn class="align-right">
-                        <p-cellEditor>
-                          <ng-template pTemplate="input">
-                            <div class="overflow-container">
-                              <input pInputText type="number" min="0" (input)="unitValidateInput($event)" step="0.1" 
-                                [(ngModel)]="item.Weight" (ngModelChange)="onInputChange()">
-                            </div>
-                          </ng-template>
-                          <ng-template pTemplate="output">
-                            {{ item.Weight }}
-                          </ng-template>
-                        </p-cellEditor>
-                      </td>
-                    </ng-container>
-                    <!-- <ng-container *ngSwitchCase="'getScaleweight'">
-                      <td *ngIf="packedItems.length > 0" style="cursor: pointer;position: relative;right: 5px;"
-                        (click)="triggerWeightScaleAPI(i)" pEditableColumn class="align-right">
-                        <i class="pi pi-box" style="color: #888;"></i>
-                      </td>
-                    </ng-container> -->
-                    <ng-container *ngSwitchCase="'getScaleweight'">
-                      <td 
-                        *ngIf="packedItems.length > 0" 
-                        style="cursor: pointer; position: relative; right: 22px; width: 80px;" 
-                        (click)="triggerWeightScaleAPI(i)" 
-                        pEditableColumn 
-                        class="align-right custom-td">
-                        
-                        <i class="pi pi-box custom-icon animate-icon"></i>
-                      </td>
-                    </ng-container>
-                    
-                    
-                    <ng-container *ngSwitchCase="'WeightUnits'">
-                      <td pEditableColumn>
-                        <p-cellEditor>
-                          <ng-template pTemplate="input">
-                            <div class="overflow-container">
-                              <input pInputText maxlength="3" type="text" [(ngModel)]="item.WeightUnits"
-                                (ngModelChange)="onInputChange()" inputFocus>
-                            </div>
-                          </ng-template>
-                          <ng-template pTemplate="output">
-                            {{ item.WeightUnits }}
-                          </ng-template>
-                        </p-cellEditor>
-                      </td>
-                    </ng-container>
-                    <ng-container *ngSwitchCase="'dimension'">
-                      <td pEditableColumn>
-                        <p-cellEditor>
-                          <ng-template pTemplate="input">
-                            <div class="dimensionDropdown">
-                              <p-dropdown optionLabel="diaplayValue" placeholder="Select"
-                                (input)="dimensionValidateInput($event,i,'packedItems')" editable="true"
-                                [options]="Dimensions" optionValue="diaplayValue" [(ngModel)]="item.dimension"
-                                appendTo="body">
-                              </p-dropdown>
-                              <i class="pi pi-plus" (click)="addDimensionOpen($event,i,'packedItems')"
-                                style="cursor: pointer; color:gray; padding-top: 12px;"></i>
-                            </div>
-  
-                          </ng-template>
-                          <ng-template pTemplate="output">
-                            {{item.dimension}}
-                            <!-- {{ getNameFromDimension(item.dimension) }} -->
-                          </ng-template>
-                        </p-cellEditor>
-                      </td>
-                    </ng-container>
-                    <ng-container *ngSwitchCase="'dimensionUnits'">
-                      <td pEditableColumn>
-                        <p-cellEditor>
-                          <ng-template pTemplate="input">
-                            <div class="overflow-container">
-                              <input pInputText type="text" maxlength="2" [(ngModel)]="item.dimensionUnits"
-                                (ngModelChange)="onInputChange()" inputFocus>
-  
-                            </div>
-                          </ng-template>
-                          <ng-template pTemplate="output">
-                            {{ item.dimensionUnits }}
-                          </ng-template>
-                        </p-cellEditor>
-                      </td>
-  
-                    </ng-container>
+    <ng-container *ngIf="!disableFieldsFlag">
+      <!-- Iterate over columns -->
+      <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
+        <ng-container [ngSwitch]="col.fieldName">
+        
+          <!-- HU field -->
+          <ng-container *ngSwitchCase="'HU'">
+            <td>
+              <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a>
+            </td>
+          </ng-container>
 
-                    <ng-container *ngSwitchCase="'Image'">
-                      <td pEditableColumn>
-                        <span (click)="openImageModal(item)" class="view-image-icon">👁️</span>
-                      </td>
-  
-                    </ng-container>
-                
+          <!-- ERPHandlingUnit field -->
+          <ng-container *ngSwitchCase="'ERPHandlingUnit'">
+            <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a></td>
+          </ng-container>
 
-                    <ng-container *ngSwitchCase="'class'">
-                      <td pEditableColumn>
-                        <p-cellEditor>
-                          <ng-template pTemplate="input">
-                            <div class="overflow-container">
-                              <input pInputText type="text" maxlength="20" [(ngModel)]="item.class"
-                                (ngModelChange)="onInputChange()" inputFocus>
-  
-                            </div>
-                          </ng-template>
-                          <ng-template pTemplate="output">
-                            {{ item.class | translate }}
-                          </ng-template>
-                        </p-cellEditor>
-                      </td>
-                    </ng-container>
-                    <ng-container *ngSwitchCase="'tracking'">
-                      <td pEditableColumn>
-                        <p-cellEditor>
-                          <ng-template pTemplate="input">
-                            <div class="overflow-container">
-                              <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="item.tracking"
-                                (ngModelChange)="onInputChange()" inputFocus>
-  
-                            </div>
-                          </ng-template>
-                          <ng-template pTemplate="output">
-                            {{ item.tracking }}
-                          </ng-template>
-                        </p-cellEditor>
-                      </td>
-                    </ng-container>
-                  </ng-container>
-                </ng-container>
-              </ng-container>
+          <!-- Weight field with editable column -->
+          <ng-container *ngSwitchCase="'Weight'">
+            <td pEditableColumn class="align-right">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <div class="overflow-container">
+                    <input pInputText type="number" min="0" (input)="unitValidateInput($event)" step="0.1" 
+                      [(ngModel)]="item.Weight" (ngModelChange)="onInputChange()">
+                  </div>
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ item.Weight }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+          </ng-container>
 
-              <ng-container *ngIf="disableFieldsFlag">
-                <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
-                  <ng-container [ngSwitch]="col.fieldName">
-                    <ng-container *ngSwitchCase="'HU'">
-                      <td>
-                        <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a>
-                      </td>
-                    </ng-container>
-                    <ng-container *ngSwitchCase="'ERPHandlingUnit'">
-                      <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a></td>
-                    </ng-container>
-                    <ng-container *ngSwitchCase="'Weight'">
-                      <td class="align-right">{{ item.Weight }}</td>
-                    </ng-container>
-                    <ng-container *ngSwitchCase="'getScaleweight'">
-                      <td *ngIf="packedItems.length > 0" style="cursor: pointer;position: relative;right: 5px;"
-                        (click)="getScaleweight(i)" pEditableColumn class="align-right">
-                        <i class="pi pi-box" style="color: #888;"></i>
-                      </td>
-                    </ng-container>
-                    <ng-container *ngSwitchDefault>
-                      <td>{{ item[col.fieldName] | translate }}</td>
-                    </ng-container>
-                  </ng-container>
-                </ng-container>
-              </ng-container>
-              <td style="width: 68px !important;text-align: center; padding-right: 22px !important;">
-                <img (click)="deleteItem(item)" style="margin-left: 13px !important;" class="btn-img"
-                  src="../../assets/icon/material-symbols_delete-outline.png">
-              </td>
-              <!-- <td>
-                <img  (click)="getProducts(item)" class="btn-img ml-5" src="../../assets/icon/tabler_search.png">
-              </td> -->
-            </tr>
-          </ng-template>
+          <!-- getScaleweight field with clickable icon -->
+          <ng-container *ngSwitchCase="'getScaleweight'">
+            <td 
+              *ngIf="packedItems.length > 0" 
+              style="cursor: pointer; position: relative; right: 22px; width: 80px;" 
+              (click)="triggerWeightScaleAPI(i)" 
+              pEditableColumn 
+              class="align-right custom-td">
+              <i class="pi pi-box custom-icon"></i>
+            </td>
+          </ng-container>
+
+          <!-- WeightUnits field with editable column -->
+          <ng-container *ngSwitchCase="'WeightUnits'">
+            <td pEditableColumn  style="text-align: center !important;">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <div class="overflow-container">
+                    <input pInputText maxlength="3" type="text" [(ngModel)]="item.WeightUnits"
+                      (ngModelChange)="onInputChange()" inputFocus>
+                  </div>
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ item.WeightUnits }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+          </ng-container>
+
+          <!-- Dimension field with dropdown -->
+          <ng-container *ngSwitchCase="'dimension'">
+            <td pEditableColumn style="text-align: right !important;">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <div class="dimensionDropdown">
+                    <p-dropdown optionLabel="diaplayValue" placeholder="Select"
+                      (input)="dimensionValidateInput($event,i,'packedItems')" editable="true"
+                      [options]="Dimensions" optionValue="diaplayValue" [(ngModel)]="item.dimension"
+                      appendTo="body">
+                    </p-dropdown>
+                    <i class="pi pi-plus" (click)="addDimensionOpen($event,i,'packedItems')"
+                      style="cursor: pointer; color:gray; padding-top: 12px;"></i>
+                  </div>
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ item.dimension }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+          </ng-container>
+
+          <!-- Dimension Units field with editable column -->
+          <ng-container *ngSwitchCase="'dimensionUnits'">
+            <td pEditableColumn style="text-align: center !important;">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <div class="overflow-container">
+                    <input pInputText type="text" maxlength="2" [(ngModel)]="item.dimensionUnits"
+                      (ngModelChange)="onInputChange()" inputFocus>
+                  </div>
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ item.dimensionUnits }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+          </ng-container>
+
+          <!-- Image field handled as a button -->
+          <ng-container *ngSwitchCase="'Image'">
+            <td style="text-align: center; vertical-align: middle;">
+              <span *ngIf="item.Image" (click)="openImageModal(item)" class="view-image-btn">
+                👁️
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Class field with editable column -->
+          <ng-container *ngSwitchCase="'class'">
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <div class="overflow-container">
+                    <input pInputText type="text" maxlength="20" [(ngModel)]="item.class"
+                      (ngModelChange)="onInputChange()" inputFocus>
+                  </div>
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ item.class | translate }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+          </ng-container>
+
+          <!-- Tracking field with editable column -->
+          <ng-container *ngSwitchCase="'tracking'">
+            <td pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <div class="overflow-container">
+                    <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="item.tracking"
+                      (ngModelChange)="onInputChange()" inputFocus>
+                  </div>
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ item.tracking }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+          </ng-container>
+
+        </ng-container>
+      </ng-container>
+    </ng-container>
+
+    <!-- Disabled fields view -->
+    <ng-container *ngIf="disableFieldsFlag">
+      <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
+        <ng-container [ngSwitch]="col.fieldName">
+          <ng-container *ngSwitchCase="'HU'">
+            <td>
+              <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a>
+            </td>
+          </ng-container>
+          <ng-container *ngSwitchCase="'ERPHandlingUnit'">
+            <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a></td>
+          </ng-container>
+          <ng-container *ngSwitchCase="'Weight'">
+            <td class="align-right">{{ item.Weight }}</td>
+          </ng-container>
+          <ng-container *ngSwitchCase="'getScaleweight'">
+            <td *ngIf="packedItems.length > 0" style="cursor: pointer;position: relative;right: 5px;"
+              (click)="getScaleweight(i)" pEditableColumn class="align-right">
+              <i class="pi pi-box" style="color: #888;"></i>
+            </td>
+          </ng-container>
+          <ng-container *ngSwitchCase="'Image'">
+            <td style="text-align: center; vertical-align: middle;">
+              <!-- <button *ngIf="item.Image" (click)="openImageModal(item)" class="view-image-btn">
+                <img [src]="item.Image" alt="Pkg Image" class="view-image" />
+              </button> -->
+              <span *ngIf="item.Image" (click)="openImageModal(item)" class="view-image-btn">
+                👁️
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container *ngSwitchDefault>
+            <td>{{ item[col.fieldName] | translate }}</td>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+
+    <!-- Delete button -->
+    <td style="width: 68px !important;text-align: center; padding-right: 22px !important;">
+      <img (click)="deleteItem(item)" style="margin-left: 13px !important;" class="btn-img"
+        src="../../assets/icon/material-symbols_delete-outline.png">
+    </td>
+  </tr>
+</ng-template>
+
         </p-table>
         </ng-container>
         <ng-container *ngIf = "PalletGridFlag">
@@ -1633,52 +1651,63 @@
       <div #transactionBlock id="transactionBlock">
         <div class="modal-content">
             <div class="modal-body d-flex">
-                <div style="width:30%; padding: 1vw 0; display: flex; align-items: center;">
+                <div style="width:37%; padding: 1vw 0; display: flex; align-items: center;">
                     <div class="d-flex flex-column" style="flex-grow: 1;">
-                        <div class="d-flex mb-4">
+                        <div class="d-flex mb-5">
                             <i class="fa-solid fa-ruler text-center transaction-measurement-icon" style="color: #007bff;"></i>
                             <div style="width:55%;">
                                 <div class="transaction-measurement-data-height">
                                     <div class="mb-1 transaction-measurement-data">
-                                        <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #007bff;">{{phL}}</div>
-                                        <div class="transaction-measurement-data-unit" style="color: #007bff;">inches</div>
+                                      <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #007bff;">
+                                        {{ phL | number: '1.2-2' }}
+                                        <span style="font-size: 1.5vw; margin-left: 0.5em;">in</span>
+                                      </div>
+                                      
+                                        <div class="transaction-measurement-data-unit" style="color: #007bff;"></div>
                                     </div>
                                 </div>
                                 <div class="text-align-right" style="color: #007bff; font-weight: bold;">Length</div>
                             </div>
                         </div>
-                        <div class="d-flex mb-4">
+                        <div class="d-flex mb-5">
                             <i class="fa-solid fa-ruler-horizontal text-center transaction-measurement-icon" style="color: #28a745;"></i>
                             <div style="width:55%;">
                                 <div class="transaction-measurement-data-height">
                                     <div class="mb-1 transaction-measurement-data">
-                                        <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #28a745;">{{phW}}</div>
-                                        <div class="transaction-measurement-data-unit" style="color: #28a745;">inches</div>
+                                        <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #28a745;">{{phW | number: '1.2-2'}}
+                                          <span style="font-size: 1.5vw; margin-left: 0.5em;">in</span>
+                                        </div>
+                                        <div class="transaction-measurement-data-unit" style="color: #28a745;"></div>
                                     </div>
                                 </div>
                                 <div class="text-align-right" style="color: #28a745; font-weight: bold;">Width</div>
                             </div>
                         </div>
-                        <div class="d-flex mb-2">
+                        <div class="d-flex mb-5">
                             <i class="fa-solid fa-ruler-vertical text-center transaction-measurement-icon" style="color: #dc3545;"></i>
                             <div style="width:55%;">
                                 <div class="transaction-measurement-data-height">
                                     <div class="mb-1 transaction-measurement-data">
-                                        <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #dc3545;">{{phH}}</div>
-                                        <div class="transaction-measurement-data-unit" style="color: #dc3545;">inches</div>
+                                        <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #dc3545;">{{phH | number: '1.2-2'}}
+                                          <span style="font-size: 1.5vw; margin-left: 0.5em;">in</span>
+                                        </div>
+                                        <div class="transaction-measurement-data-unit" style="color: #dc3545;"></div>
                                     </div>
                                 </div>
                                 <div class="text-align-right" style="color: #dc3545; font-weight: bold;">Height</div>
                             </div>
                         </div>
                         <hr>
-                        <div class="d-flex mt-2">
+                        <div class="d-flex mt-4">
                             <i class="fa-solid fa-weight-hanging text-center transaction-measurement-icon" style="color: #20c997;"></i>
                             <div style="width:55%;">
                                 <div class="transaction-measurement-data-height">
                                     <div class="mb-1 transaction-measurement-data">
-                                        <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #20c997;">{{phWe}}</div>
-                                        <div class="transaction-measurement-data-unit" style="color: #20c997;">lbs</div>
+                                        <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #20c997;">{{phWe | number: '1.2-2'}}
+
+                                          <span style="font-size: 1.5vw; margin-left: 0.5em;">Lb</span>
+                                        </div>
+                                        <div class="transaction-measurement-data-unit" style="color: #20c997;"></div>
                                     </div>
                                 </div>
                                 <div class="text-align-right" style="color: #20c997; font-weight: bold;">Weight</div>
@@ -1686,7 +1715,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="text-center" style="width:70%; aspect-ratio: 4/3; max-height: 80vh; padding: 1vw; display: flex; align-items: center; justify-content: center;">
+                <div class="text-center" style="width:63%; aspect-ratio: 4/3; max-height: 80vh; padding: 1vw; display: flex; align-items: center; justify-content: center;">
                     <img id="expandedImage" *ngIf="base64Image" [src]="base64Image" alt="Transaction Image" 
                          style="object-fit: cover; max-height: 100%; max-width: 100%; height: auto; width: auto; flex-grow: 1; object-fit: contain;">
                 </div>
@@ -1725,60 +1754,71 @@
       <div class="" id="displayTransactionImageData">
         <div class="modal-content">
             <div class="modal-body d-flex">
-                <div style="width:30%; padding: 1vw 0; display: flex; align-items: center;">
-                    <div class="d-flex flex-column" style="flex-grow: 1;">
-                        <div class="d-flex mb-4">
-                            <i class="fa-solid fa-ruler text-center transaction-measurement-icon" style="color: #007bff;"></i>
-                            <div style="width:55%;">
-                                <div class="transaction-measurement-data-height">
-                                    <div class="mb-1 transaction-measurement-data">
-                                        <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #007bff;">{{phL}}</div>
-                                        <div class="transaction-measurement-data-unit" style="color: #007bff;">inches</div>
-                                    </div>
+              <div style="width:37%; padding: 1vw 0; display: flex; align-items: center;">
+                <div class="d-flex flex-column" style="flex-grow: 1;">
+                    <div class="d-flex mb-5">
+                        <i class="fa-solid fa-ruler text-center transaction-measurement-icon" style="color: #007bff;"></i>
+                        <div style="width:55%;">
+                            <div class="transaction-measurement-data-height">
+                                <div class="mb-1 transaction-measurement-data">
+                                  <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #007bff;">
+                                    {{ phL | number: '1.2-2' }}
+                                    <span style="font-size: 1.5vw; margin-left: 0.5em;">in</span>
+                                  </div>
+                                  
+                                    <div class="transaction-measurement-data-unit" style="color: #007bff;"></div>
                                 </div>
-                                <div class="text-align-right" style="color: #007bff; font-weight: bold;">Length</div>
                             </div>
+                            <div class="text-align-right" style="color: #007bff; font-weight: bold;">Length</div>
                         </div>
-                        <div class="d-flex mb-4">
-                            <i class="fa-solid fa-ruler-horizontal text-center transaction-measurement-icon" style="color: #28a745;"></i>
-                            <div style="width:55%;">
-                                <div class="transaction-measurement-data-height">
-                                    <div class="mb-1 transaction-measurement-data">
-                                        <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #28a745;">{{phW}}</div>
-                                        <div class="transaction-measurement-data-unit" style="color: #28a745;">inches</div>
+                    </div>
+                    <div class="d-flex mb-5">
+                        <i class="fa-solid fa-ruler-horizontal text-center transaction-measurement-icon" style="color: #28a745;"></i>
+                        <div style="width:55%;">
+                            <div class="transaction-measurement-data-height">
+                                <div class="mb-1 transaction-measurement-data">
+                                    <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #28a745;">{{phW | number: '1.2-2'}}
+                                      <span style="font-size: 1.5vw; margin-left: 0.5em;">in</span>
                                     </div>
+                                    <div class="transaction-measurement-data-unit" style="color: #28a745;"></div>
                                 </div>
-                                <div class="text-align-right" style="color: #28a745; font-weight: bold;">Width</div>
                             </div>
+                            <div class="text-align-right" style="color: #28a745; font-weight: bold;">Width</div>
                         </div>
-                        <div class="d-flex mb-2">
-                            <i class="fa-solid fa-ruler-vertical text-center transaction-measurement-icon" style="color: #dc3545;"></i>
-                            <div style="width:55%;">
-                                <div class="transaction-measurement-data-height">
-                                    <div class="mb-1 transaction-measurement-data">
-                                        <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #dc3545;">{{phH}}</div>
-                                        <div class="transaction-measurement-data-unit" style="color: #dc3545;">inches</div>
+                    </div>
+                    <div class="d-flex mb-5">
+                        <i class="fa-solid fa-ruler-vertical text-center transaction-measurement-icon" style="color: #dc3545;"></i>
+                        <div style="width:55%;">
+                            <div class="transaction-measurement-data-height">
+                                <div class="mb-1 transaction-measurement-data">
+                                    <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #dc3545;">{{phH | number: '1.2-2'}}
+                                      <span style="font-size: 1.5vw; margin-left: 0.5em;">in</span>
                                     </div>
+                                    <div class="transaction-measurement-data-unit" style="color: #dc3545;"></div>
                                 </div>
-                                <div class="text-align-right" style="color: #dc3545; font-weight: bold;">Height</div>
                             </div>
+                            <div class="text-align-right" style="color: #dc3545; font-weight: bold;">Height</div>
                         </div>
-                        <hr>
-                        <div class="d-flex mt-2">
-                            <i class="fa-solid fa-weight-hanging text-center transaction-measurement-icon" style="color: #20c997;"></i>
-                            <div style="width:55%;">
-                                <div class="transaction-measurement-data-height">
-                                    <div class="mb-1 transaction-measurement-data">
-                                        <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #20c997;">{{phWe}}</div>
-                                        <div class="transaction-measurement-data-unit" style="color: #20c997;">lbs</div>
+                    </div>
+                    <hr>
+                    <div class="d-flex mt-4">
+                        <i class="fa-solid fa-weight-hanging text-center transaction-measurement-icon" style="color: #20c997;"></i>
+                        <div style="width:55%;">
+                            <div class="transaction-measurement-data-height">
+                                <div class="mb-1 transaction-measurement-data">
+                                    <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #20c997;">{{phWe | number: '1.2-2'}}
+
+                                      <span style="font-size: 1.5vw; margin-left: 0.5em;">Lb</span>
                                     </div>
+                                    <div class="transaction-measurement-data-unit" style="color: #20c997;"></div>
                                 </div>
-                                <div class="text-align-right" style="color: #20c997; font-weight: bold;">Weight</div>
                             </div>
+                            <div class="text-align-right" style="color: #20c997; font-weight: bold;">Weight</div>
                         </div>
                     </div>
                 </div>
-                <div class="text-center" style="width:70%; aspect-ratio: 4/3; max-height: 80vh; padding: 1vw; display: flex; align-items: center; justify-content: center;">
+            </div>
+                <div class="text-center" style="width:63%; aspect-ratio: 4/3; max-height: 80vh; padding: 1vw; display: flex; align-items: center; justify-content: center;">
                     <img id="expandedImage" *ngIf="base64Image" [src]="base64Image" alt="Transaction Image" 
                          style="object-fit: cover; max-height: 100%; max-width: 100%; height: auto; width: auto; flex-grow: 1; object-fit: contain;">
                 </div>

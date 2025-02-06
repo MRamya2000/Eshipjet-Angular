@@ -204,6 +204,7 @@ import { LanguageService } from './services/language.service';
 import { DialogService } from 'primeng/dynamicdialog';
 import { EditorModule } from 'primeng/editor';
 import { InputFocusDirective } from './directive/input-focus.directive';
+import { NgxGalleryModule } from '@kolkov/ngx-gallery';
 @NgModule({ 
   declarations: [
         AppComponent,
@@ -384,7 +385,7 @@ import { InputFocusDirective } from './directive/input-focus.directive';
         ColorPickerModule,
         EditorModule,
         GalleryModule,
-        
+        NgxGalleryModule,
         // SharedModule,
         VirtualScrollerModule, MonacoEditorModule, ServiceWorkerModule.register('ngsw-worker.js', {
   enabled: !isDevMode(),

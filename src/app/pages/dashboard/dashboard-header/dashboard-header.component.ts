@@ -1114,6 +1114,7 @@ export class DashboardHeaderComponent implements OnInit {
             let status = this.shipment.HeaderInfo.Status;
             if(status === "Shipped")
             {
+              this.sharedService.setSelectedTab(3);
               this.dataEmitter.emit(this.shipment);
               this.updateHeaderFormData(this.shipment);
               const splitData = this.splitByInvoiceNumberShipped(this.shipment);

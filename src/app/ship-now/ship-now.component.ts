@@ -1,6 +1,6 @@
 import { animate, style, transition, trigger } from '@angular/animations';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
-import { ChangeDetectorRef, Component, ViewEncapsulation, ViewChild, SimpleChanges, NgZone } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewEncapsulation, ViewChild, SimpleChanges, NgZone, OnInit, AfterContentInit } from '@angular/core';
 import { ShipToFromComponent } from '../pages/dashboard/ship-to-from/ship-to-from.component';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { GetAllDataService } from '../services/ship-now/get-all-data.service';
@@ -45,7 +45,7 @@ import { PrintserviceService } from '../shared/printservice.service';
     ]),
   ],
 })
-export class ShipNowComponent {
+export class ShipNowComponent implements OnInit,AfterContentInit {
   @ViewChild(ShipToFromComponent) shipToFromComponent: ShipToFromComponent;
   @ViewChild(ShipNowPackComponent) shipNowPackComponent: ShipNowPackComponent;
   @ViewChild(RoutingBillingDetailComponent)
@@ -113,7 +113,7 @@ export class ShipNowComponent {
   rowDataService: any;
   checkStatus : any;
   selectedShippingRate: any;
-  selectedTabIndex = 0;
+  selectedTabIndex = 3;
   ConfigKey = 'shipnow';
   saveShipmentBtnName = 'Save';
   shipNowBtnFlag: boolean = true;
@@ -250,9 +250,16 @@ export class ShipNowComponent {
     private printService : PrintserviceService
 
 
-  ) { }
+  ) { 
+   
+  }
 
   ngOnInit() {
+    this.sharedService.selectedTabIndex$.subscribe((index) => {
+      this.selectedTabIndex = index;
+      console.log("index",this.selectedTabIndex)
+    });
+  
     const navigation = this.router.getCurrentNavigation();
 
     // Try to get shipment from router state first
@@ -278,13 +285,6 @@ export class ShipNowComponent {
         this.sharedService.updateTrackingStatus(null);
       } else {
         this.trackingStatusFlag = false;
-      }
-    });
-    this.sharedService.fromUrlSubject$.subscribe((fromUrlSubject) => {
-      if (fromUrlSubject) {
-        if (fromUrlSubject === 'shiprequest') {
-          this.migrateTab('Pack');
-        }
       }
     });
     this.loadLocationMaster();
@@ -466,9 +466,6 @@ export class ShipNowComponent {
       dataFromShipRequest?.isOpenStatus ?? dataFromShipRequest?.isFooterEnabled
     );
     this.isFooterEnabled = !this.isShippedRecord;
-    if (dataFromShipRequest) {
-      this.migrateTab("Pack");
-    }
     this.ShipmentSpecialServiceType = dataFromShipRequest?.ShipmentSpecialServiceTypes || [];
     this.voidPayload = this.isShippedRecord
       ? this.constructVoidPayload(
@@ -476,9 +473,6 @@ export class ShipNowComponent {
         dataFromShipRequest
       )
       : {};
-    if (fromURL === 'shiprequest') {
-      this.migrateTab("Pack");
-    }
     this.carrierOnChange();
   }
   ngOnChanges(changes: SimpleChanges): void {
@@ -1577,6 +1571,8 @@ private updateMinFreight() {
   }
   ngAfterContentInit(): void {
     this.selectMinFreightRow()
+    this.selectedTabIndex = 3;
+
   }
 
 
