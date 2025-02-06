@@ -11,6 +11,8 @@ import { PDFDocumentProxy } from 'ng2-pdf-viewer';
 })
 export class CustomPdfViewerComponent implements OnInit {
   @Input() src: any | null = null;
+  @Input() type: any | null = null;
+
   @ViewChild(PdfViewerComponent) private pdfComponent: PdfViewerComponent;
   private pdf: PDFDocumentProxy;
 
@@ -25,6 +27,11 @@ export class CustomPdfViewerComponent implements OnInit {
   isImage: boolean = false;
   showToolbar: boolean = true;
   isPdfLoaded = false;
+phL: any;
+phW: any;
+phH: any;
+phWe: any;
+base64Image: any;
   constructor(private activatedRoute: ActivatedRoute,private sharedPdfService : SharedPdfService) {}
 
   ngOnInit(): void {
