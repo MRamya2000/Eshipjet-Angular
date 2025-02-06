@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 
@@ -14,8 +14,6 @@ import { WarningPopupComponent } from 'src/app/popup/warning-popup/warning-popup
 import { SafeResourceUrl } from '@angular/platform-browser';
 import { ZIndexService } from 'src/app/services/zindex.service';
 import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
-import { environment } from 'src/environments/environment';
-import { HttpClient } from '@angular/common/http';
 
 
 (pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
@@ -295,7 +293,6 @@ export class FreightQuoteOrderComponent implements OnInit {
   defualtCarrierName: any;
   filteredFreightQuoteData: any;
   conversationInput: string = '';
-  conAttachedFile: any;
   
     constructor(
       private router: Router,
@@ -305,7 +302,7 @@ export class FreightQuoteOrderComponent implements OnInit {
       private cookieService: CookieService,
       private zIndexService : ZIndexService,
       private shipNowService: ShipNowService,
-      private http : HttpClient,
+      
     ) {}
   
     ngOnInit(): void {
@@ -617,10 +614,10 @@ export class FreightQuoteOrderComponent implements OnInit {
     this.zIndexService.setZIndex(true);
   }
 
-  openFreightConversation(details){
+  openFreightNotes(details){
     this.displaySidebarNotes = true;
     this.requestDetails = details;
-    this.filteredFreightQuoteData = details.freightQuoteData.find(item=> item.CarrierName == this.defualtCarrierName)?.feedback;
+    this.filteredFreightQuoteData = details.freightQuoteData.find(item=> item.CarrierName == this.defualtCarrierName);
     this.showSidebarOverlay = true;
     this.zIndexService.setZIndex(true);
   }
@@ -630,30 +627,26 @@ export class FreightQuoteOrderComponent implements OnInit {
     this.zIndexService.setZIndex(false);
     this.showSidebarOverlay = false;
     this.conversationInput = '';
-    this.conAttachedFile = '';
   }
-
   saveConversation() {
-    if (this.conversationInput?.trim() || this.conAttachedFile ) {
+    if (this.conversationInput?.trim()) {
       const newConversation = {
-        timestamp: new Date().toISOString(),
+        date: new Date().toISOString(),
         name: this.defualtCarrierName,
-        message: this.conversationInput,
-        attachments: this.conAttachedFile
+        notes: this.conversationInput
       };
       this.requestDetails.freightQuoteData.forEach(item=>{
         if(item?.CarrierName == this.defualtCarrierName){
-          if(item?.feedback?.conversation){
-            item?.feedback?.conversation.push(newConversation);
+          if(item?.conversation){
+            item?.conversation.push(newConversation);
           }
           else{
-            item.feedback.conversation = [newConversation];
+            item.conversation = [newConversation];
           }
         }
       });
       this.updateShipRequest(this.requestDetails)
       this.conversationInput = '';
-      this.conAttachedFile = '';
     } else {
       // this.warningPopup.showWarning('Please enter a note');
     }
@@ -673,45 +666,5 @@ export class FreightQuoteOrderComponent implements OnInit {
   closeFreightPopup(){
     this.freightPopupFlag = false;
     this.zIndexService.setZIndex(false);
-  }
-  triggerFileInput(): void {
-    const fileInput = document.getElementById('fileInput') as HTMLInputElement;
-    fileInput?.click();  // Trigger the file input click event
-  }
-
-  // Method to handle the selected file
-  onFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input?.files) {
-      const file = input.files[0];
-      console.log('Selected file:', file);  // Do something with the file
-    }
-  }
-
-  onImageUpload(event: Event,): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length) {
-      const file = input.files[0];
-      const formData = new FormData();
-      formData.append('image', file);
-
-      // Make the API call to upload the image
-      this.http.post(`${environment.serviceapiUrl}/uploadImage`, formData).subscribe({
-        next: (response: any) => {
-          if (response?.message === "File uploaded successfully") {
-            this.conAttachedFile = response.fileUrl; // Store the image URL
-            this.saveConversation();
-           //   alert('Image uploaded successfully!');
-          }
-        },
-        error: (error) => {
-          console.error('Image upload failed', error);
-          alert('Image upload failed. Please try again.');
-        },
-      });
-    }
-  }
-  popupOnSubmit(event){
-    this.freightPopupFlag = false;
   }
 }
