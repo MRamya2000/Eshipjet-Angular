@@ -220,21 +220,21 @@
 
   <ng-template pTemplate="header">
     <div class="siderbar-header-container">
-      <div class="font-semibold text-xl">{{ "Shipment Notes" | translate }}</div>
-      <div class="close-icon-container" >
-        <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" (click)="closeSidebar()" />
+      <div class="font-semibold text-xl">{{ "Shipment Notes Conversation" | translate }}</div>
+      <div class="close-icon-container"  (click)="closeSidebar()" >
+        <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
       </div>
     </div>
   </ng-template>
 
   <ng-template pTemplate="content">
-    <ng-container *ngFor="let note of requestDetails.Notes">
-      <div *ngIf="notesUniqueNames[1] == note.name" class="notes-message sender">
+    <ng-container *ngFor="let note of filteredFreightQuoteData?.conversation">
+      <div *ngIf="defualtCarrierName != note.name" class="notes-message sender">
         <div class="message-bubble sender-bubble">
           <span>{{note.notes}}</span>
         </div>
       </div>
-      <div *ngIf="notesUniqueNames[0] == note.name" class="notes-message receiver">
+      <div *ngIf="defualtCarrierName == note.name" class="notes-message receiver">
         <div class="message-bubble receiver-bubble">
           <span>{{note.notes}}</span>
         </div>
@@ -244,9 +244,9 @@
   
   <ng-template pTemplate="footer">
     <div class="p-inputgroup p-input-icon-right">
-      <img src="../../../../assets/images/send_icon.png" class="send-input-box" (click)="saveNotes()"/>
+      <img src="../../../../assets/images/send_icon.png" class="send-input-box" (click)="saveConversation()"/>
           <input pInputText placeholder="Type your instruction here" style="height: 60px !important; border-radius: 15px !important"
-           id="inputField" [(ngModel)]="currentNote" (keydown.enter)="saveNotes()" maxlength="500"/>
+           id="inputField" [(ngModel)]="conversationInput" (keydown.enter)="saveConversation()" maxlength="500"/>
     </div>
   </ng-template>
 

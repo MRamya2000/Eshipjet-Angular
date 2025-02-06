@@ -32,7 +32,7 @@
 
           <ng-container *ngIf="col.fieldType === 'Textbox'">
             <ng-container
-              *ngIf="(ConfigKey === 'shiprequest' || ConfigKey == 'orders' || ConfigKey === 'consolidate' || ConfigKey === 'freightQuoteOrders' ) && col.fieldName != 'Notes' ">
+              *ngIf="(ConfigKey === 'shiprequest' || ConfigKey == 'orders' || ConfigKey === 'consolidate' || ConfigKey === 'freightQuoteOrders' ) && col.fieldName != 'Notes' && col.fieldName != 'freightQuoteData' ">
               <div *ngIf="col.fieldName === 'HeaderInfo.QuoteStatus'" (click)="callParentOpenStatusbar(shipRequest)">
                 <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                   <div [ngStyle]="{ color: statusColorMap[pathValue]?.color || 'rgb(176, 190, 197)' }">
@@ -146,7 +146,7 @@
                 </div>
               </ng-container>
             </ng-container>
-            <ng-container *ngIf="col.fieldName === 'Notes' && ConfigKey != 'freightQuoteOrders'">
+            <ng-container *ngIf="col.fieldName === 'Notes'">
               <div style="display: flex; justify-content: center; align-items: center;">
                 <ng-container *ngIf="getValueFromPath(rowData, 'HeaderInfo.Status') as status">
                   <!-- Display the appropriate icon based on the status -->
@@ -161,7 +161,7 @@
                 </ng-container>
               </div>
             </ng-container>
-            <ng-container *ngIf="col.fieldName === 'Notes' && ConfigKey === 'freightQuoteOrders'">
+            <ng-container *ngIf="col.fieldName === 'freightQuoteData' && ConfigKey === 'freightQuoteOrders'">
               <div style="display: flex; justify-content: center; align-items: center;">
                 <ng-container *ngIf="getValueFromPath(rowData, 'HeaderInfo.Status') as status">
                   <!-- Display the appropriate icon based on the status -->
