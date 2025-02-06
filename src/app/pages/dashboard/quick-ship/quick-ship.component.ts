@@ -336,6 +336,7 @@ export class QuickShipComponent implements AfterViewInit {
     private themeService: ThemeService,
     private cookieService: CookieService,
     private ngZone: NgZone,
+    private ShipNowService : ShipNowService
 
 
   ) {
@@ -2396,6 +2397,12 @@ async shipBatchNow() {
         // }
         const alertSound = new Audio('../../../../assets/sounds/shippingdone.mp3');
         this.isProcessing = false;   // Path to your sound file
+        this.length = null;
+        this.width = null;
+        this.height = null;
+        this.weight = null;
+        this.carrier = null;
+        this.ServiceName = null;
         alertSound.play().catch(error => {
             console.error("Error playing sound:", error);
         });
@@ -3172,69 +3179,79 @@ voidBtnEnable : boolean = false;
 shipbtnDisable : boolean = true;
 getOpenOrders()
 { 
-  this.sendFilteredData = [];
- let payload = this.additionalInfo;
- this.xfservice.getOpenOrders(payload).subscribe((data) => {
-  console.log(data?.[0]?.details.HeaderInfo.Status);
-  let status = data?.[0]?.details.HeaderInfo.Status;
-  let carrier = data?.[0]?.details.CarrierDetails.Carrier;
-  let ServiceName = data?.[0]?.details.CarrierDetails.ServiceName;
+  this.loaderService.updateLoaderText('Please wait...');
 
-  if(status === "Shipped")
+  if(this.weightChangedFlag)
   {
-    this.voidBtnEnable = true;
-    this.shipbtnDisable = true;
-    this.messageService.add({
-      key: 'tc',
-      severity: 'error',
-      summary: 'Quick Ship',
-      detail: 'Shippment is already processed for this order.',
-    });
-    return;  // Exit if already processing
-  }
-  if((carrier === "" || carrier === null) && (ServiceName === null || ServiceName === "") )
-    {
-      this.voidBtnEnable = true;
-      this.shipbtnDisable = true;
-      this.messageService.add({
-        key: 'tc',
-        severity: 'error',
-        summary: 'Quick Ship',
-        detail: 'Carrier and Service is not selected please choose Carrier and Service.',
-      });
-      return;  // Exit if already processing
-    }
-  if(data.length > 0)
-  {
-
+    this.shipBatchNow();
   }
   else
   {
-    this.messageService.add({
-      key: 'tc',
-      severity: 'error',
-      summary: 'Quick Ship',
-      detail: 'Invalid document number.Please enter a valid document number.',
+    this.sendFilteredData = [];
+    let payload = this.additionalInfo;
+    this.xfservice.getOpenOrders(payload).subscribe((data) => {
+     console.log(data?.[0]?.details.HeaderInfo.Status);
+     let status = data?.[0]?.details.HeaderInfo.Status;
+     let carrier = data?.[0]?.details.CarrierDetails.Carrier;
+     let ServiceName = data?.[0]?.details.CarrierDetails.ServiceName;
+   
+     if(status === "Shipped")
+     {
+       this.voidBtnEnable = true;
+       this.shipbtnDisable = true;
+       this.messageService.add({
+         key: 'tc',
+         severity: 'error',
+         summary: 'Quick Ship',
+         detail: 'Shippment is already processed for this order.',
+       });
+       return;  // Exit if already processing
+     }
+     if((carrier === "" || carrier === null) && (ServiceName === null || ServiceName === "") )
+       {
+         this.voidBtnEnable = true;
+         this.shipbtnDisable = true;
+         this.messageService.add({
+           key: 'tc',
+           severity: 'error',
+           summary: 'Quick Ship',
+           detail: 'Carrier and Service is not selected please choose Carrier and Service.',
+         });
+         return;  // Exit if already processing
+       }
+     if(data.length > 0)
+     {
+   
+     }
+     else
+     {
+       this.messageService.add({
+         key: 'tc',
+         severity: 'error',
+         summary: 'Quick Ship',
+         detail: 'Invalid document number.Please enter a valid document number.',
+       });
+       return;  // Exit if al 
+     }
+     this.sendFilteredData = [data?.[0]?.details]  ;
+     console.log(this.sendFilteredData);
+   
+     // if (this.isProcessing) {
+     //   // console.log('Already processing, ignoring this Enter key press.');
+     //    this.messageService.add({
+     //      key: 'tc',
+     //      severity: 'error',
+     //      summary: 'Batch Shipment',
+     //      detail: 'Already processing, ignoring this Enter key press.',
+     //    });
+     //    return;  // Exit if already processing
+     //  }
+     this.isProcessing = true;
+     // Check if there are any filtered requests
+     this.shipBatchNow()
     });
-    return;  // Exit if al 
   }
-  this.sendFilteredData = [data?.[0]?.details]  ;
-  console.log(this.sendFilteredData);
 
-  // if (this.isProcessing) {
-  //   // console.log('Already processing, ignoring this Enter key press.');
-  //    this.messageService.add({
-  //      key: 'tc',
-  //      severity: 'error',
-  //      summary: 'Batch Shipment',
-  //      detail: 'Already processing, ignoring this Enter key press.',
-  //    });
-  //    return;  // Exit if already processing
-  //  }
-  this.isProcessing = true;
-  // Check if there are any filtered requests
-  this.shipBatchNow()
- });
 }
 isInputValid(): boolean {
   return this.additionalInfo.length >= 5;  // Set minimum character length (e.g., 3)
@@ -3763,6 +3780,218 @@ createExcelData(headers: any[], data: any[]): any[] {
 
   return formattedData;
 }
+checkDocumentNumber() {
+  const docPattern = /^DN\d{9}$/; // Adjust pattern if needed (e.g., DN followed by 9 digits)
+  if (this.additionalInfo && docPattern.test(this.additionalInfo)) {
+    this.getandbindOpenOrders();  // Automatically call API once valid document number is entered
+  }
+}
+ServiceName:any;
+carrier : any;
+weight : any;
+length : any;
+width : any;
+height :any;
+
+  // Helper method to show an error popup
+ private showErrorPopup(message: string): void {
+    this.loaderService.hide(); // Ensure the loader is hidden
+    this.messageService.add({ severity: 'error', summary: 'Error', detail: message });
+  }
+  
+getandbindOpenOrders()
+{ 
+  this.sendFilteredData = [];
+ let payload = this.additionalInfo;
+ this.xfservice.getOpenOrders(payload).subscribe((data) => {
+  console.log(data?.[0]?.details.HeaderInfo.Status);
+  let status = data?.[0]?.details.HeaderInfo.Status;
+  this.carrier = data?.[0]?.details.CarrierDetails.Carrier;
+  this.ServiceName = data?.[0]?.details.CarrierDetails.ServiceName;
+  this.weight = data?.[0]?.details.Packages?.[0]?.Weight || (data?.[0]?.details.Items?.[0]?.UnitWeight * data?.[0]?.details.Items?.[0]?.Quantity);
+  let dimensionString = data?.[0]?.details.Packages?.[0]?.Dimension ||  data?.[0]?.details.Items?.[0]?.Dimension; // "5X3X2"
+  if (dimensionString) {
+    // Use 'this' to refer to instance properties
+    [this.length, this.width, this.height] = dimensionString.split('X').map(Number); // Convert to numbers
+    console.log(this.length, this.width, this.height); // Now you have length, width, and height as numbers
+  }
+  
+  
+  if(status === "Shipped")
+  {
+    this.voidBtnEnable = true;
+    this.shipbtnDisable = true;
+    this.messageService.add({
+      key: 'tc',
+      severity: 'error',
+      summary: 'Quick Ship',
+      detail: 'Shippment is already processed for this order.',
+    });
+    return;  // Exit if already processing
+  }
+  if((this.carrier === "" || this.carrier === null) && (this.ServiceName === null || this.ServiceName === "") )
+    {
+      this.voidBtnEnable = true;
+      this.shipbtnDisable = true;
+      this.messageService.add({
+        key: 'tc',
+        severity: 'error',
+        summary: 'Quick Ship',
+        detail: 'Carrier and Service is not selected please choose Carrier and Service.',
+      });
+      return;  // Exit if already processing
+    }
+  if(data.length > 0)
+  {
+
+  }
+  else
+  {
+    this.messageService.add({
+      key: 'tc',
+      severity: 'error',
+      summary: 'Quick Ship',
+      detail: 'Invalid document number.Please enter a valid document number.',
+    });
+    return;  // Exit if al 
+  }
+  this.sendFilteredData = [data?.[0]?.details]  ;
+  console.log(this.sendFilteredData);
+
+  // if (this.isProcessing) {
+  //   // console.log('Already processing, ignoring this Enter key press.');
+  //    this.messageService.add({
+  //      key: 'tc',
+  //      severity: 'error',
+  //      summary: 'Batch Shipment',
+  //      detail: 'Already processing, ignoring this Enter key press.',
+  //    });
+  //    return;  // Exit if already processing
+  //  }
+  this.isProcessing = true;
+  // Check if there are any filtered requests
+//  this.shipBatchNow()
+ });
+}
+displayPHDSolution : boolean = false;
+phWe;
+phL;
+phW;
+phH;
+base64Image : any;
+triggerWeightScaleAPI() {
+  this.loaderService.show();
+  this.loaderService.updateLoaderText('Fetching Weight and Dims... Please wait.');
+
+ 
+
+  this.ShipNowService.triggerWeightScale().subscribe(
+    (response: any) => {
+      try {
+        if (response.errorCode !== 0) {
+          // Handle API-level error
+          this.showErrorPopup(response.errorMessage || 'An unexpected error occurred while fetching weight and dimensions.');
+          this.loaderService.updateLoaderText('Please wait...');
+          return;
+        }
+
+        const measurement = response.measuredObjects?.[0];
+        console.log("measurement",measurement);
+
+        // Check for measurement errors
+        if (measurement?.errorCode !== 0) {
+          this.showErrorPopup(measurement.errorMessage || 'An error occurred while measuring dimensions.');
+          this.loaderService.updateLoaderText('Please wait...');
+          return;
+        }
+
+        // Extract and map values if no errors
+        const weight = response.weight;
+        this.phWe = weight;
+
+        const length = measurement['length'];
+        this.phL = length;
+        const width = measurement.width;
+        this.phW = width;
+
+        const height = measurement.height;
+        this.phH = height;
+
+
+        // Update the specific row in the packedItems array
+
+
+        // Call transaction image API
+        const referenceNumber = response?.transactionId;
+        console.log("referenceNumber",referenceNumber);
+     //   const apiUrl = `https://api.ece.phdsolutions.ca/api/transactionimage/${referenceNumber}`;
+     this.ShipNowService.getPHDSolutionImage(referenceNumber).subscribe(
+      (transactionResponse: Blob) => {
+        this.displayPHDSolution = true;
+        const imageUrl = URL.createObjectURL(transactionResponse);
+        // Convert the Blob to base64
+      
+        // Start reading the blob as a Data URL (base64)
+        this.base64Image = imageUrl;
+      },
+      (transactionError) => {
+        console.error('Error calling transaction image API:', transactionError);
+        this.loaderService.updateLoaderText('Please wait...');
+        this.showErrorPopup('Failed to retrieve transaction image. Please try again.');
+      }
+    );
+    
+      } catch (error) {
+        console.error('Unexpected error occurred:', error);
+        this.loaderService.updateLoaderText('Please wait...');
+        this.showErrorPopup('An unexpected error occurred. Please try again.');
+      }
+    },
+    (error) => {
+      console.error('Error triggering weight scale API:', error);
+      this.loaderService.updateLoaderText('Please wait...');
+      this.showErrorPopup('Failed to trigger weight scale. Please check your connection and try again.');
+    }
+  );
+}
+
+weightChangedFlag : boolean = false;
+submitWeigt() {
+  this.weightChangedFlag = true;
+  // Set the values for length, width, height, and weight
+  this.length = this.phL;
+  this.width = this.phW;
+  this.height = this.phH;
+  this.weight = this.phWe;
+
+  // Update the latest weight and dimension
+  if (this.sendFilteredData && this.sendFilteredData.length > 0) {
+      // Assuming you want to update the first package (Packages[0])
+      const packageData = this.sendFilteredData[0]?.Packages[0];
+
+      if (packageData) {
+          // Update the Dimension (concatenate length, width, height with "X" separator)
+          packageData.Dimension = `${this.length}X${this.width}X${this.height}`;
+          // Update the Weight
+          packageData.Weight = this.weight;
+
+          // Optionally update other properties if necessary
+          // For example, update ItemInfo for the product:
+          if (packageData.ItemsInfo && packageData.ItemsInfo.length > 0) {
+              const itemInfo = packageData.ItemsInfo[0];
+              itemInfo.Weight = this.weight; // Update item weight if needed
+              itemInfo.Dimension = `${this.length}X${this.width}X${this.height}`; // Update item dimension if needed
+          }
+      }
+  }
+
+  // Hide the display for PHDSolution after the update
+  this.displayPHDSolution = false;
+
+  // Log the updated data to see the result
+  console.log(this.sendFilteredData);
+}
+
 
 
 }

@@ -1979,10 +1979,14 @@ private updateMinFreight() {
     const shipToFromData = this.shipToFromComponent.getFormValues();
     const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
     const packNowData = this.shipNowPackComponent.getFormValues();
+    console.log("packNowData",packNowData);
+
     const internationalData = this.internationalDetailsComponent.getFormValues();
     const internationalAddInfoData = this.internationalDetailsComponent.InternationalAddInfo;
     const additionalOptionsFormData = this.RoutingBillingComponent.additionalOptionsFormData;
     const ItemsData = this.shipNowPackComponent.getItemsValues();
+    console.log("ItemsData",ItemsData);
+
     const additionalInfoData = this.AdditionalInfoComponent.getFormValues();
     const IsDutiable = this.internationalDetailsComponent.isInternationalFlag;
     const DashboardTableData = this.sharedService.getDashboardTableDetail();
@@ -2111,6 +2115,7 @@ private updateMinFreight() {
             HU: box?.HU ?? null,
             Weight: box?.Weight ?? '',
             Dimension: box?.dimension ?? box?.Dimension ?? '',
+            Image: box?.Image ?? '',
             ItemsInfo: box?.ItemsInfo?.map((item) => ({
               ItemNo: item?.ItemNo || item?.product || item?.ProductNo || '',
               ProductNo: item?.product || item?.ProductNo || '',
@@ -2188,6 +2193,7 @@ private updateMinFreight() {
         SpecialServices: pkg?.SpecialServices ?? {},
         Weightunits: pkg?.WeightUnits || 'LBS',
         DimensionUnits: pkg?.dimensionUnits || 'IN',
+        Image: pkg?.Image ?? '',
         Sno: pkg?.Sno ?? 1,
         HU: pkg?.HU ?? null,
         Weight: pkg?.Weight ?? '',

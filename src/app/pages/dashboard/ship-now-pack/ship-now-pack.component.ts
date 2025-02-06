@@ -18,7 +18,9 @@ import { ShippingChargesService } from 'src/app/services/shipping-charges.servic
 import { UserDataService } from 'src/app/services/user-data.service';
 import { BehaviorSubject } from 'rxjs';
 import { LoadingService } from 'src/app/services/loading-service.service';
-
+import { environment } from 'src/environments/environment.dev';
+import { HttpClient } from '@angular/common/http';
+import { retry } from 'rxjs';
 interface Product {
   product: string;
   totalQuantity: number;
@@ -154,11 +156,12 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   packColumns = [
     { header: 'H.U.', fieldName: 'HU', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'ERP Handling Unit', fieldName: 'ERPHandlingUnit', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
-    { header: 'Weight', fieldName: 'Weight', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Weight UOM', fieldName: 'Weight', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Scale Weight', fieldName: 'getScaleweight', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Weight Units', fieldName: 'WeightUnits', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
-    { header: 'Dimensions', fieldName: 'dimension', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Dimensions UOM', fieldName: 'dimension', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Dimension Units', fieldName: 'dimensionUnits', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Pkg Image', fieldName: 'Image', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Class', fieldName: 'class', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Tracking', fieldName: 'tracking', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
   ]
@@ -280,7 +283,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     private freightService : ShippingChargesService,
     private userdata: UserDataService,
     private loaderService: LoadingService,
-    private messageService : MessageService
+    private messageService : MessageService,
+    private http : HttpClient
     
 
   ) { }
@@ -379,6 +383,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           WeightUnits: packItem[i]['Weightunits'] ?? 0,
           dimension: packItem[i]['Dimension'] ?? 0,
           dimensionUnits: packItem[i]['DimensionUnits'] ?? 0,
+          Image: "👁️",
           class: '',
           tracking: packItem[i]['TrackingNumber'] ?? '',
           ItemsInfo: packProductList,
@@ -1102,6 +1107,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   
     this.ShipNowService.triggerWeightScale().subscribe(
       (response: any) => {
+        this.loaderService.updateLoaderText('Please wait...');
         try {
           if (response.errorCode !== 0) {
             // Handle API-level error
@@ -1138,21 +1144,98 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           const referenceNumber = response?.transactionId;
           console.log("referenceNumber",referenceNumber);
        //   const apiUrl = `https://api.ece.phdsolutions.ca/api/transactionimage/${referenceNumber}`;
-       this.ShipNowService.getPHDSolutionImage(referenceNumber).subscribe(
-        (transactionResponse: Blob) => {
-          this.displayPHDSolution = true;
-          const imageUrl = URL.createObjectURL(transactionResponse);
-          // Convert the Blob to base64
+    //    this.ShipNowService.getPHDSolutionImage(referenceNumber).subscribe(
+    //     (transactionResponse: Blob) => {
+    //       this.loaderService.updateLoaderText('Please wait...');
+    //       const file = new File([transactionResponse], `${referenceNumber}.jpg`, { type: transactionResponse.type });
+
+    //       const imageUrl = URL.createObjectURL(transactionResponse);
+    //       // Convert the Blob to base64
         
-          // Start reading the blob as a Data URL (base64)
-          this.base64Image = imageUrl;
-        },
-        (transactionError) => {
-          console.error('Error calling transaction image API:', transactionError);
-          this.showErrorPopup('Failed to retrieve transaction image. Please try again.');
-        }
-      );
-      
+    //       // Start reading the blob as a Data URL (base64)
+    //       this.base64Image = imageUrl;
+    //        // Create FormData for upload
+    // const formData = new FormData();
+    // formData.append('image', file);
+
+    // // Upload to S3 via backend API
+    // this.http.post(`${environment.serviceapiUrl}/uploadImage`, formData).subscribe({
+    //   next: (response: any) => {
+    //     if (response?.fileUrl) {
+    //       this.displayPHDSolution = true;
+    //       this.base64Image = response.fileUrl; // Store the S3 URL
+    //     }
+    //   },
+    //   error: (error) => {
+    //     console.error('Image upload failed', error);
+    //     alert('Image upload failed. Please try again.');
+    //   },
+    // });
+    //     },
+    //     (transactionError) => {
+    //       console.error('Error calling transaction image API:', transactionError);
+    //       this.showErrorPopup('Failed to retrieve transaction image. Please try again.');
+    //     }
+    //   );
+    
+    this.ShipNowService.getPHDSolutionImage(referenceNumber).pipe(
+      retry(4) // Retry up to 4 times on failure
+    ).subscribe(
+      (transactionResponse: Blob) => {
+        this.loaderService.updateLoaderText('Please wait...');
+        const file = new File([transactionResponse], `${referenceNumber}.jpg`, { type: transactionResponse.type });
+    
+        const imageUrl = URL.createObjectURL(transactionResponse);
+        // Convert the Blob to base64
+        this.base64Image = imageUrl;
+        
+        // Create FormData for upload
+        const formData = new FormData();
+        formData.append('image', file);
+    
+        // Upload to S3 via backend API
+        this.http.post(`${environment.serviceapiUrl}/uploadImage`, formData).subscribe({
+          next: (response: any) => {
+            if (response?.fileUrl) {
+              this.displayPHDSolution = true;
+              this.base64Image = response.fileUrl; // Store the S3 URL
+            }
+          },
+          error: (error) => {
+            console.error('Image upload failed', error);
+            alert('Image upload failed. Please try again.');
+          },
+        });
+      },
+      (transactionError) => {
+        this.base64Image = "https://eshipjet-products-dev.s3.us-east-1.amazonaws.com/phd.png"
+        const file = new File([this.base64Image], `${referenceNumber}.jpg`, { type: this.base64Image.type });
+    
+        const imageUrl = URL.createObjectURL(this.base64Image);
+        // Convert the Blob to base64
+        this.base64Image = imageUrl;
+        
+        // Create FormData for upload
+        const formData = new FormData();
+        formData.append('image', file);
+    
+        // Upload to S3 via backend API
+        this.http.post(`${environment.serviceapiUrl}/uploadImage`, formData).subscribe({
+          next: (response: any) => {
+            if (response?.fileUrl) {
+              this.displayPHDSolution = true;
+              this.base64Image = response.fileUrl; // Store the S3 URL
+            }
+          },
+          error: (error) => {
+            console.error('Image upload failed', error);
+            alert('Image upload failed. Please try again.');
+          },
+        });
+        // console.error('Error calling transaction image API:', transactionError);
+        // this.showErrorPopup('Failed to retrieve transaction image. Please try again.');
+      }
+    )
         } catch (error) {
           console.error('Unexpected error occurred:', error);
           this.showErrorPopup('An unexpected error occurred. Please try again.');
@@ -1173,6 +1256,32 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   
   base64Image:any;
   capturedRow : any;
+
+      onImageUpload(event: Event,): void {
+        const input = event.target as HTMLInputElement;
+        if (input.files && input.files.length) {
+          const file = input.files[0];
+          const formData = new FormData();
+          formData.append('image', file);
+    
+          // Make the API call to upload the image
+          this.http.post(`${environment.serviceapiUrl}/uploadImage`, formData).subscribe({
+            next: (response: any) => {
+              if (response?.message === "File uploaded successfully") {
+                this.filetoAttach= response.fileUrl; // Store the image URL
+            
+    
+               //   alert('Image uploaded successfully!');
+              }
+            },
+            error: (error) => {
+              console.error('Image upload failed', error);
+              alert('Image upload failed. Please try again.');
+            },
+          });
+        }
+      }
+      filetoAttach : any;
   submitWeigt()
   {
     // const weight = response.weight;
@@ -1192,6 +1301,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       this.packedItems[rowIndex].Weight = this.phWe;
      this.packedItems[rowIndex].dimension = `${this.phL}X${this.phW}X${this.phH}`;
      this.packedItems[rowIndex].WeightUnits = "LBS";
+     this.packedItems[rowIndex].Image =  this.base64Image;
 
      this.packedItems[rowIndex].dimensionUnits = "Inches";
 
@@ -1219,7 +1329,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   //   }, 3000);
   // }
   
-  
+  displayPHDSolutionPackageData : boolean = false;
   getScaleweight(rowIndex: number) {
 if(!this.disableFieldsFlag){
   this.ShipNowService.triggerMeasurement().subscribe(
@@ -1607,7 +1717,9 @@ if(!this.disableFieldsFlag){
           item.dimensionUnits = matchedItem.dimensionUnits
           item.tracking = matchedItem.tracking
           item.class = matchedItem.class
-          item.WeightUnits = matchedItem.WeightUnits
+          item.WeightUnits = matchedItem.WeightUnits,
+          item.Image = matchedItem.Image
+
         }
       })
       return processPackages(this.shipment.Packages, 'Dimension');
@@ -3114,5 +3226,20 @@ if(!this.disableFieldsFlag){
       this.productDetails = this.productDetailsBackup;
     }
   }
-  
+  openImageModal(row)
+  {
+    let response = row;
+    this.base64Image = row.Image;
+    const weight = response.weight;
+    let dimensionString = response?.Dimension; // "5X3X2"
+    if (dimensionString) {
+      // Use 'this' to refer to instance properties
+      [this.phL, this.phW, this.phH] = dimensionString.split('X').map(Number); // Convert to numbers
+      console.log(this.phL, this.phW, this.phH); // Now you have length, width, and height as numbers
+    }
+    
+    this.phWe = row.Weight;
+    this.displayPHDSolutionPackageData = true;
+
+  }
 }

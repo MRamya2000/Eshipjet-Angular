@@ -693,8 +693,8 @@ export class CopilotchatbotService {
       document_number: this.labelId,
       "location_id":this.copilotUtilityService.locationId
     };
-    // const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
-    const url = `http://localhost:3000/shippercopilotai/execute-query`;
+    const url = `${environment.serviceapiUrl}/shippercopilotai/execute-query`;
+    // const url = `http://localhost:3000/shippercopilotai/execute-query`;
     // Call the Node.js API (localhost) without a token
     return this.http.post<any>(url, body, { headers });
     // return this.http.post<any>(`http://localhost:3000/shippercopilotai/execute-query`, body, { headers });
