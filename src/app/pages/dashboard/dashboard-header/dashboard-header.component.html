@@ -61,7 +61,7 @@
                         <div class="col-5 p-0">
                          <div class="search-container">
                            <!-- Search Input Field -->
-                           <input #cursorFocus type="text" maxlength="40" formControlName="searchTerm" [(ngModel)]="searchTerm" placeholder="Search..."
+                           <input #cursorFocus type="text" maxlength="40" formControlName="searchTerm" [ngClass]="{'highlighted-input': searchTerm?.length > 0}" [(ngModel)]="searchTerm" placeholder=""
                              class="p-inputtext p-component" (input)="deliveryNoChange()" (keyup.enter)="searchFilter()" />
                    
                            <!-- Search Icon to Trigger Popup -->

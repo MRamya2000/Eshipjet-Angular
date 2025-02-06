@@ -172,8 +172,8 @@ onImageChange(index: any) {
 
 galleryOptions: NgxGalleryOptions[] = [
   {
-    width: '400px',
-    height: '400px',
+    width: '200px',
+    height: '200px',
     imageArrows: true,   // Ensure navigation arrows are enabled
     previewArrows: true, // Enable arrows in preview mode
     arrowPrevIcon: "fa fa-chevron-left", // Custom previous icon (FontAwesome)

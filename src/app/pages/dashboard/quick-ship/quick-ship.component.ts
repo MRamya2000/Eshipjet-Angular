@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, ViewChild,NgZone, AfterContentInit, AfterViewInit } from '@angular/core';
+import { Component, HostListener, OnInit, ViewChild,NgZone, AfterContentInit, AfterViewInit, ElementRef } from '@angular/core';
 import { ActivatedRoute, NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 import { saveAs } from 'file-saver-es';
@@ -8,6 +8,7 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
+import { retry } from 'rxjs/operators';
 
 import * as pdfMake from 'pdfmake/build/pdfMake';
 import * as pdfFonts from 'pdfmake/build/vfs_fonts';
@@ -38,6 +39,8 @@ import {
 import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
 import { ThemeService } from 'src/app/theme.service';
 import { CookieService } from 'ngx-cookie-service';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment.dev';
 
 (pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 interface ModuleConfig {
@@ -336,7 +339,8 @@ export class QuickShipComponent implements AfterViewInit {
     private themeService: ThemeService,
     private cookieService: CookieService,
     private ngZone: NgZone,
-    private ShipNowService : ShipNowService
+    private ShipNowService : ShipNowService,
+    private http: HttpClient
 
 
   ) {
@@ -1442,7 +1446,7 @@ export class QuickShipComponent implements AfterViewInit {
         this.useAlternateColor = !this.useAlternateColor;
         this.lastDate = date;
       }
-      this.colorCache[date] = this.useAlternateColor ? '#f0f0f0' : '#ffffff';
+      this.colorCache[date] = this.useAlternateColor ? '#212121' : '#212121';
     }
     return this.colorCache[date];
   }
@@ -2551,7 +2555,9 @@ async packAllItems(shipmentData) {
                   // If JSON parsing fails, handle the error (if needed)
                   console.error("Error parsing response:", error);
                   res = response; // Assign the original response if parsing fails
+                  console.log(res)
               }
+              console.log(res)
               if (res && res.ItemsInfo) {
                 const newPackages = [{
                   ItemsInfo: res.ItemsInfo.map(item => ({
@@ -2580,10 +2586,11 @@ async packAllItems(shipmentData) {
                     Balance: 0
                   })),
                   SpecialServices: {},  // Retain special services if needed
-                  Weightunits: res.Weightunits || '',
-                  DimensionUnits: res.DimensionUnits || '',
+                  Weightunits: res.Weightunits || 'Lbs',
+                  DimensionUnits: res.DimensionUnits || 'Inches',
                   Sno: 1,  // Adjust as needed
-                  HU: res.HU,
+                  HU: res.id,
+                  Image : this.base64Image,
                   Weight: res.Weight ? res.Weight.toString() : '0',
                   Dimension: res.ItemsInfo?.[0]?.Dimension === 'Select' ? '' : res.ItemsInfo?.[0]?.Dimension?.match(/\(([^)]+)\)/)?.[1] || res.ItemsInfo?.[0]?.Dimension,
                   PackageSpecialServiceTyeps: []
@@ -3807,7 +3814,6 @@ getandbindOpenOrders()
   console.log(data?.[0]?.details.HeaderInfo.Status);
   let status = data?.[0]?.details.HeaderInfo.Status;
   this.carrier = data?.[0]?.details.CarrierDetails.Carrier;
-  this.ServiceName = data?.[0]?.details.CarrierDetails.ServiceName;
   this.weight = data?.[0]?.details.Packages?.[0]?.Weight || (data?.[0]?.details.Items?.[0]?.UnitWeight * data?.[0]?.details.Items?.[0]?.Quantity);
   let dimensionString = data?.[0]?.details.Packages?.[0]?.Dimension ||  data?.[0]?.details.Items?.[0]?.Dimension; // "5X3X2"
   if (dimensionString) {
@@ -3855,8 +3861,27 @@ getandbindOpenOrders()
     });
     return;  // Exit if al 
   }
-  this.sendFilteredData = [data?.[0]?.details]  ;
+  this.sendFilteredData = [data?.[0]?.details];
+
+  if (this.sendFilteredData?.[0]?.CarrierDetails) {
+    const serviceCodeToMatch = this.sendFilteredData[0].CarrierDetails.ServiceName;
+    
+    // Find the matched service based on the service code
+    const matchedService = this.carrierServices.find(
+      (service) => service.ServiceCode === serviceCodeToMatch
+    );
+  
+    // Determine the service name to assign
+    const serviceName = matchedService ? matchedService.ServiceName : this.sendFilteredData[0].CarrierDetails.ServiceName;
+  
+    // Update the first object in sendFilteredData with the new service name
+    this.sendFilteredData[0].ServiceName = serviceName;
+  }
+  
+  // Correctly access ServiceName from the updated object
+  this.ServiceName = this.sendFilteredData[0]?.ServiceName; // Now it should reflect the updated value
   console.log(this.sendFilteredData);
+  
 
   // if (this.isProcessing) {
   //   // console.log('Already processing, ignoring this Enter key press.');
@@ -3879,84 +3904,231 @@ phL;
 phW;
 phH;
 base64Image : any;
-triggerWeightScaleAPI() {
-  this.loaderService.show();
-  this.loaderService.updateLoaderText('Fetching Weight and Dims... Please wait.');
+// triggerWeightScaleAPI() {
+//   this.loaderService.show();
+//   this.loaderService.updateLoaderText('Fetching Weight and Dims... Please wait.');
 
  
 
-  this.ShipNowService.triggerWeightScale().subscribe(
-    (response: any) => {
-      try {
-        if (response.errorCode !== 0) {
-          // Handle API-level error
-          this.showErrorPopup(response.errorMessage || 'An unexpected error occurred while fetching weight and dimensions.');
-          this.loaderService.updateLoaderText('Please wait...');
-          return;
-        }
+//   this.ShipNowService.triggerWeightScale().subscribe(
+//     (response: any) => {
+//       try {
+//         if (response.errorCode !== 0) {
+//           // Handle API-level error
+//           this.showErrorPopup(response.errorMessage || 'An unexpected error occurred while fetching weight and dimensions.');
+//           this.loaderService.updateLoaderText('Please wait...');
+//           return;
+//         }
 
-        const measurement = response.measuredObjects?.[0];
-        console.log("measurement",measurement);
+//         const measurement = response.measuredObjects?.[0];
+//         console.log("measurement",measurement);
 
-        // Check for measurement errors
-        if (measurement?.errorCode !== 0) {
-          this.showErrorPopup(measurement.errorMessage || 'An error occurred while measuring dimensions.');
-          this.loaderService.updateLoaderText('Please wait...');
-          return;
-        }
+//         // Check for measurement errors
+//         if (measurement?.errorCode !== 0) {
+//           this.showErrorPopup(measurement.errorMessage || 'An error occurred while measuring dimensions.');
+//           this.loaderService.updateLoaderText('Please wait...');
+//           return;
+//         }
 
-        // Extract and map values if no errors
-        const weight = response.weight;
-        this.phWe = weight;
+//         // Extract and map values if no errors
+//         const weight = response.weight;
+//         this.phWe = weight;
 
-        const length = measurement['length'];
-        this.phL = length;
-        const width = measurement.width;
-        this.phW = width;
+//         const length = measurement['length'];
+//         this.phL = length;
+//         const width = measurement.width;
+//         this.phW = width;
 
-        const height = measurement.height;
-        this.phH = height;
-
-
-        // Update the specific row in the packedItems array
+//         const height = measurement.height;
+//         this.phH = height;
 
 
-        // Call transaction image API
-        const referenceNumber = response?.transactionId;
-        console.log("referenceNumber",referenceNumber);
-     //   const apiUrl = `https://api.ece.phdsolutions.ca/api/transactionimage/${referenceNumber}`;
-     this.ShipNowService.getPHDSolutionImage(referenceNumber).subscribe(
+//         // Update the specific row in the packedItems array
+
+
+//         // Call transaction image API
+//         const referenceNumber = response?.transactionId;
+//         console.log("referenceNumber",referenceNumber);
+//      //   const apiUrl = `https://api.ece.phdsolutions.ca/api/transactionimage/${referenceNumber}`;
+//      this.ShipNowService.getPHDSolutionImage(referenceNumber)
+//      .pipe(retry(3)) // Retries the API call up to 3 times before failing
+//      .subscribe(
+//        (transactionResponse: Blob) => {
+//          this.displayPHDSolution = true;
+//          this.base64Image = URL.createObjectURL(transactionResponse);
+//        },
+//        (transactionError) => {
+//          console.error('Error calling transaction image API:', transactionError);
+//          this.loaderService.updateLoaderText('Please wait...');
+//          this.showErrorPopup('Failed to retrieve transaction image after multiple attempts. Please try again.');
+//        }
+//      );
+    
+//       } catch (error) {
+//         console.error('Unexpected error occurred:', error);
+//         this.loaderService.updateLoaderText('Please wait...');
+//         this.showErrorPopup('An unexpected error occurred. Please try again.');
+//       }
+//     },
+//     (error) => {
+//       console.error('Error triggering weight scale API:', error);
+//       this.loaderService.updateLoaderText('Please wait...');
+//       this.showErrorPopup('Failed to trigger weight scale. Please check your connection and try again.');
+//     }
+//   );
+// }
+  triggerWeightScaleAPI() {
+    this.loaderService.show();
+    this.loaderService.updateLoaderText('Fetching Weight and Dims... Please wait.');
+  
+   
+  
+    this.ShipNowService.triggerWeightScale().subscribe(
+      (response: any) => {
+        this.loaderService.updateLoaderText('Please wait...');
+        try {
+          if (response.errorCode !== 0) {
+            // Handle API-level error
+            this.showErrorPopup(response.errorMessage || 'An unexpected error occurred while fetching weight and dimensions.');
+            return;
+          }
+  
+          const measurement = response.measuredObjects?.[0];
+          console.log("measurement",measurement);
+  
+          // Check for measurement errors
+          if (measurement?.errorCode !== 0) {
+            this.showErrorPopup(measurement.errorMessage || 'An error occurred while measuring dimensions.');
+            return;
+          }
+  
+          // Extract and map values if no errors
+          const weight = response.weight;
+          this.phWe = weight;
+
+          const length = measurement['length'];
+          this.phL = length;
+          const width = measurement.width;
+          this.phW = width;
+
+          const height = measurement.height;
+          this.phH = height;
+
+  
+          // Update the specific row in the packedItems array
+
+  
+          // Call transaction image API
+          const referenceNumber = response?.transactionId;
+          console.log("referenceNumber",referenceNumber);
+       //   const apiUrl = `https://api.ece.phdsolutions.ca/api/transactionimage/${referenceNumber}`;
+    //    this.ShipNowService.getPHDSolutionImage(referenceNumber).subscribe(
+    //     (transactionResponse: Blob) => {
+    //       this.loaderService.updateLoaderText('Please wait...');
+    //       const file = new File([transactionResponse], `${referenceNumber}.jpg`, { type: transactionResponse.type });
+
+    //       const imageUrl = URL.createObjectURL(transactionResponse);
+    //       // Convert the Blob to base64
+        
+    //       // Start reading the blob as a Data URL (base64)
+    //       this.base64Image = imageUrl;
+    //        // Create FormData for upload
+    // const formData = new FormData();
+    // formData.append('image', file);
+
+    // // Upload to S3 via backend API
+    // this.http.post(`${environment.serviceapiUrl}/uploadImage`, formData).subscribe({
+    //   next: (response: any) => {
+    //     if (response?.fileUrl) {
+    //       this.displayPHDSolution = true;
+    //       this.base64Image = response.fileUrl; // Store the S3 URL
+    //     }
+    //   },
+    //   error: (error) => {
+    //     console.error('Image upload failed', error);
+    //     alert('Image upload failed. Please try again.');
+    //   },
+    // });
+    //     },
+    //     (transactionError) => {
+    //       console.error('Error calling transaction image API:', transactionError);
+    //       this.showErrorPopup('Failed to retrieve transaction image. Please try again.');
+    //     }
+    //   );
+    
+    this.ShipNowService.getPHDSolutionImage(referenceNumber).pipe(
+      retry(4) // Retry up to 4 times on failure
+    ).subscribe(
       (transactionResponse: Blob) => {
-        this.displayPHDSolution = true;
+        this.loaderService.updateLoaderText('Please wait...');
+        const file = new File([transactionResponse], `${referenceNumber}.jpg`, { type: transactionResponse.type });
+    
         const imageUrl = URL.createObjectURL(transactionResponse);
         // Convert the Blob to base64
-      
-        // Start reading the blob as a Data URL (base64)
         this.base64Image = imageUrl;
+        
+        // Create FormData for upload
+        const formData = new FormData();
+        formData.append('image', file);
+    
+        // Upload to S3 via backend API
+        this.http.post(`${environment.serviceapiUrl}/uploadImage`, formData).subscribe({
+          next: (response: any) => {
+            if (response?.fileUrl) {
+              this.displayPHDSolution = true;
+              this.base64Image = response.fileUrl; // Store the S3 URL
+            }
+          },
+          error: (error) => {
+            console.error('Image upload failed', error);
+            alert('Image upload failed. Please try again.');
+          },
+        });
       },
       (transactionError) => {
-        console.error('Error calling transaction image API:', transactionError);
-        this.loaderService.updateLoaderText('Please wait...');
-        this.showErrorPopup('Failed to retrieve transaction image. Please try again.');
+        this.base64Image = "https://eshipjet-products-dev.s3.us-east-1.amazonaws.com/phd.png"
+        const file = new File([this.base64Image], `${referenceNumber}.jpg`, { type: this.base64Image.type });
+    
+        const imageUrl = URL.createObjectURL(this.base64Image);
+        // Convert the Blob to base64
+        this.base64Image = imageUrl;
+        
+        // Create FormData for upload
+        const formData = new FormData();
+        formData.append('image', file);
+    
+        // Upload to S3 via backend API
+        this.http.post(`${environment.serviceapiUrl}/uploadImage`, formData).subscribe({
+          next: (response: any) => {
+            if (response?.fileUrl) {
+              this.displayPHDSolution = true;
+              this.base64Image = response.fileUrl; // Store the S3 URL
+            }
+          },
+          error: (error) => {
+            console.error('Image upload failed', error);
+            alert('Image upload failed. Please try again.');
+          },
+        });
+        // console.error('Error calling transaction image API:', transactionError);
+        // this.showErrorPopup('Failed to retrieve transaction image. Please try again.');
+      }
+    )
+        } catch (error) {
+          console.error('Unexpected error occurred:', error);
+          this.showErrorPopup('An unexpected error occurred. Please try again.');
+        }
+      },
+      (error) => {
+        console.error('Error triggering weight scale API:', error);
+        this.showErrorPopup('Failed to trigger weight scale. Please check your connection and try again.');
       }
     );
-    
-      } catch (error) {
-        console.error('Unexpected error occurred:', error);
-        this.loaderService.updateLoaderText('Please wait...');
-        this.showErrorPopup('An unexpected error occurred. Please try again.');
-      }
-    },
-    (error) => {
-      console.error('Error triggering weight scale API:', error);
-      this.loaderService.updateLoaderText('Please wait...');
-      this.showErrorPopup('Failed to trigger weight scale. Please check your connection and try again.');
-    }
-  );
-}
-
+  }
+  
 weightChangedFlag : boolean = false;
 submitWeigt() {
+  console.log("this.sendFilteredData ",this.sendFilteredData );
   this.weightChangedFlag = true;
   // Set the values for length, width, height, and weight
   this.length = this.phL;
@@ -3967,13 +4139,14 @@ submitWeigt() {
   // Update the latest weight and dimension
   if (this.sendFilteredData && this.sendFilteredData.length > 0) {
       // Assuming you want to update the first package (Packages[0])
-      const packageData = this.sendFilteredData[0]?.Packages[0];
+      const packageData = this.sendFilteredData[0]?.Items[0];
 
       if (packageData) {
           // Update the Dimension (concatenate length, width, height with "X" separator)
           packageData.Dimension = `${this.length}X${this.width}X${this.height}`;
           // Update the Weight
           packageData.Weight = this.weight;
+          packageData.Image =  this.base64Image;
 
           // Optionally update other properties if necessary
           // For example, update ItemInfo for the product:
@@ -3991,8 +4164,19 @@ submitWeigt() {
   // Log the updated data to see the result
   console.log(this.sendFilteredData);
 }
+@ViewChild('additionalInfoInput') additionalInfoInput: ElementRef;
 
-
+clearAll()
+{
+  this.sendFilteredData = [];
+  this.length = null;
+  this.width = null;
+  this.height = null;
+  this.weight = null;
+  this.ServiceName = null
+  this.additionalInfo = "";
+  this.additionalInfoInput.nativeElement.focus();
+}
 
 }
 

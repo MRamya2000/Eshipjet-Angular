@@ -653,8 +653,8 @@ export class DashboardHeaderComponent implements OnInit {
         this.filterERPByLocation(this.xhistoryLocationId);
         this.filterForm?.get('locationid').patchValue(this.xhistoryLocationId);
         this.filterForm?.get('status').patchValue("Shipped");
-        // this.form?.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
-        // this.form?.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
+         this.form?.controls['selectedFilter'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.OrderType || 'Delivery Order');
+         this.form?.controls['selectedConnection'].setValue(this.LocationMasterData?.defaultconfiguration?.[0]?.ConnectTo ||'Manual');
       }
 
     });
@@ -1400,6 +1400,7 @@ export class DashboardHeaderComponent implements OnInit {
     this.disableBtnConsolidation = false;
     this.isConsolidated = false;
     this.cdr.detectChanges();
+    this.cursorFocus.nativeElement.focus();
     // window.location.reload();
   }
 
@@ -3560,7 +3561,7 @@ TableformatTime(input: string): string {
     this.filterForm.get('fromdate').patchValue(nextWeekDate);
     this.filterForm.get('todate').patchValue(nextDayDate);
     this.filterForm.get('carrier').patchValue('');
-    this.filterForm.get('feedersystem').patchValue('');
+    this.filterForm.get('feedersystem').patchValue('SAP ECC 6.0');
     this.filterForm.get('status').patchValue('Shipped');
 
   }

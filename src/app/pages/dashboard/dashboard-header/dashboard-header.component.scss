@@ -703,7 +703,7 @@
   color: #fff !important;
 }
 ::ng-deep .btn-new{
-  border: 2px solid #4ea732 !important;
+  border: 1.5px solid #4ea732 !important;
   background-color: #fff !important;
   color: #005bb5 !important;
   width: 100%;
@@ -770,7 +770,9 @@
   display: none !important;
 }
 ::ng-deep .deliveryOrderCss > .p-dropdown .p-dropdown-label {
-  text-align: right !important;
+  text-align: center !important;
+  color: #005bb5 !important;
+  font-weight: 800 !important;
 }
 :host ::ng-deep .deliveryOrderCss > .p-dropdown:not(.p-disabled):hover{
   border: none !important;
@@ -1191,4 +1193,16 @@ gridclass {
 
 .hover-cell:hover::after {
   display: block;
+}
+
+
+/* Add this to your component's CSS or a global stylesheet */
+.highlighted-input {
+  font-size: 18px !important; /* Increase the font size */
+  font-weight: 800 !important;
+  color: #10154D !important;  /* Set the text color */
+  background-color: #F0F0F0 !important; /* Light background to highlight input */
+  border: 2px solid #1B2465 ;  /* Add a border to emphasize */
+  padding: 10px; /* Adjust padding to make it look neat */
+  border-radius: 5px;  /* Optional: To add rounded corners */
 }

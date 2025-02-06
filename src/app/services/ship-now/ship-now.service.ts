@@ -123,7 +123,7 @@ export class ShipNowService {
 
     private cubiscanUrl = 'http://10.1.100.100';
     private phdsolutionsAUrl = "https://api.ece.phdsolutions.ca/api/remotetrigger/measure?";
-    private  deviceReference = "NK9GBM7G";
+    private  deviceReference = "G4TDADLH";
     private transactionReference = "ORD1234"
 
 
@@ -151,7 +151,7 @@ export class ShipNowService {
       else
       {
         const url = `${this.phdsolutionsAUrl}deviceReference=${this.deviceReference}&transactionReference=${this.transactionReference}`;
-        const token = 'G2AC|004AC11CA5A2F19555BFD9C17C84CD44E94EEF7C4197AF8E3743B3F5CBBF77F9'; // Replace with your actual token
+        const token = 'JGRY|3A4B9FF8BB8BC9D5448BD64BAEB72C309C3A07729C09664B61F5AB2630236A65'; // Replace with your actual token
     
         const headers = new HttpHeaders({
           'Authorization': `Bearer ${token}`
@@ -689,7 +689,7 @@ export class ShipNowService {
     if(userName === "bret@eshipjet.ai")
       {
         const url = `https://api.ece.phdsolutions.ca/api/transactionimage/${ref}`;
-        const token = 'K295|38411345B918C659BDA6030CA66D7630F10298A7A4B204D79E4987D37922FA1E'; // Replace with your actual token
+        const token = 'JGRY|3A4B9FF8BB8BC9D5448BD64BAEB72C309C3A07729C09664B61F5AB2630236A65'; // Replace with your actual token
       
         const headers = new HttpHeaders({
           'Authorization': `Bearer ${token}`
@@ -700,7 +700,7 @@ export class ShipNowService {
       else
       {
         const url = `https://api.ece.phdsolutions.ca/api/transactionimage/${ref}`;
-        const token = 'G2AC|004AC11CA5A2F19555BFD9C17C84CD44E94EEF7C4197AF8E3743B3F5CBBF77F9'; // Replace with your actual token
+        const token = 'JGRY|3A4B9FF8BB8BC9D5448BD64BAEB72C309C3A07729C09664B61F5AB2630236A65'; // Replace with your actual token
       
         const headers = new HttpHeaders({
           'Authorization': `Bearer ${token}`
