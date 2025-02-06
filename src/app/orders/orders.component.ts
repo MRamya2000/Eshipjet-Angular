@@ -977,6 +977,7 @@ OpenStatusbar = (shipment: any) => {
       error: (err) => {
         console.error('Error fetching shipping status:', err);
         this.warningPopup.showWarning('Failed to fetch shipping status details');
+        this.closeSidebar();
       },
     });
 };

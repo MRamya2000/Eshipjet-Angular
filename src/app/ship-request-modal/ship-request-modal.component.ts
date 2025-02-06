@@ -597,7 +597,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
   ]
   rateAllfinalColumns: any;
   freightQuoteCarrierData: any = [];
-  shipNowFlag: boolean = true;
+  allProductBackup: any[];
+  specialServiceFlag: boolean = false;
   recieveRateAllColumns(rateAllData) {
     this.rateAllfinalColumns = structuredClone(rateAllData);
   }
@@ -751,6 +752,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       this.allProducts.forEach((p: any) => {
         p['Sno'] = i++;
       });
+      this.allProductBackup = this.allProducts;
       data['paymentTypes'] = this.paymentTypes;
       this.Original_LocationMasterData = JSON.parse(JSON.stringify(data));
       this.LocationMasterData = data;
@@ -804,6 +806,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
       } else {
         this.loadShipRequest();
       }
+      this.onOrderTypeChange(this.shipment?.HeaderInfo?.DocumentType);
 
     });
     this.loadAddressbook = true
@@ -825,13 +828,15 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   freightSubmission: boolean = false;
   onOrderTypeChange(event: any): void {
-    if (event.value === "Freight Quote Order") {
+    const value = event?.value ?? event;
+    if (value === "Freight Quote Order") {
       // Ensure the value matches an entry in costCenters
       this.shipment.CarrierDetails.CostCenter = "Warehouse Cost Center";
-      this.shipNowFlag = false;
+      this.specialServiceFlag = true;
     } else {
       this.shipment.CarrierDetails.CostCenter = null; // Reset or default value
-      this.shipNowFlag = true;
+      this.specialServiceFlag = false;
+
     }
   
     // Debug: Verify the updated value
@@ -1870,7 +1875,6 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
         // Ensure Items (products) stay the same unless specifically updated
         delete shipmentData.Items;
-        this.updateShipmentNotes("Items are packed sucessfully");
         // console.log('Updated Shipment Data:', this.shipment);
         // Call BookShipment as before
         //  this.makeAPIcallFeight(this.shipment)
@@ -1878,6 +1882,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
         // console.log(this.shipment);
         if (type === "SaveAndShip") {
+          this.updateShipmentNotes("Items are packed sucessfully");
           this.makeDirectAPICall(this.shipment, this.shipment.HeaderInfo.DocumentNumber);
         }
         else if (type === "shippingRates") {
@@ -1897,6 +1902,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
           });
         }
         else if (type === 'packall') {
+          this.updateShipmentNotes("Items are packed sucessfully");
           this.makeShipRequestUpdateCall();
         }
         else {
@@ -4052,6 +4058,7 @@ let printer = this.loadPrinterFromLocalStorage();
         this.saveBtnFlag = false;
         this.docNoDisplayFlag = true;
         this.disableAllFieldsFlag = false;
+        this.disableOrderTypeFlag = true;
         if (this.shipment.HeaderInfo.ShipmentType == "Business") {
           this.businessCls = false;
         } else {
@@ -4389,6 +4396,7 @@ let printer = this.loadPrinterFromLocalStorage();
           this.disableOrderTypeFlag = true;
         }
         this.isDataLoaded = true;
+        this.onOrderTypeChange(this.shipment?.HeaderInfo?.DocumentType);
       });
   }
 
@@ -5226,7 +5234,18 @@ this.updateEmailStatus();
   
   onProductSearchChange()
   {
-    
+    if(this.productSearchFilter){
+      this.allProducts = this.allProducts.filter(item=> (
+      item?.ProductNo?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+      || (item?.Description?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+      || (item?.HTSCode?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+      || (item?.ECCN?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+      || (item?.ItemNo?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())      
+      );
+    }
+    else{
+      this.allProducts = this.allProductBackup;
+    }
   }
   getRelativeTime(timestamp: string): string {
     const now = new Date();

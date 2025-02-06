@@ -1987,6 +1987,7 @@ if(!this.disableFieldsFlag){
     const validProducts = this.products
       .filter(product =>
         product.product &&
+        product.description &&
         product.totalQuantity > 0 &&
         product.balanceQuantity >= 0 &&
         product.partialQuantity >= 0

@@ -1414,6 +1414,17 @@ console.log(response);
         name: 'returnLabel',
         ...returnLabel
       } : {};
+      this.tabs.forEach((tab, index) => {
+        if(!tab.visible){
+          this.displayOrHideTab(index, false);
+          const availableTabIndex = this.tabs.findIndex(item=> item.visible == true);
+          this.onTabChange(availableTabIndex);
+        }
+        else{
+          this.displayOrHideTab(index, true);
+        }
+      });
+      this.cdr.detectChanges();
       if (this.autoPackEnabled) {
         this.sharedService.setAutopack(this.autoPackEnabled);
 
@@ -1426,17 +1437,7 @@ console.log(response);
           return;
         }
       }
-      this.tabs.forEach((tab, index) => {
-        if(!tab.visible){
-          this.displayOrHideTab(index, false);
-          const availableTabIndex = this.tabs.findIndex(item=> item.visible == true);
-          this.onTabChange(availableTabIndex);
-        }
-        else{
-          this.displayOrHideTab(index, true);
-        }
-      });
-      this.cdr.detectChanges();
+     
     }
   }
 
