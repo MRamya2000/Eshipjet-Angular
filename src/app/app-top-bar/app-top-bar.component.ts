@@ -717,6 +717,7 @@ this.existingThemes = updatedThemes;
   }
   
   activeLanguage: string = 'de';
+  selectLanguage: string | null = null;
 
   // Available languages
   
@@ -929,6 +930,11 @@ this.existingThemes = updatedThemes;
   silentPrintingEnabled: boolean = false;
 
   Save() {
+    if (this.selectLanguage) {
+      this.changeLanguage(this.selectLanguage);
+      this.activeLanguage = this.selectLanguage; // Update active language
+    }
+
     this.user['user_id'] = this.udetails['user_id'];
     this.user['Language'] = this.activeLanguage; 
     this.user['DefaultPrinter'] =  this.user['DefaultPrinter']; 
@@ -1238,6 +1244,10 @@ this.existingThemes = updatedThemes;
     this.showSidebarOverlay = false;
     this.openRegisterFormDialog = false;
     this.zIndexService.setZIndex(false);
+  }
+
+  selectLanguages(languageCode: string): void {
+    this.selectLanguage = languageCode;  // Store selected language temporarily
   }
 
   // Method to change language

@@ -1,4 +1,4 @@
-import { NgModule, isDevMode } from '@angular/core';
+import { NgModule, importProvidersFrom, isDevMode } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   HTTP_INTERCEPTORS,
@@ -192,6 +192,8 @@ import { DefaultConfigurationComponent } from './default-configuration/default-c
 import { ConsolidationTableComponent } from './pages/consolidation-table/consolidation-table.component';
 import { TrackScreenComponent } from './pages/dashboard/track-screen/track-screen.component';
 import { SharedModule } from './shared/shared.module';
+import { GalleryModule } from 'ng-gallery';
+
 
 import { ColorPickerModule } from 'ngx-color-picker';
 // import { CustomPdfViewerComponent } from './shared/shared-label-view/shared-label-view.component';
@@ -381,6 +383,7 @@ import { InputFocusDirective } from './directive/input-focus.directive';
         CopilotComponent,
         ColorPickerModule,
         EditorModule,
+        GalleryModule,
         
         // SharedModule,
         VirtualScrollerModule, MonacoEditorModule, ServiceWorkerModule.register('ngsw-worker.js', {
@@ -391,6 +394,7 @@ import { InputFocusDirective } from './directive/input-focus.directive';
 })], providers: [
   MessageService,
   DialogService,
+  importProvidersFrom(GalleryModule),
   AppMainComponent,
   ConfirmationService,
   DatePipe,
