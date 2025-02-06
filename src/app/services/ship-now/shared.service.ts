@@ -7,6 +7,9 @@ import * as CryptoJS from 'crypto-js';
   providedIn: 'root'
 })
 export class SharedService {
+  private selectedTabIndex = new BehaviorSubject<number>(0);
+  selectedTabIndex$ = this.selectedTabIndex.asObservable();
+
   private shipmentSubject = new BehaviorSubject<any>(null);
   shipment$ = this.shipmentSubject.asObservable();
 
@@ -210,6 +213,10 @@ export class SharedService {
 
   getRoutingGuideData() {
     return this.routingGuideData;
+  }
+
+  setSelectedTab(index: number) {
+    this.selectedTabIndex.next(index);
   }
  
 }

@@ -81,78 +81,129 @@
       </p>
   
       <p-dialog showHeader="false" [(visible)]="displayPHDSolution" [modal]="true" [style]="{'width': '50%'}">
-        <div class="dialog-header">
+        <div *ngIf="phdSolutionPopup.length > 0" class="dialog-header">
           <div class="grid m-0">
             <div class="col-10 py-0">
               <h4 class="mb-0">Packing Image</h4>
             </div>
-            <div class="close-icon-container-small" (click)="this.displayPHDSolution = false">
+            <div class="close-icon-container-small" (click)="displayPHDSolution = false">
               <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
             </div>
           </div>
         </div>
-          <!-- Image Container -->
-          <div #transactionBlock id="transactionBlock">
-            <div class="modal-content">
-                <div class="modal-body d-flex">
-                    <div style="width:30%; padding: 1vw 0; display: flex; align-items: center;">
-                        <div class="d-flex flex-column" style="flex-grow: 1;">
-                            <div class="d-flex mb-4">
-                                <i class="fa-solid fa-ruler text-center transaction-measurement-icon" style="color: #007bff;"></i>
-                                <div style="width:55%;">
-                                    <div class="transaction-measurement-data-height">
-                                        <div class="mb-1 transaction-measurement-data">
-                                            <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #007bff;">{{phL}}</div>
-                                            <div class="transaction-measurement-data-unit" style="color: #007bff;">inches</div>
-                                        </div>
+        
+        <div *ngIf="phdSolutionPopup.length > 0" #transactionBlock id="transactionBlock">
+          <div class="image-counter">
+            {{ currentIndex + 1 }} / {{ phdSolutionPopup.length }}
+          </div>
+          <div class="modal-content">
+            <div class="modal-body d-flex">
+              <div style="width:37%; padding: 1vw 0; display: flex; align-items: center;">
+                <div class="d-flex flex-column" style="flex-grow: 1;">
+                    <div class="d-flex mb-5">
+                        <i class="fa-solid fa-ruler text-center transaction-measurement-icon" style="color: #007bff;"></i>
+                        <div style="width:55%;">
+                            <div class="transaction-measurement-data-height">
+                                <div class="mb-1 transaction-measurement-data">
+                                    <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #007bff;">{{phdSolutionPopup[currentIndex].length | number: '1.2-2'}}
+                                      <span style="font-size: 1.5vw; margin-left: 0.5em;">in</span>
+
                                     </div>
-                                    <div class="text-align-right" style="color: #007bff; font-weight: bold;">Length</div>
+                                    <div class="transaction-measurement-data-unit" style="color: #007bff;"></div>
                                 </div>
                             </div>
-                            <div class="d-flex mb-4">
-                                <i class="fa-solid fa-ruler-horizontal text-center transaction-measurement-icon" style="color: #28a745;"></i>
-                                <div style="width:55%;">
-                                    <div class="transaction-measurement-data-height">
-                                        <div class="mb-1 transaction-measurement-data">
-                                            <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #28a745;">{{phW}}</div>
-                                            <div class="transaction-measurement-data-unit" style="color: #28a745;">inches</div>
-                                        </div>
-                                    </div>
-                                    <div class="text-align-right" style="color: #28a745; font-weight: bold;">Width</div>
-                                </div>
-                            </div>
-                            <div class="d-flex mb-2">
-                                <i class="fa-solid fa-ruler-vertical text-center transaction-measurement-icon" style="color: #dc3545;"></i>
-                                <div style="width:55%;">
-                                    <div class="transaction-measurement-data-height">
-                                        <div class="mb-1 transaction-measurement-data">
-                                            <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #dc3545;">{{phH}}</div>
-                                            <div class="transaction-measurement-data-unit" style="color: #dc3545;">inches</div>
-                                        </div>
-                                    </div>
-                                    <div class="text-align-right" style="color: #dc3545; font-weight: bold;">Height</div>
-                                </div>
-                            </div>
-                            <hr>
-                            <div class="d-flex mt-2">
-                                <i class="fa-solid fa-weight-hanging text-center transaction-measurement-icon" style="color: #20c997;"></i>
-                                <div style="width:55%;">
-                                    <div class="transaction-measurement-data-height">
-                                        <div class="mb-1 transaction-measurement-data">
-                                            <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #20c997;">{{phWe}}</div>
-                                            <div class="transaction-measurement-data-unit" style="color: #20c997;">lbs</div>
-                                        </div>
-                                    </div>
-                                    <div class="text-align-right" style="color: #20c997; font-weight: bold;">Weight</div>
-                                </div>
-                            </div>
+                            <div class="text-align-right" style="color: #007bff; font-weight: bold;">Length</div>
                         </div>
                     </div>
-                    <div class="text-center" style="width:70%; aspect-ratio: 4/3; max-height: 80vh; padding: 1vw; display: flex; align-items: center; justify-content: center;">
-                        <img id="expandedImage" *ngIf="base64Image" [src]="base64Image" alt="Transaction Image" 
-                             style="object-fit: cover; max-height: 100%; max-width: 100%; height: auto; width: auto; flex-grow: 1; object-fit: contain;">
+                    <div class="d-flex mb-5">
+                        <i class="fa-solid fa-ruler-horizontal text-center transaction-measurement-icon" style="color: #28a745;"></i>
+                        <div style="width:55%;">
+                            <div class="transaction-measurement-data-height">
+                                <div class="mb-1 transaction-measurement-data">
+                                    <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #28a745;">{{phdSolutionPopup[currentIndex].width | number: '1.2-2'}}
+                                      <span style="font-size: 1.5vw; margin-left: 0.5em;">in</span>
+                                    </div>
+                                    <div class="transaction-measurement-data-unit" style="color: #28a745;"></div>
+                                </div>
+                            </div>
+                            <div class="text-align-right" style="color: #28a745; font-weight: bold;">Width</div>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-5">
+                        <i class="fa-solid fa-ruler-vertical text-center transaction-measurement-icon" style="color: #dc3545;"></i>
+                        <div style="width:55%;">
+                            <div class="transaction-measurement-data-height">
+                                <div class="mb-1 transaction-measurement-data">
+                                    <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #dc3545;">{{phdSolutionPopup[currentIndex].height | number: '1.2-2'}}
+                                      <span style="font-size: 1.5vw; margin-left: 0.5em;">in</span>
+                                    </div>
+                                    <div class="transaction-measurement-data-unit" style="color: #dc3545;"></div>
+                                </div>
+                            </div>
+                            <div class="text-align-right" style="color: #dc3545; font-weight: bold;">Height</div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="d-flex mt-4">
+                        <i class="fa-solid fa-weight-hanging text-center transaction-measurement-icon" style="color: #20c997;"></i>
+                        <div style="width:55%;">
+                            <div class="transaction-measurement-data-height">
+                                <div class="mb-1 transaction-measurement-data">
+                                    <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #20c997;">{{phdSolutionPopup[currentIndex].weight | number: '1.2-2'}}
+                                      <span style="font-size: 1.5vw; margin-left: 0.5em;">Lb</span>
+                                    </div>
+                                    <div class="transaction-measurement-data-unit" style="color: #20c997;"></div>
+                                </div>
+                            </div>
+                            <div class="text-align-right" style="color: #20c997; font-weight: bold;">Weight</div>
+                        </div>
                     </div>
                 </div>
             </div>
+              
+              <div class="text-center" style="width:63%; aspect-ratio: 4/3; max-height: 80vh; padding: 1vw; display: flex; align-items: center; justify-content: center;">
+                <img id="expandedImage" *ngIf="phdSolutionPopup.length" [src]="phdSolutionPopup[currentIndex]?.imageUrl" alt="Transaction Image" 
+                     style="object-fit: contain; max-height: 100%; max-width: 100%; height: auto; width: auto; flex-grow: 1;">
+              </div>
+            </div>
+            
+            <div class="d-flex justify-content-between mt-3">
+              <button pButton label="Previous" icon="pi pi-arrow-left" (click)="prevImage()" [disabled]="currentIndex === 0"></button>
+              <button pButton label="Next" icon="pi pi-arrow-right" (click)="nextImage()" [disabled]="currentIndex === phdSolutionPopup.length - 1"></button>
+            </div>
+          </div>
         </div>
       </p-dialog>
+
+     
+    
+      
+
+          <p-dialog  [(visible)]="multiImage" showHeader="false" [modal]="true" 
+    [style]="{'width': '30%','margin-top':'-5px !important'}" styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
+    <div class="sidebar-header">
+      <h3 class="ml-3">
+        <span>
+          {{"Carrier Label" | translate }}
+        </span>
+        <ng-template #defaultContent>{{ "Carrier Label" }}</ng-template>
+      </h3>
+            <button type="button" pButton icon="pi pi-times" (click)="onImageDialogHide()"
+        class="ui-button-secondary ui-button-sm hoverbtn close-btn mr-3"></button>
+      <!-- <div class="close-icon-container-small" (click)="onImageDialogHide()">
+        <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+      </div>  -->
+    </div> 
+    <div *ngIf="galleryImages?.length > 0" style="width: 25vw !important;height: 80vh !important;">
+      <div class="image-counter">
+        {{ currentIndex + 1 }} / {{ galleryImages.length }}
+      </div>
+      <ngx-gallery [options]="galleryOptions" (change)="onImageChange($event)" [images]="galleryImages">
+        <ng-template let-item="item" ngx-gallery-item>
+          <div class="gallery-actions">
+            <button (click)="downloadLabel(item)">Download</button>
+            <button (click)="printLabel(item)">Print</button>
+          </div>
+        </ng-template>
+      </ngx-gallery>    </div>
+    </p-dialog>

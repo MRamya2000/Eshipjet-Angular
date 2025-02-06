@@ -20,7 +20,7 @@ export class InputFocusDirective {
         if (inputElement === document.activeElement) {
           inputElement.select(); // Select all text inside the input
         }
-      }, 500);  // Delay to handle autofill cases
+      }, 200);  // Delay to handle autofill cases
     }
   }
 
