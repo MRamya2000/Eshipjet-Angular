@@ -623,3 +623,10 @@ td input[type="radio"] {
 .notificationDialog{
   z-index: 1999 !important;
 }
+::ng-deep .mat-mdc-tab-header {
+  margin-bottom: 8px !important;
+}
+
+.mat-mdc-tab-header {
+  margin-bottom: 6px !important;
+}

@@ -166,11 +166,22 @@
                      style="object-fit: contain; max-height: 100%; max-width: 100%; height: auto; width: auto; flex-grow: 1;">
               </div>
             </div>
+            <hr>
+            <div class="d-flex justify-content-between mt-3 p-2">
+              <i 
+                class="pi pi-arrow-left custom-icon prev-icon" 
+                (click)="prevImage()" 
+                [class.disabled]="currentIndex === 0"
+                [style.cursor]="currentIndex === 0 ? 'not-allowed' : 'pointer'"></i>
             
-            <div class="d-flex justify-content-between mt-3">
-              <button pButton label="Previous" icon="pi pi-arrow-left" (click)="prevImage()" [disabled]="currentIndex === 0"></button>
-              <button pButton label="Next" icon="pi pi-arrow-right" (click)="nextImage()" [disabled]="currentIndex === phdSolutionPopup.length - 1"></button>
+              <i 
+                class="pi pi-arrow-right custom-icon next-icon" 
+                (click)="nextImage()" 
+                [class.disabled]="currentIndex === phdSolutionPopup.length - 1"
+                [style.cursor]="currentIndex === phdSolutionPopup.length - 1 ? 'not-allowed' : 'pointer'"></i>
             </div>
+            
+            
           </div>
         </div>
       </p-dialog>
@@ -180,7 +191,7 @@
       
 
           <p-dialog  [(visible)]="multiImage" showHeader="false" [modal]="true" 
-    [style]="{'width': '30%','margin-top':'-5px !important'}" styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
+    [style]="{'width': '25%','margin-top':'-5px !important'}" styleClass="p-fluid" class="labeldialog" (onHide)="onImageDialogHide()">
     <div class="sidebar-header">
       <h3 class="ml-3">
         <span>
@@ -194,7 +205,7 @@
         <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
       </div>  -->
     </div> 
-    <div *ngIf="galleryImages?.length > 0" style="width: 25vw !important;height: 80vh !important;">
+    <div *ngIf="galleryImages?.length > 0" style="width: 21.5vw !important;height: 76.5vh !important;">
       <div class="image-counter">
         {{ currentIndex + 1 }} / {{ galleryImages.length }}
       </div>
@@ -205,5 +216,7 @@
             <button (click)="printLabel(item)">Print</button>
           </div>
         </ng-template>
-      </ngx-gallery>    </div>
+      </ngx-gallery>  
+      <hr style="width: 100vw !important;margin-top: -3.5rem !important;">
+      </div>
     </p-dialog>

@@ -17,38 +17,45 @@
     
             <div class="input-group">
                 <input type="text" 
+                #additionalInfoInput
                     class="form-control inputField" 
                     [(ngModel)]="additionalInfo"  
-                    placeholder="Enter SAP DN, Handing Unit or ODO" 
+                    placeholder="Enter SAP DN,HU or ODO" 
                     aria-label="Additional Info"
                     (ngModelChange)="checkDocumentNumber()"
                     (keyup.enter)="getOpenOrders()">       
-                <button class="frieghtReviewBtnShip ml-2" (click)="getOpenOrders()">
+                <button class="frieghtReviewBtnShip ml-5" (click)="getOpenOrders()">
                     {{"Ship Now" | translate }}
                 </button>
             </div>
     
             <!-- Carrier Service Name -->
-            <div *ngIf="ServiceName" class="d-flex align-item-center ml-5 mr-3">
-                <span class="service">{{carrier}}</span> - <span class="service">{{ServiceName}}</span>
+            <div *ngIf="ServiceName" class="d-flex align-item-center ml-5 mr-3" style="width: 13vw;">
+                <span class="service">{{ServiceName}}</span>
             </div>
         </div>
     
         <!-- Middle Section: Row Content (Optional, if needed) -->
         <div class="d-flex ml-3">
-            <div class="text-dark lwdw mx-2">{{length || "L"}}</div>
-            <div class="text-dark lwdw mx-2">{{width || "W"}}</div>
-            <div class="text-dark lwdw mx-2">{{height || "H"}}</div>
+          <label *ngIf="length" class="floating-label-l">L</label>
+          <input type="text" class="text-dark lwdw mx-2 form-control inputField" [(ngModel)]="length" placeholder="L"><span class="cross">X</span>
+          <label *ngIf="width" class="floating-label-w">W</label>
+          <input type="text" class="text-dark lwdw mx-2 form-control inputField" [(ngModel)]="width" placeholder="W"><span class="cross">X</span>
+          <label *ngIf="height" class="floating-label-h">H</label>
+          <input type="text" class="text-dark lwdw mx-2 form-control inputField" [(ngModel)]="height" placeholder="H">
         </div>
+        
         <div class="d-flex ml-2">
-          <div class="text-dark lwdw mx-2">{{weight || "00.0"}}</div>
-          <div class="text-dark lwdw mx-2">Lbs</div>
-      </div>
+          <label *ngIf="weight" class="floating-label-weight">Weight</label>
+          <input type="text" class="text-dark lwdwe mx-2 form-control inputField" [(ngModel)]="weight" placeholder="00.0">
+          <input type="text" class="text-dark lwdwe mx-2 form-control inputField" value="Lbs" placeholder="Lbs">
+        </div>
+        
         <!-- Icons Section -->
         <div class="d-flex align-items-center ml-3">
-            <img (click)="triggerWeightScaleAPI()" src="../../../../assets/icon/tabler_box.png" alt="image" class="mr-3 hover-effect" />
-            <span class="p-2" style="background-color: #53D5F2;">
-                <img (click)="ngOnInit()" src="../../../../assets/icon/fa_refresh.png" alt="icon" />
+            <i pTooltip="Get weight and dims" (click)="triggerWeightScaleAPI()"  tooltipPosition="top" class="pi pi-box custom-icon"></i>
+            <span class="p-2">
+              <i (click)="clearAll()" class="pi pi-refresh text-secondary mr-3 hover-effect custom-icon"></i>
             </span>
         </div>
     
@@ -408,60 +415,71 @@
     <div class="" id="displayTransactionImageData">
       <div class="modal-content">
           <div class="modal-body d-flex">
-              <div style="width:30%; padding: 1vw 0; display: flex; align-items: center;">
-                  <div class="d-flex flex-column" style="flex-grow: 1;">
-                      <div class="d-flex mb-4">
-                          <i class="fa-solid fa-ruler text-center transaction-measurement-icon"></i>
-                          <div style="width:55%;">
-                              <div class="transaction-measurement-data-height">
-                                  <div class="mb-1 transaction-measurement-data">
-                                      <div class="transaction-measurement-data-value" style="font-size: 2.25vw;">{{phL}}</div>
-                                      <div class="transaction-measurement-data-unit">inches</div>
-                                  </div>
+            <div style="width:37%; padding: 1vw 0; display: flex; align-items: center;">
+              <div class="d-flex flex-column" style="flex-grow: 1;">
+                  <div class="d-flex mb-5">
+                      <i class="fa-solid fa-ruler text-center transaction-measurement-icon" style="color: #007bff;"></i>
+                      <div style="width:55%;">
+                          <div class="transaction-measurement-data-height">
+                              <div class="mb-1 transaction-measurement-data">
+                                <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #007bff;">
+                                  {{ phL | number: '1.2-2' }}
+                                  <span style="font-size: 1.5vw; margin-left: 0.5em;">in</span>
+                                </div>
+                                
+                                  <div class="transaction-measurement-data-unit" style="color: #007bff;"></div>
                               </div>
-                              <div class="text-align-right">Length</div>
                           </div>
+                          <div class="text-align-right" style="color: #007bff; font-weight: bold;">Length</div>
                       </div>
-                      <div class="d-flex mb-4">
-                          <i class="fa-solid fa-ruler-horizontal text-center transaction-measurement-icon"></i>
-                          <div style="width:55%;">
-                              <div class="transaction-measurement-data-height">
-                                  <div class="mb-1 transaction-measurement-data">
-                                      <div class="transaction-measurement-data-value">{{phW}}</div>
-                                      <div class="transaction-measurement-data-unit">inches</div>
+                  </div>
+                  <div class="d-flex mb-5">
+                      <i class="fa-solid fa-ruler-horizontal text-center transaction-measurement-icon" style="color: #28a745;"></i>
+                      <div style="width:55%;">
+                          <div class="transaction-measurement-data-height">
+                              <div class="mb-1 transaction-measurement-data">
+                                  <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #28a745;">{{phW | number: '1.2-2'}}
+                                    <span style="font-size: 1.5vw; margin-left: 0.5em;">in</span>
                                   </div>
+                                  <div class="transaction-measurement-data-unit" style="color: #28a745;"></div>
                               </div>
-                              <div class="text-align-right">Width</div>
                           </div>
+                          <div class="text-align-right" style="color: #28a745; font-weight: bold;">Width</div>
                       </div>
-                      <div class="d-flex mb-2">
-                          <i class="fa-solid fa-ruler-vertical text-center transaction-measurement-icon"></i>
-                          <div style="width:55%;">
-                              <div class="transaction-measurement-data-height">
-                                  <div class="mb-1 transaction-measurement-data">
-                                      <div class="transaction-measurement-data-value">{{phH}}</div>
-                                      <div class="transaction-measurement-data-unit">inches</div>
+                  </div>
+                  <div class="d-flex mb-5">
+                      <i class="fa-solid fa-ruler-vertical text-center transaction-measurement-icon" style="color: #dc3545;"></i>
+                      <div style="width:55%;">
+                          <div class="transaction-measurement-data-height">
+                              <div class="mb-1 transaction-measurement-data">
+                                  <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #dc3545;">{{phH | number: '1.2-2'}}
+                                    <span style="font-size: 1.5vw; margin-left: 0.5em;">in</span>
                                   </div>
+                                  <div class="transaction-measurement-data-unit" style="color: #dc3545;"></div>
                               </div>
-                              <div class="text-align-right">Height</div>
                           </div>
+                          <div class="text-align-right" style="color: #dc3545; font-weight: bold;">Height</div>
                       </div>
-                      <hr>
-                      <div class="d-flex mt-2">
-                          <i class="fa-solid fa-weight-hanging text-center transaction-measurement-icon"></i>
-                          <div style="width:55%;">
-                              <div class="transaction-measurement-data-height">
-                                  <div class="mb-1 transaction-measurement-data">
-                                      <div class="transaction-measurement-data-value">{{phWe}}</div>
-                                      <div class="transaction-measurement-data-unit">lbs</div>
+                  </div>
+                  <hr>
+                  <div class="d-flex mt-4">
+                      <i class="fa-solid fa-weight-hanging text-center transaction-measurement-icon" style="color: #20c997;"></i>
+                      <div style="width:55%;">
+                          <div class="transaction-measurement-data-height">
+                              <div class="mb-1 transaction-measurement-data">
+                                  <div class="transaction-measurement-data-value" style="font-size: 2.5vw; font-weight: bold; color: #20c997;">{{phWe | number: '1.2-2'}}
+
+                                    <span style="font-size: 1.5vw; margin-left: 0.5em;">Lb</span>
                                   </div>
+                                  <div class="transaction-measurement-data-unit" style="color: #20c997;"></div>
                               </div>
-                              <div class="text-align-right">Weight</div>
                           </div>
+                          <div class="text-align-right" style="color: #20c997; font-weight: bold;">Weight</div>
                       </div>
                   </div>
               </div>
-              <div class="text-center" style="width:70%; aspect-ratio: 4/3; max-height: 80vh; padding: 1vw; display: flex; align-items: center; justify-content: center;">
+          </div>
+              <div class="text-center" style="width:63%; aspect-ratio: 4/3; max-height: 80vh; padding: 1vw; display: flex; align-items: center; justify-content: center;">
                   <img id="expandedImage"*ngIf="base64Image" [src]="base64Image"  alt="Transaction Image" style="object-fit: cover; max-height: 100%; max-width: 100%; height: auto; width: auto; flex-grow: 1; object-fit: contain;">
               </div>
           </div>
