@@ -335,31 +335,27 @@
         <input type="text" class="p-inputtext" phoneInput pInputText [value]="getLanguageName(activeLanguage)" />
       </div>
       <div class="col-12">
-        <li [ngClass]="{'active-topmenuitem': true}" style="list-style: none;">
-          <div class="nav-wrapper">
-            <div class="sl-nav">
-              <ul>
-                <li>
-                  <!-- Display the selected language and its flag -->
-                  <b>
-                    <i  [class]="'sl-flag ' + getFlagClass(activeLanguage)"></i> 
-                    <span style="margin-left:10px;margin-right: 10px;" [ngClass] = "{'darktheme': isDarkTheme(), 'lightTheme': isDarkTheme()}">{{ getLanguageName(activeLanguage) }}</span> 
-                  </b>
-                  <i class="fa fa-angle-down" aria-hidden="true"></i>
-                  <div class="triangle"></div>
-                  <ul class="sl-nav-triangle">
-                    <li *ngFor="let lang of languages" (click)="changeLanguage(lang.code)">
-                      <!-- Display the flag and language name in the dropdown -->
-                      <i [class]="'sl-flag ' + lang.flag"></i>
-                      <span [class.active]="lang.code === activeLanguage">{{ lang.name | translate }}</span>
-                    </li>
-                  </ul>
-                </li>
-              </ul>
+        <label for="language">{{ "Change Language" | translate }}</label>
+        <p-dropdown
+          [(ngModel)]="selectLanguage" 
+          [options]="languages"        
+          optionLabel="name"            
+          optionValue="code"          
+          id="language" 
+          [filter]="true"                        
+          (onChange)="selectLanguages($event.value)"  
+          [appendTo]="'body'">
+          
+          <!-- Custom template for the dropdown items (flags and names) -->
+          <ng-template let-lang pTemplate="item">
+            <div class="sl-dropdown-item">
+              <i [class]="'sl-flag ' + lang.flag"></i>
+              <span style="margin-left: 2px;">{{ lang.name | translate }}</span>
             </div>
-          </div>
-        </li>
-      </div>           
+          </ng-template>
+        </p-dropdown>
+      </div>
+                 
       <div class="col-12" *ngIf="silentPrintingEnabled">
         <label>{{ "Carrier Label Printer" | translate }}</label>
         <p-dropdown optionValue="deviceId" [(ngModel)]="user['DefaultPrinter']"  (onChange)="savePrinterToLocalStorage($event)" [options]="printers" id="DefaultPrinter"
@@ -396,6 +392,7 @@
         <label>{{ "Silent Printing" | translate }}</label>
         <br>
         <p-inputSwitch (onChange)="onSilentPrintingToggle()" [(ngModel)]="silentPrintingEnabled"></p-inputSwitch>
+        
       </div>
   
       <!-- Default Printer Dropdown (Shown Only When Silent Printing is Enabled) -->

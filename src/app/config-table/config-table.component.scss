@@ -413,10 +413,11 @@ th:last-child {
   }
 
   .view-icon {
-    display: inline-flex;
+    display: flex;
+    justify-content: center;
     align-items: center;
     cursor: pointer;
-    color: #007bff; /* Default blue color */
+    color: #003063; /* Default blue color */
     font-size: 14px;
     text-decoration: none;
   }
