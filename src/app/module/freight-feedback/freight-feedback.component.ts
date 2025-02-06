@@ -9,6 +9,7 @@ import moment from 'moment';
 import { environment } from 'src/environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { UserDataService } from 'src/app/services/user-data.service';
 
 @Component({
   selector: 'app-freight-feedback',
@@ -27,13 +28,25 @@ export class FreightFeedbackComponent {
     { label: 'Approved', value: 'yes' },
     { label: 'Rejected', value: 'no' }
   ];
-  constructor(private shipRequestService: ShipRequestService,private route: ActivatedRoute,private fb: FormBuilder,private http : HttpClient,  private sanitizer: DomSanitizer, ) { }
+  defualtCarrierName: any;
+  @Output() onSubmitEmitter = new EventEmitter<string>();
+
+  constructor(private shipRequestService: ShipRequestService,private route: ActivatedRoute,private fb: FormBuilder,private http : HttpClient, 
+    private sanitizer: DomSanitizer, 
+    private userContext: UserDataService,
+   ) { }
   carrierToMap : any;
   selectedRowIndex: number | null = null;
   ngOnInit(): void { 
+    let data = this.userContext.getDecryptedCookie('usercontext');
+    this.defualtCarrierName = data?.CarrierName
 
     if(this.Request){
       this.loadFreightData(this.Request, true);
+      this.mockEvent.shiprequest_id =this.Request.id;
+      this.mockEvent.carrier =  this.defualtCarrierName;
+      this.carrierToMap = this.defualtCarrierName;
+      this.userType =  'Shipper';
     }else{
       this.route.queryParams.subscribe(params => {
         // Extract parameters from the URL
@@ -247,6 +260,8 @@ export class FreightFeedbackComponent {
       c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
   );
       console.log(carrier);
+    this.onSubmitEmitter.emit('');
+    
       // Check if the carrier already has feedback and the quoteStatus is 'Received'
     if (carrier &&  carrier && carrier.quoteStatus === 'Rejected') {
       // If already submitted with 'Received' status, show SweetAlert and prevent submission
@@ -409,10 +424,14 @@ export class FreightFeedbackComponent {
     const carrier = freightQuoteData.find(c => 
       c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
   );
-  data.HeaderInfo.QuoteStatus = "Submitted"
-
-  carrier.quoteStatus = "Submitted";
-  carrier.feedback = {
+  const conversation =  {
+    role: "carrier",
+    name : carrier.CarrierName,
+    message: formData.clarifications,
+    timestamp: new Date().toISOString(),
+    attachments: this.filetoAttach
+  }
+  const feedbackData = {
     totalFreightCost: formData.publishedFreight,
     totalPublishedFreight: formData.publishedFreight,
     totalDiscountPercentage: formData.discountPercentage,
@@ -422,18 +441,15 @@ export class FreightFeedbackComponent {
     totalTransistDays: formData.transistDays,
     carrierQuoteID: formData.carrierQuoteID,
     clarifications: formData.clarifications,
-    conversation: [
-      {
-        role: "carrier",
-        name : carrier.CarrierName,
-        message: formData.clarifications,
-        timestamp: new Date().toISOString(),
-        attachments: this.filetoAttach
-      }
-    ],
-    attachments: this.filetoAttach || []
+    attachments: this.filetoAttach || [],
+    conversation: []
   };
   
+  feedbackData.conversation = carrier?.feedback?.conversation ? [...carrier.feedback.conversation, conversation] : [conversation];
+  carrier.feedback = feedbackData;
+  // Assign the feedback data to carrier.feedback
+  data.HeaderInfo.QuoteStatus = "Submitted"
+  carrier.quoteStatus = "Submitted";
   }
   
 
@@ -649,8 +665,10 @@ export class FreightFeedbackComponent {
   // Close the current browser tab
   closeCurrentTab() {
     // Close the browser tab
-    
-    window.location.href = 'about:blank'; // Navigates to a blank page
+    if(!this.Request){
+      window.location.href = 'about:blank'; // Navigates to a blank page
+
+    }
 
   }
   updateApprovalStatus() {
@@ -677,6 +695,8 @@ export class FreightFeedbackComponent {
     const carrier = this.shipdata.freightQuoteData.find(c => 
       c.CarrierName.trim().toLowerCase() === this.mockEvent.carrier.toString().trim().toLowerCase()
   );
+    this.onSubmitEmitter.emit('');
+
     // Check if the carrier already has feedback and the quoteStatus is 'Rejected'
     if (carrier && carrier.quoteStatus === 'Received' && carrier.feedback || carrier && carrier.quoteStatus === 'Approved' || carrier && carrier.quoteStatus === 'Rejected') {
       // If already submitted, show a SweetAlert and prevent the API call
