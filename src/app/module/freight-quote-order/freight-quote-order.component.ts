@@ -227,6 +227,14 @@ export class FreightQuoteOrderComponent implements OnInit {
         editable: false,
         visible: true,
         datatype: 'string',
+      },
+      {
+        header: 'Shipment Workflow Conversation',
+        fieldName: 'freightQuoteData',
+        fieldType: 'Textbox',
+        editable: false,
+        visible: true,
+        datatype: 'string',
       }
     ];
     isProgressDataAvl: boolean = false;
@@ -282,6 +290,9 @@ export class FreightQuoteOrderComponent implements OnInit {
   requestDetails: any;
   notesUniqueNames: any;
   currentNote: string;
+  defualtCarrierName: any;
+  filteredFreightQuoteData: any;
+  conversationInput: string = '';
   
     constructor(
       private router: Router,
@@ -297,6 +308,7 @@ export class FreightQuoteOrderComponent implements OnInit {
     ngOnInit(): void {
       let data = this.userContext.getDecryptedCookie('usercontext');
       this.userId = data?.body.user_id;
+      this.defualtCarrierName = data?.CarrierName
       this.xfservice.processAuth().subscribe(
         (data) => { },
         (error) => {
@@ -331,9 +343,11 @@ export class FreightQuoteOrderComponent implements OnInit {
       this.xfservice.getLocationMasterDefaultData(payload).subscribe((data) => {
         this.updateFilterOptions(data);
         this.thumbnailStatusOptions = data.shipmentstatuses.sort((a, b) => a.id - b.id);
-        this.thumbnailStatusOptions = [{ id: null, description: 'Select' }, ...this.thumbnailStatusOptions.filter(status =>
+        this.thumbnailStatusOptions = [{ id: null, description: 'Select' }, ...this.thumbnailStatusOptions
+          .filter(status =>
           requiredStatuses.includes(status.description)
-        )];
+        )
+      ];
   
         this.isProgressDataAvl = true;
         this.locationData = data;
@@ -422,26 +436,14 @@ export class FreightQuoteOrderComponent implements OnInit {
         this.cd.detectChanges();
       }
       const payload = {
-        "user_id": this.userId,
-        "filters": {
-          "locationid": this.defaultLocationId,
-          "fromdate": this.filters['shipDateFrom'],
-          "todate": this.filters['shipDateTo'],
-          "carrier": this.selectedCarrier !== 'Select' ? this.selectedCarrier : null,
-          "status": this.selectedStatus !== 'Select' ? this.selectedStatus : null,
-          "costcenter": null,
-          "deliveryno": this.deliveryno,
-          "rowstart": this.start == 0 ? this.start : this.start - 1,
-          "rowend": this.end
-        }
+        "carrierName": this.defualtCarrierName
       }
-  
       this.xfservice
-        .getShipRequestFilters(payload)
+        .getShipRequestByCarrierName(payload)
         .subscribe((data: any) => {
           this.shipRequests = [];
-          data.data.sort((a, b) => b.id - a.id);
-          const validData = data.data.filter((item: any) => {
+          // data.data.sort((a, b) => b.id - a.id);
+          const validData = data.filter((item: any) => {
             const details = item.details;
             return details && Object.keys(details).length > 1; // Ensures 'details' contains more than just 'id'
           });
@@ -449,7 +451,6 @@ export class FreightQuoteOrderComponent implements OnInit {
             const details = item.details;
             const locationDetails = this.locationData.location.find(location => location.LocationId === details?.HeaderInfo?.Location);
             details.HeaderInfo.LocationName = locationDetails?.LocationName || null;
-           
           if (details.HeaderInfo.DocumentType === 'Freight Quote Order') { 
             if (details?.Packages && details?.Packages.length > 0) {
               // Loop through all packages to find the tracking number
@@ -490,54 +491,47 @@ export class FreightQuoteOrderComponent implements OnInit {
           this.shipFromDateHeader = this.filters['shipDateFrom'];
           const diffTime = Math.abs(this.filters['shipDateTo'].getTime() - this.filters['shipDateFrom'].getTime());
           this.filterDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
-          const Received = data.thumbnailcount.find(item => item.StatusDesc === 'Received')
-          const Submitted = data.thumbnailcount.find(item => item.StatusDesc === 'Submitted')
-          const Approved = data.thumbnailcount.find(item => item.StatusDesc === 'Approved')
-          const Rejected = data.thumbnailcount.find(item => item.StatusDesc === 'Rejected')
+          const Received = this.thumbnailStatusOptions.find(item => item.description === 'Received')
+          const Submitted = this.thumbnailStatusOptions.find(item => item.description === 'Submitted')
+          const Approved = this.thumbnailStatusOptions.find(item => item.description === 'Approved')
+          const Rejected = this.thumbnailStatusOptions.find(item => item.description === 'Rejected')
   
           const ReceivedDetails = validData.filter(item => item?.details?.HeaderInfo?.QuoteStatus === 'Received')
           const SubmittedDetails =  validData.filter(item => item?.details?.HeaderInfo?.QuoteStatus === 'Submitted')
           const ApprovedDetails =  validData.filter(item => item?.details?.HeaderInfo?.QuoteStatus === 'Approved')
           const RejectedDetails =  validData.filter(item => item?.details?.HeaderInfo?.QuoteStatus === 'Rejected')
   
-          if (!payload.filters.status) {
-            if (Received) {
-              const borderColor = this.darkenColor(Received?.StatusColor, 30)
-              document.documentElement.style.setProperty('--receivedProgress-border-color', borderColor);
-            }
-            if (Submitted) {
-              const borderColor = this.darkenColor(Submitted?.StatusColor, 30)
-              document.documentElement.style.setProperty('--SubmittedProgress-border-color', borderColor);
-            }
-            if (Approved) {
-              const borderColor = this.darkenColor(Approved?.StatusColor, 30)
-              document.documentElement.style.setProperty('--approvedProgress-border-color', borderColor);
-            }
-            if (Rejected) {
-              const borderColor = this.darkenColor(Rejected?.StatusColor, 30)
-              document.documentElement.style.setProperty('--rejectedProgress-border-color', borderColor);
-            }
-            const countsMap = {
-              "Received": ReceivedDetails.length,
-              "Submitted": SubmittedDetails.length,
-              "Approved": ApprovedDetails.length,
-              "Rejected": RejectedDetails.length,
-            };
-            this.thumbnailStatusOptions = this.thumbnailStatusOptions.map(status => {
-              return {
-                ...status,
-                count: countsMap[status.description] || 0 // Add count if available, otherwise default to 0
-              };
-            });
-            this.thumbnailStatusOptions.forEach(item => {
-              item.active = '';
-            });
-          } else {
-            this.thumbnailStatusOptions.forEach(item => {
-              item.active = item.description === this.selectedStatus ? 'active' : '';
-            });
-            this.loadAllDataFlag = true;
+          if (Received) {
+            const borderColor = this.darkenColor(Received?.colorpicker, 30)
+            document.documentElement.style.setProperty('--receivedProgress-border-color', borderColor);
           }
+          if (Submitted) {
+            const borderColor = this.darkenColor(Submitted?.colorpicker, 30)
+            document.documentElement.style.setProperty('--SubmittedProgress-border-color', borderColor);
+          }
+          if (Approved) {
+            const borderColor = this.darkenColor(Approved?.colorpicker, 30)
+            document.documentElement.style.setProperty('--approvedProgress-border-color', borderColor);
+          }
+          if (Rejected) {
+            const borderColor = this.darkenColor(Rejected?.colorpicker, 30)
+            document.documentElement.style.setProperty('--rejectedProgress-border-color', borderColor);
+          }
+          const countsMap = {
+            "Received": ReceivedDetails.length,
+            "Submitted": SubmittedDetails.length,
+            "Approved": ApprovedDetails.length,
+            "Rejected": RejectedDetails.length,
+          };
+          this.thumbnailStatusOptions = this.thumbnailStatusOptions.map(status => {
+            return {
+              ...status,
+              count: countsMap[status.description] || 0 // Add count if available, otherwise default to 0
+            };
+          });
+          this.thumbnailStatusOptions.forEach(item => {
+            item.active = '';
+          });
           this.thumbnailStatusOptions = this.thumbnailStatusOptions.sort((a, b) => (b.count ?? 0) - (a.count ?? 0));
           this.isDataLoaded = true;
           this.cd.detectChanges();
@@ -623,7 +617,7 @@ export class FreightQuoteOrderComponent implements OnInit {
   openFreightNotes(details){
     this.displaySidebarNotes = true;
     this.requestDetails = details;
-    this.notesUniqueNames =  Array.from(new Set(this.requestDetails.Notes.map(item => item.name)));
+    this.filteredFreightQuoteData = details.freightQuoteData.find(item=> item.CarrierName == this.defualtCarrierName);
     this.showSidebarOverlay = true;
     this.zIndexService.setZIndex(true);
   }
@@ -632,20 +626,29 @@ export class FreightQuoteOrderComponent implements OnInit {
     this.displaySidebarNotes = false;
     this.zIndexService.setZIndex(false);
     this.showSidebarOverlay = false;
-    this.currentNote = '';
+    this.conversationInput = '';
   }
-  saveNotes() {
-    if (this.currentNote.trim()) {
-      const newNote = {
+  saveConversation() {
+    if (this.conversationInput?.trim()) {
+      const newConversation = {
         date: new Date().toISOString(),
-        name: this.userId,
-        notes: this.currentNote
+        name: this.defualtCarrierName,
+        notes: this.conversationInput
       };
-      this.requestDetails.Notes.push(newNote);
+      this.requestDetails.freightQuoteData.forEach(item=>{
+        if(item?.CarrierName == this.defualtCarrierName){
+          if(item?.conversation){
+            item?.conversation.push(newConversation);
+          }
+          else{
+            item.conversation = [newConversation];
+          }
+        }
+      });
       this.updateShipRequest(this.requestDetails)
-      this.currentNote = '';
+      this.conversationInput = '';
     } else {
-      this.warningPopup.showWarning('Please enter a note');
+      // this.warningPopup.showWarning('Please enter a note');
     }
   }
   
