@@ -36,7 +36,6 @@
                       <!-- <span>{{status.description}}</span> -->
                       <div *ngIf="status.id !== null"
                           class="totalProgressbar col pr-2 mr-1 border-round-sm {{status.active}}"
-                          (click)="changeStatus(status)"
                           [ngClass]="{'Submitted': status.code === 'Submitted', 'approved' : status.code === 'Approved','rejected': status.code === 'Rejected', 'received' : status.code === 'Received' }"
                           [ngStyle]="{'background-color': status.colorpicker, 'cursor': 'pointer'}">
                           <!-- <div class="p-1">
@@ -75,7 +74,7 @@
         </div>
     </div>
     <app-config-table *ngIf="isDataLoaded && refreshpaginatorFlag" [displayedData]="shipRequests" [totalRecordsFilter]="totalRecordsPaginator" [refreshPaginator]='refreshpaginatorFlag'
-    [columns]="finalColumns" (pageRangeChangeToParent)="handlePageRangeChange($event)" [sharedViewFunction]="viewFreightQuote.bind(this)" [freightNotesFunction]="openFreightNotes.bind(this)"
+    [columns]="finalColumns" (pageRangeChangeToParent)="handlePageRangeChange($event)" [sharedViewFunction]="viewFreightQuote.bind(this)" [freightNotesFunction]="openFreightConversation.bind(this)"
     [shipmentState]="thumbnailStatusOptions" [ConfigKey]="ConfigKey"></app-config-table>            
 </div>
 
@@ -206,7 +205,7 @@
   </div>  
 
   <div *ngIf="freightPopupFlag">
-    <app-freight-feedback  [Request]="FreightRequest" ></app-freight-feedback>
+    <app-freight-feedback  [Request]="FreightRequest"  (onSubmitEmitter)="popupOnSubmit($event)"></app-freight-feedback>
   </div>
 
 </p-dialog>
@@ -216,8 +215,7 @@
 
 
 <p-sidebar position="right" [dismissible]="false" [style]="{'width': '30%', 'height': '101vh', 'margin-top': '-5rem'}"
-  [showCloseIcon]="false" showheader="false" [modal]="false" [(visible)]="displaySidebarNotes" class="notes-sidebar">
-
+  [showCloseIcon]="false" showheader="false" [modal]="false" [(visible)]="displaySidebarNotes" class="notes-sidebar" >
   <ng-template pTemplate="header">
     <div class="siderbar-header-container">
       <div class="font-semibold text-xl">{{ "Shipment Notes Conversation" | translate }}</div>
@@ -228,22 +226,50 @@
   </ng-template>
 
   <ng-template pTemplate="content">
-    <ng-container *ngFor="let note of filteredFreightQuoteData?.conversation">
-      <div *ngIf="defualtCarrierName != note.name" class="notes-message sender">
-        <div class="message-bubble sender-bubble">
-          <span>{{note.notes}}</span>
+    <ng-container *ngFor="let conversation of filteredFreightQuoteData?.conversation">
+      <div *ngIf="defualtCarrierName != conversation.name" class="notes-message sender">
+        <div>
+          <div class="message-bubble sender-bubble">
+            <span *ngIf="conversation.message">{{ conversation.message }}</span>
+            <img style="max-width: 100%;" [src]="conversation.attachments" alt="Message Image" *ngIf="conversation.attachments"/>
+          </div>
+          <!-- Footer with sender name and timestamp -->
+          <div class="message-footer">
+            <div class="sender-name-block">
+              <span class="sender-name">{{ conversation.name }}</span>
+              <span class="message-time">{{ conversation.timestamp | date: 'short' }}</span>
+            </div>
+          </div>
         </div>
       </div>
-      <div *ngIf="defualtCarrierName == note.name" class="notes-message receiver">
-        <div class="message-bubble receiver-bubble">
-          <span>{{note.notes}}</span>
+  
+      <div *ngIf="defualtCarrierName == conversation.name" class="notes-message receiver">
+        <div>
+          <div class="message-bubble receiver-bubble">
+            <span *ngIf="conversation.message">{{ conversation.message }}</span>
+            <img style="max-width: 100%;" [src]="conversation.attachments" alt="Message Image" *ngIf="conversation.attachments" />
+          </div>
+          <!-- Footer with receiver name and timestamp -->
+          <div class="message-footer">
+            <div class="receiver-name-block">
+              <span class="receiver-name">{{ conversation.name }}</span>
+              <span class="message-time">{{ conversation.timestamp | date: 'short' }}</span>
+            </div>
+          </div>
+
         </div>
       </div>
     </ng-container>
   </ng-template>
   
+  
+  
   <ng-template pTemplate="footer">
     <div class="p-inputgroup p-input-icon-right">
+      
+      <input type="file" id="fileInput" (change)="onImageUpload($event)" style="display: none;" />
+      <i class="pi pi-paperclip mr-3" (click)="triggerFileInput()"></i>
+      
       <img src="../../../../assets/images/send_icon.png" class="send-input-box" (click)="saveConversation()"/>
           <input pInputText placeholder="Type your instruction here" style="height: 60px !important; border-radius: 15px !important"
            id="inputField" [(ngModel)]="conversationInput" (keydown.enter)="saveConversation()" maxlength="500"/>
