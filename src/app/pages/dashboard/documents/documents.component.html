@@ -169,13 +169,13 @@
             <hr>
             <div class="d-flex justify-content-between mt-3 p-2">
               <i 
-                class="pi pi-arrow-left custom-icon prev-icon" 
+                class="fa fa-chevron-left custom-icon prev-icon" 
                 (click)="prevImage()" 
                 [class.disabled]="currentIndex === 0"
                 [style.cursor]="currentIndex === 0 ? 'not-allowed' : 'pointer'"></i>
             
               <i 
-                class="pi pi-arrow-right custom-icon next-icon" 
+                class="fa fa-chevron-right custom-icon next-icon" 
                 (click)="nextImage()" 
                 [class.disabled]="currentIndex === phdSolutionPopup.length - 1"
                 [style.cursor]="currentIndex === phdSolutionPopup.length - 1 ? 'not-allowed' : 'pointer'"></i>
