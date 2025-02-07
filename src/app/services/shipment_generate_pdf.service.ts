@@ -496,7 +496,7 @@ export class ShipmentGeneratePDFService {
           margin: [0, this.footerlenght, 0, 10], // Adds some margin around the line for spacing
         },
         {
-          text: 'Copyright ©2024 eshipjet.ai, Inc. All rights reserved.',
+          text: 'Copyright ©2025 eshipjet.ai, Inc. All rights reserved.',
           alignment: 'center',
           margin: [0, -5, 0, -5],
         },
