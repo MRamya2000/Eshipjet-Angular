@@ -100,9 +100,6 @@
     </form>
     <div>
 
-      <app-col-config [columns]="productColumns" [mandatoryColumns]="productMandatoryColumns"
-        style="position: absolute; right: 4px; top: 52px;" (finalColumns)="receiveProductConfigData($event)"
-        [ConfigKey]="'ProductGrid'"></app-col-config>
 
       <div class="productGrid">
         <p-table [value]="products" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'235px'"
@@ -164,8 +161,13 @@
                 </ng-container>
               </ng-container>
               <th
-                style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
-                <img (click)="deleteAll()" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
+                style="width: 75px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
+                <div style="display: flex;">
+                  <img (click)="deleteAll()" style="margin-top: 8px; margin-right: 5px;" class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
+
+                  <app-col-config [columns]="productColumns" [mandatoryColumns]="productMandatoryColumns"
+                   (finalColumns)="receiveProductConfigData($event)" [ConfigKey]="'ProductGrid'"></app-col-config>
+                </div>
               </th>
             </tr>
           </ng-template>
@@ -278,10 +280,7 @@
                         </p-cellEditor>
                       </td>
                     </ng-container>
-                    
-
-
-
+    
                     <ng-container *ngSwitchCase="'balanceQuantity'">
                       <td pEditableColumn (click)="onRowClick(i)" class="align-right">
                         <p-cellEditor>
@@ -518,7 +517,7 @@
               </ng-container>
               <td
                 style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
-                <img (click)="deleteProduct(i)" class="btn-img"
+                <img (click)="deleteProduct(i)" class="btn-img" style="margin-left: 0px !important;"
                   src="../../assets/icon/material-symbols_delete-outline.png">
               </td>
             </tr>
@@ -586,9 +585,6 @@
 
       <div class="mt-1 packeditemsgrid">
         <ng-container *ngIf = "!PalletGridFlag">
-          <app-col-config [columns]="packColumns" [mandatoryColumns]="packMandatoryColumns"
-          style="position: absolute; right: 4px; bottom: 245px;" (finalColumns)="receiveData($event)"
-          [ConfigKey]="'PackGrid'"></app-col-config>
           <p-table [value]="packedItems" [responsiveLayout]="'scroll'" [style]="{'height':'21vh'}"
             class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
             [scrollHeight]="'195px'" class="p-datatable-sm mt-3 mb-5">
@@ -631,9 +627,13 @@
                   </ng-container>
                 </ng-container>
               </ng-container>
-              <th style="width: 68px !important;text-align: center; padding-right: 22px !important;">
-                <img (click)="deleteAllHU()" class="btn-img" style="margin-left: 13px !important;"
+              <th style="width: 75px !important;text-align: center; padding-right: 22px !important;">
+                <div style="display: flex;">
+                  <img (click)="deleteAllHU()" class="btn-img" style="margin-left: 5px !important; margin-top: 8px; margin-right: 5px;"
                   src="../../assets/icon/material-symbols_delete-outline.png">
+                  <app-col-config [columns]="packColumns" [mandatoryColumns]="packMandatoryColumns"
+                  (finalColumns)="receiveData($event)" [ConfigKey]="'PackGrid'"></app-col-config>
+                </div>
               </th>
               <!-- <th style="width: 150px !important" >
                   Action
@@ -838,7 +838,7 @@
 
     <!-- Delete button -->
     <td style="width: 68px !important;text-align: center; padding-right: 22px !important;">
-      <img (click)="deleteItem(item)" style="margin-left: 13px !important;" class="btn-img"
+      <img (click)="deleteItem(item)" style="margin-left: 0px !important; margin-right: 12px;" class="btn-img"
         src="../../assets/icon/material-symbols_delete-outline.png">
     </td>
   </tr>
@@ -847,9 +847,6 @@
         </p-table>
         </ng-container>
         <ng-container *ngIf = "PalletGridFlag">
-          <app-col-config [columns]="palletColumns" [mandatoryColumns]="palletMandatoryColumns"
-          style="position: absolute; right: 4px; bottom: 245px;" (finalColumns)="receiveColumnConfigpalletData($event)"
-          [ConfigKey]="'PalletGrid'"></app-col-config>
           <p-table [value]="packedPalletItems" [responsiveLayout]="'scroll'" [style]="{'height':'21vh'}"
             class="p-datatable-sm mt-3 mb-5" [scrollable]="true" scrollHeight="flex" scrollable="true"
             [scrollHeight]="'195px'" class="p-datatable-sm mt-3 mb-5">
@@ -892,6 +889,12 @@
                   </ng-container>
                 </ng-container>
               </ng-container>
+              <th style="width: 75px !important">
+                <div style="margin-left: 25px;">
+                  <app-col-config [columns]="palletColumns" [mandatoryColumns]="palletMandatoryColumns"
+                 (finalColumns)="receiveColumnConfigpalletData($event)" [ConfigKey]="'PalletGrid'"></app-col-config>
+                </div>
+              </th>
             </tr>
           </ng-template>
 
@@ -1059,6 +1062,7 @@
                   </ng-container>
                 </ng-container>
               </ng-container>
+              <td></td>
             </tr>
           </ng-template>
         </p-table>

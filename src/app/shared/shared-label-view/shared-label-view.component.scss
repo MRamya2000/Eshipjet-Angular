@@ -31,3 +31,6 @@
     border-radius: 3px;
   }
   
+  ::ng-deep .ng2-pdf-viewer-container{
+    overflow: initial !important;
+  }
