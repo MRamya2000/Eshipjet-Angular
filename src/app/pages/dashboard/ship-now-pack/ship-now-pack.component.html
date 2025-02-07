@@ -330,7 +330,7 @@
                           <ng-template pTemplate="input">
                             <div class="overflow-container">
                               <input type="number" min="0" (keypress)="validateInputWithoutDecimals($event)" pInputText
-                                [(ngModel)]="product.partialQuantity" inputFocus/>
+                              (input)="onChangePartialQuantity(product)" [(ngModel)]="product.partialQuantity" inputFocus/>
                             </div>
                           </ng-template>
                           <ng-template pTemplate="output">

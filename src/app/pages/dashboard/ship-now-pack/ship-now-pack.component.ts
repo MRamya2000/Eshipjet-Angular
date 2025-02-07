@@ -3245,4 +3245,14 @@ if(!this.disableFieldsFlag){
     this.displayPHDSolutionPackageData = true;
 
   }
+  onChangePartialQuantity(product){
+    const balanceQuantity = product.balanceQuantity || 0;
+    const partialQuantity = product.partialQuantity || 0;
+    // Validate if partial quantity exceeds balance quantity
+    if (partialQuantity > balanceQuantity) {
+      // Show error toast notification
+      this.warningPopup.showWarning('Partial quantity cannot be greater than balance quantity.');
+      product.partialQuantity = 0;
+    }
+  }
 }

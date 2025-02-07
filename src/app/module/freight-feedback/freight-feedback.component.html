@@ -19,8 +19,8 @@
         </div>
         <div class="general-info">
           <p>Requested Date: <strong>{{shipdata.HeaderInfo.CreatedDate | date:'MM/dd/yyyy hh:mm a'}}</strong></p>
-          <p>Shipment Type: <strong>Jewellery</strong></p>
-          <p>Shipment Category: <strong>High Priority</strong></p>
+          <p>Shipment Type: <strong>{{shipdata.HeaderInfo.ShipmentType}}</strong></p>
+          <p>Shipment Category: <strong>{{shipdata.HeaderInfo.category}}</strong></p>
           <p>Carrier Quote ID: <strong>{{carrierQuoteID}}</strong></p>
 
           
@@ -246,8 +246,8 @@
           <div class="general-info">
             <p>Carrier Name: <strong>{{ carrierToMap }}</strong></p>
             <p>Requested Date: <strong>{{shipdata.HeaderInfo.CreatedDate | date:'MM/dd/yyyy hh:mm a'}}</strong></p>
-            <p>Shipment Type: <strong>Jewellery</strong></p>
-            <p>Shipment Category: <strong>High Priority</strong></p>
+            <p>Shipment Type: <strong>{{shipdata.HeaderInfo.ShipmentType}}</strong></p>
+            <p>Shipment Category: <strong>{{shipdata.HeaderInfo.category}}</strong></p>
           </div>
         </div>
         
@@ -277,7 +277,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td>Contact Name:</td><td>{{ shipdata.ShipFrom.CONTACT }}</td></tr>
+              <tr><td>Contact Name:</td><td>{{ shipdata.ShipTo.CONTACT }}</td></tr>
               <tr><td>Company Name:</td><td>{{ shipdata.ShipTo.COMPANY }}</td></tr>
               <tr><td>Address Line 1:</td><td>{{ shipdata.ShipTo.ADDRESS_LINE1 }}</td></tr>
               <tr><td>Address Line 2:</td><td>{{ shipdata.ShipTo.ADDRESS_LINE2 }}</td></tr>

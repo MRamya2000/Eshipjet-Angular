@@ -153,7 +153,7 @@
                             </div>
                             </div>
                             <div class="col-4 pr-0 pl-0" style="margin-top: 8px;"> 
-                                <p-checkbox name="RETURN" [(ngModel)]="returnLabelChecked" [binary]="true" id = "returnlabel" [value]="returnLabelChecked" 
+                                <p-checkbox name="RETURN" [(ngModel)]="returnLabelChecked" [binary]="true" id = "returnlabel" [value]="returnLabelChecked" [style]="{'margin-top': '5px'}"
                                     (onChange)="returnLabelCheckbox($event)" [disabled]="disableAllFieldsFlag"></p-checkbox>                   
                                 <i class="fa fa-2x fa-pencil-square-o" [ngClass]="returnLabelActionCls" (click)="disableAllFieldsFlag ? null : onReturnLblIconClick($event)"></i>
                             
@@ -421,7 +421,7 @@
                                         <div class="form-group">
                                             <label for="shipMethod" class="pt-2 pb-2">{{ "Ship Method" | translate }}</label>
                                             <p-dropdown id="shipMethod" [options]="carriers" (ngModelChange)="onFieldChange($event)"
-                                                [(ngModel)]="shipment.CarrierDetails.Carrier" [filter]="true"
+                                                [(ngModel)]="shipment.CarrierDetails.Carrier" [filter]="true" placeholder="Select" 
                                                 (onChange)="processChange(this.shipment.CarrierDetails['Carrier'])" #carriersDropdown
                                                 (onHide)="carriersDropdown.filterValue=''" [disabled]="disableAllFieldsFlag"></p-dropdown>
                                         </div>

@@ -1491,7 +1491,8 @@ export class DashboardHeaderComponent implements OnInit {
       DocumentNumber: this.searchTerm || this.rowDataFromShipRequest.getData(),
       DocumentType: documentid,
       ShipDate: date?.toISOString(),
-      ShipmentType: erp || '', // If there's a form control for ShipmentType
+      // ShipmentType: erp || '', // If there's a form control for ShipmentType
+      ShipmentType: 'Business',
       Location: this.locationId, // If there's a form control for Location
       ERP: erp,
       TotalWeight: '020', // Default to "020" if not set

@@ -515,14 +515,14 @@
       <div class="form-group col-12 px-2">
         <label for="erp">{{"Connect To" | translate }}</label>
         <p-dropdown id="erp" [options]="erpOptions" class="dropDownCss" [(ngModel)]="configFormData.ConnectTo"
-          optionLabel="Name" appendTo="body" optionValue="Name" [filter]="true" #connectToDropdown
+          optionLabel="Name" appendTo="body" optionValue="Name" [filter]="true" #connectToDropdown placeholder="Select" 
           (onHide)="connectToDropdown.filterValue=''"></p-dropdown>
       </div>
     </div>
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
         <label for="orderType">{{"Order Type" | translate }}</label>
-        <p-dropdown id="orderType" [options]="orderTypeOptions" class="dropDownCss"
+        <p-dropdown id="orderType" [options]="orderTypeOptions" class="dropDownCss" placeholder="Select" 
           [(ngModel)]="configFormData.OrderType" optionLabel="Name" appendTo="body" optionValue="Name" [filter]="true"
           #orderTypeDropdown (onHide)="orderTypeDropdown.filterValue=''"></p-dropdown>
       </div>
@@ -530,7 +530,7 @@
     <div class="row col-12 pt-0 pb-0 pr-0 pl-3">
       <div class="form-group col-12 px-2">
         <label for="Carrier">{{"Ship Method" | translate }}</label>
-        <p-dropdown id="Carrier" [options]="carrierOptions" class="dropDownCss" [(ngModel)]="configFormData.ShipMethod"
+        <p-dropdown id="Carrier" [options]="carrierOptions" class="dropDownCss" [(ngModel)]="configFormData.ShipMethod" placeholder="Select" 
           optionLabel="CarrierName" appendTo="body" optionValue="CarrierName" [filter]="true" #shipMethodDropdown
           (onHide)="shipMethodDropdown.filterValue=''"></p-dropdown>
       </div>
@@ -539,7 +539,7 @@
       <div class="form-group col-12 px-2">
         <label for="costCenter">{{"Cost Center" | translate }}</label>
         <p-dropdown id="costCenter" [options]="costCenterOptions" class="dropDownCss" [(ngModel)]="configFormData.CostCenter"
-          optionLabel="description" appendTo="body" optionValue="description" [filter]="true" #costCenterMethodDropdown
+          optionLabel="description" appendTo="body" optionValue="description" [filter]="true" #costCenterMethodDropdown placeholder="Select" 
           (onHide)="costCenterMethodDropdown.filterValue=''"></p-dropdown>
       </div>
     </div>
@@ -547,7 +547,7 @@
       <div class="form-group col-12 px-2">
         <label for="costCenter">{{"Freight Quote Approver" | translate }}</label>
         <p-dropdown id="costCenter" [options]="Approver" class="dropDownCss" (onChange)="onCostCenterChange($event.value)" [(ngModel)]="configFormData.Approver"
-          optionLabel="label" appendTo="body" optionValue="value"
+          optionLabel="label" appendTo="body" optionValue="value" placeholder="Select" 
          ></p-dropdown>
       </div>
     </div>
