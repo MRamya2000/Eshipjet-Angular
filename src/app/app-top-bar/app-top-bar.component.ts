@@ -238,6 +238,7 @@ export class AppTopBarComponent implements OnDestroy {
     { label: 'Shipper', value: 'Shipper' }
   ];
   showSidebarOverlay: boolean = false;
+  currentYear: number;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -337,6 +338,7 @@ export class AppTopBarComponent implements OnDestroy {
     private printService:PrintserviceService
   ) {
       // Centralized theme state
+  this.currentYear = new Date().getFullYear();
   this.themeSubject = new BehaviorSubject<string>("light");
   this.activeLanguage = localStorage.getItem('activeLanguage') || 'en';
   try {

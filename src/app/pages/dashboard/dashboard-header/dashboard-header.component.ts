@@ -466,6 +466,7 @@ export class DashboardHeaderComponent implements OnInit {
   filterHistoryOrders: any;
   locationId: any;
   isFromShipNow: boolean = false;
+  notes: string = '';
 
   totalRecordsPaginator: any;
   constructor(
@@ -3349,7 +3350,7 @@ getDocDefinition(shipRequest, qrCodeUrl: string) {
         margin: [0, this.footerlenght, 0, 10], // Adds some margin around the line for spacing
       },
       {
-        text: 'Copyright ©2024 eshipjet.ai, Inc. All rights reserved.',
+        text: 'Copyright ©2025 eshipjet.ai, Inc. All rights reserved.',
         alignment: 'center',
         margin: [0, -5, 0, 0],
       },
@@ -3569,36 +3570,56 @@ TableformatTime(input: string): string {
   consolidatedID : any = "";
   dataToPopulate : any ;
   isConsolidated: boolean = false; // Track if consolidation has been created
+  consolidateIDForShipRequest : any;
 
-  consolidate()
+  updateShipmentNotes(notes: string) {
+    const newNote = {
+      date: new Date().toISOString(),
+      name: this.userName.body.user_id,
+      notes: notes
+    };
+    // Assuming you are adding this note to the shipment Notes
+    if (!this.shipment?.Notes) {
+      this.shipment.Notes = [newNote];
+    } else {
+      this.shipment.Notes.unshift(newNote); // Add new note at the start
+    }
+  }
+  
+  
+
+  async consolidate()
   {
     if(this.consolidationShipRequests.length <= 1)
     {
       this.warningPopup.showWarning('Cannot consolidate 1 order please more than order to consolidate');
       return;
     }
+
     // Transform Data
-     this.isAPILoading = true;
-const formattedData = this.updateConsolidationData(this.consolidationShipRequests);
-console.log(formattedData);
+    this.isAPILoading = true;
+    const formattedData = this.updateConsolidationData(this.consolidationShipRequests); 
+    console.log(formattedData);
 
-this.shipNowService
-.consolidationSave(formattedData)
-.subscribe((data) => {
-  this.isAPILoading = false;
+  this.shipNowService
+  .consolidationSave(formattedData)
+  .subscribe((data) => {
+    this.isAPILoading = false;
 
-  // this.shipment = data;
-  if(data.Status === "Success")
-  {
-    this.consolidatedID = data.id;
-    this.getFormValues();
-    console.log("this.consolidatedID ",this.consolidatedID);
-    this.consolidationShipRequests = this.consolidationShipRequests.map(entry => ({
-      ...entry,
-      HeaderInfo: {
-        ...entry.HeaderInfo, // Preserve existing `HeaderInfo` properties, if any
-        ConsolidationId: this.consolidatedID // Add or override `ConsolidationId`
-      }
+    this.consolidateIDForShipRequest = data.id;
+
+    // this.shipment = data;
+    if(data.Status === "Success")
+    {
+      this.consolidatedID = data.id;
+      this.getFormValues();
+      console.log("this.consolidatedID ",this.consolidatedID);
+      this.consolidationShipRequests = this.consolidationShipRequests.map(entry => ({
+        ...entry,
+        HeaderInfo: {
+          ...entry.HeaderInfo, // Preserve existing `HeaderInfo` properties, if any
+          ConsolidationId: this.consolidatedID // Add or override `ConsolidationId`
+        }
     }));
     
     console.log("this.consolidationShipRequests ",this.consolidationShipRequests);
@@ -3637,7 +3658,7 @@ this.shipNowService
               ConsolidationId: this.consolidatedID, // Use the provided consolidated ID
           },
       };
-    
+
       console.log("New Consolidated Object:", newObject);
       console.log("this.shipments",this.shipment);
       console.log("this.newObject",newObject);
@@ -3648,8 +3669,6 @@ this.shipNowService
     } else {
       console.error("No data available in the consolidationShipRequests array.");
     }
-    
-
   }
   else{
     this.ngZone.run(() => {
@@ -3662,106 +3681,156 @@ this.shipNowService
     });
 
   }
-
 });
 
+// this.updateShipmentNotes("Your consolidation was created successfully.");
+// Check the value of consolidateIDForShipRequest before creating the note
+console.log("this.consolidateIDForShipRequest", this.consolidateIDForShipRequest);
+
+const newNote = {
+  date: new Date().toISOString(),
+  name: this.userName.body.user_id,
+  notes: "Your consolidation was created successfully.",
+  ConsolidationId: this.consolidatedID,
+};
+
+const shipRequestPayload = this.consolidationShipRequests?.map(request => {
+  return {
+     details: {
+      id: request.id,
+      Items: request.Items, // Ensure that Items are properly structured
+      Notes: request.Notes ? [newNote, ...request.Notes] : [newNote], // Ensure Notes are included
+      CarrierDetails: {
+        Note: "", // Add any specific logic if needed for CarrierDetails
+        UserId: request.CarrierDetails.UserId, // Example UserId, can be dynamic
+        Carrier: request.CarrierDetails.Carrier, // Example Carrier, can be dynamic if needed
+        Freight: "",
+        MeterId: ""
+      },
+      CompanyId: "CP000000001", // Example CompanyId, can be dynamic
+      HeaderInfo: request.HeaderInfo, // Directly use the HeaderInfo from the request
+      InternationalDetails: request.InternationalDetails || [], // Ensure it’s an array
+      Packages: request.Packages || [], // Ensure Packages are included if they exist
+      ShipFrom: request.ShipFrom, // Add ShipFrom details from the request
+      ShipTo: request.ShipTo, // Add ShipTo details from the request
+      ShipmentLevelServices: request.ShipmentLevelServices || {}, // ShipmentLevelServices could be an empty object
+      Shipper: request.Shipper, // Add Shipper details from the request
+      ShippingId: request.ShippingId, // Ensure ShippingId is included if needed
+      SoldTo: request.SoldTo || {}, // Ensure SoldTo is included, or provide default empty object
+      shiprequest_id: request.id, // This is the same as the id above, but if needed, customize it
+     
+    }
+  };
+  
+});
+  // Loop through each payload in shipRequestPayload array
+  for (const payload of shipRequestPayload) {
+    try {
+      // Wait for the saveShipRequest call to complete before moving to the next
+      const response = await this.xfservice.saveShipRequest(payload.details).toPromise();
+      console.log('Ship Request Response:', response);
+    } catch (error) {
+      console.error('Error sending ship request:', error);
+      // Handle the error (e.g., show an error popup, retry logic, etc.)
+    }
   }
+}
+
 
   updateConsolidationDataAPI()
   {
-
-// this.confirmPopup.showConfirm(
-  // `Are you sure you want to update ${this.consolidatedID}?`,
-  // () => {
-    if(this.consolidationShipRequests && this.consolidationShipRequests?.[0]?.HeaderInfo.Status !== 'Shipped'  && this.consolidationShipRequests.length <= 1 && this.consolidationShipRequests.length !== 0)
+      // this.confirmPopup.showConfirm(
+        // `Are you sure you want to update ${this.consolidatedID}?`,
+        // () => {
+          if(this.consolidationShipRequests && this.consolidationShipRequests?.[0]?.HeaderInfo.Status !== 'Shipped'  && this.consolidationShipRequests.length <= 1 && this.consolidationShipRequests.length !== 0)
+            {
+              this.warningPopup.showWarning('Cannot consolidate 1 order please add more than a order to consolidate');
+              return;
+            }
+            let data = this.dataToPopulate || this.consolidationShipRequests;
+            console.log(data);
+            if(data != undefined)
       {
-        this.warningPopup.showWarning('Cannot consolidate 1 order please add more than a order to consolidate');
-        return;
-      }
-      let data = this.dataToPopulate || this.consolidationShipRequests;
+        let formattedPayload: any = this.updateConsolidationDataUpdateAPI(this.consolidationShipRequests, this.consolidatedID, data);
+
+        // Check if the nested structure exists before attempting to delete properties
+        if (formattedPayload.Consolidated) {
+          delete formattedPayload.Consolidated.items; // Deletes 'items' from 'Consolidated'
+          delete formattedPayload.Consolidated.isMismatched;
+          delete formattedPayload.Consolidated.isOpenStatus;
+          delete formattedPayload.Consolidated.ShippingId;
+        }
+        this.shipNowService
+      .consolidationUpdate(formattedPayload)
+      .subscribe((data) => {
       console.log(data);
-      if(data != undefined)
-{
-  let formattedPayload: any = this.updateConsolidationDataUpdateAPI(this.consolidationShipRequests, this.consolidatedID, data);
+      if(data.Status === "Success")
+      {
+        this.consolidatedID = data.id;
+        console.log("this.consolidatedID ",this.consolidatedID);
+        this.consolidationShipRequests = this.consolidationShipRequests.map(entry => ({
+          ...entry,
+          HeaderInfo: {
+            ...entry.HeaderInfo, // Preserve existing `HeaderInfo` properties, if any
+            ConsolidationId: this.consolidatedID // Add or override `ConsolidationId`
+          }
+        }));
+        console.log("this.consolidationShipRequests ",this.consolidationShipRequests);
+        
+        if (this.consolidationShipRequests?.length > 0) {
+          // Take the base data from the first index
+          const baseObject = { ...this.consolidationShipRequests[0] };
+        
+          // Combine items from all requests into a single array
+          const combinedItems = this.consolidationShipRequests.reduce((acc, request) => {
+              // Ensure Items exist and are an array before processing
+              if (Array.isArray(request.Items)) {
+                  acc.push(...request.Items);
+              }
+              return acc;
+          }, []);
+        
+          // Combine document numbers into a comma-separated string
+          // const combinedDocumentNumbers = this.consolidationShipRequests
+          //     .map((request) => request.HeaderInfo?.DocumentNumber)
+          //     .filter((docNumber) => !!docNumber) // Filter out undefined/null document numbers
+          //     .join(',');
+          const combinedDocumentNumbers = this.consolidationShipRequests
+            .map((request) => request.HeaderInfo?.DocumentNumber?.trim()) // Trim spaces from each document number
+            .filter((docNumber) => !!docNumber) // Filter out undefined/null/empty document numbers
+            .join(',');
+        
+          // Add consolidation-specific fields
+          const newObject = {
+              ...baseObject,
+              Items: combinedItems, // Update items with the combined array
+              HeaderInfo: {
+                  ...baseObject.HeaderInfo, // Preserve existing header fields
+                  InvoiceNo: combinedDocumentNumbers, // Add combined document numbers
+                  IsConsolidation: true, // Mark as consolidated
+                  ConsolidationId: this.consolidatedID, // Use the provided consolidated ID
+              },
+          };
+        
+          console.log("New Consolidated Object:", newObject);
+          console.log("this.shipments",this.shipment);
+          console.log("this.newObject",newObject);
+          this.dataToPopulate =newObject;
+          this.isConsolidated = true; // Set flag to indicate consolidation is created
+          this.unsavedData = [];
+          this.markAsChanged()
+          // this.shipments = newObject;
+        } else {
+          console.error("No data available in the consolidationShipRequests array.");
+        }
+        
 
-  // Check if the nested structure exists before attempting to delete properties
-  if (formattedPayload.Consolidated) {
-    delete formattedPayload.Consolidated.items; // Deletes 'items' from 'Consolidated'
-    delete formattedPayload.Consolidated.isMismatched;
-    delete formattedPayload.Consolidated.isOpenStatus;
-    delete formattedPayload.Consolidated.ShippingId;
-  }
-  this.shipNowService
-.consolidationUpdate(formattedPayload)
-.subscribe((data) => {
-console.log(data);
-if(data.Status === "Success")
- {
-   this.consolidatedID = data.id;
-   console.log("this.consolidatedID ",this.consolidatedID);
-   this.consolidationShipRequests = this.consolidationShipRequests.map(entry => ({
-    ...entry,
-    HeaderInfo: {
-      ...entry.HeaderInfo, // Preserve existing `HeaderInfo` properties, if any
-      ConsolidationId: this.consolidatedID // Add or override `ConsolidationId`
-    }
-  }));
-   console.log("this.consolidationShipRequests ",this.consolidationShipRequests);
-  
-   if (this.consolidationShipRequests?.length > 0) {
-     // Take the base data from the first index
-     const baseObject = { ...this.consolidationShipRequests[0] };
-   
-     // Combine items from all requests into a single array
-     const combinedItems = this.consolidationShipRequests.reduce((acc, request) => {
-         // Ensure Items exist and are an array before processing
-         if (Array.isArray(request.Items)) {
-             acc.push(...request.Items);
-         }
-         return acc;
-     }, []);
-   
-     // Combine document numbers into a comma-separated string
-     // const combinedDocumentNumbers = this.consolidationShipRequests
-     //     .map((request) => request.HeaderInfo?.DocumentNumber)
-     //     .filter((docNumber) => !!docNumber) // Filter out undefined/null document numbers
-     //     .join(',');
-     const combinedDocumentNumbers = this.consolidationShipRequests
-       .map((request) => request.HeaderInfo?.DocumentNumber?.trim()) // Trim spaces from each document number
-       .filter((docNumber) => !!docNumber) // Filter out undefined/null/empty document numbers
-       .join(',');
-   
-     // Add consolidation-specific fields
-     const newObject = {
-         ...baseObject,
-         Items: combinedItems, // Update items with the combined array
-         HeaderInfo: {
-             ...baseObject.HeaderInfo, // Preserve existing header fields
-             InvoiceNo: combinedDocumentNumbers, // Add combined document numbers
-             IsConsolidation: true, // Mark as consolidated
-             ConsolidationId: this.consolidatedID, // Use the provided consolidated ID
-         },
-     };
-   
-     console.log("New Consolidated Object:", newObject);
-     console.log("this.shipments",this.shipment);
-     console.log("this.newObject",newObject);
-     this.dataToPopulate =newObject;
-     this.isConsolidated = true; // Set flag to indicate consolidation is created
-     this.unsavedData = [];
-     this.markAsChanged()
-     // this.shipments = newObject;
-   } else {
-     console.error("No data available in the consolidationShipRequests array.");
-   }
-   
-
- }
- else{
-   this.warningPopup.showWarning('Failed to Save the Consolidation');
- }
-});
-}
+      }
+      else{
+        this.warningPopup.showWarning('Failed to Save the Consolidation');
+      }
+      });
+      }
 
   // }
 // );
@@ -5049,6 +5118,7 @@ mapShipmentId(invoiceNumbers: any): any {
     }
     return ''; // Default case if no matching status
   }
+
   
 }
 
