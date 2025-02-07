@@ -71,6 +71,7 @@ import { DialogService } from 'primeng/dynamicdialog';
   providers: [DialogService]
 })
 export class DashboardHeaderComponent implements OnInit {
+  @ViewChild('dropdown') dropdown!: ElementRef;
   // Define an EventEmitter property with the @Output decorator
   @ViewChild(ConfirmPopupComponent) confirmPopup: ConfirmPopupComponent;
   @Output() dataEmitter = new EventEmitter<string>();
@@ -85,8 +86,39 @@ export class DashboardHeaderComponent implements OnInit {
   startRowCount=0;
   showConsolidationDialog : boolean = false;
   dataSourceFromShipRequestFlag: boolean = false;
+  consolidationTypes = [
+    { label: 'Carrier Name', value: 'carrierName' },
+    { label: 'ShipTo Zipcode', value: 'zipcode' },
+    { label: 'Contact Name', value: 'name' }
+  ];
+  
+  selectedConsolidationType: any = "name";
+  getConsolidationLabel(value: string): string {
+    const type = this.consolidationTypes.find(item => item.value === value);
+    return type ? type.label : '';
+  }
+  getConsolidationValue(): string {
+    if (!this.consolidationShipRequests?.length) {
+      return ''; // Handle empty array case
+    }
+  
+    const request = this.consolidationShipRequests[0];
+  
+    switch (this.selectedConsolidationType) {
+      case 'carrierName':
+        return request?.CarrierDetails?.Carrier || 'N/A';
+      case 'zipcode':
+        return request?.ShipTo?.ZIPCODE || 'N/A';
+      case 'name':
+        return request?.ShipTo?.CONTACT || 'N/A';
+      default:
+        return 'N/A';
+    }
+  }
+  
   showConsolidationPopup()
   {
+    this.selectedConsolidationType = "name"
     if (this.connectionsConsolidations.length > 0) {
       this.selectedConnectionConsolidation = this.connectionsConsolidations[5].Name;
     } 
@@ -799,6 +831,7 @@ export class DashboardHeaderComponent implements OnInit {
   ngAfterViewInit(): void {
     // Focus the input field
     this.cursorFocus.nativeElement.focus();
+    this.dropdown.nativeElement.style.setProperty('width', '10vw', 'important');
   }
 
   handleSidebarHide() {
@@ -2297,7 +2330,7 @@ getOpenOrders() {
     if (validData.length > 0) {
       this.additionalInfo = '';
       const details = validData[0].details;
-      const currentShipTo = details.ShipTo;
+      const currentShipTo = details;
 
       if (details.HeaderInfo.Status === 'Shipped') {
         this.warningPopup.showWarning('Order already shipped, consolidation is not possible.');
@@ -2386,12 +2419,27 @@ isInputValid(): boolean {
   }
   return false;  // Set minimum character length (e.g., 3)
 }
+// isSameShipTo(shipTo1: any, shipTo2: any): boolean {
+//   // Compare relevant fields in ShipTo data
+//   return (
+//     shipTo1.CONTACT === shipTo2.CONTACT
+//   );
+// }
 isSameShipTo(shipTo1: any, shipTo2: any): boolean {
-  // Compare relevant fields in ShipTo data
-  return (
-    shipTo1.CONTACT === shipTo2.CONTACT
-  );
+  if (!shipTo1 || !shipTo2) return false;
+
+  switch (this.selectedConsolidationType) {
+    case 'carrierName':
+      return shipTo1.CarrierDetails.Carrier === shipTo2.CarrierDetails.Carrier;
+    case 'zipcode':
+      return shipTo1.ShipTo.ZIPCODE === shipTo2.ShipTo.ZIPCODE;
+    case 'name':
+      return shipTo1.ShipTo.CONTACT === shipTo2.ShipTo.CONTACT;
+    default:
+      return false;
+  }
 }
+
 onEnter(): void {
   console.log('Enter key pressed!'); 
   if(this.sendFilteredData[0] === undefined)
@@ -2675,11 +2723,11 @@ deleteShipRequest(shipRequest: any): void {
 
       // Update baseShipToData
       if (this.consolidationShipRequests.length > 0) {
-        this.baseShipToData = this.consolidationShipRequests[0].ShipTo;
+        this.baseShipToData = this.consolidationShipRequests[0];
 
         // Filter mismatched records
         this.consolidationShipRequests = this.consolidationShipRequests.filter((request: any) =>
-          this.isSameShipTo(request.ShipTo, this.baseShipToData)
+          this.isSameShipTo(request, this.baseShipToData)
         );
       } else {
         this.baseShipToData = null; // Reset baseShipToData if no data left
@@ -3760,6 +3808,7 @@ const shipRequestPayload = this.consolidationShipRequests?.map(request => {
           delete formattedPayload.Consolidated.isOpenStatus;
           delete formattedPayload.Consolidated.ShippingId;
         }
+  console.log("formattedPayload",formattedPayload);
         this.shipNowService
       .consolidationUpdate(formattedPayload)
       .subscribe((data) => {
@@ -3852,7 +3901,8 @@ const shipRequestPayload = this.consolidationShipRequests?.map(request => {
             category: data.HeaderInfo?.category || "",
             CreatedUser: data.HeaderInfo?.CreatedUser || "",
             IsConsolidation: true,
-            ConsolidationId: cid || ""
+            ConsolidationId: cid || "",
+            shipmentId : data.id
         },
         CarrierDetails: {
             Carrier: data.CarrierDetails?.Carrier || "",
@@ -3933,17 +3983,18 @@ const shipRequestPayload = this.consolidationShipRequests?.map(request => {
         State: data.ShipFrom?.STATE || "",
         ZipCode: data.ShipFrom?.ZIPCODE || "",
         Country: data.ShipFrom?.COUNTRY || "",
-        locationid: this.locationId || null
+        locationid: this.locationId || null,
+        shipmentId : data.id
     }));
 
     // Construct the final output
-    return [{
+    return {
         TotalRecords: inputData.length,
         Records: Records,
         Details: details,
         id: cid || null,
         Status: "Open"
-    }];
+    };
 }
 
 updateConsolidationDataUpdateAPI(inputData,cid?,dataToPopulate?) {
@@ -3962,7 +4013,8 @@ updateConsolidationDataUpdateAPI(inputData,cid?,dataToPopulate?) {
           category: data.HeaderInfo?.category || "",
           CreatedUser: data.HeaderInfo?.CreatedUser || "",
           IsConsolidation: true,
-          ConsolidationId: cid || ""
+          ConsolidationId: cid || "",
+          shipmentId : data.id
       },
       CarrierDetails: {
           Carrier: data.CarrierDetails?.Carrier || "",
@@ -4043,7 +4095,8 @@ updateConsolidationDataUpdateAPI(inputData,cid?,dataToPopulate?) {
       State: data.ShipFrom?.STATE || "",
       ZipCode: data.ShipFrom?.ZIPCODE || "",
       Country: data.ShipFrom?.COUNTRY || "",
-      locationid: this.locationId || null
+      locationid: this.locationId || null,
+      shipmentId : data.id
   }));
 
   // Construct the final output

@@ -599,9 +599,21 @@
             </button>
              
               </div>
+              <div class="col-md-3">
+                <p-dropdown 
+                #dropdown
+                [ngClass]="{'force-width': true}"                  [(ngModel)]="selectedConsolidationType" 
+  [options]="consolidationTypes" 
+  optionLabel="label" 
+  optionValue="value"
+  placeholder="Select Consolidation Type">
+</p-dropdown>
+
+              </div>
               <div *ngIf="consolidationShipRequests?.[0]?.ShipTo?.CONTACT" class="col-md-3 text-md-right">
                 <span class="consolidation-text">
-                  {{"Consolidating for Name:" | translate }} {{ consolidationShipRequests?.[0]?.ShipTo?.CONTACT | translate }}
+                  {{ 'Consolidating for ' + getConsolidationLabel(selectedConsolidationType) }} - {{ getConsolidationValue() }}
+
                 </span>
                 
               </div>

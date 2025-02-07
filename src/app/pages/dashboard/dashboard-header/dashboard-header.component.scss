@@ -1206,3 +1206,10 @@ gridclass {
   padding: 10px; /* Adjust padding to make it look neat */
   border-radius: 5px;  /* Optional: To add rounded corners */
 }
+
+.force-width {
+  width: 10vw !important;
+}
+:host ::ng-deep .force-width .p-dropdown {
+  width: 10vw !important; /* Adjust as needed */
+}
