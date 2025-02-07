@@ -78,13 +78,9 @@ base64Image: any;
       }
   
       const packages = this.shipment.Packages || [];
-  
+     
       // Separate labels
-      this.shippingDocuments.forEach(doc => {
-        if (doc.contentType === "Label") {
-          labelsArray.push(doc);
-        }
-      });
+     
   
       // Separate package images
       packages.forEach((pkg, index) => {
@@ -113,24 +109,34 @@ base64Image: any;
           }
         }
       });
-  
+      const labelsArrayLenght = this.shippingDocuments.filter(doc => doc.contentType === "Label");
+      if (labelsArrayLenght.length > 1) {
+        this.shippingDocuments.forEach(doc => {
+          if (doc.contentType === "Label") {
+            labelsArray.push(doc);
+          }
+        })
+        if (labelsArray.length) {
+          this.shippingDocuments.push({
+            docProvider: labelsArray?.[0]?.docProvider,
+            contentType: "Carrier Labels",
+            docType: "PNG",
+            labels: labelsArray,
+            buttonItem: [
+              { label: "Download" },
+              { label: "Print" }
+            ]
+          });
+        }
+    
+        // Process only if there are more than 1 label documents
+        this.shippingDocuments = this.shippingDocuments.filter(doc => doc.contentType !== "Label");
+        console.log("Processing multiple labels:", labelsArray);
+      }
       // Remove individual labels before pushing grouped object
-      this.shippingDocuments = this.shippingDocuments.filter(doc => doc.contentType !== "Label");
   
       // Push combined Labels and Package Images
-      if (labelsArray.length) {
-        this.shippingDocuments.push({
-          docProvider: labelsArray?.[0]?.docProvider,
-          contentType: "Carrier Labels",
-          docType: "PNG",
-          labels: labelsArray,
-          buttonItem: [
-            { label: "Download" },
-            { label: "Print" }
-          ]
-        });
-      }
-  
+   
       if (packageImagesArray.length) {
         this.shippingDocuments.push({
           docProvider: "EshipJet",
@@ -203,7 +209,7 @@ populateGalleryImages() {
  previewDocument(product: any): void {
   console.log(product);
  
-  if(product.labels && product.labels.length > 0)
+  if(product.labels && product.labels.length > 1)
   {
     this.response = product;
     this.populateGalleryImages();
