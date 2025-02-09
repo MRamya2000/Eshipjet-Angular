@@ -22,7 +22,7 @@
 // }
 
 .filtercolor{
-  color: #794227 !important;
+  color: cyan !important;
 }
 :host ::ng-deep .p-component-overlay-enter {
 height: 92vh;
@@ -183,11 +183,8 @@ h3 {
 
 
 .main-container {
-  margin-left: 15px;
-  border-radius: 4px 4px 4px 4px;
-  margin-right: 17px !important;
+  padding: 20px;
   background: #ffffff !important;
-  height: 180px;
 }
 @media screen and (min-width: 320px) and (max-width:768px) {
   .main-container {
@@ -220,7 +217,6 @@ h3 {
   padding-right: 10px;
   padding-top: 0px;
   width: 100%;
-  color: #030927;
 }
 
 .content-wrapper {
@@ -420,8 +416,6 @@ h3 {
 
 .card {
   border-radius: 4px !important;
-  margin-right: 16px;
-  margin-left: 15px;
 }
 
 ::ng-deep .actionbtn > .p-splitbutton > .p-button {
@@ -676,7 +670,7 @@ td[rowspan] {
 }
 
 :host ::ng-deep .p-datatable-wrapper{
-  height: 59vh;
+  height: 57vh;
 }
 
 :host ::ng-deep .p-overlaypanel .p-overlaypanel-content {
@@ -684,12 +678,9 @@ td[rowspan] {
 }
 
 ::ng-deep .gridCommonCss {
-  border-radius: 4px !important;
-  margin-top: 6px !important;
-  padding-top: 0px !important;
+ 
   height: 69vh !important;
-  margin-left: 13px !important;
-  margin-right: 13px !important;
+
 }
 ::ng-deep .card {
   border-radius: 4px !important;
@@ -819,9 +810,7 @@ label{
     height: 58vh;
   }
   ::ng-deep .gridCommonCss {
-    border-radius: 4px !important;
-    margin-top: 6px !important;
-    padding-top: 0px !important;
+
     height: 70.5vh !important;
   }
 }

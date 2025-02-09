@@ -259,11 +259,12 @@ label{
  }
 
  .main-container {
-  margin-left: 15px;
+ // margin-left: 15px;
+ padding: 20px;
   border-radius: 4px 4px 4px 4px;
-  margin-right: 17px !important;
+ // margin-right: 17px !important;
   background: #ffffff !important;
-  height: 182px;
+  //height: 12px;
 }
 
 
@@ -308,11 +309,7 @@ td.sticky-action {
 
 ::ng-deep .gridCommonCss {
   border-radius: 4px !important;
-  margin-top: 6px !important;
-  padding-top: 0px !important;
   height: 69vh !important;
-  margin-left: 13px !important;
-  margin-right: 13px !important;
 }
 
 ::ng-deep .card {
@@ -766,7 +763,7 @@ td[rowspan] {
   padding-right: 10px;
   padding-top: 0px;
   width: 100%;
-  color: #030927;
+  color: #ffffff;
 }
 
 .count {
@@ -815,7 +812,7 @@ td[rowspan] {
   border-color:1px solid #258f1d !important;
 }
 .main-container1 {
-  padding-left: 18px !important;
+ // padding-left: 18px !important;
   }
 
   ::ng-deep .labeldialog {

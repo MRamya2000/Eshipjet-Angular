@@ -92,7 +92,7 @@ export class DashboardHeaderComponent implements OnInit {
     { label: 'Contact Name', value: 'name' }
   ];
   
-  selectedConsolidationType: any = "name";
+  selectedConsolidationType: any = "carrierName";
   getConsolidationLabel(value: string): string {
     const type = this.consolidationTypes.find(item => item.value === value);
     return type ? type.label : '';
@@ -118,7 +118,7 @@ export class DashboardHeaderComponent implements OnInit {
   
   showConsolidationPopup()
   {
-    this.selectedConsolidationType = "name"
+    this.selectedConsolidationType = "carrierName"
     if (this.connectionsConsolidations.length > 0) {
       this.selectedConnectionConsolidation = this.connectionsConsolidations[5].Name;
     } 

@@ -2,13 +2,13 @@
 <p-toast position="top-left" key="tl"></p-toast>
 <p-toast position="top-center" key="tc"></p-toast>
 <p-toast position="bottom-center" key="bc"></p-toast>
-
+<div class="titleContainer flex text-dark justify-content-left p-3"  style="background-color: #2E3545;color:white !important">
+  <div class="pageTitle">{{ "Ship Requests / Labels" | translate }}</div>
+  <button class="buttonTitle2 mt-3" (click)="modalOpenClick()">{{ "Create Ship Request / Label" | translate}} </button>
+</div>
 
    <div *ngIf="isDataLoaded" class="main-container pagedetails-header">
-    <div class="titleContainer flex text-dark justify-content-left p-3">
-      <div class="pageTitle">{{ "Ship Requests / Labels" | translate }}</div>
-      <button class="buttonTitle mt-3" (click)="modalOpenClick()">{{ "Create Ship Request / Label" | translate}} </button>
-    </div>
+  
     <div class="main-container1 p-grid p-align-center p-justify-between xcarr-filters__wrapper">
         <!-- Dashboard Filters Section -->
         <div class="xcarr-dashbrd-filters p-d-flex p-jc-start p-ai-center pageStatus" id="thumbdiv"
@@ -64,7 +64,7 @@
 
 <div class="grid-dev-sec">  
 
-  <div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
+  <div class="card gridCommonCss mt-2" *ngIf="isDataLoaded">
     <div class="filterSec col-12 pl-0 pr-0">
       <div class="icon-containers">
           <div class="pl-0 pb-0">

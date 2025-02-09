@@ -1,16 +1,13 @@
+<div class="titleContainer flex text-dark justify-content-left p-3"  style="background-color: #2E3545;color:white !important;padding:15px !important">
+      <div class="pageTitle">{{ pageTitle | translate }}</div>
+      <button style="margin-right: 3rem !important;"  *ngIf="isButtonAvl" class="buttonTitle2 mt-3 mr-4" (click)="callParentView()">{{ buttonTitle | translate }}</button>
+    <!-- <p-splitButton label="Create Ship Request" class="buttonTitle"  [style]="{'color':'#fff'}" (click)="onTitleBtnClick()" /> -->
+      <!-- <button class="buttonTitle" (click)="onTitleBtnClick()">{{ buttonTitle }}</button> -->
+
+</div>
+
 <div class="main-container pagedetails-header">
-  <div class="titleContainer col-12 pt-0 pl-0">
-   
-        <div class="col-4 pl-0 pt-0">  
-            <div class="pageTitle">{{ pageTitle | translate }}</div>
-        </div>
-        <div *ngIf="isButtonAvl" class="col-8 text-right pb-0 pr-0 pt-3">
-            <button class="buttonTitle mt-3" (click)="callParentView()">{{ buttonTitle | translate }}</button>
-          <!-- <p-splitButton label="Create Ship Request" class="buttonTitle"  [style]="{'color':'#fff'}" (click)="onTitleBtnClick()" /> -->
-            <!-- <button class="buttonTitle" (click)="onTitleBtnClick()">{{ buttonTitle }}</button> -->
-        </div>
-    
-  </div>
+
   <div class="pageStatus">
     <div class="totalRec-container" (click)="statusProgressBarClick()">
       <div class="count">{{ documentsCount?.totalRecords || 0 }}</div>

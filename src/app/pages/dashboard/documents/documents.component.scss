@@ -491,8 +491,8 @@ button {
 
 .image-counter  {
   position: absolute;
-  top: 64px;
-  right: 50%;
+  top: 225px;
+  right: 70%;
   background: rgba(0, 0, 0, 0.7);
   color: white;
   padding: 5px 10px;
@@ -500,7 +500,6 @@ button {
   font-size: 14px;
   z-index: 10;
 }
-
 
 ::ng-deep .ngx-gallery-image-wrapper {
   left: 35px !important;
@@ -521,13 +520,12 @@ button {
 
 /* General icon style */
 .custom-icon {
-  font-size: 2.5rem; /* Icon size */
-  color: #4ea732; /* Professional icon color (dark slate) */
+  font-size: 1rem; /* Icon size */
+  color: white; /* Professional icon color (dark slate) */
   cursor: pointer;
   transition: transform 0.3s ease, color 0.3s ease, background-color 0.3s ease;
   padding: 12px;
-  border-radius: 50%;
-  background-color: #F5F6F9; /* Light background for contrast */
+  background-color: black; /* Light background for contrast */
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
 }
 
@@ -540,7 +538,7 @@ button {
 
 /* Disabled state for the icons */
 .custom-icon.disabled {
-  color: #D1D1D1; /* Light grey color for disabled state */
+  color: black; /* Light grey color for disabled state */
   background-color: #E9E9E9; /* Lighter background for disabled state */
   box-shadow: none;
 }

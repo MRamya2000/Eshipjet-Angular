@@ -1,7 +1,8 @@
+<div class="titleContainer flex text-dark justify-content-left p-3" style="background-color: #2E3545;color:white !important">
+  <div class="pageTitle">{{"Orders" | translate }}</div>
+</div>
 <div *ngIf="isDataLoaded" class="main-container pagedetails-header">
-  <div class="titleContainer flex text-dark justify-content-left p-3">
-    <div class="pageTitle">{{"Order" | translate }}</div>
-  </div>
+  
   <div class="main-container1 p-grid p-align-center p-justify-between xcarr-filters__wrapper">
     <!-- Dashboard Filters Section -->
     <div class="xcarr-dashbrd-filters p-d-flex p-jc-start p-ai-center pageStatus" id="thumbdiv"
@@ -52,8 +53,8 @@
 </div>
 
 
-<div class="card gridCommonCss m-3 p-3 pt-0" *ngIf="isDataLoaded">
-  <div class="filterSec col-12 pl-0 pr-0">
+<div class="card gridCommonCss mt-2" *ngIf="isDataLoaded">
+  <div class="filterSec col-12">
     <div class="icon-containers">
       <div class="pl-0 pb-0 filtertop">
         <img class="filter-icon" src="assets/icon/filter.png" alt="download"
