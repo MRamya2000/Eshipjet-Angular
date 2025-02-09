@@ -3184,6 +3184,9 @@ filterShipRequests() {
 }
 voidBtnEnable : boolean = false;
 shipbtnDisable : boolean = true;
+displayNotesDialog : boolean = false;
+notes : any;
+isAcknowledged;
 getOpenOrders()
 { 
   this.loaderService.updateLoaderText('Please wait...');
@@ -3200,6 +3203,8 @@ getOpenOrders()
      console.log(data?.[0]?.details.HeaderInfo.Status);
      let status = data?.[0]?.details.HeaderInfo.Status;
      let carrier = data?.[0]?.details.CarrierDetails.Carrier;
+     this.notes = data?.[0]?.details.CarrierDetails.Note;
+
      let ServiceName = data?.[0]?.details.CarrierDetails.ServiceName;
    
      if(status === "Shipped")
@@ -3226,6 +3231,13 @@ getOpenOrders()
          });
          return;  // Exit if already processing
        }
+       if(( this.notes &&  this.notes !== "") )
+        {
+        this.displayNotesDialog = true;
+        this.sendFilteredData = [data?.[0]?.details]  ;
+          return;  // Exit if already processing
+        }
+ 
      if(data.length > 0)
      {
    

@@ -9,6 +9,7 @@ import { ZIndexService } from './services/zindex.service';
 import { ERPSHIPService } from './erpship.service';
 import { CookieService } from 'ngx-cookie-service';
 import { SharedService } from './services/ship-now/shared.service';
+import { SwUpdate } from '@angular/service-worker';
 
 @Component({
   selector: 'app-root',
@@ -34,8 +35,16 @@ export class AppComponent implements OnInit {
     private xfservice: ERPSHIPService,
     private cookieService: CookieService,
     private sharedService: SharedService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private swUpdate: SwUpdate
   ) {
+    if (this.swUpdate.isEnabled) {
+      this.swUpdate.versionUpdates.subscribe(() => {
+        if (confirm('A new version is available. Reload to update?')) {
+          window.location.reload();
+        }
+      });
+    }
     setTimeout(() => {
       this.isLoading$ = this.loadingService.loading$;
     this.loadingService.updateLoaderText(

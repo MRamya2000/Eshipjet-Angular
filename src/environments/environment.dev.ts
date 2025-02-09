@@ -11,7 +11,7 @@ export const environment = {
       frontBaseUrl : "https://dev.eshipjet.site"
     },
     Demo: {
-      serviceapiUrl: 'http://localhost:3000',
+      serviceapiUrl: 'https://demo-api-v1.eshipjet.site',
       erpapiurl: 'https://eshipjet-demo-erp-f9hjghb6cdcwahf5.francecentral-01.azurewebsites.net',
       scpapiurl: 'https://carrier-api-v1.eshipjet.site',
       env:'demo',

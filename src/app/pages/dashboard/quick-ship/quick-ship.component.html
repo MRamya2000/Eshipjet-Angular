@@ -553,3 +553,45 @@
     </div>
   </div>
 </p-dialog>
+
+
+<!-- Button to Check and Open Dialog -->
+
+<!-- PrimeNG Dialog -->
+<p-dialog showHeader="false" [(visible)]="displayNotesDialog"  [modal]="true" [style]="{'width': '25%'}">
+  <div class="dialog-header">
+    <div class="grid m-0">
+      <div class="col-10 py-0">
+        <h4 class="mb-0">Important Notes</h4>
+      </div>
+      <div class="close-icon-container-small" (click)="this.displayNotesDialog = false">
+        <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+      </div>
+    </div>
+  </div>
+  <div class="p-text" style="height: 300px !important;padding:10px;font-size: 16px;font-weight: 700;">
+    {{ notes }}
+  </div>
+
+  <!-- <div class="form-check form-check-inline mt-3">
+    <input type="checkbox" class="form-check-input" style="margin-left: 10px !important;" id="acknowledgeCheckbox" [(ngModel)]="isAcknowledged">
+    <label class="form-check-label ms-2" style="width:auto !important" for="acknowledgeCheckbox">I acknowledge the above information</label>
+  </div> -->
+  <div class="form-check form-check-inline mt-3">
+    <input type="checkbox" class="form-check-input custom-checkbox"  style="margin-left: 10px !important;" id="acknowledgeCheckbox" [(ngModel)]="isAcknowledged">
+    <label class="form-check-label ms-2" style="width:auto !important;margin-top: 3px !important;" for="acknowledgeCheckbox">I acknowledge the above information</label>
+  </div>
+  
+  <div
+  class="flex justify-content-between flex-wrap"
+  style="border-top: 1px solid #E0E0E0; display: flex; justify-content: space-between; align-items: center; padding: 10px; padding-top: 15px; padding-left: 20px !important; padding-right: 20px !important"
+>
+  <div class="flex">
+    <button (click)="displayNotesDialog = false" class="btn btnCancelCss">Cancel</button>
+  </div>
+  <div class="flex"></div>
+  <div class="flex">
+    <button [disabled]="!isAcknowledged" (click)="shipBatchNow()" class="btn btnSaveCss frieghtReviewBtn">acknowledged</button>
+  </div>
+</div>
+</p-dialog>
