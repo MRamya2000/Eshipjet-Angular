@@ -259,11 +259,8 @@ label{
  }
 
  .main-container {
-  margin-left: 15px;
-  border-radius: 4px 4px 4px 4px;
-  margin-right: 17px !important;
+  padding: 10px;
   background: #ffffff !important;
-  height: 200px;
 }
 
 
@@ -307,12 +304,8 @@ td.sticky-action {
 }
 
 ::ng-deep .gridCommonCss {
-  border-radius: 4px !important;
-  margin-top: 6px !important;
-  padding-top: 0px !important;
+ 
   height: 69vh !important;
-  margin-left: 13px !important;
-  margin-right: 13px !important;
 }
 
 ::ng-deep .card {
@@ -329,9 +322,6 @@ td.sticky-action {
     height: 51vh;
   }
   ::ng-deep .gridCommonCss {
-    border-radius: 4px !important;
-    margin-top: 6px !important;
-    padding-top: 0px !important;
     height: 64.5vh !important;
   }
 }
@@ -767,7 +757,6 @@ td[rowspan] {
   padding-right: 10px;
   padding-top: 0px;
   width: 100%;
-  color: #030927;
 }
 
 .count {
@@ -792,6 +781,29 @@ td[rowspan] {
   padding: 0px;
   border-radius: 4px 4px 4px 4px;
   // opacity: 0.7;
+}
+
+.buttonTitle2 {
+  justify-content: space-between;
+  border-radius: 4px 4px 4px 4px !important;
+  border: 1px solid #ffffff !important;
+  background-color: #2E3545 !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  height: 40px !important;
+  font-family: AvenirNextCyrMedium !important;
+  padding: 10px;
+  text-align: center;
+  line-height: 0px !important;
+  margin-top: 10px !important;
+  cursor: pointer !important;
+  width: 320px;
+}
+
+.buttonTitle2:hover{
+  background-color: #258f1d !important;
+  color:  #fff !important;
+  border-color:1px solid #258f1d !important;
 }
 
 .buttonTitle {

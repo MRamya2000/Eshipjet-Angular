@@ -3,13 +3,13 @@
     <p-toast position="top-left" key="tl"></p-toast>
     <p-toast position="top-center" key="tc"></p-toast>
     <p-toast position="bottom-center" key="bc"></p-toast> -->
-
-    <div *ngIf="isDataLoaded" class="main-container pagedetails-header">
-        <div class="titleContainer flex text-dark justify-content-left p-3">
-            <div  class="pageTitle" title="TrackShipment" (click)="changeStatus('')"><b  style='cursor: pointer;'>{{"Track Shipments:" | translate }} <span class="filtercolor">{{totalRecordsTile}}</span> {{"in Last" | translate }} <span class="filtercolor">{{filterDays}}</span> {{"Days" | translate }}</b>
-                <b class="filtercolor">{{ shipFromDateHeader |  date:'MM/dd/yyyy'}} - {{ shipToDateHeader |  date:'MM/dd/yyyy'}}</b>
-            </div>
+    <div class="titleContainer flex text-dark justify-content-left p-3"  style="background-color: #2E3545;color:white !important">
+        <div  class="pageTitle" title="TrackShipment" (click)="changeStatus('')"><b  style='cursor: pointer;'>{{"Track Shipments:" | translate }} <span class="filtercolor">{{totalRecordsTile}}</span> {{"in Last" | translate }} <span class="filtercolor">{{filterDays}}</span> {{"Days" | translate }}</b>
+            <b class="filtercolor">{{ shipFromDateHeader |  date:'MM/dd/yyyy'}} - {{ shipToDateHeader |  date:'MM/dd/yyyy'}}</b>
         </div>
+    </div>
+    <div *ngIf="isDataLoaded" class="main-container pagedetails-header">
+       
         <div class="main-container1 p-grid p-align-center p-justify-between xcarr-filters__wrapper">
             <!-- Dashboard Filters Section -->
             <div class="xcarr-dashbrd-filters p-d-flex p-jc-start p-ai-center pageStatus" id="thumbdiv"
@@ -279,7 +279,7 @@
         </button>
       
     </div> -->
-    <div class="card gridCommonCss m-3 p-3 pt-0">
+    <div class="card gridCommonCss mt-2">
         <div class="filterSec col-12 pl-0 pr-0" *ngIf="isDataLoaded">
             <div class="col icon-containers">
                 <!-- Filter icon on the left -->
