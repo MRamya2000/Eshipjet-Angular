@@ -763,20 +763,27 @@ this.existingThemes = updatedThemes;
     //   this.configDataBackup = data.map(iten => item.details)
     // })
     this.locationMasterData = data;
-    this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
-    this.orderTypeOptions = [{ id: null, Name: 'Select' }, ...data?.ordertypes];
-    this.erpOptions = [{ id: null, Name: 'Select' }, ...data?.erp]
-    this.countryList = [{ code: null, name: 'Select' }, ...data?.countrylist];
-    this.costCenterOptions = [{ id: null, description: 'Select' }, ...data?.costcenter];
+    // this.carrierOptions = [{ id: null, CarrierName: 'Select' }, ...data?.carrierconfiguration];
+    // this.orderTypeOptions = [{ id: null, Name: 'Select' }, ...data?.ordertypes];
+    // this.erpOptions = [{ id: null, Name: 'Select' }, ...data?.erp]
+    // this.countryList = [{ code: null, name: 'Select' }, ...data?.countrylist];
+    // this.costCenterOptions = [{ id: null, description: 'Select' }, ...data?.costcenter];
+    this.carrierOptions = data?.carrierconfiguration;
+    this.orderTypeOptions = data?.ordertypes;
+    this.erpOptions = data?.erp;
+    this.countryList = data?.countrylist;
+    this.costCenterOptions = data?.costcenter;
   }
 
 
   updateCarrierOptions(locationId: number): void {
     // Filter the carrier options based on the selected location
-    this.carrierOptions = [
-      { id: null, CarrierName: 'Select' },
-      ...this.locationMasterData?.carrierconfiguration.filter((item) => item.LocationId === locationId)
-    ];
+    // this.carrierOptions = [
+    //   { id: null, CarrierName: 'Select' },
+    //   ...this.locationMasterData?.carrierconfiguration.filter((item) => item.LocationId === locationId)
+    // ];
+
+    this.carrierOptions = this.locationMasterData?.carrierconfiguration.filter((item) => item.LocationId === locationId);
 
     // Clear the selected carrier
     this.selectedCarrier = null;

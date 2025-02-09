@@ -545,7 +545,23 @@ export class ShipNowComponent implements OnInit,AfterContentInit {
       return false;
     }
     if (!formValues?.ShipTo?.COMPANY) {
-      this.warningPopup.showWarning('Please Enter Company Name');
+      this.warningPopup.showWarning('Please Enter Ship To Company Name');
+      return false;
+    }
+    if (!formValues?.ShipTo?.CONTACT) {
+      this.warningPopup.showWarning('Please Enter Ship To Contact Name');
+      return false;
+    }
+    if (!formValues?.ShipTo?.ADDRESS_LINE2) {
+      this.warningPopup.showWarning('Please Enter Ship To Address Line 2');
+      return false;
+    }
+    if (!formValues?.ShipTo?.EMAIL) {
+      this.warningPopup.showWarning('Please Enter Ship To Email');
+      return false;
+    }
+    if (!formValues?.ShipTo?.PHONE) {
+      this.warningPopup.showWarning('Please Enter Ship To Phone No');
       return false;
     }
     if (!formValues?.CarrierDetails?.Carrier && type!='GetShippingRate' && type!='saveShipment') {
@@ -579,7 +595,7 @@ export class ShipNowComponent implements OnInit,AfterContentInit {
         return false;
       };
     }
-    if (type=='saveShipment') {
+    if (type=='saveShipment' && formValues?.Packages.length == 0){
       if(!this.validateProducts(formValues?.Items ?? [])){
         return false;
       }
@@ -668,6 +684,10 @@ export class ShipNowComponent implements OnInit,AfterContentInit {
       SpecialServices : shipToFromData.SpecialServices
     };
     console.log(res.CarrierDetails);
+    const isValid = this.validateForm(res,'');
+    if(!isValid){
+      return
+    }
 
     if(res && res.CarrierDetails?.Carrier?.CarrierName === "Other") {
       this.ngZone.run(() => {
@@ -686,7 +706,6 @@ export class ShipNowComponent implements OnInit,AfterContentInit {
       
       this.onPopupClose = () => {
          // Validate form values
-        const isValid = this.validateForm(res,'');
 
         if (isValid) {
           // If form values are valid, proceed with the API call
@@ -699,7 +718,6 @@ export class ShipNowComponent implements OnInit,AfterContentInit {
     } else if (res) {
       this.showWarning = true;
       // Validate form values
-      const isValid = this.validateForm(res,'');
 
       if (isValid) {
         // If form values are valid, proceed with the API call
@@ -2201,20 +2219,20 @@ private updateMinFreight() {
   if (shipmentNotes){
     payload.Notes = shipmentNotes;
   }
-if (dashboardData?.Invoices) {
-  payload.HeaderInfo.InvoiceNumber = dashboardData.Invoices;
-}
+  if (dashboardData?.Invoices) {
+    payload.HeaderInfo.InvoiceNumber = dashboardData.Invoices;
+  }
 
-if (dashboardData?.IsConsolidation !== undefined) {
-  this.checkisConsolidation = dashboardData.IsConsolidation;
-  payload.HeaderInfo.IsConsolidation = dashboardData.IsConsolidation;
-}
+  if (dashboardData?.IsConsolidation !== undefined) {
+    this.checkisConsolidation = dashboardData.IsConsolidation;
+    payload.HeaderInfo.IsConsolidation = dashboardData.IsConsolidation;
+  }
 
-if (dashboardData?.ConsolidationId) {
-  payload.HeaderInfo.ConsolidationId = dashboardData.ConsolidationId;
-  payload.HeaderInfo.DocumentNumber = dashboardData.ConsolidationId;
+  if (dashboardData?.ConsolidationId) {
+    payload.HeaderInfo.ConsolidationId = dashboardData.ConsolidationId;
+    payload.HeaderInfo.DocumentNumber = dashboardData.ConsolidationId;
 
-}
+  }
     const CarrierDetails = {
       Carrier: routingAndBillingData?.CarrierDetails?.Carrier?.CarrierName ?? '',
       CarrierType: routingAndBillingData?.CarrierDetails?.Carrier?.CarrierType ?? '',

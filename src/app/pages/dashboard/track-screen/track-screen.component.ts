@@ -349,7 +349,7 @@ OpenStatusbar = (shipRequest: any) => {
   const filteredService=this.carrierServices.find(item=>item.ServiceCode==shipRequest.CarrierDetails.ServiceName)
   this.filterShipment = {
     carrierName: shipRequest.CarrierDetails.Carrier,
-    trackingNumber: shipRequest.Packages[0]?.TrackingNumber,
+    trackingNumber: shipRequest.Packages?.TrackingNumber,
     service: filteredService?.ServiceName,
     deliveredTo: shipRequest.ShipTo.COMPANY,
     shipDate: shipRequest.HeaderInfo.ShipDate
