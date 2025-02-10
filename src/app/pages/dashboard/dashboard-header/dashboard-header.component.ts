@@ -3715,6 +3715,53 @@ TableformatTime(input: string): string {
       this.shipment = newObject;
       this.isConsolidated = true; // Set flag to indicate consolidation is created
       // this.shipments = newObject;
+
+      const newNote = {
+        date: new Date().toISOString(),
+        name: this.userName.body.user_id,
+        notes: `Your consolidation was created successfully. ${this.consolidatedID}`,
+      };
+
+      const shipRequestPayload = this.consolidationShipRequests?.map(request => {
+        return {
+          details: {
+            id: request.id,
+            Items: request.Items, // Ensure that Items are properly structured
+            Notes: request.Notes ? [newNote, ...request.Notes] : [newNote], // Ensure Notes are included
+            CarrierDetails: {
+              Note: "", // Add any specific logic if needed for CarrierDetails
+              UserId: request.CarrierDetails.UserId, // Example UserId, can be dynamic
+              Carrier: request.CarrierDetails.Carrier, // Example Carrier, can be dynamic if needed
+              Freight: "",
+              MeterId: ""
+            },
+            CompanyId: "CP000000001", // Example CompanyId, can be dynamic
+            HeaderInfo: request.HeaderInfo, // Directly use the HeaderInfo from the request
+            InternationalDetails: request.InternationalDetails || [], // Ensure it’s an array
+            Packages: request.Packages || [], // Ensure Packages are included if they exist
+            ShipFrom: request.ShipFrom, // Add ShipFrom details from the request
+            ShipTo: request.ShipTo, // Add ShipTo details from the request
+            ShipmentLevelServices: request.ShipmentLevelServices || {}, // ShipmentLevelServices could be an empty object
+            Shipper: request.Shipper, // Add Shipper details from the request
+            ShippingId: request.ShippingId, // Ensure ShippingId is included if needed
+            SoldTo: request.SoldTo || {}, // Ensure SoldTo is included, or provide default empty object
+            shiprequest_id: request.id, // This is the same as the id above, but if needed, customize it
+          }
+        };
+      });
+
+      shipRequestPayload.forEach(payload => {
+        this.xfservice.saveShipRequest(payload.details).subscribe(
+          response => {
+            console.log('Ship Request Response:', response);
+          },
+          error => {
+            console.error('Error sending ship request:', error);
+            // You can show a warning or retry mechanism here
+          }
+        );
+      });
+    
     } else {
       console.error("No data available in the consolidationShipRequests array.");
     }
@@ -3728,61 +3775,22 @@ TableformatTime(input: string): string {
 
       });
     });
-
   }
 });
 
-// this.updateShipmentNotes("Your consolidation was created successfully.");
-// Check the value of consolidateIDForShipRequest before creating the note
-console.log("this.consolidateIDForShipRequest", this.consolidateIDForShipRequest);
 
-const newNote = {
-  date: new Date().toISOString(),
-  name: this.userName.body.user_id,
-  notes: "Your consolidation was created successfully.",
-  ConsolidationId: this.consolidatedID,
-};
-
-const shipRequestPayload = this.consolidationShipRequests?.map(request => {
-  return {
-     details: {
-      id: request.id,
-      Items: request.Items, // Ensure that Items are properly structured
-      Notes: request.Notes ? [newNote, ...request.Notes] : [newNote], // Ensure Notes are included
-      CarrierDetails: {
-        Note: "", // Add any specific logic if needed for CarrierDetails
-        UserId: request.CarrierDetails.UserId, // Example UserId, can be dynamic
-        Carrier: request.CarrierDetails.Carrier, // Example Carrier, can be dynamic if needed
-        Freight: "",
-        MeterId: ""
-      },
-      CompanyId: "CP000000001", // Example CompanyId, can be dynamic
-      HeaderInfo: request.HeaderInfo, // Directly use the HeaderInfo from the request
-      InternationalDetails: request.InternationalDetails || [], // Ensure it’s an array
-      Packages: request.Packages || [], // Ensure Packages are included if they exist
-      ShipFrom: request.ShipFrom, // Add ShipFrom details from the request
-      ShipTo: request.ShipTo, // Add ShipTo details from the request
-      ShipmentLevelServices: request.ShipmentLevelServices || {}, // ShipmentLevelServices could be an empty object
-      Shipper: request.Shipper, // Add Shipper details from the request
-      ShippingId: request.ShippingId, // Ensure ShippingId is included if needed
-      SoldTo: request.SoldTo || {}, // Ensure SoldTo is included, or provide default empty object
-      shiprequest_id: request.id, // This is the same as the id above, but if needed, customize it
-     
-    }
-  };
-  
-});
+ 
   // Loop through each payload in shipRequestPayload array
-  for (const payload of shipRequestPayload) {
-    try {
-      // Wait for the saveShipRequest call to complete before moving to the next
-      const response = await this.xfservice.saveShipRequest(payload.details).toPromise();
-      console.log('Ship Request Response:', response);
-    } catch (error) {
-      console.error('Error sending ship request:', error);
-      // Handle the error (e.g., show an error popup, retry logic, etc.)
-    }
-  }
+  // for (const payload of shipRequestPayload) {
+  //   try {
+  //     // Wait for the saveShipRequest call to complete before moving to the next
+  //     const response = await this.xfservice.saveShipRequest(payload.details).toPromise();
+  //     console.log('Ship Request Response:', response);
+  //   } catch (error) {
+  //     console.error('Error sending ship request:', error);
+  //     // Handle the error (e.g., show an error popup, retry logic, etc.)
+  //   }
+  // }
 }
 
 
