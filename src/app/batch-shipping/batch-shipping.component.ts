@@ -2516,6 +2516,7 @@ async shipBatchNow() {
       const packingResponses: any = await Promise.all(
           this.filteredShipRequests.map(async (shipmentData) => {
               console.log("Packing item for shipmentData:", shipmentData);
+              this.updateShipmentNotes("Packing item for shipmentData",shipmentData);
               const response = await this.packAllItems(shipmentData);
               console.log("Response for shipmentData:", shipmentData, response);
               return response;
@@ -2584,6 +2585,7 @@ async shipBatchNow() {
 
 async packAllItems(shipmentData) {
   const validProducts = shipmentData.Items;
+  this.updateShipmentNotes('Items Packed Successfully', shipmentData);
 
   const totalWeight = validProducts.reduce((sum, product) => {
       const unitWeight = parseFloat(product.UnitWeight || 0);
@@ -2838,6 +2840,7 @@ async saveShippingResponeFailed(payload) {
     payload.shippingDocuments = [];
     payload.status = "Open";
     console.log("Final Payload",payload);
+    this.updateShipmentNotes(`Shipped Failed because ${error[0]}`, payload);
 
     const sdata = await lastValueFrom(this.xfservice.SaveShipment(payload));
     let successmsg = 'Shipment Processed Successfully';
@@ -2848,6 +2851,7 @@ async saveShippingResponeFailed(payload) {
   }
 }
 async saveShippingRespone(payload) {
+  this.updateShipmentNotes('Shipped Successfully', payload);
   payload.HeaderInfo.Status = "Shipped";
   try {
     const sdata = await lastValueFrom(this.xfservice.SaveShipment(payload));
@@ -2979,6 +2983,23 @@ onVoidConfirm(payload: any, docNo: any) {
       });
 }
 
+
+updateShipmentNotes(notes,data){
+  const newNote = [{
+    date: new Date().toISOString(),
+    name: this.userId,
+    notes: notes
+  }];
+  if(!data.Notes){
+    data.Notes = newNote;
+  console.log( data.Notes)
+
+  }
+  else{
+    data.Notes.unshift(newNote[0]);
+    console.log( data.Notes)
+  }
+}
 
 
 }
