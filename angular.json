@@ -53,7 +53,10 @@
               "file-saver",
               "jspdf-autotable",
               "pdfmake/build/pdfMake",
-              "pdfmake/build/vfs_fonts"
+              "pdfmake/build/vfs_fonts",
+              "html2canvas",
+              "moment",
+              "sweetalert2"
             ],
             "assets": [
               "src/favicon.ico",
