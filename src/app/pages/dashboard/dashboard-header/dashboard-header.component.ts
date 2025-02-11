@@ -136,6 +136,7 @@ export class DashboardHeaderComponent implements OnInit {
     {
       header: 'Ship Date',
       fieldName: 'details.HeaderInfo.ShipDate',
+      fieldType: 'Date',
     },
     {
       header: 'Ship Method',
@@ -143,7 +144,7 @@ export class DashboardHeaderComponent implements OnInit {
     },
     {
       header: 'Service Name',
-      fieldName: 'details.Packages[0].ItemsInfo[0].Class',
+      fieldName: 'details.ServiceName',
     },
     {
       header: 'Ship To Contact',
@@ -436,8 +437,8 @@ export class DashboardHeaderComponent implements OnInit {
 
   //history orders
 
-  historyOrders: any[] = [];
-  Org_historyOrders: any[] = [];
+  historyOrders: any= [];
+  Org_historyOrders: any = [];
   selectedHistoryOrder: any;
 
   //for History
@@ -999,9 +1000,11 @@ export class DashboardHeaderComponent implements OnInit {
     this.xfservice.getdatafromfilters(this.formattedPayload).subscribe(
       (data) => {
         this.historyOrders = data.shipmentsdata;
-        this.Org_historyOrders = data.shipmentsdata;
         this.totalRecordsPaginator=data.totalcount;
-
+        this.historyOrders.forEach(rec=>{
+          rec.details.ServiceName = this.carrierServices.find(item=>item.ServiceCode == rec.details.CarrierDetails.ServiceName)?.ServiceName;
+        });
+        this.Org_historyOrders = this.historyOrders;
         // Update the displayed data
       },
       (error) => {
@@ -2278,44 +2281,52 @@ getOpenOrders() {
     let payloadToSend = {
       id : payload
     }
-    this.xfservice.getConsolidationOrdersbyID(payloadToSend).subscribe((data) => {
-      const validData = data.results.details.Consolidated;
-      console.log("validData",validData);
-      this.additionalInfo = validData.HeaderInfo.ConsolidationId;
-      this.consolidatedID = validData.HeaderInfo.ConsolidationId;
-      let status = validData.HeaderInfo.Status;
-      console.log("status", status);
-      if(status === "Open")
-      {
-        this.shipment = validData;
-        const splitData = this.splitByInvoiceNumber(this.shipment);
-        console.log("splitData",splitData);
-        this.splitDataConsolidation = splitData;
-        this.maptoConsilidationTable(splitData);
-        this.consolidation_dialog = false;
-        this.isConsolidated = true;
-      }
-      else if (status === "Shipped")
-      {
-        this.shipment = validData;
-        const splitData = this.splitByInvoiceNumberShipped(this.shipment);
-        console.log("splitData",splitData);
-        this.splitDataConsolidation = splitData;
-        this.maptoConsilidationTable(splitData);
-        this.consolidation_dialog = false;
-        this.isConsolidated = true;
-        this.isrecentShipmentsBtn = true;
-      }
-      else{
-        this.shipment = validData;
-        const splitData = this.splitByInvoiceNumberShipped(this.shipment);
-        console.log("splitData",splitData);
-        this.splitDataConsolidation = splitData;
-        this.maptoConsilidationTable(splitData);
-        this.consolidation_dialog = false;
-        this.isConsolidated = true;
-      }
-   
+    this.xfservice.getConsolidationOrdersbyID(payloadToSend).subscribe({next:(data) => {
+        const validData = data.results.details.Consolidated;
+        console.log("validData",validData);
+        this.additionalInfo = validData.HeaderInfo.ConsolidationId;
+        this.consolidatedID = validData.HeaderInfo.ConsolidationId;
+        let status = validData.HeaderInfo.Status;
+        if (validData?.HeaderInfo?.Location){
+          validData.HeaderInfo.LocationName = this.Original_LocationMasterData?.location?.find(item=> item?.LocationId  == validData?.HeaderInfo?.Location)?.LocationName;
+        }
+        console.log("status", status);
+        if(status === "Open")
+        {
+          this.shipment = validData;
+          const splitData = this.splitByInvoiceNumber(this.shipment);
+          console.log("splitData",splitData);
+          this.splitDataConsolidation = splitData;
+          this.maptoConsilidationTable(splitData);
+          this.consolidation_dialog = false;
+          this.isConsolidated = true;
+        }
+        else if (status === "Shipped")
+        {
+          this.shipment = validData;
+          const splitData = this.splitByInvoiceNumberShipped(this.shipment);
+          console.log("splitData",splitData);
+          this.splitDataConsolidation = splitData;
+          this.maptoConsilidationTable(splitData);
+          this.consolidation_dialog = false;
+          this.isConsolidated = true;
+          this.isrecentShipmentsBtn = true;
+        }
+        else{
+          this.shipment = validData;
+          const splitData = this.splitByInvoiceNumberShipped(this.shipment);
+          console.log("splitData",splitData);
+          this.splitDataConsolidation = splitData;
+          this.maptoConsilidationTable(splitData);
+          this.consolidation_dialog = false;
+          this.isConsolidated = true;
+        }
+    },
+      
+    error: (err) => {
+      this.warningPopup.showWarning(err?.error?.message ?? err?.error?.error );
+    }
+     
     });
 
     return;
@@ -2337,6 +2348,9 @@ getOpenOrders() {
         this.warningPopup.showWarning('Order already shipped, consolidation is not possible.');
         return;
       }
+      if (details?.HeaderInfo?.Location){
+        details.HeaderInfo.LocationName = this.Original_LocationMasterData?.location?.find(item=> item?.LocationId  == details?.HeaderInfo?.Location)?.LocationName;
+      }
 
       // Check and update baseShipToData
       if (!this.baseShipToData) {
@@ -2345,7 +2359,7 @@ getOpenOrders() {
         this.sendFilteredData = [details];
       } else {
         // Compare with baseShipToData
-        if (this.isSameShipTo(currentShipTo, this.baseShipToData)) {
+        if (this.checkDetailsIsSame(currentShipTo?.ShipTo, this.baseShipToData?.ShipTo)) {
           details.isMismatched = false;
           this.sendFilteredData.push(details);
         } else {
@@ -2390,6 +2404,17 @@ getOpenOrders() {
       this.warningPopup.showWarning('Invalid document number. Please enter a valid document number.');
     }
   });
+}
+
+checkDetailsIsSame(details1: any, details2: any): boolean {
+  for (let key in details1) {
+    if(!['AddressType', 'PHONE'].includes(key)){
+      if (details1[key] !== details2[key]) {
+        return false;
+      }
+    }
+  }
+  return true;
 }
 
 

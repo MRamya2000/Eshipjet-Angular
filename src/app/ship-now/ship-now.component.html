@@ -118,7 +118,7 @@
                 <button class="validate-button" style="display: none;">{{"Shipment Confirmation" | translate }}</button>
                 <button class="validate-button" style="display: none;">{{"Hold" | translate }}</button>
               </div>
-              <div class="col p-0 text-center" *ngIf="!isShippedRecord">
+              <div class="col p-0 text-center" *ngIf="!isShippedRecord && selectedOrder?.HeaderInfo?.DocumentType!='Freight Quote Order'">
                 <button class="btn-default-css btngetshipments" (click)="onFreightShopClick()">
                   {{"Get Shipping Rates" | translate }}
                 </button>

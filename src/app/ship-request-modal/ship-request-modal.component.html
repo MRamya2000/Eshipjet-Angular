@@ -487,7 +487,7 @@
                         
                                         <div class="form-group" *ngIf="carrierServiceInputFieldFlag">
                                             <label for="serviceType" class="pt-2 pb-2">{{ "Service Name" | translate }}</label>
-                                            <input id="serviceType" [(ngModel)]="shipment.CarrierDetails.ServiceName"
+                                            <input id="serviceType" [(ngModel)]="shipment.CarrierDetails.ServiceName" (input)="onServiceNameChange($event)"
                                                 name='selectedCarrierService' type="text" pInputText class="form-control" maxlength="50"
                                                 [disabled]="disableAllFieldsFlag" inputFocus/>
                                         </div>

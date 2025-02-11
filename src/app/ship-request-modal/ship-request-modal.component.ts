@@ -874,22 +874,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
         //   carrierEmail: item?.Address?.Email || '',
         //   carrierPhone: item?.Address?.Phone || '',
         // }));
-        this.freightQuoteDataBind = this.freightQuoteCarrierData
-        .filter((item: any) => item.IsFreightApproval) // Filter out items with IsFreightApproval as false
-        .map((item: any) => ({
-          CarrierName: item.CarrierName,
-          IsFreightApproval: item.IsFreightApproval,
-          carrierEmail: item?.Address?.Email || [''],
-          carrierPhone: item?.Address?.Phone || '',
-          totalfreightcost: item.totalfreightcost || '', // Ensure totalfreightcost exists in the item
-          quoteStatus: item.quotestatus || 'Open', 
-          emailStatus: "Pending", 
-          customerApprovedPdfUrl : "",
-          shipperApprovedPdfUrl : "",      // Default quoteStatus if not present
-          feedback: this.feedback                       // Add feedback
-        }));
-        
-      
+        this.loadFreightQuoteCarrierData();
         // console.log('Filtered data:', this.freightQuoteDataBind);
 
         // console.log('Received data:', this.freightQuoteDataBind);
@@ -900,6 +885,23 @@ export class ShipRequestModalComponent implements AfterContentInit {
       console.log(this.specialServicescheckboxes)
     }
 
+  }
+
+  loadFreightQuoteCarrierData(){
+    this.freightQuoteDataBind = this.freightQuoteCarrierData
+    .filter((item: any) => item.IsFreightApproval) // Filter out items with IsFreightApproval as false
+    .map((item: any) => ({
+      CarrierName: item.CarrierName,
+      IsFreightApproval: item.IsFreightApproval,
+      carrierEmail: item?.Address?.Email || [''],
+      carrierPhone: item?.Address?.Phone || '',
+      totalfreightcost: item.totalfreightcost || '', // Ensure totalfreightcost exists in the item
+      quoteStatus: item.quotestatus || 'Open', 
+      emailStatus: "Pending", 
+      customerApprovedPdfUrl : "",
+      shipperApprovedPdfUrl : "",      // Default quoteStatus if not present
+      feedback: this.feedback                       // Add feedback
+    }));
   }
 
   receiveData(data: any) {
@@ -4360,9 +4362,13 @@ let printer = this.loadPrinterFromLocalStorage();
         // console.log('products', this.products);
         if (this.shipment.HeaderInfo.DocumentType === 'Freight Quote Order') {
           this.specialServicescheckboxes = this.shipment.SpecialServices;
-          this.freightQuoteDataBind = this.shipment.freightQuoteData;
+          if (this.shipment.freightQuoteData){
+            this.freightQuoteDataBind = this.shipment.freightQuoteData;
+          }
+          else{
+            this.loadFreightQuoteCarrierData();
+          }
           this.shipment.HeaderInfo.QuoteStatus = 'Open';
-    
         }
         var cchip = JSON.stringify(this.shipment);
         this.clearShip = JSON.parse(cchip);
@@ -5448,5 +5454,15 @@ this.updateEmailStatus();
   // Update the feedback without triggering re-render of attachment
   onFeedbackChange(value: string): void {
     this.shipperFeedback = value;
+  }
+  
+  onServiceNameChange(event: any) {
+    const regex = /^[a-zA-Z0-9 ]*$/;
+    if (!regex.test(event.target.value)) {
+      event.target.value = event.target.value.replace(/[^a-zA-Z0-9 ]/g, '');
+      this.shipment.CarrierDetails.ServiceName = event.target.value;
+    } else {
+      this.shipment.CarrierDetails.ServiceName = event.target.value;
+    }
   }
 }

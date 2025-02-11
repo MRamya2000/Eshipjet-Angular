@@ -19,7 +19,12 @@
         <tr  style="cursor: pointer;" (click)="callParentView(rowData)">
           <td *ngIf="snoFlag">{{ i + 1 }}</td>
           <td *ngFor="let col of columns">
-                {{ getValueFromPath(rowData, col.fieldName) | translate }}
+            <ng-container *ngIf="col?.fieldType =='Date'">
+              {{ getValueFromPath(rowData, col.fieldName) | date: 'MM/dd/yyyy' }}
+            </ng-container>
+            <ng-container *ngIf="col?.fieldType !='Date'">
+              {{ getValueFromPath(rowData, col.fieldName) | translate }}
+            </ng-container>
           </td>
         </tr>
       </ng-template>
