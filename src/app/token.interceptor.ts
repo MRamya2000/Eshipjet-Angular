@@ -5,8 +5,8 @@ import { finalize, catchError } from 'rxjs/operators';
 import { LoadingService } from './services/loading-service.service';
 import { MessageService } from 'primeng/api';
 import { Router } from '@angular/router';
-import { environment } from 'src/environments/environment';
 import { UserDataService } from './services/user-data.service';
+import { environment } from 'src/environments/environment';
 
 @Injectable()
 export class TokenInterceptor implements HttpInterceptor {

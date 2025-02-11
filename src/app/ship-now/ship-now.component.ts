@@ -981,6 +981,28 @@ console.log(response);
           this.loaderService.updateLoaderText('Please wait....');
           // Optionally show a success message or handle the response
           // this.warningPopup.showWarning('Shipment processed successfully!');
+          let baseurl = "https://eshipjetsatge.blob.core.windows.net/shipping-labels/";
+
+          let labelUrls = response.shippingDocuments
+    .filter(item => item.contentType === "Label")
+    .map(item => {
+        // Check if docName is a full URL
+        if (item.docName.startsWith("http://") || item.docName.startsWith("https://")) {
+            return item.docName; // Return full URL as is
+        } else {
+            return baseurl + item.docName; // Append base URL to partial path
+        }
+    });
+
+console.log(labelUrls);
+let getLabelURL = labelUrls[0];
+let printer = this.loadPrinterFromLocalStorage();
+            let payload = {
+              "printerName": printer,    // The name of the printer (as listed by the system)
+              "fileUrl": getLabelURL, // The URL of the file to be printed    // Print type (e.g., "Normal", "Label", etc.)
+            }            
+            this.sendPrintRequest(payload);
+
         });
         // this.warningPopup.showWarning('Shipment processed successfully!');
         // window.location.reload(); // Refresh the component or reload the page

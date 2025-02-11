@@ -6,6 +6,7 @@ import { SharedPdfService } from 'src/app/shared/shared-pdf.service';
 import * as pdfjsLib from 'pdfjs-dist';
 import * as PDFJS from 'pdfjs-dist';
 import { NgxGalleryImage, NgxGalleryOptions } from '@kolkov/ngx-gallery';
+import { PrintserviceService } from 'src/app/shared/printservice.service';
 
 @Component({
   selector: 'app-documents',
@@ -18,7 +19,7 @@ phW: any;
 phH: any;
 phWe: any;
 base64Image: any;
-  constructor(private sanitizer: DomSanitizer,private storageService: StorageService,private sharedPdfService: SharedPdfService,
+  constructor(private sanitizer: DomSanitizer,private storageService: StorageService,private sharedPdfService: SharedPdfService,private printService : PrintserviceService
     
 
 
@@ -348,11 +349,34 @@ isImageDialogVisible: boolean = false; // Controls the visibility of the image d
 printDocument() {
   // const pdfData = this.sharedPdfService.getPdfData();
 }
-
+DefaultPrinter : any;
+loadPrinterFromLocalStorage(): void {
+  this.DefaultPrinter = localStorage.getItem('defaultPrinter') || "";
+  console.log("this.DefaultPrinter",this.DefaultPrinter);
+  return  this.DefaultPrinter;
+  // if (savedPrinterId) {
+  //   // Find the printer that matches the saved deviceId
+  //   this.DefaultPrinter = this.printers.find(printer => printer.deviceId === savedPrinterId) || null;
+  // }
+}
 async printPDF(pdfUrlData) {
   console.log(pdfUrlData);
+  if(pdfUrlData?.contentType === 'Label')
+  {
+    let getLabelURL = pdfUrlData?.docName;
+    let printer = this.loadPrinterFromLocalStorage();
+                let payload = {
+                  "printerName": printer,    // The name of the printer (as listed by the system)
+                  "fileUrl": getLabelURL, // The URL of the file to be printed    // Print type (e.g., "Normal", "Label", etc.)
+                }            
+                this.sendPrintRequest(payload);
+                return;
+  }
   const baseUrl = this.sharedPdfService.getBaseUrl();
-  let finalUrl = `${baseUrl}${pdfUrlData.docName}`;
+  const isAbsoluteUrl = pdfUrlData.docName.startsWith('http://') || pdfUrlData.docName.startsWith('https://');
+  
+  // If it's an absolute URL, use it directly; otherwise, append the base URL
+  let finalUrl = isAbsoluteUrl ? pdfUrlData.docName : `${baseUrl}${pdfUrlData.docName}`;
   const fileExtension = finalUrl.split('.').pop()?.toLowerCase();
 
   
@@ -411,6 +435,15 @@ async printPDF(pdfUrlData) {
     console.error('Unsupported file format');
   }
 }
+
+sendPrintRequest(printData: any) {
+  this.printService.printDocument(printData).subscribe(response => {
+    console.log('Print job sent successfully:', response);
+  }, error => {
+    console.error('Error during print operation:', error);
+  });
+}
+
 
 
 

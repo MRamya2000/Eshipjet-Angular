@@ -1398,6 +1398,12 @@ export class BatchShippingComponent {
               this.shippedRecordsCount = shippedCount;
               this.cancelledRecordsCount = cancelledCount; // Add this property to track shipped count
               this.isDataLoaded = true;
+                    this.documentCountList = {
+        totalRecords: this.totalRecords || 0,
+        openRecords: this.openRecordsCount || 0,
+        shippedRecords: this.shippedRecordsCount || 0,
+        cancelledRecords: this.cancelledRecordsCount || 0,
+      };
     }
        // Filter out records that do not have a BatchID in HeaderInfo
 

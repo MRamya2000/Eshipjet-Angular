@@ -18,7 +18,7 @@ import { ShippingChargesService } from 'src/app/services/shipping-charges.servic
 import { UserDataService } from 'src/app/services/user-data.service';
 import { BehaviorSubject } from 'rxjs';
 import { LoadingService } from 'src/app/services/loading-service.service';
-import { environment } from 'src/environments/environment.dev';
+import { environment } from 'src/environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { retry } from 'rxjs';
 interface Product {
