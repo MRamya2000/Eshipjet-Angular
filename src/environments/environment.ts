@@ -19,10 +19,17 @@ export const environment = {
     },
     Local: {
       serviceapiUrl: 'http://localhost:3000',
-      erpapiurl: 'https://eshipjet-stg-erp-fjeya6gbdzaqczdp.francecentral-01.azurewebsites.net',
-      scpapiurl: 'https://carrier-api-v1.eshipjet.site',
+      erpapiurl: 'http://localhost:3200',
+      scpapiurl: 'http://localhost:5001',
       env:'local',
       frontBaseUrl : "http://localhost:4200"
+    },
+    DriveMedical: {
+      serviceapiUrl: 'https://drivemedical-service-api-v1.eshipjet.site',
+      erpapiurl: 'https://eshipjet-demo-erp-f9hjghb6cdcwahf5.francecentral-01.azurewebsites.net',
+      scpapiurl: 'https://drivemedical-carrier-api-v1.eshipjet.site',
+      env:'DriveMedical',
+      frontBaseUrl : "https://drivemedical.eshipjet.site"
     },
     
   },
@@ -35,7 +42,7 @@ export const environment = {
   get scpapiurl() {
     return this.config[this.currentEnv].scpapiurl;
   },
-  get shippingLabelBaseUrl() {
+get shippingLabelBaseUrl() {
     return this.config[this.currentEnv].shippingLabelBaseUrl;
   },
   get env() {
@@ -44,5 +51,6 @@ export const environment = {
   get frontBaseUrl() {
     return this.config[this.currentEnv].frontBaseUrl;
   },
+  selectOnFocusEnabled: true,  // Add this toggle for enabling/disabling the directive
 };
 

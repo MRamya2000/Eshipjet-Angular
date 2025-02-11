@@ -40,7 +40,7 @@ import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
 import { ThemeService } from 'src/app/theme.service';
 import { CookieService } from 'ngx-cookie-service';
 import { HttpClient } from '@angular/common/http';
-import { environment } from 'src/environments/environment.dev';
+import { environment } from 'src/environments/environment';
 
 (pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 interface ModuleConfig {
@@ -2363,6 +2363,7 @@ additionalInfo: string = ''; // For storing the input value
 //   });
 // }
 async shipBatchNow() {
+  this.displayNotesDialog = false;
   try {
       const packingResponses: any = await Promise.all(
           this.sendFilteredData.map(async (shipmentData) => {
