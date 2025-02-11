@@ -23,7 +23,7 @@
   </span>
 </p>
 
-<p-sidebar position="right" [dismissible]="false" [style]="{'width': '55%', 'height': '106vh'}" [showCloseIcon]="false"
+<p-sidebar position="right" [dismissible]="false" [style]="{'width': '55%', 'height': '106vh'}" [showCloseIcon]="false" (onHide)="closeSidebar()"
     showheader="false" [modal]="false" [(visible)]="displaySidebar">
     <ng-template pTemplate="header">
         <div class="siderbar-header-container">

@@ -643,6 +643,7 @@
   showHeader="false"
   [(visible)]="openRegisterFormDialog"
   styleClass="shipHistoryPopup"
+  (onHide)="handleSidebarHide()"
   class="company-sidebar">
   <ng-template pTemplate="header">
     <div #sidebarContent>

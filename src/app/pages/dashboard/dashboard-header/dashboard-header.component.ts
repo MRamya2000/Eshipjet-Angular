@@ -93,6 +93,7 @@ export class DashboardHeaderComponent implements OnInit {
   ];
   
   selectedConsolidationType: any = "carrierName";
+  copyShipmentFlag: boolean;
   getConsolidationLabel(value: string): string {
     const type = this.consolidationTypes.find(item => item.value === value);
     return type ? type.label : '';
@@ -726,11 +727,14 @@ export class DashboardHeaderComponent implements OnInit {
       this.form.get('selectedFilter')?.setValue(data?.orderType);
     }
     else{
-      this.searchId=data;
+      this.searchId=data?.type ? data?.docNo : data;
       this.form.get('searchTerm')?.setValue(data);
     }
    
     if(this.searchId){
+      if(data?.type){
+        this.copyShipmentFlag = true;
+      }
       this.dataSourceFromShipRequestFlag = true;
       this.searchFilter();
       this.rowDataFromShipRequest.setData('');
@@ -1149,6 +1153,13 @@ export class DashboardHeaderComponent implements OnInit {
             const value = this.form.get('selectedFilter')?.value;
             this.searchTerm = this.shipment.HeaderInfo.DocumentNumber;
             let status = this.shipment.HeaderInfo.Status;
+            if(this.copyShipmentFlag){
+              this.shipment.HeaderInfo.DocumentNumber = '';
+              this.searchTerm = '';
+              this.form.get('searchTerm')?.setValue('');
+              status = 'Open';
+              delete this.shipment.shipment_id;
+            }
             if(status === "Shipped")
             {
               this.sharedService.setSelectedTab(3);

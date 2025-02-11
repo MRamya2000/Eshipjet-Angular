@@ -245,7 +245,7 @@
 </p-sidebar>
 
 
-<p-sidebar position="right" [dismissible]="false" [style]="{'width': '45%', 'height': '97.5vh', 'margin-top':'-5rem'}"
+<p-sidebar position="right" [dismissible]="false" [style]="{'width': '45%', 'height': '97.5vh', 'margin-top':'-5rem'}" (onHide)="closeSidebar()"
   [showCloseIcon]="false" [modal]="false" [(visible)]="costCenterImport">
   <app-warning-popup></app-warning-popup>
   <ng-template pTemplate="header">

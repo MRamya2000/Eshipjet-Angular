@@ -165,7 +165,7 @@
   </div>
 
 
-  <p-sidebar position="right" [dismissible]="false" [style]="{'width': '35%', 'height': '101vh', 'margin-top': '-5rem'}" 
+  <p-sidebar position="right" [dismissible]="false" [style]="{'width': '35%', 'height': '101vh', 'margin-top': '-5rem'}" (onHide)="closeSidebar()"
   [showCloseIcon]="false" showheader="false" [modal]="false" [(visible)]="displaySidebarNotes">
 
 <!-- <ng-template pTemplate="header">

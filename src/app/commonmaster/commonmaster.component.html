@@ -130,7 +130,7 @@ class="view-image-trigger"
 <p-sidebar position="right" 
   [dismissible]="false" 
   [style]="{'width': '45%', 'height': '97.5vh', 'margin-top':'-5rem'}"  
-  [showCloseIcon]="false" 
+  [showCloseIcon]="false" (onHide)="closeSidebar()"
   [modal]="false" 
   [(visible)]="costCenterImport">
   <app-warning-popup></app-warning-popup>
