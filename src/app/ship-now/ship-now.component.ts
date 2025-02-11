@@ -1470,6 +1470,7 @@ console.log(response);
   }
 
   async onFreightShopClick() {
+    this.loaderService.updateLoaderText('Please wait....');
     const dashboardData = this.dashboardHeaderComponent.getFormValues();
     const shipToFromData = this.shipToFromComponent.getFormValues();
     const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
@@ -2088,6 +2089,7 @@ private updateMinFreight() {
         COUNTRY: shipToFromData?.ShipTo?.COUNTRY ?? null,
         PHONE: shipToFromData?.ShipTo?.PHONE ?? null,
         EMAIL: shipToFromData?.ShipTo?.EMAIL ?? null,
+        AddressType: shipToFromData?.ShipFrom?.AddressType ?? null,
         TAXID: null,
         VAT: null,
         EORI: null,
@@ -2105,6 +2107,7 @@ private updateMinFreight() {
         COUNTRY: shipToFromData?.ShipTo?.COUNTRY ?? null,
         PHONE: shipToFromData?.ShipTo?.PHONE ?? null,
         EMAIL: shipToFromData?.ShipTo?.EMAIL ?? null,
+        AddressType: shipToFromData?.ShipFrom?.AddressType ?? null,
         TAXID: null,
         VAT: null,
         EORI: null,
@@ -2274,6 +2277,7 @@ private updateMinFreight() {
       COUNTRY: shipToFromData?.ShipFrom?.COUNTRY ?? null,
       PHONE: shipToFromData?.ShipFrom?.PHONE ?? null,
       EMAIL: shipToFromData?.ShipFrom?.EMAIL ?? null,
+      AddressType: shipToFromData?.ShipFrom?.AddressType ?? null,
       TAXID: null,
       VAT: null,
       EORI: null,
@@ -2298,6 +2302,7 @@ private updateMinFreight() {
       VAT: null,
       EORI: null,
       LocationType: null,
+      AddressType: shipToFromData?.ShipFrom?.AddressType ?? null,
     }
     payload = { ...payload, CarrierDetails, ShipFrom,Shipper };
     if (this.autoPackEnabled && !saveShipmentFlag) {

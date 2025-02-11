@@ -139,6 +139,7 @@ export class ShipToFromComponent {
         ADDRESS_LINE1: '',
         ADDRESS_LINE2: '',
         ADDRESS_LINE3: '',
+        AddressType:'',
         CITY: '',
         STATE: '',
         ZIPCODE: '',
@@ -152,6 +153,7 @@ export class ShipToFromComponent {
         ADDRESS_LINE1: '',
         ADDRESS_LINE2: '',
         ADDRESS_LINE3: '',
+        AddressType: '',
         CITY: '',
         STATE: '',
         ZIPCODE: '',
@@ -185,7 +187,8 @@ export class ShipToFromComponent {
           ZIPCODE: shipFromLocation.ZipCode,
           COUNTRY: shipFromLocation.Country,
           PHONE: shipFromLocation.Phone,
-          EMAIL: shipFromLocation.Email
+          EMAIL: shipFromLocation.Email,
+          AddressType: shipFromLocation?.AddressType || ''
         }
 
         // Map the location data to your form fields
@@ -282,8 +285,8 @@ export class ShipToFromComponent {
           ZIPCODE: shipFromLocation.ZIPCODE,
           ADDRESS_LINE1: shipFromLocation.ADDRESS_LINE1,
           ADDRESS_LINE2: shipFromLocation.ADDRESS_LINE2 || '',
-          ADDRESS_LINE3: shipFromLocation.ADDRESS_LINE3 || ''
-        };
+          ADDRESS_LINE3: shipFromLocation.ADDRESS_LINE3 || '',
+          AddressType: shipFromLocation?.AddressType || ''        };
       } else {
       }
 

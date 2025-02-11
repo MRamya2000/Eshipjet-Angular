@@ -590,4 +590,14 @@ onFreightChange(){
 
     });
   }
+
+  onServiceNameChange(event: any) {
+    const regex = /^[a-zA-Z0-9 ]*$/;
+    if (!regex.test(event.target.value)) {
+      event.target.value = event.target.value.replace(/[^a-zA-Z0-9 ]/g, '');
+      this.shipment.CarrierDetails.ServiceName = event.target.value;
+    } else {
+      this.shipment.CarrierDetails.ServiceName = event.target.value;
+    }
+  }
 }

@@ -135,7 +135,7 @@
                                         <h4 class="mb-0">{{"Shipment History" | translate }}</h4>
                                     </div>
                                     <div class="close-icon-container-small"  (click)="history_Dialog = false">
-                                      <img src="../../../../assets/images/close-icon.png"  class="close-icon-tag"     />
+                                      <img src="../../../../assets/images/close-icon.png"  class="close-icon-tag"/>
                                   </div>
                                 </div>
                             </div>
@@ -354,7 +354,7 @@
                   <div class="search-container w-100">
                     <!-- Search Input Field -->
                     <input #cursorFocus type="text" (keyup.enter)="getOpenOrders()" (ngModelChange)="trimInput()" [(ngModel)]="additionalInfo" placeholder="Scan or Enter Shipment ID or Cons ID"
-                      class="p-inputtext p-component" (keyup.enter)="getOpenOrders()" inputFocus/>
+                      class="p-inputtext p-component" inputFocus/>
             
                     <!-- Search Icon to Trigger Popup -->
                     <i class="pi pi-search search-icon" (click)="openDialog()">
