@@ -38,13 +38,29 @@ export class AppComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     private swUpdate: SwUpdate
   ) {
-    if (this.swUpdate.isEnabled) {
-      this.swUpdate.versionUpdates.subscribe(() => {
-        if (confirm('A new version is available. Reload to update?')) {
-          window.location.reload();
-        }
-      });
-    }
+    // if (this.swUpdate.isEnabled) {
+    //   this.swUpdate.versionUpdates.subscribe(() => {
+    //     const newVersion = Date.now().toString(); // Generate a unique version identifier
+    
+    //     // Retrieve the last stored version
+    //     const storedVersion = localStorage.getItem('appUpdated');
+    
+    //     if (storedVersion !== newVersion) {
+    //       if (confirm('A new version is available. Reload to update?')) {
+    //         localStorage.setItem('appUpdated', newVersion); // Store the version to prevent multiple prompts
+    
+    //         if (this.swUpdate.isEnabled) {
+    //           this.swUpdate.activateUpdate().then(() => {
+    //             location.reload(); // Hard reload
+    //           });
+    //         } else {
+    //           location.reload();
+    //         }
+    //       }
+    //     }
+    //   });
+    // }
+    
     setTimeout(() => {
       this.isLoading$ = this.loadingService.loading$;
     this.loadingService.updateLoaderText(

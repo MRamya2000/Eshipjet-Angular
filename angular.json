@@ -81,6 +81,32 @@
           },
           "configurations": {
             "production": {
+              "sourceMap": {
+    "scripts": true,
+    "styles": true,
+    "vendor": true
+  },
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.ts"
+                }
+              ],
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "12mb",
+                  "maximumError": "12mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "12mb",
+                  "maximumError": "12mb"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
