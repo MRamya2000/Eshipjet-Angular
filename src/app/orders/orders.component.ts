@@ -336,6 +336,29 @@ export class OrdersComponent {
       state: { data: JSON.stringify(shipment) },
     });
   }
+
+  
+  copyShipNow(shipment) {
+    shipment.isFooterEnabled = false;
+    if(shipment.HeaderInfo.DocumentType.startsWith('SAP')){
+      this.rowDataService.setData(
+        {'orderType':shipment.HeaderInfo.DocumentType,
+          'FeederSystem': shipment.HeaderInfo.FeederSystem,
+          'docNo': shipment.HeaderInfo.DocumentNumber,
+          'type': 'copy'
+        }
+      );
+    }else{
+    this.rowDataService.setData({
+      'docNo': shipment.HeaderInfo.DocumentNumber,
+      'type': 'copy'
+      });
+    };
+    this.rowDataService.setShipFromData(shipment);
+    this.router.navigate(['/home/shipnow'], {
+      state: { data: JSON.stringify(shipment) },
+    });
+  }
   
   ngOnInit(): void {
     // this.locationData = this.storageService.getItem('data');
@@ -717,7 +740,7 @@ export class OrdersComponent {
       {
         label: 'Copy',
         command: () => {
-          this.viewShipNow(shipment);
+          this.copyShipNow(shipment);
         },
       },
     

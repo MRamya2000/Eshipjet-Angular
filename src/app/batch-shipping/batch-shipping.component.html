@@ -169,7 +169,7 @@
 
 
 <!-- <p-sidebar position="right" [modal]="true" [(visible)]="displaySidebar"> -->
-  <p-sidebar position="right"  [dismissible]="false" [style]="{'width': '65%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false" [(visible)]="displaySidebar">
+  <p-sidebar position="right" (onHide)="closeSidebar()" [dismissible]="false" [style]="{'width': '65%', 'height': '101vh','margin-top':'-5rem'}"  [showCloseIcon]="false" showheader="false" [modal]="false" [(visible)]="displaySidebar">
     <ng-template pTemplate="header">
       <span style="padding: 11px" class="font-semibold text-xl">ShipperCopilot™ Tracking ID - {{ filterShipment?.trackingNumber }}</span>
       <button
@@ -284,7 +284,7 @@
   [dismissible]="false" 
   [style]="{'width': '45%', 'height': '97.5vh', 'margin-top':'-5rem'}"  
   [showCloseIcon]="false" 
-  [modal]="false" 
+  [modal]="false" (onHide)="closeSidebar()"
   [(visible)]="batchShipment">
   <app-warning-popup></app-warning-popup>
   <ng-template pTemplate="header">

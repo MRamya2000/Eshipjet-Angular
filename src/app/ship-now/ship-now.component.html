@@ -135,7 +135,7 @@
   </footer>
 
 <!-- FreightShop side bar start-->
-<p-sidebar [(visible)]="FreightShop_dialog" [showCloseIcon]="false" showheader="false" [modal]="false"
+<p-sidebar [(visible)]="FreightShop_dialog" [showCloseIcon]="false" showheader="false" [modal]="false" (onHide)="closeFreightModal()"
     [baseZIndex]="1000" position="right" [style]="{'width': '55%', 'height': '100vh','overflow':'hidden !important'}" styleClass="shipHistoryPopup">
 
     <ng-template pTemplate="header">

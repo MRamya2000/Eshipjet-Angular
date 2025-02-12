@@ -876,7 +876,7 @@
     </div>
 </p-overlayPanel>
 
-<p-sidebar [(visible)]="displaybuyPopup" [showCloseIcon]="false" showheader="false" [modal]="false" [baseZIndex]="10000"
+<p-sidebar [(visible)]="displaybuyPopup" [showCloseIcon]="false" showheader="false" [modal]="false" [baseZIndex]="10000" (onHide)="closeDisplayBuyPopup()"
     position="right" [style]="{'width': '45%', 'height': '100vh','padding-top':'0px'}" styleClass="shipHistoryPopup">
     <ng-template pTemplate="header">
         <div #sidebarContent>
@@ -980,7 +980,7 @@
     </div>
 </p-sidebar>
 
-<p-sidebar [(visible)]="FreightShop_dialog" [showCloseIcon]="false" showheader="false" [modal]="false"
+<p-sidebar [(visible)]="FreightShop_dialog" [showCloseIcon]="false" showheader="false" [modal]="false" (onHide)="closeFreightModal()"
     [baseZIndex]="1000" position="right" [style]="{'width': '55%', 'height': '100vh','overflow':'hidden !important'}" styleClass="shipHistoryPopup">
 
     <ng-template pTemplate="header">
@@ -1132,7 +1132,7 @@
 
 
 
-<p-sidebar [(visible)]="displayLabel" [showCloseIcon]="false" showheader="false" [modal]="false"
+<p-sidebar [(visible)]="displayLabel" [showCloseIcon]="false" showheader="false" [modal]="false" (onHide)="refreshpage()"
     [baseZIndex]="9999999999999" position="right" [style]="{'width': '35%', 'height': '100vh'}"
     styleClass="shipHistoryPopup">
 

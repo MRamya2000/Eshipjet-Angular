@@ -4390,11 +4390,18 @@ let printer = this.loadPrinterFromLocalStorage();
           this.shipment.Packages = [];
           this.shipment.InternationalDetails = [];
           this.docNoDisplayFlag = false;
+          this.loadFreightQuoteCarrierData();
           delete this.shipment?.id;
           delete this.shipment?.HeaderInfo?.DocumentNumber;
           delete this.shipment?.shippingCharges;
           delete this.shipment?.shippingDocuments;
           delete this.shipment?.Notes;
+          delete this.shipment?.emailType;
+          delete this.shipment?.freightQuoteData;
+          delete this.shipment?.CreatedDate;
+          delete this.shipment?.HeaderInfo?.QuoteStatus;
+          delete this.shipment?.HeaderInfo?.Status;
+
         }
         else if (this.parameterId > -1) {
           this.saveBtnFlag = false;

@@ -276,8 +276,8 @@ export class TrackScreenComponent {
  ngOnChanges(changes: SimpleChanges): void {
   if (changes['shipment'] && changes['shipment'].currentValue) { 
     this.trackDetails = [];
-    this.shipment.HeaderInfo.LocationName = this.locationDetails.find(item => item?.LocationId ==  this.shipment?.HeaderInfo?.Location)?.LocationName;
-    this.shipment.ServiceName = this.carrierServices.find(item => item?.ServiceCode ==  this.shipment?.CarrierDetails?.ServiceName)?.ServiceName;
+    this.shipment.HeaderInfo.LocationName = this.locationDetails?.find(item => item?.LocationId ==  this.shipment?.HeaderInfo?.Location)?.LocationName;
+    this.shipment.ServiceName = this.carrierServices?.find(item => item?.ServiceCode ==  this.shipment?.CarrierDetails?.ServiceName)?.ServiceName;
     this.shipment?.Packages?.forEach(item=>{
       const data = JSON.parse(JSON.stringify((this.shipment)));
       data.Packages = item;

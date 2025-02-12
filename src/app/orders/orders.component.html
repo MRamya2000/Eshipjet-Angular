@@ -230,7 +230,7 @@
     </ng-template>
   </p-sidebar>
 
-  <p-sidebar position="right" [dismissible]="false" [style]="{'width': '55%', 'height': '101vh','margin-top':'-4rem'}"
+  <p-sidebar position="right" [dismissible]="false" [style]="{'width': '55%', 'height': '101vh','margin-top':'-4rem'}" (onHide)="closeSidebar()"
     [showCloseIcon]="false" showheader="false" [modal]="false" [(visible)]="displaySidebar">
     <ng-template pTemplate="header">
       <div class="siderbar-header-container">
