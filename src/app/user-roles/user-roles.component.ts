@@ -311,6 +311,7 @@ export class UserRolesComponent implements OnInit {
           'CarrierCatalog': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 4, 'headerName': 'Carrier Catalog' },
           'carrierconfiguration': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 5, 'headerName': 'Carrier Accounts' },
           'products': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 6, 'headerName': 'Products' },
+          'dangerousgoods': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 6, 'headerName': 'Dangerous Goods' },
           'packagetypes': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 7, 'headerName': 'Package Types' },
           'ThirdParty': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 8, 'headerName': 'Third Party' },
           'CompanySettings': { 'viewAccess': false, 'writeAccess': false, 'orderFlow': 9, 'headerName': 'Company Settings' },

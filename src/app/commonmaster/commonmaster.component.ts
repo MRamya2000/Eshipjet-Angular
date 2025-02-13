@@ -35,6 +35,7 @@ import {addressBookMaster} from '../masters-json-data/addressBookMaster';
 import {trackingRangeMaster} from '../masters-json-data/trackingRangeMaster'
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
+import { dangerousGoodsMaster } from '../masters-json-data/dangerousGoods';
 
 
 interface ModuleConfig {  
@@ -71,6 +72,7 @@ export class CommonMasterComponent {
     costCenterMaster,
     addressBookMaster,
     trackingRangeMaster,
+    dangerousGoodsMaster
   };
   currentMaster:any = {}
   ConfigKey=this.currentMaster?.configKey;
