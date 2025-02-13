@@ -32,6 +32,7 @@ import { TranslatePipe } from '../common/pipes/translate.pipe';
 import { environment } from 'src/environments/environment';
 import { PrintserviceService } from '../shared/printservice.service';
 import { ConfigService } from '../services/config.service';
+import { AddressService } from '../shared/address.service';
 
 declare var Razorpay: any; // Declare Razorpay globally
 
@@ -631,6 +632,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     private configService : ConfigService,
     private userContexts : UserDataService,
     private http : HttpClient,
+    private addressService: AddressService
 
   ) {
    
@@ -648,6 +650,126 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }, error => {
       console.error('Error fetching printers:', error);
     });
+  }
+  selectAddress(suggestion: any) {
+    if (!suggestion) {
+      console.log("No address selected.");
+      return;
+    }
+  
+    console.log("Selected Suggestion:", suggestion);
+  
+    // Extract structured address parts
+    const addressParts = suggestion.display_name.split(',').map(part => part.trim());
+  
+    // Determine important address elements
+    const totalParts = addressParts.length;
+    const extractedCountry = addressParts[totalParts - 1]; // Last part is usually the country
+    const zipCode = totalParts >= 2 ? addressParts[totalParts - 2] : '';
+    const state = totalParts >= 3 ? addressParts[totalParts - 3] : '';
+    const city = totalParts >= 4 ? addressParts[totalParts - 4] : '';
+    const addressLine2 = totalParts >= 5 ? addressParts[totalParts - 5] : '';
+    
+    // Address Line 1 (Excluding City, State, ZIP, and Country)
+    const filteredAddressParts = addressParts.slice(0, totalParts - 5);
+    const addressLine1 = filteredAddressParts.join(', '); // Join remaining parts for Address Line 1
+  
+    // Assign values to shipment object
+    this.shipment.ShipFrom.ADDRESS_LINE1 = addressLine1 || ''; 
+    this.shipment.ShipFrom.ADDRESS_LINE2 = addressLine2 || '';
+    this.shipment.ShipFrom.CITY = city || '';
+    this.shipment.ShipFrom.STATE = state || '';
+    this.shipment.ShipFrom.ZIPCODE = zipCode || '';
+  
+    // Country Mapping
+    const countryObject = this.countries.find(c => c.label === extractedCountry);
+    this.shipment.ShipFrom.COUNTRY =countryObject?.value;
+  
+    console.log("Mapped Full Address:", this.shipment.ShipFrom.ADDRESS_LINE1);
+    console.log("Extracted Address Line 2:", this.shipment.ShipFrom.ADDRESS_LINE2);
+    console.log("Extracted City:", this.shipment.ShipFrom.CITY);
+    console.log("Extracted State:", this.shipment.ShipFrom.STATE);
+    console.log("Extracted ZIP:", this.shipment.ShipFrom.ZIPCODE);
+    console.log("Extracted Country:", this.shipment.ShipFrom.COUNTRY);
+    this.shipment.ShipTo.AddressType = "commercial"
+
+    // Clear suggestions list
+    this.suggestions = [];
+  }
+  
+  selectAddressShipTo(suggestion: any) {
+    if (!suggestion) {
+      console.log("No address selected.");
+      return;
+    }
+  
+    console.log("Selected Suggestion:", suggestion);
+  
+    // Extract structured address parts
+    const addressParts = suggestion.display_name.split(',').map(part => part.trim());
+  
+    // Determine important address elements
+    const totalParts = addressParts.length;
+    const extractedCountry = addressParts[totalParts - 1]; // Last part is usually the country
+    const zipCode = totalParts >= 2 ? addressParts[totalParts - 2] : '';
+    const state = totalParts >= 3 ? addressParts[totalParts - 3] : '';
+    const city = totalParts >= 4 ? addressParts[totalParts - 4] : '';
+    const addressLine2 = totalParts >= 5 ? addressParts[totalParts - 5] : '';
+    
+    // Address Line 1 (Excluding City, State, ZIP, and Country)
+    const filteredAddressParts = addressParts.slice(0, totalParts - 5);
+    const addressLine1 = filteredAddressParts.join(', '); // Join remaining parts for Address Line 1
+    const typeMapping = {
+      'Residential': 'residential',
+      'Commercial': 'commercial',
+    };
+
+    // Assign values to shipment object
+    this.shipment.ShipTo.ADDRESS_LINE1 = addressLine1 || ''; 
+    this.shipment.ShipTo.ADDRESS_LINE2 = addressLine2 || '';
+    this.shipment.ShipTo.CITY = city || '';
+    this.shipment.ShipTo.STATE = state || '';
+    this.shipment.ShipTo.ZIPCODE = zipCode || '';
+    this.shipment.ShipTo.AddressType =  typeMapping[0] || ''; 
+    this.shipment.ShipTo.ADDRESS_TYPE =  "commercial"; 
+
+    
+  
+
+    const countryObject = this.countries.find(c => c.label === extractedCountry);
+    this.shipment.ShipTo.COUNTRY = countryObject?.value;
+  
+    console.log("Mapped Full Address:", this.shipment.ShipFrom.ADDRESS_LINE1);
+    console.log("Extracted Address Line 2:", this.shipment.ShipFrom.ADDRESS_LINE2);
+    console.log("Extracted City:", this.shipment.ShipFrom.CITY);
+    console.log("Extracted State:", this.shipment.ShipFrom.STATE);
+    console.log("Extracted ZIP:", this.shipment.ShipFrom.ZIPCODE);
+    console.log("Extracted Country:", this.shipment.ShipFrom.COUNTRY);
+  
+    // Clear suggestions list
+    this.suggestions = [];
+  }
+  
+  
+  
+  onAddressInput() {
+    if (this.shipment.ShipFrom.ADDRESS_LINE1.length  > 3) {
+      this.addressService.getAddressPredictions(this.shipment.ShipFrom.ADDRESS_LINE1).subscribe((data) => {
+        this.suggestions = data;
+      });
+    } else {
+      this.suggestions = [];
+    }
+  }
+
+  onAddressInputShipTo() {
+    if (this.shipment.ShipFrom.ADDRESS_LINE1.length  > 3) {
+      this.addressService.getAddressPredictions(this.shipment.ShipFrom.ADDRESS_LINE1).subscribe((data) => {
+        this.suggestions = data;
+      });
+    } else {
+      this.suggestions = [];
+    }
   }
 
   setDefaultPrinter() {
