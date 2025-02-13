@@ -400,6 +400,13 @@ const routes: Routes = [
         data: { masterName: 'countriesMaster' }
       },
       {
+        path: 'dangerousgoods',
+        component: CommonMasterComponent,
+        pathMatch: 'full',
+        // canActivate: [RoleGuard],
+        data: { masterName: 'dangerousGoodsMaster' }
+      },
+      {
         path: 'trackingrange',
         component: CommonMasterComponent,
         pathMatch: 'full',
@@ -408,6 +415,7 @@ const routes: Routes = [
       },
       { path: 'freight-audit', loadChildren: () => import('./module/freight-audit/freight-audit.module').then(m => m.FreightAuditModule) },
       { path: 'freight-quote-orders', loadChildren: () => import('./module/freight-quote-order/freight-quote-order.module').then(m => m.FreightQuoteOrderModule) },
+     
 
       // {
       //   path: 'EFA',

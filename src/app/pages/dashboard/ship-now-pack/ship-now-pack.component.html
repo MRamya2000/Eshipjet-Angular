@@ -1082,19 +1082,49 @@
             </div>
           </div>
         </div>
-        <ng-container *ngIf="productDetails">
+        <!-- <ng-container *ngIf="productDetails">
           <div class="py-1 px-3">
             <div class="col-4" style="text-align: right">
               <input type="text" pInputText size="50" placeholder="Global Filter" [(ngModel)]="productSearchFilter" (input)="onProductSearchChange()"
                 style="width:auto">
             </div>
             <app-dialog-table [snoFlag]="true" [displayedData]="productDetails"
-              [sharedViewFunction]="selectProduct.bind(this)" [columns]="dialogColumns"></app-dialog-table>
+              [sharedViewFunction]="selectProduct.bind(this)" [columns]="dialogColumns"></app-dialog-table> -->
             <!-- Table with pagination and template reference variable #dt -->
-          </div>
+          <!-- </div>
 
-        </ng-container>
-      </p-dialog>
+        </ng-container> -->
+
+        <mat-tab-group>
+          <!-- Products Tab -->
+          <mat-tab label="Products">
+            <div *ngIf="productDetails">
+              <div class="py-1 px-3">
+                <div class="col-4" style="text-align: right">
+                  <input type="text" pInputText size="50" placeholder="Global Filter" [(ngModel)]="productSearchFilter"
+                    (input)="onProductSearchChange()" style="width:auto">
+                </div>
+                <app-dialog-table [snoFlag]="true" [displayedData]="productDetails"
+                  [sharedViewFunction]="selectProduct.bind(this)" [columns]="dialogColumns"></app-dialog-table>
+              </div>
+            </div>
+          </mat-tab>
+      
+          <!-- Dangerous Goods Tab -->
+          <mat-tab label="Dangerous Goods">
+            <div *ngIf="productDetails">
+              <div class="py-1 px-3">
+                <div class="col-4" style="text-align: right">
+                  <input type="text" pInputText size="50" placeholder="Global Filter" [(ngModel)]="productSearchFilter" (input)="onProductSearchChange()"
+                   style="width:auto">
+                </div>
+                <app-dialog-table [snoFlag]="true" [displayedData]="productDetails"
+                  [sharedViewFunction]="selectProduct.bind(this)" [columns]="dialogColumns"></app-dialog-table>
+              </div>
+            </div>
+          </mat-tab>
+        </mat-tab-group>
+      </p-dialog> 
 
       <p-dialog showHeader="false" [(visible)]="displayProductDetails" [modal]="true" [style]="{'width': '75%'}">
         <div class="dialog-header">

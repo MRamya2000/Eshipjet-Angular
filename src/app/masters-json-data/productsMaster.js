@@ -332,13 +332,6 @@ export const productsMaster = {
             optionValue: "value",
           },
           {
-            name: "Upload Image",
-            label: 'Upload Image',
-            type: "imageUpload",
-            optionLabel: "label",
-            optionValue: "value",
-          },
-          {
             name: "IsActive",
             label: 'Status',
             type: 'inputSwitch',
