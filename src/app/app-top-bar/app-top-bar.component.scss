@@ -1604,3 +1604,7 @@ background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC6
 .swal-popup-zindex {
   z-index: 1100001 !important; /* Higher than PrimeNG dialogs */
 }
+
+::ng-deep .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
+  background: #258f1d !important;
+}

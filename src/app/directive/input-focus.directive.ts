@@ -1,5 +1,5 @@
 import { Directive, HostListener } from '@angular/core';
-import { environment } from 'src/environments/environment.dev';
+import { environment } from 'src/environments/environment';
 
 @Directive({
   selector: '[inputFocus]'

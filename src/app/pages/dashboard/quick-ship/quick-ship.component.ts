@@ -40,7 +40,7 @@ import { ShipNowService } from 'src/app/services/ship-now/ship-now.service';
 import { ThemeService } from 'src/app/theme.service';
 import { CookieService } from 'ngx-cookie-service';
 import { HttpClient } from '@angular/common/http';
-import { environment } from 'src/environments/environment.dev';
+import { environment } from 'src/environments/environment';
 
 (pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 interface ModuleConfig {
@@ -320,6 +320,8 @@ export class QuickShipComponent implements AfterViewInit {
   currentTheme: string = 'dark'; // Default theme
   defaultLocationId: any;
   carrierServices: any;
+  shipRequestPayloadData: any;
+  consolidateId: any;
   constructor(
     private router: Router,
     private xfservice: ERPSHIPService,
@@ -2361,10 +2363,12 @@ additionalInfo: string = ''; // For storing the input value
 //   });
 // }
 async shipBatchNow() {
+  this.displayNotesDialog = false;
   try {
       const packingResponses: any = await Promise.all(
           this.sendFilteredData.map(async (shipmentData) => {
               console.log("Packing item for shipmentData:", shipmentData);
+              this.updateShipmentNotes("Packing item for shipmentData",shipmentData);
               const response = await this.packAllItems(shipmentData);
               console.log("Response for shipmentData:", shipmentData, response);
               return response;
@@ -2517,6 +2521,7 @@ async shipBatchNow() {
 
 async packAllItems(shipmentData) {
   const validProducts = shipmentData.Items;
+  this.updateShipmentNotes('Items Packed Successfully', shipmentData);
 
   // Check if there are no valid products
   if (!validProducts || validProducts.length === 0) {
@@ -2843,6 +2848,7 @@ async saveShippingResponseFailed(payload) {
     payload.shippingDocuments = [];
     payload.status = "Open";
     console.log("Final Payload", payload);
+    this.updateShipmentNotes(`Shipped Failed because ${error[0]}`, payload);
 
     const sdata = await lastValueFrom(this.xfservice.SaveShipment(payload));
 
@@ -2865,6 +2871,7 @@ async saveShippingResponseFailed(payload) {
 }
 
 async saveShippingResponse(payload) {
+  this.updateShipmentNotes('Shipped Successfully', payload);
   payload.HeaderInfo.Status = "Shipped";
   payload.isOpenStatus = false;
   try {
@@ -3112,7 +3119,7 @@ disableOpenBtn : boolean = false;
 //     this.disableOpenBtn = false;
 //   }
 // }
-sendFilteredData : any;
+sendFilteredData : any = [];
 // filterShipRequests() {
 //   console.log(this.shipRequests);
 
@@ -3201,9 +3208,11 @@ getOpenOrders()
     let payload = this.additionalInfo;
     this.xfservice.getOpenOrders(payload).subscribe((data) => {
      console.log(data?.[0]?.details.HeaderInfo.Status);
+     this.shipRequestPayloadData = data?.[0]?.details;
      let status = data?.[0]?.details.HeaderInfo.Status;
      let carrier = data?.[0]?.details.CarrierDetails.Carrier;
      this.notes = data?.[0]?.details.CarrierDetails.Note;
+     this.consolidateId = data?.[0]?.details.HeaderInfo.ConsolidationId;
 
      let ServiceName = data?.[0]?.details.CarrierDetails.ServiceName;
    
@@ -3229,18 +3238,19 @@ getOpenOrders()
            summary: 'Quick Ship',
            detail: 'Carrier and Service is not selected please choose Carrier and Service.',
          });
+        
          return;  // Exit if already processing
-       }
+       } 
        if(( this.notes &&  this.notes !== "") )
         {
         this.displayNotesDialog = true;
         this.sendFilteredData = [data?.[0]?.details]  ;
           return;  // Exit if already processing
         }
- 
      if(data.length > 0)
      {
-   
+        
+
      }
      else
      {
@@ -3270,11 +3280,14 @@ getOpenOrders()
      this.shipBatchNow()
     });
   }
-
 }
+
 isInputValid(): boolean {
   return this.additionalInfo.length >= 5;  // Set minimum character length (e.g., 3)
 }
+
+
+
 
 onEnter(): void {
   console.log('Enter key pressed!'); 
@@ -3822,17 +3835,27 @@ getandbindOpenOrders()
 { 
   this.sendFilteredData = [];
  let payload = this.additionalInfo;
+ 
  this.xfservice.getOpenOrders(payload).subscribe((data) => {
+  this.ServiceName = data?.[0]?.details.CarrierDetails.ServiceName;
+  if(this.ServiceName === null || this.ServiceName === undefined) {
+    this.warningPopup.showWarning("Service Name is missing")
+    return;
+
+  }
   console.log(data?.[0]?.details.HeaderInfo.Status);
   let status = data?.[0]?.details.HeaderInfo.Status;
   this.carrier = data?.[0]?.details.CarrierDetails.Carrier;
   this.weight = data?.[0]?.details.Packages?.[0]?.Weight || (data?.[0]?.details.Items?.[0]?.UnitWeight * data?.[0]?.details.Items?.[0]?.Quantity);
   let dimensionString = data?.[0]?.details.Packages?.[0]?.Dimension ||  data?.[0]?.details.Items?.[0]?.Dimension; // "5X3X2"
+  
+  console.log(this.ServiceName)
   if (dimensionString) {
     // Use 'this' to refer to instance properties
     [this.length, this.width, this.height] = dimensionString.split('X').map(Number); // Convert to numbers
     console.log(this.length, this.width, this.height); // Now you have length, width, and height as numbers
   }
+   
   
   
   if(status === "Shipped")
@@ -4190,6 +4213,22 @@ clearAll()
   this.additionalInfoInput.nativeElement.focus();
 }
 
+updateShipmentNotes(notes,data){
+  const newNote = [{
+    date: new Date().toISOString(),
+    name: this.userId,
+    notes: notes
+  }];
+  if(!data.Notes){
+    data.Notes = newNote;
+  console.log( data.Notes)
+
+  }
+  else{
+    data.Notes.unshift(newNote[0]);
+    console.log( data.Notes)
+  }
+}
 }
 
 

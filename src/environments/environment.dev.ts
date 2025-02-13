@@ -24,6 +24,13 @@ export const environment = {
       env:'local',
       frontBaseUrl : "http://localhost:4200"
     },
+    DriveMedical: {
+      serviceapiUrl: 'https://drivemedical-service-api-v1.eshipjet.site',
+      erpapiurl: 'https://eshipjet-demo-erp-f9hjghb6cdcwahf5.francecentral-01.azurewebsites.net',
+      scpapiurl: 'https://drivemedical-carrier-api-v1.eshipjet.site',
+      env:'DriveMedical',
+      frontBaseUrl : "https://drivemedical.eshipjet.site"
+    },
     
   },
   get serviceapiUrl() {

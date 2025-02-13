@@ -655,6 +655,7 @@ this.existingThemes = updatedThemes;
       },
     ];
     // this.themeService.setTheme('light');
+
     // this.checkCurrentRoute();
     // this.userProfile.profile$.subscribe(profile => {
     //   if (profile?.themes) {
@@ -676,8 +677,25 @@ this.existingThemes = updatedThemes;
 //     this.setDefaultTheme();
 //   }
 // });
-  }
+let data = this.loadPrinterFromLocalStorage();
+console.log(data);
+if(data !== undefined || data !== null)
+{
+  this.fetchPrinters();
+  this.silentPrintingEnabled = true;
 
+}
+  }
+  DefaultPrinter:any;
+  loadPrinterFromLocalStorage(): void {
+    this.DefaultPrinter = localStorage.getItem('defaultPrinter') || "";
+    console.log("this.DefaultPrinter",this.DefaultPrinter);
+    return  this.DefaultPrinter;
+    // if (savedPrinterId) {
+    //   // Find the printer that matches the saved deviceId
+    //   this.DefaultPrinter = this.printers.find(printer => printer.deviceId === savedPrinterId) || null;
+    // }
+  }
   loadMaster() {
     const payload = {
       filters: {
