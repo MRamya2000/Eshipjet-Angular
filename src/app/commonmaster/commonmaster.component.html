@@ -38,7 +38,7 @@
   <ng-template pTemplate="header">
     <div #sidebarContent>
       <div class="siderbar-header-container">
-        <div class="font-semibold text-xl header-sec" *ngIf="!isEditFlag && masterEditAccessFlag">{{popupAddFormHeader | translate }}</div>
+        <div class="font-semibold text-xl header-sec" *ngIf="!isEditFlag && masterEditAccessFlag">here {{popupAddFormHeader | translate }}</div>
         <div class="font-semibold text-xl header-sec" *ngIf="isEditFlag && masterEditAccessFlag">{{popupEditFormHeader | translate }}</div>
         <div class="font-semibold text-xl header-sec" *ngIf="!masterEditAccessFlag">{{popupViewFormHeader | translate }}</div>
         <div class="close-icon-container" (click)="handleSidebarHide()">
@@ -95,21 +95,33 @@
             />
             
            <!-- Span to trigger the modal for viewing the image -->
-<span 
-*ngIf="uploadedImageUrls[field?.name]" 
-class="view-image-trigger" 
-(click)="openImageModal(uploadedImageUrls[field?.name])"
->
-{{"View Image" | translate }}
-</span>
-            
+                <span 
+                *ngIf="uploadedImageUrls[field?.name]" 
+                class="view-image-trigger" 
+                (click)="openImageModal(uploadedImageUrls[field?.name])"
+                >
+                {{"View Image" | translate }}
+                </span>
+                <!-- <input *ngIf="field.type == 'text' && 
+                  (field.name == 'hazardId' || field.name == 'ergGuideNumber' || field.name == 'hazardClass' || field.name == 'labelsRequired' || field.name == 'additionalInfo')" 
+                  type="{{field.type}}" 
+                  maxlength="{{field.maxLength}}" 
+                  name="{{field.name}}" 
+                  pInputText 
+                  inputFocus 
+                  [(ngModel)]="masterFormData[field.name]" 
+                  [disabled]="field.disabled" 
+                  [value]="masterFormData[field.name]" /> -->
+
+
 
               <p-calendar *ngIf = "field?.type == 'date'" name={{field?.name}}  [(ngModel)]="masterFormData[field?.name]" [showIcon]="true" [showOnFocus]="false" inputId="buttondisplay"  ></p-calendar>
              
               <p-dropdown [filter]="true" placeholder="Select" *ngIf="field?.type == 'dropdown'" name={{field?.name}} [options]="field?.options" optionValue = {{field?.optionValue}} optionLabel = {{field?.optionLabel}} [(ngModel)]="masterFormData[field?.name]" [disabled]="(field.editDisable && isEditFlag)" (onChange)="onDropdownChange($event,field)" #commonMasterDropdown  (onHide)="commonMasterDropdown.filterValue=''"></p-dropdown>
+              <button *ngIf="field?.type == 'search'" class="btn-default-css btnSearch" (click)="searchHazmatProducts()">{{"Search" | translate }}</button>
             </div>
             <!-- <input id="length" type="number" min="0" max="999" pInputText [(ngModel)]="dimensionForm.Length" placeholder="L"  (input)="dimensionOnInputChange('Length')"  (keypress)="validateInput($event)"  /> -->
-
+            
           </div>
         </p-card>
       </div>
@@ -267,3 +279,29 @@ class="view-image-trigger"
     />
    </div>
 </p-dialog>
+
+
+<p-dialog showHeader="false" [(visible)]="displayDGDialog" [modal]="true" [style]="{'width': '75%'}">
+  <div class="dialog-header">
+    <div class="grid m-0 headDG">
+      <div class="col-10 py-0">
+        <h4 class="mb-0">{{"Dangerous Products" | translate }}</h4>
+      </div>
+      <div class="close-icon-container-small" (click)="this.displayDGDialog = false">
+        <img src="../../../../assets/images/close-icon.png" class="close-icon-tag" />
+      </div>
+    </div>
+  </div>
+  <ng-container *ngIf="dgProductDetails">
+    <div class="py-1 px-3">
+      <div class="col-4" style="text-align: right">
+        <input type="text" pInputText size="50" placeholder="Global Filter" [(ngModel)]="productSearchFilter" (input)="onProductSearchChange()"
+          style="width:auto">
+      </div>
+      <app-dialog-table [snoFlag]="true" [displayedData]="dgProductDetails"
+        [sharedViewFunction]="selectProduct.bind(this)" [columns]="dialogColumns"></app-dialog-table> 
+      <!-- Table with pagination and template reference variable #dt -->
+    </div>
+
+  </ng-container>
+</p-dialog> 

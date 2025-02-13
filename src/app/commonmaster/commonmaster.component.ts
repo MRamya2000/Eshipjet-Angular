@@ -151,6 +151,59 @@ export class CommonMasterComponent {
   rows: number;
   totalRecordsPaginator: any;
   totalRecordsTile: any;
+  hazmatProductData: any;
+  displayDGDialog: boolean = false;
+  dgProductDetails: any = null;
+  productSearchFilter: any;
+
+  dialogColumns = [
+    {
+      header: 'UN No',
+      fieldName: 'UN No',
+    },
+    {
+      header: 'Proper Shipping Name',
+      fieldName: 'Proper Shipping Name',
+    },
+    {
+      header: 'Max Quantity Per Inner Receptacle',
+      fieldName: 'Max Quantity Per Inner Receptacle',
+    },
+    {
+      header: 'Hazard ID',
+      fieldName: 'Hazard ID',
+    },
+    {
+      header: 'Unit of Measure',
+      fieldName: 'Unit of Measure',
+    },
+    {
+      header: 'ERG Guide Number',
+      fieldName: 'ERG Guide Number',
+    },
+    {
+      header: 'Hazard Class',
+      fieldName: 'Hazard Class',
+    },
+    {
+      header: 'Labels Required',
+      fieldName: 'Labels Required',
+    },
+    {
+      header: 'Additional Info',
+      fieldName: 'Additional Info',
+    },
+    {
+      header: 'Packing Group',
+      fieldName: 'Packing Group',
+    },
+    {
+      header: 'Passenger & Cargo Max Net Qty',
+      fieldName: 'Passenger & Cargo Max Net Qty',
+    },
+  ];
+  
+
   
   constructor(
     private xfservice: ERPSHIPService,
@@ -391,6 +444,7 @@ export class CommonMasterComponent {
  
   
 receiveData(data:any) {
+  console.log(data);
   this.finalColumns = structuredClone(data);
 }
 
@@ -1161,5 +1215,141 @@ getMasterAPIService(payload){
     this.end = event.end;
     this.applyFilter();
   }
+
+  searchHazmatProducts() {
+    const hazmatPayload = {
+      UNno: this.masterFormData['UN'],  // Ensure correct field names
+      Carrier: this.masterFormData['Carrier'],
+      Destination: this.masterFormData['Destination'],
+      Mode: this.masterFormData['TransportMode']
+    };
+  
+    this.xfservice.getHazmatProducts(hazmatPayload).subscribe(
+      (response) => {
+        console.log("Hazmat Product Data:", response);
+  
+        if (
+          response?.productData?.["s:Envelope"]?.["s:Body"]?.["ProductDataResponse"]?.["a:ProductObject"]
+        ) {
+          const product = response.productData["s:Envelope"]["s:Body"]["ProductDataResponse"]["a:ProductObject"];
+  
+          // Define mappings between API response fields and UI table headers
+          const fieldMappings = {
+            "a:UnNumber": "UN No",
+            "a:ProperShippingName": "Proper Shipping Name",
+            "a:MaximumQuantityPerInnerReceptacle": "Max Quantity Per Inner Receptacle",
+            "a:HazardId": "Hazard ID",
+            "a:UOM": "Unit of Measure",
+            "a:ErgGuideNumber": "ERG Guide Number",
+            "a:HazardClass": "Hazard Class",
+            "a:LabelsRequired": "Labels Required",
+            "a:NonPrintableAdditionalInformation": "Additional Info",
+            "a:PackingGroup": "Packing Group",
+            "a:PassengerAndCargoAircraftMaxNetQtyPerPackage": "Passenger & Cargo Max Net Qty"
+          };
+  
+          // Construct dgProductDetails object dynamically
+          let productDetails = {};
+          let columns = [];
+  
+          Object.entries(fieldMappings).forEach(([apiField, header]) => {
+            const value = product[apiField]?.trim();
+            if (value && value !== "N/A") {
+              productDetails[header] = value; // Assign readable names to object
+              columns.push({ header, fieldName: header }); // Use readable names in table columns
+            }
+          });
+  
+          this.dgProductDetails = [productDetails]; // Assign to table data
+          this.dialogColumns = columns; // Assign to table column structure
+        } else {
+          console.warn("Invalid response format");
+          this.dgProductDetails = [];
+          this.dialogColumns = [];
+        }
+      },
+      (error) => {
+        console.error("Error fetching Hazmat Products:", error);
+        this.dgProductDetails = [];
+        this.dialogColumns = [];
+        this.warningPopup.showWarning("Failed to fetch Hazmat products.");
+      }
+    );
+    this.displayDGDialog = true;
+  }
+
+
+  selectProduct(product: any, i: number): void {
+    console.log(product);
+  
+    const mappedProduct = {
+      // product: product['UN No']?.trim() || '', // Map UN No
+      description: product['Proper Shipping Name']?.trim() || '', // Map Proper Shipping Name
+      totalQuantity: parseInt(product['Max Quantity Per Inner Receptacle'], 10) || 0, 
+      balanceQuantity: parseInt(product['Max Quantity Per Inner Receptacle'], 10) || 0, 
+      partialQuantity: 0, // Initialize partial quantity as 0
+      hazardId: product['Hazard ID']?.trim() || '',
+      ergGuideNumber: product['ERG Guide Number']?.trim() || '',
+      hazardClass: product['Hazard Class']?.trim() || '',
+      labelsRequired: product['Labels Required']?.trim() || '',
+      additionalInfo: product['Additional Info']?.trim() || '',
+      packingGroup: product['Packing Group']?.trim() || '',
+      passengerCargoMaxNetQty: product['Passenger & Cargo Max Net Qty']?.trim() || '',
+    };
+  
+    // Only update dangerousGoodsMaster in multipleMasters
+    if (this.multipleMasters.dangerousGoodsMaster && Array.isArray(this.multipleMasters.dangerousGoodsMaster)) {
+      // Push the mapped product into dangerousGoodsMaster
+      this.multipleMasters.dangerousGoodsMaster.push(mappedProduct);
+      this.dgProductDetails =  this.multipleMasters.dangerousGoodsMaster?.[0];
+      console.log("this.masterPageData",this.masterPageData)
+    } else {
+      // If dangerousGoodsMaster is not an array, initialize it with the mapped product
+      this.multipleMasters.dangerousGoodsMaster = [mappedProduct];
+      this.dgProductDetails =  this.multipleMasters.dangerousGoodsMaster?.[0];
+      console.log("this.masterPageData",this.masterPageData)
+    }
+
+    console.log('Updated dangerousGoodsMaster:', this.multipleMasters.dangerousGoodsMaster);
+    console.log("this.masterPageData",this.masterPageData)
+    let data = this.formFieldSections;
+    console.log("data",data)
+
+    // Assuming 'data' is the object you're working with that holds the values to update the form fields.
+    
+    // Now check and update specific fields based on their name
+    if (this.masterFormData) {
+      // this.masterFormData.forEach((formField) => {
+        // Matching fields by name and updating their value from mappedProduct
+          this.masterFormData['hazardId'] = mappedProduct.hazardId;
+          this.masterFormData['ergGuideNumber'] = mappedProduct.ergGuideNumber;
+          this.masterFormData['hazardClass'] = mappedProduct.hazardClass;
+          this.masterFormData['labelsRequired'] = mappedProduct.labelsRequired;
+          this.masterFormData['additionalInfo'] = mappedProduct.additionalInfo;
+          this.masterFormData['packingGroup'] = mappedProduct.packingGroup;
+          this.masterFormData['passengerCargoMaxNetQty'] = mappedProduct.passengerCargoMaxNetQty;
+    }
+    // Close the dialog
+    this.displayDGDialog = false;
+  }
+  
+
+
+  onProductSearchChange(){
+    if(this.productSearchFilter){
+    //   this.productDetails = this.productDetails.filter(item=> (
+    //   item?.ProductNo?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+    //   || (item?.Description?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+    //   || (item?.HTSCode?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+    //   || (item?.ECCN?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
+    //   || (item?.ItemNo?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())      
+    //   );
+    // }
+    // else{
+    //   this.productDetails = this.productDetailsBackup;
+    // }
+  }
+  }
+  
 }
 
