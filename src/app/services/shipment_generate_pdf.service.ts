@@ -69,7 +69,7 @@ export class ShipmentGeneratePDFService {
       'MM/dd/yyyy h:mm a'
     );
 
-    if (shipRequest.Items.length < 4) {
+    if (shipRequest?.Items?.length < 4) {
       this.footerlenght = 70;
     } else {
       this.footerlenght = 40;
@@ -580,11 +580,11 @@ export class ShipmentGeneratePDFService {
   }
 
   getTotalUnitWeight(shipRequest): number {
-    const totalWeight = shipRequest.Items.reduce((total, item) => {
+    const totalWeight = shipRequest?.Items?.reduce((total, item) => {
       // Ensure that UnitWeight is treated as a number and add it to the total
       return total + parseFloat(item.UnitWeight);
     }, 0);
     // Round the total to 2 decimal places and return it as a number
-    return parseFloat(totalWeight.toFixed(2));
+    return parseFloat(totalWeight?.toFixed(2));
   }
 }
