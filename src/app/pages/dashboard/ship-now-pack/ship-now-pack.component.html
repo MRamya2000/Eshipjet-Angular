@@ -687,11 +687,11 @@
           <ng-container *ngSwitchCase="'getScaleweight'">
             <td 
               *ngIf="packedItems.length > 0" 
-              style="cursor: pointer; position: relative; right: 22px; width: 80px;" 
+              style="cursor: pointer; position: relative; width: 80px;" 
               (click)="triggerWeightScaleAPI(i)" 
               pEditableColumn 
               class="align-right custom-td">
-              <i pTooltip="Get weight and dims" tooltipPosition="top" class="pi pi-box custom-icon"></i>
+              <i pTooltip="Get weight and dims" tooltipPosition="top" class="pi pi-box custom-icon" style="margin-right: 24px;"></i>
             </td>
           </ng-container>
 
@@ -1294,7 +1294,7 @@
                   [(ngModel)]="product.isDG" /></td>
               <td
                 style="width: 50px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
-                <img (click)="deleteAll()" class="btn-img"
+                <img (click)="deleteProduct(i)" class="btn-img"
                   src="../../assets/icon/material-symbols_delete-outline.png">
               </td>
             </tr>

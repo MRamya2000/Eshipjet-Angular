@@ -2784,7 +2784,7 @@ async makeAPICall(payload) {
               UOM: pkg.ItemsInfo[0].UOM || '',
               Harmonized: pkg.ItemsInfo[0].Harmonized || "900400",
               LicenseNo: "",
-              CountryOfMFR: shipFromCountry,
+              CountryofMFR: shipFromCountry,
               Currency: pkg.ItemsInfo[0].Currency || ""
             })),
             termsofShipment: "DDU",

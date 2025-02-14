@@ -467,7 +467,13 @@ export class ShipRequestComponent implements OnInit  {
     if (matchedService) {
       this.pdfserviceName = matchedService.ServiceName;
     }
+    if(!shipRequest?.Items){
+      shipRequest.Items = shipRequest.Packages.flatMap (item=> item?.ItemsInfo)
+    }
     this.shipmentGeneratePDFService.generatePDF(shipRequest, 'shiprequest');
+    this.isDataLoaded = false;
+    this.cdr.detectChanges();
+    this.isDataLoaded = true;
   }
 
   ngOnInit(): void {
