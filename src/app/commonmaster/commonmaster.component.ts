@@ -303,6 +303,7 @@ export class CommonMasterComponent {
     this.showSidebarOverlay = false;
     this.addCostCenterFlag = false;
     this.zIndexService.setZIndex(false);
+    this.resetForm();
 
   }
 
@@ -555,10 +556,10 @@ closeSidebar()
 {
   this.costCenterImport = false;
   this.costCenterImport = false;
-  // this.zIndexService.setZIndex(false);
-  setTimeout(() => {
-    this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
-}, 1500); // 1500 milliseconds = 1.5 seconds
+  this.zIndexService.setZIndex(false);
+//   setTimeout(() => {
+//     this.zIndexService.setZIndex(false); // Reset to 999 and fixed position
+// }, 1500); // 1500 milliseconds = 1.5 seconds
 
 }
 

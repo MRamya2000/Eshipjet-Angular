@@ -954,11 +954,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
     if (value === "Freight Quote Order") {
       // Ensure the value matches an entry in costCenters
       this.shipment.CarrierDetails.CostCenter = "Warehouse Cost Center";
-      this.specialServiceFlag = true;
+      this.specialServiceFlag = this.shipment?.HeaderInfo?.QuoteStatus != "Approved";
     } else {
       this.shipment.CarrierDetails.CostCenter = null; // Reset or default value
       this.specialServiceFlag = false;
-
     }
   
     // Debug: Verify the updated value
@@ -1085,6 +1084,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
     }
     this.disableAllFieldsFlag = false;
     this.disableOrderTypeFlag = false;
+    this.shipment.CarrierDetails.CostCenter = null; // Reset or default value
+    this.specialServiceFlag = false;
   }
 
   // Filtered shipments based on selectedShipmentType, sorted by ShipDate, and limited to the top 20 recent
@@ -4526,9 +4527,19 @@ let printer = this.loadPrinterFromLocalStorage();
 
         }
         else if (this.parameterId > -1) {
-          this.saveBtnFlag = false;
-          this.docNoDisplayFlag = true;
-          this.disableOrderTypeFlag = true;
+          if(this.shipment?.HeaderInfo?.Status == 'Open'){
+            this.saveBtnFlag = false;
+            this.docNoDisplayFlag = true;
+            this.disableOrderTypeFlag = true;
+          }
+          else{
+            this.isFooterButtonEnable = false;
+            this.docNoDisplayFlag = true;
+            this.disableAllFieldsFlag = true;
+            this.isClearButtonEnable = true;
+            this.warningPopup.showWarning('The shipment has already been processed, and editing is not allowed')
+          }
+         
         }
         this.isDataLoaded = true;
         this.onOrderTypeChange(this.shipment?.HeaderInfo?.DocumentType);

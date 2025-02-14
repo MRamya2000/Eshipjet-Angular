@@ -1819,3 +1819,16 @@ span.p-button-icon.pi.pi-times {
 .suggestion-item:hover {
   background: #f0f0f0;
 }
+
+::ng-deep .dimensionDropdown{
+  .p-inputtext:enabled:focus{
+    border: initial !important;
+  }
+  .p-inputtext:enabled:hover {
+    border: initial !important;
+    border-top: initial !important;
+    border-bottom: initial !important;
+    border-left: initial !important;
+    border-right: initial !important;
+}
+} 
