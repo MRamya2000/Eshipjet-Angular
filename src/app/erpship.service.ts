@@ -981,7 +981,7 @@ export class ERPSHIPService {
     });
   
     return this.http.post<any>(
-      'http://localhost:3001' + '/luisdgEngine/get-hazmat-products', // Ensure this matches your backend API route
+      this.sourceurl + '/luisdgEngine/get-hazmat-products', // Ensure this matches your backend API route
       data,
       { headers }
     );
