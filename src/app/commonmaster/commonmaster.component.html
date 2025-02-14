@@ -38,7 +38,7 @@
   <ng-template pTemplate="header">
     <div #sidebarContent>
       <div class="siderbar-header-container">
-        <div class="font-semibold text-xl header-sec" *ngIf="!isEditFlag && masterEditAccessFlag">here {{popupAddFormHeader | translate }}</div>
+        <div class="font-semibold text-xl header-sec" *ngIf="!isEditFlag && masterEditAccessFlag">{{popupAddFormHeader | translate }}</div>
         <div class="font-semibold text-xl header-sec" *ngIf="isEditFlag && masterEditAccessFlag">{{popupEditFormHeader | translate }}</div>
         <div class="font-semibold text-xl header-sec" *ngIf="!masterEditAccessFlag">{{popupViewFormHeader | translate }}</div>
         <div class="close-icon-container" (click)="handleSidebarHide()">
