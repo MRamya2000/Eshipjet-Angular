@@ -2381,6 +2381,9 @@ private updateMinFreight() {
             this.shipNowBtnFlag = true;
           }
         }
+        else{
+          this.shipNowBtnFlag = true;
+        }
       }
     }
   )
