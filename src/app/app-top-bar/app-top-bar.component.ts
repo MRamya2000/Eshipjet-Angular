@@ -180,6 +180,7 @@ export class AppTopBarComponent implements OnDestroy {
     {masterName: 'incoterms', header:'Incoterms', path: '/home/incoterms', visible: false,  viewAccess: false, writeAccess: false},
     {masterName: 'dimensions', header:'Dimensions', path: '/home/dimensions', visible: false,  viewAccess: false, writeAccess: false},
     {masterName: 'paymenttypes' ,header:'Payment Types', path: '/home/paymenttypes', visible: false,  viewAccess: false, writeAccess: false},
+    {masterName: 'dangerousgoods', header: 'Dangerous Goods', path: '/home/dangerousgoods', visible: false,  viewAccess: false, writeAccess: false},
     {masterName: 'CompanySettings', header:'Company Settings', path: '', visible: false,  viewAccess: false, writeAccess: false},
     {masterName: 'smtpconfiguration', header:'SMTP Configuration', path: '/home/smtpconfiguration', visible: false,  viewAccess: false, writeAccess: false},
     {masterName: 'erp', header:'ERP Configuration', path: '/home/erp', visible: false,  viewAccess: false, writeAccess: false},
@@ -202,6 +203,7 @@ export class AppTopBarComponent implements OnDestroy {
     {masterName: 'trackingrange', header:'Tracking Range', path: '/home/trackingrange', visible: false, viewAccess: false, writeAccess: false},
     {masterName: 'TrackingURLS', header:'Tracking URLS', path: '', visible: false, viewAccess: false, writeAccess: false},
     {masterName: 'defaultconfiguration', header:'Default Configuration', path: '', visible: false, viewAccess: false, writeAccess: false},
+    
 
   ]
 
