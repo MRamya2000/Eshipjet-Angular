@@ -677,14 +677,17 @@ this.existingThemes = updatedThemes;
 //     this.setDefaultTheme();
 //   }
 // });
-let data = this.loadPrinterFromLocalStorage();
-console.log(data);
-if(data !== undefined || data !== null)
-{
+let data:any = this.loadPrinterFromLocalStorage();
+console.log("printersk", data);
+
+if (data !== undefined && data !== null && data !== "") {
   this.fetchPrinters();
   this.silentPrintingEnabled = true;
-
+} else {
+  // Handle the case when data is empty, null, or undefined
+  console.log("No printer data found.");
 }
+
   }
   DefaultPrinter:any;
   loadPrinterFromLocalStorage(): void {
