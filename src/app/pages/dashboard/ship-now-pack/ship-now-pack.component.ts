@@ -239,6 +239,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   displayDialog: boolean = false;
   displayDialogbox: boolean = false;
   productDetails: any = null;
+  dangerousGoods: any = null;
   packDetails: any[] = [];
   secondTableData: any[] = [];
   packedItems: any[] = [];
@@ -405,6 +406,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       this.products = [];
       this.packedItems = [];
       this.productDetails = [];
+      this.dangerousGoods = [];
       this.shipment=[];
       this.sharedService.updateinternationalHU(null);
       this.disableFieldsFlag = false;

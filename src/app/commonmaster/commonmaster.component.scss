@@ -705,6 +705,42 @@ font-size: 16px !important;
 margin-right: 0px !important;
 }
 
+.btnSearch {
+  background-color: #4ea732 !important;
+  border: 1px solid #4ea732 !important;
+  // float: right !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  margin-right: 0px !important;
+}
+
+.btnSearch:hover {
+  background-color: #258f1d !important;
+  border: 1px solid #258f1d !important;
+}
+
+// .close-icon-container-small:hover .close-icon-tag {
+//   filter: brightness(0) invert(1); 
+// }
+
+// .close-icon-container:hover .close-icon-tag {
+//   filter: brightness(0) invert(1); 
+// }
+
+// .close-icon-tag:hover {
+//   background-color: transparent !important;
+// }
+
+.headDG {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.close-icon-tag {
+  padding-top: 0px;
+}
+
 .btnColumnCancel {
 border: 1px solid #8d8d8d;
 border-radius: 4px;

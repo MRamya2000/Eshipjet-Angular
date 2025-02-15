@@ -57,6 +57,7 @@ export class DialogTableComponent {
   
   // Update the displayed data based on the current page
   updateDisplayedData() {
+    console.log("dispkay data", this.displayedData);
     if(this.totalRecordsFilter){
       this.totalRecords=this.totalRecordsFilter;
       this.displayedArray=this.displayedData;

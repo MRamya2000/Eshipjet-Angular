@@ -973,5 +973,19 @@ export class ERPSHIPService {
       { headers }
     );
   }
+
+  getHazmatProducts(data): Observable<any> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'X-CSRF-Token': 'Fetch',
+    });
   
+    return this.http.post<any>(
+      this.sourceurl + '/luisdgEngine/get-hazmat-products', // Ensure this matches your backend API route
+      data,
+      { headers }
+    );
+  }
+  
+
 }
