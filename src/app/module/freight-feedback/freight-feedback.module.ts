@@ -8,11 +8,13 @@ import { DropdownModule } from 'primeng/dropdown';
 import { InputTextModule } from 'primeng/inputtext';
 import { EditableRow, TableModule } from 'primeng/table';
 import { RadioButtonModule } from 'primeng/radiobutton';
+import { NumberInputDirective } from 'src/app/directive/number-input.directive';
 
 
 @NgModule({
   declarations: [
-    FreightFeedbackComponent
+    FreightFeedbackComponent, 
+    // NumberInputDirective
   ],
   imports: [
     CommonModule,

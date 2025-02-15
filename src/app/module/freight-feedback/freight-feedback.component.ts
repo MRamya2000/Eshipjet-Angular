@@ -30,6 +30,8 @@ export class FreightFeedbackComponent {
   ];
   defualtCarrierName: any;
   @Output() onSubmitEmitter = new EventEmitter<string>();
+  submittedFormFlag: boolean;
+  isDataLoaded: boolean;
 
   constructor(private shipRequestService: ShipRequestService,private route: ActivatedRoute,private fb: FormBuilder,private http : HttpClient, 
     private sanitizer: DomSanitizer, 
@@ -168,6 +170,8 @@ export class FreightFeedbackComponent {
     this.selectedRecordDetails =  carrier;
 
     }
+    this.submittedFormFlag = this.shipdata.HeaderInfo.QuoteStatus == 'Submitted';
+    this.isDataLoaded =true;
     
   }
 
@@ -219,7 +223,12 @@ export class FreightFeedbackComponent {
     this.modalImageUrl = '';
   }
 
-  calculateTotalFreight(): void {
+  calculateTotalFreight(event: Event=null): void {
+    if(event){
+      const input = event.target as HTMLInputElement;
+      const value = input.value;
+      input.value = value.replace(/[^0-9]/g, '')
+    }
     this.isFreightFieldsFilled = true;
     const publishedFreight = this.freightForm.get('publishedFreight')?.value || 0;
 
@@ -234,7 +243,7 @@ export class FreightFeedbackComponent {
     const discountPercentage = this.freightForm.get('discountPercentage')?.value || 0;
 
     const discountAmount = (publishedFreight * discountPercentage) / 100;
-    this.totalFreight = publishedFreight - discountAmount;
+    this.totalFreight = Math.abs(publishedFreight - discountAmount);
     this.updateApprovalStatus();
   }
   validateDiscount(event: Event): void {
@@ -950,52 +959,52 @@ console.log(this.shipdata.HeaderInfo.CreatedDate);
     });
   }
   filetoAttach : any;
-    onImageUpload(event: Event,): void {
-      const input = event.target as HTMLInputElement;
-      if (input.files && input.files.length) {
-        const file = input.files[0];
-        const formData = new FormData();
-        formData.append('image', file);
-  
-        // Make the API call to upload the image
-        this.http.post(`${environment.serviceapiUrl}/uploadImage`, formData).subscribe({
-          next: (response: any) => {
-            if (response?.message === "File uploaded successfully") {
-              this.filetoAttach= response.fileUrl; // Store the image URL
-          
-  
-             //   alert('Image uploaded successfully!');
-            }
-          },
-          error: (error) => {
-            console.error('Image upload failed', error);
-            alert('Image upload failed. Please try again.');
-          },
-        });
-      }
-    }
-    currentImageUrl: string | null = null; // URL of the current image to view
-  
-    // openImageModal(imageUrl: string): void {
-    //   this.currentImageUrl = imageUrl;
-    //   this.isImageModalVisible = true;
-    // }
+  onImageUpload(event: Event,): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length) {
+      const file = input.files[0];
+      const formData = new FormData();
+      formData.append('image', file);
 
-    formatCarrierName(carrierName: string): string {
-      if (!carrierName) return '';
-    
-      // Generate abbreviation
-      const abbreviation = carrierName
-        .split(' ') // Split into words
-        .map(word => word.charAt(0)) // Take the first letter of each word
-        .join(''); // Join them together
-    
-      return `${abbreviation}`;
+      // Make the API call to upload the image
+      this.http.post(`${environment.serviceapiUrl}/uploadImage`, formData).subscribe({
+        next: (response: any) => {
+          if (response?.message === "File uploaded successfully") {
+            this.filetoAttach= response.fileUrl; // Store the image URL
+        
+
+            //   alert('Image uploaded successfully!');
+          }
+        },
+        error: (error) => {
+          console.error('Image upload failed', error);
+          alert('Image upload failed. Please try again.');
+        },
+      });
     }
-    isImage(url: string): boolean {
-      return /\.(jpeg|jpg|gif|png|bmp|webp)$/i.test(url);
-    }
-    sanitizeUrl(url: string): SafeResourceUrl {
-      return this.sanitizer.bypassSecurityTrustResourceUrl(url);
-    }  
+  }
+  currentImageUrl: string | null = null; // URL of the current image to view
+
+  // openImageModal(imageUrl: string): void {
+  //   this.currentImageUrl = imageUrl;
+  //   this.isImageModalVisible = true;
+  // }
+
+  formatCarrierName(carrierName: string): string {
+    if (!carrierName) return '';
+  
+    // Generate abbreviation
+    const abbreviation = carrierName
+      .split(' ') // Split into words
+      .map(word => word.charAt(0)) // Take the first letter of each word
+      .join(''); // Join them together
+  
+    return `${abbreviation}`;
+  }
+  isImage(url: string): boolean {
+    return /\.(jpeg|jpg|gif|png|bmp|webp)$/i.test(url);
+  }
+  sanitizeUrl(url: string): SafeResourceUrl {
+    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+  }
 }

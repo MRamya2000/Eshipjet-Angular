@@ -609,3 +609,13 @@ table th {
   pointer-events: none; /* Prevents interaction */
   opacity: 0.5; /* Makes it look disabled */
 }
+
+.error-page {
+  max-width: fit-content;
+  margin: auto;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+  animation: slide-in-bottom 0.5s ease-out;
+}
