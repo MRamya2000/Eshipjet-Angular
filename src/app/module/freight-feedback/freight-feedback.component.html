@@ -1,5 +1,5 @@
 
-<ng-container 8ngIf="isDataLoaded && shipdata !== undefined">
+<ng-container *ngIf="isDataLoaded && shipdata !== undefined">
   <ng-container *ngIf="userType === 'customer'" >
     <div class="main-container" id="pdf-content">
       <div class="ribbon">Confidential & Encrypted</div>
