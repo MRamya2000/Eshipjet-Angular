@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, Input, OnChanges, SimpleChanges, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, OnChanges, SimpleChanges, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { ShipNowService } from '../../../services/ship-now/ship-now.service';
 import { Table } from 'primeng/table';
 import { ConfirmationService, MessageService } from 'primeng/api';
@@ -197,7 +197,22 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     { header: 'Currency', fieldName: 'Currency', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
     { header: 'License No', fieldName: 'LicenseNo', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
     { header: 'ECCN', fieldName: 'ECCN', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
-  ]
+  ];
+
+  dgColumns = [
+    { header: 'UN No', fieldName: 'UN', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Proper Shipping Name', fieldName: 'Description', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Max Quantity Per Inner Receptacle', fieldName: 'Max Quantity Per Inner Receptacle', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Hazard ID', fieldName: 'HazardId', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Unit of Measure', fieldName: 'UOM', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'ERG Guide Number', fieldName: 'ErgGuideNumber', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Hazard Class', fieldName: 'HazardClass', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Labels Required', fieldName: 'LabelsRequired', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Additional Info', fieldName: 'AdditionalInfo', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Packing Group', fieldName: 'PackingGroup', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Passenger & Cargo Max Net Qty', fieldName: 'PassengerCargoMaxNetQty', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+  ];
+  
   palletMandatoryColumns = [
     'Pallet Id',
     'ERP Handling Unit',
@@ -226,10 +241,59 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     { header: 'Tracking#', fieldName: 'TrackingNumber', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
   ]
 
+
+  dgDialogColumns = [
+    {
+      header: 'UN No',
+      fieldName: 'UN',
+    },
+    {
+      header: 'Proper Shipping Name',
+      fieldName: 'Description',
+    },
+    {
+      header: 'Max Quantity Per Inner Receptacle',
+      fieldName: 'Max Quantity Per Inner Receptacle',
+    },
+    {
+      header: 'Hazard ID',
+      fieldName: 'HazardId',
+    },
+    {
+      header: 'Unit of Measure',
+      fieldName: 'UOM',
+    },
+    {
+      header: 'ERG Guide Number',
+      fieldName: 'ErgGuideNumber',
+    },
+    {
+      header: 'Hazard Class',
+      fieldName: 'HazardClass',
+    },
+    {
+      header: 'Labels Required',
+      fieldName: 'LabelsRequired',
+    },
+    {
+      header: 'Additional Info',
+      fieldName: 'AdditionalInfo',
+    },
+    {
+      header: 'Packing Group',
+      fieldName: 'PackingGroup',
+    },
+    {
+      header: 'Passenger & Cargo Max Net Qty',
+      fieldName: 'PassengerCargoMaxNetQty',
+    },
+  ];
+
   package1: any; // or a default value
   weight1: any; // or a default value
   position: string = 'center';
   products: any[] = [];
+  dangerousProducts: any[] = [];
   displayBoxDetails: boolean = false;  
   box: any = [];
   packedPalletItems: any = [];
@@ -239,7 +303,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   displayDialog: boolean = false;
   displayDialogbox: boolean = false;
   productDetails: any = null;
-  dangerousGoods: any = null;
+  dgGoodsDetails: any = null;
   packDetails: any[] = [];
   secondTableData: any[] = [];
   packedItems: any[] = [];
@@ -272,6 +336,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   ShipmentNotes:any = [];
   productSearchFilter: any;
   productDetailsBackup: any;
+  dgGoodsDetailsBackup: any;
+  isDGSelected: boolean;
 
   constructor(private ShipNowService: ShipNowService,
     private cookieService: CookieService,
@@ -286,7 +352,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     private userdata: UserDataService,
     private loaderService: LoadingService,
     private messageService : MessageService,
-    private http : HttpClient
+    private http : HttpClient,
+    private cdr : ChangeDetectorRef
     
 
   ) { }
@@ -406,7 +473,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       this.products = [];
       this.packedItems = [];
       this.productDetails = [];
-      this.dangerousGoods = [];
+      this.dgGoodsDetails = [];
       this.shipment=[];
       this.sharedService.updateinternationalHU(null);
       this.disableFieldsFlag = false;
@@ -768,8 +835,28 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         this.productDetails = data.products;
         this.productDetailsBackup = data.products;
         // this.showOverlay=true;
-        this.updateDisplayedData()
+        this.updateDisplayedData('product'); 
       }});
+
+      const dgPayload = {
+        filters: {
+          locationid: JSON.parse(this.cookieService.get('role'))?.LocationId,
+          rowstart: 0,
+          rowend: 50,
+        },
+      };
+      this.erpService.getMasters('dangerousgoods', dgPayload).subscribe(
+        (response) => {
+          console.log("Dangerous Goods Response:", response);
+          
+          if (response?.data?.length > 0) {
+            this.dgGoodsDetails = response.data.map((item: any) => item.details);
+            this.dgGoodsDetailsBackup = [...this.dgGoodsDetails];  // Backup DG data
+            this.cdr.detectChanges()
+            this.updateDisplayedData('dg'); 
+          }
+        }
+      );
       this.displayDialog = true;
 
   }
@@ -996,6 +1083,68 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     this.displayDialog = false;
   }
 
+
+  selectDGProduct(dgProduct: any, i: number): void {
+
+    const mappedProduct = {
+          UN: dgProduct.UN || '', 
+          Carrier: dgProduct.Carrier || '',
+          TransportMode: dgProduct.TransportMode || '',
+          description: dgProduct.Description || '', 
+          Destination: dgProduct.Destination || '',
+          
+        };
+
+        this.dangerousProducts.push(mappedProduct); // Add to dgGoodsDetails
+        this.dangerousProducts = this.dangerousProducts.filter(x => x.product !== '');
+    this.cdr.detectChanges();
+  
+    // Close the dialog
+    this.displayDialog = false;
+
+  }
+
+  // selectProduct(selectedItem: any, i: number, isDG: boolean): void {
+  //   console.log(selectedItem);
+  //   const mappedProduct = {
+  //     product: selectedItem.ProductNo || '',
+  //     description: selectedItem.Description || '',
+  //     totalQuantity: parseInt(selectedItem.Quantity, 10) || 0,
+  //     balanceQuantity: parseInt(selectedItem.Quantity, 10) || 0,
+  //     partialQuantity: 0,
+  //     isSerial: selectedItem.IsSerial || false,
+  //     isDG: selectedItem.IsDG || false,
+  //     epc: selectedItem.epc,
+  //     unitWeight: selectedItem?.UnitWeight || '',
+  //     unitCost: selectedItem?.UnitCost || '',
+  //     HTSCode: selectedItem?.HTSCode || '',
+  //     dimension: selectedItem?.Dimension || '',
+  //     CountryofMFR: selectedItem?.CountryofOrigin || '',
+  //     UOM: selectedItem?.UOM || '',
+  //     Currency: selectedItem?.Currency || '',
+  //     LicenseNo: selectedItem?.LicenseNo || '',
+  //     ECCN: selectedItem?.ECCN || '',
+  //     UN: selectedItem?.UN || '',
+  //     AdditionalInfo: selectedItem?.AdditionalInfo || ''
+  //   };
+  
+  //   if (isDG) {
+  //     // If the selected item is from Dangerous Goods
+  //     this.dangerousProducts.push(mappedProduct); // Add to dgGoodsDetails
+  //   } else {
+  //     // If the selected item is from Products
+  //     this.products.push(mappedProduct); // Add to products
+  //   }
+  
+  //   // Remove any empty product entries
+  //   this.products = this.products.filter(x => x.product !== '');
+  //   this.dangerousProducts = this.dangerousProducts.filter(x => x.product !== '');
+  //   this.cdr.detectChanges();
+  
+  //   // Close the dialog
+  //   this.displayDialog = false;
+  // }
+  
 
   getProducts(item) {
     if (item.ItemsInfo) {
@@ -1574,18 +1723,42 @@ if(!this.disableFieldsFlag){
   }
 
   // Update the displayed data based on the current page
-  updateDisplayedData() {
+  // updateDisplayedData() {
+  //   const start = this.page * this.rows;
+  //   const end = Math.min(this.productDetails.length, start + this.rows);
+  //   this.displayedArray = this.productDetails.slice(start, end);
+  //   this.totalRecords = this.productDetails.length
+  // }
+
+
+  updateDisplayedData(type: 'product' | 'dg'): void {
     const start = this.page * this.rows;
-    const end = Math.min(this.productDetails.length, start + this.rows);
-    this.displayedArray = this.productDetails.slice(start, end);
-    this.totalRecords = this.productDetails.length
+    let end, dataSource;
+  
+    if (type === 'product') {
+      end = Math.min(this.productDetails.length, start + this.rows);
+      dataSource = this.productDetails;
+    } else {
+      end = Math.min(this.dgGoodsDetails.length, start + this.rows);
+      dataSource = this.dgGoodsDetails;
+    }
+  
+    this.displayedArray = dataSource.slice(start, end);
+    this.totalRecords = dataSource.length;
   }
+  
 
   // Handle page change event from paginator
-  onPageChange(page: number) {
+  // onPageChange(page: number) {
+  //   this.page = page;
+  //   this.updateDisplayedData();
+  // }
+
+  onPageChange(page: number, type: 'product' | 'dg'): void {
     this.page = page;
-    this.updateDisplayedData();
+    this.updateDisplayedData(type);
   }
+  
 
   // Function to map and add products to the first index of this.products array
   // mapDataToProducts(data: any): void {
