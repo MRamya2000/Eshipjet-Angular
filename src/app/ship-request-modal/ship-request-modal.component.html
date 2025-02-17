@@ -725,7 +725,8 @@
                                                     <ng-container [ngSwitch]="col.fieldName">
                                                         <ng-container *ngSwitchCase="'Dimension'">
 
-                                                            <div class="dimensionDropdown"><p-dropdown
+                                                            <div class="dimensionDropdown">
+                                                                <p-dropdown
                                                                     [(ngModel)]="product[col.fieldName]"
                                                                     [options]="dimensionOptionsTable" [editable]="true"
                                                                     appendTo="body" (input)="dimensionValidateInput($event,rowIndex)" [disabled]="disableAllFieldsFlag"
@@ -776,6 +777,32 @@
                                                             [disabled]="isDisabled" #UOMDropdown  (onHide)="UOMDropdown.filterValue=''" [disabled]="disableAllFieldsFlag">
                                                         </p-dropdown>
 
+                                                        <input *ngSwitchCase="'HazardId'" pInputText maxlength="15"
+                                                        [(ngModel)]="product[col.fieldName]"
+                                                        style="text-align: left !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag" inputFocus/>
+
+                                                        <input *ngSwitchCase="'ErgGuideNumber'" pInputText maxlength="15"
+                                                        [(ngModel)]="product[col.fieldName]"
+                                                        style="text-align: left !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag" inputFocus/>
+
+                                                        <input *ngSwitchCase="'HazardClass'" pInputText maxlength="15"
+                                                        [(ngModel)]="product[col.fieldName]"
+                                                        style="text-align: left !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag" inputFocus/>
+
+                                                        <input *ngSwitchCase="'LabelsRequired'" pInputText maxlength="15"
+                                                        [(ngModel)]="product[col.fieldName]"
+                                                        style="text-align: left !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag" inputFocus/>
+
+                                                        <input *ngSwitchCase="'AdditionalInfo'" pInputText maxlength="15"
+                                                        [(ngModel)]="product[col.fieldName]"
+                                                        style="text-align: left !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag" inputFocus/>
+
+                                                        <input *ngSwitchCase="'PackingGroup'" pInputText maxlength="15"
+                                                        [(ngModel)]="product[col.fieldName]"
+                                                        style="text-align: left !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag" inputFocus/>
+
+
+
                                                         <div *ngSwitchDefault class="overflow-container">
                                                             <input pInputText [(ngModel)]="product[col.fieldName]"
                                                                 style="text-align: left !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag" inputFocus/>
@@ -819,7 +846,44 @@
                         </div>
                     </div>
                     <!-- Product Search Table inside the Dialog -->
-                    <div class="py-1 px-3">
+
+                    <mat-tab-group>
+                        <!-- Products Tab -->
+                        <mat-tab label="Products">
+                          <div>
+                            <div class="py-1 px-3">
+                                <div class="col-5">
+                                    <div style="text-align: right;position: relative;">
+                                        <i class="pi pi-search"
+                                            style="margin:4px 4px 0 0;position:absolute;top:9px;right:5px"></i>
+                                        <input type="text" pInputText size="50" placeholder="Global Filter" [(ngModel)]="productSearchFilter" (input)="onProductSearchChange()" style="width:auto">
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="clear: both;"></div>
+        
+                            <app-dialog-table *ngIf="dimensionOptionsTable.length > 0" [displayedData]="allProducts" [sharedViewFunction]="selectProduct.bind(this)"
+                                [snoFlag]="false" [dimensions]="dimensionOptionsTable" [columns]="productInformationcolumns"></app-dialog-table>
+                          </div>
+                        </mat-tab>
+                    
+                        <!-- Dangerous Goods Tab -->
+                        <mat-tab label="Dangerous Goods">
+                          <div *ngIf="dgGoodsDetails">
+                            <div class="py-1 px-3">
+                              <div class="col-4" style="text-align: right">
+                                <input type="text" pInputText size="50" placeholder="Global Filter" [(ngModel)]="productSearchFilter" (input)="onProductSearchChange()"
+                                 style="width:auto">
+                              </div>
+                              <app-dialog-table [snoFlag]="true" [displayedData]="dgGoodsDetails"  [sharedViewFunction]="selectProduct.bind(this)"
+                                [columns]="dgDialogColumns"></app-dialog-table>
+                            </div>
+                          </div>
+                        </mat-tab>
+                      </mat-tab-group>
+
+                      
+                    <!-- <div class="py-1 px-3">
                         <div class="col-5">
                             <div style="text-align: right;position: relative;">
                                 <i class="pi pi-search"
@@ -831,7 +895,7 @@
                     <div style="clear: both;"></div>
 
                     <app-dialog-table *ngIf="dimensionOptionsTable.length > 0" [displayedData]="allProducts" [sharedViewFunction]="selectProduct.bind(this)"
-                        [snoFlag]="false" [dimensions]="dimensionOptionsTable" [columns]="productInformationcolumns"></app-dialog-table>
+                        [snoFlag]="false" [dimensions]="dimensionOptionsTable" [columns]="productInformationcolumns"></app-dialog-table> -->
 
                 </p-dialog>
 

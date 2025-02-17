@@ -282,7 +282,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "Dimensions", fieldName: "Dimension", fieldType: "Textbox", editable: true, visible: true },
     { header: "Harmonized Code", fieldName: "HTSCode", fieldType: "Textbox", editable: true, visible: false },
     { header: "ECCN", fieldName: "ECCN", fieldType: "Textbox", editable: true, visible: false },
-    { header: "UN No", fieldName: "UN", fieldType: "Textbox", editable: true, visible: false },
+    // { header: "UN No", fieldName: "UN", fieldType: "Textbox", editable: true, visible: false },
     { header: "Class", fieldName: "Class", fieldType: "Textbox", editable: true, visible: false },
     { header: "NMFC", fieldName: "NMFC", fieldType: "Textbox", editable: true, visible: false },
     { header: "Category", fieldName: "Category", fieldType: "Textbox", editable: true, visible: false },
@@ -293,6 +293,17 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "Currency", fieldName: "Currency", fieldType: "Textbox", editable: true, visible: false },
     { header: "License No", fieldName: "LicenseNo", fieldType: "Textbox", editable: true, visible: false },
     { header: "UOM", fieldName: "UOM", fieldType: "Textbox", editable: true, visible: false },
+    { header: 'UN No', fieldName: 'UN', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Proper Shipping Name', fieldName: 'Description', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Max Quantity Per Inner Receptacle', fieldName: 'Max Quantity Per Inner Receptacle', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Hazard ID', fieldName: 'HazardId', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Unit of Measure', fieldName: 'UOM', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'ERG Guide Number', fieldName: 'ErgGuideNumber', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Hazard Class', fieldName: 'HazardClass', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Labels Required', fieldName: 'LabelsRequired', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Additional Info', fieldName: 'AdditionalInfo', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Packing Group', fieldName: 'PackingGroup', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    { header: 'Passenger & Cargo Max Net Qty', fieldName: 'PassengerCargoMaxNetQty', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
   ];
 
   productInformationcolumns = [
@@ -322,6 +333,50 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "View Image", fieldName: "viewimage", fieldType: "ImageUpload", editable: true, visible: true },
 
   ];
+
+  dgDialogColumns = [
+    {
+      header: 'UN No',
+      fieldName: 'UN',
+    },
+    {
+      header: 'Proper Shipping Name',
+      fieldName: 'Description',
+    },
+    {
+      header: 'Hazard ID',
+      fieldName: 'HazardId',
+    },
+    {
+      header: 'Unit of Measure',
+      fieldName: 'UOM',
+    },
+    {
+      header: 'ERG Guide Number',
+      fieldName: 'ErgGuideNumber',
+    },
+    {
+      header: 'Hazard Class',
+      fieldName: 'HazardClass',
+    },
+    {
+      header: 'Labels Required',
+      fieldName: 'LabelsRequired',
+    },
+    {
+      header: 'Additional Info',
+      fieldName: 'AdditionalInfo',
+    },
+    {
+      header: 'Packing Group',
+      fieldName: 'PackingGroup',
+    },
+    {
+      header: 'Passenger & Cargo Max Net Qty',
+      fieldName: 'PassengerCargoMaxNetQty',
+    },
+  ];
+
   UON_Options = [{ label: 'Select', value: '', }, { label: 'LBS', value: 'LB' }, { label: 'KGS', value: 'KG' }];
   shipLabelConfirmPopUpVisible: boolean = false;
   shipLabelConfirmFieldsData: any = {};
@@ -336,6 +391,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
   returnLabelChecked: boolean;
   returnLabelPopup: boolean;
   returnLabelpopUpData: any = {}
+  dgGoodsDetails: any = null;
+  dgGoodsDetailsBackup: any = null;
   returnLabelContactFields = [[
     {
       label: "Contact Name",
@@ -2225,6 +2282,24 @@ export class ShipRequestModalComponent implements AfterContentInit {
   openProductDialog(): void {
     // this.selectedRowIndex = rowIndex;
     this.displayProductDialog = true;
+
+    const dgPayload = {
+      filters: {
+        locationid: JSON.parse(this.cookieService.get('role'))?.LocationId,
+        rowstart: 0,
+        rowend: 50,
+      },
+    };
+
+    this.xfservice.getMasters('dangerousgoods', dgPayload).subscribe((response) => {
+      if (response?.data?.length > 0) {
+        this.dgGoodsDetails = response.data.map((item: any) => item.details);
+        this.dgGoodsDetailsBackup = [...this.dgGoodsDetails];  // Backup DG data
+        this.cdr.detectChanges()
+        // this.updateDisplayedData('dg'); 
+        // this.receiveData(this.dgGoodsDetails)
+      }
+    })
   }
 
   selectProduct(product: any): void {
@@ -2271,7 +2346,13 @@ export class ShipRequestModalComponent implements AfterContentInit {
         CountryofMFR: product.CountryofOrigin || this.products[this.selectedRowIndex].CountryofOrigin,
         Currency: product.Currency || this.products[this.selectedRowIndex].Currency,
         LicenseNo: product.LicenseNo || this.products[this.selectedRowIndex].LicenseNo,
-        ImageUrl : product['Upload Image'] ||this.products[this.selectedRowIndex]['Upload Image'] || "https://eshipjet-products-dev.s3.us-east-1.amazonaws.com/uploads/1737677605474_Screenshot%202025-01-24%20011631.png"
+        ImageUrl : product['Upload Image'] ||this.products[this.selectedRowIndex]['Upload Image'] || "https://eshipjet-products-dev.s3.us-east-1.amazonaws.com/uploads/1737677605474_Screenshot%202025-01-24%20011631.png",
+        HazardId: product.HazardId || this.products[this.selectedRowIndex].HazardId,
+        ErgGuideNumber: product.ErgGuideNumber || this.products[this.selectedRowIndex].ErgGuideNumber,
+        HazardClass: product.HazardClass || this.products[this.selectedRowIndex].HazardClass,
+        LabelsRequired: product.LabelsRequired || this.products[this.selectedRowIndex].LabelsRequired,
+        AdditionalInfo: product.AdditionalInfo || this.products[this.selectedRowIndex].AdditionalInfo,
+        PackingGroup: product.PackingGroup || this.products[this.selectedRowIndex].PackingGroup,
 
       };
     } else {
@@ -2306,7 +2387,14 @@ export class ShipRequestModalComponent implements AfterContentInit {
         CountryofMFR: product.CountryofOrigin,
         Currency: product.Currency,
         LicenseNo: product.LicenseNo,
-        ImageUrl : product['Upload Image'] || ""
+        ImageUrl : product['Upload Image'] || "",
+        HazardId: product.HazardId,
+        ErgGuideNumber: product.ErgGuideNumber,
+        HazardClass: product.HazardClass,
+        LabelsRequired: product.LabelsRequired,
+        AdditionalInfo: product.AdditionalInfo,
+        PackingGroup: product.PackingGroup,
+
       };
 
       // Push the new row to the products array

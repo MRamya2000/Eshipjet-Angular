@@ -181,7 +181,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
   productColumns = [
     { header: 'Product Code', fieldName: 'product', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
-    { header: 'Description', fieldName: 'description', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
+    { header: 'Description', fieldName: 'Description', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'EPC-RFID No', fieldName: 'epc', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Dimensions', fieldName: 'dimension', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
     { header: 'Total Qty', fieldName: 'totalQuantity', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string'},
@@ -197,14 +197,11 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     { header: 'Currency', fieldName: 'Currency', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
     { header: 'License No', fieldName: 'LicenseNo', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
     { header: 'ECCN', fieldName: 'ECCN', fieldType: 'Textbox', editable: false, visible: false, datatype: 'string'},
-  ];
-
-  dgColumns = [
     { header: 'UN No', fieldName: 'UN', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
-    { header: 'Proper Shipping Name', fieldName: 'Description', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    // { header: 'Proper Shipping Name', fieldName: 'Description', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
     { header: 'Max Quantity Per Inner Receptacle', fieldName: 'Max Quantity Per Inner Receptacle', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
     { header: 'Hazard ID', fieldName: 'HazardId', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
-    { header: 'Unit of Measure', fieldName: 'UOM', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+    // { header: 'Unit of Measure', fieldName: 'UOM', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
     { header: 'ERG Guide Number', fieldName: 'ErgGuideNumber', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
     { header: 'Hazard Class', fieldName: 'HazardClass', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
     { header: 'Labels Required', fieldName: 'LabelsRequired', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
@@ -212,6 +209,20 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     { header: 'Packing Group', fieldName: 'PackingGroup', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
     { header: 'Passenger & Cargo Max Net Qty', fieldName: 'PassengerCargoMaxNetQty', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
   ];
+
+  // dgColumns = [
+  //   { header: 'UN No', fieldName: 'UN', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+  //   { header: 'Proper Shipping Name', fieldName: 'Description', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+  //   { header: 'Max Quantity Per Inner Receptacle', fieldName: 'Max Quantity Per Inner Receptacle', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+  //   { header: 'Hazard ID', fieldName: 'HazardId', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+  //   { header: 'Unit of Measure', fieldName: 'UOM', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+  //   { header: 'ERG Guide Number', fieldName: 'ErgGuideNumber', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+  //   { header: 'Hazard Class', fieldName: 'HazardClass', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+  //   { header: 'Labels Required', fieldName: 'LabelsRequired', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+  //   { header: 'Additional Info', fieldName: 'AdditionalInfo', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+  //   { header: 'Packing Group', fieldName: 'PackingGroup', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+  //   { header: 'Passenger & Cargo Max Net Qty', fieldName: 'PassengerCargoMaxNetQty', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
+  // ];
   
   palletMandatoryColumns = [
     'Pallet Id',
@@ -252,15 +263,11 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       fieldName: 'Description',
     },
     {
-      header: 'Max Quantity Per Inner Receptacle',
-      fieldName: 'Max Quantity Per Inner Receptacle',
-    },
-    {
       header: 'Hazard ID',
       fieldName: 'HazardId',
     },
     {
-      header: 'Unit of Measure',
+      header: 'UOM',
       fieldName: 'UOM',
     },
     {
@@ -830,6 +837,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
   searchProducts(): void {
     // this.productSelectedIndex = i;
+    this.displayDialog = true;
     this.defaultLocationService.defaultLocation$.subscribe((data) => {
       if (Object.keys(data).length > 0) {
         this.productDetails = data.products;
@@ -857,7 +865,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           }
         }
       );
-      this.displayDialog = true;
+      
 
   }
 
@@ -1075,6 +1083,19 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       Currency:  product?.Currency || '',
       LicenseNo :  product?.LicenseNo  || '',
       ECCN :  product?.ECCN  || '',
+      UN: product.UN || '', 
+      Carrier: product.Carrier || '',
+      TransportMode: product.TransportMode || '',
+      Description: product.Description || '', 
+      Destination: product.Destination || '',
+      HazardId: product.HazardId || '',
+      // UOM: product.UOM || '',
+      ErgGuideNumber: product.ErgGuideNumber || '',
+      HazardClass: product.HazardClass || '',
+      LabelsRequired: product.LabelsRequired || '',
+      AdditionalInfo: product.AdditionalInfo || '',
+      PackingGroup: product.PackingGroup || '',
+      PassengerCargoMaxNetQty: product.PassengerCargoMaxNetQty || ''
     };
     // Check if the product is not empty and index i is valid
     this.products.push(mappedProduct);
@@ -1090,14 +1111,21 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           UN: dgProduct.UN || '', 
           Carrier: dgProduct.Carrier || '',
           TransportMode: dgProduct.TransportMode || '',
-          description: dgProduct.Description || '', 
+          Description: dgProduct.Description || '', 
           Destination: dgProduct.Destination || '',
-          
-        };
+          HazardId: dgProduct.HazardId || '',
+          UOM: dgProduct.UOM || '',
+          ErgGuideNumber: dgProduct.ErgGuideNumber || '',
+          HazardClass: dgProduct.HazardClass || '',
+          LabelsRequired: dgProduct.LabelsRequired || '',
+          AdditionalInfo: dgProduct.AdditionalInfo || '',
+          PackingGroup: dgProduct.PackingGroup || '',
+          PassengerCargoMaxNetQty: dgProduct.PassengerCargoMaxNetQty || ''
+    };
 
-        this.dangerousProducts.push(mappedProduct); // Add to dgGoodsDetails
-        this.dangerousProducts = this.dangerousProducts.filter(x => x.product !== '');
-    this.cdr.detectChanges();
+      this.products.push(mappedProduct); // Add to dgGoodsDetails
+      this.products = this.products.filter(x => x.product !== '');
+      this.cdr.detectChanges();
   
     // Close the dialog
     this.displayDialog = false;
