@@ -301,24 +301,28 @@ export class CommonMasterComponent {
       // console.log(" this.locationMasterData", this.locationMasterData);
 
       // console.log(" this.formFieldSections", this.formFieldSections);
-      this.formFieldSections.forEach((section)=>{
-        section?.masterFormFields?.forEach((field)=>{
-          if(field.type == "dropdown" && data[field.mappedOptionList]){
-            if(field?.isActionable){
+      if (this.formFieldSections && this.formFieldSections.length > 0) {
+        const section = this.formFieldSections[0]; // Assuming you need only the first section
+        
+        if (section?.masterFormFields && section.masterFormFields.length > 0) {
+          const field = section.masterFormFields[0]; // Assuming you need only the first field
+      
+          if (field.type === "dropdown" && data[field?.mappedOptionList]) {
+            if (field?.isActionable) {
               actionableDropdowns.push(field);
             }
             field.options = [...data[field.mappedOptionList]];
-          }else if(field?.valueType == "boolean"){
+          } else if (field?.valueType === "boolean") {
             this.booleanTypeFields.push(field);
           }
-        })
-      });
+        }
+      }
+      
       this.actionableDropdowns = [...actionableDropdowns];
       this.applyFilter();
       this.resetFilter();
     });
   }
-
  
   masterSidebar(data,clickedBtn:any = {}){
     // this.isEditFlag=false
@@ -402,11 +406,71 @@ export class CommonMasterComponent {
     }
 
     if(this.validform()){
+      // Check if configKey is 'dangerousgoods'
+      if (this.ConfigKey === 'dangerousgoods') {
+
+        const dangerousGoodsPayload = {
+            CountryofOrigin: this.masterFormData['CountryofOrigin'],
+            Currency: this.masterFormData['Currency'],
+            Dimension: this.masterFormData['Dimension'],
+            ECCN: this.masterFormData['ECCN'],
+            HTSCode: this.masterFormData['HTSCode'],
+            IsActive: this.masterFormData['IsActive'],
+            ItemNo: this.masterFormData['ItemNo'],
+            LocationId: this.xLocationId,
+            ProductNo: this.masterFormData['ProductNo'],
+            UnitCost: this.masterFormData['UnitCost'],
+            UnitWeight: this.masterFormData['UnitWeight'],
+            Quantity: this.masterFormData['Quantity'],
+            UOM: this.masterFormData['UOM'],
+            Carrier: this.masterFormData['Carrier'],
+            TransportMode: this.masterFormData['TransportMode'],
+            Destination: this.masterFormData['Destination'],
+            CompanyId: this.userContext?.CompanyId,
+            UN: this.masterFormData['UN'],
+            Description: this.masterFormData['Description'],
+            HazardId: this.masterFormData['HazardId'],
+            ErgGuideNumber: this.masterFormData['ErgGuideNumber'],
+            HazardClass: this.masterFormData['HazardClass'],
+            LabelsRequired: this.masterFormData['LabelsRequired'],
+            AdditionalInfo: this.masterFormData['AdditionalInfo'],
+            PackingGroup: this.masterFormData['PackingGroup'],
+            PassengerCargoMaxNetQty: this.masterFormData['PassengerCargoMaxNetQty'],
+            CanadaPermitted: this.masterFormData["CanadaPermitted"],
+            CargoAircraftOnlyQuantity: this.masterFormData["CargoAircraftOnlyQuantity"],
+            CargoAircraftOnlyUnitOfMeasure: this.masterFormData["CargoAircraftOnlyUnitOfMeasure"],
+            DoNotPrintPsnReferenceOnly: this.masterFormData["DoNotPrintPsnReferenceOnly"],
+            ExceptedQuantityCode: this.masterFormData["ExceptedQuantityCode"],
+            ExemptionRequired: this.masterFormData["ExemptionRequired"],
+            Forbidden: this.masterFormData["Forbidden"],
+            LtdQtyMaxNetQtyPerPackage: this.masterFormData["LtdQtyMaxNetQtyPerPackage"],
+            LtdQtyPackingInstructions: this.masterFormData["LtdQtyPackingInstructions"],
+            LtdQtyQuantity: this.masterFormData["LtdQtyQuantity"],
+            LtdQtyUnitOfMeasure: this.masterFormData["LtdQtyUnitOfMeasure"],
+            PackagingExceptions: this.masterFormData["PackagingExceptions"],
+            PackagingNonBulk: this.masterFormData["PackagingNonBulk"],
+            PassengerCargoAircraftPackingInstructions: this.masterFormData["PassengerCargoAircraftPackingInstructions"],
+            PassengerCargoAircraftQuantity: this.masterFormData["PassengerCargoAircraftQuantity"],
+            PassengerCargoAircraftUnitOfMeasure: this.masterFormData["PassengerCargoAircraftUnitOfMeasure"],
+            TechInfoFlag: this.masterFormData["TechInfoFlag"],
+        };
+
+        console.log("Dangerous Goods Payload:", dangerousGoodsPayload);
+        // Return early to prevent API call (remove this line when ready)
+        this.masterFormData = dangerousGoodsPayload;
+      }
+
+      if (!this.ConfigKey) {
+        console.error("ConfigKey is undefined before making the API call");
+        return;
+      }
+
       this.xfservice.postMasters(this.ConfigKey,this.masterFormData).subscribe(
         (response) => {
          
-          this.ngOnInit()
-          this. handleSidebarHide()
+          // this.ngOnInit()
+          this.applyFilter()
+          this.handleSidebarHide()
         
           
         },
@@ -1077,9 +1141,7 @@ applyFilter(defaultFlag:boolean = false){
     this.cdr.detectChanges();
     this.refreshpaginatorFlag = true;
     this.cdr.detectChanges();
-
   }
-
   const payload = {
     filters: {
       "locationid": this.loadBasedOnLocation ? this.xLocationId : '',
@@ -1087,7 +1149,9 @@ applyFilter(defaultFlag:boolean = false){
       "rowend": this.end
     },
   };
- this.getMasterAPIService(payload)
+  if(this.ConfigKey) {
+    this.getMasterAPIService(payload)
+  }
 //  this.filterOverlay.hide();
 }
 
@@ -1168,6 +1232,7 @@ getMasterAPIService(payload){
         
   });
 }
+
   onKeyDownField(field:any = {}){
     if(field.type == 'text'){
       let fieldValue = this.masterFormData[field.name];
@@ -1246,7 +1311,24 @@ getMasterAPIService(payload){
             "a:LabelsRequired": "Labels Required",
             "a:NonPrintableAdditionalInformation": "Additional Info",
             "a:PackingGroup": "Packing Group",
-            "a:PassengerAndCargoAircraftMaxNetQtyPerPackage": "Passenger & Cargo Max Net Qty"
+            "a:PassengerAndCargoAircraftMaxNetQtyPerPackage": "Passenger & Cargo Max Net Qty",
+            "a:CanadaPermitted": "Canada Permitted",
+            "a:CargoAircraftOnlyQuantity": "Cargo Aircraft Only Quantity",
+            "a:CargoAircraftOnlyUnitOfMeasureId": "Cargo Aircraft Only Unit of Measure",
+            "a:DoNotPrintPsnReferenceOnly": "Do Not Print PSN Reference Only",
+            "a:ExceptedQuantityCode": "Excepted Quantity Code",
+            "a:ExemptionRequired": "Exemption Required",
+            "a:Forbidden": "Forbidden",
+            "a:LtdQtyMaxNetQtyPerPackage": "Limited Quantity Max Net Qty Per Package",
+            "a:LtdQtyPackingInstructions": "Limited Quantity Packing Instructions",
+            "a:LtdQtyQuantity": "Limited Quantity",
+            "a:LtdQtyUnitOfMeasureId": "Limited Quantity Unit of Measure",
+            "a:PackagingExceptions": "Packaging Exceptions",
+            "a:PackagingNonBulk": "Packaging Non-Bulk",
+            "a:PassengerAndCargoAircraftPackingInstructions": "Passenger & Cargo Aircraft Packing Instructions",
+            "a:PassengerAndCargoAircraftQuantity": "Passenger & Cargo Aircraft Quantity",
+            "a:PassengerAndCargoAircraftUnitOfMeasureId": "Passenger & Cargo Aircraft Unit of Measure",
+            "a:TechInfoFlag": "Technical Info Flag"
           };
   
           // Construct dgProductDetails object dynamically
@@ -1284,18 +1366,39 @@ getMasterAPIService(payload){
     console.log(product);
   
     const mappedProduct = {
-      // product: product['UN No']?.trim() || '', // Map UN No
-      description: product['Proper Shipping Name']?.trim() || '', // Map Proper Shipping Name
-      totalQuantity: parseInt(product['Max Quantity Per Inner Receptacle'], 10) || 0, 
-      balanceQuantity: parseInt(product['Max Quantity Per Inner Receptacle'], 10) || 0, 
-      partialQuantity: 0, // Initialize partial quantity as 0
-      hazardId: product['Hazard ID']?.trim() || '',
-      ergGuideNumber: product['ERG Guide Number']?.trim() || '',
-      hazardClass: product['Hazard Class']?.trim() || '',
-      labelsRequired: product['Labels Required']?.trim() || '',
-      additionalInfo: product['Additional Info']?.trim() || '',
-      packingGroup: product['Packing Group']?.trim() || '',
-      passengerCargoMaxNetQty: product['Passenger & Cargo Max Net Qty']?.trim() || '',
+      UN: product['UN No']?.trim() || '', // Map UN No
+      Carrier: product['Carrier']?.trim() || '',
+      TransportMode: product['TransportMode']?.trim() || '',
+      Destination: product['Destination']?.trim() || '',
+      Description: product['Proper Shipping Name']?.trim() || '', // Map Proper Shipping Name: '
+      UnitWeight: product['Unit Weight']?.trim() || '',
+      emailPriority: '',
+      MaxQuantityPerInnerReceptacle: parseInt(product['Max Quantity Per Inner Receptacle'], 10) || 0, 
+      // partialQuantity: 0, // Initialize partial quantity as 0
+      HazardId: product['Hazard ID']?.trim() || '',
+      ErgGuideNumber: product['ERG Guide Number']?.trim() || '',
+      HazardClass: product['Hazard Class']?.trim() || '',
+      LabelsRequired: product['Labels Required']?.trim() || '',
+      AdditionalInfo: product['Additional Info']?.trim() || '',
+      PackingGroup: product['Packing Group']?.trim() || '',
+      PassengerCargoMaxNetQty: product['Passenger & Cargo Max Net Qty']?.trim() || '',
+      CanadaPermitted: product["Canada Permitted"]?.trim() || "",
+      CargoAircraftOnlyQuantity: product["Cargo Aircraft Only Quantity"]?.trim() || "",
+      CargoAircraftOnlyUnitOfMeasure: product["Cargo Aircraft Only Unit of Measure"]?.trim() || "",
+      DoNotPrintPsnReferenceOnly: product["Do Not Print PSN Reference Only"]?.trim() || "",
+      ExceptedQuantityCode: product["Excepted Quantity Code"]?.trim() || "",
+      ExemptionRequired: product["Exemption Required"]?.trim() || "",
+      Forbidden: product["Forbidden"]?.trim() || "",
+      LtdQtyMaxNetQtyPerPackage: product["Limited Quantity Max Net Qty Per Package"]?.trim() || "",
+      LtdQtyPackingInstructions: product["Limited Quantity Packing Instructions"]?.trim() || "",
+      LtdQtyQuantity: product["Limited Quantity"]?.trim() || "",
+      LtdQtyUnitOfMeasure: product["Limited Quantity Unit of Measure"]?.trim() || "",
+      PackagingExceptions: product["Packaging Exceptions"]?.trim() || "",
+      PackagingNonBulk: product["Packaging Non-Bulk"]?.trim() || "",
+      PassengerCargoAircraftPackingInstructions: product["Passenger & Cargo Aircraft Packing Instructions"]?.trim() || "",
+      PassengerCargoAircraftQuantity: product["Passenger & Cargo Aircraft Quantity"]?.trim() || "",
+      PassengerCargoAircraftUnitOfMeasure: product["Passenger & Cargo Aircraft Unit of Measure"]?.trim() || "",
+      TechInfoFlag: product["Technical Info Flag"]?.trim() || "",
     };
   
     // Only update dangerousGoodsMaster in multipleMasters
@@ -1322,13 +1425,36 @@ getMasterAPIService(payload){
     if (this.masterFormData) {
       // this.masterFormData.forEach((formField) => {
         // Matching fields by name and updating their value from mappedProduct
-          this.masterFormData['hazardId'] = mappedProduct.hazardId;
-          this.masterFormData['ergGuideNumber'] = mappedProduct.ergGuideNumber;
-          this.masterFormData['hazardClass'] = mappedProduct.hazardClass;
-          this.masterFormData['labelsRequired'] = mappedProduct.labelsRequired;
-          this.masterFormData['additionalInfo'] = mappedProduct.additionalInfo;
-          this.masterFormData['packingGroup'] = mappedProduct.packingGroup;
-          this.masterFormData['passengerCargoMaxNetQty'] = mappedProduct.passengerCargoMaxNetQty;
+          // this.masterFormData['UN'] = mappedProduct.UN;
+          // this.masterFormData['Carrier'] = mappedProduct.Carrier;
+          // this.masterFormData['TransportMode'] = mappedProduct.TransportMode;
+          // this.masterFormData['Destination'] = mappedProduct.Destination;
+          this.masterFormData['Description'] = mappedProduct.Description;
+          this.masterFormData['HazardId'] = mappedProduct.HazardId;
+          this.masterFormData['ErgGuideNumber'] = mappedProduct.ErgGuideNumber;
+          this.masterFormData['HazardClass'] = mappedProduct.HazardClass;
+          this.masterFormData['LabelsRequired'] = mappedProduct.LabelsRequired;
+          this.masterFormData['AdditionalInfo'] = mappedProduct.AdditionalInfo;
+          this.masterFormData['PackingGroup'] = mappedProduct.PackingGroup;
+          this.masterFormData['MaxQuantityPerInnerReceptacle'] = mappedProduct.MaxQuantityPerInnerReceptacle;
+          this.masterFormData['PassengerCargoMaxNetQty'] = mappedProduct.PassengerCargoMaxNetQty;
+          this.masterFormData['CanadaPermitted'] = mappedProduct.CanadaPermitted;
+          this.masterFormData['CargoAircraftOnlyQuantity'] = mappedProduct.CargoAircraftOnlyQuantity;
+          this.masterFormData['CargoAircraftOnlyUnitOfMeasure'] = mappedProduct.CargoAircraftOnlyUnitOfMeasure;
+          this.masterFormData['DoNotPrintPsnReferenceOnly'] = mappedProduct.DoNotPrintPsnReferenceOnly;
+          this.masterFormData['ExceptedQuantityCode'] = mappedProduct.ExceptedQuantityCode;
+          this.masterFormData['ExemptionRequired'] = mappedProduct.ExemptionRequired;
+          this.masterFormData['Forbidden'] = mappedProduct.Forbidden;
+          this.masterFormData['LtdQtyMaxNetQtyPerPackage'] = mappedProduct.LtdQtyMaxNetQtyPerPackage;
+          this.masterFormData['LtdQtyPackingInstructions'] = mappedProduct.LtdQtyPackingInstructions;
+          this.masterFormData['LtdQtyQuantity'] = mappedProduct.LtdQtyQuantity;
+          this.masterFormData['LtdQtyUnitOfMeasure'] = mappedProduct.LtdQtyUnitOfMeasure;
+          this.masterFormData['PackagingExceptions'] = mappedProduct.PackagingExceptions;
+          this.masterFormData['PackagingNonBulk'] = mappedProduct.PackagingNonBulk;
+          this.masterFormData['PassengerCargoAircraftPackingInstructions'] = mappedProduct.PassengerCargoAircraftPackingInstructions;
+          this.masterFormData['PassengerCargoAircraftQuantity'] = mappedProduct.PassengerCargoAircraftQuantity;
+          this.masterFormData['PassengerCargoAircraftUnitOfMeasure'] = mappedProduct.PassengerCargoAircraftUnitOfMeasure;
+          this.masterFormData['TechInfoFlag'] = mappedProduct.TechInfoFlag;
     }
     // Close the dialog
     this.displayDGDialog = false;

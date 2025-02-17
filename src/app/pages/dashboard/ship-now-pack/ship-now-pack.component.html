@@ -102,13 +102,19 @@
 <div class="ship-now-sec mt-2">
  
       <div class="productGrid" style="background-color: white;">
-        <p-table [value]="products" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'235px'"
+        <p-table [value]="isDGSelected ? dangerousProducts : products" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'235px'"
           [style]="{'height':'25vh'}">
           <ng-template pTemplate="header">
             <tr>
               <th style="width: 50px !important">#</th>
-              <ng-container *ngFor="let col of ProductFinalColumns | visibleColumns">
+              <ng-container *ngFor="let col of (isDGSelected ? dgColumns : productColumns)">
                 <ng-container [ngSwitch]="col.header">
+                  <ng-container *ngSwitchCase="'UN No'">
+                    <th style="width: 250px !important">{{ "UN No" | translate }}</th>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Proper Shipping Name'">
+                    <th style="width: 310px !important">{{ "Proper Shipping Name" | translate }}</th>
+                  </ng-container>
                   <ng-container *ngSwitchCase="'Product Code'">
                     <th style="width: 250px !important">{{ "Product Code" | translate }}</th>
                   </ng-container>
@@ -166,7 +172,7 @@
                   <img (click)="deleteAll()" style="left: 0; position: absolute; top: 8px;" 
                   class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
 
-                  <app-col-config [columns]="productColumns" [mandatoryColumns]="productMandatoryColumns" style="top: 2px; right: 0; position: absolute;"
+                  <app-col-config [columns]="isDGSelected ? dangerousProducts : products" [mandatoryColumns]="productMandatoryColumns"
                    (finalColumns)="receiveProductConfigData($event)" [ConfigKey]="'ProductGrid'"></app-col-config>
                 </div>
               </th>
@@ -176,8 +182,24 @@
             <tr>
               <td>{{ i + 1 }}</td>
               <ng-container *ngIf="!disableFieldsFlag">
-                <ng-container *ngFor="let col of ProductFinalColumns | visibleColumns">
+                <ng-container *ngFor="let col of (isDGSelected ? dgColumns : productColumns)">
                   <ng-container [ngSwitch]="col.fieldName">
+
+                    <ng-container *ngSwitchCase="'UN'">
+                      <td (click)="onRowClick(i)" pEditableColumn>
+                        <p-cellEditor>
+                          <ng-template pTemplate="input">
+                            <div class="overflow-container">
+                              <input pInputText (focus)="setFocus(i)" [(ngModel)]="dangerousProducts[i].UN" name="UN{{ i }}"
+                                (input)="manageRows(i)" maxlength="30" ngClass="" required placeholder="UN No." />
+                            </div>
+                          </ng-template>
+                          <ng-template pTemplate="output">
+                            {{ dangerousProducts[i].UN }}
+                          </ng-template>
+                        </p-cellEditor>
+                      </td>
+                    </ng-container>
   
                     <ng-container *ngSwitchCase="'product'">
                       <td (click)="onRowClick(i)" pEditableColumn>
@@ -1116,14 +1138,14 @@
       
           <!-- Dangerous Goods Tab -->
           <mat-tab label="Dangerous Goods">
-            <div *ngIf="productDetails">
+            <div *ngIf="dgGoodsDetails">
               <div class="py-1 px-3">
                 <div class="col-4" style="text-align: right">
                   <input type="text" pInputText size="50" placeholder="Global Filter" [(ngModel)]="productSearchFilter" (input)="onProductSearchChange()"
                    style="width:auto">
                 </div>
-                <app-dialog-table [snoFlag]="true" [displayedData]="productDetails"
-                  [sharedViewFunction]="selectProduct.bind(this)" [columns]="dialogColumns"></app-dialog-table>
+                <app-dialog-table [snoFlag]="true" [displayedData]="dgGoodsDetails"
+                  [sharedViewFunction]="selectDGProduct.bind(this)" [columns]="dgDialogColumns"></app-dialog-table>
               </div>
             </div>
           </mat-tab>
