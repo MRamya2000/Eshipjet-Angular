@@ -1086,6 +1086,9 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.disableOrderTypeFlag = false;
     this.shipment.CarrierDetails.CostCenter = null; // Reset or default value
     this.specialServiceFlag = false;
+    this.specialServicescheckboxes.forEach(item=>{
+      item.selected = false;
+    });
   }
 
   // Filtered shipments based on selectedShipmentType, sorted by ShipDate, and limited to the top 20 recent
@@ -2572,7 +2575,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   saveDimension() {
     this.dimensionNameFlag = false
     this.dimensionOptions.forEach((item) => {
-      if (item.label === this.dimensionForm.Name) {
+      if (item.Name === this.dimensionForm.Name) {
         this.dimensionForm.Name = null
         this.dimensionNameFlag = true
       }
@@ -4491,7 +4494,7 @@ let printer = this.loadPrinterFromLocalStorage();
           else{
             this.loadFreightQuoteCarrierData();
           }
-          this.shipment.HeaderInfo.QuoteStatus = 'Open';
+          // this.shipment.HeaderInfo.QuoteStatus = 'Open';
         }
         var cchip = JSON.stringify(this.shipment);
         this.clearShip = JSON.parse(cchip);

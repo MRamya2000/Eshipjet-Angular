@@ -205,6 +205,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { EditorModule } from 'primeng/editor';
 import { InputFocusDirective } from './directive/input-focus.directive';
 import { NgxGalleryModule } from '@kolkov/ngx-gallery';
+import { NumberInputDirective } from './directive/number-input.directive';
 @NgModule({ 
   declarations: [
         AppComponent,
@@ -279,8 +280,9 @@ import { NgxGalleryModule } from '@kolkov/ngx-gallery';
         // InvoiceAuditComponent,
         ShippingManifestComponent,
         FreightQuotePopupComponent,
-        InputFocusDirective
-        // CustomPdfViewerComponent
+        InputFocusDirective,
+        // CustomPdfViewerComponent,
+        NumberInputDirective
           ],
     bootstrap: [AppComponent], 
     imports: [

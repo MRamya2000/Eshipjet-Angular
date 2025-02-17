@@ -18,11 +18,11 @@
     <span class="records">{{ totalRecords }}</span>
   </span>
 
-  <p-button class="pagination-labels" (click)="onFirst()" [disabled]="page === 0">{{"First" | translate }}</p-button>
-  <p-button class="pagination-labels" (click)="onPrevious()" [disabled]="page === 0">{{"Previous" | translate }}</p-button>
+  <p-button class="pagination-labels" (click)="onFirst()" [disabled]="page === 0 || totalRecords == 0">{{"First" | translate }}</p-button>
+  <p-button class="pagination-labels" (click)="onPrevious()" [disabled]="page === 0 || totalRecords == 0">{{"Previous" | translate }}</p-button>
 
   <span class="pagination-labels">{{ currentPageRange }}</span>
 
-  <p-button class="pagination-labels" (click)="onNext()" [disabled]="page === totalPages - 1">{{"Next" | translate }}</p-button>
-  <p-button class="pagination-labels" (click)="onLast()" [disabled]="page === totalPages - 1">{{"Last" | translate }}</p-button>
+  <p-button class="pagination-labels" (click)="onNext()" [disabled]="page === totalPages - 1 || totalRecords == 0">{{"Next" | translate }}</p-button>
+  <p-button class="pagination-labels" (click)="onLast()" [disabled]="page === totalPages - 1 || totalRecords == 0">{{"Last" | translate }}</p-button>
 </div>

@@ -31,8 +31,7 @@
 
 
           <ng-container *ngIf="col.fieldType === 'Textbox'">
-            <ng-container
-              *ngIf="(ConfigKey === 'shiprequest' || ConfigKey == 'orders' || ConfigKey === 'consolidate' || ConfigKey === 'freightQuoteOrders' ) && col.fieldName != 'Notes' && col.fieldName != 'freightQuoteData' ">
+            <ng-container *ngIf="(ConfigKey === 'shiprequest' || ConfigKey == 'orders' || ConfigKey === 'consolidate' || ConfigKey === 'freightQuoteOrders' ) && col.fieldName != 'Notes' && col.fieldName != 'freightQuoteData' ">
               <div *ngIf="col.fieldName === 'HeaderInfo.QuoteStatus'" (click)="callParentOpenStatusbar(shipRequest)">
                 <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                   <div [ngStyle]="{ color: statusColorMap[pathValue]?.color || 'rgb(176, 190, 197)' }">
@@ -105,8 +104,7 @@
 
 
 
-            <ng-container
-              *ngIf="ConfigKey !== 'shiprequest' && ConfigKey !=='freightQuoteOrders' && ConfigKey !== 'orders' && ConfigKey !== 'consolidate' && ConfigKey !== 'ship-now-track' ">
+            <ng-container *ngIf="ConfigKey !== 'shiprequest' && ConfigKey !=='freightQuoteOrders' && ConfigKey !== 'orders' && ConfigKey !== 'consolidate' && ConfigKey !== 'ship-now-track' && col.fieldName != 'Notes' ">
               <div *ngIf="col.fieldName === 'HeaderInfo.Status'" (click)="callParentOpenStatusbar(shipRequest)">
                 <ng-container *ngIf="getValueFromPath(rowData, col.fieldName) as pathValue">
                   <div class="pe-auto text-success">

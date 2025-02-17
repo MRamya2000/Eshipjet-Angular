@@ -84,15 +84,8 @@
               <input class="color-picker-field" *ngIf = "field?.type == 'colorPicker'" [style.background]="masterFormData[field?.name]" [(colorPicker)]="masterFormData[field?.name]" 
               [(ngModel)]="masterFormData[field?.name]"/>
               
-              <input 
-              *ngIf="field?.type == 'imageUpload'" 
-              type="file" 
-              accept="image/*" 
-              name="{{field?.name}}" 
-              (change)="onImageUpload($event, field?.name)" 
-              pInputText
-              inputFocus
-            />
+              <input *ngIf="field?.type == 'imageUpload'" type="file" accept="image/*" name="{{field?.name}}" 
+              (change)="onImageUpload($event, field?.name)" pInputTextinputFocus/>
             
            <!-- Span to trigger the modal for viewing the image -->
                 <span 

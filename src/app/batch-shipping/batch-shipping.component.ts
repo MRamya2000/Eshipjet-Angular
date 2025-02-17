@@ -297,7 +297,7 @@ export class BatchShippingComponent {
       datatype: 'boolean',
     },
     {
-      header: 'Notes',
+      header: 'Shipmentwork flow',
       fieldName: 'Notes',
       fieldType: 'Textbox',
       editable: false,

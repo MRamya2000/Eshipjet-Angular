@@ -876,96 +876,96 @@ if(payload.HeaderInfo.DocumentType === "Freight Quote Order")
     if (response.HeaderInfo.DocumentType === 'Freight Quote Order') 
     {
       console.log(response);
-// Step 1: Filter the relevant data
-let mapPricing = response.freightQuoteData.filter(
-  (x) =>
-    x.selected &&
-    x.feedback &&
-    x.feedback.totalFreight &&
-    x.feedback.totalFreightCost &&
-    x.feedback.totalPublishedFreight
-);
-console.log("Filtered mapPricing:", mapPricing);
+      // Step 1: Filter the relevant data
+      let mapPricing = response.freightQuoteData.filter(
+        (x) =>
+          x.selected &&
+          x.feedback &&
+          x.feedback.totalFreight &&
+          x.feedback.totalFreightCost &&
+          x.feedback.totalPublishedFreight
+      );
+      console.log("Filtered mapPricing:", mapPricing);
 
-// Step 2: Update `shippingCharges`
-const updatedShippingCharges = mapPricing.flatMap((quote) => {
-  const totalFreight = quote.feedback?.totalPublishedFreight || "0"; // Total freight charge
-  const discountedFreight = quote.feedback?.totalFreight || "0"; // Discounted freight charge
+      // Step 2: Update `shippingCharges`
+      const updatedShippingCharges = mapPricing.flatMap((quote) => {
+        const totalFreight = quote.feedback?.totalPublishedFreight || "0"; // Total freight charge
+        const discountedFreight = quote.feedback?.totalFreight || "0"; // Discounted freight charge
 
-  return [
-    {
-      amount: totalFreight,
-      type: "Total Charges",
-      currency: "USD", // Assuming USD, update as necessary
-      description: `Total Freight Charge - ${quote.CarrierName}`,
-    },
-    {
-      amount: discountedFreight,
-      type: "Discounted Charges",
-      currency: "USD",
-      description: `Discounted Freight Charge - ${quote.CarrierName}`,
-    },
-  ];
-});
+        return [
+          {
+            amount: totalFreight,
+            type: "Total Charges",
+            currency: "USD", // Assuming USD, update as necessary
+            description: `Total Freight Charge - ${quote.CarrierName}`,
+          },
+          {
+            amount: discountedFreight,
+            type: "Discounted Charges",
+            currency: "USD",
+            description: `Discounted Freight Charge - ${quote.CarrierName}`,
+          },
+        ];
+      });
 
-// Assign updated shipping charges
-response.shippingCharges = updatedShippingCharges;
+      // Assign updated shipping charges
+      response.shippingCharges = updatedShippingCharges;
 
-// Step 3: Update `shippingDocuments`
-if (!response.shippingDocuments) {
-  response.shippingDocuments = []; // Initialize if undefined
-}
+      // Step 3: Update `shippingDocuments`
+      if (!response.shippingDocuments) {
+        response.shippingDocuments = []; // Initialize if undefined
+      }
 
-const additionalDocuments = mapPricing
-  .filter((quote) => quote.shipperApprovedPdfUrl) // Filter quotes with `shipperApprovedPdfUrl`
-  .map((quote) => ({
-    docProvider: "EshipJet",
-    contentType: "Shipper Approved Form",
-    copiesToPrint: 1,
-    docName: quote.shipperApprovedPdfUrl, // Use the shipperApprovedPdfUrl value
-    encodedLabel: "",
-    docType: "PDF",
-  }));
+      const additionalDocuments = mapPricing
+        .filter((quote) => quote.shipperApprovedPdfUrl) // Filter quotes with `shipperApprovedPdfUrl`
+        .map((quote) => ({
+          docProvider: "EshipJet",
+          contentType: "Shipper Approved Form",
+          copiesToPrint: 1,
+          docName: quote.shipperApprovedPdfUrl, // Use the shipperApprovedPdfUrl value
+          encodedLabel: "",
+          docType: "PDF",
+        }));
 
-  const additionalDocuments2 = mapPricing
-  .filter((quote) => quote.customerApprovedPdfUrl) // Filter quotes with `shipperApprovedPdfUrl`
-  .map((quote) => ({
-    docProvider: "EshipJet",
-    contentType: "Customer Approved Form",
-    copiesToPrint: 1,
-    docName: quote.customerApprovedPdfUrl, // Use the shipperApprovedPdfUrl value
-    encodedLabel: "",
-    docType: "PDF",
-  }));
+        const additionalDocuments2 = mapPricing
+        .filter((quote) => quote.customerApprovedPdfUrl) // Filter quotes with `shipperApprovedPdfUrl`
+        .map((quote) => ({
+          docProvider: "EshipJet",
+          contentType: "Customer Approved Form",
+          copiesToPrint: 1,
+          docName: quote.customerApprovedPdfUrl, // Use the shipperApprovedPdfUrl value
+          encodedLabel: "",
+          docType: "PDF",
+        }));
 
-// Append the additional documents to shippingDocuments
-response.shippingDocuments = [...response.shippingDocuments, ...additionalDocuments,...additionalDocuments2];
+      // Append the additional documents to shippingDocuments
+      response.shippingDocuments = [...response.shippingDocuments, ...additionalDocuments,...additionalDocuments2];
 
-// Log final results for debugging
-console.log("Updated Shipping Charges:", response.shippingCharges);
-console.log("Updated Shipping Documents:", response.shippingDocuments);
-let baseurl = "https://eshipjetsatge.blob.core.windows.net/shipping-labels/";
+      // Log final results for debugging
+      console.log("Updated Shipping Charges:", response.shippingCharges);
+      console.log("Updated Shipping Documents:", response.shippingDocuments);
+      let baseurl = "https://eshipjetsatge.blob.core.windows.net/shipping-labels/";
 
-let labelUrls = response.shippingDocuments
-    .filter(item => item.contentType === "Label")
-    .map(item => {
-        // Check if docName is a full URL
-        if (item.docName.startsWith("http://") || item.docName.startsWith("https://")) {
-            return item.docName; // Return full URL as is
-        } else {
-            return baseurl + item.docName; // Append base URL to partial path
-        }
-    });
-let getLabelURL = labelUrls[0];
-let printer = this.loadPrinterFromLocalStorage();
-            let payload = {
-              "printerName": printer,    // The name of the printer (as listed by the system)
-              "fileUrl": getLabelURL, // The URL of the file to be printed    // Print type (e.g., "Normal", "Label", etc.)
-            }            
-            this.sendPrintRequest(payload);
-          }
-console.log(response);
-  // Step 3: Update the `shippingCharges` field  
+      let labelUrls = response.shippingDocuments
+          .filter(item => item.contentType === "Label")
+          .map(item => {
+              // Check if docName is a full URL
+              if (item.docName.startsWith("http://") || item.docName.startsWith("https://")) {
+                  return item.docName; // Return full URL as is
+              } else {
+                  return baseurl + item.docName; // Append base URL to partial path
+              }
+          });
+      let getLabelURL = labelUrls[0];
+      let printer = this.loadPrinterFromLocalStorage();
+                  let payload = {
+                    "printerName": printer,    // The name of the printer (as listed by the system)
+                    "fileUrl": getLabelURL, // The URL of the file to be printed    // Print type (e.g., "Normal", "Label", etc.)
+                  }            
+                  this.sendPrintRequest(payload);
+                }
+      console.log(response);
+        // Step 3: Update the `shippingCharges` field  
       
     this.shipNowService.sendShipRequestCarrier(response).subscribe({
       next: (shipRequestResponse: any) => {
@@ -976,6 +976,7 @@ console.log(response);
           alertSound.play().catch(error => {
             console.error("Error playing sound:", error);
           });
+          this.triggerRefresh();
           this.loading$.next(false);
           this.loaderService.hide(); // End loading inside NgZone to trigger change detection
           this.loaderService.updateLoaderText('Please wait....');

@@ -699,7 +699,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         this.warningPopup.showWarning('At least one H.U. is required to proceed with the deletion.');
       } else {
         this.confirmPopup.showConfirm(
-          'Are you sure you want to delete this item?',
+          'Are you sure you want to delete all packed items?',
           () => {
             // Proceed with the deletion if confirmed
             // this.packedItems = [];
@@ -2827,7 +2827,7 @@ if(!this.disableFieldsFlag){
         this.warningPopup.showWarning('At least one H.U. is required to proceed with the deletion.');
       } else {
         this.confirmPopup.showConfirm(
-          'Are you sure you want to delete this item?',
+          'Are you sure you want to delete all packed items?',
           () => {
             // Proceed with the deletion if confirmed
             // this.packedItems = [];
@@ -3092,7 +3092,7 @@ if(!this.disableFieldsFlag){
       this.warningPopup.showWarning('At least one H.U. is required to proceed with the deletion.');
     } else {
       this.confirmPopup.showConfirm(
-        'Are you sure you want to delete this item?',
+        'Are you sure you want to delete all packed items?',
         () => {
           this.packedPalletItems.forEach(item=>{
             item.ItemsInfo.forEach(box=>{

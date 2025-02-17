@@ -107,6 +107,10 @@ export class TokenInterceptor implements HttpInterceptor {
       }),
       catchError((error: HttpErrorResponse) => {
         const isLoginApi = request.url === `${environment.serviceapiUrl}\User`;
+        const currentRouteName = this.router.url;
+        if (currentRouteName.startsWith('/freight-feedback-form')){
+          return null;
+        }
   
         if ((error.status === 401 || error.status === 403) && !isLoginApi) {
           if (!this.notificationShown) {

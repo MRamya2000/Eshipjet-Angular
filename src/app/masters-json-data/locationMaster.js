@@ -233,15 +233,6 @@ export const locationMaster = {
                     valueType: "boolean",
                 },
             ],
-        },
-        {    
-            masterFormFields: [ 
-                {
-                    name: "DeleteLocation",
-                    valueType: "boolean",
-                    cls: "deleteLocationCls"
-                }
-            ]  
         }
     ],
     popupAddFormHeader: "Add Location",

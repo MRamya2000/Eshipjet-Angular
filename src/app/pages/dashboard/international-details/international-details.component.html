@@ -99,10 +99,13 @@
       <input id="CompliStatement" type="text" pInputText [(ngModel)]="InternationalAddInfo.CompliStatement"  [disabled]="disableFieldsFlag" inputFocus/>
     </div>
 
-    <div class="field col-12 md:col-1" style="display: flex; align-items: center;">
-      <p-checkbox [binary]="true" inputId="isDutiable" [(ngModel)]="InternationalAddInfo.isDutiable"
+    <div class="col-2 mt:3">
+      <div style="display: flex; align-items: center; margin-top: 18px;">
+        <p-checkbox [binary]="true" inputId="isDutiable" [(ngModel)]="InternationalAddInfo.isDutiable"
         (onChange)="dutiableChange(InternationalAddInfo.isDutiable)"></p-checkbox>
       <label for="isDutiable" class="mr-2" style="padding-top: 10px; padding-left: 5px;">{{"Dutiable" | translate}}</label>
+      </div>
+      
     </div>
     
 
@@ -110,44 +113,6 @@
 
   <div class="titleCard mt-2">
     <div class="name internationalGrid">
-      <!-- <div class="row">
-      <div class="col-md-1">
-       <span>H U</span>
-      </div>
-      <div class="col-md-1">
-        <span>product no</span>     
-      </div>
-      <div class="col-md-1">
-          <span>License NO </span>  
-      </div>
-      <div class="col-md-1">
-          <span>E C C</span>
-      </div>
-      <div class="col-md-1">
-          <span>Description</span>
-      </div>
-      <div class="col-md-1">
-          <span>U O M</span>
-      </div>
-      <div class="col-md-1">
-          <span>CURRENCY</span>
-      </div>
-      <div class="col-md-1">
-          <span>Country of MFR</span>
-      </div>
-      <div class="col-md-1">
-          <span>Harmonized</span>
-      </div>
-      <div class="col-md-1">
-          <span>Weight</span>
-      </div>
-      <div class="col-md-1">
-          <span>Quantity</span>
-      </div>
-      <div class="col-md-1">
-          <span>Unit Value</span>
-      </div>
-    </div> -->
       <p-table [value]="packedItems" class="p-datatable-sm mt-3" scrollable="true" [scrollHeight]="'420px'" [style]="{'height':'40vh'}">
         <!-- Updated Table Header -->
         <ng-template pTemplate="header">
@@ -282,7 +247,7 @@
                   <p-cellEditor>
                     <ng-template pTemplate="input">
                       <div class="overflow-container">
-                        <input pInputText type="number" [(ngModel)]="item.weight" step="0.1" (input)="unitValidateInput($event)" inputFocus/>
+                        <input numberInput pInputText type="number" [(ngModel)]="item.weight" step="0.1" (input)="unitValidateInput($event)" inputFocus/>
                       </div>
                     </ng-template>
                     <ng-template pTemplate="output">
@@ -295,7 +260,7 @@
                   <p-cellEditor>
                     <ng-template pTemplate="input">
                       <div class="overflow-container">
-                        <input pInputText type="number" [(ngModel)]="item.totalQuantity" step="0.1" (input)="onChangeCustomDecVal($event)" inputFocus/>
+                        <input numberInput pInputText type="number" [(ngModel)]="item.totalQuantity" step="0.1" (input)="onChangeCustomDecVal($event)" inputFocus/>
                       </div>
                     </ng-template>
                     <ng-template pTemplate="output">
@@ -308,7 +273,7 @@
                   <p-cellEditor>
                     <ng-template pTemplate="input">
                       <div class="overflow-container">
-                        <input pInputText type="number" [(ngModel)]="item.unitValue" step="0.1" (input)="onChangeCustomDecVal($event)" inputFocus/>
+                        <input numberInput pInputText type="number" [(ngModel)]="item.unitValue" step="0.1" (input)="onChangeCustomDecVal($event)" inputFocus/>
                       </div>
                     </ng-template>
                     <ng-template pTemplate="output">
@@ -342,17 +307,12 @@
               </tr>
              </ng-container>  
           </ng-template> 
+          <ng-template pTemplate="emptymessage" let-columns>
+            <tr>
+              <td colspan="12" style="text-align:center; border: none">{{"No data available." | translate }}</td>
+            </tr>
+          </ng-template>
       </p-table>
-
-      <div *ngIf="(packedItems!= undefined && packedItems.length === 0)" class="row text-center mt-5 mr-5">
-        <span class="text-center mr-5" style="color: #999;
-        font-size: 18px;
-        font-weight: 450;
-        ">
-          {{"No data available." | translate }}
-        </span>
-      </div>
-      <!-- Add any additional form elements here -->
     </div>
   </div>
 </div>

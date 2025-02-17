@@ -2374,8 +2374,8 @@ getOpenOrders() {
           details.isMismatched = false;
           this.sendFilteredData.push(details);
         } else {
-          details.isMismatched = true;
-          this.sendFilteredData.push(details);
+          // details.isMismatched = true;
+          // this.sendFilteredData.push(details);
           this.warningPopup.showWarning('The ShipTo details do not match the base shipment, consolidation is not possible.');
         }
       }
@@ -2746,6 +2746,9 @@ deleteShipRequest(shipRequest: any): void {
           (request: any) => request.id !== shipRequest.id
         );
         this.unsavedData.push(...uniqueData);
+        this.sendFilteredData = this.sendFilteredData.filter(
+          (request: any) => request.id !== shipRequest.id
+        );
         
         console.log('Tracked unsavedData:', this.unsavedData);
       } else {
