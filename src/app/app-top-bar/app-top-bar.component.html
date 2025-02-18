@@ -178,7 +178,7 @@
 </div>
 
 <!-- Sidebar -->
-<div *ngIf="isDataLoaded && shouldShowSidenav()" class="sidebar" [ngClass]="{'open': isOpen}">
+<div *ngIf="isDataLoaded && shouldShowSidenav() && !isDarkThemeMenu" class="sidebar" [ngClass]="{'open': isOpen}">
 
   <div class="sidenav-content mt-3">
     <div class="fields-container">
@@ -205,6 +205,94 @@
         <div class="d-flex">
           <div class="field-icon">
             <img src={{menu.img}} alt="Edit">
+          </div>
+          <div class="sidenav-title">{{menu.header | translate }}</div>
+        </div>
+        <i class={{menu.icon}} side-menu-icon-dark></i>
+      </div>
+      </ng-container>
+      <div class="wrap" *ngIf="(i)%2==0">
+        <div class="links">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+      </ng-container>
+    </div>
+
+    <!-- Ilogin User Side Nav bar -->
+    <div *ngIf="roles.includes('Ilogin')" class="fields-container">
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/elogin/configuration')"
+        routerLink='/elogin/configuration'>
+        <div class="d-flex">
+          <div class="field-icon">
+            <img src="assets/images/order_icon.png" alt="Edit">
+          </div>
+          <div class="sidenav-title">{{"Configuration" | translate }}</div>
+        </div>
+        <i class="pi pi-bookmark"></i>
+      </div>
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/shiprequest')"
+        routerLink='/home/shiprequest'>
+        <div class="d-flex">
+          <div class="field-icon">
+            <img src="assets/images/shiprequest_icon.png" alt="Edit">
+          </div>
+          <div class="sidenav-title">{{"SSO Configuration" | translate }}</div>
+         </div>
+        <i class="pi pi-bookmark"></i>
+      </div>
+      <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute('/home/shiprequest')"
+        routerLink='/home/shiprequest'>
+        <div class="d-flex">
+          <div class="field-icon">
+            <img src="assets/images/shiprequest_icon.png" alt="Edit">
+          </div>
+          <div class="sidenav-title">{{"Color Configuration" | translate }}</div>
+         </div>
+        <i class="pi pi-bookmark"></i>
+      </div>
+
+      <div class="wrap">
+        <div class="links">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sidebar -->
+<div *ngIf="isDataLoaded && shouldShowSidenav() && isDarkThemeMenu" class="sidebar-dark" [ngClass]="{'open': isOpen}">
+
+  <div class="sidenav-content mt-3">
+    <div class="fields-container">
+      <ng-container *ngFor="let menu of transform(sideMenuDetails), let i = index">
+      <ng-container *ngIf="menu.Name == 'Copilot'">
+        <div *ngIf="!roles.includes('Ilogin')" class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/home/copilot')"
+        routerLinkActive="active-link" routerLink='/home/copilot'>
+        <div class="copilot-icon">
+          <img src="assets/images/copilot.png" alt="Edit">
+        </div>
+        <div  class="sidenav-title">SAP ShipperCopilot</div>
+      </div>
+      <div *ngIf="roles.includes('Ilogin')" class="copilot-cls" style="margin-top: -10px;" (click)="reloadCurrentRoute('/e-DashBoards')"
+        routerLinkActive="active-link" routerLink='/e-Dashboards'>
+        <div class="copilot-icon">
+          <img src="assets/images/copilot.png" alt="Edit">
+        </div>
+        <div  class="sidenav-title">ELogin ShipperCopilot</div>
+      </div>
+      </ng-container>
+      <ng-container *ngIf="menu.Name != 'Copilot'">
+        <div class="sidenav-field" routerLinkActive="active-link" (click)="reloadCurrentRoute(menu)"
+        routerLink={{menu.path}}>
+        <div class="d-flex">
+          <div class="field-icon">
+            <img [src]="menu.img.replace('.png', '_dark.png')" alt="Edit">
           </div>
           <div class="sidenav-title">{{menu.header | translate }}</div>
         </div>
@@ -264,6 +352,8 @@
     </div>
   </div>
 </div>
+
+
 
 <!-- Main Content Wrapper -->
 <div class="content-wrapper" [ngClass]="{'shifted': isOpen}">

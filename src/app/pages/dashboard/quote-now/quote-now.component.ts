@@ -1121,6 +1121,11 @@ export class QuoteNowComponent   {
   shipfromLocationData:any;
   shipment: any = {}; //super master data
   ngOnInit(): void {
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationStart) {
+        this.themeService.setsideMenuDarkTheme(false);
+      }
+    });
     this.themeService.currentTheme$.subscribe((theme) => {
       this.currentTheme = theme;
       console.log("theme", this.currentTheme);
@@ -1132,6 +1137,7 @@ export class QuoteNowComponent   {
       document.body.classList.toggle('light-theme', theme === 'light');
       console.log("dark", this.currentTheme);
     });
+    this.themeService.setsideMenuDarkTheme(true);
     this.shipment = {
       HeaderInfo: {
         FeederSystem: '',
@@ -1461,6 +1467,9 @@ export class QuoteNowComponent   {
       }
     });
   }
+
+ 
+
   isDarkTheme(): boolean {
     return this.currentTheme === 'dark';
   }

@@ -835,8 +835,8 @@ export class DashboardHeaderComponent implements OnInit {
   }
   ngAfterViewInit(): void {
     // Focus the input field
-    this.cursorFocus.nativeElement.focus();
-    this.dropdown.nativeElement.style.setProperty('width', '10vw', 'important');
+    this.cursorFocus?.nativeElement?.focus();
+    this.dropdown?.nativeElement?.style?.setProperty('width', '10vw', 'important');
   }
 
   handleSidebarHide() {
@@ -1197,7 +1197,7 @@ export class DashboardHeaderComponent implements OnInit {
 
       },
       error: (err) => {
-
+        this.warningPopup.showWarning(err?.error?.Message ?? 'Request ID not found');
       },
     });
     if(this.overlayPanel){
@@ -1308,11 +1308,13 @@ export class DashboardHeaderComponent implements OnInit {
               this.mapShipment(data)
             }
             else {
-              this.warningPopup.showWarning('Request ID not found');
+              // this.warningPopup.showWarning('Request ID not found');
+              this.filterHistoryShipment(searchTerm);
             }
           },
           (error) => {
-            this.warningPopup.showWarning(error.error.Message ?? 'Request ID not found');
+            // this.warningPopup.showWarning(error?.error?.Message ?? 'Request ID not found');
+            this.filterHistoryShipment(searchTerm);
           }
         );
       } else {

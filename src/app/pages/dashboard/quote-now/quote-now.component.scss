@@ -775,18 +775,24 @@ z-index: 1000;
 .dark-theme {
 background-color: #121212;
 color: #ffffff;
+padding-left: 0 !important;
+padding-right: 0 !important;
 }
 
 .dark-theme .gridCommonCss {
 background-color: #121212 !important;
 color: #ffffff;
-
+border: initial !important;
 }
 
 .dark-theme .card {
 background-color: #1e1e1e !important;
-border: 1px solid #f7f7f8 !important;
+// border: 1px solid #f7f7f8 !important;
 color: #e0e0e0;
+margin-left: 0 !important;
+margin-right: 0 !important;
+border-right: initial !important;
+border-left: initial !important;
 }
 
 .dark-theme .pageTitle{
@@ -1176,4 +1182,17 @@ color: #000;
 
 ::ng-deep .p-datatable .p-datatable-tbody > tr.alt-row {
   background-color: #eeedf3  !important;
+}
+
+.dark-theme .inputField {
+  color: #5381be !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  background-color: #F0F0F0 !important;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.dark-theme input::placeholder {
+  color: #5381be !important;
 }

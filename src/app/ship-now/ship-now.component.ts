@@ -113,7 +113,7 @@ export class ShipNowComponent implements OnInit,AfterContentInit {
   rowDataService: any;
   checkStatus : any;
   selectedShippingRate: any;
-  selectedTabIndex = 3;
+  selectedTabIndex;
   ConfigKey = 'shipnow';
   saveShipmentBtnName = 'Save';
   shipNowBtnFlag: boolean = true;
@@ -226,6 +226,7 @@ export class ShipNowComponent implements OnInit,AfterContentInit {
   shipLabelInvalidEmail: boolean;
   shipLabelConfirmFieldsData: any = {};
   minPublishedFreight
+  defaultTabName = "Pack";
   constructor(
     private cdr: ChangeDetectorRef,
     private xfservice: ERPSHIPService,
@@ -255,11 +256,10 @@ export class ShipNowComponent implements OnInit,AfterContentInit {
   }
 
   ngOnInit() {
-    this.sharedService.selectedTabIndex$.subscribe((index) => {
-      this.selectedTabIndex = index;
-      console.log("index",this.selectedTabIndex)
-    });
-  
+    // this.sharedService.selectedTabIndex$.subscribe((index) => {
+    //   this.selectedTabIndex = index;
+    //   console.log("index",this.selectedTabIndex)
+    // });
     const navigation = this.router.getCurrentNavigation();
 
     // Try to get shipment from router state first
@@ -475,6 +475,12 @@ export class ShipNowComponent implements OnInit,AfterContentInit {
       : {};
     this.carrierOnChange();
   }
+
+  ngAfterViewInit(): void {
+    this.migrateTab(this.defaultTabName);
+
+  }
+
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['shipment'] && this.shipment) {
       console.log(this.shipment);
@@ -1283,7 +1289,7 @@ let printer = this.loadPrinterFromLocalStorage();
     this.isFooterEnabled = true;
     this.isShippedRecord = false;
     this.checkStatus='';
-    this.migrateTab("Ship From / To");
+    this.migrateTab(this.defaultTabName);
     this.saveShipmentBtnName = 'Save';
   }
   displayErrorsSequentially(messages: string[]): void {
@@ -1458,7 +1464,8 @@ let printer = this.loadPrinterFromLocalStorage();
       this.tabs.forEach((tab, index) => {
         if(!tab.visible){
           this.displayOrHideTab(index, false);
-          const availableTabIndex = this.tabs.findIndex(item=> item.visible == true);
+
+          const availableTabIndex = this.tabs.findIndex(item=> item.visible == true && item.header == this.defaultTabName);
           this.onTabChange(availableTabIndex);
         }
         else{
@@ -1614,8 +1621,7 @@ private updateMinFreight() {
   }
   ngAfterContentInit(): void {
     this.selectMinFreightRow()
-    this.selectedTabIndex = 3;
-
+    this.migrateTab(this.defaultTabName);  
   }
 
 
