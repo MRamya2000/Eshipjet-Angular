@@ -241,6 +241,7 @@ export class AppTopBarComponent implements OnDestroy {
   ];
   showSidebarOverlay: boolean = false;
   currentYear: number;
+  isDarkThemeMenu: boolean;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -560,6 +561,12 @@ this.existingThemes = updatedThemes;
  outageMessage : any;
   ngOnInit() { 
    // this.fetchPrinters();
+   document.documentElement.style.setProperty('--nav-active-menu', '#f0f0f0');
+   this.themeService.sideMenuDarkTheme$.subscribe((value) => {
+      this.isDarkThemeMenu = value;
+      document.documentElement.style.setProperty('--nav-active-menu', value ? '#575757' : '#f0f0f0');
+     });
+
     this.configService.getConfig().subscribe((config) => {
       this.outageMessage = config.outageMessage;
       console.log("outageMessage", this.outageMessage);

@@ -60,6 +60,8 @@ export class ThemeService implements OnInit{
   public theme$: Observable<string>;
   private themeSubject: BehaviorSubject<string>;
   public currentTheme$: Observable<string>;
+  private sideMenuDarkThemeSubject = new BehaviorSubject<boolean>(false);
+  sideMenuDarkTheme$ = this.sideMenuDarkThemeSubject.asObservable();
 
   constructor(private http: HttpClient,private router : Router) {
     // Use localStorage instead of sessionStorage for persistent theme storage
@@ -114,6 +116,11 @@ export class ThemeService implements OnInit{
       themes, // Pass the full themes object
     };
     return this.http.post(this.themeUrl, body, { responseType: 'text' });
+  }
+
+  
+  setsideMenuDarkTheme(value: boolean) {
+    this.sideMenuDarkThemeSubject.next(value);    
   }
   
   
