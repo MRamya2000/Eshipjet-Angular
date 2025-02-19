@@ -2840,7 +2840,8 @@ if(!this.disableFieldsFlag){
 
   }
   restDimensionForm() {
-    this.dimensionForm = { "LocationId": "", "Name": "", "Length": null, "Width": null, "Height": null, "Volume": null, "dimensionvalue": "", "IsActive": true, "id": null }
+    this.dimensionForm = { "LocationId": "", "Name": "", "Length": null, "Width": null, "Height": null, "Volume": null, "dimensionvalue": "", "IsActive": true, "id": null };
+    this.dimensionNameFlag = false;
 
   }
   isdimensionFormValid(): boolean {

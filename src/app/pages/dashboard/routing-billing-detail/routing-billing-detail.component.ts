@@ -546,7 +546,6 @@ onFreightChange(){
         this.carrierData = this.sortByField(this.carrierData, 'CarrierName')
         this.costCenter = this.Original_LocationMasterData?.costcenter;
         this.allCarrierServicesData=[];
-        this.shipment.CarrierDetails.CostCenter = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.CostCenter ||'';
         this.carrierConfigurationData.forEach(item=>
           {
             this.carrierAccounts.push({
@@ -574,6 +573,8 @@ onFreightChange(){
           if(!this.shipment?.CarrierDetails?.Carrier){
           this.shipment.CarrierDetails.Carrier= this.Original_LocationMasterData?.defaultconfiguration?.[0]?.ShipMethod;
           }
+          this.shipment.CarrierDetails.CostCenter = this.Original_LocationMasterData?.defaultconfiguration?.[0]?.CostCenter ||'';
+
         }
         this.isConsLoaded = true
         // Method to manually trigger ngOnChanges

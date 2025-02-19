@@ -190,21 +190,14 @@
                                         </div>
                                         <div class="form-group pt-3">
   <label for="addressLine1" class="pt-2 pb-2 font-weight-bold">{{ "Address Line 1" | translate }}</label>
-  <input 
-    pInputText 
-    maxlength="35" 
-    id="addressLine1"
-    class="addressline-txtbox p-inputtext p-component w-100"
-    [(ngModel)]="shipment.ShipFrom.ADDRESS_LINE1" 
-    (ngModelChange)="onAddressInput()" 
-    [disabled]="disableAllFieldsFlag" 
-    inputFocus
-  />
+  <input pInputText maxlength="35" id="addressLine1"
+    class="addressline-txtbox p-inputtext p-component w-100" [(ngModel)]="shipment.ShipFrom.ADDRESS_LINE1" 
+    (ngModelChange)="onAddressInput()" [disabled]="disableAllFieldsFlag" inputFocus/>
 
   <!-- Suggestions Dropdown -->
-  <ul *ngIf="suggestions?.length" class="suggestion-dropdown">
+  <ul *ngIf="addressSuggestions?.length" class="suggestion-dropdown">
     <li 
-      *ngFor="let suggestion of suggestions" 
+      *ngFor="let suggestion of addressSuggestions" 
       (click)="selectAddress(suggestion)" 
       class="suggestion-item"
     >
@@ -334,9 +327,9 @@
   />
 
   <!-- Suggestions Dropdown -->
-  <ul *ngIf="suggestions?.length" class="suggestion-dropdown">
+  <ul *ngIf="addressSuggestions?.length" class="suggestion-dropdown">
     <li 
-      *ngFor="let suggestion of suggestions" 
+      *ngFor="let suggestion of addressSuggestions" 
       (click)="selectAddressShipTo(suggestion)" 
       class="suggestion-item"
     >
