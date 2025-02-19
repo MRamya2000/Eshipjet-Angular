@@ -41,6 +41,11 @@ export class ShipNowService {
     return this.http.post<any>(`${this.baseUrl}/hu`, payload);
   }
 
+  dgPackItem(payload): Observable<any> {
+    return this.http.post<any>(`${this.baseUrl}/luisdgEngine/dg-package-request`, payload);
+  }
+
+
   deleteItem(payload: any): Observable<any> {
     return this.http.post<any>(`${this.baseUrl}/clouddeletehu`, payload);
   }
