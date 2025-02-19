@@ -840,6 +840,7 @@ if(payload.HeaderInfo.DocumentType === "Freight Quote Order")
           }
           // If no error, proceed to update the status and make the second API call
           this.prepareAndSendShipRequest(response);
+          this.triggerRefresh();
         },
         error: (err) => {
           console.error('Error in FedEx API call:', err);
@@ -1500,7 +1501,9 @@ let printer = this.loadPrinterFromLocalStorage();
   }
 
   async onFreightShopClick() {
-    this.loaderService.updateLoaderText('Please wait....');
+    this.loaderService.updateLoaderText(
+      'Getting Shipping rates.\nWe’re finding the best rates based on your requirements'
+    );
     const dashboardData = this.dashboardHeaderComponent.getFormValues();
     const shipToFromData = this.shipToFromComponent.getFormValues();
     const routingAndBillingData = this.RoutingBillingComponent.getFormValues();
@@ -2496,7 +2499,7 @@ private updateMinFreight() {
   }
 
   displayOrHideTab(tabIndex: number, displayTab: boolean): void {
-    const tabHeaders = document.querySelector(`#mat-tab-label-0-${tabIndex}`);
+    const tabHeaders = document.querySelector(`[id^="mat-tab-label-"][id$="-${tabIndex}"]`);
     if (tabHeaders) {
       (tabHeaders as HTMLElement).style.display = displayTab ? 'inherit' : 'none';
     }

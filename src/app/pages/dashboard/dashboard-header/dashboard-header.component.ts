@@ -3654,6 +3654,9 @@ TableformatTime(input: string): string {
     this.filterForm.get('carrier').patchValue('');
     this.filterForm.get('feedersystem').patchValue('SAP ECC 6.0');
     this.filterForm.get('status').patchValue('Shipped');
+    this.filterForm.get('shiptocompany').patchValue('');
+    this.filterForm.get('deliveryno').patchValue('');
+
 
   }
 

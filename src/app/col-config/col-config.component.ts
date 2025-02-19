@@ -201,16 +201,7 @@ export class ColConfigComponent {
     this.columnConfigService
       .postColumnConfig(this.userId, this.ConfigKey, defaultColumnConfig)
       .subscribe(
-        (response) => {
-          console.log(
-            'Default column configuration posted successfully:',
-            response
-          );
-          // this.columnConfig = this.columns; // Set the posted data as the current config
-        },
-        (error) => {
-          console.error('Error posting default column configuration:', error);
-        }
+       
       );
   }
 

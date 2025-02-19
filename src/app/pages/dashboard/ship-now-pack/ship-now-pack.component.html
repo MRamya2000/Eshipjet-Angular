@@ -204,12 +204,10 @@
                 </ng-container>
               </ng-container>
 
-              <th
-                style="width: 75px !important;text-align: center; padding-left: 0px !important; padding-right: 16px !important;">
+              <th style="width: 75px !important;text-align: center; padding-right: 22px !important;">
                 <div style="display: flex;">
-                  <img (click)="deleteAll()" style="left: 0; position: absolute; top: 8px;" 
-                  class="btn-img" src="../../assets/icon/material-symbols_delete-outline.png">
-
+                  <img (click)="deleteAll()" class="btn-img" style="margin-left: 5px !important; margin-top: 8px; margin-right: 5px;"
+                  src="../../assets/icon/material-symbols_delete-outline.png">
                   <app-col-config [columns]="products" [mandatoryColumns]="productMandatoryColumns"
                    (finalColumns)="receiveProductConfigData($event)" [ConfigKey]="'ProductGrid'"></app-col-config>
                 </div>

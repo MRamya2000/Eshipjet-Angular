@@ -419,6 +419,7 @@ openSidebar(rowData: any): void {
   this.updateStatistics();
   this.sidebarData = rowData; // Pass relevant data to the sidebar
   this.isSidebarVisible = true; // Toggle sidebar visibility
+  this.showSidebarOverlay = true;
 }
 totalCarriers: number = 0;
 pendingEmails: number = 0;

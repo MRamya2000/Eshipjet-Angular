@@ -408,7 +408,7 @@ export class ShipRequestComponent implements OnInit  {
   viewShipNow(shipRequest) {
     if(shipRequest.HeaderInfo.DocumentType === 'Freight Quote Order')
       {
-        if(shipRequest.HeaderInfo.Status === "Shipped")
+        if(shipRequest.HeaderInfo.Status === "Shipped" || shipRequest.HeaderInfo.Status === "Cancelled" )
         {
           shipRequest.isFooterEnabled = false;
           this.rowDataService.setData(shipRequest.HeaderInfo.DocumentNumber);

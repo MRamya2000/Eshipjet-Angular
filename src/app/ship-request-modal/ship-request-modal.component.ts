@@ -269,6 +269,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   shipLabelInvalidEmail: boolean
   finalColumns: any;
   ConfigKey = 'shiprequest-items';
+  addressSuggestions: any = [];
   columns = [
     // { header: "S.no", fieldName: "Sno", fieldType: "Textbox", editable: false, visible: false },
     { header: "Item No", fieldName: "ItemNo", fieldType: "Textbox", editable: true, visible: false },
@@ -751,7 +752,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     this.shipment.ShipTo.AddressType = "commercial"
 
     // Clear suggestions list
-    this.suggestions = [];
+    this.addressSuggestions = [];
   }
   
   selectAddressShipTo(suggestion: any) {
@@ -804,7 +805,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     console.log("Extracted Country:", this.shipment.ShipFrom.COUNTRY);
   
     // Clear suggestions list
-    this.suggestions = [];
+    this.addressSuggestions = [];
   }
   
   
@@ -812,20 +813,20 @@ export class ShipRequestModalComponent implements AfterContentInit {
   onAddressInput() {
     if (this.shipment.ShipFrom.ADDRESS_LINE1.length  > 3) {
       this.addressService.getAddressPredictions(this.shipment.ShipFrom.ADDRESS_LINE1).subscribe((data) => {
-        this.suggestions = data;
+        this.addressSuggestions = data;
       });
     } else {
-      this.suggestions = [];
+      this.addressSuggestions = [];
     }
   }
 
   onAddressInputShipTo() {
     if (this.shipment.ShipFrom.ADDRESS_LINE1.length  > 3) {
       this.addressService.getAddressPredictions(this.shipment.ShipFrom.ADDRESS_LINE1).subscribe((data) => {
-        this.suggestions = data;
+        this.addressSuggestions = data;
       });
     } else {
-      this.suggestions = [];
+      this.addressSuggestions = [];
     }
   }
 
@@ -2718,8 +2719,8 @@ export class ShipRequestModalComponent implements AfterContentInit {
   }
 
   restDimensionForm() {
-    this.dimensionForm = { "LocationId": "", "Name": "", "Length": null, "Width": null, "Height": null, "Volume": null, "dimensionvalue": "", "IsActive": true, "id": null }
-
+    this.dimensionForm = { "LocationId": "", "Name": "", "Length": null, "Width": null, "Height": null, "Volume": null, "dimensionvalue": "", "IsActive": true, "id": null };
+    this.dimensionNameFlag = false;
   }
 
   refreshDimensionOptions() {
