@@ -130,6 +130,10 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       header: 'ECCN',
       fieldName: 'ECCN',
     },
+    {
+      header: "Is DG",
+      fieldName: 'IsDG'
+    }
     
   ]
 
@@ -178,7 +182,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     'Balance Qty',
     'Partial Qty',
     'Is Serial',
-    'Is DG'
+    'Is DG',
+    'ERG Guide Number'
   ];
 
   productColumns = [
@@ -211,20 +216,6 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     { header: 'Packing Group', fieldName: 'PackingGroup', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
     { header: 'Passenger & Cargo Max Net Qty', fieldName: 'PassengerCargoMaxNetQty', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
   ];
-
-  // dgColumns = [
-  //   { header: 'UN No', fieldName: 'UN', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
-  //   { header: 'Proper Shipping Name', fieldName: 'Description', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
-  //   { header: 'Max Quantity Per Inner Receptacle', fieldName: 'Max Quantity Per Inner Receptacle', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
-  //   { header: 'Hazard ID', fieldName: 'HazardId', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
-  //   { header: 'Unit of Measure', fieldName: 'UOM', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
-  //   { header: 'ERG Guide Number', fieldName: 'ErgGuideNumber', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
-  //   { header: 'Hazard Class', fieldName: 'HazardClass', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
-  //   { header: 'Labels Required', fieldName: 'LabelsRequired', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
-  //   { header: 'Additional Info', fieldName: 'AdditionalInfo', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
-  //   { header: 'Packing Group', fieldName: 'PackingGroup', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
-  //   { header: 'Passenger & Cargo Max Net Qty', fieldName: 'PassengerCargoMaxNetQty', fieldType: 'Textbox', editable: false, visible: true, datatype: 'string' },
-  // ];
   
   palletMandatoryColumns = [
     'Pallet Id',
@@ -296,6 +287,10 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
       header: 'Passenger & Cargo Max Net Qty',
       fieldName: 'PassengerCargoMaxNetQty',
     },
+    {
+      header: "Is DG",
+      fieldName: 'isDG'
+    }
   ];
 
   package1: any; // or a default value
@@ -1064,13 +1059,13 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
   }
 
-  get isDGProductSelected(): boolean {
-    return this.products.some(product => product.isDG); // Checks if any DG product exists
-  }
+  // get isDGProductSelected(): boolean {
+  //   return this.products.some(product => product.isDG); // Checks if any DG product exists
+  // }
   
-  get isRegularProductSelected(): boolean {
-    return this.products.some(product => !product.isDG); // Checks if any regular product exists
-  }
+  // get isRegularProductSelected(): boolean {
+  //   return this.products.some(product => !product.isDG); // Checks if any regular product exists
+  // }
 
   selectedTableType: 'product' | 'dg' | null = null; // Track selected table
   
@@ -1079,7 +1074,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     // this.showOverlay = false;
 
     if (this.selectedTableType === 'dg') {
-      this.warningPopup.showWarning('You cannot select a product while Dangerous Goods are selected.');
+      this.warningPopup.showWarning('You can not combine DG package with non DG package.');
       return;
     }
   
@@ -1135,7 +1130,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   selectDGProduct(dgProduct: any, i: number): void {
 
     if (this.selectedTableType === 'product') {
-      this.warningPopup.showWarning('You cannot select Dangerous Goods while a product is selected.');
+      this.warningPopup.showWarning('You can not combine DG package with non DG package.');
       return;
     }
   
@@ -2461,8 +2456,12 @@ if(!this.disableFieldsFlag){
       IsInternal: true,
     };
     console.log("payload",payload);
+    if (!this.shipment) {
+      this.shipment = {}; 
+    }
     this.shipment.Packages = payload;
     console.log("payload",this.shipment);
+   
 
     this.ShipNowService.dgPackItem(this.shipment).subscribe(
       (response) => {
@@ -2478,21 +2477,117 @@ if(!this.disableFieldsFlag){
         const description = response?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Errors"][0]["a:ErrorData"][0]["a:Description"];
         console.log("description",description);
 
+        if (!SuccessFlag) {
+          // ✅ Handle errors properly
+          const errorData = response?.json?.["s:Envelope"]?.["s:Body"]?.[0]?.PackageResponse?.[0]?.["a:Errors"]?.[0]?.["a:ErrorData"]?.[0];
+          console.log("Error Data:", errorData);
+
         Swal.fire({
           icon: 'error',
           title: `Error Code: ${errorCode}`,
           text: `${fieldName}: ${description}`,
           confirmButtonColor: '#d33'
         });
-        console.log()
+       
         return;
-      },
-      (error) => {
-        this.warningPopup.showWarning('Failed to pack items. Please try again.');
-        // this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Failed to pack items. Please try again.', life: 3000 });
       }
-    );
-  }
+
+      const packageUrl = response?.json?.["s:Envelope"]?.["s:Body"]?.[0]?.PackageResponse?.[0]?.["a:DiagramUri"]?.[0];
+      console.log("Package URL:", packageUrl);
+  
+      // Define payload for the second API call
+      const payload = {
+        ItemsInfo: validProducts, // Ensure validProducts is defined
+        SpecialServices: {},
+        Weightunits: '',
+        Weight: totalWeight.toFixed(2),
+        DimensionUnits: '',
+        Sno: 1,
+        IsInternal: true,
+        PackageUrl: packageUrl || '',  // Pass the captured URL
+      };
+  
+      // **Second API Call: Pack All Items**
+      this.ShipNowService.packAllItems(payload).subscribe((packResponse) => {
+        console.log("PackAll Response:", packResponse);
+  
+        this.UpdatePackage(packResponse, 'packall');
+  
+        // Ensure Items stay the same unless updated
+        delete this.shipment?.Items;
+        console.log('Updated Shipment Data:', this.shipment);
+        this.freightService.setShippingChargesData(this.shipment);
+  
+        if (packType === 'PackAll') {
+          // Check if there's an existing packed item with the same ID
+          let existingPackedItem = this.packedItems.find(packedItem => packedItem.HU === packResponse.HU);
+          
+          this.products.forEach(product => {
+            product.balanceQuantity = 0; // Reset balance quantity after packing
+            product.partialQuantity = 0; // Reset partial quantity
+          });
+  
+          let productFilter = this.products.filter(x => x.product !== '' && x.totalQuantity !== '0');
+  
+          // Remove filtered items from the original array
+          this.products = this.products.filter(x => !(
+            productFilter.some(filteredItem =>
+              filteredItem.product === x.product && filteredItem.totalQuantity === x.totalQuantity
+            )
+          ));
+  
+          if (existingPackedItem) {
+            // Merge ItemsInfo for existing packed item
+            packResponse.ItemsInfo.forEach(item => existingPackedItem.ItemsInfo.push(item));
+          } else {
+            //  Add a new packed item if it doesn't exist
+            this.packedItems.push({
+              HU: packResponse.HU,
+              Weight: packResponse.Weight || '11',
+              WeightUnits: packResponse.Weightunits,
+              dimension: packResponse.ItemsInfo?.[0]?.dimension || '',
+              dimensionUnits: packResponse.DimensionUnits,
+              class: '', // Adjust if needed
+              tracking: packResponse.tracking || '',
+              ItemsInfo: packResponse.ItemsInfo,
+              id: packResponse.id,  // Store the ID for future reference
+              isDG: false,
+            });
+  
+            // Update Packing Info
+            this.dataService.setPackingInfoData(this.packedItems);
+            this.sharedService.updateinternationalHU(this.packedItems);
+            console.log("Packed Items:", this.packedItems);
+            console.log("Shipment:", this.shipment);
+          }
+  
+          this.dataService.setPackingInfoData(this.packedItems);
+        }
+  
+        // Ensure there's at least one product left in the list
+        if (this.products.length === 0) {
+          this.products.push({
+            product: '',
+            description: '',
+            totalQuantity: 0,
+            balanceQuantity: 0,
+            partialQuantity: 0,
+            isSerial: false,
+            isDG: false,
+          });
+        }
+      }, (error) => {
+        console.error("PackAll API Error:", error);
+        this.warningPopup.showWarning('Failed to pack items. Please try again.');
+      });
+  
+    },
+    (error) => {
+      console.error("DG Pack API Error:", error);
+      this.warningPopup.showWarning('Failed to pack dangerous goods. Please try again.');
+    }
+  );
+}
 
 
   packAllItemsDG(packType): void {

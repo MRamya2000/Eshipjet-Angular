@@ -276,7 +276,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "Product Code", fieldName: "ProductNo", fieldType: "Textbox", editable: true, visible: true },
     { header: "Description", fieldName: "Description", fieldType: "Textbox", editable: true, visible: true },
     { header: "Qty", fieldName: "Quantity", fieldType: "Textbox", editable: true, visible: true },
-    { header: "DG", fieldName: "IsDG", fieldType: "Checkbox", editable: true, visible: false },
+    { header: "DG", fieldName: "isDG", fieldType: "Checkbox", editable: true, visible: false, datatype: 'string' },
     { header: 'EPC-RFID No', fieldName: 'epc', fieldType: 'Textbox', editable: true, visible: true, datatype: 'text' },
     { header: "Unit Cost", fieldName: "UnitCost", fieldType: "Textbox", editable: true, visible: false },
     { header: "Unit Weight", fieldName: "UnitWeight", fieldType: "Textbox", editable: true, visible: true },
@@ -313,7 +313,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
     { header: "Product Code", fieldName: "ProductNo", fieldType: "Textbox", editable: true, visible: true },
     { header: "Description", fieldName: "Description", fieldType: "Textbox", editable: true, visible: true },
     { header: "Qty", fieldName: "Quantity", fieldType: "Textbox", editable: true, visible: true },
-    { header: "DG", fieldName: "IsDG", fieldType: "Checkbox", editable: true, visible: false },
+    { header: "DG", fieldName: "isDG", fieldType: "Checkbox", editable: true, visible: false, datatype: 'string' },
     { header: 'EPC-RFID No', fieldName: 'epc', fieldType: 'Textbox', editable: true, visible: true, datatype: 'text' },
     { header: "Unit Cost", fieldName: "UnitCost", fieldType: "Textbox", editable: true, visible: true },
     { header: "Unit Weight", fieldName: "UnitWeight", fieldType: "Textbox", editable: true, visible: true },
@@ -376,6 +376,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
       header: 'Passenger & Cargo Max Net Qty',
       fieldName: 'PassengerCargoMaxNetQty',
     },
+    {
+      header: "DG",
+      fieldName: 'isDG'
+    }
   ];
 
   UON_Options = [{ label: 'Select', value: '', }, { label: 'LBS', value: 'LB' }, { label: 'KGS', value: 'KG' }];

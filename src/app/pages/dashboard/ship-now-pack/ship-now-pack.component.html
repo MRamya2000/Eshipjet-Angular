@@ -208,7 +208,7 @@
                 <div style="display: flex;">
                   <img (click)="deleteAll()" class="btn-img" style="margin-left: 5px !important; margin-top: 8px; margin-right: 5px;"
                   src="../../assets/icon/material-symbols_delete-outline.png">
-                  <app-col-config [columns]="products" [mandatoryColumns]="productMandatoryColumns"
+                  <app-col-config [columns]="productColumns" [mandatoryColumns]="productMandatoryColumns"
                    (finalColumns)="receiveProductConfigData($event)" [ConfigKey]="'ProductGrid'"></app-col-config>
                 </div>
               </th>
@@ -738,6 +738,50 @@
 
                         </td>
                     </ng-container>
+
+                    <ng-container *ngSwitchCase="'UOM'">
+                      <td  (click)="onRowClick(i)">
+                       
+                            {{ product.HazardId }}
+
+                      </td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'UOM'">
+                    <td  (click)="onRowClick(i)">
+                     
+                          {{ product.ErgGuideNumber }}
+
+                    </td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'UOM'">
+                    <td  (click)="onRowClick(i)">
+                    
+                          {{ product.HazardClass }}
+
+                    </td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'UOM'">
+                    <td  (click)="onRowClick(i)">
+                    
+                          {{ product.LabelsRequired }}
+
+                    </td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'UOM'">
+                    <td  (click)="onRowClick(i)">
+                    
+                          {{ product.AdditionalInfo }}
+
+                    </td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'UOM'">
+                    <td  (click)="onRowClick(i)">
+                    
+                          {{ product.PackingGroup }}
+
+                    </td>
+                  </ng-container>
+              
                     <ng-container *ngSwitchDefault>
                       <td (click)="onRowClick(i)">
                             {{ product[col.fieldName] | translate }}   
@@ -775,27 +819,27 @@
         </div>
         <div class="col-md-6">
           <div class="text-center mt-3">
-            <button (click)="openPackInfoDialog('Pack')"  [disabled]="disableFieldsFlag || isDGProductSelected" class="btn-default-css btnPack mr-3">
+            <button *ngIf="selectedTableType !== 'dg'"  (click)="openPackInfoDialog('Pack')"  [disabled]="disableFieldsFlag" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
                 <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
                 {{"Pack" | translate }}
               </span>
             </button>
             <!-- (click)="packAllItems()" -->
-            <button (click)="openPackInfoDialog('PackAll')"  [disabled]="disableFieldsFlag || isDGProductSelected" class="btn-default-css btnPackall mr-3">
+            <button *ngIf="selectedTableType !== 'dg'"  (click)="openPackInfoDialog('PackAll')"  [disabled]="disableFieldsFlag" class="btn-default-css btnPackall mr-3">
               <span class="d-flex align-items-center">
                 <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
                 {{"Pack All" | translate }}
               </span>
             </button>
-            <button (click)="openPackInfoDialogDG('Pack')" [disabled]="disableFieldsFlag  || isRegularProductSelected" class="btn-default-css btnPack mr-3">
+            <button *ngIf="selectedTableType !== 'product'"  (click)="openPackInfoDialogDG('Pack')" [disabled]="disableFieldsFlag" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
                 <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
                 {{"DG Pack" | translate }}
               </span>
             </button>
             <!-- (click)="packAllItems()" -->
-            <button (click)="openPackInfoDialogDG('PackAll')" [disabled]="disableFieldsFlag  || isRegularProductSelected" class="btn-default-css btnPackall mr-3">
+            <button *ngIf="selectedTableType !== 'product'"  (click)="openPackInfoDialogDG('PackAll')" [disabled]="disableFieldsFlag" class="btn-default-css btnPackall mr-3">
               <span class="d-flex align-items-center">
                 <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
                 {{"DG Pack All" | translate }}

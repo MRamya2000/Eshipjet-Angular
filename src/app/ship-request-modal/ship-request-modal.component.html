@@ -770,6 +770,11 @@
                                                             [disabled]="isDisabled" #UOMDropdown  (onHide)="UOMDropdown.filterValue=''" [disabled]="disableAllFieldsFlag">
                                                         </p-dropdown>
 
+                                                        <ng-container *ngSwitchCase="'isDG'">
+                                                            <td (click)="onRowClick(i)" style="text-align: center;"><input class="form-check-input chkbgColor" type="checkbox"
+                                                                [(ngModel)]="product[col.fieldName]" /></td>
+                                                          </ng-container>
+
                                                         <input *ngSwitchCase="'HazardId'" pInputText maxlength="15"
                                                         [(ngModel)]="product[col.fieldName]"
                                                         style="text-align: left !important; width: 100%; box-sizing: border-box;" [disabled]="disableAllFieldsFlag" inputFocus/>
