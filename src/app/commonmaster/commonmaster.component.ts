@@ -301,22 +301,19 @@ export class CommonMasterComponent {
       // console.log(" this.locationMasterData", this.locationMasterData);
 
       // console.log(" this.formFieldSections", this.formFieldSections);
-      if (this.formFieldSections && this.formFieldSections.length > 0) {
-        const section = this.formFieldSections[0]; // Assuming you need only the first section
-        
-        if (section?.masterFormFields && section.masterFormFields.length > 0) {
-          const field = section.masterFormFields[0]; // Assuming you need only the first field
-      
-          if (field.type === "dropdown" && data[field?.mappedOptionList]) {
-            if (field?.isActionable) {
+      this.formFieldSections.forEach((section)=>{
+        section?.masterFormFields?.forEach((field)=>{
+          if(field.type == "dropdown" && data[field.mappedOptionList]){
+            if(field?.isActionable){
               actionableDropdowns.push(field);
             }
             field.options = [...data[field.mappedOptionList]];
+          }else if(field?.valueType == "boolean"){
           } else if (field?.valueType === "boolean") {
             this.booleanTypeFields.push(field);
           }
-        }
-      }
+        })
+      });
       
       this.actionableDropdowns = [...actionableDropdowns];
       this.applyFilter();
@@ -453,6 +450,7 @@ export class CommonMasterComponent {
             PassengerCargoAircraftQuantity: this.masterFormData["PassengerCargoAircraftQuantity"],
             PassengerCargoAircraftUnitOfMeasure: this.masterFormData["PassengerCargoAircraftUnitOfMeasure"],
             TechInfoFlag: this.masterFormData["TechInfoFlag"],
+            isDG: true
         };
 
         console.log("Dangerous Goods Payload:", dangerousGoodsPayload);
@@ -460,19 +458,31 @@ export class CommonMasterComponent {
         this.masterFormData = dangerousGoodsPayload;
       }
 
-      if (!this.ConfigKey) {
-        console.error("ConfigKey is undefined before making the API call");
-        return;
+      if (this.ConfigKey === 'products') {
+        this.masterFormData = this.masterFormData ? { ...this.masterFormData, isDG: false } : { isDG: false };
       }
+
+      // if (!this.ConfigKey) {
+      //   console.error("ConfigKey is undefined before making the API call");
+      //   return;
+      // }
 
       this.xfservice.postMasters(this.ConfigKey,this.masterFormData).subscribe(
         (response) => {
          
-          // this.ngOnInit()
-          this.applyFilter()
+          console.log(response);
+          if (response?.id) {
+            if (this.ConfigKey === 'dangerousgoods') {
+              setTimeout(() => {
+                this.applyFilter();
+              }, 100);
+            } else {
+              this.ngOnInit();
+              this.applyFilter();
+            }
+          }
           this.handleSidebarHide()
-        
-          
+            
         },
         (error) => {
           this.warningPopup.showWarning(error?.error?.message || error?.error);

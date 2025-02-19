@@ -756,6 +756,7 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
           'Are you sure you want to delete all the product?',
           () => {
             this.products = [];
+            this.selectedTableType = null; // Reset selection type
             this.addProductRow();
             //handle if required alert is neccessary.
           }
@@ -1060,10 +1061,29 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   setFocus(i) {
 
   }
+
+  get isDGProductSelected(): boolean {
+    return this.products.some(product => product.isDG); // Checks if any DG product exists
+  }
+  
+  get isRegularProductSelected(): boolean {
+    return this.products.some(product => !product.isDG); // Checks if any regular product exists
+  }
+
+  selectedTableType: 'product' | 'dg' | null = null; // Track selected table
   
   selectProduct(product: any, i: number): void {
     console.log(product);
     // this.showOverlay = false;
+
+    if (this.selectedTableType === 'dg') {
+      this.warningPopup.showWarning('You cannot select a product while Dangerous Goods are selected.');
+      return;
+    }
+  
+    this.selectedTableType = 'product'; // Lock selection to product table
+
+
     // Extract relevant details from the selected product
     const mappedProduct = {
       product: product.ProductNo || '', // Map ProductNo
@@ -1106,6 +1126,13 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
 
 
   selectDGProduct(dgProduct: any, i: number): void {
+
+    if (this.selectedTableType === 'product') {
+      this.warningPopup.showWarning('You cannot select Dangerous Goods while a product is selected.');
+      return;
+    }
+  
+    this.selectedTableType = 'dg'; // Lock selection to DG table
 
     const mappedProduct = {
           UN: dgProduct.UN || '', 

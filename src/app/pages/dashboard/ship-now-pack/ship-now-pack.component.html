@@ -777,27 +777,27 @@
         </div>
         <div class="col-md-6">
           <div class="text-center mt-3">
-            <button (click)="openPackInfoDialog('Pack')"  [disabled]="disableFieldsFlag" class="btn-default-css btnPack mr-3">
+            <button (click)="openPackInfoDialog('Pack')"  [disabled]="disableFieldsFlag || isDGProductSelected" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
                 <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
                 {{"Pack" | translate }}
               </span>
             </button>
             <!-- (click)="packAllItems()" -->
-            <button (click)="openPackInfoDialog('PackAll')"  [disabled]="disableFieldsFlag" class="btn-default-css btnPackall mr-3">
+            <button (click)="openPackInfoDialog('PackAll')"  [disabled]="disableFieldsFlag || isDGProductSelected" class="btn-default-css btnPackall mr-3">
               <span class="d-flex align-items-center">
                 <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
                 {{"Pack All" | translate }}
               </span>
             </button>
-            <button (click)="openPackInfoDialogDG('Pack')" [disabled]="disableFieldsFlag" class="btn-default-css btnPack mr-3">
+            <button (click)="openPackInfoDialogDG('Pack')" [disabled]="disableFieldsFlag  || isRegularProductSelected" class="btn-default-css btnPack mr-3">
               <span class="d-flex align-items-center">
                 <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
                 {{"DG Pack" | translate }}
               </span>
             </button>
             <!-- (click)="packAllItems()" -->
-            <button (click)="openPackInfoDialogDG('PackAll')" [disabled]="disableFieldsFlag" class="btn-default-css btnPackall mr-3">
+            <button (click)="openPackInfoDialogDG('PackAll')" [disabled]="disableFieldsFlag  || isRegularProductSelected" class="btn-default-css btnPackall mr-3">
               <span class="d-flex align-items-center">
                 <!-- <img src="../../assets/icon/pajamas_package.png" class="icon-img">  -->
                 {{"DG Pack All" | translate }}
@@ -1330,7 +1330,7 @@
                     (input)="onProductSearchChange()" style="width:auto">
                 </div>
                 <app-dialog-table [snoFlag]="true" [displayedData]="productDetails"
-                  [sharedViewFunction]="selectProduct.bind(this)" [columns]="dialogColumns"></app-dialog-table>
+                  [sharedViewFunction]="selectProduct.bind(this)" [columns]="dialogColumns" [disableSelection]="selectedTableType === 'dg'"></app-dialog-table>
               </div>
             </div>
           </mat-tab>
@@ -1344,7 +1344,7 @@
                    style="width:auto">
                 </div>
                 <app-dialog-table [snoFlag]="true" [displayedData]="dgGoodsDetails"
-                  [sharedViewFunction]="selectDGProduct.bind(this)" [columns]="dgDialogColumns"></app-dialog-table>
+                  [sharedViewFunction]="selectDGProduct.bind(this)" [columns]="dgDialogColumns" [disableSelection]="selectedTableType === 'product'"></app-dialog-table>
               </div>
             </div>
           </mat-tab>
