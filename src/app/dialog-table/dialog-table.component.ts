@@ -15,6 +15,7 @@ export class DialogTableComponent {
   @Input() snoFlag: boolean;
   @Output() pageRangeChangeToParent = new EventEmitter<{ start: number; end: number }>();
   @Input() totalRecordsFilter:any;
+  @Input() disableSelection: boolean = false;
 
 
   page: number = 0; // Current page index

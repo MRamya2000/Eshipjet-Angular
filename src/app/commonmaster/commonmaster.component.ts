@@ -450,6 +450,7 @@ export class CommonMasterComponent {
             PassengerCargoAircraftQuantity: this.masterFormData["PassengerCargoAircraftQuantity"],
             PassengerCargoAircraftUnitOfMeasure: this.masterFormData["PassengerCargoAircraftUnitOfMeasure"],
             TechInfoFlag: this.masterFormData["TechInfoFlag"],
+            isDG: true
         };
 
         console.log("Dangerous Goods Payload:", dangerousGoodsPayload);
