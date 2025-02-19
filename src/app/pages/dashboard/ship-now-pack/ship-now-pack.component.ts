@@ -21,6 +21,8 @@ import { LoadingService } from 'src/app/services/loading-service.service';
 import { environment } from 'src/environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { retry } from 'rxjs';
+import Swal from 'sweetalert2';
+
 interface Product {
   product: string;
   totalQuantity: number;
@@ -1124,7 +1126,12 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     this.displayDialog = false;
   }
 
-
+  mapProduct = (dgProduct: any) => {
+    return Object.keys(dgProduct).reduce((acc, key) => {
+        acc[key] = dgProduct[key] !== undefined ? dgProduct[key] : dgProduct[key];
+        return acc;
+    }, {} as any);
+};
   selectDGProduct(dgProduct: any, i: number): void {
 
     if (this.selectedTableType === 'product') {
@@ -1134,22 +1141,34 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   
     this.selectedTableType = 'dg'; // Lock selection to DG table
 
-    const mappedProduct = {
-          UN: dgProduct.UN || '', 
-          Carrier: dgProduct.Carrier || '',
-          TransportMode: dgProduct.TransportMode || '',
-          Description: dgProduct.Description || '', 
-          Destination: dgProduct.Destination || '',
-          HazardId: dgProduct.HazardId || '',
-          UOM: dgProduct.UOM || '',
-          ErgGuideNumber: dgProduct.ErgGuideNumber || '',
-          HazardClass: dgProduct.HazardClass || '',
-          LabelsRequired: dgProduct.LabelsRequired || '',
-          AdditionalInfo: dgProduct.AdditionalInfo || '',
-          PackingGroup: dgProduct.PackingGroup || '',
-          PassengerCargoMaxNetQty: dgProduct.PassengerCargoMaxNetQty || ''
-    };
+    // const mappedProduct = {
+    //       UN: dgProduct.UN || '', 
+    //       Carrier: dgProduct.Carrier || '',
+    //       TransportMode: dgProduct.TransportMode || '',
+    //       Description: dgProduct.Description || '', 
+    //       Destination: dgProduct.Destination || '',
+    //       HazardId: dgProduct.HazardId || '',
+    //       UOM: dgProduct.UOM || '',
+    //       ErgGuideNumber: dgProduct.ErgGuideNumber || '',
+    //       HazardClass: dgProduct.HazardClass || '',
+    //       LabelsRequired: dgProduct.LabelsRequired || '',
+    //       AdditionalInfo: dgProduct.AdditionalInfo || '',
+    //       PackingGroup: dgProduct.PackingGroup || '',
+    //       PassengerCargoMaxNetQty: dgProduct.PassengerCargoMaxNetQty || ''
+    // };
 
+//   mapProduct = (dgProduct: any) => {
+//     return Object.keys(dgProduct).reduce((acc, key) => {
+//         acc[key] = dgProduct[key] !== undefined ? dgProduct[key] : dgProduct[key];
+//         return acc;
+//     }, {} as any);
+// };
+
+//   selectDGProduct(dgProduct: any, i: number): void {
+//    console.log(dgProduct);
+//    console.log(this.shipment);
+   const mappedProduct = this.mapProduct(dgProduct);
+       console.log(mappedProduct)
       this.products.push(mappedProduct); // Add to dgGoodsDetails
       this.products = this.products.filter(x => x.product !== '');
       this.cdr.detectChanges();
@@ -2290,6 +2309,7 @@ if(!this.disableFieldsFlag){
 
 
   openPackInfoDialogDG(packType: string) {
+    console.log(this.products);
     const dimensionMap = this.Dimensions.reduce((acc, dimension) => {
       acc[dimension.Name] = dimension.dimensionvalue;
       return acc;
@@ -2297,7 +2317,7 @@ if(!this.disableFieldsFlag){
     // Prepare valid products by updating partialQuantity to balanceQuantity
     const validProducts = this.products
       .filter(product =>
-        product.product &&
+        // (product.product || product.HazardId) &&
         product.totalQuantity > 0 &&
         product.balanceQuantity >= 0 &&
         product.partialQuantity >= 0
@@ -2362,7 +2382,6 @@ if(!this.disableFieldsFlag){
     }, {});
     const validProducts = this.products
       .filter(product =>
-        product.product &&
         product.totalQuantity > 0 &&
         product.balanceQuantity >= 0 &&
         product.partialQuantity > 0     
@@ -2398,16 +2417,15 @@ if(!this.disableFieldsFlag){
 
     const validDGProducts = this.products
       .filter(product =>
-        product.product &&
         product.totalQuantity > 0 &&
         product.balanceQuantity >= 0 &&
-        product.partialQuantity > 0 &&
-        product.isDG == true
+        product.partialQuantity > 0 
+        // product.isDG == false
     )
     const validDGPackages = this.packedItems
       .filter(product =>
-        product.HU &&
-        product.isDG == true
+        product.HU 
+        // product.isDG == false
       )
 
     if (validDGPackages.length > 0) {
@@ -2442,64 +2460,32 @@ if(!this.disableFieldsFlag){
       Sno: 1,
       IsInternal: true,
     };
-    this.ShipNowService.packItem(payload).subscribe(
+    console.log("payload",payload);
+    this.shipment.Packages = payload;
+    console.log("payload",this.shipment);
+
+    this.ShipNowService.dgPackItem(this.shipment).subscribe(
       (response) => {
         // Update the products table
-        validProducts.forEach(product => {
-          const filter = this.products.find(item => item.product == product.product);
-          this.updateBalanceAfterPacking(filter, filter.partialQuantity);
-          filter.partialQuantity = 0; // Reset partial quantity
+        let SuccessFlag : boolean = response?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Success"];
+        console.log("SuccessFlag",SuccessFlag);
+        const errorCode = response?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Errors"][0]["a:ErrorData"][0]["a:ErrorCode"];
+        console.log("errorCode",errorCode);
+
+        const fieldName = response?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Errors"][0]["a:ErrorData"][0]["a:FieldName"];
+        console.log("fieldName",fieldName);
+
+        const description = response?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Errors"][0]["a:ErrorData"][0]["a:Description"];
+        console.log("description",description);
+
+        Swal.fire({
+          icon: 'error',
+          title: `Error Code: ${errorCode}`,
+          text: `${fieldName}: ${description}`,
+          confirmButtonColor: '#d33'
         });
-
-        // Remove products with zero balance from the list
-
-        this.products = this.products.filter(product => product.balanceQuantity > 0);
-
-        if (packType == 'Pack') {
-          // Check if there's already a packed item with the same HU
-          const existingPackedItem = this.packedItems.find(packedItem => packedItem.HU === response.HU);
-          if (existingPackedItem) {
-            // Merge ItemsInfo for existing packed item
-            response.ItemsInfo.forEach(item => existingPackedItem.ItemsInfo.push(item));
-          } else {
-            // Add a new packed item if it doesn't exist
-            this.packedItems.push({
-              HU: response.HU,
-              Weight: response.Weight || '11',
-              WeightUnits: response.Weightunits,
-              dimension: response.ItemsInfo?.[0]?.dimension || '',
-              dimensionUnits: response.DimensionUnits,
-              tracking: response.tracking || '',
-              ItemsInfo: response.ItemsInfo,
-              id: response.id,
-              HTSCode: response?.HTSCode,
-              unitCost: response?.unitCost,
-              unitWeight: response?.unitWeight,
-              isDG: true,
-            });
-          }
-          this.UpdatePackage(response, 'pack');
-          this.sharedService.updateinternationalHU(this.packedItems);
-
-          this.dataService.setPackingInfoData(this.packedItems);
-
-        }
-
-
-        // After all products are packed, create 3 empty rows if the products list is empty
-        if (this.products.length === 0) {
-          for (let i = 0; i < 1; i++) {
-            this.products.push({
-              product: '',
-              description: '',
-              totalQuantity: 0,
-              balanceQuantity: 0,
-              partialQuantity: 0,
-              isSerial: false,
-              isDG: false,
-            });
-          }
-        }
+        console.log()
+        return;
       },
       (error) => {
         this.warningPopup.showWarning('Failed to pack items. Please try again.');

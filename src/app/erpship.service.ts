@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { HttpHeaders, HttpResponse } from '@angular/common/http';
-import { Observable, tap } from 'rxjs';
+import { Observable, of, tap } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
 @Injectable({
@@ -268,10 +268,26 @@ export class ERPSHIPService {
     });
   }
 
-  //GetProfile
+  GetProfile
   getUserProfile(userid: any): Observable<any> {
     return this.http.get<any>(this.sourceurl + '/profile/' + userid);
   }
+  // getUserProfile(userid: any): Observable<any> {
+  //   const storedProfile = localStorage.getItem('userProfile_' + userid);
+    
+  //   if (storedProfile) {
+  //     return of(JSON.parse(storedProfile)); // Return cached data
+  //   } else {
+  //     return this.http.get<any>(this.sourceurl + '/profile/' + userid).pipe(
+  //       tap(response => {
+  //         if (response) {
+  //           localStorage.setItem('userProfile_' + userid, JSON.stringify(response));
+  //         }
+  //       })
+  //     );
+  //   }
+  // }
+  
 
   //ToSave SpecialService
   saveSpecialServiceTemplate(carrier: any, record: any): Observable<any> {
