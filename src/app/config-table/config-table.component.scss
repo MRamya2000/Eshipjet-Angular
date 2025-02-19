@@ -910,3 +910,7 @@ th:last-child {
     background-color: rgba(0, 0, 0, 0.5);
     z-index: 1000;
   }
+
+  .p-sidebar-content {
+    overflow: hidden !important;
+  }
