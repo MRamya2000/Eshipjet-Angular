@@ -41,6 +41,7 @@ import { ThemeService } from 'src/app/theme.service';
 import { CookieService } from 'ngx-cookie-service';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
+import { ShipRequestToShipRequestModalService } from 'src/app/services/ship-now/shipRequestToShipRequestModal.service';
 
 (pdfMake as any).vfs = pdfFonts.pdfMake?.vfs;
 interface ModuleConfig {
@@ -342,9 +343,8 @@ export class QuickShipComponent implements AfterViewInit {
     private cookieService: CookieService,
     private ngZone: NgZone,
     private ShipNowService : ShipNowService,
-    private http: HttpClient
-
-
+    private http: HttpClient,
+    private ShipRequestDataConfigService: ShipRequestToShipRequestModalService,
   ) {
     let data = this.userContext.getDecryptedCookie('usercontext');
     this.userId = data.body.user_id;
@@ -397,7 +397,9 @@ export class QuickShipComponent implements AfterViewInit {
     throw new Error('Method not implemented.');
   }
   copy(shipRequest) {
-    this.router.navigate(['/home/shiprequestmodal', 'COPY-' + shipRequest.id]);
+    this.ShipRequestDataConfigService.setData('COPY-' + shipRequest.id);
+
+    this.router.navigate(['/home/shiprequestmodal']);
   }
   delete(shipRequest) {
     console.log('delete functionality ');
@@ -1255,6 +1257,14 @@ export class QuickShipComponent implements AfterViewInit {
         //   .getxFormRecordsByFromName('ShipRequest')
         //   .subscribe((data: any) => {
         //   });
+      }
+    });
+    if (this.currentTheme === 'dark'){
+      this.themeService.setsideMenuDarkTheme(true);
+    }
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationStart) {
+        this.themeService.setsideMenuDarkTheme(false);
       }
     });
   }
@@ -3202,6 +3212,10 @@ notes : any;
 isAcknowledged;
 getOpenOrders()
 { 
+  if(!this.additionalInfo){
+    this.warningPopup.showWarning("Please Enter the Request Id");
+    return
+  }
   this.loaderService.updateLoaderText('Please wait...');
 
   if(this.weightChangedFlag)
@@ -3253,20 +3267,15 @@ getOpenOrders()
         this.sendFilteredData = [data?.[0]?.details]  ;
           return;  // Exit if already processing
         }
-     if(data.length > 0)
+     if(data.length == 0)
      {
-        
-
-     }
-     else
-     {
-       this.messageService.add({
-         key: 'tc',
-         severity: 'error',
-         summary: 'Quick Ship',
-         detail: 'Invalid document number.Please enter a valid document number.',
-       });
-       return;  // Exit if al 
+      this.messageService.add({
+        key: 'tc',
+        severity: 'error',
+        summary: 'Quick Ship',
+        detail: 'Invalid document number.Please enter a valid document number.',
+      });
+      return;  // Exit if al 
      }
      this.sendFilteredData = [data?.[0]?.details]  ;
      console.log(this.sendFilteredData);
@@ -3286,6 +3295,7 @@ getOpenOrders()
      this.shipBatchNow()
     });
   }
+ 
 }
 
 isInputValid(): boolean {

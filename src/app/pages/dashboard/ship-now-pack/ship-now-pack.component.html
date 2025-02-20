@@ -44,7 +44,7 @@
                 </div>
               </div>
               <div class="col-1">
-                <i class="pi pi-plus" (click)="addDimensionOpen($event,-1,'products')"
+                <i *ngIf="!disableFieldsFlag" class="pi pi-plus" (click)="addDimensionOpen($event,-1,'products')"
                   style="cursor: pointer; color:gray; padding-top: 12px;"></i>
               </div>
               <!-- <div class="col-4" >

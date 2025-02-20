@@ -23,6 +23,8 @@ export class DefaultLocationService {
   async refreshDefaultLocation(locationId){
     const payload = {
       "locationid": locationId,
+      "formname":"shipments",
+      "type": "modules",
       "defaultmodules": [
         "erp",
         "carriers",
