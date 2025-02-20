@@ -62,6 +62,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   @ViewChild(ShipToComponent) shipToPopup: ShipToComponent;
   @ViewChild('sidebarContent', { static: false }) sidebarContent!: ElementRef;
   @Input() shipments: any[] = []; userDetails: any;
+  enableDGTab: boolean = environment.enableDangerousGoods;
   // @ViewChild(AppModalComponent) appModalComponent: AppModalComponent;
   i=0;
   specialServicescheckboxes = [

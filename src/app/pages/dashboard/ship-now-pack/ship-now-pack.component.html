@@ -922,206 +922,206 @@
 
           <!-- Table Body with Data -->
 <!-- Table Body with Data -->
-<ng-template pTemplate="body" let-item let-i="rowIndex">
-  <tr *ngIf="packedItems.length > 0">
-    <!-- Display row index -->
-    <td>{{ i + 1 }}</td>
+        <ng-template pTemplate="body" let-item let-i="rowIndex">
+          <tr *ngIf="packedItems.length > 0">
+            <!-- Display row index -->
+            <td>{{ i + 1 }}</td>
 
-    <ng-container *ngIf="!disableFieldsFlag">
-      <!-- Iterate over columns -->
-      <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
-        <ng-container [ngSwitch]="col.fieldName">
-        
-          <!-- HU field -->
-          <ng-container *ngSwitchCase="'HU'">
-            <td>
-              <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a>
+            <ng-container *ngIf="!disableFieldsFlag">
+              <!-- Iterate over columns -->
+              <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
+                <ng-container [ngSwitch]="col.fieldName">
+                
+                  <!-- HU field -->
+                  <ng-container *ngSwitchCase="'HU'">
+                    <td>
+                      <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a>
+                    </td>
+                  </ng-container>
+
+                  <!-- ERPHandlingUnit field -->
+                  <ng-container *ngSwitchCase="'ERPHandlingUnit'">
+                    <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a></td>
+                  </ng-container>
+
+                  <!-- Weight field with editable column -->
+                  <ng-container *ngSwitchCase="'Weight'">
+                    <td pEditableColumn class="align-right">
+                      <p-cellEditor>
+                        <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input pInputText type="number" min="0" (input)="unitValidateInput($event)" step="0.1" 
+                              [(ngModel)]="item.Weight" (ngModelChange)="onInputChange()">
+                          </div>
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                          {{ item.Weight }}
+                        </ng-template>
+                      </p-cellEditor>
+                    </td>
+                  </ng-container>
+
+                  <!-- getScaleweight field with clickable icon -->
+                  <ng-container *ngSwitchCase="'getScaleweight'">
+                    <td 
+                      *ngIf="packedItems.length > 0" 
+                      style="cursor: pointer; position: relative; width: 80px;" 
+                      (click)="triggerWeightScaleAPI(i)" 
+                      pEditableColumn 
+                      class="align-right custom-td">
+                      <i pTooltip="Get weight and dims" tooltipPosition="top" class="pi pi-box custom-icon" style="margin-right: 24px;"></i>
+                    </td>
+                  </ng-container>
+
+                  <!-- WeightUnits field with editable column -->
+                  <ng-container *ngSwitchCase="'WeightUnits'">
+                    <td pEditableColumn  style="text-align: center !important;">
+                      <p-cellEditor>
+                        <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input pInputText maxlength="3" type="text" [(ngModel)]="item.WeightUnits"
+                              (ngModelChange)="onInputChange()" inputFocus>
+                          </div>
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                          {{ item.WeightUnits }}
+                        </ng-template>
+                      </p-cellEditor>
+                    </td>
+                  </ng-container>
+
+                  <!-- Dimension field with dropdown -->
+                  <ng-container *ngSwitchCase="'dimension'">
+                    <td pEditableColumn style="text-align: right !important;">
+                      <p-cellEditor>
+                        <ng-template pTemplate="input">
+                          <div class="dimensionDropdown">
+                            <p-dropdown optionLabel="diaplayValue" placeholder="Select"
+                              (input)="dimensionValidateInput($event,i,'packedItems')" editable="true"
+                              [options]="Dimensions" optionValue="diaplayValue" [(ngModel)]="item.dimension"
+                              appendTo="body">
+                            </p-dropdown>
+                            <i class="pi pi-plus" (click)="addDimensionOpen($event,i,'packedItems')"
+                              style="cursor: pointer; color:gray; padding-top: 12px;"></i>
+                          </div>
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                          {{ item.dimension }}
+                        </ng-template>
+                      </p-cellEditor>
+                    </td>
+                  </ng-container>
+
+                  <!-- Dimension Units field with editable column -->
+                  <ng-container *ngSwitchCase="'dimensionUnits'">
+                    <td pEditableColumn style="text-align: center !important;">
+                      <p-cellEditor>
+                        <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input pInputText type="text" maxlength="2" [(ngModel)]="item.dimensionUnits"
+                              (ngModelChange)="onInputChange()" inputFocus>
+                          </div>
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                          {{ item.dimensionUnits }}
+                        </ng-template>
+                      </p-cellEditor>
+                    </td>
+                  </ng-container>
+
+                  <!-- Image field handled as a button -->
+                  <ng-container *ngSwitchCase="'Image'">
+                    <td style="text-align: center; vertical-align: middle;">
+                      <span *ngIf="item.Image" (click)="openImageModal(item)" class="view-image-btn">
+                        👁️
+                      </span>
+                    </td>
+                  </ng-container>
+
+                  <!-- Class field with editable column -->
+                  <ng-container *ngSwitchCase="'class'">
+                    <td pEditableColumn>
+                      <p-cellEditor>
+                        <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input pInputText type="text" maxlength="20" [(ngModel)]="item.class"
+                              (ngModelChange)="onInputChange()" inputFocus>
+                          </div>
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                          {{ item.class | translate }}
+                        </ng-template>
+                      </p-cellEditor>
+                    </td>
+                  </ng-container>
+
+                  <!-- Tracking field with editable column -->
+                  <ng-container *ngSwitchCase="'tracking'">
+                    <td pEditableColumn>
+                      <p-cellEditor>
+                        <ng-template pTemplate="input">
+                          <div class="overflow-container">
+                            <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="item.tracking"
+                              (ngModelChange)="onInputChange()" inputFocus>
+                          </div>
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                          {{ item.tracking }}
+                        </ng-template>
+                      </p-cellEditor>
+                    </td>
+                  </ng-container>
+
+                </ng-container>
+              </ng-container>
+            </ng-container>
+
+            <!-- Disabled fields view -->
+            <ng-container *ngIf="disableFieldsFlag">
+              <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
+                <ng-container [ngSwitch]="col.fieldName">
+                  <ng-container *ngSwitchCase="'HU'">
+                    <td>
+                      <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a>
+                    </td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'ERPHandlingUnit'">
+                    <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a></td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Weight'">
+                    <td class="align-right">{{ item.Weight }}</td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'getScaleweight'">
+                    <td *ngIf="packedItems.length > 0" style="cursor: pointer;position: relative;right: 5px;"
+                      (click)="getScaleweight(i)" pEditableColumn class="align-right">
+                      <i class="pi pi-box" style="color: #888;"></i>
+                    </td>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="'Image'">
+                    <td style="text-align: center; vertical-align: middle;">
+                      <!-- <button *ngIf="item.Image" (click)="openImageModal(item)" class="view-image-btn">
+                        <img [src]="item.Image" alt="Pkg Image" class="view-image" />
+                      </button> -->
+                      <span *ngIf="item.Image" (click)="openImageModal(item)" class="view-image-btn">
+                        👁️
+                      </span>
+                    </td>
+                  </ng-container>
+
+                  <ng-container *ngSwitchDefault>
+                    <td>{{ item[col.fieldName] | translate }}</td>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+
+            <!-- Delete button -->
+            <td style="width: 68px !important;text-align: center; padding-right: 22px !important;">
+              <img (click)="deleteItem(item)" style="margin-left: 0px !important; margin-right: 12px;" class="btn-img"
+                src="../../assets/icon/material-symbols_delete-outline.png">
             </td>
-          </ng-container>
-
-          <!-- ERPHandlingUnit field -->
-          <ng-container *ngSwitchCase="'ERPHandlingUnit'">
-            <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a></td>
-          </ng-container>
-
-          <!-- Weight field with editable column -->
-          <ng-container *ngSwitchCase="'Weight'">
-            <td pEditableColumn class="align-right">
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <input pInputText type="number" min="0" (input)="unitValidateInput($event)" step="0.1" 
-                      [(ngModel)]="item.Weight" (ngModelChange)="onInputChange()">
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{ item.Weight }}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-          </ng-container>
-
-          <!-- getScaleweight field with clickable icon -->
-          <ng-container *ngSwitchCase="'getScaleweight'">
-            <td 
-              *ngIf="packedItems.length > 0" 
-              style="cursor: pointer; position: relative; width: 80px;" 
-              (click)="triggerWeightScaleAPI(i)" 
-              pEditableColumn 
-              class="align-right custom-td">
-              <i pTooltip="Get weight and dims" tooltipPosition="top" class="pi pi-box custom-icon" style="margin-right: 24px;"></i>
-            </td>
-          </ng-container>
-
-          <!-- WeightUnits field with editable column -->
-          <ng-container *ngSwitchCase="'WeightUnits'">
-            <td pEditableColumn  style="text-align: center !important;">
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <input pInputText maxlength="3" type="text" [(ngModel)]="item.WeightUnits"
-                      (ngModelChange)="onInputChange()" inputFocus>
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{ item.WeightUnits }}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-          </ng-container>
-
-          <!-- Dimension field with dropdown -->
-          <ng-container *ngSwitchCase="'dimension'">
-            <td pEditableColumn style="text-align: right !important;">
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="dimensionDropdown">
-                    <p-dropdown optionLabel="diaplayValue" placeholder="Select"
-                      (input)="dimensionValidateInput($event,i,'packedItems')" editable="true"
-                      [options]="Dimensions" optionValue="diaplayValue" [(ngModel)]="item.dimension"
-                      appendTo="body">
-                    </p-dropdown>
-                    <i class="pi pi-plus" (click)="addDimensionOpen($event,i,'packedItems')"
-                      style="cursor: pointer; color:gray; padding-top: 12px;"></i>
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{ item.dimension }}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-          </ng-container>
-
-          <!-- Dimension Units field with editable column -->
-          <ng-container *ngSwitchCase="'dimensionUnits'">
-            <td pEditableColumn style="text-align: center !important;">
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <input pInputText type="text" maxlength="2" [(ngModel)]="item.dimensionUnits"
-                      (ngModelChange)="onInputChange()" inputFocus>
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{ item.dimensionUnits }}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-          </ng-container>
-
-          <!-- Image field handled as a button -->
-          <ng-container *ngSwitchCase="'Image'">
-            <td style="text-align: center; vertical-align: middle;">
-              <span *ngIf="item.Image" (click)="openImageModal(item)" class="view-image-btn">
-                👁️
-              </span>
-            </td>
-          </ng-container>
-
-          <!-- Class field with editable column -->
-          <ng-container *ngSwitchCase="'class'">
-            <td pEditableColumn>
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <input pInputText type="text" maxlength="20" [(ngModel)]="item.class"
-                      (ngModelChange)="onInputChange()" inputFocus>
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{ item.class | translate }}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-          </ng-container>
-
-          <!-- Tracking field with editable column -->
-          <ng-container *ngSwitchCase="'tracking'">
-            <td pEditableColumn>
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <div class="overflow-container">
-                    <input pInputText maxlength="50" [disabled]="true" type="text" [(ngModel)]="item.tracking"
-                      (ngModelChange)="onInputChange()" inputFocus>
-                  </div>
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{ item.tracking }}
-                </ng-template>
-              </p-cellEditor>
-            </td>
-          </ng-container>
-
-        </ng-container>
-      </ng-container>
-    </ng-container>
-
-    <!-- Disabled fields view -->
-    <ng-container *ngIf="disableFieldsFlag">
-      <ng-container *ngFor="let col of packFinalColumns | visibleColumns">
-        <ng-container [ngSwitch]="col.fieldName">
-          <ng-container *ngSwitchCase="'HU'">
-            <td>
-              <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a>
-            </td>
-          </ng-container>
-          <ng-container *ngSwitchCase="'ERPHandlingUnit'">
-            <td> <a href="javascript:void(0)" (click)="getProducts(item)"> {{ item[col.fieldName] | translate }}</a></td>
-          </ng-container>
-          <ng-container *ngSwitchCase="'Weight'">
-            <td class="align-right">{{ item.Weight }}</td>
-          </ng-container>
-          <ng-container *ngSwitchCase="'getScaleweight'">
-            <td *ngIf="packedItems.length > 0" style="cursor: pointer;position: relative;right: 5px;"
-              (click)="getScaleweight(i)" pEditableColumn class="align-right">
-              <i class="pi pi-box" style="color: #888;"></i>
-            </td>
-          </ng-container>
-          <ng-container *ngSwitchCase="'Image'">
-            <td style="text-align: center; vertical-align: middle;">
-              <!-- <button *ngIf="item.Image" (click)="openImageModal(item)" class="view-image-btn">
-                <img [src]="item.Image" alt="Pkg Image" class="view-image" />
-              </button> -->
-              <span *ngIf="item.Image" (click)="openImageModal(item)" class="view-image-btn">
-                👁️
-              </span>
-            </td>
-          </ng-container>
-
-          <ng-container *ngSwitchDefault>
-            <td>{{ item[col.fieldName] | translate }}</td>
-          </ng-container>
-        </ng-container>
-      </ng-container>
-    </ng-container>
-
-    <!-- Delete button -->
-    <td style="width: 68px !important;text-align: center; padding-right: 22px !important;">
-      <img (click)="deleteItem(item)" style="margin-left: 0px !important; margin-right: 12px;" class="btn-img"
-        src="../../assets/icon/material-symbols_delete-outline.png">
-    </td>
-  </tr>
-</ng-template>
+          </tr>
+        </ng-template>
 
         </p-table>
         </ng-container>
@@ -1378,7 +1378,7 @@
           </mat-tab>
       
           <!-- Dangerous Goods Tab -->
-          <mat-tab label="Dangerous Goods">
+          <mat-tab label="Dangerous Goods" *ngIf="enableDGTab">
             <div *ngIf="dgGoodsDetails">
               <div class="py-1 px-3">
                 <div class="col-4" style="text-align: right">

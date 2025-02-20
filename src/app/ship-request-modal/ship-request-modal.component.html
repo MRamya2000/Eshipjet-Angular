@@ -865,7 +865,7 @@
                         </mat-tab>
                     
                         <!-- Dangerous Goods Tab -->
-                        <mat-tab label="Dangerous Goods">
+                        <mat-tab label="Dangerous Goods" *ngIf="enableDGTab">
                           <div *ngIf="dgGoodsDetails">
                             <div class="col-5">
                                 <div class="py-1 px-3">

@@ -4,7 +4,7 @@ export const environment = {
   currentEnv: 'Dev', // Default environment, overridden at runtime
   config: {
     Dev: {
-      serviceapiUrl: 'https://dev-api-v1.eshipjet.site',
+      serviceapiUrl: 'http://localhost:3001',
       erpapiurl: 'https://eshipjet-stg-erp-fjeya6gbdzaqczdp.francecentral-01.azurewebsites.net',
       scpapiurl: 'https://carrier-api-v1.eshipjet.site',
       env:'dev',
@@ -52,5 +52,6 @@ get shippingLabelBaseUrl() {
     return this.config[this.currentEnv].frontBaseUrl;
   },
   selectOnFocusEnabled: true,  // Add this toggle for enabling/disabling the directive
+  enableDangerousGoods: true,  
 };
 
