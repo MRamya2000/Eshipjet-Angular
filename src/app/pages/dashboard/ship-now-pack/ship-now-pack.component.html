@@ -109,7 +109,7 @@
             <tr>
               <th style="width: 50px !important">#</th>
 
-              <ng-container *ngFor="let col of ProductFinalColumns | visibleColumns">
+              <ng-container *ngFor="let col of productColumns">
                 <ng-container [ngSwitch]="col.header">
 
                   <ng-container *ngSwitchCase="'Product Code'">
@@ -219,7 +219,7 @@
             <tr>
               <td>{{ i + 1 }}</td>
               <ng-container *ngIf="!disableFieldsFlag">
-                <ng-container *ngFor="let col of ProductFinalColumns | visibleColumns">
+                <ng-container *ngFor="let col of productColumns">
                   <ng-container [ngSwitch]="col.fieldName">
   
                     <ng-container *ngSwitchCase="'product'">
