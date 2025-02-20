@@ -369,6 +369,9 @@ export class QuickShipComponent implements AfterViewInit {
       // Apply the theme manually on body tag
       
       document.body.setAttribute('data-theme', theme);  // Ensure theme is applied to body
+      if (this.currentTheme === 'dark'){
+        this.themeService.setsideMenuDarkTheme(true);
+      }
     });
 
     // Ensure the theme is applied if not already done
@@ -1259,9 +1262,7 @@ export class QuickShipComponent implements AfterViewInit {
         //   });
       }
     });
-    if (this.currentTheme === 'dark'){
-      this.themeService.setsideMenuDarkTheme(true);
-    }
+   
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationStart) {
         this.themeService.setsideMenuDarkTheme(false);
@@ -2378,7 +2379,7 @@ async shipBatchNow() {
       const packingResponses: any = await Promise.all(
           this.sendFilteredData.map(async (shipmentData) => {
               console.log("Packing item for shipmentData:", shipmentData);
-              this.updateShipmentNotes("Packing item for shipmentData",shipmentData);
+              // this.updateShipmentNotes("Packing item for shipmentData",shipmentData);
               const response = await this.packAllItems(shipmentData);
               console.log("Response for shipmentData:", shipmentData, response);
               return response;
@@ -3213,7 +3214,12 @@ isAcknowledged;
 getOpenOrders()
 { 
   if(!this.additionalInfo){
-    this.warningPopup.showWarning("Please Enter the Request Id");
+    this.messageService.add({
+      key: 'tc',
+      severity: 'error',
+      summary: 'Quick Ship',
+      detail: 'Please Enter the Request Id.',
+    });
     return
   }
   this.loaderService.updateLoaderText('Please wait...');
@@ -4031,12 +4037,8 @@ base64Image : any;
   triggerWeightScaleAPI() {
     this.loaderService.show();
     this.loaderService.updateLoaderText('Fetching Weight and Dims... Please wait.');
-  
-   
-  
     this.ShipNowService.triggerWeightScale().subscribe(
       (response: any) => {
-        this.loaderService.updateLoaderText('Please wait...');
         try {
           if (response.errorCode !== 0) {
             // Handle API-level error
@@ -4046,12 +4048,6 @@ base64Image : any;
   
           const measurement = response.measuredObjects?.[0];
           console.log("measurement",measurement);
-  
-          // Check for measurement errors
-          if (measurement?.errorCode !== 0) {
-            this.showErrorPopup(measurement.errorMessage || 'An error occurred while measuring dimensions.');
-            return;
-          }
   
           // Extract and map values if no errors
           const weight = response.weight;
@@ -4175,6 +4171,7 @@ base64Image : any;
         this.showErrorPopup('Failed to trigger weight scale. Please check your connection and try again.');
       }
     );
+    this.loaderService.updateLoaderText('Please wait...');
   }
   
 weightChangedFlag : boolean = false;

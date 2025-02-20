@@ -1,6 +1,6 @@
 import { animate, style, transition, trigger } from '@angular/animations';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
-import { ChangeDetectorRef, Component, ViewEncapsulation, ViewChild, SimpleChanges, NgZone, OnInit, AfterContentInit } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewEncapsulation, ViewChild, SimpleChanges, NgZone, OnInit, AfterContentInit, HostListener } from '@angular/core';
 import { ShipToFromComponent } from '../pages/dashboard/ship-to-from/ship-to-from.component';
 import { WarningPopupComponent } from '../popup/warning-popup/warning-popup.component';
 import { GetAllDataService } from '../services/ship-now/get-all-data.service';
@@ -253,6 +253,26 @@ export class ShipNowComponent implements OnInit,AfterContentInit {
 
   ) { 
    
+  }
+  @HostListener('document:keydown', ['$event'])
+  handleKeyboardEvent(event: KeyboardEvent) {
+    switch (event.key) {
+      case 'F1':
+       event.preventDefault();
+       console.log('triggered f1')
+       this.shipNowPackComponent.openPackInfoDialog('PackAll');
+        break;
+      case 'F2':
+        console.log('triggered f2');
+        this.saveShipment();
+        break;
+      case 'F3':
+        console.log('triggered f3');
+        this.onSubmit();
+        break;
+      default:
+        break;
+    }
   }
 
   ngOnInit() {
