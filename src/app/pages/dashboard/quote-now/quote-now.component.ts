@@ -1135,9 +1135,11 @@ export class QuoteNowComponent   {
       // }
       document.body.classList.toggle('dark-theme', theme === 'dark');
       document.body.classList.toggle('light-theme', theme === 'light');
+      if(this.currentTheme === "dark"){
+        this.themeService.setsideMenuDarkTheme(true);
+      }
       console.log("dark", this.currentTheme);
     });
-    this.themeService.setsideMenuDarkTheme(true);
     this.shipment = {
       HeaderInfo: {
         FeederSystem: '',

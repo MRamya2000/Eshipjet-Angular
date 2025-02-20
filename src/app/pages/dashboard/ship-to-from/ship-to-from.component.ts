@@ -407,6 +407,7 @@ export class ShipToFromComponent {
   };
   showPopupShipTo(): void {
     if(!this.isDisabled){
+      this.shipToPopup.refreshformFlag = true;
       this.shipToPopup.showPopUp = true;
       // this.showOverlay = true;
       this.addressBook = this.shipment.ShipTo

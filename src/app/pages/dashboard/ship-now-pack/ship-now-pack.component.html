@@ -44,7 +44,7 @@
                 </div>
               </div>
               <div class="col-1">
-                <i class="pi pi-plus" (click)="addDimensionOpen($event,-1,'products')"
+                <i *ngIf="!disableFieldsFlag" class="pi pi-plus" (click)="addDimensionOpen($event,-1,'products')"
                   style="cursor: pointer; color:gray; padding-top: 12px;"></i>
               </div>
               <!-- <div class="col-4" >
@@ -208,7 +208,7 @@
                 <div style="display: flex;">
                   <img (click)="deleteAll()" class="btn-img" style="margin-left: 5px !important; margin-top: 8px; margin-right: 5px;"
                   src="../../assets/icon/material-symbols_delete-outline.png">
-                  <app-col-config [columns]="products" [mandatoryColumns]="productMandatoryColumns"
+                  <app-col-config [columns]="productColumns" [mandatoryColumns]="productMandatoryColumns"
                    (finalColumns)="receiveProductConfigData($event)" [ConfigKey]="'ProductGrid'"></app-col-config>
                 </div>
               </th>

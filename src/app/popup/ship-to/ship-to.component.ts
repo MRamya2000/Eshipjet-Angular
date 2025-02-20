@@ -26,6 +26,7 @@ export class ShipToComponent implements OnInit, OnDestroy {
 
   addressBook:any;
   locationId: any;
+  refreshformFlag: boolean = true;
   constructor(
     private dataService: GetAllDataService,
     private service: ERPSHIPService,private loqateService:LoqateService,
@@ -273,7 +274,9 @@ onCompanyNameInput() {
 }
 
   cancelShipTo(): void {
+    this.refreshformFlag = false;
     this.showPopUp = false;
+    this.resetData();
   }
 
   ngOnDestroy() {
