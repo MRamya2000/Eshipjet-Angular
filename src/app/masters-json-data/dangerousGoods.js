@@ -264,11 +264,6 @@ export const dangerousGoodsMaster = {
       HazardClass: "Hazard Class",
       LabelsRequired: "Labels Required", 
       PackingGroup: "Packing Group",
-      PassengerCargoMaxNetQty: "Passenger & Cargo Max Net Qty",
-      Description: "Proper Shipping Name",
-      CanadaPermitted: "Canada Permitted",
-      Forbidden: "Forbidden",
-      LtdQtyQuantity: "Limited Quantity",
       TechInfoFlag: "Technical Info Flag"
     },
     formFieldSections: [

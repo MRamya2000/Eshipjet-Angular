@@ -831,8 +831,7 @@
                     <button class="btn-addressbook" (click)="disableAllFieldsFlag ? null : openProductDialog()"> {{ "Add Product" | translate }} </button>
                 </div>
                 <!-- Product Information Dialog -->
-                <p-dialog showHeader="false" [(visible)]="displayProductDialog" [modal]="true" [style]="{width: '60vw'}"
-                    scrollHeight="600px">
+                <p-dialog showHeader="false" [(visible)]="displayProductDialog" [modal]="true" [style]="{'width': '75%'}" scrollable="true">
                     <div class="dialog-header">
                         <div class="grid m-0">
                             <div class="col-10 py-0">
@@ -861,21 +860,26 @@
                             <div style="clear: both;"></div>
         
                             <app-dialog-table *ngIf="dimensionOptionsTable.length > 0" [displayedData]="allProducts" [sharedViewFunction]="selectProduct.bind(this)"
-                                [snoFlag]="false" [dimensions]="dimensionOptionsTable" [columns]="productInformationcolumns"></app-dialog-table>
+                                [snoFlag]="false" [dimensions]="dimensionOptionsTable" [columns]="productInformationcolumns" [disableSelection]="selectedTableType === 'dg'"></app-dialog-table>
                           </div>
                         </mat-tab>
                     
                         <!-- Dangerous Goods Tab -->
-                        <mat-tab label="Dangerous Goods">
+                        <mat-tab label="Dangerous Goods" *ngIf="enableDGTab">
                           <div *ngIf="dgGoodsDetails">
-                            <div class="py-1 px-3">
-                              <div class="col-4" style="text-align: right">
-                                <input type="text" pInputText size="50" placeholder="Global Filter" [(ngModel)]="productSearchFilter" (input)="onProductSearchChange()"
-                                 style="width:auto">
-                              </div>
-                              <app-dialog-table [snoFlag]="true" [displayedData]="dgGoodsDetails"  [sharedViewFunction]="selectProduct.bind(this)"
-                                [columns]="dgDialogColumns"></app-dialog-table>
+                            <div class="col-5">
+                                <div class="py-1 px-3">
+                                <div style="text-align: right;position: relative;">
+                                        <i class="pi pi-search"
+                                            style="margin:4px 4px 0 0;position:absolute;top:9px;right:5px"></i>
+                                        <input type="text" pInputText size="50" placeholder="Global Filter" [(ngModel)]="productSearchFilter" (input)="onProductSearchChange()" style="width:auto">
+                                    </div>
+                                </div>
                             </div>
+                            <div style="clear: both;"></div>
+
+                            <app-dialog-table [snoFlag]="true" [displayedData]="dgGoodsDetails"  [sharedViewFunction]="selectDGProduct.bind(this)"
+                                [columns]="dgDialogColumns" [disableSelection]="selectedTableType === 'product'"></app-dialog-table>
                           </div>
                         </mat-tab>
                       </mat-tab-group>

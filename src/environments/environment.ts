@@ -52,5 +52,6 @@ get shippingLabelBaseUrl() {
     return this.config[this.currentEnv].frontBaseUrl;
   },
   selectOnFocusEnabled: true,  // Add this toggle for enabling/disabling the directive
+  enableDangerousGoods: true, 
 };
 

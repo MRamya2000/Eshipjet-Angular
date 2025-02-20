@@ -77,7 +77,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
   @Input() refreshFlag: boolean = false;
   @ViewChild('adddimension') dimensionOver: OverlayPanel;
   @Input() Cartonization: boolean = false;
-
+  enableDGTab: boolean = environment.enableDangerousGoods;
+  
   dimensionForm = { "LocationId": "", "Name": "", "Length": null, "Width": null, "Height": null, "Volume": null, "dimensionvalue": "", "IsActive": true, "id": null }
   dimensionNameFlag: boolean;
 
@@ -1127,6 +1128,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         return acc;
     }, {} as any);
 };
+
+
   selectDGProduct(dgProduct: any, i: number): void {
 
     if (this.selectedTableType === 'product') {
@@ -2465,117 +2468,775 @@ if(!this.disableFieldsFlag){
 
     this.ShipNowService.dgPackItem(this.shipment).subscribe(
       (response) => {
-        // Update the products table
-        let SuccessFlag : boolean = response?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Success"];
-        console.log("SuccessFlag",SuccessFlag);
-        const errorCode = response?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Errors"][0]["a:ErrorData"][0]["a:ErrorCode"];
-        console.log("errorCode",errorCode);
-
-        const fieldName = response?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Errors"][0]["a:ErrorData"][0]["a:FieldName"];
-        console.log("fieldName",fieldName);
-
-        const description = response?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Errors"][0]["a:ErrorData"][0]["a:Description"];
-        console.log("description",description);
-
-        if (!SuccessFlag) {
-          // ✅ Handle errors properly
-          const errorData = response?.json?.["s:Envelope"]?.["s:Body"]?.[0]?.PackageResponse?.[0]?.["a:Errors"]?.[0]?.["a:ErrorData"]?.[0];
-          console.log("Error Data:", errorData);
-
-        Swal.fire({
-          icon: 'error',
-          title: `Error Code: ${errorCode}`,
-          text: `${fieldName}: ${description}`,
-          confirmButtonColor: '#d33'
-        });
-       
-        return;
+        
+        const responsee = {
+          "xml": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><PackageResponse xmlns=\"http://api.hazmatcomplianceengine.com/ship\" xmlns:a=\"http://tempuri.org/XMLSchema.xsd\" xmlns:i=\"http://www.w3.org/2001/XMLSchema-instance\"><a:PackageData><a:AircraftLimitation>None</a:AircraftLimitation><a:AirportDestinationCode/><a:AirportOriginCode/><a:AirWayBillNumber/><a:AllPackedInOne>false</a:AllPackedInOne><a:BulkLoad>false</a:BulkLoad><a:Carrier>FedEx</a:Carrier><a:Destination>Domestic</a:Destination><a:Document><a:DocumentId>0</a:DocumentId></a:Document><a:ExceptedQuantity>false</a:ExceptedQuantity><a:GroupId>ESHIP_1302</a:GroupId><a:Manifested>false</a:Manifested><a:Mode>Air</a:Mode><a:MultiOverPack>false</a:MultiOverPack><a:NumberOfPackages>1</a:NumberOfPackages><a:NumberOfOverpacks>0</a:NumberOfOverpacks><a:OverpackId/><a:OverpackUsed>false</a:OverpackUsed><a:PackageDate>2025-01-01T18:00:00</a:PackageDate><a:PackageGrossWeight>2</a:PackageGrossWeight><a:PackageGuid>334337d3-1020-460f-b198-7744012f40c2</a:PackageGuid><a:PackageId>404</a:PackageId><a:PackageNumber>ESHIP_Z1302</a:PackageNumber><a:PackagesDetails><a:PackageDetailData><a:A81Flag>false</a:A81Flag><a:AdditionalDescription/><a:AdditionalHandlingInformation/><a:AdditionalQuantityAndTypeOfPacking/><a:AdditionalShippingInformation/><a:AircraftLimitations>PassengerAndCargoAircraft</a:AircraftLimitations><a:CarrierTableReferenceNumber>ESHIP_125                </a:CarrierTableReferenceNumber><a:DateStamp>0001-01-01T00:00:00</a:DateStamp><a:ExceedsCargoQty i:nil=\"true\"/><a:ExceedsExceptedQty>false</a:ExceedsExceptedQty><a:ExceedsLtdQty>false</a:ExceedsLtdQty><a:ExceedsPassengerAndCargoQty i:nil=\"true\"/><a:FinalPrintedLabelText>UN1263,  Paint, 3, II // 1    Fiberboard Box x 5 L // 353</a:FinalPrintedLabelText><a:GlobalHazardId i:nil=\"true\"/><a:GrossWeightOfInnerContainer>1</a:GrossWeightOfInnerContainer><a:Hazard i:type=\"a:IATAProductData\"><a:CargoAircraftOnlyForbidden>false</a:CargoAircraftOnlyForbidden><a:CargoAircraftOnlyMaxNetQtyPerPackage>60 L</a:CargoAircraftOnlyMaxNetQtyPerPackage><a:CargoAircraftOnlyPackingInstructions>364</a:CargoAircraftOnlyPackingInstructions><a:CargoAircraftOnlyQuantity>60</a:CargoAircraftOnlyQuantity><a:CargoAircraftOnlyUnitOfMeasureId>L</a:CargoAircraftOnlyUnitOfMeasureId><a:DoNotPrintPsnReferenceOnly>false</a:DoNotPrintPsnReferenceOnly><a:EmergencyResponseDrillCode>3L</a:EmergencyResponseDrillCode><a:ErgGuideNumber>128</a:ErgGuideNumber><a:ExceptedQuantityCode>E2</a:ExceptedQuantityCode><a:ExceptedQuantityPermitted>false</a:ExceptedQuantityPermitted><a:ExceptedMaxInnerLiquidQuantity>0</a:ExceptedMaxInnerLiquidQuantity><a:ExceptedMaxInnerLiquidUnitOfMeasureId>None</a:ExceptedMaxInnerLiquidUnitOfMeasureId><a:ExceptedMaxInnerSolidQuantity>0</a:ExceptedMaxInnerSolidQuantity><a:ExceptedMaxInnerSolidUnitOfMeasureId>None</a:ExceptedMaxInnerSolidUnitOfMeasureId><a:ExceptedMaxOuterLiquidQuantity>0</a:ExceptedMaxOuterLiquidQuantity><a:ExceptedMaxOuterLiquidUnitOfMeasureId>None</a:ExceptedMaxOuterLiquidUnitOfMeasureId><a:ExceptedMaxOuterSolidQuantity>0</a:ExceptedMaxOuterSolidQuantity><a:ExceptedMaxOuterSolidUnitOfMeasureId>None</a:ExceptedMaxOuterSolidUnitOfMeasureId><a:ExemptionRequired>false</a:ExemptionRequired><a:HazardClass>3</a:HazardClass><a:HazardId>3183</a:HazardId><a:IATA_Id>8</a:IATA_Id><a:LabelsRequired>Flammable Liquid</a:LabelsRequired><a:LtdQtyPassengerAndCargoAircraftForbidden>false</a:LtdQtyPassengerAndCargoAircraftForbidden><a:LtdQtyPassengerAndCargoAircraftMaxNetQtyPerPackage>1 L</a:LtdQtyPassengerAndCargoAircraftMaxNetQtyPerPackage><a:LtdQtyPassengerAndCargoAircraftPackingInstructions>Y341</a:LtdQtyPassengerAndCargoAircraftPackingInstructions><a:LtdQtyPassengerAndCargoAircraftQuantity>1</a:LtdQtyPassengerAndCargoAircraftQuantity><a:LtdQtyPassengerAndCargoAircraftUnitOfMeasureId>L</a:LtdQtyPassengerAndCargoAircraftUnitOfMeasureId><a:NonPrintableAdditionalInformation>(including paint, lacquer, enamel, stain, shellac, varnish, polish, liquid filler and liquid lacquer base)</a:NonPrintableAdditionalInformation><a:PackingGroup>II</a:PackingGroup><a:PassengerAndCargoAircraftForbidden>false</a:PassengerAndCargoAircraftForbidden><a:PassengerAndCargoAircraftMaxNetQtyPerPackage>5 L</a:PassengerAndCargoAircraftMaxNetQtyPerPackage><a:PassengerAndCargoAircraftPackingInstructions>353</a:PassengerAndCargoAircraftPackingInstructions><a:PassengerAndCargoAircraftQuantity>5</a:PassengerAndCargoAircraftQuantity><a:PassengerAndCargoAircraftUnitOfMeasureId>L</a:PassengerAndCargoAircraftUnitOfMeasureId><a:PihZoneA/><a:ProperShippingName>Paint</a:ProperShippingName><a:SpecialProvisions>A3,A72</a:SpecialProvisions><a:SpecialProvisionsFlag/><a:TechInfoFlag>false</a:TechInfoFlag><a:UnNumber>UN1263</a:UnNumber></a:Hazard><a:InfectiousResponsibleParty/><a:InfectiousTelephoneNumber/><a:InnerContainerQty>2</a:InnerContainerQty><a:InnerContainerUnitOfMeasure>L</a:InnerContainerUnitOfMeasure><a:IMODetailCube i:nil=\"true\"/><a:IMODetailGrossWeight i:nil=\"true\"/><a:LabelsRequired>Corrosive</a:LabelsRequired><a:LineItemIdentifier/><a:LimitedQuantity>false</a:LimitedQuantity><a:LimitedQuantityPackingInstructions/><a:NetWeightOfInnerContainer>1</a:NetWeightOfInnerContainer><a:NumberOfInnerContainers>5</a:NumberOfInnerContainers><a:NumberOfPackages>1</a:NumberOfPackages><a:PackageDetailId>367</a:PackageDetailId><a:PackageId>404</a:PackageId><a:PackageGuid>334337d3-1020-460f-b198-7744012f40c2</a:PackageGuid><a:PackageNumber/><a:PartNumber/><a:PassengerAndCargoAircraftPackingInstructions>353</a:PassengerAndCargoAircraftPackingInstructions><a:PercentageNumber>0</a:PercentageNumber><a:PhysicalState>0</a:PhysicalState><a:Quantity>5</a:Quantity><a:QuantityExplosive>0</a:QuantityExplosive><a:QValue>0</a:QValue><a:RadioActiveChemicalFormula/><a:RadioActiveHeight>0</a:RadioActiveHeight><a:RadioActiveLabelType>None</a:RadioActiveLabelType><a:RadioActiveLength>0</a:RadioActiveLength><a:RadioActivePhysicalForm>None</a:RadioActivePhysicalForm><a:RadioActiveSurfaceReading/><a:RadioActiveTransportIndex/><a:RadioActiveTypeOfPacking>None</a:RadioActiveTypeOfPacking><a:RadioActiveUnits i:nil=\"true\"/><a:RadioActiveWidth>0</a:RadioActiveWidth><a:RadionuclideActivity/><a:RadioNuclideActivityMeasurement>None</a:RadioNuclideActivityMeasurement><a:RadionuclideName/><a:RailEmergencyTemperature>0</a:RailEmergencyTemperature><a:RailEmergencyTemperatureUnit i:nil=\"true\"/><a:RailControlTemperature>0</a:RailControlTemperature><a:RailControlTemperatureUnit i:nil=\"true\"/><a:RailFlashPoint>0</a:RailFlashPoint><a:RailFlashPointUnit i:nil=\"true\"/><a:RailPoisonType i:nil=\"true\"/><a:RailException500Kg>false</a:RailException500Kg><a:ReportableQuantity>false</a:ReportableQuantity><a:SpecialProvisions>true</a:SpecialProvisions><a:TechInfoFlag>false</a:TechInfoFlag><a:TechnicalName/><a:TypeOfInnerContainer>AluminiumCans</a:TypeOfInnerContainer><a:TypeOfPacking>FiberboardBox</a:TypeOfPacking><a:TypeOfPackingExplosive>NEM</a:TypeOfPackingExplosive><a:UnitOfMeasure>L</a:UnitOfMeasure><a:UnitOfMeasureExplosive>kg</a:UnitOfMeasureExplosive></a:PackageDetailData></a:PackagesDetails><a:PortableTankLoad>false</a:PortableTankLoad><a:PrintedFlag>false</a:PrintedFlag><a:QValue>0</a:QValue><a:RadioactiveFlag>false</a:RadioactiveFlag><a:Receiver><a:Address1>100 North DRIVE</a:Address1><a:Address2>DOCK 300</a:Address2><a:Address3/><a:City>Chicago</a:City><a:Country>US</a:Country><a:Name>UPS-SCS U00</a:Name><a:PostalCode>60188</a:PostalCode><a:ReceiverId>413</a:ReceiverId><a:ReceiverNumber>ESHIP_123</a:ReceiverNumber><a:ShipperId>10</a:ShipperId><a:State>FL</a:State></a:Receiver><a:Shipper><a:Address1>3875 Airways</a:Address1><a:Address2>3875 Airways</a:Address2><a:CarrierAccount><a:AccountId>24</a:AccountId><a:AccountNumber>1                        </a:AccountNumber><a:CarrierCode>FedEx</a:CarrierCode><a:ShipperId>10</a:ShipperId></a:CarrierAccount><a:City>Memphis</a:City><a:Country>US   </a:Country><a:EmergencyNumber>800-GO-FEDEX        </a:EmergencyNumber><a:EmergencyResponseRegistrant>800-GO-FEDEX</a:EmergencyResponseRegistrant><a:Name>FSC FedEx</a:Name><a:PostalCode>38116          </a:PostalCode><a:ShipperId>10</a:ShipperId><a:Signature><a:DotCertificateDate>1753-01-01T00:00:00</a:DotCertificateDate><a:DotCertificateExpirationDate>1753-01-01T00:00:00</a:DotCertificateExpirationDate><a:IATACertificateDate>1753-01-01T00:00:00</a:IATACertificateDate><a:IATACertificateExpirationDate>1753-01-01T00:00:00</a:IATACertificateExpirationDate><a:ShipperId>10</a:ShipperId><a:SignatureId>22</a:SignatureId><a:SignatureOnCrossBorderLabel>true</a:SignatureOnCrossBorderLabel><a:SignatureOnIATA>true</a:SignatureOnIATA><a:SignatureOnOp900>true</a:SignatureOnOp900><a:SignatureOnOp950>true</a:SignatureOnOp950><a:SignatureOnUpsLabel>true</a:SignatureOnUpsLabel><a:SignatureOnUpsManifest>true</a:SignatureOnUpsManifest><a:SignatureType>ShippingPerson</a:SignatureType><a:Value>FSC DG Shipper</a:Value></a:Signature><a:Signatures i:nil=\"true\"/><a:State>TN        </a:State></a:Shipper><a:SingleFacilityLoad>false</a:SingleFacilityLoad><a:Template>false</a:Template><a:TemplateName/><a:TypeOfPacking>FiberboardBox</a:TypeOfPacking></a:PackageData><a:PackageUri>https://v3.sandbox.hazmatcomplianceengine.com/GUI/Package.aspx?Id=334337d3-1020-460f-b198-7744012f40c2</a:PackageUri><a:DiagramUri>https://v3.sandbox.hazmatcomplianceengine.com/Diagram/Diagram.aspx?Id=334337d3-1020-460f-b198-7744012f40c2</a:DiagramUri><a:CarrierData i:nil=\"true\"/><a:Success>true</a:Success></PackageResponse></s:Body></s:Envelope>",
+          "json": {
+              "s:Envelope": {
+                  "$": {
+                      "xmlns:s": "http://schemas.xmlsoap.org/soap/envelope/"
+                  },
+                  "s:Body": [
+                      {
+                          "PackageResponse": [
+                              {
+                                  "$": {
+                                      "xmlns": "http://api.hazmatcomplianceengine.com/ship",
+                                      "xmlns:a": "http://tempuri.org/XMLSchema.xsd",
+                                      "xmlns:i": "http://www.w3.org/2001/XMLSchema-instance"
+                                  },
+                                  "a:PackageData": [
+                                      {
+                                          "a:AircraftLimitation": [
+                                              "None"
+                                          ],
+                                          "a:AirportDestinationCode": [
+                                              ""
+                                          ],
+                                          "a:AirportOriginCode": [
+                                              ""
+                                          ],
+                                          "a:AirWayBillNumber": [
+                                              ""
+                                          ],
+                                          "a:AllPackedInOne": [
+                                              "false"
+                                          ],
+                                          "a:BulkLoad": [
+                                              "false"
+                                          ],
+                                          "a:Carrier": [
+                                              "FedEx"
+                                          ],
+                                          "a:Destination": [
+                                              "Domestic"
+                                          ],
+                                          "a:Document": [
+                                              {
+                                                  "a:DocumentId": [
+                                                      "0"
+                                                  ]
+                                              }
+                                          ],
+                                          "a:ExceptedQuantity": [
+                                              "false"
+                                          ],
+                                          "a:GroupId": [
+                                              "ESHIP_1302"
+                                          ],
+                                          "a:Manifested": [
+                                              "false"
+                                          ],
+                                          "a:Mode": [
+                                              "Air"
+                                          ],
+                                          "a:MultiOverPack": [
+                                              "false"
+                                          ],
+                                          "a:NumberOfPackages": [
+                                              "1"
+                                          ],
+                                          "a:NumberOfOverpacks": [
+                                              "0"
+                                          ],
+                                          "a:OverpackId": [
+                                              ""
+                                          ],
+                                          "a:OverpackUsed": [
+                                              "false"
+                                          ],
+                                          "a:PackageDate": [
+                                              "2025-01-01T18:00:00"
+                                          ],
+                                          "a:PackageGrossWeight": [
+                                              "2"
+                                          ],
+                                          "a:PackageGuid": [
+                                              "334337d3-1020-460f-b198-7744012f40c2"
+                                          ],
+                                          "a:PackageId": [
+                                              "404"
+                                          ],
+                                          "a:PackageNumber": [
+                                              "ESHIP_Z1302"
+                                          ],
+                                          "a:PackagesDetails": [
+                                              {
+                                                  "a:PackageDetailData": [
+                                                      {
+                                                          "a:A81Flag": [
+                                                              "false"
+                                                          ],
+                                                          "a:AdditionalDescription": [
+                                                              ""
+                                                          ],
+                                                          "a:AdditionalHandlingInformation": [
+                                                              ""
+                                                          ],
+                                                          "a:AdditionalQuantityAndTypeOfPacking": [
+                                                              ""
+                                                          ],
+                                                          "a:AdditionalShippingInformation": [
+                                                              ""
+                                                          ],
+                                                          "a:AircraftLimitations": [
+                                                              "PassengerAndCargoAircraft"
+                                                          ],
+                                                          "a:CarrierTableReferenceNumber": [
+                                                              "ESHIP_125                "
+                                                          ],
+                                                          "a:DateStamp": [
+                                                              "0001-01-01T00:00:00"
+                                                          ],
+                                                          "a:ExceedsCargoQty": [
+                                                              {
+                                                                  "$": {
+                                                                      "i:nil": "true"
+                                                                  }
+                                                              }
+                                                          ],
+                                                          "a:ExceedsExceptedQty": [
+                                                              "false"
+                                                          ],
+                                                          "a:ExceedsLtdQty": [
+                                                              "false"
+                                                          ],
+                                                          "a:ExceedsPassengerAndCargoQty": [
+                                                              {
+                                                                  "$": {
+                                                                      "i:nil": "true"
+                                                                  }
+                                                              }
+                                                          ],
+                                                          "a:FinalPrintedLabelText": [
+                                                              "UN1263,  Paint, 3, II // 1    Fiberboard Box x 5 L // 353"
+                                                          ],
+                                                          "a:GlobalHazardId": [
+                                                              {
+                                                                  "$": {
+                                                                      "i:nil": "true"
+                                                                  }
+                                                              }
+                                                          ],
+                                                          "a:GrossWeightOfInnerContainer": [
+                                                              "1"
+                                                          ],
+                                                          "a:Hazard": [
+                                                              {
+                                                                  "$": {
+                                                                      "i:type": "a:IATAProductData"
+                                                                  },
+                                                                  "a:CargoAircraftOnlyForbidden": [
+                                                                      "false"
+                                                                  ],
+                                                                  "a:CargoAircraftOnlyMaxNetQtyPerPackage": [
+                                                                      "60 L"
+                                                                  ],
+                                                                  "a:CargoAircraftOnlyPackingInstructions": [
+                                                                      "364"
+                                                                  ],
+                                                                  "a:CargoAircraftOnlyQuantity": [
+                                                                      "60"
+                                                                  ],
+                                                                  "a:CargoAircraftOnlyUnitOfMeasureId": [
+                                                                      "L"
+                                                                  ],
+                                                                  "a:DoNotPrintPsnReferenceOnly": [
+                                                                      "false"
+                                                                  ],
+                                                                  "a:EmergencyResponseDrillCode": [
+                                                                      "3L"
+                                                                  ],
+                                                                  "a:ErgGuideNumber": [
+                                                                      "128"
+                                                                  ],
+                                                                  "a:ExceptedQuantityCode": [
+                                                                      "E2"
+                                                                  ],
+                                                                  "a:ExceptedQuantityPermitted": [
+                                                                      "false"
+                                                                  ],
+                                                                  "a:ExceptedMaxInnerLiquidQuantity": [
+                                                                      "0"
+                                                                  ],
+                                                                  "a:ExceptedMaxInnerLiquidUnitOfMeasureId": [
+                                                                      "None"
+                                                                  ],
+                                                                  "a:ExceptedMaxInnerSolidQuantity": [
+                                                                      "0"
+                                                                  ],
+                                                                  "a:ExceptedMaxInnerSolidUnitOfMeasureId": [
+                                                                      "None"
+                                                                  ],
+                                                                  "a:ExceptedMaxOuterLiquidQuantity": [
+                                                                      "0"
+                                                                  ],
+                                                                  "a:ExceptedMaxOuterLiquidUnitOfMeasureId": [
+                                                                      "None"
+                                                                  ],
+                                                                  "a:ExceptedMaxOuterSolidQuantity": [
+                                                                      "0"
+                                                                  ],
+                                                                  "a:ExceptedMaxOuterSolidUnitOfMeasureId": [
+                                                                      "None"
+                                                                  ],
+                                                                  "a:ExemptionRequired": [
+                                                                      "false"
+                                                                  ],
+                                                                  "a:HazardClass": [
+                                                                      "3"
+                                                                  ],
+                                                                  "a:HazardId": [
+                                                                      "3183"
+                                                                  ],
+                                                                  "a:IATA_Id": [
+                                                                      "8"
+                                                                  ],
+                                                                  "a:LabelsRequired": [
+                                                                      "Flammable Liquid"
+                                                                  ],
+                                                                  "a:LtdQtyPassengerAndCargoAircraftForbidden": [
+                                                                      "false"
+                                                                  ],
+                                                                  "a:LtdQtyPassengerAndCargoAircraftMaxNetQtyPerPackage": [
+                                                                      "1 L"
+                                                                  ],
+                                                                  "a:LtdQtyPassengerAndCargoAircraftPackingInstructions": [
+                                                                      "Y341"
+                                                                  ],
+                                                                  "a:LtdQtyPassengerAndCargoAircraftQuantity": [
+                                                                      "1"
+                                                                  ],
+                                                                  "a:LtdQtyPassengerAndCargoAircraftUnitOfMeasureId": [
+                                                                      "L"
+                                                                  ],
+                                                                  "a:NonPrintableAdditionalInformation": [
+                                                                      "(including paint, lacquer, enamel, stain, shellac, varnish, polish, liquid filler and liquid lacquer base)"
+                                                                  ],
+                                                                  "a:PackingGroup": [
+                                                                      "II"
+                                                                  ],
+                                                                  "a:PassengerAndCargoAircraftForbidden": [
+                                                                      "false"
+                                                                  ],
+                                                                  "a:PassengerAndCargoAircraftMaxNetQtyPerPackage": [
+                                                                      "5 L"
+                                                                  ],
+                                                                  "a:PassengerAndCargoAircraftPackingInstructions": [
+                                                                      "353"
+                                                                  ],
+                                                                  "a:PassengerAndCargoAircraftQuantity": [
+                                                                      "5"
+                                                                  ],
+                                                                  "a:PassengerAndCargoAircraftUnitOfMeasureId": [
+                                                                      "L"
+                                                                  ],
+                                                                  "a:PihZoneA": [
+                                                                      ""
+                                                                  ],
+                                                                  "a:ProperShippingName": [
+                                                                      "Paint"
+                                                                  ],
+                                                                  "a:SpecialProvisions": [
+                                                                      "A3,A72"
+                                                                  ],
+                                                                  "a:SpecialProvisionsFlag": [
+                                                                      ""
+                                                                  ],
+                                                                  "a:TechInfoFlag": [
+                                                                      "false"
+                                                                  ],
+                                                                  "a:UnNumber": [
+                                                                      "UN1263"
+                                                                  ]
+                                                              }
+                                                          ],
+                                                          "a:InfectiousResponsibleParty": [
+                                                              ""
+                                                          ],
+                                                          "a:InfectiousTelephoneNumber": [
+                                                              ""
+                                                          ],
+                                                          "a:InnerContainerQty": [
+                                                              "2"
+                                                          ],
+                                                          "a:InnerContainerUnitOfMeasure": [
+                                                              "L"
+                                                          ],
+                                                          "a:IMODetailCube": [
+                                                              {
+                                                                  "$": {
+                                                                      "i:nil": "true"
+                                                                  }
+                                                              }
+                                                          ],
+                                                          "a:IMODetailGrossWeight": [
+                                                              {
+                                                                  "$": {
+                                                                      "i:nil": "true"
+                                                                  }
+                                                              }
+                                                          ],
+                                                          "a:LabelsRequired": [
+                                                              "Corrosive"
+                                                          ],
+                                                          "a:LineItemIdentifier": [
+                                                              ""
+                                                          ],
+                                                          "a:LimitedQuantity": [
+                                                              "false"
+                                                          ],
+                                                          "a:LimitedQuantityPackingInstructions": [
+                                                              ""
+                                                          ],
+                                                          "a:NetWeightOfInnerContainer": [
+                                                              "1"
+                                                          ],
+                                                          "a:NumberOfInnerContainers": [
+                                                              "5"
+                                                          ],
+                                                          "a:NumberOfPackages": [
+                                                              "1"
+                                                          ],
+                                                          "a:PackageDetailId": [
+                                                              "367"
+                                                          ],
+                                                          "a:PackageId": [
+                                                              "404"
+                                                          ],
+                                                          "a:PackageGuid": [
+                                                              "334337d3-1020-460f-b198-7744012f40c2"
+                                                          ],
+                                                          "a:PackageNumber": [
+                                                              ""
+                                                          ],
+                                                          "a:PartNumber": [
+                                                              ""
+                                                          ],
+                                                          "a:PassengerAndCargoAircraftPackingInstructions": [
+                                                              "353"
+                                                          ],
+                                                          "a:PercentageNumber": [
+                                                              "0"
+                                                          ],
+                                                          "a:PhysicalState": [
+                                                              "0"
+                                                          ],
+                                                          "a:Quantity": [
+                                                              "5"
+                                                          ],
+                                                          "a:QuantityExplosive": [
+                                                              "0"
+                                                          ],
+                                                          "a:QValue": [
+                                                              "0"
+                                                          ],
+                                                          "a:RadioActiveChemicalFormula": [
+                                                              ""
+                                                          ],
+                                                          "a:RadioActiveHeight": [
+                                                              "0"
+                                                          ],
+                                                          "a:RadioActiveLabelType": [
+                                                              "None"
+                                                          ],
+                                                          "a:RadioActiveLength": [
+                                                              "0"
+                                                          ],
+                                                          "a:RadioActivePhysicalForm": [
+                                                              "None"
+                                                          ],
+                                                          "a:RadioActiveSurfaceReading": [
+                                                              ""
+                                                          ],
+                                                          "a:RadioActiveTransportIndex": [
+                                                              ""
+                                                          ],
+                                                          "a:RadioActiveTypeOfPacking": [
+                                                              "None"
+                                                          ],
+                                                          "a:RadioActiveUnits": [
+                                                              {
+                                                                  "$": {
+                                                                      "i:nil": "true"
+                                                                  }
+                                                              }
+                                                          ],
+                                                          "a:RadioActiveWidth": [
+                                                              "0"
+                                                          ],
+                                                          "a:RadionuclideActivity": [
+                                                              ""
+                                                          ],
+                                                          "a:RadioNuclideActivityMeasurement": [
+                                                              "None"
+                                                          ],
+                                                          "a:RadionuclideName": [
+                                                              ""
+                                                          ],
+                                                          "a:RailEmergencyTemperature": [
+                                                              "0"
+                                                          ],
+                                                          "a:RailEmergencyTemperatureUnit": [
+                                                              {
+                                                                  "$": {
+                                                                      "i:nil": "true"
+                                                                  }
+                                                              }
+                                                          ],
+                                                          "a:RailControlTemperature": [
+                                                              "0"
+                                                          ],
+                                                          "a:RailControlTemperatureUnit": [
+                                                              {
+                                                                  "$": {
+                                                                      "i:nil": "true"
+                                                                  }
+                                                              }
+                                                          ],
+                                                          "a:RailFlashPoint": [
+                                                              "0"
+                                                          ],
+                                                          "a:RailFlashPointUnit": [
+                                                              {
+                                                                  "$": {
+                                                                      "i:nil": "true"
+                                                                  }
+                                                              }
+                                                          ],
+                                                          "a:RailPoisonType": [
+                                                              {
+                                                                  "$": {
+                                                                      "i:nil": "true"
+                                                                  }
+                                                              }
+                                                          ],
+                                                          "a:RailException500Kg": [
+                                                              "false"
+                                                          ],
+                                                          "a:ReportableQuantity": [
+                                                              "false"
+                                                          ],
+                                                          "a:SpecialProvisions": [
+                                                              "true"
+                                                          ],
+                                                          "a:TechInfoFlag": [
+                                                              "false"
+                                                          ],
+                                                          "a:TechnicalName": [
+                                                              ""
+                                                          ],
+                                                          "a:TypeOfInnerContainer": [
+                                                              "AluminiumCans"
+                                                          ],
+                                                          "a:TypeOfPacking": [
+                                                              "FiberboardBox"
+                                                          ],
+                                                          "a:TypeOfPackingExplosive": [
+                                                              "NEM"
+                                                          ],
+                                                          "a:UnitOfMeasure": [
+                                                              "L"
+                                                          ],
+                                                          "a:UnitOfMeasureExplosive": [
+                                                              "kg"
+                                                          ]
+                                                      }
+                                                  ]
+                                              }
+                                          ],
+                                          "a:PortableTankLoad": [
+                                              "false"
+                                          ],
+                                          "a:PrintedFlag": [
+                                              "false"
+                                          ],
+                                          "a:QValue": [
+                                              "0"
+                                          ],
+                                          "a:RadioactiveFlag": [
+                                              "false"
+                                          ],
+                                          "a:Receiver": [
+                                              {
+                                                  "a:Address1": [
+                                                      "100 North DRIVE"
+                                                  ],
+                                                  "a:Address2": [
+                                                      "DOCK 300"
+                                                  ],
+                                                  "a:Address3": [
+                                                      ""
+                                                  ],
+                                                  "a:City": [
+                                                      "Chicago"
+                                                  ],
+                                                  "a:Country": [
+                                                      "US"
+                                                  ],
+                                                  "a:Name": [
+                                                      "UPS-SCS U00"
+                                                  ],
+                                                  "a:PostalCode": [
+                                                      "60188"
+                                                  ],
+                                                  "a:ReceiverId": [
+                                                      "413"
+                                                  ],
+                                                  "a:ReceiverNumber": [
+                                                      "ESHIP_123"
+                                                  ],
+                                                  "a:ShipperId": [
+                                                      "10"
+                                                  ],
+                                                  "a:State": [
+                                                      "FL"
+                                                  ]
+                                              }
+                                          ],
+                                          "a:Shipper": [
+                                              {
+                                                  "a:Address1": [
+                                                      "3875 Airways"
+                                                  ],
+                                                  "a:Address2": [
+                                                      "3875 Airways"
+                                                  ],
+                                                  "a:CarrierAccount": [
+                                                      {
+                                                          "a:AccountId": [
+                                                              "24"
+                                                          ],
+                                                          "a:AccountNumber": [
+                                                              "1                        "
+                                                          ],
+                                                          "a:CarrierCode": [
+                                                              "FedEx"
+                                                          ],
+                                                          "a:ShipperId": [
+                                                              "10"
+                                                          ]
+                                                      }
+                                                  ],
+                                                  "a:City": [
+                                                      "Memphis"
+                                                  ],
+                                                  "a:Country": [
+                                                      "US   "
+                                                  ],
+                                                  "a:EmergencyNumber": [
+                                                      "800-GO-FEDEX        "
+                                                  ],
+                                                  "a:EmergencyResponseRegistrant": [
+                                                      "800-GO-FEDEX"
+                                                  ],
+                                                  "a:Name": [
+                                                      "FSC FedEx"
+                                                  ],
+                                                  "a:PostalCode": [
+                                                      "38116          "
+                                                  ],
+                                                  "a:ShipperId": [
+                                                      "10"
+                                                  ],
+                                                  "a:Signature": [
+                                                      {
+                                                          "a:DotCertificateDate": [
+                                                              "1753-01-01T00:00:00"
+                                                          ],
+                                                          "a:DotCertificateExpirationDate": [
+                                                              "1753-01-01T00:00:00"
+                                                          ],
+                                                          "a:IATACertificateDate": [
+                                                              "1753-01-01T00:00:00"
+                                                          ],
+                                                          "a:IATACertificateExpirationDate": [
+                                                              "1753-01-01T00:00:00"
+                                                          ],
+                                                          "a:ShipperId": [
+                                                              "10"
+                                                          ],
+                                                          "a:SignatureId": [
+                                                              "22"
+                                                          ],
+                                                          "a:SignatureOnCrossBorderLabel": [
+                                                              "true"
+                                                          ],
+                                                          "a:SignatureOnIATA": [
+                                                              "true"
+                                                          ],
+                                                          "a:SignatureOnOp900": [
+                                                              "true"
+                                                          ],
+                                                          "a:SignatureOnOp950": [
+                                                              "true"
+                                                          ],
+                                                          "a:SignatureOnUpsLabel": [
+                                                              "true"
+                                                          ],
+                                                          "a:SignatureOnUpsManifest": [
+                                                              "true"
+                                                          ],
+                                                          "a:SignatureType": [
+                                                              "ShippingPerson"
+                                                          ],
+                                                          "a:Value": [
+                                                              "FSC DG Shipper"
+                                                          ]
+                                                      }
+                                                  ],
+                                                  "a:Signatures": [
+                                                      {
+                                                          "$": {
+                                                              "i:nil": "true"
+                                                          }
+                                                      }
+                                                  ],
+                                                  "a:State": [
+                                                      "TN        "
+                                                  ]
+                                              }
+                                          ],
+                                          "a:SingleFacilityLoad": [
+                                              "false"
+                                          ],
+                                          "a:Template": [
+                                              "false"
+                                          ],
+                                          "a:TemplateName": [
+                                              ""
+                                          ],
+                                          "a:TypeOfPacking": [
+                                              "FiberboardBox"
+                                          ]
+                                      }
+                                  ],
+                                  "a:PackageUri": [
+                                      "https://v3.sandbox.hazmatcomplianceengine.com/GUI/Package.aspx?Id=334337d3-1020-460f-b198-7744012f40c2"
+                                  ],
+                                  "a:DiagramUri": [
+                                      "https://v3.sandbox.hazmatcomplianceengine.com/Diagram/Diagram.aspx?Id=334337d3-1020-460f-b198-7744012f40c2"
+                                  ],
+                                  "a:CarrierData": [
+                                      {
+                                          "$": {
+                                              "i:nil": "true"
+                                          }
+                                      }
+                                  ],
+                                  "a:Success": [
+                                      "true"
+                                  ]
+                              }
+                          ]
+                      }
+                  ]
+              }
+          }
       }
 
-      const packageUrl = response?.json?.["s:Envelope"]?.["s:Body"]?.[0]?.PackageResponse?.[0]?.["a:DiagramUri"]?.[0];
-      console.log("Package URL:", packageUrl);
-  
+          // Update the products table
+          let SuccessFlag = responsee?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Success"];
+          console.log("SuccessFlag",SuccessFlag);
+          const errorCode = response?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Errors"][0]["a:ErrorData"][0]["a:ErrorCode"];
+          console.log("errorCode",errorCode);
+
+          const fieldName = response?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Errors"][0]["a:ErrorData"][0]["a:FieldName"];
+          console.log("fieldName",fieldName);
+
+          const description = response?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Errors"][0]["a:ErrorData"][0]["a:Description"];
+          console.log("description",description);
+
+          if (!SuccessFlag) {
+            // ✅ Handle errors properly
+            const errorData = response?.json?.["s:Envelope"]?.["s:Body"]?.[0]?.PackageResponse?.[0]?.["a:Errors"]?.[0]?.["a:ErrorData"]?.[0];
+            console.log("Error Data:", errorData);
+
+          Swal.fire({
+            icon: 'error',
+            title: `Error Code: ${errorCode}`,
+            text: `${fieldName}: ${description}`,
+            confirmButtonColor: '#d33'
+          });
+        
+            return;
+          }
+
+        const packageUrl = responsee?.json?.["s:Envelope"]?.["s:Body"]?.[0]?.PackageResponse?.[0]?.["a:DiagramUri"]?.[0];
+        console.log("Package URL:", packageUrl);
+        
       // Define payload for the second API call
       const payload = {
-        ItemsInfo: validProducts, // Ensure validProducts is defined
+        ItemsInfo: validProducts,
         SpecialServices: {},
         Weightunits: '',
         Weight: totalWeight.toFixed(2),
         DimensionUnits: '',
         Sno: 1,
         IsInternal: true,
-        PackageUrl: packageUrl || '',  // Pass the captured URL
+        Image: packageUrl || ''  // Add PackageImage to each item
       };
   
       // **Second API Call: Pack All Items**
       this.ShipNowService.packAllItems(payload).subscribe((packResponse) => {
         console.log("PackAll Response:", packResponse);
-  
-        this.UpdatePackage(packResponse, 'packall');
-  
-        // Ensure Items stay the same unless updated
-        delete this.shipment?.Items;
-        console.log('Updated Shipment Data:', this.shipment);
-        this.freightService.setShippingChargesData(this.shipment);
-  
-        if (packType === 'PackAll') {
-          // Check if there's an existing packed item with the same ID
-          let existingPackedItem = this.packedItems.find(packedItem => packedItem.HU === packResponse.HU);
-          
-          this.products.forEach(product => {
-            product.balanceQuantity = 0; // Reset balance quantity after packing
-            product.partialQuantity = 0; // Reset partial quantity
-          });
-  
-          let productFilter = this.products.filter(x => x.product !== '' && x.totalQuantity !== '0');
-  
-          // Remove filtered items from the original array
-          this.products = this.products.filter(x => !(
-            productFilter.some(filteredItem =>
-              filteredItem.product === x.product && filteredItem.totalQuantity === x.totalQuantity
-            )
-          ));
-  
-          if (existingPackedItem) {
-            // Merge ItemsInfo for existing packed item
-            packResponse.ItemsInfo.forEach(item => existingPackedItem.ItemsInfo.push(item));
-          } else {
-            //  Add a new packed item if it doesn't exist
-            this.packedItems.push({
-              HU: packResponse.HU,
-              Weight: packResponse.Weight || '11',
-              WeightUnits: packResponse.Weightunits,
-              dimension: packResponse.ItemsInfo?.[0]?.dimension || '',
-              dimensionUnits: packResponse.DimensionUnits,
-              class: '', // Adjust if needed
-              tracking: packResponse.tracking || '',
-              ItemsInfo: packResponse.ItemsInfo,
-              id: packResponse.id,  // Store the ID for future reference
-              isDG: false,
-            });
-  
-            // Update Packing Info
-            this.dataService.setPackingInfoData(this.packedItems);
-            this.sharedService.updateinternationalHU(this.packedItems);
-            console.log("Packed Items:", this.packedItems);
-            console.log("Shipment:", this.shipment);
-          }
-  
-          this.dataService.setPackingInfoData(this.packedItems);
-        }
-  
-        // Ensure there's at least one product left in the list
-        if (this.products.length === 0) {
-          this.products.push({
-            product: '',
-            description: '',
-            totalQuantity: 0,
-            balanceQuantity: 0,
-            partialQuantity: 0,
-            isSerial: false,
+        
+        // Update the products table
+        validProducts.forEach(product => {
+          const filter=this.products.find(item=> item.product == product.product);
+          this.updateBalanceAfterPacking(filter, filter.partialQuantity);
+          filter.partialQuantity = 0; // Reset partial quantity
+        });
+
+        // Remove products with zero balance from the list
+
+        this.products = this.products.filter(product => product.balanceQuantity > 0);
+
+        if(packType == 'Pack'){
+           // Check if there's already a packed item with the same HU
+        const existingPackedItem = this.packedItems.find(packedItem => packedItem.HU === response.HU);
+        if (existingPackedItem) {
+          // Merge ItemsInfo for existing packed item
+          packResponse.ItemsInfo.forEach(item => existingPackedItem.ItemsInfo.push(item));
+        } else {
+          // Add a new packed item if it doesn't exist
+          this.packedItems.push({
+            HU: packResponse.HU,
+            Weight: packResponse.Weight || '11',
+            WeightUnits: packResponse.Weightunits,
+            dimension: packResponse.ItemsInfo?.[0]?.dimension || '',
+            dimensionUnits: packResponse.DimensionUnits,
+            tracking: packResponse.tracking || '',
+            ItemsInfo: packResponse.ItemsInfo,
+            id: packResponse.id,
+            HTSCode: packResponse?.HTSCode,
+            unitCost: packResponse?.unitCost,
+            unitWeight: packResponse?.unitWeight,
+            Image: packResponse?.Image,
             isDG: false,
           });
         }
+        this.UpdatePackage(packResponse, 'pack');
+        this.updateShipmentNotes("Items are packed successfully");
+        this.sharedService.updateinternationalHU(this.packedItems);
+
+        this.dataService.setPackingInfoData(this.packedItems);
+        }
+        // After all products are packed, create 3 empty rows if the products list is empty
+        if (this.products.length === 0) {
+          for (let i = 0; i < 1; i++) {
+            this.products.push({
+              product: '',
+              description: '',
+              totalQuantity: 0,
+              balanceQuantity: 0,
+              partialQuantity: 0,
+              isSerial: false,
+              isDG: false,
+            });
+          }
+        }
+        
       }, (error) => {
         console.error("PackAll API Error:", error);
         this.warningPopup.showWarning('Failed to pack items. Please try again.');
@@ -2998,7 +3659,13 @@ if(!this.disableFieldsFlag){
       if (!this.shipment){
         this.shipment=[]
       }
+
+      if (!Array.isArray(this.shipment.Packages)) {
+        this.shipment.Packages = [];
+      }
+
       if(this.shipment?.Packages){
+
       this.shipment.Packages = [...this.shipment.Packages,...newPackages];
       }else{
         this.shipment.Packages = newPackages;
@@ -3535,9 +4202,22 @@ if(!this.disableFieldsFlag){
       || (item?.ECCN?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
       || (item?.ItemNo?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())      
       );
+
+      // Filter `dgGoodsDetails`
+      this.dgGoodsDetails = this.dgGoodsDetailsBackup.filter(item => (
+        item?.UN?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase()) ||
+        item?.Description?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase()) ||
+        item?.HazardId?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase()) ||
+        item?.ErgGuideNumber?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase()) ||  
+        item?.HazardClass?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase())  ||
+        item?.LabelsRequired?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase())  ||
+        item?.AdditionalInfo?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase()) ||
+        item?.PackingGroup?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase())
+      ));
     }
     else{
       this.productDetails = this.productDetailsBackup;
+      this.dgGoodsDetails = this.dgGoodsDetailsBackup;
     }
   }
   openImageModal(row)
