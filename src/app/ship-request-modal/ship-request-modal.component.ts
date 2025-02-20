@@ -4628,7 +4628,7 @@ let printer = this.loadPrinterFromLocalStorage();
         this.shipment = data[0].details;
         // console.log('products', this.products);
         if (this.shipment.HeaderInfo.DocumentType === 'Freight Quote Order') {
-          this.specialServicescheckboxes = this.shipment.SpecialServices;
+          this.specialServicescheckboxes = this.shipment?.SpecialServices?.sort((a, b) => a.id - b.id);
           if (this.shipment.freightQuoteData){
             this.freightQuoteDataBind = this.shipment.freightQuoteData;
           }

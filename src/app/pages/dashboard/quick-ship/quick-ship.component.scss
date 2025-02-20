@@ -301,11 +301,13 @@
 .dark-theme :host ::ng-deep .p-datatable-wrapper {
   height: 61vh !important;
   background-color: var(--datatable-bg-dark) !important;
+  padding-right: 0px !important;
 }
 
 .light-theme :host ::ng-deep .p-datatable-wrapper {
   height: 61vh !important;
   background-color: var(--datatable-bg-light) !important;
+  padding-right: 0px !important;
 }
 
 .dark-theme :host ::ng-deep  .p-datatable .p-datatable-thead>tr>th {
