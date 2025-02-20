@@ -22,6 +22,7 @@ import { environment } from 'src/environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { retry } from 'rxjs';
 import Swal from 'sweetalert2';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 interface Product {
   product: string;
@@ -358,7 +359,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
     private loaderService: LoadingService,
     private messageService : MessageService,
     private http : HttpClient,
-    private cdr : ChangeDetectorRef
+    private cdr : ChangeDetectorRef,
+    private sanitizer : DomSanitizer
     
 
   ) { }
@@ -3136,15 +3138,15 @@ if(!this.disableFieldsFlag){
       }
 
           // Update the products table
-          let SuccessFlag = responsee?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Success"];
+          let SuccessFlag = responsee?.json["s:Envelope"]?.["s:Body"]?.[0]?.PackageResponse?.[0]?.["a:Success"];
           console.log("SuccessFlag",SuccessFlag);
-          const errorCode = response?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Errors"][0]["a:ErrorData"][0]["a:ErrorCode"];
+          const errorCode = response?.json["s:Envelope"]?.["s:Body"]?.[0]?.PackageResponse?.[0]?.["a:Errors"]?.[0]?.["a:ErrorData"]?.[0]?.["a:ErrorCode"];
           console.log("errorCode",errorCode);
 
-          const fieldName = response?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Errors"][0]["a:ErrorData"][0]["a:FieldName"];
+          const fieldName = response?.json["s:Envelope"]?.["s:Body"]?.[0]?.PackageResponse[0]?.["a:Errors"]?.[0]?.["a:ErrorData"]?.[0]?.["a:FieldName"];
           console.log("fieldName",fieldName);
 
-          const description = response?.json["s:Envelope"]["s:Body"][0].PackageResponse[0]["a:Errors"][0]["a:ErrorData"][0]["a:Description"];
+          const description = response?.json["s:Envelope"]?.["s:Body"]?.[0]?.PackageResponse?.[0]?.["a:Errors"]?.[0]?.["a:ErrorData"]?.[0]?.["a:Description"];
           console.log("description",description);
 
           if (!SuccessFlag) {
@@ -4220,23 +4222,64 @@ if(!this.disableFieldsFlag){
       this.dgGoodsDetails = this.dgGoodsDetailsBackup;
     }
   }
-  openImageModal(row)
-  {
+  dgproductsData : boolean = false;
+  sanitizedUrl: SafeResourceUrl;
+
+  // openImageModal(row)
+  // {
+    
+  //   console.log(row);
+  //   let response = row;
+  //   this.base64Image = row.Image;
+  //   if (this.base64Image.includes("hazmatcomplianceengine")) {
+  //     this.sanitizedUrl = this.sanitizer.bypassSecurityTrustResourceUrl(url);
+  //     // const proxyUrl = `http://localhost:3000/luisdgEngine/fetch-image?url=${encodeURIComponent(this.base64Image)}`;
+    
+  //     // this.http.get(proxyUrl, { responseType: 'blob' }).subscribe(blob => {
+  //     //   this.base64Image = URL.createObjectURL(blob);
+  //     //   this.dgproductsData = true;
+  //     //   return;
+  //     // }, error => {
+  //     //   console.error("Error fetching image:", error);
+  //     // });
+  //   }
+    
+  //   console.log("base64Image",this.base64Image);
+  //   const weight = response.weight;
+  //   let dimensionString = response?.Dimension ||response?.dimension; // "5X3X2"
+  //   if (dimensionString) {
+  //     // Use 'this' to refer to instance properties
+  //     [this.phL, this.phW, this.phH] = dimensionString.split('X').map(Number); // Convert to numbers
+  //     console.log(this.phL, this.phW, this.phH); // Now you have length, width, and height as numbers
+  //   }
+    
+  //   this.phWe = row.Weight;
+  //   this.displayPHDSolutionPackageData = true;
+
+  // }f
+  openImageModal(row: any) {
     console.log(row);
-    let response = row;
     this.base64Image = row.Image;
-    const weight = response.weight;
-    let dimensionString = response?.Dimension ||response?.dimension; // "5X3X2"
-    if (dimensionString) {
-      // Use 'this' to refer to instance properties
-      [this.phL, this.phW, this.phH] = dimensionString.split('X').map(Number); // Convert to numbers
-      console.log(this.phL, this.phW, this.phH); // Now you have length, width, and height as numbers
+    
+    if (this.base64Image.includes("hazmatcomplianceengine")) {
+      this.sanitizedUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.base64Image);
+      this.dgproductsData = true;
+      return;
     }
     
-    this.phWe = row.Weight;
+    console.log("base64Image", this.base64Image);
+    
+    let dimensionString = row?.Dimension || row?.dimension; // Ensure compatibility
+    if (dimensionString && typeof dimensionString === 'string' && dimensionString.includes('X')) {
+      [this.phL, this.phW, this.phH] = dimensionString.split('X').map(Number);
+    } else {
+      console.warn("Invalid dimension format:", dimensionString);
+    }
+  
+    this.phWe = row.Weight || 0; // Handle undefined weight safely
     this.displayPHDSolutionPackageData = true;
-
   }
+  
   onChangePartialQuantity(product){
     const balanceQuantity = product.balanceQuantity || 0;
     const partialQuantity = product.partialQuantity || 0;

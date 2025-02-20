@@ -4,7 +4,7 @@ export const environment = {
   currentEnv: 'Dev', // Default environment, overridden at runtime
   config: {
     Dev: {
-      serviceapiUrl: 'http://localhost:3001',
+      serviceapiUrl: 'http://localhost:3000',
       erpapiurl: 'https://eshipjet-stg-erp-fjeya6gbdzaqczdp.francecentral-01.azurewebsites.net',
       scpapiurl: 'https://carrier-api-v1.eshipjet.site',
       env:'dev',
