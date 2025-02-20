@@ -662,6 +662,7 @@ export class ShipRequestModalComponent implements AfterContentInit {
   freightQuoteCarrierData: any = [];
   allProductBackup: any[];
   specialServiceFlag: boolean = false;
+  selectedTableType: 'product' | 'dg' | null = null; // Track selected table
   recieveRateAllColumns(rateAllData) {
     this.rateAllfinalColumns = structuredClone(rateAllData);
   }
@@ -2199,6 +2200,10 @@ export class ShipRequestModalComponent implements AfterContentInit {
 
   deleteProduct(rowIndex: number) {
     this.products.splice(rowIndex, 1);
+
+    if (this.products.length === 0) {
+      this.selectedTableType = null;
+    }
     // this.messageService.add({
     //   severity: 'info',
     //   summary: 'Confirmed',
@@ -2307,7 +2312,18 @@ export class ShipRequestModalComponent implements AfterContentInit {
     })
   }
 
+  
+
   selectProduct(product: any): void {
+
+    if (this.selectedTableType === 'dg') {
+      this.warningPopup.showWarning('You can not combine DG package with non DG package.');
+      return;
+    }
+  
+    this.selectedTableType = 'product'; // Lock selection to product table
+
+
     const emptyRowIndex = this.products.findIndex(
       (row) =>
         !row.ProductNo &&
@@ -2415,6 +2431,36 @@ export class ShipRequestModalComponent implements AfterContentInit {
     // Close the dialog after selection
     this.displayProductDialog = false;
   }
+
+  mapProduct = (dgProduct: any) => {
+    return Object.keys(dgProduct).reduce((acc, key) => {
+        acc[key] = dgProduct[key] !== undefined ? dgProduct[key] : dgProduct[key];
+        return acc;
+    }, {} as any);
+  };
+
+
+  
+  selectDGProduct(dgProduct: any, i: number): void {
+
+    if (this.selectedTableType === 'product') {
+      this.warningPopup.showWarning('You can not combine DG package with non DG package.');
+      return;
+    }
+  
+    this.selectedTableType = 'dg'; // Lock selection to DG table
+
+   const mappedProduct = this.mapProduct(dgProduct);
+       console.log(mappedProduct)
+      this.products.push(mappedProduct); // Add to dgGoodsDetails
+      this.products = this.products.filter(x => x.product !== '');
+      this.cdr.detectChanges();
+  
+    // Close the dialog
+    this.displayProductDialog = false;
+
+  }
+
 
   // selectProduct(product: any): void {
   //   const emptyRowIndex = this.products.findIndex(
@@ -5485,11 +5531,26 @@ this.updateEmailStatus();
       || (item?.ECCN?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
       || (item?.ItemNo?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())      
       );
+
+      // Filter `dgGoodsDetails`
+      this.dgGoodsDetails = this.dgGoodsDetailsBackup.filter(item => (
+        item?.UN?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase()) ||
+        item?.Description?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase()) ||
+        item?.HazardId?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase()) ||
+        item?.ErgGuideNumber?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase()) ||  
+        item?.HazardClass?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase())  ||
+        item?.LabelsRequired?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase())  ||
+        item?.AdditionalInfo?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase()) ||
+        item?.PackingGroup?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase())
+      ));
     }
     else{
       this.allProducts = this.allProductBackup;
+      this.dgGoodsDetails = this.dgGoodsDetailsBackup;
     }
   }
+
+
   getRelativeTime(timestamp: string): string {
     const now = new Date();
     const time = new Date(timestamp);

@@ -1127,6 +1127,8 @@ export class ShipNowPackComponent implements OnInit, OnChanges {
         return acc;
     }, {} as any);
 };
+
+
   selectDGProduct(dgProduct: any, i: number): void {
 
     if (this.selectedTableType === 'product') {
@@ -3535,9 +3537,22 @@ if(!this.disableFieldsFlag){
       || (item?.ECCN?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())
       || (item?.ItemNo?.toLowerCase())?.includes(this.productSearchFilter.toLowerCase())      
       );
+
+      // Filter `dgGoodsDetails`
+      this.dgGoodsDetails = this.dgGoodsDetailsBackup.filter(item => (
+        item?.UN?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase()) ||
+        item?.Description?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase()) ||
+        item?.HazardId?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase()) ||
+        item?.ErgGuideNumber?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase()) ||  
+        item?.HazardClass?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase())  ||
+        item?.LabelsRequired?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase())  ||
+        item?.AdditionalInfo?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase()) ||
+        item?.PackingGroup?.toLowerCase()?.includes(this.productSearchFilter.toLowerCase())
+      ));
     }
     else{
       this.productDetails = this.productDetailsBackup;
+      this.dgGoodsDetails = this.dgGoodsDetailsBackup;
     }
   }
   openImageModal(row)
